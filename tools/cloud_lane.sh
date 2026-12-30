@@ -239,8 +239,12 @@ cloud_leased() {   # id
   CLOUD_SKIPPED[$1]=1
 }
 
-# The committed state of puzzle $1's file, as its blob.
-cloud_blob() { git ls-files -s -- "$(puzzle_spec "$1")" | cut -d' ' -f2; }
+# The committed state of puzzle $1's file, as its blob. The folder says where it is: git reads its whole index for that.
+cloud_blob() {
+  local f
+  f=$(compgen -G "$(puzzle_spec "$1")" | head -n 1)
+  [ -z "$f" ] || git rev-parse -q --verify "HEAD:$f" || true
+}
 
 # Settle the result in/$1 when the pool has finished landing it. 1 while the pool still has it. Its `landing` file
 # is "<the shell's pid> <the id its run goes by>", then "<id> <blob>" for each puzzle that was being landed.

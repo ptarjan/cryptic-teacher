@@ -2441,8 +2441,8 @@ def test_a_typed_light_the_page_prints_no_clue_for_is_laid_blank_only_when_named
 
 
 def test_a_misnumbered_clue_frees_its_printed_light_of_our_reading():
-    own = {"1-down": ("Old oak", "3")}
     row = {("canberra-0", "2-down"): ["1 Old oak (3)", "2 Old oak (3)", ""]}
+    own = {"1-down": ("Old oak", "3")}
     with mock.patch.dict(source_rows.CLUE_NUMBER_WRONG, row):
         assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3")}, own) == {}
         assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3"), "1-down": ("Elm", "3")}, own) == own

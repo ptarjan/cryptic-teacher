@@ -29,8 +29,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "38 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "12-across": {
+    "answer": "TROT",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TRIP",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "SENNA",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +66,69 @@
    "clue": {
     "text": "He plays upon words, poor soul — about a bout — with artistic skill!",
     "enumeration": "12"
+   },
+   "solution": "LOGODAEDALUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He plays upon words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one part goes round the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 21,
+         "note": "poor suggests something in bad shape, so letters here need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a bout",
+         "at": 39,
+         "gives": "GO",
+         "note": "a go is a turn or bout at something"
+        },
+        {
+         "words": "with artistic skill",
+         "at": 48,
+         "gives": "DAEDAL",
+         "note": "daedal is a literary adjective meaning skilful or intricately artistic, from Daedalus the craftsman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A down-at-heel punster is found giving a clever performance over a fight.",
+     "walkthrough": "'Poor soul' looks like pity for the punster, but it is a signal and its letters. The answer is a rare Greek-derived word.",
+     "definitionFit": "It is a learned term for someone cunning with language, literally a Daedalus of speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -56,6 +142,41 @@
    "clue": {
     "text": "Is air let out of this when it goes a reddish colour?",
     "enumeration": "11"
+   },
+   "solution": "LATERITIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reddish colour",
+      "at": 36,
+      "note": "the answer is an adjective describing something of this shade"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of this when it goes",
+       "at": 15,
+       "note": "when something goes it moves or works, so letters are set moving into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is air let out",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Does a thing deflate when it turns red?",
+     "walkthrough": "'Let out' looks like the instruction to remove letters, but both words are part of the material.",
+     "definitionFit": "The adjective means brick-red, from the Latin for a brick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -69,6 +190,40 @@
    "clue": {
     "text": "Botanical sheath formed of two stipules in which there is no crease",
     "enumeration": "5"
+   },
+   "solution": "OCREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Botanical sheath formed of two stipules",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in which there is",
+       "at": 40,
+       "note": "in which there is points to something contained inside the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no crease",
+       "at": 58
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant's covering, made from two leafy parts, is perfectly smooth.",
+     "walkthrough": "The definition is a dictionary's own, so the short phrase after it must hold the letters. Stipules are small growths at the base of a leaf stalk.",
+     "definitionFit": "It is the botanists' term for the tube round a stem in plants such as dock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crease"
+    }
    }
   },
   {
@@ -82,6 +237,43 @@
    "clue": {
     "text": "Oil is required when going uphill — downhill too!",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "is required when going uphill — downhill too",
+       "at": 4,
+       "note": "in a down light, uphill and downhill are the two directions of reading, and the word is the same both ways"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oil",
+       "at": 0,
+       "gives": "OTTO",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car needs lubrication on every kind of slope.",
+     "walkthrough": "The surface is about motoring, but the hill is the column of the grid itself.",
+     "definitionFit": "It is a fragrant essence made from rose petals, also spelt attar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Oil"
+    }
    }
   },
   {
@@ -95,6 +287,48 @@
    "clue": {
     "text": "One who has an obligation to pay duty on gold",
     "enumeration": "6"
+   },
+   "solution": "DEBTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has an obligation to pay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "in a down light, a piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duty",
+       "at": 33,
+       "gives": "DEBT",
+       "note": "a debt is what one is bound to pay or do"
+      },
+      {
+       "words": "gold",
+       "at": 41,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An importer of bullion is liable for a customs charge.",
+     "walkthrough": "'Duty on gold' sounds like a customs tax, and the natural phrase 'pay duty' must be cut in two.",
+     "definitionFit": "Such a person owes money to somebody else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -108,6 +342,40 @@
    "clue": {
     "text": "What sort of mast are these? A salt has the answer!",
     "enumeration": "6"
+   },
+   "solution": "ACORNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What sort of mast are these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 29
+      },
+      {
+       "words": "salt",
+       "at": 31,
+       "gives": "CORNS",
+       "note": "to corn meat is to preserve it with grains of salt, as in corned beef"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks about parts of a ship, and a sailor knows the reply.",
+     "walkthrough": "'Mast' and 'salt' suggest a ship and a sailor. Neither is nautical: mast is also what falls from forest trees and feeds pigs.",
+     "definitionFit": "Mast is the fruit of forest trees such as oak and beech, eaten by pigs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mast"
+    }
    }
   },
   {
@@ -121,6 +389,41 @@
    "clue": {
     "text": "Is one unduly disturbed when this changes to red?",
     "enumeration": "5"
+   },
+   "solution": "EOSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this changes to red",
+      "at": 29,
+      "note": "a substance that gives things a red colour"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unduly disturbed",
+       "at": 7,
+       "note": "disturbed means thrown out of order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is one",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver wonders if it is silly to be upset at the traffic lights.",
+     "walkthrough": "The surface suggests traffic lights; the thing that turns red is really whatever is stained in a laboratory.",
+     "definitionFit": "It is a red dye, used in laboratories to stain cells for the microscope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -134,6 +437,42 @@
    "clue": {
     "text": "Gone — but how can that be? It's not even arrived!",
     "enumeration": "7"
+   },
+   "solution": "UNBEGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's not even arrived",
+      "at": 28,
+      "note": "arriving here is coming into the world"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "how can that be",
+       "at": 11,
+       "note": "asking how that can be suggests the words might be otherwise, so letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gone — but",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is baffled that a thing has left before it ever came.",
+     "walkthrough": "'Arrived' plays on birth: a baby that has yet to arrive.",
+     "definitionFit": "Something never conceived or fathered has not yet come into existence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "arrived"
+    }
    }
   },
   {
@@ -147,6 +486,55 @@
    "clue": {
     "text": "A wound at either end of the eye is extremely sensitive",
     "enumeration": "5"
+   },
+   "solution": "ACUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "extremely sensitive",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "wound",
+       "at": 2,
+       "gives": "CUT",
+       "note": "a cut is an injury to the skin"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at either end of",
+         "at": 8,
+         "note": "either end means one end letter is taken, and here both ends are the same letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the eye",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injury to the corner of the eye hurts a great deal.",
+     "walkthrough": "The word 'eye' starts and finishes with the same letter, so 'either end' gives it once whichever end you choose.",
+     "definitionFit": "Someone with very keen hearing or perception has senses that react to the slightest thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wound"
+    }
    }
   },
   {
@@ -160,6 +548,43 @@
    "clue": {
     "text": "Not in favour of a money payment? Then prison is the alternative",
     "enumeration": "7"
+   },
+   "solution": "CONFINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prison is the alternative",
+      "at": 39,
+      "note": "an old noun for a place of imprisonment, or the verb for locking someone up"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not in favour of",
+       "at": 0,
+       "gives": "CON",
+       "note": "con means against, as in pros and cons"
+      },
+      {
+       "words": "a money payment",
+       "at": 17,
+       "gives": "FINE",
+       "note": "a fine is a sum paid as a penalty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone who objects to paying the court's penalty will be sent to jail.",
+     "walkthrough": "The surface echoes a magistrate's choice of sentence, and one half of that choice is itself a piece of the wordplay.",
+     "definitionFit": "As a noun it is an old word for a place of detention, used in Hamlet of Denmark's many wards and dungeons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "favour"
+    }
    }
   },
   {
@@ -173,6 +598,48 @@
    "clue": {
     "text": "Five! That's what it amounts to but it's no good if followed by two noughts",
     "enumeration": "3"
+   },
+   "solution": "NAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Five! That's what it amounts to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if followed by",
+       "at": 49,
+       "note": "the clue says what the answer becomes with something after it, so that ending has to be taken off a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no good",
+       "at": 41,
+       "gives": "NAPOO",
+       "note": "napoo was British army slang of the First World War for finished or no good"
+      },
+      {
+       "words": "two noughts",
+       "at": 64,
+       "gives": "OO",
+       "note": "a nought looks like the letter O, and there are two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five is a fair total, but adding a couple of zeros spoils it.",
+     "walkthrough": "The noughts would turn five into five hundred on the surface; here they complete a soldiers' slang word, from French 'il n'y en a plus'.",
+     "definitionFit": "In the card game of this name the top bid is to win all five tricks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noughts"
+    }
    }
   },
   {
@@ -186,6 +653,64 @@
    "clue": {
     "text": "In the Scotsman's eye the natural thing is to turn to spirit!",
     "enumeration": "11"
+   },
+   "solution": "ETHEREALISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to turn to spirit",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so the rest is put within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Scotsman's eye",
+       "at": 3,
+       "gives": "EE",
+       "note": "ee is the Scots word for eye"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the",
+         "at": 22,
+         "gives": "THE"
+        },
+        {
+         "words": "natural thing",
+         "at": 26,
+         "gives": "REAL",
+         "note": "real means genuine or natural, not artificial"
+        },
+        {
+         "words": "is",
+         "at": 40,
+         "gives": "IS"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot thinks it perfectly normal to reach for the whisky.",
+     "walkthrough": "The surface has a Scot turning to drink; the 'spirit' in the definition is the airy kind, not whisky.",
+     "definitionFit": "The verb means to make something airy, unearthly or spiritual."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -199,6 +724,31 @@
    "clue": {
     "text": "A crib is just the thing for a toddler",
     "enumeration": "4"
+   },
+   "solution": "TROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A crib",
+      "at": 0,
+      "meaning": "a student's word for a literal translation used to cheat with"
+     },
+     {
+      "text": "just the thing for a toddler",
+      "at": 10,
+      "meaning": "a child learning to walk goes along at a short, quick pace, and the same word is an old one for a small child"
+     }
+    ],
+    "explanation": {
+     "surface": "A small bed is ideal for a very young child.",
+     "walkthrough": "'Crib' wants to be the child's bed; it is the schoolroom cheat, a ready-made translation.",
+     "definitionFit": "It is slang for a translation used by lazy students, and also names a toddling gait or a toddling child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crib"
+    }
    }
   },
   {
@@ -212,6 +762,48 @@
    "clue": {
     "text": "Any juice may be savoury, but not with fish like carp!",
     "enumeration": "3"
+   },
+   "solution": "SAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any juice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not with",
+       "at": 26,
+       "note": "not with means without, so something has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "savoury",
+       "at": 17,
+       "gives": "SAPID",
+       "note": "sapid means having a pleasant taste"
+      },
+      {
+       "words": "fish like carp",
+       "at": 39,
+       "gives": "ID",
+       "note": "the id, or ide, is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink might be tasty, though not alongside a fish course.",
+     "walkthrough": "The surface talks of what to drink with fish; 'not with fish' actually takes the fish out of a rare word for tasty.",
+     "definitionFit": "It is the vital fluid of plants, and more loosely any such liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -225,6 +817,43 @@
    "clue": {
     "text": "Excuses will — as counsel says when addressing the jury",
     "enumeration": "5"
+   },
+   "solution": "PLEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excuses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PLEAS",
+     "indicators": [
+      {
+       "text": "as counsel says when addressing the jury",
+       "at": 15,
+       "note": "counsel speaks to the jury in court, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "will",
+       "at": 8,
+       "gives": "PLEASE",
+       "note": "to please is to will or choose, as in 'do as you please'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister tells the court that pretexts are bound to be offered.",
+     "walkthrough": "'Excuses will' looks like a noun and its verb; each word belongs to a different half of the clue.",
+     "definitionFit": "They are things offered in one's defence or justification, in court or out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -238,6 +867,48 @@
    "clue": {
     "text": "Imposing entrances here — others can be seen in market towns",
     "enumeration": "7"
+   },
+   "solution": "PORTALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imposing entrances here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "can be seen in",
+       "at": 33,
+       "note": "in means inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "market towns",
+       "at": 48,
+       "gives": "PORTS",
+       "note": "port is an old word for a town with market rights"
+      },
+      {
+       "words": "others",
+       "at": 26,
+       "gives": "AL",
+       "note": "al. is short for alii, others, as in et al."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This place has grand gateways, and you will find more in country towns.",
+     "walkthrough": "'Others' reads as 'other entrances', but it is translated into Latin.",
+     "definitionFit": "They are grand doorways or gateways, such as those of a cathedral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
    }
   },
   {
@@ -251,6 +922,41 @@
    "clue": {
     "text": "Money advanced on loan for which I am to apply urgently",
     "enumeration": "7"
+   },
+   "solution": "IMPREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money advanced on loan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I am",
+       "at": 33,
+       "gives": "IM",
+       "note": "I'm is the short form of these two words"
+      },
+      {
+       "words": "to apply urgently",
+       "at": 38,
+       "gives": "PREST",
+       "note": "prest is an old spelling of pressed, meaning urged or driven hard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of cash has to put in a hasty request to a lender.",
+     "walkthrough": "The old spelling explains the last piece: to press is to urge. The definition is a term from accounts and government offices.",
+     "definitionFit": "It is a sum given beforehand, especially by the state for public business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apply"
+    }
    }
   },
   {
@@ -264,6 +970,30 @@
    "clue": {
     "text": "To make such a journey may be a mistake",
     "enumeration": "4"
+   },
+   "solution": "TRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To make such a journey",
+      "at": 0,
+      "meaning": "an excursion or outing, or the act of going on one"
+     },
+     {
+      "text": "a mistake",
+      "at": 30,
+      "meaning": "a slip or stumble, whether of the foot or of judgement"
+     }
+    ],
+    "explanation": {
+     "surface": "Setting out on that particular expedition could prove unwise.",
+     "walkthrough": "The surface warns against travelling, while 'such a journey' and 'a mistake' each name the same short word.",
+     "definitionFit": "An outing goes by this name, and so does a stumble or blunder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mistake"
+    }
    }
   },
   {
@@ -277,6 +1007,41 @@
    "clue": {
     "text": "Pun — the produce of anything which has a strong smell!",
     "enumeration": "6"
+   },
+   "solution": "RAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "anything which has a strong smell",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pun",
+       "at": 0,
+       "gives": "RAM",
+       "note": "pun is an old verb meaning to pound or beat down hard"
+      },
+      {
+       "words": "the produce",
+       "at": 6,
+       "gives": "SON",
+       "note": "a male child is the offspring a parent produces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wordplay is what comes from something that stinks.",
+     "walkthrough": "'Pun' is not wordplay here but an obsolete verb, used by Shakespeare for pounding something to pieces.",
+     "definitionFit": "It is wild garlic, a woodland plant known for its powerful odour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pun"
+    }
    }
   },
   {
@@ -290,6 +1055,58 @@
    "clue": {
     "text": "This is bound — about the middle of the night — to be lost!",
     "enumeration": "5"
+   },
+   "solution": "MERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be lost",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bound",
+       "at": 8,
+       "gives": "MERE",
+       "note": "a mere is an old word for a boundary"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the middle of the",
+         "at": 22,
+         "note": "the middle of something is its central part, so only the centre letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "night",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller out around midnight is sure to go astray.",
+     "walkthrough": "'Bound to be lost' reads as 'certain to be lost'; split it, and 'bound' is a noun, a boundary.",
+     "definitionFit": "Something that blends into a larger whole is swallowed up and loses its separate identity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -303,6 +1120,52 @@
    "clue": {
     "text": "Some part in disorder before he takes off",
     "enumeration": "12"
+   },
+   "solution": "IMPERSONATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he takes off",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorder",
+         "at": 13,
+         "note": "disorder means things are out of their proper arrangement, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Some part in",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 22,
+       "gives": "OR",
+       "note": "or is an archaic word for before, related to ere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A section of the plane is out of order before the pilot leaves the ground.",
+     "walkthrough": "'Takes off' suggests an aircraft; here it means mimics.",
+     "definitionFit": "To take someone off is to mimic them, which is what this entertainer does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -316,6 +1179,48 @@
    "clue": {
     "text": "Name of a French town in which I may be seen",
     "enumeration": "7"
+   },
+   "solution": "MENTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which",
+       "at": 22,
+       "note": "in which means inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a French town",
+       "at": 8,
+       "gives": "MENTON",
+       "note": "Menton is a resort on the French Riviera, near the Italian border"
+      },
+      {
+       "words": "I may be seen",
+       "at": 31,
+       "gives": "I",
+       "note": "the letter I is taken just as it appears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist says what the place in France is called where they can be found.",
+     "walkthrough": "'Name of a French town' reads as one phrase; 'Name' stands alone, and the town is on the Riviera.",
+     "definitionFit": "To name something or someone is to refer to them in speech or writing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -329,6 +1234,59 @@
    "clue": {
     "text": "This is worn on the head as an expression of sorrow — but it's not right at first",
     "enumeration": "5"
+   },
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is worn on the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but it's not",
+       "at": 54,
+       "note": "not says that something is missing, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an expression of sorrow",
+       "at": 28,
+       "gives": "REGRET",
+       "note": "regret is sadness, or a polite statement of it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 73,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 67,
+         "note": "R is the abbreviation for right, found at the start"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mourners put on a hat, though it seems wrong to begin with.",
+     "walkthrough": "The surface suggests mourning dress, but the item is a showy feather. The heron it comes from has the same name.",
+     "definitionFit": "It is an ornamental plume, taken from the white heron, once used on hats and headdresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -342,6 +1300,59 @@
    "clue": {
     "text": "Desert — the greatest I've crossed — but there is a river in it",
     "enumeration": "12"
+   },
+   "solution": "TERGIVERSATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there is",
+       "at": 41,
+       "note": "there is something to be found within, so a further piece is inserted"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crossed",
+         "at": 27,
+         "note": "crossed suggests things put athwart or mixed up, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greatest I've",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "a river in it",
+       "at": 50,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer recalls the largest wilderness they have travelled over, which has a waterway.",
+     "walkthrough": "'Desert' looks like the Sahara, but it is a verb, stressed on its second syllable.",
+     "definitionFit": "It means to change sides or abandon a cause, as a turncoat does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Desert"
+    }
    }
   },
   {
@@ -355,6 +1366,60 @@
    "clue": {
     "text": "Like a lyric, this has to finish up in heroic verse",
     "enumeration": "6"
+   },
+   "solution": "EPODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a lyric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in means inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heroic verse",
+       "at": 39,
+       "gives": "EPIC",
+       "note": "epic poetry tells of the deeds of heroes"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "up in a down light means the letters climb, so a word is read from its foot"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to finish",
+         "at": 23,
+         "gives": "DO",
+         "note": "to do something is to complete it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poem must close in the grand style, as a song might.",
+     "walkthrough": "'Finish up' reads as one phrase; 'up' is a direction in the grid.",
+     "definitionFit": "It describes an epode, a kind of lyric poem used by Horace, with long and short lines alternating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -368,6 +1433,48 @@
    "clue": {
     "text": "Scottish tomboy made a short journey — then long",
     "enumeration": "6"
+   },
+   "solution": "RANDIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish tomboy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 39,
+       "note": "then means next, so one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made a short journey",
+       "at": 16,
+       "gives": "RAN",
+       "note": "to run somewhere can be to make a quick trip, as in 'ran down to the shops'"
+      },
+      {
+       "words": "long",
+       "at": 44,
+       "gives": "DIE",
+       "note": "to be dying for something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively girl from Scotland went on a brief trip and followed it with a lengthy one.",
+     "walkthrough": "'Long' looks like the opposite of 'short', describing another journey; it is a verb of yearning.",
+     "definitionFit": "In Scots it is a name for a boisterous, romping girl or a noisy woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -381,6 +1488,40 @@
    "clue": {
     "text": "In marking papers an examiner treats this as passive",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "passive",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means within, so the answer lies inside the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marking papers an examiner treats",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teacher grading scripts regards some piece of grammar as being in the passive voice.",
+     "walkthrough": "'Passive' suggests grammar, the opposite of active voice; here it has its general sense.",
+     "definitionFit": "Both describe something that does not act or react by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passive"
+    }
    }
   },
   {
@@ -394,6 +1535,35 @@
    "clue": {
     "text": "Nannies have to put up with this sort of purgatory!",
     "enumeration": "5"
+   },
+   "solution": "SENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nannies have to put up with this sort of purgatory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nannies have to put up with this sort of purgatory",
+       "at": 0,
+       "note": "purgatory can also mean purging, so think of a medicine once given to children in the nursery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looking after small children is a miserable ordeal for their carers.",
+     "walkthrough": "The suffering is not the soul's: something purgatory cleanses, and here it is the bowels. British nannies traditionally dosed children with laxatives.",
+     "definitionFit": "It is a laxative made from dried leaves or pods, so it purges in the medical sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "purgatory"
+    }
    }
   },
   {
@@ -407,6 +1577,59 @@
    "clue": {
     "text": "Everything is in confusion before such garments are produced",
     "enumeration": "6"
+   },
+   "solution": "PALLIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such garments are produced",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is in",
+         "at": 11,
+         "note": "in means inside, so one piece is put within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "confusion",
+         "at": 17,
+         "gives": "PI",
+         "note": "pi, or pie, is a printers' word for type jumbled together"
+        },
+        {
+         "words": "Everything",
+         "at": 0,
+         "gives": "ALL",
+         "note": "all is the whole lot"
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 27,
+       "gives": "A",
+       "note": "a is short for ante, the Latin for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The workroom is chaos until these clothes are finished.",
+     "walkthrough": "'Confusion' looks like an anagram signal but supplies letters itself, a printers' term for spilled type.",
+     "definitionFit": "These are large rectangular cloaks or mantles worn in ancient Greece and Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confusion"
+    }
    }
   },
   {
@@ -420,6 +1643,56 @@
    "clue": {
     "text": "To drive may be simple, when there's no starter!",
     "enumeration": "5"
+   },
+   "solution": "IMPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To drive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 9,
+       "note": "may be suggests a possible other form, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when there's no starter",
+         "at": 24,
+         "note": "the starter is the opening item, so having none means the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "simple",
+         "at": 16
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Getting a car going is easy even if its ignition motor is missing.",
+     "walkthrough": "The surface is about a car, whose starter is its ignition motor; here the starter is an opening letter.",
+     "definitionFit": "Both mean to push something forward or urge someone into action."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -433,6 +1706,49 @@
    "clue": {
     "text": "P.C. from India — though there's nothing to write about",
     "enumeration": "4"
+   },
+   "solution": "PEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "P.C. from India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 50,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to write",
+       "at": 41,
+       "gives": "PEN",
+       "note": "to pen something is to write it"
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A postcard has come from the subcontinent, although the sender has no news.",
+     "walkthrough": "'P.C.' looks like a postcard because of 'write', but it is a police constable.",
+     "definitionFit": "In India the word was used for a native constable, as well as a foot soldier or messenger."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "P.C."
+    }
    }
   },
   {
@@ -446,6 +1762,46 @@
    "clue": {
     "text": "Pulse which almost makes a loud noise",
     "enumeration": "3"
+   },
+   "solution": "PEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 12,
+       "note": "almost means not quite all, so the last letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "makes a loud noise",
+       "at": 19,
+       "gives": "PEAL",
+       "note": "to peal is to ring out loudly, as bells or thunder do"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartbeat is so strong that it can nearly be heard.",
+     "walkthrough": "'Pulse' suggests a heartbeat; it is the kind you eat.",
+     "definitionFit": "Pulses are the edible seeds of pod-bearing plants, and this is a small green one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pulse"
+    }
    }
   },
   {
@@ -459,6 +1815,45 @@
    "clue": {
     "text": "The front of the face is required on a passport",
     "enumeration": "4"
+   },
+   "solution": "VISA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "required on a passport",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The front of",
+       "at": 0,
+       "note": "only the front is wanted, so the back of the word is cut off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the face",
+       "at": 13,
+       "gives": "VISAGE",
+       "note": "visage is a literary word for the face"
+      },
+      {
+       "gives": "GE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official photograph must show a person looking straight at the camera.",
+     "walkthrough": "The surface describes the passport photograph; what the traveller needs is a different thing altogether.",
+     "definitionFit": "It is an official stamp or endorsement that lets the holder enter a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "front"
+    }
    }
   },
   {
@@ -472,6 +1867,42 @@
    "clue": {
     "text": "Number which comes lowest when put back",
     "enumeration": "3"
+   },
+   "solution": "TEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when put back",
+       "at": 26,
+       "note": "put back suggests turning round, so a word is read from its other end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comes lowest",
+       "at": 13,
+       "gives": "NET",
+       "note": "a net price is the lowest one, with no further deductions to be made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure drops to the bottom of the list after being returned.",
+     "walkthrough": "'Lowest' is a commercial sense: a price from which nothing more can be taken off.",
+     "definitionFit": "It is what you count on all your fingers and thumbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lowest"
+    }
    }
   },
   {
@@ -485,6 +1916,52 @@
    "clue": {
     "text": "Warriors returning in a ship might be so described",
     "enumeration": "4"
+   },
+   "solution": "IMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warriors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 9,
+       "note": "returning means going back, so what is found is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in means within, so the letters lie inside the clue's own words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a ship might be so described",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers sailing home could be spoken of in this way.",
+     "walkthrough": "The surface is about troops coming home by sea; the ship matters only for its spelling.",
+     "definitionFit": "It is the name for a body of Zulu fighting men."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -498,6 +1975,57 @@
    "clue": {
     "text": "Pianos, if suitably tuned, are just about right for these singers",
     "enumeration": "7"
+   },
+   "solution": "SOPRANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these singers",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are just about",
+       "at": 27,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "if suitably tuned",
+         "at": 8,
+         "note": "tuning is adjusting something, so letters are adjusted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pianos",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 42,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Properly adjusted keyboard instruments make good accompaniment for a choir.",
+     "walkthrough": "'Just about right' reads as 'nearly correct'; separate 'about' from 'right' and each has its own job.",
+     "definitionFit": "They have the highest voices in a choir, given here in the Italian plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -511,6 +2039,52 @@
    "clue": {
     "text": "With the second half of this the French spell 'keys'",
     "enumeration": "5"
+   },
+   "solution": "ISLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keys",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "With the second half of",
+         "at": 0,
+         "note": "a half is one of two equal parts, so only the later letters of a word are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 29,
+       "gives": "LES",
+       "note": "les is the plural French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France need only part of this word to write their name for door openers.",
+     "walkthrough": "The French for 'keys' is 'clés', which tempts you to translate; the keys are the kind found off Florida.",
+     "definitionFit": "Keys, or cays, are low pieces of land surrounded by sea, as at Key West in Florida."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "keys"
+    }
    }
   },
   {
@@ -524,6 +2098,59 @@
    "clue": {
     "text": "At home the English, strong, brave and competent, cannot be wiped off the map!",
     "enumeration": "12"
+   },
+   "solution": "INEFFACEABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cannot be wiped off the map",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home, as opposed to out"
+      },
+      {
+       "words": "the English",
+       "at": 8,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      },
+      {
+       "words": "strong",
+       "at": 21,
+       "gives": "F",
+       "note": "F is the musical abbreviation for forte, Italian for loud or strong"
+      },
+      {
+       "words": "brave",
+       "at": 29,
+       "gives": "FACE",
+       "note": "to brave something is to face it"
+      },
+      {
+       "words": "competent",
+       "at": 39,
+       "gives": "ABLE",
+       "note": "able means having the skill to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of England, courageous on their own soil, will never be destroyed.",
+     "walkthrough": "The patriotic surface is a plain list of pieces. 'Strong' is musical, and 'brave' is a verb, not an adjective.",
+     "definitionFit": "Something that can never be rubbed out or erased is permanent in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brave"
+    }
    }
   }
  ]

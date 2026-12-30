@@ -736,9 +736,9 @@ _DRY_INDEX = None
 
 
 def dry_index():
-    """What a dry run's check_not_copy asks: rewrite_index(), opened once a process, so that a dry run of a few pages lists
-    no corpus either. The store holds what is committed and what write_puzzle_file wrote since; the write itself still
-    asks clue_index()."""
+    """What a dry run's check_not_copy asks, and a look at a few records (the burn's plan and launch checks):
+    rewrite_index(), opened once a process, so that neither lists the corpus either. The store holds what is committed
+    and what write_puzzle_file wrote since; the write itself still asks clue_index()."""
     global _DRY_INDEX
     if puzzle_paths.PUZZLE_DIR != puzzle_paths.ROOT / "puzzles" or _CLUE_INDEX is not None:
         return clue_index()

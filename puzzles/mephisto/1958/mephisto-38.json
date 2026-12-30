@@ -28,8 +28,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "40 entries, 91 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "HAS",
+    "sure": 88,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CROME",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SCABS",
+    "sure": 82,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "CONTOUR",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "TRACK",
+    "sure": 80,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +75,59 @@
    "clue": {
     "text": "A mixture of coal-tar and myrrh is a bit too much; it's enough to make one cry!",
     "enumeration": "11"
+   },
+   "solution": "LACHRYMATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's enough to make one cry",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A mixture of",
+       "at": 0,
+       "note": "a mixture is things stirred together, so these letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coal-tar",
+       "at": 13
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is a bit too much",
+         "at": 32,
+         "note": "a bit too much means there is a small surplus, so one letter has to be dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "myrrh",
+         "at": 26
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An evil-smelling blend of tar and resin is overpowering enough to bring tears.",
+     "walkthrough": "'A bit too much' is literal: the two ingredients hold twelve letters for an eleven-letter answer, and 'myrrh' has an R to spare.",
+     "definitionFit": "Tear gas is the best-known example: the word names any substance that makes the eyes water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "much"
+    }
    }
   },
   {
@@ -55,6 +141,48 @@
    "clue": {
     "text": "An initial change would make dexterous dexter.",
     "enumeration": "11"
+   },
+   "solution": "LIGHTHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dexterous",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "An initial change would make",
+       "at": 0,
+       "note": "the initial is the first letter, and changing it turns one word into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dexter",
+       "at": 39,
+       "gives": "RIGHTHANDED",
+       "note": "dexter is Latin and heraldic for on the right-hand side"
+      },
+      {
+       "gives": "R"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small adjustment at the outset would turn someone skilful.",
+     "walkthrough": "The definition is the middle word: changing the answer's first letter would make it mean 'dexter'.",
+     "definitionFit": "Someone with a deft, delicate touch is skilful with the fingers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
    }
   },
   {
@@ -68,6 +196,40 @@
    "clue": {
     "text": "Clear requirement of a palm in Aberdeen.",
     "enumeration": "5"
+   },
+   "solution": "ALOOF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21,
+       "gives": "A"
+      },
+      {
+       "words": "palm in Aberdeen",
+       "at": 23,
+       "gives": "LOOF",
+       "note": "loof is the Scots word for the palm of the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exotic tree obviously needs something special to survive in chilly Scotland.",
+     "walkthrough": "The palm is part of the hand, and Aberdeen is there only to call for a Scots word.",
+     "definitionFit": "To stand clear of others is to keep apart from them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "palm"
+    }
    }
   },
   {
@@ -81,6 +243,40 @@
    "clue": {
     "text": "Not a gent. Though he is in the city.",
     "enumeration": "3"
+   },
+   "solution": "CIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a gent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Though he is in the",
+       "at": 12,
+       "note": "being in something means the letters are found inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "city",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man works in London's financial district but lacks good breeding.",
+     "walkthrough": "The word is an old term of contempt for a townsman, short for 'citizen', so the clue also describes him.",
+     "definitionFit": "It was a scornful old name for a townsman or tradesman, as opposed to a gentleman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
    }
   },
   {
@@ -94,6 +290,30 @@
    "clue": {
     "text": "Knows when it's been this, its day is over.",
     "enumeration": "3"
+   },
+   "solution": "HAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knows",
+      "at": 0,
+      "meaning": "to have a language or a fact is to know it, as in she knows Latin"
+     },
+     {
+      "text": "when it's been this, its day is over",
+      "at": 6,
+      "meaning": "put the word in front of been, and you get a term for something past its best"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half asks you to join the answer to 'been', making the name for a person or thing whose best days are gone.",
+     "definitionFit": "To possess knowledge is to know, and with 'been' added the word describes one past their prime."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -107,6 +327,40 @@
    "clue": {
     "text": "Under her gay exterior, Maggie conceals a craving for food.",
     "enumeration": "11"
+   },
+   "solution": "YEARDHUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a craving for food",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exterior, Maggie conceals",
+       "at": 14,
+       "note": "an outward show that conceals something is a disguise, so the letters are a disguised form of what is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Under her gay",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cheerful Maggie is secretly longing for something to eat.",
+     "walkthrough": "The Scottish name Maggie is a nudge: the first part of the answer is a Scots form of 'earth', and Chambers has the term.",
+     "definitionFit": "It is a Scots term for a ravenous appetite, once thought to come upon people near death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exterior"
+    }
    }
   },
   {
@@ -120,6 +374,48 @@
    "clue": {
     "text": "The Roman way of doing things is abandoned when the position is weak.",
     "enumeration": "3"
+   },
+   "solution": "ARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Roman way of doing things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandoned when",
+       "at": 33,
+       "note": "to abandon is to give something up, so letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the position is weak",
+       "at": 48,
+       "gives": "ARSIS",
+       "note": "arsis is, in one of its senses, the weak or unstressed position in a metrical foot"
+      },
+      {
+       "words": "is",
+       "at": 30,
+       "gives": "IS",
+       "note": "the clue's own word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient customs were given up once the empire became vulnerable.",
+     "walkthrough": "The weak position is in verse, not in war. The little word 'is' is itself the thing abandoned.",
+     "definitionFit": "It is the Latin word for skill, or the method by which a thing is done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "position"
+    }
    }
   },
   {
@@ -133,6 +429,40 @@
    "clue": {
     "text": "In addition it stands for nothing.",
     "enumeration": "3"
+   },
+   "solution": "TOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In addition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 22,
+       "gives": "TO",
+       "note": "for and to can both mark a purpose or a recipient"
+      },
+      {
+       "words": "nothing",
+       "at": 26,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Besides everything else, it has no meaning at all.",
+     "definitionFit": "Both mean also, or as well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -146,6 +476,60 @@
    "clue": {
     "text": "A bruiser goes back to the ring in an American town.",
     "enumeration": "5"
+   },
+   "solution": "OMAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an American town",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "the piece that goes to the ring is placed up against it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ring",
+       "at": 23,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 10,
+         "note": "going back means travelling the opposite way, so the letters run in the other direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A bruiser",
+         "at": 0,
+         "gives": "AHAM",
+         "note": "a ham is slang for a clumsy or second-rate boxer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired boxer makes a comeback at a bout in the United States.",
+     "walkthrough": "The boxing story holds together so well that 'the ring' is easy to miss as a single letter.",
+     "definitionFit": "It is the largest city in Nebraska, in the Midwest of the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -159,6 +543,41 @@
    "clue": {
     "text": "Men resent if in-disposed these subtleties.",
     "enumeration": "11"
+   },
+   "solution": "REFINEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these subtleties",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in-disposed",
+       "at": 14,
+       "note": "the hyphen brings out disposed, meaning arranged, so the letters are to be arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men resent if",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chaps who are feeling unwell dislike all this delicate behaviour.",
+     "walkthrough": "The hyphen in 'in-disposed' is the giveaway: it is about how things are arranged, not about illness.",
+     "definitionFit": "Both are fine distinctions or delicate improvements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "in-disposed"
+    }
    }
   },
   {
@@ -172,6 +591,58 @@
    "clue": {
     "text": "Old hard-luck story reported in most of the daily papers.",
     "enumeration": "5"
+   },
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old hard-luck story",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reported",
+       "at": 20,
+       "note": "read as re-ported, carried again to a new place, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "in most of",
+         "at": 29,
+         "note": "most of something is not all of it, so the end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the daily papers",
+         "at": 40,
+         "gives": "DAILIES",
+         "note": "newspapers that come out every day are called dailies"
+        },
+        {
+         "gives": "ES"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly every morning newspaper has run the same old tale of woe.",
+     "walkthrough": "'Reported' looks like journalism, or like a signal for sound; here it has to be read as 're-ported', carried to new positions.",
+     "definitionFit": "Homer's epic of the Trojan War gave its name to any long tale of woes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reported"
+    }
    }
   },
   {
@@ -185,6 +656,30 @@
    "clue": {
     "text": "How a landscape painter painted a crook?",
     "enumeration": "5"
+   },
+   "solution": "CROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How a landscape painter painted",
+      "at": 0,
+      "meaning": "John, called Old, was the landscape artist who founded the Norwich School in the early 1800s"
+     },
+     {
+      "text": "a crook",
+      "at": 32,
+      "meaning": "a dialect word for a hook, or a stick with a hooked end"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The crook is a bent implement, not a criminal; the painter's surname happens to be the dialect word for it.",
+     "definitionFit": "The surname of the Norwich landscape artist John is also an old dialect word for a hook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crook"
+    }
    }
   },
   {
@@ -198,6 +693,48 @@
    "clue": {
     "text": "Irritated New Yorker (no descendant of Noah).",
     "enumeration": "3"
+   },
+   "solution": "GOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 22,
+       "note": "no says that something is absent, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "New Yorker",
+       "at": 10,
+       "gives": "GOTHAM",
+       "note": "Gotham is a nickname for New York, used loosely here for one of its people"
+      },
+      {
+       "words": "descendant of Noah",
+       "at": 25,
+       "gives": "HAM",
+       "note": "Ham was one of the three sons of Noah, with Shem and Japheth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cross Manhattanite is said to have no link to the Ark's builder.",
+     "walkthrough": "The nickname strictly belongs to the city, and its resident is a Gothamite; the clue is loose there.",
+     "definitionFit": "In informal speech, what got you is what annoyed you: 'his whining really got me'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irritated"
+    }
    }
   },
   {
@@ -211,6 +748,34 @@
    "clue": {
     "text": "Can they be called snakes, because they have scales?",
     "enumeration": "5"
+   },
+   "solution": "SCABS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can they be called snakes, because they have scales?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can they be called snakes, because they have scales?",
+       "at": 0,
+       "note": "snakes are treacherous people, such as those who work through a strike, and scales are also crusts or flakes on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Reptiles are a false trail: workmates who break a strike are the snakes, and the scales are the crusts that form over wounds.",
+     "definitionFit": "Strikebreakers are thought treacherous by their fellow workers, and the same word names crusts on healing skin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snakes"
+    }
    }
   },
   {
@@ -224,6 +789,30 @@
    "clue": {
     "text": "Outline which, with feathers, will reveal vital statistics.",
     "enumeration": "7"
+   },
+   "solution": "CONTOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outline",
+      "at": 0,
+      "meaning": "the line that marks the edge or shape of something"
+     },
+     {
+      "text": "which, with feathers, will reveal vital statistics",
+      "at": 8,
+      "meaning": "joined to feathers, it names the outer plumage that shows a bird's shape, as vital statistics show a figure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Vital statistics is an old phrase for a woman's bust, waist and hip measurements; the bird's outer plumage plays that part here.",
+     "definitionFit": "It is the line bounding a shape, and the feathers so named are those that give a bird its figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "feathers"
+    }
    }
   },
   {
@@ -237,6 +826,48 @@
    "clue": {
     "text": "Hair standing on end; because it's almost easily broken?",
     "enumeration": "7"
+   },
+   "solution": "BRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hair standing on end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 35,
+       "note": "almost means very nearly, so the word needed is a single letter away from this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "easily broken",
+       "at": 42,
+       "gives": "BRITTLE",
+       "note": "something brittle snaps easily"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hair is sticking up because it is dry and fragile.",
+     "walkthrough": "'Almost' does not mean cut short here: the two words are the same length and differ in one letter.",
+     "definitionFit": "It is a short, stiff hair of the kind that stands upright, as on a pig or a brush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -250,6 +881,46 @@
    "clue": {
     "text": "He hasn't much of a head, and that's no start!",
     "enumeration": "3"
+   },
+   "solution": "OAF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He hasn't much of a head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no start",
+       "at": 37,
+       "note": "having no start means the opening letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 30,
+       "gives": "LOAF",
+       "note": "that points back to the head, and loaf is slang for the head, from the rhyming slang loaf of bread"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim fellow is unpromising from the very beginning.",
+     "walkthrough": "'That' refers back to 'head'. In British rhyming slang 'loaf of bread' is the head, as in 'use your loaf'.",
+     "definitionFit": "A stupid, clumsy fellow is short of brains, so he has not much of a head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -263,6 +934,46 @@
    "clue": {
     "text": "It's very warm, in fact, comparatively it could be swarm!",
     "enumeration": "3"
+   },
+   "solution": "HOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's very warm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in fact, comparatively it could be",
+       "at": 16,
+       "note": "this sets up a comparison: warm becomes swarm by gaining an S, so the same S is taken away again here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swarm",
+       "at": 51,
+       "gives": "HOST",
+       "note": "a swarm is a great crowd, a host"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather is so sultry that it seems to be buzzing.",
+     "walkthrough": "The comparison is a proportion: 'warm' is to 'swarm' as the answer is to a word for a multitude.",
+     "definitionFit": "A temperature well beyond warm is described by this everyday adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swarm"
+    }
    }
   },
   {
@@ -276,6 +987,29 @@
    "clue": {
     "text": "Thread spun from tow.",
     "enumeration": "5"
+   },
+   "solution": "TRACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thread",
+      "at": 0,
+      "meaning": "a course that is followed through something, like the thread of an argument"
+     },
+     {
+      "text": "tow",
+      "at": 17,
+      "meaning": "to pull a boat along by a rope from the bank"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Tow' looks like the flax fibre that is spun into yarn, but it is the verb for hauling a boat.",
+     "definitionFit": "A line of thought that one follows, and an old verb for hauling a barge from the bank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tow"
+    }
    }
   },
   {
@@ -289,6 +1023,48 @@
    "clue": {
     "text": "Food, about a pound in weight, makes a quarter of a scone.",
     "enumeration": "5"
+   },
+   "solution": "FARLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a quarter of a scone",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Food",
+       "at": 0,
+       "gives": "FARE",
+       "note": "fare is food, as in simple fare"
+      },
+      {
+       "words": "a pound in weight",
+       "at": 12,
+       "gives": "L",
+       "note": "L stands for libra, the Latin pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One baker uses a pound of ingredients for a mere fraction of a scone.",
+     "walkthrough": "Scottish scones were baked as one large round and cut in four, which is why a quarter has its own name.",
+     "definitionFit": "This Scots word, a variant of farl, comes from fardel, a fourth part of a round oatcake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -302,6 +1078,55 @@
    "clue": {
     "text": "The old get escape, but it's pointless at times such as these.",
     "enumeration": "5"
+   },
+   "solution": "FETES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "times such as these",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The old get",
+       "at": 0,
+       "gives": "FET",
+       "note": "fet is an obsolete verb meaning to fetch, or get"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but it's pointless",
+         "at": 20,
+         "note": "a point can be a headland, so being pointless means losing a word for one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "escape",
+         "at": 12
+        },
+        {
+         "gives": "CAPE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people slip away, though there is little use in it nowadays.",
+     "walkthrough": "'Pointless' is geographical: the point that drops out of 'escape' is a headland. 'Old' marks an obsolete verb.",
+     "definitionFit": "They are festivals or holidays, the festive occasions the setter has in mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
    }
   },
   {
@@ -315,6 +1140,46 @@
    "clue": {
     "text": "A Sapphic letter, lovingly composed — at first!",
     "enumeration": "3"
+   },
+   "solution": "PHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Sapphic letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 38,
+       "note": "at first points to the opening part only, so the end is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lovingly composed",
+       "at": 18,
+       "gives": "PHIL",
+       "note": "phil- is the form meaning loving that is used to compose words such as philharmonic"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet of Lesbos begins a tender note to her beloved.",
+     "walkthrough": "The letter is one of the alphabet, not one for the post: Sappho wrote in Greek. 'Composed' means used in making compound words.",
+     "definitionFit": "Sappho wrote in Greek, so a character of the Greek alphabet is one of hers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -328,6 +1193,44 @@
    "clue": {
     "text": "The sort of irritation, which sounds more irritating than another.",
     "enumeration": "5"
+   },
+   "solution": "PSORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of irritation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PSORA",
+     "indicators": [
+      {
+       "text": "which sounds",
+       "at": 24,
+       "note": "sounds tells you to go by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more irritating than another",
+       "at": 37,
+       "gives": "SORER",
+       "note": "sore can mean irritating or painful, so more so is sorer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One rash seems far worse than the next.",
+     "walkthrough": "The opening letter is silent, as in 'psalm', and in British speech the endings match.",
+     "definitionFit": "It is a medical term for scabies or a similar itching skin disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -341,6 +1244,42 @@
    "clue": {
     "text": "Scottish girls at St. Trinians who smuggled stamps?",
     "enumeration": "7"
+   },
+   "solution": "RANDIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish girls at St. Trinians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "smuggled",
+       "at": 35,
+       "gives": "RAN",
+       "note": "to run goods is to smuggle them, so smuggled is ran"
+      },
+      {
+       "words": "stamps",
+       "at": 44,
+       "gives": "DIES",
+       "note": "dies are engraved stamps used for pressing designs into metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unruly Scottish schoolgirls have been sneaking postage stamps past the authorities.",
+     "walkthrough": "St Trinian's is the riotous girls' school of Ronald Searle's cartoons. The stamps are metalworking tools, not postage.",
+     "definitionFit": "In Scots a randy is a rowdy, coarse woman, the kind of pupil that unruly cartoon school would produce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "stamps"
+    }
    }
   },
   {
@@ -354,6 +1293,40 @@
    "clue": {
     "text": "Till the honest earth till it whitens.",
     "enumeration": "11"
+   },
+   "solution": "HEARTHSTONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it whitens",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Till the",
+       "at": 0,
+       "note": "to till is to turn over and break up, so the letters are dug over into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "honest earth",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer works the good soil until frost or snow turns it pale.",
+     "walkthrough": "The first 'Till' is a verb, to cultivate, and the second means 'until'. The answer is a soft stone once rubbed on British doorsteps.",
+     "definitionFit": "It is a soft stone or powder used for whitening doorsteps and fireplaces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Till"
+    }
    }
   },
   {
@@ -367,6 +1340,40 @@
    "clue": {
     "text": "\"Dost thou call me fool, boy?\" And I with English and Scottish lore!",
     "enumeration": "5"
+   },
+   "solution": "LEARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish lore",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dost thou call me fool, boy?\" And I",
+       "at": 1,
+       "gives": "LEAR",
+       "note": "Shakespeare's King Lear says this to his Fool, so I is Lear"
+      },
+      {
+       "words": "English",
+       "at": 42,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insulted man boasts of knowing the traditions of two nations.",
+     "walkthrough": "The quotation is from King Lear, Act 1 Scene 4, and 'I' is its speaker.",
+     "definitionFit": "It is a Scots spelling of a word for learning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -380,6 +1387,41 @@
    "clue": {
     "text": "A slogger shows class with a shot to the boundary.",
     "enumeration": "7"
+   },
+   "solution": "CLOUTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slogger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "class",
+       "at": 16,
+       "gives": "CL",
+       "note": "CL is an abbreviation for class"
+      },
+      {
+       "words": "a shot to the boundary",
+       "at": 27,
+       "gives": "OUTER",
+       "note": "on a shooting target an outer is a shot that strikes the outermost ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big-hitting cricketer displays real style by striking a four.",
+     "walkthrough": "Cricket is the disguise: a slogger there hits wildly and a boundary scores four or six. This shot is fired at a target.",
+     "definitionFit": "To clout is to hit hard, and a slogger is someone who does so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -393,6 +1435,42 @@
    "clue": {
     "text": "Take a strong line, and double East.",
     "enumeration": "5"
+   },
+   "solution": "TWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a strong line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "double",
+       "at": 24,
+       "gives": "TWIN",
+       "note": "a twin is a double of someone else"
+      },
+      {
+       "words": "East",
+       "at": 31,
+       "gives": "E",
+       "note": "E is the compass abbreviation for East"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player bids firmly and doubles an opponent.",
+     "walkthrough": "Bridge is the disguise, with its doubles and its player called East. The strong line is a cord.",
+     "definitionFit": "A strong line is a cord or string; 'Take' merely offers it as an instance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -406,6 +1484,42 @@
    "clue": {
     "text": "Depression — due to back-sight.",
     "enumeration": "3"
+   },
+   "solution": "NEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 20,
+       "note": "back tells you to read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sight",
+       "at": 25,
+       "gives": "KEN",
+       "note": "ken is range of sight or knowledge, as in beyond my ken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is low in spirits after looking back on the past.",
+     "walkthrough": "The depression is in the landscape, not in the mood: a South African word for a dip between hills.",
+     "definitionFit": "It is a South African term for a col, a low place in a mountain ridge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Depression"
+    }
    }
   },
   {
@@ -419,6 +1533,46 @@
    "clue": {
     "text": "A lot of Scottish water comes from a Scottish well.",
     "enumeration": "3"
+   },
+   "solution": "AWE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish water",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A lot of",
+       "at": 0,
+       "note": "a lot of something is a large part but not the whole, so the end is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scottish well",
+       "at": 35,
+       "gives": "AWEEL",
+       "note": "aweel is the Scots form of the exclamation well, or well then"
+      },
+      {
+       "gives": "EL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Highland spring supplies plenty of water.",
+     "walkthrough": "The 'well' is an exclamation, the Scots way of saying 'Well then', and holds no water.",
+     "definitionFit": "It is one of Scotland's longest freshwater lochs, in Argyll."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -432,6 +1586,43 @@
    "clue": {
     "text": "The German is stiff-backed.",
     "enumeration": "3"
+   },
+   "solution": "DAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backed",
+       "at": 20,
+       "note": "backed is taken as turned to the back, so the order runs the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stiff",
+       "at": 14,
+       "gives": "SAD",
+       "note": "sad is an old and dialect word for stiff or heavy, as of dough that has not risen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Prussian officer sits rigidly upright.",
+     "walkthrough": "No person is meant: 'The German' is the word 'the' as a German would say it.",
+     "definitionFit": "It is the neuter form of the definite article in German."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -445,6 +1636,42 @@
    "clue": {
     "text": "Pouch half a bag.",
     "enumeration": "3"
+   },
+   "solution": "SAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pouch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "half",
+       "at": 6,
+       "note": "half says that only one of two equal parts is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bag",
+       "at": 11,
+       "gives": "SACHET",
+       "note": "a sachet is a small sealed bag, as of shampoo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pockets part of the contents of a bag.",
+     "walkthrough": "'Pouch' looks like a verb, to pocket, but it is the noun.",
+     "definitionFit": "In biology it is a small bag-like part of an animal or plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pouch"
+    }
    }
   },
   {
@@ -458,6 +1685,45 @@
    "clue": {
     "text": "Impels swells when wells.",
     "enumeration": "5"
+   },
+   "solution": "URGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impels",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when wells",
+       "at": 14,
+       "note": "swells turns into wells by losing its opening S, so the same loss is made here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swells",
+       "at": 7,
+       "gives": "SURGES",
+       "note": "a surge is a swell, so swells are surges"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something drives on the rising waters as a spring gushes.",
+     "walkthrough": "The clue shows the change on its own word: whatever turns 'swells' into 'wells' is done to a word of the same meaning.",
+     "definitionFit": "To impel someone is to drive or press them onward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wells"
+    }
    }
   },
   {
@@ -471,6 +1737,48 @@
    "clue": {
     "text": "River which runs South in the British Isles (not Eire).",
     "enumeration": "3"
+   },
+   "solution": "USK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 23,
+       "note": "in the means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "British Isles (not Eire)",
+       "at": 30,
+       "gives": "UK",
+       "note": "leave the Irish state out of the British Isles and the UK remains, roughly speaking"
+      },
+      {
+       "words": "South",
+       "at": 17,
+       "gives": "S",
+       "note": "S is the compass abbreviation for South"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waterway flows southward somewhere in Britain but not in Ireland.",
+     "walkthrough": "The clue is also true of the real river, which flows south through Wales to the Severn estuary.",
+     "definitionFit": "It is a river in south Wales, reaching the sea at Newport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -484,6 +1792,58 @@
    "clue": {
     "text": "Singular but rare effect of a detergent which gets dirt almost to the surface",
     "enumeration": "3"
+   },
+   "solution": "SUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singular but rare effect of a detergent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to the surface",
+       "at": 63,
+       "note": "in a down entry, coming to the surface means rising, so the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 56,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dirt",
+         "at": 51,
+         "gives": "DUST",
+         "note": "dust is dry, powdery dirt"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One washing product has an unusual knack of lifting grime.",
+     "walkthrough": "'Singular' is a grammatical term here: the everyday word is a plural, and its singular is hardly ever used.",
+     "definitionFit": "Foam on washing water is nearly always named in the plural, and this is a single bit of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Singular"
+    }
    }
   },
   {
@@ -497,6 +1857,54 @@
    "clue": {
     "text": "Peg wanted an apron, but not in front!",
     "enumeration": "3"
+   },
+   "solution": "PIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wanted",
+       "at": 4,
+       "note": "wanted is used in the sense of lacked, so something is missing"
+      },
+      {
+       "text": "but not",
+       "at": 21,
+       "note": "but not rules a part out, so it is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an apron",
+       "at": 11,
+       "gives": "PINAFORE",
+       "note": "a pinafore is an apron worn to protect a dress"
+      },
+      {
+       "words": "in front",
+       "at": 29,
+       "gives": "AFORE",
+       "note": "afore is an old word for before or in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Margaret would like an apron, though not to wear at the front.",
+     "walkthrough": "Peg looks like a woman's name. The apron's name really does come from being pinned 'afore', on the front of a dress.",
+     "definitionFit": "Both are small pieces of wood or metal used to fasten things or hold them in place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Peg"
+    }
    }
   },
   {
@@ -510,6 +1918,48 @@
    "clue": {
     "text": "Though it's not forged, it puts an American swindle over.",
     "enumeration": "3"
+   },
+   "solution": "PIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though it's not forged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "it puts",
+       "at": 24,
+       "note": "to put something over is to turn it, and this is the first half of that phrase"
+      },
+      {
+       "text": "over",
+       "at": 52,
+       "note": "over tells you to turn the letters, which in a down entry run the other way up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an American swindle",
+       "at": 32,
+       "gives": "GIP",
+       "note": "gip is a spelling of gyp, a chiefly American slang word for a swindle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The banknote is genuine, yet it helps a trickster to fool the public.",
+     "walkthrough": "Forging is the blacksmith's work, not the counterfeiter's: think of iron.",
+     "definitionFit": "Crude iron cast in blocks goes by this name, and it is too brittle to be hammered into shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forged"
+    }
    }
   },
   {
@@ -523,6 +1973,49 @@
    "clue": {
     "text": "Waste. Caesar's waste!",
     "enumeration": "5"
+   },
+   "solution": "ERASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Caesar's",
+       "at": 7,
+       "note": "Caesar spoke Latin, so the old English verb form that can be read here is put into his language"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waste",
+       "at": 16,
+       "gives": "WASTE",
+       "note": "the word itself, which opens with wast, the old form used with thou; the Latin for thou wast is eras"
+      },
+      {
+       "gives": "WAST"
+      },
+      {
+       "gives": "ERAS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ruins or rubbish of ancient Rome are being lamented.",
+     "walkthrough": "Split the second 'waste' as 'wast' plus E. 'Thou wast' is the old way to say 'you were', and Caesar would have said it in one word.",
+     "definitionFit": "To lay waste to something is to wipe it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "waste"
+    }
    }
   },
   {
@@ -536,6 +2029,40 @@
    "clue": {
     "text": "Grease from fleece isn't U possibly.",
     "enumeration": "5"
+   },
+   "solution": "SUINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grease from fleece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 27,
+       "note": "possibly suggests another arrangement could be made of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "isn't U",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wool fat is perhaps not quite upper-class.",
+     "walkthrough": "'U' was 1950s British slang for upper-class, which gives the surface its snobbery.",
+     "definitionFit": "It is the dried sweat and natural fat found in sheep's wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "U"
+    }
    }
   },
   {
@@ -549,6 +2076,42 @@
    "clue": {
     "text": "Some of their members support platforms; in fact, adorn them!",
     "enumeration": "11"
+   },
+   "solution": "DECKBRIDGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of their members support platforms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "adorn",
+       "at": 50,
+       "gives": "DECK",
+       "note": "to deck is to adorn, as in deck the halls"
+      },
+      {
+       "words": "them",
+       "at": 56,
+       "gives": "BRIDGES",
+       "note": "them points back to platforms, and a ship's bridge is the raised platform it is steered from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party supporters back the policies and even decorate the stage at a meeting.",
+     "walkthrough": "Members and platforms suggest politics, but these members are girders. 'Them' refers back to 'platforms'.",
+     "definitionFit": "In this kind of structure the roadway is a platform carried on top of the girders, which are its members."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
    }
   }
  ]

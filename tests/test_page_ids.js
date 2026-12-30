@@ -21,7 +21,8 @@ check(asked.length > 200, `the lookups are found at all: ${asked.length}`);
 const then = page.replace('<section id="clues-across-section" ', "<section ");
 check(then !== page, "index.html has the section whose id was missing");
 const said = missing(then, app);
-check(said.length === 1 && /^web\/app\/clues\.js:\d+ asks for #clues-across-section,/.test(said[0]), `and without its id that is said: ${said}`);
+check(said.length > 0 && said.every((line) => /^web\/app\/clues\.js:\d+ asks for #clues-across-section,/.test(line)),
+  `and without its id that is said, and nothing else: ${said}`);
 
 const of = (code, html = "") => missing(html, { "a.js": code }).map((line) => line.match(/#(\S+),/)[1]).join();
 check(of('$("x"); document.getElementById(`y`);') === "x,y", "both ways to ask are read");

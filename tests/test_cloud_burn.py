@@ -1361,6 +1361,106 @@ class Poll(Origin):
         self.assertTrue(cb.holds("times-1", "batch-b"))
 
 
+class Reads(Files):
+    """What one poll starts and reads: 2026-12-29 the home server's disk was busy with the same files read again."""
+
+    def ran(self, do):
+        """The git commands `do` starts, but for those of another program's own."""
+        real, cmds = subprocess.Popen.__init__, []
+
+        def popen(this, args, *more, **how):
+            cmds.append([a for a in args if isinstance(a, str)])
+            real(this, args, *more, **how)
+        with mock.patch.object(subprocess.Popen, "__init__", popen):
+            do()
+        return [c for c in cmds if c[0] == "git"]
+
+    def test_one_fetch_brings_every_batch_and_a_poll_with_nothing_new_makes_none(self):
+        ids = [f"times-{n}" for n in range(1, 13)]
+        for pid in ids:
+            self.file(pid)
+        self.base = self.commit().encode()
+        self.git("push", "-q", "origin", "HEAD:refs/heads/master")
+        for batch, held in (("batch-a", ids[:1]), ("batch-b", ids[1:7]), ("batch-c", ids[7:])):
+            self.lend(batch, *held)
+            self.push(batch, {p: result(base=self.base) for p in held})
+        # A commit neither this clone nor its idea of master has.
+        other = self.dir / "other"
+        subprocess.run(["git", "clone", "-q", str(self.origin), str(other)], check=True, capture_output=True)
+        subprocess.run(["git", "-C", str(other), "-c", "user.name=x", "-c", "user.email=x@example.com", "commit", "-q",
+                        "--allow-empty", "-m", "more"], check=True)
+        subprocess.run(["git", "-C", str(other), "push", "-q", "origin", "HEAD:refs/heads/master"], check=True)
+        few = self.ran(cb.poll)
+        self.assertEqual(sorted(p.name for p in (cb.root() / "in").glob("[a-z]*")), sorted(ids))
+        self.assertTrue(cb.have((cb.root() / "master").read_text().strip()))
+        self.assertEqual(len([c for c in few if "fetch-pack" in c or "fetch" in c]), 1, few)
+        self.assertEqual(self.git("rev-parse", "origin/master"), self.base.decode() + "\n")   # no ref of the clone's moved
+        # A result has nine files: one git reads them all, so their number starts no more.
+        self.assertLess(len(few), 30, few)
+        again = self.ran(cb.poll)
+        self.assertLess(len(again), 15, again)
+        self.push("batch-a", {ids[0]: result(base=self.base)}, "1 of 1\n\nCloud-Run: cw-1\nCloud-Report: cw-1")
+        cb.poll()
+        self.assertTrue(cb.batches()["batch-a"].get("closed"))
+
+    def test_a_fetch_that_fails_as_one_is_made_for_each(self):
+        self.lend("batch-a", "times-1")
+        self.push("batch-a", {"times-1": result(base=self.base)})
+        with mock.patch.object(cb, "bring", side_effect=OSError("no room")):
+            cb.poll()
+        self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-1"])
+
+    def test_the_locks_a_killed_poll_left_do_not_stop_the_next(self):
+        self.lend("batch-a", "times-1")
+        self.push("batch-a", {"times-1": result(base=self.base)})
+        cb.poll()
+        cb.settle("landed", ["times-1"])
+        self.lend("batch-b", "times-2")
+        self.push("batch-b", {"times-2": result(base=self.base)})
+        for lock in (self.repo / ".git" / cb.REF / "batch-b.lock", cb.root() / "refs.git" / "refs" / "heads" / cb.BRANCH / "x.lock",
+                     cb.root() / "refs.git" / "refs" / "heads" / "master.lock"):
+            lock.parent.mkdir(parents=True, exist_ok=True)
+            lock.touch()
+            os.utime(lock, (time.time() - 60, time.time() - 60))
+        with contextlib.redirect_stderr(io.StringIO()):
+            cb.poll()
+        self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-2"])
+        self.assertEqual([*(self.repo / ".git" / "refs").rglob("*.lock"), *(cb.root() / "refs.git").rglob("*.lock")], [])
+
+    def test_what_this_head_lacks_is_asked_of_it_once(self):
+        self.file("times-1")
+        self.file("times-2")
+        base = self.commit()
+        cb._replace(cb.root() / "landed.json", json.dumps({"times-1": base, "times-2": base}))
+        for pid in ("times-1", "times-2"):
+            with cb.locked():
+                cb._take(pid, cb.LANDED, time.time() + 999)
+        first, second = self.ran(cb.release_landed), self.ran(cb.release_landed)
+        self.assertEqual([sum("diff-tree" in c for c in cmds) for cmds in (first, second)], [1, 0])
+        self.file("times-1", solution="A")
+        self.commit()
+        cb.release_landed()
+        self.assertEqual(json.loads((cb.root() / "landed.json").read_text()), {"times-2": base})
+        self.assertFalse(cb.leased("times-1"))
+
+    def test_the_steps_before_a_pick_read_only_the_puzzles_that_wait_for_them(self):
+        """999 files a minute each, to find none of theirs."""
+        ids = [f"times-{n}" for n in range(1, 40)]
+        cb.main(["pictures", "all"])
+        opened = []
+        with mock.patch.object(cb, "blob_here", lambda pid: opened.append(pid) or "b"):
+            whose = cb.Whose()
+            whose.note(ids[:3], cb.POST_GIVES, 999)
+            whose.note(ids[3:5], cb.PAGE, 999)
+            whose.note(ids[5:30], "", 999)   # and the rest was never asked about
+            whose.save()
+            for why, theirs in ((cb.POST_GIVES, ids[:3]), (cb.NOT_CUT, ids[3:5])):
+                opened.clear()
+                self.assertEqual(list(cb.Whose().those(ids, why)), theirs)
+                self.assertEqual(opened, theirs)
+                self.assertEqual([p for p in ids if cb.Whose().known(p) == why], theirs)   # as asked of each
+
+
 class Pack(Case):
     def test_only_its_own_shards_leave(self):
         own = min(cb.own_shards("times-1"))

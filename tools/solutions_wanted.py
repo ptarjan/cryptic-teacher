@@ -74,11 +74,11 @@ def full_corpus(root=None):
     return out.returncode in (0, 1) and out.stdout.strip().lower() != "true"
 
 
-def index_rows_of(root=None):
-    """The rows of puzzles/index.json in the tree at `root` (this repo); [] when it has none or it is unreadable."""
-    import prereset_plan
+def has_index_rows(root=None):
+    """Whether puzzles/index.json in the tree at `root` (this repo) has a row; not when it is unreadable."""
+    import index_store
     root = Path(root or Path(__file__).resolve().parent.parent)
-    return prereset_plan.index_rows(root / "puzzles" / "index.json")
+    return index_store.has_rows(root / "puzzles" / "index.json")
 
 
 def require_full_corpus(path=None, root=None):
@@ -94,7 +94,7 @@ def require_full_corpus(path=None, root=None):
         raise RuntimeError("refusing to write the live cold release state from a sparse checkout: it sees only "
                            "part of the corpus. Run it from the burn's tree (~/.cryptic-teacher/prereset_backfill; "
                            "the burn's refresh does).")
-    if not index_rows_of(root):
+    if not has_index_rows(root):
         raise RuntimeError("refusing to write the live cold release state from a tree with no puzzles/index.json "
                            "rows (the main checkout has none): it would take the clues-only puzzles for the whole "
                            "held set and begin every other day count again. Run it from the burn's tree "

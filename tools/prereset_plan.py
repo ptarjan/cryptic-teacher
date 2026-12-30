@@ -740,17 +740,17 @@ def held_copies(records, index, path=None, stats=None):
 
 
 def clues_only_rows_of(ids):
-    """clues_only_rows() of `ids`, none of which puzzles/ holds: each one's own record is read, and the clue index is
-    opened only when one of them is a clues-only puzzle, and without git's look for edited files (clue_index): a filed
-    puzzle's clues are edited and committed in one go."""
+    """clues_only_rows() of `ids`, none of which puzzles/ holds: each one's own record is read, and the clue store is
+    asked only when one of them is a clues-only puzzle, by its lookups alone (dry_index): the whole index lists the
+    corpus and holds a row of each file, for the few queued ids the runner's facts lack."""
     import clues_only
     out = []
     for pid in ids:
         record = clues_only.read(pid, held_dir())
         row = record and _held_row(record)
         if row:
-            from puzzle_write import clue_index
-            if not clues_only.copy_of(record, clue_index(edits=False)):
+            from puzzle_write import dry_index
+            if not clues_only.copy_of(record, dry_index()):
                 out.append(row)
     return out
 
@@ -2365,7 +2365,11 @@ def second_look_lights(limit, rows, scan, skip, index_path, lights=float("inf"))
     from fetch_puzzle import resolve_puzzle
     from puzzle_io import read_puzzle_file
     if rows is None:
-        rows = index_rows(index_path)
+        import index_store
+        try:
+            rows = index_store.all_rows(index_path)
+        except (OSError, ValueError):
+            rows = []
         if not rows:
             raise SystemExit(f"prereset_plan: no puzzle index at {index_path} (missing, unreadable or empty): "
                              "the second look has no puzzles to pick from")

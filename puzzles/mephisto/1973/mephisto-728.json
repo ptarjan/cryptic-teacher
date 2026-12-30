@@ -29,8 +29,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "38 entries, 96 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "STORES",
+    "sure": 93,
+    "flag": false
+   },
+   "2-across": {
+    "answer": "HEARTSEASE",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ROAST",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "ACCENT",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "POSITS",
+    "sure": 86,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "EXCISE",
+    "sure": 99,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "CLEAN",
+    "sure": 90,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "RIP",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +91,29 @@
    "clue": {
     "text": "Supplies — there may be hoards here",
     "enumeration": "6"
+   },
+   "solution": "STORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplies",
+      "at": 0,
+      "meaning": "a noun here: provisions kept for use"
+     },
+     {
+      "text": "there may be hoards here",
+      "at": 11,
+      "meaning": "places where goods are piled up and kept"
+     }
+    ],
+    "explanation": {
+     "surface": "A secret stash of provisions may be hidden in this spot.",
+     "definitionFit": "Provisions laid in for later use have this name, and so do the places in which goods are kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Supplies"
+    }
    }
   },
   {
@@ -56,6 +127,31 @@
    "clue": {
     "text": "Violet is not a girl with freedom from care",
     "enumeration": "10"
+   },
+   "solution": "HEARTSEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violet is not a girl",
+      "at": 0,
+      "meaning": "the capital letter suggests a name, but this violet is a plant, the wild pansy"
+     },
+     {
+      "text": "freedom from care",
+      "at": 26,
+      "meaning": "read as two words, this is comfort for one's feelings, a mind untroubled"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl called Violet is not a carefree person.",
+     "walkthrough": "The opening V hides a common noun behind a girl's name, and the clue itself denies the girl. The flower was once supposed to soothe the lovesick.",
+     "definitionFit": "It is an old name for the wild pansy, a member of the viola family, and also describes tranquillity of mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Violet"
+    }
    }
   },
   {
@@ -69,6 +165,58 @@
    "clue": {
     "text": "To the French in here exists strangely unsymmetrical growth",
     "enumeration": "12"
+   },
+   "solution": "HETERAUXESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unsymmetrical growth",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strangely",
+         "at": 29,
+         "note": "strangely means in an unusual way, so the letters take an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "here exists",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "To the French",
+       "at": 0,
+       "gives": "AU",
+       "note": "au is the French for 'to the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French visitor finds an oddly lopsided plant growing in this place.",
+     "walkthrough": "'To the French' looks like an address to a nation, but it asks for a translation.",
+     "definitionFit": "In biology this is growth at unequal rates in different parts, so the result is not symmetrical."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -82,6 +230,48 @@
    "clue": {
     "text": "Heath's fine — and has a following too!",
     "enumeration": "5"
+   },
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following too",
+       "at": 25,
+       "note": "a following is something coming after, so a further piece is added at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine",
+       "at": 8,
+       "gives": "ERIC",
+       "note": "an eric was a fine paid by a murderer to the victim's family in old Irish law"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edward Heath, the British politician, is well and has supporters.",
+     "walkthrough": "In 1973 Heath was the British prime minister, so the surface is about politics; the answer is the plant.",
+     "definitionFit": "This is the botanical name of the genus to which many heathers belong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Heath"
+    }
    }
   },
   {
@@ -95,6 +285,48 @@
    "clue": {
     "text": "Heraldic insignia which does not display our branch",
     "enumeration": "3"
+   },
+   "solution": "ARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "branch",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "does not display",
+       "at": 24,
+       "note": "something that is not displayed is missing, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heraldic insignia",
+       "at": 0,
+       "gives": "ARMOUR",
+       "note": "armour can mean the heraldic devices of a family"
+      },
+      {
+       "words": "our",
+       "at": 41,
+       "gives": "OUR",
+       "note": "our is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coat of arms leaves out one line of the family.",
+     "walkthrough": "'Our branch' suggests a part of the family, but the two words do separate jobs.",
+     "definitionFit": "A section of a large organisation, or a limb of a tree or the sea, can go by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "branch"
+    }
    }
   },
   {
@@ -108,6 +340,47 @@
    "clue": {
     "text": "Slight colours of which there are many in hues mixed with white",
     "enumeration": "6"
+   },
+   "solution": "TINCTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slight colours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hues mixed with white",
+       "at": 42,
+       "gives": "TINTS",
+       "note": "in painting, a tint is a colour with white added"
+      },
+      {
+       "words": "many",
+       "at": 34,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, standing for a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist's pale shades come in great variety.",
+     "definitionFit": "These are faint tinges of colour, from the same Latin root as the word for dyeing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -121,6 +394,50 @@
    "clue": {
     "text": "A ship about to tack goes very slowly",
     "enumeration": "6"
+   },
+   "solution": "SNAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goes very slowly",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A ship",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship"
+      },
+      {
+       "words": "to tack",
+       "at": 13,
+       "gives": "NAIL",
+       "note": "to tack something down is to fix it with a small metal spike"
+      }
+     ]
+    },
+    "spelling": "'SNAILS",
+    "explanation": {
+     "surface": "A sailing vessel loses speed as it prepares to change course.",
+     "walkthrough": "'About to tack' is good sailing language, but 'about' means around and the tacking is done with a hammer.",
+     "definitionFit": "The verb means to move at a crawl, like the garden creature with a shell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tack"
+    }
    }
   },
   {
@@ -134,6 +451,39 @@
    "clue": {
     "text": "The player at bridge who has to change his seat?",
     "enumeration": "4"
+   },
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The player at bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "has to change",
+       "at": 25,
+       "note": "something that has to change must take another form, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player is asked to move to another chair.",
+     "definitionFit": "Players at the bridge table are named after the four points of the compass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -147,6 +497,41 @@
    "clue": {
     "text": "Pitchers — as sent off?",
     "enumeration": "6"
+   },
+   "solution": "STEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pitchers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 19,
+       "note": "off can mean gone bad or not right, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as sent",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Baseball players have been ordered from the field.",
+     "walkthrough": "'Pitchers' looks like baseball players being dismissed, but they are vessels. The word is rare, a spelling of 'steens'.",
+     "definitionFit": "These are old earthenware vessels with two handles, used for holding liquids."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Pitchers"
+    }
    }
   },
   {
@@ -160,6 +545,48 @@
    "clue": {
     "text": "This is serious — get ready to make a pledge",
     "enumeration": "12"
+   },
+   "solution": "EARNESTMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pledge",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 18,
+       "note": "get means acquire, so the first part takes on the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "serious",
+       "at": 8,
+       "gives": "EARNEST",
+       "note": "someone earnest is serious and sincere"
+      },
+      {
+       "words": "ready",
+       "at": 22,
+       "gives": "MONEY",
+       "note": "ready, or the ready, is slang for cash"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are solemnly told to prepare themselves for a promise.",
+     "walkthrough": "'Get ready' looks like an instruction, but the two words split, and 'ready' is slang for cash.",
+     "definitionFit": "It is a deposit paid to seal a bargain, showing that the buyer means to go through with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ready"
+    }
    }
   },
   {
@@ -173,6 +600,44 @@
    "clue": {
     "text": "Temperament? Well it does sound as if it may have a temper",
     "enumeration": "6"
+   },
+   "solution": "METTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Temperament?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "METTLE",
+     "indicators": [
+      {
+       "text": "it does sound as if",
+       "at": 18,
+       "note": "this says a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it may have a temper",
+       "at": 38,
+       "gives": "METAL",
+       "note": "steel, for example, has a temper: the degree of hardness given to it by heating and cooling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's nature seems to include a tendency to get angry.",
+     "walkthrough": "The second 'temper' is not anger but the hardness of something like steel.",
+     "definitionFit": "Both words describe a person's natural disposition or spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "temper"
+    }
    }
   },
   {
@@ -186,6 +651,53 @@
    "clue": {
     "text": "Ground for upsetting a decision in favour",
     "enumeration": "7"
+   },
+   "solution": "TERRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 11,
+         "note": "upsetting means turning over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a decision",
+         "at": 21,
+         "gives": "ARRET",
+         "note": "an arret is a judgment or decision of a court, from French"
+        }
+       ]
+      },
+      {
+       "words": "in favour",
+       "at": 32,
+       "gives": "IN",
+       "note": "someone in favour or in fashion is simply 'in'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are reasons for overturning a ruling that went somebody's way.",
+     "walkthrough": "'Ground for upsetting a decision' sounds like the basis of a legal appeal; here the ground is the sort you walk on.",
+     "definitionFit": "Both words mean land, especially when thinking of its physical character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ground"
+    }
    }
   },
   {
@@ -199,6 +711,53 @@
    "clue": {
     "text": "These are seen at corners which one has to take in reverse",
     "enumeration": "5"
+   },
+   "solution": "ANTAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These are seen at corners",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "AN",
+       "note": "one is the indefinite article here"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in reverse",
+         "at": 48,
+         "note": "in reverse means going backwards, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to take",
+         "at": 40,
+         "gives": "EAT",
+         "note": "to take food is to consume it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some road signs warn drivers of corners they must negotiate backwards.",
+     "walkthrough": "The corners are those of a building, not of a road: classical temples have square pilasters there.",
+     "definitionFit": "In classical architecture these are the square pilasters that finish the side walls of a temple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corners"
+    }
    }
   },
   {
@@ -212,6 +771,43 @@
    "clue": {
     "text": "Beau heard to make a snap of the teeth",
     "enumeration": "5"
+   },
+   "solution": "GNASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make a snap of the teeth",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "GNASH",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 5,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beau",
+       "at": 0,
+       "gives": "NASH",
+       "note": "Beau Nash was the dandy who ruled fashionable society in 18th-century Bath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer is overheard clicking his teeth together.",
+     "walkthrough": "'Beau' looks like any boyfriend, but it is the nickname of a particular Georgian dandy, who was master of ceremonies at Bath.",
+     "definitionFit": "It is to strike or grind the upper and lower jaws together, as in anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beau"
+    }
    }
   },
   {
@@ -225,6 +821,39 @@
    "clue": {
     "text": "Overpowering lustre may be regal",
     "enumeration": "5"
+   },
+   "solution": "GLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overpowering lustre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 20,
+       "note": "may be suggests one possible arrangement, so the letters can be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regal",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dazzling splendour of a monarch can be too much.",
+     "definitionFit": "It is a light so dazzling that it is hard to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regal"
+    }
    }
   },
   {
@@ -238,6 +867,41 @@
    "clue": {
     "text": "Unpleasant clatter in car caused by kicking against the brake?",
     "enumeration": "12"
+   },
+   "solution": "RECALCITRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kicking against the brake?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unpleasant",
+       "at": 0,
+       "note": "unpleasant suggests something is not in good order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clatter in car",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver's foot hits the brake pedal and makes a nasty noise.",
+     "walkthrough": "The brake stands for any restraint. The Latin behind the answer means 'kicking back', as a stubborn horse does.",
+     "definitionFit": "Someone like this stubbornly resists control, and the Latin root means to kick back with the heels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brake"
+    }
    }
   },
   {
@@ -251,6 +915,30 @@
    "clue": {
     "text": "Cook before a fire which is used for baking",
     "enumeration": "5"
+   },
+   "solution": "ROAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cook before a fire",
+      "at": 0,
+      "meaning": "the original method, with meat turned on a spit in front of the flames"
+     },
+     {
+      "text": "is used for baking",
+      "at": 25,
+      "meaning": "the same word now also covers cooking in an oven, as with potatoes"
+     }
+    ],
+    "explanation": {
+     "surface": "A chef stands at the hearth where the bread is made.",
+     "walkthrough": "The clue sounds like one description of a hearth, but it gives two uses of a cookery word: the old one, at an open fire, and the modern one, in an oven.",
+     "definitionFit": "Meat was once turned on a spit before an open fire, and the word later came to cover cooking in an oven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fire"
+    }
    }
   },
   {
@@ -264,6 +952,44 @@
    "clue": {
     "text": "Hebrew brother-in-law — reckless liver — so he is bound to marry!",
     "enumeration": "5"
+   },
+   "solution": "LEVIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hebrew brother-in-law",
+      "at": 0
+     },
+     {
+      "text": "so he is bound to marry",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reckless",
+       "at": 24,
+       "note": "reckless means wild and out of control, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "liver",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dissolute Jewish relative is being forced to settle down with a wife.",
+     "walkthrough": "The end of the clue describes the same man again: under ancient Jewish law he had to marry the widow of a brother who died childless.",
+     "definitionFit": "In ancient Jewish law this was a dead man's brother, who was obliged to marry the childless widow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liver"
+    }
    }
   },
   {
@@ -277,6 +1003,47 @@
    "clue": {
     "text": "Bearing fifty one — that's one and fifty",
     "enumeration": "6"
+   },
+   "solution": "LIONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fifty one",
+       "at": 8,
+       "gives": "LI",
+       "note": "51 in Roman numerals is LI"
+      },
+      {
+       "words": "one",
+       "at": 27,
+       "gives": "ONE",
+       "note": "this one is spelt out as a word"
+      },
+      {
+       "words": "fifty",
+       "at": 35,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A compass direction of 51 degrees is broken down into its two parts.",
+     "walkthrough": "'Bearing' suggests navigation, but in heraldry a bearing is any device shown on a shield.",
+     "definitionFit": "In heraldry it is a small lion, one of the devices borne on a coat of arms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bearing"
+    }
    }
   },
   {
@@ -290,6 +1057,39 @@
    "clue": {
     "text": "They hoard money — except rupees",
     "enumeration": "6"
+   },
+   "solution": "SAVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hoard money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "except",
+       "at": 19,
+       "gives": "SAVE",
+       "note": "save can mean except, as in 'all save one'"
+      },
+      {
+       "words": "rupees",
+       "at": 26,
+       "gives": "RS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some misers pile up every currency but the Indian one.",
+     "definitionFit": "People who put cash aside instead of spending it are building up a hoard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "except"
+    }
    }
   },
   {
@@ -303,6 +1103,41 @@
    "clue": {
     "text": "It's like a cat in long grass — extremely secretive",
     "enumeration": "5"
+   },
+   "solution": "RASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's like a cat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in tells you to look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "long grass — extremely secretive",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat stalks unseen through tall grass.",
+     "walkthrough": "The clue describes its own trick: the animal really is lurking in the long grass. It is a civet, which resembles a cat without being one.",
+     "definitionFit": "It is a small civet of southern Asia, a slim spotted animal of catlike appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "secretive"
+    }
    }
   },
   {
@@ -316,6 +1151,41 @@
    "clue": {
     "text": "Line — one made by ash",
     "enumeration": "5"
+   },
+   "solution": "ROWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ash",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Line",
+       "at": 0,
+       "gives": "ROW",
+       "note": "a line of people or things side by side is a row"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "AN",
+       "note": "one is the indefinite article here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has drawn a streak with cinders.",
+     "walkthrough": "The 'ash' suggests the remains of a fire, but it is a tree.",
+     "definitionFit": "This tree is also called the mountain ash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ash"
+    }
    }
   },
   {
@@ -329,6 +1199,53 @@
    "clue": {
     "text": "Soothingly agreeable it is for us to turn our backs on hail!",
     "enumeration": "5"
+   },
+   "solution": "SUAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soothingly agreeable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn our backs on",
+         "at": 34,
+         "note": "turning one's back means facing the other way, so what this points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 31,
+         "gives": "US",
+         "note": "us is used just as it stands"
+        }
+       ]
+      },
+      {
+       "words": "hail",
+       "at": 55,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting meaning hail, as in Ave Maria"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is pleasant to turn away from a shower of ice.",
+     "walkthrough": "'Hail' looks like bad weather, but it is the greeting used by Romans.",
+     "definitionFit": "A person of smooth, polished manners is agreeable in a soothing way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hail"
+    }
    }
   },
   {
@@ -342,6 +1259,48 @@
    "clue": {
     "text": "What's established about a dean when seated?",
     "enumeration": "6"
+   },
+   "solution": "SEDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seated?",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What's established",
+       "at": 0,
+       "gives": "SET",
+       "note": "something set is fixed or established"
+      },
+      {
+       "words": "a dean",
+       "at": 25,
+       "gives": "DEN",
+       "note": "a dean, or dene, is a small wooded valley, and den is another word for a narrow valley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wonder what is known about a senior clergyman in his chair.",
+     "walkthrough": "The 'dean' is not a churchman but a valley.",
+     "definitionFit": "This rare adjective describes a figure, such as a statue, in a sitting position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dean"
+    }
    }
   },
   {
@@ -355,6 +1314,31 @@
    "clue": {
     "text": "Tone of voice which may be grave",
     "enumeration": "6"
+   },
+   "solution": "ACCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tone of voice",
+      "at": 0,
+      "meaning": "the way someone's speech sounds, often showing where they come from"
+     },
+     {
+      "text": "may be grave",
+      "at": 20,
+      "meaning": "grave, rhyming with 'halve', is one of the marks written over a French vowel; acute is another"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is speaking in a solemn manner.",
+     "walkthrough": "The clue reads as one description of solemn speech, but 'grave' is the mark over the first E of 'père'.",
+     "definitionFit": "It can be a manner of speaking, or a written mark such as an acute or a grave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
    }
   },
   {
@@ -368,6 +1352,47 @@
    "clue": {
     "text": "Fix again by running water in to settle",
     "enumeration": "6"
+   },
+   "solution": "RESEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fix again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to settle",
+       "at": 30,
+       "gives": "REST",
+       "note": "to settle somewhere, as a bird or one's gaze does, is to rest there"
+      },
+      {
+       "words": "running water",
+       "at": 13,
+       "gives": "EA",
+       "note": "ea is a dialect word for a river or stream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plumber repairs something by letting water flow into it.",
+     "definitionFit": "To put a valve or a part back firmly in its place is to fix it there a second time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settle"
+    }
    }
   },
   {
@@ -381,6 +1406,30 @@
    "clue": {
     "text": "Premises — places of French extraction",
     "enumeration": "6"
+   },
+   "solution": "POSITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Premises",
+      "at": 0,
+      "meaning": "stressed as a verb, this means puts forward as a basis for argument"
+     },
+     {
+      "text": "places of French extraction",
+      "at": 11,
+      "meaning": "places is a verb, meaning puts; the French hint points to poser, the French verb for to place"
+     }
+    ],
+    "explanation": {
+     "surface": "Some buildings stand on sites that used to belong to France.",
+     "walkthrough": "Both 'Premises' and 'places' look like nouns for locations, but both are verbs here. The second half also gives a loose nod to the word's origin.",
+     "definitionFit": "To assume something as the basis of an argument is to lay it down, and the same verb can mean to set in position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Premises"
+    }
    }
   },
   {
@@ -394,6 +1443,40 @@
    "clue": {
     "text": "Drain volcanic dust to get a powerful alkali",
     "enumeration": "6"
+   },
+   "solution": "POTASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a powerful alkali",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drain",
+       "at": 0,
+       "gives": "POT",
+       "note": "to pot sugar is to drain it, a technical sense given in Chambers"
+      },
+      {
+       "words": "volcanic dust",
+       "at": 6,
+       "gives": "ASH",
+       "note": "the fine powder thrown out by an eruption"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist filters the debris of an eruption to extract a caustic substance.",
+     "definitionFit": "It is a potassium compound, and the caustic form is a strong alkali."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drain"
+    }
    }
   },
   {
@@ -407,6 +1490,49 @@
    "clue": {
     "text": "Conventions used when flushes cover nothing",
     "enumeration": "6"
+   },
+   "solution": "SYNODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conventions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cover",
+       "at": 30,
+       "note": "to cover is to enclose, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flushes",
+       "at": 22,
+       "gives": "SYNDS",
+       "note": "to synd is a Scots word meaning to rinse or wash out"
+      },
+      {
+       "words": "nothing",
+       "at": 36,
+       "gives": "O",
+       "note": "O looks like the figure zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bidding rules apply when a poker or bridge hand has no value.",
+     "walkthrough": "The surface is about a card game, but these flushes are rinses and the conventions are meetings.",
+     "definitionFit": "Both words mean formal assemblies, in this case of the clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flushes"
+    }
    }
   },
   {
@@ -420,6 +1546,30 @@
    "clue": {
     "text": "Cut out tax on home commodities!",
     "enumeration": "6"
+   },
+   "solution": "EXCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut out",
+      "at": 0,
+      "meaning": "to remove, as a surgeon removes a growth"
+     },
+     {
+      "text": "tax on home commodities!",
+      "at": 8,
+      "meaning": "a duty charged on goods made and sold within the country, unlike customs on imports"
+     }
+    ],
+    "explanation": {
+     "surface": "A government is urged to stop taxing household goods.",
+     "walkthrough": "The clue reads as one demand for a tax cut, but 'Cut out' and the tax are separate meanings of the same word.",
+     "definitionFit": "As a verb it means to remove by cutting, and as a noun it is the duty on goods produced within a country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -433,6 +1583,47 @@
    "clue": {
     "text": "In enthusiasm the British show stamina!",
     "enumeration": "5"
+   },
+   "solution": "FIBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stamina!",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enthusiasm",
+       "at": 3,
+       "gives": "FIRE",
+       "note": "fire can mean passion or enthusiasm"
+      },
+      {
+       "words": "the British",
+       "at": 14,
+       "gives": "B",
+       "note": "B is an abbreviation for British"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people of Britain stay keen for a long time.",
+     "definitionFit": "Someone with moral strength and staying power is said to have moral ...: the word stands for toughness of character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -446,6 +1637,57 @@
    "clue": {
     "text": "Removal of outside coating: the result may be crude on a local headquarters",
     "enumeration": "12"
+   },
+   "solution": "DECRUSTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Removal of outside coating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 52,
+       "note": "on means attached to, so one part is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 39,
+         "note": "may be suggests one possible arrangement, so the letters can be put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crude",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "a local headquarters",
+       "at": 55,
+       "gives": "STATION",
+       "note": "the local base of the police or fire service, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stripping the paint from a branch office may leave it looking rough.",
+     "definitionFit": "The answer is the act of taking off a crust, which is a hard outer layer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -459,6 +1701,42 @@
    "clue": {
     "text": "An armful naturally includes this …",
     "enumeration": "4"
+   },
+   "solution": "ULNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An armful naturally includes this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "includes means contains, so look within the words nearby"
+      }
+     ],
+     "parts": [
+      {
+       "words": "armful naturally",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Whatever somebody is carrying is bound to have this in it.",
+     "walkthrough": "The clue does two jobs at once: the phrase holds the letters, and a real arm holds the bone.",
+     "definitionFit": "It is one of the two bones of the forearm, so any arm has one in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "armful"
+    }
    }
   },
   {
@@ -472,6 +1750,30 @@
    "clue": {
     "text": "Not having an accident must be quite guiltless!",
     "enumeration": "5"
+   },
+   "solution": "CLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not having an accident",
+      "at": 0,
+      "meaning": "describes a record, such as a driver's, with no mishaps on it"
+     },
+     {
+      "text": "quite guiltless!",
+      "at": 31,
+      "meaning": "innocent, with nothing incriminating to be found"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver who has never crashed must be free of all blame.",
+     "walkthrough": "The clue runs as one argument about blame, but each half describes a spotless record in its own way.",
+     "definitionFit": "A driving record with no mishaps and a person with no crime to answer for are both described as spotless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accident"
+    }
    }
   },
   {
@@ -485,6 +1787,31 @@
    "clue": {
     "text": "… and in Scotland a handful of corn is needed for rent",
     "enumeration": "3"
+   },
+   "solution": "RIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Scotland a handful of corn",
+      "at": 6,
+      "meaning": "a Scots word for a handful of unthreshed grain"
+     },
+     {
+      "text": "rent",
+      "at": 50,
+      "meaning": "a rent is a tear in cloth"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scottish tenant pays the landlord with a little grain.",
+     "walkthrough": "'Rent' looks like money due to a landlord, but it is a tear in a piece of cloth.",
+     "definitionFit": "It is a Scots term for a handful of grain stalks, and a tear in fabric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
    }
   },
   {
@@ -498,6 +1825,52 @@
    "clue": {
     "text": "Silk voile when not in fashion is put back",
     "enumeration": "5"
+   },
+   "solution": "NINON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silk voile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is put back",
+       "at": 31,
+       "note": "put back means sent the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "when not",
+         "at": 11,
+         "gives": "NON",
+         "note": "non is the prefix meaning not"
+        },
+        {
+         "words": "in fashion",
+         "at": 20,
+         "gives": "IN",
+         "note": "something fashionable is 'in'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delicate fabric is returned to the shelf once it goes out of style.",
+     "definitionFit": "This is a sheer, lightweight fabric of silk used for curtains and dresses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -511,6 +1884,42 @@
    "clue": {
     "text": "Aimed at high things before getting shot up",
     "enumeration": "7"
+   },
+   "solution": "ASPIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aimed at high things",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "before",
+       "at": 21,
+       "gives": "A",
+       "note": "a. is a dictionary abbreviation of the Latin ante, before"
+      },
+      {
+       "words": "getting shot up",
+       "at": 28,
+       "gives": "SPIRED",
+       "note": "to spire is to shoot up to a point, as a plant does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fired at lofty targets, then was hit by gunfire.",
+     "walkthrough": "The guns are a bluff: 'shot up' is how a tall plant grows, and the aiming is a matter of ambition.",
+     "definitionFit": "To have lofty ambitions is to set one's sights on something high."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -524,6 +1933,40 @@
    "clue": {
     "text": "For this Scottish dance try the pass in which it may be seen",
     "enumeration": "10"
+   },
+   "solution": "STRATHSPEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this Scottish dance",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in which it may be seen",
+       "at": 37,
+       "note": "this says the answer can be found in the letters of the words before it, once they are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "try the pass",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looking for a Highland dance is sent to a mountain pass.",
+     "walkthrough": "The 'pass' suggests a Highland glen where dancers might be found, but only its letters matter.",
+     "definitionFit": "This is a dance from Scotland like a reel but slower, named after the valley of the River Spey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   }
  ]

@@ -91,9 +91,12 @@ remote() {
     git "$@" 9>&-
   fi
 }
+# A ref's lock is waited out, or cleared when its git is dead (with_refs).
+. "$here/index_lock.sh"
+REF_DIR=$own
 # Fetches start from what the clone already has of master.
 if [ -n "$own" ] && seen=$(git rev-parse -q --verify refs/remotes/origin/master); then
-  remote update-ref refs/heads/master "$seen" >&2
+  with_refs remote update-ref refs/heads/master "$seen" >&2
 fi
 
 # fetch_master: $onto becomes master's tip. By fetch-pack, which `git fetch` runs too: it leaves out the walk of every
@@ -104,9 +107,9 @@ fetch_master() {
   if [ -n "$own" ]; then
     got=$(remote fetch-pack -q --thin --no-progress "$from" refs/heads/master) &&
       onto=$(awk '$2 == "refs/heads/master" {print $1}' <<<"$got") && [ -n "$onto" ] &&
-      remote update-ref refs/heads/master "$onto" >&2
+      with_refs remote update-ref refs/heads/master "$onto" >&2
   else
-    remote fetch -q origin master >&2 && onto=$(git rev-parse --verify FETCH_HEAD)
+    with_refs remote fetch -q origin master >&2 && onto=$(git rev-parse --verify FETCH_HEAD)
   fi
 }
 

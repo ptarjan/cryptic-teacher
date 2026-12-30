@@ -5,6 +5,28 @@
  "setter": "Merlin",
  "date": "1999-08-07",
  "preamble": "Twenty clues each contain a misprint of one letter in the definition part. The correct letters, in clue order, spell a thematic phrase. The other ten clues (five of which are non-overlapping clues to two separate words) each contain a redundant letter in a definition part; their answers contain a thematic element which must be replaced by a single letter in the diagram. Five of these letters are provided by intersecting words and the others must be deduced so as to complete two words in accordance with the theme. The redundant letters can be arranged to form a name associated with these two words; solvers should write this name in the space below the diagram. Numbers after clues indicate lengths of diagram entries.",
+ "preambleGrants": [
+  {
+   "grants": [
+    "replacedPart"
+   ],
+   "count": 10,
+   "words": "their answers contain a thematic element which must be replaced by a single letter in the diagram"
+  }
+ ],
+ "messages": [
+  {
+   "text": "TOTAL ECLIPSE OF THE SUN",
+   "kind": "misprint",
+   "order": "clues"
+  },
+  {
+   "text": "CAT STEVENS",
+   "kind": "spare",
+   "order": "unordered",
+   "placement": "belowGrid"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 10
@@ -30,8 +52,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "30 entries, 72 crossings, 0 conflicts, 17-across left blank (its definition is mid-clue)",
+  "partial": [
+   "17-across"
+  ],
+  "looked": {
+   "2-across": {
+    "answer": "COBBLE",
+    "sure": 92,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "SOW",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MOOR",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PASCAL",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PORT",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 2,
@@ -44,6 +102,36 @@
    "clue": {
     "text": "Work at the lash in a boat",
     "enumeration": "6"
+   },
+   "solution": "COBBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work at the lash",
+      "at": 0,
+      "meaning": "corrected to 'Work at the last': a last is the foot-shaped block a shoemaker works on, so this is mending shoes"
+     },
+     {
+      "text": "a boat",
+      "at": 20,
+      "meaning": "a flat-bottomed fishing vessel of north-east England, in a variant spelling of 'coble'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone on board is hard at it under threat of a whipping.",
+     "walkthrough": "The misprint is in 'lash', which should be 'last'. The boat is more often spelt 'coble'; Chambers also gives the spelling with a double B.",
+     "definitionFit": "To mend shoes is to labour at a last, and the same word is a variant name for a flat-bottomed fishing vessel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lash"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "H",
+     "at": 15
+    }
    }
   },
   {
@@ -57,6 +145,36 @@
    "clue": {
     "text": "A hag (female) spread on the ground",
     "enumeration": "3"
+   },
+   "solution": "SOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hag (female)",
+      "at": 0,
+      "meaning": "corrected to 'A hog (female)': a mother pig"
+     },
+     {
+      "text": "spread on the ground",
+      "at": 15,
+      "meaning": "to scatter seed over the soil"
+     }
+    ],
+    "explanation": {
+     "surface": "A witch lies sprawled across the floor.",
+     "walkthrough": "The misprint is in 'hag', which should be 'hog'. The two halves are pronounced differently: one is an animal, the other what a farmer does with seed.",
+     "definitionFit": "One sense is an adult female pig; the other, a verb, is to scatter seed over the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spread"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "A",
+     "at": 3
+    }
    }
   },
   {
@@ -70,6 +188,47 @@
    "clue": {
     "text": "Sign one recognises someone one knows",
     "enumeration": "4"
+   },
+   "solution": "NODI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knows",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sign one recognises someone",
+       "at": 0,
+       "gives": "NOD",
+       "note": "a small dip of the head is how you show you have recognised someone"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A familiar signal tells you that an acquaintance is there.",
+     "walkthrough": "The misprint is in 'knows', which should be 'knots'; the surface hides a plural noun behind a verb.",
+     "definitionFit": "A nodus is a knotty point or knot, and this is its Latin plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knows"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "W",
+     "at": 35
+    }
    }
   },
   {
@@ -83,6 +242,47 @@
    "clue": {
     "text": "Alloy with carbon is explosive",
     "enumeration": "6"
+   },
+   "solution": "SOOTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alloy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carbon",
+       "at": 11,
+       "gives": "SOOT",
+       "note": "soot is a black powder made up largely of carbon"
+      },
+      {
+       "words": "explosive",
+       "at": 21,
+       "gives": "HE",
+       "note": "HE is the abbreviation for high explosive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metal mixed with carbon turns out to be dangerously unstable.",
+     "walkthrough": "The misprint is in 'Alloy', which should be 'Allay', so the metallurgy is all disguise.",
+     "definitionFit": "To allay pain or fear is to calm or relieve it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Alloy"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "O",
+     "at": 3
+    }
    }
   },
   {
@@ -96,6 +296,74 @@
    "clue": {
     "text": "Pain group of whales to infuriate a green terribly",
     "enumeration": "4"
+   },
+   "solution": "GOGE",
+   "alteration": {
+    "from": "GAMENRAGE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "GGE"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0,
+      "meaning": "read without its spare letter as 'Pin', a slang word for a leg, as is the first of the two words"
+     },
+     {
+      "text": "to infuriate",
+      "at": 21,
+      "meaning": "to make someone furious, the sense of the second word"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "group of whales",
+       "at": 5,
+       "gives": "GAM",
+       "note": "a gam is a school of whales"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 42,
+         "note": "terribly means badly, so the letters it goes with are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a green",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aching whales set out to enrage an inexperienced environmentalist.",
+     "walkthrough": "Two clues run together: the first word is defined twice, by 'Pin' (the spare letter is A) and by the whales, the second by 'to infuriate'.",
+     "definitionFit": "A gam is slang for a leg, or pin, and making someone furious is the sense of the second word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "A",
+     "at": 1
+    }
    }
   },
   {
@@ -109,6 +377,51 @@
    "clue": {
     "text": "Criminal Chan caught with a guessing game",
     "enumeration": "7"
+   },
+   "solution": "CAMORRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Criminal Chan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "caught",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the cricket abbreviation for caught"
+      },
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "words": "guessing game",
+       "at": 28,
+       "gives": "MORRA",
+       "note": "morra is an old Italian game of guessing how many fingers are held up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crook named Chan is nabbed while playing a game.",
+     "walkthrough": "The misprint is in 'Chan', which should be 'clan'.",
+     "definitionFit": "This is the Neapolitan secret society, a mafia-like gang of crime families."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chan"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "L",
+     "printed": "H",
+     "at": 10
+    }
    }
   },
   {
@@ -122,6 +435,47 @@
    "clue": {
     "text": "This person's schooling boasts more Latin translation",
     "enumeration": "9"
+   },
+   "solution": "LIONTAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This person's schooling boasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translation",
+       "at": 42,
+       "note": "translation is a change from one form to another, so the letters it goes with are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more Latin",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil's education includes extra classical prose exercises.",
+     "walkthrough": "The misprint is in 'boasts', which should be 'beasts': the pupils are big cats.",
+     "definitionFit": "A circus performer who trains big cats is a person schooling beasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "schooling"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "O",
+     "at": 25
+    }
    }
   },
   {
@@ -135,6 +489,81 @@
    "clue": {
     "text": "Place for Holst to compose will help chorist upset a bird",
     "enumeration": "10"
+   },
+   "solution": "PWLLSTRICH",
+   "alteration": {
+    "from": "PWLLHELIOSTRICH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place for Holst",
+      "at": 0,
+      "meaning": "read without its spare letter as 'Place for hols', a holiday resort"
+     },
+     {
+      "text": "a bird",
+      "at": 51,
+      "meaning": "a large flightless African creature, the sense of the second word"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to compose",
+         "at": 16,
+         "note": "to compose is to put together or arrange, so the letters it goes with are set in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "will help",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 45,
+         "note": "upset means knocked over or disturbed, so the letters it goes with are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chorist",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer's help in finding the composer somewhere to work annoys a bird.",
+     "walkthrough": "Two clues run together. The spare letter is the T of 'Holst', leaving 'hols', British slang for holidays; the town is a seaside resort in north Wales, long known for its holiday camp.",
+     "definitionFit": "The first word is a Welsh seaside resort where families take their hols, and the second is a big flightless runner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Holst"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 14
+    }
    }
   },
   {
@@ -148,6 +577,10 @@
    "clue": {
     "text": "Can't leap off Baby's Bridge to smother fish — cut back and use a grapple",
     "enumeration": "10"
+   },
+   "annotationWithheld": {
+    "why": "Two clues in one: 'Can't leap off Baby's Bridge to smother' (spare S) is PLACENTA, an anagram of 'Can't leap' defined by 'Baby's Bridge to mother'; 'fish — cut back and use a grapple' is POLLOCK, LOP reversed + LOCK. APOLLO across the join becomes H, entered PLACENTHCK. Both definitions meet mid-clue, so the solve filed this light blank, and an altered light left blank cannot be filed from its hint.",
+    "clue": "Can't leap off Baby's Bridge to smother fish — cut back and use a grapple"
    }
   },
   {
@@ -161,6 +594,76 @@
    "clue": {
     "text": "Coast that's safe to lie and splash larking — look for something like a flag there",
     "enumeration": "9"
+   },
+   "solution": "PETERALAR",
+   "alteration": {
+    "from": "PETERSHAMASHLAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coast",
+      "at": 0,
+      "meaning": "read without its spare letter as 'Coat', a heavy one for bad weather"
+     },
+     {
+      "text": "something like a flag there",
+      "at": 55,
+      "meaning": "a flag here is a paving stone, so this is squared stone for building or facing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "safe",
+       "at": 13,
+       "gives": "PETER",
+       "note": "peter is slang for a safe, the sort a burglar cracks"
+      },
+      {
+       "words": "to lie",
+       "at": 18,
+       "gives": "SHAM",
+       "note": "to sham is to pretend or deceive"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "look for",
+         "at": 46,
+         "note": "look for tells you to search, since the letters are already printed in a run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "splash larking",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sheltered beach is good for sunbathing and splashing about, with a flag to look out for.",
+     "walkthrough": "Two clues run together. The spare letter is the S of 'Coast', which leaves a garment, and the flag is a flagstone, not a banner.",
+     "definitionFit": "The first word is a heavy overcoat named after an English lord, and the second is squared stone, much like a paving slab."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flag"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 3
+    }
    }
   },
   {
@@ -174,6 +677,65 @@
    "clue": {
     "text": "Spenser's kink involved celery — nothing in it",
     "enumeration": "7"
+   },
+   "solution": "RECOYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's kink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in it",
+       "at": 41,
+       "note": "in it says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 15,
+         "note": "involved can mean tangled or complicated, so the letters it goes with are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "celery",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 33,
+       "gives": "O",
+       "note": "nothing is zero, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet's peculiar habit had to do with a salad vegetable, and nothing more.",
+     "walkthrough": "The misprint is in 'kink', which should be 'kick'. Naming Spenser signals an archaic spelling from his poetry.",
+     "definitionFit": "A gun's kick is its backward jerk, here in the old spelling used by the poet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "involved"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "C",
+     "printed": "N",
+     "at": 12
+    }
    }
   },
   {
@@ -187,6 +749,65 @@
    "clue": {
     "text": "Without recognition duet vocalised after one from the country",
     "enumeration": "4"
+   },
+   "solution": "UNDG",
+   "alteration": {
+    "from": "UNSUNG",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "UNG"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without recognition duet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 35,
+       "note": "after tells you which of the two pieces comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one from the country",
+       "at": 41,
+       "gives": "UN",
+       "note": "'un is a dialect way of saying one, as in 'a good 'un'"
+      },
+      {
+       "words": "vocalised",
+       "at": 25,
+       "gives": "SUNG",
+       "note": "sung means performed with the voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two singers perform unnoticed, following a country number.",
+     "walkthrough": "The spare letter is the T of 'duet', leaving 'Without recognition due'.",
+     "definitionFit": "A hero who gets no praise or credit is without the recognition that is due."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 23
+    }
    }
   },
   {
@@ -200,6 +821,54 @@
    "clue": {
     "text": "Brood, tense, confronted by psychiatrist",
     "enumeration": "6"
+   },
+   "solution": "CLARET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "confronted by",
+       "at": 14,
+       "note": "confronted by means face to face with, so the two pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "psychiatrist",
+       "at": 28,
+       "gives": "CLARE",
+       "note": "Anthony Clare was the psychiatrist who presented BBC radio's 'In the Psychiatrist's Chair'"
+      },
+      {
+       "words": "tense",
+       "at": 7,
+       "gives": "T",
+       "note": "T is the abbreviation for tense, in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous patient sits and worries in front of the doctor.",
+     "walkthrough": "The misprint is in 'Brood', which should be 'Blood'.",
+     "definitionFit": "The name of the red Bordeaux wine is old boxing slang for blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tense"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "L",
+     "printed": "R",
+     "at": 1
+    }
    }
   },
   {
@@ -213,6 +882,54 @@
    "clue": {
     "text": "Shove part among fish",
     "enumeration": "4"
+   },
+   "solution": "INOE",
+   "alteration": {
+    "from": "INSOLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shove part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "among",
+       "at": 11,
+       "gives": "IN",
+       "note": "in can mean among, as in 'one in a crowd'"
+      },
+      {
+       "words": "fish",
+       "at": 17,
+       "gives": "SOLE",
+       "note": "a sole is a flatfish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pushes a component in with the day's catch.",
+     "walkthrough": "The spare letter is the V of 'Shove', leaving a piece of footwear.",
+     "definitionFit": "It is the inner layer of a shoe, on which the foot rests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shove"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "V",
+     "at": 3
+    }
    }
   },
   {
@@ -226,6 +943,51 @@
    "clue": {
     "text": "Stop endless madcap prance",
     "enumeration": "3"
+   },
+   "solution": "HAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "madcap prance",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 5,
+       "note": "endless means lacking its end, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop",
+       "at": 0,
+       "gives": "HALT",
+       "note": "to halt is to stop"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Please bring this interminable crazy dancing to a close.",
+     "walkthrough": "The misprint is in 'prance', which should be 'prince': Shakespeare's Henry IV Part 1 speaks of 'the madcap Prince of Wales'.",
+     "definitionFit": "Shakespeare's wild young Prince of Wales, Falstaff's drinking companion, later became Henry V."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stop"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "A",
+     "at": 22
+    }
    }
   },
   {
@@ -239,6 +1001,47 @@
    "clue": {
     "text": "Sprays applied to things thrown from shies",
     "enumeration": "6"
+   },
+   "solution": "JETSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "things thrown from shies",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sprays",
+       "at": 0,
+       "gives": "JETS",
+       "note": "jets are streams of liquid forced out"
+      },
+      {
+       "words": "applied to",
+       "at": 7,
+       "gives": "ON",
+       "note": "on can mean applied to, as paint is on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fairground missiles are given a coating.",
+     "walkthrough": "The misprint is in 'shies', which should be 'ships'. The word is a variant of the more familiar 'jetsam'.",
+     "definitionFit": "Goods cast overboard to lighten a vessel go by this name, a variant of jetsam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shies"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "P",
+     "printed": "E",
+     "at": 40
+    }
    }
   },
   {
@@ -252,6 +1055,57 @@
    "clue": {
     "text": "Poorly Prancer held in barn",
     "enumeration": "10"
+   },
+   "solution": "MNDLEPERCH",
+   "alteration": {
+    "from": "RANDLEPERCH",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "NDLEPERCH"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barn",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poorly",
+       "at": 0,
+       "note": "poorly means in a bad way, so the letters it goes with are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prancer held",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of Santa's reindeer is sick and kept indoors.",
+     "walkthrough": "The spare letter is the N of 'barn', which leaves 'bar'. The word is Scottish and northern, for a rod fixed across a chimney.",
+     "definitionFit": "It is a dialect name for a rod set across a chimney to hang cooking pots from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poorly"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "N",
+     "at": 26
+    }
    }
   },
   {
@@ -265,6 +1119,71 @@
    "clue": {
     "text": "Birds embracing roughs upset dancing classes",
     "enumeration": "7"
+   },
+   "solution": "COGIRLS",
+   "alteration": {
+    "from": "CHORUSGIRLS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dancing classes",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 6,
+       "note": "embracing means holding in the arms, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Birds",
+       "at": 0,
+       "gives": "CIRLS",
+       "note": "cirls, or cirl buntings, are small birds related to the yellowhammer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 23,
+         "note": "upset means disturbed, so the letters it goes with are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roughs",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young women cuddling hooligans cause trouble at the ballet school.",
+     "walkthrough": "The spare letter is the C of 'classes', leaving 'lasses'. 'Birds' looks like slang for women, but they are buntings.",
+     "definitionFit": "They are the young women who perform in a line on stage in a musical show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Birds"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "C",
+     "at": 37
+    }
    }
   },
   {
@@ -278,6 +1197,97 @@
    "clue": {
     "text": "Californian coastal town large waves clipped in passage up geo off course",
     "enumeration": "5"
+   },
+   "solution": "BIGNW",
+   "alteration": {
+    "from": "BIGSURYAW",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "BIGW"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Californian coastal town",
+      "at": 0,
+      "meaning": "a place on the Pacific shore south of Monterey"
+     },
+     {
+      "text": "geo off course",
+      "at": 59,
+      "meaning": "read without its spare letter as 'go off course', what a swerving ship does"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "large",
+       "at": 25,
+       "gives": "BIG",
+       "note": "big means large"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "clipped",
+         "at": 37,
+         "note": "clipped means trimmed, so a letter is cut from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "waves",
+         "at": 31,
+         "gives": "SURF",
+         "note": "surf is the mass of waves breaking on a shore"
+        },
+        {
+         "gives": "F"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 56,
+         "note": "up in a down clue means the letters climb, so the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "passage",
+         "at": 48,
+         "gives": "WAY",
+         "note": "a way is a passage or route"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rough seas in a channel drive a ship away from a Californian port.",
+     "walkthrough": "Two clues run together. The spare letter is the E of 'geo', leaving 'go off course'.",
+     "definitionFit": "The first is a place on the Pacific shore south of Monterey, and the second is what a ship does when it swerves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clipped"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 60
+    }
    }
   },
   {
@@ -291,6 +1301,54 @@
    "clue": {
     "text": "Scurried around opening lacking light",
     "enumeration": "10"
+   },
+   "solution": "BEETLEEYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lacking light",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 9,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scurried",
+       "at": 0,
+       "gives": "BEETLED",
+       "note": "beetled means hurried along"
+      },
+      {
+       "words": "opening",
+       "at": 16,
+       "gives": "EYE",
+       "note": "an eye is a small hole, as in a needle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rushed about in the dark at the start.",
+     "walkthrough": "The misprint is in 'light', which should be 'sight'. Chambers has the word as an adjective meaning blind.",
+     "definitionFit": "It is an old adjective meaning blind or very dim of vision."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scurried"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "L",
+     "at": 32
+    }
    }
   },
   {
@@ -304,6 +1362,48 @@
    "clue": {
     "text": "See what's south of Oregon — it's handy for a bear",
     "enumeration": "5"
+   },
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's handy for a bear",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word for look or see"
+      },
+      {
+       "words": "what's south of Oregon",
+       "at": 4,
+       "gives": "CAL",
+       "note": "Cal is the abbreviation for California, the state below Oregon on the map"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists are urged to visit wildlife country beyond Oregon.",
+     "walkthrough": "The misprint is in 'bear', which should be 'beer'.",
+     "definitionFit": "In Britain it is the pub nearest home, convenient for a pint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bear"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "A",
+     "at": 48
+    }
    }
   },
   {
@@ -317,6 +1417,66 @@
    "clue": {
     "text": "Paint well made for house with the endless corrosion",
     "enumeration": "10"
+   },
+   "solution": "HOMETHRUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paint well made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "house",
+       "at": 20,
+       "gives": "HOME",
+       "note": "a house is a home"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 35,
+         "note": "endless means lacking its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 31
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "corrosion",
+       "at": 43,
+       "gives": "RUST",
+       "note": "rust is the corrosion of iron"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good-quality decorating material is needed for a building that never stops rusting.",
+     "walkthrough": "The misprint is in 'Paint', which should be 'Point'.",
+     "definitionFit": "In fencing or debate it is a hit that reaches its target, a telling remark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paint"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "A",
+     "at": 1
+    }
    }
   },
   {
@@ -330,6 +1490,36 @@
    "clue": {
     "text": "Make cast such as Othello",
     "enumeration": "4"
+   },
+   "solution": "MOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make cast",
+      "at": 0,
+      "meaning": "corrected to 'Make fast': to tie up a boat"
+     },
+     {
+      "text": "such as Othello",
+      "at": 10,
+      "meaning": "Shakespeare's Othello is the best-known example, a North African living in Venice"
+     }
+    ],
+    "explanation": {
+     "surface": "A director picks actors for a Shakespeare tragedy.",
+     "walkthrough": "The misprint is in 'cast', which should be 'fast'; once that is mended the theatre disappears from the first half.",
+     "definitionFit": "Tying up a ship makes it fast, and Shakespeare's tragic general in Venice is the famous North African."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cast"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "F",
+     "printed": "C",
+     "at": 5
+    }
    }
   },
   {
@@ -343,6 +1533,66 @@
    "clue": {
     "text": "One in fun car's overturned his Scotch",
     "enumeration": "6"
+   },
+   "solution": "STRAIK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "his Scotch",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overturned",
+         "at": 17,
+         "note": "overturned means flipped over, so what it goes with is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fun car's",
+         "at": 7,
+         "gives": "KARTS",
+         "note": "a kart is a small racing vehicle driven for fun, and the clue's 's supplies the final letter"
+        }
+       ]
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "one is I as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger in a sporty little vehicle has spilt a man's whisky.",
+     "walkthrough": "The misprint is in 'his', which should be 'hit'. 'Scotch' then marks a dialect word, not a drink.",
+     "definitionFit": "It is a Scots form of 'stroke' or 'strike', that is, a blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scotch"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "S",
+     "at": 30
+    }
    }
   },
   {
@@ -356,6 +1606,93 @@
    "clue": {
     "text": "Possibly showing the effects of having wined and dined after we consumed endless vegetation",
     "enumeration": "10"
+   },
+   "solution": "WEATHERBEW",
+   "alteration": {
+    "from": "WEATHERBEATEN",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "WEATHERBE"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly showing the effects of having wined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 55,
+       "note": "after tells you which piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 61,
+       "gives": "WE",
+       "note": "the clue's own word, used as it stands"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 73,
+         "note": "endless means lacking its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consumed",
+         "at": 64,
+         "gives": "ATE",
+         "note": "ate means consumed"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "vegetation",
+       "at": 81,
+       "gives": "HERB",
+       "note": "a herb is a plant, and herb can mean plants collectively"
+      },
+      {
+       "words": "dined",
+       "at": 49,
+       "gives": "EATEN",
+       "note": "after 'having', dined is the same as eaten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The diners look the worse for drink and an interminable salad.",
+     "walkthrough": "The spare letter is the E of 'wined', which leaves 'wind': not a hangover, but a battering outdoors.",
+     "definitionFit": "A face or a coast can look worn by exposure to gales, storms and sun."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wined"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 42
+    }
    }
   },
   {
@@ -369,6 +1706,65 @@
    "clue": {
     "text": "Scape of prisoner bearing tracking device",
     "enumeration": "7"
+   },
+   "solution": "OCTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of",
+       "at": 6,
+       "gives": "O",
+       "note": "o' is a short form of of, as in 'cup o' tea'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "bearing",
+         "at": 18,
+         "note": "bearing means carrying, so one piece holds another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prisoner",
+         "at": 9,
+         "gives": "CON",
+         "note": "a con, or convict, is a prisoner"
+        },
+        {
+         "words": "tracking device",
+         "at": 26,
+         "gives": "TAG",
+         "note": "a tag is an electronic device worn so that the wearer can be traced"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict gets away while still wearing an electronic bracelet.",
+     "walkthrough": "The misprint is in 'Scape', which should be 'Shape', though the surface wants you to read 'Escape'.",
+     "definitionFit": "It is a plane figure with eight sides, so an example of a geometric form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scape"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "H",
+     "printed": "C",
+     "at": 1
+    }
    }
   },
   {
@@ -382,6 +1778,37 @@
    "clue": {
     "text": "Medium expressing cods is an alternative to psi",
     "enumeration": "6"
+   },
+   "solution": "PASCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medium expressing cods",
+      "at": 0,
+      "meaning": "corrected to 'Medium expressing code': a language for writing computer programs"
+     },
+     {
+      "text": "an alternative to psi",
+      "at": 26,
+      "meaning": "psi is pounds per square inch, and this is the metric unit for the same measurement"
+     }
+    ],
+    "explanation": {
+     "surface": "A fishy psychic offers something other than telepathy.",
+     "walkthrough": "The misprint is in 'cods', which should be 'code'. 'Psi' looks like psychic powers, but it is pounds per square inch.",
+     "definitionFit": "It is both a programming language and the SI unit of pressure, each named after a French mathematician."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Medium"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "S",
+     "at": 21
+    }
    }
   },
   {
@@ -395,6 +1822,47 @@
    "clue": {
     "text": "Old paint an adolescent eccentricity",
     "enumeration": "5"
+   },
+   "solution": "TEENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old paint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an adolescent",
+       "at": 10,
+       "gives": "TEEN",
+       "note": "a teen is a person aged thirteen to nineteen"
+      },
+      {
+       "words": "eccentricity",
+       "at": 24,
+       "gives": "E",
+       "note": "e is the mathematical symbol for the eccentricity of a curve such as an ellipse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Collecting ancient emulsion is a youngster's odd habit.",
+     "walkthrough": "The misprint is in 'paint', which should be 'pains'; 'Old' marks the word as archaic.",
+     "definitionFit": "It is an archaic word for grief, trouble or suffering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paint"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "T",
+     "at": 8
+    }
    }
   },
   {
@@ -408,6 +1876,48 @@
    "clue": {
     "text": "Some American isolated certain mammalian genes",
     "enumeration": "5"
+   },
+   "solution": "CANIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certain mammalian genes",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American isolated",
+       "at": 5,
+       "gives": "CANIS",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist in the United States has separated a few bits of animal DNA.",
+     "walkthrough": "The misprint is in 'genes', which should be 'genus'.",
+     "definitionFit": "It is the zoological grouping to which dogs, wolves and jackals belong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "isolated"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "U",
+     "printed": "E",
+     "at": 44
+    }
    }
   },
   {
@@ -421,6 +1931,36 @@
    "clue": {
     "text": "Left wife",
     "enumeration": "4"
+   },
+   "solution": "PORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Left",
+      "at": 0,
+      "meaning": "the side of a ship on your left as you face the bow"
+     },
+     {
+      "text": "wife",
+      "at": 5,
+      "meaning": "corrected to 'wine': a sweet fortified red from Portugal"
+     }
+    ],
+    "explanation": {
+     "surface": "A husband has walked out on his spouse.",
+     "walkthrough": "The misprint is in 'wife', which should be 'wine'.",
+     "definitionFit": "Sailors use it for the left-hand side, and it is also a fortified red drunk after dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "F",
+     "at": 7
+    }
    }
   }
  ]

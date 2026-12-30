@@ -116,6 +116,8 @@ fi
 _ct_net() {  # _ct_net <command...>
   if command -v timeout >/dev/null 2>&1; then timeout "${CT_NET_TIMEOUT:-120}" "$@"; else "$@"; fi
 }
+# A fetch into the shared refs: a ref's lock is waited out, or cleared when its git is dead (tools/index_lock.sh).
+_ct_fetch() { if declare -F with_refs >/dev/null; then with_refs _ct_net git "$@"; else _ct_net git "$@"; fi; }
 _ct_cfg() {  # _ct_cfg <key> <value>
   local d; d="$(dirname "${BASH_SOURCE[0]}")"
   [ "$(git -C "$d" config --get "$1")" = "$2" ] || git -C "$d" config "$1" "$2"
@@ -282,6 +284,7 @@ sys.stdout.buffer.write(s.unstamp(s.INDEX_HTML.read_text(encoding="utf-8")).enco
 }
 
 [ -f "$(dirname "${BASH_SOURCE[0]}")/yield_cpu.sh" ] && . "$(dirname "${BASH_SOURCE[0]}")/yield_cpu.sh"
+[ -f "$(dirname "${BASH_SOURCE[0]}")/index_lock.sh" ] && . "$(dirname "${BASH_SOURCE[0]}")/index_lock.sh"
 
 # _ct_run_snapshot <job's args...>: see CT_SNAPSHOT above. Exits with the job's code.
 _ct_run_snapshot() {
@@ -289,7 +292,7 @@ _ct_run_snapshot() {
   read -r folder only <<<"$CT_SNAPSHOT"
   main="$(dirname "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)")"
   snap="${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/$_ct_job.snapshot"
-  _ct_net git -C "$main" fetch -q origin master ||
+  _ct_fetch -C "$main" fetch -q origin master ||
     echo "WORKTREE: fetch failed or timed out — working from whatever origin/master was last known" >&2
   rm -rf "$snap"
   # The folder's own tree is archived: given paths, git walks the whole repo to match them.
@@ -597,7 +600,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # Objects come through the main checkout because that is where the remote
     # is configured; the worktree shares the store, so the fetch is one fetch.
     _ct_lap tree
-    _ct_net git -C "$_ct_main" fetch -q origin master || {
+    _ct_fetch -C "$_ct_main" fetch -q origin master || {
       echo "WORKTREE: fetch failed or timed out — working from whatever origin/master was last known" >&2
     }
     _ct_lap fetch

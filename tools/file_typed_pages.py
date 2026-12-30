@@ -11,6 +11,9 @@
                    line, "= the line" one with no answer of its own (a sum, a line of verse), either with the name the page
                    gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
                    beside it holds the clues that do print their light's number, and may be empty
+    <id>.figures   what the page prints beside its grid: a code square, jigsaw pieces. It, and what else a reader may type in
+                   <id>.txt and <id>.loose of how a page prints its clues (names, headings, running text, verse, italics),
+                   is typed_forms.py's: its notes say how each is written
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
                    page the paper explains later, "solution note: [listener-1271] ..." (later_note, one_square_puzzle)
@@ -95,9 +98,9 @@ ours (Mephisto, the Jumbo) gets no such rows, only its line in data/typed_pages.
 --cut <pack>/manifest.jsonl (repeatable; pile_1227/index.jsonl has the same rows) tells the leaf of each typed picture:
 an edition of several leaves whose title our scan did not read is otherwise held, "which leaf ... is not known".
 
-A page already filed is left alone, unless --replace: then the typed clues go into the filed puzzle where the typed grid
-is its grid, through the same settling, gates and write checks, a clue at a time (replaced): solutions stay, and a clue
-typed as filed keeps its entry.
+A page already filed is left alone, unless --replace: with an <id>.figures alone the filed puzzle gets those figures;
+else the typed clues go into the filed puzzle where the typed grid is its grid, through the same settling, gates and
+write checks, a clue at a time (replaced): solutions stay, and a clue typed as filed keeps its entry.
 
 List only unless --file; --show DIR keeps what would be filed. Run in a full checkout (the write gates read puzzles/),
 with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held unless our reading bears out every clue
@@ -129,6 +132,7 @@ import renamed_ids
 import ring_lights as number_rings
 import saved_scans
 import source_rows
+import typed_forms
 import unclued_counts
 import unclued_miscount
 from puzzle_io import clue_words
@@ -153,6 +157,11 @@ def readers_of(folder):
         for p in sorted(d.glob("*.txt")):
             if not p.name.endswith(".note.txt"):
                 out[p.stem][d.name] = d
+    figures = [(p.stem, d) for d in folder.iterdir() if d.is_dir() for p in d.glob("*.figures")]
+    clued = set(out)
+    for stem, d in sorted(figures):
+        if stem not in clued:  # what stands beside the grid alone, for a puzzle already filed
+            out[stem][d.name] = d
     return dict(out)
 
 
@@ -1691,7 +1700,7 @@ def line_puzzle(rows, numbers, clues, preamble, typed, ways):
     {light id: (text, count)}; `ways`: way_labels'. Where a clue has a way, every entry has its `label`."""
     if EDGES_JOINED.search(preamble):
         lights, why = (None, f"ways typed on {sorted(ways)}") if ways else joined_lights(rows, numbers, preamble)
-    elif SLOPING.search(preamble):
+    elif SLOPING.search(preamble) or any(len(way) == 2 for _, way in ways.values()):
         lights, why = sloped_lights(rows, numbers, preamble, typed, ways)
     else:
         lights, why = reversed_lights(rows, numbers, preamble, ways)
@@ -3929,6 +3938,7 @@ def lost_print(puzzle, typings, preamble):
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
     either light of it, unless it prints the way: No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across."""
     filed = {f"{e['number']}-{e['direction']}": e["clue"].get("text") or "" for e in puzzle["entries"]}
+    names = {f"{e['number']}-{e['direction']}": e.get("label") or "" for e in puzzle["entries"]}
     everywhere = [squashed(t) for t in (*filed.values(), preamble) if t]
     blank = {int(k.split("-")[0]) for k, t in filed.items() if not t.strip()}
     marks, lines, partners = set(), set(), set()
@@ -3942,7 +3952,7 @@ def lost_print(puzzle, typings, preamble):
             if light not in filed:
                 if words and not any(words in t for t in everywhere):
                     lines.add(light)
-            elif marks_said(text) - marks_said(filed[light]):
+            elif marks_said(text) - marks_said(f"{names[light]} {filed[light]}"):
                 marks.add(light)
     why = [f"{name} {sorted(found)}" for name, found in (("marks or labels not carried on", marks),
                                                          ("typed lines filed nowhere:", lines),
@@ -4684,6 +4694,8 @@ def shared_lights(shared, clues, cells):
     further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells."""
     out = []
     for head, (text, count) in shared.items():
+        if (m := LABEL.match(text)) and SIDED.search(m.group(1)):
+            return None, f"held: the second clue at {head} runs its lights backwards ({m.group(1)}), which no form holds"
         tails = resolved_tails(head, {**clues, head: (text, count)}, cells) if head in cells else None
         if not tails:
             return None, f"held: the second clue at {head} names no lights of the grid"
@@ -6206,6 +6218,42 @@ def main(argv=None):
                                                   rows, args.file, row, True, by))
         numbered_slip()
 
+    forms_of, plain_pages = {}, tempfile.TemporaryDirectory()
+
+    def take_forms(pid):
+        """Take what the readers typed of the page's form (typed_forms) off its files, for mark_page to lay; whether the page
+        still stands. Its named squares are those of its `edgeLabels` rows."""
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        edges = cache["shapes"].get(pid, {}).get("edgeLabels") or []
+        pages[pid], forms_of[pid], why = typed_forms.taken(
+            pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
+            edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader)
+        if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
+            why = "held: figures beside a grid, and no clue typed"
+        if not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener":
+            why = "held: a name, heading, setting or figure is typed of a page whose filer lays none"
+        if why:
+            rows[pid]["result"] = why
+        return not why
+
+    def figured_page(pid):
+        """Put the figures typed of a filed page on its puzzle, and nothing else."""
+        from fetch_puzzle import puzzle_path
+        series, number = series_meta.parse_id(pid)
+        path = puzzle_path(series, number)
+        if not path.exists():
+            rows[pid]["result"] = "held: no puzzle file here"
+            return
+        was = json.loads(path.read_text(encoding="utf-8"))
+        puzzle = {**was, "figures": forms_of[pid]["figures"]}
+        if puzzle == was:
+            rows[pid]["result"] = "already filed: every figure as typed"
+            return
+        rows[pid]["date"] = puzzle["date"]
+        rows[pid]["result"], wrote = write_checked((was.get("source") or {}).get("acquiredBy") or fa.TOOL, series, puzzle, args.file, {}, replace=True)
+        shown[pid] = wrote or puzzle
+
     def filed_page(pid):
         import ocr_clues
         from fetch_puzzle import puzzle_path
@@ -6233,16 +6281,19 @@ def main(argv=None):
             join_semicolons(puzzle)
         if not why:
             puzzle, changed = replaced(copy_, puzzle, ocr_clues.compound)
+            plain = copy.deepcopy(puzzle)
+            why = typed_forms.lay(puzzle, forms_of.get(pid))
+            formed = puzzle != plain
             said, looked = ({n: v for n, d in dirs.items() if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
                             for dirs in (pages[pid], looks_of.get(stem_of[pid], {})))
-            preamble, why = replaced_preamble(copy_.get("preamble"), said, looked)
+            preamble, lost = replaced_preamble(copy_.get("preamble"), said, looked)
             reworded_preamble = preamble != copy_.get("preamble")
             if reworded_preamble:
                 puzzle["preamble"] = preamble
-            why = why or lost_print(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
+            why = why or lost or lost_print(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                              for n, d in pages[pid].items()}, preamble)
             why = why or typed_heading(puzzle, pages[pid], stem_of[pid], looks_of.get(stem_of[pid]))
-            headed = reworded_preamble or puzzle.get("setter") != copy_.get("setter")
+            headed = reworded_preamble or puzzle.get("setter") != copy_.get("setter") or formed
             why = why or (unwhole(fa, puzzle) if changed or headed else "already filed: every clue as typed")
         if why:
             row["result"] = why
@@ -6405,7 +6456,7 @@ def main(argv=None):
 
     def mark_page(pid, puzzle):
         """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN), shapes (SHAPES_SEEN) and clue headings
-        (HEADINGS_SEEN) on
+        (HEADINGS_SEEN), and what its readers typed of its clues' form (typed_forms), on
         `puzzle`; why the page is held, or None."""
         if "headings" not in cache:
             cache["headings"] = seen_headings()
@@ -6417,6 +6468,8 @@ def main(argv=None):
             if why:
                 return why
             puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
+        if why := typed_forms.lay(puzzle, forms_of.get(pid)):
+            return why
         if "dotted" not in cache:
             cache["dotted"] = seen_dotted()
         if dotted := cache["dotted"].get(pid):
@@ -6488,14 +6541,17 @@ def main(argv=None):
             row["result"] = why
             return
         if loose and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
-            got = {}, {}, {}, len(pages[pid])   # no clue prints its light's number
+            got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
             if not (got := settle(pid, own, prints, alone)):
                 return
         clues, by, alike, readers = got
-        second = {} if loose else second_clues(pid, taken)
+        second = second_clues(pid, taken) if taken else {}
         if second is None:
+            return
+        if second and loose:
+            row["result"] = f"held: a second clue at {sorted(second)} on a page with loose clues, which would lose it"
             return
         told = told_of.get(pid) or {}
         if told.get("clueNumber"):  # the clue goes under its own light in every reading of it
@@ -6567,6 +6623,8 @@ def main(argv=None):
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
                                   [g for gs in grids for g in gs if g["fit"]]):
             puzzle, under, why = formed
+            if not why and second:
+                why = f"held: a second clue at {sorted(second)} on a page in a form of its own, which would lose it"
             if not why and told:
                 why = "held: a fault is told of a page in a form of its own"
             if not why:
@@ -6608,19 +6666,23 @@ def main(argv=None):
             gale_page(pid, fgl.TOOL, puzzle, own, by)
             return
         marked = any(WAY_LABEL.match(text or "") for t in typings.values() for text, _ in t.values())
+        aslant = marked and typed_forms.aslant(forms_of.get(pid))
         forms = [p for p in (EDGES_JOINED, SLOPING, *([ENTERED_BACK] if marked else [])) if p.search(preamble or "")]
-        if carried and forms:
+        if carried and (forms or aslant):
+            if second:
+                row["result"] = f"held: a second clue at {sorted(second)} on a page whose lights wrap, slope or run back, which would lose it"
+                return
             whole = [t for t in said.values() if not UNREAD.search(t)]
             if told or len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
                     or any(g != [*typed.values()][0] for g in typed.values()):
                 why = "held: lights that wrap, slope or run back want two readers who type the grid and the numbers alike"
-            elif len(whole) < 2 or not any(all(p.search(t) for t in whole) for p in forms):
+            elif not aslant and (len(whole) < 2 or not any(all(p.search(t) for t in whole) for p in forms)):
                 why = "held: two readers' preambles do not both say the lights wrap, slope or run back"
             else:
                 ways, why = way_labels(typings)
                 if not why:
                     rows_typed = [*typed.values()][0]
-                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble, clues, ways)
+                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble or "", clues, ways)
                     if not why:
                         puzzle = lined(fgl.build(laid, rows_typed), puzzle)
                 bare = {n: {k: (WAY_LABEL.sub("", text or ""), count) for k, (text, count) in t.items()}
@@ -6941,7 +7003,9 @@ def main(argv=None):
             rows[pid]["result"] = "already filed"
             continue
         try:
-            (filed_page if pid in filed else routes.get(series, scan_page))(pid)
+            if take_forms(pid):
+                alone = not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values())
+                (figured_page if alone else filed_page if pid in filed else routes.get(series, scan_page))(pid)
         except Exception as e:  # one bad page is a row, not the end of the run
             rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
             traceback.print_exc()

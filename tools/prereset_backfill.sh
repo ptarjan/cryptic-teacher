@@ -477,7 +477,7 @@ work_read() { [ "$DRY_RUN" = 1 ] || git rev-parse origin/master >"$WORK_SEEN" 2>
 new_work() {
   local since
   since=$(cat "$WORK_SEEN" 2>/dev/null) && [ -n "$since" ] || return 1
-  git fetch -q origin master 2>/dev/null || return 1
+  with_refs git fetch -q origin master 2>/dev/null || return 1
   [ -n "$(git log -n 500 --format=%s "$since..origin/master" -- puzzles tools/solutions_wanted.py tools/data/cold_hold.tsv 2>/dev/null |
     grep -vE '^(Annotate|Backfill|Re-check against) ')" ]
 }
@@ -2465,7 +2465,7 @@ reexec_load() {
 # with this tree's current code; a ref is deleted once origin holds them all.
 sync_attempt() {
   local ref
-  git fetch -q origin master || return
+  with_refs git fetch -q origin master || return
   for ref in $(git for-each-ref --format='%(refname)' refs/prereset-parked/); do
     if publish_commits "$ref" all; then
       git update-ref -d "$ref"

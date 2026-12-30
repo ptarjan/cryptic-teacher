@@ -31,11 +31,17 @@ The candidates are the puzzles the second look's log names (second_look.py
 logs `held` for a published puzzle's flagged lights, from the hook on a
 re-annotated puzzle and from the sweep alike) whose file still has one.
 """
+import contextlib
 import copy
+import hashlib
 import json
+import subprocess
 import sys
+from pathlib import Path
 
 import full_squares
+import gitio
+import json_merge
 import provenance
 import puzzle_schema
 import reopen_answers as R
@@ -83,19 +89,67 @@ def pending_ids(limit, lines=None):
             begun[pid] = begun.get(pid, 0) + 1
         elif rec.get("held") and pid not in named:
             named.append(pid)
-    out = []
+    out, over = [], Settled()
     for pid in reversed(named):
         if len(out) >= limit:
             break
-        if begun.get(pid, 0) >= MAX_BEGINS:
+        if begun.get(pid, 0) >= MAX_BEGINS or over.still(pid):
             continue
         try:
-            head = S.committed_puzzle(pid)   # what is committed: a look not yet committed waits
-            if head and pending_lights(head) and S.published(pid):
+            rel = S.committed_path(pid)
+            head = S.committed_puzzle(pid, rel)   # what is committed: a look not yet committed waits
+            if head and not pending_lights(head):
+                over.add(pid, rel)
+            elif head and S.published(pid):
                 out.append(pid)
         except (Exception, SystemExit):
             continue
+    over.save()
     return out
+
+
+class Settled:
+    """The puzzles found with no flagged light left to solve again, by the committed file that said so: {id: [its path, its
+    blob]} beside the second look's log. The log names every puzzle that ever held one, nearly all settled long since, and
+    each was read from git again every ten minutes, two gits a puzzle, to find the few that are not."""
+
+    def __init__(self):
+        self.path = S.log_path().with_name(".second_look.settled")
+        # What judged them: another rule judges them all again.
+        self.code = hashlib.sha256(b"".join(Path(m).read_bytes() for m in (__file__, S.__file__, provenance.__file__))).hexdigest()[:12]
+        try:
+            kept = json.loads(self.path.read_text(encoding="utf-8"))
+            self.held = kept["settled"] if kept["code"] == self.code else {}
+        except (OSError, ValueError, KeyError, TypeError):
+            self.held = {}
+        now = self._blobs([rel for rel, _ in self.held.values()])
+        self.same = {pid for (pid, (_, blob)), is_ in zip(self.held.items(), now, strict=True) if blob == is_}
+        self.new = {}
+
+    def _blobs(self, rels):
+        """HEAD's blob of each path, None where there is none, or git does not say."""
+        if not rels:
+            return []
+        try:
+            said = gitio.out("cat-file", "--batch-check=%(objectname)", repo=S.ROOT, input="".join(f"HEAD:{r}\n" for r in rels)).splitlines()
+        except (OSError, subprocess.SubprocessError):
+            return [None] * len(rels)
+        return [None if line.endswith(" missing") else line for line in said]
+
+    def still(self, pid):
+        return pid in self.same
+
+    def add(self, pid, rel):
+        if rel:
+            self.new[pid] = rel
+
+    def save(self):
+        if not self.new:
+            return
+        blobs = zip(self.new.items(), self._blobs(list(self.new.values())), strict=True)
+        held = {**{p: self.held[p] for p in self.same}, **{pid: [rel, blob] for (pid, rel), blob in blobs if blob}}
+        with contextlib.suppress(OSError):   # the next call judges them again
+            json_merge.write_atomic(self.path, json.dumps({"code": self.code, "settled": held}), sync=False)
 
 
 def settled(head, olds, final, taken=None, run=None):

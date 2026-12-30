@@ -5,6 +5,34 @@
  "setter": "Zander",
  "date": "1986-02-27",
  "preamble": "Each of the 16 asterisked clues is an extract from an imaginary travel brochure which conceals, in jumbled form, an item of food or drink (one of them in the plural). Every word in the diagram is in Chambers 20th Century Dictionary, 1983 Edition. An accent in one word should be ignored.",
+ "preambleGrants": [
+  {
+   "grants": [
+    "noDefinition",
+    "anagram",
+    "hidden"
+   ],
+   "clues": [
+    "1-across",
+    "13-across",
+    "15-across",
+    "19-across",
+    "20-across",
+    "25-across",
+    "26-across",
+    "28-across",
+    "39-across",
+    "1-down",
+    "7-down",
+    "8-down",
+    "12-down",
+    "14-down",
+    "29-down",
+    "35-down"
+   ],
+   "words": "conceals, in jumbled form, an item of food or drink"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -32,8 +60,21 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "42 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "9-down": {
+    "answer": "ENTAILED",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -46,6 +87,37 @@
    "clue": {
     "text": "*… where tea from a samovar is a must at noon",
     "enumeration": "7"
+   },
+   "solution": "SATSUMA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "where tea from a samovar is a must at noon",
+         "at": 3,
+         "gives": "SAMUSTA",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is seven, in 'is a must at'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure recommends taking midday tea from a Russian urn.",
+     "walkthrough": "'Tea' looks like the item to find, but the preamble's jumbled food lies later in the extract. A samovar is a Russian tea urn.",
+     "definitionFit": "This is a small, loose-skinned kind of mandarin orange, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
    }
   },
   {
@@ -59,6 +131,48 @@
    "clue": {
     "text": "One should keep away from a pronghorn rearing",
     "enumeration": "5"
+   },
+   "solution": "CABRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rearing",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "should keep away from",
+       "at": 4,
+       "note": "keeping away from something means being absent from it, so a letter is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pronghorn",
+       "at": 26,
+       "gives": "CABRIE",
+       "note": "cabrie is another name for the pronghorn, a North American antelope"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are advised to stay clear of an antelope up on its hind legs.",
+     "walkthrough": "The advice reads as wildlife safety. The answer is a French heraldic term, and its accent is the one the preamble says to ignore.",
+     "definitionFit": "In heraldry this describes a horse up on its hind legs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -72,6 +186,59 @@
    "clue": {
     "text": "Unfortunately not as sturdy, getting chill",
     "enumeration": "5"
+   },
+   "solution": "ALGID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting chill",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 14,
+         "note": "not says that something is absent, so letters are to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Unfortunately",
+         "at": 0,
+         "gives": "ALAS",
+         "note": "alas is a cry of regret, meaning unfortunately"
+        },
+        {
+         "words": "as",
+         "at": 18,
+         "gives": "AS",
+         "note": "the word itself, used letter for letter"
+        }
+       ]
+      },
+      {
+       "words": "sturdy",
+       "at": 21,
+       "gives": "GID",
+       "note": "sturdy is a noun here: a brain disease of sheep, also called gid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's constitution has weakened and they are catching cold.",
+     "walkthrough": "'Not as sturdy' wants to be read as a comparison meaning weaker; split it, since 'sturdy' is a disease of sheep.",
+     "definitionFit": "A medical word for becoming cold, used of the chilly stage of a fever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sturdy"
+    }
    }
   },
   {
@@ -85,6 +252,70 @@
    "clue": {
     "text": "Reverberating sound in a jubilant hymn, at the culmination",
     "enumeration": "7"
+   },
+   "solution": "APOGEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the culmination",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jubilant hymn",
+         "at": 25,
+         "gives": "PEAN",
+         "note": "pean is a variant spelling of paean, a song of praise or triumph"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Reverberating",
+           "at": 0,
+           "note": "reverberating means bouncing back, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sound",
+           "at": 14,
+           "gives": "GO",
+           "note": "to go can mean to make a noise, as a bell or a gun does"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voices echo as a joyful song of praise reaches its climax.",
+     "walkthrough": "Everything seems to describe one piece of church music, but only the closing phrase defines the answer.",
+     "definitionFit": "The adjective comes from apogee, the highest or furthest point of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reverberating"
+    }
    }
   },
   {
@@ -98,6 +329,36 @@
    "clue": {
     "text": "*… eating the kind of pizza all Rome enjoys",
     "enumeration": "10"
+   },
+   "solution": "MOZZARELLA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "eating the kind of pizza all Rome enjoys",
+         "at": 3,
+         "gives": "ZZAALLROME",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is ten, in 'pizza all Rome'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure promises the pizza that everyone in the Italian capital loves.",
+     "walkthrough": "The extract happens to mention a dish that this very food is used to top.",
+     "definitionFit": "This is a soft white Italian curd cheese, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -111,6 +372,35 @@
    "clue": {
     "text": "*… in this small, peaceful, island paradise",
     "enumeration": "6"
+   },
+   "solution": "PAELLA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "in this small, peaceful, island paradise",
+         "at": 3,
+         "gives": "ALLPEA",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is six, in 'small, peaceful'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure praises a tiny, tranquil island.",
+     "definitionFit": "This is a Spanish dish of rice, chicken and seafood cooked with saffron, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -124,6 +414,52 @@
    "clue": {
     "text": "Rare New Zealand bird starts to hatch unexpectedly in Australia",
     "enumeration": "4"
+   },
+   "solution": "HUIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rare New Zealand bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "starts to",
+       "at": 22,
+       "note": "the starts of words are their opening letters, so one is taken from each"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hatch",
+       "at": 32
+      },
+      {
+       "words": "unexpectedly",
+       "at": 38
+      },
+      {
+       "words": "in",
+       "at": 51
+      },
+      {
+       "words": "Australia",
+       "at": 54
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scarce bird from New Zealand surprises everyone by breaking out of its egg across the Tasman Sea.",
+     "walkthrough": "'Starts to hatch' reads as one verb phrase; cut it after 'to'. The bird is now thought to be extinct.",
+     "definitionFit": "A black bird with a strongly curved bill in the female, last reliably seen in New Zealand in 1907."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -137,6 +473,37 @@
    "clue": {
     "text": "*… as a pucka sahib, Rajas will invite you to tiffin",
     "enumeration": "5"
+   },
+   "solution": "BAJRI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "as a pucka sahib, Rajas will invite you to tiffin",
+         "at": 3,
+         "gives": "IBRAJ",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is five, in 'sahib, Rajas'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure says Indian princes will ask you to a light lunch as though you were a proper gentleman.",
+     "walkthrough": "'Tiffin' is an Anglo-Indian word for a light midday meal, so it tempts you to look there for the food.",
+     "definitionFit": "This is an Indian name for a kind of millet, a grain grown to eat, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tiffin"
+    }
    }
   },
   {
@@ -150,6 +517,36 @@
    "clue": {
     "text": "*… relax in comfort at this balmy coastal resort",
     "enumeration": "4"
+   },
+   "solution": "OCAS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "relax in comfort at this balmy coastal resort",
+         "at": 3,
+         "gives": "COAS",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the first four of 'coastal'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure invites you to unwind at a warm seaside town.",
+     "walkthrough": "This is the item that the preamble says is given in the plural.",
+     "definitionFit": "These are South American plants of the wood sorrel family, grown for their edible tubers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -163,6 +560,52 @@
    "clue": {
     "text": "Burns's dwarf left range in retreat",
     "enumeration": "4"
+   },
+   "solution": "NURL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Burns's dwarf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retreat",
+       "at": 25,
+       "note": "in retreat means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 14,
+         "gives": "L"
+        },
+        {
+         "words": "range",
+         "at": 19,
+         "gives": "RUN",
+         "note": "to run can mean to range or extend, as in prices that run from low to high"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little man belonging to the poet abandoned the hills and withdrew.",
+     "walkthrough": "'Burns's' points to a Scots word used by the poet Robert Burns. 'Left' looks like a verb but supplies an abbreviation.",
+     "definitionFit": "It is a Scots form, found in Robert Burns, of knurl, a short stumpy person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -176,6 +619,46 @@
    "clue": {
     "text": "Possibly crude weapon with front bit sawn off",
     "enumeration": "3"
+   },
+   "solution": "OIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possibly crude",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with front bit sawn off",
+       "at": 22,
+       "note": "sawing off the front removes the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weapon",
+       "at": 15,
+       "gives": "FOIL",
+       "note": "a foil is a light, blunt-edged fencing sword"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A makeshift gun seems to have had its barrel shortened.",
+     "walkthrough": "'Crude weapon' reads as a rough sawn-off shotgun; part the two words, and 'crude' is a noun.",
+     "definitionFit": "Crude is one kind of petroleum, hence 'possibly': it names an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -189,6 +672,35 @@
    "clue": {
     "text": "*… enchanted by the nightingale's dulcet song",
     "enumeration": "3"
+   },
+   "solution": "NOG",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "enchanted by the nightingale's dulcet song",
+         "at": 3,
+         "gives": "ONG",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last three of 'song'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure describes visitors charmed by sweet birdsong at night.",
+     "definitionFit": "This is a strong ale, or a drink made with beaten eggs and spirits, so it is an item of drink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -202,6 +714,35 @@
    "clue": {
     "text": "*… in a merry atmosphere where you'll never be lonely",
     "enumeration": "4"
+   },
+   "solution": "BEER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "in a merry atmosphere where you'll never be lonely",
+         "at": 3,
+         "gives": "ERBE",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last four of 'never be'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure promises jolly company for people who travel alone.",
+     "definitionFit": "This is an alcoholic drink brewed from malted barley and hops, so it is an item of drink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -215,6 +756,48 @@
    "clue": {
     "text": "Tea exported from London area is different",
     "enumeration": "4"
+   },
+   "solution": "ELSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "different",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "exported from",
+       "at": 4,
+       "note": "things exported are sent out of a place, so letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "London area",
+       "at": 18,
+       "gives": "CHELSEA",
+       "note": "Chelsea is a fashionable district of west London"
+      },
+      {
+       "words": "Tea",
+       "at": 0,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blend shipped abroad by a merchant in the capital has its own distinctive taste.",
+     "walkthrough": "The exported letters do not sit together: they leave in order, two from the front and one from the end.",
+     "definitionFit": "Both can mean other, as in 'something different' and 'something other'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exported"
+    }
    }
   },
   {
@@ -228,6 +811,37 @@
    "clue": {
     "text": "*… the time of your life tasting the local wines",
     "enumeration": "5"
+   },
+   "solution": "FILET",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "the time of your life tasting the local wines",
+         "at": 3,
+         "gives": "LIFET",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the first five of 'life tasting'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure promises a wonderful holiday sampling the region's vineyards.",
+     "walkthrough": "'Wines' suggests a drink, but the item concealed here is something to eat.",
+     "definitionFit": "This is a boneless cut of meat or fish, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wines"
+    }
    }
   },
   {
@@ -241,6 +855,59 @@
    "clue": {
     "text": "Love, meeting returning hero, is lyrical",
     "enumeration": "4"
+   },
+   "solution": "ODIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lyrical",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meeting",
+       "at": 6,
+       "note": "meeting means coming up against, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, so it gives O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 14,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hero",
+         "at": 24,
+         "gives": "CID",
+         "note": "the Cid was a medieval Spanish champion, the subject of epic poems and plays"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweetheart's reunion with a homecoming warrior is pure poetry.",
+     "definitionFit": "An ode is a lyric poem, and this is the adjective formed from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -254,6 +921,60 @@
    "clue": {
     "text": "The aged beginning to retire in an isolated spot that's handy",
     "enumeration": "6"
+   },
+   "solution": "ADROIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "handy",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an isolated spot",
+       "at": 32,
+       "gives": "AIT",
+       "note": "an ait is a small island, especially in a river"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to retire",
+         "at": 19,
+         "note": "to retire is to go back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The aged beginning",
+         "at": 0,
+         "gives": "ORD",
+         "note": "ord is an obsolete word for a beginning; 'aged' signals that it is old"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people are starting to give up work somewhere remote but convenient.",
+     "walkthrough": "'The aged' looks like old people and 'beginning' like a verb; together they ask for an old noun meaning a start.",
+     "definitionFit": "Someone handy is skilful and quick with their hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aged"
+    }
    }
   },
   {
@@ -267,6 +988,51 @@
    "clue": {
     "text": "Mountain formation makes English regions so varied",
     "enumeration": "10"
+   },
+   "solution": "OROGENESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain formation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "varied",
+       "at": 44,
+       "note": "varied means changed about, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 25,
+       "gives": "E"
+      },
+      {
+       "words": "regions",
+       "at": 33,
+       "note": "used letter for letter"
+      },
+      {
+       "words": "so",
+       "at": 41,
+       "note": "used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hills and peaks give the parts of England their different characters.",
+     "walkthrough": "'So varied' reads as 'very different', but 'so' is part of the material and only 'varied' is the signal.",
+     "definitionFit": "The geological term for the building of ranges, from Greek words for mountain and birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -280,6 +1046,45 @@
    "clue": {
     "text": "Iron bar nearly does for the baboon",
     "enumeration": "7"
+   },
+   "solution": "MANDRIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iron bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nearly does for",
+       "at": 9,
+       "note": "something that nearly does falls just short, so the final letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the baboon",
+       "at": 25,
+       "gives": "MANDRILL",
+       "note": "a mandrill is a large West African monkey with a brightly coloured face"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy metal rod almost kills a monkey.",
+     "walkthrough": "'Does for' suggests killing, but the clue means that most of the animal's name will do.",
+     "definitionFit": "The word can mean a miner's pick, a lathe shaft or a metal rod around which work is shaped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "does"
+    }
    }
   },
   {
@@ -293,6 +1098,59 @@
    "clue": {
     "text": "High priest, one attending a king in progress",
     "enumeration": "5"
+   },
+   "solution": "AARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High priest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attending",
+       "at": 17,
+       "note": "attending means being beside, so one piece stands next to the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "A",
+       "note": "one can be replaced by the indefinite article a"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      },
+      {
+       "words": "king",
+       "at": 29,
+       "gives": "R",
+       "note": "R is the abbreviation for rex, Latin for king"
+      },
+      {
+       "words": "in progress",
+       "at": 34,
+       "gives": "ON",
+       "note": "something in progress is on, as a match or a show may be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior cleric accompanies a monarch on a royal tour.",
+     "walkthrough": "A 'progress' is a monarch's ceremonial journey, which is what the surface suggests; here 'in progress' simply means under way.",
+     "definitionFit": "In the Bible he is the brother of Moses and the first to hold that office for the Israelites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
    }
   },
   {
@@ -306,6 +1164,35 @@
    "clue": {
     "text": "*… exciting pony-treks at the crack of dawn",
     "enumeration": "5"
+   },
+   "solution": "STEAK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "exciting pony-treks at the crack of dawn",
+         "at": 3,
+         "gives": "EKSAT",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last five of 'pony-treks at'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure offers thrilling rides on horseback as the sun comes up.",
+     "definitionFit": "This is a thick slice of meat, often beef, for grilling or frying, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -319,6 +1206,60 @@
    "clue": {
     "text": "A god repelled by the row of wading-birds",
     "enumeration": "7"
+   },
+   "solution": "RALLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of wading-birds",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 15,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "repelled",
+         "at": 6,
+         "note": "repelled means driven back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A god",
+         "at": 0,
+         "gives": "LAR",
+         "note": "a lar was a Roman god of the household"
+        }
+       ]
+      },
+      {
+       "words": "the row",
+       "at": 18,
+       "gives": "LINE",
+       "note": "a row of things is a line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity cannot stand the racket made by herons and the like.",
+     "walkthrough": "'Row' suggests a noisy din in the surface, but it is the orderly sort that rhymes with 'go'.",
+     "definitionFit": "The adjective belongs to the rail family, which includes crakes and coots, birds of marsh and water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -332,6 +1273,35 @@
    "clue": {
     "text": "*… all completely free within the camp's bounds",
     "enumeration": "4"
+   },
+   "solution": "SAMP",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "all completely free within the camp's bounds",
+         "at": 3,
+         "gives": "AMPS",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last four of 'camp's'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure boasts that a holiday camp makes no extra charges.",
+     "definitionFit": "This is an American dish of coarsely ground maize, or the porridge made from it, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -345,6 +1315,55 @@
    "clue": {
     "text": "Police do a manoeuvre that's foxy",
     "enumeration": "9"
+   },
+   "solution": "ALOPECOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foxy",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "manoeuvre",
+         "at": 12,
+         "note": "to manoeuvre is to move things about, so the letters change position"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Police",
+         "at": 0,
+         "note": "used letter for letter"
+        },
+        {
+         "words": "do",
+         "at": 7,
+         "note": "used letter for letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers carry out a cunning operation.",
+     "walkthrough": "'Foxy' suggests cunning tactics, but it is meant literally: like the animal.",
+     "definitionFit": "It is a zoological adjective from the Greek for fox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foxy"
+    }
    }
   },
   {
@@ -358,6 +1377,41 @@
    "clue": {
     "text": "Student receiving allowance — six rand",
     "enumeration": "5"
+   },
+   "solution": "SIZER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Student receiving allowance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "six",
+       "at": 30,
+       "gives": "SIZE",
+       "note": "size is an old spelling of sice, the number six on dice"
+      },
+      {
+       "words": "rand",
+       "at": 34,
+       "gives": "R",
+       "note": "R is the abbreviation for rand, the South African currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate gets a small grant in South African money.",
+     "walkthrough": "The dash suggests that 'six rand' is the amount of the grant, but those two words are the building materials.",
+     "definitionFit": "At Cambridge or Trinity College, Dublin, this was a poorer undergraduate given help with food and fees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "six"
+    }
    }
   },
   {
@@ -371,6 +1425,58 @@
    "clue": {
     "text": "A sovereign installed in God's estates",
     "enumeration": "5"
+   },
+   "solution": "UDALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "estates",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "installed in",
+       "at": 12,
+       "note": "installed in means placed within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "God's",
+       "at": 25,
+       "gives": "UDS",
+       "note": "uds is an archaic form of God's, once used in oaths"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "sovereign",
+         "at": 2,
+         "gives": "L",
+         "note": "a sovereign is a gold coin worth one pound, and L stands for a pound"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is enthroned over holy lands.",
+     "walkthrough": "The 'sovereign' is money rather than a monarch.",
+     "definitionFit": "These are freehold lands in Orkney and Shetland, held without a feudal superior under old Norse law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sovereign"
+    }
    }
   },
   {
@@ -384,6 +1490,47 @@
    "clue": {
     "text": "Small rope long immersed in sea",
     "enumeration": "7"
+   },
+   "solution": "MARLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small rope",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "immersed in",
+       "at": 16,
+       "note": "immersed in means plunged into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea",
+       "at": 28,
+       "gives": "MARINE",
+       "note": "marine means of the sea, as in sea creatures"
+      },
+      {
+       "words": "long",
+       "at": 11,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short length of cord has been under water for ages.",
+     "walkthrough": "'Long' reads as a stretch of time, but it only supplies an abbreviation.",
+     "definitionFit": "Sailors wind this thin cord round a larger one to protect it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -397,6 +1544,58 @@
    "clue": {
     "text": "See a humming-bird pass, one with a broken rib",
     "enumeration": "7"
+   },
+   "solution": "COLIBRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a humming-bird",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pass",
+       "at": 19,
+       "gives": "COL",
+       "note": "a col is a pass between mountain peaks"
+      },
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 36,
+         "note": "broken means in pieces, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rib",
+         "at": 43,
+         "note": "used letter for letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch an injured tiny bird fly by.",
+     "walkthrough": "'Pass' looks like a verb of flight, but it is a noun: a way through mountains.",
+     "definitionFit": "The word reached English through French and Spanish as a name for these tiny hovering birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -410,6 +1609,35 @@
    "clue": {
     "text": "*… sure to make your neighbours in suburbia jealous",
     "enumeration": "10"
+   },
+   "solution": "BEAUJOLAIS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "sure to make your neighbours in suburbia jealous",
+         "at": 3,
+         "gives": "BIAJEALOUS",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last ten of 'suburbia jealous'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure says your holiday will be the envy of the street back home.",
+     "definitionFit": "This is a light, fruity red wine from a district of eastern France, so it is an item of drink."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -423,6 +1651,36 @@
    "clue": {
     "text": "*… out of the ordinary scenic beauty",
     "enumeration": "3"
+   },
+   "solution": "RAY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "out of the ordinary scenic beauty",
+         "at": 3,
+         "gives": "ARY",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is the last three of 'ordinary'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure praises unusually lovely views.",
+     "walkthrough": "A run across 'the ordinary' would also give ROE, but the crossing letters rule that out.",
+     "definitionFit": "This is a flat-bodied sea fish related to the skate, often eaten, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -436,6 +1694,30 @@
    "clue": {
     "text": "Necessitated cut, in the past",
     "enumeration": "8"
+   },
+   "solution": "ENTAILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Necessitated",
+      "at": 0,
+      "meaning": "involved something as an unavoidable result, as a plan may involve hard work"
+     },
+     {
+      "text": "cut, in the past",
+      "at": 13,
+      "meaning": "carved: an obsolete sense of the verb, which 'in the past' signals"
+     }
+    ],
+    "explanation": {
+     "surface": "Spending reductions were once unavoidable.",
+     "walkthrough": "'In the past' tells you that the second sense is an obsolete one, not only that the verb is in the past tense.",
+     "definitionFit": "The everyday sense is brought about as a consequence; the obsolete one is carved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -449,6 +1731,37 @@
    "clue": {
     "text": "*… join the Prince for cocktails at the palace",
     "enumeration": "4"
+   },
+   "solution": "PEAL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "join the Prince for cocktails at the palace",
+         "at": 3,
+         "gives": "EPAL",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is four, across the join in 'the palace'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure offers evening drinks with royalty.",
+     "walkthrough": "'Cocktails' suggests a drink, but the item concealed is a fish.",
+     "definitionFit": "This is a dialect name for a grilse, a young salmon, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktails"
+    }
    }
   },
   {
@@ -462,6 +1775,36 @@
    "clue": {
     "text": "*… escaping the hubbub, laze in a gondola",
     "enumeration": "10"
+   },
+   "solution": "ZABAGLIONE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "escaping the hubbub, laze in a gondola",
+         "at": 3,
+         "gives": "BLAZEINAGO",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is ten, starting with the last of 'hubbub'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure suggests drifting along a Venetian canal, away from the noise.",
+     "walkthrough": "The rare Z of 'laze' is the best clue to where the run lies.",
+     "definitionFit": "This is a frothy Italian dessert of egg yolks, sugar and Marsala wine, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -475,6 +1818,41 @@
    "clue": {
     "text": "Is a riot in novel process of brilliant colour changes",
     "enumeration": "9"
+   },
+   "solution": "IRISATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "process of brilliant colour changes",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "novel",
+       "at": 13,
+       "note": "novel means new, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is a riot in",
+       "at": 0,
+       "note": "used letter for letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is hilariously funny while its bright hues keep shifting in an original way.",
+     "walkthrough": "'Novel' reads as describing the process, but it belongs with the words before it.",
+     "definitionFit": "It is the act of making or becoming iridescent, shimmering like a rainbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novel"
+    }
    }
   },
   {
@@ -488,6 +1866,41 @@
    "clue": {
     "text": "Agrees to memorise schedules",
     "enumeration": "8"
+   },
+   "solution": "CONFORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agrees",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to memorise",
+       "at": 7,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to learn by heart"
+      },
+      {
+       "words": "schedules",
+       "at": 19,
+       "gives": "FORMS",
+       "note": "schedules can be printed documents with blanks to be filled in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone consents to learn timetables by heart.",
+     "walkthrough": "'To memorise' runs on so smoothly from 'agrees' that the join between definition and wordplay is easy to miss.",
+     "definitionFit": "Both mean to be in accordance, as when a copy tallies with a pattern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "schedules"
+    }
    }
   },
   {
@@ -501,6 +1914,40 @@
    "clue": {
     "text": "Complex system causing difficulty and strain",
     "enumeration": "7"
+   },
+   "solution": "NETWORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complex system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "difficulty",
+       "at": 23,
+       "gives": "NET",
+       "note": "net can mean a snare, and so a difficulty that entangles someone"
+      },
+      {
+       "words": "strain",
+       "at": 38,
+       "gives": "WORK",
+       "note": "work can mean to strain or labour, as a ship does in a heavy sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complicated set-up is making life hard and stressful for its users.",
+     "definitionFit": "It is an arrangement of many interconnected parts, such as railways or computers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -514,6 +1961,66 @@
    "clue": {
     "text": "We're amphibious, primitive force, having booze up",
     "enumeration": "7"
+   },
+   "solution": "URODELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We're amphibious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 35,
+       "note": "having means possessing, so another piece is attached here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "primitive",
+       "at": 18,
+       "gives": "UR",
+       "note": "ur- is a prefix meaning original or primitive"
+      },
+      {
+       "words": "force",
+       "at": 28,
+       "gives": "OD",
+       "note": "od is a force once supposed to pervade nature, proposed by Reichenbach"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 48,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "booze",
+         "at": 42,
+         "gives": "ALE",
+         "note": "ale is an alcoholic drink"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rough troops who can fight on land or sea are enjoying a drinking session.",
+     "walkthrough": "'Amphibious' suggests marines, and 'force' an army unit; the speakers are really animals.",
+     "definitionFit": "This is the order of amphibians that keep their tails, such as newts and salamanders, so they could say this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -527,6 +2034,36 @@
    "clue": {
     "text": "*… bum-boats alongside offering bargains to passengers",
     "enumeration": "4"
+   },
+   "solution": "RAGI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "bum-boats alongside offering bargains to passengers",
+         "at": 3,
+         "gives": "RGAI",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is four, inside 'bargains'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure describes small trading boats selling cheap goods beside a cruise ship.",
+     "walkthrough": "A bum-boat is a small craft that brings goods for sale out to larger ships.",
+     "definitionFit": "This is a millet grown for its grain in India and Africa, so it is an item of food."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -540,6 +2077,47 @@
    "clue": {
     "text": "It's like a vessel, northern, sinking in a Russian river",
     "enumeration": "5"
+   },
+   "solution": "URNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a vessel",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "sinking in",
+       "at": 30,
+       "note": "sinking in means going down into, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Russian river",
+       "at": 41,
+       "gives": "URAL",
+       "note": "the Ural flows from the mountains of the same name to the Caspian Sea"
+      },
+      {
+       "words": "northern",
+       "at": 20,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some sort of ship from the north is going down in Russian waters.",
+     "walkthrough": "The 'vessel' that seems to be a ship is a container.",
+     "definitionFit": "The adjective describes something resembling an urn, a vase used for ashes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -553,6 +2131,58 @@
    "clue": {
     "text": "Cross the channel looking, initially, like an immature crab?",
     "enumeration": "5"
+   },
+   "solution": "ZOEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like an immature crab",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cross",
+       "at": 0,
+       "gives": "ZO",
+       "note": "a zo is a cross between a yak and domestic cattle"
+      },
+      {
+       "words": "the channel",
+       "at": 6,
+       "gives": "EA",
+       "note": "ea is a dialect word for a drainage channel in the Fens of eastern England"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 27,
+         "note": "initially means at the start, so the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "looking",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes the sea trip from England to France resembling a baby crustacean.",
+     "walkthrough": "'Cross the channel' looks like a trip over the water to France, but 'cross' is a noun: a hybrid animal.",
+     "definitionFit": "A zoea is a larval stage of crabs and similar crustaceans, and this is its adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Cross"
+    }
    }
   },
   {
@@ -566,6 +2196,47 @@
    "clue": {
     "text": "Household slave once even employed around square",
     "enumeration": "4"
+   },
+   "solution": "ESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Household slave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 35,
+       "note": "around means on both sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once even employed",
+       "at": 16,
+       "gives": "ENE",
+       "note": "ene is an old poetic form of even, used by Spenser; 'once' signals that it is archaic"
+      },
+      {
+       "words": "square",
+       "at": 42,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A domestic servant in bondage was at one time given jobs round a town plaza.",
+     "walkthrough": "'Once even employed' asks for a form of 'even' that used to be in use.",
+     "definitionFit": "In Anglo-Saxon England this was a servant in bondage who worked in the home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -579,6 +2250,35 @@
    "clue": {
     "text": "*… in the bush, meet kangaroos face to face",
     "enumeration": "3"
+   },
+   "solution": "KAT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "in the bush, meet kangaroos face to face",
+         "at": 3,
+         "gives": "TKA",
+         "note": "the preamble promises a jumbled run of neighbouring letters; here it is three, across the join in 'meet kangaroos'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brochure offers close encounters with Australian wildlife.",
+     "definitionFit": "This is a shrub whose leaves are chewed or brewed as a stimulating tea in East Africa and Arabia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]

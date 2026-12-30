@@ -82,6 +82,7 @@ worker_apply, hints on answers already held in apply_hints, and then both in wor
 import collections
 import contextlib
 import fcntl
+import functools
 import hashlib
 import io
 import json
@@ -503,8 +504,8 @@ def file_posts(queue):
     """Write the answers the cached blog posts give into all that `queue` holds that waits for them: the start of this is
     most of its cost. Yields each id once it is written, for the caller to commit."""
     whose = Whose()
-    for pid in dict.fromkeys(queue):
-        if whose.known(pid) != POST_GIVES or leased(pid):
+    for pid in whose.those(queue, POST_GIVES):
+        if leased(pid):
             continue
         import apply_blog_answers   # half a minute on a busy disk: only when there is something to file
         try:
@@ -532,7 +533,7 @@ def cut_pictures(queue):
     from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 
     whose, end, n = Whose(), time.monotonic() + CUT_S, 0
-    todo = [pid for pid in dict.fromkeys(queue) if whose.known(pid) == NOT_CUT]
+    todo = list(whose.those(queue, NOT_CUT))
     if not todo:
         return 0
     todo.reverse()
@@ -742,6 +743,13 @@ class Whose:
         if pid in self.memo and self.memo[pid][3:] != [file_mark(pid)]:
             del self.memo[pid]
         return self._told(pid) if pid in self.memo else None
+
+    def those(self, queue, why):
+        """The ids of `queue` whose known() is `why`, POST_GIVES or NOT_CUT: only those remembered for it are judged. To
+        tell that a memo still holds reads the puzzle's file, and `posts` and `cut`, each once a minute, read 999 files
+        of 1,114 queued to find none of theirs (2026-12-29)."""
+        noted = PAGE if why == NOT_CUT else why
+        return (pid for pid in dict.fromkeys(queue) if self.memo.get(pid, (0, ""))[1] == noted and self.known(pid) == why)
 
     def _told(self, pid):
         """What is remembered of `pid`, but for one lent with its pictures: "" once those are cut."""
@@ -1271,6 +1279,13 @@ def have(commit):
     return not gitio.run("cat-file", "-e", commit + "^{commit}", repo=REPO).returncode
 
 
+def commits_here(shas, ask=None):
+    """Those of `shas` that are commits this repo holds. `ask`: git as another folder of refs has it."""
+    said = (ask or functools.partial(gitio.out, repo=REPO, timeout=60))(
+        "cat-file", "--batch-check=%(objectname) %(objecttype)", input="".join(sha + "\n" for sha in shas))
+    return {line.split()[0] for line in said.splitlines() if line.endswith(" commit")}
+
+
 def note_master(commit):
     """Keep master as origin has it at `commit`, objects and all, for there(). No ref of this repo moves."""
     import cloud_landings
@@ -1284,9 +1299,10 @@ def note_master(commit):
 
 def _rel(pid, commit):
     """The path of `pid`'s puzzle file: as this tree has it, else as `commit` does (a puzzle this tree holds as its
-    clues alone, filed there meanwhile). IndexError when neither has one."""
+    clues alone, filed there meanwhile). IndexError when neither has one. The folder is asked, not git, which reads its
+    whole index to list one file."""
     series = pid.rpartition("-")[0]
-    return (git("ls-files", "--", f"puzzles/{series}/*/{pid}.json").split()
+    return ([str(p.relative_to(REPO)) for p in (REPO / "puzzles" / series).glob(f"*/{pid}.json")]
             or [p for p in git("ls-tree", "-r", "--name-only", commit, f"puzzles/{series}/").split()
                 if p.endswith(f"/{pid}.json")])[0]
 
@@ -1480,6 +1496,51 @@ def store(job, files):
     part.rename(dest)
 
 
+def bring(heads, burnt=()):
+    """Bring what a poll wants of origin, `heads` ({ref: its commit}, master's among them), in one fetch, objects and all,
+    and set REF + each batch of `burnt` to its branch's commit. Returns the refs whose commit is here now: what is not among
+    them is fetched by itself, and says itself why it cannot be.
+    A fetch reads the commit of each ref of the clone it runs in, hundreds that all its trees share, and offers origin
+    all their history, of which a batch's branch shares none: 64 MB for one branch of a few files (2026-12-29), once a
+    batch, for the ledger and for master. So it runs, as push_checked.sh's does, in a git folder of its own over the same
+    objects, which holds master and the batches that are out."""
+    common = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+    if not heads or (common / "shallow").exists():   # a runner's clone, with nothing in it to save
+        return set()
+    store, url = root() / "refs.git", git("remote", "get-url", "origin").strip()
+
+    def inside(*args, **how):
+        env = {**os.environ, "GIT_DIR": str(store), "GIT_OBJECT_DIRECTORY": str(common / "objects")}
+        return gitio.out("-c", "gc.auto=0", "-c", "maintenance.auto=false", *args, env=env, timeout=300, **how)
+    if not (store / "HEAD").exists():
+        gitio.out("init", "-q", "--bare", "--template=", str(store), timeout=60)
+    # Its refs are what a fetch starts from: master as the clone has it, and each batch as last fetched. Set anew each
+    # time: one left of a batch long over may name what the clone has cleared away.
+    ours = {"refs/heads/master": "refs/remotes/origin/master", **{f"refs/heads/{BRANCH}{b}": REF + b for b in burnt}}
+    named = dict(row.split() for row in git("for-each-ref", "--format=%(refname) %(objectname)",
+                                            "refs/remotes/origin/master", REF).splitlines())
+    held = inside("for-each-ref", "--format=%(refname)").split()
+    inside("update-ref", "--stdin", input="".join([f"delete {r}\n" for r in held if ours.get(r) not in named]
+                                                 + [f"update {r} {named[o]}\n" for r, o in ours.items() if o in named]))
+    if re.match(r"https?:", url):   # fetch-pack does not speak it
+        inside("fetch", "-q", "--no-write-fetch-head", "--no-tags", "--refmap=", url, *heads)
+    else:   # without the walk of every tree that came
+        inside("fetch-pack", "-q", "--thin", "--no-progress", url, *heads)
+    # One moved since it was listed may have come as its new commit alone.
+    came = commits_here(heads.values(), inside)
+    got = {ref for ref, sha in heads.items() if sha in came}
+    if new := [b for b in burnt if f"refs/heads/{BRANCH}{b}" in got]:
+        gitio.out("update-ref", "--stdin", repo=REPO, timeout=60,
+                  input="".join(f"update {REF}{b} {heads[f'refs/heads/{BRANCH}{b}']}\n" for b in new))
+    return got
+
+
+def tips():
+    """{batch: (the commit REF + batch names, its message)} of all the clone has."""
+    said = git("for-each-ref", "--format=%(refname)%00%(objectname)%00%(contents)%00", REF).split("\0")
+    return {name.strip().removeprefix(REF): (sha, text) for name, sha, text in zip(said[::3], said[1::3], said[2::3])}
+
+
 def results(ref):
     """{pid: {path: (mode, blob)}} of the results a batch's branch holds."""
     out = {}
@@ -1623,14 +1684,14 @@ def owed(now=None):
     return out * weight / puzzles if puzzles else 0.0
 
 
-def landed_there(batch, job, listed, said):
+def landed_there(batch, job, listed, said, read):
     """A result a GitHub runner has published (cloud_landings.py): on the log, what the home burn does for a puzzle it
     commits left to its shell (cloud_lane.sh cloud_published), and its lease held until this tree has it. `said` is
-    the ledger's word on it."""
+    the ledger's word on it, `read` what gives a blob's bytes."""
     import cloud_landings
     import kept_fill
     import solve_misses
-    blobs = {rel: git("cat-file", "blob", listed[rel][1]) for rel in ("base", "log") if rel in listed}
+    blobs = {rel: read(listed[rel][1]).decode() for rel in ("base", "log") if rel in listed}
     if job["solve"]:
         kept = root() / f".log-{job['ids'][0]}"
         kept.write_text(blobs.get("log", ""))
@@ -1667,18 +1728,27 @@ def release_landed():
     waits = _landed_waits()
     if not waits:
         return
+    # What this HEAD was seen not to have it lacks for good: each start of the commit a run read is compared once a HEAD.
+    looked, head = root() / "landed-looked.json", git("rev-parse", "HEAD").strip()
+    try:
+        seen = json.loads(looked.read_text())
+        seen = seen["not"] if seen["head"] == head else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        seen = {}
     here = {}
-    for base in set(waits.values()):
+    for base in {base for p, base in waits.items() if seen.get(p) != base}:
         with contextlib.suppress(subprocess.CalledProcessError):
-            here[base] = {Path(p).stem for p in git("diff", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
-    # Git is asked before the lock is taken: it is two reads a puzzle, and with 200 waiting a pick stood at the lock for minutes.
-    came = {(p, base) for p, base in waits.items() if p in here.get(base, ()) and not read_since(base, p)}
+            here[base] = {Path(p).stem for p in git("diff-tree", "-r", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
+    # Git is asked before the lock is taken, and once for them all: with 200 waiting a pick stood at the lock for minutes.
+    moved = [(base, p) for p, base in waits.items() if p in here.get(base, ())]
+    came = {(p, base) for (base, p), read in zip(moved, read_since_many(moved), strict=True) if not read}
     with locked():
         waits = _landed_waits()
         for pid in [p for p, base in waits.items() if (p, base) in came or not holds(p, LANDED)]:
             _drop(pid, LANDED)
             del waits[pid]
         _replace(root() / "landed.json", json.dumps(waits))
+    _replace(looked, json.dumps({"head": head, "not": {p: b for p, b in waits.items() if b in here or seen.get(p) == b}}))
 
 
 def fetch_batch(batch):
@@ -1687,9 +1757,9 @@ def fetch_batch(batch):
         f"+refs/heads/{BRANCH}{batch}:{REF + batch}", "refs/heads/master")
 
 
-def take_result(batch, job, listed, left=None):
+def take_result(batch, job, listed, read, left=None):
     """One pushed result home, or its puzzles back in the queue. Returns what became of it. `left` is why a GitHub
-    runner left it to home ("" when it never looked): it is on the log as back since the runner was given it."""
+    runner left it to home ("" when it never looked): it is on the log as back since the runner was given it. `read` gives a blob's bytes."""
     import failed_inputs
     ids = job["ids"]
     if not all(holds(p, batch) for p in ids):
@@ -1698,7 +1768,7 @@ def take_result(batch, job, listed, left=None):
     try:
         if len(listed) > MOST_FILES * len(ids):
             raise Refused(f"{len(listed)} files")
-        files = read_result(job, {rel: (mode, git("cat-file", "blob", blob, text=False) if mode.startswith("100") else b"")
+        files = read_result(job, {rel: (mode, read(blob) if mode.startswith("100") else b"")
                                   for rel, (mode, blob) in listed.items()})
         # A limit or the network ended the run: no verdict on the puzzle.
         if files["rc"].strip() != b"0" and failed_inputs.TRANSIENT.search(files.get("log", b"").decode("utf-8", "replace")):
@@ -1721,25 +1791,66 @@ def take_result(batch, job, listed, left=None):
 
 def poll(now=None):
     """Bring home what the open batches pushed, close the finished and the overdue, delete spent branches."""
+    blobs = gitio.Blobs(REPO)   # one git for all that is read: each one started reads the clone's pack lists again
+
+    def read(blob):
+        data = blobs.get(blob)
+        if data is None:
+            raise OSError(f"git has no blob {blob}")
+        return data
+    try:
+        _poll(now or time.time(), read)
+    finally:
+        blobs.close()
+
+
+def _poll(now, read):
     import cloud_landings
-    now = now or time.time()
     release_landed()
     recs = batches()
     if not recs:
         return
-    ledger, over = {}, []
-    if any(r.get("land") and (r.get("again") or not r.get("closed")) for r in recs.values()):
+    ledger, over, landings = {}, [], f"refs/heads/{cloud_landings.BRANCH}"
+    runners = any(r.get("land") and (r.get("again") or not r.get("closed")) for r in recs.values())
+    listed = {}
+    for row in git("ls-remote", "origin", f"refs/heads/{BRANCH}*", "refs/heads/master", landings).splitlines():
+        sha, _, ref = row.partition("\t")
+        listed[ref] = sha
+    heads = {ref.removeprefix("refs/heads/" + BRANCH): sha for ref, sha in listed.items() if ref.startswith("refs/heads/" + BRANCH)}
+    here = tips()
+
+    def lacks(batch):
+        """Whether what a batch's branch holds is wanted now, and not here."""
+        rec = recs[batch]
+        spent = rec.get("closed") and not rec.get("again")
+        return (batch in heads and heads[batch] != here.get(batch, ("",))[0]
+                and (now - rec["closed"] > KEEP_BRANCH_S if spent else heads[batch] != rec.get("sha")))
+    burnt, noted = [b for b in recs if lacks(b)], "refs/heads/master"
+    others = [ref for ref in (noted, *([landings] if runners else ())) if ref in listed]
+    held = commits_here([listed[ref] for ref in others])
+    got = {ref for ref in others if listed[ref] in held}
+    try:
+        got |= bring({ref: listed[ref] for ref in [*(r for r in others if r not in got), *(f"refs/heads/{BRANCH}{b}" for b in burnt)]}, burnt)
+    except (OSError, subprocess.SubprocessError) as e:
+        cloud_landings.unsaid("what is new could not be fetched in one go, so each is asked for", e)
+        # A poll killed in a fetch leaves its ref locks, which fail every fetch after it.
+        for folder in ("", root() / "refs.git"):
+            gitio.clear_ref_locks(REPO, folder)
+    here = tips()
+    if runners:
         try:
-            ledger, _ = cloud_landings.read()
+            ledger = cloud_landings.at(listed[landings]) if landings in got else cloud_landings.read()[0]
         except cloud_landings.UNSAID as e:
             cloud_landings.unsaid("the landing ledger could not be read, the runner's results wait", e)
             ledger = None
-    heads = {}
-    for row in git("ls-remote", "origin", f"refs/heads/{BRANCH}*", "refs/heads/master").splitlines():
-        sha, _, ref = row.partition("\t")
-        heads[ref.removeprefix("refs/heads/" + BRANCH)] = sha
-    if master := heads.pop("refs/heads/master", None):
-        note_master(master)
+    if noted in listed:
+        note_master(listed[noted])
+
+    def fetched(batch):
+        """The batch's branch, brought here as listed: by itself when it was not among the others."""
+        if here.get(batch, ("",))[0] != heads[batch]:
+            fetch_batch(batch)
+            here.update(tips())
     if ledger is not None and cloud_landings.at_cloud():
         for batch, rec in recs.items():
             # Sent as the runner's to land, but the offer did not get through: made again before home would land any.
@@ -1756,11 +1867,11 @@ def poll(now=None):
                 if not rec.get("usage"):   # a report that came after the batch was closed
                     with contextlib.suppress(subprocess.CalledProcessError):
                         if sha:
-                            fetch_batch(batch)
+                            fetched(batch)
                         record_usage(batch)
                 if sha:
                     try:
-                        fetch_batch(batch)
+                        fetched(batch)
                         keep_unlanded(batch, ref)
                     except (OSError, subprocess.CalledProcessError) as e:
                         print(f"cloud: batch {batch}: what it left is not kept yet, so its branch stays: {e}")
@@ -1778,7 +1889,7 @@ def poll(now=None):
         got, waiting, notes = set(rec.get("got", ())), 0, {}
         fresh = sha and sha != rec.get("sha")
         if fresh:
-            fetch_batch(batch)
+            fetched(batch)
         if fresh or (sha and rec.get("land")):
             lent = {j["ids"][0]: j for j in jobs_of(rec)}
             pushed = {pid: listed for pid, listed in results(ref).items() if pid in lent and pid not in got}
@@ -1790,15 +1901,15 @@ def poll(now=None):
                 there, mine, waiting = cloud_landings.sort_out(batch, rec, pushed, ledger, now)
                 notes = {k: rec[k] for k in ("seen", "nudged") if k in rec}
                 for pid, said in there.items():
-                    landed_there(batch, lent[pid], pushed[pid], said)
+                    landed_there(batch, lent[pid], pushed[pid], said, read)
                     got.update(lent[pid]["ids"])
             for pid, left in mine.items():
-                what = take_result(batch, lent[pid], pushed[pid], left)
+                what = take_result(batch, lent[pid], pushed[pid], read, left)
                 got.update(lent[pid]["ids"])
                 if what != "home":
                     print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
         moved = int(now) if fresh or "moved" not in rec else rec["moved"]
-        done = bool(sha) and "\nCloud-Report: " in git("log", "-1", "--format=%B", ref)
+        done = bool(sha) and "\nCloud-Report: " in here.get(batch, ("", ""))[1]
         recorded = done and not rec.get("usage") and record_usage(batch)
         with locked():
             # Read again: a pick or a send may have written it since.
@@ -1941,10 +2052,27 @@ def file_readings(folder, pids):
 def read_since(base, pid):
     """Whether all that changed on `pid`'s file from `base` to HEAD is that its preamble has been read: then what a run
     wrote on it since `base` is still about this puzzle, and is judged by the reading that stands."""
+    return read_since_many([(base, pid)])[0]
+
+
+def read_since_many(pairs):
+    """read_since() of each (base, pid) of `pairs`, their files read by one git."""
+    rels = []
+    for _, pid in pairs:
+        try:
+            rels.append(_rel(pid, "HEAD"))
+        except UNREAD:
+            rels.append(None)
+    data = iter(gitio.blobs([f"{rev}:{rel}" for (base, _), rel in zip(pairs, rels, strict=True) if rel for rev in (base, "HEAD")],
+                            repo=REPO, timeout=300))
+    return [bool(rel) and _read_alone(next(data), next(data)) for rel in rels]
+
+
+def _read_alone(was, now):
+    """Whether a puzzle file's bytes `now` are `was`, None for no file, with nothing more than its preamble read."""
     try:
-        rel = _rel(pid, "HEAD")
-        was, now = _at(base, rel), _at("HEAD", rel)
-    except UNREAD:
+        was, now = json.loads(was), json.loads(now)
+    except (TypeError, ValueError):
         return False
     if now.get("fullSquares") == [] and "fullSquares" not in was:   # what a reading that grants it leaves (full_squares.carry)
         del now["fullSquares"]

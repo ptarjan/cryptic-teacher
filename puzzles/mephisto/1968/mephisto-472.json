@@ -29,8 +29,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 80 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "RIPPER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "RANGE",
+    "sure": 96,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "SCHOOL",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "TRAP",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "SISTER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +76,31 @@
    "clue": {
     "text": "Jack — though he was a murderer — was an otherwise splendid chap!",
     "enumeration": "6"
+   },
+   "solution": "RIPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jack — though he was a murderer",
+      "at": 0,
+      "meaning": "the unidentified Whitechapel killer of 1888 was nicknamed Jack the …"
+     },
+     {
+      "text": "an otherwise splendid chap",
+      "at": 38,
+      "meaning": "old British slang for an excellent person or thing"
+     }
+    ],
+    "explanation": {
+     "surface": "A man called Jack was a fine fellow in every way apart from his habit of killing people.",
+     "walkthrough": "The dated slang sense, someone first-rate, is the less familiar half.",
+     "definitionFit": "The Victorian killer Jack had this nickname, and the same word was old slang for a first-rate fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "splendid"
+    }
    }
   },
   {
@@ -56,6 +114,66 @@
    "clue": {
     "text": "Country which gets the wind up when an American ship enters it!",
     "enumeration": "6"
+   },
+   "solution": "RUSSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enters",
+       "at": 53,
+       "note": "enters means goes in, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 14,
+         "note": "gets goes with the later 'up': to get something up is to raise it"
+        },
+        {
+         "text": "up",
+         "at": 28,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the wind",
+         "at": 19,
+         "gives": "AIR",
+         "note": "wind is air in motion"
+        }
+       ]
+      },
+      {
+       "words": "an American ship",
+       "at": 36,
+       "gives": "USS",
+       "note": "USS, for United States Ship, stands before the names of American naval vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation panics when a US naval vessel sails into its waters.",
+     "walkthrough": "To 'get the wind up' is British slang for becoming alarmed; here it must be taken literally.",
+     "definitionFit": "This is the largest nation in the world by area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -69,6 +187,58 @@
    "clue": {
     "text": "Capital to which no heirs can be found goes to a religious group",
     "enumeration": "12"
+   },
+   "solution": "PARISHIONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a religious group",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to which",
+       "at": 8,
+       "note": "to which says that something further is joined on to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Capital",
+       "at": 0,
+       "gives": "PARIS",
+       "note": "Paris is the capital of France"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "can be found",
+         "at": 26,
+         "note": "can be found suggests that a word is there to be discovered by rearranging the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no heirs",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich person without family leaves a fortune to a church.",
+     "walkthrough": "'Capital' with 'heirs' suggests an inheritance, but it is a city.",
+     "definitionFit": "These are the people who belong to one church district under its priest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -82,6 +252,31 @@
    "clue": {
     "text": "In a row one has to take sides",
     "enumeration": "5"
+   },
+   "solution": "RANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a row",
+      "at": 3,
+      "meaning": "a line of things, such as mountains"
+     },
+     {
+      "text": "to take sides",
+      "at": 17,
+      "meaning": "to align yourself with one party or another"
+     }
+    ],
+    "explanation": {
+     "surface": "When people quarrel you have to support one party or the other.",
+     "walkthrough": "'Row' looks like a quarrel because of 'take sides', but it is a line.",
+     "definitionFit": "A row of mountains is one, and the verb can mean to place yourself with or against a party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -95,6 +290,30 @@
    "clue": {
     "text": "Troop-train",
     "enumeration": "6"
+   },
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Troop",
+      "at": 0,
+      "meaning": "a company or large group, as of whales or fish"
+     },
+     {
+      "text": "train",
+      "at": 6,
+      "meaning": "to teach or drill, a verb here"
+     }
+    ],
+    "explanation": {
+     "surface": "Soldiers are being carried by rail.",
+     "walkthrough": "The hyphen makes one railway vehicle of two separate words; split it there and 'train' becomes a verb.",
+     "definitionFit": "A troop can be a group of animals such as whales, and to train is to teach or discipline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    }
    }
   },
   {
@@ -108,6 +327,42 @@
    "clue": {
     "text": "Scottish crams set up petty quarrels",
     "enumeration": "5"
+   },
+   "solution": "STAPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish crams",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "set up",
+       "at": 15,
+       "note": "in a down clue, set up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "petty quarrels",
+       "at": 22,
+       "gives": "SPATS",
+       "note": "spats are minor squabbles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Last-minute study sessions in Scotland led to silly arguments.",
+     "walkthrough": "'Scottish' signals a dialect word, and 'crams' is a verb about stuffing, not exam revision.",
+     "definitionFit": "In Scots this verb means stuffs or packs tightly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crams"
+    }
    }
   },
   {
@@ -121,6 +376,41 @@
    "clue": {
     "text": "Those who live in dwellings with outhouses and sheds eat more excessively!",
     "enumeration": "12"
+   },
+   "solution": "HOMESTEADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who live in dwellings with outhouses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "excessively",
+       "at": 62,
+       "note": "excessively suggests going wildly beyond normal order, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sheds eat more",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with outbuildings and garden huts are becoming greedier at the table.",
+     "walkthrough": "'Outhouses and sheds' looks like one list of buildings, but the definition stops between them.",
+     "definitionFit": "Such a dwelling is a farmhouse together with its outbuildings, and these are the people who occupy it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sheds"
+    }
    }
   },
   {
@@ -134,6 +424,41 @@
    "clue": {
     "text": "He lets a female's sorrows take him in",
     "enumeration": "6"
+   },
+   "solution": "LESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He lets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "take him in",
+       "at": 27,
+       "note": "to take someone in is to hold them within, so the answer lies inside the clue's own words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a female's sorrows",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man allows a sad woman to deceive him.",
+     "walkthrough": "'Lets' looks like 'allows', but it is about property.",
+     "definitionFit": "He is the landlord, who grants a tenant the use of property for rent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lets"
+    }
    }
   },
   {
@@ -147,6 +472,45 @@
    "clue": {
     "text": "A name is not required for issues of this kind",
     "enumeration": "10"
+   },
+   "solution": "EMANATIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "issues",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "required for",
+       "at": 14,
+       "note": "what is required for something is the raw material needed to make it, so letters are supplied for rebuilding"
+      },
+      {
+       "text": "of this kind",
+       "at": 34,
+       "note": "of this kind says the material takes another form, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A name is not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some publications can be brought out anonymously.",
+     "walkthrough": "'Not' looks as if it cancels the name, but it is part of the raw material.",
+     "definitionFit": "Issues here are things that flow out from a source, such as gases or rays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issues"
+    }
    }
   },
   {
@@ -160,6 +524,48 @@
    "clue": {
     "text": "Offhand speeches which are made without preparation but have point",
     "enumeration": "10"
+   },
+   "solution": "EXTEMPORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Offhand speeches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but have",
+       "at": 52,
+       "note": "have shows that one piece possesses another, which is added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made without preparation",
+       "at": 27,
+       "gives": "EXTEMPORE",
+       "note": "extempore means spoken or done on the spur of the moment"
+      },
+      {
+       "words": "point",
+       "at": 61,
+       "gives": "S",
+       "note": "S is south, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Improvised talks can still be to the point.",
+     "walkthrough": "'Have point' suggests a talk worth hearing, but the point is on a compass.",
+     "definitionFit": "As an old noun, the word means an impromptu talk, so the plural matches 'speeches'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -173,6 +579,41 @@
    "clue": {
     "text": "Plants with spiky shoots — including the pennyroyal",
     "enumeration": "10"
+   },
+   "solution": "SPEARMINTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spiky shoots",
+       "at": 12,
+       "gives": "SPEAR",
+       "note": "a spear is a pointed shoot, as of asparagus; the clue has the plural for a single word"
+      },
+      {
+       "words": "including the pennyroyal",
+       "at": 27,
+       "gives": "MINTS",
+       "note": "mints are the family of herbs to which pennyroyal belongs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener lists some prickly herbs.",
+     "walkthrough": "The clue comes close to describing the whole answer, since these are themselves herbs of pennyroyal's family.",
+     "definitionFit": "These are common aromatic garden herbs, used in sauce and chewing gum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shoots"
+    }
    }
   },
   {
@@ -186,6 +627,48 @@
    "clue": {
     "text": "Market-place to which a married woman — but not a mother — goes",
     "enumeration": "4"
+   },
+   "solution": "TRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Market-place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 40,
+       "note": "but not rules something out, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a married woman",
+       "at": 22,
+       "gives": "MATRON",
+       "note": "a matron is a married woman, especially a dignified older one"
+      },
+      {
+       "words": "a mother",
+       "at": 48,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A childless wife does her shopping at the market.",
+     "walkthrough": "The answer is an old Scottish word, the sort of vocabulary this dictionary-based puzzle enjoys.",
+     "definitionFit": "In Scotland this was the public weighing machine, and so the square where trading was done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother"
+    }
    }
   },
   {
@@ -199,6 +682,31 @@
    "clue": {
     "text": "Gin — motorists should beware of it when driving!",
     "enumeration": "4"
+   },
+   "solution": "TRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gin",
+      "at": 0,
+      "meaning": "a gin is a snare for catching animals"
+     },
+     {
+      "text": "motorists should beware of it when driving",
+      "at": 6,
+      "meaning": "police set one to catch drivers who go too fast"
+     }
+    ],
+    "explanation": {
+     "surface": "Drivers are told not to drink spirits before getting behind the wheel.",
+     "walkthrough": "The clue sounds like advice about drinking, but this gin is not in a glass.",
+     "definitionFit": "A gin is a device for catching animals, and police use a radar one to catch speeding drivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Gin"
+    }
    }
   },
   {
@@ -212,6 +720,43 @@
    "clue": {
     "text": "Fighting? Yes, and it almost sounds as if it's a relief",
     "enumeration": "4"
+   },
+   "solution": "ARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ARMS",
+     "indicators": [
+      {
+       "text": "it almost sounds as if it's",
+       "at": 19,
+       "note": "almost sounds as if says the word heard is only nearly the same as the one written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a relief",
+       "at": 47,
+       "gives": "ALMS",
+       "note": "alms are gifts given for the relief of the poor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds a brawl almost a welcome release.",
+     "walkthrough": "The setter's 'almost' admits that the two words are near in sound, not identical.",
+     "definitionFit": "To take up weapons is to go to war, so the word stands for warfare or soldiering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relief"
+    }
    }
   },
   {
@@ -225,6 +770,70 @@
    "clue": {
     "text": "Opening for a sleeve? Yes, it may be, provided it covers the front of the cuff",
     "enumeration": "4"
+   },
+   "solution": "SCYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening for a sleeve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "provided it covers",
+       "at": 38,
+       "note": "to cover something is to surround it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "it may be",
+         "at": 27,
+         "note": "may be suggests a possible other form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yes",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 61,
+         "note": "the front of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the cuff",
+         "at": 70,
+         "gives": "C",
+         "note": "the cuff supplies the letter at its own front"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor discusses whether an armhole may reach the end of the sleeve.",
+     "walkthrough": "'Yes' looks like a mere reply, but it is material for the wordplay. The answer is a tailor's term.",
+     "definitionFit": "This is the armhole of a garment, into which the sleeve is sewn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yes"
+    }
    }
   },
   {
@@ -238,6 +847,54 @@
    "clue": {
     "text": "They support steps taken to combine in awkward conditions in the U.S.",
     "enumeration": "12"
+   },
+   "solution": "STRINGPIECES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They support steps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken",
+       "at": 19,
+       "note": "taken goes with the later 'in': something taken in is held inside something else"
+      },
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "awkward conditions in the U.S.",
+       "at": 39,
+       "gives": "STRINGS",
+       "note": "strings, as in 'no strings attached', are awkward conditions, a sense that began in America"
+      },
+      {
+       "words": "to combine",
+       "at": 25,
+       "gives": "PIECE",
+       "note": "to piece is to join or put together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans in difficulty are backing measures to work together.",
+     "walkthrough": "'Support steps' sounds like backing a policy, but these steps are the ones you climb.",
+     "definitionFit": "These are the long timbers that hold up a staircase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "steps"
+    }
    }
   },
   {
@@ -251,6 +908,42 @@
    "clue": {
     "text": "Stale froth on beer? That's right — it's short measure",
     "enumeration": "4"
+   },
+   "solution": "YEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stale froth on beer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "That's right",
+       "at": 21,
+       "gives": "YES",
+       "note": "yes is what you say to agree that something is right"
+      },
+      {
+       "words": "short measure",
+       "at": 41,
+       "gives": "T",
+       "note": "T is a short way to write ton, a measure of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker complains that a flat, foamy pint is less than full.",
+     "walkthrough": "'Short measure' suggests a pub glass not properly filled, but it is an abbreviated unit. 'Stale' marks the definition as an obsolete word.",
+     "definitionFit": "This is an obsolete spelling of yeast, the foam that rises on fermenting beer; 'stale' shows that the word is out of date."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -264,6 +957,71 @@
    "clue": {
     "text": "An ascetic one has to call back after a year",
     "enumeration": "4"
+   },
+   "solution": "YOGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ascetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 32,
+       "note": "after says that one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a year",
+       "at": 38,
+       "gives": "Y",
+       "note": "Y is the abbreviation for year"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means the letters are read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 11,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "words": "call",
+           "at": 22,
+           "gives": "GO",
+           "note": "go is the call made in cribbage by a player who cannot play a card"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You must return to see a hermit twelve months later.",
+     "walkthrough": "'Call' suggests a visit; the sense needed comes from the card game cribbage.",
+     "definitionFit": "This is a Hindu devotee who practises meditation and self-denial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "call"
+    }
    }
   },
   {
@@ -277,6 +1035,48 @@
    "clue": {
     "text": "Rushed violently forward — then back",
     "enumeration": "4"
+   },
+   "solution": "TORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rushed violently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 27,
+       "note": "then says that one piece comes next after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "forward",
+       "at": 17,
+       "gives": "TO",
+       "note": "to, as an adverb, can mean forward, as in 'to and fro'"
+      },
+      {
+       "words": "back",
+       "at": 32,
+       "gives": "RE",
+       "note": "re- is a prefix meaning back, as in 'repay'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone charged ahead and came back again.",
+     "walkthrough": "'Back' looks like an instruction to turn letters round, but it simply supplies a prefix.",
+     "definitionFit": "This is the past tense of a verb meaning to move at great speed, as in dashing down a street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -290,6 +1090,69 @@
    "clue": {
     "text": "One kind of morphia one leaves in the jar",
     "enumeration": "7"
+   },
+   "solution": "AMPHORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the jar",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one is the indefinite article, a"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kind of",
+         "at": 4,
+         "note": "kind of suggests a version of the thing, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "leaves",
+           "at": 24,
+           "note": "leaves means departs, so something is removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "morphia",
+           "at": 12
+          },
+          {
+           "words": "one",
+           "at": 20,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug user leaves some of the supply in its container.",
+     "walkthrough": "The two ones in the clue do different jobs: the first is a word, the second a numeral.",
+     "definitionFit": "This is the two-handled vessel in which Greeks and Romans kept wine or oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaves"
+    }
    }
   },
   {
@@ -303,6 +1166,46 @@
    "clue": {
     "text": "Commission to do something and not to trespass in so doing",
     "enumeration": "3"
+   },
+   "solution": "ERR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to trespass in so doing",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 31,
+       "note": "not says that something is to be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commission to do something",
+       "at": 0,
+       "gives": "ERRAND",
+       "note": "an errand is a task someone is sent to do"
+      },
+      {
+       "words": "and",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sent on a job is warned to keep off private land.",
+     "walkthrough": "'And not to trespass' reads as one instruction, but 'and' is itself what is left out.",
+     "definitionFit": "To trespass, in the old sense of the Lord's Prayer, is to sin or do wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -316,6 +1219,45 @@
    "clue": {
     "text": "Choose starting points at which conditions are most favourable",
     "enumeration": "3"
+   },
+   "solution": "OPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "starting",
+       "at": 7,
+       "note": "starting tells you to take only the opening part of a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "points at which conditions are most favourable",
+       "at": 16,
+       "gives": "OPTIMA",
+       "note": "optima are the points where conditions are best, for growth for example"
+      },
+      {
+       "gives": "IMA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pick the best places from which to begin a race.",
+     "walkthrough": "'Starting points' reads as one phrase, but 'points' begins the description of a longer word, of which half is used.",
+     "definitionFit": "To choose is to make a selection between alternatives, as in deciding for or against a scheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
    }
   },
   {
@@ -329,6 +1271,49 @@
    "clue": {
     "text": "Complete equipment which is both not in good condition and also in good condition!",
     "enumeration": "6"
+   },
+   "solution": "OUTFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and also",
+       "at": 55,
+       "note": "and also says that a second piece is added to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not in good condition",
+       "at": 33,
+       "gives": "OUT",
+       "note": "out can mean not in form, or out of order"
+      },
+      {
+       "words": "in good condition",
+       "at": 64,
+       "gives": "FIT",
+       "note": "fit means healthy and in good shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's full kit is both worn out and as good as new.",
+     "walkthrough": "The apparent contradiction is a real one: the two halves mean opposite things.",
+     "definitionFit": "This is the full set of gear or clothes needed for a particular job or occasion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
@@ -342,6 +1327,43 @@
    "clue": {
     "text": "Traffic was once held up by this old-fashioned vehicle …",
     "enumeration": "4"
+   },
+   "solution": "TRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this old-fashioned vehicle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "held up by",
+       "at": 17,
+       "note": "in a down clue, held up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Traffic was once",
+       "at": 0,
+       "gives": "MART",
+       "note": "mart is an old word for trade or bargaining, and 'traffic' can mean trade"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars used to queue behind a slow antique on the road.",
+     "walkthrough": "'Traffic' looks like cars in the street, but here it is trade, and 'was once' marks an old word for it.",
+     "definitionFit": "This is a passenger car running on rails in the street, which many British cities had scrapped by the 1960s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Traffic"
+    }
    }
   },
   {
@@ -355,6 +1377,48 @@
    "clue": {
     "text": "A mother has to go over again this marsh by the sea",
     "enumeration": "7"
+   },
+   "solution": "MAREMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this marsh by the sea",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "has to go",
+       "at": 9,
+       "note": "if one thing has another to go in it, that other piece is placed inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A mother",
+       "at": 0,
+       "gives": "MAMMA",
+       "note": "mamma is a familiar word for mother"
+      },
+      {
+       "words": "over again",
+       "at": 19,
+       "gives": "RE",
+       "note": "re- is the prefix meaning again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mum must cross the coastal bog a second time.",
+     "walkthrough": "The word is Italian: a region of Tuscany gave its name to such ground.",
+     "definitionFit": "This is low, unhealthy, swampy land on the coast, especially in Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -368,6 +1432,41 @@
    "clue": {
     "text": "… the carriage is mine — though it is in need of repair",
     "enumeration": "4"
+   },
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the carriage",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "though it is in need of repair",
+       "at": 25,
+       "note": "something in need of repair is broken or out of order, so its letters must be put right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mine",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The owner of a horse-drawn vehicle admits that it is falling apart.",
+     "walkthrough": "The dots join this to the previous clue's vehicle, so 'carriage' looks like one too; it is how a person carries themselves.",
+     "definitionFit": "Carriage can mean a person's bearing or manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -381,6 +1480,48 @@
    "clue": {
     "text": "Stop — but not now — then look, and you may see it in the sky",
     "enumeration": "6"
+   },
+   "solution": "ALTAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you may see it in the sky",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "then",
+       "at": 21,
+       "note": "then says that one piece comes next after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop — but not now",
+       "at": 0,
+       "gives": "ALT",
+       "note": "alt is an obsolete word for a halt, and 'not now' marks it as out of date"
+      },
+      {
+       "words": "look",
+       "at": 26,
+       "gives": "AIR",
+       "note": "a person's air is their look or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pause in a moment, gaze upwards, and something will appear overhead.",
+     "walkthrough": "'Not now' sounds like a delay, but it says that the word is no longer used.",
+     "definitionFit": "This is the brightest star in the constellation Aquila, the Eagle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "now"
+    }
    }
   },
   {
@@ -394,6 +1535,45 @@
    "clue": {
     "text": "Though I may be stopped I will be heard!",
     "enumeration": "4"
+   },
+   "solution": "ISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though I may be stopped",
+      "at": 0,
+      "note": "stopped means followed by a full stop, so 'I' becomes the abbreviation 'I.'"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ISLE",
+     "indicators": [
+      {
+       "text": "be heard",
+       "at": 31,
+       "note": "to be heard is to be picked up by ear, so the sound counts and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I will",
+       "at": 24,
+       "gives": "ILL",
+       "note": "these words are said aloud, and what is heard is the sound this part of the answer needs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker vows to have their say despite attempts to silence them.",
+     "walkthrough": "'Stopped' is the trick: put a full stop (a period) after the 'I' and you have a map abbreviation.",
+     "definitionFit": "The letter I with a full stop after it is the abbreviation for this piece of land surrounded by water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stopped"
+    }
    }
   },
   {
@@ -407,6 +1587,48 @@
    "clue": {
     "text": "Transgression by one who deserves hanging — but not on the gallows",
     "enumeration": "5"
+   },
+   "solution": "SCAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transgression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not on",
+       "at": 44,
+       "note": "but not on rules something out, so those letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who deserves hanging",
+       "at": 17,
+       "gives": "SCAPEGALLOWS",
+       "note": "a scapegallows is an old word for someone who has escaped hanging though deserving it"
+      },
+      {
+       "words": "the gallows",
+       "at": 55,
+       "gives": "GALLOWS",
+       "note": "the gallows is the frame used for hanging, and gives its own letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A criminal who ought to be executed commits an offence.",
+     "walkthrough": "The longer word is a rare one for a villain who has cheated the hangman.",
+     "definitionFit": "This is an archaic word for an escape from moral restraint, and so a misdeed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hanging"
+    }
    }
   },
   {
@@ -420,6 +1642,43 @@
    "clue": {
     "text": "Oral permits for members of the U.S.S.R.",
     "enumeration": "5"
+   },
+   "solution": "LETTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "members of the U.S.S.R.",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LETTS",
+     "indicators": [
+      {
+       "text": "Oral",
+       "at": 0,
+       "note": "oral means spoken, so the word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "permits",
+       "at": 5,
+       "gives": "LETS",
+       "note": "to let is to allow, so permits is a verb here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soviet citizens are given permission by word of mouth.",
+     "walkthrough": "'Permits' looks like a noun for documents. When the puzzle appeared in 1968, Latvia was part of the Soviet Union.",
+     "definitionFit": "These are the people of Latvia, which was a Soviet republic when the clue was written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "permits"
+    }
    }
   },
   {
@@ -433,6 +1692,58 @@
    "clue": {
     "text": "Even if higher than others tenders cannot be modified when nothing is excluded",
     "enumeration": "12"
+   },
+   "solution": "TRANSCENDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even if higher than others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be modified",
+       "at": 42,
+       "note": "to be modified is to be altered, so the letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "is excluded",
+         "at": 67,
+         "note": "excluded means shut out, so something is left out of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tenders cannot",
+         "at": 27
+        },
+        {
+         "words": "nothing",
+         "at": 59,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Firms may not change their bids, however expensive, once everything has been counted.",
+     "walkthrough": "'Nothing is excluded' seems to mean that everything counts, but the nothing is what goes.",
+     "definitionFit": "Something that surpasses or rises above all the rest is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -446,6 +1757,41 @@
    "clue": {
     "text": "There's always the same mix-up at the summit level!",
     "enumeration": "4"
+   },
+   "solution": "MESA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the summit level",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mix-up",
+       "at": 24,
+       "note": "a mix-up is a muddle, so the letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "same",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaders meeting at a conference always get into the same muddle.",
+     "walkthrough": "'Summit level' suggests talks between heads of government, but it is a landform.",
+     "definitionFit": "This is a flat-topped hill, so its summit is a level surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "summit"
+    }
    }
   },
   {
@@ -459,6 +1805,48 @@
    "clue": {
     "text": "Article which is given a name immediately",
     "enumeration": "4"
+   },
+   "solution": "THEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "immediately",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "which is given",
+       "at": 8,
+       "note": "a thing which is given something has that added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      },
+      {
+       "words": "a name",
+       "at": 23,
+       "gives": "N",
+       "note": "N is the abbreviation for name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object gets its title straight away.",
+     "walkthrough": "'Article' suggests an object, but it is the grammatical kind.",
+     "definitionFit": "This is an adverb of time that can mean straight after that, or at that moment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -472,6 +1860,41 @@
    "clue": {
     "text": "Text for broadcasting no longer uses the Bible",
     "enumeration": "10"
+   },
+   "solution": "SCRIPTURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Bible",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Text for broadcasting",
+       "at": 0,
+       "gives": "SCRIPT",
+       "note": "a script is the text read by a radio or television performer"
+      },
+      {
+       "words": "no longer uses",
+       "at": 22,
+       "gives": "URES",
+       "note": "ure is an obsolete word for use, so 'no longer' marks an out-of-date plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Religious broadcasters have given up quoting from the holy book.",
+     "walkthrough": "'No longer' does not cancel anything: it is the setter's way of saying that a word is obsolete.",
+     "definitionFit": "The sacred writings of Christianity are often called by this plural name, though the Bible is a single book."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uses"
+    }
    }
   },
   {
@@ -485,6 +1908,42 @@
    "clue": {
     "text": "Cloth — it is used to make a suit",
     "enumeration": "6"
+   },
+   "solution": "TISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "it is",
+       "at": 8,
+       "gives": "TIS",
+       "note": "'tis is the old or poetic contraction of it is"
+      },
+      {
+       "words": "used to make a suit",
+       "at": 14,
+       "gives": "SUE",
+       "note": "to sue is to bring a suit, a case in a court of law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tailor's material is being turned into a jacket and trousers.",
+     "walkthrough": "After 'Cloth', the suit looks like something to wear, but it is one for the lawyers.",
+     "definitionFit": "This is a finely woven, often gauzy, fabric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -498,6 +1957,34 @@
    "clue": {
     "text": "A member of a set of women of the same origin",
     "enumeration": "6"
+   },
+   "solution": "SISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A member of a set of women of the same origin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A member of a set of women of the same origin",
+       "at": 0,
+       "note": "the set is a family, and the same origin means the same parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a group of ladies all come from the same place.",
+     "walkthrough": "'Set' and 'origin' suggest a social circle from one country; think of parents instead.",
+     "definitionFit": "A female sibling shares her parents, and so her origin, with the others in the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "origin"
+    }
    }
   }
  ]

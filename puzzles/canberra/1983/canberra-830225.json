@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "27 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "POPE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "GODOWN",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "ORDERS",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "GARDENER",
+    "sure": 88,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "MOUNTAIN",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MATRON",
+    "sure": 92,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "GERMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "MORTUARY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +84,47 @@
      }
     ]
    },
+   "solution": "IMPERATIVE",
    "group": [
     "1-across",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for giving 7",
+      "at": 31,
+      "note": "7 sends you to the answer at 7 down, read as commands"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very necessary",
+       "at": 0,
+       "gives": "IMPERATIVE",
+       "note": "something very necessary is vital or urgent, which is one sense of imperative"
+      },
+      {
+       "words": "emotional state",
+       "at": 15,
+       "gives": "MOOD",
+       "note": "a mood is a temporary state of feeling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has to be in just the right frame of mind before handing over a number.",
+     "walkthrough": "7 is a cross-reference to 7 down, not a quantity. The term comes from grammar, not psychology.",
+     "definitionFit": "In grammar this is the form of the verb used for commands, such as 'Sit!' or 'Go away!'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "emotional"
+    }
+   }
   },
   {
    "number": 1,
@@ -52,6 +137,36 @@
    "clue": {
     "text": "Joint inaction? Definitely",
     "enumeration": "6"
+   },
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Definitely",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN DEED",
+     "parts": [
+      {
+       "words": "Joint inaction",
+       "at": 0,
+       "note": "'inaction' is 'in action' with its two words joined; swap 'action' for a synonym and join the words the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody has firmly agreed to do nothing at all.",
+     "walkthrough": "'Joint' does not mean 'shared' here: it says that two words have been joined up, turning activity into apparent idleness.",
+     "definitionFit": "Both words confirm a statement emphatically, as in 'yes, certainly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Joint"
+    }
    }
   },
   {
@@ -65,6 +180,34 @@
    "clue": {
     "text": "Literary cleric",
     "enumeration": "4"
+   },
+   "solution": "POPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Literary cleric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Literary cleric",
+       "at": 0,
+       "note": "a famous English poet of the early 1700s whose surname is also the title of a very senior churchman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Alexander, author of 'The Rape of the Lock', was no clergyman; only his surname belongs to the Church.",
+     "definitionFit": "Alexander Pope was a man of letters, and his surname is the title of the head of the Roman Catholic Church."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cleric"
+    }
    }
   },
   {
@@ -78,6 +221,51 @@
    "clue": {
     "text": "Recurrent order! Rubbish! Into a muddle quite easily",
     "enumeration": "8"
+   },
+   "solution": "ROTATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recurrent order!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rubbish",
+       "at": 17,
+       "gives": "ROT",
+       "note": "rot is an informal word for nonsense"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "muddle quite easily",
+         "at": 33,
+         "note": "to muddle things is to jumble them, so letters lose their proper sequence"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Into a",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fed up with repeated commands finds that they soon descend into chaos.",
+     "walkthrough": "'Into a muddle' reads as one phrase, but only its first two words are to be jumbled.",
+     "definitionFit": "When people take turns in a fixed sequence that keeps coming round again, they work in rotation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Into"
+    }
    }
   },
   {
@@ -106,10 +294,39 @@
      }
     ]
    },
+   "solution": "THEPROPERSTUDY",
    "group": [
     "4-down",
     "8-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "2's dictum as to island investigation being approprivate anthropologically?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "2's dictum as to island investigation being approprivate anthropologically?",
+       "at": 0,
+       "note": "a famous line by the poet at 2 down about what people ought to examine; its last word is also the name of an island in the Irish Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar pronounces on whether fieldwork on an island is suitable for anthropologists.",
+     "walkthrough": "The line is from 'An Essay on Man'. The Isle of Man, between England and Ireland, supplies the island. 'Approprivate' is a misprint for 'appropriate'.",
+     "definitionFit": "Alexander Pope wrote it to say humanity should examine itself; the clue pretends he was recommending research on the Isle of Man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "island"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,6 +339,64 @@
    "clue": {
     "text": "Vessels bound, I interposed, for 2's home",
     "enumeration": "7"
+   },
+   "solution": "VATICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "2's home",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interposed",
+       "at": 17,
+       "note": "interposed means placed between, so one piece goes in the middle of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "bound",
+         "at": 8,
+         "note": "bound means tied together, so two pieces are joined side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vessels",
+         "at": 0,
+         "gives": "VAT",
+         "note": "a vat is a large vessel for liquids"
+        },
+        {
+         "words": "Vessels",
+         "at": 0,
+         "gives": "CAN",
+         "note": "a can is a metal vessel, the second of the pair"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The narrator steps in as ships set off for somebody's home port.",
+     "walkthrough": "The vessels are containers, not ships. 2 refers to the answer at 2 down, taken here as the churchman and not the poet.",
+     "definitionFit": "It is the papal residence in Rome, where the churchman named at 2 down lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vessels"
+    }
    }
   },
   {
@@ -141,6 +416,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GODOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descend",
+      "at": 0,
+      "meaning": "to move to a lower level"
+     },
+     {
+      "text": "the warehouse",
+      "at": 11,
+      "meaning": "a storage building in India and East Asia"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody takes the stairs to a storeroom below.",
+     "walkthrough": "The storage sense is a word from colonial Asian trade, probably from Malay 'gudang', and has nothing to do with stairs.",
+     "definitionFit": "Moving to a lower level is to go down, and a godown is a storehouse in Asian ports."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Descend"
+    }
    }
   },
   {
@@ -154,6 +453,30 @@
    "clue": {
     "text": "Requests undertaken by clerics",
     "enumeration": "6"
+   },
+   "solution": "ORDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requests",
+      "at": 0,
+      "meaning": "what customers place when they ask for goods or a meal"
+     },
+     {
+      "text": "undertaken by clerics",
+      "at": 9,
+      "meaning": "what a person takes, described as holy, on becoming a priest"
+     }
+    ],
+    "explanation": {
+     "surface": "Members of the clergy carry out what they have been asked to do.",
+     "walkthrough": "The clue reads as one phrase, but it splits after the first word.",
+     "definitionFit": "Customers place orders when requesting goods, and those entering the priesthood take holy orders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Requests"
+    }
    }
   },
   {
@@ -180,7 +503,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "OFMANKINDISMAN"
   },
   {
    "number": 9,
@@ -193,6 +517,49 @@
    "clue": {
     "text": "Professional clientele exercise restraint in underwear",
     "enumeration": "8"
+   },
+   "solution": "PATIENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Professional clientele",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "underwear",
+       "at": 45,
+       "gives": "PANTS",
+       "note": "in British usage pants are underwear, not trousers"
+      },
+      {
+       "words": "exercise restraint",
+       "at": 23,
+       "gives": "TIE",
+       "note": "to restrain something is to tie it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Well-behaved business customers hold themselves back while wearing only their underclothes.",
+     "walkthrough": "'Exercise restraint' suggests self-control, but the restraining is done to somebody else.",
+     "definitionFit": "The people who use the services of a doctor or dentist are that professional's clients."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "restraint"
+    }
    }
   },
   {
@@ -212,6 +579,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADAMBEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overwrought",
+         "at": 16,
+         "note": "overwrought is read as 'worked over', so what it points at is turned back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deranged",
+         "at": 7,
+         "gives": "MAD",
+         "note": "deranged means mad"
+        }
+       ]
+      },
+      {
+       "words": "chronicler",
+       "at": 28,
+       "gives": "BEDE",
+       "note": "Bede was the monk who wrote a history of the English Church in the eighth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a reservation for an unhinged and highly strung historian.",
+     "walkthrough": "'Book' looks like an instruction to make a reservation, but it is a noun.",
+     "definitionFit": "This is George Eliot's first novel, published in 1859."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Book"
+    }
    }
   },
   {
@@ -225,6 +643,58 @@
    "clue": {
     "text": "A vehicle goes back into the Balkan district",
     "enumeration": "6"
+   },
+   "solution": "THRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Balkan district",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 20,
+       "note": "into shows that one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 25
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 10,
+         "note": "goes back means travels the other way, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A vehicle",
+         "at": 0,
+         "gives": "CAR",
+         "note": "a car is a vehicle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver returns to a region of south-eastern Europe.",
+     "walkthrough": "'The' looks like mere grammar, but it is one of the pieces.",
+     "definitionFit": "It is a historical region of south-eastern Europe, now split between Bulgaria, Greece and Turkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "the"
+    }
    }
   },
   {
@@ -238,6 +708,40 @@
    "clue": {
     "text": "Grandees procured weapons",
     "enumeration": "8"
+   },
+   "solution": "GRENADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapons",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "procured",
+       "at": 9,
+       "note": "procured means obtained by some effort, so the letters must be worked into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grandees",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spanish noblemen got hold of some arms.",
+     "walkthrough": "'Procured' is an unusual signal for a rearrangement: the weapons are to be got out of the noblemen.",
+     "definitionFit": "They are small bombs thrown by hand or fired from a launcher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "procured"
+    }
    }
   },
   {
@@ -251,6 +755,58 @@
    "clue": {
     "text": "Dramatic recitative, to wit one turning up in Scotland",
     "enumeration": "5"
+   },
+   "solution": "SCENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatic recitative",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to wit",
+       "at": 21,
+       "gives": "SC",
+       "note": "SC is an abbreviation of scilicet, Latin for 'that is to say'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 32,
+         "note": "in a down answer, turning up means the letters are read from bottom to top"
+        },
+        {
+         "text": "in Scotland",
+         "at": 43,
+         "note": "in Scotland says which country's dialect to use before anything is turned"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 28,
+         "gives": "ANE",
+         "note": "ane is the Scots word for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage performance is given by somebody who arrives north of the border.",
+     "walkthrough": "'In Scotland' belongs with 'one', although 'turning up' stands between them.",
+     "definitionFit": "In opera it is an elaborate solo passage in a declamatory style, often leading to an aria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wit"
+    }
    }
   },
   {
@@ -264,6 +820,59 @@
    "clue": {
     "text": "Composer gets round quietly to note cutting",
     "enumeration": "8"
+   },
+   "solution": "CHOPPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cutting",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets round",
+         "at": 9,
+         "note": "gets round means surrounds, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Composer",
+         "at": 0,
+         "gives": "CHOPIN",
+         "note": "Chopin was the Polish composer of nocturnes and mazurkas"
+        },
+        {
+         "words": "quietly",
+         "at": 20,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning quietly"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 31,
+       "gives": "G",
+       "note": "G is one of the notes of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician discreetly manages to jot down details of a newspaper clipping.",
+     "walkthrough": "'Note' looks like a verb with 'cutting' as its object, but it is a musical noun.",
+     "definitionFit": "Both describe slicing something up with a knife or an axe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -277,6 +886,31 @@
    "clue": {
     "text": "Half 10, concerned with plots and graft",
     "enumeration": "8"
+   },
+   "solution": "GARDENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half 10",
+      "at": 0,
+      "meaning": "the first word of the answer at 10 across is the name of the first man, who was put in Eden to look after it"
+     },
+     {
+      "text": "concerned with plots and graft",
+      "at": 9,
+      "meaning": "plots are pieces of ground, and graft is the joining of a shoot to another plant"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is preoccupied with conspiracies and corruption.",
+     "walkthrough": "10 is not a number to divide but the answer at 10 across. 'Plots and graft' suggests crooked politics, not flower beds.",
+     "definitionFit": "Adam tended Eden, and anybody in his job works on plots of land and grafts plants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "graft"
+    }
    }
   },
   {
@@ -290,6 +924,34 @@
    "clue": {
     "text": "Big Ben?",
     "enumeration": "8"
+   },
+   "solution": "MOUNTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big Ben?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Big Ben?",
+       "at": 0,
+       "note": "in Scotland a ben is a high peak, as in Ben Nevis, so think of landscape and not of London"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Everybody thinks of the bell and clock tower at the Houses of Parliament in London.",
+     "definitionFit": "'Ben' is a Scottish word for a high peak, so a big one is a towering summit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ben"
+    }
    }
   },
   {
@@ -303,6 +965,64 @@
    "clue": {
     "text": "Ring redhead at home (01000) in bed in S. America",
     "enumeration": "7"
+   },
+   "solution": "ORINOCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in bed in S. America",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 8,
+         "note": "the head of the word 'red' is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "at home",
+       "at": 13,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "01000",
+       "at": 22,
+       "gives": "OCO",
+       "note": "split it as 0, 100, 0: each nought looks like the letter O, and C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Phone a ginger-haired friend who is still asleep in South America.",
+     "walkthrough": "The figures look like a dialling code, but they are split into three numbers. The bed is not one for sleeping in.",
+     "definitionFit": "It is a great river of Venezuela and Colombia, and a river lies in its bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -316,6 +1036,35 @@
    "clue": {
     "text": "The very woman to compose a chap with a bit of internal upset",
     "enumeration": "6"
+   },
+   "solution": "MATRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The very woman to compose a chap with a bit of internal upset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The very woman to compose a chap with a bit of internal upset",
+       "at": 0,
+       "note": "compose means calm, and internal upset is a stomach complaint: think of who is in charge on a hospital ward or in a school sickroom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female writer is ideal for creating a male character who is secretly troubled.",
+     "walkthrough": "'Compose' and 'upset' both look like signals to rearrange letters, but here they mean soothe and illness.",
+     "definitionFit": "She is the senior nurse in a hospital or school, who would settle a man with a stomach ache."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "compose"
+    }
    }
   },
   {
@@ -329,6 +1078,42 @@
    "clue": {
     "text": "It's time one defined the age of 25 and 2",
     "enumeration": "8"
+   },
+   "solution": "AUGUSTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defined the age of 25 and 2",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "AUGUST",
+       "note": "August is a month, a stretch of time"
+      },
+      {
+       "words": "one",
+       "at": 10,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks the moment has come to state how old a young adult and a toddler are.",
+     "walkthrough": "The figures are not years: they refer to the poets at 25 across and 2 down.",
+     "definitionFit": "English literature of the time of Dryden and Pope is given this label, after the great age of Latin poetry under the emperor Augustus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -342,6 +1127,29 @@
    "clue": {
     "text": "National composer",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0,
+      "meaning": "a citizen of a particular country, here one whose capital is Berlin"
+     },
+     {
+      "text": "composer",
+      "at": 9,
+      "meaning": "Edward, who wrote the operetta 'Merrie England'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The composer is Sir Edward, British despite his surname.",
+     "definitionFit": "A citizen of Germany is one national, and Edward German wrote light operas such as 'Merrie England'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "National"
+    }
    }
   },
   {
@@ -355,6 +1163,47 @@
    "clue": {
     "text": "Sanctimonious match hundreds sympathised with",
     "enumeration": "6"
+   },
+   "solution": "PITIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sympathised with",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sanctimonious",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is British slang for smugly pious"
+      },
+      {
+       "words": "match",
+       "at": 14,
+       "gives": "TIE",
+       "note": "a tie is a sports fixture, especially in a cup competition"
+      },
+      {
+       "words": "hundreds",
+       "at": 20,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, which is several hundreds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators in great numbers felt for the teams in a self-righteous sporting contest.",
+     "walkthrough": "'Hundreds' would usually suggest a run of Cs, but here one numeral stands for five of them.",
+     "definitionFit": "To have felt sorry for someone is to have shown them compassion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -368,6 +1217,35 @@
    "clue": {
     "text": "A building of passing importance.",
     "enumeration": "8"
+   },
+   "solution": "MORTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A building of passing importance.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A building of passing importance.",
+       "at": 0,
+       "note": "passing is a gentle word for dying, so the building matters to those who have passed away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of architecture matters only for a short while.",
+     "walkthrough": "'Passing importance' normally means something that will soon cease to matter.",
+     "definitionFit": "It is where dead bodies are kept before burial, so it matters once somebody has passed on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "passing"
+    }
    }
   },
   {
@@ -380,7 +1258,8 @@
    "length": 4,
    "clue": {
     "text": "See 1 across"
-   }
+   },
+   "solution": "MOOD"
   },
   {
    "number": 23,
@@ -393,6 +1272,59 @@
    "clue": {
     "text": "Raider finds a thousand and more in a lake",
     "enumeration": "8"
+   },
+   "solution": "COMMANDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lake",
+       "at": 36,
+       "gives": "COMO",
+       "note": "Como is a lake in northern Italy"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a thousand",
+         "at": 13,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand"
+        },
+        {
+         "words": "and more",
+         "at": 24,
+         "gives": "AND",
+         "note": "what is more than the thousand here is the word 'and' itself, added on after it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plunderer discovers a large hoard of treasure under the water.",
+     "walkthrough": "'And more' suggests an even larger number, but it only tells you to carry on with the word 'and'.",
+     "definitionFit": "This is a soldier trained to make surprise attacks on enemy territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -406,6 +1338,50 @@
    "clue": {
     "text": "Somehow annoy English unidentified person",
     "enumeration": "6"
+   },
+   "solution": "ANYONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unidentified person",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Somehow",
+         "at": 0,
+         "note": "somehow means in one way or another, so the letters may be put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "annoy",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 14,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mysterious stranger manages to irritate the people of England.",
+     "walkthrough": "'English' looks as if it describes the stranger, but it belongs with the letters to be rearranged.",
+     "definitionFit": "The word refers to a person without saying who, as in 'Is there somebody at home?'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "English"
+    }
    }
   },
   {
@@ -425,6 +1401,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JOHNDRYDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "epistoler",
+       "at": 9,
+       "gives": "JOHN",
+       "note": "John is named as the writer of three New Testament epistles, or letters"
+      },
+      {
+       "words": "uninteresting",
+       "at": 20,
+       "gives": "DRY",
+       "note": "dry means dull, as of a lecture"
+      },
+      {
+       "words": "study",
+       "at": 37,
+       "gives": "DEN",
+       "note": "a den is a private room for work or reading"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse and letters is too dull to be worth reading at school.",
+     "walkthrough": "'Uninteresting to study' sounds like a verdict on the writer, but 'study' is a room.",
+     "definitionFit": "He was England's first Poet Laureate, author of 'Absalom and Achitophel'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   }
  ]

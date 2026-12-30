@@ -508,9 +508,9 @@ check("every typed dotted line has two agreeing readings", all(
     len(r) == 2 and r[0] == r[1] for r in file_typed_pages.seen_dotted().values()))
 
 # A blank area lies on black cells, a drawn line on the grid.
-def shape_faults(base=LISTED, **keys):
-    """(the CELLS faults, the schema's faults) of `base` with `keys`."""
-    flags, puzzle = [], {**base, **keys}
+def shape_faults(**keys):
+    """(the CELLS faults, the schema's faults) of LISTED with `keys`."""
+    flags, puzzle = [], {**LISTED, **keys}
     pi.check_extra_cells(puzzle, flags)
     return ([why for _, _, why in flags],
             [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if any(k in why for k in keys)])
@@ -536,8 +536,11 @@ check("a side the grid has not, and a side with nothing on it, are refused by th
 check("edge labels on a round grid are flagged",
       "board" in str(pi.edge_faults({**LISTED, "board": {"shape": "round"}, "edgeLabels": NESW})))
 # A page that prints no entry numbers, and so names no square by one.
-check("a grid may print no numbers",
-      shape_faults({k: v for k, v in LISTED.items() if k != "squareLabels"}, noNumbers=True) == ([], []))
+# LISTED without the numbers it prints, which `noNumbers` says a page has none of
+UNNUMBERED = {k: v for k, v in LISTED.items() if k != "squareLabels"}
+unnumbered = []
+pi.check_extra_cells({**UNNUMBERED, "noNumbers": True}, unnumbered)
+check("a grid may print no numbers", unnumbered == [] and shape_faults(noNumbers=True)[1] == [])
 check("but not beside printed names", "`noNumbers`" in str(shape_faults(noNumbers=True, squareLabels=[[""] * 4] * 4)[0]))
 # A letter printed in a square of no light, which bars shut in on every side or not.
 BOXED = {"id": "boxed-1", "dimensions": {"cols": 3, "rows": 3}, "marked": [{"x": 1, "y": 1, "text": "A"}],
@@ -559,7 +562,7 @@ def labelled(label):
 
 
 check("a label of the clue's number and what is printed about it passes",
-      all(labelled(label) == [] for label in ("1B", "1B, 7D", "B1", "1-7", "1 back", "1 (R)")))
+      all(labelled(label) == [] for label in ("1B", "1B, 7D", "B1", "1-7", "1 back", "1 (R)", "**1", "(**1U)")))
 check("another number, or the number alone, is flagged",
       all("label without lightPaths" in str(labelled(label)) for label in ("2B", "12B", "1", "7-1", "B2")))
 MAP = {"top": {"labels": ["A", "B", "C"]}, "left": {"labels": ["1", "2", "3"]}}

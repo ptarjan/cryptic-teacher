@@ -24,7 +24,7 @@ ident() { git config user.email nobody@example.com; git config user.name test; }
 git init -q --bare -b master origin.git
 git clone -q origin.git seed 2>/dev/null && cd seed && ident || exit 1
 mkdir -p tools puzzles/cryptic/2026
-cp "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" "$ROOT/tools/gitio.py" \
+cp "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" "$ROOT/tools/gitio.py" \
   "$ROOT/tools/drop_credit.py" "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/resolve_promotion_conflict.py" \
   "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" tools/
 mkdir -p tools/data && cp "$ROOT/tools/data/puzzle.schema.json" tools/data/
