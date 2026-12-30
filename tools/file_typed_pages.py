@@ -1458,15 +1458,15 @@ MAY_BE_BARE = re.compile(r"\bun-?(?:clued|numbered)\b|\b(?:no|not|without)\s+(?:
 
 def idle_twos(rows, numbers, clued, preambles, none=False):
     """The runs of two squares of the typed grid `rows` that the page makes no light of, [(direction, cells)]: no clue
-    (`clued`: the ids typed, by the printed `numbers`) is for it, both its squares are in lights that have one, and it
-    stands among runs of two that no number is printed at. Only where the preambles are there and none says a light has
+    (`clued`: the ids typed, by the printed `numbers`) is for it, both its squares are in longer lights the page numbers
+    or in lights that have a clue, and it stands among runs of two that no number is printed at. Only where the preambles are there and none says a light has
     no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights."""
     import reconstruct_grid as rg
     if not none and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
         return []
     lights = rg.light_cells(rows)
     has = {k: f"{numbers.get(c[0])}-{k[1]}" in clued for k, c in lights.items()}
-    crossed = {x for k, c in lights.items() if has[k] for x in c}
+    crossed = {x for k, c in lights.items() if has[k] or len(c) > 2 and c[0] in numbers for x in c}
     idle = [(k[1], tuple(c)) for k, c in lights.items() if len(c) == 2 and not has[k] and set(c) <= crossed]
     return idle if any(cells[0] not in numbers for _, cells in idle) else []
 
