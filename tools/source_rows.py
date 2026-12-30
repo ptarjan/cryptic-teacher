@@ -256,6 +256,12 @@ def number_clues(puzzle):
     return len(texts) >= 8 and len(plain) >= 0.85 * len(texts) and len(sums) >= 0.4 * len(texts)
 
 
+def figures_as_letters(puzzle):
+    """Whether the puzzle's grid takes the figure 1 and the letter I for one character, and 0 and O (`figuresAsLetters`,
+    Listener 2502: PAVONE is entered PAV1, whose last square is the I of MIEN)."""
+    return (puzzle or {}).get("figuresAsLetters") is True
+
+
 #: The printed keyboard symbols a themed puzzle's square may hold (`symbols: true`), each with the words it
 #: stands for in an answer (RE#ED is REHASHED): what puzzle_integrity's `symbol` alteration step reads. A
 #: fixed set, never any character. No "!": the app's save marks a revealed letter with it. text.js

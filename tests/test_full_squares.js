@@ -12,7 +12,7 @@ const { plain: check, fails } = require("./_check.js");
 
 const ID = "cryptic-30066", KEY = "ct:" + ID, AT = "4,2";
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" },
-                 expose: ["S", "buildModel", "renderGrid", "restoreState", "refreshAll", "isEntrySolved", "pickerStatus"] });
+                 expose: ["S", "buildModel", "renderGrid", "restoreState", "refreshAll", "isEntrySolved", "pickerStatus", "slipNote"] });
 const { registry: reg, app, storage } = d;
 const { S } = app;
 global.window.visualViewport.raiseKeyboard(400);
@@ -121,5 +121,13 @@ check(merged(side(pair, 5), side("R", 4)) === JSON.stringify(pair), "the later o
 for (const [a, b, want] of [[pair, "R", pair], [pair, given, given], ["R!", pair, "R!"], [pair, other, other]]) {
   check(merged(side(a, 5), side(b, 5)) === JSON.stringify(want) && merged(side(b, 5), side(a, 5)) === JSON.stringify(want),
     `at the same moment ${JSON.stringify(a)} and ${JSON.stringify(b)} merge alike both ways`);
+}
+// --- a grid where 1 is also I and 0 is also O
+for (const [marks, right] of [[{ digits: true }, false], [{ digits: true, figuresAsLetters: true }, true]]) {
+  Object.assign(plain, marks);
+  open(null, "RERUN");
+  type("9-across", "THE0REM");
+  check(solved("9-across") === right, `0 for O is ${right ? "right" : "wrong"} with ${JSON.stringify(marks)}`);
+  check(/1 is also the letter I/.test(app.slipNote(S.P)) === right, "and the page says so only there: " + app.slipNote(S.P));
 }
 process.exit(fails.length ? 1 : 0);

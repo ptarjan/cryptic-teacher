@@ -53,7 +53,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const squares = Object.keys(want);
     // letters[k] is "A" or "A!": a revealed letter still counts as done.
     const done = squares.length > 0 && !onPaper(id)
-      && squares.every((k) => want[k] === "" ? !letters[k] : want[k] && letters[k] && (want[k] === ANY || fits(savedSquare(letters[k]).l, want[k], fullAt(puz, k))))
+      && squares.every((k) => want[k] === "" ? !letters[k] : want[k] && letters[k] && (want[k] === ANY || fits(savedSquare(letters[k]).l, want[k], fullAt(puz, k), puz)))
       // An off-grid clue's whole answer is one value, under its entry id.
       && offGridEntries(puz).every((e) => e.solution && (letters[entryId(e)] || "").replace("!", "") === e.solution);
     return { filled, total: squares.length, done };

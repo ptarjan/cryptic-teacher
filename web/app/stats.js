@@ -53,7 +53,7 @@ import { offlineHas } from "./offline.js";
           }
           for (let i = 0; i < e.length; i++) {
             const sq = squareOf(e, i);
-            if (!e.solution || !letters[sq] || !fits(savedSquare(letters[sq]).l, partOf(e, i), fullAt(puz, sq))) solved = false;
+            if (!e.solution || !letters[sq] || !fits(savedSquare(letters[sq]).l, partOf(e, i), fullAt(puz, sq), puz)) solved = false;
             at = Math.max(at, stamps[sq] || 0);
           }
         });

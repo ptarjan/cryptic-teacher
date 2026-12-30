@@ -239,7 +239,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
+from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -2023,6 +2023,41 @@ def _symbolised(before, after):
                                      else re.escape(c) for c in after), before))
 
 
+_UNITS = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN "
+          "SEVENTEEN EIGHTEEN NINETEEN").split()
+_TENS = "TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
+
+
+def _number_name(n):
+    """0 to 99 in words, run together: 17 is SEVENTEEN, 42 FORTYTWO."""
+    return _UNITS[n] if n < 20 else _TENS[n // 10 - 2] + (_UNITS[n % 10] if n % 10 else "")
+
+
+def _figured(as_letters):
+    """The `symbol` op of a puzzle whose squares hold digits: a figure too stands where the number word it names stood
+    (17HUNDER from SEVENTEENHUNDER), a run of figures being one number under 100 or several (1812 from
+    EIGHTEENTWELVE). With `as_letters` (`figuresAsLetters`) an I may be the figure 1 and an O the 0 (PAVI from PAVONE)."""
+    figure = {**{str(n): str(n) for n in range(10)}, **({"I": "1", "O": "0"} if as_letters else {})}
+
+    def op(before, after):
+        def fits(i, j):
+            if j == len(after):
+                return i == len(before)
+            words = [w for w in SYMBOL_NAMES.get(after[j], ())]
+            if after[j].isalpha():
+                words.append(after[j])
+            if any(before.startswith(w, i) and fits(i + len(w), j + 1) for w in words):
+                return True
+            for size in (1, 2):
+                run = "".join(figure.get(c, " ") for c in after[j:j + size])
+                if len(run) == size and run.isdigit() and (size == 1 or run[0] != "0") \
+                        and before.startswith(name := _number_name(int(run)), i) and fits(i + len(name), j + size):
+                    return True
+            return False
+        return before != after and bool(re.fullmatch("[A-Z]+", before)) and fits(0, 0)
+    return op
+
+
 _ROMAN = re.compile(r"(?=.)M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
 _ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
 
@@ -2156,13 +2191,14 @@ def fill_ops(puzzle, eid):
 def alteration_ops(puzzle):
     """ALTERATION_OPS as `puzzle` reads them: where its instructions give each letter its place in the alphabet
     (source_rows.ALPHABET_POSITIONS), or the puzzle files `lettersAsNumbers`, a `letterValue` step is that and
-    nothing else."""
+    nothing else. Where squares hold digits (`digits`), a `symbol` step puts figures for number words too."""
     numbers = (puzzle or {}).get("lettersAsNumbers")
+    out = {**ALTERATION_OPS, "symbol": _figured(figures_as_letters(puzzle))} if digits_waived(puzzle) else ALTERATION_OPS
     if isinstance(numbers, dict):
-        return {**ALTERATION_OPS, "letterValue": _as_numbers(numbers["in"])}
+        return {**out, "letterValue": _as_numbers(numbers["in"])}
     if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):
-        return {**ALTERATION_OPS, "letterValue": _alphabet_positions}
-    return ALTERATION_OPS
+        return {**out, "letterValue": _alphabet_positions}
+    return out
 
 
 def check_alterations(puzzle, flags):
@@ -2211,7 +2247,7 @@ def check_alterations(puzzle, flags):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "
                               f"not turn {word} into {after}")))
                 break
-            if step["op"] == "letterValue" and ops is ALTERATION_OPS:
+            if step["op"] == "letterValue" and op is ALTERATION_OPS["letterValue"]:
                 off = sorted({f"{a}={d}, elsewhere {values[a]}" for a, d in zip(word, after) if values.setdefault(a, d) != d})
                 if off:
                     flags.append(("ALTERED", pid, f"{where}: one letter is one digit throughout, not {'; '.join(off)}"))
@@ -2419,6 +2455,24 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 
 
+def check_figures_as_letters(puzzle, flags):
+    """`figuresAsLetters: true` (1 is I and 0 is O) goes with `digits`, and in a solved puzzle an answer was made from
+    its word by it: some entry's alteration holds only with an I or O read as a figure."""
+    if "figuresAsLetters" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    entries = puzzle.get("entries") or []
+    if puzzle["figuresAsLetters"] is not True:
+        flags.append(("SHAPE", pid, f"figuresAsLetters is true or absent, never {puzzle['figuresAsLetters']!r}"))
+    elif not digits_waived(puzzle):
+        flags.append(("SHAPE", pid, "figuresAsLetters: no square holds a figure without digits: true"))
+    elif entries and all(e.get("solution") for e in entries) and not any(
+            alt.get("from") and len(alt.get("steps") or []) == 1 and _figured(True)(alt["from"], e["solution"])
+            and not _figured(False)(alt["from"], e["solution"])
+            for e in entries for alt in [e.get("alteration") or {}]):
+        flags.append(("SHAPE", pid, "figuresAsLetters: no answer is entered with an I for 1 or an O for 0: drop the flag"))
+
+
 def check_letters_as_numbers(puzzle, flags):
     """`lettersAsNumbers`: every letter of every answer is entered as its number in the alphabet, in Roman numerals
     or to a base. Its `words` stand in the preamble, and each solved entry ends on a `letterValue` step."""
@@ -2488,7 +2542,11 @@ def check_symbols(puzzle, flags):
         flags.append(("SHAPE", pid, f"symbols is true or absent, never {puzzle['symbols']!r}"))
     elif puzzle.get("numeric") is True:
         flags.append(("SHAPE", pid, "symbols beside numeric: a numerical's squares are all digits"))
-    elif not any(c in SYMBOL_NAMES for e in puzzle.get("entries") or [] for c in e.get("solution") or ""):
+    elif not (held := [e["solution"] for e in puzzle.get("entries") or [] if e.get("solution")]):
+        # one still unsolved may be flagged ahead of its fill, as check_digits has it, on its preamble's word alone
+        if not (puzzle.get("preamble") or "").strip():
+            flags.append(("SHAPE", pid, "symbols: true with neither a preamble nor an answer to explain it: drop the flag"))
+    elif not any(c in SYMBOL_NAMES for word in held for c in word):
         flags.append(("SHAPE", pid, "symbols: true but no solution holds a symbol: drop the flag"))
     elif not (puzzle.get("preamble") or "").strip() and (lone := lone_symbols(puzzle)):
         flags.append(("SHAPE", pid, f"symbols: true with no preamble to explain them, and no two crossing answers give the "
@@ -2574,6 +2632,7 @@ def check_puzzle(puzzle, today, flags):
     check_loose(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
+    check_figures_as_letters(puzzle, flags)
     check_letters_as_numbers(puzzle, flags)
     check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)

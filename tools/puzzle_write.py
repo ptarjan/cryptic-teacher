@@ -531,9 +531,9 @@ def merge_annotations(new_puzzle, old_puzzle):
             # Or the clue is bought again. An answer that changes ends the note (withheld_recorded).
             e[WITHHELD] = held[WITHHELD]
 
-    # A waiver a solve filed (`digits`, `symbols`) and the preamble it stands on: no fetch states the flag,
+    # A waiver a solve filed (`digits`, `symbols`, `figuresAsLetters`) and the preamble it stands on: no fetch states the flag,
     # and the kept fill is refused without it.
-    for key in ("digits", "symbols"):
+    for key in ("digits", "symbols", "figuresAsLetters"):
         if old_puzzle.get(key) and not puzzle_is_solved(new_puzzle):
             new_puzzle[key] = old_puzzle[key]
             new_puzzle["preamble"] = new_puzzle.get("preamble") or old_puzzle.get("preamble")

@@ -187,21 +187,23 @@ import { wholeWord } from "./blocks.js";
   // (`split`). An unclued light is cut the same way.
   export const partOf = (e, i) => (e.split ? e.split.split("/")[i] : e.solution[i]);
   // Whether the letters typed in a square are right. A square the setter filled needs all of its letters, in any
-  // order; one where the paper slipped takes either.
-  export function fits(typed, want, full) {
-    if (!full) return typed === want;
+  // order; one where the paper slipped takes either. `puz` is the puzzle: with `figuresAsLetters`, 1 is I and 0 is O.
+  const asLetters = (s) => (s || "").replace(/1/g, "I").replace(/0/g, "O");
+  export function fits(typed, want, full, puz) {
+    if (!full) return typed === want || !!(puz && puz.figuresAsLetters) && !!typed && asLetters(typed) === asLetters(want);
     if (full.slip) return !!typed && [...typed].every((l) => full.holds.includes(l));
     return [...typed].sort().join("") === [...(full.holds || "")].sort().join("");
   }
   // A square as a save holds it: "A", "A!" revealed, { l: "AJ", r: revealed } for several letters.
   export const savedSquare = (v) => (v && typeof v === "object" ? v : { l: v ? v[0] : "", r: !!v && v.length > 1 });
-  // The line under the preamble about the paper's own slips: it names the lights, never the square.
+  // The lines under the preamble about a square that takes either of two characters: the paper's own slips (each names
+  // the lights, never the square), and a grid where a figure is also a letter.
   export function slipNote(puz) {
-    return (puz.fullSquares || []).filter((f) => f.slip).map((f) => {
+    return (puz.figuresAsLetters ? ["In this grid 1 is also the letter I, and 0 the letter O; either is accepted."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => a.number - b.number).map((e) => `${e.number} ${e.direction}`);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
-    }).join(" ");
+    })).join(" ");
   }
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {

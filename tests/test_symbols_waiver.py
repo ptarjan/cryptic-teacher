@@ -58,6 +58,33 @@ same("no preamble, given by both crossing answers", flags({"symbols": True, "ent
 same("no preamble, crossing answers differ",
      flags({"symbols": True, "entries": [*entries, light("down", 1, 0, "CXD")]}), 1)
 same("stale flag", flags({**WAIVED, "entries": [light("across", 0, 0, "REED")]}), 1)
+same("filed ahead of the fill, on a preamble", flags({**WAIVED, "entries": [{**light("across", 0, 0, "REED"), "solution": None}]}), 0)
+same("but not with nothing to explain it", flags({"symbols": True, "entries": [{**light("across", 0, 0, "REED"), "solution": None}]}), 1)
+
+# In a puzzle with digits the step writes number words as figures; 1 is I and 0 is O only under figuresAsLetters.
+FIGURES = {"id": "x", "digits": True, "preamble": "Figure it out."}
+figured = puzzle_integrity.alteration_ops(FIGURES)["symbol"]
+alike = puzzle_integrity.alteration_ops({**FIGURES, "figuresAsLetters": True})["symbol"]
+same("no figure is a word without digits: true", op("SEVENTEENHUNDER", "17HUNDER"), False)
+for before, after in (("THREEDIMENSIONAL", "3DIMENSIONAL"), ("SEVENTEENHUNDER", "17HUNDER"), ("LEONINE", "LEO9"),
+                      ("EIGHTEENTWELVE", "1812"), ("NETWORK", "NE2RK"), ("FORTYTWOS", "42S")):
+    same(f"{before} gives {after}", (figured(before, after), alike(before, after)), (True, True))
+for before, after in (("PAVONE", "PAVI"), ("RATTENS", "RATIOS"), ("RATTENS", "RAT1OS"), ("EIGHTEENTWELVE", "I812")):
+    same(f"{before} gives {after} only where 1 is I", (figured(before, after), alike(before, after)), (False, True))
+for before, after in (("THREEPLY", "2PLY"), ("PAVONE", "PAV"), ("PAVONE", "PAVO"), ("SEVENTEEN", "07TEEN"), ("RAIN", "RAIN")):
+    same(f"{before} does not give {after}", alike(before, after), False)
+
+
+def alike_flags(solution, frm, **top):
+    out = []
+    puzzle_integrity.check_figures_as_letters({**FIGURES, "figuresAsLetters": True, "entries": [{
+        **light("across", 0, 0, solution), "alteration": {"from": frm, "steps": [{"op": "symbol"}]}}], **top}, out)
+    return len(out)
+
+
+same("an answer that needs it", alike_flags("PAVI", "PAVONE"), 0)
+same("none that does", alike_flags("PAV1", "PAVONE"), 1)
+same("and never without digits", alike_flags("PAVI", "PAVONE", digits=None), 1)
 js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "web/app/text.js").read_text(encoding="utf-8")).group(1)
 js = js.replace("\\\\", "\\")
 pattern = re.compile(f"[{js}]")

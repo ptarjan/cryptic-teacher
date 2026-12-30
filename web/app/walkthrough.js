@@ -1,5 +1,5 @@
 import { S } from "./state.js";
-import { esc, escClue, LIST_SEP } from "./text.js";
+import { esc, escClue, hasDigits, hasSymbols, LIST_SEP } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
   // Every step is listed from the tree: each part's words and what they give, each operation's indicator and what
@@ -226,7 +226,8 @@ import { esc, escClue, LIST_SEP } from "./text.js";
 
   // An alteration step's op as the solver reads it: its own name (alterationOp in tools/data/puzzle.schema.json),
   // but for one whose name alone says nothing.
-  export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: letterValueWords() }[op] || op);
+  export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: letterValueWords(),
+    symbol: hasDigits() && `written as ${hasSymbols() ? "a figure or symbol" : "figures"}` }[op] || op);
   // `lettersAsNumbers`: the numbering the preamble gives every letter.
   function letterValueWords() {
     const numbers = S.P && S.P.lettersAsNumbers;

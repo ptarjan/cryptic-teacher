@@ -106,6 +106,13 @@ so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integr
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, or whose clues are sums (`source_rows.number_clues`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues whichever reader files the puzzle. A numerical with clues in prose needs it set by hand.
 
+Where figures stand for the number words in an answer (Listener 2502: SEVENTEENHUNDER as 17HUNDER), the alteration is a
+`symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too, and is checked word against
+figure. `figuresAsLetters: true` beside it says 1 is also I and 0 is O (PAVONE is entered PAV1, crossing MIEN): each
+answer is filed as its crossings spell it, and the app takes either character there and says so under the preamble. A person
+files it before the fill; a solved puzzle no answer of which needs it is refused (`puzzle_integrity.check_figures_as_letters`).
+`digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
+
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,
 `holds` every letter it takes, in the order the preamble gives. In any other square crossing answers agree, as always; in a
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is

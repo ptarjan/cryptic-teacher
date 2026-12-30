@@ -753,6 +753,10 @@
    "description": "The preamble waiver: a themed puzzle whose setter's preamble (kept verbatim) explains digits or numerals in the grid. Solutions may then hold 0-9 beside A-Z (fetch_puzzle.digits_waived, is_grid_answer); app.js takes digit keys into the squares beside letters. Needs the preamble and a solution with a digit (puzzle_integrity.check_digits). Not for a numerical (`numeric`), whose squares are all digits.",
    "const": true
   },
+  "figuresAsLetters": {
+   "description": "In this grid the figure 1 and the letter I are one character, and 0 and O (Listener 2502: PAVONE is entered PAV1, whose last square is the I of MIEN). Only beside `digits`. A solution holds whichever its crossing answer spells; an alteration's `symbol` step reads an I as 1 and an O as 0; the app takes either in the square and says so (puzzle_integrity.check_figures_as_letters).",
+   "const": true
+  },
   "lettersAsNumbers": {
    "description": "Every letter of every answer is entered as its number in the alphabet, over as many squares as that takes: `in` is roman (Listener 1833: Z is XXVI) or the base (Listener 2404, base 3: Z is 222), `words` the preamble's own words for it (puzzle_integrity.check_letters_as_numbers).",
    "type": "object",

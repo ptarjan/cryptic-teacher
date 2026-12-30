@@ -72,7 +72,7 @@ import { refreshAll } from "./open.js";
   }
 
   // Whether what is typed in square c is right, where the light asking wants `letters` there.
-  export const rightIn = (c, letters) => fits(c.letter, letters, c.full);
+  export const rightIn = (c, letters) => fits(c.letter, letters, c.full, S.P);
 
   export function applyPrinted() {
     (S.P.printed || []).forEach(({ x, y, letter }) => {
