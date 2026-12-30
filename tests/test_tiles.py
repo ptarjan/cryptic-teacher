@@ -178,10 +178,9 @@ with tempfile.TemporaryDirectory() as tmp:
         return typed.seen_boards(path)
     row = {"doc": "X1", "shape": "tiles", "net": "halves"}
     check("a reading of tiles is taken", rows(row, row)["tiles-1"] == [row, row])
-    was, typed.BOARDS_SEEN = typed.BOARDS_SEEN, path
     kept, typed.seen_boards.__defaults__ = typed.seen_boards.__defaults__, (path,)
     seen = typed.seen_shapes()["tiles-1"]
-    typed.BOARDS_SEEN, typed.seen_boards.__defaults__ = was, kept
+    typed.seen_boards.__defaults__ = kept
     values, why = typed.shape_values(seen)
     check("two alike give the page's board", why is None and values == {"board": {"shape": "tiles", "net": "halves"}})
     check("one, or two that differ, hold the page", all(typed.shape_values({"board": b})[0] is None for b in ([row], [row, {**row, "cut": ["down"]}])))

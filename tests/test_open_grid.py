@@ -13,6 +13,7 @@ import open_grid
 import puzzle_integrity
 import puzzle_tags
 import solve_packet
+import typed_boards
 
 ROWS = ["....", ".r#.", "....", "...."]
 LETTERS = ["TARC", "OP.E", "DINS", "GEMS"]
@@ -1028,10 +1029,10 @@ def test_strips_of_triangles_are_filed_and_read_either_way_along_three_lines():
     grid = {"shape": "triangle", "columns": True, "strips": [[3, "1 . 2"], [2, ". . . . 3"], [2, ". . . . ."], [3, "4 . ."]],
             "bars": [[1, 4, 2, 4]]}
     clues = {n: ("Clue", None) for n in "1234"}
-    p, why = typed.strip_puzzle(clues, "Answers go either way.", grid, ("go either way", "strips"))
+    p, why = typed_boards.strip_puzzle(clues, "Answers go either way.", grid, ("go either way", "strips"))
     assert why is None and [e["length"] for e in p["entries"]] == [3, 5, 5, 3] and len(p["board"]["bars"]) == 1
-    assert "held" in typed.strip_puzzle(clues, "Answers go down.", grid, ("go either way", "strips"))[1]
-    assert "['5']" in typed.strip_puzzle({**clues, "5": ("More", None)}, "Answers go either way.", grid, ("go either way", "strips"))[1]
+    assert "held" in typed_boards.strip_puzzle(clues, "Answers go down.", grid, ("go either way", "strips"))[1]
+    assert "['5']" in typed_boards.strip_puzzle({**clues, "5": ("More", None)}, "Answers go either way.", grid, ("go either way", "strips"))[1]
     for e, row in zip(p["entries"], ("ABC", "DEFGH", "IJKLM", "NOP")):
         e["solution"] = row
     # 1 goes down and to the left; 2 and 3 go back along their strips
