@@ -50,6 +50,17 @@ for key in ("numeric", "digits", "symbols", "lettersAsNumbers"):
     same(f"never beside {key}", flags(alphabet="greek", **{key: True}), 1)
 
 LIGHT = {"number": 1, "direction": "across"}
+# A Listener titled "Greek" is filed so, before a solve is spent on it.
+for title, preamble, answer, want in (
+        ("Greek", "*Last letter missing. **Last two letters missing.", None, "greek"), ("A Greek Crossword", "", None, "greek"),
+        ("Greek. Sophocles", "", "ΝΙΚΗ", "greek"), ("Latin", "", None, None), ("Greek", "", "NIKH", None),
+        ("Greek", "Greek words should be written in Latin characters.", None, None), ("It’s (Nearly) All Greek To Me", "", None, None),
+        ("Graeco-Roman", "", None, None), ("Greek Tragedy", "", None, None), (None, "", None, None)):
+    page = {"id": "listener-99999", "title": title, "preamble": preamble, "entries": [{**LIGHT, **({"solution": answer} if answer else {})}]}
+    same(f"the alphabet of {title}, {preamble or 'no preamble'}, {answer}", source_rows.alphabet_titled(page), want)
+    same(f"  and the check asks for it: {title}, {answer}", (flags(**page), flags(**page, **({"alphabet": want} if want else {}))), (int(bool(want)), 0))
+same("a view has the title in its name", source_rows.alphabet_titled({"name": "Listener crossword No 100: Greek"}), "greek")
+same("another series is not asked", flags(id="azed-9", title="Greek"), 0)
 ran = {**GREEK, "solutions": {"origin": "model", "model": "opus"}, "entries": [{**LIGHT, "solution": "ΝΑΙ"}]}
 same("a run's answers come with their alphabet",
      reopen_answers.with_runs_answers({"id": "x", "entries": [dict(LIGHT)]}, ran).get("alphabet"), "greek")

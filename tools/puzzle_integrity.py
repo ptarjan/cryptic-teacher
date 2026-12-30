@@ -256,7 +256,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_titled, counts_said, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -3427,8 +3427,11 @@ def check_respelt(puzzle, flags):
 
 def check_alphabet(puzzle, flags):
     """`alphabet` names one source_rows.ALPHABETS has, whose letters are then all a square holds: never beside a flag
-    that puts figures or symbols there."""
+    that puts figures or symbols there. A Listener whose title is that language has the key (source_rows.alphabet_titled), before
+    a solve is spent on answers its file would refuse."""
     if "alphabet" not in puzzle:
+        if series_meta.of(puzzle) == "listener" and (named := alphabet_titled(puzzle)):
+            flags.append(("SHAPE", puzzle.get("id"), f"the title says the answers are in {named}: file alphabet: {named!r}"))
         return
     pid = puzzle.get("id")
     if isinstance(named := puzzle["alphabet"], dict):

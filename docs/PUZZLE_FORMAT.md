@@ -270,8 +270,10 @@ itself, not its pronunciation.
 A puzzle whose answers are written in another alphabet files `alphabet`: `"greek"` for Listener 508. Its solutions hold
 that alphabet's capitals only, without accents (`az_letters.ALPHABETS`), and every comparison of an answer drops the
 accents first (`source_rows.held_letters`). The app takes the letters from a keyboard set to that alphabet, or each from
-the Latin key in its place (`ALPHABETS` in `web/app/text.js`: A is Α, W and S are Σ). A person files it before the
-fill, where the page settles it: Listeners 314 and 374 are titled "Greek". Its hints are written and checked as any other's: the letters a piece gives are that alphabet's capitals
+the Latin key in its place (`ALPHABETS` in `web/app/text.js`: A is Α, W and S are Σ). `puzzle_write.prepared` files it on a
+Listener whose title is the language and nothing more ("Greek", "A Greek Crossword", "Greek. Sophocles": `source_rows.alphabet_titled`), unless its
+preamble has the answers in our letters or one is filed so, and `check_alphabet` refuses such a page without it. Any other a person files before the
+fill, where the page settles it. Its hints are written and checked as any other's: the letters a piece gives are that alphabet's capitals
 (`[grizzled]ΠΟΛΙΟΣ`), and any text with no A-Z letter that is written in them is read so (`az_letters.letters`, `ownLetters` in
 the app); the run's copy says which alphabet it is. It never stands beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (`puzzle_integrity.check_alphabet`).
 

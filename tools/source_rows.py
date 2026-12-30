@@ -577,6 +577,25 @@ def own_alphabet(puzzle):
     return ALPHABETS.get(named) if isinstance(named, str) else None
 
 
+#: A title that is the language the answers are in ("Greek", "A Greek Crossword", "Greek. Sophocles"), and nothing more:
+#: "It's (Nearly) All Greek To Me" (3156) and "Graeco-Roman" (461) are answered in A-Z. Latin is too, so it needs no key.
+ALPHABET_TITLED = re.compile(r"(?:A\s+)?(Greek)(?:\s+Crossword)?(?:\.\s+[A-Z][a-z]+)?\.?")
+#: A preamble that has such answers written in our letters after all (461: "Greek words should be written in Latin characters").
+IN_OUR_LETTERS = re.compile(r"(?i)\btransliterat|\b(?:Latin|Roman|English)\s+(?:characters?|letters?|alphabet|capitals)\b")
+
+
+def alphabet_titled(puzzle):
+    """The `alphabet` that a Listener's title says it is answered in (ALPHABET_TITLED), or None: where the preamble has the
+    answers in our letters, another flag says what a square holds, or an answer is filed in A-Z. A view has the title in `name`."""
+    p = puzzle or {}
+    said = ALPHABET_TITLED.fullmatch(" ".join(str(p.get("title") or str(p.get("name") or "").rpartition(": ")[2]).split()))
+    if not said or IN_OUR_LETTERS.search(p.get("preamble") or "") \
+            or any(p.get(key) for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "respelt")) \
+            or any(re.search("[A-Z]", e.get("solution") or "") for e in p.get("entries") or []):
+        return None
+    return said[1].lower()
+
+
 def mixed_alphabet(puzzle):
     """The regex class of the letters `puzzle`'s squares hold beside A-Z where some of its answers are in another alphabet
     (`alphabet`: {"some": "russian", ...}, Listener 3126), or None."""
