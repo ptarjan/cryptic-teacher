@@ -239,9 +239,15 @@ import { wholeWord } from "./blocks.js";
     x: e.position.x + (e.direction === "across" ? i : 0), y: e.position.y + (e.direction === "down" ? i : 0) });
   // The squares of an entry in the order it is shown and typed along: its answer's, but where the solver has to find
   // which square each light starts in (`startHidden`), clockwise from the top left, which gives nothing away, and a square in
-  // the middle of the others last.
+  // the middle of the others last. On a page whose lights go round squares of their own (`squares` "light") one in a single
+  // row or column of the grid does not: its start is told.
+  export const goesRound = (e) => !!S.P.startHidden && !!e.cells
+    && (S.P.startHidden.squares !== "light" || (e.cells.some((c) => c.x !== e.cells[0].x) && e.cells.some((c) => c.y !== e.cells[0].y)));
+  // How many of its squares go round: a square in the middle is on no side of the others.
+  export const squaresRound = (e) => e.length - (S.P.startHidden.centre && (S.P.startHidden.squares !== "light" || e.cells.some((c) =>
+    ["x", "y"].every((k) => c[k] * e.cells.length === e.cells.reduce((sum, o) => sum + o[k], 0)))) ? 1 : 0);
   export const walkOf = (e) => {
-    if (!S.P.startHidden || !e.cells) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
+    if (!goesRound(e)) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
     const n = e.cells.length, u = e.cells.reduce((s, c) => s + c.x, 0) / n, v = e.cells.reduce((s, c) => s + c.y, 0) / n;
     // The top left is at -0.75 pi exactly, so it comes to 0; a whole turn added before the remainder would round it to the end.
     const place = ({ x, y }) => {

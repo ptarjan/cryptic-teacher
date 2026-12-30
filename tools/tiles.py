@@ -7,12 +7,14 @@ import itertools
 import math
 
 import groups
+import nets
+import ring_lights
 from groups import entry_id
 
 TOUCH = 0.02  # how far apart two typed sides may lie and still be one (web/app/tiles.js TOUCH)
 #: The keys of each net beyond `shape`, `net` and `bars`, those it cannot do without first. "" is a board typed by corners.
 KEYS = {"crossed": ((), ("numberSide", "rim")), "bricks": (("offsets",), ("width",)), "web": (("sides",), ()),
-        "skew": (("lean",), ()), "pentagon": ((), ()), "halves": ((), ("cut",)), "": (("points", "cells"), ())}
+        "skew": (("lean",), ()), "pentagon": ((), ()), "halves": ((), ("cut",)), "": (("points", "cells"), ()), **nets.KEYS}
 HALVES = {"/": ([(0, 0), (1, 0), (0, 1)], [(1, 0), (1, 1), (0, 1)]),
           "\\": ([(0, 0), (1, 1), (0, 1)], [(0, 0), (1, 0), (1, 1)]),
           "down": ([(0, 0), (.5, 0), (.5, 1), (0, 1)], [(.5, 0), (1, 0), (1, 1), (.5, 1)]),
@@ -75,7 +77,8 @@ def _halves(x, y, cols, rows, board):
     return [(x // 2 + u, y + v) for u, v in HALVES[cut[(x // 2 + y) % len(cut)]][x % 2]]
 
 
-NETS = {"crossed": _crossed, "bricks": _bricks, "web": _web, "skew": _skew, "pentagon": _pentagon, "halves": _halves}
+NETS = {"crossed": _crossed, "bricks": _bricks, "web": _web, "skew": _skew, "pentagon": _pentagon, "halves": _halves,
+        **nets.NETS}
 
 
 def typed(board):
@@ -153,7 +156,7 @@ def overlap(one, two):
                for x, y in [(left + (right - left) * i / 12, top + (foot - top) * j / 12)])
 
 
-def _size_fault(board, cols, rows):
+def size_fault(board, cols, rows):
     """Why the numbers of a net do not fit a grid of `cols` by `rows`, or None."""
     net = board.get("net")
     if net == "crossed" and not (cols % 2 and rows % 2):
@@ -168,7 +171,16 @@ def _size_fault(board, cols, rows):
         return f"four pentagons to a hexagon are two rows by two columns, not {cols}x{rows}"
     if net == "halves" and cols % 2:
         return f"halves are two columns to a square, not {cols} columns"
-    return None
+    return nets.size_fault(board, cols, rows) if net in nets.NETS else None
+
+
+def follows(board, has, a, b, ring=False):
+    """Whether cell `b` comes after `a` in a light: they share a side, or the net has a rule of its own (nets.steps). In a light
+    that goes round to where it began (`ring`) it is enough that they touch at a corner."""
+    own = nets.steps(a, b, board)
+    if own is not None or shared(has[a], has[b]):
+        return own is not False
+    return ring and any(depth(two, x, y) >= -TOUCH for one, two in ((has[a], has[b]), (has[b], has[a])) for x, y in one)
 
 
 def _typed_faults(board, cols, rows):
@@ -200,7 +212,7 @@ def faults(puzzle):
     name = f"a {net} board" if net else "a board typed by corners"
     out = [f"{name} has no {key}" for key in sorted(set(board) - {"shape", "net", "bars", *needed, *more})]
     out += [f"{name} says its {key}" for key in needed if key not in board]
-    if not out and (why := _size_fault(board, cols, rows)):
+    if not out and (why := size_fault(board, cols, rows)):
         out = [why]
     if puzzle.get("bars"):
         out.append("a board of tiles has its bars in `board`")
@@ -216,11 +228,16 @@ def faults(puzzle):
     used += [(what, (m["x"], m["y"])) for key, what in (("marked", "a mark"), ("printed", "a printed letter")) for m in puzzle.get(key) or []]
     used += [(f"label {text!r}", (x, y)) for y, row in enumerate(puzzle["squareLabels"]) for x, text in enumerate(row) if text]
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
-    out += [f"{who}: {a} to {b} share no side" for who, run in lights for a, b in itertools.pairwise(run)
-            if a in has and b in has and not shared(has[a], has[b])]
+    for who, run in lights:
+        about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
+        out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
+                if a in has and b in has and not follows(board, has, a, b, bool(about))]
+    names = nets.named(board, cols, rows)
+    out += [f"{entry_id(e)}: its label is the board's own light {e['label']}, and its cells are not"
+            for e in puzzle["entries"] if e.get("label") in names and groups.cells(e) != names[e["label"]]]
     bars = [((x, y), (u, v)) for x, y, u, v in board.get("bars") or []]
     out += [f"the bar {a} to {b} is not between two cells that share a side" for a, b in bars
-            if a not in has or b not in has or a == b or not shared(has[a], has[b])]
+            if a not in has or b not in has or a == b or not follows(board, has, a, b)]
     if len({frozenset(pair) for pair in bars}) < len(bars):
         out.append("one bar is given twice")
     return out

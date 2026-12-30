@@ -282,4 +282,13 @@ main(async () => {
   check(shown() === "1A,4A,5A,1D,2D,3D", "and the names too: " + shown());
   open({ ...headed, clueGroups: [{ lights: ["1-down", "5-across", "2-down", "4-across", "1-across", "3-down"] }] });
   check(shown() === "1A,4,5,1D,2,3", "one group with no heading: " + shown());
+
+  // A page of a diagram and a preamble: the preamble stands in the clue list, over the lights' names.
+  open({ id: "listener-1", dimensions: { rows: 1, cols: 3 }, lightPaths: "line", noClueList: true, numeric: true, preamble: "Read it round.",
+    board: { shape: "round" }, squareLabels: [["A", "", "B"]], entries: [{ number: 1, direction: "across", label: "A", position: { x: 0, y: 0 }, length: 3,
+      clue: { lines: [] }, solution: null }] });
+  const listed = element("clues-across").children;
+  check(/Read it round/.test(listed[0].innerHTML) && listed[1].id === "clue-1-across" && />A</.test(listed[1].innerHTML) && listed.length === 2,
+    "a page with no clue shows its preamble and its lights");
+  check(element("clues-down-section").classList.contains("hidden") && element("offgrid-section").classList.contains("hidden"), "and no other list");
 });

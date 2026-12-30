@@ -144,6 +144,7 @@ import renamed_ids
 import saved_scans
 import settled_grid
 import source_rows
+import tiled_pages
 import typed_forms
 import unclued_counts
 import unclued_miscount
@@ -6045,7 +6046,7 @@ def seen_shapes(path=SHAPES_SEEN):
         if who.strip():
             out[page][attribute].append(json.loads(value))
     for page, grids in seen_boards().items():
-        if tiled := [{k: v for k, v in g.items() if k != "doc"} for g in grids if g.get("shape") == "tiles"]:
+        if tiled := [{k: v for k, v in g.items() if k != "doc"} for g in grids if g.get("shape") == "tiles" and not tiled_pages.takes(g)]:
             out[page]["board"] += tiled
     return {page: dict(seen) for page, seen in out.items()}
 

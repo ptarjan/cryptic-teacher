@@ -1,3 +1,5 @@
+import { FIGURES } from "./nets.js";
+
   // ---------- a grid whose cells are any polygon (`board` of the shape `tiles`) ----------
   // tileNet() gives each cell's corners by its place "x,y": from a net named by a few numbers, or typed point by point.
   // The rest is one code for them all: the side two cells share, the way the arrow keys go, and where the letter and
@@ -119,15 +121,15 @@
     return { put };
   }
 
-  const NETS = { crossed: crossedNet, bricks: brickNet, web: webNet, skew: skewNet, pentagon: pentagonNet, halves: halfNet };
+  const NETS = { crossed: crossedNet, bricks: brickNet, web: webNet, skew: skewNet, pentagon: pentagonNet, halves: halfNet, ...FIGURES };
 
   const boxOf = (points) => [0, 1].flatMap((k) => { const at = points.map((q) => q[k]); return [Math.min(...at), Math.max(...at)]; });
 
   const TOUCH = 0.02;   // how far apart two typed sides may lie and still be one
-  // The longest piece of side that two polygons have in common, [from, to], or null.
+  // The longest piece of side that two polygons have in common, its two ends or, along a curve, every point of it; or null.
   function sharedSide(one, two) {
-    let best = null, most = TOUCH * 2;
-    one.forEach((a, i) => {
+    const pieces = one.map((a, i) => {
+      let best = null, most = TOUCH * 2;
       const b = one[(i + 1) % one.length], long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       const [ux, uy] = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
       two.forEach((c, j) => {
@@ -136,9 +138,22 @@
         const from = Math.max(0, Math.min(ends[0][0], ends[1][0])), to = Math.min(long, Math.max(ends[0][0], ends[1][0]));
         if (to - from > most) { most = to - from; best = [from, to].map((t) => [a[0] + t * ux, a[1] + t * uy]); }
       });
+      return best;
     });
-    return best;
+    // Pieces one after the other round the first polygon are one line: a run begins where the piece before it does not reach.
+    const n = pieces.length, runs = [], on = (i) => {
+      const [was, is] = [pieces[(i + n - 1) % n], pieces[i]];
+      return !!was && !!is && Math.hypot(was[1][0] - is[0][0], was[1][1] - is[0][1]) < 1e-6;
+    };
+    for (let i = 0; i < n; i++) {
+      if (!pieces[i] || on(i)) continue;
+      const run = [...pieces[i]];
+      for (let k = i + 1; k < i + n && on(k % n); k++) run.push(pieces[k % n][1]);
+      runs.push(run);
+    }
+    return runs.sort((a, b) => lineLong(b) - lineLong(a))[0] || null;
   }
+  const lineLong = (points) => points.reduce((sum, q, i) => sum + (i ? Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) : 0), 0);
 
   // How far (px, py) lies inside a polygon: the way to its nearest side, below 0 outside.
   function depthIn(points, px, py) {
@@ -214,10 +229,11 @@
 
   // The board: see board.js for what a shape gives. `has` is false for a cell the paper has not (`blank`).
   export function tiles(size, board, p) {
-    const { put, fills = [], step } = (board.net ? NETS[board.net] : typedNet)(size, board);
+    const { put, fills = [], step, links, lines = [], side, names = [] } = (board.net ? NETS[board.net] : typedNet)(size, board);
     const has = (x, y) => !!put[tileKey(x, y)] && !(p.blank && p.blank[y][x] === "o");
     const held = Object.keys(put).map((k) => k.split(",").map(Number)).filter(([x, y]) => has(x, y));
-    const [left, right, top, foot] = boxOf([...held.map(([x, y]) => put[tileKey(x, y)]), ...fills.map((f) => f.points)].flat());
+    const [left, right, top, foot] = boxOf([...held.map(([x, y]) => put[tileKey(x, y)]), ...fills.map((f) => f.points),
+      ...names.map(({ at: [x, y] }) => [[x - 0.4, y - 0.4], [x + 0.4, y + 0.4]])].flat());
     const move = ([x, y]) => [x - left + EDGE, y - top + EDGE];
     const corners = new Map(held.map(([x, y]) => [tileKey(x, y), put[tileKey(x, y)].map(move)]));
     const width = right - left + 2 * EDGE, small = Math.max(0.27, LEAST * width / PHONE), laid = new Map(), near = new Map(), shapes = new Map();
@@ -227,19 +243,26 @@
       const key = tileKey(x, y);
       if (!near.has(key)) {
         const mine = corners.get(key), box = mine && boxOf(mine), [cx, cy] = mine ? lay(x, y).middle : [];
-        near.set(key, !mine ? [] : held.flatMap(([u, v]) => {
+        near.set(key, !mine ? [] : links ? linkedTo(x, y, cx, cy) : held.flatMap(([u, v]) => {
           const theirs = corners.get(tileKey(u, v));
           if (theirs === mine) return [];
           const other = boxOf(theirs);
           if (other[0] > box[1] + TOUCH || other[1] < box[0] - TOUCH || other[2] > box[3] + TOUCH || other[3] < box[2] - TOUCH) return [];
-          const side = sharedSide(mine, theirs);
-          if (!side) return [];
+          const joint = sharedSide(mine, theirs);
+          if (!joint) return [];
           const [ox, oy] = lay(u, v).middle, long = Math.hypot(ox - cx, oy - cy);
-          return [{ x: u, y: v, long: Math.hypot(side[1][0] - side[0][0], side[1][1] - side[0][1]), dx: (ox - cx) / long, dy: (oy - cy) / long }];
+          return [{ x: u, y: v, long: lineLong(joint), dx: (ox - cx) / long, dy: (oy - cy) / long }];
         }));
       }
       return near.get(key);
     };
+    // The cells that a line joins to one, where no two share a side.
+    const linkedTo = (x, y, cx, cy) => links.flatMap(([a, b]) => {
+      const other = a[0] === x && a[1] === y ? b : b[0] === x && b[1] === y ? a : null;
+      if (!other || !has(...other)) return [];
+      const [ox, oy] = lay(...other).middle, long = Math.hypot(ox - cx, oy - cy);
+      return [{ x: other[0], y: other[1], long: 1, dx: (ox - cx) / long, dy: (oy - cy) / long }];
+    });
     const lay = (x, y) => {
       const key = tileKey(x, y);
       if (!laid.has(key)) {
@@ -278,7 +301,11 @@
         const pick = level[even ? level.length - 1 : 0];
         return [pick.x, pick.y];
       },
-      bars: (board.bars || []).map(([x, y, u, v]) => sharedSide(corners.get(tileKey(x, y)), corners.get(tileKey(u, v)))),
-      names: [],
+      bars: (board.bars || []).map(([x, y, u, v]) => {
+        const one = corners.get(tileKey(x, y));
+        return sharedSide(one, corners.get(tileKey(u, v))) || (side && side(one, u - x, v - y));
+      }).filter(Boolean),
+      lines: lines.map((line) => line.map(move)),
+      names: names.map(({ text, at }) => { const [x, y] = move(at); return { text, x, y, turned: 0 }; }),
     };
   }

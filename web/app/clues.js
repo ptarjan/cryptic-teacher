@@ -1,12 +1,12 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
-import { esc, squareChars } from "./text.js";
+import { esc, preambleHTML, squareChars } from "./text.js";
 import { wholeWord } from "./blocks.js";
 import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
 import { partHolds } from "./parts.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
-import { codedHTML, listenTo } from "./figures.js";
+import { codedHTML, listenTo, preambleFigures } from "./figures.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -57,7 +57,7 @@ import { refreshAll } from "./open.js";
     const groups = S.P.clueGroups ? S.P.clueGroups.filter((g) => g !== wide) : running && runningGroup();
     const headed = groups && headedColumns(groups);
     // Listed paths all filed one way are one list, as the page prints them.
-    const oneList = headed ? !headed.down.length : S.jigsaw || oneWay();
+    const oneList = headed ? !headed.down.length : S.jigsaw || oneWay() || !!S.P.noClueList;
     $("both-section").classList.toggle("hidden", !wide);
     $("both-section").classList.toggle("above", !!wide && S.P.clueGroups[0] === wide);
     $("clues-both-h").textContent = wide ? wide.heading : "";
@@ -65,7 +65,7 @@ import { refreshAll } from "./open.js";
     if (lists) lists.classList.toggle("labelled", !!wide);
     $("clues-across-section").classList.toggle("running", running);
     $("offgrid-section").classList.toggle("running", !!S.P.runningClues);
-    $("clues-across-h").textContent = headed ? headed.across[0].heading || "Clues"
+    $("clues-across-h").textContent = S.P.noClueList ? "What goes in" : headed ? headed.across[0].heading || "Clues"
       : !oneList ? "Across" : S.P.looseClues ? "Lights" : "Clues";  // loose clues have a list of their own
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
@@ -94,6 +94,8 @@ import { refreshAll } from "./open.js";
         li.innerHTML = html;
         ol.appendChild(li);
       };
+      // A page with no clue has its preamble here instead, over the names of its lights.
+      if (S.P.noClueList && dir === "across") line("line-only", `<span class="clue-text">${preambleHTML(S.P, preambleFigures())}</span>`);
       const foot = (g) => { if (g && g.foot) line("line-only foot", `<span class="clue-text">${esc(g.foot)}</span>`); };
       list.forEach((e) => {
         const group = column && column.findIndex((g) => g.lights[0] === entryId(e));

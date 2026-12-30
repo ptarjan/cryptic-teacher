@@ -536,6 +536,8 @@ def clue_coverage(puzzle):
 
     In a `looseClues` puzzle a light whose clue is one of the lines lacks none: the lines are counted in its place.
     """
+    if puzzle.get("noClueList"):   # the preamble says what every light holds
+        return {"present": len(puzzle["entries"]), "total": len(puzzle["entries"])}
     if puzzle.get("looseClues"):
         own = [e for e in puzzle["entries"] if "lines" not in e["clue"]]
         lines = puzzle.get("offGrid") or []

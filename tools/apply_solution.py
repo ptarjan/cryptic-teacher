@@ -90,6 +90,7 @@ import puzzle_schema
 from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases
 import provenance
 import open_grid
+import nets
 import ring_lights
 import this_clue
 import shared_signs
@@ -256,6 +257,8 @@ def check_geometry(puzzle):
 
     if "openGrid" in puzzle:
         return problems  # its entries are its rows (open_grid.faults); which lights cross where is the solver's to find
+    if puzzle.get("noClueList"):
+        return problems  # its lights are what the preamble says of the diagram, and need cross nothing
 
     # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
     unclued = set()
@@ -264,8 +267,10 @@ def check_geometry(puzzle):
         for a, b in zip(run, run[1:]):
             unclued.update((c, way) for c in (a, b) for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
 
+    # The radii of a dome are jumbles between a letter and a space, and cross only what the page does not clue (nets.named).
+    figure = nets.named(puzzle.get("board") or {}, cols, rows) if (puzzle.get("board") or {}).get("net") == "dome" else {}
     for entry in placed:
-        if entry["length"] < 2:
+        if entry["length"] < 2 or entry.get("label") in figure:
             continue
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
@@ -292,6 +297,8 @@ def check_geometry(puzzle):
             for c in light.get("cells") or []:
                 cell = (c.get("x"), c.get("y"))
                 lights_at[cell] = lights_at.get(cell, 0) + 1
+        for at in {c for run in figure.values() for c in run}:
+            lights_at.pop(at, None)
         checked = sum(1 for n in lights_at.values() if n > 1)
         ratio = checked / len(lights_at)
         # A round page of radii alone is checked by its circles, and it is the page that says how few of them hold words.

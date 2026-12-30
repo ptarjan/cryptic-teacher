@@ -61,4 +61,18 @@ main(async () => {
         "the six round the number, then its own square");
   S.cur = { x: 1, y: 1, dir: "across" };
   check(walk(7, () => select.moveInEntry(1)) === "1,0 2,0 2,1 1,2 0,2 0,1 1,1", "typing takes all seven");
+
+  // Lights that go round cells of their own (`squares` "light"): four corners and a middle, four alone, and one in a row, whose start is told.
+  const at = (list) => list.map(([x, y]) => ({ x, y })), own = (number, list) => ({ ...light(number, at(list), null), length: list.length });
+  S.P = { id: "listener-1", dimensions: { rows: 3, cols: 6 }, lightPaths: "line", startHidden: { squares: "light", centre: "any" },
+    board: { shape: "tiles", net: "diamonds" }, squareLabels: [0, 1, 2].map(() => Array(6).fill("")),
+    entries: [own(1, [[2, 2], [0, 2], [0, 0], [2, 0], [1, 1]]), own(2, [[3, 2], [2, 2], [2, 0], [3, 0]]), own(3, [[5, 0], [3, 0], [2, 0]])] };
+  buildModel();
+  const strip = (i) => select.walkCells(S.entries[i]).map((c) => `${c.x},${c.y}`).join(" ");
+  check(strip(0) === "0,0 2,0 2,2 0,2 1,1" && strip(1) === "2,0 3,0 3,2 2,2", "each goes clockwise from its own top left, a middle cell last");
+  check(strip(2) === "5,0 3,0 2,0", "one in a row is shown from its start");
+  select.selectEntry(S.entries[2], false);
+  select.standOn(S.entries[2], 2);
+  select.moveInEntry(1);
+  check(shown() === "2,0", "and typing stops at its end");
 });

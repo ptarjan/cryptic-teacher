@@ -294,6 +294,10 @@
    "description": "A jigsaw whose grid reads the same with across and down swapped: the mirror of this fill is equally right. The filed way round was chosen by rule (the alphabetically earlier across answers), not read from the paper.",
    "const": true
   },
+  "noClueList": {
+   "description": "The page prints a diagram and a preamble and no clue at all (Listener 1489): the preamble says what every light holds. Each entry's clue is `lines` [], and there is no `offGrid` (tools/puzzle_integrity.py no_list_faults). The app shows the preamble in the clue list's place.",
+   "const": true
+  },
   "looseClues": {
    "description": "Some lights have no clue printed at their own number (`clue.lines`): the page lists clue lines tied to no one light (`offGrid`), and which light each belongs to is for the solver to find (Listener 3115, 2523). The grid is checked as any other's (puzzle_integrity.check_loose judges the lines).",
    "const": true
@@ -314,7 +318,7 @@
    "enum": ["line", "listed"]
   },
   "startHidden": {
-   "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`) or those the number is printed in (`printed`), `centre` puts a letter in the number's own square, the answer's first, its first or last (`end`), or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
+   "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`), those the number is printed in (`printed`) or the light's own, about no number, a light in one row or column of the grid starting where the page says (`light`), `centre` puts a letter in the number's own square, the answer's first, its first or last (`end`), or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
    "anyOf": [
     {
      "const": true
@@ -325,7 +329,7 @@
      "additionalProperties": false,
      "properties": {
       "squares": {
-       "enum": ["compass", "printed"]
+       "enum": ["compass", "printed", "light"]
       },
       "centre": {
        "enum": ["first", "end", "any"]
@@ -578,9 +582,9 @@
       }
      },
      "solution": {
-      "description": "The answer, one letter per square of `cells` unless `split` cuts it.",
+      "description": "The answer, one letter (a digit in a `numeric` puzzle) per square of `cells` unless `split` cuts it.",
       "type": "string",
-      "pattern": "^[A-Z]+$"
+      "pattern": "^[A-Z0-9]+$"
      },
      "split": {
       "description": "The solution cut into its squares, as an entry's `split`.",
@@ -755,7 +759,7 @@
      "const": true
     },
     "sides": {
-     "description": "`round`: each ring line runs straight between so many spokes, the first at the top. The net `web`: the sides of the figure, one level at the top.",
+     "description": "`round`: each ring line runs straight between so many spokes, the first at the top. The net `web`: the sides of the figure, one level at the top. The net `circles`: those of each layer, a corner at the top.",
      "type": "integer",
      "minimum": 3
     },
@@ -771,7 +775,7 @@
     },
     "net": {
      "description": "`tiles` only: the tiling the cells are of, worked out from its own keys; absent where they are typed.",
-     "enum": ["crossed", "bricks", "web", "skew", "pentagon", "halves"]
+     "enum": ["crossed", "bricks", "web", "skew", "pentagon", "halves", "diamonds", "isometric", "shield", "dome", "circles"]
     },
     "numberSide": {
      "description": "The net `crossed`: the side of a number's square, in squares, where it is not 1.",
@@ -807,6 +811,55 @@
      "minItems": 1,
      "maxItems": 2,
      "items": {"enum": ["/", "\\", "down", "across"]}
+    },
+    "heights": {
+     "description": "The net `isometric`: how high each pile of the solid stands, in cubes, a row of piles from the north, each from the west. The net `dome`: how high each row of squares under it is, where they are not all 1.",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "anyOf": [
+       {"type": "number", "minimum": 0.1},
+       {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}}
+      ]
+     }
+    },
+    "straight": {
+     "description": "The net `shield`: how many rows of squares stand over the columns that bend.",
+     "type": "integer",
+     "minimum": 0
+    },
+    "tips": {
+     "description": "The net `shield`: how many rows under the squares each line between two columns meets the middle line, the edge first.",
+     "type": "array",
+     "minItems": 2,
+     "items": {"type": "integer", "minimum": 1}
+    },
+    "layers": {
+     "description": "The net `dome`: how many rings it has outside the spaces in its middle.",
+     "type": "integer",
+     "minimum": 1
+    },
+    "spaces": {
+     "description": "The net `dome`: how many spaces the half circle in its middle is cut in.",
+     "type": "integer",
+     "minimum": 1
+    },
+    "radius": {
+     "description": "The net `dome`: its radius and that of the half circle in its middle, in squares of the grid under it.",
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {"type": "number", "minimum": 0.1}
+    },
+    "corners": {
+     "description": "The net `circles`: the names of its corners, clockwise from the top.",
+     "type": "array",
+     "minItems": 3,
+     "items": {"type": "string", "minLength": 1}
+    },
+    "joins": {
+     "description": "The net `circles`: from one layer to the next only the corners are joined by lines. Absent: each circle to the nearest two or three.",
+     "const": "edges"
     },
     "points": {
      "description": "`tiles` typed by corners: the points [x, y] its cells' corners are, y down.",
@@ -848,7 +901,7 @@
      "const": true
     },
     "sectors": {
-     "description": "`round` only: the names printed round the rim, clockwise from the top, each over an equal share of it.",
+     "description": "`round`: the names printed round the rim, clockwise from the top, each over an equal share of it. The net `dome`: the name at the outer end of each radius, from the left.",
      "type": "array",
      "minItems": 2,
      "items": {"type": "string", "minLength": 1}
@@ -1236,7 +1289,7 @@
       "const": true
      },
      "lights": {"description": "`looseClues` only: the lights of each of the line's `answers`, in the order printed, where the line's own `label` names them (Listener 1429's \"11 and 70, 43R\": one answer at 11 across, one in two pieces at 70 across and 43 down). The app then shows the line at those lights from the start (tools/puzzle_integrity.py named_faults).", "type": "array", "minItems": 2, "items": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}}},
-     "among": {"description": "`looseClues` only: the few lights the page says the line's answer goes in one of, which one being the solver's to find (Listener 4221's pairs of clues, each pair for two radii side by side). As many lines name them as there are lights (tools/puzzle_integrity.py among_faults).", "type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}},
+     "among": {"description": "`looseClues` only: the few lights the page says the line's answer goes in one of, which one being the solver's to find (Listener 4221's pairs of clues, each pair for two radii side by side). The lines that share lights have as many answers as those lights (tools/puzzle_integrity.py among_faults). With `answers`, one goes in each of so many of them.", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}},
      "notEntered": {
       "description": "`looseClues` only: the line has an answer, but the page's preamble says it is not for entry (Listener 1146's bridges between the words of a ladder), so no light names it.",
       "const": true

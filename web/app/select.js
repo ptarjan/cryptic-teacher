@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { beside } from "./board.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
-import { entryId, squareAt, walkOf } from "./entry.js";
+import { entryId, goesRound, squareAt, squaresRound, walkOf } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
 import { partSquares } from "./parts.js";
 import { syncCursor } from "./grid.js";
@@ -390,10 +390,10 @@ import { refreshAll } from "./open.js";
   const aroundFrom = (e, i, steps) => (i + (steps * turn) + 2 * e.length) % e.length;
   function noteTurn(from) {
     const e = S.P.startHidden && gridEntry();
-    if (!e) return;
+    if (!e || !goesRound(e)) return;
     const squares = walkOf(e), place = (at) => squares.findIndex((c) => c.x === at.x && c.y === at.y);
     const was = place(from), is = place(S.cur);
-    const ring = S.P.startHidden.centre ? e.length - 1 : e.length;   // the middle square is on no side of the others
+    const ring = squaresRound(e);
     turn = was >= 0 && was < ring && (was + ring - 1) % ring === is ? -1 : 1;
   }
 
@@ -410,7 +410,7 @@ import { refreshAll } from "./open.js";
     if (stepOver(delta)) return;
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
-    if (S.P.startHidden) { standOn(e, aroundFrom(e, indexIn(e), delta)); return; }
+    if (goesRound(e)) { standOn(e, aroundFrom(e, indexIn(e), delta)); return; }
     standOn(e, Math.min(e.length - 1, Math.max(0, indexIn(e) + delta)));
   }
 
@@ -442,7 +442,7 @@ import { refreshAll } from "./open.js";
       return;
     }
     const e = gridEntry();
-    if (e && S.P.startHidden) {
+    if (e && goesRound(e)) {
       const cells = walkCells(e), at = indexIn(e);
       const next = cells.slice(1).map((_, k) => aroundFrom(e, at, k + 1))
         .find((j) => (overtype ? !cellConfirmed(cells[j]) : !cells[j].letter));

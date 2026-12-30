@@ -8,6 +8,7 @@ from pathlib import Path
 
 import enumeration
 import ring_lights as number_rings
+import tiled_pages
 import tiles
 
 #: A preamble whose answers go round their numbers (`startHidden`): about each number, in the block of nine it is the
@@ -137,11 +138,12 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: with a thick side between them.
 #:
 #: Cells of any other shape are {"shape": "tiles", ...}, the `board` just as the puzzle file holds it (docs/PUZZLE_FORMAT.md);
-#: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them.
+#: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them;
+#: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
-              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides"}
-TILE_KEYS = {"doc", "shape", "net", "bars", *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
+              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts"}
+TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures"}
 
@@ -383,9 +385,13 @@ def board_puzzle(typed, readings, told=None):
     if len(typed) < 2:
         return None, "held: one reader alone typed the page"
     grid = readings[0]
+    if grid.get("shape") == "tiles" and tiled_pages.takes(grid):
+        return tiled_pages.tiled_puzzle(typed, grid)
     if grid.get("shape") == "tiles":
         return None, "held: the lights of a board of tiles are typed as a grid's, under --readings or --lists"
     clues, preamble, why = board_words(typed, grid)
+    if not why and grid.get("noClueList"):
+        return tiled_pages.ring_of_digits(preamble, grid) if not clues else (None, "held: a page with no clue, and clues are typed")
     if not why and "strips" in grid:
         body, why = strip_puzzle(clues, preamble, grid, told)
     else:

@@ -237,6 +237,7 @@ import shared_signs  # sharedSigns
 import open_grid
 import series as series_meta
 import az_letters
+import nets
 import tiles
 import unclued_counts
 import wordplay
@@ -498,6 +499,18 @@ MASKED_END = re.compile(r"(?<![^\s\"'(\u2018\u201c-])[A-Za-z]![A-Za-z]$")
 NUMBER_RESIDUE = re.compile(r"^(?:(?:ac|dn|[a-z]{1,2})\.?\s+(?=[A-Z])|[ad](?=[A-Z][a-z]))")
 
 
+def no_list_faults(puzzle):
+    """What is wrong with `noClueList`, a page that prints a diagram and a preamble and no clue: a clue of any kind, a light
+    that does not say it has none (`"lines": []`), or no preamble to say what goes in."""
+    if not puzzle.get("noClueList"):
+        return []
+    out = [] if puzzle.get("preamble") else ["noClueList, and no preamble says what goes in the grid"]
+    if puzzle.get("offGrid") or puzzle.get("looseClues") or puzzle.get("clueGroups"):
+        out.append("noClueList, and the puzzle has clue lines or headings over clues")
+    return out + [f"noClueList: {entry_id(e)} has a clue, where a light of such a page has `lines` []"
+                  for e in puzzle["entries"] if e["clue"] != {"lines": []}]
+
+
 def check_shape(puzzle, today, flags):
     """Defects visible in one entry on its own, plus the puzzle-level ones.
 
@@ -555,7 +568,8 @@ def check_shape(puzzle, today, flags):
     # /crosswords/prize/<n>, not /crosswords/cryptic/<n>, and in the printable PDF
     # beside it. So this reports until someone goes and gets the clues.
     figures = figure_list(puzzle)   # "(13)" is the clue there, no count left on its words
-    if not clued(entries) and not figures and not (puzzle.get("looseClues") and puzzle.get("offGrid")):
+    flags.extend(("SHAPE", pid, why) for why in no_list_faults(puzzle))
+    if not clued(entries) and not figures and not puzzle.get("noClueList") and not (puzzle.get("looseClues") and puzzle.get("offGrid")):
         flags.append(("SHAPE", pid, f"all {len(entries)} clues are blank"))
 
     from_blog = (puzzle.get("source") or {}).get("retrievedFrom") == "blog"
@@ -1271,8 +1285,8 @@ def no_number_faults(puzzle):
            for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))]
     if "board" in puzzle:
         # Clue lines for a ring's words answer no light.
-        if len(flagged) > len(lines):
-            out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines")
+        if len(flagged) > (answers := sum(line.get("answers", 1) for line in lines)):
+            out.append(f"{len(flagged)} lights with no clue, but {answers} answers to the clue lines")
     elif any(e.get("chain") == "open" for e in flagged):
         if len(flagged) > len(lines):
             out.append(f"{len(flagged)} chains, but {len(lines)} clue lines")
@@ -1281,7 +1295,8 @@ def no_number_faults(puzzle):
             lines, unclued_counts.unclaimed_sizes(puzzle), counts_altered(puzzle.get("id"), counts_said(puzzle))):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
-    last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()), default=0)
+    last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()),
+               default=max((e["number"] for e in puzzle["entries"] if e not in flagged), default=0))
     placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
     if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
         out.append(f"unnumbered lights take the numbers after {last}, the across ones in reading order and then the down")
@@ -1344,7 +1359,8 @@ def check_clue_groups(puzzle, flags):
         return
     lights = [entry_id(e) for e in puzzle.get("entries") or []]
     listed = Counter(i for g in puzzle["clueGroups"] for i in g.get("lights") or ())
-    faults = [f"{i} is in no group" for i in lights if i not in listed]
+    own = {entry_id(e) for e in puzzle.get("entries") or [] if "unnumbered" not in e}   # a line's clue stands in a list of its own
+    faults = [f"{i} is in no group" for i in lights if i in own and i not in listed]
     faults += [f"{i} is listed {n} times" for i, n in listed.items() if n > 1]
     faults += [f"{i} is no light of the puzzle" for i in listed if i not in lights]
     wide = [k for k, g in enumerate(puzzle["clueGroups"], 1) if g.get("across")]
@@ -1547,6 +1563,7 @@ def check_paths(puzzle, flags):
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
+    apart = apart or (puzzle.get("board") or {}).get("net") == "dome"   # its radii are named, the squares under it numbered
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     if len({x for x in labels if x}) != len([x for x in labels if x]):
@@ -1569,7 +1586,7 @@ def check_paths(puzzle, flags):
                 if len(set(squares)) != len(squares):
                     bad(f"{eid}: a line passes a square twice")
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
-                ringed = (puzzle.get("board") or {}).get("shape") == "round"  # its steps are board_faults'
+                ringed = (puzzle.get("board") or {}).get("shape") in ("round", "tiles")  # its steps are board_faults'
                 # a light round its number is judged whole (ring_lights.light_faults)
                 for (x, y), (u, v) in zip(squares, squares[1:]) if not ringed and "startHidden" not in puzzle else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
@@ -1597,11 +1614,14 @@ def check_paths(puzzle, flags):
                         names[y][x] for x, y in squares[:2]) != between.groups()):
                     bad(f"{eid}: its label {name!r} is not the numbers at its two ends, {'-'.join(held)}")
                 continue
+            board = puzzle.get("board") or {}
+            if board.get("shape") == "tiles" and e.get("label") in nets.named(board, cols, rows):
+                continue   # a light the board's figure names: tiles.faults has its cells
             if "startHidden" in puzzle:
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")
                 continue
-            ends = [squares[0], squares[-1]] if groups.straight(squares) else [squares[0]]
+            ends = [squares[0], squares[-1]] if groups.straight(squares) or board.get("shape") == "tiles" else [squares[0]]
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")
@@ -1941,10 +1961,15 @@ def among_faults(puzzle, items):
         name, sharing = groups.line_name(puzzle, k), [n for n, other in sets.items() if set(other) & set(lights)]
         if gone := [lid for lid in lights if "lines" not in ((by_id.get(lid) or {}).get("clue") or {})]:
             out.append(f"{name}: `among` names {', '.join(gone)}, no light that lacks a clue of its own")
-        if any(set(sets[n]) != set(lights) for n in sharing) or len(sharing) != len(lights):
-            out.append(f"{name}: {len(sharing)} lines share its lights {', '.join(lights)}, not one for each")
-        if {"lights", "answers", "noAnswer", "notEntered"} & set(items[k - 1]):
-            out.append(f"{name}: a line `among` lights has one answer, in one of them")
+        # Two lines may share some of their lights and not others: all that hang together have an answer for each light.
+        near, held = {k}, set(lights)
+        while more := {n for n, other in sets.items() if n not in near and set(other) & held}:
+            near |= more
+            held.update(*(sets[n] for n in more))
+        if (answers := sum(items[n - 1].get("answers", 1) for n in near)) != len(held):
+            out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not one for each of {len(held)}")
+        if {"lights", "noAnswer", "notEntered"} & set(items[k - 1]) or items[k - 1].get("answers", 1) > len(lights):
+            out.append(f"{name}: a line `among` lights has its answers in those lights, one in each")
         out += [f"{lid}: names line {n}, and not one of those the page gives it" for lid in lights
                 for n in ((by_id.get(lid) or {}).get("clue") or {}).get("lines") or () if n not in sharing]
     return out + [f"{lid}: names line {k}, which the page gives to {', '.join(lights)}" for k, lights in sets.items()
@@ -1956,6 +1981,8 @@ def loose_faults(puzzle):
     those keys on a puzzle without the flag. The grid is judged by the checks of any puzzle's."""
     items, named = puzzle.get("offGrid") or [], groups.line_lights(puzzle)
     lit = [e for e in puzzle.get("entries") or [] if "lines" in (e.get("clue") or {})]
+    if puzzle.get("noClueList") and not puzzle.get("looseClues"):
+        return []   # its lights name no line: no_list_faults
     if puzzle.get("looseClues") is not True:
         return ([f"{entry_id(e)}: clue.lines, but the puzzle has no looseClues" for e in lit]
                 + [f"{entry_id(e)}: chain, but the puzzle has no looseClues"

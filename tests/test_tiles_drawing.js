@@ -16,7 +16,7 @@ const each = (cols, rows, of) => Array.from({ length: rows }, (_, y) => Array.fr
 // A board with a letter in each cell `lit` allows, every third of them numbered.
 function filled(cols, rows, board, lit = () => true, more = {}) {
   let n = 9;
-  const names = each(cols, rows, (x, y) => (lit(x, y) ? (x * 2 + y) % 3 === 0 : more.only && more.only(x, y)) ? String(++n) : "");
+  const names = each(cols, rows, (x, y) => !more.bare && (lit(x, y) ? (x * 2 + y) % 3 === 0 : more.only && more.only(x, y)) ? String(++n) : "");
   const at = each(cols, rows, (x, y) => ({ x, y })).flat().filter(({ x, y }) => lit(x, y));
   return { id: "test-1", dimensions: { cols, rows }, lightPaths: "line", board, squareLabels: names, ...(more.blank ? { blank: more.blank } : {}),
     entries: at.map((c, i) => ({ number: i + 1, direction: "across", position: c, length: 1, cells: [c], solution: null, clue: { text: "A clue" } })) };
@@ -30,6 +30,10 @@ const BOARDS = {
   pentagon: filled(10, 10, tiles({ net: "pentagon" })),
   halves: filled(24, 12, tiles({ net: "halves" })),
   basket: filled(18, 9, tiles({ net: "halves", cut: ["down", "across"] })),
+  diamonds: filled(15, 15, tiles({ net: "diamonds" }), (x, y) => x % 3 !== 1 && y % 3 !== 1 || x % 3 === 1 && y % 3 === 1),
+  solid: filled(4, 14, tiles({ net: "isometric", heights: Array(4).fill([4, 4, 4, 4]) }), (x, y) => y !== 4 && y !== 9),
+  shield: filled(7, 8, tiles({ net: "shield", straight: 2, tips: [6, 4, 2, 1] }), (x, y) => { const k = Math.min(x, 6 - x); return y < 2 || k === 3 || k < [6, 4, 2, 1].filter((t) => t > y - 2).length - 1; }),
+  circles: filled(12, 5, tiles({ net: "circles", sides: 3, corners: ["A", "B", "C"] }), (x, y) => x < Math.max(1, 3 * y), { bare: true }),
   wedges: filled(24, 4, { shape: "round", rings: [24, 12, 6, 3], centre: { deep: 0 } }, (x, y) => x % [1, 2, 4, 8][y] === 0 && !(x === 23 && y === 0)),
 };
 const row = (y, length) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length, solution: null, clue: { text: "A clue" } });

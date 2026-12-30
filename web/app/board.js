@@ -12,7 +12,8 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
   // `oval` the ring the page may print in it, [middle, half its width, half its height, degrees turned], or none for a circle.
   // A shape that is not as high as it is wide says its `height`, one whose black squares are drawn says which squares
   // it `has`, and one whose bars are pairs of squares gives each `bar` as a line. `fills` are parts of the drawing that are
-  // no square, each its `points` and its `fill`: black, grey, hatched or paper. Cells that are any polygon are in tiles.js.
+  // no square, each its `points` and its `fill`: black, grey, hatched or paper, and `lines` join cells that stand apart. Cells that
+  // are any polygon are in tiles.js.
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
   // than the outer one (`rings`) has squares several columns wide, each held at its first column; `turned` is how many
@@ -241,8 +242,9 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
     `<path class="hatch" d="M.1 0V.2"/></pattern>`;
   // Every line of the board: the squares' outlines, then the bars over them, then the names round the edge.
   export function boardLines(board, p, isSquare) {
-    const thin = [], thick = [];
+    const thick = [];
     const line = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(3)} ${y.toFixed(3)}`).join("");
+    const thin = (board.lines || []).map(line);
     for (let y = board.outer || 0; y < p.dimensions.rows; y++) {
       for (let x = 0; x < p.dimensions.cols; x++) {
         if (y >= 0 && !isSquare(x, y)) continue;
