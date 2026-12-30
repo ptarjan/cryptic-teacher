@@ -72,6 +72,8 @@ check("a product is no cryptic definition", 1, len(sums.faults(SQUARES, SQUARES[
 tree = wordplay.parse('sum([Twice a weapon.], "? = 2 * PIKE")', "Twice a weapon.")
 check("written as it was read", 'sum([Twice a weapon.], "? = 2 * PIKE")', wordplay.render(tree))
 check("--try takes figures", True, "ok, the letters come out" in clue_peek.try_wp(SQUARES, "2-across", 'sum([0], "5 * 5 * 0 * 0 * 7 = 0")'))
+check("--try on a numerical says that it takes no hints", True, "takes no hints" in clue_peek.try_wp(
+    {**{k: v for k, v in SQUARES.items() if k != "sums"}, "numeric": True}, "2-across", "cd([0])"))
 check("--try proves it", True, "not true" in clue_peek.try_wp(LETTERS, "1-across", 'sum([Twice a weapon.], "? = 3 * PIKE")'))
 try:
     wordplay.evaluate(wordplay.parse('ana<Twice>(sum([a], "2 = 2"))', "Twice a weapon."), PIKE2)

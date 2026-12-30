@@ -173,6 +173,8 @@ def preamble_lines(puzzle):
                 "translation. Where such a light crosses an English one the square holds a letter that looks the same in both "
                 "(\u0412 and B, \u041d and H, \u0420 and P, \u0421 and C, \u0423 and Y, \u0425 and X). Give both words: "
                 '{"answer": "\u0421\u0410\u0420\u0410\u0419", "from": "SHED", "definition": ...}.', ""]
+    elif own:
+        out += [f"THE ANSWERS ARE IN {own.upper()}: give each in that alphabet's capitals, without accents, a letter a square, and never in ours.", ""]
     if letter_sums.KEY in puzzle:
         out += [f"THE CLUES ARE SUMS: {letter_sums.told(puzzle)}.", ""] + ([
             f"python3 tools/search_sums.py {puzzle.get('id', '<id>')} 8-down \"? = 2 * @\" --pattern \"..R..\" prints every answer that makes an equation true, "

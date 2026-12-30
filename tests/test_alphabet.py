@@ -142,6 +142,9 @@ view, wrong = hint(clue(55, "across", "Accumulation of 53 and Hebrew measure.", 
 same("an anagram", (view["assembly"]["anagrams"][0]["fodder"], wrong), ("ΣΗΣΙΝ", []))
 same("a word that only holds the answer's letters is no leak", [find_answer_leaks.says(t, "ΙΤΟΝ") for t in ("ἰτόν", "ἵν", "Iton")],
      [True, False, False])
+import solve_packet
+same("and so is the solver", ["GREEK" in "\n".join(solve_packet.preamble_lines(p)) for p in ({"id": "listener-508", "alphabet": "greek", "entries": []},
+                                                                                        {"id": "listener-508", "entries": []})], [True, False])
 same("the run is told the alphabet", 'view["alphabet"] = ' in Path(annotate_check.__file__).read_text(encoding="utf-8"), True)
 
 # The app: the same rule for a hint's pieces, and the wheel's keys.
