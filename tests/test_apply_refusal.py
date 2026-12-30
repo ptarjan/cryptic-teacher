@@ -231,7 +231,7 @@ def innards_says(across, down):
 
 
 check("so a normal clue's definition may be a phrase, and a hyphened word is one word",
-      not innards_says("curtain-rods", "swimming horizontally"), innards_says("curtain-rods", "swimming horizontally"))
+      not innards_says("curtain-rods", "swimming horizontally"))
 check("two words are still refused in the clues it covers", "ONE-word" in innards_says("original curtain-rods", "swimming horizontally"))
 check("and the middle of the clue in those it does not", "sits in the middle" in innards_says("curtain-rods", "not swimming"))
 
