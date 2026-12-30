@@ -21,7 +21,8 @@ squares (they stand inside the clue, or a reader mistyped one), a row in data/li
 squares a page marks (outlined, printed in, shaded), on these pages and the other Listeners, are two rows in
 data/listener_marks_eye.tsv (MARKS_SEEN), and a dotted line that divides a grid's areas two in
 data/listener_dotted_eye.tsv (DOTTED_SEEN). An area it leaves blank and white, or lines drawn over the grid, are two rows in
-data/listener_shape_eye.tsv (SHAPES_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
+data/listener_shape_eye.tsv (SHAPES_SEEN); a round grid (--boards), its rings, bars and unclued circles, in
+data/listener_boards_eye.tsv (BOARDS_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
 data/listener_headings_eye.tsv (HEADINGS_SEEN) and end the preamble.
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
@@ -4973,9 +4974,109 @@ def typed_answers(path):
     return json.loads(text[text.index("{"):text.rindex("}") + 1]) if "{" in text else {}
 
 
+#: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:
+#: `rings` counts the squares of each ring, outer first; `bars` {ring from 0: [numbers]} are the thick radial lines, each
+#: where the segment of that number begins; `unclued` are the rings no clue leads to, cut at their bars into lights.
+#: `lights` {clue: [x, y, direction, length]} places what is not a whole radius from the segment of its own number, and
+#: `clues` {clue: words} and `preamble` give the words of a page whose typed picture cut them off. `doc` is the id of the
+#: scan looked at, for a page the ledger does not hold.
+BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
+BOARD_KEYS = {"rings", "bars", "unclued", "lights", "clues", "preamble", "doc"}
+
+
+def seen_boards(path=BOARDS_SEEN):
+    """{page: [one reading's grid]} of BOARDS_SEEN's rows that say who looked."""
+    out = collections.defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        page, grid, who = line.split("\t")
+        grid = json.loads(grid)
+        if extra := set(grid) - BOARD_KEYS:
+            raise ValueError(f"{page}: not a round grid's: {sorted(extra)}")
+        if who.strip():
+            out[page].append(grid)
+    return dict(out)
+
+
+def ring_lights(ring, y, wide, cols):
+    """The lights of ring `y` whose squares are `wide` columns each: cut where a bar ends one (`ring`, the ring's row of
+    `bars`), the whole ring from the top where none does."""
+    xs = list(range(0, cols, wide))
+    ends = [i for i, x in enumerate(xs) if ring[x] == "r"]
+    turned = xs[ends[0] + 1:] + xs[:ends[0] + 1] if ends else xs
+    out = [[]]
+    for x in turned:
+        out[-1].append({"x": x, "y": y})
+        if ring[x] == "r" and x != turned[-1]:
+            out.append([])
+    return [{"cells": cells} for cells in out]
+
+
+def board_puzzle(typed, readings):
+    """(the attributes and entries of a page with a round grid, None), or (None, why it is held). `typed`: its readers'
+    whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'. The segments are numbered
+    clockwise from the top, and a clue is the radius from the segment of its number unless the reading places it."""
+    if len(readings) < 2 or any(r != readings[0] for r in readings):
+        return None, "held: a round grid, and no two readings of which agree are typed"
+    if len(typed) < 2:
+        return None, "held: one reader alone typed the page"
+    grid = readings[0]
+    rings, eye = grid["rings"], grid.get("clues") or {}
+    cols, rows = rings[0], len(rings)
+    if any(cols % n for n in rings):
+        return None, f"held: rings {rings} do not share the segments of the outer one"
+    wide = [cols // n for n in rings]
+    read, numbers = {}, {}
+    for name, t in sorted(typed.items()):
+        if said := {k: v for k, v in (t.get("labels") or {}).items() if v and re.sub(r"[\s.]", "", v) != k}:
+            return None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
+        for k, clue in t["clues"].items():
+            light = numbers.setdefault(k, f"{len(numbers) + 1}-down")  # settled() keys a light by number and direction
+            words, count = eye.get(k) or clue.get("clue") or "", clue.get("enum")
+            if count and not re.match(r"\d+(?! *words)", count):  # "(hyphenated)", "(2 words)": no count, so words
+                words, count = words if words.endswith(f"({count})") else f"{words} ({count})", None
+            read.setdefault(name, {})[light] = words, count
+    if stray := sorted(set(eye) - set(numbers)):
+        return None, f"held: a clue was seen for {stray[0]}, which no reader typed"
+    clues, _, _, lines = settled(read)
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols)} | (grid.get("lights") or {})
+    if odd := set(numbers) ^ set(placed):
+        return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
+    entries, labels = [], [[""] * cols for _ in range(rows)]
+    for k in sorted(placed, key=int):
+        x, y, way, length = placed[k]
+        cells = ([{"x": x - x % wide[y + i], "y": y + i} for i in range(length)] if way == "down"
+                 else [{"x": (x + i * wide[y]) % cols, "y": y} for i in range(length)])
+        plain = all(c == ({"x": x, "y": y + i} if way == "down" else {"x": x + i, "y": y}) for i, c in enumerate(cells))
+        text, count = clues[numbers[k]]
+        labels[y][x] = k
+        entries.append({"number": int(k), "direction": way, "position": {"x": x, "y": y}, "length": length,
+                        **({} if plain else {"cells": cells}),
+                        "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
+    bars = [["."] * cols for _ in rings]
+    for y, at in (grid.get("bars") or {}).items():
+        for number in at:
+            x = number - 1
+            if not 0 <= x < cols or x % wide[int(y)]:
+                return None, f"held: no square of ring {y} begins at segment {number}"
+            bars[int(y)][(x - wide[int(y)]) % cols] = "r"
+    bars = ["".join(row) for row in bars]
+    unclued = [light for y in grid.get("unclued") or () for light in ring_lights(bars[y], y, wide[y], cols)]
+    said = {name: grid.get("preamble") or t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, "held: the typed preambles do not agree"
+    return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
+            "board": {"shape": "round", **({"rings": rings} if set(wide) != {1} else {})},
+            **({"bars": bars} if grid.get("bars") else {}), "squareLabels": labels, "entries": entries,
+            **({"unclued": unclued} if unclued else {}), **({"preamble": preamble} if preamble else {})}, None
+
+
 def file_lists(args):
-    """--lists: the Listener numbers of --numbers-listed, each from DIR/listener-<n>.<reader>.json, its solution from
-    the answers for the page two numbers on, where the solution is printed."""
+    """--lists or --boards: the Listener numbers of --listed, each from what its readers typed of it: with --lists from
+    DIR/listener-<n>.<reader>.json, its solution from the answers for the page two numbers on, where the solution is
+    printed; with --boards from DIR/<reader>/listener-<n>.json and the grid BOARDS_SEEN has."""
     import file_archive_org_puzzles as fa
     import file_gale_listener as fgl
     import gale_listener as gl
@@ -4984,22 +5085,33 @@ def file_lists(args):
     where = {e["file"]: gl.SAVED / e["file"] for e in saved.values()}
     where.update({p.name: p for p in gl.page_files(gl.SAVED)})
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
-    out, seen, marks = [], seen_lists(), seen_marks()
-    for number in args.listed:
+    out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
+
+    def listed(number):
         def answers(n):
             return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json"))
                     if (a := typed_answers(p))}
-        pid = f"listener-{number}"
-        typed = answers(number)
         solutions = [s["grid"] for a in answers(number + 2).values()
                      if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
+        pid = f"listener-{number}"
+        typed = answers(number)
         layout = layout_of(args.lists, number, typed)
         if named_paths(typed, layout):
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
-            body, why = path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
-        else:
-            body, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
+            return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
+        return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
+
+    def boarded(number):
+        typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
+                 for p in sorted(args.boards.glob(f"*/listener-{number}.json"))}
+        return board_puzzle(typed, boards.get(f"listener-{number}", ()))
+    for number in args.listed:
+        pid = f"listener-{number}"
+        body, why = (listed if args.lists else boarded)(number)
         reading = None if why else unread_reading(gl, number, idx, saved, where)
+        if not why and not reading and args.boards and (doc := boards[pid][0].get("doc")):
+            row = next((r for r in idx if r["number"] == number and gl.printed(r)), None)
+            reading = row and gl.reading({"file": f"GALE_{doc}.pdf", "docId": doc, "times": doc.startswith("IF")}, row, {}, {})
         if not why and not reading:
             why = "held: the index or no saved page knows the number"
         if not why:
@@ -5023,7 +5135,9 @@ def main(argv=None):
     ap.add_argument("--lists", type=Path, help="a folder of listener-<n>.<reader>.json, the whole answers typed off "
                     "pages that list each light's squares (listed_puzzle) or name where it runs (path_puzzle, with "
                     "each reader's .grid, .numbers and .lights beside it); with --listed")
-    ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists")
+    ap.add_argument("--boards", type=Path, help="a folder of one folder a reader, each the whole answers "
+                    "(listener-<n>.json) typed off pages with a round grid (board_puzzle); with --listed")
+    ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists or --boards")
     ap.add_argument("--looks", type=Path, help="a folder of one folder a closer look: <id>.txt, only the clues looked at (settled)")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")
     ap.add_argument("--series", action="append", choices=SERIES, help="only these")
@@ -5049,10 +5163,10 @@ def main(argv=None):
         ap.error("--away files nothing")
     if not os.environ.get("CT_DOWNLOADS"):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
-    if args.lists:
+    if args.lists or args.boards:
         return file_lists(args)
     if bool(args.readings) == bool(args.labels):
-        ap.error("give --readings, --labels or --lists")
+        ap.error("give --readings, --labels, --lists or --boards")
     refused = {}
     if args.labels:
         args.readings = Path(tempfile.mkdtemp(prefix="labels-"))

@@ -11,6 +11,7 @@ from _check import detailed_below as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
+import file_typed_pages as typed
 import puzzle_integrity as pi
 
 
@@ -75,5 +76,37 @@ for e in LOOSE["entries"]:
     e.update(unnumbered=True, clue={"lines": []})
 check("radii with no printed number take loose clue lines, some of them a ring's", faults(LOOSE) == [])
 refuses(LOOSE, "fewer clue lines than radii", "but 3 clue lines", lambda p: p["offGrid"].__delitem__(slice(3, None)))
+
+# A round page as two readers typed it, with the grid read off its picture, becomes such a puzzle.
+SEEN = {"rings": [4, 4, 2], "bars": {"1": [2, 4], "2": [1]}, "unclued": [1, 2], "clues": {"2": "Whole words"}}
+READ = {name: {"clues": {"1": {"clue": "Fish", "enum": "hyphenated"}, "2": {"clue": f"Cut {name}", "enum": None},
+                         "3": {"clue": "Third", "enum": "3"}, "4": {"clue": "Fourth", "enum": None}},
+               "labels": {}, "preamble": ""} for name in ("one", "two")}
+
+
+def made(seen=(SEEN, SEEN), typed_=READ, **more):
+    return typed.board_puzzle(typed_, [{**s, **more} for s in seen])
+
+
+body, why = made()
+check("a typed round page is held for nothing", why is None and faults({"id": "round-2", **body}) == [])
+check("its clues are the radii, a cut one in the words seen, a bracket of words kept in the clue",
+      [(e["number"], e["direction"], e["length"], e["clue"]) for e in body["entries"]]
+      == [(1, "down", 3, {"text": "Fish (hyphenated)"}), (2, "down", 3, {"text": "Whole words"}),
+          (3, "down", 3, {"text": "Third", "enumeration": "3"}), (4, "down", 3, {"text": "Fourth"})])
+check("a radius runs into the wide square of the ring inside",
+      body["entries"][1]["cells"] == [{"x": 1, "y": 0}, {"x": 1, "y": 1}, {"x": 0, "y": 2}])
+check("a bar stands where the numbered segment begins", body["bars"] == ["....", "r.r.", "..r."])
+check("an unclued circle is cut at its bars, one of them through the top",
+      [[c["x"] for c in u["cells"]] for u in body["unclued"]] == [[1, 2], [3, 0], [0, 2]])
+for what, got, said in (
+        ("one reading of the grid", made(seen=(SEEN,)), "no two readings"),
+        ("two that differ", made(seen=(SEEN, {**SEEN, "unclued": [1]})), "no two readings"),
+        ("one reader", made(typed_={"one": READ["one"]}), "one reader alone"),
+        ("a bar inside a wide square", made(bars={"2": [2]}), "no square of ring 2"),
+        ("fewer clues than radii", made(rings=[8, 4]), "not the same"),
+        ("differing words", made(clues={}), "differ on clues"),
+        ("a label no field holds", made(typed_={**READ, "two": {**READ["two"], "labels": {"2": "2R"}}}), "typed a label")):
+    check(f"a round page is held for {what}", got[0] is None and said in got[1])
 
 sys.exit(1 if fails else 0)
