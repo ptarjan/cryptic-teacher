@@ -6031,7 +6031,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
             named -= {None}
         elif None in named:
             named = {None}
-    bare = named == {None} and (way == "string" or not printed)
+    # the lines of a `cyclic` page are named by the letters at the grid's edge, which open_grid.faults holds them to
+    bare = way == "cyclic" and not printed or named == {None} and (way == "string" or not printed)
     if odd := sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
     if not bare and (not printed or odd):

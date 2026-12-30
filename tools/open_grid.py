@@ -4,7 +4,7 @@ clue, and every clue is a line of `offGrid` that no entry names. `way`, where th
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints a diagram with no number, for answers that run across or down as
 their list's heading says; an `either` one's list does not say which way (Listener 3482); a `string` one joins each row on to
-the next, and each column (Listener 3042). On a `value` one
+the next, and each column (Listener 3042); a `cyclic` one's rows and columns are rings of words (cyclic_faults). On a `value` one
 an answer goes in as the one letter its numbers work out to (value_letter).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
@@ -19,7 +19,8 @@ from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path")
+WAYS = ("straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path",
+        "cyclic")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points")
@@ -29,7 +30,7 @@ CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string")
+EMPTY = ("plain", "either", "string", "cyclic")
 
 
 def way_of(puzzle):
@@ -145,14 +146,54 @@ def plain_faults(puzzle):
     if way == "either":
         if any(at for _, at in lines):
             out.append("openGrid either: a list headed Across or Down says which way its answers run")
-    elif way == "plain" and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
-        out.append(f"openGrid plain: lines in neither an Across nor a Down list: {lost[:5]}")
-    if out or not all(e.get("solution") for e in entries):
+    elif way in ("plain", "cyclic") and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
+        out.append(f"openGrid {way}: lines in neither an Across nor a Down list: {lost[:5]}")
+    if out:
+        return out
+    if way == "cyclic":
+        return cyclic_faults(puzzle)
+    if not all(e.get("solution") for e in entries):
         return out
     runs = lines_of(puzzle, {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))})
     return [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
             if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
+
+
+def cyclic_faults(puzzle):
+    """What is wrong with a `cyclic` page (Listener 1774, 1931, 2069): each row and each column is a ring of whole words,
+    clued together under the letter at its edge ("B2", or one line "B" for them all, its words run together). In a solved
+    puzzle the words, laid end to end in the order of their clues, go once round it from some square. Where a label says
+    "R" or "(Rev)" the words are in the reverse order, or the word it is on is backwards."""
+    edges, out, under = puzzle.get("edgeLabels") or {}, [], {}
+    names = {"across": (edges.get("left") or {}).get("labels") or [], "down": (edges.get("top") or {}).get("labels") or []}
+    for item, at in headings(puzzle):
+        m = re.fullmatch(r"([A-Z])(\d*)(R| \(Rev\))?", item.get("label") or "")
+        if not m or m[1] not in names[at]:
+            out.append(f"openGrid cyclic: {item.get('label')} {at} names no line by the letter at its edge")
+        else:
+            under.setdefault((at, names[at].index(m[1])), []).append((item, m[2], bool(m[3])))
+    for at, letters in names.items():
+        for k, letter in enumerate(letters):
+            if [n for _, n, _ in under.get((at, k), ())] not in ([""], ["1", "2", "3"]):
+                out.append(f"openGrid cyclic: {letter} {at} has not its three clues, or one line for them all")
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    runs = lines_of(puzzle, {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), parts(e))})
+    for (at, k), items in under.items():
+        ring = runs[at][k]
+        words = [item.get("solution") for item, _, _ in items]
+        if not all(words):
+            continue
+        if len(items) == 1:
+            n = len(ring) // 3
+            words = [words[0][i:i + n] for i in range(0, len(words[0]), n)]
+        orders = [words]
+        if any(back for _, _, back in items):
+            orders = [words[::-1]] + [[word[::-1] if back else word for word, (_, _, back) in zip(words, items)]] * (len(items) > 1)
+        if not any(len(laid := "".join(order)) == len(ring) and laid in ring * 2 for order in orders):
+            out.append(f"openGrid: {items[0][0]['label']} {at}: {' '.join(words)} does not go round {ring}")
+    return out
 
 
 def starts(puzzle):

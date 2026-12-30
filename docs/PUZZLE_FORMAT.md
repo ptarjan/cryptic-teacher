@@ -283,7 +283,9 @@ same diagram with a list that has neither heading (Listener 3482), each line rea
 clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order.
 `{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042): a line
 reads anywhere along either string, and `squareLabels` holds the numbers printed at the string's two ends, which are no
-clue's. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
+clue's. `{"way": "cyclic"}` (Listener 1774, 1931, 2069): each row and each column is a ring of three words, clued under the letter
+that `edgeLabels` has at its edge ("B2", or one line "B" for all three, whose `solution` is the words run together), in the
+order of the clues or, where the label says "R", in reverse. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902); a line's `path` then starts where the solve says, and that choice counts

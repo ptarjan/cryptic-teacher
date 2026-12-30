@@ -166,6 +166,27 @@ def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column()
     assert open_grid.faults(p) == ["openGrid: line 1: FA does not read across or down in the grid"]
 
 
+def test_the_words_of_a_cyclic_line_go_round_it_from_any_square():
+    rows = ("TCA", "GOD")       # rings of three one-letter words down would say nothing: the rows alone are read here
+
+    def line(label, answer, **more):
+        return {**more, "label": label, "clue": {"text": "x"}, "solution": answer}
+    p = {"dimensions": {"cols": 3, "rows": 2}, "lightPaths": "line", "openGrid": {"way": "cyclic"}, "looseClues": True,
+         "squareLabels": [[""] * 3] * 2, "edgeLabels": {"left": {"labels": ["A", "B"]}},
+         "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["..."] * 2), rows)],
+         "offGrid": [line("A", "CAT", heading="Across"), line("B1", "O"), line("B2", "D"), line("B3", "G")]}
+    assert open_grid.faults(p) == []
+    p["offGrid"][0]["label"] = "AR"     # the words, not the letters of a word, stand in reverse: C, A, T as T, A, C
+    assert open_grid.faults(p) == ["openGrid: AR across: C A T does not go round TCA"]
+    p["offGrid"][0]["solution"] = "TAC"
+    assert open_grid.faults(p) == []
+    p["offGrid"][1]["solution"], p["offGrid"][2]["solution"] = "D", "O"
+    assert open_grid.faults(p) == ["openGrid: B1 across: D O G does not go round GOD"]
+    p["offGrid"][3]["label"] = "C3"
+    assert open_grid.faults(p) == ["openGrid cyclic: C3 across names no line by the letter at its edge",
+                                   "openGrid cyclic: B across has not its three clues, or one line for them all"]
+
+
 def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
     p = {**blank("either", "GAS", "SE"), "fullSquares": [], "preamble": "Leave some squares empty",
          "preambleGrants": [{"grants": ["fullSquares"], "words": "Leave some squares empty"}]}
