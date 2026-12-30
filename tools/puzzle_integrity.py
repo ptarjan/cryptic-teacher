@@ -239,7 +239,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
+from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -2023,6 +2023,17 @@ def _symbolised(before, after):
                                      else re.escape(c) for c in after), before))
 
 
+def _accidental(before, after):
+    """The `symbol` op of a puzzle whose preamble adds a sharp or flat sign to one letter of each answer
+    (source_rows.ACCIDENTALS_STATED): the sign stands before the letter that it turns back into the answer's, a sharp
+    into the next of the alphabet, a flat into the one before (REAP#OAREL is REAPPAREL)."""
+    signs = [i for i, c in enumerate(after[:-1]) if c in "#\u266d"]
+    if len(signs) != 1:
+        return False
+    i = signs[0]
+    return before == after[:i] + chr(ord(after[i + 1]) + (1 if after[i] == "#" else -1)) + after[i + 2:]
+
+
 _UNITS = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE THIRTEEN FOURTEEN FIFTEEN SIXTEEN "
           "SEVENTEEN EIGHTEEN NINETEEN").split()
 _TENS = "TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
@@ -2198,6 +2209,8 @@ def alteration_ops(puzzle):
     nothing else. Where squares hold digits (`digits`), a `symbol` step puts figures for number words too."""
     numbers = (puzzle or {}).get("lettersAsNumbers")
     out = {**ALTERATION_OPS, "symbol": _figured(figures_as_letters(puzzle))} if digits_waived(puzzle) else ALTERATION_OPS
+    if symbols_waived(puzzle) and ACCIDENTALS_STATED.search(preamble_grants.stated(puzzle)):
+        out = {**out, "symbol": _accidental}
     if isinstance(numbers, dict):
         return {**out, "letterValue": _as_numbers(numbers["in"])}
     if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):

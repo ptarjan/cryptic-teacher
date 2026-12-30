@@ -272,14 +272,20 @@ SYMBOL_NAMES = {
     "@": ("AT",), ",": ("COMMA",), ".": ("DOT", "STOP", "POINT", "PERIOD"), "?": ("QUERY",),
     "~": ("TILDE",), "^": ("CARET",), "&": ("AND", "AMPERSAND"), "-": ("MINUS", "DASH", "HYPHEN"),
     "+": ("PLUS",), "%": ("PERCENT",), "*": ("STAR", "ASTERISK"), "=": ("EQUALS",),
+    "\u266d": ("FLAT",),
 }
+
+#: A preamble that puts a sharp or flat sign, in a square of its own, before one letter of each answer (Listener 2672).
+_ACCIDENTALS = r"\baltered\b[^.]{0,60}?\bby\s+the\s+addition\s+of\s+a\s+(?:flat\s+or\s+sharp|sharp\s+or\s+flat)\s+sign\b"
+ACCIDENTALS_STATED = re.compile("(?i)" + _ACCIDENTALS)
 
 #: A preamble that says squares hold symbols: Genius 185 "each square contains only one character",
 #: Listener 3697 "the symbolic replacement needed to resolve the grid".
 SYMBOLS_STATED = re.compile(
     r"(?i)\b(?:squares?|cells?)\s+(?:contains?|holds?)\s+(?:only\s+)?(?:one|a(?:\s+single)?)\s+(?:character|symbol)\b"
     r"|\bsymbolic\s+replacement\b[^.]*\bgrid\b"
-    r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b")
+    r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b"
+    r"|" + _ACCIDENTALS)
 
 
 #: A preamble that says the printed counts are not all the lights': TLS 1626 "Apparent mistakes in

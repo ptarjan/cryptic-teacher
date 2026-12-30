@@ -112,6 +112,9 @@ and is checked word against figure. Two answers run together with such a word ac
 joined (Listener 3727: MARKETSQUAREDEFRAUD as MARKET2EFRAUD). `figuresAsLetters: true` beside it says 1 is also I and 0 is O (PAVONE is entered PAV1, crossing MIEN): each
 answer is filed as its crossings spell it, and the app takes either character there and says so under the preamble. A person
 files it before the fill; a solved puzzle no answer of which needs it is refused (`puzzle_integrity.check_figures_as_letters`).
+Where the preamble has a sharp or flat sign added before one letter of each answer (`source_rows.ACCIDENTALS_STATED`,
+Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is that and nothing else: one sign, before the letter
+it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
 
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,

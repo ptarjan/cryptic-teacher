@@ -415,6 +415,8 @@ if (!(navigator.serviceWorker && window.PushManager && typeof Notification !== "
         <!-- Paper mode's checks: "Is it right?" only says solved / not (nothing marked, no count of wrong
              letters); "Show what's wrong" appears after a verdict and ends paper mode with Check grid. -->
         <button type="button" id="add-letter" class="tool hidden" aria-pressed="false" title="Some squares of this puzzle take more than one letter. Press this, then type: the letter joins the one already in the square.">+ add letter</button>
+        <button type="button" id="sharp-key" class="tool hidden" title="Puts a sharp sign (#) in the square, as typing # does.">&#9839; sharp</button>
+        <button type="button" id="flat-key" class="tool hidden" title="Puts a flat sign in the square.">&#9837; flat</button>
         <button id="paper-done" class="tool hidden" title="Checks the whole grid and only says whether it is solved. Nothing is marked.">Is it right?</button>
         <button id="paper-reveal" class="tool hidden">Show what’s wrong</button>
       </div>

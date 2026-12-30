@@ -85,10 +85,19 @@ def alike_flags(solution, frm, **top):
 same("an answer that needs it", alike_flags("PAVI", "PAVONE"), 0)
 same("none that does", alike_flags("PAV1", "PAVONE"), 1)
 same("and never without digits", alike_flags("PAVI", "PAVONE", digits=None), 1)
+# A sharp or flat sign put before one letter of each answer (Listener 2672), only where the preamble says so.
+NOTES = {"id": "x", "symbols": True, "preamble": "One letter from each answer is altered before entry into the grid, by the "
+         "addition of a flat or sharp sign."}
+signed = puzzle_integrity.alteration_ops(NOTES)["symbol"]
+for before, after in (("REAPPAREL", "REAP#OAREL"), ("HAYDN", "HAY#CN"), ("HAYDN", "HAY\u266dEN"), ("EASEL", "EA#REL")):
+    same(f"{before} gives {after}", (signed(before, after), op(before, after)), (True, False))
+for before, after in (("HAYDN", "HAY#EN"), ("HAYDN", "HAYDN#"), ("HAYDN", "HAY#C#M"), ("HAYDN", "HAYDN")):
+    same(f"{before} does not give {after}", signed(before, after), False)
+same("those words state symbols", source_rows.symbols_stated({"preamble": NOTES["preamble"]}), True)
 js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "web/app/text.js").read_text(encoding="utf-8")).group(1)
 js = js.replace("\\\\", "\\")
 pattern = re.compile(f"[{js}]")
-same("the app takes the same set", "".join(sorted(c for c in map(chr, range(32, 0x2100)) if pattern.match(c))),
+same("the app takes the same set", "".join(sorted(c for c in map(chr, range(32, 0x2700)) if pattern.match(c))),
      "".join(sorted(source_rows.SYMBOL_NAMES)))
 
 print("FAILED" if fails else "all ok")

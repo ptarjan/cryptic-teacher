@@ -24,12 +24,15 @@ import { S } from "./state.js";
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true);
-  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\\-";
+  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\\-";
   const squareClass = () => (isNumeric() ? "0-9"
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(k);
+  // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the
+  // sharp, held as "#".
+  export const hasFlats = () => hasSymbols() && (S.P.preamble || "").includes("\u266d");
   // A phone's smart punctuation may turn the hyphen typed into a dash.
-  export const squareChars = (s) => (hasSymbols() ? (s || "").replace(/[\u2013\u2014\u2212]/g, "-") : s || "")
+  export const squareChars = (s) => (hasSymbols() ? (s || "").replace(/[\u2013\u2014\u2212]/g, "-").replace(/\u266f/g, "#") : s || "")
     .toUpperCase().replace(new RegExp(`[^${squareClass()}]`, "g"), "");
   // The date and its weekday, which on a cryptic is a difficulty cue. The weekday is computed, never stored.
   // `date` is "YYYY-MM-DD", which new Date() reads as UTC midnight: use getUTCDay, or a solver west of Greenwich
