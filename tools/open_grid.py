@@ -461,6 +461,8 @@ def typed_way(text):
             out["order"] = word
         elif word == "wraps":
             out["wraps"] = True
+        elif word == "runs-on":
+            out["runsOn"] = True
         elif m := re.fullmatch(r"(across|down)=(\d+),(\d+),(\d+),(\d+)", word):
             out[m[1]] = [int(n) for n in m.groups()[1:]]
         else:
@@ -535,13 +537,49 @@ def placed(row, words, order, ring=False):
     return any(go(list(some), set(), None, -1) for some in ([words] if order == "printed" else permutations(words)))
 
 
+def run_on(rows, under, order, ring=False):
+    """The first of `rows` (each its letters, read_off), all read end to end, whose answers `under` it do not fit; None where all
+    do. An answer begins in its own row, after the end of the one before it, and goes on into the next row where it does not
+    end there: past the last row only on a `ring`, whose first answers then begin after its end. `order`: ORDERS."""
+    text, at = "".join(rows), [0]
+    for row in rows:
+        at.append(at[-1] + len(row))
+
+    def lay(floor):
+        """(the row that does not fit, None), or (None, where the last answer ends), each answer as early as it can be."""
+        end = floor
+        for k, words in enumerate(under):
+            ends = []
+            for some in [words] if order == "printed" else permutations(words):
+                place = max(end, at[k])
+                for word in some:
+                    place = (text * 2 if ring else text).find(word, place) + len(word)
+                    if not at[k] + len(word) <= place < at[k + 1] + len(word):
+                        break
+                else:
+                    ends.append(place)
+            if words and not ends:
+                return k, None
+            end = min(ends) if words else end
+        return None, end
+    floor = 0
+    while True:
+        bad, end = lay(floor)
+        if bad is not None or end - len(text) <= floor:
+            return bad
+        floor = end - len(text)
+
+
 def edge_faults(puzzle):
     """What is wrong with an `edge` page (ORDERS): each line has the name of one row or column (edge_names), and no name of a list
     the page clues is left without one. In a solved puzzle the answers of the lines that share a name read in its row or
-    column, no square used twice, in the order the page says; a line holding several answers in one has them as the grid does."""
+    column, no square used twice, in the order the page says; a line holding several answers in one has them as the grid does. Where
+    they run on (`runsOn`) a line has the name of the row or column its answer begins in (run_on)."""
     said, size = puzzle["openGrid"], puzzle["dimensions"]
     if said.get("order") not in ORDERS:
         return [f"openGrid edge: `order` is one of {', '.join(ORDERS)}"]
+    if said.get("runsOn") and (said["order"] == "first" or any(map(any, puzzle["squareLabels"]))):
+        return ["openGrid edge: `runsOn` is of whole rows and columns, named at the edge or by their count, in the order `printed` or `any`"]
     if off := [way for way in ("across", "down") if way in said and not (
             0 <= said[way][0] < said[way][0] + said[way][2] <= size["cols"]
             and 0 <= said[way][1] < said[way][1] + said[way][3] <= size["rows"])]:
@@ -553,7 +591,8 @@ def edge_faults(puzzle):
     names = {way: [name for name, _ in edge_names(puzzle, way)] for way in ("across", "down")}
     # A name printed in a square is of a line across, down or both, as the lists say.
     squared = {name for row in puzzle["squareLabels"] for name in row}
-    out += [f"openGrid edge: {name} {way} has no clue" for way in names if any(at == way for at, _ in clued)
+    # where answers run on, one from the row before may fill a row in which none begins
+    out += [f"openGrid edge: {name} {way} has no clue" for way in (() if said.get("runsOn") else names) if any(at == way for at, _ in clued)
             for name in dict.fromkeys(names[way]) if (way, name) not in clued
             and not (name in squared and any(label == name for _, label in clued))]
     if out or not all(e.get("solution") for e in puzzle["entries"]):
@@ -567,6 +606,15 @@ def edge_faults(puzzle):
                 under.setdefault((way, tuple(squares)), []).append((item, word))
             else:
                 loose.append((item, word, way, tuple(squares)))
+    if said.get("runsOn"):
+        for way in names:
+            rows = [(name, squares, under.get((way, tuple(squares)), [])) for name, squares in edge_names(puzzle, way)]
+            bad = run_on([read_off(puzzle, letters, squares, way) for _, squares, _ in rows], [[word for _, word in items] for *_, items in rows],
+                         order, ring)
+            if bad is not None:
+                out.append(f"openGrid: {rows[bad][0]} {way}: {' '.join(word for _, word in rows[bad][2])} do not read on from there in "
+                           "the squares left")
+        return out
     for (way, squares), items in under.items():
         # the first clue of a row is to the answer that stands whole in it, not cut by the edge
         row = read_off(puzzle, letters, squares, way)

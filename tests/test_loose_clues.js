@@ -171,6 +171,11 @@ main(async () => {
   };
   check(typeOver({ way: "plain", wraps: true }, 2, 1, "across") === "0,1 2,1", "a row goes on at its start");
   check(typeOver({ way: "plain", wraps: true }, 1, 1, "down") === "1,0 1,1", "and a column at its top");
+  const on = { way: "edge", order: "printed", runsOn: true };
+  check(typeOver(on, 2, 0, "across") === "0,1 2,0", "or a row goes on in the next");
+  check(typeOver(on, 0, 1, "down") === "1,0 0,1", "and a column in the next");
+  check(typeOver(on, 2, 1, "across") === "2,1 2,1", "but the last in none");
+  check(typeOver({ ...on, wraps: true }, 2, 1, "across") === "0,0 2,1", "unless the page says it goes on to the first");
   check(typeOver({ way: "plain" }, 2, 1, "across") === "2,1 2,1", "but not on a page that does not say so");
   const parted = flat(5, 1, { openGrid: { way: "edge", order: "any", across: [0, 0, 2, 1], down: [3, 0, 2, 1] } }, [["1", "Across"], ["2", "Down"]]);
   check(parted.join("|") === "0,0 1,0|4,0", "each list in its own diagram: " + parted.join("|"));

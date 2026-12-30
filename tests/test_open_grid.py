@@ -340,6 +340,32 @@ def test_the_rows_of_a_torus_are_counted_and_a_second_clue_is_of_another_row():
     assert "2. [1] Clue 1-across-2 (2) -- a row other than 0,0 to 4,0" in said and "goes on over the edge" in said
 
 
+RAN_ON = {**{f"{n}-across{more}": None for n, more in ((1, ""), (1, "-2"), (3, ""))}, **{f"{n}-down": None for n in (1, 2, 3, 4)}}
+
+
+def test_an_answer_that_does_not_fit_its_row_goes_on_at_the_start_of_the_next():
+    p = named(["...."] * 3, {}, RAN_ON, "edge printed runs-on")
+    assert p["openGrid"] == {"way": "edge", "order": "printed", "runsOn": True} and open_grid.faults(p) == []     # none begins in row 2
+    rows, downs = ["CATS", "EVEN", "THEN"], ["CET", "AVH", "TEE", "SNN"]
+    solved = filled(p, rows, ["CAT", "SEVEN", "THEN", *downs])
+    assert open_grid.faults(solved) == []
+    assert open_grid.faults(filled(p, rows, ["CAT", "SEVEN", "THEN", "CETA", "VH", "TEE", "SNN"])) == []     # a column runs on too
+    assert "1 across: SEVEN CAT do not read on" in open_grid.faults(filled(p, rows, ["SEVEN", "CAT", "THEN", *downs]))[0]
+    assert "3 across" in open_grid.faults(filled(p, rows, ["CAT", "SEVEN", "EVEN", *downs]))[0]     # begins in the row before
+    assert "3 across" in open_grid.faults(filled(p, rows, ["CAT", "SEVENTH", "THEN", *downs]))[0]     # its squares are taken
+    either = {**p, "openGrid": {**p["openGrid"], "order": "any"}}
+    assert open_grid.faults(filled(either, rows, ["SEVEN", "CAT", "THEN", *downs])) == []
+    assert "do not read on" in open_grid.faults(filled({**p, "openGrid": {"way": "edge", "order": "printed", "wraps": True, "runsOn": True}},
+                                                       rows, ["CAT", "SEVEN", "THENC", *downs]))[0]     # over the end, on to a full square
+    assert "none goes past the last" in solve_packet.edge_said(p)
+    assert "whole rows and columns" in open_grid.faults({**p, "openGrid": {"way": "edge", "order": "first", "runsOn": True}})[0]
+    # one square left empty, and the last row run on to the first
+    keys = {"1-across": None, "2-across": None, "2-across-2": None, "1-down": None, "2-down": None, "3-down": None}
+    q = named(["..."] * 2, {}, keys, "edge printed runs-on wraps")
+    assert open_grid.faults(filled(q, [["N", "A", "T"], ["O", "", "O"]], ["AT", "O", "ON", "NO", "A", "TO"])) == []
+    assert "1 across: NAT do not read on" in open_grid.faults(filled(q, [["N", "A", "T"], ["O", "", "O"]], ["NAT", "O", "ON", "NO", "A", "TO"]))[0]
+
+
 def test_the_rows_of_one_diagram_and_the_columns_of_the_next_are_clued():
     keys = {"1-across": None, "1-across-2": None, "2-across": None, "2-across-2": None, "1-down": None, "2-down": None}
     p = named(["..#..", "..#.."], {}, keys, "edge any across=0,0,2,2 down=3,0,2,2")

@@ -289,13 +289,17 @@ import { refreshAll } from "./open.js";
     const run = downSquares(), i = run.findIndex((c) => c.y === S.cur.y);
     S.cur.y = run[Math.min(run.length - 1, Math.max(0, i + delta))].y;
   }
-  // On a page whose answers go on over the edge (openGrid `wraps`), moves the cursor from the last square of its row or
-  // column to the first, or back; false where it does not stand at such an edge.
+  // On a page whose answers go on over the edge, moves the cursor from the last square of its row or column to the first
+  // (openGrid `wraps`), or to that of the next one (`runsOn`), or back; false where it does not stand at such an edge.
   function stepOver(delta) {
-    if (!rightOrDown() || !S.P.openGrid.wraps || Math.abs(delta) !== 1) return false;
+    const { wraps, runsOn } = S.P.openGrid || {};
+    if (!rightOrDown() || !(wraps || runsOn) || Math.abs(delta) !== 1) return false;
     const down = S.cur.dir === "down", { cols, rows } = S.P.dimensions, n = down ? rows : cols, at = down ? S.cur.y : S.cur.x;
     if (at !== (delta > 0 ? n - 1 : 0)) return false;
-    const to = delta > 0 ? 0 : n - 1, next = down ? (S.cells[to] || [])[S.cur.x] : S.cells[S.cur.y][to];
+    const lines = down ? cols : rows, was = down ? S.cur.x : S.cur.y;
+    if (runsOn && !wraps && was === (delta > 0 ? lines - 1 : 0)) return false;
+    const to = delta > 0 ? 0 : n - 1, line = runsOn ? (was + delta + lines) % lines : was;
+    const next = down ? S.cells[to][line] : S.cells[line][to];
     if (!next) return false;
     S.cur.x = next.x; S.cur.y = next.y;
     return true;
