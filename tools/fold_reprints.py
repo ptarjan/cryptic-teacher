@@ -3,6 +3,7 @@
 
     python3 tools/fold_reprints.py             # fold every one listed pending
     python3 tools/fold_reprints.py --dry-run   # check them, write nothing
+    python3 tools/fold_reprints.py --earlier ROWS.tsv  # a paper's earlier print of a held puzzle
     python3 tools/fold_reprints.py 3150 3151   # those numbers alone
     python3 tools/fold_reprints.py canberra-740702   # that id alone
 
@@ -28,6 +29,10 @@ numbering, held files and readings alike (undated where a holiday leaves
 that open). A copy on another grid, answering a light otherwise, or naming an
 original another pending file names too, is left pending and named. Nothing
 is written unless every light of the reprint survives (reprints.lost).
+
+--earlier is for a paper that printed one puzzle twice and whose later printing
+is the one held: each line "earlier id, held id, earlier print date" files the
+held puzzle as the earlier one, the later print kept as source.reprintedIn.
 """
 import argparse
 import datetime
@@ -234,6 +239,75 @@ def fold_canberra(cid, canberra, ctx):
 FOLDERS = {"globeandmail": fold_globe, "canberra": fold_canberra}
 
 
+def fold_earlier(oid, held, date):
+    """The puzzle `held` filed as `oid`, the paper's own earlier print of it dated
+    `date`, or an error string."""
+    series, _ = series_meta.parse_id(held["id"])
+    if series_meta.parse_id(oid)[0] != series or series in reprints.REPRINTS:
+        return f"{oid} is no earlier print in {series}"
+    if puzzle_paths.find(oid):
+        return f"{oid} is held: credit the later print to it with tools/credit_prints.py"
+    if not held.get("date") or datetime.date.fromisoformat(date) >= datetime.date.fromisoformat(held["date"]):
+        return f"{date} is not before {held['id']}'s {held.get('date')}"
+    source = held.get("source") or {}
+    original = reprints.as_original({**held, "source": {**source, "reprintOf": oid}}, date)
+    for p in source.get("reprintedIn") or []:
+        original = reprints.with_print(original, p["series"], p["number"], p["date"])
+    return original
+
+
+def land(rid, path, reprint, oid, original, generator, dry):
+    """Write `original` as `oid` in place of the file `rid` at `path`; True when it
+    lands (or, `dry`, would), else why not."""
+    if gone := reprints.lost(reprint, original):
+        return f"{oid} would lose {', '.join(gone)}"
+    if why := clash(rid, oid, original):
+        return why
+    merge = puzzle_paths.find(oid) is not None
+    if dry:
+        print(f"{rid} -> {oid} ({'merge' if merge else 'file'})")
+        return True
+    # The reprint file goes first: its clues are the original's, and the
+    # write path refuses a second holder of them.
+    shim = puzzle_paths.shim_path(path)
+    kept = {f: f.read_bytes() for f in (path, shim) if f.exists()}
+    path.unlink()
+    shim.unlink(missing_ok=True)
+    puzzle_write.clue_index().discard(rid)
+    try:
+        puzzle_write.write_puzzle_file(fetch_puzzle.puzzle_path(*series_meta.parse_id(oid)),
+                                       original, generator=generator)
+    except Exception as e:
+        for f, data in kept.items():
+            write_atomic(f, data)
+        return f"{oid} refused, {rid} put back: {e}"
+    if gone := reprints.lost(reprint, puzzle_io.read_puzzle_file(puzzle_paths.find(oid))):
+        raise SystemExit(f"{rid}: the write of {oid} lost {', '.join(gone)}; "
+                         f"restore {rid} from git")
+    rekey({rid: oid})
+    shape_queue.drop_puzzle(rid)    # its redo rows name clues of a file that is gone; the original's own debt is flagged by its own sweep
+    print(f"{rid} -> {oid} ({'merged' if merge else 'filed'}, {original.get('date', 'undated')})", flush=True)
+    return True
+
+
+def fold_earlier_rows(rows, dry):
+    folded = 0
+    for oid, rid, date in rows:
+        path = puzzle_paths.find(rid)
+        if path is None:
+            print(f"{rid}: no file", file=sys.stderr)
+            continue
+        held = puzzle_io.read_puzzle_file(path)
+        original = fold_earlier(oid, held, date)
+        done = (original if isinstance(original, str)
+                else land(rid, path, held, oid, original, puzzle_write.generator_of(path), dry))
+        if done is True:
+            folded += 1
+        else:
+            print(f"{rid}: {done}", file=sys.stderr)
+    print(f"{'would fold' if dry else 'folded'} {folded} of {len(rows)}")
+
+
 def hold(pid, why):
     """Say `why` pending `pid` did not fold, and record it on the pending list ("held") for triage."""
     print(f"{pid}: {why}", file=sys.stderr)
@@ -256,7 +330,13 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--rekey", action="store_true",
                     help="re-key the tables for the Globe and Mail WHICH folded already")
+    ap.add_argument("--earlier", type=Path, help='TSV "earlier id, held id, earlier print date": file each held '
+                    "puzzle as the paper's earlier print of it")
     a = ap.parse_args(argv)
+    if a.earlier:
+        fold_earlier_rows([line.split("\t") for line in a.earlier.read_text(encoding="utf-8").splitlines() if line],
+                          a.dry_run)
+        return 0
     named = {w if "-" in w else f"globeandmail-{w}" for w in a.which}
     todo = sorted((i for i in reprints.pending() if series_meta.parse_id(i)[0] in FOLDERS),
                   key=lambda i: series_meta.parse_id(i))
@@ -275,40 +355,13 @@ def main(argv=None):
             say(rid, got)
             continue
         oid, original, generator = got
-        if gone := reprints.lost(reprint, original):
-            say(rid, f"{oid} would lose {', '.join(gone)}")
+        done = land(rid, path, reprint, oid, original, generator, a.dry_run)
+        if done is not True:
+            say(rid, done)
             continue
-        if why := clash(rid, oid, original):
-            say(rid, why)
-            continue
-        if a.dry_run:
-            folded += 1
-            print(f"{rid} -> {oid} ({'merge' if puzzle_paths.find(oid) else 'file'})")
-            continue
-        # The reprint file goes first: its clues are the original's, and the
-        # write path refuses a second holder of them.
-        merge = puzzle_paths.find(oid) is not None
-        shim = puzzle_paths.shim_path(path)
-        kept = {f: f.read_bytes() for f in (path, shim) if f.exists()}
-        path.unlink()
-        shim.unlink(missing_ok=True)
-        puzzle_write.clue_index().discard(rid)
-        try:
-            puzzle_write.write_puzzle_file(fetch_puzzle.puzzle_path(*series_meta.parse_id(oid)),
-                                           original, generator=generator)
-        except Exception as e:
-            for f, data in kept.items():
-                write_atomic(f, data)
-            hold(rid, f"{oid} refused, {rid} put back: {e}")
-            continue
-        if gone := reprints.lost(reprint, puzzle_io.read_puzzle_file(puzzle_paths.find(oid))):
-            raise SystemExit(f"{rid}: the write of {oid} lost {', '.join(gone)}; "
-                             f"restore {rid} from git")
-        drop_pending(rid)
-        rekey({rid: oid})
-        shape_queue.drop_puzzle(rid)    # its redo rows name clues of a file that is gone; the original's own debt is flagged by its own sweep
+        if not a.dry_run:
+            drop_pending(rid)
         folded += 1
-        print(f"{rid} -> {oid} ({'merged' if merge else 'filed'}, {original.get('date', 'undated')})", flush=True)
     if a.rekey:
         rekey({i: reprints.original_of({"id": i, "number": series_meta.parse_id(i)[1]})
                for i in named if series_meta.parse_id(i)[0] in reprints.REPRINTS})
