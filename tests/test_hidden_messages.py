@@ -325,6 +325,26 @@ check("the entered letters are not the correct ones", True,
       hm.message_problems({"entries": slips, "messages": [{**slip, "text": "OUT", "correct": True}]}))
 check("`correct` reads alterations only", True,
       hm.message_problems({"entries": slips, "messages": [{**slip, "kind": "extra", "correct": True}]}))
+# Both letters of each misprint are read, either first, where the preamble says so (listener-3681, listener-4180's words).
+PAIRS = "The pairs of letters (either way around) involved in each misprint, in the order clued, spell out a name."
+twain = {"text": "AO UI TG", "kind": "alteration", "order": "clues", "both": True}
+
+
+def both(said=PAIRS, es=slips, **top):
+    return hm.message_problems({"preamble": said, "entries": es, "messages": [{**twain, **top}]})
+
+
+for text in ["AO UI TG", "OA IU GT"]:
+    check(f"each misprint gives its two letters, either way round: {text}", False, both(text=text))
+for text in ["AO UI T", "AU OI TG", "AIG", "UI AO TG"]:
+    check(f"... and nothing else: {text}", True, both(text=text))
+check("an answer that gains a letter has no pair", True, both(es=[*slips[:2], {**slips[2], "alteration": {
+    "from": "DO", "steps": [{"op": "insertion"}]}}]))
+check("both letters are read only where the preamble says so", (True, True, False), (
+    bool(both("Each answer has a misprint. The correct letters spell a name.")),
+    bool(both("To encode a word, split it into pairs of letters. Each answer has a misprint.")),
+    bool(both("A name is given by both of the letters involved in substitutions."))))
+check("`both` reads alterations, and not with `correct`", (True, True), (bool(both(kind="misprint")), bool(both(correct=True))))
 # An altered square two lights share is one letter (listener-2548): COT across and OAT down share their O.
 crossed = [{"number": 1, "direction": d, "position": {"x": x, "y": y}, "length": 3, "solution": got,
             "clue": {"text": "x"}, "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}

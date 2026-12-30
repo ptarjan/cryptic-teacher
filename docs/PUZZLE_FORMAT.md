@@ -1359,7 +1359,8 @@ tree.
   of `kind` `alteration` (`unordered`, or `clues`) reads the letters a preamble moves
   between entries: the one letter each `alteration` drops (once, or wherever it occurs in the answer), gains or substitutes in
   (same length: the letter entered, or with `correct: true` the one it replaced: answers
-  entered with a misprint whose correct letters spell the phrase, Listener 2794) against its
+  entered with a misprint whose correct letters spell the phrase, Listener 2794; with `both: true` both of them, either
+  first, where the preamble says that the pairs of letters are read, Listener 3681) against its
   solution, and a square altered in both its answers gives one letter, or one for each answer where only so are there as many as `text` has
   (Listener 3816); no clue carries a `hiddenLetter`. The
   validator checks every letter against its clue and, once every clue a message

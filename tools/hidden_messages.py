@@ -302,6 +302,20 @@ def alteration_letter(entry, correct=False):
     return rest[0]
 
 
+#: "The pairs of letters (either way around) involved in each misprint" (Listener 3681), "both of the letters involved in
+#: substitutions" (4180): each altered answer gives the message two letters, the right one and the one entered. A bare "pairs of
+#: letters" is a Playfair code's.
+READS_BOTH = re.compile(r"\b(?:pairs?\s+of|both(?:\s+of)?(?:\s+the)?)\s+letters\b[^.;]{0,40}?\binvolved\s+in\b[^.;]{0,30}?"
+                        r"\b(?:misprint|substitution|alteration|change|replacement)", re.I)
+
+
+def altered_pair(entry):
+    """The two letters of a one-letter substitution, as the two orders they may be read in, or None."""
+    entered, right = alteration_letter(entry), alteration_letter(entry, True)
+    same = len(letters((entry.get("alteration") or {}).get("from"))) == len(letters(entry.get("solution")))
+    return (entered + right, right + entered) if same and entered and right else None
+
+
 def altered_square(entry):
     """(square, letter entered) of a one-letter substitution's altered square, or None."""
     import groups
@@ -337,7 +351,8 @@ def fits(got, msg):
 
 def message_letters(puzzle, msg):
     """(the letters `msg` reads in order, one item a clue, whether every clue it reads is annotated).
-    In a message of several kinds a misprint gives both its letters, as the two orders they may be read in.
+    In a message of several kinds a misprint gives both its letters, as the two orders they may be read in, and so does each
+    altered answer of an `alteration` message with `both`.
     An altered square an across and a down entry share is one letter of an
     `alteration` message, read at the first of them ("the misprinted letter does double duty", Listener 2548), or, where only
     so are there as many letters as the message has, one of each answer ("the answer for each of these must be entered with one
@@ -349,6 +364,9 @@ def message_letters(puzzle, msg):
         if entry_id(e) in continuations or e["clue"].get("missing"):
             continue
         if msg.get("direction") and e["direction"] != msg["direction"]:
+            continue
+        if msg.get("kind") == ALTERATION and msg.get("both"):
+            got.append(altered_pair(e))     # a square misprinted in both its answers gives each one's pair
             continue
         if msg.get("kind") == ALTERATION:
             square = altered_square(e)
@@ -443,6 +461,7 @@ def leak_problems(puzzle):
 
 def message_problems(puzzle):
     """Each `messages` item must be spelt by its clues' hidden letters."""
+    import preamble_grants
     out = []
     for msg in puzzle.get("messages") or []:
         if msg.get("kind") == ALTERATION and msg.get("order") not in ("unordered", "clues"):
@@ -460,6 +479,14 @@ def message_problems(puzzle):
             out.append(f"message {msg['text']!r}: `correct` reads alterations, and it "
                        f"reads {msg.get('kind')} letters")
             continue
+        if msg.get("both") and (msg.get("kind") != ALTERATION or msg.get("correct")):
+            out.append(f"message {msg['text']!r}: `both` reads the two letters of each altered answer, so it goes with "
+                       f"`kind` alteration and without `correct`")
+            continue
+        if msg.get("both") and not READS_BOTH.search(preamble_grants.stated(puzzle)):
+            out.append(f"message {msg['text']!r}: `both`, but the preamble does not say that the two letters involved in each "
+                       f"misprint are read")
+            continue
         got, complete = message_letters(puzzle, msg)
         want = letters(msg.get("text"))
         if not complete:
@@ -469,7 +496,8 @@ def message_problems(puzzle):
             out.append(f"message {msg['text']!r}: the {where}clues' {' and '.join(message_kinds(msg))} "
                        f"letters read {shown(got) or 'nothing'}, not {want}. "
                        + ("Each entry's `alteration` must drop, gain or change one letter, or drop one wherever it occurs; "
-                          "`correct: true` reads the letter a misprinted entry should have"
+                          "`correct: true` reads the letter a misprinted entry should have, and `both: true` that one and the one entered, "
+                          "where the preamble says the pairs are read"
                           if msg.get("kind") == ALTERATION else
                           "Each clue that gives a letter needs `hiddenLetter`, in clue order"))
     for e in puzzle["entries"]:
