@@ -434,4 +434,8 @@ STANDS = {
     # The keys named are those the results stand under.
     "b547811a7d3a1f35": "be976b6fcc571379",  # the readKey: laptop_ocr.read_key, warm_first
     "8bc32f99e24b260a": "ce6775b677da444a",  # file_gale_listener's join_key
+    # check_paths lets plain numbers stand beside link labels: asked only of a puzzle with lightPaths. So no read or join
+    # changes. The keys named are those the results stand under.
+    "02f158cdc68fd434": "b150e7d04c76e37c",  # the readKey: laptop_ocr.read_key, warm_first
+    "f06578033c34e6ad": "4e11d1c53fda6ec9",  # file_gale_listener's join_key
 }

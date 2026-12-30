@@ -1941,6 +1941,9 @@ def label_clues(puzzle, labels):
         return f"held: a clue label is typed for {stray[0]}, which is no light"
     for light, label in labels.items():
         entries[light]["label"] = label
+        words = entries[light]["clue"].get("text") or ""
+        if own := without_copy(words, label):
+            entries[light]["clue"]["text"] = own
         link_label(entries, light, label)
     turned -= read_both_ways(puzzle, turned)
     return turn_lights(puzzle, turned) if turned else None
@@ -1977,11 +1980,29 @@ def read_back(puzzle):
             h["backwards"] = back
 
 
+#: The numbers of a link's name as they open a typed clue: "(14, 44U) ", "12-5... ", or less the clue's own ", 44U. ".
+_LINK_NUMBER = r"\d{1,2}\s?(?:[ADBUR]{1,2}(?![A-Za-z])|\([BUR]\)|(?:ac|dn|across|down)\b\.?)?"
+_LINK_JOIN = r"\s*(?:[,&/\u2013\u2014-]|and\b)\s*"
+_LINK_RUN = rf"(?:{_LINK_NUMBER}|(?={_LINK_JOIN}))(?:{_LINK_JOIN}{_LINK_NUMBER})+\s*[.:\u2026]*"
+LINK_COPY = re.compile(rf"(?:\(\s*{_LINK_RUN}\s*\)|{_LINK_RUN})\s*(?=\S)")
+
+
+def without_copy(text, label):
+    """The clue `text` without the bracket or run of numbers it opens on, where that names the lights the printed `label` does:
+    the same numbers in the same order, their stops and way letters apart ("(14, 44U) Goes on" under "14-44U"). None where it
+    opens on none, on other numbers, or on a label of one light alone: those are the clue's own words."""
+    said = [int(n) for n in re.findall(r"\d+", label)]
+    m = LINK_COPY.match(text)
+    if not m or len(said) < 2 or [int(n) for n in re.findall(r"\d+", m.group())] not in (said, said[1:]):
+        return None
+    return text[m.end():]
+
+
 def link_label(entries, light, label):
     """Give the `light` of `entries` ({id: entry}) whose `label` runs on through further lights ("23-30-22", Listener
     1398) its `group`, where each of them is one light of its number, prints no clue but a pointer back ("See 1 and 23")
     and the lights are as long together as the clue's count."""
-    e, numbers = entries[light], re.sub(r"[RBU]\b", "", label).split("-")
+    e, numbers = entries[light], [n.strip() for n in re.split(_LINK_JOIN, re.sub(r"(?<=\d)[RBU]\b", "", label).strip(" ().\u2026"))]
     if e.get("group") or len(numbers) < 2 or not all(map(str.isdigit, numbers)) or int(numbers[0]) != e["number"]:
         return
     tails = [[k for k in entries if k.split("-")[0] == n and re.match(r"See\b", entries[k]["clue"].get("text") or "")

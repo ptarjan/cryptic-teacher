@@ -4228,6 +4228,40 @@ def test_a_light_read_backwards_in_one_link_and_forwards_in_another():
         assert said in " ".join(puzzle_integrity.backwards_faults(puzzle)), (k, light_named)
 
 
+def test_a_printed_label_takes_the_place_of_its_copy_in_the_words():
+    """Listener 938 prints "(14, 44U)" and "12-5..." at linked clues, and a plain number at the rest."""
+    import puzzle_integrity
+    for text, label, own in (("(14, 44U) Goes on", "14-44U", "Goes on"), ("12-5... Heads on", "12-5", "Heads on"),
+                             ("(14 and 44) 'Tis so", "14, 44U", "'Tis so"), ("(12-5) ... and so", "12-5", "... and so"), (", 44U. Goes on", "14-44U", "Goes on"),
+                             ("(14, 44) Goes on", "14-45", None), ("(44, 14) Goes on", "14-44", None), ("(14U) Goes on", "14U", None),
+                             ("14 men and 44 dogs", "14-44", None), ("Goes on", "14-44", None), ("7-5 at tennis", "14U", None)):
+        assert typed.without_copy(text, label) == own, (text, label)
+
+    def light(n, d, x, y, text, count=None):
+        return {"number": n, "direction": d, "position": {"x": x, "y": y}, "length": 3,
+                "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None}
+
+    def page():
+        return {"id": "listener-1", "preamble": "U is up.", "dimensions": {"cols": 3, "rows": 3}, "bars": ["..."] * 3, "entries": [
+            light(1, "across", 0, 0, "(1, 3U) Goes on", "6"), light(4, "across", 0, 1, "4-5... Heads on", "6"),
+            light(5, "across", 0, 2, "See 4."), light(1, "down", 0, 0, "Plain", "3"), light(2, "down", 1, 0, "Plainer", "3"),
+            light(3, "down", 2, 0, "See 1.")]}
+    puzzle = page()
+    assert typed.lay_shapes(puzzle, {"clueLabels": {"1-across": "1, 3U", "4-across": "4-5"}}) is None
+    across, second, *rest = puzzle["entries"]
+    assert (across["clue"]["text"], across["group"]) == ("Goes on", ["1-across", "3-down"])
+    assert (second["clue"]["text"], second["group"], second["label"]) == ("Heads on", ["4-across", "5-across"], "4-5")
+    # labels at the linked clues alone are asked of no other, turned lights or none
+    for bare in (puzzle, {**puzzle, "entries": [across, second, *({k: v for k, v in e.items() if k != "label"} for e in rest)]}):
+        flags = []
+        puzzle_integrity.check_paths(bare, flags)
+        assert not flags, flags
+    odd = {**puzzle, "entries": [{**across, "label": "zig"}, *({k: v for k, v in e.items() if k != "label"} for e in puzzle["entries"][1:])]}
+    flags = []
+    puzzle_integrity.check_paths(odd, flags)
+    assert any("a label and some none" in why for _, _, why in flags), flags
+
+
 def test_a_second_clue_on_one_number_reads_its_own_light_backwards():
     import groups
     lead = {"number": 16, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {"text": "A pair of lights"},

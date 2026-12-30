@@ -1528,7 +1528,9 @@ def check_paths(puzzle, flags):
         if twice := sorted(n for n, k in counted.items() if n and k > 1):
             bad(f"squareLabels names two squares {twice[0]!r}")
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
-    if any(labels) and not all(labels) and not apart:
+    # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
+    # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
+    if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     if len({x for x in labels if x}) != len([x for x in labels if x]):
         bad("two entries have one label")
