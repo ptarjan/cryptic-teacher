@@ -110,10 +110,10 @@ TAGS = {
                  "so almost every letter is shared by two answers.",
     },
     "shaped-grid": {
-        "label": "round or diamond grid",
+        "label": "round, diamond, hex or triangle grid",
         "blurb": "The grid is not an upright rectangle: it is a circle, with answers "
-                 "running round the rings and in along the spokes, or a diamond, "
-                 "with answers running slantwise.",
+                 "running round the rings and in along the spokes, a diamond, "
+                 "with answers running slantwise, or made of hexagons or triangles.",
     },
     "winding": {
         "label": "winding answers",
@@ -461,8 +461,8 @@ def tags(puzzle):
         "loose-clues": bool(puzzle.get("looseClues")),
         "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
-        # A round or diamond board is drawn with light paths whether or not an answer winds.
-        "winding": "lightPaths" in puzzle and "board" not in puzzle,
+        # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open.
+        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle,
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
         "altered": any("alteration" in e for e in puzzle["entries"]),

@@ -314,14 +314,6 @@ PUBLISHED_WRONG = {
         "AT SEA (Labour's second letter, A, + SEAT \"lost\") fills the "
         "five cells the grid gives it; Private Eye's own cyclops206.puz prints "
         "the clue (2,5)",
-    ("azed-2636", "40-across: clue says (5) = 5, answer holds 4"):
-        "STEE (CASTERED less C-A-R-D; STEEPLY less PLY) fills the four cells "
-        "the grid gives it under a preamble saying bracketed numbers are entry "
-        "lengths; the Observer's own AZ_2636 PDF prints the clue (5)",
-    ("azed-2168", "26-down: clue says (6) = 6, answer holds 5"):
-        "LUKIE (LUCKIE less a C, wordplay LUKE round I) fills the five cells "
-        "the grid gives it under a preamble saying numbers are entry lengths; "
-        "the clue's (6) counts the untreated LUCKIE",
     ("azed-2578", "27-down: clue says (6) = 6, answer holds 5"):
         "EGGLESS less its Gs (ELESS, reversed in \"missel evacuated\") fills the five "
         "cells the grid gives it; the preamble says numbers count the full answer, "
@@ -1791,6 +1783,9 @@ def edge_faults(puzzle):
     size = {"top": "cols", "bottom": "cols", "left": "rows", "right": "rows"}
     out = []
     for side, printed in puzzle["edgeLabels"].items():
+        if side not in size:
+            out.append(f"`edgeLabels` has {side!r}, which is no side of a grid")
+            continue
         labels, many = printed.get("labels"), puzzle["dimensions"][size[side]]
         if labels is not None and (len(labels) != many or not any(labels)):
             out.append(f"the {side} edge has {len([x for x in labels if x])} labels in a list of {len(labels)} for {many} squares")

@@ -483,6 +483,11 @@ def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert "2-down" in listener(Fgl(lambda c: {k: v for k, v in c.items() if k != "2-down"}))[2]
 
 
+def test_a_listener_clue_is_never_filed_under_another_number_than_typed():
+    shifted = Fgl(lambda c: {"1-down" if k == "2-down" else k: v for k, v in c.items()})
+    assert "another number than typed: ['2-down']" in listener(shifted)[2]
+
+
 #: A filed barred puzzle's "bars" rows (mephisto-3253), the form a .grid is typed in.
 BARRED = [
     "b...b..+.b..",
@@ -3567,13 +3572,6 @@ def test_a_misprint_seen_printed_is_no_slip_to_mend():
         source_rows._seen_texts.cache_clear()
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
-
-
 def test_a_told_grid_stands_on_a_second_blind_reading_where_our_reader_read_no_number():
     import file_gale_listener as fgl
     rows = ["...", "...", "..."]
@@ -3615,11 +3613,6 @@ def test_two_linked_clues_under_one_head_are_split_and_each_counts_its_own_light
     assert seconds[0][0]["clue"] == "Other times less? (4,4)", seconds
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
 def test_a_mephisto_shortened_answer_counts_by_its_squares_and_a_printed_slip_by_its_row():
     lengths = {"1-across": 4, "5-across": 6}
     clues = {"1-across": ("x", "5"), "5-across": ("y", "6")}
@@ -3777,3 +3770,10 @@ def test_a_typists_remark_on_a_clue_is_no_preamble():
         for text in ("A 12-letter word runs round the edge.", "Each answer to 21 down is entered reversed."):
             path.write_text(f"preamble:\n{text}\n", encoding="utf-8")
             assert typed.note_of(path) == {"preamble": text}
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))

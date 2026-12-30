@@ -4672,6 +4672,14 @@ def shared_lights(shared, clues, cells):
     return out, None
 
 
+def under_other_numbers(puzzle, typed, cites):
+    """The lights of `typed` ({light: clue words as typed}) under which `puzzle` does not file those words. `cites`: {light:
+    the text as printed} of each clue filed with another's number in its words."""
+    filed = {held_copies.light_of(e): held_copies.words(cites.get(held_copies.light_of(e)) or e["clue"].get("text"))
+             for e in puzzle["entries"]}
+    return [light for light, text in typed.items() if filed.get(light) != held_copies.words(text)]
+
+
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
                     runs=(), preamble=None, later=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
@@ -4718,6 +4726,10 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
     was = collections.Counter(held_copies.words(t) for k, t in typed.items() if k not in (verdict.get("cites") or {}))
     if lost := was - now:
         return None, verdict, f"held: typed clues on no light: {sorted(k for k, t in typed.items() if held_copies.words(t) in lost)}"
+    # and keeps its number: the join shifts a list past a number printed in a square that starts no light (No 3260's 37
+    # and 38 would have filed as 36 and 37). Only printed_lights keeps such numbers, off two typed .numbers.
+    if moved := under_other_numbers(puzzle, typed, verdict.get("cites") or {}):
+        return None, verdict, f"held: typed clues would be filed under another number than typed: {sorted(moved, key=fgl.order)}"
     if preamble:  # the rules for its counts are looked up by the puzzle's own preamble (source_rows.counts_altered)
         puzzle["preamble"] = preamble
     if later:  # or by what the paper said later (later_note)
@@ -6456,6 +6468,11 @@ def main(argv=None):
             if not (got := settle(pid, own, prints, alone)):
                 return
         clues, by, alike, readers = got
+        # a clue the page prints under another light's number files under its own only on a recorded row
+        clues = moved_clues(pid, clues)
+        by = renumbered_by(pid, by, clues)
+        moved = renumbered_by(pid, dict(alike) if isinstance(alike, dict) else dict.fromkeys(alike), clues)
+        alike = moved if isinstance(alike, dict) else set(moved)
         second = {} if loose else second_clues(pid, taken)
         if second is None:
             return
