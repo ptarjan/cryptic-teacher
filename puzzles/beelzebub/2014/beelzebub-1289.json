@@ -29,8 +29,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "STACK",
+    "sure": 93,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "TERRIER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +61,67 @@
    "clue": {
     "text": "Curtailed stop at sea having loaded gallons in fuel",
     "enumeration": "5"
+   },
+   "solution": "AVGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fuel",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having loaded",
+       "at": 22,
+       "note": "loading means taking cargo aboard, so one piece takes another inside itself"
+      },
+      {
+       "text": "in",
+       "at": 44,
+       "note": "in tells you where the cargo ends up: within the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Curtailed",
+         "at": 0,
+         "note": "curtailed means cut short, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stop at sea",
+         "at": 10,
+         "gives": "AVAST",
+         "note": "avast is the sailor's cry for stop"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "gallons",
+       "at": 36,
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship cuts short its port call after taking on fuel.",
+     "walkthrough": "'Stop at sea' looks like a port of call; it is what a sailor shouts to mean 'stop'.",
+     "definitionFit": "Avgas is short for aviation gasoline, the petrol burned by piston-engined aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -56,6 +135,58 @@
    "clue": {
     "text": "New trust placed in a Scottish historical pageant",
     "enumeration": "7"
+   },
+   "solution": "ANTICKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "historical pageant",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "placed in",
+       "at": 10,
+       "note": "placed in means set within, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scottish",
+       "at": 20,
+       "gives": "AE",
+       "note": "ae is a Scots word for one or a"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "trust",
+         "at": 4,
+         "gives": "TICK",
+         "note": "tick is credit, goods supplied on trust"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heritage body has just been put in charge of a Highland costume parade.",
+     "walkthrough": "'A Scottish' seems to describe the pageant; it asks for the Scots form of 'a'. 'Historical' signals an obsolete spelling.",
+     "definitionFit": "It is an old spelling of antic, which once could mean a grotesque show or pageant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trust"
+    }
    }
   },
   {
@@ -68,6 +199,40 @@
    "length": 12,
    "clue": {
     "text": "Enter dog sort here, possibly (12, 2 words)"
+   },
+   "solution": "GORDONSETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enter dog sort here, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "here, possibly",
+       "at": 15,
+       "note": "possibly says the letters may be arranged another way, and here points to the spaces in the grid"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter dog sort",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The solver is told to write in a type of dog.",
+     "walkthrough": "The whole clue is both the wordplay and the definition.",
+     "definitionFit": "It is a breed of black-and-tan gun dog from Scotland, so a sort of dog is what you enter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,6 +246,53 @@
    "clue": {
     "text": "Opposition article's revolutionary position",
     "enumeration": "5"
+   },
+   "solution": "ANTIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "article's",
+       "at": 11,
+       "gives": "AN",
+       "note": "an is an indefinite article in grammar"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 21,
+         "note": "revolutionary can mean turning about, so letters go the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "position",
+         "at": 35,
+         "gives": "SIT",
+         "note": "sit is used here as a noun, a way of being seated"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece by critics of the regime takes a radical stance.",
+     "walkthrough": "'Article' and 'revolutionary' suggest political journalism; one is grammar and the other only a direction.",
+     "definitionFit": "People who are against something are its opponents, taken together as the opposition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -94,6 +306,30 @@
    "clue": {
     "text": "Glaswegian inserted data storage",
     "enumeration": "5"
+   },
+   "solution": "STACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glaswegian inserted",
+      "at": 0,
+      "meaning": "a Scots past tense of stick, as in stuck in; Glasgow is in Scotland"
+     },
+     {
+      "text": "data storage",
+      "at": 20,
+      "meaning": "in computing, a list where the last item added is the first one taken off"
+     }
+    ],
+    "explanation": {
+     "surface": "A Scot from Glasgow has put in a computer memory device.",
+     "walkthrough": "'Glaswegian' does not name a person; it signals that the word for 'inserted' is a Scots form.",
+     "definitionFit": "It is a Scots form of stuck, meaning put in, and also a last-in, first-out area of computer memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Glaswegian"
+    }
    }
   },
   {
@@ -107,6 +343,60 @@
    "clue": {
     "text": "Fine old fellow to help carrying toilet round",
     "enumeration": "7"
+   },
+   "solution": "BAWCOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine old fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 24,
+       "note": "carrying means holding, so one piece has others inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to help",
+       "at": 16,
+       "gives": "BACK",
+       "note": "to back someone is to help or support them"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "toilet",
+         "at": 33,
+         "gives": "WC",
+         "note": "a WC, or water closet, is a toilet"
+        },
+        {
+         "words": "round",
+         "at": 40,
+         "gives": "O",
+         "note": "O is a round letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly old gentleman lends a hand by lugging a lavatory about.",
+     "walkthrough": "'Round' looks like part of 'carrying round', or a signal to turn something; it is just a circular letter. The 'old' marks a word found in Shakespeare.",
+     "definitionFit": "Shakespeare uses this word, from the French 'beau coq', for a fine chap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -120,6 +410,72 @@
    "clue": {
     "text": "A cap eventually curtailed rises in tumours",
     "enumeration": "9"
+   },
+   "solution": "ADENOMATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tumours",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rises",
+       "at": 27,
+       "note": "in a down clue, rises means going up the grid, so letters read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "cap",
+         "at": 2,
+         "gives": "TAM",
+         "note": "a tam, short for tam-o'-shanter, is a Scottish cap"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "curtailed",
+           "at": 17,
+           "note": "curtailed means cut short, so the final letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "eventually",
+           "at": 6,
+           "gives": "ONEDAY",
+           "note": "one day can mean eventually, at some future time"
+          },
+          {
+           "gives": "Y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A limit on spending is at last cut back, and cancer cases go up.",
+     "walkthrough": "'Cap' and 'curtailed' suggest limits on a budget, but the cap is one you wear.",
+     "definitionFit": "These are benign growths that start in glandular tissue, given in the Greek plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cap"
+    }
    }
   },
   {
@@ -133,6 +489,65 @@
    "clue": {
     "text": "Yard brought in dog, getting drug and poison",
     "enumeration": "7"
+   },
+   "solution": "CYANIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poison",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 21,
+       "note": "getting means acquiring, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "brought in",
+         "at": 5,
+         "note": "brought in means taken inside, so one piece enters another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dog",
+         "at": 16,
+         "gives": "CANID",
+         "note": "a canid is any member of the dog family"
+        },
+        {
+         "words": "Yard",
+         "at": 0,
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "drug",
+       "at": 29,
+       "gives": "E",
+       "note": "E is short for the drug ecstasy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police use a sniffer hound to find narcotics and something deadly.",
+     "walkthrough": "'Yard' suggests Scotland Yard, London's police headquarters, but it is only the unit of length.",
+     "definitionFit": "Its salts are deadly toxins, familiar from murder mysteries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yard"
+    }
    }
   },
   {
@@ -145,6 +560,56 @@
    "length": 12,
    "clue": {
     "text": "Prison-bound, unfortunately, after securing a legal expectation (12, 2 words)"
+   },
+   "solution": "ONUSPROBANDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal expectation",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "after securing",
+       "at": 29,
+       "note": "securing means getting hold of, so something is held inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 14,
+         "note": "unfortunately means things have gone wrong, so letters are in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Prison-bound",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict is off to jail despite having been promised a lawful outcome.",
+     "walkthrough": "This is a Latin phrase used by lawyers.",
+     "definitionFit": "The Latin means burden of proof: the law expects the party making a claim to prove it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "securing"
+    }
    }
   },
   {
@@ -158,6 +623,63 @@
    "clue": {
     "text": "Get stuck into reduction of upright fruit-tree",
     "enumeration": "8"
+   },
+   "solution": "COCOPLUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit-tree",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuck into",
+       "at": 4,
+       "note": "stuck into means pushed inside, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "reduction of",
+         "at": 15,
+         "note": "a reduction makes something shorter, so an end letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "upright",
+         "at": 28,
+         "gives": "COLUMN",
+         "note": "a column is an upright support"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "Get",
+       "at": 0,
+       "gives": "COP",
+       "note": "to cop is slang for to get or catch, as in 'cop a blow'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener sets to work pruning a tall tree in the orchard.",
+     "walkthrough": "'Get stuck into' reads as an idiom for starting with gusto; 'Get' is a piece by itself.",
+     "definitionFit": "It is a tropical American tree with edible fruit like a damson."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
    }
   },
   {
@@ -171,6 +693,52 @@
    "clue": {
     "text": "King's Head arranged jumbo collection system",
     "enumeration": "5"
+   },
+   "solution": "KHEDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jumbo collection system",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King's",
+       "at": 0,
+       "gives": "K",
+       "note": "K is the abbreviation for king in chess and cards"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "arranged",
+         "at": 12,
+         "note": "arranged means put into order, so letters take up new places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Head",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub called the King's Head organised a huge scheme for gathering things in.",
+     "walkthrough": "'Jumbo' looks like 'very large', but it is an elephant. 'King's Head' is a common British pub name.",
+     "definitionFit": "It is an Indian enclosure into which wild elephants are driven to be caught."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumbo"
+    }
    }
   },
   {
@@ -184,6 +752,67 @@
    "clue": {
     "text": "Twelve on it turned round in intersection",
     "enumeration": "8"
+   },
+   "solution": "NOONTIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twelve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "intersection",
+       "at": 29,
+       "gives": "NODE",
+       "note": "a node is a point where lines or paths cross"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "on",
+         "at": 7
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turned round",
+           "at": 13,
+           "note": "turned round means facing the other way, so letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it",
+           "at": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dozen people perform a U-turn at a crossroads.",
+     "walkthrough": "'Twelve' looks like a number of people or vehicles; it is a time on the clock.",
+     "definitionFit": "Midday is when the clock shows twelve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Twelve"
+    }
    }
   },
   {
@@ -196,6 +825,56 @@
    "length": 12,
    "clue": {
     "text": "Prostitute areas: cue outrageous dressing (12, 2 words)"
+   },
+   "solution": "TARTARESAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dressing",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prostitute",
+       "at": 0,
+       "gives": "TART",
+       "note": "tart is a slang word for a prostitute"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "outrageous",
+         "at": 22,
+         "note": "outrageous means wild and beyond control, so letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "areas",
+         "at": 11
+        },
+        {
+         "words": "cue",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Red-light districts are a signal for wearing scandalous clothes.",
+     "walkthrough": "'Dressing' looks like putting on clothes; it is the kind that goes on food.",
+     "definitionFit": "It is a mayonnaise mixture with chopped capers and gherkins, served as a dressing for fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -209,6 +888,44 @@
    "clue": {
     "text": "Something showing reduced dye-source",
     "enumeration": "7"
+   },
+   "solution": "INDICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dye-source",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "reduced",
+       "at": 18,
+       "note": "reduced means made smaller, so a letter is lost from the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something showing",
+       "at": 0,
+       "gives": "INDICANT",
+       "note": "an indicant is a thing that points something out or shows it"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something on display has had its supply of colouring cut back.",
+     "definitionFit": "This is a compound found in the indigo plant, from which the blue colouring is obtained."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reduced"
+    }
    }
   },
   {
@@ -222,6 +939,59 @@
    "clue": {
     "text": "Australian somewhere else will accept one further item",
     "enumeration": "9"
+   },
+   "solution": "ANOTHERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "further item",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Australian",
+       "at": 0,
+       "gives": "A",
+       "note": "A can be short for Australian"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "will accept",
+         "at": 26,
+         "note": "accepting means taking in, so one piece receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "somewhere else",
+         "at": 11,
+         "gives": "NOTHERE",
+         "note": "if a thing is somewhere else, it is not here"
+        },
+        {
+         "words": "one",
+         "at": 38,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emigrant from Sydney agrees to take an extra thing in a new country.",
+     "walkthrough": "'One further item' looks like a single phrase, but 'one' belongs to the wordplay. The word itself is informal Australian.",
+     "definitionFit": "This is Australian slang for one more of the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -235,6 +1005,48 @@
    "clue": {
     "text": "At fault, rejecting second French article as dry",
     "enumeration": "5"
+   },
+   "solution": "UNSOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dry",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "rejecting second",
+       "at": 10,
+       "note": "rejecting means throwing out, and second says which of two occurrences goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "At fault",
+       "at": 0,
+       "gives": "UNSOUND",
+       "note": "something unsound is faulty or defective"
+      },
+      {
+       "words": "French article",
+       "at": 27,
+       "gives": "UN",
+       "note": "un is a French word for a or an"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor is wrong to turn down another piece from France for being dull.",
+     "walkthrough": "'Article' suggests a newspaper piece, but it is a grammatical one. It occurs twice in the word for 'at fault', and only the later one goes.",
+     "definitionFit": "Sod is an old form of sodden, so the negative describes something not soaked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -248,6 +1060,40 @@
    "clue": {
     "text": "Meriting changes in spring, according to Shakespeare",
     "enumeration": "8"
+   },
+   "solution": "RINGTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spring, according to Shakespeare",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 9,
+       "note": "changes says that letters are altered in their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Meriting",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare thinks that improvements are deserved when winter ends.",
+     "walkthrough": "The song 'It was a lover and his lass' in 'As You Like It' supplies the phrase.",
+     "definitionFit": "In 'As You Like It', a song calls the springtime 'the only pretty' season for exchanging wedding bands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -261,6 +1107,44 @@
    "clue": {
     "text": "Dutch scientist with a yarmulke",
     "enumeration": "5"
+   },
+   "solution": "KIPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarmulke",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 16,
+       "note": "with means accompanied by, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dutch scientist",
+       "at": 0,
+       "gives": "KIPP",
+       "note": "Petrus Kipp was the Dutch chemist who invented Kipp's apparatus for making gases"
+      },
+      {
+       "words": "a",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A researcher from the Netherlands wears a Jewish skullcap.",
+     "definitionFit": "Both are names for the skullcap worn by Jewish men, one Hebrew and one Yiddish."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -274,6 +1158,63 @@
    "clue": {
     "text": "Family leading Government party: medieval description of old monarchy",
     "enumeration": "9"
+   },
+   "solution": "KINGDOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "description of old monarchy",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Family",
+       "at": 0,
+       "gives": "KIN",
+       "note": "kin are one's relatives"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 7,
+         "note": "leading points to the letter at the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Government",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 26,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "words": "medieval",
+       "at": 33,
+       "gives": "MED",
+       "note": "med is an abbreviation for medieval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One dynasty runs the ruling party, just as in the royal states of the Middle Ages.",
+     "walkthrough": "'Government party' reads as politicians in power; split it, and the party is a social one. The definition's 'old' marks a rare Shakespearean adjective.",
+     "definitionFit": "Shakespeare's adjective means constituted like a realm, so it could describe a monarchy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -287,6 +1228,56 @@
    "clue": {
     "text": "One welcomes local victory most of the time",
     "enumeration": "7"
+   },
+   "solution": "GREETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One welcomes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "local victory",
+       "at": 13,
+       "gives": "GREE",
+       "note": "gree is a Scots dialect word for victory or the prize for it"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 27,
+         "note": "most of means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the time",
+         "at": 35,
+         "gives": "TERM",
+         "note": "a term is a fixed period of time"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A supporter is generally glad when the home side wins.",
+     "walkthrough": "'Local' does not mean the home team; it signals a dialect word.",
+     "definitionFit": "Someone who meets guests at the door is a person who welcomes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
    }
   },
   {
@@ -300,6 +1291,48 @@
    "clue": {
     "text": "Drunk engaged in weird arcane stuff",
     "enumeration": "7"
+   },
+   "solution": "ESOTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arcane stuff",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engaged in",
+       "at": 6,
+       "note": "engaged in means occupied within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weird",
+       "at": 17,
+       "gives": "EERY",
+       "note": "eery is a variant spelling of eerie, meaning weird"
+      },
+      {
+       "words": "Drunk",
+       "at": 0,
+       "gives": "SOT",
+       "note": "a sot is a habitual drunkard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boozer dabbles in strange occult practices.",
+     "walkthrough": "'Drunk' and 'weird' both look like signals for a shuffle, but each is there for its meaning.",
+     "definitionFit": "The noun covers secret doctrine or knowledge kept for the initiated few."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drunk"
+    }
    }
   },
   {
@@ -313,6 +1346,62 @@
    "clue": {
     "text": "Upper-class courtesan, all but distraught, expressing rue?",
     "enumeration": "9"
+   },
+   "solution": "RUTACEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "expressing rue",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distraught",
+       "at": 31,
+       "note": "distraught means agitated and in turmoil, so letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Upper-class",
+       "at": 0,
+       "gives": "U",
+       "note": "U is a British label for upper-class speech and manners"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "all but",
+         "at": 23,
+         "note": "all but means nearly, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "courtesan",
+         "at": 12
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high-society mistress is close to despair and full of regret.",
+     "walkthrough": "'Rue' looks like regret, but it is the bitter-leaved shrub.",
+     "definitionFit": "The adjective means belonging to the plant family that takes in the herb rue and the citrus fruits."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rue"
+    }
    }
   },
   {
@@ -326,6 +1415,58 @@
    "clue": {
     "text": "Enthusiastic expression, enthralled by middle of body with curves",
     "enumeration": "5"
+   },
+   "solution": "OGEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with curves",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enthralled by",
+       "at": 25,
+       "note": "enthralled by means held captive by, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 39,
+         "note": "middle of asks for only the central letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "body",
+         "at": 49
+        }
+       ]
+      },
+      {
+       "words": "Enthusiastic expression",
+       "at": 0,
+       "gives": "GEE",
+       "note": "gee is an exclamation of delight or surprise, chiefly American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer whoops at the sight of a shapely waist.",
+     "walkthrough": "The curves look like those of a figure; they belong to architectural mouldings.",
+     "definitionFit": "An ogee is an S-shaped moulding or arch, so something having them has a double bend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curves"
+    }
    }
   },
   {
@@ -339,6 +1480,41 @@
    "clue": {
     "text": "Nobody loves restraint",
     "enumeration": "5"
+   },
+   "solution": "OOBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "loves",
+       "at": 7,
+       "gives": "OO",
+       "note": "love is a score of nothing in tennis, O, and here it is plural"
+      },
+      {
+       "words": "restraint",
+       "at": 13,
+       "gives": "BIT",
+       "note": "a bit is the mouthpiece used to control a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No one enjoys being held back.",
+     "walkthrough": "'Loves' looks like a verb, but it is a plural noun: two noughts.",
+     "definitionFit": "The word for a hairy caterpillar is also a Scots insult for a small, insignificant person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loves"
+    }
    }
   },
   {
@@ -352,6 +1528,58 @@
    "clue": {
     "text": "English's nothing amongst educational basics? That's a mistake",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mistake",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English's",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "amongst",
+         "at": 18,
+         "note": "amongst means surrounded by, so one piece stands in the middle of others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "educational basics",
+         "at": 26,
+         "gives": "RRR",
+         "note": "the three Rs are reading, writing and arithmetic"
+        },
+        {
+         "words": "nothing",
+         "at": 10,
+         "gives": "O",
+         "note": "nothing is zero, written O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that leaving the language out of the core school subjects is wrong.",
+     "definitionFit": "Both words mean something done or judged wrongly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -365,6 +1593,48 @@
    "clue": {
     "text": "Mum's quantity of land presented in lot",
     "enumeration": "5"
+   },
+   "solution": "SHARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lot",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "presented in",
+       "at": 23,
+       "note": "presented in means set out together, so the pieces are shown side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mum's",
+       "at": 0,
+       "gives": "SH",
+       "note": "mum can be a call for silence, like sh"
+      },
+      {
+       "words": "quantity of land",
+       "at": 6,
+       "gives": "ARE",
+       "note": "an are is a metric unit of land, 100 square metres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother's plot of ground is up for sale at an auction.",
+     "walkthrough": "'Mum' looks like a mother, but it is the one in 'mum's the word', a call to keep quiet.",
+     "definitionFit": "Your lot is the portion that falls to you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mum's"
+    }
    }
   },
   {
@@ -378,6 +1648,48 @@
    "clue": {
     "text": "Scoundrel denying one river for river creature",
     "enumeration": "5"
+   },
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river creature",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "denying one",
+       "at": 10,
+       "note": "denying means refusing to allow, so a single instance is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scoundrel",
+       "at": 0,
+       "gives": "ROTTER",
+       "note": "a rotter is an old-fashioned word for a scoundrel"
+      },
+      {
+       "words": "river",
+       "at": 22,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain keeps a water animal away from one of its streams.",
+     "walkthrough": "The word for a scoundrel has two of the letter for 'river', which is why the clue says 'one'.",
+     "definitionFit": "It is a fish-eating mammal that lives on river banks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "denying"
+    }
    }
   },
   {
@@ -391,6 +1703,58 @@
    "clue": {
     "text": "Attention and skill securing height for flier",
     "enumeration": "7"
+   },
+   "solution": "EARHART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flier",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "securing",
+       "at": 20,
+       "note": "securing means holding fast, so the pieces on either side grip another between them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Attention",
+         "at": 0,
+         "gives": "EAR",
+         "note": "to have someone's ear is to have their attention"
+        },
+        {
+         "words": "skill",
+         "at": 14,
+         "gives": "ART",
+         "note": "an art is a skill"
+        }
+       ]
+      },
+      {
+       "words": "height",
+       "at": 29,
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot needs concentration and ability to gain altitude.",
+     "walkthrough": "'Flier' could be a bird or any pilot; here it is one particular person.",
+     "definitionFit": "Amelia, the American aviator, was the first woman to fly solo across the Atlantic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "securing"
+    }
    }
   },
   {
@@ -403,6 +1767,41 @@
    "length": 12,
    "clue": {
     "text": "Fruit torte bearing nuts (12, 2 words)"
+   },
+   "solution": "BITTERORANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "nuts",
+       "at": 20,
+       "note": "nuts is slang for crazy, so letters go haywire"
+      }
+     ],
+     "parts": [
+      {
+       "words": "torte bearing",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich cake is filled with fruit and topped with almonds or hazelnuts.",
+     "walkthrough": "'Nuts' looks like an ingredient, but it means 'crazy'. 'Fruit' is not a description of the torte; it stands alone.",
+     "definitionFit": "The Seville type is a sharp citrus used for making marmalade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nuts"
+    }
    }
   },
   {
@@ -416,6 +1815,69 @@
    "clue": {
     "text": "Untidiness is concealed by embarrassed staff backtracking",
     "enumeration": "8"
+   },
+   "solution": "DISORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Untidiness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 14,
+       "note": "concealed by means hidden within, so one piece sits inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backtracking",
+         "at": 45,
+         "note": "backtracking means retracing one's steps, so letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "embarrassed",
+           "at": 27,
+           "gives": "RED",
+           "note": "someone embarrassed goes red in the face"
+          },
+          {
+           "words": "staff",
+           "at": 39,
+           "gives": "ROD",
+           "note": "a staff is a stick, or rod"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sheepish employees go back on what they said to hide a mess.",
+     "walkthrough": "'Staff' looks like a workforce, but it is a stick.",
+     "definitionFit": "Both words describe a state of mess and confusion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -429,6 +1891,29 @@
    "clue": {
     "text": "Soldier in historical record",
     "enumeration": "7"
+   },
+   "solution": "TERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0,
+      "meaning": "a nickname for a member of Britain's Territorial Army, the volunteer reserve"
+     },
+     {
+      "text": "historical record",
+      "at": 11,
+      "meaning": "an old register of landed property, listing its boundaries and tenants"
+     }
+    ],
+    "explanation": {
+     "surface": "A military man is mentioned in an old chronicle.",
+     "walkthrough": "Neither sense is the dog that the word usually brings to mind.",
+     "definitionFit": "It is an informal name for a Territorial, a British part-time soldier, and also an old land register."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -442,6 +1927,45 @@
    "clue": {
     "text": "Make real redress, ignoring court",
     "enumeration": "5"
+   },
+   "solution": "REIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make real",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "ignoring",
+       "at": 19,
+       "note": "ignoring means taking no notice of, so something is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "redress",
+       "at": 10,
+       "gives": "RECTIFY",
+       "note": "to redress a wrong is to rectify it"
+      },
+      {
+       "gives": "CT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to put matters right without going before a judge.",
+     "walkthrough": "'Real redress' reads as one phrase; cut between the words, and 'redress' becomes a verb.",
+     "definitionFit": "The verb means to treat an abstract idea as if it were a concrete thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "redress"
+    }
    }
   }
  ]
