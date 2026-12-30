@@ -36,6 +36,13 @@ square, "-" none, anything else what is printed in it.
     # lines KEY WORDS          a box of lines to write on: what is printed at the start of each ("." for nothing), then "."
     A .
 
+Closer looks (--looks) may each hold <id>.marks, what one reader saw on the page picture before any typing (seen_marks): every
+number printed with more than itself, a line each, and the words of a clue in italics. Where two looks hold the same, theirs
+stand for every reader, one who typed none among them.
+
+    A 14 [14.**]
+    A 25 _Variations:_
+
 A table the page prints inside its preamble is `preambleTable`, two rows of data/listener_shape_eye.tsv. <id>.note.txt may
 have its cells run on as words, or not at all: they come off here (untabled), so that the preambles are the same.
 """
@@ -59,6 +66,8 @@ PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
 #: A clue line with the name the page gives its light, after our number for it or in its place.
 NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
+#: A line of a closer look's <id>.marks.
+SEEN = re.compile(r"^([AD]) (\d{1,2}) (?:\[([^\[\]]+)\]|_([^_]+)_)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
 LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
 ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
@@ -77,8 +86,10 @@ def squashed(text):
 
 
 def uncounted(text):
-    """`text` without its line ends and the count after its last word."""
+    """`text` without its line ends and the count after its last word, but for one that belongs to a light it cites."""
     text = held_copies.RUN_ON.sub(r" \2 \1", " ".join(LINE_END.sub(" ", text).split()))
+    if held_copies.CITED_COUNTS.match(text):
+        return text
     bare = held_copies.COUNT.sub("", text)
     return bare if bare != text else enumeration.split(text)[0] or text
 
@@ -92,10 +103,11 @@ def left(text):
 def notation(text, verse):
     """(`text` plain, the letters left after each of its line ends, [(letters left at the start, at the end)] of its
     italics)."""
-    ends = [left(text[m.end():]) for m in LINE_END.finditer(text) for _ in m[1]] if verse else []
-    italics = [(left(text[m.start(1):]), left(text[m.end(1):])) for m in ITALIC.finditer(text)]
-    plain = ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text)
-    return " ".join(plain.split()), ends, italics
+    plain = " ".join(ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text).split())
+    left_at = (lambda t: len(squashed(t))) if held_copies.CITED_COUNTS.match(plain) else left
+    ends = [left_at(text[m.end():]) for m in LINE_END.finditer(text) for _ in m[1]] if verse else []
+    italics = [(left_at(text[m.start(1):]), left_at(text[m.end(1):])) for m in ITALIC.finditer(text)]
+    return plain, ends, italics
 
 
 def starts_at(rows, square, way):
@@ -246,11 +258,58 @@ def agreed(typings, one_reader):
     return out, None
 
 
-def taken(folders, stem, into, edges=None, one_reader=False):
+def seen_marks(looks, stem):
+    """({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
+    (None, None) with fewer than two of them, (None, why) where they differ or a line is no mark."""
+    seen = []
+    for name, folder in sorted((looks or {}).items()):
+        if (path := folder / f"{stem}.marks").exists():
+            seen.append({})
+            for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
+                m = SEEN.match(line)
+                if not m or m[3] and not puzzle_integrity.number_label(int(m[2]), m[3]):
+                    return None, f"look {name}: no mark of a clue: {line[:60]!r}"
+                seen[-1]["name" if m[3] else "italics", f"{int(m[2])}-{WAYS[m[1]]}"] = " ".join((m[3] or m[4]).split())
+    if len(seen) < 2:
+        return None, None
+    if differ := sorted({k for a in seen for k in a if any(b.get(k) != a[k] for b in seen)}):
+        return None, f"the closer looks do not see the {' of '.join(differ[0])} alike"
+    return seen[0], None
+
+
+def as_seen(clues, texts, seen):
+    """Put the marks `seen` (seen_marks) on `clues`, each reader's typed forms, in place of the readers' own; `texts` is each
+    reader's <id>.txt. A reader's italics stand for all where they are the words seen. Why the page is held, or None."""
+    names = {k: v for k, v in seen.items() if k[0] == "name"}
+
+    def bare(name):
+        return re.sub(r"[\s.]", "", name or "").lower()
+    for typed in clues:
+        for key in [k for k in typed if k[0] == "name"]:
+            if bare(typed[key]) != bare(names.get(key)):
+                return f"a reader types the name of {key[1]} {typed[key]!r}, and the closer looks see {names.get(key)!r}"
+    slanted = {}
+    for (what, light), words in seen.items():
+        if what != "italics":
+            continue
+        for typed, text in zip(clues, texts):
+            said = next((m[3] for line in text.splitlines() if (m := LINE.match(line.strip()))
+                         and f"{int(m[2])}-{WAYS[m[1]]}" == light), "")
+            if ITALIC.findall(said) == [words]:
+                slanted[what, light] = typed[what, light]
+        if (what, light) not in slanted:
+            return f"no reader types the italics of {light} as the closer looks see them: {words!r}"
+    for typed in clues:
+        typed.update({**names, **slanted})
+    return None
+
+
+def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
     """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
+    `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
     `edgeLabels`."""
-    sources, plain, clues, loose, figures, words = {}, {}, [], [], [], collections.defaultdict(set)
+    sources, plain, clues, loose, figures, words, texts = {}, {}, [], [], [], collections.defaultdict(set), []
     for name, folder in folders.items():
         files = {p.name[len(stem):]: p for p in folder.glob(f"{stem}.*")}
         sources[name] = files
@@ -260,6 +319,7 @@ def taken(folders, stem, into, edges=None, one_reader=False):
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)
+            texts.append(text)
             plain[name, ".txt"] = lines
             for light, said in why.items():
                 words[light].add(said)
@@ -272,6 +332,9 @@ def taken(folders, stem, into, edges=None, one_reader=False):
             if why:
                 return folders, None, f"held: {name}: .figures: {why}"
             figures.append({"figures": found})
+    seen, why = seen_marks(looks, stem)
+    if why := why or seen and as_seen(clues, texts, seen):
+        return folders, None, f"held: {why}"
     if not any((*clues, *loose, *figures)):
         return folders, {}, None
     forms = {}

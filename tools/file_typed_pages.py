@@ -140,8 +140,9 @@ import unclued_miscount
 from puzzle_io import clue_words
 from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counted_in_parts
 
-#: What a reader leaves for what it cannot make out.
-UNREAD = re.compile(r"[{}]|\[\?\]")
+#: What a reader leaves for what it cannot make out. A closing brace alone between spaces is the print's own, set beside
+#: lines it joins (No 1755's 25 across).
+UNREAD = re.compile(r"\{|\S\}|^\}|\}$|\[\?\]")
 
 
 # ------------------------------------------------------------ what the readers typed
@@ -1618,7 +1619,7 @@ def overlinked(groups, clues, silent=(), own=None):
     return sorted(out)
 
 
-def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
+def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=()):
     """({printed light id: light_cells' id}, [light_cells' ids of the lights with no clue], None) of the typed grid `rows`
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
     where a light starts, and each clue's light (`clued`: the ids typed, by the printed numbers) starts at its number;
@@ -1633,7 +1634,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
     light's number, beside no such row, is left where the preambles account so, or all say "unclued". A light that starts
     at no number needs no word of the preamble: the numbers run without a gap, so no clue can be printed for it. The
     first answer holds the lights with no clue too where the page numbers them (rows, or a number of their own); every
-    count is the join's to check against its light."""
+    count is the join's to check against its light. A clue of `turned` (turned_lights') whose number starts no light its
+    way has the light that ends there, which the page numbers where its answer starts."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
@@ -1648,6 +1650,13 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
             off.append(key)
         else:
             to_usual[key] = lid
+    ends = {(cells[-1], d): f"{n}-{d}" for (n, d), cells in lights.items()}
+    for key in [k for k in off if k in turned]:
+        n, d = key.split("-")
+        lid = ends.get((cell.get(int(n)), d))
+        if lid and lid not in to_usual.values():
+            to_usual[key] = lid
+            off.remove(key)
     if off:
         import puzzle_integrity
         said = (preamble, *preambles)
@@ -1748,15 +1757,35 @@ def closed_marks(clues):
 
 #: A light a printed label marks as entered backwards, "25B" across and "30U" up, where the page heads its clues
 #: "B: across reversed. U: down reversed" (Listeners 446 478 499): each such mark in a label turns its own light.
-TURNED = re.compile(r"\b(\d+)([BU])\b")
+#: "R", reversed whichever way the light runs ("22R", "10 (R)"), turns one only where the preamble says what it means.
+TURNED = re.compile(r"\b(\d+)(?:([BUR])\b|\s?\(([BUR])\))")
+R_REVERSED = re.compile(r"\bR\b\W{0,3}(?:=|:|means|for|stands\s+for|indicates|denotes)?\W{0,3}reversed\b", re.I)
+
+
+def turned_lights(labels, lights, preamble):
+    """(the lights `labels` ({"22-across": "22B"}) mark as entered backwards, None), or (None, why the page is held).
+    An "R" is its own clue's light's, else that of the one light of its number among `lights`, a link's other light."""
+    turned = set()
+    for light, label in labels.items():
+        for m in TURNED.finditer(label):
+            n, mark = int(m[1]), m[2] or m[3]
+            if mark != "R":
+                turned.add(f"{n}-{'across' if mark == 'B' else 'down'}")
+            elif R_REVERSED.search(preamble or ""):
+                its = [light] if light.split("-")[0] == str(n) else [k for k in lights if k.split("-")[0] == str(n)]
+                if len(its) != 1:
+                    return None, f"held: {m[0]} at {light} marks a light as reversed, and its number has {len(its)}"
+                turned.add(its[0])
+    return turned, None
 
 
 def label_clues(puzzle, labels):
     """Put `labels` ({"22-across": "22B"}, a shape row's `clueLabels`) on the entries they name, as the page prints them
     at their clues, and turn round the lights they mark as entered backwards (TURNED); why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
-    turned = {f"{int(n)}-{'across' if mark == 'B' else 'down'}"
-              for label in labels.values() for n, mark in TURNED.findall(label)}
+    turned, why = turned_lights(labels, entries, puzzle.get("preamble"))
+    if why:
+        return why
     if stray := sorted((set(labels) | turned) - set(entries)):
         return f"held: a clue label is typed for {stray[0]}, which is no light"
     for light, label in labels.items():
@@ -1777,7 +1806,8 @@ def add_clues(puzzle, further):
 
 def turn_lights(puzzle, turned):
     """Make the numbered grid `puzzle` a `lightPaths` "line" one whose lights `turned` run from their far end back to
-    their number, so that an answer as clued meets its crossings; why the page is held, or None."""
+    their number, so that an answer as clued meets its crossings; why the page is held, or None. A grid that has its
+    printed "squareLabels" (numbered_as_printed) keeps them: a number may stand at the light's far end already."""
     if "lightPaths" in puzzle or any("cells" in e for e in puzzle["entries"]):
         return "held: a light is entered backwards in a grid whose lights are already paths"
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
@@ -1792,20 +1822,25 @@ def turn_lights(puzzle, turned):
         e["cells"], e["position"] = cells, dict(cells[0])
         if e.get("solution"):
             e["solution"] = e["solution"][::-1]
-    puzzle.update({"lightPaths": "line", "squareLabels": names})
+    puzzle.update({"lightPaths": "line", "squareLabels": puzzle.get("squareLabels") or names})
     puzzle.pop("unnumberedRuns", None)
+    puzzle.pop("numbersInside", None)
     return None
 
 
 def slope_clues(puzzle, lights):
-    """Mark the whole clue of each of `lights` (["5-across"], a shape row's `italicClues`) as printed in italics; why the
-    page is held, or None."""
+    """Mark the whole clue of each of `lights` (["5-across"], a shape row's `italicClues`) as printed in italics, or the
+    words it gives of one ({"39-across": "was"}), which stand there once; why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
     if stray := sorted(light for light in lights if not (entries.get(light, {}).get("clue") or {}).get("text")):
         return f"held: a clue in italics is typed for {stray[0]}, which has no clue"
     for light in lights:
         clue = entries[light]["clue"]
-        clue["italics"] = [{"at": 0, "length": len(clue["text"])}]
+        words = lights[light] if isinstance(lights, dict) else clue["text"]
+        at = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", clue["text"])]
+        if len(at) != 1:
+            return f"held: {words!r}, typed as in italics, stands {len(at)} times in the clue of {light}"
+        clue["italics"] = [{"at": at[0], "length": len(words)}]
     return None
 
 
@@ -4471,7 +4506,8 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
 def resolved_tails(head, clues, cells):
     """[light id] the lights the LABEL of `head`'s typed clue (`clues` {light: (text, count)}) names after it, each one
     light of `cells`, or None: with no label, or a number that is no light or could be either of two. A lettered number
-    says its direction ("R": the head's). A bare one with a light each way is the one the list types no clue for."""
+    says its direction ("R": the head's). A bare one with a light each way is the one the list types no clue for, of two
+    pointers the one that points at the head."""
     text = clues[head][0]
     if labelled(head, text):
         named = re.findall(r"(\d+)([ADUBR]?)", LABEL.match(text).group(1))[1:]
@@ -4488,6 +4524,9 @@ def resolved_tails(head, clues, cells):
         if len(got) > 1:
             got = points_back(head, got, clues) or [k for k in got
                                                    if not (t := clues.get(k, ("",))[0].strip()) or POINTER.fullmatch(t)]
+        if len(got) > 1:  # "(70U, 21)" over 21 across "See 70U." and 21 down "See 19."
+            got = [k for k in got if (m := POINTER.fullmatch(clues.get(k, ("",))[0].strip()))
+                   and int(m.group(1)) == int(head.split("-")[0])]
         if len(got) != 1 or got[0] in out:
             return None
         out.append(got[0])
@@ -6940,7 +6979,8 @@ def main(argv=None):
                     dirs[key] = typed_forms.untabled(dirs[key], stem_of[pid], Path(plain_pages.name) / f"{pid}.{which}", table)
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
-            edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader)
+            edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
+            looks_of.get(stem_of[pid]))
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
         if not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener":
@@ -7472,7 +7512,13 @@ def main(argv=None):
                 rows_typed = __import__("reconstruct_grid").shut(rows_typed, idle)
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
-            to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
+            marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
+            turned, why = turned_lights(marked_by, {*clues, *tails}, said_true)
+            if why:
+                row["result"] = why
+                return
+            to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen,
+                                                  turned)
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
             both = self_clued(groups, clues, cells)

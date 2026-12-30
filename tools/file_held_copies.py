@@ -262,7 +262,9 @@ def typed_clues(paths, moved=None):
                 said = f"({', '.join([m.group(2), *(n + way[:1] for n, way in re.findall(r'([0-9]+) *(Across|Down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)
             text, count = said, COUNT.search(said)
-            if count:
+            if count and CITED_COUNTS.match(said):  # the last count is a cited light's: the clue's own stays in its words
+                count = None
+            elif count:
                 text, count = text[:count.start()], quotes.straight(re.sub(r"\s", "", count.group(1)))
             else:  # a count printed with stops, spaces or "and" between its parts, "(6. 5)", "(5 2,6)", "(8 and 6)", "(6, 2; 4)": kept as printed
                 cut, printed = enumeration.split(text)
@@ -347,6 +349,11 @@ def worded_total(text):
         return int(m.group(1)) + int(m.group(2))
     m = HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "") or POINTED_WORDS.search(text or "")
     return int(m.group(1)) if m else None
+
+
+#: A clue that prints its own count and goes on to cite other lights, each with theirs (No 2599's "THEME-WORD A (4).
+#: Variations: 9D (9) and 16A (6)").
+CITED_COUNTS = re.compile(r"^[^()]*[^()\s]\s*\(\d{1,2}\)\.\s[^()]*\b\d{1,2}[AD]!? \(\d{1,2}\)(?:[^()]*\b\d{1,2}[AD]!? \(\d{1,2}\))*$")
 
 
 #: A clue's words running to their end: closing punctuation, a quote or bracket after it or not.
