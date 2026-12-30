@@ -1455,10 +1455,11 @@ def lights_holding(lights, cell, clued):
     return out if None not in out.values() and len(set(out.values())) == len(out) else None
 
 
-def overlinked(groups, clues):
+def overlinked(groups, clues, silent=()):
     """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
     only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
-    and 43A."); one named under a single leader, or set twice in one link, is a label misread."""
+    and 43A."), or is told to have no line (`silent`); one named under a single leader, or set twice in one link, is a
+    label misread."""
     from puzzle_io import leaders_named
     heads = {}
     for head, group in groups.items():
@@ -1468,8 +1469,8 @@ def overlinked(groups, clues):
     for light, of in heads.items():
         said = (clues.get(light) or ("",))[0] or ""
         if light in groups or len(of) > 1 and (
-                len(set(of)) < len(of) or leaders_named(said) != len(of)
-                or {int(n) for n in re.findall(r"\d+", said)} != {int(h.split("-")[0]) for h in of}):
+                len(set(of)) < len(of) or light not in silent and (leaders_named(said) != len(of)
+                or {int(n) for n in re.findall(r"\d+", said)} != {int(h.split("-")[0]) for h in of})):
             out.append(light)
     return sorted(out)
 
@@ -2415,9 +2416,27 @@ def judged_by_counts(fgl, ours, counted, judge):
     return puzzle, verdict, why
 
 
-def lay_told_groups(clues, groups):
+def silent_partners(groups, silent, typed):
+    """Why the lights told as `silent` cannot be laid so, or None: each is a further light of a told group and heads none,
+    no two groups' heads are one light, and no reader typed a line for it (`typed`, the lights that have one)."""
+    heads, tails = [g[0] for g in groups], {t for g in groups for t in g[1:]}
+    if len(set(heads)) < len(heads):
+        return "two told groups have one head"
+    if odd := sorted(set(silent) - tails | set(silent) & set(heads)):
+        return f"told as a partner with no line, and no told group names it after its head: {odd}"
+    if said := sorted(set(silent) & set(typed)):
+        return f"told as a partner with no line, and a reader typed one for {said}"
+    twice = {t for t, n in collections.Counter(t for g in groups for t in g[1:]).items() if n > 1}
+    if lost := sorted(twice - set(silent) - set(typed)):
+        return f"in two told groups with no line typed: \"silent\" must say the page prints none for {lost}"
+    return None
+
+
+def lay_told_groups(clues, groups, silent=()):
     """Lay the linked groups told of a page on its `clues` ({light: clue}): the lead light alone carries the group, and a
-    tail keeps its "See N", or, with no line of its own on the page ("14—32U. Expensive address"), points at its head."""
+    tail keeps its "See N", or, with no line of its own on the page ("14—32U. Expensive address"), points at its head. A
+    tail of `silent` is one someone looked for on the whole page and saw no line for: it is laid as printed with no clue
+    (Listener 650's 15, under "14 and 15."), and may be in two groups (Listener 3796's 4-down)."""
     for group in groups:
         head = group[0]
         if head not in clues:
@@ -2429,7 +2448,9 @@ def lay_told_groups(clues, groups):
         clues[head]["group"] = list(group)
         number, way = head.split("-")
         for tail in group[1:]:
-            if not ((clues.get(tail) or {}).get("text") or "").strip():
+            if tail in silent:
+                clues[tail] = {"text": "", "noCluePrinted": True}
+            elif not ((clues.get(tail) or {}).get("text") or "").strip():
                 clues[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
 
 
@@ -4700,7 +4721,8 @@ def unclued_joined(puzzle, verdict, left):
     """Why the join of a list with the lights `left` laid with no clue may not be filed, or None. 3: the grid's lights
     without a clue are those and no others, and every other count fills its light. 4: the grid fitted the page's picture
     with nothing mended."""
-    blank = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()}
+    tails = {k for e in puzzle["entries"] for k in (e.get("group") or ())[1:]}
+    blank = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()} - tails
     if blank != set(left):
         return f"the grid leaves {sorted(blank - set(left))} blank without a row, and has no blank for {sorted(set(left) - blank)}"
     if unsure := [k for k in UNSURE if verdict.get(k)]:
@@ -4708,7 +4730,6 @@ def unclued_joined(puzzle, verdict, left):
     if mended := sorted(set(verdict.get("mended") or ()) - set(left)):
         return f"clued lights mended: {mended}"
     length = {held_copies.light_of(e): e.get("length") for e in puzzle["entries"]}
-    tails = {k for e in puzzle["entries"] for k in (e.get("group") or ())[1:]}
     wrong = []
     for e in puzzle["entries"]:
         lid, clue = held_copies.light_of(e), e["clue"]
@@ -6028,7 +6049,7 @@ def main(argv=None):
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
     ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add", "unnumbered": [{"x", "y", "direction", '
                     '"length" (over 2 only)}] (told_grids), "nocount": [lights], '
-                    '"groups": [[head, tail, ...]], "unnumberedRuns", "fresh" (told_grids), "misprint" (misprint_proven), "solution" '
+                    '"groups": [[head, tail, ...]], "silent": [tails the page prints no line for], "unnumberedRuns", "fresh" (told_grids), "misprint" (misprint_proven), "solution" '
                     '(solution_proven, beside a fault of SOLUTION_FAULTS)}}: grids and lights settled '
                     'against the page pictures; a barred blocked-series id takes "rows" alone (told_bars)')
     ap.add_argument("--grids", type=Path, action="append", default=[],
@@ -6698,7 +6719,10 @@ def main(argv=None):
         cells = typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
-        lay_told_groups(laid["clues"], told.get("groups") or ())
+        if why := silent_partners(told.get("groups") or (), told.get("silent") or (), clues):
+            row["result"] = f"held: {why}"
+            return
+        lay_told_groups(laid["clues"], told.get("groups") or (), told.get("silent") or ())
         given = "rows" in told or "add" in told
         carried = [v for d in pages[pid].values() if (v := numbers_of(d / f"{stem_of[pid]}.numbers"))]
         proven, by_row = {}, []
@@ -6858,7 +6882,7 @@ def main(argv=None):
             to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
-            if not why and overlinked(groups, clues):
+            if not why and overlinked(groups, clues, told.get("silent") or ()):
                 why = "two links take one light"
             if why:
                 row["result"] = f"held: printed numbers: {why}"

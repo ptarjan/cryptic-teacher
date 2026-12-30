@@ -237,6 +237,14 @@ import { refreshAll } from "./open.js";
       dots.join("") + "</span>";
   }
 
+  // A linked answer's light the page prints nothing for, not even "See 14": its row says whose answer it is part of.
+  const silentPartner = (e) => {
+    if (!e.clue.missing || e.clue.text || e.clue.redacted || e.clue.unsourced) return "";
+    const heads = S.entries.filter((h) => (h.group || []).includes(entryId(e)) && !(h.selfClued || []).includes(entryId(e)))
+      .map((h) => `${h.number} ${h.direction}`);
+    return `<span class="muted">Part of ${esc([...new Set(heads)].join(" and of "))} (nothing is printed here)</span>`;
+  };
+
   export function refreshClues() {
     const curE = currentEntry();
     S.entries.forEach((e) => {
@@ -246,7 +254,7 @@ import { refreshAll } from "./open.js";
       const solved = isEntrySolved(e);
       const lines = e.clue.lines && linesHTML(e);
       li.classList.toggle("bare", lines === "");
-      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : plainClueHTML(e))) + alsoCluedHTML(e)
+      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : silentPartner(e) || plainClueHTML(e))) + alsoCluedHTML(e)
         + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "")
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.

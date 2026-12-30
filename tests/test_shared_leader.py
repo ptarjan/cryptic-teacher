@@ -57,6 +57,16 @@ bad = copy.deepcopy(puzzle)
 del bad["entries"][0]["alsoLeads"][0]["group"]
 check("item without group refused", any("alsoLeads" in p for p in puzzle_schema.validate(bad)), True)
 
+print("a light the page prints nothing for may end two linked answers; one whose line names one leader may not")
+twice = {"entries": [entry(1, "across", 0, 0, 3, None, "First chain", group=["1-across", "2-down"]),
+                     entry(3, "across", 0, 2, 3, None, "Second chain", group=["3-across", "2-down"]),
+                     {**entry(2, "down", 2, 0, 3, None, ""), "clue": {"missing": True}}]}
+for clue, refused in (({"missing": True}, False), ({"text": "See 1"}, True), ({"missing": True, "enumeration": "3"}, True)):
+    twice["entries"][2]["clue"] = clue
+    errors = []
+    validate_annotations.check_groups(twice, errors)
+    check(f"in two groups with {clue}", any("in the groups of" in e for e in errors), refused)
+
 print("groups: every linked answer, each continuation's leader and holder")
 check("linked", [(groups.entry_id(e), h["group"]) for e, h in groups.linked(entries)],
       [("1-across", ["1-across", "2-down"]), ("1-across", ["1-across", "3-down"])])

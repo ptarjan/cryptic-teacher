@@ -185,6 +185,12 @@ def leaders_named(clue):
     return len(re.findall(r"\d+", m.group(1))) if m else 0
 
 
+def prints_no_line(clue):
+    """Whether a light's `clue` says the page prints nothing for it, no words and no count: beside a `group` that names
+    it, a partner whose number stands only in its leaders' own heads ("14 and 15." and no "15. See 14", Listener 650)."""
+    return bool(clue.get("missing")) and not any(clue.get(k) for k in ("text", "enumeration", "unsourced", "redacted"))
+
+
 def separators(fmt, lengths):
     """A clue's `separators` from an enumeration like "4,2,3", one list per entry.
 

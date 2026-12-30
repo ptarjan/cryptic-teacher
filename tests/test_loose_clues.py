@@ -357,5 +357,19 @@ def test_the_filer_builds_the_page_on_the_typed_grid_or_the_solutions():
     assert [(entry_id(e), e["clue"]) for e in puzzle["entries"]] == [(entry_id(e), e["clue"]) for e in page["entries"]]
 
 
+def test_a_lettered_down_list_is_loose_beside_numbered_acrosses():
+    # Listener 3966: the acrosses are numbered, the downs lettered (a) to (m), their places left to the solver
+    p = made(blank)
+    downs = [e for e in p["entries"] if e["direction"] == "down"]
+    acrosses = [e for e in p["entries"] if e["direction"] == "across"]
+    for n, e in enumerate(acrosses):
+        e["clue"] = {"text": f"An across clue {n}", "enumeration": str(e["length"])}
+    for e in downs:
+        e["clue"] = {"lines": []}
+    p["offGrid"] = [{**({"heading": "Down"} if not n else {}), "label": f"({'abcdefghijklm'[n]})",
+                     "clue": {"text": f"A down clue {n}", "enumeration": str(e["length"])}} for n, e in enumerate(downs)]
+    assert refusal(base=p) == "", refusal(base=p)
+
+
 if __name__ == "__main__":
     _calls.run(globals())

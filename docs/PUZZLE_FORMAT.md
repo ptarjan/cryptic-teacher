@@ -666,7 +666,12 @@ tree.
   group's letters must equal the answer's, so a light is repeated only where
   the answer repeats its word, and its wordplay builds every letter (a plain
   anagram of all 27), never a deletion that drops the second SEVEN. A light whose clue continues two answers
-  ("See 19, 22") is in both leaders' groups. A filing that lost the link is mended by
+  ("See 19, 22") is in both leaders' groups. A light the page prints nothing for, neither words nor "See 14", is
+  `{"missing": true}` in its leader's group: Listener 650 heads one clue "14 and 15." and has no line for 15. No pointer is
+  written for it, and the app's list says whose answer it is part of. It may be in two groups, as the leaders' own heads name it
+  (Listener 3796's 4-down, in the chains from 1-across and from 19-down); a light whose line names one leader may not.
+  `tools/file_typed_pages.py --told` files both: `"groups"`, and `"silent"`, the lights someone looked for on the whole
+  page and saw no line for. A filing that lost the link is mended by
   `tools/link_see_pointers.py` on one of five proofs: the leader's count cuts the lights (`count`), the
   answers join into a phrase the corpus holds (`phrase`) or a split word (`word`), or (`uncounted`) the one
   "See N" pointer at a clue that prints no count in a puzzle that counts nearly every clue, with both lights'

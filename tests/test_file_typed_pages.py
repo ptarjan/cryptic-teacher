@@ -1034,6 +1034,25 @@ def test_a_told_group_s_silent_tail_points_at_its_head():
     assert clues["15-across"] == {"text": "See 6"} and set(clues) == {"14-across", "32-down", "15-across", "6-across"}
 
 
+def test_a_partner_the_page_has_no_line_for_is_filed_with_no_pointer():
+    clues = {"14-across": {"text": "Expensive address", "enumeration": "9"}, "15-across": {"text": "See 14A.", "ours": True}}
+    typed.lay_told_groups(clues, [["14-across", "15-across"]], ["15-across"])
+    assert clues["15-across"] == {"text": "", "noCluePrinted": True} and clues["14-across"]["group"] == ["14-across", "15-across"]
+    # two chains may share it; without the word that nothing is printed for it, or beside a line typed for it, no
+    chains = [["1-across", "4-down", "28-down"], ["19-down", "28-down", "4-down"]]
+    shared, heads = ["4-down", "28-down"], {"1-across", "19-down"}
+    assert typed.silent_partners(chains, shared, heads) is None
+    assert "in two told groups" in typed.silent_partners(chains, [], heads)
+    assert "typed one for ['4-down']" in typed.silent_partners(chains, shared, {*heads, "4-down"})
+    assert "no told group" in typed.silent_partners(chains, ["5-down"], heads)
+    assert "one head" in typed.silent_partners([chains[0], ["1-across", "2-down"]], [], heads)
+    laid = {k: {"text": "Words"} for k in heads}
+    typed.lay_told_groups(laid, chains, shared)
+    assert [laid[k]["group"] for k in ("1-across", "19-down")] == chains
+    groups = {g[0]: g for g in chains}
+    assert typed.overlinked(groups, {}) == ["28-down", "4-down"] and typed.overlinked(groups, {}, shared) == []
+
+
 def test_a_count_that_fills_its_light_and_the_one_pointing_back_links_them():
     cells = {"10-across": 7, "34-across": 3, "34-down": 3}
     clues = {"10-across": ("with twisted 34. Festival", "10"), "34-across": ("See 10 ac.", None)}
