@@ -169,7 +169,7 @@ A preamble may have the letters of crossing answers give way to a number where t
 enter single digits in a region of 36 cells, using A=1, B=2 ...; where letters from crossing answers conflict, enter the difference";
 `tools/clash_numbers.py`). It counts the squares of one digit, a block of rows and columns, those of two ("which exceeds the letter-value or
 difference by a multiple of 26"), and those that take one outline shape, `○`, whose name, HOLE or BALL, the two answers that cross there share. An
-entry's `solution` is what its squares hold, `7/5/4/7/9/64`, and its `alteration` one `letterValue` step from the answer (`from`: HUDSON), under
+entry's `solution` is what its squares hold, "7/5/4/7/9/64", and its `alteration` one `letterValue` step from the answer (`from`: HUDSON), under
 the `lettersAsDigits` grant; the squares of two digits are `fullSquares`, by a grant with their `count`, and the fill files `digits` and `symbols`. Every
 square is worked out from the two whole answers that cross there, the counts are met, and a number of two digits is the sum of the digits
 in line with it, which is what says how many times 26 is added. The app has a key for the shape. What the preamble has the solver change once the
