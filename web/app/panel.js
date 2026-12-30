@@ -70,6 +70,8 @@ import { panelView, settleAsk } from "./panelview.js";
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
         clean ? "Solved with no hints at all" : "Solved"}">${clean ? "★" : "✓"}</span>`;
     }
+    // A light with a clue of its own that a line names too (Listener 1429's 33) is said to answer both.
+    if (!e.offGrid && !e.clue.lines && linesHTML(e)) clueLine += `<span class="muted">(also in ${linesHTML(e)}) </span>`;
     if (holder !== e && !nameless(e)) clueLine += `<span class="muted">(one answer whose letters are divided between ${shownName(e)} and ${shownName(holder)}; its clue is printed at ${shownName(holder)} and shown here) </span>`;
     return clueLine;
   }

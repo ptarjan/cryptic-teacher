@@ -140,6 +140,8 @@ def line_lines(puzzle):
            + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "") + " The lines:"] if traced else [
+           "CLUE LINES (each names the lights its answers go in, and the fill gives those lights' answers as any light's):"
+           ] if all("lights" in item for item in puzzle["offGrid"]) else [
            "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
            "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
            "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
@@ -154,7 +156,9 @@ def line_lines(puzzle):
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
-                   + (f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
+                   + (f" -- its {len(item['lights'])} answers go, in this order, at "
+                      f"{'; '.join(' then '.join(answer) for answer in item['lights'])} (the page says so: name no \"line\")"
+                      if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
     if traced:
         return [*out, ""]
     bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]

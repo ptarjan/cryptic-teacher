@@ -189,6 +189,10 @@ import { refreshAll } from "./open.js";
     if (e.offGrid) {
       e.typed = e.solution.slice(0, at + 1) + e.typed.slice(at + 1);
       e.revealed = true;
+      if (e.named) {  // the letter goes in its light, which the page names
+        const [l, n] = e.lights.flatMap((id) => entryCells(S.byId[id]).map((_, k) => [S.byId[id], k]))[at];
+        revealCell(cellAt(l, n), partOf(l, n));
+      }
       chargeLetter(entryId(e) + "#" + at);
       checkSolvedEntries(); refreshAll(); saveState();
       return;
@@ -215,6 +219,7 @@ import { refreshAll } from "./open.js";
     }
     showHint(e, ANSWER_RUNG);
     entryCells(e).forEach((c, i) => revealCell(c, partOf(e, i)));
+    if (e.named) e.lights.map((id) => S.byId[id]).forEach((l) => entryCells(l).forEach((c, i) => revealCell(c, partOf(l, i))));
     if (e.offGrid) { e.typed = e.solution; e.revealed = true; }
     checkSolvedEntries(); refreshAll(); saveState();
   }

@@ -1519,7 +1519,7 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
-            name = re.sub(r"(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) if e.get("label") else str(e["number"])
+            name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+|(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) if e.get("label") else str(e["number"])
             # What the page adds to the light's own number is no name: "20 rev.", or the light it is linked to, "27-33".
             linked = r"(?: .+|-\d+)" if e.get("group") else " .+"
             if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", e["label"])):
@@ -1527,7 +1527,9 @@ def check_paths(puzzle, flags):
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
                 held = tuple(names[y][x] for x, y in (squares[0], squares[-1]))
-                if held != between.groups():
+                # or, on a light that bends, the number it starts at and that of its next square (Listener 1429's 67-66)
+                if held != between.groups() and (groups.straight(squares) or tuple(
+                        names[y][x] for x, y in squares[:2]) != between.groups()):
                     bad(f"{eid}: its label {name!r} is not the numbers at its two ends, {'-'.join(held)}")
                 continue
             if "startHidden" in puzzle:
@@ -1831,6 +1833,29 @@ def chain_faults(puzzle, named):
     return out
 
 
+def named_faults(puzzle, items):
+    """What is wrong with the lines whose printed label names their lights (`offGrid` `lights`): not a list of lights for
+    each of the line's `answers`, a light the puzzle has not or two answers have, a label whose numbers are not theirs, or a
+    light that has no clue of its own and does not name the line."""
+    out, by_id, taken = [], {entry_id(e): e for e in puzzle.get("entries") or []}, Counter()
+    for k, item in enumerate(items, 1):
+        if "lights" not in item:
+            continue
+        name, lights = groups.line_name(puzzle, k), [lid for answer in item["lights"] for lid in answer]
+        taken.update(lights)
+        if item.get("answers") != len(item["lights"]):
+            out.append(f"{name}: {len(item['lights'])} answers have their lights named, and `answers` is {item.get('answers')}")
+        if gone := [lid for lid in lights if lid not in by_id]:
+            out.append(f"{name}: names {', '.join(gone)}, no light of the puzzle")
+            continue
+        said = re.findall(r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
+        if said != [str(by_id[lid]["number"]) for lid in lights]:
+            out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
+        out += [f"{lid}: {name} names it, and it has neither that line nor a clue of its own" for lid in lights
+                if k not in (by_id[lid]["clue"].get("lines") or ()) and not by_id[lid]["clue"].get("text")]
+    return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1]
+
+
 def loose_faults(puzzle):
     """What is wrong with a `looseClues` puzzle's clue lines and the lights that name them (`clue.lines`), or with
     those keys on a puzzle without the flag. The grid is judged by the checks of any puzzle's."""
@@ -1853,7 +1878,7 @@ def loose_faults(puzzle):
         return [f"looseClues, but every light has a clue of its own and clue line {twice[0]} repeats one: drop the flag"]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
-    out += chain_faults(puzzle, named)
+    out += chain_faults(puzzle, named) + named_faults(puzzle, items)
     out += open_grid.faults(puzzle)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}
     out += [f"clue line {k}: printed after {item['after']}, which has no clue of its own"
@@ -1899,7 +1924,7 @@ def loose_faults(puzzle):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))
-        if solved and item.get("answers", len(lights)) != len(lights):
+        if solved and "lights" not in item and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
         if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')

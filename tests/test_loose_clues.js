@@ -139,6 +139,17 @@ main(async () => {
   check(element("clues-offgrid-h").textContent === "Off the grid" && rows().length === 1 && boxes(rows()[0])[0].maxLength === 3
     && !/clue-num/.test(rows()[0].innerHTML), "an off-grid clue is listed as before");
 
+  // A line whose printed label names its lights: shown at them from the start, listed once, and typed in the grid.
+  open({ ...FIXTURE, offGrid: FIXTURE.offGrid.map((o, k) => (k !== 3 ? o
+    : { ...o, label: "3 and 5", answers: 2, lights: [["3-down"], ["5-across"]] })) });
+  refreshClues();
+  check(!row("3-down") && !row("5-across") && !!row("4-across"), "its lights have no row of their own, the others keep theirs");
+  check(!boxes(row("4-offgrid")).length && row("4-offgrid").children.some((c) => c.className === "to-lights" && c.children.length === 2),
+    "the line has a way to each light and no box");
+  check(!isEntrySolved(S.byId["4-offgrid"]), "it is not solved yet");
+  type("3-down"); type("5-across");
+  check(isEntrySolved(S.byId["4-offgrid"]), "and is once both are in");
+
   // Clues under the page's own headings (clueGroups), in its order.
   const lists = () => ["across", "down"].map((d) => element("clues-" + d).children
     .map((li) => (li.className === "line-heading" ? li.innerHTML

@@ -1782,6 +1782,17 @@ def turned_lights(labels, lights, preamble):
     return turned, None
 
 
+#: A page's key to a letter after its clue numbers, "R = reversed.": each light so marked is entered backwards.
+KEYED_BACK = re.compile(r"(?<![\w.])R\s*=\s*revers", re.IGNORECASE)
+
+
+def marked_back(puzzle):
+    """The lights of `puzzle` whose `label` marks their own number R ("*63R", "19R., 64 down R"), where its preamble has the
+    key (KEYED_BACK)."""
+    return {held_copies.light_of(e) for e in puzzle["entries"] if re.match(rf"\W*{e['number']}R\b", e.get("label") or "")} \
+        if KEYED_BACK.search(puzzle.get("preamble") or "") else set()
+
+
 def label_clues(puzzle, labels):
     """Put `labels` ({"22-across": "22B"}, a shape row's `clueLabels`) on the entries they name, as the page prints them
     at their clues, and turn round the lights they mark as entered backwards (TURNED); why the page is held, or None."""
@@ -2576,6 +2587,98 @@ def ladder_lines(lines, preamble):
         return lines    # its places are not printed this way, so a line without one says nothing
     return [{**line, **({"noAnswer": True} if only else {} if m or line.get("noAnswer") else {"notEntered": True})}
             for line, m, only in zip(lines, at, bare)]
+
+
+#: A light as the label of a clue line names it: "4R", "*5R", "44D", "67-66" (a light that starts at 67 and runs on through 66).
+LINE_LIGHT = re.compile(r"[*\u2020\u2021\u00a7\u00b6]*(\d{1,2})([ADR]?)(?:[-\u2013\u2014](\d{1,2}))?")
+
+
+def label_lights(label):
+    """[[(number, letter, number run on to or None)]] an answer, a piece, of a clue line's `label` that names the lights of
+    two answers or more ("11 and 70, 43R"), or None."""
+    parts = [[LINE_LIGHT.fullmatch(piece) for piece in re.split(r"\s*,\s*", part)]
+             for part in re.split(r"\s+(?:and|&)\s+", (label or "").strip(" ."))]
+    if len(parts) < 2 or not all(all(part) for part in parts):
+        return None
+    return [[(int(m[1]), m[2], m[3] and int(m[3])) for m in part] for part in parts]
+
+
+def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
+    """(the puzzle, {light: (its new number, its new first cell)}, None) of a page whose clue `lines` each name their lights
+    (label_lights; Listener 1429's double lights), on the typed grid `rows` with its printed `numbers`; or (None, {}, why). A
+    number alone is the light that starts there and has no clue in `clues`, or the only one. The lights in the second value
+    begin a square before their run (bend_lights, once the page's marks are laid)."""
+    import reconstruct_grid as rg
+    own = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items()}
+    if bare := [k for k, cells in own.items() if cells[0] not in numbers]:
+        return None, {}, f"held: lights with no printed number: {bare}"
+    to_usual = {f"{numbers[cells[0]]}-{k.split('-')[1]}": k for k, cells in own.items()}
+    apart = {n: cell for cell, n in numbers.items() if cell not in {cells[0] for cells in own.values()}}
+    _, why = fit_by_numbers(fgl, laid["id"], rows, clues, to_usual, preamble, groups)
+    if why:
+        return None, {}, why
+    clued, bent, marks, named = {*clues, *(t for g in groups.values() for t in g)}, {}, {}, []
+
+    def light_at(number, letter):
+        ways = [LETTERED[letter]] if letter in ("A", "D") else ["across", "down"]
+        found = [k for way in ways if (k := f"{number}-{way}") in to_usual]
+        return found if len(found) < 2 else [k for k in found if k not in clued]
+    for line in lines:
+        answers = []
+        for part in label_lights(line["label"]):
+            answers.append([])
+            for number, letter, on in part:
+                found = light_at(on or number, letter)
+                if len(found) != 1:
+                    return None, {}, f"held: {line['label']!r} names no one light at {on or number}: {found or 'none'}"
+                light, cell = found[0], apart.get(number)
+                if on:
+                    first = own[to_usual[light]][0]
+                    if letter or cell is None or abs(cell[0] - first[0]) + abs(cell[1] - first[1]) != 1 or cell in own[to_usual[light]]:
+                        return None, {}, f"held: {number}-{on} is no light that bends from {number} into the one at {on}"
+                    bent[light] = number, cell
+                    light = f"{number}-{light.split('-')[1]}"
+                elif letter:
+                    marks[light] = line_label = f"{number}{letter}"
+                    if re.search(rf"[*\u2020\u2021\u00a7\u00b6]{line_label}\b", line["label"]):
+                        marks[light] = next(m[0] for m in LINE_LIGHT.finditer(line["label"]) if m[1] == str(number))
+                answers[-1].append(light)
+        named.append(answers)
+    if stray := sorted(set(apart) - {n for n, _ in bent.values()}):
+        return None, {}, f"held: printed numbers no light starts at: {stray}"
+    held = [k for answers in named for a in answers for k in a]
+    if lost := sorted(set(to_usual) - clued - set(held) - set(bent)):
+        return None, {}, f"held: lights with no clue that no line names: {lost}"
+    if len(set(held)) != len(held):
+        return None, {}, "held: two answers of the lines take one light"
+    puzzle = loose_puzzle(fgl, laid, rows, lines, (to_usual, []))
+    renamed = {light: f"{number}-{light.split('-')[1]}" for light, (number, _) in bent.items()}
+    puzzle["offGrid"] = [{**line, "answers": len(answers), "lights": answers} for line, answers in zip(puzzle["offGrid"], named, strict=True)]
+    for e in puzzle["entries"]:
+        light = held_copies.light_of(e)
+        if "lines" in e["clue"]:
+            e["clue"] = {"lines": [k for k, answers in enumerate(named, 1) if any(renamed.get(light, light) in a for a in answers)]}
+        if light in marks and light not in clues:
+            e["label"] = marks[light]
+    return puzzle, bent, None
+
+
+def bend_lights(puzzle, bent, numbers):
+    """Start each light of `bent` ({light: (number, cell)}, named_puzzle's) at its number's own square, beside its run, as a
+    `lightPaths` "line" puzzle with the page's `numbers` in their squares."""
+    import groups
+    if not bent:
+        return
+    if "lightPaths" not in puzzle:
+        turn_lights(puzzle, set())
+    for e in puzzle["entries"]:
+        if (light := held_copies.light_of(e)) in bent:
+            number, (y, x) = bent[light]
+            e.update({"label": f"{number}-{e['number']}", "number": number, "length": e["length"] + 1, "position": {"x": x, "y": y},
+                      "cells": [{"x": x, "y": y}, *({"x": a, "y": b} for a, b in groups.cells(e))]})
+    for (y, x), n in numbers.items():
+        puzzle["squareLabels"][y][x] = str(n)
+    puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
 
 
 def loose_puzzle(fgl, reading, rows, lines, numbering=None):
@@ -7311,6 +7414,8 @@ def main(argv=None):
             puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
         if why := typed_forms.lay(puzzle, forms_of.get(pid)):
             return why
+        if (turned := marked_back(puzzle)) and (why := turn_lights(puzzle, turned)):
+            return why
         if "dotted" not in cache:
             cache["dotted"] = seen_dotted()
         if dotted := cache["dotted"].get(pid):
@@ -7475,6 +7580,31 @@ def main(argv=None):
             joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
+        if loose and carried and all(label_lights(line.get("label")) for line in loose):
+            groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
+            if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
+                    or any(g != [*typed.values()][0] for g in typed.values()):
+                puzzle, bent, why = None, {}, "held: lines that name their lights want two readers who type the grid and the numbers alike"
+            else:
+                puzzle, bent, why = named_puzzle(fgl, laid, [*typed.values()][0], loose, carried[0], clues, preamble, groups)
+            if not why:
+                if preamble:
+                    puzzle["preamble"] = preamble
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
+            if not why:
+                bend_lights(puzzle, bent, carried[0])
+                bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
+                asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
+                                               for e in puzzle["entries"]]}
+                size = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
+                waived = source_rows.counts_altered(pid, preamble) and {
+                    k: sum(size[g] for g in e.get("group") or [k]) for k, e in zip(size, puzzle["entries"])}
+                why = unwhole(fgl.fa, asked, bare, waived or None)
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, own, by)
+            return
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
                                   [g for gs in grids for g in gs if g["fit"]]):
             puzzle, under, why = formed

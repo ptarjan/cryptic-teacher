@@ -376,11 +376,16 @@ def unclued(puzzle):
 
 def line_lights(puzzle):
     """{k: [entry]} of a `looseClues` puzzle: the lights that answer clue line k (`offGrid`, from 1), as their
-    `clue.lines` say, in entry order. A line no light names is not in it."""
-    out = {}
+    `clue.lines` say, in entry order, or as the line's own `lights` do, in the order printed. A line no light names is not
+    in it."""
+    out, by_id = {}, {entry_id(e): e for e in puzzle.get("entries") or []}
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        if named := [by_id[lid] for answer in item.get("lights") or () for lid in answer if lid in by_id]:
+            out[k] = named
     for e in puzzle.get("entries") or []:
         for k in (e.get("clue") or {}).get("lines") or []:
-            out.setdefault(k, []).append(e)
+            if e not in out.setdefault(k, []):
+                out[k].append(e)
     return out
 
 

@@ -256,6 +256,16 @@ length", Listener 3510) has `alsoAnswers` beside `answers`, one object for each 
 and `[{}]` before it is hinted. The answers are all of the printed count's length, `solution` is them end to end in the
 order of the hints, and the ids are "1-offgrid" and "1-offgrid/2" (`1~2-offgrid` in the app). A clue that is two clues run
 together keeps one `annotation` for the whole of its `solution`, and no `alsoAnswers`.
+Where the line's own printed label says which lights its answers go in ("11 and 70, 43R", Listener 1429's DOUBLE LIGHTS), the item has
+`lights`, a list of lights for each of its `answers`: `"answers": 2, "lights": [["11-across"], ["70-across", "43-down"]]`, the second in two
+pieces. Its `solution` is their letters in that order. A light with no clue of its own names the line in `clue.lines` as ever, and one the
+page clues as well keeps its clue (33 across there, also the tail of 31 across). Nothing is for the solver to find, so the app shows the
+line at its lights from the start and lists them in no other place (`puzzle_integrity.named_faults`). What the line prints in its bracket,
+"(French, Latin 4)", is its `text`: the count is of no light. "67-66" is a light that begins at 67 and goes on through 66, `cells`
+bending; its `label` is that. `R` after a number, where the page's own key says "R = reversed.", turns the light (`cells` from its far end
+back to the number). Typed `- [11 and 70, 43R] (German, French 4)` in `<id>.loose` under `# DOUBLE LIGHTS`, single lights as
+`A 20 [20R] the clue (6)` and `A 19 [19R., 64 down R] (19, 64D) the clue (5)` in `<id>.txt`, with `<id>.numbers`, all by two readers alike
+(`file_typed_pages.named_puzzle`).
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions

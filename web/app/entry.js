@@ -59,7 +59,10 @@ import { wholeWord } from "./blocks.js";
     if (o.solution) v.solution = o.solution;
     if (o.annotation) v.annotation = o.annotation;
     if (o.label) v.label = o.label;
-    const lights = puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
+    // `named`: the line's printed label says which lights they are (`lights`), so nothing is kept back.
+    const lights = o.lights ? o.lights.flat()
+      : puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
+    if (o.lights) v.named = o.lights;
     if (lights.length) v.lights = lights;
     if (!o.alsoAnswers) return [v];
     const answers = [o, ...o.alsoAnswers], size = o.solution ? o.solution.length / answers.length : v.length;
@@ -73,6 +76,8 @@ import { wholeWord } from "./blocks.js";
       return n ? { ...one, vid: `${k + 1}~${n + 1}-offgrid` } : one;
     });
   });
+  // The clue lines that name light `e` in their printed label (`lights`): the page's own words for it, or some of them.
+  export const linesNaming = (e, puz) => (puz.offGrid || []).filter((o) => (o.lights || []).flat().includes(entryId(e)));
   // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.
   export const countedByLine = (e, puz) => (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);
   export const buildLeaderOf = (list) => {

@@ -47,6 +47,73 @@ def own_clues(p):
         e["clue"] = {"text": f"The words at {entry_id(e).replace('-', ' ')}", "enumeration": "5"}
 
 
+#: A made-up page whose lines name their lights: 1 across, 3 across reversed, 5 across in two pieces with 2 down.
+NAMED = {"preamble": "Double lights are pairs. R = reversed.", "dimensions": {"cols": 3, "rows": 3}, "looseClues": True,
+         "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "Own"}, "solution": "CAT"},
+                     {"number": 3, "direction": "across", "position": {"x": 0, "y": 2}, "length": 3, "clue": {"lines": [1]}, "solution": "TEN"}],
+         "offGrid": [{"label": "3 and 1", "answers": 2, "lights": [["3-across"], ["1-across"]], "clue": {"text": "(French, Latin 4)"},
+                      "solution": "TENCAT"}]}
+
+
+def test_a_line_names_its_lights():
+    def faults(**keys):
+        page = made(base=NAMED)
+        page["offGrid"][0].update(keys)
+        return puzzle_integrity.named_faults(page, page["offGrid"])
+    assert faults() == []
+    assert [entry_id(e) for e in groups.line_lights(NAMED)[1]] == ["3-across", "1-across"]
+    for why, keys in (("its label does not name", {"label": "1 and 3"}), ("no light of the puzzle", {"lights": [["9-down"], ["1-across"]]}),
+                      ("`answers` is 3", {"answers": 3}), ("2 answers", {"label": "3 and 3", "lights": [["3-across"], ["3-across"]]})):
+        assert why in str(faults(**keys)), (why, faults(**keys))
+    assert "TENCAT" not in str(puzzle_integrity.loose_faults(NAMED))
+    lines = "\n".join(solve_packet.line_lines(NAMED))
+    assert "at 3-across; 1-across" in lines and "is part of the solve" not in lines
+
+
+def test_labels_that_name_lights():
+    assert typed.label_lights("11 and 70, 43R") == [[(11, "", None)], [(70, "", None), (43, "R", None)]]
+    assert typed.label_lights("*5R and 67-66") == [[(5, "R", None)], [(67, "", 66)]]
+    assert [typed.label_lights(label) for label in ("b", "3", "3, 4", None, "this and that")] == [None] * 5
+
+
+def test_a_page_of_named_lines_is_built():
+    import file_gale_listener as fgl
+    import reconstruct_grid as rg
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]   # the fixture's six lights
+    numbers = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    lines = [{"heading": "DOUBLE LIGHTS", "label": "4 and *5R", "clue": {"text": "(French, Latin 4)"}},
+             {"label": "1 and 2, 3R", "clue": {"text": "(Latin, French 5)"}}]
+    clues = {"1-across": ("Change a commercial fitting", "5")}
+
+    def built(lines, numbers=numbers):
+        laid = {"id": "listener-0", "number": HELD["number"], "name": "n", "date": HELD["date"], "source": HELD["source"],
+                "clues": {k: {"text": t, "enumeration": n} for k, (t, n) in clues.items()}}
+        return typed.named_puzzle(fgl, laid, rows, copy.deepcopy(lines), numbers, clues, "R = reversed.", {})
+    puzzle, bent, why = built(lines)
+    assert why is None and bent == {}, why
+    assert [item["lights"] for item in puzzle["offGrid"]] == [[["4-across"], ["5-across"]], [["1-down"], ["2-down", "3-down"]]]
+    assert {entry_id(e): e.get("label") for e in puzzle["entries"]} == {
+        "1-across": None, "4-across": None, "5-across": "*5R", "1-down": None, "2-down": None, "3-down": "3R"}
+    assert puzzle_integrity.named_faults(puzzle, puzzle["offGrid"]) == []
+    assert "no line names" in built(lines[:1])[2] and "names no one light at 9" in built([{**lines[0], "label": "4 and 9"}])[2]
+    assert "no light starts at" in built(lines, {**numbers, (1, 0): 8})[2]
+
+
+def test_a_light_marked_reversed_turns_and_one_named_by_two_numbers_bends():
+    e = {"number": 4, "direction": "down", "position": {"x": 2, "y": 1}, "length": 2, "clue": {"lines": [1]}}
+    other = {"number": 2, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "x"}, "label": "2R", "solution": "TAC"}
+    page = {"preamble": "R = reversed.", "dimensions": {"cols": 3, "rows": 3}, "entries": [e, other]}
+    assert typed.marked_back(page) == {"2-across"} and typed.marked_back({**page, "preamble": "R = Right"}) == set()
+    assert typed.turn_lights(page, typed.marked_back(page)) is None
+    typed.bend_lights(page, {"4-down": (7, (1, 1))}, {(1, 1): 7, (1, 2): 4, (0, 0): 2})
+    laid = {entry_id(e): e for e in page["entries"]}
+    assert laid["2-across"]["solution"] == "CAT" and groups.cells(laid["2-across"]) == [(2, 0), (1, 0), (0, 0)]
+    assert groups.cells(laid["7-down"]) == [(1, 1), (2, 1), (2, 2)] and laid["7-down"]["label"] == "7-4"
+    flags = []
+    puzzle_integrity.check_paths(page, flags)
+    assert flags == []
+
+
 def blank(p):
     """The fixture as its page gives it: no answers, and no light's line known."""
     p["solutions"] = {"origin": "unsolved"}

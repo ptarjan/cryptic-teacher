@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
-import { entryId, entryKey, holderOf, nameless, oneWay } from "./entry.js";
+import { entryId, entryKey, holderOf, linesNaming, nameless, oneWay, shownName } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { codedHTML, listenTo } from "./figures.js";
@@ -66,7 +66,7 @@ import { refreshAll } from "./open.js";
     // The rows of a grid whose lights the solver traces (`openGrid`) have no clue to list.
     $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
-    $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
+    $("offgrid-section").classList.toggle("loose", !!S.P.looseClues && !S.P.offGrid.every((o) => o.lights));
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
     ["across", "down", "both", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
@@ -75,7 +75,8 @@ import { refreshAll } from "./open.js";
       const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)))
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
         : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])
-        : S.entries.filter((e) => e.direction === dir);
+        // A light whose only clue is a line that names it is listed there, as on the page.
+        : S.entries.filter((e) => e.direction === dir && !((e.clue.lines || []).length && linesNaming(e, S.P).length));
       // A column of both ways says which light it means where a number starts one of each.
       const mixed = column && list.some((e) => e.direction !== list[0].direction);
       const twoWay = (e) => mixed && S.byId[e.number + "-across"] && S.byId[e.number + "-down"];
@@ -102,7 +103,7 @@ import { refreshAll } from "./open.js";
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
-        if (e.offGrid && e.length) li.appendChild(offGridBox(e));
+        if (e.named) li.appendChild(lightButtons(e)); else if (e.offGrid && e.length) li.appendChild(offGridBox(e));
         li.insertAdjacentHTML("beforeend", lineEnds(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
         // handler on these lists (keys.js) keeps one that is already up.
@@ -152,9 +153,26 @@ import { refreshAll } from "./open.js";
   // A clue line as printed, its name before its words.
   const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")
     + `<span class="clue-text">${plainClueHTML(o)}</span>` + lineEnds(o);
-  // The lines a light answers, once it is right: until then the page never says which they are.
-  export const linesHTML = (e) => (isEntrySolved(e) ? (e.clue.lines || []).map((k) => S.P.offGrid[k - 1])
-    .map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ") : "");
+  // The lines a light answers, once it is right: until then the page never says which they are, but where a line's own
+  // label names the light. A light with a clue of its own may be named by a line as well.
+  export const linesHTML = (e) => (isEntrySolved(e) && e.clue.lines ? e.clue.lines.map((k) => S.P.offGrid[k - 1]) : linesNaming(e, S.P))
+    .map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ");
+
+  // A line that names its lights has a button for each answer, which goes to its first light: they are typed in the grid.
+  function lightButtons(e) {
+    const span = document.createElement("span");
+    span.className = "to-lights";
+    e.named.forEach(([first]) => {
+      const light = S.byId[first], b = document.createElement("button");
+      b.type = "button";
+      b.className = "ghost";
+      b.textContent = shownName(light);
+      b.setAttribute("aria-label", `Go to light ${light.number} ${light.direction}`);
+      b.addEventListener("click", (ev) => { ev.stopPropagation(); selectEntry(light, true); });
+      span.appendChild(b);
+    });
+    return span;
+  }
 
   const UNCOUNTED_MAX = 30;
   // An off-grid clue's answer is typed into a box on its own row. The grid's key handler ignores inputs, so typing
