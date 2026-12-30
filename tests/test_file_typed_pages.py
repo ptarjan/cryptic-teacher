@@ -1086,6 +1086,16 @@ def test_a_count_that_fills_its_light_and_the_one_pointing_back_links_them():
         assert "group" not in laid["10-across"], more
 
 
+def test_a_label_left_on_a_clue_that_links_nothing_is_a_lost_link():
+    entry = {"number": 8, "direction": "down", "clue": {"text": "(8, 21D, 45D) Punic huts."}}
+    typings = {r: {"8-down": ("(8, 21D, 45D) Punic huts.", None)} for r in ("a", "b")}
+    assert "labels that link no light: ['8-down']" in typed.lost_print({"entries": [entry]}, typings, None)
+    linked = {**entry, "group": ["8-down", "21-down", "45-down"]}
+    assert "link no light" not in (typed.lost_print({"entries": [linked]}, typings, None) or "")
+    for words in ("(8) Punic huts.", "(21, 45) Punic huts."):   # its own number, or other lights cited in the clue
+        assert typed.lost_print({"entries": [{**entry, "clue": {"text": words}}]}, {r: {"8-down": (words, None)} for r in "ab"}, None) is None
+
+
 def test_a_label_left_on_the_words_links_where_the_count_is_theirs():
     cells = {"40-across": 2, "36-across": 2, "34-down": 3, "25-down": 2}
     clues = {"40-across": ("(R) and 36 (R). He had a musical afternoon", "4"), "34-down": ("(34, 25 (R)) One of them", "5")}

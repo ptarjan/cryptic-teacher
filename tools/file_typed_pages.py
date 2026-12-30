@@ -5013,7 +5013,7 @@ def ways_untyped(typings, preamble, names=None):
 def lost_print(puzzle, typings, preamble, silent=()):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
-    either light of it, unless it prints the way: No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across.
+    either light of it, unless it prints the way (and one left on a filed clue whose entry has no link is a link lost, Listener 166): No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across.
     A tail told as `silent` (silent_partners) has no line on the page, and is lost only where the head's group lacks it."""
     groups = {f"{e['number']}-{e['direction']}": set(silent) & set(e.get("group") or ()) for e in puzzle["entries"]}
     filed = {f"{e['number']}-{e['direction']}": e["clue"].get("text") or "" for e in puzzle["entries"]}
@@ -5034,7 +5034,10 @@ def lost_print(puzzle, typings, preamble, silent=()):
                     lines.add(light)
             elif marks_said(text) - marks_said(f"{names[light]} {filed[light]} {paired_head(light, filed)}"):
                 marks.add(light)
-    why = [f"{name} {sorted(found)}" for name, found in (("marks or labels not carried on", marks),
+    # a label two typings set, still on the filed words of a clue that the puzzle links to nothing
+    unlinked = {k for e in puzzle["entries"] if not e.get("group") and not e.get("alsoLeads") and len(set(labelled(
+        k := f"{e['number']}-{e['direction']}", filed[k]))) > 1 and sum(bool(labelled(k, t.get(k, ("",))[0])) for t in typings.values()) > 1}
+    why = [f"{name} {sorted(found)}" for name, found in (("labels that link no light:", unlinked), ("marks or labels not carried on", marks),
                                                          ("typed lines filed nowhere:", lines),
                                                          ("linked partners with no clue:", partners)) if found]
     return "held: print is lost: " + "; ".join(why) if why else None
