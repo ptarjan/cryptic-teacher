@@ -1,6 +1,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
+import { wholeWord } from "./blocks.js";
 import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
@@ -187,7 +188,9 @@ import { refreshAll } from "./open.js";
     // A clue printed with no count keeps its length to itself, as does one whose number counts something else
     // (tools/groups.py UNCOUNTED).
     const counted = !S.P.looseClues || !!e.clue.enumeration && !["split", "points", "sum"].includes((S.P.openGrid || {}).way);
-    box.maxLength = counted ? e.length : UNCOUNTED_MAX;
+    // The word an altered line's clue gives, which its count counts, is taken too, and becomes the letters that go in.
+    const given = wholeWord((e.alteration || {}).from || "");
+    box.maxLength = counted ? Math.max(e.length, given.length) : UNCOUNTED_MAX;
     box.size = counted ? e.length : 8;
     if (S.P.numeric) box.setAttribute("inputmode", "numeric");
     box.autocomplete = "off";
@@ -200,7 +203,7 @@ import { refreshAll } from "./open.js";
     box.addEventListener("click", (ev) => ev.stopPropagation());
     box.addEventListener("focus", () => { if (S.pick !== e) pickOffGrid(e); });
     box.addEventListener("input", () => {
-      const v = squareChars(box.value).slice(0, box.maxLength);
+      const typed = squareChars(box.value).slice(0, box.maxLength), v = given && typed === given ? e.solution : typed;
       box.value = v;
       e.typed = v; e.revealed = false;
       // The page does not say which of a clue's answers comes first, so one typed in the other's box goes to its own.

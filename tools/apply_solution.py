@@ -401,11 +401,13 @@ def crossed_characters(puzzle, fill):
     return found if (puzzle.get("preamble") or "").strip() or found <= set(SYMBOL_NAMES) else set()
 
 
-def check_off_grid(puzzle, fill):
+def check_off_grid(puzzle, fill, froms=None):
     """Problems for each clue entered off the grid (offGrid) whose answer is
     missing or not its enumeration's length: it crosses nothing, so its count
-    is all there is to check."""
-    problems = []
+    is all there is to check. On an `openGrid` whose preamble alters answers before entry, a line of another length than its
+    count gives the answer it was altered from (`froms`, entry id -> that answer), and the count is that one's."""
+    import puzzle_integrity
+    problems, froms = [], dict(froms or {})
     for cid, _ in groups.off_grid(puzzle):
         answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
@@ -413,6 +415,8 @@ def check_off_grid(puzzle, fill):
                                          or count_waived(puzzle, cid, [count], len(answer))):
             # Its lights count it (loose_fill).
             problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
+            if answer and count and (why := puzzle_integrity.line_miscount(puzzle, count, answer, froms.get(cid))):
+                problems.append(f"{cid}: {why}")
             continue
         if len(answer) != want:
             problems.append(f"{cid}: {fill.get(cid)!r} is {len(answer)} letters, its clue counts {want}")
@@ -1570,7 +1574,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     cells, crossings, problems = check_fill(puzzle, fill, unsolved)
     # The grid before the fill: a fill that agrees with an incoherent grid has
     # agreed with nothing, so nothing may be written into one.
-    rest = (check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
+    rest = (check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill, froms)
             + check_unclued(puzzle, fill, cells))
     middle = []
     # An altered light is judged by the answer its clue gives, not by the letters entered.
@@ -1725,7 +1729,7 @@ STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
     "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
-    "deletion": r"omit|omission|remov|delet|drop|discard|los(?:e|es|ing|t)\b",
+    "deletion": r"omit|omission|remov|delet|drop|discard|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
     "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added",
 }.items()}
 
@@ -1808,6 +1812,12 @@ def fill_alterations(puzzle, raw, fill, froms, left_out=()):
         out[eid], why = altered(puzzle, eid, froms[eid], words[eid], vias.get(eid), split, moved.get(eid))
         if why:
             problems.append(why)
+    # A line of an `openGrid`, which no light holds, keeps its own (Listener 3341: WHIRLIGIG goes in as WIRLIGIG).
+    for cid, _ in groups.off_grid(puzzle) if "openGrid" in puzzle else ():
+        if froms.get(cid) and words.get(cid) and froms[cid] != words[cid]:
+            out[cid], why = altered(puzzle, cid, froms[cid], words[cid], vias.get(cid))
+            if why:
+                problems.append(why)
     return out, problems
 
 
@@ -2280,6 +2290,9 @@ def main():
             entry["alteration"] = alterations[entry_id(entry)]
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = as_held(puzzle, fill[cid])
+        item.pop("alteration", None)
+        if alterations.get(cid):
+            item["alteration"] = alterations[cid]
     for uid, light in groups.unclued(puzzle):
         if str(fill.get(uid) or "").strip():
             light.update(with_split(puzzle, light, fill[uid]))

@@ -1836,6 +1836,10 @@ def check_puzzle_text(puzzle, flags):
     loose = puzzle.get("looseClues") is True
     for cid, item in groups.off_grid(bare):
         total = groups.off_grid_count(puzzle, cid)
+        if loose and total and item.get("solution") and (why := line_miscount(
+                puzzle, total, item["solution"], (item.get("alteration") or {}).get("from"))):
+            errors.append(f"{cid}: {why}")
+            continue
         if loose and (not total or count_waived(puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
                                                 len(item.get("solution") or ""))):
             continue
@@ -1848,7 +1852,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
+LINE_KEYS = ("after", "alteration", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"
@@ -1973,6 +1977,8 @@ def loose_faults(puzzle):
             out.append(f"{by}: clue line {k}, but there are {len(items)}")
             continue
         item = items[k - 1]
+        if "alteration" in item and "openGrid" not in puzzle:
+            out.append(f"{groups.line_name(puzzle, k)}: alteration, which is its light's: a line has one of its own on an openGrid only")
         answer, name = item.get("solution"), groups.line_name(puzzle, k)
         if item.get("notEntered") and (item.get("noAnswer") or "answers" in item):
             out.append(f"{name}: notEntered is one answer that no light holds, so neither noAnswer nor answers")
@@ -2803,13 +2809,29 @@ def moved_steps(puzzle, fill, froms):
     return {i: [{"op": "anagram", "gives": fill[at], "at": at}, {"op": "replacement"}] for i, (at,) in homes.items()}
 
 
+def line_miscount(puzzle, count, answer, whole):
+    """What is wrong with the count of a clue line of an `openGrid` that prints `count` letters, or None: `answer` is what
+    goes in the grid, `whole` the answer it was altered from, or None. Where the preamble lets the two differ the count is
+    the clued answer's, so a line of another length has to say that one, and of that many letters."""
+    if "openGrid" not in puzzle or not (whole or len(answer) != count):
+        return None
+    if not whole:
+        return (f"{answer} is {len(answer)} letters, its clue counts {count}: give the answer the clue counts as `from`, "
+                "beside the letters entered")
+    if len(whole) != count:
+        return f"{whole}, the answer {answer} is altered from, is {len(whole)} letters, and its clue counts {count}"
+    return None
+
+
 def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = {}   # letter -> the digit the first letterValue step met gives it
-    for e in puzzle.get("entries") or []:
+    # the clue lines of an `openGrid` too, which no light holds
+    lines = [groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle) if "alteration" in item]
+    for e in [*(puzzle.get("entries") or []), *lines]:
         alt = e.get("alteration")
         if not isinstance(alt, dict):
             continue

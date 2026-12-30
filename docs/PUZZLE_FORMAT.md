@@ -393,7 +393,11 @@ line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose ca
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902); a line's `path` then starts where the solve says, and that choice counts
 against the proof. A line's `solution` is always the letters as they go in the
-grid, so an answer the page has reversed, cut or coded is given that way. Where the preamble has squares left
+grid, so an answer the page has reversed, cut or coded is given that way. Where the preamble alters answers before entry (Listener
+3341 bars the letters of THAT: WHIRLIGIG goes in as WIRLIGIG), the line keeps the answer its clue leads to in an `alteration`, as an entry
+does, and the printed count is that answer's: a line of another length than its count must have one, of just that many letters
+(`puzzle_integrity.line_miscount`). A fill gives `from`, and `via` for two steps; the box in the list takes either word. A line
+of any other puzzle has none, as its light has it. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
 line reads past them. `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
 (Listener 3473: the values of the longer answer's halves multiplied and divided by the shorter's, `open_grid.value_letter`):

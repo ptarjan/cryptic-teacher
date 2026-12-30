@@ -577,7 +577,9 @@ def as_entry(puzzle, cid):
     the item's own objects: what a reader of entries reads to treat it as a clue."""
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
-    length = off_grid_count(puzzle, cid) or len(item.get("solution") or "")
+    # A line altered before entry (`alteration`) is as long as what goes in; its count is of the answer it was made from.
+    length = len(item["solution"]) if item.get("alteration") and item.get("solution") else (
+        off_grid_count(puzzle, cid) or len(item.get("solution") or ""))
     return {"number": k, "direction": OFF_GRID, "length": length, **item}
 
 

@@ -1143,6 +1143,9 @@
       "type": "string",
       "pattern": "^[0-9]+,[0-9]+( [0-9]+,[0-9]+)*$"
      },
+     "alteration": {
+      "$ref": "#/$defs/alteration"
+     },
      "solutionConfidence": {
       "description": "The letters are a model's likely fill, not the paper's.",
       "const": "LIKELY"
@@ -1343,6 +1346,52 @@
     "unknown"
    ]
   },
+  "alteration": {
+   "description": "The extra solving step of a puzzle whose preamble or clue alters the answer before entry (reversed, jumbled, a letter moved or dropped, a misprint corrected). `solution` is what goes in the grid; the clue's wordplay and definition give `from`, and `steps` turn `from` into `solution` in order, each op checked letter for letter on write. Every step but the last names its result in `gives`; the last one's result is `solution`. An annotation's wordplay builds `from`; an enumeration may count either word. Letters map one to a cell, so multi-letter cells, numerical entries and a grid changed after the fill are out of scope.",
+   "type": "object",
+   "required": [
+    "from",
+    "steps"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "from": {
+     "description": "The word the clue itself gives, in display form.",
+     "type": "string",
+     "minLength": 1
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "op": {
+        "$ref": "#/$defs/alterationOp"
+       },
+       "gives": {
+        "description": "The letters after this step; absent on the last, whose result is `solution`.",
+        "type": "string",
+        "minLength": 1
+       },
+       "at": {
+        "description": "The entry `gives` is written at, in a puzzle that enters each of some answers at another of their lights (Listener 3864: SHAM is entered as MASH at 10-down). The step after it is a `replacement`, the last: what this light takes instead is another clue's (puzzle_integrity.moved_faults).",
+        "type": "string",
+        "pattern": "^[0-9]+-(across|down)$"
+       }
+      }
+     }
+    },
+    "builds": {
+     "description": "`entered`: the clue's wordplay builds `solution`, the form entered, not `from` (a preamble such as Azed's Letters Latent saying that subsidiary indications, the anagrams and hidden words, refer to the mutilated forms to be entered; definitions and enumerations still refer to `from`). Absent: the wordplay builds `from`. Set only where the preamble says so (definitions.wordplay_builds_entry).",
+     "const": "entered"
+    }
+   }
+  },
   "alterationOp": {
    "description": "tools/puzzle_integrity.py ALTERATION_OPS.",
    "enum": [
@@ -1492,50 +1541,7 @@
      "const": "LIKELY"
     },
     "alteration": {
-     "description": "The extra solving step of a puzzle whose preamble or clue alters the answer before entry (reversed, jumbled, a letter moved or dropped, a misprint corrected). `solution` is what goes in the grid; the clue's wordplay and definition give `from`, and `steps` turn `from` into `solution` in order, each op checked letter for letter on write. Every step but the last names its result in `gives`; the last one's result is `solution`. An annotation's wordplay builds `from`; an enumeration may count either word. Letters map one to a cell, so multi-letter cells, numerical entries and a grid changed after the fill are out of scope.",
-     "type": "object",
-     "required": [
-      "from",
-      "steps"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "from": {
-       "description": "The word the clue itself gives, in display form.",
-       "type": "string",
-       "minLength": 1
-      },
-      "steps": {
-       "type": "array",
-       "minItems": 1,
-       "items": {
-        "type": "object",
-        "required": [
-         "op"
-        ],
-        "additionalProperties": false,
-        "properties": {
-         "op": {
-          "$ref": "#/$defs/alterationOp"
-         },
-         "gives": {
-          "description": "The letters after this step; absent on the last, whose result is `solution`.",
-          "type": "string",
-          "minLength": 1
-         },
-         "at": {
-          "description": "The entry `gives` is written at, in a puzzle that enters each of some answers at another of their lights (Listener 3864: SHAM is entered as MASH at 10-down). The step after it is a `replacement`, the last: what this light takes instead is another clue's (puzzle_integrity.moved_faults).",
-          "type": "string",
-          "pattern": "^[0-9]+-(across|down)$"
-         }
-        }
-       }
-      },
-      "builds": {
-       "description": "`entered`: the clue's wordplay builds `solution`, the form entered, not `from` (a preamble such as Azed's Letters Latent saying that subsidiary indications, the anagrams and hidden words, refer to the mutilated forms to be entered; definitions and enumerations still refer to `from`). Absent: the wordplay builds `from`. Set only where the preamble says so (definitions.wordplay_builds_entry).",
-       "const": "entered"
-      }
-     }
+     "$ref": "#/$defs/alteration"
     },
     "wordplaySource": {
      "description": "The entry whose printed clue holds this entry's wordplay, in a puzzle whose preamble swaps wordplay between clues (genius-81: every clue's wordplay sits in another clue with the same initial; azed-2189: each clue's wordplay builds another word of the same length). This entry's definition is in its own clue; the wordplay's clue words, and their `at`, are the source clue's. Its id, \"<number>-<direction>\". Across the puzzle the sources are a permutation (tools/puzzle_integrity.check_wordplay_sources), within the group the puzzle's `wordplaySwap` declares. Beside a `definitionSource` naming the same entry, the whole clue is printed there: valid only where `preambleGrants` gives both entries `clueElsewhere` (preamble_grants.clue_source_problems).",

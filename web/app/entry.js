@@ -64,6 +64,7 @@ import { wholeWord } from "./blocks.js";
                   : (String(o.clue.enumeration || "").match(/\d+/g) || []).reduce((n, d) => n + Number(d), 0) };
     if (o.solution) v.solution = o.solution;
     if (o.annotation) v.annotation = o.annotation;
+    if (o.alteration) v.alteration = o.alteration;   // what goes in the grid is not the word its clue gives and counts
     if (o.label) v.label = o.label;
     // The squares its label names by the names along the grid's edges, the first and the last.
     if (o.starts) v.ends = [o.starts, o.ends].filter(Boolean);
