@@ -217,8 +217,44 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "28 entries, 90 crossings, 0 conflicts, 28-down left blank (its definition is mid-clue)",
+  "partial": [
+   "28-down"
+  ],
+  "looked": {
+   "3-down": {
+    "answer": "RIGHT",
+    "sure": 88,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "SHIFT",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "STILPERS",
+    "sure": 92,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "RUTHLESS",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "HEART",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "blank": [
   "oooooo.......",
   "ooooo........",
@@ -313,6 +349,70 @@
    "clue": {
     "text": "Takes shelter in an untidy public house in times set aside for prayer",
     "enumeration": "8"
+   },
+   "solution": "ASORHRUB",
+   "alteration": {
+    "from": "HARBOURS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes shelter in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "pick": 2,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "times set aside for prayer",
+       "at": 43,
+       "gives": "HOURS",
+       "note": "the canonical hours are the fixed times of daily prayer in the Church"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidy",
+         "at": 20,
+         "note": "something untidy is out of order, so letters here are out of order too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "public house",
+         "at": 27,
+         "gives": "BAR",
+         "note": "a bar is a place that serves drinks, as a pub is"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone ducks into a scruffy pub at the very times when they should be praying.",
+     "walkthrough": "The public house looks like the shelter itself, but it only supplies letters. The prayer times are those of monks: matins, vespers and so on.",
+     "definitionFit": "To use somewhere as a refuge is an old sense of the verb, as a ship does in port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -328,10 +428,39 @@
     "text": "What one sent to ' impudent children ' said after he had eaten a roll",
     "enumeration": "3,2,3,2,2,5,2,5"
    },
+   "solution": "ANDITWASINMY",
    "group": [
     "1-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one sent to ' impudent children ' said after he had eaten a roll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one sent to ' impudent children ' said after he had eaten a roll",
+       "at": 0,
+       "note": "the one sent is the prophet Ezekiel, sent to the 'impudent children' of Israel; the roll is a scroll that God told him to eat, and he then says how it tasted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to some cheeky youngsters makes a remark after a bread snack.",
+     "walkthrough": "The roll is a scroll, not bread. The words are from the King James Bible, Ezekiel 3:3; 'impudent children' is from 2:4. The taste he describes also suits a puzzle called Honeycomb.",
+     "definitionFit": "Ezekiel says this of the scroll in the King James Bible: he ate it and found it sweet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roll"
+    }
+   }
   },
   {
    "number": 2,
@@ -379,6 +508,54 @@
    "clue": {
     "text": "Clear in meaning to the Roman if it is in Latin",
     "enumeration": "8"
+   },
+   "solution": "MSNEIATF",
+   "alteration": {
+    "from": "MANIFEST",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clear in meaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Roman",
+       "at": 20,
+       "gives": "MAN",
+       "note": "a male citizen of Rome is a man"
+      },
+      {
+       "words": "if",
+       "at": 30,
+       "gives": "IF"
+      },
+      {
+       "words": "it is in Latin",
+       "at": 33,
+       "gives": "EST",
+       "note": "est is the Latin for 'it is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman has no trouble following something provided that it is written in Latin.",
+     "walkthrough": "'if it is in Latin' reads as one condition, but only 'it is' gets translated; 'if' stays in English.",
+     "definitionFit": "Something obvious to the mind or eye is plain to understand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {
@@ -392,7 +569,8 @@
    "label": "2-36",
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "MOUTHASHONEY"
   },
   {
    "number": 3,
@@ -406,6 +584,41 @@
    "clue": {
     "text": "Lean",
     "enumeration": "5"
+   },
+   "solution": "REDNT",
+   "alteration": {
+    "from": "TREND",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lean",
+       "at": 0,
+       "note": "read it as the verb: to incline, or tend, in one direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word could be the adjective for thin; here it is the verb, to have a tendency. The clue is a plain definition with no wordplay.",
+     "definitionFit": "As a verb it is to tend or incline a certain way, as opinions or prices do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lean"
+    }
    }
   },
   {
@@ -420,6 +633,33 @@
    "clue": {
     "text": "Property",
     "enumeration": "5"
+   },
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Property",
+       "at": 0,
+       "note": "think of what a person is entitled to: a legal claim to own or use something"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay. The sense is a legal one, an owner's entitlement and not a house.",
+     "definitionFit": "In law, a person's property is an entitlement, a just claim to own something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Property"
+    }
    }
   },
   {
@@ -456,6 +696,62 @@
    "clue": {
     "text": "Spoils could make some part of rus in urbe",
     "enumeration": "5"
+   },
+   "solution": "SRUNI",
+   "alteration": {
+    "from": "RUINS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spoils",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could make",
+       "at": 7,
+       "note": "could make says that the letters can be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some part of",
+         "at": 18,
+         "note": "some part of a phrase is only a stretch of its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rus in urbe",
+         "at": 31,
+         "gives": "RUSIN",
+         "note": "a Latin phrase, 'the country in the town', used of a city park or garden; the stretch needed is its first two words"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rubbish heaps might form part of a patch of countryside in the city.",
+     "walkthrough": "'Spoils' looks like a noun, plunder or heaps of waste, but it is a verb. 'Rus in urbe' is Latin for 'the country in the town'.",
+     "definitionFit": "To spoil something is to wreck it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spoils"
+    }
    }
   },
   {
@@ -470,6 +766,32 @@
    "clue": {
     "text": "Artifice",
     "enumeration": "5"
+   },
+   "solution": "SHIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artifice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artifice",
+       "at": 0,
+       "note": "a trick or an evasive dodge, in a sense now rather old-fashioned"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay. The sense needed is the one that also gives 'shifty'.",
+     "definitionFit": "An old sense of the noun is a trick, dodge or crafty expedient."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -484,6 +806,20 @@
    "clue": {
     "text": "Most discriminating theatres",
     "enumeration": "6"
+   },
+   "solution": "SAGETS",
+   "alteration": {
+    "from": "SAGEST",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Most discriminating theatres: 'Most discriminating' defines SAGEST and 'theatres' defines its anagram STAGES, but no clue word signals the anagram",
+    "clue": "Most discriminating theatres",
+    "answer": "SAGETS"
    }
   },
   {
@@ -498,6 +834,32 @@
    "clue": {
     "text": "Aberdonian crutches",
     "enumeration": "8"
+   },
+   "solution": "STILPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aberdonian crutches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aberdonian crutches",
+       "at": 0,
+       "note": "Aberdonian means of Aberdeen, so a dialect word from the north-east of Scotland is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition of a rare dialect word. 'Aberdonian' tells you to look in a Scots dictionary; the word is related to 'stilt'.",
+     "definitionFit": "It is a north-eastern Scots dialect word for walking supports, akin to stilts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -538,6 +900,43 @@
    "clue": {
     "text": "Sounds of cricket",
     "enumeration": "6"
+   },
+   "solution": "RRICHS",
+   "alteration": {
+    "from": "CHIRRS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds of cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sounds of cricket",
+       "at": 0,
+       "note": "the cricket is the insect, which makes its noise by rubbing its wings together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noises of a summer match drift over from the village green.",
+     "walkthrough": "Bat on ball is the first thing to come to mind, but the cricket is the insect and not the English bat-and-ball game.",
+     "definitionFit": "Crickets make shrill, trilling noises, and this is a word for them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
    }
   },
   {
@@ -552,6 +951,31 @@
    "clue": {
     "text": "Cruel, as Naomi was not",
     "enumeration": "8"
+   },
+   "solution": "RUTHLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cruel",
+      "at": 0,
+      "meaning": "showing no pity"
+     },
+     {
+      "text": "as Naomi was not",
+      "at": 7,
+      "meaning": "in the Bible, Naomi's daughter-in-law refused to leave her, so Naomi was never without that companion"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is harsh, in contrast with kindly Naomi.",
+     "walkthrough": "The comma suggests that Naomi was kind. The second half is about company: in the Bible her daughter-in-law tells her 'whither thou goest, I will go'.",
+     "definitionFit": "One sense is without pity; the other, a pun, is lacking the loyal daughter-in-law of the Bible story."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cruel"
+    }
    }
   },
   {
@@ -566,6 +990,42 @@
    "clue": {
     "text": "Many attempts have been made to reform this list",
     "enumeration": "6"
+   },
+   "solution": "FIFTRA",
+   "alteration": {
+    "from": "TARIFF",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many attempts have been made to reform this list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many attempts have been made to reform this list",
+       "at": 0,
+       "note": "think of a list of charges, and of the political campaign to change Britain's import duties in the early 1900s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People keep trying to tidy up a list that never comes right.",
+     "walkthrough": "'Reform' is not an instruction to shuffle letters. It points to Joseph Chamberlain's campaign of 1903 to change Britain's duties on imported goods.",
+     "definitionFit": "It is a list of customs duties, and changing it was a famous cause in British politics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reform"
+    }
    }
   },
   {
@@ -602,6 +1062,50 @@
    "clue": {
     "text": "Shoal or glut",
     "enumeration": "5"
+   },
+   "solution": "EHFLS",
+   "alteration": {
+    "from": "SHELF",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 6,
+       "note": "or offers an alternative, here another arrangement of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "glut",
+       "at": 9,
+       "gives": "FLESH",
+       "note": "an old sense of flesh as a verb is to glut or satiate, as a hound or a sword is with its first kill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are a great many fish, perhaps far too many.",
+     "walkthrough": "'Shoal' and 'glut' together suggest masses of fish, but the shoal is shallow water. The verb for 'glut' is a rare one, from hunting.",
+     "definitionFit": "Both are names for a sandbank or a ledge of rock under shallow water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoal"
+    }
    }
   },
   {
@@ -616,6 +1120,40 @@
    "clue": {
     "text": "Head-shaped reliquaries",
     "enumeration": "5"
+   },
+   "solution": "CFEHS",
+   "alteration": {
+    "from": "CHEFS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head-shaped reliquaries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Head-shaped reliquaries",
+       "at": 0,
+       "note": "a reliquary holds the relics of a saint; the word needed comes from the French for a head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition of a rare sense. The familiar meaning of the word belongs in a kitchen, and both come from the French for a head.",
+     "definitionFit": "In church art, a chef is a container for a saint's relics made in the form of a head."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -656,6 +1194,48 @@
    "clue": {
     "text": "Peaks, isolated but set differently",
     "enumeration": "6"
+   },
+   "solution": "BTETUS",
+   "alteration": {
+    "from": "BUTTES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peaks, isolated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "differently",
+       "at": 24,
+       "note": "differently says that the letters are to be placed in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but set",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lonely mountains stand in the same landscape, each arranged in its own way.",
+     "walkthrough": "'but set differently' reads as a comment on the landscape, and 'but' looks like a mere joining word; it is part of the letters to use.",
+     "definitionFit": "They are the steep, flat-topped hills that stand alone in the American West."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -696,6 +1276,51 @@
    "clue": {
     "text": "Places that may be associated with drawers",
     "enumeration": "6"
+   },
+   "solution": "WRHSEE",
+   "alteration": {
+    "from": "WHERES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that may be",
+       "at": 7,
+       "note": "that may be says the letters could turn out as something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "associated with drawers",
+       "at": 19,
+       "gives": "HEWERS",
+       "note": "the Bible (Joshua 9) pairs 'hewers of wood and drawers of water', so the first group goes with the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is thinking of spots around the house where a chest might stand.",
+     "walkthrough": "The drawers are neither furniture nor underwear. They draw water, in the biblical phrase 'hewers of wood and drawers of water'.",
+     "definitionFit": "Used as a noun, 'where' is a location, as in 'the wheres and whens'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drawers"
+    }
    }
   },
   {
@@ -710,6 +1335,51 @@
    "clue": {
     "text": "Wine to steal, as you may have heard",
     "enumeration": "6"
+   },
+   "solution": "AUNBEE",
+   "alteration": {
+    "from": "BEAUNE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BEAUNE",
+     "indicators": [
+      {
+       "text": "as you may have heard",
+       "at": 15,
+       "note": "what you have heard reaches you by ear, so go by how a word sounds and not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to steal",
+       "at": 5,
+       "gives": "BONE",
+       "note": "bone is an old slang verb meaning to pinch or pilfer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it there is a bottle worth pinching.",
+     "walkthrough": "'As you may have heard' sounds like gossip. The slang for 'steal' is dated, and it is said like the French town that names the wine.",
+     "definitionFit": "It is a red Burgundy, named after the French town at the centre of the trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -724,6 +1394,40 @@
    "clue": {
     "text": "Crowd",
     "enumeration": "5"
+   },
+   "solution": "SPSER",
+   "alteration": {
+    "from": "PRESS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crowd",
+       "at": 0,
+       "note": "a throng of people, or as a verb to push close together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition with no wordplay. It works as a noun, a throng, and as a verb, to push up close.",
+     "definitionFit": "Both words mean a throng, and both can also mean to push up close."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -760,6 +1464,20 @@
    "clue": {
     "text": "Puts out sounds",
     "enumeration": "5"
+   },
+   "solution": "SLBOW",
+   "alteration": {
+    "from": "BLOWS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Puts out sounds: 'Puts out' defines BOWLS (cricket) and 'sounds' defines its anagram BLOWS, but no clue word signals the anagram",
+    "clue": "Puts out sounds",
+    "answer": "SLBOW"
    }
   },
   {
@@ -774,6 +1492,30 @@
    "clue": {
     "text": "One organ in another gives courage",
     "enumeration": "5"
+   },
+   "solution": "HEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One organ in another",
+      "at": 0,
+      "meaning": "the name of this organ has a second organ, the one you listen with, spelt inside it"
+     },
+     {
+      "text": "courage",
+      "at": 27,
+      "meaning": "bravery or spirit, as in 'to take' or 'to lose' it"
+     }
+    ],
+    "explanation": {
+     "surface": "A strange transplant makes the patient brave.",
+     "walkthrough": "'One organ in another' describes the word itself: look at its middle three letters.",
+     "definitionFit": "One sense is the organ whose name has an ear in the middle; the other is bravery or spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -788,6 +1530,47 @@
    "clue": {
     "text": "A girl and I build water-raising apparatus",
     "enumeration": "5"
+   },
+   "solution": "NORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water-raising apparatus",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "build",
+       "at": 13,
+       "note": "to build is to fit parts together, so one piece is fitted into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A girl",
+       "at": 0,
+       "gives": "NORA",
+       "note": "Nora is a girl's name"
+      },
+      {
+       "words": "I",
+       "at": 11,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends put together a device for getting water out of a well.",
+     "walkthrough": "'I' looks like the speaker, but it is just the letter.",
+     "definitionFit": "It is a wheel with buckets on its rim, used in Spain and the East to lift water from a stream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -802,6 +1585,20 @@
    "clue": {
     "text": "A spectre wriggles in Dumfriesshire",
     "enumeration": "6"
+   },
+   "solution": "AHWRTS",
+   "alteration": {
+    "from": "SWARTH",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "A spectre wriggles in Dumfriesshire: 'A spectre' defines SWARTH and 'wriggles in Dumfriesshire' defines its anagram THRAWS (Scots), but no clue word is left to signal the anagram",
+    "clue": "A spectre wriggles in Dumfriesshire",
+    "answer": "AHWRTS"
    }
   },
   {
@@ -842,6 +1639,39 @@
    "clue": {
     "text": "Half stupid worry",
     "enumeration": "6"
+   },
+   "solution": "ASRAHS",
+   "alteration": {
+    "from": "HARASS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half stupid",
+      "at": 0,
+      "meaning": "the second half of this word is a name for a stupid person"
+     },
+     {
+      "text": "worry",
+      "at": 12,
+      "meaning": "to trouble or pester someone again and again"
+     }
+    ],
+    "explanation": {
+     "surface": "A rather silly thing is causing anxiety.",
+     "walkthrough": "'Half stupid' describes the word itself: cut it in two and look at the last three letters.",
+     "definitionFit": "One sense describes the spelling, as half of it is 'ass', a fool; the other is to pester or trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Half"
+    }
    }
   },
   {
@@ -856,6 +1686,41 @@
    "clue": {
     "text": "Made of a Parthian mineral substance described by Pliny",
     "enumeration": "8"
+   },
+   "solution": "ERHRIMNY",
+   "alteration": {
+    "from": "MYRRHINE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made of a Parthian mineral substance described by Pliny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Made of a Parthian mineral substance described by Pliny",
+       "at": 0,
+       "note": "Pliny the Elder's Natural History describes murra, a costly material from the East that the Romans used for vases and cups"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman scholar writes up a curious material brought from the East.",
+     "walkthrough": "A plain definition that needs classical knowledge. Pliny calls the material 'murra', and scholars still argue over whether it was fluorspar or agate.",
+     "definitionFit": "It is the adjective for the precious vases and cups of ancient Rome cut from murra."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -904,6 +1769,10 @@
    "clue": {
     "text": "Dip in this calmness for the faculty of making happy accidental discoveries",
     "enumeration": "8"
+   },
+   "annotationWithheld": {
+    "why": "Dip in this calmness for the faculty of making happy accidental discoveries: parsed in full as SERENDIPITY less DIP = SERENITY, definition 'calmness', jumbled in the grid to ESTIRENY, which agrees with every crossing. The definition is mid-clue, so the solve left the light blank, and the tools never file a blank light whose answer is altered on entry",
+    "clue": "Dip in this calmness for the faculty of making happy accidental discoveries"
    }
   },
   {
@@ -918,6 +1787,40 @@
    "clue": {
     "text": "Landmark high up",
     "enumeration": "5"
+   },
+   "solution": "ICNRA",
+   "alteration": {
+    "from": "CAIRN",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Landmark high up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Landmark high up",
+       "at": 0,
+       "note": "think of what walkers find at the top of a hill, built by adding stone to stone"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay: the landmark is one that hill walkers build and look out for.",
+     "definitionFit": "It is a heap of stones piled on a summit or beside a mountain path as a marker."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -954,6 +1857,48 @@
    "clue": {
     "text": "Producing tension in anything put on ice to cool",
     "enumeration": "5"
+   },
+   "solution": "OCNIT",
+   "alteration": {
+    "from": "TONIC",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producing tension",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that what you want lies inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anything put on ice to cool",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaving things to chill in the icebox is making everybody anxious.",
+     "walkthrough": "The definition is a technical one, from medicine: it is about muscles and not nerves.",
+     "definitionFit": "In medicine it describes a muscle spasm that is a continuous contraction, one that keeps the muscle tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tension"
+    }
    }
   }
  ]

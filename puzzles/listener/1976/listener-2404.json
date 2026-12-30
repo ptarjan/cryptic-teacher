@@ -46,10 +46,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-30",
-  "check": "50 entries, 225 crossings, 0 conflicts, 1-down left blank (its definition is mid-clue)",
-  "partial": [
-   "1-down"
-  ]
+  "check": "50 entries, 225 crossings, 0 conflicts"
  },
  "annotatedBy": [
   "claude-opus-5-6"
@@ -1559,11 +1556,20 @@
    "clue": {
     "text": "Can you see such a man in this joint? The other way round, yes"
    },
+   "solution": "221111",
+   "alteration": {
+    "from": "HAM",
+    "steps": [
+     {
+      "op": "letterValue"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
-      "text": "this joint",
-      "at": 26
+      "text": "Can you see such a man in this joint? The other way round, yes",
+      "at": 0
      }
     ],
     "wordplay": {
@@ -1572,7 +1578,12 @@
       {
        "text": "in",
        "at": 23,
-       "note": "in means inside, so look within a run of neighbouring letters"
+       "note": "in says that one thing is contained by another, so the letters sit unbroken within a run of the clue's text"
+      },
+      {
+       "text": "The other way round",
+       "at": 38,
+       "note": "this swaps container and contents, so the joint is to be looked for inside the words, not the words inside the joint"
       }
      ],
      "parts": [
@@ -1582,11 +1593,11 @@
       }
      ]
     },
-    "spelling": "HAM",
+    "andLit": true,
     "explanation": {
-     "surface": "Someone asks whether a certain sort of fellow drinks at this bar.",
-     "walkthrough": "The question asks for the man in the joint; 'the other way round' says no, look for the joint in 'such a man'. The joint is one of meat.",
-     "definitionFit": "It is a cut of pork from the leg, often roasted whole."
+     "surface": "Someone peers into a seedy bar for a particular fellow and is told he is not there.",
+     "walkthrough": "The question as asked gets a no: the man is not in the joint. Swap the two, as the second sentence says, and the joint can be seen in the words 'such a man'.",
+     "definitionFit": "The joint is a cut of meat from a pig's leg, and the clue as a whole tells you where to see it."
     },
     "features": {
      "aptDefinition": false,

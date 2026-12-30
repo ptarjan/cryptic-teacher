@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "27 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "4-across": {
+    "answer": "RELATIVE",
+    "sure": 96,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "ENTAIL",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CONTRACT",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "SCHOOL",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "MAYQUEEN",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "GOODNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "STANFORD",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "FRIDAY",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "THURSDAY",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,40 @@
    "clue": {
     "text": "African part in the tango, lancers, etc",
     "enumeration": "7"
+   },
+   "solution": "ANGOLAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "African",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part in",
+       "at": 8,
+       "note": "a part in something is a stretch of it, so the letters are taken from a run inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tango, lancers, etc",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African dancer performs in a programme of ballroom numbers.",
+     "walkthrough": "The tango and the lancers are both dances, so 'part' sounds like a dancer's role; ignore the commas and read straight through.",
+     "definitionFit": "Someone from Luanda belongs to a country on the south-west coast of Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -42,6 +129,56 @@
    "clue": {
     "text": "Pantomime figure curtailed by 5th Earl of Oxford?",
     "enumeration": "9"
+   },
+   "solution": "HARLEQUIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pantomime figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "curtailed by",
+         "at": 17,
+         "note": "to curtail is to cut short, so a word loses its tail letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Earl of Oxford",
+         "at": 34,
+         "gives": "HARLEY",
+         "note": "Harley is the family name of the Earls of Oxford, most famously the statesman Robert Harley"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      },
+      {
+       "words": "5th",
+       "at": 30,
+       "gives": "QUIN",
+       "note": "a quin is one of five babies born together, so the last to arrive is the 5th"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman cuts short the act of a performer in a pantomime.",
+     "walkthrough": "'5th Earl of Oxford' looks like one title; split it, so that the number and the family name do separate work.",
+     "definitionFit": "He is the masked character in diamond-patterned costume from the old pantomimes, the lover of Columbine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5th"
+    }
    }
   },
   {
@@ -55,6 +192,12 @@
    "clue": {
     "text": "Request for a sleep",
     "enumeration": "6"
+   },
+   "solution": "PLEASE",
+   "annotationWithheld": {
+    "why": "Request for a sleep: the answer PLEASE is an anagram of 'a sleep' with 'Request' as definition, but no word in the clue signals the anagram ('for' is only a link), and this puzzle's file does not allow unsignalled anagrams",
+    "clue": "Request for a sleep",
+    "answer": "PLEASE"
    }
   },
   {
@@ -68,6 +211,30 @@
    "clue": {
     "text": "Which may be other than absolute",
     "enumeration": "8"
+   },
+   "solution": "RELATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Which may be",
+      "at": 0,
+      "meaning": "in grammar, 'which' may be this kind of pronoun, one that links a clause to a noun"
+     },
+     {
+      "text": "other than absolute",
+      "at": 13,
+      "meaning": "not absolute, so judged only by comparison with something else"
+     }
+    ],
+    "explanation": {
+     "surface": "A remark about something that need not be total or unconditional.",
+     "walkthrough": "'Which' looks like a plain linking word; it is being talked about as a word, a grammatical example.",
+     "definitionFit": "'Which' can be a pronoun of this grammatical type, and something not absolute depends on comparison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Which"
+    }
    }
   },
   {
@@ -91,6 +258,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROCKINGHORSEFLY",
+   "annotationWithheld": {
+    "why": "Yorkshire FC long for Looking-Glass insect (Carroll): ROCKING-HORSE-FLY is an anagram of 'Yorkshire FC long' with 'Looking-Glass insect (Carroll)' as definition, but no word in the clue signals the anagram, and this puzzle's file does not allow unsignalled anagrams",
+    "clue": "Yorkshire FC long for Looking-Glass insect (Carroll)",
+    "answer": "ROCKINGHORSEFLY"
    }
   },
   {
@@ -110,6 +283,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LONGSTOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "behind the stumps",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extended",
+       "at": 0,
+       "gives": "LONG",
+       "note": "extended means stretched out, not short"
+      },
+      {
+       "words": "pause",
+       "at": 9,
+       "gives": "STOP",
+       "note": "to pause is to halt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Play is held up for some time after a cricket match has finished.",
+     "walkthrough": "In cricket the stumps are the wicket the batter defends, and 'stumps' is also the end of a day's play, which the surface suggests.",
+     "definitionFit": "This cricket fielding position lies directly behind the wicketkeeper, to save the balls that get past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stumps"
+    }
    }
   },
   {
@@ -123,6 +331,47 @@
    "clue": {
     "text": "The church on the hill is a beacon",
     "enumeration": "5"
+   },
+   "solution": "TORCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a beacon",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on can mean added to the end of, so one piece is attached after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the hill",
+       "at": 14,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, a word used especially in south-west England"
+      },
+      {
+       "words": "The church",
+       "at": 0,
+       "gives": "CH",
+       "note": "CH is the abbreviation for church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hilltop church serves as a guiding landmark for the area.",
+     "definitionFit": "Both are lights: a flaming brand held up to guide people does a signal fire's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -136,6 +385,53 @@
    "clue": {
     "text": "Bad French among you here",
     "enumeration": "7"
+   },
+   "solution": "VICIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "French",
+       "at": 4,
+       "note": "French says which language the pieces are to be put into"
+      },
+      {
+       "text": "among",
+       "at": 11,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you",
+       "at": 17,
+       "gives": "VOUS",
+       "note": "the plural or polite French word for you is 'vous'"
+      },
+      {
+       "words": "here",
+       "at": 21,
+       "gives": "ICI",
+       "note": "the French word for here is 'ici'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that people present speak French poorly.",
+     "walkthrough": "'Bad French' reads as one phrase about poor language skills; separate the two words, because only the first is the definition.",
+     "definitionFit": "Both describe what is wicked or cruel, as in a nasty temper or a savage attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -149,6 +445,31 @@
    "clue": {
     "text": "Imply it keeps things in the family?",
     "enumeration": "6"
+   },
+   "solution": "ENTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Imply",
+      "at": 0,
+      "meaning": "to involve something as a necessary consequence"
+     },
+     {
+      "text": "it keeps things in the family?",
+      "at": 6,
+      "meaning": "a legal settlement that fixes who inherits an estate, so that the land passes down through descendants"
+     }
+    ],
+    "explanation": {
+     "surface": "A hint that private matters should not go beyond the relatives.",
+     "walkthrough": "'Keeps things in the family' suggests keeping secrets; the things are land and houses, kept by a rule of inheritance.",
+     "definitionFit": "As a verb it means to involve as a consequence; as a noun it is a legal limit on inheritance that stops land leaving a family."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "things"
+    }
    }
   },
   {
@@ -162,6 +483,31 @@
    "clue": {
     "text": "Abridge a bridge?",
     "enumeration": "8"
+   },
+   "solution": "CONTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abridge",
+      "at": 0,
+      "meaning": "to make shorter"
+     },
+     {
+      "text": "a bridge?",
+      "at": 8,
+      "meaning": "one form of the card game bridge, the kind normally played today"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders about shortening a crossing over a river.",
+     "walkthrough": "The two halves are the same letters spaced differently, and the second is the card game, not the structure over a river.",
+     "definitionFit": "To shorten is one sense; the other names the standard version of the card game, as opposed to auction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -175,6 +521,12 @@
    "clue": {
     "text": "Contribution of sheep to parliament, also cow to King?",
     "enumeration": "8"
+   },
+   "solution": "WOOLSACK",
+   "annotationWithheld": {
+    "why": "Contribution of sheep to parliament, also cow to King?: WOOLSACK is an anagram of 'also cow' plus K for King, with 'Contribution of sheep to parliament' as definition, but no word in the clue signals the anagram, and this puzzle's file does not allow unsignalled anagrams",
+    "clue": "Contribution of sheep to parliament, also cow to King?",
+    "answer": "WOOLSACK"
    }
   },
   {
@@ -188,6 +540,30 @@
    "clue": {
     "text": "Academy for marine mammals",
     "enumeration": "6"
+   },
+   "solution": "SCHOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Academy",
+      "at": 0,
+      "meaning": "a place where pupils are taught"
+     },
+     {
+      "text": "marine mammals",
+      "at": 12,
+      "meaning": "the collective name for a group of whales, dolphins or porpoises"
+     }
+    ],
+    "explanation": {
+     "surface": "Seals and dolphins have a college of their own.",
+     "definitionFit": "One sense is a place of education; the other is the collective noun for whales or dolphins swimming together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Academy"
+    }
    }
   },
   {
@@ -207,6 +583,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAYQUEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is Her Majesty permitted to?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is Her Majesty permitted to?",
+       "at": 0,
+       "note": "ask the same thing in two short words, a verb of permission and then the royal title, and you have named a girl crowned at a spring festival"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the monarch is allowed to do something.",
+     "walkthrough": "The clue never says that a village girl is meant: she is crowned with flowers in the traditional British celebrations on the first day of the month.",
+     "definitionFit": "The question about royal permission, put briefly, is also the title of the girl crowned at spring festivities."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "permitted"
+    }
    }
   },
   {
@@ -220,6 +625,30 @@
    "clue": {
     "text": "Virtue expressing surprise",
     "enumeration": "8"
+   },
+   "solution": "GOODNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virtue",
+      "at": 0,
+      "meaning": "moral excellence"
+     },
+     {
+      "text": "expressing surprise",
+      "at": 7,
+      "meaning": "a mild exclamation made by someone taken aback"
+     }
+    ],
+    "explanation": {
+     "surface": "A morally upright person is astonished by something.",
+     "walkthrough": "The second half describes an exclamation, a word people say when startled, not a feeling.",
+     "definitionFit": "It is the quality of being morally upright, and also a mild exclamation like 'gosh' or 'my word'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expressing"
+    }
    }
   },
   {
@@ -233,6 +662,12 @@
    "clue": {
     "text": "Pain to rule again?",
     "enumeration": "9"
+   },
+   "solution": "NEURALGIA",
+   "annotationWithheld": {
+    "why": "Pain to rule again?: NEURALGIA is an anagram of 'rule again' with 'Pain' as definition, but both of those words are needed as fodder and no other word signals the anagram ('to' is only a link), and this puzzle's file does not allow unsignalled anagrams",
+    "clue": "Pain to rule again?",
+    "answer": "NEURALGIA"
    }
   },
   {
@@ -246,6 +681,30 @@
    "clue": {
     "text": "American university composer?",
     "enumeration": "8"
+   },
+   "solution": "STANFORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American university",
+      "at": 0,
+      "meaning": "a leading private university in California"
+     },
+     {
+      "text": "composer?",
+      "at": 20,
+      "meaning": "Sir Charles Villiers, an Irish-born composer known for Anglican church music"
+     }
+    ],
+    "explanation": {
+     "surface": "A musician writes pieces at a college in the United States.",
+     "walkthrough": "The phrase reads as one job, a composer on a campus; cut it before the last word for two separate names.",
+     "definitionFit": "The name belongs to a Californian university near Palo Alto and to Sir Charles Villiers, who wrote church music and taught Holst and Vaughan Williams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composer"
+    }
    }
   },
   {
@@ -265,6 +724,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABINITIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from the start",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 16,
+       "note": "takes means picks up, so more letters are added on after what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "container",
+       "at": 2,
+       "gives": "BIN",
+       "note": "a bin is a container, for rubbish or bread"
+      },
+      {
+       "words": "it",
+       "at": 13,
+       "gives": "IT"
+      },
+      {
+       "words": "10",
+       "at": 22,
+       "gives": "IO",
+       "note": "the figures 1 and 0 look like the letters I and O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel has room for ten items right from the beginning.",
+     "walkthrough": "'Takes 10' reads as a capacity; the number is only a pair of shapes to copy as letters.",
+     "definitionFit": "This Latin phrase, used in English, literally says 'from the beginning'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -278,6 +788,49 @@
    "clue": {
     "text": "Get engaged — and in the soup!",
     "enumeration": "7"
+   },
+   "solution": "BETROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get engaged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the soup",
+       "at": 21,
+       "gives": "BROTH",
+       "note": "broth is a thin soup"
+      },
+      {
+       "words": "and",
+       "at": 14,
+       "gives": "ET",
+       "note": "the word for and in both French and Latin is 'et'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple decide to marry and at once find themselves in trouble.",
+     "walkthrough": "'In the soup' is an idiom for being in trouble; here the soup is the edible kind.",
+     "definitionFit": "To pledge oneself or another to marry is to make a formal engagement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "soup"
+    }
    }
   },
   {
@@ -291,6 +844,46 @@
    "clue": {
     "text": "A pair of animals like 4 down, for example",
     "enumeration": "7"
+   },
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like 4 down, for example",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "pair of animals",
+       "at": 2,
+       "gives": "NAG",
+       "note": "the first of the pair is a nag, a horse"
+      },
+      {
+       "words": "pair of animals",
+       "at": 2,
+       "gives": "RAM",
+       "note": "the second of the pair is a ram, a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two creatures resemble the insect found elsewhere in the crossword.",
+     "walkthrough": "The surface sends you to 4 down's insect for a likeness, but the definition is about how that clue works, not what its answer is.",
+     "definitionFit": "The letters of 'Yorkshire FC long' in 4 down are rearranged to make its solution, so that clue is a specimen of this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -310,6 +903,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RACKRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by rapacious landlord?",
+      "at": 12,
+      "note": "the phrase points to the excessive sum charged by a greedy property owner"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Shelf",
+       "at": 0,
+       "gives": "RACK",
+       "note": "a rack is a framework or shelf for holding things"
+      },
+      {
+       "words": "split",
+       "at": 6,
+       "gives": "RENT",
+       "note": "rent means torn or split"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greedy property owner has broken a piece of furniture.",
+     "walkthrough": "The definition is loose: it names who does the charging and leaves you to supply what is charged.",
+     "definitionFit": "It is an extortionate charge for a property, the sort imposed by a greedy owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -323,6 +952,41 @@
    "clue": {
     "text": "Is faith dear to Latins in jug?",
     "enumeration": "6"
+   },
+   "solution": "CARAFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jug",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "dear to Latins",
+       "at": 9,
+       "gives": "CARA",
+       "note": "'cara' is the feminine word for dear in Latin, Italian and Spanish"
+      },
+      {
+       "words": "faith",
+       "at": 3,
+       "gives": "FE",
+       "note": "'fe' is the Spanish word for faith, as in Santa Fe, so 'Latins' covers this piece too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether religious belief matters to Mediterranean people in prison.",
+     "walkthrough": "'In jug' is slang for in prison, which hides an ordinary vessel; 'Latins' are speakers of languages such as Spanish.",
+     "definitionFit": "Each is a vessel for pouring drinks, such as wine or water at the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jug"
+    }
    }
   },
   {
@@ -339,6 +1003,48 @@
     "asPrinted": [
      "nReligious"
     ]
+   },
+   "solution": "STAMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from botany",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 15,
+       "note": "gets means acquires, so further letters are added on after the first piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nReligious man",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint, a religious man; the n at the front is a stray printed letter with no job"
+      },
+      {
+       "words": "religious response",
+       "at": 20,
+       "gives": "AMEN",
+       "note": "amen is what a congregation says in reply at the end of a prayer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pious person has a spiritual experience while studying plants.",
+     "walkthrough": "The definition only names the field the word belongs to, leaving you to find the particular part of a plant.",
+     "definitionFit": "It is the pollen-bearing male organ of a flower, a term plant scientists use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "response"
+    }
    }
   },
   {
@@ -352,6 +1058,41 @@
    "clue": {
     "text": "He is near Reims, strangely",
     "enumeration": "5"
+   },
+   "solution": "MISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is near",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 18,
+       "note": "strangely means in an odd way, so the letters fall into an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reims",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is, oddly enough, close to a cathedral city in France.",
+     "walkthrough": "'Near' followed by a French city reads as distance; it is the old sense of 'near', stingy with money.",
+     "definitionFit": "'Near' is an old word for stingy, so a man who is near hoards his money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "near"
+    }
    }
   },
   {
@@ -365,6 +1106,41 @@
    "clue": {
     "text": "Wyatt's ears have their protectors",
     "enumeration": "8"
+   },
+   "solution": "EARPLUGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their protectors",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Wyatt's",
+       "at": 0,
+       "gives": "EARP",
+       "note": "Wyatt Earp was the American lawman of the gunfight at the O.K. Corral"
+      },
+      {
+       "words": "ears",
+       "at": 8,
+       "gives": "LUGS",
+       "note": "lugs is an informal British word for ears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Wyatt has something to shield his hearing.",
+     "walkthrough": "'Their' refers back to the ears, so that word helps the definition as well as the wordplay.",
+     "definitionFit": "Small pieces of foam or wax worn to keep out noise or water shield one's hearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wyatt's"
+    }
    }
   },
   {
@@ -384,6 +1160,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WORSEOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poorer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "effects",
+       "at": 7,
+       "note": "effects are the results of working on something, so the letters are worked into a new result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for so few",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Results are disappointing for a very small number of people.",
+     "walkthrough": "'Poorer effects' reads as a phrase about weak results, but only its first word is the definition.",
+     "definitionFit": "Someone who has less money than before, or than others, is in this position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "effects"
+    }
    }
   },
   {
@@ -397,6 +1207,31 @@
    "clue": {
     "text": "Crusoe's man follows …",
     "enumeration": "6"
+   },
+   "solution": "FRIDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusoe's man",
+      "at": 0,
+      "meaning": "the companion whom Robinson Crusoe names after the day on which he rescued him"
+     },
+     {
+      "text": "follows …",
+      "at": 13,
+      "meaning": "the dots lead on to the next clue, whose answer this one comes after in the calendar"
+     }
+    ],
+    "explanation": {
+     "surface": "Robinson Crusoe's servant walks along behind somebody.",
+     "walkthrough": "The dots matter: run this clue into the next and the whole sentence states a fact about the calendar.",
+     "definitionFit": "Defoe's castaway gave his companion this name, and in the week it comes straight after the next clue's answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -410,6 +1245,33 @@
    "clue": {
     "text": "… Chesterton's man",
     "enumeration": "8"
+   },
+   "solution": "THURSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… Chesterton's man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "… Chesterton's man",
+       "at": 0,
+       "note": "G. K. Chesterton wrote a 1908 novel whose title tells us who 'the man' was, and the name is a code name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the novel, the members of an anarchist council take their code names from the calendar.",
+     "definitionFit": "The hero of G. K. Chesterton's 1908 novel, Gabriel Syme, takes this weekday as his code name on the anarchist council."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   }
  ]
