@@ -168,7 +168,11 @@ import { wholeWord } from "./blocks.js";
   export const walkOf = (e) => {
     if (!S.P.startHidden || !e.cells) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
     const n = e.cells.length, u = e.cells.reduce((s, c) => s + c.x, 0) / n, v = e.cells.reduce((s, c) => s + c.y, 0) / n;
-    const place = ({ x, y }) => (x === u && y === v ? 9 : (Math.atan2(y - v, x - u) + 2.75 * Math.PI) % (2 * Math.PI));
+    // The top left is at -0.75 pi exactly, so it comes to 0; a whole turn added before the remainder would round it to the end.
+    const place = ({ x, y }) => {
+      const angle = Math.atan2(y - v, x - u) + 0.75 * Math.PI;
+      return x === u && y === v ? 9 : angle < 0 ? angle + 2 * Math.PI : angle;
+    };
     return e.cells.map(({ x, y }) => ({ x, y })).sort((a, b) => place(a) - place(b));
   };
   // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------

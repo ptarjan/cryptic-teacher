@@ -308,10 +308,11 @@ for name, rows, numbers, text, rule, first in (
          {"centre": "any", "way": "steps"}, [*groups.cells(gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1}, RING_TEXT)[0]["entries"][0]), (1, 1)]),
         ("a block from its centre", OPEN, {(1, 1): 1},
          BLOCK_TEXT + ", the first letter in the numbered square and the rest around it, in either direction. "
-         "The six extreme-most letters on each side make a phrase.", {"centre": "first"}, None)):
+         "The six extreme-most letters on each side make a phrase.", {"centre": "first"},
+         [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1), (1, 1)])):
     body, why = gridded({"1": ("Ring", None)}, rows, numbers, text)
     check(f"{name} files by its rule", why is None and body["startHidden"] == rule and paths(body) == []
-          and first in (None, groups.cells(body["entries"][0])), (why, body and body["startHidden"]))
+          and first == groups.cells(body["entries"][0]), (why, body and body["startHidden"]))
 check("a ring whose letters go in any way is held", "any order" in gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
       "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")[1])
 CROSS_TEXT = "The four letters are arranged clockwise round the numeral. The clues are in groups."
