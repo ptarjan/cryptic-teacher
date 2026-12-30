@@ -429,4 +429,9 @@ STANDS = {
     # typed pages file. So no read or join changes. The keys named are those the results stand under.
     "53acce62ef20bc71": "be976b6fcc571379",  # the readKey: laptop_ocr.read_key, warm_first
     "aaa5f65d34c93204": "ce6775b677da444a",  # file_gale_listener's join_key
+    # Grids in parts (grid_parts, and puzzle_integrity, groups and open_grid through it): asked only of a puzzle with
+    # `numberedParts`, an openGrid of way `block` or a `notEntered` line, which only typed pages file. So no read or join changes.
+    # The keys named are those the results stand under.
+    "b547811a7d3a1f35": "be976b6fcc571379",  # the readKey: laptop_ocr.read_key, warm_first
+    "8bc32f99e24b260a": "ce6775b677da444a",  # file_gale_listener's join_key
 }

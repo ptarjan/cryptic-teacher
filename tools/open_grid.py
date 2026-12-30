@@ -17,7 +17,9 @@ import re
 from collections import Counter
 from itertools import permutations
 from math import comb, log2
+from operator import add, mul
 
+import grid_parts
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -26,7 +28,7 @@ import ring_lights
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards.
 LINE_WAYS = ("up", "down")
@@ -38,7 +40,7 @@ STATED = (None, "path", "points", "chess", "compass", "mines", "pieces")
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
 #: The ways whose fill must prove itself by its crossings (unproved), and leaves empty the squares no line runs through.
-CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
+CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split", "block")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs", "diagonal")
@@ -658,17 +660,39 @@ def split_layings(at, answer, apart, size):
                     yield laid
 
 
+def block_layings(puzzle, answer, at):
+    """Every way of a `block` page (Listener 4168): the parts of the grid are the layers of a solid, and an answer goes from
+    square to square parallel to its edges, through the layers too, never twice through one. After a letter whose value
+    (A=1) divides by 5, and where its next step would leave the solid, it turns 90 degrees; anywhere else it goes straight on."""
+    *size, where = grid_parts.solid(puzzle)
+    flat, steps = {v: k for k, v in where.items()}, [tuple(s * (axis == k) for k in range(3)) for axis in range(3) for s in (1, -1)]
+
+    def go(run, by):
+        if len(run) == len(answer):
+            yield {flat[sq]: ch for sq, ch in zip(run, answer)}
+            return
+        on = tuple(map(add, run[-1], by or steps[0]))
+        turns = by and ((ord(answer[len(run) - 1]) - ord("A") + 1) % 5 == 0 or on not in flat)
+        # the turn after the first letter is no turn: any of the six ways is its first
+        for to in steps if not by else [s for s in steps if not any(map(mul, s, by))] if turns else [by]:
+            if (sq := tuple(map(add, run[-1], to))) in flat and sq not in run:
+                yield from go([*run, sq], to)
+    return list(go([where[at]], None)) if at in where else []
+
+
 def layings(puzzle, item, at, to=None):
     """Every way the page's rule lets the line `item` lie from its number's square `at`, each {square: its letters there}.
     `cardinal`, `straight`, `stairs` and `heading` (whose list says `to`, "across" or "down"): one of its runs.
     `quadrangle` (Listener 1124): an odd number's letters go in every other square along a row or column, an even one's
     diagonally, off the walls. `reflect` (3584): a straight line, back over itself from an edge, the later letter staying.
     `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in a pocket it ends in.
-    `split` (2568): split_layings."""
+    `split` (2568): split_layings. `block` (4168): block_layings."""
     way, answer, size = way_of(puzzle), item["solution"], (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
     if way in RUNS:
         return unique(dict(zip(run, answer)) for run in runs(way, at, len(answer), size, stops(puzzle), to, puzzle.get("bars"))
                       if agrees(run, answer))
+    if way == "block":
+        return unique(block_layings(puzzle, answer, at))
     if way == "split":
         return unique(split_layings(at, answer, int(item["clue"]["enumeration"]), size))
     if way == "reflect":
@@ -1200,6 +1224,8 @@ def faults(puzzle):
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
+    if (way == "block") != ("numberedParts" in puzzle):
+        return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
     loose = free_lines(puzzle)

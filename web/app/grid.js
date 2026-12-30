@@ -131,6 +131,9 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
             div.className += " blank" + (area === "s" ? " ruled" : "") + [["t", 0, -1], ["r", 1, 0], ["b", 0, 1], ["l", -1, 0]].filter(([, dx, dy]) =>
               x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows && !blank(dx, dy))
               .map(([side]) => " blank-" + side).join("");
+            // What the page prints on the paper beside its diagrams: a heading over one, the name of a row (`numberedParts`).
+            const beside = S.P.numberedParts && S.P.squareLabels[y][x];
+            if (beside) div.innerHTML = `<span class="beside${beside.length > 2 ? " heading" : ""}">${esc(beside)}</span>`;
           }
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);

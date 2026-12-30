@@ -563,8 +563,10 @@ def off_grid_count(puzzle, cid):
     item = puzzle["offGrid"][k - 1]
     said = item["clue"].get("enumeration")
     count = sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
-    if (many := item.get("answers")) and (item.get("alsoAnswers") or [
-            e.get("length") for e in line_lights(puzzle).get(k) or []] == [count] * many):
+    lights = [e.get("length") for e in line_lights(puzzle).get(k) or []]
+    # in a grid of parts a line may leave open how many of its like-numbered lights it clues: those that name it count
+    many = item.get("answers") or "numberedParts" in puzzle and len(lights)
+    if many and (item.get("alsoAnswers") or lights == [count] * many):
         return count * many
     return count
 

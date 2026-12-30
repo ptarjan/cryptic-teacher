@@ -3,6 +3,7 @@ import { beside } from "./board.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
 import { entryId, squareAt, walkOf } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
+import { partSquares } from "./parts.js";
 import { syncCursor } from "./grid.js";
 import { cellConfirmed, focusKbd, keepKbd, movePage } from "./typing.js";
 import { entryCells } from "./check.js";
@@ -239,8 +240,9 @@ import { refreshAll } from "./open.js";
   }
   // A line of an `openGrid` names squares by the numbers printed in them ("57", "K. 1-26"), the first where it starts:
   // those are what the grid lights, and the cursor goes to the first. So with the squares it names by the grid's edges
-  // ("B7-F9", `starts` and `ends`).
+  // ("B7-F9", `starts` and `ends`), and of a grid in parts the lights of its name.
   export function namedSquares(e) {
+    if (S.P.numberedParts && !S.P.openGrid) return partSquares(e);
     if (e && e.ends) return e.ends.map(({ x, y }) => S.cells[y][x]);
     const labels = S.P.openGrid && e && e.offGrid && S.P.squareLabels;
     if (labels && ["edge", "sum"].includes(S.P.openGrid.way)) {

@@ -1,0 +1,216 @@
+"""The parts of a grid that is several diagrams (`numberedParts`, docs/PUZZLE_FORMAT.md): what each light is called, which
+lights a clue line may be for, and what is wrong with a file that has the key.
+
+A part is a rectangle with a name. Its page prints clue numbers 1, 2, 3 ... in it; or (`prints: "names"`) names in an order
+of their own, letters (a capital an across light's, a small one a down light's) or a number for each row and each column;
+or (`prints: "nothing"`) none, and its lights are called by their row or column, or by the names printed beside those. A
+part with `openBars` leaves its bars to the solver, so its entries are its whole rows and columns, which hold the letters,
+and a line may be answered along one of them. Squares in no part are black, or white paper (`blank`), where `squareLabels`
+has what the page prints beside its diagrams.
+
+Each function takes the grid's `lights`, {(number, direction): [(y, x), ...]} (reconstruct_grid.light_cells), as the caller
+has them."""
+import re
+from collections import Counter, defaultdict
+
+
+def holds(part, y, x):
+    return part["x"] <= x < part["x"] + part["cols"] and part["y"] <= y < part["y"] + part["rows"]
+
+
+def over(puzzle, cells):
+    """The parts, in the page's order, that the squares `cells` lie in."""
+    return [p for p in puzzle["numberedParts"] if any(holds(p, y, x) for y, x in cells)]
+
+
+def open_parts(puzzle):
+    return [p for p in puzzle.get("numberedParts") or () if p.get("openBars")]
+
+
+def own_name(printed, way):
+    """The name of the light that runs `way` from a square with `printed` in it, "" for none: the number, or of letters the
+    capital for an across light and the small one for a down light ("A a" is both)."""
+    words = printed.split()
+    if any(w.isalpha() for w in words):
+        return next((w for w in words if w.isalpha() and (w.isupper() if way == "across" else w.islower())), "")
+    return words[0] if words else ""
+
+
+def beside(puzzle, part, way):
+    """The names the page prints beside each row (`way` "across") or above each column of `part`, on the paper next to it, or
+    None where some line of it has none there: a heading over the part names no column."""
+    names = puzzle["squareLabels"]
+    if way == "across":
+        found = [names[y][part["x"] - 1] if part["x"] else "" for y in range(part["y"], part["y"] + part["rows"])]
+    else:
+        found = [names[part["y"] - 1][x] if part["y"] else "" for x in range(part["x"], part["x"] + part["cols"])]
+    return found if all(found) else None
+
+
+def labels(puzzle, lights):
+    """{(direction, first (y, x)): label} of the lights: "7A left", the number printed in its first square, A or D, and the
+    name of its part; "1A" where it runs from one part into another; "G 2" where the page prints a letter; in a part that
+    prints nothing "C: row 3", "C: row 3 no 2" for the second light of a row, or the name beside the row ("E")."""
+    out, nth, called = {}, Counter(), {}
+    for (_, way), cells in sorted(lights.items(), key=lambda kv: kv[1][0]):
+        (y, x), within = cells[0], over(puzzle, cells)
+        part = within[0] if len(within) == 1 else None
+        if part and part.get("prints") == "nothing":
+            line = y - part["y"] if way == "across" else x - part["x"]
+            nth[key := (part["name"], way, line)] += 1
+            if (names := beside(puzzle, part, way)) and nth[key] == 1:
+                called[way, cells[0]] = names[line], part["name"]
+            else:
+                later = f" no {nth[key]}" if nth[key] > 1 else ""
+                out[way, cells[0]] = f"{part['name']}: {'row' if way == 'across' else 'column'} {line + 1}{later}"
+            continue
+        name = own_name(puzzle["squareLabels"][y][x], way)
+        out[way, cells[0]] = (name if name.isalpha() else f"{name}{way[0].upper()}") + (f" {part['name']}" if part else "")
+    used = Counter(name for name, _ in called.values())
+    out.update({at: name if used[name] == 1 else f"{name} {part}" for at, (name, part) in called.items()})
+    return out
+
+
+def part_faults(puzzle, part, lights):
+    """What is wrong with what one part prints in its squares."""
+    names, starts = puzzle["squareLabels"], {cells[0] for cells in lights.values()}
+    cells = [(y, x) for y in range(part["y"], part["y"] + part["rows"]) for x in range(part["x"], part["x"] + part["cols"])]
+    out, name, prints = [], part["name"], part.get("prints")
+    if part.get("openBars"):
+        if prints != "nothing":
+            out.append(f"the part {name!r} leaves its bars to the solver, so no light of it has a number")
+        if any(len(run) != part["cols" if way == "across" else "rows"] for (_, way), run in lights.items() if holds(part, *run[0])):
+            out.append(f"the part {name!r} leaves its bars to the solver, and prints some")
+    if prints == "nothing":
+        if any(names[y][x] for y, x in cells):
+            out.append(f"the part {name!r} prints nothing in its squares, and some have a name")
+    elif prints == "names":
+        own = Counter((own_name(names[y][x], way), way) for (_, way), run in lights.items() for y, x in run[:1] if holds(part, y, x))
+        if odd := sorted(f"{n or 'no name'} {way}" for (n, way), k in own.items() if not n or k > 1):
+            out.append(f"the part {name!r} does not name each of its lights once: {odd[:3]}")
+        if any(names[y][x] for y, x in cells if (y, x) not in starts):
+            out.append(f"the part {name!r} has a name in a square where no light starts")
+    elif [names[y][x] for y, x in cells if (y, x) in starts] != [str(n) for n in range(1, len(starts & set(cells)) + 1)] \
+            or any(names[y][x] for y, x in cells if (y, x) not in starts):
+        out.append(f"the numbers of the part {name!r} do not run 1, 2, 3 ... on the squares where its lights start")
+    return out
+
+
+def faults(puzzle, lights):
+    """What is wrong with `numberedParts`: two or more named rectangles of the grid, no square in two, every light in them;
+    each prints what it says it does (part_faults); a name in a square of no part is on white paper; and each entry's `label`
+    is the one all that gives it (labels). `number` stays the whole grid's sequence (puzzle_integrity.check_numbering). On an
+    `openGrid` of way `block` they are the layers of a solid, all of one size."""
+    if "numberedParts" not in puzzle:
+        return []
+    parts, names, size = puzzle["numberedParts"], puzzle.get("squareLabels"), puzzle["dimensions"]
+    way = puzzle.get("openGrid")
+    block = isinstance(way, dict) and way.get("way") == "block"
+    if not names or puzzle.get("numbersInside") or puzzle.get("lightPaths") and not block:
+        return ["numberedParts is for squareLabels without lightPaths or numbersInside"]
+    if len(names) != size["rows"] or any(len(row) != size["cols"] for row in names):
+        return []   # puzzle_integrity.page_numbers_fault says so
+    if len({p["name"] for p in parts}) != len(parts) or len(parts) < 2:
+        return ["numberedParts are not two or more parts, each with a name of its own"]
+    held = Counter((y, x) for p in parts for y in range(p["y"], p["y"] + p["rows"]) for x in range(p["x"], p["x"] + p["cols"]))
+    if max(held.values()) > 1 or any(y >= size["rows"] or x >= size["cols"] for y, x in held) \
+            or any(c not in held for cells in lights.values() for c in cells):
+        return ["numberedParts do not hold each square of a light once"]
+    paper = puzzle.get("blank") or []
+    if stray := [names[y][x] for y in range(size["rows"]) for x in range(size["cols"])
+                 if names[y][x] and (y, x) not in held and not (paper and paper[y][x] == "o")]:
+        return [f"printed in no part, nor on white paper: {stray[:3]}"]
+    if block:
+        return [] if len({(p["cols"], p["rows"]) for p in parts}) == 1 else ["the layers of a solid are not all of one size"]
+    out = [why for part in parts for why in part_faults(puzzle, part, lights)]
+    want = labels(puzzle, lights)
+    if twice := [name for name, k in Counter(want.values()).items() if k > 1]:
+        out.append(f"two lights are called {twice[0]!r}")
+    for e in puzzle["entries"]:
+        name = want.get((e["direction"], (e["position"]["y"], e["position"]["x"])))
+        if e.get("label") != name:
+            out.append(f"{e['number']}-{e['direction']}: label {e.get('label')!r}, where its part and printed number give {name!r}")
+    return out
+
+
+# ------------------------------------------------------------ the clue lines
+
+def heading_way(heading):
+    """"across" or "down" where a list's heading says just one of them, else None."""
+    said = {way.lower() for way in re.findall(r"\b(?:across|down)\b", heading or "", re.IGNORECASE)}
+    return said.pop() if len(said) == 1 else None
+
+
+def line_keys(items):
+    """[(a line's name, its direction)], None for a line whose name and heading are those of no light: a letter says its own
+    direction, and a number takes that of the heading it stands under."""
+    out, way = [], None
+    for item in items:
+        if "heading" in item:
+            way = heading_way(item["heading"])
+        name = item.get("label") or ""
+        if name.isalpha() and (name.isupper() or name.islower()):
+            out.append((name, "across" if name.isupper() else "down"))
+        else:
+            out.append((name, way) if name.isdigit() and way else None)
+    return out
+
+
+def named_lights(puzzle, lights):
+    """{(name, direction): [first (y, x)]} of the lights the page prints a name for, in the parts' order. A light through two
+    parts is the one of its name."""
+    out = defaultdict(list)
+    order = {p["name"]: k for k, p in enumerate(puzzle["numberedParts"])}
+    for (_, way), cells in sorted(lights.items(), key=lambda kv: (order[(over(puzzle, kv[1]) or puzzle["numberedParts"])[0]["name"]], kv[1][0])):
+        part = over(puzzle, cells)
+        if part and part[0].get("prints") != "nothing" and (name := own_name(puzzle["squareLabels"][cells[0][0]][cells[0][1]], way)):
+            out[name, way].append(cells[0])
+    return dict(out)
+
+
+def choices(puzzle, lights):
+    """{k: [entry]} of each clue line k (`offGrid`, from 1) named as some light is: the lights it may be for, one in each part
+    that has the name. Which, or which of its answers is whose, is the solver's to find."""
+    at = {(e["direction"], (e["position"]["y"], e["position"]["x"])): e for e in puzzle.get("entries") or []}
+    named = named_lights(puzzle, lights)
+    out = {}
+    for k, key in enumerate(line_keys(puzzle.get("offGrid") or []), 1):
+        if key and (found := [e for start in named.get(key, ()) if (e := at.get((key[1], start)))]):
+            out[k] = found
+    return out
+
+
+def along_open(puzzle, answer, way=None):
+    """Whether `answer` reads along a row or a column (`way` "across" or "down", None either) of a part whose bars are the
+    solver's to find. Such a part's entries are its rows and columns, whole."""
+    return bool(answer) and any(
+        answer in (e.get("solution") or "") for e in puzzle["entries"] if way in (None, e["direction"])
+        and any(holds(p, e["position"]["y"], e["position"]["x"]) for p in open_parts(puzzle)))
+
+
+def line_faults(puzzle, lights, named):
+    """What is wrong with the clue lines of a grid in parts: a line is answered at lights that have its name (`named`, {line:
+    [entry]}, groups.line_lights), and the lines of one name give no more answers than there are lights of it, with one more
+    for each part whose bars are left out."""
+    may, items, out = choices(puzzle, lights), puzzle.get("offGrid") or [], []
+    keys, spare, total = line_keys(items), len(open_parts(puzzle)), Counter()
+    for k, item in enumerate(items, 1):
+        if k not in may or item.get("noAnswer") or item.get("notEntered"):
+            continue
+        total[keys[k - 1]] += item.get("answers", 1)
+        off = [e["label"] for e in named.get(k, ()) if e not in may[k]]
+        if off:
+            out.append(f"clue line {k} [{item['label']}] is answered at {', '.join(off)}, which it does not name")
+    room = {keys[k - 1]: len(found) + spare for k, found in may.items()}
+    return out + [f"the lines [{name}] {way} give {n} answers for {room[name, way]} lights"
+                  for (name, way), n in total.items() if n > room[name, way]]
+
+
+# ------------------------------------------------------------ the layers of a solid
+
+def solid(puzzle):
+    """(columns, rows, layers, {square (x, y) of the grid: its (column, row, layer)}) of parts that are a solid's layers."""
+    parts = puzzle["numberedParts"]
+    cols, rows = parts[0]["cols"], parts[0]["rows"]
+    return cols, rows, len(parts), {(p["x"] + x, p["y"] + y): (x, y, z) for z, p in enumerate(parts)
+                                    for y in range(rows) for x in range(cols)}

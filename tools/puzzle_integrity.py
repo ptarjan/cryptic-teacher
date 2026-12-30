@@ -214,6 +214,7 @@ import enumeration
 import errata
 import full_squares
 import grid_halfturn
+import grid_parts  # numberedParts
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
@@ -1275,45 +1276,18 @@ def no_number_faults(puzzle):
 
 
 def part_labels(puzzle):
-    """{(direction, first (y, x)): label} of the lights of a `numberedParts` puzzle: the number printed in its first
-    square, A or D, and the name of its part, but none where the light runs from one part into another."""
-    names, out = puzzle["squareLabels"], {}
-    for (_, way), cells in light_cells(grid_of(puzzle)).items():
-        within = {p["name"] for p in puzzle["numberedParts"] for y, x in cells
-                  if p["x"] <= x < p["x"] + p["cols"] and p["y"] <= y < p["y"] + p["rows"]}
-        y, x = cells[0]
-        out[way, (y, x)] = f"{names[y][x]}{way[0].upper()}" + (f" {within.pop()}" if len(within) == 1 else "")
-    return out
+    """{(direction, first (y, x)): label} of the lights of a `numberedParts` puzzle (grid_parts.labels)."""
+    return grid_parts.labels(puzzle, light_cells(grid_of(puzzle)))
 
 
 def parts_faults(puzzle):
-    """What is wrong with `numberedParts`, the parts of a grid that each print numbers of their own: they cover every
-    square once, the numbers in each run 1, 2, 3 ... in reading order on just the squares where a light starts, and each
-    light's `label` is the one those give it (part_labels). `number` stays the whole grid's sequence (check_numbering)."""
+    """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none, and
+    with the clue lines named by those (grid_parts)."""
     if "numberedParts" not in puzzle:
         return []
-    parts, names, size = puzzle["numberedParts"], puzzle.get("squareLabels"), puzzle["dimensions"]
-    if not names or puzzle.get("lightPaths") or puzzle.get("numbersInside"):
-        return ["numberedParts is for squareLabels without lightPaths or numbersInside"]
-    if len(names) != size["rows"] or any(len(row) != size["cols"] for row in names):
-        return []   # page_numbers_fault says so
-    held = [[(y, x) for y in range(p["y"], p["y"] + p["rows"]) for x in range(p["x"], p["x"] + p["cols"])] for p in parts]
-    if len({p["name"] for p in parts}) != len(parts) or len(parts) < 2:
-        return ["numberedParts are not two or more parts, each with a name of its own"]
-    if sorted(c for cells in held for c in cells) != [(y, x) for y in range(size["rows"]) for x in range(size["cols"])]:
-        return ["numberedParts do not cover each square of the grid once"]
-    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
-    out = []
-    for part, cells in zip(parts, held, strict=True):
-        if [names[y][x] for y, x in cells if (y, x) in starts] != [str(n) for n in range(1, len(starts & set(cells)) + 1)] \
-                or any(names[y][x] for y, x in cells if (y, x) not in starts):
-            out.append(f"the numbers of the part {part['name']!r} do not run 1, 2, 3 ... on the squares where its lights start")
-    labels = part_labels(puzzle)
-    for e in puzzle["entries"]:
-        want = labels.get((e["direction"], (e["position"]["y"], e["position"]["x"])))
-        if e.get("label") != want:
-            out.append(f"{entry_id(e)}: label {e.get('label')!r}, where its part and printed number give {want!r}")
-    return out
+    lights = light_cells(grid_of(puzzle))
+    out = grid_parts.faults(puzzle, lights)
+    return out if out or "openGrid" in puzzle else grid_parts.line_faults(puzzle, lights, groups.line_lights(puzzle))
 
 
 def note_faults(puzzle):
@@ -1877,6 +1851,7 @@ LINE_KEYS = ("after", "among", "label", "heading", "noAnswer", "notEntered", "an
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
+                         r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
                          r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b", re.I)
 
 
@@ -1986,6 +1961,7 @@ def loose_faults(puzzle):
             and not (all(item.get("notEntered") for item in items)
                      and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
+    ways = [key and key[1] for key in grid_parts.line_keys(items)]
     joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
                                  or e.get("solution"))
     for k in sorted(set(named) | set(range(1, len(items) + 1))):
@@ -2016,7 +1992,8 @@ def loose_faults(puzzle):
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and not item.get("notEntered") and "openGrid" not in puzzle \
-                and not (answer and any(open_grid.along(run, answer) for run in runs)):
+                and not (answer and any(open_grid.along(run, answer) for run in runs)) \
+                and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
                                            f"clue and belongs in `unclued`, not among the entries)"))

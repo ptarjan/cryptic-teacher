@@ -44,6 +44,8 @@ def test_only_typed_files_may_go():
         (at / "listener-9001.blank").write_text("5A 12D\n")
         (at / "listener-9002.txt").write_text("A 1 {?} pet (3)\nD 2\nCUT below\nA 12R. Subversion (4)\n")
         (at / "listener-9002.loose").write_text("- [b] the clue (6)\n= a line of verse\n# Sixes\n- another (6)\n")
+        (at / "listener-9002.parts").write_text("part 0 1 5 5 Fore | names\npart 6 1 5 5 Aft | nothing | open bars\npaper white\nclues shared\nunclued A Fore\n")
+        (at / "listener-9002.numbers").write_text("Fore 0 0\nA 1 0\na 1 0\n12 3 4\n")
         (at / "telegraph-7.grid").write_text(".#.\n...\n.#.\n")
         assert dry.faults_of(folder) == []
         png = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
@@ -52,6 +54,7 @@ def test_only_typed_files_may_go():
                 "listener-9004.txt": b"ACROSS\n1 A pet, say (3)\n", "listener-9005.txt": b"A 1 <p>CAT</p> pet (3)\n",
                 "listener-9006.note.txt": b"The puzzle this week was hard, and I liked 3 down.\n",
                 "listener-9007.note.txt": b"preamble: see https://example.com/post\n", "listener-9008.json": b"{}",
+                "listener-9012.parts": b"part of the page\n",
                 "listener-9009.grid": b"abc\n", "listener-9010.numbers": b"1 a pet\n", "listener-9011.loose": b"a line of the page\n",
                 "listener-9012.txt": b"A 1 " + b"a pet " * 400 + b"(3)\n", "listener-9013.txt": b"A 1 a pet (3)\n" * 6000}.items():
             (at / name).write_bytes(data)

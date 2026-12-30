@@ -81,7 +81,8 @@ FORMS = {
     ".note.txt": (_note, PREAMBLE_MOST),
     ".solution.grid": (_each(re.compile(r"[rb+.#]{3,40}").fullmatch), 40),
     ".grid": (_each(re.compile(r"[rb+.#]{3,40}").fullmatch), 40),
-    ".numbers": (_each(re.compile(r"(?:\d{1,3}|[A-Z])\s+\d{1,2}\s+\d{1,2}").fullmatch), 20),
+    ".numbers": (_each(re.compile(r"(?:\d{1,3}|[A-Za-z][A-Za-z0-9]{0,11})\s+\d{1,2}\s+\d{1,2}").fullmatch), 20),
+    ".parts": (_each(re.compile(r"part(?: \d{1,2}){4} \S.{0,60}|paper white|clues [a-z ]{4,12}|unclued \S.*").fullmatch), 400),
     ".blank": (_each(re.compile(r"whole|\d{1,2}[AD](?:\s+\d{1,2}[AD])*").fullmatch), 400),
     ".loose": (_each(re.compile(r"[-=#]\s*\S.*").fullmatch), PREAMBLE_MOST),  # a line may be the clues in one running text
     ".figures": (_each(re.compile(r"#\s*(?:code|piece|box|lines|stave|diagram|sketch)\b.*|(?:top|right|bottom|left|at|after|bars|shaded|size|line|circle|word):.*|\S{1,9}(?:\s+\S{1,9})*").fullmatch), 300),

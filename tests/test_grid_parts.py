@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""A grid that is several diagrams (`numberedParts`): made-up pages filed from two readers' typing, held to their rules, solved,
+and shown to a solver; and the layers of a solid (`openGrid` way `block`)."""
+import copy
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import apply_solution
+import file_gale_listener as fgl
+import file_typed_pages as typed
+import grid_parts
+import open_grid
+import parted_pages
+import puzzle_integrity
+import solve_packet
+
+HALVES = "......\n..r...\n..r...\n"                       # 1 across runs through both
+HALF_NUMBERS = "1 0 0\n2 0 1\n3 0 2\n1 0 3\n2 0 4\n3 0 5\n4 1 0\n5 2 0\n4 1 3\n5 2 3\n"
+HALF_PARTS = "part 0 0 3 3 left\npart 3 0 3 3 right\n"
+APART = "...#...\n" * 3
+NESTS = "1 0 0\n2 0 1\n3 0 2\n2 1 0\n3 2 0\n1 0 4\n2 0 5\n3 0 6\n2 1 4\n3 2 4\n"
+LETTERS = "A 0 0\na 0 0\nb 0 1\nc 0 2\nB 1 0\nC 2 0\nA 0 4\na 0 4\nb 0 5\nc 0 6\nB 1 4\nC 2 4\n"
+THREE = "part 0 0 3 3 one | names\npart 4 0 3 3 two | names\npart 8 0 3 3 three | nothing | open bars\npaper white\n"
+SPLIT = "# ACROSS\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "ABC") + "# DOWN\n" + "".join(f"- [{n}] p{n} : q{n} : r{n}\n" for n in "abc")
+
+
+def page(grid, numbers, parts, loose="", clues=None, preamble="Made up.", second=None):
+    """(the puzzle, why) of a page two readers typed so; `second` {ending: text} is what the second one typed otherwise."""
+    with tempfile.TemporaryDirectory() as tmp:
+        stems = [Path(tmp, reader) for reader in "ab"]
+        for stem in stems:
+            for kind, text in {"grid": grid, "numbers": numbers, "parts": parts, **(second or {} if stem.name == "b" else {})}.items():
+                Path(f"{stem}.{kind}").write_text(text, encoding="utf-8")
+        got, why = parted_pages.layout(stems)
+        lines = Path(tmp, "x.loose")
+        if loose:
+            lines.write_text(loose, encoding="utf-8")
+        items, odd = typed.loose_of(lines)
+    assert not odd, odd
+    if why:
+        return None, why
+    laid = {"id": "listener-9999", "number": 9999, "name": "Made up", "date": "2000-01-01", "source": {"url": "u"},
+            "clues": {k: {"text": text, "enumeration": count} for k, (text, count) in (clues or {}).items()}}
+    puzzle, _, why = parted_pages.parted_page(fgl, laid, items or [], *got, preamble)
+    return puzzle, why
+
+
+def faults(puzzle):
+    flags = []
+    for check in (puzzle_integrity.check_paths, puzzle_integrity.check_loose, puzzle_integrity.check_numbering,
+                  puzzle_integrity.check_grid, puzzle_integrity.check_extra_cells, puzzle_integrity.check_puzzle_text):
+        check(puzzle, flags)
+    return [why for *_, why in flags]
+
+
+def by_label(puzzle):
+    return {e["label"]: e for e in puzzle["entries"]}
+
+
+def filled(puzzle, rows, lines):
+    """The fill of `rows` of letters, each light that names a line by its label ({label: line}); and the puzzle it makes."""
+    fill = {}
+    for e in puzzle["entries"]:
+        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+        answer = "".join(rows[y + i * (not across)][x + i * across] for i in range(e["length"]))
+        fill[f"{e['number']}-{e['direction']}"] = {"answer": answer, **({"line": lines[e["label"]]} if e["label"] in lines else {})}
+    return fill
+
+
+SHARED = {"1-across": ("one", "6"), "4-across": ("two", "3,3"), "5-across": ("three", "3"),
+          "1-down": ("four", None), "2-down": ("five", "3"), "3-down": ("six", "3")}
+
+
+def shared(**how):
+    puzzle, why = page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\n", clues=SHARED, **how)
+    assert why is None, why
+    return puzzle
+
+
+def test_a_line_that_clues_both_like_numbered_lights_is_filed_once():
+    p = shared()
+    assert faults(p) == []
+    assert by_label(p)["1A"]["clue"] == {"text": "one", "enumeration": "6"} and "4A right" in by_label(p)
+    assert [(i["label"], i["answers"]) for i in p["offGrid"]] == [("4", 2), ("5", 2), ("1", 2), ("2", 2), ("3", 2)]
+    assert [i.get("heading") for i in p["offGrid"]] == ["Across", None, "Down", None, None]
+    assert "blank" not in p
+
+
+def test_a_count_that_is_neither_one_lights_nor_all_of_theirs_is_held():
+    for clue in (("two", "4"), ("two", "3,4")):
+        assert "counts" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\n", clues={**SHARED, "4-across": clue})[1]
+    assert "no light" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\n", clues={**SHARED, "9-across": ("two", "3")})[1]
+    lost = {k: c for k, c in SHARED.items() if k != "5-across"}
+    assert "2 lights have no clue" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\n", clues=lost)[1]
+    told = page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\nunclued 5A left, 5A right\n", clues=lost)[0]
+    assert by_label(told)["5A left"]["clue"] == {"missing": True} and faults(told) == []
+
+
+def test_a_page_that_counts_its_unclued_lights_says_of_no_line_how_many_answers_it_has():
+    p, why = page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\nunclued 2\n", clues=SHARED)
+    assert not why and not any("answers" in i for i in p["offGrid"]) and faults(p) == []
+
+
+def test_two_readers_must_type_the_layout_alike():
+    for second in ({"parts": HALF_PARTS + "clues each\n"}, {"grid": HALVES.replace("r", ".")}, {"numbers": HALF_NUMBERS + "9 0 0\n"}):
+        assert "alike" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues shared\n", clues=SHARED, second=second)[1]
+    assert "no line of a .parts" in page(HALVES, HALF_NUMBERS, HALF_PARTS + "clues sheared\n")[1]
+    assert "in no part" in page(HALVES, HALF_NUMBERS, "part 0 0 3 3 left\nclues shared\n", clues=SHARED)[1]
+
+
+def test_a_filled_grid_gives_a_shared_line_both_answers():
+    p = shared()
+    lines = {"4A left": 1, "4A right": 1, "5A left": 2, "5A right": 2, "1D left": 3, "1D right": 3, "2D left": 4, "2D right": 4,
+             "3D left": 5, "3D right": 5}
+    rows = ["ABCDEF", "GHIJKL", "MNOPQR"]
+    fill = filled(p, rows, lines)
+    judged, problems = apply_solution.loose_fill(copy.deepcopy(p), fill)
+    assert problems == [], problems
+    assert fill["1-offgrid"]["answer"] == "GHIJKL" and fill["3-offgrid"]["answer"] == "AGMDJP"
+    wrong = filled(p, rows, {**lines, "4A left": 2, "5A left": 1})
+    assert any("does not name" in why for why in apply_solution.loose_fill(copy.deepcopy(p), wrong)[1])
+    assert "one for each of" in "\n".join(solve_packet.line_lines(p))
+
+
+def nests():
+    clues = {f"{n}-{way}": (f"{way} {n}", None) for way in ("across", "down") for n in (1, 2, 3)}
+    p, why = page(APART, NESTS, "part 0 0 3 3 A | names\npart 4 0 3 3 B | names\npaper white\nclues shared\n", clues=clues)
+    assert why is None, why
+    return p
+
+
+def test_diagrams_with_paper_between_print_numbers_of_an_order_of_their_own():
+    p = nests()
+    assert faults(p) == [] and p["blank"] == ["...o..."] * 3
+    assert {"1A A", "3A B", "3D A"} <= set(by_label(p)) and all(i["answers"] == 2 for i in p["offGrid"])
+    plain = copy.deepcopy(p)
+    del plain["numberedParts"][0]["prints"]
+    assert any("do not run 1, 2, 3" in why for why in faults(plain))
+    twice = copy.deepcopy(p)
+    twice["squareLabels"][2][0] = "2"
+    assert any("name each of its lights once" in why for why in faults(twice))
+
+
+def test_the_print_beside_a_diagram_stands_on_white_paper():
+    grid = "#######\n" + APART
+    numbers = "Fore 0 0\nAft 0 4\n" + "".join(f"{n} {int(y) + 1} {x}\n" for n, y, x in map(str.split, NESTS.splitlines()))
+    clues = {f"{n}-{way}": ("c", None) for way in ("across", "down") for n in (1, 2, 3)}
+    parts = "part 0 1 3 3 Fore | names\npart 4 1 3 3 Aft | names\nclues shared\n"
+    p, why = page(grid, numbers, parts + "paper white\n", clues=clues)
+    assert not why and faults(p) == [] and p["squareLabels"][0][4] == "Aft" and typed.blank_line(p) is None
+    black = page(grid, numbers, parts, clues=clues)[0]
+    assert any("nor on white paper" in why for why in faults(black))
+
+
+def three():
+    p, why = page("...#...#...\n" * 3, LETTERS, THREE + "clues split\n", loose=SPLIT)
+    assert why is None, why
+    return p
+
+
+def test_three_diagrams_the_last_with_its_bars_left_out():
+    p = three()
+    assert faults(p) == []
+    assert [i["label"] for i in p["offGrid"]] == [n for n in "ABCabc" for _ in range(3)]
+    assert {"A one", "a one", "C two", "three: row 1", "three: column 3"} <= set(by_label(p))
+    lines, rows = {}, ["ABC#DEF#1JK", "GHI#JKL#2MN", "OPQ#RST#3UV"]
+    for k, name in enumerate("ABCabc"):
+        lines.update({f"{name} one": 3 * k + 1, f"{name} two": 3 * k + 2})
+    fill = filled(p, rows, lines)
+    solved = copy.deepcopy(p)
+    for e in solved["entries"]:
+        given = fill[f"{e['number']}-{e['direction']}"]
+        e["solution"] = given["answer"]
+        if "line" in given:
+            e["clue"] = {"lines": [given["line"]]}
+    down = {"a": "123", "b": "JMU", "c": "KNV"}
+    across = {"A": "JK", "B": "MN", "C": "UV"}           # a bar after the first square of each row
+    for k, item in enumerate(solved["offGrid"], 1):
+        held = [e["solution"] for e in solved["entries"] if e["clue"]["lines"] == [k]]
+        item["solution"] = held[0] if held else {**across, **down}[item["label"]]
+    assert faults(solved) == [], faults(solved)
+    solved["offGrid"][2]["solution"] = "KJ"
+    assert any("no light names this line" in why for why in faults(solved))
+    solved["offGrid"][2]["solution"] = "123"                # reads down, and A is an across clue
+    assert any("no light names this line" in why for why in faults(solved))
+    assert "whole rows and columns" in "\n".join(solve_packet.line_lines(p))
+
+
+def test_a_split_line_has_a_clue_for_each_diagram():
+    assert "is not 3 clues" in page("...#...#...\n" * 3, LETTERS, THREE + "clues split\n", loose=SPLIT.replace(" : rB", ""))[1]
+
+
+GROUPS = "".join(f"# GROUP {g}: {way}\n" + "".join(f"- [{n}] clue {g}{n} (3)\n" for n in names)
+                 for g in "XY" for way, names in (("Across", "145"), ("Down", "123")))
+SEQUENCE = "1 0 0\n2 0 1\n3 0 2\n4 1 0\n5 2 0\n1 0 4\n2 0 5\n3 0 6\n4 1 4\n5 2 4\n"
+
+
+def test_a_line_for_each_like_numbered_light_in_two_groups():
+    parts = "part 0 0 3 3 L\npart 4 0 3 3 R\nclues each\n"
+    p, why = page(APART, SEQUENCE, parts, loose=GROUPS)
+    assert not why and faults(p) == [] and "blank" not in p and len(p["offGrid"]) == 12
+    lights = puzzle_integrity.light_cells(puzzle_integrity.grid_of(p))
+    assert [e["label"] for e in grid_parts.choices(p, lights)[8]] == ["4A L", "4A R"]
+    assert "no clue" in page(APART, SEQUENCE, parts, loose=GROUPS.replace("- [5] clue Y5 (3)\n", ""))[1]
+    assert "more clues than lights" in page(APART, SEQUENCE, parts, loose=GROUPS + "- [3] another (3)\n")[1]
+
+
+def test_a_run_of_two_with_no_clue_is_no_light():
+    grid = "...#...\n#..##..\n...#...\n"
+    numbers = "1 0 0\n2 0 1\n3 0 2\n4 2 0\n1 0 4\n2 0 5\n3 0 6\n4 2 4\n"
+    lines = "".join(f"# {way}\n" + "".join(f"- [{n}] x (3)\n- [{n}] y (3)\n" for n in names)
+                    for way, names in (("Across", "14"), ("Down", "23")))
+    # 1 down is one square here, so the page prints no light down from 1
+    p, why = page(grid, numbers, "part 0 0 3 3 L\npart 4 0 3 3 R\nclues each\n", loose=lines)
+    assert not why, why
+    assert p["unnumberedRuns"] == [{"x": 1, "y": 1, "direction": "across"}, {"x": 5, "y": 1, "direction": "across"}]
+    assert faults(p) == [], faults(p)
+
+
+def test_a_name_one_light_has_keeps_its_clue_and_the_rest_are_told_unclued():
+    numbers = "A 0 0\na 0 0\nb 0 1\nc 0 2\nB 1 0\nC 2 0\nD 0 4\nd 0 4\ne 0 5\nf 0 6\nE 1 4\nF 2 4\n"
+    parts = "part 0 0 3 3 1 | names\npart 4 0 3 3 2 | names\npaper white\nclues each\nunclued "
+    p, why = page(APART, numbers, parts + "B 1, C 1, a 1, b 1, c 1, E 2, F 2, d 2, e 2, f 2", loose="- [A] = D + 1\n- [D] = 2A\n")
+    assert not why and "offGrid" not in p and "looseClues" not in p and faults(p) == [], (why, p and faults(p))
+    assert by_label(p)["A 1"]["clue"]["text"] == "= D + 1" and by_label(p)["f 2"]["clue"] == {"missing": True}
+    assert "no light" in page(APART, numbers, parts + "B 1, Q 1", loose="- [A] = D + 1\n- [D] = 2A\n")[1]
+
+
+def test_rows_and_columns_named_on_the_paper_beside_a_diagram():
+    numbers = "a 0 1\nb 0 2\nc 0 3\nd 0 5\ne 0 6\nf 0 7\nA 1 0\nB 2 0\nC 3 0\nD 1 4\nE 2 4\nF 3 4\nX 0 0\n"
+    parts = "part 1 1 3 3 one | nothing\npart 5 1 3 3 two | nothing\npaper white\nclues not entered\n"
+    said = "The lights merely indicate the ranks, and not their exact location."
+    grid = "########\n" + "#...#...\n" * 3
+    p, why = page(grid, numbers, parts, loose="- [A] a row (3)\n- [A] its suits\n- [X] a diagonal (3)\n", preamble=said)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    assert set(by_label(p)) == set("ABCDEFabcdef") and all(i["notEntered"] for i in p["offGrid"])
+    assert any("notEntered" in why for why in faults({**p, "preamble": "Made up."}))
+
+
+def test_lines_named_by_no_light_are_loose():
+    numbers = "Z 0 4\nz 0 4\ny 0 5\nx 0 6\nY 1 4\nX 2 4\n"
+    parts = "part 0 0 3 3 A | nothing\npart 4 0 3 3 B | names\npaper white\nclues loose\n"
+    p, why = page(APART, numbers, parts, loose="# Clues B\n- [I] Z + y\n- [II] 2X\n")
+    assert not why and faults(p) == [] and [i["label"] for i in p["offGrid"]] == ["I", "II"]
+    assert "A: row 1" in by_label(p) and "z B" in by_label(p)
+
+
+# ------------------------------------------------------------ the layers of a solid
+
+def solid(lines, letters):
+    """Two layers of 3x3 side by side, paper between, with `lines` ({number: (square, answer)}) and the grid's `letters`."""
+    names = [[""] * 7 for _ in range(3)]
+    for n, ((x, y), _) in lines.items():
+        names[y][x] = n
+    entries = open_grid.row_entries(["...#..."] * 3)
+    for e in entries:
+        e["solution"] = letters[e["position"]["y"]][e["position"]["x"]:][:3]
+    return {"dimensions": {"cols": 7, "rows": 3}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "block"},
+            "numberedParts": [{"name": "Top", "x": 0, "y": 0, "cols": 3, "rows": 3}, {"name": "Bottom", "x": 4, "y": 0, "cols": 3, "rows": 3}],
+            "blank": ["...o..."] * 3, "squareLabels": names, "entries": entries,
+            "offGrid": [{"label": n, "clue": {"text": "x"}, "solution": word} for n, (_, word) in lines.items()]}
+
+
+def test_an_answer_goes_through_the_layers_and_turns_at_a_fifth_letter_and_a_face():
+    p = solid({"1": ((0, 0), "CATS")}, ["CAT####", "       ", "       "])
+    ways = open_grid.block_layings(p, "CATS", (0, 0))
+    assert {(0, 0): "C", (1, 0): "A", (2, 0): "T", (2, 1): "S"} in ways      # along the top edge, then T and the face turn it
+    assert {(0, 0): "C", (1, 0): "A", (2, 0): "T", (6, 0): "S"} in ways      # or through to the layer below
+    assert {(0, 0): "C", (4, 0): "A", (4, 1): "T", (5, 1): "S"} in ways      # through first, then along
+    assert not any((1, 0) in way and (1, 1) in way for way in ways)          # A is no fifth letter, so it goes straight on
+    turned = open_grid.block_layings(p, "ECHO", (0, 0))
+    assert turned and all(len(way) == 4 for way in turned)
+    assert not any({(0, 0), (1, 0), (1, 1)} <= set(way) for way in open_grid.block_layings(p, "ACE", (0, 0)))
+
+
+def test_layers_are_parts_of_one_size_and_go_with_block_alone():
+    p = solid({"1": ((0, 0), "CATS")}, ["CAT   S", "       ", "       "])
+    for e in p["entries"]:
+        e["solution"] = None
+    assert puzzle_integrity.parts_faults(p) == [] and open_grid.faults(p) == []
+    assert puzzle_integrity.parts_faults({**p, "numberedParts": [p["numberedParts"][0], {**p["numberedParts"][1], "cols": 2}]})
+    assert open_grid.faults({**p, "openGrid": {"way": "straight"}})
+    assert open_grid.faults({k: v for k, v in p.items() if k != "numberedParts"})
+    assert "layers of a solid" in "\n".join(solve_packet.line_lines(p))
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

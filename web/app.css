@@ -429,6 +429,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.block.blank.ruled { box-shadow: none; }
 /* The edge lies over the gap round the square, above the next square's shadow, so that it is one unbroken line. */
 .cell.block.blank::after { content: ""; position: absolute; inset: -1px; z-index: 2; pointer-events: none; border: 0 solid var(--blockfill); }
+/* What the page prints on that paper beside a diagram: a row's name in the middle of its square, a heading running on. */
+.beside { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; color: var(--cellfg);
+  font-size: calc(var(--cellsize) * .5); white-space: nowrap; pointer-events: none; }
+.beside.heading { justify-content: flex-start; font-weight: 700; }
 /* The number a light goes round, in a square of its own. */
 .cell.block.hub { background: var(--cellbg); box-shadow: 0 0 0 1px var(--blockfill); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .hub-num { font-weight: 700; font-size: calc(var(--cellsize) * .5); }

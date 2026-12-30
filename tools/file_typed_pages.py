@@ -17,6 +17,8 @@
     <id>.figures   what the page prints beside its grid: a code square, jigsaw pieces. It, and what else a reader may type in
                    <id>.txt and <id>.loose of how a page prints its clues (names, headings, running text, verse, italics),
                    is typed_forms.py's: its notes say how each is written
+    <id>.parts     Listener: the diagrams of a page whose grid is several, and how its clues are shared out among their
+                   like-numbered lights; the page's <id>.grid and <id>.numbers then hold them all (parted_pages.py)
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
                    page the paper explains later, "solution note: [listener-1271] ..." (later_note, one_square_puzzle)
@@ -135,6 +137,7 @@ import enumeration
 import file_held_copies as held_copies
 import json_merge
 import paper_notes
+import parted_pages
 import renamed_ids
 import ring_lights as number_rings
 import saved_scans
@@ -4160,7 +4163,11 @@ def blank_line(puzzle):
     for axis, way, what, n in (("y", "down", "row", size["rows"]), ("x", "across", "column", size["cols"])):
         lit = {e["position"][axis] + i for e in puzzle["entries"]
                for i in range(e["length"] if e["direction"] == way else 1)}
-        if bare := sorted(set(range(n)) - lit):
+        # the paper between or beside the diagrams of a grid in parts (numberedParts) is no part of any
+        off = set(range(n)) if "numberedParts" in puzzle else set()
+        for p in puzzle.get("numberedParts") or ():
+            off -= set(range(p[axis], p[axis] + p["rows" if axis == "y" else "cols"]))
+        if bare := sorted(set(range(n)) - lit - off):
             return f"held: no white cell in {what} {bare[0] + 1} of the grid"
     return None
 
@@ -7461,10 +7468,19 @@ def file_lists(args):
             return None, why
         if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened:
             return edge_puzzle(fgl, reading, typed, layout, shapes)
+        layers = opened.get(f"listener-{number}", ("", ""))[1] == "block"
+        if layers:
+            told, why = parted_pages.layout([args.lists / f"listener-{number}.{name}" for name in sorted(typed)])
+            if not told:
+                return None, why or "held: the layers of a solid want each reader's .parts"
+            layout = dict.fromkeys(typed, (told[1], parted_pages.numbers_in(told[0], told[2]), {}))
         puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
                            opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"), shapes.get("edgeLabels"))
         if not why and printed:
             puzzle["figures"] = [typed_forms.as_printed(f, puzzle.get("preamble") or "") for f in printed]
+        if not why and layers:
+            keys, why = parted_pages.frame(told[1], told[2], told[0])
+            puzzle.update(keys or {})
         if not why and (seen_squares := marks.get(f"listener-{number}")):
             shapes["marked"], why = marked_squares(seen_squares, len(layout[min(layout)][0][0]), len(layout[min(layout)][0]))
             if not why:
@@ -8265,7 +8281,8 @@ def main(argv=None):
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         white = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("blank")
-        if why := next(filter(None, (outline_unheld(g, white) for g in typed.values())), None):
+        parted, why = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])
+        if why := why or not parted and next(filter(None, (outline_unheld(g, white) for g in typed.values())), None):
             row["result"] = why
             return
         if away and not grids:
@@ -8329,6 +8346,23 @@ def main(argv=None):
             joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
+        if parted:
+            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble)
+            why = why and f"held: a grid in parts: {why}"
+            if not why and (second or told):
+                why = "held: a grid in parts: a second clue at a light, or a fault told of the page, would be lost"
+            if not why:
+                bare = {*bare, *(held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"])}
+                asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
+                                               for e in puzzle["entries"]]}
+                listed = {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
+                                      for k, c in laid["clues"].items()]}
+                why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble) or unwhole(fgl.fa, asked, bare)
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, {}, {})
+            return
         if loose and carried and all(map(label_lights, loose)):
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \

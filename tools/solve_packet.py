@@ -21,6 +21,7 @@ import clues_only
 import damaged_print
 import definitions
 import full_squares
+import grid_parts
 import open_grid
 import paper_notes
 import preamble_grants
@@ -35,6 +36,7 @@ import groups
 from groups import entry_id
 import source_rows
 from provenance import model_partial, partial_lights, printed_answers
+from reconstruct_grid import grid_of, light_cells
 
 
 def crossing_map(entries):
@@ -217,6 +219,10 @@ OPEN_WAYS = {
     "own": "Each answer starts in the square of its number, and each line says which of two ways it goes. Up: in one straight line, "
            "up or up at 45 degrees, not past an edge. Down: from square to touching square, sideways, down or down aslant, never "
            "upwards, no square twice.",
+    "block": "The grid's parts are the layers of a solid, in order, a square of one behind the same square of the next. Each answer "
+             "starts in the square of its number and goes from square to square parallel to the solid's edges, in one of six "
+             "directions, through the layers too, never twice through one square. After a letter whose value (A=1, B=2 ...) divides "
+             "by 5, and where its next step would leave the solid, it turns 90 degrees; anywhere else it goes straight on.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
 #: Where the page prints no number and its clues name their squares.
@@ -290,6 +296,20 @@ def open_way(puzzle):
     return said
 
 
+def part_lines(puzzle):
+    """What a grid of several diagrams (`numberedParts`) says of its lines: which lights each may be for, by its name."""
+    may = grid_parts.choices(puzzle, light_cells(grid_of(puzzle)))
+    out = [f"  The grid is {len(puzzle['numberedParts'])} diagrams side by side ({', '.join(p['name'] for p in puzzle['numberedParts'])}), "
+           "and lights of one name stand in several of them. By the lines' names:"] if may else []
+    out += [f"    line {k}: " + (f"{item['answers']} answers, one for each of " if (item := puzzle["offGrid"][k - 1]).get("answers") else "for one of ")
+            + ", ".join(f"{entry_id(e)} [{e['label']}]" for e in lights) for k, lights in may.items()]
+    if left := [p["name"] for p in grid_parts.open_parts(puzzle)]:
+        out.append(f"  The page leaves the bars of {', '.join(left)} out, for you to find, so its lights below are its whole rows and "
+                   "columns. Fill those with every letter and name no \"line\" for them; a clue line that is answered there gives its "
+                   "answer as \"<its place in this list>-offgrid\", and it must read along one of those rows or columns.")
+    return out
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
@@ -340,6 +360,8 @@ def line_lines(puzzle):
                       if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
     if traced:
         return [*out, ""]
+    if "numberedParts" in puzzle:
+        out[1:1] = part_lines(puzzle)
     bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 

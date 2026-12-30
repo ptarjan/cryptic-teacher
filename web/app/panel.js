@@ -3,7 +3,8 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
 import { annOf, entryKey, holderOf, nameless, shownName } from "./entry.js";
-import { clueText } from "./marks.js";
+import { clueText, plainClueHTML } from "./marks.js";
+import { lineGoes, linesOf } from "./parts.js";
 import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
@@ -72,10 +73,21 @@ import { panelView, settleAsk } from "./panelview.js";
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
         clean ? "Solved with no hints at all" : "Solved"}">${clean ? "★" : "✓"}</span>`;
     }
+    const goes = e.offGrid && !isEntrySolved(e) && S.P.numberedParts ? lineGoes(e) : "";
+    if (goes) clueLine += `<span class="muted">(${esc(goes)}) </span>`;
     // A light with a clue of its own that a line names too (Listener 1429's 33) is said to answer both.
     if (!e.offGrid && !e.clue.lines && linesHTML(e)) clueLine += `<span class="muted">(also in ${linesHTML(e)}) </span>`;
     if (holder !== e && !nameless(e)) clueLine += `<span class="muted">(one answer whose letters are divided between ${shownName(e)} and ${shownName(holder)}; its clue is printed at ${shownName(holder)} and shown here) </span>`;
     return clueLine;
+  }
+
+  // The clue lines of a light's name, in a grid of several diagrams that have lights of one name.
+  function likeNamed(e, lines) {
+    const said = lines.map((o) => `<br><b>${esc(o.label)}</b> ${plainClueHTML(o)}`).join("");
+    return lines.length === 1 && lines[0].answers > 1
+      ? `One clue leads to the answers of ${lines[0].answers} lights of this name, and which goes here is part of the puzzle:${said}`
+      : `${lines.length === 1 ? "This clue is for this light or another" : `One of these ${lines.length} clues may be for this light`
+      }, and finding which is part of the puzzle:${said}`;
   }
 
   // A clue with no hints of ours: why.
@@ -89,6 +101,7 @@ import { panelView, settleAsk } from "./panelview.js";
         its words, so we have neither the clue nor its answer.${canCheck() ? " You can still check and reveal every other clue." : ""}</p></div>`
         : silence === "loose"
         ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
+          : linesOf(e).length ? likeNamed(e, linesOf(e))
           : S.P.openGrid && S.P.openGrid.way === "value"
           ? "Each square takes one letter, worked out from the two answers of the clue with its number."
           : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
