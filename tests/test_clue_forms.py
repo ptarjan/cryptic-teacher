@@ -96,6 +96,12 @@ for want in ("In the preamble, after 'as here:', it prints this diagram", "1:C |
 check("an example is not said to be the solver's", told.count("for the solver to fill") == 1)
 check("the packet says bars are left out", "for the solver to add" in "\n".join(solve_packet.bar_lines({"barsToAdd": True}))
       and solve_packet.bar_lines({}) == [])
+LINKED = {"entries": [{"number": 3, "direction": "across", "group": ["3-across", "7-down"]}, {"number": 7, "direction": "down"},
+                      {"number": 12, "direction": "across", "group": ["12-across", "7-down"]}]}
+check("the packet says where two linked answers share a light", solve_packet.shared_link(LINKED, LINKED["entries"][0])
+      == "    its answer runs through 3-across + 7-down; 7-down also ends the answer clued at 12-across"
+      and solve_packet.shared_link(LINKED, LINKED["entries"][1]) is None
+      and solve_packet.shared_link({"entries": LINKED["entries"][:2]}, LINKED["entries"][0]) is None)
 marks = "\n".join(solve_packet.marked_lines({"marked": [
     {"x": 0, "y": 0, "stroke": "/", "split": True}, {"x": 2, "y": 1, "text": "*", "shaded": True}, {"x": 1, "y": 1}, {"x": 3, "y": 0, "stroke": "\\"}]}))
 check("the packet tells the squares the page marks, and those it splits apart", all(want in marks for want in (

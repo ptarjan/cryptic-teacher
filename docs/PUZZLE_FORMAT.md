@@ -742,7 +742,9 @@ tree.
   own label says, and has its row in `tools/data/paper_error_notes.json`. A light the page prints nothing for, neither words nor "See 14", is
   `{"missing": true}` in its leader's group: Listener 650 heads one clue "14 and 15." and has no line for 15. No pointer is
   written for it, and the app's list says whose answer it is part of. It may be in two groups, as the leaders' own heads name it
-  (Listener 3796's 4-down, in the chains from 1-across and from 19-down); a light whose line names one leader may not.
+  (Listener 3796's 4-down, in the chains from 1-across and from 19-down); a light whose line names one leader may not. Two clues headed
+  "3, 7" and "12, 7" over a "See 3 and 12" at 7 down (Listener 2852) are typed so: `A 3 (3, 7) the clue (3,5)`, `A 12 (12, 7) the clue (4,5)`,
+  `D 7 See 3 and 12.`
   `tools/file_typed_pages.py --told` files both: `"groups"`, and `"silent"`, the lights someone looked for on the whole
   page and saw no line for. A filing that lost the link is mended by
   `tools/link_see_pointers.py` on one of five proofs: the leader's count cuts the lights (`count`), the
@@ -1209,7 +1211,8 @@ tree.
   or `# diagram NAME` (`# diagram [to fill] NAME`), rows as a code's with `4:R` for a number and `(R)` for a circle, then `bars: .r.` a row and
   `shaded: 0,1`; or `# sketch NAME`, then `size: 4 3`, `line: 0,0 4,3 dashed arrow`, `circle: 2,1.5 0.5` and `word: 2,1.5 A`; and `after: as shown here:`
   under any of them that is printed inside the preamble. An `<id>.figures` alone, with `--replace`,
-  puts its figures on a puzzle already filed.
+  puts its figures on a puzzle already filed. In `<id>.loose`, a list of clues with no numbers under its title (Listener 3591's misprinted
+  definitions, 3519's Set A and Set B): `# Set A`, then a line `- the clue (5)` for each, the numbered clues, if any, in `<id>.txt`.
 - `barsToAdd`: `true` where the page leaves bars of its grid for the solver to add and its preamble says so (`added_bars_faults`). `bars`
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
   saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too

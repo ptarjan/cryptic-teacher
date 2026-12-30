@@ -305,6 +305,35 @@ def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
     assert loose_misfit(said, lines(0, 0, 0), [5] * 5) is None and loose_misfit(said, lines(0, 0, 0), [5] * 7)
 
 
+def test_titled_lists_with_no_numbers_build(tmp_path):
+    import file_gale_listener as fgl
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+
+    def built(text, clues, preamble):
+        for n in "ab":
+            (tmp_path / n).mkdir(exist_ok=True)
+            (tmp_path / n / "p.loose").write_text(text, encoding="utf-8")
+        lines, why = typed.loose_lines({n: tmp_path / n for n in "ab"}, {}, "p")
+        assert why is None, why
+        grid, why = typed.loose_grid(fgl, [], {}, {"a": rows, "b": rows}, clues, None, preamble)
+        assert why is None, why
+        laid = {"id": "listener-0", "number": 1, "name": "n", "date": HELD["date"], "source": HELD["source"],
+                "clues": {k: {"text": t, "enumeration": n} for k, (t, n) in clues.items()}}
+        page = {**typed.loose_puzzle(fgl, laid, grid, lines), "preamble": preamble}
+        bare = [e["length"] for e in page["entries"] if "lines" in e["clue"]]
+        return page, loose_misfit(preamble, lines, bare), puzzle_integrity.loose_faults(page)
+    # misprinted definitions with no number and no count, a list of their own beside the numbered clues (Listener 3591)
+    page, misfit, faults = built("# MISPRINTED DEFINITIONS\n- Fat animal\n- Sort drink\n- Ship of the dessert\n", {
+        "1-across": ("One", "5"), "4-across": ("Two", "5"), "1-down": ("Three", "5")},
+        "Definitions of the other three, each misprinted, are listed below in no order.")
+    assert (misfit, faults) == (None, []) and page["offGrid"][0] == {"heading": "MISPRINTED DEFINITIONS", "clue": {"text": "Fat animal"}}
+    assert "no line named yet: 5-across, 2-down, 3-down" in "\n".join(solve_packet.line_lines(page))
+    # every clue in one of two sets, none with a number (Listener 3519)
+    page, misfit, faults = built("# Set A\n- Fat animal (5)\n- Sort drink (5)\n- Ship (5)\n# Set B\n- Fish (5)\n- Bird (5)\n- Tree (5)\n",
+                                 {}, "The clues are in two sets of three, in no order.")
+    assert (misfit, faults) == (None, []) and [o.get("heading") for o in page["offGrid"]] == ["Set A", None, None, "Set B", None, None]
+
+
 def test_the_flags_keys_are_refused_without_it():
     plain = made(own_clues)
     del plain["looseClues"], plain["offGrid"]

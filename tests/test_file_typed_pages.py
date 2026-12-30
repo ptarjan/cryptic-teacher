@@ -1108,6 +1108,18 @@ def test_a_light_two_links_take_names_both_their_leaders():
                             {"26-across": ("See 8D and 43A.", None)}) == ["26-across"]
 
 
+def test_two_typed_labels_may_end_on_one_light():
+    # Listener 2852: "3, 7" and "12, 7", and 7 down points at both
+    clues = {"3-across": ("(3, 7) First", "3,5"), "12-across": ("(12, 7) Second", "4,5"), "7-down": ("See 3 and 12.", None)}
+    laid = typed.listener_reading({"clues": {}}, clues, set(), {"3-across": 3, "12-across": 4, "7-down": 5})["clues"]
+    groups = {k: c["group"] for k, c in laid.items() if c.get("group")}
+    assert groups == {"3-across": ["3-across", "7-down"], "12-across": ["12-across", "7-down"]}
+    assert laid["3-across"]["text"] == "First" and laid["7-down"]["text"] == "See 3 and 12."
+    assert typed.overlinked(groups, clues) == []
+    del clues["7-down"]     # a page that prints no line for 7 says so under --told's "silent"
+    assert typed.overlinked(groups, clues) == ["7-down"] and typed.overlinked(groups, clues, ["7-down"]) == []
+
+
 def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
     rows = ["...", "...", "..."]
     numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}

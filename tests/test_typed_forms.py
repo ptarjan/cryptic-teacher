@@ -169,8 +169,16 @@ LETTERED = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): "B"}
 _, p, why = named("MORE", "B", LETTERED)
 check("a light is laid from the letter that names it", not why and p["squareLabels"][2] == ["B", "", ""] and [
     (e["label"], e["position"], e["length"]) for e in p["entries"] if "label" in e] == [("B", {"x": 0, "y": 2}, 3)])
+check("a letter in brackets is a light's name where the page's numbers have it", page(
+    *[{".txt": line("5-across", "[R] "), ".numbers": "1 0 0\nR 2 0\n"}] * 2)[1].get(("name", "5-across")) == "R")
 check("a letter no light starts at holds the page", "starts at the letter C" in str(named("MORE", "C", LETTERED)[2]))
 
+
+# four sections, each with its heading, and a coded pair before each clue (Listener 2999)
+sections = [("SECTION A", ["1-across", "4-across"]), ("SECTION B", ["5-across"]), ("SECTION C", ["1-down", "2-down"]), ("SECTION D", ["3-down"])]
+p, why = laid("\n".join(f"# {name}\n" + "\n".join(line(k, "[. . = MN] ") for k in ids) for name, ids in sections))
+check("sections with a coded pair at each clue are groups of coded clues", not why
+      and [(g["heading"], g["lights"]) for g in p["clueGroups"]] == sections and all(e["clue"]["coded"] == "MN" for e in p["entries"]))
 
 # --- running text, verse, italics ---
 p, why = laid("## running text\n" + PLAIN)

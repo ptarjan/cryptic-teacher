@@ -324,6 +324,17 @@ def damaged(puzzle):
             **clue_cutoff.suspects(puzzle)}
 
 
+def shared_link(puzzle, entry):
+    """What the packet adds at a linked clue one of whose lights ends another linked answer too (Listener 2852), or None: each
+    clue's "See 3 and 12" pointer stands at that light alone, and neither leader says it is shared."""
+    group = entry.get("group") or []
+    others = {g: entry_id(e) for e in puzzle["entries"] if e is not entry for g in (e.get("group") or [])[1:] if g in group[1:]}
+    if not others:
+        return None
+    return (f"    its answer runs through {' + '.join(group)}; "
+            + "; ".join(f"{light} also ends the answer clued at {head}" for light, head in others.items()))
+
+
 def packet(puzzle):
     lines = [
         f"{puzzle['name']} — setter {puzzle.get('setter') or 'unknown'}",
@@ -376,6 +387,8 @@ def packet(puzzle):
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
         printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
         lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
+        if said := shared_link(puzzle, e):
+            lines.append(said)
         if coded := e["clue"].get("coded"):
             lines.append(f"    printed before it: {'. ' * len(coded)}= {coded} (the letters in code, blanks for the plain ones)")
         if "printedNumber" in e:
