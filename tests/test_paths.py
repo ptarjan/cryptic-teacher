@@ -742,6 +742,15 @@ check("bars to add stand where the preamble speaks of them", shape_faults(
     barsToAdd=True, preamble="Twenty-two bars have been omitted.") == ([], []) == shape_faults(barsToAdd=True, preamble="Solvers must add the bars."))
 check("... and not where it does not, nor on a board", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble="Solve the bar bill.")[0])
       and pi.added_bars_faults({"barsToAdd": True, "preamble": "Add bars.", "board": {}}) == ["`barsToAdd` on a `board`"])
+for said in ("Bars (which show 180-degree symmetry) and numbers need not be included in submissions.", "Bars and numbers are not required.",
+             "The grid pattern, which has 180-degree symmetry, must be shown but cell numbers are optional."):
+    check(f"bars are the solver's: {said}", shape_faults(barsToAdd=True, preamble=said) == ([], []))
+for said in ("Numbers need not be included in submissions.", "The bars are printed. Numbers are not required.", "The grid pattern has 180-degree symmetry.",
+             "One letter must be shown in each cell."):
+    check(f"no bars are the solver's: {said}", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble=said)[0]))
+check("blank cells the solver may show are squares to black out", shape_faults(
+    blocksToAdd=True, preamble="Solvers may present blank cells however they see fit.") == ([], []))
+check("cells left blank by the page are not", "speaks of no squares" in str(shape_faults(blocksToAdd=True, preamble="Two blank cells hold a name.")[0]))
 check("a page may call them heavy lines, to be marked or discovered", all(pi.ADDS_BARS.search(said) for said in (
     "The ends are to be marked by heavy lines.", "Bars must be marked.", "The bars are to be discovered.", "Solvers must use bars to partition it.")))
 check("blocks to add stand where the preamble speaks of squares to black out", all(

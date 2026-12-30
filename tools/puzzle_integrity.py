@@ -2510,11 +2510,17 @@ def dotted_faults(puzzle, white):
 #: Older pages call them heavy lines ("the limits of each light are to be marked by heavy lines", Listener 1186).
 #: Listener 3674 names no bars: "Appropriate additional delineation must be undertaken by the solver to complete the grid".
 _BARS, _ADDED = r"\b(?:bars?|(?:heavy|thick)\s+lines?)\b", r"\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|discover|mark|partition|plac|fill"
-ADDS_BARS = re.compile(rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
+#: Or the page says only what the solver's own bars need not do: "Bars ... and numbers need not be included in solvers' submissions",
+#: "Bars and numbers are not required" (Listeners 4215, 4311), or that its pattern goes in: "The grid pattern ... must be shown" (4144).
+_NOT_ASKED = (r"\b(?:need\s+not\s+be\s+(?:included|shown|submitted|entered|drawn)|(?:is|are)\s+not\s+(?:required|needed|necessary)|"
+              r"(?:is|are)\s+optional)\b")
+ADDS_BARS = re.compile(rf"\bbars?\b[^.;]{{0,90}}{_NOT_ASKED}|\bgrid\s+pattern\b[^.;]{{0,90}}\bmust\s+be\s+(?:shown|drawn|entered)\b|"
+                       rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
                        rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b|\badditional\s+delineation\b", re.IGNORECASE)
 #: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
-#: symmetrically", "add the missing blocks", "complete the columns using bars and black squares".
-ADDS_BLOCKS = re.compile(rf"\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
+#: symmetrically", "add the missing blocks", "complete the columns using bars and black squares", "solvers may present blank cells
+#: however they see fit" (Listener 4311).
+ADDS_BLOCKS = re.compile(rf"\b(?:present|show|mark|indicate)\s+(?:the\s+)?(?:blank|unused)\s+(?:cells?|squares?)\b|\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
                          rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b|"
                          rf"(?:{_ADDED})|\bcomplet|\bus(?=e|ing))\w*\b[^.;]{{0,90}}\bblack\s+squares?\b", re.IGNORECASE)
 

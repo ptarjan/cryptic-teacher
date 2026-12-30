@@ -1631,7 +1631,7 @@ tree.
   under any of them that is printed inside the preamble. There too, `# art` has the shapes of `drawn`, each a line of JSON, or the second reader's `same`. An `<id>.figures` alone, with `--replace`,
   puts its figures and its art on a puzzle already filed. In `<id>.loose`, a list of clues with no numbers under its title (Listener 3591's misprinted
   definitions, 3519's Set A and Set B): `# Set A`, then a line `- the clue (5)` for each, the numbered clues, if any, in `<id>.txt`.
-- `barsToAdd`: `true` where the page leaves bars of its grid for the solver to add and its preamble says so (`added_bars_faults`). `bars`
+- `barsToAdd`: `true` where the page leaves bars of its grid for the solver to add and its preamble says so (`added_bars_faults`), if only by what he need not send in ("Bars and numbers are not required", Listener 4311) or by the pattern he must ("The grid pattern ... must be shown", 4144). `bars`
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
   saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too
   (Listener 3624), and one with every light's bars, to which others are added at the end, a plain puzzle.
