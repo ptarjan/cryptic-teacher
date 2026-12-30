@@ -37,16 +37,23 @@
    "10-across": {
     "answer": "EDGE",
     "sure": 40,
-    "flag": true
+    "flag": true,
+    "now": "IDLE"
    },
    "24-down": {
     "answer": "WEST",
     "sure": 35,
-    "flag": true
+    "flag": true,
+    "now": "WEST"
    },
    "26-across": {
     "answer": "DEPOSITS",
     "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "STRAND",
+    "sure": 96,
     "flag": false
    }
   }
@@ -135,7 +142,41 @@
    "group": [
     "2-down",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrongly lie on bed — one's this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly says the letters are not in their right places, so they must be put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lie on bed",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sluggard stays under the covers when there is work to be done.",
+     "walkthrough": "The whole clue does double duty: read straight, it describes the sort of person who lies in when they should be up.",
+     "definitionFit": "Someone who stays in bed when they ought to be up is thoroughly lazy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Wrongly"
+    }
+   }
   },
   {
    "number": 3,
@@ -510,7 +551,8 @@
    "length": 4,
    "clue": {
     "text": "See 2"
-   }
+   },
+   "solution": "IDLE"
   },
   {
    "number": 11,
@@ -762,15 +804,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ring, gold, found in the 16 grass? Wonderful!",
+    "text": "Ring, gold, found in the grass? Wonderful!",
     "enumeration": "6"
    },
    "solution": "HOORAY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Ring, gold, found in the 16 grass? Wonderful!' O + OR in HAY gives HOORAY, but 'the 16' has no job: 16 down is ADELAIDE, which does not lead to HAY, so '16' may be an OCR misread of another word. It needs reading off the page.",
-    "clue": "Ring, gold, found in the 16 grass? Wonderful!",
-    "answer": "HOORAY",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wonderful!",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 12,
+       "note": "something found in a place is surrounded by it, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the grass",
+       "at": 21,
+       "gives": "HAY",
+       "note": "hay is grass that has been cut and dried"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ring",
+         "at": 0,
+         "gives": "O",
+         "note": "a ring is a circle, the shape of the letter O"
+        },
+        {
+         "words": "gold",
+         "at": 6,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is delighted to spot lost jewellery lying on the lawn.",
+     "walkthrough": "'Ring, gold' looks like one piece of jewellery; the comma splits it into two separate items.",
+     "definitionFit": "Both are exclamations of delight at good news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -1297,7 +1385,36 @@
    "group": [
     "24-across",
     "24-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The legendary US",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reverse",
+     "reading": "WILD + WEST",
+     "parts": [
+      {
+       "words": "recipe for stew",
+       "at": 17,
+       "note": "a recipe says how to make something: here the first word tells you to disorder the second, and the result is 'stew'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous American dish has its cooking instructions sought.",
+     "walkthrough": "The clue works backwards: the answer itself is the instruction, and 'stew' is what comes of following it.",
+     "definitionFit": "The American frontier of cowboys and outlaws is a place of legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stew"
+    }
+   }
   },
   {
    "number": 24,
@@ -1309,7 +1426,8 @@
    "length": 4,
    "clue": {
     "text": "See 24 across"
-   }
+   },
+   "solution": "WEST"
   },
   {
    "number": 25,
@@ -1320,15 +1438,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Piece of rope used for ron by sea?",
+    "text": "Piece of rope used for road by sea?",
     "enumeration": "6"
    },
    "solution": "STRAND",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Piece of rope used for ron by sea?' STRAND fits as a piece of rope and as a beach, but 'ron' is garbled and may be 'fun' or 'run', which changes the second definition. It needs reading off the page.",
-    "clue": "Piece of rope used for ron by sea?",
-    "answer": "STRAND",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of rope",
+      "at": 0,
+      "meaning": "a rope is made of several lengths of fibre twisted together, and this is one of them"
+     },
+     {
+      "text": "used for road by sea?",
+      "at": 14,
+      "meaning": "a word for the shore, also found in the names of streets, such as the famous one in central London that once ran beside the Thames"
+     }
+    ],
+    "explanation": {
+     "surface": "A length of cordage is put to work on a coastal route.",
+     "walkthrough": "The question mark covers the seaside road: the word means a beach, and it also names streets, as in London.",
+     "definitionFit": "One of the twisted lengths that make up a rope; also a shore, and a name given to roads that run beside water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "road"
+    }
    }
   },
   {
