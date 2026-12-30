@@ -28,8 +28,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "33 entries, 80 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "BLOT",
+    "sure": 93,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "DUCATS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "DUCKS",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SAMBO",
+    "sure": 88,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "FORMS",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +75,79 @@
    "clue": {
     "text": "Parasites are smart saying — to lose a little weight gets a little weight back!",
     "enumeration": "6"
+   },
+   "solution": "EPIZOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Parasites",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 53,
+       "note": "getting something means having it added on, so another piece is attached"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to lose",
+         "at": 29,
+         "note": "losing something means it is taken away from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "smart saying",
+         "at": 14,
+         "gives": "EPIGRAM",
+         "note": "an epigram is a short, witty remark"
+        },
+        {
+         "words": "a little weight",
+         "at": 37,
+         "gives": "GRAM",
+         "note": "a gram is a small metric unit of weight"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 74,
+         "note": "going back means the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a little weight",
+         "at": 58,
+         "gives": "AOZ",
+         "note": "'a' stays as A, and OZ is the abbreviation for ounce"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sharp-witted hangers-on go on a diet that does not last.",
+     "walkthrough": "The same phrase is used for two different weights, one metric and one imperial, the second keeping its article.",
+     "definitionFit": "Epizoa are creatures such as lice that live on the outside of another animal's body and feed on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "smart"
+    }
    }
   },
   {
@@ -55,6 +161,91 @@
    "clue": {
     "text": "With a cargo boat — a tanker — I'm in trouble — a tank top has blown off.",
     "enumeration": "11"
+   },
+   "solution": "EMBARKATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a cargo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in trouble",
+       "at": 35,
+       "note": "being in trouble suggests disorder, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "has blown off",
+         "at": 59,
+         "note": "what has blown off is gone, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "boat",
+           "at": 13
+          },
+          {
+           "words": "a tanker",
+           "at": 20
+          },
+          {
+           "words": "I'm",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 48,
+           "gives": "A"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "top",
+             "at": 55,
+             "note": "the top of a word in a down clue is its first letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "tank",
+             "at": 50
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's master radios for help after an explosion on board.",
+     "walkthrough": "The two letters that go missing, one from 'a' and one from 'tank', need not stand side by side in the words that lose them.",
+     "definitionFit": "The word can mean the thing put on board as well as the act of loading, so it fits a ship taking on goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -68,6 +259,45 @@
    "clue": {
     "text": "Curt sarcastic speech is rude.",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rude",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Curt",
+       "at": 0,
+       "note": "curt means short, so the word is cut short by its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sarcastic speech",
+       "at": 5,
+       "gives": "IRONY",
+       "note": "irony is saying the opposite of what one means, often to mock"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Short, sneering remarks are bad manners.",
+     "walkthrough": "'Rude' has little to do with manners here: it means rough or harsh.",
+     "definitionFit": "Older dictionaries give rude, in the sense of harsh or rough, among the meanings of this word as an adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Curt"
+    }
    }
   },
   {
@@ -81,6 +311,53 @@
    "clue": {
     "text": "In South America they grow up secretly — on tick!",
     "enumeration": "5"
+   },
+   "solution": "OMBUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In South America they grow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 27,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "secretly",
+         "at": 30,
+         "gives": "SUB",
+         "note": "sub is Latin for under, as in 'sub rosa', meaning in secret"
+        },
+        {
+         "words": "tick",
+         "at": 44,
+         "gives": "MO",
+         "note": "a tick and a mo are both informal words for a moment"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "South American children come of age in hiding, living on credit.",
+     "walkthrough": "'On tick' means on credit in British slang, but the tick wanted is a brief moment.",
+     "definitionFit": "The ombu is a large South American tree with a thick trunk, common on the pampas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tick"
+    }
    }
   },
   {
@@ -94,6 +371,68 @@
    "clue": {
     "text": "Disclosures made by a spy collapse — that's not the usual ending.",
     "enumeration": "11"
+   },
+   "solution": "APOCALYPSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disclosures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made by",
+       "at": 12,
+       "note": "being made by these words means being built out of their letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "that's not",
+         "at": 37,
+         "note": "what is not there has to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a spy collapse",
+         "at": 20
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "ending",
+           "at": 58,
+           "note": "the ending of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "usual",
+           "at": 52
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret agent breaks down and tells all, which is not how such stories finish.",
+     "walkthrough": "'Collapse' looks like the signal to rearrange, but its own letters are needed.",
+     "definitionFit": "An apocalypse is a revelation, from the Greek for uncovering, so the plural means things revealed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "collapse"
+    }
    }
   },
   {
@@ -107,6 +446,39 @@
    "clue": {
     "text": "Society, being superior, has a late meal.",
     "enumeration": "6"
+   },
+   "solution": "SUPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a late meal",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Society",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "being superior",
+       "at": 9,
+       "gives": "UPPER",
+       "note": "something superior is higher in place or rank, so upper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The upper classes, thinking themselves better than others, dine late.",
+     "definitionFit": "It is the meal eaten in the evening, often the last of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Society"
+    }
    }
   },
   {
@@ -120,6 +492,39 @@
    "clue": {
     "text": "The least tragic result of military methods.",
     "enumeration": "11"
+   },
+   "solution": "STRATEGICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of military methods",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "result",
+       "at": 17,
+       "note": "a result is an outcome, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "least tragic",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army's way of doing things has had one outcome less awful than the others.",
+     "definitionFit": "It is an adjective meaning to do with the planning and conduct of war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tragic"
+    }
    }
   },
   {
@@ -133,6 +538,47 @@
    "clue": {
     "text": "More than one ace in a suit — North cut in and shuffled!",
     "enumeration": "5"
+   },
+   "solution": "UNITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one ace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cut in and shuffled",
+       "at": 36,
+       "note": "cutting in adds a newcomer, and shuffling mixes everything into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suit",
+       "at": 23
+      },
+      {
+       "words": "North",
+       "at": 30,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a compass point and a player at bridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the bridge table is cheating, with too many aces about.",
+     "walkthrough": "The card table is only scenery: an ace need not be thought of as a playing card, just as a one.",
+     "definitionFit": "An ace is a single one, or unit, so several aces are several ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ace"
+    }
    }
   },
   {
@@ -146,6 +592,12 @@
    "clue": {
     "text": "The god of all Israelites except Ahab.",
     "enumeration": "4"
+   },
+   "solution": "PTAH",
+   "annotationWithheld": {
+    "why": "The god of all Israelites except Ahab. (4): the crossings give PTAH, an Egyptian god, but no reading of 'of all Israelites except Ahab' accounts for the letters P, T, A, H.",
+    "clue": "The god of all Israelites except Ahab.",
+    "answer": "PTAH"
    }
   },
   {
@@ -159,6 +611,12 @@
    "clue": {
     "text": "Subject is about fresh checks.",
     "enumeration": "11"
+   },
+   "solution": "REPRESSIONS",
+   "annotationWithheld": {
+    "why": "Subject is about fresh checks. (11): 'checks' defines REPRESSIONS and 'about' gives RE, but an anagram of PERSON (subject) and IS is one S short, so the wordplay as printed does not account for every letter.",
+    "clue": "Subject is about fresh checks.",
+    "answer": "REPRESSIONS"
    }
   },
   {
@@ -172,6 +630,41 @@
    "clue": {
     "text": "Reminder of due date requires punctual attention.",
     "enumeration": "10"
+   },
+   "solution": "PROMPTNOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reminder of due date",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "punctual",
+       "at": 30,
+       "gives": "PROMPT",
+       "note": "someone punctual is prompt, arriving or acting on time"
+      },
+      {
+       "words": "attention",
+       "at": 39,
+       "gives": "NOTE",
+       "note": "note can mean notice or heed, as in 'worthy of note'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bill's due date is approaching and must be dealt with on time.",
+     "walkthrough": "This is a term from commerce, listed in older dictionaries.",
+     "definitionFit": "In business, this is a message sent to a customer to say when a payment falls due."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attention"
+    }
    }
   },
   {
@@ -185,6 +678,40 @@
    "clue": {
     "text": "Fancy him going to law for a simple squabble!",
     "enumeration": "9"
+   },
+   "solution": "PLAINTIFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fancy him going to law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "simple",
+       "at": 29,
+       "gives": "PLAIN",
+       "note": "something plain is simple, without decoration"
+      },
+      {
+       "words": "squabble",
+       "at": 36,
+       "gives": "TIFF",
+       "note": "a tiff is a petty quarrel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is absurd that someone should sue over such a trivial quarrel.",
+     "definitionFit": "This is the person who brings a case to court, so he is indeed going to law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fancy"
+    }
    }
   },
   {
@@ -198,6 +725,54 @@
    "clue": {
     "text": "Flight by night — usually — involves work in the sky.",
     "enumeration": "9"
+   },
+   "solution": "ELOPEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flight by night — usually",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 28,
+       "note": "to involve originally meant to wrap up, so one piece is enclosed by another"
+      },
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sky",
+       "at": 45,
+       "gives": "ELEMENT",
+       "note": "the element was once a poetic name for the sky or the air"
+      },
+      {
+       "words": "work",
+       "at": 37,
+       "gives": "OP",
+       "note": "OP is short for opus, a work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pilots flying after dark have a job to do up there.",
+     "walkthrough": "'Flight' looks like flying, but it is fleeing.",
+     "definitionFit": "Lovers who run away to marry in secret traditionally slip off after dark."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flight"
+    }
    }
   },
   {
@@ -211,6 +786,30 @@
    "clue": {
     "text": "Such a weakness is a disgrace!",
     "enumeration": "4"
+   },
+   "solution": "BLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a weakness",
+      "at": 0,
+      "meaning": "in backgammon, a single piece left open to capture is a weak point known by this name"
+     },
+     {
+      "text": "a disgrace",
+      "at": 19,
+      "meaning": "a stain on someone's reputation, as on an escutcheon"
+     }
+    ],
+    "explanation": {
+     "surface": "A moral failing is condemned as shameful.",
+     "walkthrough": "The weakness is not one of character: it belongs to the board game backgammon.",
+     "definitionFit": "An exposed piece in backgammon is a weak spot, and a stain on one's good name brings shame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weakness"
+    }
    }
   },
   {
@@ -224,6 +823,53 @@
    "clue": {
     "text": "Pat may become gross — but not knowing how to cope — doesn't!",
     "enumeration": "4"
+   },
+   "solution": "PALP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 23,
+       "note": "not having something means that it is missing from the longer word"
+      },
+      {
+       "text": "doesn't",
+       "at": 53,
+       "note": "says the change to the longer word fails to happen, so only the shorter one is left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gross",
+       "at": 15,
+       "gives": "PALPABLE",
+       "note": "gross can mean palpable, plain to see, as in a gross error"
+      },
+      {
+       "words": "knowing how to cope",
+       "at": 31,
+       "gives": "ABLE",
+       "note": "a person who can cope is able"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pat is at risk of putting on weight, but muddles through without doing so.",
+     "walkthrough": "Pat looks like a person. The clue says what the answer would become if it had the extra ability: a word for 'gross'.",
+     "definitionFit": "As a verb this old word means to feel or touch gently with the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pat"
+    }
    }
   },
   {
@@ -237,6 +883,31 @@
    "clue": {
     "text": "Shylock calls them Christian — and coins the word!",
     "enumeration": "6"
+   },
+   "solution": "DUCATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shylock calls them Christian",
+      "at": 0,
+      "meaning": "in The Merchant of Venice, Shylock is said to have cried out over his 'Christian' money when his daughter ran off with it"
+     },
+     {
+      "text": "coins the word",
+      "at": 35,
+      "meaning": "the word wanted is one for coins, gold or silver pieces once used in Europe"
+     }
+    ],
+    "explanation": {
+     "surface": "Shylock labels some people Christian and invents the term himself.",
+     "walkthrough": "'Coins the word' reads as 'invents the word', but coins is a noun here: the word is the name of some coins.",
+     "definitionFit": "Shylock laments his 'Christian' money in Shakespeare's play, and these were gold or silver pieces used in Venice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coins"
+    }
    }
   },
   {
@@ -250,6 +921,31 @@
    "clue": {
     "text": "Bankrupts have nothing — nothing.",
     "enumeration": "5"
+   },
+   "solution": "DUCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bankrupts",
+      "at": 0,
+      "meaning": "people unable to pay their debts, known on the Stock Exchange as lame ones"
+     },
+     {
+      "text": "nothing — nothing",
+      "at": 15,
+      "meaning": "in cricket, a batsman's score of nothing has a bird's name, and here there are two such scores"
+     }
+    ],
+    "explanation": {
+     "surface": "People who have gone bust are left without a penny.",
+     "walkthrough": "The repeated 'nothing' is not mere emphasis: it makes the answer plural.",
+     "definitionFit": "A 'lame' one is a defaulter on the Stock Exchange, and in cricket the word is used for a score of nought."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -263,6 +959,43 @@
    "clue": {
     "text": "Scottish clods get up to go to sleep!",
     "enumeration": "5"
+   },
+   "solution": "SLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go to sleep",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "get up",
+       "at": 15,
+       "note": "in a down clue, getting up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scottish clods",
+       "at": 0,
+       "gives": "MOOLS",
+       "note": "mools is a Scots word for lumps of earth, especially the soil of a grave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Scottish oafs rise from their beds only to nod off again.",
+     "walkthrough": "Clods are lumps of earth here, not stupid people.",
+     "definitionFit": "This is a dialect verb meaning to slumber or doze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "clods"
+    }
    }
   },
   {
@@ -276,6 +1009,54 @@
    "clue": {
     "text": "This makes a gentleman upset, and me — as an editor — laugh!",
     "enumeration": "5"
+   },
+   "solution": "RISUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "laugh",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 23,
+         "note": "something upset has been overturned, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gentleman",
+         "at": 13,
+         "gives": "SIR",
+         "note": "sir is a polite way of addressing a gentleman"
+        }
+       ]
+      },
+      {
+       "words": "me — as an editor",
+       "at": 34,
+       "gives": "US",
+       "note": "editors write of themselves as 'we', so an editor's 'me' is 'us'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor admits that something that offends a gentleman amuses the editor too.",
+     "walkthrough": "The answer is a Latin word, best known in medicine from the fixed grin called 'risus sardonicus'.",
+     "definitionFit": "It is a noun here: the Latin for laughter, used in English for a grin or a chuckle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "editor"
+    }
    }
   },
   {
@@ -289,6 +1070,12 @@
    "clue": {
     "text": "Such a runner makes more than a slight mistake.",
     "enumeration": "5"
+   },
+   "solution": "SLIPE",
+   "annotationWithheld": {
+    "why": "Such a runner makes more than a slight mistake. (5): a slight mistake is SLIP and a slipe is a runner on a sledge, but no clue word gives the final E; 'more than' only says that something is added.",
+    "clue": "Such a runner makes more than a slight mistake.",
+    "answer": "SLIPE"
    }
   },
   {
@@ -302,6 +1089,60 @@
    "clue": {
     "text": "Ken's luck changes when about to pinch the dibs!",
     "enumeration": "12"
+   },
+   "solution": "KNUCKLEBONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the dibs",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 11,
+         "note": "changing means the letters take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ken's luck",
+         "at": 0,
+         "gives": "KENSLUCK",
+         "note": "these words supply the letters to be rearranged, with the S kept"
+        }
+       ]
+      },
+      {
+       "words": "to pinch",
+       "at": 30,
+       "gives": "BONE",
+       "note": "bone is an old slang verb meaning to steal, as pinch is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ken's fortunes turn just as Ken is on the point of stealing the money.",
+     "walkthrough": "'Dibs' is slang for money, which is what the surface wants, but it is also a children's game.",
+     "definitionFit": "Dibs is another name for the game of jacks, played by tossing and catching small bones or stones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dibs"
+    }
    }
   },
   {
@@ -315,6 +1156,49 @@
    "clue": {
     "text": "They stink — but are all right when in old women's service.",
     "enumeration": "5"
+   },
+   "solution": "ATOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They stink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "being in something means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old women's service",
+       "at": 39,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      },
+      {
+       "words": "all right",
+       "at": 21,
+       "gives": "OK",
+       "note": "OK means all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some smelly people are acceptable when working for elderly ladies.",
+     "walkthrough": "'Old' goes with the service, which no longer exists, and not with the women.",
+     "definitionFit": "An atok is a kind of South American skunk, an animal notorious for its smell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -328,6 +1212,30 @@
    "clue": {
     "text": "Black makes this American cross!",
     "enumeration": "5"
+   },
+   "solution": "SAMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Black",
+      "at": 0,
+      "meaning": "an old and offensive name for a black person"
+     },
+     {
+      "text": "this American cross",
+      "at": 12,
+      "meaning": "cross means a person of mixed descent; the word was once used in the Americas for someone of African and Native American parentage"
+     }
+    ],
+    "explanation": {
+     "surface": "The colour black puts a certain American in a bad temper.",
+     "walkthrough": "'Cross' looks like 'angry', but it is a noun. The answer is a racial slur, which the setter used in 1963 and a setter would not use now.",
+     "definitionFit": "Both are dated racial terms, now considered offensive: one for a black person, the other for someone of mixed ancestry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -341,6 +1249,30 @@
    "clue": {
     "text": "Contrives to get orders.",
     "enumeration": "5"
+   },
+   "solution": "FORMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contrives",
+      "at": 0,
+      "meaning": "as a verb: shapes, devises or puts together, as one does a plan"
+     },
+     {
+      "text": "orders",
+      "at": 17,
+      "meaning": "as a noun: kinds, arrangements or classes"
+     }
+    ],
+    "explanation": {
+     "surface": "A salesman manages by some trick to win business.",
+     "walkthrough": "'Orders' suggests requests for goods, but it means classes or arrangements.",
+     "definitionFit": "To contrive a thing is to shape or devise it, and orders are arrangements or classes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -354,6 +1286,54 @@
    "clue": {
     "text": "Like a bearskin worn by a king in a passion.",
     "enumeration": "5"
+   },
+   "solution": "FURRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a bearskin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "worn by",
+       "at": 16,
+       "note": "clothes surround whoever wears them, so one piece goes round another"
+      },
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a passion",
+       "at": 34,
+       "gives": "FURY",
+       "note": "fury is a passion, a fit of violent anger"
+      },
+      {
+       "words": "a king",
+       "at": 24,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry monarch is dressed in an animal pelt.",
+     "walkthrough": "A bearskin is also the tall hat of the British Foot Guards.",
+     "definitionFit": "A bearskin is covered with thick, soft hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "passion"
+    }
    }
   },
   {
@@ -367,6 +1347,42 @@
    "clue": {
     "text": "Down it was undo — up do!",
     "enumeration": "4"
+   },
+   "solution": "POOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "do",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 19,
+       "note": "in a down clue, up means read from the bottom, and this word is the same either way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Down it was undo",
+       "at": 0,
+       "gives": "POOP",
+       "note": "an obsolete verb, found in Shakespeare, meaning to cheat or be the undoing of someone; 'was' marks it as old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fumbles with a fastening that keeps coming apart.",
+     "walkthrough": "The verb is in Shakespeare's Pericles. Read downwards or upwards, the letters do not change.",
+     "definitionFit": "To do someone is slang for to cheat them, which is the old sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -380,6 +1396,59 @@
    "clue": {
     "text": "This grows in height on April 1!",
     "enumeration": "6"
+   },
+   "solution": "SAPIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This grows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "height",
+       "at": 14,
+       "gives": "SUM",
+       "note": "sum can mean the summit or highest point, as in 'the sum of happiness'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "April",
+         "at": 24,
+         "gives": "AP",
+         "note": "AP is an abbreviation for April"
+        },
+        {
+         "words": "1",
+         "at": 30,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shoots up on All Fools' Day.",
+     "walkthrough": "'Grows in height' wants to be read together, but the definition stops at 'grows' and 'height' is a piece of its own.",
+     "definitionFit": "Sapium is a genus of tropical trees and shrubs, including one whose seeds yield tallow, so it is something that grows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "height"
+    }
    }
   },
   {
@@ -393,6 +1462,44 @@
    "clue": {
     "text": "Does she ask for expensive furs?",
     "enumeration": "4"
+   },
+   "solution": "MINX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does she",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MINX",
+     "indicators": [
+      {
+       "text": "ask for",
+       "at": 9,
+       "note": "asking for something means saying it, so a word is taken as it is spoken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expensive furs",
+       "at": 17,
+       "gives": "MINKS",
+       "note": "minks are costly fur coats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a woman has a taste for luxury coats.",
+     "walkthrough": "The whole question also hints at the kind of girl who would ask for such presents.",
+     "definitionFit": "The 'she' is a pert, flirtatious or scheming young woman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ask"
+    }
    }
   },
   {
@@ -406,6 +1513,41 @@
    "clue": {
     "text": "A Welshman provided that gold.",
     "enumeration": "4"
+   },
+   "solution": "IFOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Welshman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "provided that",
+       "at": 11,
+       "gives": "IF",
+       "note": "if means on condition that"
+      },
+      {
+       "words": "gold",
+       "at": 25,
+       "gives": "OR",
+       "note": "or is the word for gold in heraldry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from Wales supplied the precious metal.",
+     "walkthrough": "'Provided' looks like 'supplied', but 'provided that' is a conjunction.",
+     "definitionFit": "Ifor is a Welsh man's name, the native spelling of Ivor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "provided"
+    }
    }
   },
   {
@@ -419,6 +1561,40 @@
    "clue": {
     "text": "Cover in which a lion lurks.",
     "enumeration": "4"
+   },
+   "solution": "LINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lurks",
+       "at": 22,
+       "note": "lurking means lying concealed, so the letters are there in a disguised order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lion",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast of prey waits in the undergrowth.",
+     "walkthrough": "'Cover' suggests a thicket where game shelters, but this one is laid indoors.",
+     "definitionFit": "Short for linoleum, a hard-wearing material used to cover floors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
    }
   },
   {
@@ -432,6 +1608,41 @@
    "clue": {
     "text": "Patient has to abstain — and hasn't!",
     "enumeration": "10"
+   },
+   "solution": "FORBEARANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to abstain",
+       "at": 12,
+       "gives": "FORBEAR",
+       "note": "to forbear is to hold back from doing something"
+      },
+      {
+       "words": "hasn't",
+       "at": 29,
+       "gives": "ANT",
+       "note": "an't is an old contraction that could stand for 'has not'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in hospital has been told to give something up and has ignored the advice.",
+     "walkthrough": "'Patient' is an adjective here, not a person under a doctor. The old contraction 'an't' is the ancestor of 'ain't'.",
+     "definitionFit": "It describes someone who puts up with things calmly and shows self-restraint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Patient"
+    }
    }
   },
   {
@@ -445,6 +1656,66 @@
    "clue": {
     "text": "After an operation is put back in a cell — and kills.",
     "enumeration": "6"
+   },
+   "solution": "NAPOOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kills",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is put",
+       "at": 19,
+       "note": "being put somewhere means one piece is placed inside another"
+      },
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cell",
+       "at": 34,
+       "gives": "NAOS",
+       "note": "a naos is the inner chamber, or cella, of an ancient temple"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back means the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an operation",
+         "at": 6,
+         "gives": "OP",
+         "note": "op is short for operation"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A surgical patient is returned to a prison cell and turns murderous.",
+     "walkthrough": "The cell is part of a Greek temple, not a prison.",
+     "definitionFit": "Napoo is First World War British army slang, from the French 'il n'y en a plus', and as a verb it means to kill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cell"
+    }
    }
   },
   {
@@ -458,6 +1729,54 @@
    "clue": {
     "text": "To the weaker sex nylons are indispensable — it shows they're feline — and vice versa!",
     "enumeration": "6"
+   },
+   "solution": "LYNXES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they're feline",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "vice versa",
+       "at": 75,
+       "note": "vice versa means the other way round, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "are indispensable",
+         "at": 25,
+         "note": "something indispensable is a necessary part, so the letters wanted are contained in these words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To the weaker sex nylons",
+         "at": 0,
+         "gives": "SEXNYL",
+         "note": "the run of letters wanted crosses from one of these words into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Women cannot do without their stockings, which proves how catty they are.",
+     "walkthrough": "Nylons are stockings. 'And vice versa' sounds like a throwaway ending, but it is an instruction.",
+     "definitionFit": "Lynxes are wild members of the cat family, with tufted ears and short tails."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "versa"
+    }
    }
   }
  ]
