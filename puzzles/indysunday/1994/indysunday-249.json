@@ -17,7 +17,7 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "check": "28 entries, 52 crossings, 0 conflicts",
   "reopened": {
    "24-down": "CITY"
@@ -41,7 +41,8 @@
    "24-down": {
     "answer": "CITY",
     "sure": 30,
-    "flag": true
+    "flag": true,
+    "now": "CITY"
    }
   }
  },
@@ -226,9 +227,25 @@
    },
    "length": 4,
    "clue": {
-    "text": "A shop with no allure, ramshackle but never closing?"
+    "text": "A shop with no allure, ramshackle but never closing?",
+    "enumeration": "4,3,5",
+    "separators": [
+     {
+      "at": 4,
+      "mark": ","
+     }
+    ]
    },
-   "solution": "OPEN"
+   "solution": "OPEN",
+   "group": [
+    "2-down",
+    "16-down"
+   ],
+   "annotationWithheld": {
+    "why": "The clue is sound: 'A shop with no allure, ramshackle but never closing?' is an anagram ('ramshackle') of 'shop' + 'no' + 'allure' for OPEN ALL HOURS, definition 'never closing'. Held back only because linking 2-down and 16-down added the count (4,3,5), which the committed clue lacks, and check_clue_unchanged reads that as a changed clue; no word of the clue is wrong, so no printedClue is due. Annotate it once the linked count is committed",
+    "clue": "A shop with no allure, ramshackle but never closing?",
+    "answer": "OPEN"
+   }
   },
   {
    "number": 3,
@@ -243,10 +260,9 @@
    },
    "solution": "SALTLAKE",
    "annotationWithheld": {
-    "why": "24 A tacky site'll get renovated in state capital: the leading '24' is the linked light's number run into the clue. The anagram of 'A tacky site'll' gives SALT LAKE CITY (4,4,4) over 3-down and 24-down, but the two lights are not filed as a group, so the wordplay cannot be checked against 3-down alone. Link them (tools/link_see_pointers.py --allow indysunday-249/24-down) and it can be hinted",
+    "why": "The clue is sound: 'A tacky site'll' is an anagram ('get renovated') for SALT LAKE CITY (4,4,4), definition 'state capital', over 3-down and 24-down; the leading '24' is the linked light's number run into the clue. The two lights are not filed as a group, and apply_solution.py will not link them because the clue names 24, so the twelve letters cannot be checked against 3-down's eight. Link and commit them first: tools/link_see_pointers.py --write --allow indysunday-249/24-down indysunday-249 (needs both answers filed). The saved scan does not show this puzzle's clues",
     "clue": "24 A tacky site'll get renovated in state capital",
-    "answer": "SALTLAKE",
-    "recheck": "the page image is kept at home and that run could not open it"
+    "answer": "SALTLAKE"
    }
   },
   {
@@ -906,7 +922,13 @@
    },
    "length": 8,
    "clue": {
-    "text": "See 2"
+    "text": "See 2",
+    "separators": [
+     {
+      "at": 3,
+      "mark": ","
+     }
+    ]
    },
    "solution": "ALLHOURS"
   },
@@ -1289,6 +1311,10 @@
    "length": 4,
    "clue": {
     "text": "See 3"
+   },
+   "solution": "CITY",
+   "annotation": {
+    "seeClue": "3-down"
    }
   },
   {
