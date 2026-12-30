@@ -29,6 +29,7 @@ import unclued_counts
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
+import source_rows
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
@@ -498,7 +499,9 @@ def plain_faults(puzzle):
     full = all(e.get("solution") for e in entries)
     letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))} if full else None
     if option(puzzle, "barred"):
-        out += barred_lights.faults(puzzle, letters, lines)
+        # a count the paper printed wrong is held to the runs as its row reads it (source_rows.PRINTED_COUNT_WRONG)
+        meant = source_rows.meant_lines(puzzle.get("id"), [item for item, _ in lines])
+        out += barred_lights.faults(puzzle, letters, [(item, at) for item, (_, at) in zip(meant, lines, strict=True)])
     if not full:
         return out
     runs = lines_of(puzzle, letters)

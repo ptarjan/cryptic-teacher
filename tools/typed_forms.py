@@ -248,6 +248,14 @@ def unblocked(line):
     return [f"{m[1]} {n} {said} ({count})" for n, said, count in zip(numbers, lines, counts, strict=True)], None
 
 
+def plain_lists(groups):
+    """Whether `groups` [[heading or None, [light id]]] are the plain Across and Down by number, which one reader may type
+    and another leave out (Listener 2823)."""
+    lists = [(way, [k for _, under in groups for k in under if k.endswith(way)]) for way in WAYS.values()]
+    return [((h or "").strip(" .:").lower(), under) for h, under in groups] == [
+        (way, sorted(ids, key=lambda k: int(k.split("-")[0]))) for way, ids in lists if ids]
+
+
 def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None, in_lists=False):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
@@ -363,7 +371,8 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             found["wide"] -= bare
         if feet:
             found["feet"] = {k - bare: text for k, text in feet.items()}
-        found["groups"] = groups[bare:]
+        if setting or feet or "wide" in found or not plain_lists(groups[bare:]):
+            found["groups"] = groups[bare:]
     return plain, found, words
 
 

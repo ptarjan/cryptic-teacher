@@ -28,6 +28,16 @@ def test_missing_clues_to():
     assert typed.accounts_for(said, lights("8A 18A 31A"), lights("1A 8A 18A 31A"))
 
 
+def test_a_list_under_a_title_the_preamble_calls_unclued():
+    said = ("Eight pseudonyms (unclued and all with something in common) have been chosen. Clues are in pairs. "
+            "Pseudonyms: _Across:_ 1 (10), 11 (11). _Down:_ 5 (10), 6 (10, two words).")
+    blank, grid = lights("1A 11A 5D 6D"), lights("1A 1D 5A 5D 6D 11A 12D")
+    assert typed.accounts_for(said, blank, grid)
+    assert not typed.accounts_for(said, blank | lights("12D"), grid)
+    assert not typed.accounts_for(said.replace("unclued and", "well known and"), blank, grid)
+    assert not typed.accounts_for(said.replace("Pseudonyms:", "Contestants:"), blank, grid)
+
+
 def test_count_with_words():
     assert typed.WORDS_COUNT.search("Rode about informally returning (5, two words)")[1] == "5"
     assert typed.WORDS_COUNT.search("Cover front and rear of naked one in this? (8,2 words)")[1] == "8"

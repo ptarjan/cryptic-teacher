@@ -103,6 +103,9 @@ check("headings are the clues' groups, in the page's order", not why and p["clue
     {"heading": "DIAGONALS", "lights": order[:2]}, {"heading": "STRAIGHT CLUES", "lights": order[2:]}])
 p, why = laid("# ACROSS\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# DOWN\n" + "\n".join(map(line, list(TEXT)[3:])))
 check("a plain Across and Down is none", not why and "clueGroups" not in p)
+headed = "# Across\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# Down\n" + "\n".join(map(line, list(TEXT)[3:]))
+check("so one reader may type them and another not", "groups" not in typed_forms.read_clues(headed)[1]
+      and "groups" in typed_forms.read_clues(headed.replace("# Down", "# Undertones"))[1])
 check("a heading over nothing holds the page", "no clue line" in str(laid(PLAIN + "\n# MORE")[1]))
 bare = puzzle()
 clue(bare, "5-across")["clue"] = {"missing": True}

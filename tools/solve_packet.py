@@ -392,7 +392,7 @@ def open_way(puzzle):
             said += " There are more runs of two squares than clues of two letters: any of them may have no clue."
         if puzzle.get("runningClues"):
             said += (" The clues are in the text, each cited by its light's number and length; \"(=57)\" is the answer of light 57 again. "
-                     "The numbers go in reading order from a square that is yours to find, on past the last square to the first.")
+                     "The numbers go in reading order from a corner that is yours to find: along its row and over the edge, then the row beneath, the top row after the last.")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
     if open_grid.option(puzzle, "morse"):

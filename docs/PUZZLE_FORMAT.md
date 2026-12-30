@@ -582,15 +582,17 @@ grid (Listener 3624, which leaves out twenty-two of its bars), and no solved lin
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
 (Listener 4003). `"barred": true`, on a `plain` or `either` page, says that the page prints every bar, so that each run of two squares or
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
-the runs' lengths, each list for its own way. Where the preamble says that only some lights of two letters are clued (Listener 773),
-`spareTwos` is those words of it, a list may have fewer clues of two letters than the grid has runs, and app and packet say that any such
+the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
+reads it ("listener-773/3-offgrid"). Where only some lights of two letters are clued, `spareTwos` is the preamble's words that say so, or true
+where the page is silent and only its bars and counts show it (Listener 773; its row has no words): a list may have fewer clues of two letters than the grid has runs, and app and packet say that any such
 light may have no clue. Which runs those are is not marked, unsolved or solved: they are the ones no line reads in. With `wraps` as well
 (Listener 1334) a light goes on over an edge unless a bar stands there, `r` in the last column of `bars` or `b` in the last row; the app
 draws that bar at both ends of the row or column, and an edge with none as thin as any line. A row or column with no bar at all has no
 first square and is refused. The clues of such a page may be one running text (`runningClues`, all its lines `noAnswer`) that cites the lights by
 numbers the diagram does not print: "23 (4)", "18A (2)", or "68A (=57)" for a light with the answer of 57. The numbers go in reading
-order from a square the solver finds, on past the last to the first; the cites have to fit from one square and no other, no light of three
-squares or more may go uncited, and as the public file is what a reader's browser gets, neither the numbers nor that square is in it.
+order from a corner the solver finds: along its row and on over the edge, then the row beneath, the top row coming after the last. The cites
+have to fit one such numbering and no other, no light of three squares or more may go uncited, and as the public file is what a reader's
+browser gets, neither the numbers nor that corner is in it. The text is all of the page's (Listener 1334 has no preamble: `.note.txt` has the title and setter alone).
 Rows of `listener_open_eye.tsv`: `plain barred spare-twos`, the preamble's words beside it, or `either wraps barred`, with no words where the preamble does
 not speak of it. The `.grid` of a page that is `barred` and `wraps` has a line more above it and a column more before it, for the bars on
 its top edge (`b`, else `.`) and its left (`r`, else `.`): both ends of every row and column have to agree. `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else
@@ -1465,8 +1467,8 @@ tree.
   - `typeMark`: the mark the page prints at the clue's number to say what type
     of clue it is, where the preamble names several (Azed 2064's "DLM 11", a
     definition and letter mixture: `"typeMark": "DLM"`). Every clue with words
-    has one or none has, a `looseClues` line included, and the preamble names
-    each. The app shows it before the clue's words.
+    has one or none has, a `looseClues` line included (`- [11/30] <RL> the clue (5, 5)`
+    in `<id>.loose`), and the preamble names each. The app shows it before the clue's words.
   - `missing: true`: the paper printed no words (no `text`; an `enumeration`
     may still be there), with an optional `missingNote`. A blank clue is kept as
     printed, never filled in: it can be the setter's joke (cryptic-30098

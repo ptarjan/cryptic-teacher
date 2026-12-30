@@ -3,8 +3,9 @@ between them is a light, and only which clue goes where is left to the solver. W
 edge unless a bar stands there, `r` in the last column of `bars` or `b` in the last row.
 
 Where the clues are a list, its counts must be the runs' lengths (list_faults). Where they are one running text that cites its lights
-by number (Listener 1334), the numbers go in reading order from a square the solver has to find: the counts must fit from one
-square and no other (story_faults), and no file says which, as the public file is what a reader's browser gets."""
+by number (Listener 1334), the numbers go in reading order from a corner the solver has to find, on over the edges: the counts must
+fit from one corner and no other (story_faults), and no file says which, as the public file is what a reader's browser gets."""
+import json
 import re
 from collections import Counter
 
@@ -57,15 +58,14 @@ def runs(puzzle):
 
 
 def numbered(puzzle, lights, first):
-    """{number: {way: the light's squares}} where the numbers go in reading order from the square `first`, on to the last and
-    from the top again."""
+    """{number: {way: the light's squares}} where the numbers go in reading order over the grid whose top left corner is the square
+    `first`: along its row and over the edge to the square before it, then the row beneath, the top row coming after the last."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     begins = {}
     for way, found in lights.items():
         for run in found:
             begins.setdefault(run[0], {})[way] = run
-    at = first[1] * cols + first[0]
-    order = sorted(begins, key=lambda sq: (sq[1] * cols + sq[0] - at) % (cols * rows))
+    order = sorted(begins, key=lambda sq: ((sq[1] - first[1]) % rows, (sq[0] - first[0]) % cols))
     return dict(enumerate((begins[sq] for sq in order), 1))
 
 
@@ -98,18 +98,20 @@ def misfits(lights, cited, same):
 
 
 def story_faults(puzzle, lights, letters):
-    """What is wrong with the lights a running text cites: they fit the grid from no square, or from several, or leave out a light of
+    """What is wrong with the lights a running text cites: they fit the grid from no corner, or number it several ways, or leave out a light of
     three squares or more; or a solved grid has two answers where the text says one."""
     cited, same = told(" ".join(item["clue"]["text"] for item in puzzle["offGrid"]))
     if not cited:
         return ["openGrid: the running text cites no light by its number and length"]
-    starts = sorted({run[0] for found in lights.values() for run in found}, key=lambda sq: sq[::-1])
-    tried = [(misfits(numbered(puzzle, lights, first), cited, same), first) for first in starts]
+    size = puzzle["dimensions"]
+    corners = [(x, y) for y in range(size["rows"]) for x in range(size["cols"])]
+    ways = {json.dumps(sorted(at.items())): (at, first) for first in corners for at in [numbered(puzzle, lights, first)]}   # corners that number it alike are one
+    tried = [(misfits(at, cited, same), first) for at, first in ways.values()]
     fits = [(named, first) for (bad, named), first in tried if not bad]
     if len(fits) != 1:
         least = min((bad for (bad, _), _ in tried), default=len(cited))
-        return [f"openGrid: the lights the text cites fit the bars from {len(fits)} squares, where one has to be the first" if fits
-                else f"openGrid: the lights the text cites fit the bars from no first square: at best {least} of {len(cited) + len(same)} do not"]
+        return [f"openGrid: the lights the text cites fit the bars numbered from {len(fits)} corners, where one has to be the first" if fits
+                else f"openGrid: the lights the text cites fit the bars from no first corner: at best {least} of {len(cited) + len(same)} do not"]
     named, first = fits[0]
     of = {tuple(run) for run in named.values()}
     if left := [run for found in lights.values() for run in found if len(run) > 2 and tuple(run) not in of]:
@@ -123,10 +125,11 @@ def story_faults(puzzle, lights, letters):
 
 def list_faults(puzzle, lights, letters, listed):
     """What is wrong with a list of clues, `listed` [(line, "across", "down" or None)], for the runs between the bars: of each length, one
-    line for each run, but for the runs of two squares that `spareTwos`, the preamble's words, says are not all clued."""
+    line for each run, but for the runs of two squares that `spareTwos` says are not all clued: the preamble's words, or true where the page
+    does not speak of them and its bars and counts alone show it."""
     spare, out, over = puzzle["openGrid"].get("spareTwos"), [], 0
     squash = lambda text: " ".join(str(text or "").split())
-    if spare and squash(spare) not in squash(puzzle.get("preamble")):
+    if spare and spare is not True and squash(spare) not in squash(puzzle.get("preamble")):
         out.append("openGrid: the preamble has not the words of `spareTwos`")
     either = all(way is None for _, way in listed)
     for ways in (("across", "down"),) if either else (("across",), ("down",)):

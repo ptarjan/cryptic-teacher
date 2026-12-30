@@ -6032,9 +6032,10 @@ def named_lights(run, lights):
     return out
 
 
-#: A list of lights under its direction's heading ("Across: 1, 5, 12. Down: 9, 10").
-_LISTED = rf"{_ITEM}(?:\s*(?:,\s*and\b|,|&|\band\b|[—–-])\s*{_ITEM})*"
-HEADED_LISTS = re.compile(rf"\bacross\s*[:—–-]?\s*({_LISTED})\s*[.,;]?\s*(?:and\s+)?\bdown\s*[:—–-]?\s*({_LISTED})",
+#: A list of lights under its direction's heading ("Across: 1, 5, 12. Down: 9, 10"), each with its length after it or not.
+_COUNTED = r"(?:\s*\(\d[^()]*\))"
+_LISTED = rf"{_ITEM}{_COUNTED}?(?:\s*(?:,\s*and\b|,|&|\band\b|[—–-])\s*{_ITEM}{_COUNTED}?)*"
+HEADED_LISTS = re.compile(rf"(?<![A-Za-z])_?across\s*[:—–-]?_?\s*({_LISTED})\s*[.,;]?\s*(?:and\s+)?(?<![A-Za-z])_?down\s*[:—–-]?_?\s*({_LISTED})",
                           re.IGNORECASE)
 
 
@@ -6050,7 +6051,7 @@ def plain_lights(text):
     text = re.sub(r"(?:(?<=[\dADad])|(?<=\dAc)|(?<=\dDn))\s*[;+]\s*(?=\d)", ", ", text)
 
     def lettered(run, way):
-        return re.sub(r"(\d+)(?![\dA-Za-z])", rf"\g<1>{way}", run)
+        return re.sub(r"(\d+)(?![\dA-Za-z])", rf"\g<1>{way}", re.sub(_COUNTED, "", run))
     return HEADED_LISTS.sub(lambda m: f"{lettered(m.group(1), 'A')}, {lettered(m.group(2), 'D')}", text)
 
 
@@ -6145,6 +6146,13 @@ def unsaid(preamble, lights, bare, agreed):
     return [] if not left or preamble and (accounts_for(preamble, left, lights) or agreed and SAYS_UNCLUED.search(preamble)) else left
 
 
+def headed_unclued(before, text):
+    """Whether the title a list of lights stands under, at the end of `before`, is of what the preamble `text` calls unclued: "Eight
+    pseudonyms (unclued and ...) ... Pseudonyms: 1 ..." (Listener 2823)."""
+    title = re.search(r"(\w{4,})\s*:\s*(?:(?:across|down)\s*:\s*)?$", before.replace("_", ""), re.IGNORECASE)
+    return bool(title and re.search(rf"\b{re.escape(title[1])}\s+(?:\(|are\s+|is\s+)un-?clued\b", text, re.IGNORECASE))
+
+
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
@@ -6163,7 +6171,8 @@ def accounts_for(preamble, blank, lights, runs=()):
         if not named or len(named) != len(set(named)) or set(named) != set(blank):
             continue
         rest = re.sub(r"\([^()]*\)", " ", listed[:m.start()] + " " + listed[m.end():])
-        if NO_CLUE.search(sentence_of(listed, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest):
+        if NO_CLUE.search(sentence_of(listed, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest) \
+                or headed_unclued(listed[:m.start()], text):
             return True
 
     if counted_in_parts(text) == len(blank) + len(runs):
@@ -7539,7 +7548,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         return None, f"held: {err}"
     way = "" if said is True else said["way"]
     if "spareTwos" in (said if way else ()):
-        said["spareTwos"] = " ".join(words.split())
+        said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues)
     # one running text that cites its lights, whose paragraphs are the whole list (tools/barred_lights.py)
     story = not clues and bool(loose) and all(line.get("noAnswer") for line in loose[0])

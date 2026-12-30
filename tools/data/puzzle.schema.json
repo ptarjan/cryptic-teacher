@@ -418,8 +418,8 @@
        "const": true
       },
       "spareTwos": {
-       "description": "Beside `barred`: the preamble's words that not every run of two squares has a clue (Listener 773).",
-       "type": "string", "minLength": 1
+       "description": "Beside `barred`: the preamble's words that not every run of two squares has a clue, or true where the page does not say it (Listener 773).",
+       "anyOf": [{"type": "string", "minLength": 1}, {"const": true}]
       },
       "plain": {
        "description": "An `edge` page one of whose lists names no row or column, its answers for the solver to place along any of them (Listener 3738's across clues, in alphabetical order).",
