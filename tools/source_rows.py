@@ -17,6 +17,7 @@ import dashes
 import enumeration  # a clue's printed letter counts; see tools/enumeration.py
 import groups  # linked answers; see tools/groups.py
 import lean_tables
+import preamble_grants  # what a preamble lets its clues leave out; see tools/preamble_grants.py
 import provenance  # where each puzzle came from; see tools/provenance.py
 import quotes
 import series as series_meta  # what each series IS; see tools/series.py
@@ -598,14 +599,6 @@ def reconstructed_clue(pid, eid):
     return SOURCE_CLUE_WRONG.get((pid, eid), (None, None, ""))[2].startswith(RECONSTRUCTED)
 
 
-#: A clue that only sends the solver to the preamble, its count with it: a
-#: thematic puzzle prints it on each unclued light (Listener No 3144's 1, 5
-#: and 10 Down, "See preamble (12, three words)", the count's words dropped as
-#: every OCR count's are), so the same words on two lights lose no clue.
-PREAMBLE_POINTER = re.compile(r"see\s+(?:the\s+)?(?:preamble|introduction|instructions|rubric)\b[\s.,;:]*"
-                              r"(?:\(\d+(?:[,-]\d+)*\))?[\s.]*", re.IGNORECASE)
-
-
 #: Words a clue repeated across ACROSS and DOWN has before it is called a
 #: misread (puzzle_integrity.CROSS_DUP_WORDS says the same of the write).
 PRINTED_PAIR_WORDS = 6
@@ -648,7 +641,7 @@ def counted_apart(entries, ids):
 
 def duplicated_clues(entries, one_list=False, times=False, counts=True):
     """[[entry id, ...]] of lights served the same clue words, "See N" stubs,
-    "See preamble" pointers (PREAMBLE_POINTER)
+    "See preamble" pointers (preamble_grants.only_points)
     and clues with no letters aside. A source serving one clue on two lights has lost
     one of them; SOURCE_CLUE_WRONG is where the printed one goes.
     Lights whose clues all carry `printedTwice` are none either: the typed
@@ -665,7 +658,7 @@ def duplicated_clues(entries, one_list=False, times=False, counts=True):
     for e in entries:
         text = (e.get("clue") or {}).get("text") or ""
         words = clue_words(text)
-        if words and not is_continuation(text) and not PREAMBLE_POINTER.fullmatch(text.strip(" .…\t\n")):
+        if words and not is_continuation(text) and not preamble_grants.only_points(text):
             seen.setdefault((e.get("direction") if one_list else None, words), []).append(entry_id(e))
     # With `times`, a printed_pair of the Times is no duplicate.
     # Each mark excuses only lights that all carry it: printedRepeat also excuses the run of words (interleaved), so it

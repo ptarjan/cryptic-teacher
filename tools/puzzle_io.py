@@ -433,6 +433,9 @@ RECHECK_PREAMBLE = "the puzzle's preamble was filed or changed"
 #: The one for a clue a cloud run withheld for its text on a puzzle whose page image it could not open (cloud_burn.store).
 RECHECK_SCAN = "the page image is kept at home and that run could not open it"
 
+#: The one for a clue that only points at the preamble, withheld while such a hint needed a grant or a wordplay.
+RECHECK_POINTER = "a clue that only points at the preamble needs no definition and no wordplay now"
+
 
 def withheld_note(why, entry, recheck=None):
     """The annotationWithheld record for `entry`: the reason, the clue text and, when the

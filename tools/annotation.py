@@ -1235,6 +1235,8 @@ def view(ann, entry, puzzle=None):
                            + [(n["at"], n["words"]) for n in nodes if "words" in n] + kept)
     else:
         found = link_spans(clue, spans)
+        if not defs and not tree and ann.get("definedByPreamble") is True:
+            found = []      # "See preamble" is the whole clue: it joins nothing
         links = [run for _, run in found]
         # Where the page lights each indicator and link word: the located tree's own offsets, in the
         # order of `indicators` and `linkWords`. A word the clue prints twice has one true place here,

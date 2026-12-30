@@ -85,6 +85,34 @@ def stated(puzzle):
     return " ".join(str(puzzle.get("preamble") or (puzzle.get("preambleReport") or {}).get("text") or "").split())
 
 
+#: How a pointer may print the answer's length: "(7)", "(two words)", "(12, three words)", "(11, hyphenated)".
+_SHAPE = r"(?:\d+(?:[,-]\d+)*|(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+words|hyphenated)"
+#: A clue that, whole, only sends the solver to the preamble: "See preamble", "[See special instructions]",
+#: "Unclued — see preamble". A thematic puzzle prints it on each light it leaves unclued (Listener No 3144's 1, 5 and
+#: 10 Down), so it holds no definition and no wordplay, and the same words on two lights lose no clue.
+POINTER = re.compile(r"[\s\[(*]*(?:unclued\W+)?see\s+(?:the\s+)?(?:special\s+)?(?:preamble|introduction|instructions|rubric)\b"
+                     rf"[\s.,;:]*(?:\({_SHAPE}(?:,\s*{_SHAPE})?\))?[\s.…\])]*", re.IGNORECASE)
+
+
+def only_points(text):
+    """Whether a clue's whole printed `text` points at the preamble (POINTER). The one test of it: a clue with any
+    words of its own beside the pointer ("[see preamble] \"In Trump I reside\"") is a clue like any other."""
+    return bool(POINTER.fullmatch(text or ""))
+
+
+def pointed_at(puzzle, entry):
+    """Whether `entry`'s clue only points at special instructions the puzzle holds. The paper prints nothing else for
+    the light, so its hint may be definedByPreamble with no wordplay, granted or not."""
+    return bool(stated(puzzle)) and only_points((entry.get("clue") or {}).get("text"))
+
+
+#: What a run is told to write for such a clue: in its copy of the puzzle, in the check that refuses it withheld, and
+#: beside a clue due again.
+POINTER_HOW = ("its whole clue only points at the preamble, so it has no definition and no wordplay to give and is not "
+               "withheld for that: write `\"definedByPreamble\": true` with no `def` and no `wp`, and a `definitionFit` "
+               "that says what the preamble says of this light and how the answer fits it")
+
+
 #: What a run is told a `preambleReport` is, per its `from`.
 REPORT_NOTE = {
     "blog": "a solver's blog description of the special instructions, in our words, NOT the printed wording: "
@@ -279,7 +307,7 @@ def used(puzzle, entry):
     ann = entry.get("annotation") or {}
     ops = {k for g in of_entry(puzzle, entry_id(entry)) for k in g["grants"]}
     out = {k for tree in [ann.get("wordplay"), *(ann.get("alsoWordplay") or [])] for k in _device_kinds(tree, ops)}
-    if ann.get("definedByPreamble") is True:
+    if ann.get("definedByPreamble") is True and not pointed_at(puzzle, entry):    # which needs no grant, so uses none up
         out.add(NO_DEFINITION)
     if (entry.get("alteration") or {}).get("builds") == "entered":
         out.add(BUILDS_ENTRY)

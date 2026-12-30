@@ -14,6 +14,11 @@ told to open the scan first (annotate_check.recheck_view). A run that withholds 
 record without the key (puzzle_io.withheld_note), so a clue is bought once.
 
 Without --write it only reports. An alsoLeads item or an off-grid clue is refused (not a light).
+
+    python3 tools/recheck_withheld.py --pointers [--write] ID ...
+
+takes puzzle ids, and marks in each the clues that only point at the preamble and were withheld for having no clue
+(validate_annotations.withheld_pointers), with the reason puzzle_io.RECHECK_POINTER.
 """
 import argparse
 import re
@@ -82,13 +87,29 @@ def mark(puzzle, lights, reason):
     return out
 
 
+def pointers(pids):
+    """(the reason, the "<puzzle>#<light>" ids) of the lights of `pids` withheld for being only a pointer at the preamble."""
+    import puzzle_io
+    import puzzle_paths
+    import validate_annotations
+    out = []
+    for pid in pids:
+        puzzle = puzzle_io.read_puzzle_file(puzzle_paths.find(pid))
+        notes = {cid: e[puzzle_io.WITHHELD]["why"] for cid, e in puzzle_io.clues_by_id(puzzle) if puzzle_io.withheld_stands(e)}
+        out += [f"{pid}#{cid}" for cid in validate_annotations.withheld_pointers(puzzle, notes)]
+    return puzzle_io.RECHECK_POINTER, out
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--ids-file")
     ap.add_argument("--reason", default=DEFAULT_REASON)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--pointers", action="store_true")
     args = ap.parse_args(argv)
+    if args.pointers:
+        args.reason, args.ids = pointers(args.ids)
     lines = list(args.ids)
     if args.ids_file:
         lines += Path(args.ids_file).read_text(encoding="utf-8").splitlines()

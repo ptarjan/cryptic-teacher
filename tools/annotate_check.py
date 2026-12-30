@@ -300,12 +300,13 @@ def unhinted(puzzle):
 
 def refused_due(puzzle):
     """{clue id: why} for each clue withheld by an earlier run on grounds the check now refuses
-    (validate_annotations.withheld_refused). The check fails the puzzle until such a clue is written, so
+    (validate_annotations.withheld_refused, withheld_pointers). The check fails the puzzle until such a clue is written, so
     the run it checks has to be allowed to write it: left out of annotateOnly, its fix was refused as a
     rewrite and bought a second pass (12-22: 40 of 81 burn sessions)."""
     withheld = puzzle_io.withheld_clues(puzzle)
     return {cid: withheld[cid]
-            for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld)}
+            for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld)
+            + validate_annotations.withheld_pointers(puzzle, withheld)}
 
 
 def unhinted_id(pid):
@@ -537,7 +538,9 @@ def recheck_view(puzzle, only):
     is bought once, as a run that withholds it again writes a note without the mark.
 
     Also each clue whose stored note the check refuses (refused_due)."""
-    out = {cid: f"withheld before ({why}), which the check refuses for this source and era: write its `wp` "
+    pointers = validate_annotations.withheld_pointers(puzzle, puzzle_io.withheld_clues(puzzle))
+    out = {cid: f"withheld before ({why}), but {preamble_grants.POINTER_HOW}." if cid in pointers else
+                f"withheld before ({why}), which the check refuses for this source and era: write its `wp` "
                 f"with no `def` and `\"wordplayOnly\": true`, or, if something else stops it, withhold it "
                 f"again giving that reason."
            for cid, why in refused_due(puzzle).items() if only is None or cid in only}
@@ -545,6 +548,9 @@ def recheck_view(puzzle, only):
         held = e.get(puzzle_io.WITHHELD)
         if (isinstance(held, dict) and held.get(puzzle_io.RECHECK) and "annotation" not in e
                 and (only is None or cid in only)):
+            if held[puzzle_io.RECHECK] == puzzle_io.RECHECK_POINTER:
+                out[cid] = f"withheld before ({held.get('why', '')}), but {preamble_grants.POINTER_HOW}."
+                continue
             if held[puzzle_io.RECHECK] == puzzle_io.RECHECK_PREAMBLE:
                 out[cid] = (
                     f"withheld before ({held.get('why', '')}); looked at again because {held[puzzle_io.RECHECK]}. "
@@ -688,6 +694,10 @@ def write_view(path):
     owed = preamble_grants.fit_owed(puzzle, only if only is not None else map(entry_id, puzzle["entries"]))
     if owed:
         view[preamble_grants.FIT_OWED_KEY] = owed
+    pointers = [cid for cid, e in puzzle_io.clues_by_id(puzzle)
+                if (only is None or cid in only) and preamble_grants.pointed_at(puzzle, e)]
+    if pointers:
+        view["onlyPoints"] = {"clues": pointers, "is": f"for each of these, {preamble_grants.POINTER_HOW}"}
     drafts = hidden_drafts(puzzle, only)
     if drafts:
         view["draftAnnotations"] = drafts

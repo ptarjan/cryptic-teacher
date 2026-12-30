@@ -843,7 +843,11 @@ tree.
   altered before it goes in is that of the answer it was made from (Listener 2386, 2227).
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
-  the clue `noDefinition`, and never beside `definitions`.
+  the clue `noDefinition`, and never beside `definitions`. One kind of clue needs no grant: the one whose whole text
+  only points at the preamble ("See preamble", "See introduction (two words)": `preamble_grants.only_points`, the one
+  test of it) in a puzzle that holds one. The paper prints nothing else for that light, so its annotation may also leave
+  out `wordplay` (no `type`, no `blocks`), and `explanation.definitionFit`, then required, says what the preamble says of
+  the light. A run's note that withholds such a clue for having no clue is refused (`validate_annotations.withheld_pointers`).
 - `"wordplayOnly": true` replaces `definitions` on a clue with no defining word
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
   only with no `definitions` and when the wordplay's leaves and indicators

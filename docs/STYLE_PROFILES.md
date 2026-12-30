@@ -243,7 +243,8 @@ answer (the HOVE-TO (6) habit) is 0 stored in every Times decade 1930-1979, whic
 ### 4.4 Preamble devices
 
 - `definedByPreamble` is no band's business: a clue may use it only where the puzzle's own `preambleGrants` give
-  that clue `noDefinition` (`tools/preamble_grants.py`, [PUZZLE_FORMAT.md](PUZZLE_FORMAT.md)). Stored uses outside
+  that clue `noDefinition` (`tools/preamble_grants.py`, [PUZZLE_FORMAT.md](PUZZLE_FORMAT.md)), or where the clue is only
+  a pointer at the preamble ("See preamble"). Stored uses outside
   that are queued as "definedByPreamble outside preamble device".
 - An op the preamble signals is marked `"device": true` by code and counts as indicated.
 - `shape.noIndicator` is off for Azed and Genius puzzles with a preamble, and only for them. A puzzle with no

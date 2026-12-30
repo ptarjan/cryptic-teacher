@@ -1102,6 +1102,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
         d = _fold(definitions.get(eid) or "")
         undefined = preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, eid)
         if not d:
+            if preamble_grants.pointed_at(puzzle, entry):
+                continue    # "See preamble" is all the paper prints: there is no definition to state
             if undefined:
                 left_out.append(eid)
             elif waits:

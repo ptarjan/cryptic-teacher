@@ -103,7 +103,7 @@ from style_profile import emit
 from annotation import assembly, explanation, whole_anagram, wordplay_letters
 from source_rows import corrected_clue, held_letters, source_clue  # one reader, one exemption
 from source_rows import load_source_table, SOURCE_CLUE_WRONG  # one reader, one exemption
-from puzzle_io import blog_facts_for, clue_words, has_words, leaders_named, read_puzzle_file, withheld_clues  # one reader, one exemption
+from puzzle_io import blog_facts_for, clue_words, clues_by_id, has_words, leaders_named, read_puzzle_file, withheld_clues  # one reader, one exemption
 from find_answer_leaks import _run, light_solutions, named, pieces_of, says  # one matcher, shared with the finder
 from groups import entry_id
 from hidden_messages import block_letters, check_preamble, leak_problems, letter_problems, message_problems
@@ -614,6 +614,30 @@ def withheld_refused(style, withheld):
     return withheld_undefined(withheld) if style.allows_flag("wordplayOnly") else []
 
 
+#: A withheld reason that says only that the paper prints no clue for the light, or none at all (Listener 3559's
+#: "placeholder"). Another (the answer is not certain, the
+#: message it takes is not recovered) stands.
+NO_CLUE_WHY = re.compile(
+    r"\b(?:no|nothing|not|neither|without)\b[^.;:]{0,40}\b(?:defin(?:es?|ing|itions?)|wordplay|clue)\b|\bunclued\b"
+    r"|\bnoDefinition\b|\bpointer\b|^placeholder$", re.IGNORECASE)
+
+
+def withheld_pointers(puzzle, withheld):
+    """The ids of `withheld` that only point at the preamble (preamble_grants.pointed_at) and were withheld for having no
+    clue: such a hint says what the preamble says. A light with no answer yet has nothing to say it of."""
+    held = dict(clues_by_id(puzzle)) if withheld else {}
+    return [cid for cid, why in withheld.items() if held[cid].get("solution")
+            and preamble_grants.pointed_at(puzzle, held[cid]) and NO_CLUE_WHY.search(why or "")]
+
+
+def check_withheld_pointers(puzzle, withheld, errors, warnings, corpus=False):
+    """An error in the run that writes the note; a warning over the committed corpus, as check_withheld_undefined."""
+    for cid in withheld_pointers(puzzle, withheld):
+        num, direction = cid.split("/")[0].split("-")[:2]
+        tag = cid if direction == groups.OFF_GRID else f"{num}{'A' if direction == 'across' else 'D'}"
+        (warnings if corpus else errors).append(f"{tag}: withheld, but {preamble_grants.POINTER_HOW}")
+
+
 def check_withheld_undefined(style, withheld, errors, warnings, corpus=False):
     """An error in the run that writes the note; a warning over the committed corpus, whose old notes wait."""
     for cid in withheld_refused(style, withheld):
@@ -690,10 +714,19 @@ def check_filler_fit(pid, tag, ann, entry, errors, warnings):
 
 def preamble_flag_refused(puzzle, entry):
     """Whether `entry`'s hint leaves its definition to a preamble or theme clue that does not supply it
-    (preamble_grants). An authored puzzle and one with neither are left to the checks of their own."""
+    (preamble_grants). A clue that only points at the preamble needs no grant: the paper prints no definition for it.
+    An authored puzzle and one with neither are left to the checks of their own."""
     return ((entry.get("annotation") or {}).get("definedByPreamble") is True and bool(theme_source(puzzle))
-            and not is_authored(puzzle)
+            and not is_authored(puzzle) and not preamble_grants.pointed_at(puzzle, entry)
             and not preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, entry_id(entry)))
+
+
+def bare_pointer(puzzle, entry):
+    """Whether `entry` only points at the preamble and its hint, rightly, gives no wordplay: only what the preamble
+    says of the light. A hint that does give one (Azed 2012's coined words) is held to every check of it."""
+    ann = entry.get("annotation") or {}
+    return (ann.get("definedByPreamble") is True and not ann.get("definitions") and not ann.get("blocks")
+            and not ann.get("wordplay") and preamble_grants.pointed_at(puzzle, entry))
 
 
 def series_of(puzzle):
@@ -733,10 +766,15 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             continue
 
         clue = e["clue"].get("text", "")
+        bare = bare_pointer(puzzle, e)
+        if bare and not explanation(ann).get("definitionFit"):
+            errors.append(f"{tag}: no definitionFit, which is all this hint has: {preamble_grants.POINTER_HOW}")
         for key in ("type", "definitions", "answer", "blocks"):
             if key == "definitions" and (ann.get("definedByPreamble") is True
                                          or ann.get("wordplayOnly") is True
                                          or whole_rebus(ann, clue)):
+                continue
+            if bare and key in ("type", "blocks"):
                 continue
             if not ann.get(key):
                 errors.append(f"{tag}: missing annotation field '{key}'{MISSING_FIELD_FIX.get(key, '')}"
@@ -774,7 +812,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         if "wordplayOnly" in ann and style.allows_flag("wordplayOnly"):
             errors += wordplay_only_errors(tag, ann, clue)
 
-        check_type(tag, ann, errors)
+        if not bare:
+            check_type(tag, ann, errors)
         # Only a Genius puzzle redacts words (genius_puzzles.REDACTION); in any other source a `$` is the dollar sign.
         if str(puzzle.get("id") or "").startswith("genius-"):
             errors += redacted_span_errors(tag, ann, clue)
@@ -944,7 +983,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # answer, so one still missing is a step the blocks cannot show, or blocks
         # that miss the answer's letters, which check_blocks_account_for_answer
         # already reports.
-        if not (build.get("pieces") or whole_anagram(ann, e) or {"hidden_word", "double_definition", "cryptic_definition",
+        if not (bare or build.get("pieces") or whole_anagram(ann, e) or {"hidden_word", "double_definition", "cryptic_definition",
                     "homophone"} & set(types_of(ann)) or blocks_miss_letters(ann, e)):
             warnings.append(f"{tag}: no machine-checkable assembly, and the blocks do not "
                             f"rebuild the answer by joining them with the reversals, "
@@ -982,7 +1021,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         emit(style, "house.noTwoEndLetters", errors, warnings, check_no_two_end_letters, tag, ann, errors)
         emit(style, "puzzle.cdefCap", errors, warnings, check_cryptic_definition_blocks, tag, ann, errors, warnings)
 
-        emit(style, "coverage.allWordsClaimed", errors, warnings, check_coverage, tag, wann, wc, warnings)
+        if not bare:    # the pointer's words have no job
+            emit(style, "coverage.allWordsClaimed", errors, warnings, check_coverage, tag, wann, wc, warnings)
         emit(style, "explanation.partOfSpeech", errors, warnings, check_part_of_speech, tag, ann, warnings)
         emit(style, "explanation.features", errors, warnings, check_features, tag, ann, f"{clue} {wc}" if wc != clue else clue, errors, warnings)
         emit(style, "explanation.surface", errors, warnings, check_surface, tag, wann, wc, warnings)
@@ -1055,6 +1095,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     # to answer for: the check says it is too much to ship round.
     withheld = withheld_clues(puzzle)
     check_withheld_undefined(style, withheld, errors, warnings, corpus=corpus)
+    check_withheld_pointers(puzzle, withheld, errors, warnings, corpus=corpus)
     shared = groups.shared_answers(puzzle)
     if not (annotated or withheld) and any(e.get("annotation") for _, e in shared):    # no light's first clue has a hint
         check_every_clue_is_annotated([e for e in puzzle["entries"] if "lines" not in e["clue"]], errors, warnings,
