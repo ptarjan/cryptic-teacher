@@ -37,7 +37,8 @@
    "3-down": {
     "answer": "LINE",
     "sure": 25,
-    "flag": true
+    "flag": true,
+    "now": "LIFE"
    },
    "5-down": {
     "answer": "FRACAS",
@@ -112,7 +113,8 @@
    "26-down": {
     "answer": "NESTED",
     "sure": 70,
-    "flag": true
+    "flag": true,
+    "now": "NESTED"
    },
    "27-down": {
     "answer": "NOODLE",
@@ -244,6 +246,49 @@
    "clue": {
     "text": "This 4 down is dead",
     "enumeration": "4"
+   },
+   "solution": "LIFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This 4 down is dead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the entry itself, which has to be joined to another piece before the clue's statement is true, so that piece is taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dead",
+       "at": 15,
+       "gives": "LIFELESS",
+       "note": "dead means having no vitality, no longer living"
+      },
+      {
+       "words": "4 down",
+       "at": 5,
+       "gives": "LESS",
+       "note": "4 down points to the word entered at that light in the grid"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Another clue in the puzzle is pronounced to have expired.",
+     "walkthrough": "Write the entry, then the one at 4 down straight after it, and the pair make a single word for 'dead'.",
+     "definitionFit": "Being without it is exactly what makes a creature dead, as the clue's statement says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -1141,6 +1186,35 @@
    "clue": {
     "text": "Wren built thus, it is certain",
     "enumeration": "6"
+   },
+   "solution": "NESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wren built thus, it is certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wren built thus, it is certain",
+       "at": 0,
+       "note": "Wren suggests Sir Christopher, architect of St Paul's Cathedral in London, but a wren is also a small bird, which builds in its own way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Experts are sure of the style in which the architect of St Paul's Cathedral worked.",
+     "walkthrough": "The capital at the start of the clue hides the change from Sir Christopher Wren, the London architect, to the small songbird.",
+     "definitionFit": "A bird that built did so by making a home of twigs and moss for its eggs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wren"
+    }
    }
   },
   {
