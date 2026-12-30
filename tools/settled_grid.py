@@ -116,19 +116,6 @@ def lights_named(rows, numbers, unnumbered=(), clued=()):
     return None if left else out
 
 
-def taken_in(clues, lights):
-    """{head: the lights its answer takes} of the typed `clues`: those its label names ("(14, 15)", "(17D, 19U)"), else its
-    own."""
-    import file_typed_pages as ftp
-    cells = {k: len(at) for k, at in lights.items()}
-    out = {}
-    for k in clues:
-        if k in lights:
-            more = (ftp.resolved_tails(k, clues, cells) or ftp.unlisted_tails(k, clues, cells) or []) if ftp.labelled(k, clues[k][0]) else []
-            out[k] = [k, *more]
-    return out
-
-
 def goes_on(light, lights):
     """The light that begins on the square after the last of `light`, its way, or None."""
     (y, x), way = lights[light][-1], light.split("-")[1]
@@ -136,29 +123,22 @@ def goes_on(light, lights):
     return next((k for k, at in lights.items() if k.endswith(way) and at[0] == after), None)
 
 
-def unsaid(bare, lights, preamble, agreed):
-    """The lights of `bare`, which no clue is typed for, that the `preamble` does not account for: it says what one of them
-    is (file_typed_pages.told_of_light), or names or counts them (accounts_for), or, over a grid two readers drew alike
-    (`agreed`), speaks of unclued lights at all: which they are is then the filer's to try (printed_lights)."""
-    import file_typed_pages as ftp
-    left = [k for k in bare if k not in ftp.told_of_light(preamble, lights)]
-    if not left or preamble and (ftp.accounts_for(preamble, left, lights) or agreed and ftp.SAYS_UNCLUED.search(preamble)):
-        return []
-    return left
-
-
-def by_counts(lights, lists, off=None, preamble="", misprinted=None):
+def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=None):
     """Why the `lights` are not what the counts of the typed `lists` hold them to, or None. `off`: {way: squares a light
     has more than its count}, where the page's preamble says so (steady_shift). `misprinted`: a dict, given where two
-    readers drew the grid alike, for {light: the count its squares want} of the few counts, typed alike, that are off."""
+    readers drew the grid alike, for {light: the count its squares want} of the few counts, typed alike, that are off.
+    The filer's word on the page: `tails_of(head, clues, cells)`, the further lights a clue's label names ("(17D, 19U)"),
+    and `unsaid(lights, bare, agreed)`, those of the lights with no clue that its preamble does not account for."""
     off, agreed = off or {}, misprinted is not None
     for clues in lists:
-        took = taken_in(clues, lights)
+        cells = {k: len(at) for k, at in lights.items()}
+        took = {k: [k, *(tails_of(k, clues, cells) if tails_of else ())] for k in clues if k in lights}
         # an answer in two parts, a bar between them: its count is of both, and the second has no clue of its own
         runs_on = {k: t for k in took if (t := goes_on(k, lights)) and t not in clues
                    and printed_total(clues[k]) == len(lights[k]) + len(lights[t])}
         tails = {t for group in took.values() for t in group[1:]}
-        if bare := sorted(unsaid(sorted(set(lights) - set(took) - tails - set(runs_on.values())), lights, preamble, agreed)):
+        bare = sorted(set(lights) - set(took) - tails - set(runs_on.values()))
+        if bare := unsaid(lights, bare, agreed) if unsaid and bare else bare:
             return f"no clue is typed for its lights {bare[:6]}"
         counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue)}
         if not agreed and (short := sorted(set(clues) - set(counted) - tails)):
@@ -227,10 +207,11 @@ def by_readings(rows, paths, look):
     return None
 
 
-def checked(line, lists, readers=(), preamble=""):
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
     """({"rows", "numbers", "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
-    evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts."""
+    evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
+    `tails_of`, `unsaid`: by_counts'."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
@@ -264,7 +245,7 @@ def checked(line, lists, readers=(), preamble=""):
         shift = steady_shift(pid, preamble)
         if alike and shift is None and (source_rows.counts_waived({"preamble": preamble}) or source_rows.counts_altered(pid, preamble)):
             lists = [{k: (NOTED.sub("", text or ""), None) for k, (text, _) in clues.items()} for clues in lists]  # the filer's to judge
-        why = by_counts(lights, lists, shift, preamble, off if alike else None)
+        why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid)
     if why or method == "counts" or alike and method == "readings":
         pass
     elif method == "picture":

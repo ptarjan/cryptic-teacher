@@ -5595,6 +5595,19 @@ def told_of_light(preamble, lights):
     return {k for n, way in said if (k := f"{int(n)}-{'across' if way == 'a' else 'down'}") in lights}
 
 
+def further_lights(head, clues, cells):
+    """[light] each further light the LABEL of `head`'s typed clue names, [] with no label or one that names no light."""
+    return (resolved_tails(head, clues, cells) or unlisted_tails(head, clues, cells) or []) if labelled(head, clues[head][0]) else []
+
+
+def unsaid(preamble, lights, bare, agreed):
+    """Those of the lights `bare`, which no clue is typed for, that the `preamble` does not account for: it says what one
+    of them is (told_of_light), or names or counts them (accounts_for), or, over a grid two readers drew alike
+    (`agreed`), speaks of unclued lights at all: which they are is then for printed_lights to try."""
+    left = [k for k in bare if k not in told_of_light(preamble, lights)]
+    return [] if not left or preamble and (accounts_for(preamble, left, lights) or agreed and SAYS_UNCLUED.search(preamble)) else left
+
+
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
@@ -7469,7 +7482,8 @@ def main(argv=None):
         if line and not why:
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
             told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
-            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told)
+            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told,
+                                            further_lights, functools.partial(unsaid, told))
             if got:
                 grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
         if why:

@@ -2,6 +2,7 @@
 lights its preamble accounts for; one whose counts or clues say the grid is wrong does not. Every grid here is made up."""
 import _path  # puts tools/ on sys.path
 
+import functools
 import tempfile
 from pathlib import Path
 
@@ -22,7 +23,8 @@ def settled(clues, preamble="", rows=ROWS, alike=True, **line):
             Path(tmp, f"{name}.grid").write_text("\n".join(rows) + "\n")
         how = {"method": "readings", "files": ["a.grid", "b.grid"]} if alike else {"method": "counts"}
         got, why = sg.checked({"id": "listener-1", "rows": rows, "by": "one", "evidence": ["seen"], "folder": Path(tmp), **how, **line},
-                              [clues, dict(clues)], (), preamble)
+                              [clues, dict(clues)], (), preamble, typed.further_lights,
+                              functools.partial(typed.unsaid, preamble))
     return why or got["off"]
 
 
