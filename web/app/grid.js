@@ -49,7 +49,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       (dots ? `<svg class="stroke dots" viewBox="0 0 10 10" aria-hidden="true"><path d="${dots.map((way) => (way === "across" ? "M8.2 1.1h0" : "M1.6 8.1h0")).join("")}"/></svg>` : "");
   }
 
-  // The most columns of a grid in several diagrams, or with a second one beside it (`annex`), that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
+  // The most columns of a grid in several diagrams, or with a second one beside it (`annex`), or widths of a card, that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
   const PARTS_FIT = 17;
   // Brings the cursor's square into the part of a wide grid that shows.
   function followCursor() {
@@ -74,7 +74,8 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     const near = art ? art.near : 0, wrap = $("grid-wrap");
     grid.style.setProperty("--out-near", near);
     if (wrap) wrap.classList.toggle("art-wide", near < out.left + out.right);
-    if (wrap) wrap.classList.toggle("parts-wide", !!(p.numberedParts || p.annex) && p.dimensions.cols > PARTS_FIT);
+    if (wrap) wrap.classList.toggle("parts-wide", (!!(p.numberedParts || p.annex) && p.dimensions.cols > PARTS_FIT)
+      || (p.squaresHold === "card" && !!p.board && boardFrame(p).width > PARTS_FIT));
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--out-x", out.left + out.right);

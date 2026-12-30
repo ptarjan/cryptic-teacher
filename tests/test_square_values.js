@@ -24,7 +24,11 @@ const WOVEN = { shape: "tiles", points: [[-0.96, -0.5], [0.96, -0.5], [0.96, 0.5
 const blank = (cols, high) => Array.from({ length: high }, () => Array(cols).fill(""));
 const page = (cols, high, board, entries, more) => ({ id: "test-1", dimensions: { cols, rows: high }, numeric: true, squaresHold: "card", lightPaths: "line",
   squareLabels: blank(cols, high), board, entries, ...more });
+const FOURTEEN = Array.from({ length: 14 }, (_, x) => at(x, 0));
 const PUZZLES = {
+  // Fourteen level cards in a row, wider than a phone.
+  broad: page(14, 1, { shape: "tiles", points: [[0, 0], [1.75, 0], [1.75, 1], [0, 1]], cells: [{ at: [0, 0], corners: [0, 1, 2, 3], repeat: [{ times: 14, at: [1, 0], by: [1.8, 0] }] }] },
+    [light(1, "across", FOURTEEN, FOURTEEN.map(() => "10H").join("/"))]),
   pyramid: page(9, 9, PYRAMID, rows.map((y) => light(y + 1, "across", rows.slice(0, y + 1).map((x) => at(x, y)), Array(y + 1).fill("10H").join("/")))),
   woven: page(6, 6, WOVEN, [0, 1, 2, 3, 4, 5].flatMap((y) => [0, 1].map((k) => light(2 * y + k + 1, "across", [0, 2, 4].map((x) => at(x + k, y)), "10H/AS/KC")))),
   sums: page(2, 2, { shape: "tiles", points: [[0, 0], [1.4, 0], [1.4, 1], [0, 1]], cells: [{ at: [0, 0], corners: [0, 1, 2, 3],
@@ -74,6 +78,13 @@ const LOOKS = {
       assert(over.join() === "K,KC", says("a rank typed over a card begins another: " + over));
     }
     await fits(ev, says, width);
+  },
+  async broad(ev, says, width, media) {
+    await ev(READY);
+    await ev(`(S.cells[0].forEach((c) => { c.letter = "10H"; }), import("/web/app/grid.js").then((g) => { g.refreshGrid(); return true; }))`);
+    const got = await ev(`({ ...stray(), wrap: [document.getElementById("grid-wrap").clientWidth, document.getElementById("grid-wrap").scrollWidth], page: document.documentElement.scrollWidth })`);
+    assert(got.out === 0 && got.least >= 8, says("cards too many for a phone keep a size that can be read: " + JSON.stringify(got)));
+    if (media === "screen") assert(got.wrap[1] > got.wrap[0] && got.page <= width, says("and are scrolled to in their own frame: " + JSON.stringify(got)));
   },
   async woven(ev, says, width) {
     await ev(READY);

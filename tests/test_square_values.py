@@ -66,6 +66,10 @@ def solved(puzzle, fill):
 
 
 KNOWN = solved(CARDS, FILL)
+#: Listener 2052's Section I and Section II: a clue to the ranks of a light, and one to its suits.
+TWICE = {**CARDS, "entries": [{**e, "alsoClued": [{"text": "3 x 5"}]} for e in CARDS["entries"]]}
+check("a light has a clue to its ranks and one to its suits", pi.also_clued_faults(TWICE) == [], pi.also_clued_faults(TWICE))
+check("but not on a page of numbers alone", pi.also_clued_faults({k: v for k, v in TWICE.items() if k != "squaresHold"}) != [])
 TOTALS = solved(SUMS, {"1-across": "12", "2-across": "24", "3-across": "50", "4-across": "49"})
 for name, puzzle in {"cards": CARDS, "cards, solved": KNOWN, "sums": SUMS, "sums, solved": TOTALS}.items():
     check(f"a page of {name} passes", faults(puzzle) == [], faults(puzzle))

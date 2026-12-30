@@ -964,7 +964,7 @@ def also_clued_faults(puzzle):
         out += [f"{eid}: alsoClued beside {key}" for key in ("group", "alsoLeads", "overlap", "chain") if key in e]
         if not all(clue.get("text") for clue in (e.get("clue") or {}, *e["alsoClued"])):
             out.append(f"{eid}: alsoClued, but one of its clues has no words")
-        if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
+        if puzzle.get(square_values.KEY) != "card" and not TWO_IN_ONE.search(puzzle.get("preamble") or ""):   # (a light of cards has a clue to its ranks and one to its suits)
             out.append(f"{eid}: alsoClued, but the preamble does not say two answers go into a light")
         said = [az_letters.letters(h["annotation"].get("spelling") or h["annotation"].get("answer")) if h.get("annotation") else None for h in groups.clues_of(e)]
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: a hint on a light of {len(said)} clues says its own answer "
