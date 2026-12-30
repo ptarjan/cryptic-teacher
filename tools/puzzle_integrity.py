@@ -1571,10 +1571,10 @@ def check_paths(puzzle, flags):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
     # A light named by the letter in its first square, or by the two numbers its line runs between, beside plain ones.
-    lettered = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
+    capitals = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
     apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
                                   for e in entries)
-    if "board" not in puzzle and "openGrid" not in puzzle and not lettered and not any(e.get("cells") for e in entries):
+    if "board" not in puzzle and "openGrid" not in puzzle and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1608,6 +1608,9 @@ def check_paths(puzzle, flags):
                 counted[name] += 1
         if twice := sorted(n for n, k in counted.items() if n and k > 1):
             bad(f"squareLabels names two squares {twice[0]!r}")
+    for why in lettered.length_faults(puzzle):
+        bad(why)
+    by_length = lettered.measured(puzzle)
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
@@ -1678,6 +1681,8 @@ def check_paths(puzzle, flags):
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")
                 continue
+            if by_length:
+                continue   # its letter and its length are the light's name (length_faults)
             if outside & set(re.findall(r"\w+", name)):
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             # On a board a light that takes one step over and over is a straight run too, whatever step that is.

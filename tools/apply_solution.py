@@ -94,6 +94,7 @@ from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definit
 import provenance
 import head_letters
 import open_grid
+import lettered
 import nets
 import ring_lights
 import this_clue
@@ -199,6 +200,7 @@ def check_geometry(puzzle):
 
     # Where each vertical light begins, and whether it is read up the grid: two such may start in one square.
     heads = {}
+    measured = lettered.measured(puzzle)   # each light says its own length, so one may lie along another
     if groups.has_paths(puzzle):
         # An openGrid entry is a row of squares that crosses nothing (open_grid.faults).
         plain = None if "openGrid" in puzzle else groups.unturned(puzzle)
@@ -251,7 +253,7 @@ def check_geometry(puzzle):
             if (direction == "down" and len(same) == 2 and all(heads.get(i, (None,))[0] == cell for i in same)
                     and heads[same[0]][1] != heads[same[1]][1]):
                 continue
-            if len(same) > 1:
+            if len(same) > 1 and not measured:
                 problems.append(f"cell {cell}: {len(same)} {direction} lights "
                                 f"share it — " + ", ".join(same))
     if shared and not overlapped and placed:

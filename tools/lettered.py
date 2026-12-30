@@ -38,6 +38,34 @@ def by_letter(rows):
     return any(not HALF.fullmatch(name) for row in rows or () for text in row for name in names(text))
 
 
+#: A light's name on a page that names it by the letter in its first square and how many squares it has, "B2".
+MEASURED = re.compile(r"([A-Za-z])(\d{1,2})")
+
+
+def measured(puzzle):
+    """Whether the page names each light by the letter of its first square and its length (Listener 4114: "Xn ... denotes an n-digit number
+    reading across starting in the cell labelled X, and xn ... downwards"). One letter then names lights of several lengths, one over
+    the other, and no bar says where any ends."""
+    return puzzle.get("lightPaths") == "line" and "board" not in puzzle and "openGrid" not in puzzle and by_letter(puzzle.get("squareLabels")) \
+        and all(MEASURED.fullmatch(e.get("label") or "") for e in puzzle["entries"])
+
+
+def length_faults(puzzle):
+    """What is wrong with the lights of a `measured` page: one of another length than its name says, one whose letter is not in its
+    first square, or a capital for a light down, a small letter for one across."""
+    out = []
+    for e in puzzle["entries"] if measured(puzzle) else ():
+        letter, long = MEASURED.fullmatch(e["label"]).groups()
+        rows, x, y = puzzle["squareLabels"], e["position"]["x"], e["position"]["y"]
+        if int(long) != e["length"]:
+            out.append(f"{e['label']}: it has {e['length']} squares")
+        if not (y < len(rows) and x < len(rows[y]) and letter in names(rows[y][x])):
+            out.append(f"{e['label']}: {letter} is not printed in its first square")
+        if e.get("cells") or (e["direction"] == "across") != letter.isupper():
+            out.append(f"{e['label']}: a capital is for a light across, a small letter for one down")
+    return out
+
+
 def half(entry):
     """The number with a half that names the light, "3½", or None."""
     label = entry.get("label") or ""

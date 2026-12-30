@@ -220,6 +220,20 @@ def fill_of(puzzle, letters):
     return {f"{e['number']}-{e['direction']}": "".join(letters[at] for at in squares(e)) for e in puzzle["entries"]}
 
 
+def test_layers_with_clues_tied_to_no_light():
+    """Listeners 1012 and 1081: some lights have the clue of their number, and the clues of the rest are printed in a list with none."""
+    p = layers()
+    loose = [e for e in p["entries"] if "text" in e["clue"]][2:]
+    p.update(looseClues=True, offGrid=[{"clue": e["clue"]} for e in loose])
+    p["offGrid"][0]["heading"] = "Unnumbered clues"
+    for e in loose:
+        e["clue"] = {"lines": []}
+    flags = []
+    for ask in (puzzle_integrity.check_paths, puzzle_integrity.check_loose, puzzle_integrity.check_grid):
+        ask(p, flags)
+    assert loose and flags == [], flags
+
+
 def test_layers_are_solved_and_told():
     p = layers()
     letters = {(4 * z + i, j): "ABCDEFGHIJKLMNOPQRSTUVWXYZA"[9 * z + 3 * j + i] for z in range(3) for j in range(3) for i in range(3)}

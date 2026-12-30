@@ -18,6 +18,10 @@ const PUZZLES = {
   past: { id: "test-2", dimensions: { rows: 3, cols: 3 }, bars: ["...", "...", "..."], squareLabels: [["1", "2", "3"], ["4", "", ""], ["", "", ""]],
     entries: [light(1, "across", 0, 0, 3, { text: "One" }), light(4, "across", 0, 1, 3, { text: "Four" }), light(5, "across", 0, 2, 3, { text: "Five", enumeration: "3" }, { unnumbered: true }),
       light(1, "down", 0, 0, 3, { text: "Down" }), light(2, "down", 1, 0, 3, { text: "Two" }), light(3, "down", 2, 0, 3, { text: "Three" })] },
+  // Lights named by a letter and their length: two start in the square of the A, one along the other.
+  lengths: { id: "test-4", dimensions: { rows: 2, cols: 4 }, numeric: true, lightPaths: "line", squareLabels: [["A a", "b", "", ""], ["B", "", "", ""]],
+    marked: [{ x: 3, y: 0, shaded: true }], entries: [["A2", 0, 0], ["A4", 0, 0], ["B4", 0, 1], ["a2", 0, 0], ["b2", 1, 0]]
+      .map(([label, x, y], n) => light(n + 1, label[0] < "a" ? "across" : "down", x, y, +label[1], { text: "= 2b2" }, { label })) },
   // Twelve squares a row, as wide as a phone shows them, with a dot in each corner a page prints one in.
   dots: { id: "test-3", dimensions: { rows: 2, cols: 12 }, bars: [".".repeat(12), ".".repeat(12)],
     marked: [{ x: 1, y: 0, dots: ["across"] }, { x: 3, y: 0, dots: ["across", "down"] }],
@@ -35,6 +39,16 @@ const LOOKS = {
   async past(ev, says) {
     const got = await ev(`({ name: clue("5-across").querySelector(".clue-num").innerText, squares: [at(0, 1), at(0, 2)].map((el) => (el.querySelector(".num") || {}).textContent || "") })`);
     assert(got.name === "5" && got.squares.join() === "4,", says("a light is called by its clue's number, and its square prints none: " + JSON.stringify(got)));
+  },
+  async lengths(ev, says) {
+    const got = await ev(`Promise.all(["select", "typing", "open"].map((m) => import("/web/app/" + m + ".js"))).then(([{ selectEntry }, { onKey }]) => {
+      const lit = (n) => { selectEntry(S.entries[n], true); return S.cells.flat().filter((c) => c.el.matches(".hl, .sel")).map((c) => c.x + "," + c.y).join(" "); };
+      const out = { two: lit(0), four: lit(1), names: S.entries.map((e) => clue(e.number + "-" + e.direction).querySelector(".clue-num").innerText).join(), num: at(0, 0).querySelector(".num").textContent };
+      [..."1234"].forEach((key) => onKey({ key, preventDefault() {} }));
+      return { ...out, row: S.cells[0].map((c) => c.letter).join("") };
+    })`);
+    assert(got.two === "0,0 1,0" && got.four === "0,0 1,0 2,0 3,0", says("each light is as long as its name says: " + JSON.stringify(got)));
+    assert(got.names === "A2,A4,B4,a2,b2" && got.num === "A a" && got.row === "1234", says("called so in the list, and typed along: " + JSON.stringify(got)));
   },
   async dots(ev, says) {
     const got = await ev(`(() => {
