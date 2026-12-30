@@ -40,6 +40,14 @@
    "words": "The wordplay in the other clues indicates the answer with an extra letter that is not entered in the grid"
   }
  ],
+ "messages": [
+  {
+   "text": "PLUTUS PAPE SATAN ALEPPE",
+   "kind": "extra",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -67,8 +75,30 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "44 entries, 92 crossings, 0 conflicts, 15-down left blank (its definition is mid-clue)",
+  "reopened": {
+   "14-down": "CROPS",
+   "16-down": "URINE"
+  },
+  "looked": {
+   "14-down": {
+    "answer": "CROPS",
+    "sure": 55,
+    "flag": true
+   },
+   "16-down": {
+    "answer": "TRINE",
+    "sure": 45,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -82,10 +112,74 @@
     "text": "A record in this year for star band beginning to collapse after prominence",
     "enumeration": "7,5"
    },
+   "solution": "RAORCIN",
+   "alteration": {
+    "from": "TORC",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ORC"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
    "group": [
     "1-across",
     "6-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "band",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 58,
+       "note": "one part of the word is to come later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prominence",
+       "at": 64,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill standing up from the land around it"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 36,
+         "note": "only the start of the word that comes next is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "collapse",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pop group with a chart-topping record this year starts to fall apart once fame arrives.",
+     "walkthrough": "Two clues run together, joined between 'star' and 'band'. This word drops a letter and is entered with rain round it. The first clue is 'a', an LP record and h.a. (Latin hoc anno, 'in this year'), for a star.",
+     "definitionFit": "The Celts wore a twisted metal ring of this kind round the neck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    }
+   }
   },
   {
    "number": 6,
@@ -97,7 +191,8 @@
    "length": 5,
    "clue": {
     "text": "See 1A."
-   }
+   },
+   "solution": "ALPHA"
   },
   {
    "number": 10,
@@ -111,10 +206,16 @@
     "text": "Pot, completely round, returned before being filled with arsenic to act as source of destruction",
     "enumeration": "4,8"
    },
+   "solution": "OLLA",
    "group": [
     "10-across",
     "11-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The page prints two separate clues here, for two separate answers, run together as one. They are filed as a single linked answer, whose hint has to build both words at once, and these words cannot: 'Pot, completely round, returned' gives OLLA, and 'before being filled with arsenic to act as source of destruction' gives ERASE, entered as HAERSEIL.",
+    "clue": "Pot, completely round, returned before being filled with arsenic to act as source of destruction",
+    "answer": "OLLA"
+   }
   },
   {
    "number": 11,
@@ -126,6 +227,19 @@
    "length": 8,
    "clue": {
     "text": "See 10A."
+   },
+   "solution": "HAERSEIL",
+   "alteration": {
+    "from": "ERASE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ERSE"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -140,10 +254,63 @@
     "text": "Heads of criminal and private institution hold right in court for represented person",
     "enumeration": "8,4"
    },
+   "solution": "MUCLINTD",
+   "alteration": {
+    "from": "CLIENT",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "CLINT"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
    "group": [
     "12-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "represented person",
+      "at": 66
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 53,
+       "note": "one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "court",
+       "at": 56,
+       "gives": "CT"
+      },
+      {
+       "words": "hold right",
+       "at": 42,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to hold someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bosses of a jail for crooks defend someone's rights before a judge.",
+     "walkthrough": "'Hold right' is one legal idea. This word drops a letter and is entered with mud round it. The other clue ends at 'institution': the first letters of its last four words name heads of the Mafia.",
+     "definitionFit": "A lawyer acts for someone of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
+   }
   },
   {
    "number": 13,
@@ -155,7 +322,8 @@
    "length": 4,
    "clue": {
     "text": "See 12A."
-   }
+   },
+   "solution": "CAPI"
   },
   {
    "number": 17,
@@ -169,10 +337,16 @@
     "text": "Poison portion of land, being after dog fox? Just a bit, on reflection",
     "enumeration": "6,6"
    },
+   "solution": "CURARE",
    "group": [
     "17-across",
     "19-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The page prints two separate clues here, for two separate answers, run together as one. They are filed as a single linked answer, whose hint has to build both words at once, and these words cannot: 'Poison portion of land, being after dog' gives CURARE, and 'fox? Just a bit, on reflection' gives TOD, entered as MIRTOE.",
+    "clue": "Poison portion of land, being after dog fox? Just a bit, on reflection",
+    "answer": "CURARE"
+   }
   },
   {
    "number": 19,
@@ -184,6 +358,19 @@
    "length": 6,
    "clue": {
     "text": "See 17A."
+   },
+   "solution": "MIRTOE",
+   "alteration": {
+    "from": "TOD",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "TO"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
    }
   },
   {
@@ -198,10 +385,68 @@
     "text": "Smooth club, men's, in low-down back street",
     "enumeration": "8,4"
    },
+   "solution": "SNOGETSW",
+   "alteration": {
+    "from": "GENTS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "GETS"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
    "group": [
     "21-across",
     "23-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "men's",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "low-down",
+       "at": 23,
+       "gives": "GEN",
+       "note": "gen is slang for information, the low-down"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 32,
+         "note": "to go back is to run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 37,
+         "gives": "ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleek nightclub for men stands in a seedy alley.",
+     "walkthrough": "'Low-down' is inside information, not seediness. This word drops a letter and is entered with snow round it. The other clue is 'Smooth club', two meanings of one word: to press clothes, and a golf club.",
+     "definitionFit": "In Britain either word on a door marks the public lavatory for males."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "low-down"
+    }
+   }
   },
   {
    "number": 23,
@@ -213,7 +458,8 @@
    "length": 4,
    "clue": {
     "text": "See 21A."
-   }
+   },
+   "solution": "IRON"
   },
   {
    "number": 24,
@@ -227,6 +473,12 @@
     "text": "Unclued",
     "enumeration": "4",
     "printedTwice": true
+   },
+   "solution": "PAPE",
+   "annotationWithheld": {
+    "why": "This is one of the three unclued entries of the preamble: the page prints no clue for it, so there are no words to explain. The answer comes from its crossings.",
+    "clue": "Unclued",
+    "answer": "PAPE"
    }
   },
   {
@@ -241,6 +493,12 @@
     "text": "Unclued",
     "enumeration": "8",
     "printedTwice": true
+   },
+   "solution": "SATANIST",
+   "annotationWithheld": {
+    "why": "This is one of the three unclued entries of the preamble: the page prints no clue for it, so there are no words to explain. The answer comes from its crossings.",
+    "clue": "Unclued",
+    "answer": "SATANIST"
    }
   },
   {
@@ -254,6 +512,48 @@
    "clue": {
     "text": "Some take us to Northampton — from here?",
     "enumeration": "6"
+   },
+   "solution": "EUSNOT",
+   "alteration": {
+    "from": "EUSTON",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from here",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "only a part of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "take us to Northampton",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few vehicles carry passengers from this spot to a Midlands town.",
+     "walkthrough": "The weight in the last three letters is a ton, and it is rolled over before entry.",
+     "definitionFit": "Trains to Northampton, in the English Midlands, depart from this London terminus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -268,6 +568,12 @@
     "text": "Unclued",
     "enumeration": "6",
     "printedTwice": true
+   },
+   "solution": "ALEPPE",
+   "annotationWithheld": {
+    "why": "This is one of the three unclued entries of the preamble: the page prints no clue for it, so there are no words to explain. The answer comes from its crossings.",
+    "clue": "Unclued",
+    "answer": "ALEPPE"
    }
   },
   {
@@ -281,6 +587,53 @@
    "clue": {
     "text": "Smoke from fuel, but not initially",
     "enumeration": "4"
+   },
+   "solution": "TEKO",
+   "alteration": {
+    "from": "TOKE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smoke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not initially",
+       "at": 17,
+       "note": "the word is to go without its opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 11,
+       "gives": "STOKE",
+       "note": "to stoke a fire is to fuel it"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fumes come off burning coal once it has been alight for a while.",
+     "walkthrough": "'Smoke' and 'fuel' both look like nouns, but each can be a verb. The weight here is the oke, once used in Turkey and Egypt, and it is rolled over before entry.",
+     "definitionFit": "Drawing on a joint is a slang example of this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fuel"
+    }
    }
   },
   {
@@ -294,6 +647,66 @@
    "clue": {
     "text": "Make known a new name applied to European safety standard",
     "enumeration": "8"
+   },
+   "solution": "ANNECNUO",
+   "alteration": {
+    "from": "ANNOUNCE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make known",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "applied to",
+       "at": 22,
+       "note": "one part is fixed on to the front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 11,
+       "gives": "A"
+      },
+      {
+       "words": "new",
+       "at": 13,
+       "gives": "N"
+      },
+      {
+       "words": "name",
+       "at": 17,
+       "gives": "NOUN",
+       "note": "a noun is a naming word"
+      },
+      {
+       "words": "European safety standard",
+       "at": 33,
+       "gives": "CE",
+       "note": "CE is the mark on goods that meet European safety rules"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officials publicise a fresh title for a set of EU safety rules.",
+     "walkthrough": "The weight in the last five letters is an ounce, and it is rolled over before entry.",
+     "definitionFit": "To tell the public something is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "applied"
+    }
    }
   },
   {
@@ -307,6 +720,48 @@
    "clue": {
     "text": "Looniest changes in petroleum",
     "enumeration": "8"
+   },
+   "solution": "ENOTSOIL",
+   "alteration": {
+    "from": "STONEOIL",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "petroleum",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 9,
+       "note": "the letters undergo alteration and come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Looniest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The craziest upheavals in the oil business.",
+     "walkthrough": "The Oxford English Dictionary has it. The weight in the first five letters is a stone, 14 pounds in Britain, and it is rolled over before entry.",
+     "definitionFit": "The scientific name comes from Latin words for rock and oil, and this older English term says the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -320,6 +775,48 @@
    "clue": {
     "text": "Some freakiness of nature",
     "enumeration": "4"
+   },
+   "solution": "ANIK",
+   "alteration": {
+    "from": "AKIN",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of nature",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "just a portion of the word that follows is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "freakiness",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The natural world has its odd side.",
+     "walkthrough": "The definition is brief: read it as 'of like nature'. The weight in the last three letters is the kin, used in Japan, and it is rolled over before entry.",
+     "definitionFit": "Things that share a character are related or similar in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nature"
+    }
    }
   },
   {
@@ -333,6 +830,56 @@
    "clue": {
     "text": "Indian princes? Ethiopian prince imprisons one",
     "enumeration": "5"
+   },
+   "solution": "RANSA",
+   "alteration": {
+    "from": "RANAS",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian princes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisons",
+       "at": 33,
+       "note": "a prisoner is shut up inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ethiopian prince",
+       "at": 16,
+       "gives": "RAS",
+       "note": "ras is the title of an Ethiopian prince"
+      },
+      {
+       "words": "one",
+       "at": 43,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An African royal locks up one of a group of royals from the subcontinent.",
+     "walkthrough": "The weight in the last two letters is the as, a Roman pound, and it is rolled over before entry.",
+     "definitionFit": "Hindu rulers, chiefly in Rajasthan, held this title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -346,6 +893,49 @@
    "clue": {
     "text": "Star soldier, perhaps the personification of war",
     "enumeration": "7"
+   },
+   "solution": "ANERATS",
+   "alteration": {
+    "from": "ANTARES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldier, perhaps",
+       "at": 5,
+       "gives": "ANT",
+       "note": "a soldier is one kind of ant, and 'perhaps' marks the example"
+      },
+      {
+       "words": "the personification of war",
+       "at": 22,
+       "gives": "ARES",
+       "note": "Ares is the Greek god of war"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hero of the ranks seems to embody battle itself.",
+     "walkthrough": "The weight in the middle four letters is a tare, the allowance for a container, and it is rolled over before entry.",
+     "definitionFit": "It is the bright red giant in the constellation Scorpius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soldier"
+    }
    }
   },
   {
@@ -359,6 +949,71 @@
    "clue": {
     "text": "Notation I see presented after concert",
     "enumeration": "5"
+   },
+   "solution": "ROMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "presented after",
+         "at": 15,
+         "note": "one part is placed later than the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "concert",
+         "at": 31,
+         "gives": "PROM",
+         "note": "a prom is a concert, as in the BBC Proms in London"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "I",
+           "at": 9,
+           "gives": "I"
+          },
+          {
+           "words": "see",
+           "at": 11,
+           "gives": "C",
+           "note": "see is how the letter C is said"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "P"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone finally understands the score once the performance is over.",
+     "walkthrough": "The spare letter from the wordplay is the first one, P.",
+     "definitionFit": "Henry Sweet devised this system of phonetic symbols in the nineteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notation"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -372,6 +1027,65 @@
    "clue": {
     "text": "Chemical which has a crumble rising",
     "enumeration": "4"
+   },
+   "solution": "ALUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chemical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rising",
+           "at": 29,
+           "note": "in a down entry a piece that rises is read from the bottom up"
+          }
+         ],
+         "parts": [
+          {
+           "words": "crumble",
+           "at": 21,
+           "gives": "MULL",
+           "note": "mull is an old word meaning to crumble"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A substance is swelling a fruity pudding in the oven.",
+     "walkthrough": "'Crumble' is a verb here, not the British fruit pudding. The spare letter from the wordplay is L.",
+     "definitionFit": "A sulphate of aluminium and potassium, it is used in dyeing and to stop shaving cuts bleeding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crumble"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -385,6 +1099,53 @@
    "clue": {
     "text": "Excruciating ureal and breathing problems evidenced by this sound",
     "enumeration": "4"
+   },
+   "solution": "RALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breathing problems evidenced by this sound",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Excruciating",
+       "at": 0,
+       "note": "to excruciate is to torture, so the letters are twisted out of shape"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "ureal",
+         "at": 13
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painful kidney trouble and wheezing announce themselves with a groan.",
+     "walkthrough": "The spare letter from the wordplay is U.",
+     "definitionFit": "Doctors hear this rattle from diseased lungs through a stethoscope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Excruciating"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -398,6 +1159,60 @@
    "clue": {
     "text": "Girl runs about making sound like an insect",
     "enumeration": "6"
+   },
+   "solution": "CHIRRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making sound like an insect",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "CHIT",
+         "note": "a chit is a pert or forward girl"
+        },
+        {
+         "words": "runs",
+         "at": 5,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for runs"
+        },
+        {
+         "words": "about",
+         "at": 10,
+         "gives": "RE",
+         "note": "re means about, on the subject of"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A child dashes around buzzing like a bee.",
+     "walkthrough": "'Runs about' looks like one action, but the words are two separate pieces. The spare letter from the wordplay is T.",
+     "definitionFit": "Crickets and grasshoppers do this shrill trilling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -411,6 +1226,62 @@
    "clue": {
     "text": "Inaccurately tune E string",
     "enumeration": "4"
+   },
+   "solution": "NETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "string",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Inaccurately",
+         "at": 0,
+         "note": "done inaccurately, the letters come out in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "tune",
+           "at": 13
+          },
+          {
+           "gives": "U"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "E",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless guitarist leaves the top or bottom of the instrument off pitch.",
+     "walkthrough": "'E string' belongs together on a guitar; here the E goes with 'tune'. The spare letter from the wordplay is U.",
+     "definitionFit": "It was the highest-pitched one on the ancient Greek lyre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "E"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -424,6 +1295,83 @@
    "clue": {
     "text": "Irish prince upset about dead King in Ireland",
     "enumeration": "5"
+   },
+   "solution": "ARDRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "King in Ireland",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "one part lies on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "upset",
+           "at": 13,
+           "note": "in a down entry something upset is turned bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "Irish",
+             "at": 0,
+             "gives": "IR"
+            },
+            {
+             "words": "prince",
+             "at": 6,
+             "gives": "RAS",
+             "note": "ras is the title of an Ethiopian prince"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "dead",
+         "at": 25,
+         "gives": "D",
+         "note": "d is short for died or dead"
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A royal heir in Dublin grieves for the late monarch.",
+     "walkthrough": "'Irish prince' looks like one person, but the prince is from Ethiopia. The spare letter from the wordplay is S.",
+     "definitionFit": "This was the title of the high ruler of the whole island in early times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prince"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -437,6 +1385,53 @@
    "clue": {
     "text": "Energy, as supplied by vegetables",
     "enumeration": "4"
+   },
+   "solution": "PEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vegetables",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Energy",
+         "at": 0,
+         "gives": "PEP",
+         "note": "pep is vigour or energy"
+        },
+        {
+         "words": "as",
+         "at": 8,
+         "gives": "AS"
+        }
+       ]
+      },
+      {
+       "gives": "P"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Eating your greens gives you vigour.",
+     "walkthrough": "The spare letter from the wordplay is P.",
+     "definitionFit": "They are small, round and green, and grow in pods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplied"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -450,6 +1445,54 @@
    "clue": {
     "text": "River creature knowing a type of grass",
     "enumeration": "5"
+   },
+   "solution": "HIPPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "knowing",
+         "at": 15,
+         "gives": "HIP",
+         "note": "hip means in the know"
+        },
+        {
+         "words": "a type of grass",
+         "at": 23,
+         "gives": "POA",
+         "note": "poa is the genus of meadow grasses"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A water animal can recognise one plant on the bank.",
+     "walkthrough": "The spare letter from the wordplay is A.",
+     "definitionFit": "This bulky African animal wallows by day, and its full Greek name joins 'horse' and 'stream'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knowing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -463,6 +1506,57 @@
    "clue": {
     "text": "Pint and meal in combination provide nourishment",
     "enumeration": "7"
+   },
+   "solution": "ALIMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nourishment",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in combination",
+       "at": 14,
+       "note": "the letters are blended into one new mixture"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Pint",
+         "at": 0
+        },
+        {
+         "gives": "P"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "meal",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beer and food together keep a pub customer going.",
+     "walkthrough": "The spare letter from the wordplay is P.",
+     "definitionFit": "It is a formal word for food, related to the name of the digestive canal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combination"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -489,6 +1583,35 @@
    "clue": {
     "text": "Stalk second New Zealand grasshopper",
     "enumeration": "4"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stalk",
+      "at": 0,
+      "meaning": "this sense gives seta, a bristle or the stalk of a moss capsule, with S as the first letter"
+     },
+     {
+      "text": "second",
+      "at": 6,
+      "meaning": "the Greek letter in second place, and this is the sense wanted"
+     },
+     {
+      "text": "New Zealand grasshopper",
+      "at": 13,
+      "meaning": "this sense gives weta, a large wingless insect, with W as the first letter"
+     }
+    ],
+    "spelling": "BETA",
+    "explanation": {
+     "surface": "Someone creeps up on another insect in the Antipodes.",
+     "walkthrough": "The clue is three definitions of three words that differ only in the first letter, which no across entry checks. The theme in that row picks the right one.",
+     "definitionFit": "It is the letter of the Greek alphabet that follows alpha."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stalk"
+    }
    }
   },
   {
@@ -515,6 +1638,53 @@
    "clue": {
     "text": "A French writer's literary representative",
     "enumeration": "5"
+   },
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literary representative",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0,
+         "gives": "A"
+        },
+        {
+         "words": "French writer's",
+         "at": 2,
+         "gives": "GENET",
+         "note": "Jean Genet was a French novelist and playwright"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Parisian author has someone to handle the publishing deals.",
+     "walkthrough": "'A French' tempts you to UN, but the first word stands alone. The spare letter from the wordplay is E.",
+     "definitionFit": "Authors employ one to sell their books to publishers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -528,6 +1698,43 @@
    "clue": {
     "text": "Bull whip",
     "enumeration": "5"
+   },
+   "solution": "TRIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "whip",
+       "at": 5,
+       "gives": "STRIPE",
+       "note": "a stripe is a stroke of the lash, and to stripe is to lash"
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A herdsman's lash for driving cattle.",
+     "walkthrough": "The spare letter from the wordplay is S.",
+     "definitionFit": "Both are informal words for nonsense, and one is also the lining of a cow's stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bull"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -541,6 +1748,77 @@
    "clue": {
     "text": "Ooze from which one's extracted, subsequently, zinc",
     "enumeration": "7"
+   },
+   "solution": "SPELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "zinc",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "from which",
+           "at": 5,
+           "note": "the word before these is the source that loses something"
+          },
+          {
+           "text": "extracted",
+           "at": 22,
+           "note": "a thing extracted is pulled out of where it was"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Ooze",
+           "at": 0,
+           "gives": "SIPE",
+           "note": "sipe is a Scots word meaning to seep or ooze"
+          },
+          {
+           "words": "one's",
+           "at": 16,
+           "gives": "I",
+           "note": "I is the Roman numeral one"
+          }
+         ]
+        },
+        {
+         "words": "subsequently",
+         "at": 33,
+         "gives": "LATER",
+         "note": "later means subsequently"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Miners remove something from the mud and then find metal.",
+     "walkthrough": "The spare letter from the wordplay is A.",
+     "definitionFit": "Traders use this name for the metal, especially in impure ingots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ooze"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -554,6 +1832,61 @@
    "clue": {
     "text": "Soldiers in a messy situation don't move",
     "enumeration": "4"
+   },
+   "solution": "STAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't move",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "one piece is found within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a messy situation",
+         "at": 12,
+         "gives": "STY",
+         "note": "a sty is a filthy place"
+        },
+        {
+         "words": "Soldiers",
+         "at": 0,
+         "gives": "TA",
+         "note": "the TA was the Territorial Army, Britain's part-time soldiers"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Troops caught in a tight spot freeze.",
+     "walkthrough": "The spare letter from the wordplay is T.",
+     "definitionFit": "A dog told to do this keeps to its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "messy"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -567,6 +1900,73 @@
    "clue": {
     "text": "Gene's firm showing up in festival",
     "enumeration": "6"
+   },
+   "solution": "ALLELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gene",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "one piece is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "festival",
+         "at": 26,
+         "gives": "ALE",
+         "note": "an ale was an old English country festival named after the drink"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "showing up",
+           "at": 12,
+           "note": "in a down entry a piece that goes up is read from the bottom"
+          }
+         ],
+         "parts": [
+          {
+           "words": "firm",
+           "at": 7,
+           "gives": "LEAL",
+           "note": "leal is a Scots word for loyal, firm in allegiance"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A man named Gene has a company that appears at an arts event.",
+     "walkthrough": "'Gene' poses as a man with a business. The spare letter from the wordplay is A.",
+     "definitionFit": "It is one of the alternative forms that a unit of heredity can take."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gene's"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -580,6 +1980,12 @@
    "clue": {
     "text": "Bread, Orcadian and Indian mallow",
     "enumeration": "5"
+   },
+   "solution": "URENA",
+   "annotationWithheld": {
+    "why": "Bread, Orcadian and Indian mallow: Indian mallow and all the crossings give URENA, and Indian bread gives NAN, but that leaves URE for 'Bread, Orcadian', a sense not confirmed in any reference to hand.",
+    "clue": "Bread, Orcadian and Indian mallow",
+    "answer": "URENA"
    }
   },
   {
@@ -593,6 +1999,54 @@
    "clue": {
     "text": "Section of sarcoma, as apparent in stomachs",
     "enumeration": "5"
+   },
+   "solution": "OMASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stomachs",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Section of",
+         "at": 0,
+         "note": "a section is only a part of the whole stretch of words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sarcoma, as apparent",
+         "at": 11,
+         "gives": "OMAASA"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A slice of tumour can be seen in patients' bellies.",
+     "walkthrough": "The spare letter from the wordplay is A.",
+     "definitionFit": "Cows and other ruminants have several digestive chambers, and these are the third ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Section"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -606,6 +2060,57 @@
    "clue": {
     "text": "Fantastic creatures from hybridisation of elk and sow",
     "enumeration": "5"
+   },
+   "solution": "EWOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fantastic creatures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hybridisation of",
+       "at": 25,
+       "note": "to hybridise is to cross two things, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "elk",
+         "at": 42
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "sow",
+       "at": 50
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mad breeder crosses a deer with a pig and gets monsters.",
+     "walkthrough": "The spare letter from the wordplay is L.",
+     "definitionFit": "They are the small furry forest dwellers in the Star Wars film Return of the Jedi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hybridisation"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -619,6 +2124,73 @@
    "clue": {
     "text": "Sex with love missing turns up in picture",
     "enumeration": "4"
+   },
+   "solution": "IKON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "picture",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 22,
+         "note": "in a down entry a piece turned up is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "missing",
+           "at": 14,
+           "note": "a thing that is missing has been taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Sex",
+           "at": 0,
+           "gives": "NOOKIE",
+           "note": "nookie is slang for sex"
+          },
+          {
+           "words": "love",
+           "at": 9,
+           "gives": "O",
+           "note": "love is a score of zero in tennis, written O"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A film shows loveless coupling.",
+     "walkthrough": "The spare letter from the wordplay is E.",
+     "definitionFit": "This spelling is used for the painted panels of saints in Orthodox churches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -632,6 +2204,53 @@
    "clue": {
     "text": "Ox — an elderly one",
     "enumeration": "4"
+   },
+   "solution": "ANOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an",
+         "at": 5,
+         "gives": "AN"
+        },
+        {
+         "words": "elderly one",
+         "at": 8,
+         "gives": "OPA",
+         "note": "opa is a grandfather in German, Dutch and Afrikaans"
+        }
+       ]
+      },
+      {
+       "gives": "P"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A farm animal is past its best.",
+     "walkthrough": "The spare letter from the wordplay is P.",
+     "definitionFit": "This is a small wild one that lives in the forests of Sulawesi in Indonesia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elderly"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -645,6 +2264,42 @@
    "clue": {
     "text": "Hillside blemish",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blemish",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Hillside",
+       "at": 0,
+       "gives": "SCARP",
+       "note": "a scarp is a steep slope on a hill"
+      },
+      {
+       "gives": "P"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Quarrying leaves an ugly mark on the landscape.",
+     "walkthrough": "The spare letter from the wordplay is P. Without it the word can still mean a bare rocky slope, so check which end of the clue is the definition.",
+     "definitionFit": "A healed wound leaves this kind of mark on the skin."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -658,6 +2313,43 @@
    "clue": {
     "text": "Really go",
     "enumeration": "4"
+   },
+   "solution": "QUIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Really",
+       "at": 0,
+       "gives": "QUITE",
+       "note": "quite can mean truly or really"
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone urges another person to leave.",
+     "walkthrough": "The spare letter from the wordplay is E.",
+     "definitionFit": "To leave a place or a job is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Really"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   }
  ]
