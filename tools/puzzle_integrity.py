@@ -1061,6 +1061,21 @@ def bold_faults(puzzle):
             if (e.get("clue") or {}).get("bold") and not e["clue"].get("text")]
 
 
+def block_faults(puzzle):
+    """What is wrong with a `block`, the lights whose clues the page prints as one, a line for each and one count at the end (Listener 2823):
+    two or more of one direction, the entry's own first, each with words and a count of one number of its own, none in two."""
+    by_id, out, seen = {entry_id(e): e for e in puzzle.get("entries") or []}, [], Counter()
+    for eid, e in by_id.items():
+        if "block" not in e:
+            continue
+        seen.update(e["block"])
+        if e["block"][0] != eid or len(e["block"]) < 2 or any(k not in by_id or by_id[k]["direction"] != e["direction"] for k in e["block"]):
+            out.append(f"{eid}: block {e['block']} is not its own light and others of its direction")
+        elif odd := [k for k in e["block"] if not (by_id[k]["clue"].get("text") and str(by_id[k]["clue"].get("enumeration") or "").isdigit()) or by_id[k].get("group")]:
+            out.append(f"{eid}: the block's light {odd[0]} has no line of its own with a count of one number")
+    return out + [f"{k}: in two blocks" for k, n in seen.items() if n > 1]
+
+
 def type_mark_faults(puzzle):
     """What is wrong with the marks the page prints at its clues' numbers to say of what type each is (`clue.typeMark`):
     every clue that has words has one, or none has, and the preamble names each."""
@@ -1112,7 +1127,7 @@ def misnumbered_faults(puzzle):
 
 def check_type_marks(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (
-        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle), *bold_faults(puzzle),
+        *type_mark_faults(puzzle), *block_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle), *bold_faults(puzzle),
         *misnumbered_faults(puzzle)))
 
 

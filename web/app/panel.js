@@ -2,7 +2,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
-import { annOf, entryKey, halved, holderOf, lettered, nameless, shownName } from "./entry.js";
+import { linesOffered, annOf, entryKey, halved, holderOf, lettered, nameless, shownName } from "./entry.js";
 import { clueText, plainClueHTML } from "./marks.js";
 import { headLine, headOf, lineGoes, linesOf } from "./parts.js";
 import { nuxDraw } from "./newcomer.js";
@@ -119,6 +119,7 @@ import { panelView, settleAsk } from "./panelview.js";
           : linesOf(e).length ? likeNamed(e, linesOf(e))
           : S.P.openGrid && S.P.openGrid.way === "value"
           ? "Each square takes one letter, worked out from the two answers of the clue with its number."
+          : offeredHTML(e) && linesOffered(e, S.P).every((o) => o.answers > 1) ? `This clue is ${linesOffered(e, S.P)[0].answers} run together, and one of its answers goes here: ${offeredHTML(e)}. Which one is for you to find.`
           : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
           : S.P.openGrid && S.P.openGrid.way === "heading"
           ? "A row holds letters of several answers. Each clue’s answer starts at its number and runs right or down; where it stops is for you to find."

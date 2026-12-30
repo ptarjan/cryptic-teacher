@@ -3082,11 +3082,17 @@ EITHER_ORDER = re.compile(r"\b(?:in\s+either|in\s+any|not\s+(?:necessarily\s+)?i
                           r"\bnot\s+necessarily\s+respectively\b", re.IGNORECASE)
 
 
+#: The label of one line that is two whole clues run together for two lights, in either order: "1/5" (Listener 2592).
+EITHER = re.compile(r"\d{1,2}/\d{1,2}")
+
+
 def label_lights(line):
     """[[(number, letter, number run on to or None)]] an answer, a piece, of a clue `line` (an `offGrid` item) whose label
     names the lights of two answers or more, or None: "11 and 70, 43R", or "1, 33" over a count for each, "(7;7)"
     (Listener 3608), where a comma that parts no two counts joins the pieces of one answer."""
     label = (line.get("label") or "").strip(" .")
+    if EITHER.fullmatch(label):
+        return [[(int(n), "", None)] for n in label.split("/")]
     split = re.split(r"\s+(?:and|&)\s+", label)
     if len(split) == 1 and ";" in (count := (line.get("clue") or {}).get("enumeration") or "") \
             and len(pieces := re.split(r"\s*,\s*", label)) == len(count.split(";")):
@@ -3119,13 +3125,24 @@ def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
         found = [k for way in ways if (k := f"{number}-{way}") in to_usual]
         found = found if len(found) < 2 else [k for k in found if k not in clued]
         return found if len(found) < 2 or not size else [k for k in found if len(own[to_usual[k]]) == size]
-    altered, headed = source_rows.counts_altered(laid["id"], preamble), None
+    altered, headed, loose_order = source_rows.counts_altered(laid["id"], preamble), None, []
     for line in lines:
         if "heading" in line:
             said = {way for way in ("across", "down") if re.search(rf"\b{way}\b", line["heading"], re.IGNORECASE)}
             headed = said.pop() if len(said) == 1 else None
         answers, parts = [], label_lights(line)
-        sizes = [sum(map(int, re.findall(r"\d+", part))) for part in (line["clue"].get("enumeration") or "").split(";")]
+        either = bool(EITHER.fullmatch((line.get("label") or "").strip(" .")))
+        sizes = [sum(map(int, re.findall(r"\d+", part))) for part in re.split("[,;]" if either else ";", line["clue"].get("enumeration") or "")]
+        if either:
+            found = [light_at(number, "", None, headed) for ((number, _, _),) in parts]
+            if any(len(k) != 1 for k in found) or found[0][0].split("-")[1] != found[1][0].split("-")[1]:
+                return None, {}, f"held: {line['label']!r} names no two lights of one direction: {found}"
+            lights = [k for k, in found]
+            if sorted(sizes) != sorted(len(own[to_usual[k]]) for k in lights):
+                return None, {}, f"held: {line['label']!r} counts {sizes} letters, not the squares of {' and '.join(lights)}"
+            named.append([[k] for k in lights])
+            loose_order.append(line)
+            continue
         sizes = sizes if len(sizes) == len(parts) and all(sizes) and not altered else [None] * len(parts)
         if sizes[0] and EITHER_ORDER.search(preamble or ""):
             return None, {}, f"held: {line['label']!r} names two lights, and the preamble leaves which answer goes in which to the solver"
@@ -3159,11 +3176,19 @@ def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
         return None, {}, "held: two answers of the lines take one light"
     puzzle = loose_puzzle(fgl, laid, rows, lines, (to_usual, []))
     renamed = {light: f"{number}-{light.split('-')[1]}" for light, (number, _) in bent.items()}
-    puzzle["offGrid"] = [{**line, "answers": len(answers), "lights": answers} for line, answers in zip(puzzle["offGrid"], named, strict=True)]
+    either = [any(line is one for one in loose_order) for line in lines]
+
+    def above(lights):   # the clue of the list that the line stands under on the page
+        way, first = lights[0][0].split("-")[1], min(int(k.split("-")[0]) for k, in lights)
+        over = [int(k.split("-")[0]) for k in clues if k.endswith(way) and int(k.split("-")[0]) < first and (clues[k][0] or "").strip()]
+        return {"after": f"{max(over)}-{way}"} if over else {}
+    # which of its answers goes in which of two lights is the solver's to find: the file says "among", and no light names it
+    puzzle["offGrid"] = [{**line, "answers": len(answers), **({"among": [k for k, in answers], **above(answers)} if loose_ else {"lights": answers})}
+                         for line, answers, loose_ in zip(puzzle["offGrid"], named, either, strict=True)]
     for e in puzzle["entries"]:
         light = held_copies.light_of(e)
         if "lines" in e["clue"]:
-            e["clue"] = {"lines": [k for k, answers in enumerate(named, 1) if any(renamed.get(light, light) in a for a in answers)]}
+            e["clue"] = {"lines": [k for k, answers in enumerate(named, 1) if not either[k - 1] and any(renamed.get(light, light) in a for a in answers)]}
         if light in marks and light not in clues:
             e["label"] = marks[light]
     return puzzle, bent, None

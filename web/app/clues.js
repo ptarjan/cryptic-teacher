@@ -88,6 +88,12 @@ import { squaresHold } from "./values.js";
         // A light whose only clue is a line that names it is listed there, as on the page.
         // Those of a page headed by letters (`headLetters`) have neither number nor clue: the grid alone shows them.
         : S.entries.filter((e) => e.direction === dir && !(S.P.headLetters && e.unnumbered) && !((e.clue.lines || []).length && linesNaming(e, S.P).length));
+      // The lights of one printed block (`block`) stand together, under the first.
+      list.filter((e) => e.block).forEach((e) => {
+        const rest = e.block.slice(1).map((id) => S.byId[id]).filter((o) => list.includes(o));
+        rest.forEach((o) => list.splice(list.indexOf(o), 1));
+        list.splice(list.indexOf(e) + 1, 0, ...rest);
+      });
       // A column of both ways says which light it means where a number starts one of each.
       const mixed = column && list.some((e) => e.direction !== list[0].direction);
       const twoWay = (e) => mixed && S.byId[e.number + "-across"] && S.byId[e.number + "-down"];
@@ -321,6 +327,10 @@ import { squaresHold } from "./values.js";
         : lines || (holder === e ? clueHTML(e) : silentPartner(e) || plainClueHTML(e)))
         + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "") + misnumberedHTML(e)
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
+      // A block prints one count for its lights, after the last line.
+      const block = !e.vid && S.entries.find((o) => (o.block || []).includes(entryId(e))), count = block && li.querySelector(".clue-enum");
+      if (count && block.block.at(-1) === entryId(e)) count.textContent = ` (${block.block.map((id) => S.byId[id].clue.enumeration).join(",")})`;
+      else if (count) count.remove();
       // A finished clue needs no dots.
       li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);
       const box = e.offGrid && li.querySelector(".offgrid-answer");

@@ -296,6 +296,7 @@ KEY_TAGS = {
         "label": "marked-numbers",
         **dict.fromkeys(("selfClued", "backwards", "alsoLeads"), NO_TAG + "a way of linking answers, as many puzzles do"),
         "alsoClued": _PREAMBLE,
+        "block": NO_TAG + "how the page sets some clues; too few puzzles to browse",
         "cells": "winding",
         "chain": "winding",
         "route": "winding",

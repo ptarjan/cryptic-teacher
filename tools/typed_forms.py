@@ -22,6 +22,8 @@ alike. In <id>.txt:
     A 14 [printed 13] the clue (5)   a number the page misprints: the light the clue fills, then the number printed
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
+    A 1/5 one line // another (3,8)     a block of the list beside two numbers or more: a line for each light, in the order of the numbers, and
+                               one count at its end, a part for each
     A 9 <DLM> the clue (5)     the letters printed between the number and the words that say what kind of clue it is, each named by the preamble
     the _Times_ (5)            words in italics
     = {(d + 1)/2}² (5)         curly brackets the page prints; {?} and {word?} are the reader's own, for what cannot be read
@@ -101,6 +103,8 @@ PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
 #: A clue line with the name the page gives its light, after our number for it or in its place.
 NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
+#: One block of the list beside the numbers of several lights, a line for each and one count at its end (`block`).
+BLOCK = re.compile(r"^([AD]) (\d{1,2}(?:/\d{1,2})+) (.*\S)\s*\((\d{1,2}(?:\s*,\s*\d{1,2})+)\)$")
 #: The letters a page prints between a clue's number and its words to say what kind of clue it is (`typeMark`).
 MARKED = re.compile(r"^([AD] (?:\d{1,2} )?\s*(?:\[[^\[\]]+\]\s*)?)<([A-Z]{1,4})>\s*(\S.*)$")
 #: A line of a closer look's <id>.marks.
@@ -232,6 +236,17 @@ def printed_halves(puzzle):
     return None
 
 
+def unblocked(line):
+    """([the plain line of each light of a BLOCK], None), ([`line`], None) for any other, or (None, why): as many numbers, lines and parts
+    of the count, or nothing says which is whose."""
+    if not (m := BLOCK.match(line)):
+        return ([line], None) if not re.match(r"^[AD] \d{1,2}/\d", line) else (None, f"a block of several lights ends in one count for them all: {line[:60]!r}")
+    numbers, lines, counts = m[2].split("/"), [said.strip() for said in m[3].split(" // ")], re.split(r"\s*,\s*", m[4])
+    if not len(numbers) == len(lines) == len(counts) or not all(lines) or len(set(numbers)) < len(numbers):
+        return None, f"the block at {m[1]} {m[2]} has {len(numbers)} numbers, {len(lines)} lines and a count of {len(counts)} parts"
+    return [f"{m[1]} {n} {said} ({count})" for n, said, count in zip(numbers, lines, counts, strict=True)], None
+
+
 def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
@@ -241,7 +256,16 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
     "16-29" and "16R-57"); any other two hold the page."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     at_light = collections.defaultdict(list)
+    raws = []
     for raw in text.splitlines():
+        lines, why = unblocked(raw.strip())
+        if why:
+            return None, None, why
+        raws += lines
+        if len(lines) > 1:
+            of = [f"{int(m[2])}-{WAYS[m[1]]}" for m in map(LINE.match, lines)]
+            found["block", of[0]] = of
+    for raw in raws:
         line = raw.strip()
         if m := SETTING.match(line):
             found["setting"] = setting = m[1].lower()
@@ -781,6 +805,9 @@ def lay(puzzle, forms):
             continue
         if what == "printed":
             item["printedNumber"] = int(value)
+            continue
+        if what == "block":
+            item["block"] = [entry_of(light) for light in value]
             continue
         if what in ("coded", "typeMark"):
             item["clue"][what] = value

@@ -1838,6 +1838,16 @@
       "open"
      ]
     },
+    "block": {
+     "description": "The page prints this light's clue in one block with others of its list (Listener 2823): their ids, its own first, in the order of the numbers beside the block. Each light has its own line and its own count; the page prints the counts as one, at the end, (3,8), and the app shows the block so (tools/puzzle_integrity.py block_faults).",
+     "type": "array",
+     "minItems": 2,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*-(across|down)$"
+     }
+    },
     "printedNumber": {
      "description": "The number the page prints at this clue, where it is a misprint: `number` is the light it fills (Listener 3091 prints a second 13 at the clue of 14 across). Shown at the clue with a note of the light; the squares show the grid's own (tools/puzzle_integrity.py misnumbered_faults).",
      "type": "integer",

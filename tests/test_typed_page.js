@@ -42,6 +42,12 @@ const PUZZLES = {
     annex: [{ name: "Above", x: 0, y: 0, cols: 3, rows: 1 }, { name: "Beneath", x: 0, y: 6, cols: 5, rows: 1 }], drawn: [{ shapes: [{ circle: [1.5, 1.5, 0.3], fill: "paper" }], at: [0, 2] }],
     unclued: [{ note: "Above, row 1", cells: [0, 1, 2].map((x) => ({ x, y: 0 })) }, { note: "Beneath, row 1", cells: [0, 1, 2, 3, 4].map((x) => ({ x, y: 6 })) }],
     entries: [light(1, "across", 0, 2, 3, { text: "One", typeMark: "DLM" }), light(3, "across", 0, 4, 3, { text: "Three", typeMark: "PD" }), light(1, "down", 0, 2, 3, { text: "Down", typeMark: "PD" }), light(2, "down", 2, 2, 3, { text: "Two", typeMark: "PD" })] },
+  // A block of the list for two lights, with one count, and a line that is two clues run together for two others, in either order.
+  blocks: { id: "test-8", dimensions: { rows: 4, cols: 4 }, bars: Array(4).fill("...."), looseClues: true,
+    offGrid: [{ label: "3/4", after: "2-down", clue: { text: "Two run together", enumeration: "4,4" }, answers: 2, among: ["3-down", "4-down"] }],
+    entries: [light(1, "across", 0, 0, 4, { text: "First line", enumeration: "4" }, { block: ["1-across", "6-across"] }), light(5, "across", 0, 1, 4, { text: "Five", enumeration: "4" }),
+      light(6, "across", 0, 2, 4, { text: "Second line", enumeration: "4" }), light(7, "across", 0, 3, 4, { text: "Seven", enumeration: "4" }), light(1, "down", 0, 0, 4, { text: "One" }),
+      light(2, "down", 1, 0, 4, { text: "Two" }), light(3, "down", 2, 0, 4, { lines: [] }), light(4, "down", 3, 0, 4, { lines: [] })] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -85,6 +91,12 @@ const LOOKS = {
     assert(got.above[3] < got.top[1] && got.below[1] > got.foot[3] && got.below[2] <= width, says("the rows stand clear above and beneath, on the page: " + JSON.stringify(got)));
     assert(got.art.every((v, i) => (i < 2 ? v >= got.black[i] - 1 : v <= got.black[i] + 1)), says("the art stays on its black square: " + JSON.stringify(got)));
     assert(/DLM\s+One/.test(got.clue), says("a clue's kind stands before it: " + got.clue));
+  },
+  async blocks(ev, says) {
+    const got = await ev(`({ across: [...document.querySelectorAll("#clues-across li")].map((li) => li.innerText.replace(/\\s+/g, " ").trim()).join("|"),
+      down: [...document.querySelectorAll("#clues-down li")].map((li) => li.id.slice(5)).join(" "), joint: document.querySelector("#clue-1-offgrid .clue-num").innerText })`);
+    assert(got.across === "1 First line|6 Second line (4,4)|5 Five (4)|7 Seven (4)", says("a block is a line for each number and one count: " + got.across));
+    assert(got.down === "1-down 2-down 1-offgrid 3-down 4-down" && got.joint === "3/4", says("two clues run together stand once under both numbers: " + JSON.stringify(got)));
   },
   async shared(ev, says) {
     const lit = await ev(`(async () => {
