@@ -147,6 +147,16 @@ named = "This is a Printer’s Devilry puzzle, in which the letters of each ligh
 quote = {"grants": ["noDefinition"], "words": "the letters of each light are left out"}
 same("the form's name marks its sentence", len(G.devilry_problems(puzzle(preamble=named, grants=[quote]))), 1)
 
+# A clue that holds a definition of its own light but belongs as a whole to another is not at the wrong number (Listener 3293).
+INNARDS = ("Across clues contain a one-word definition of the light to be entered at that number, but belong as a whole to the "
+           "longer word used to form an across light elsewhere. Down clues are normal.")
+WHOLE = {"grants": ["clueElsewhere"], "clues": ["across"], "words": "belong as a whole to the longer word"}
+said = G.misplaced_problems(puzzle(preamble=INNARDS, grants=[WHOLE]))
+same("a fresh reading may not call it wrongly numbered", [len(said), "1-across" in said[0], "wordplaySource" in said[0]], [1, True, True])
+same("... of the clues it speaks of", G.misplaced_problems(puzzle(preamble=INNARDS, grants=[{**WHOLE, "clues": ["down"]}])), [])
+same("... and one that says clues are wrongly numbered may", G.misplaced_problems(puzzle(
+    preamble="All across clues are wrongly numbered.", grants=[{**WHOLE, "words": "All across clues are wrongly numbered"}])), [])
+
 # partnerClue: a run-together clue's partner words are no link words; an ordinary clue's stray words still are.
 import validate_shape_warn as VW
 RT = "Clues to the pairs of across answers have been run together."

@@ -212,6 +212,29 @@ check("and is refused where it says one word",
 check("a definition not in the clue is still refused under it",
       "not words of the clue" in "".join(apply_solution.check_definitions(az16, {"16-across": "rainbow"})))
 
+# Listener 3293 says it of the across clues alone, and one of its one-word definitions has a hyphen. 2998 says "clue".
+l3293 = ("The 26 across lights are words formed by removing the first and last letters from a longer word. Across clues contain "
+         "a one-word definition of the light to be entered at that number, but belong as a whole to the longer word (to which "
+         "the figure in brackets refers) used to form an across light elsewhere. Down clues are normal.")
+l2998 = ("The across clues contain a one-word clue to the light to be entered at that number, but belong as a whole to the "
+         "augmented version (to which the figures in brackets refer) of another across light. Down clues are normal.")
+check("a preamble that misplaces the across clues' definitions says nothing of the down clues",
+      [definitions.misplaced_definitions({"preamble": p}, i) for p in (l3293, l2998, az["preamble"])
+       for i in ("1-across", "1-down")] == [True, False, True, False, True, True])
+innards = {"preamble": l3293, "entries": [
+    {"number": 22, "direction": "across", "clue": {"text": "A hundred original curtain-rods are not delivered to the judge"}},
+    {"number": 1, "direction": "down", "clue": {"text": "Cobras not swimming horizontally"}}]}
+
+
+def innards_says(across, down):
+    return "".join(apply_solution.check_definitions(innards, {"22-across": across, "1-down": down}))
+
+
+check("so a normal clue's definition may be a phrase, and a hyphened word is one word",
+      not innards_says("curtain-rods", "swimming horizontally"), innards_says("curtain-rods", "swimming horizontally"))
+check("two words are still refused in the clues it covers", "ONE-word" in innards_says("original curtain-rods", "swimming horizontally"))
+check("and the middle of the clue in those it does not", "sits in the middle" in innards_says("curtain-rods", "not swimming"))
+
 # A scan that kept some of its answers is filled around them, never over them;
 # a previous model fill is not the paper's and may be replaced.
 part = {**hw, "solutions": {"origin": "published"},

@@ -27,9 +27,10 @@ from groups import entry_id
 #: whole, to another entry (Azed's "misplaced definition" specials): "Each clue contains a
 #: one-word definition of the word required at the number where it stands but belongs as a
 #: whole to a word of the same length elsewhere". The Listener calls the entry a light (1385), and may say
-#: only where the definition's light stands and that the clue's answer goes elsewhere, reversed (2062).
+#: only where the definition's light stands and that the clue's answer goes elsewhere, reversed (2062). Or that "Across clues
+#: contain a one-word clue to the light ..., but belong as a whole to" a longer word (2998).
 MISPLACED_DEFINITION = re.compile(
-    r"(?is)\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
+    r"(?is)\b(?:definition\s+of|one-word\s+clue\s+to)\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
     r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution|light)\b"
     r"|\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\s+required\s+at\s+the\s+number\s+where\s+it\s+stands\b"
     r".{0,200}?\bin\s+the\s+diagram\s+elsewhere\b")
@@ -57,12 +58,22 @@ def running_text_device(puzzle):
     return bool(RUNNING_TEXT_DEVICE.search((puzzle or {}).get("preamble") or ""))
 
 
-def misplaced_definitions(puzzle):
+#: How the sentence that says so opens where it speaks of one list only: "Across clues contain a one-word definition of the
+#: light to be entered at that number, but belong as a whole to ... Down clues are normal" (Listener 3293).
+ONE_LIST = re.compile(r"(?i)\s*(?:(?:all|the)\s+)*(across|down)\s+clues?\b")
+
+
+def misplaced_definitions(puzzle, eid=None):
     """Whether the puzzle's preamble says each clue's definition of its own entry is a stray
     word inside a clue that belongs to another entry. Such a definition is not at an end of
     its clue: the clue's own definition and wordplay build a different answer (the entry's
-    `wordplaySource`), and the entry's own definition is the one word the setter put in."""
-    return bool(MISPLACED_DEFINITION.search((puzzle or {}).get("preamble") or ""))
+    `wordplaySource`), and the entry's own definition is the one word the setter put in.
+    With `eid`, whether it says so of that entry's clue: a preamble may say it of the across clues alone."""
+    preamble = (puzzle or {}).get("preamble") or ""
+    if not (m := MISPLACED_DEFINITION.search(preamble)):
+        return False
+    said = ONE_LIST.match(preamble, preamble.rfind(".", 0, m.start()) + 1)
+    return eid is None or not said or eid.endswith("-" + said[1].lower())
 
 
 def misplaced_phrases(puzzle):

@@ -805,6 +805,8 @@ tree.
   are left to that entry. The puzzle's `wordplaySwap.within` (`initial`, `length`, `any`)
   names the group each wordplay is found in. `puzzle_integrity` flag SWAPPED holds the
   sources to a permutation within that group.
+  So too where each clue holds a one-word definition of the light at its own number but belongs as a whole to another
+  (`definitions.misplaced_definitions`: Azed 1940, the across clues of Listener 3293). That is no `clueElsewhere`.
 - `definitionSource` (an entry field, `"<number>-<direction>"`) is the mirror, for a puzzle whose preamble
   puts a clue's definition in another clue while the wordplay stays at the entry's own number (Listener 2310:
   "the definition belongs to another word of the same length elsewhere in the diagram"): this entry's wordplay is

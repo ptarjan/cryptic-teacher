@@ -122,6 +122,17 @@ def devilry_problems(puzzle):
     return out
 
 
+def misplaced_problems(puzzle):
+    """Problems of a fresh reading only (read_preamble.refused), as devilry_problems': clues that hold a one-word definition
+    of their own light but belong as a whole to another (definitions.misplaced_definitions) are not wrongly numbered, as
+    `clueElsewhere` would have it: the definition is at its own number, and only the wordplay is another clue's."""
+    import definitions    # it imports this module
+    moved = [i for i in misnumbered(puzzle) if definitions.misplaced_definitions(puzzle, i)]
+    return [f"preambleGrants: each of {', '.join(moved)} holds the definition of its own light, by the preamble, so its whole "
+            f"clue is not at another number: do not grant \"{CLUE_ELSEWHERE}\" (a hint names the clue of its wordplay in "
+            f"`wordplaySource`, which needs no grant)"] if moved else []
+
+
 def unread(puzzle):
     """Whether the puzzle holds special instructions nobody has read for grants."""
     return bool(stated(puzzle)) and "preambleGrants" not in puzzle

@@ -1077,8 +1077,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     froms = dict(froms)
     waits = deferred is not None and preamble_grants.unread(puzzle)
     # A preamble that misplaces each clue (its definition of its own entry is one word
-    # from anywhere in a clue that belongs to another) leaves no end to hold it to.
-    misplaced = misplaced_definitions(puzzle)
+    # from anywhere in a clue that belongs to another) leaves no end to hold it to. It may say so of one list alone.
     phrases = misplaced_phrases(puzzle)
     # A preamble that says a definition belongs to another word of the puzzle (Listener 2310's bluffs): one not
     # in the entry's own clue stands when another entry of the same length prints those words (its
@@ -1129,8 +1128,10 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
         if not spots:
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
                             f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}")
-        elif misplaced:
-            if not phrases and len(re.findall(r"[a-z0-9]+", d.replace("'", ""))) != 1:
+        elif misplaced_definitions(puzzle, eid):
+            # a hyphened word is one ("curtain-rods"); a dash between two is not
+            if not phrases and len(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.sub(
+                    r"['\u2018\u2019]", "", str(definitions[eid]).lower()))) != 1:
                 problems.append(
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
@@ -1493,19 +1494,20 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
                                                              for e in puzzle["entries"]]})
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
-    if not misplaced_definitions(puzzle):
-        # A wrongly numbered clue's answer is not tested against the words printed at its own number.
-        known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle)}
-        if asked is not None:
-            known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
-        kept = kept or {}
-        full = full_squares.listed(puzzle)      # no crossing agrees there, so none checks a letter
-        agreed = {cell: at for cell, at in cells.items() if cell not in full}
-        rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
-        rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
-        rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
-        rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
-        rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
+    # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
+    # belongs as a whole to another entry.
+    known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
+             *(entry_id(e) for e in puzzle["entries"] if misplaced_definitions(puzzle, entry_id(e)))}
+    if asked is not None:
+        known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
+    kept = kept or {}
+    full = full_squares.listed(puzzle)      # no crossing agrees there, so none checks a letter
+    agreed = {cell: at for cell, at in cells.items() if cell not in full}
+    rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
+    rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
+    rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
+    rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
+    rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
