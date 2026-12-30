@@ -1670,7 +1670,8 @@ def chain_faults(puzzle, named):
         eid, lines = entry_id(e), (e.get("clue") or {}).get("lines")
         if "chain" not in e:
             continue
-        if puzzle.get("lightPaths") != "line" or not e.get("cells"):
+        # Its `cells`, but where they are just the plain run, which check_paths has dropped: a whole ring of a round board.
+        if puzzle.get("lightPaths") != "line" or not e.get("cells") and "board" not in puzzle:
             out.append(f"{eid}: a chain has its squares (`cells`, lightPaths \"line\")")
         if e["chain"] == "open":
             if lines != []:

@@ -143,6 +143,11 @@ def test_an_open_chain_holds_its_lines_letters():
     q = copy.deepcopy(p)
     q["offGrid"][0]["solution"] = "DOG"
     assert puzzle_integrity.loose_faults(q)
+    # a whole ring of a round board is its plain run, so it has no `cells` (Listener 3256); elsewhere a chain needs them
+    ring = copy.deepcopy(p)
+    del ring["entries"][0]["cells"]
+    assert puzzle_integrity.loose_faults(ring)
+    assert puzzle_integrity.loose_faults({**ring, "board": {"shape": "round"}}) == []
 
 
 if __name__ == "__main__":

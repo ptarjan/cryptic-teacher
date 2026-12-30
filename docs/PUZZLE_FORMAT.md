@@ -196,7 +196,8 @@ of two or more lines end to end, where the page says the words run on from one m
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions
 joined. No key says where one word ends. A fill gives a chain's lines their answers itself (`"3-offgrid"`).
 `chain: "open"` is one whose page leaves the squares of each word to the solver: they share letters, take every other
-square, or start anywhere along it (Listener 1403). It names no line, and in a solved puzzle each line that no light names
+square, or start anywhere along it (Listener 1403). On a round `board` a whole ring may be one, as its plain run with no `cells`
+(Listener 3256: twelve clued words end to end round the second circle, their start for the solver to find). It names no line, and in a solved puzzle each line that no light names
 reads along its letters.
 
 `openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener
@@ -970,7 +971,7 @@ tree.
   - `{"shape": "round", "rings": [48, 24], "sectors": ["Goat", ...]}`: row 0 is the outer ring, column 0 the first
     segment clockwise from the top, a radial light runs down (Listeners 3256, 3267). `rings`, the squares of each ring,
     is there where inner rings have fewer: a square several columns wide is held at its first column, and a radial
-    light through it lists its `cells`. `sectors` is the names printed round the rim. A ring no clue names is in `unclued`.
+    light through it lists its `cells`. `sectors` is the names printed round the rim. A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
   - `{"shape": "hex"}`: six-sided squares (Listener 2379). Each row stands half a square further right than the one
     above, so (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). Squares of the
     rectangle that are not on the paper are `o` in `blank`; any other square in no light is black, or holds the
