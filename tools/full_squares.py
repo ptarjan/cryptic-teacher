@@ -186,10 +186,17 @@ def halves(answer):
     return [a if a == b else a + b for a, b in zip(answer[:n], answer[n:])] if n and not odd else None
 
 
-def _halved(puzzle, laid_in, wholes):
-    """Whether the page lays each answer's halves one over the other, and every light holds its own whole answer's so."""
-    return bool(HALVED.search(preamble_grants.stated(puzzle))) and all(
-        halves((wholes or {}).get(entry_id(e))) == laid_in[entry_id(e)] for e in puzzle["entries"])
+def _halved(puzzle, laid_in, wholes, counts):
+    """Whether the page lays each answer's halves one over the other, and every light holds its own whole answer's so. The
+    preamble says it (HALVED), or a person who worked it out filed `halves` on the grant (Listener 3354, "ALL answers share
+    a peculiarity, and are to be entered economically"): the two letters of a square then stand in either order, and a
+    preamble that gives no count is met by any."""
+    filed = any(g.get("halves") for g in granted(puzzle))
+    if not (filed or counts and HALVED.search(preamble_grants.stated(puzzle))):
+        return False
+    said = {eid: halves(whole) or [] for eid, whole in (wholes or {}).items()}
+    return all([*map(sorted, said.get(entry_id(e), []))] == [*map(sorted, laid_in[entry_id(e)])] if filed
+               else said.get(entry_id(e)) == laid_in[entry_id(e)] for e in puzzle["entries"])
 
 
 def _unproved(counts, held, squares):
@@ -241,7 +248,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
       * or nothing clashes at all: both answers put the same several letters in the square.
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
-        answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met.
+        answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
+        it only as a puzzle has `halves` on its grant, filed by a person, and may give no count (_halved).
 
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
     the setter's clash, and a person files the squares. So too where the two answers put different runs in a square
@@ -263,8 +271,16 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     if not squares:
         return [], None
     counts = {g["count"] for g in grants if "count" in g}
+    # Two answers put the same letters in a square in either order (_halved) or agree to the letter.
+    filed = any(g.get("halves") for g in grants)
+    if filed:
+        held = {c: dict.fromkeys(at, next(iter(at.values()))) if len({"".join(sorted(p)) for p in at.values()}) == 1 else at
+                for c, at in held.items()}
     agreed = all(len(set(at.values())) == 1 for at in held.values())
-    why = None if agreed and counts == {len(squares)} and _halved(puzzle, laid_in, wholes) else _unproved(counts, held, squares)
+    halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
+    why = (None if halved else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
+           "not laid so, crosses other letters, or makes another number of full squares" if filed
+           else _unproved(counts, held, squares))
     if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
         why = f"no definition is given for {', '.join(bare)}"
     if why:

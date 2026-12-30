@@ -121,7 +121,9 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 - The setter meant it ("Where letters clash, enter both"): `preambleGrants` holds a `fullSquares` item quoting the words, whose
   `count`, if the preamble says how many squares there are, the list matches. `[]` is a puzzle not solved yet whose preamble says
   so; a write adds it once the preamble is read. A page that prints an answer in halves (`full_squares.halves`) proves which
-  squares they are where every crossing agrees and the count matches. The player must fill the square with all its letters.
+  squares they are where every crossing agrees and the count matches. Where the preamble leaves the halving to the solver
+  (Listener 3354), a person files `halves: true` on the item: the two letters then stand in either order, and no count is
+  needed. The player must fill the square with all its letters.
 - The paper slipped, its own two answers disagreeing: the square has `slip`, a source's sentence (`words`) that names both
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.

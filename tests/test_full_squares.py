@@ -306,6 +306,23 @@ check("... nor where the count is another", not halved(WHOLES, count=2)[0])
 check("... nor cut otherwise than its halves", not halved(WHOLES, cut={"1-across": ["PI", "A", "T"]})[0])
 check("... nor on a page that does not say so", not halved(WHOLES, words="Each answer is written once.")[0])
 
+
+def filed_halves(wholes, cut=None, **grant):
+    """halved() where a person filed `halves` for a preamble that hides the device (Listener 3354) and gives no count."""
+    p = {"preamble": "Answers are to be entered economically.", "preambleGrants": [{**GRANT, "halves": True, **grant}], "entries": [
+        {"number": n, "direction": way, "position": {"x": x, "y": y}, "length": 2} for n, way, x, y in
+        ((1, "across", 0, 0), (2, "across", 0, 1), (1, "down", 0, 0))]}
+    lay = {"1-across": ["AO", "G"], "2-across": ["IS", "O"], "1-down": ["OA", "SI"], **(cut or {})}
+    return full_squares.worked_out(p, lay, wholes=wholes)[0]
+
+
+TWICE = {"1-across": "AGOG", "2-across": "IOSO", "1-down": "OSAI"}
+check("a person's `halves` proves the squares with no count, two letters in either order",
+      filed_halves(TWICE) == [{"x": 0, "y": 0, "holds": "AO"}, {"x": 0, "y": 1, "holds": "IS"}], filed_halves(TWICE))
+check("... not a cut that is not the answer's halves", not filed_halves({**TWICE, "2-across": "ISOO"}))
+check("... nor a crossing of other letters", not filed_halves({**TWICE, "1-down": "OSUI"}, cut={"1-down": ["OU", "SI"]}))
+check("... and a count still holds", not filed_halves(TWICE, count=3))
+
 # --- readers of crossings leave a listed square open
 check("a second look is shown no letter in a full square", second_look.pattern(good, good["entries"][1]) == "?XE",
       second_look.pattern(good, good["entries"][1]))

@@ -346,6 +346,8 @@ def problems(puzzle):
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]
         if FULL_SQUARES in g["grants"] and (len(g["grants"]) > 1 or "clues" in g):
             out.append(f"preambleGrants: `{FULL_SQUARES}` is about squares, not clues: an item of its own, with no `clues`")
+        if "halves" in g and FULL_SQUARES not in g["grants"]:
+            out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
     return out
