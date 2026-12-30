@@ -5273,7 +5273,8 @@ def path_puzzle(typed, layout, solutions=()):
     unless the readers agree on the layout and, by settled(), on the clues, each count fills its light, and the lights
     and the unclued paths cover the open squares. Where the preamble says answers run on along a chain, the clues whose
     names place no light are lines (`looseClues`) of the typed paths with no clue, and which squares each fills, the page
-    leaves open."""
+    leaves open. Where every placed light is one of the ACROSS or DOWN list by its bare number and runs that way
+    (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label."""
     import groups
     if len(typed) < 2 or len(layout) < 2:
         return None, "held: one reader alone typed the page or its layout"
@@ -5323,7 +5324,11 @@ def path_puzzle(typed, layout, solutions=()):
         return None, "held: the typed preambles do not agree"
     lines = [label for label in keys if label not in paths and not ENDS.fullmatch(label)
              and not HEADING_WAY.fullmatch(label)] if chains and SAYS_CHAIN.search(preamble or "") else []
-    for i, (label, light) in enumerate(((k, v) for k, v in keys.items() if k not in lines), 1):
+    placed = [k for k in keys if k not in lines]
+    plain = not paths.keys() - {"-"} and {k for t in typed.values() for k in t["clues"]} >= {
+        f"{k[:-1]}-{'across' if k[-1] == 'a' else 'down'}" for k in placed} and all(
+        re.fullmatch(r"\d+[ad]", k) for k in placed)
+    for i, (label, light) in enumerate(((k, keys[k]) for k in placed), 1):
         cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
         if why:
             return None, f"held: light {label}: {why}"
@@ -5336,8 +5341,11 @@ def path_puzzle(typed, layout, solutions=()):
         entry = {"number": i, "direction": "across", "label": label, "position": {"x": cells[0][1], "y": cells[0][0]},
                  "length": len(cells), "cells": [{"x": c, "y": r} for r, c in cells],
                  "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None}
-        if cells == [(cells[0][0], cells[0][1] + n) for n in range(len(cells))]:
-            del entry["cells"]  # the plain run across
+        if plain:
+            entry.update(number=int(label[:-1]), direction="across" if label[-1] == "a" else "down")
+            del entry["label"]
+        if groups.straight([(c, r) for r, c in cells]) == entry["direction"] and cells[0] == min(cells):
+            del entry["cells"]  # the plain run
         entries.append(entry)
     if off := [cell for cells in chains for cell in cells if cell not in white]:
         return None, f"held: an unclued path leaves the open squares at {off[0]}"

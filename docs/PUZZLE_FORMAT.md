@@ -1035,6 +1035,7 @@ tree.
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
   corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`
   puts an arrowhead at the line's last point (Listener 1463's word chains).
+  A line of one point is a dot, neither dashed nor an arrow (Listener 1531).
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
   for each column or row and `""` for none, and its `caption`, printed outside them:

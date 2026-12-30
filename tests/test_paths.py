@@ -306,6 +306,15 @@ body, why = by_name(plain, first=(None, PLACES, {"-": [[(1, 1), (1, 2), (2, 2), 
 check("a clue under a bare number runs the way of its list", why is None and [
     (e["label"], groups.cells(e), "cells" in e) for e in body["entries"]] == [
         ("1a", [(0, 0), (1, 0), (2, 0)], False), ("3u", [(0, 2), (0, 1), (0, 0)], True)])
+ringed = {"clues": {"2-down": {"clue": "Down", "enum": "3"}, "3-across": {"clue": "Along", "enum": "3"},
+                    "chain-A": {"clue": "Round"}}, "labels": {"chain-A": "A"}, "preamble": "A chain runs round.",
+          "diagram": {"rows": 3, "columns": 3, "highest_number": 3}}
+RING = {"-": [[(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0)]]}
+body, why = by_name(ringed, first=(None, {(0, 0): 1, (0, 1): 2, (1, 0): 3}, RING))
+check("where only the chain winds, a light keeps its number and way", why is None and [
+    (e["number"], e["direction"], "label" in e, "cells" in e, e.get("chain")) for e in body["entries"]] == [
+        (2, "down", False, False, None), (3, "across", False, False, None), (4, "across", False, True, "open")]
+      and body["offGrid"] == [{"label": "A", "clue": {"text": "Round"}}], (body, why))
 with tempfile.TemporaryDirectory() as folder:
     lights = pathlib.Path(folder) / "listener-1.one.lights"
     lights.write_text("- 1,0 UR1\n1-4 0,0 D1 R1 DR1\n", encoding="utf-8")
