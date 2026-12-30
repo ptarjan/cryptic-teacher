@@ -16,8 +16,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "LEFT",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "VERTIGO",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ORBIT",
+    "sure": 96,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "SCUM",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "MANIFESTED",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BULLPEN",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BRIEF",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "PAWNBROKER",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "OBEDIENCE",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "INITIAL",
+    "sure": 90,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NIOBIUM",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "RUSH",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "WATERCOLOR",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +103,12 @@
    "clue": {
     "text": "Yale academic gown, in part? One has to earn his!",
     "enumeration": "10"
+   },
+   "solution": "LIVELIHOOD",
+   "annotationWithheld": {
+    "why": "'Yale academic gown, in part? One has to earn his!' gives LIVELIHOOD: Yale is ELI and the academic gown is HOOD, but no clue word supplies the opening LIV, so the wordplay covers only part of the answer",
+    "clue": "Yale academic gown, in part? One has to earn his!",
+    "answer": "LIVELIHOOD"
    }
   },
   {
@@ -43,6 +122,30 @@
    "clue": {
     "text": "Not right behind, if you go.",
     "enumeration": "4"
+   },
+   "solution": "LEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not right",
+      "at": 0,
+      "meaning": "the side opposite to right"
+     },
+     {
+      "text": "behind, if you go",
+      "at": 10,
+      "meaning": "what you do not take with you on departing stays there after you, so it has been abandoned or departed from"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is urged not to follow too closely on the heels of a person who is departing.",
+     "walkthrough": "'Not right behind' reads as one phrase about distance. Cut it after 'right' and the first half is simply a direction.",
+     "definitionFit": "One sense is the opposite side to right; the other is the past participle for something you abandoned when departing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -56,6 +159,35 @@
    "clue": {
     "text": "Not only a dizzy blonde, but any light-headed person might have it.",
     "enumeration": "7"
+   },
+   "solution": "VERTIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only a dizzy blonde, but any light-headed person might have it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not only a dizzy blonde, but any light-headed person might have it",
+       "at": 0,
+       "note": "dizzy and light-headed are meant medically here, as a spinning sensation, and not as silliness or pale hair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Silliness is said to afflict other people as well as the scatterbrained blonde.",
+     "walkthrough": "'Light-headed' plays three ways: fair-haired, frivolous and giddy. Only the giddy sense describes the condition wanted.",
+     "definitionFit": "It is the medical condition of giddiness, in which everything seems to spin round the sufferer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light-headed"
+    }
    }
   },
   {
@@ -67,8 +199,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cerainly not the most stale creation.",
+    "text": "Certainly not the most stale creation.",
     "enumeration": "5"
+   },
+   "solution": "LEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Certainly not the most",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "creation",
+       "at": 29,
+       "note": "a creation is something newly made, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stale",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef or designer has come up with something that is still reasonably fresh.",
+     "walkthrough": "'Not the most stale' reads as a single description, but the definition stops before 'stale'.",
+     "definitionFit": "The smallest amount is as far as possible from the greatest amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stale"
+    }
    }
   },
   {
@@ -82,6 +248,35 @@
    "clue": {
     "text": "Angry head of the family in the plot, perhaps.",
     "enumeration": "9"
+   },
+   "solution": "HYDRANGEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the family in the plot, perhaps",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Angry head",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious patriarch may be caught up in a conspiracy.",
+     "walkthrough": "The plot is a garden plot, not a conspiracy, and the family is a botanical one.",
+     "definitionFit": "This flowering shrub gives its name to a plant family, and it grows in a garden bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -95,6 +290,35 @@
    "clue": {
     "text": "This might have been described in the revolution.",
     "enumeration": "5"
+   },
+   "solution": "ORBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This might have been described in the revolution",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This might have been described in the revolution",
+       "at": 0,
+       "note": "to describe can mean to trace a path, and a revolution can be one circuit round a body in space"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A historian wonders whether something was written about during an uprising.",
+     "walkthrough": "Geometry supplies the second sense of 'described': a moving body describes a curve by tracing it out.",
+     "definitionFit": "A planet or satellite traces this curved path each time it goes round another body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolution"
+    }
    }
   },
   {
@@ -108,6 +332,35 @@
    "clue": {
     "text": "Refuse to rise to the top!",
     "enumeration": "4"
+   },
+   "solution": "SCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse to rise to the top",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Refuse to rise to the top",
+       "at": 0,
+       "note": "refuse is the noun meaning waste matter, here the sort that floats up to the surface of a liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unambitious person declines every chance of promotion.",
+     "walkthrough": "Stress 'refuse' on its first syllable and it turns from a verb into a noun, waste that floats.",
+     "definitionFit": "It is the layer of waste or froth that forms on the surface of a liquid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Refuse"
+    }
    }
   },
   {
@@ -121,6 +374,63 @@
    "clue": {
     "text": "The title of the bird at dinner bringing it up in the middle of things.",
     "enumeration": "7"
+   },
+   "solution": "CAPTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The title",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle of things",
+       "at": 47,
+       "note": "being in the middle means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bird at dinner",
+       "at": 17,
+       "gives": "CAPON",
+       "note": "a capon is a castrated cock fattened for the table"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "bringing",
+         "at": 32,
+         "note": "bringing goes with the word up, and together they lift letters towards the top of the grid"
+        },
+        {
+         "text": "up",
+         "at": 44,
+         "note": "in a down entry, going up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird interrupts a dinner party by raising an awkward subject.",
+     "walkthrough": "'Bringing it up' sounds like raising a topic, but the little word 'it' is itself material to be used.",
+     "definitionFit": "A heading or title printed with a picture or an article goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bringing"
+    }
    }
   },
   {
@@ -134,6 +444,31 @@
    "clue": {
     "text": "Made evident on the cargo invoice?",
     "enumeration": "10"
+   },
+   "solution": "MANIFESTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made evident",
+      "at": 0,
+      "meaning": "showed something plainly"
+     },
+     {
+      "text": "on the cargo invoice",
+      "at": 13,
+      "meaning": "entered on the list of goods that a ship carries"
+     }
+    ],
+    "explanation": {
+     "surface": "The shipping paperwork spells out clearly what is being carried.",
+     "walkthrough": "The second half plays on the noun for a ship's cargo list, used as though it were a verb.",
+     "definitionFit": "To show plainly is one sense; the other is to enter goods on a ship's official list of its load."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cargo"
+    }
    }
   },
   {
@@ -146,7 +481,8 @@
    "length": 8,
    "clue": {
     "text": "See 24 down."
-   }
+   },
+   "solution": "GLOBULIN"
   },
   {
    "number": 10,
@@ -159,6 +495,48 @@
    "clue": {
     "text": "Advanced struggle in the crossing.",
     "enumeration": "7"
+   },
+   "solution": "FORWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advanced",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the",
+       "at": 18,
+       "note": "in the means that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crossing",
+       "at": 25,
+       "gives": "FORD",
+       "note": "a ford is a shallow place where a river can be crossed"
+      },
+      {
+       "words": "struggle",
+       "at": 9,
+       "gives": "WAR",
+       "note": "a war is a struggle between armed forces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops fight fiercely in the middle of a river passage.",
+     "walkthrough": "'Advanced' looks like a verb or a description of the struggle, but it stands apart as the definition.",
+     "definitionFit": "An advanced position is one that lies ahead, towards the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Advanced"
+    }
    }
   },
   {
@@ -178,6 +556,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BULLPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the pitcher isn't hot, take one which has been warmed up here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the pitcher isn't hot, take one which has been warmed up here",
+       "at": 0,
+       "note": "the pitcher is a baseball player, not a jug, and hot means performing well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A host suggests swapping a cold jug for one that has been heated.",
+     "walkthrough": "This is baseball: when the starting pitcher is struggling, the manager calls on a relief pitcher who has been throwing practice balls.",
+     "definitionFit": "Relief pitchers in baseball warm up in this area beside the field before joining the game."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitcher"
+    }
    }
   },
   {
@@ -191,6 +598,34 @@
    "clue": {
     "text": "Dirt acts to confuse the issue.",
     "enumeration": "8"
+   },
+   "solution": "DISTRACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to confuse the issue",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Dirt acts",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mudslinging works well as a way of clouding an argument.",
+     "walkthrough": "'Confuse' hints at mixing letters, but it is needed for the definition, so the anagram has no signal of its own.",
+     "definitionFit": "Drawing attention away from the real point muddles the matter under discussion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dirt"
+    }
    }
   },
   {
@@ -204,6 +639,35 @@
    "clue": {
     "text": "Will this shortly be presented in court?",
     "enumeration": "5"
+   },
+   "solution": "BRIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will this shortly be presented in court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Will this shortly be presented in court",
+       "at": 0,
+       "note": "shortly can mean concisely as well as soon, and a lawyer presents a written summary of a case"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a case will soon come before the judge.",
+     "walkthrough": "'Shortly' seems to mean soon, but it also plays on the answer's everyday sense of not lasting long.",
+     "definitionFit": "It is a lawyer's summary of a case for the court, and as an adjective it means concise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shortly"
+    }
    }
   },
   {
@@ -217,6 +681,35 @@
    "clue": {
     "text": "He doesn't get pieces of board on commission, however.",
     "enumeration": "10"
+   },
+   "solution": "PAWNBROKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't get pieces of board on commission, however",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't get pieces of board on commission, however",
+       "at": 0,
+       "note": "the pieces of board suggest the humblest chessmen, and commission suggests an agent who is paid a percentage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A timber dealer is not paid by a percentage of the planks sold.",
+     "walkthrough": "The trade's name sounds like an agent dealing in chess pieces. The clue denies that reading, since the real business is lending.",
+     "definitionFit": "This person lends money on goods left as security, despite a name suggesting an agent for chessmen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -230,6 +723,40 @@
    "clue": {
     "text": "10, perhaps, but a direct opposite of 13.",
     "enumeration": "5"
+   },
+   "solution": "ALONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "10, perhaps",
+      "at": 0,
+      "note": "10 refers to the answer at 10 across, FORWARD, used as an adverb of movement"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "direct opposite of 13",
+       "at": 19,
+       "gives": "LONG",
+       "note": "the answer to 13 across is BRIEF, and the opposite of that is long"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A numbered item is set squarely against another item further down a list.",
+     "walkthrough": "Both numbers point to other answers in the grid, so solve 10 across and 13 across first.",
+     "definitionFit": "To move forward is to move onward, as in 'Come on, get moving'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direct"
+    }
    }
   },
   {
@@ -243,6 +770,34 @@
    "clue": {
     "text": "Gets away from big entrances.",
     "enumeration": "8"
+   },
+   "solution": "GATEWAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big entrances",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Gets away",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy celebrity avoids making grand arrivals.",
+     "walkthrough": "'Entrances' could be stage arrivals, but here they are physical openings.",
+     "definitionFit": "They are large openings in walls or fences, through which people and vehicles come in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entrances"
+    }
    }
   },
   {
@@ -256,6 +811,48 @@
    "clue": {
     "text": "What might be common in the den flourishes about the heather.",
     "enumeration": "9"
+   },
+   "solution": "GROWLINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What might be common in the den",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 43,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flourishes",
+       "at": 32,
+       "gives": "GROWS",
+       "note": "a plant that flourishes grows well"
+      },
+      {
+       "words": "the heather",
+       "at": 49,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shared animal home has greenery thriving around the moorland plants.",
+     "walkthrough": "'Den flourishes' runs together, but the definition ends at 'den', which is an animal's lair.",
+     "definitionFit": "Fierce animals in their lair would often make these low, threatening sounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flourishes"
+    }
    }
   },
   {
@@ -269,6 +866,35 @@
    "clue": {
     "text": "The trait of those who really mind.",
     "enumeration": "9"
+   },
+   "solution": "OBEDIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The trait of those who really mind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The trait of those who really mind",
+       "at": 0,
+       "note": "to mind can mean to heed instructions, as children are told to mind their parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are marked out by how deeply they care or object.",
+     "walkthrough": "'Mind' suggests caring or objecting. The sense needed is the one in 'mind your mother'.",
+     "definitionFit": "People who mind in the sense of doing as they are told show this quality."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mind"
+    }
    }
   },
   {
@@ -282,6 +908,39 @@
    "clue": {
     "text": "Would one be an apprentice? No, spoil him!",
     "enumeration": "9"
+   },
+   "solution": "NOVITIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would one be an apprentice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 28
+      },
+      {
+       "words": "spoil him",
+       "at": 32,
+       "gives": "VITIATE",
+       "note": "to vitiate is to spoil or corrupt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A master is told not to train a youngster but to pamper them.",
+     "walkthrough": "'No' looks like a reply to the question, but it supplies its own letters.",
+     "definitionFit": "A beginner in a religious order is in this probationary state, much like an apprentice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -295,6 +954,35 @@
    "clue": {
     "text": "Suggestive of the Hun and Slav?",
     "enumeration": "7"
+   },
+   "solution": "VANDALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggestive of the Hun",
+      "at": 0,
+      "note": "the Huns were one of the peoples who attacked the Roman world, and the clue points to another"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "and Slav",
+       "at": 22,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something calls to mind two of the old peoples of Europe.",
+     "walkthrough": "The Hun and the Slav look like a pair, but only the Hun belongs to the definition.",
+     "definitionFit": "Like the Huns, they were barbarian invaders of the Roman Empire, and both names now suggest destroyers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slav"
+    }
    }
   },
   {
@@ -308,6 +996,51 @@
    "clue": {
     "text": "Add to it, and you could make a sort of 19 very green.",
     "enumeration": "5"
+   },
+   "solution": "NAIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very green",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "Add",
+       "at": 0,
+       "note": "add means that further letters join the answer before the comparison is made"
+      },
+      {
+       "text": "you could make a sort of",
+       "at": 15,
+       "note": "making a sort of something suggests a rearranged version of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 40,
+       "gives": "NOVITIATE",
+       "note": "this refers to the answer at 19 across, NOVITIATE"
+      },
+      {
+       "words": "to it",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mixing in a little more would turn something a vivid shade of green.",
+     "walkthrough": "'To it' is not idle padding: those letters join the answer, and together they rearrange into the answer at 19 across.",
+     "definitionFit": "Green can mean inexperienced and easily fooled, which is just what an unworldly person is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "green"
+    }
    }
   },
   {
@@ -321,6 +1054,30 @@
    "clue": {
     "text": "First, but I use the middle above.",
     "enumeration": "7"
+   },
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0,
+      "meaning": "coming at the beginning"
+     },
+     {
+      "text": "I use the middle above",
+      "at": 11,
+      "meaning": "the setter signs as Frank W. Lewis, and the W stands for a middle name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'I' is the setter, whose name was printed with the puzzle as Frank W. Lewis. The W is the middle one in question.",
+     "definitionFit": "As an adjective it means coming at the start; as a noun it is a single letter standing for a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "middle"
+    }
    }
   },
   {
@@ -334,6 +1091,12 @@
    "clue": {
     "text": "Irene was, as I departed.",
     "enumeration": "5"
+   },
+   "solution": "RENEW",
+   "annotationWithheld": {
+    "why": "'Irene was, as I departed.' gives RENEW as IRENE WAS with AS and I taken away, which uses every word of the clue, so no word is left to define the answer",
+    "clue": "Irene was, as I departed.",
+    "answer": "RENEW"
    }
   },
   {
@@ -347,6 +1110,42 @@
    "clue": {
     "text": "Gets help, but not without contradiction.",
     "enumeration": "8"
+   },
+   "solution": "GAINSAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not without contradiction",
+      "at": 15,
+      "note": "the two negatives cancel, so something has been contradicted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gets",
+       "at": 0,
+       "gives": "GAINS",
+       "note": "to gain something is to get it"
+      },
+      {
+       "words": "help",
+       "at": 5,
+       "gives": "AID",
+       "note": "aid is help or assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone receives assistance, though others dispute it.",
+     "walkthrough": "'Not without' is a double negative, so the definition amounts to saying that there was contradiction.",
+     "definitionFit": "A statement that has been denied or disputed has met with contradiction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "help"
+    }
    }
   },
   {
@@ -367,10 +1166,39 @@
      }
     ]
    },
+   "solution": "GAMMA",
    "group": [
     "24-down",
     "9-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supposedly improves even the measly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Supposedly improves even the measly",
+       "at": 0,
+       "note": "measly is taken literally here, as suffering from measles, and not as meaning paltry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some remedy is said to make even paltry things better.",
+     "walkthrough": "'Measly' usually means contemptibly small. Here it describes a patient with measles, for whom doctors of the 1950s used this treatment.",
+     "definitionFit": "This blood protein was injected to prevent measles or make an attack milder."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measly"
+    }
+   }
   },
   {
    "number": 25,
@@ -383,6 +1211,48 @@
    "clue": {
     "text": "So submissive that he seems a little saint to the officer in charge?",
     "enumeration": "5"
+   },
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So submissive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to the",
+       "at": 43,
+       "note": "to the means that one piece is joined on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little saint",
+       "at": 30,
+       "gives": "ST",
+       "note": "ST is the short form of saint"
+      },
+      {
+       "words": "officer in charge",
+       "at": 50,
+       "gives": "OIC",
+       "note": "OIC is the military abbreviation for officer in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meek soldier behaves so well that the commander thinks them holy.",
+     "walkthrough": "'Little' is about shortening the word saint, not about anyone's size.",
+     "definitionFit": "Someone who accepts pain or misfortune without complaint submits calmly to fate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -403,10 +1273,39 @@
      }
     ]
    },
+   "solution": "OMAR",
    "group": [
     "26-down",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he made professionally sounds tense, but one might relax with his other creations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he made professionally sounds tense, but one might relax with his other creations",
+       "at": 0,
+       "note": "tense sounds like tents, the product of his family trade, and the other creations are verses about wine and ease"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman's day job was stressful, but his hobby produced soothing things.",
+     "walkthrough": "The Persian poet's surname means tentmaker, and 'tents' is close in sound to 'tense'. His relaxing creations are the verses of the Rubaiyat.",
+     "definitionFit": "He was the Persian poet of the Rubaiyat, whose surname means tentmaker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tense"
+    }
+   }
   },
   {
    "number": 27,
@@ -418,7 +1317,8 @@
    "length": 7,
    "clue": {
     "text": "See 26 down."
-   }
+   },
+   "solution": "KHAYYAM"
   },
   {
    "number": 28,
@@ -431,6 +1331,35 @@
    "clue": {
     "text": "Elemental, but with lamentable associations.",
     "enumeration": "7"
+   },
+   "solution": "NIOBIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elemental, but with lamentable associations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Elemental, but with lamentable associations",
+       "at": 0,
+       "note": "elemental points to a chemical element, and lamentable to a mother in Greek myth who wept for her children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something basic and natural has unhappy connections.",
+     "walkthrough": "The element is named after Niobe, who in Greek myth wept without end for her slain children.",
+     "definitionFit": "This metal is a chemical element whose name comes from Niobe, the weeping mother of Greek myth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Elemental"
+    }
    }
   },
   {
@@ -444,6 +1373,35 @@
    "clue": {
     "text": "To do this in might be more foolish than angelic.",
     "enumeration": "4"
+   },
+   "solution": "RUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To do this in might be more foolish than angelic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To do this in might be more foolish than angelic",
+       "at": 0,
+       "note": "this recalls Alexander Pope's line about what fools do where angels fear to tread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Killing something off would be a silly act and hardly a saintly one.",
+     "walkthrough": "'Do this in' looks like the phrase for killing. Instead 'in' follows the missing verb in the proverb about fools and angels.",
+     "definitionFit": "According to the proverb, fools do this in places where angels fear to tread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -463,6 +1421,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WATERCOLOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Aqua, obviously",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Aqua, obviously",
+       "at": 0,
+       "note": "aqua is Latin for a common liquid, and in English it is also a shade of blue-green"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Aqua is both the Latin name of a liquid and the English name of a shade, and the two ideas together make the answer.",
+     "definitionFit": "Aqua names both a liquid, in Latin, and a blue-green shade, and the pair of ideas gives this kind of paint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Aqua"
+    }
    }
   }
  ]
