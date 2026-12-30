@@ -203,9 +203,7 @@ def board_words(typed, grid):
             words, count = eye.get(k) or clue.get("clue") or "", clue.get("enum")
             count = count and re.sub(r"^\d+ words:\s*(?=\d+,)", "", count)  # "5 words: 4, 5, 3, 3, 9"
             count = count and re.sub(r",\s+(?=\d)", ",", count)
-            if count and not re.match(r"\d+(?! *words)", count):  # "(hyphenated)", "(2 words)": no count, so words
-                words, count = words if words.endswith(f"({count})") else f"{words} ({count})", None
-            read.setdefault(name, {})[light] = words, count
+            read.setdefault(name, {})[light] = file_typed_pages.in_the_words((words, count))
     if stray := sorted(set(eye) - set(numbers)):
         return None, None, f"held: a clue was seen for {stray[0]}, which no reader typed"
     clues, _, _, lines = file_typed_pages.settled(read)

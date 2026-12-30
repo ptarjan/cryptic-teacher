@@ -613,9 +613,11 @@ WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*,\s*)?(?:two|three|four|five|six|seve
 
 
 def in_the_words(said):
-    """A (text, count) whose count names a number of words, with that bracket back at the text's end and no count."""
-    if said and WORDS_AS_COUNT.fullmatch(said[1] or ""):
-        return f"{said[0]} ({said[1]})", None
+    """A (text, count) whose count is none, naming a number of words or a note ("(hyphenated)"), with that bracket back
+    at the text's end and no count: readers put such a note in either, and the two typings are one clue."""
+    if said and said[1] and (WORDS_AS_COUNT.fullmatch(said[1]) or not said[1][0].isdigit()):
+        words, count = said
+        return words if words.endswith(f"({count})") else f"{words} ({count})", None
     return said
 
 

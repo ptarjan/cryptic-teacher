@@ -232,6 +232,11 @@ check("lists short of the grid hold it", "do not cover" in filed(short, short)[1
 check("a light with no list holds it", "no list" in filed(reader(), reader(b="Pronoun"))[1])
 check("readers' differing words hold it", "differ on clues" in filed(reader(), reader(b="(3, 1) Proverb"))[1])
 
+noted = filed(reader(b="(3, 1) Pronoun (hyphenated)"), {**reader(), "clues": {
+    "a": {"clue": "(1-2-4) Vessel"}, "b": {"clue": "(3, 1) Pronoun", "enum": "hyphenated"}}})
+check("a note one reader typed as the count and one in the words is one clue",
+      noted[1] is None and noted[0]["entries"][1]["clue"]["text"] == "Pronoun (hyphenated)")
+
 last = reader(a="Vessel (1-2-4)")
 body, why = filed(last, last)
 check("a list in brackets at the clue's end is the light's", why is None and body["entries"][0]["route"] == "1-2-4"
