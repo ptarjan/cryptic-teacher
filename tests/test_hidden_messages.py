@@ -11,6 +11,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 import copy
 import annotation
 import hidden_messages as hm
+import preamble_grants
 import puzzle_schema
 import validate_annotations as v
 from _check import want_any_got as check, fails
@@ -349,6 +350,13 @@ def spare_said(p):
 
 
 check("a struck pair is a hidden letter the schema and checks take", False, problems(pairs(spared, other)) + spare_said(pairs(spared, other)))
+HINTED = "Surprises are in store, revealing a problem."
+check("a preamble that only hints at them signs no struck letters", True, spare_said(pairs(spared, other, preamble=HINTED)))
+granted = {**pairs(spared, other, preamble=HINTED), "preambleGrants": [{"grants": ["spareLetters"], "count": 2, "words": "Surprises are in store"}]}
+check("unless a person files the grant", False, spare_said(granted))
+for n, over in ((2, False), (1, True)):
+    check(f"which covers at most the {n} it counts", over,
+          preamble_grants.over_count({**granted, "preambleGrants": [{**granted["preambleGrants"][0], "count": n}]}))
 read = hm.leftover(spared)
 check("the checks read the clue without it", True, read["clue"]["text"] == "I de and run furiously after friend provides drug")
 check("... every quoted phrase and offset with it", True, [

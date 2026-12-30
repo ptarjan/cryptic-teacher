@@ -212,7 +212,7 @@ def leftover(entry):
 
 def spare_problems(puzzle):
     """What is wrong with the `spare` letters of the puzzle's clues as printed, as (entry id, sentence). Letters struck
-    out at will would let any wordplay by, so the preamble must say that clues hold redundant letters, the puzzle must
+    out at will would let any wordplay by, so the preamble must say that clues hold redundant letters (or a person file `spareLetters`), the puzzle must
     have the message they spell, and while some clues have no hint yet those that do must fit it in order."""
     import annotation
     import preamble_grants
@@ -224,7 +224,8 @@ def spare_problems(puzzle):
         if not isinstance(hl, dict) or hl.get("kind") != SPARE:
             continue
         say = lambda what, eid=entry_id(e): out.append((eid, f"hiddenLetter spare {hl.get('letter')}: {what}"))
-        if "extra" not in device_kinds(preamble_grants.stated(puzzle)):
+        if "extra" not in device_kinds(preamble_grants.stated(puzzle)) \
+                and not preamble_grants.allows(puzzle, preamble_grants.SPARE_LETTERS, entry_id(e)):
             say("the preamble does not say that clues hold redundant letters which are read together")
         msgs = [m for m in puzzle.get("messages") or [] if SPARE in message_kinds(m)
                 and m.get("direction") in (None, e["direction"])]

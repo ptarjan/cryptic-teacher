@@ -61,6 +61,11 @@ STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS,
 #: says how many. A fact of the grid, not of a clue (tools/full_squares.py).
 FULL_SQUARES = "fullSquares"
 
+#: "Surprises are in store" (Listener 4268): a covered clue prints letters to be struck out before it is read, a
+#: `hiddenLetter` of kind `spare`. A person files it where the preamble leaves that to the solver; one that says so in words
+#: needs no grant (hidden_messages.device_kinds), and the reader is not asked for it.
+SPARE_LETTERS = "spareLetters"
+
 GROUPS = ("across", "down")
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
@@ -257,6 +262,8 @@ def used(puzzle, entry):
         out.add(BUILDS_ENTRY)
     if ann.get("removedWord"):
         out.add(REMOVED_WORD)
+    if (ann.get("hiddenLetter") or {}).get("kind") == "spare":
+        out.add(SPARE_LETTERS)
     if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):
         out.add(CLUE_ELSEWHERE)
     out |= {STEP_GRANTS[step["op"]] for step in (entry.get("alteration") or {}).get("steps") or []
