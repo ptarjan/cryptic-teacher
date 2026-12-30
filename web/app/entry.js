@@ -245,7 +245,8 @@ import { wholeWord } from "./blocks.js";
   // The lines under the preamble about a square that takes either of two characters: the paper's own slips (each names
   // the lights, never the square), and a grid where a figure is also a letter.
   export function slipNote(puz) {
-    return (puz.figuresAsLetters ? ["In this grid 1 is also the letter I, and 0 the letter O; either is accepted."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
+    return (puz.figuresAsLetters ? ["In this grid 1 is also the letter I, and 0 the letter O; either is accepted."] : [])
+      .concat(puz.respelt ? ["A stress mark or a hyphen has a square of its own here: type an apostrophe or a hyphen. Leave out the accent over a letter, and type E for a schwa (ə)."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => a.number - b.number).map((e) => `${e.number} ${e.direction}`);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;

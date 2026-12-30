@@ -275,6 +275,7 @@ KEY_TAGS = {
         "figuresAsLetters": "symbols",
         "lettersAsNumbers": "symbols",
         "symbols": "symbols",
+        "respelt": "symbols",
         "alphabet": "other-alphabet",
         "asymmetric": "asymmetric",
         "offGrid": "off-grid",
@@ -565,7 +566,7 @@ def tags(puzzle):
         "altered": any("alteration" in e for e in puzzle["entries"]),
         "letter-tricks": bool(puzzle.get("messages")) or any(
             preamble_grants.LETTER_STEP in g["grants"] for g in puzzle.get("preambleGrants") or []),
-        "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "figuresAsLetters", "lettersAsNumbers")),
+        "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "figuresAsLetters", "lettersAsNumbers", "respelt")),
         "other-alphabet": "alphabet" in puzzle,
         "off-grid": has_off_grid(puzzle),
     }

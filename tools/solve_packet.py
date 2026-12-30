@@ -123,6 +123,11 @@ def preamble_lines(puzzle):
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
                 'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
+    if said := puzzle.get("respelt"):
+        out += [(f"Each answer of {said['length']} letters" if "length" in said else "An answer the preamble speaks of")
+                + " goes into the grid as the dictionary's pronunciation of it, not as it is spelt, and its light is as long as that. "
+                "The primary stress mark has a square of its own, given as an apostrophe, and so has a hyphen; leave out the accent "
+                'over a letter, and give a schwa as E: {"answer": "MIS\'HIT", "from": "MISHIT", "definition": ...}.', ""]
     if note := puzzle.get("paperErrorNote"):
         out += [f"NOTE ({paper_notes.IS}):", note, ""]
     return out

@@ -294,7 +294,7 @@ def numbers_stated(puzzle):
     be words (Listener 2987). Strict: a numerical it is unsure of keeps its hand-set `numeric: true`."""
     p = puzzle or {}
     said = p.get("preamble") or ""
-    if any(p.get(key) for key in ("digits", "symbols", "alphabet", "lettersAsNumbers", "figuresAsLetters")) \
+    if any(p.get(key) for key in ("digits", "symbols", "alphabet", "lettersAsNumbers", "figuresAsLetters", "respelt")) \
             or any(re.search(r"[^\W\d_]", e.get("solution") or "") for e in p.get("entries") or []):
         return False
     return bool(NUMBERS_STATED.search(said)) and not NUMBERS_DOUBTED.search(said)
@@ -517,6 +517,26 @@ def symbols_stated(puzzle):
             and bool(SYMBOLS_STATED.search(p.get("preamble") or "")))
 
 
+#: The marks a square may hold beside A-Z where answers go in as a dictionary says them (`respelt`): the stress mark, held
+#: as an apostrophe, and the hyphen. web/app/text.js MARK_CLASS is the same characters (tests/test_respelt.py).
+RESPELT_MARKS = "'-"
+#: How the print writes the two, and the one sound whose letter is not A-Z: the schwa, held as E.
+_STRESS, _HYPHEN, _SCHWA = re.compile("[\u2018\u2019\u02c8\u2032\u00b4]"), re.compile("[\u2010\u2011\u2013]"), re.compile("[\u0259\u018f]")
+
+
+def respelt(puzzle):
+    """Whether some of `puzzle`'s answers go in as the dictionary's pronunciation of them (`respelt`, Listener 3429: MISHIT as
+    MIS'HIT), so that a stress mark or a hyphen has a square of its own."""
+    return bool((puzzle or {}).get("respelt"))
+
+
+def said_letters(text):
+    """A pronunciation as the squares of a `respelt` puzzle hold it: capitals, no accent over a letter (GR\u0100N is GRAN), a
+    schwa as E, the stress mark and the hyphen in squares of their own."""
+    held = _SCHWA.sub("E", _HYPHEN.sub("-", _STRESS.sub("'", str(text or ""))))
+    return re.sub("[^A-Z" + re.escape(RESPELT_MARKS) + "]", "", bare_letters(held))
+
+
 def own_alphabet(puzzle):
     """The regex class of the letters `puzzle` is answered in where they are not A-Z (`alphabet`: Listener 508 is
     solved in Greek), or None."""
@@ -531,6 +551,8 @@ def grid_alphabet(puzzle=None):
         return NOT_A_DIGIT
     if own_alphabet(puzzle):
         return re.compile(f"[^{own_alphabet(puzzle)}]")
+    if respelt(puzzle):
+        return re.compile("[^A-Z" + re.escape(RESPELT_MARKS) + "]")
     if symbols_waived(puzzle):
         return re.compile("[^A-Z" + ("0-9" if digits_waived(puzzle) else "")
                           + re.escape("".join(SYMBOL_NAMES)) + "]")

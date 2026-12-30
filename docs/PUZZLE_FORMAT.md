@@ -133,6 +133,15 @@ files it before the fill; a solved puzzle no answer of which needs it is refused
 Where the preamble has a sharp or flat sign added before one letter of each answer (`source_rows.ACCIDENTALS_STATED`,
 Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is that and nothing else: one sign, before the letter
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
+A puzzle that enters some answers as the dictionary's pronunciation of them (Listener 3429: MISHIT as MIS'HIT, WHEUGH as HU)
+files `respelt`: `{"words": "FOR six-letter solutions, entries ...", "length": 6}`, `words` the preamble's own and `length` the
+letters of the answers it covers, where it says so. A person files it before the fill, where the preamble says entries are as a
+dictionary shows them. Squares may then hold a stress mark, as an apostrophe, and a hyphen, each in a square of its own. An accent
+over a letter is not held (GRĀN is GRAN), and a schwa is held as E: the page says so under the preamble. Each such entry has an
+`alteration` whose one step is `respelling`, which a fill's `from` gives and no other puzzle may have; no code checks the
+sound, only the count of letters and the crossings. A stress mark stands in no other entry, and `respelt` never
+beside `numeric`, `digits`, `symbols`, `lettersAsNumbers` or `alphabet` (`puzzle_integrity.check_respelt`). The hints build the word
+itself, not its pronunciation.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
 
 A puzzle whose answers are written in another alphabet files `alphabet`: `"greek"` for Listener 508. Its solutions hold

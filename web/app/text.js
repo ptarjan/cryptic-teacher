@@ -36,6 +36,12 @@ import { S } from "./state.js";
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true);
   const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\\-";
+  // `respelt`: answers go in as the dictionary says them, so a square may hold the stress mark (an apostrophe) or a hyphen:
+  // RESPELT_MARKS in tools/source_rows.py. An accent typed over a letter goes, and a schwa is E.
+  export const hasMarks = () => !!(S.P && S.P.respelt);
+  const MARK_CLASS = "'\\-";
+  const asSaid = (s) => (s || "").replace(/[\u2018\u2019\u02c8\u2032\u00b4]/g, "'").replace(/[\u2010\u2011\u2013\u2014\u2212]/g, "-")
+    .replace(/[\u0259\u018f]/g, "E").normalize("NFD").replace(/\p{M}/gu, "");
   // `alphabet`: the letters of a puzzle answered in another alphabet, as source_rows.ALPHABETS has them. `keys` is
   // the letter each Latin key gives, by the standard Greek keyboard's places, for a solver without one; a key
   // with no letter there gives none.
@@ -56,10 +62,10 @@ import { S } from "./state.js";
   }
   // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
   // and a Latin letter becomes its key's.
-  const inAlphabet = (s) => (!ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
+  const inAlphabet = (s) => (hasMarks() ? asSaid(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
     .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
   const squareClass = () => (isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
-    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));
+    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : ""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the
   // sharp, held as "#".

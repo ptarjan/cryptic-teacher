@@ -882,6 +882,16 @@
     "words": {"type": "string", "minLength": 1}
    }
   },
+  "respelt": {
+   "description": "Answers go into the grid as the dictionary's pronunciation of them, which gives a stress mark a square of its own (Listener 3429: MISHIT as MIS'HIT): `words` are the preamble's own for it, `length` the letters of the answers it covers, where it says so. Solutions then hold an apostrophe (the stress mark) and a hyphen beside A-Z; an accent over a letter is not held, and a schwa is held as E. Each such entry has an `alteration` with the step `respelling` (puzzle_integrity.check_respelt).",
+   "type": "object",
+   "required": ["words"],
+   "additionalProperties": false,
+   "properties": {
+    "words": {"type": "string", "minLength": 8},
+    "length": {"type": "integer", "minimum": 1}
+   }
+  },
   "symbols": {
    "description": "The preamble waiver for printed keyboard symbols: a themed puzzle whose preamble (kept verbatim) says squares hold them, or one with no preamble whose crossing answers both give each symbol (Listener 532). Solutions may then hold the characters of fetch_puzzle.SYMBOL_NAMES beside A-Z; app.js takes them into the squares. Needs a solution with a symbol, and the preamble or those crossings (puzzle_integrity.check_symbols).",
    "const": true
@@ -1166,7 +1176,8 @@
     "deletion",
     "insertion",
     "substitution",
-    "replacement"
+    "replacement",
+    "respelling"
    ]
   },
   "hiddenLetterKind": {

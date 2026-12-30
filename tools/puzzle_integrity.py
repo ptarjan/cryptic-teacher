@@ -243,7 +243,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, own_alphabet, words_counted, ALPHABETS
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -683,6 +683,7 @@ def check_shape(puzzle, today, flags):
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
+                             else "letters, stress marks or hyphens" if respelt(puzzle)
                              else "letters (a puzzle whose grid holds digits files "
                                   "`digits: true`, a themed one with symbols `symbols: true`)")))
             continue
@@ -2541,7 +2542,16 @@ ALTERATION_OPS = {
     # A whole word put in the clue's word's place (ELEPHANT entered as NELLIE): no letters relate them, so
     # check_alterations accepts it only in a puzzle whose preamble says so (replaces_word).
     "replacement": lambda before, after: bool(before) and bool(after) and before != after,
+    # The answer as the dictionary says it (WHEUGH as HU): no letters relate them, so only in a `respelt` puzzle, whose
+    # `length` it is held to (_respelling).
+    "respelling": lambda before, after: bool(before) and bool(after) and before != after,
 }
+
+
+def _respelling(length):
+    """The `respelling` op of a puzzle whose `respelt` covers answers of `length` letters, or, None, any."""
+    return lambda before, after: before != after and bool(re.search("[A-Z]", after)) and length in (None, len(before))
+
 
 #: A preamble that has the entry be another word than the clue's: Genius 105 "the required grid entry, however,
 #: is the other partner in the pairing", Genius 212 "must be switched to another word connected to them all",
@@ -2578,7 +2588,8 @@ def states_digit_op(puzzle, op, eid):
 def fill_ops(puzzle, eid):
     """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, one
     writing digits only where the puzzle grants it."""
-    return {op for op in ALTERATION_OPS if op not in DIGIT_OPS or states_digit_op(puzzle, op, eid)}
+    return {op for op in ALTERATION_OPS if (op not in DIGIT_OPS or states_digit_op(puzzle, op, eid))
+            and (op != "respelling" or respelt(puzzle))}
 
 
 def alteration_ops(puzzle):
@@ -2589,6 +2600,8 @@ def alteration_ops(puzzle):
     out = {**ALTERATION_OPS, "symbol": _figured(figures_as_letters(puzzle))} if digits_waived(puzzle) else ALTERATION_OPS
     if symbols_waived(puzzle) and ACCIDENTALS_STATED.search(preamble_grants.stated(puzzle)):
         out = {**out, "symbol": _accidental}
+    if respelt(puzzle):
+        out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):
         return {**out, "letterValue": _as_numbers(numbers["in"])}
     if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):
@@ -2666,12 +2679,15 @@ def check_alterations(puzzle, flags):
                               f"`gives`")))
                 break
             after = e["solution"] if last else step["gives"]
-            keep = symbols_waived(puzzle) or step.get("op") in DIGIT_OPS
+            keep = symbols_waived(puzzle) or respelt(puzzle) or step.get("op") in DIGIT_OPS
             after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
             op = ops.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle, where):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
+                break
+            if step.get("op") == "respelling" and not respelt(puzzle):
+                flags.append(("ALTERED", pid, f"{where}: step {n} is a `respelling`, but the puzzle files no `respelt`"))
                 break
             if step.get("op") in DIGIT_OPS and not states_digit_op(puzzle, step["op"], where):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `{step['op']}`, but the puzzle's preambleGrants "
@@ -2995,6 +3011,27 @@ def check_symbols(puzzle, flags):
                       f"one at {lone[0]}: file the setter's preamble verbatim, or drop the flag"))
 
 
+def check_respelt(puzzle, flags):
+    """`respelt`: answers (of `length` letters, where the page says so) go in as the dictionary's pronunciation of them. Its
+    `words` stand in the preamble; no other flag says what else a square holds; a stress mark is only in an answer so entered;
+    and a solved puzzle has one."""
+    if "respelt" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if " ".join(puzzle["respelt"]["words"].split()) not in " ".join((puzzle.get("preamble") or "").split()):
+        flags.append(("SHAPE", pid, "respelt: its `words` are not in the preamble"))
+    for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "alphabet"):
+        if key in puzzle:
+            flags.append(("SHAPE", pid, f"respelt beside {key}: its squares hold letters, stress marks and hyphens"))
+    entries = puzzle.get("entries") or []
+    said = {entry_id(e) for e in entries
+            if any(s.get("op") == "respelling" for s in (e.get("alteration") or {}).get("steps") or [])}
+    flags += [("SHAPE", pid, f"{entry_id(e)}: {e['solution']} has a stress mark, and is no answer entered as it is said (a "
+                             "`respelling` step)") for e in entries if "'" in (e.get("solution") or "") and entry_id(e) not in said]
+    if not said and entries and all(e.get("solution") for e in entries):
+        flags.append(("SHAPE", pid, "respelt: no answer is entered as it is said: drop the key"))
+
+
 def check_alphabet(puzzle, flags):
     """`alphabet` names one source_rows.ALPHABETS has, whose letters are then all a square holds: never beside a flag
     that puts figures or symbols there."""
@@ -3093,6 +3130,7 @@ def check_puzzle(puzzle, today, flags):
     check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)
     check_alphabet(puzzle, flags)
+    check_respelt(puzzle, flags)
     check_past_answers(puzzle, flags)
     check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)
