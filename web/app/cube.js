@@ -53,13 +53,16 @@ import { S } from "./state.js";
     });
     return Object.values(sides).filter((pair) => pair.length === 2);
   }
-  // The squares that hold what square c holds, over an edge of the cube (`edgesMatch`): at a corner, two.
+  // The squares either side of each bar inside a face.
+  const overBars = () => (S.P.bars || []).flatMap((row, y) => [...row].flatMap((ch, x) => [["r+", x + 1, y], ["b+", x, y + 1]]
+    .filter(([signs, u, v]) => signs.includes(ch) && partAt(x, y) >= 0 && partAt(u, v) === partAt(x, y)).map(([, u, v]) => [[x, y], [u, v]])));
+  // The squares that hold what square c holds, over an edge of the cube (`edgesMatch`), at a corner two, and where that says "bars" over one of them.
   let lastTwins = [null, null];
   export function twinsOf(c) {
     if (!c || !S.P.edgesMatch || S.P.solid !== "net") return [];
     if (lastTwins[0] !== S.cells) {
       const beside = new Map(), add = (a, b) => beside.set(a, [...(beside.get(a) || []), b]);
-      meetings(S.P.numberedParts).forEach((pair) => {
+      meetings(S.P.numberedParts).concat(S.P.edgesMatch === "bars" ? overBars() : []).forEach((pair) => {
         const [a, b] = pair.map(([x, y]) => S.cells[y] && S.cells[y][x]);
         if (a && b) { add(a, b); add(b, a); }
       });
@@ -78,4 +81,5 @@ import { S } from "./state.js";
     puz.solid === "layers" ? "The diagrams are the layers of a cube, one behind another. A Through light starts in the square of its number and goes on in the "
       + "same square of each next diagram; the Page Down and Page Up keys go that way." : "",
     puz.throughBars ? "A thick stroke in a square's lower right corner is a bar between it and the next layer." : "",
-    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded cube too." : ""].filter(Boolean);
+    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded cube too." : "",
+    puz.edgesMatch === "bars" ? "So does one typed beside a bar inside a face, into the square over the bar." : ""].filter(Boolean);

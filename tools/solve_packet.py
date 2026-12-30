@@ -516,7 +516,7 @@ def solid_lines(puzzle):
            "Each light below is given from left to right or downwards, whatever its answer does. Where the page has an answer run up or to the "
            'left, give its light the letters as they then stand, and the word clued as "from": {"answer": "TAC", "from": "CAT", "definition": "Pet"}.']
     if pairs := cube.alike(puzzle):
-        out.append("Each two squares that meet over an edge of the folded cube hold the same, as the preamble says, and the check refuses a fill where "
+        out.append("Each two squares that meet over an edge of the folded cube" + (", or stand either side of a bar in a face," if puzzle["edgesMatch"] == "bars" else "") + " hold the same, as the preamble says, and the check refuses a fill where "
                    "they do not. They are (column,row from 0): " + "; ".join(
                        " = ".join(f"{x},{y}" for y, x in sorted({at, *same})) for at, same in sorted(pairs.items()) if at < min(same)))
     return [*out, ""]

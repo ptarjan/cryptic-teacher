@@ -228,7 +228,7 @@ import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
     // A circle where lines meet stands over them.
     if (round) el.setAttribute("data-round", "");
     else el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
-    if (h > 1.2 * w) el.setAttribute("data-tall", "");
+    if (board.tiled && h > 1.2 * w) el.setAttribute("data-tall", "");
     if (small) el.setAttribute("data-small", "");
     el.style.setProperty("--cellsize", `calc(var(--unit) * ${size.toFixed(3)})`);
     if (figure) el.style.setProperty("--figure", `calc(var(--unit) * ${figure.toFixed(3)})`);

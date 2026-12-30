@@ -123,7 +123,7 @@ def faults(puzzle, lights, rows=()):
     """What is wrong with `numberedParts`: two or more named rectangles of the grid, no square in two, every light in them;
     each prints what it says it does (part_faults); a name in a square of no part is on white paper; and each entry's `label`
     is the one all that gives it (labels). `number` stays the whole grid's sequence (puzzle_integrity.check_numbering). On an
-    `openGrid` of way `block` they are the layers of a solid, all of one size; so they are where `solid` says it, with a numbering
+    `openGrid` of way `block` they are the layers of a solid, all of one size; so they are where `solid` says it, and a net's lights may list their own squares (cube.path_faults); layers have a numbering
     that runs on (cube.layer_faults, of the grid's `rows`)."""
     if "numberedParts" not in puzzle:
         return [f"{key} without numberedParts" for key in ("solid", cube.SHUT, "edgesMatch") if key in puzzle]
@@ -133,6 +133,8 @@ def faults(puzzle, lights, rows=()):
         out.append("solid is not for an openGrid, whose way says it")
     if out:
         return out
+    if puzzle.get("solid") == "net" and puzzle.get("lightPaths"):
+        return cube.path_faults(puzzle)   # its lights say their own squares, and their names are check_paths'
     parts, names, size = puzzle["numberedParts"], puzzle.get("squareLabels"), puzzle["dimensions"]
     way = puzzle.get("openGrid")
     block = isinstance(way, dict) and way.get("way") == "block"

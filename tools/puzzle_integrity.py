@@ -1642,6 +1642,9 @@ def check_paths(puzzle, flags):
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
+            if e.get("unnumbered") and ring_lights.rule_of(puzzle).get("squares") == "light":
+                for why in ring_lights.light_faults(puzzle, e, None):   # it goes round, though the page names it nowhere
+                    bad(f"{eid}: {why}")
             if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle):
                 continue  # the lights of a cube's layers are cube.layer_faults'; an openGrid's entries are its rows, counted down the page: open_grid.faults has them
             # The light's name (its label less the direction letters after the number, and what the page adds to them,

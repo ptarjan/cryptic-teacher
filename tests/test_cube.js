@@ -80,6 +80,10 @@ main(async () => {
   S.cells[4][1].letter = "Z"; S.cells[2][1].letter = "K";
   copyOver(S.cells[4][1], () => true);
   check(S.cells[2][1].letter === "K", "a square of a finished answer keeps its own");
+  S.P.bars = Array.from({ length: 11 }, (_, y) => (y === 5 ? "b..r" : "r..").padEnd(15, "."));
+  S.P.edgesMatch = "bars";
+  open(S.P);
+  check(meet(1, 5) === "" && meet(0, 5) === "0,6 0,8 1,6 1,8 14,5 14,6" && /over the bar/.test(slipNote(S.P)), "over a bar inside a face too, but not one between two faces: " + meet(0, 5));
   delete S.P.edgesMatch;
   check(!twinsOf(S.cells[4][0]).length && !slipNote(S.P), "nothing goes over on a page that does not say so");
 });

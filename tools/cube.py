@@ -7,7 +7,7 @@ that stop a through light: a string a row, "t" for a square shut off from the li
 
 "net": the parts are the faces of a cube, folding along the sides where one lies next to another. Which sides meet once it is
 folded is worked out here from how they lie, and never typed. `edgesMatch` is a page whose squares either side of an edge of
-the cube hold the same.
+the cube hold the same, and "bars" one where those either side of a bar inside a face do too.
 
 Squares are (y, x) here, as reconstruct_grid has them, but where a puzzle's own `cells` are read."""
 import re
@@ -182,14 +182,24 @@ def meetings(parts):
     return [tuple(pair) for _, pair in sorted(sides.items())]
 
 
+def over_bars(puzzle):
+    """[(square, square)] either side of each of the puzzle's `bars` that stands inside a face of its net."""
+    out = []
+    for y, row in enumerate(puzzle.get("bars") or ()):
+        for x, ch in enumerate(row):
+            out += [((y, x), at) for at, signs in (((y, x + 1), "r+"), ((y + 1, x), "b+")) if ch in signs
+                    and (here := place(puzzle["numberedParts"], (y, x))) and (there := place(puzzle["numberedParts"], at)) and here[0] == there[0]]
+    return out
+
+
 def alike(puzzle):
     """{square: the squares that hold what it holds}, itself left out, of a puzzle with `edgesMatch`: over an edge of its cube, and
-    at a corner two of them. {} of any other puzzle, and only squares of a light have any."""
-    if puzzle.get("edgesMatch") is not True or puzzle.get("solid") != "net":
+    at a corner two of them; and where that is "bars" the one over a bar. {} of any other puzzle, and only squares of a light have any."""
+    if "edgesMatch" not in puzzle or puzzle.get("solid") != "net":
         return {}
     open_ = {(y, x) for item in (*puzzle["entries"], *(puzzle.get("unclued") or ())) for x, y in groups.cells(item)}
     beside = defaultdict(set)
-    for a, b in meetings(puzzle["numberedParts"]):
+    for a, b in meetings(puzzle["numberedParts"]) + (over_bars(puzzle) if puzzle["edgesMatch"] == "bars" else []):
         if a in open_ and b in open_:
             beside[a].add(b)
             beside[b].add(a)
@@ -205,19 +215,55 @@ def alike(puzzle):
 
 
 #: A preamble that says the squares along the folded cube's edges hold the same.
-MATCH_SAID = re.compile(r"\bedges?\b[^.]*\b(?:same|match\w*|identical|coincide\w*|agree\w*)\b|\b(?:same|match\w*|identical|coincide\w*|agree\w*)\b[^.]*"
+MATCH_SAID = re.compile(r"\bedges?\b[^.]*\b(?:same|match\w*|identical|coincide\w*|agree\w*)\b|\b(?:same|match\w*|identical|coincide\w*|agree\w*|duplicat\w*)\b[^.]*"
                         r"\b(?:edges?|borders?|adjoining|adjacent)\b|\bborders?\b[^.]*\bsame\b", re.IGNORECASE)
 
 
 def net_faults(puzzle):
     """What is wrong with a net: its parts do not fold to a cube; or `edgesMatch` that the preamble does not say; or, in a solved
-    puzzle, two squares that meet and hold different letters."""
+    puzzle, two squares that meet and hold different letters; or a light over the whole of it that takes a step the cube has not."""
     if folded(puzzle["numberedParts"]) is None:
         return ["the parts of a net are not six squares of one size that fold to a cube"]
+    return _match_faults(puzzle) + walk_faults(puzzle)
+
+
+def walk_faults(puzzle):
+    """What is wrong with an unclued light through every square of the net, once each (Listener 1740: "moving a square at a time ... on
+    the surface of the cube"): two squares one after the other that share no side, on a face or over an edge."""
+    every = {(y, x) for e in puzzle["entries"] for x, y in groups.cells(e)}
+    met = {frozenset(pair) for pair in meetings(puzzle["numberedParts"])}
+    out = []
+    for n, light in enumerate(puzzle.get("unclued") or (), 1):
+        walk = [(y, x) for x, y in groups.cells(light)]
+        if len(walk) != len(every) or set(walk) != every:
+            continue
+        for a, b in zip(walk, walk[1:]):
+            beside = abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 and place(puzzle["numberedParts"], a)[0] == place(puzzle["numberedParts"], b)[0]
+            if not beside and frozenset((a, b)) not in met:
+                out.append(f"unclued light {n}: {(a[1], a[0])} to {(b[1], b[0])} share no side on the cube")
+    return out
+
+
+def path_faults(puzzle):
+    """What is wrong with a net whose lights list their own squares (`lightPaths`: rings about a square, or squares named by the edges):
+    its parts are no net, two of them share a square, or a light has one in no part. Its names are the light's (check_paths)."""
+    parts = puzzle["numberedParts"]
+    if why := net_faults(puzzle):
+        return why
+    held = Counter((y, x) for p in parts for y in range(p["y"], p["y"] + p["rows"]) for x in range(p["x"], p["x"] + p["cols"]))
+    lights = [*puzzle["entries"], *(puzzle.get("unclued") or ())]
+    return ["two parts share a square"] * (max(held.values()) > 1) + [
+        f"the square {(x, y)} of a light is in no part" for x, y in sorted({at for e in lights for at in groups.cells(e)}) if (y, x) not in held][:3]
+
+
+def _match_faults(puzzle):
+    """What is wrong with `edgesMatch`."""
     if "edgesMatch" not in puzzle:
         return []
     if not MATCH_SAID.search(puzzle.get("preamble") or ""):
         return ["edgesMatch, and the preamble does not say that meeting edges hold the same"]
+    if puzzle["edgesMatch"] == "bars" and not any(a in alike(puzzle).get(b, ()) for a, b in over_bars(puzzle)):
+        return ["edgesMatch says bars, and no bar stands between two letters of a face"]
     held = {}
     for e in puzzle["entries"]:
         parts = (e.get("split") or "").split("/") if e.get("split") else e.get("solution") or ""
@@ -227,6 +273,6 @@ def net_faults(puzzle):
 
 def unlike(puzzle, held):
     """[why] for each two meeting squares of `held` ({square (y, x): letters}) that hold different ones."""
-    return [f"squares {(a[1], a[0])} and {(b[1], b[0])} meet when the net is folded, and hold {held[a]} and {held[b]}"
+    return [f"squares {(a[1], a[0])} and {(b[1], b[0])} meet when the net is folded, or over a bar, and hold {held[a]} and {held[b]}"
             for a, others in sorted(alike(puzzle).items()) for b in sorted(others)
             if a < b and a in held and b in held and held[a] != held[b]]

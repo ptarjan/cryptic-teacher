@@ -302,7 +302,8 @@ def check_geometry(puzzle):
             lights_at.pop(at, None)
         for at in annex.squares(puzzle):    # its rows cross nothing: the rule is of the numbered grid
             lights_at.pop(at, None)
-        checked = sum(1 for n in lights_at.values() if n > 1)
+        met = cube.alike(puzzle)   # squares that hold the same as another check each other (`edgesMatch`)
+        checked = sum(1 for (x, y), n in lights_at.items() if n > 1 or (y, x) in met)
         ratio = checked / len(lights_at)
         # A round page of radii alone is checked by its circles, and it is the page that says how few of them hold words.
         spokes = (puzzle.get("board") or {}).get("shape") == "round" and all(e["direction"] == "down" for e in placed)

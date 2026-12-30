@@ -28,7 +28,7 @@ Every reader types the page's files alike:
                   those that share a name have none, and the page does not say which (no line then has "answers").
                   "unclued unnumbered": the lights whose first square prints no number have no clue (with "clues listed").
                   "solid net": the diagrams are the six faces of a cube laid out flat, and "edges match": the preamble has the
-                  squares either side of each edge of the folded cube hold the same. "| some" after a name: a part that prints
+                  squares either side of each edge of the folded cube hold the same ("edges and bars match": of each bar in a face too). "| some" after a name: a part that prints
                   a number in a few squares.
                   "solid layers": the diagrams are the layers of a cube in order, and lights run through them too
                   (layered_page). No "clues" line then; "shut 2 0" is a thick side between the square in row 2, column 0 of the
@@ -77,8 +77,8 @@ def read_parts(path):
             out["unnumbered"] = True
         elif line in ("solid layers", "solid net") and "solid" not in out["keys"]:
             out["keys"]["solid"] = line[6:]
-        elif line == "edges match":
-            out["keys"]["edgesMatch"] = True
+        elif line in ("edges match", "edges and bars match"):
+            out["keys"]["edgesMatch"] = True if line == "edges match" else "bars"
         elif m := re.fullmatch(r"shut (\d+) (\d+)", line):
             out["shut"].add((int(m[1]), int(m[2])))
         elif (m := re.fullmatch(r"idle (\d+)", line)) and not out["idle"]:

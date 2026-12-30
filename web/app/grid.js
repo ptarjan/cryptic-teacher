@@ -132,7 +132,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           }
           if (area === "o") {
             // What the page prints on the paper beside its diagrams: a heading over one, the name of a row (`numberedParts`).
-            const beside = S.P.numberedParts && S.P.squareLabels[y][x];
+            const beside = S.P.numberedParts && S.P.squareLabels && S.P.squareLabels[y][x];
             if (beside) div.innerHTML = `<span class="beside${beside.length > 2 ? " heading" : ""}">${esc(beside)}</span>`;
           }
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.

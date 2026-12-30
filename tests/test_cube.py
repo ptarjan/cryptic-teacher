@@ -3,6 +3,7 @@ checked, solved and told to a solver; and made-up nets of six faces."""
 import _path  # puts tools/ on sys.path
 
 import copy
+import itertools
 import json
 import os
 import tempfile
@@ -21,12 +22,14 @@ import file_typed_pages as typed
 import gale_listener as gl
 import grid_parts
 import grids_apart
+import groups
 import page_puzzle
 import puzzle_integrity
 import puzzle_paths
 import puzzle_schema
 import puzzle_tags
 import reconstruct_grid
+import ring_lights
 import solve_packet
 import typed_dry_run
 import typed_forms
@@ -329,6 +332,112 @@ def test_the_checks_of_a_net():
     p["numberedParts"][3]["x"] = 0
     assert cube.net_faults(p) == ["the parts of a net are not six squares of one size that fold to a cube"]
     assert any("throughBars is for" in why for why in puzzle_integrity.parts_faults({**netted(), "throughBars": ["." * 15] * 11}))
+
+
+LINKED = "The link between word and word and between face and face is by duplication of letters in adjoining squares."
+
+
+def ringed():
+    """The net of 3x3 faces with a light round each middle, whose start the solver finds, and a bar in the top side of each face."""
+    p = netted(LINKED)
+    wide, high = p["dimensions"]["cols"], p["dimensions"]["rows"]
+    tops = {(q["y"], q["x"]) for q in p["numberedParts"]}
+    p.update(lightPaths="line", startHidden={"squares": "light", "way": "clockwise"}, edgesMatch="bars", squareLabels=[[""] * wide for _ in range(high)],
+             bars=["".join("r" if (y, x) in tops else "." for x in range(wide)) for y in range(high)], entries=[
+                 {"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": 8, "unnumbered": True, "clue": {"lines": []},
+                  "cells": [{"x": u, "y": v} for u, v in ring_lights.ring(x + 1, y + 1)]} for n, (y, x) in enumerate(sorted(tops), 1)])
+    return p
+
+
+def net_paths(puzzle):
+    flags = []
+    puzzle_integrity.check_paths(puzzle, flags)
+    return [why for *_, why in flags]
+
+
+def test_squares_over_a_bar_hold_the_same():
+    p = ringed()
+    assert net_paths(p) == []
+    pairs = cube.over_bars(p)
+    assert len(pairs) == 6 and ((4, 0), (4, 1)) in pairs
+    plain = {**p, "edgesMatch": True}
+    assert (4, 1) in cube.alike(p)[4, 0] and (4, 1) not in cube.alike(plain)[4, 0]
+    fill = {f"{e['number']}-across": "A" * 8 for e in p["entries"]}
+    assert apply_solution.check_fill(p, fill)[2] == []
+    # one square goes with those it meets over an edge, but not with the one over the bar
+    odd = {at: "A" for e in p["entries"] for at in groups.cells(e)} | {(x, y): "B" for y, x in {(4, 0)} | cube.alike(plain)[4, 0]}
+    fill = {f"{e['number']}-across": "".join(odd[at] for at in groups.cells(e)) for e in p["entries"]}
+    assert apply_solution.check_fill(plain, fill)[2] == []
+    assert any("over a bar" in why for why in apply_solution.check_fill(p, fill)[2])
+    said = "\n".join(solve_packet.solid_lines(p))
+    assert "either side of a bar" in said and "either side of a bar" not in "\n".join(solve_packet.solid_lines(plain))
+    for mutate, needle in (
+            (lambda q: q.pop("bars"), "no bar stands between two letters"),
+            (lambda q: q.update(bars=["." * 15] * 11), "no bar stands between two letters"),
+            (lambda q: q.update(preamble="Fold it into a cube."), "does not say that meeting edges"),
+            (lambda q: q["entries"][0]["cells"].reverse(), "clockwise from the top left"),
+            (lambda q: q["entries"][0]["cells"].__setitem__(0, {"x": 3, "y": 3}), "is in no part"),
+            (lambda q: q["numberedParts"][3].update(x=0), "fold to a cube")):
+        bad = copy.deepcopy(p)
+        mutate(bad)
+        assert any(needle in why for why in net_paths(bad)), (needle, net_paths(bad))
+    assert any("edgesMatch" in why for why in puzzle_schema.validate({**p, "edgesMatch": "faces"}))
+
+
+def named_net():
+    """The net with every square open, each light's squares named by the letters along the edges, and one unclued light over all."""
+    p = netted()
+    wide, high, parts = p["dimensions"]["cols"], p["dimensions"]["rows"], p["numberedParts"]
+    squares = [(q["x"] + i, q["y"] + j) for q in parts for j in range(3) for i in range(3)]
+    down, along = "ABCDEFGHJKM", "abcdefghjkmnpqr"
+    for key in ("squareLabels", "looseClues", "offGrid", "edgesMatch"):
+        del p[key]
+    jumps = [squares[i * 23 % 54] for i in range(54)]
+    p.update(lightPaths="listed", noNumbers=True, edgeLabels={"left": {"labels": list(down)}, "top": {"labels": list(along)}}, entries=[
+        {"number": n + 1, "direction": "across", "position": {"x": run[0][0], "y": run[0][1]}, "length": 6, "clue": {"text": "A clue"},
+         "cells": [{"x": x, "y": y} for x, y in run], "route": "-".join(down[y] + along[x] for x, y in run)} for n, run in enumerate(jumps[i:i + 6] for i in range(0, 54, 6))])
+    beside = {at: {(at[0] + dx, at[1] + dy) for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1))} & set(squares) for at in squares}
+    for (y, x), (v, u) in cube.meetings(parts):
+        beside[x, y].add((u, v))
+        beside[u, v].add((x, y))
+
+    def walk(path):
+        """`path` and on through every square, the one with the fewest ways on first."""
+        if len(path) == 54:
+            return path
+        ways = sorted(beside[path[-1]] - set(path), key=lambda at: (len(beside[at] - set(path)), at))
+        return next(filter(None, (walk([*path, at]) for at in ways)), None)
+    p["unclued"] = [{"cells": [{"x": x, "y": y} for x, y in walk([squares[0]])], "note": "The jingle"}]
+    return p
+
+
+def test_a_net_whose_lights_list_their_squares():
+    p = named_net()
+    assert net_paths(p) == [], net_paths(p)
+    over = [(a, b) for a, b in itertools.pairwise(p["unclued"][0]["cells"]) if abs(a["x"] - b["x"]) + abs(a["y"] - b["y"]) != 1]
+    assert over         # the walk goes over folded edges
+    bad = copy.deepcopy(p)
+    cells = bad["unclued"][0]["cells"]
+    cells[10], cells[30] = cells[30], cells[10]
+    assert any("share no side on the cube" in why for why in net_paths(bad))
+    bad = copy.deepcopy(p)
+    bad["entries"][0]["route"] = p["entries"][1]["route"]
+    assert any("not its cells by the names" in why for why in net_paths(bad))
+
+
+def test_squares_that_meet_check_each_other():
+    """Five by five faces whose lights cross at four squares each: too few, but that the outer ones hold what they meet."""
+    face, parts = ["#.#.#", ".....", "#.#.#", ".....", "#.#.#"], [{**q, "prints": "nothing"} for q in net(TEE, size=5)]
+    wide, high = 23, 17
+    rows = [["#"] * wide for _ in range(high)]
+    for q in parts:
+        for j in range(5):
+            rows[q["y"] + j][q["x"]:q["x"] + 5] = face[j]
+    p = {**netted(LINKED), "numberedParts": parts, "dimensions": {"cols": wide, "rows": high}, "squareLabels": [[""] * wide for _ in range(high)], "entries": [
+        {"number": n, "direction": way, "position": {"x": run[0][1], "y": run[0][0]}, "length": 5, "clue": {"lines": []}}
+        for (n, way), run in reconstruct_grid.light_cells(["".join(row) for row in rows]).items()]}
+    assert len(p["entries"]) == 24 and apply_solution.check_geometry(p) == [], apply_solution.check_geometry(p)
+    assert any("are checked" in why for why in apply_solution.check_geometry({k: v for k, v in p.items() if k != "edgesMatch"}))
 
 
 def test_a_net_is_filed_with_its_lists_or_with_loose_lines(tmp_path, monkeypatch):
