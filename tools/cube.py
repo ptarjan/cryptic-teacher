@@ -151,11 +151,11 @@ def _turned(face, side):
 def folded(parts):
     """[(right, down, out)] of each part, the ways its columns, its rows and its front point once the net is folded; or None
     where the parts are not six squares of one size on one lattice, each next to another, that make a cube. Parts may have
-    white paper between them, the same everywhere."""
+    white paper between them, less than a face of it, and between some and not others (Listener 1480)."""
     if len(parts) != 6 or len({n for p in parts for n in (p["cols"], p["rows"])}) != 1:
         return None
-    lines = [sorted({p[key] for p in parts}) for key in "xy"]
-    if len({b - a for found in lines for a, b in zip(found, found[1:])}) != 1:
+    lines, size = [sorted({p[key] for p in parts}) for key in "xy"], parts[0]["cols"]
+    if any(not size <= b - a < 2 * size for found in lines for a, b in zip(found, found[1:])):
         return None
     at = [[found.index(p[key]) for p in parts] for key, found in zip("xy", lines)]
     where = {spot: k for k, spot in enumerate(zip(*at))}

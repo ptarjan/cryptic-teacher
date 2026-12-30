@@ -277,6 +277,10 @@ def test_a_net_folds_to_a_cube():
         for gap in (0, 1, 2):
             pairs = cube.meetings(net(spots, gap=gap))
             assert len(pairs) == 36 and all(len(pair) == 2 for pair in pairs)       # twelve edges of three squares
+    # Listener 1480: the column's faces touch, and the row stands off them
+    apart = [{**p, "x": p["x"] + (p["x"] > 0)} for p in net(TEE, gap=0)]
+    assert [(a[0], a[1] - (a[1] > 2)) for pair in cube.meetings(apart) for a in pair] == [a for pair in cube.meetings(net(TEE, gap=0)) for a in pair]
+    assert cube.folded([{**p, "x": p["x"] + 3 * (p["x"] > 0)} for p in net(TEE, gap=0)]) is None     # a whole face of paper
     pairs = {frozenset(pair) for pair in cube.meetings(net(TEE, gap=0))}
     assert frozenset({(2, 0), (3, 0)}) in pairs and frozenset({(3, 2), (3, 3)}) in pairs     # across a fold
     assert frozenset({(4, 0), (4, 11)}) in pairs                                              # round the four in a row

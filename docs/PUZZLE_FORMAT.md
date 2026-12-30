@@ -109,7 +109,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     A square shut in on all its sides, thick ones too, is an `unclued` light of one square (Listener 2713's three middle ones), a row
     each of `listener_boxed_eye.tsv`.
   - `"net"`: the parts are the cube's six faces laid out flat, which fold along each side where one lies next to another, with or without white paper
-    between them (Listeners 1796, 1835, 1892, 2455). Nothing else changes: each face prints its own numbers, and the clue lines say no more of their
+    between them, at every join or at some (Listeners 1480, 1796, 1835, 1892, 2455). Nothing else changes: each face prints its own numbers, and the clue lines say no more of their
     lights than the page does. An answer that a face enters upwards or to the left is its light's, filed as any other, and a solved one has the `alteration` op `reversal`.
   - `edgesMatch: true`: on a net, the squares either side of each edge of the folded cube hold the same, as the preamble says. Which squares those are
     is worked out from how the parts lie and never typed; one that meets a black square has no partner. A fill or a solved puzzle in which two differ is
