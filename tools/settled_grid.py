@@ -3,9 +3,12 @@
 file_typed_pages.py --grids takes JSON lines, one a grid:
 
     {"id": "listener-3752", "rows": [a .grid file's rows], "method": one of METHODS, "by": who settled it,
-     "evidence": [what they saw, in words], "file": the evidence, beside the JSON lines, "numbers": [[number, row, col]]}
+     "evidence": [what they saw, in words], "file": the evidence, beside the JSON lines, "numbers": [[number, row, col]],
+     "unnumbered": [[row, col, "across" or "down"]]}
 
-`numbers` only where the page's numbers are not the usual ones. `checked` runs the evidence again on every filing:
+`numbers` only where the page's numbers are not the usual ones. `unnumbered`: every light whose first square the page
+prints no number in, and none that has one, so a number missed or a bar too few is refused; `numbers` with it.
+`checked` runs the evidence again on every filing:
 
     counts     no file: every light of the grid has a clue under its number, and every clue a count that fills it, in each
                reader's own list. A bar moved, lost or added changes a light's length or the numbering.
@@ -72,19 +75,23 @@ def rows_in(path):
     return rows if sound(rows) else None
 
 
-def lights_named(rows, numbers):
-    """{light id under the printed number: its cells}, or None where a light's first square prints none. A run of two squares
-    with no printed number is no light (Listener 113) and has no line here."""
+def lights_named(rows, numbers, unnumbered=()):
+    """{light id under the printed number: its cells}, or None where a light's first square prints none and it is not one of
+    the `unnumbered` ((row, col, way)), or one of those has a number or is no light. An unnumbered light is "r2c3-down".
+    An undeclared run of two squares with no printed number is no light (Listener 113) and has no line here."""
     import reconstruct_grid as rg
-    out = {}
+    out, left = {}, set(unnumbered)
     for (n, way), cells in rg.light_cells(rows).items():
         shown = numbers.get(tuple(cells[0])) if numbers else n
+        if shown is None and (start := (*cells[0], way)) in left:
+            left.remove(start)
+            shown = f"r{cells[0][0] + 1}c{cells[0][1] + 1}"
         if shown is None and len(cells) == 2:
             continue
         if shown is None or f"{shown}-{way}" in out:
             return None
         out[f"{shown}-{way}"] = [tuple(c) for c in cells]
-    return out
+    return None if left else out
 
 
 def by_counts(lights, lists):
@@ -156,8 +163,9 @@ def checked(line, lists, readers=()):
     if not lists:
         return None, "held: the settled grid has no typed clues to be tried by"
     numbers = {(y, x): n for n, y, x in line.get("numbers") or ()}
-    lights = lights_named(rows, numbers)
-    if lights is None or numbers and set(numbers) != {cells[0] for cells in lights.values()}:
+    unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
+    lights = lights_named(rows, numbers, unnumbered)
+    if lights is None or numbers and set(numbers) != {c[0] for k, c in lights.items() if not k.startswith("r")}:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
     if lost := sorted({k for clues in lists for k in clues} - set(lights)):
         return None, f"gate: typed clues on no light of the settled grid: {lost[:6]}"

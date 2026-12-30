@@ -122,6 +122,11 @@ def unentered(preamble, lines, sizes):
         and bool(Counter(counts) - Counter(sizes))
 
 
+#: One light more than the clue lines give, said by its place among them: "reveal a phrase of two words (one of which
+#: also appears as a 12th unnumbered entry)", over eleven clue lines (Listener 3591).
+ONE_MORE = re.compile(rf"\balso\s+appears\s+as\s+an?\s+(\d+)(?:st|nd|rd|th)\s+(?:unnumbered|un-?clued)\s+{LIGHTS}\b", re.IGNORECASE)
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -150,6 +155,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
             why = why if unclued <= 0 else None
         if why:
             return why
+    if not unclued and (more := ONE_MORE.search(text)) and int(more[1]) == len(answers) + 1:
+        unclued = 1
     if ALTERNATE.search(text):
         if unclued:
             return "a chain clued at alternate words, beside a count of unclued lights"

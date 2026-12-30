@@ -2447,9 +2447,10 @@ def dotted_faults(puzzle, white):
 
 #: A preamble that leaves bars for the solver to put in: "solvers must add the missing bars", "bars have been omitted".
 #: Older pages call them heavy lines ("the limits of each light are to be marked by heavy lines", Listener 1186).
+#: Listener 3674 names no bars: "Appropriate additional delineation must be undertaken by the solver to complete the grid".
 _BARS, _ADDED = r"\b(?:bars?|(?:heavy|thick)\s+lines?)\b", r"\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|discover|mark|partition|plac|fill"
 ADDS_BARS = re.compile(rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
-                       rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b", re.IGNORECASE)
+                       rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b|\badditional\s+delineation\b", re.IGNORECASE)
 #: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
 #: symmetrically", "add the missing blocks", "complete the columns using bars and black squares".
 ADDS_BLOCKS = re.compile(rf"\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"

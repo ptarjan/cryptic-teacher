@@ -184,9 +184,23 @@ def readers_of(folder):
 
 def looks_marked(looks, folder, stem):
     """`looks` ({name: folder}, readers_of) of page `stem` with the looks in the --looks `folder` that hold its <stem>.marks
-    alone: readers_of lists only a folder with a .txt, and the marks of the others would be lost unsaid."""
-    alone = {d.name: d for d in sorted(folder.iterdir()) if (d / f"{stem}.marks").exists()} if folder else {}
+    or <stem>.loose alone: readers_of lists only a folder with a .txt, and what the others saw would be lost unsaid."""
+    alone = {d.name: d for d in sorted(folder.iterdir())
+             if any((d / f"{stem}{end}").exists() for end in (".marks", ".loose"))} if folder else {}
     return {**alone, **(looks or {})}
+
+
+def unread_beside(folder, stem=None):
+    """Why files in the --readings `folder` (of page `stem`, else of every page no reader typed a .txt of) would be passed
+    over unsaid, or None: a .marks, which only a --looks folder gives, or a .loose whose reader has no .txt."""
+    lost = []
+    typed = readers_of(folder)
+    for d in sorted(p for p in folder.iterdir() if p.is_dir()):
+        for p in sorted((*d.glob("*.marks"), *d.glob("*.loose"))):
+            if (p.stem == stem or stem is None and p.stem not in typed) \
+                    and (p.suffix == ".marks" or not p.with_suffix(".txt").exists()):
+                lost.append(f"{d.name}/{p.name}")
+    return f"held: typed and not read (a .marks goes in a --looks folder, a .loose beside its .txt): {', '.join(lost)}" if lost else None
 
 
 #: A clue of a label file: the label as printed, a tab, the clue and count. Only a label that names its light is read.
@@ -3398,6 +3412,13 @@ def renumbered(told, keyed):
     return keyed
 
 
+def told_lines(told):
+    """typed_clues()'s `moved` for the clues a told page prints under another clue's number ("readings"): each line typed
+    under the printed number in the words told goes to its own light, and is no second clue of the number."""
+    return {(wrong["printed"], held_copies.words(line[0])): wrong["light"]
+            for wrong in clue_numbers(told) for line in wrong.get("readings") or ()}
+
+
 def renumbered_twice(told, readings):
     """Lay in the `readings` ({reader: {light: (text, count)}}) the clue the page prints under a number it has given to
     another clue (No 2833 has two 34 downs and no 35), which a file of one line a light lost: a reader's own "readings"
@@ -5412,13 +5433,14 @@ HEADED_LISTS = re.compile(rf"\bacross\s*[:—–-]?\s*({_LISTED})\s*[.,;]?\s*(?:
 
 def plain_lights(text):
     """A preamble with its lists of lights written as LIGHT_RUN reads them: a remark on one gone ("1A (two words)"), a light
-    lettered as entered backwards or upwards read as the light ("43R", "22B", "21U"), "1 Ac" closed up, ";" and "+"
+    lettered as entered backwards or upwards read as the light ("43R", "22B", "21U"), "1 Ac" and "37 D" closed up, ";" and "+"
     between two lights for commas, and lists under Across and Down headings lettered each."""
     text = re.sub(r"\(\s*(?:[^()\d]*|\d+\s+words?)\s*\)", " ", text)
     text = re.sub(r"(?<=\d)R(?![A-Za-z0-9])", "", text)
     text = re.sub(r"(?<=\d)([BU])(?![A-Za-z0-9])", lambda m: {"B": "A", "U": "D"}[m.group(1)], text)
     text = re.sub(r"(?<=\d)\s+(?=(?:Ac|Dn)\b)", "", text)
-    text = re.sub(r"(?<=[\dADad])\s*[;+]\s*(?=\d)", ", ", text)
+    text = re.sub(r"(?<=\d)\s+(?=[AD]\s*(?:[,;&+.]|[\u2014\u2013-]\s*\d|and\b|$))", "", text)  # "37 D & 52 D;", not "in 3 A word"
+    text = re.sub(r"(?:(?<=[\dADad])|(?<=\dAc)|(?<=\dDn))\s*[;+]\s*(?=\d)", ", ", text)
 
     def lettered(run, way):
         return re.sub(r"(\d+)(?![\dA-Za-z])", rf"\g<1>{way}", run)
@@ -7177,6 +7199,8 @@ def main(argv=None):
     told_of = json.loads(args.told.read_text()) if args.told else {}
     settled_lines, grid_told = settled_grid.settled_lines(args.grids), {}  # grid_told: {pid: its grid, the evidence run}
     looks_of = readers_of(args.looks) if args.looks else {}
+    if lost := unread_beside(args.readings):  # a page no reader typed a .txt of has no row to say it on
+        print(lost, file=sys.stderr)
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     away = json.loads(args.away.read_text(encoding="utf-8")) if args.away else None
     told, told_edition, told_leaf = {}, {}, {}
@@ -7235,6 +7259,9 @@ def main(argv=None):
     def damage_of(pid):
         return seen_of(pid, "damagedClues") or {}
 
+    def moved_of(pid):
+        return {**moved_lines(pid), **told_lines(told_of.get(pid) or {})}
+
     def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
@@ -7247,10 +7274,10 @@ def main(argv=None):
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
         for name, folder, into in sources:
-            if lost := held_copies.vanishing(folder / f"{stem_of[pid]}.txt", moved_lines(pid)):
+            if lost := held_copies.vanishing(folder / f"{stem_of[pid]}.txt", moved_of(pid)):
                 row["result"] = f"held: {name}: {lost}"[:300]
                 return None
-            clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"], moved_lines(pid))
+            clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"], moved_of(pid))
             for light in damage.keys() & (clues or {}).keys():
                 clues[light] = damaged_print.marked(clues[light][0], damage[light]), clues[light][1]
             if not misprinted:  # under a misprinting preamble every mark stands as typed
@@ -7314,7 +7341,7 @@ def main(argv=None):
         # an --away run files nothing, and the readers' own answers stay home
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
         if line and not why:
-            lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_lines(pid))[0] for d in pages[pid].values()]
+            lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()])
             if got:
                 grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
@@ -7499,6 +7526,9 @@ def main(argv=None):
     def take_forms(pid):
         """Take what the readers typed of the page's form (typed_forms) off its files, for mark_page to lay; whether the page
         still stands. Its named squares are those of its `edgeLabels` rows."""
+        if lost := unread_beside(args.readings, stem_of[pid]):
+            rows[pid]["result"] = lost
+            return False
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         edges = cache["shapes"].get(pid, {}).get("edgeLabels") or []
@@ -7882,7 +7912,7 @@ def main(argv=None):
                 return
             gale_page(pid, fgl.TOOL, puzzle, {}, {})
             return
-        loose, why = loose_lines(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], args.one_reader)
+        loose, why = loose_lines(pages[pid], looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), stem_of[pid], args.one_reader)
         if why:
             row["result"] = why
             return
