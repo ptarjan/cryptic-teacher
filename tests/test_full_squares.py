@@ -287,11 +287,11 @@ check("... one more by another step is a wrong answer's", not got and "same step
 got, why = grid(ROWS, down(ROWS, dict(list(near.items())[:5])))
 check("... and five prove nothing", not got and "the 5 clashes" in why, why)
 # --- the page prints which squares are split (Listener 2584)
-two = {(1, 1): "R", (3, 2): "D"}
-got, why = grid(ROWS, down(ROWS, two), split=[(1, 1), (3, 2), (4, 4)])
+halved_at = {(1, 1): "R", (3, 2): "D"}
+got, why = grid(ROWS, down(ROWS, halved_at), split=[(1, 1), (3, 2), (4, 4)])
 check("clashes in the squares the page prints split are the setter's", got == [
     {"x": 1, "y": 1, "holds": "AR"}, {"x": 3, "y": 2, "holds": "ND"}], why)
-got, why = grid(ROWS, down(ROWS, two), split=[(1, 1)])
+got, why = grid(ROWS, down(ROWS, halved_at), split=[(1, 1)])
 check("... and one anywhere else is a wrong answer's", not got and "clash at [(3, 2)]" in why, why)
 SIX = ["SECOND", "ATTAIN", "TIMBER", "RANDOM", "OFFICE", "WINTER"]
 got, why = grid(SIX, down(SIX, stepped(SIX, [(x, 0) for x in range(6)])))
