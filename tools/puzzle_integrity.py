@@ -191,7 +191,6 @@ belongs in the fetcher or in a re-fetch, not in a repair pass over the files.
 
 import copy
 import hashlib
-import itertools
 import json
 import re
 import sys
@@ -2280,8 +2279,9 @@ def placed_faults(puzzle, figure):
 def figure_faults(puzzle):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
-    pieces of one name, or a `box` that is not one undivided box under the grid: one row, no room beside room, at most one
-    thing printed in it, and `at` the place of that inside the grid's width; or `lines` whose rows are not a name
+    pieces of one name, a square with more than three characters printed in it, or a `box` that is not one box under the
+    grid: one row, at most one thing printed in it, `at` the place of that inside the grid's width, and no room beside
+    room but where as many lines (three at most) are printed on either side ("__ __ by __ __", Listener 4031); or `lines` whose rows are not a name
     and a line; or a `stave` that is not a clef and notes, or another figure that has them; a `diagram` (diagram_faults) or
     `sketch` (sketch_faults) that is none, or a figure whose place in the preamble is not there (placed_faults)."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
@@ -2310,7 +2310,7 @@ def figure_faults(puzzle):
         if figure["kind"] == "box":
             printed, wide = [text for text in rows[0] if text], (puzzle.get("dimensions") or {}).get("cols")
             if len(rows) != 1 or "-" in rows[0] or len(printed) > 1 or "" not in rows[0] \
-                    or any(a == b == "" for a, b in itertools.pairwise(rows[0])):
+                    or len(rows[0]) > 1 + len(printed) and not (printed and rows[0] == rows[0][::-1] and len(rows[0]) <= 7):
                 out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it")
             if "edges" in figure:
                 out.append(f"{name}: a box has no edges to name")
@@ -2322,6 +2322,8 @@ def figure_faults(puzzle):
             if any(len(row) != 2 or row[1] for row in rows) or "edges" in figure:
                 out.append(f"{name}: each of its lines is what is printed at its start and then \"\"")
             continue
+        if long := sorted({text for row in rows for text in row if len(text) > 3}):
+            out.append(f"{name}: more than a square holds: {', '.join(long)}")
         if figure["kind"] == "diagram":
             out += [f"{name}: {why}" for why in diagram_faults(figure)]
         if figure["kind"] in ("code", "diagram"):

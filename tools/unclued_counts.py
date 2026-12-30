@@ -24,6 +24,18 @@ UNCLUED_COUNT = re.compile(rf"\b{COUNT}\s+(?:(?:other|remaining|thematic|symmetr
 WAY_COUNT = re.compile(rf"\b{COUNT}\s+un-?clued\s+(across|down)\b", re.IGNORECASE)
 
 
+#: The one unclued light a text speaks of, with its direction or none ("The unclued across entry", Listener 4031).
+THE_UNCLUED = re.compile(r"\bthe\s+(?:(?:one|single|sole|only)\s+)?un-?clued\s+(?:(across|down)\s+)?(?:light|entry|word|answer)\b", re.IGNORECASE)
+
+
+def the_unclued(text):
+    """[the direction, or None] of each unclued light `text` speaks of as the only one, where every "unclued" it says is of
+    such a light: one with no direction, or one across, one down or both. [] where it says "unclued" of any other."""
+    said = [m.group(1) and m.group(1).lower() for m in THE_UNCLUED.finditer(text)]
+    ways = sorted(set(said) - {None})
+    return (ways or said[:1]) if len(said) == len(re.findall(r"\bun-?clued\b", text, re.IGNORECASE)) else []
+
+
 #: A grid in sections that each leave as many lights unclued ("in each section one appropriate 7-letter entry is unclued",
 #: "one of the three 7×7 sections", Listener 4231): how many in each, and how many sections of what size.
 UNCLUED_IN_EACH = re.compile(rf"\bin\s+each\s+section,?\s+{COUNT}\s+(?:[\w-]+\s+){{0,3}}?{LIGHTS}\s+(?:is|are)\s+un-?clued\b", re.IGNORECASE)
@@ -82,6 +94,8 @@ def unclued_said(text):
         counts = {sum(ways.values())}
     if len(counts) > 1:
         return None, f"the preamble counts unclued lights as {sorted(counts)}"
+    if not counts and (one := the_unclued(text)):
+        return len(one), None
     if not counts and re.search(r"\bun-?clued\b", text, re.IGNORECASE):
         return None, UNCOUNTED
     return counts.pop() if counts else 0, None

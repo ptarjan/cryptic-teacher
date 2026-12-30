@@ -182,16 +182,23 @@ import { refreshGrid } from "./grid.js";
   }
 
   // The box under the grid. It shows no count of squares, as the page prints none: each empty item is room for any number
-  // of characters, and `at` puts the printed letter where it stands on the paper.
+  // of characters (two side by side are two lines the page prints), and `at` puts the printed letter or word where it
+  // stands on the paper.
   const BOX_MAX = 30;
   const tidyBox = (s) => String(s || "").toUpperCase().replace(/[\s!]/g, "").slice(0, BOX_MAX);
   function boxHTML(fig, f) {
-    const row = fig.rows[0], before = fig.at && !row[0] ? ` style="flex: 0 0 calc(${100 * fig.at / S.P.dimensions.cols}% - var(--cellsize) * .6)"` : "";
+    const row = fig.rows[0], at = row.findIndex(Boolean);
+    const wide = Math.max(1.2, 0.6 * (row[at] || "").length + 0.3); // of the print, in squares
+    const before = fig.at && at === 1 ? ` style="flex: 0 0 calc(${100 * fig.at / S.P.dimensions.cols}% - var(--cellsize) * ${wide / 2})"` : "";
+    const named = (x) => {
+      if (row.length < 2) return "Your answer";
+      const first = x < at ? 0 : at + 1, rooms = (x < at ? at : row.length) - first;
+      return `${x < at ? "Before" : "After"} the printed ${row[at]}` + (rooms > 1 ? `, line ${x - first + 1}` : "");
+    };
     return `<div class="grid-box" role="group" aria-label="${esc(fig.name || "Box under the grid")}">` + row.map((text, x) => (text
-      ? `<span class="box-print">${esc(text)}</span>`
+      ? `<span class="box-print"${wide > 1.2 ? ` style="flex-basis: calc(var(--cellsize) * ${wide})"` : ""}>${esc(text)}</span>`
       : `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" maxlength="${BOX_MAX}" autocomplete="off" ` +
-        `autocapitalize="characters" spellcheck="false" aria-label="${row.length < 2 ? "Your answer" : x
-          ? `After the printed ${esc(row[x - 1])}` : `Before the printed ${esc(row[1])}`}"${x ? "" : before}>`)).join("") + `</div>`;
+        `autocapitalize="characters" spellcheck="false" aria-label="${esc(named(x))}"${x ? "" : before}>`)).join("") + `</div>`;
   }
 
   // The figures the page prints inside its preamble, those after the same words in one row: [{ after, html }].

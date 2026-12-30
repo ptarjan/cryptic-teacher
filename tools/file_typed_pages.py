@@ -128,6 +128,7 @@ import json
 import os
 import re
 import string
+import sys
 import tempfile
 import traceback
 import unicodedata
@@ -1756,6 +1757,13 @@ def letter_squares(preamble, printed, lights):
             if (n := int(m[1])) in printed and printed[n] not in held}
 
 
+def both_ends(clues):
+    """{light: number} of the `clues` ({light: (text, count)}) named by the numbers at both ends of their one light, "35-36"
+    (Listener 1105, typed "A 35 (35-36) the clue"): its own number, and the one its label says it runs to."""
+    labels = {k: re.findall(r"\d+", m.group(1)) for k, (text, _) in clues.items() if (m := CHAINED.match(text or ""))}
+    return {k: int(n[1]) for k, n in labels.items() if len(n) == 2 and n[0] == k.split("-")[0]}
+
+
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=()):
     """({printed light id: light_cells' id}, [light_cells' ids of the lights with no clue], None) of the typed grid `rows`
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
@@ -1772,7 +1780,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     at no number needs no word of the preamble: the numbers run without a gap, so no clue can be printed for it. The
     first answer holds the lights with no clue too where the page numbers them (rows, or a number of their own); every
     count is the join's to check against its light. A clue of `turned` (turned_lights') whose number starts no light its
-    way has the light that ends there, which the page numbers where its answer starts."""
+    way has the light that ends there, which the page numbers where its answer starts. `page`'s "last" ({light: number},
+    both_ends) says which clue names its light by the numbers at both its ends: the second starts no light."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
@@ -1804,6 +1813,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         to_usual = inside
     unused = set(cell) - {int(k.split("-")[0]) for k in to_usual}
     stray = {n for n in unused if not any((cell[n], d) in at for d in ("across", "down"))}
+    stray -= {n for key, n in ((page or {}).get("last") or {}).items() if key in to_usual and ends.get((cell.get(n), key.split("-")[1])) == to_usual[key]}
     if stray := sorted(stray - marker_numbers(preamble, cell) - letter_squares(preamble, cell, lights)):
         return None, None, f"printed numbers no clue starts at: {stray}"
     blank = [lid for lid in at.values() if lid not in set(to_usual.values())]
@@ -1827,7 +1837,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     edge = edge | {*inside.values()}
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
     bare -= {key for key, lid in printed.items() if lid in edge}
-    if preamble and unsaid and (why := miscounted_lights(preamble, unsaid, "have no clue")):
+    under = {lid: key for key, lid in printed.items()}  # by the number the page, and so its preamble, says
+    if preamble and unsaid and (why := miscounted_lights(preamble, [under.get(k, f"?{k}") for k in unsaid], "have no clue")):
         return None, None, why
     if unsaid and len(seen) < len(unsaid):  # a light no row speaks for: only the preamble can
         spot = {**{usual: key for key, usual in to_usual.items()}, **{lid: key for key, lid in printed.items()}}
@@ -4150,7 +4161,8 @@ def printed_twice(puzzle, typings):
 
 def standing(puzzle):
     """The lights of a typed `puzzle` whose clue is known for a line of its own: the list is whole (every light has words, or
-    was seen to have none) and the clue's printed count fills its light or group, or the list prints no counts. The typist
+    was seen to have none) and the clue's printed count fills its light or group, or the list prints no counts, or its preamble
+    says they are not the lights'. The typist
     put each line under its number, so a line of another light run into one leaves that light with none, or the line with
     a count that is not its own."""
     entries = {held_copies.light_of(e): e for e in puzzle["entries"]}
@@ -4158,7 +4170,7 @@ def standing(puzzle):
     if not all((c.get("text") or "").strip() or c.get("missing") for c in clues.values()):
         return set()
     counts = {k: None if c.get("countFrom") == "grid" else c.get("enumeration") for k, c in clues.items() if c.get("text")}
-    if held_copies.mostly_countless({k: ("", n) for k, n in counts.items()}):
+    if held_copies.mostly_countless({k: ("", n) for k, n in counts.items()}) or source_rows.counts_waived(puzzle):
         return set(counts)
     return {k for k, n in counts.items() if n and sum(enumeration.counts(n)) == sum(
         entries[g].get("length") or 0 for g in entries[k].get("group") or [k] if g in entries)}
@@ -5558,7 +5570,8 @@ def entry_box(preamble, rows, runs):
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
-    are" (clued_above); or it counts as many unclued lights as are blank and `runs` together (`runs`: the unclued lights
+    are" (clued_above); or it speaks of the one unclued light (unclued_counts.the_unclued); or it counts as many unclued
+    lights as are blank (counted_blank) and `runs` together (`runs`: the unclued lights
     told as unnumbered runs, which have no id to be among `blank`)."""
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
@@ -5577,6 +5590,10 @@ def accounts_for(preamble, blank, lights, runs=()):
 
     if counted_in_parts(text) == len(blank) + len(runs):
         return True
+    if (one := unclued_counts.the_unclued(text)) and len(one) == len(blank) and not runs \
+            and all(any(way is None or k.endswith(way) for k in blank) for way in one):
+        return True
+    blank = counted_blank(text, blank)
     counts = {unclued_counts.number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
     if counts:
         return counts == {len(blank) + len(runs)}
@@ -5665,10 +5682,17 @@ def listed_between(typed, lid):
 ENTERED_AT = re.compile(r"\b(?:entered|written)\s+(?:at|in)\s+(\d+)\s*(across|down)\b", re.IGNORECASE)
 
 
+#: A count of the unclued lights beside those the preamble names ("Six other unclued entries").
+OTHERS = re.compile(rf"\b{COUNT}\s+(?:other|further)\s+(?:\w+\s+)?un-?clued\b", re.IGNORECASE)
+
+
 def counted_blank(preamble, blank):
     """`blank` as `preamble`'s count of unclued lights takes it: where that count is not of all of them, the lights it
-    has something else entered at (ENTERED_AT) are left out."""
+    has something else entered at (ENTERED_AT) are left out, and where it is of the "other" ones (OTHERS), those it names
+    by number and direction ("16 down and 17 across", Listener 4042)."""
     told = {f"{n}-{way.lower()}" for n, way in ENTERED_AT.findall(preamble)}
+    if OTHERS.search(preamble):
+        told |= {f"{n}-{way}" for n, way in lights_named(preamble) if way}
     differs = any(not WAY_COUNT.match(preamble, m.start())
                   and unclued_counts.number(next(g for g in m.groups() if g)) != len(blank)
                   for m in UNCLUED_COUNT.finditer(preamble))
@@ -5729,10 +5753,9 @@ COUNTED_NOUN = re.compile(r"\s*(?:%|(?:letters?|cells?|squares?|words?|entries|c
                           re.IGNORECASE)
 
 
-def names_every(preamble, lights):
-    """Whether `preamble` names every one of `lights` by its number ("The source is 17 9 and the person responsible is
-    19"): with its own direction, or bare where no other of `lights` shares the number. A way written after a list is the
-    whole list's. It may name other lights too: unclued_listed's rows and looks say which have no clue."""
+def lights_named(preamble):
+    """[[number, "across", "down" or None]] of each number `preamble` may say of a light (NUMBER_SAID, not a count of
+    something), in order; a way written after a list is the whole list's."""
     text = plain_lights(__import__("quotes").straight(" ".join(str(preamble or "").split())))
     said, waiting, last = [], [], 0
     for m in NUMBER_SAID.finditer(text):
@@ -5749,6 +5772,14 @@ def names_every(preamble, lights):
             for i in waiting:
                 said[i][1] = way
         waiting = [] if way else waiting + [len(said) - 1]
+    return said
+
+
+def names_every(preamble, lights):
+    """Whether `preamble` names every one of `lights` by its number ("The source is 17 9 and the person responsible is
+    19"): with its own direction, or bare where no other of `lights` shares the number. It may name other lights too:
+    unclued_listed's rows and looks say which have no clue."""
+    said = lights_named(preamble)
     numbers = collections.Counter(k.split("-")[0] for k in lights)
     return bool(lights) and all([int(n), way] in said or numbers[n] == 1 and [int(n), None] in said
                                 for n, way in (k.split("-") for k in lights))
@@ -8229,7 +8260,7 @@ def main(argv=None):
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
-                            for n, d in pages[pid].items()}, "inside": inside}
+                            for n, d in pages[pid].items()}, "inside": inside, "last": both_ends(clues)}
         left = refused = None
         # The unclued lights told as unnumbered runs (told_grids): they are no light of the join, but the preamble's
         # count of unclued lights takes them in.
@@ -8378,9 +8409,9 @@ def main(argv=None):
                 paired_brackets(puzzle, by)
                 printed_twice(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                        for n, d in pages[pid].items()})
-                printed_repeats(puzzle, by, pages[pid])
                 if preamble:
                     puzzle["preamble"] = preamble
+                printed_repeats(puzzle, by, pages[pid])
                 why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ())
             if not why and not away:
                 import black_cells
