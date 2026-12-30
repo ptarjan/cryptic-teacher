@@ -76,8 +76,18 @@ def listed(puzzle):
 
 def parts(entry):
     """The letters `entry`'s answer puts in each of its squares."""
-    answer = entry.get("solution") or ""
-    return entry["split"].split("/") if answer and entry.get("split") else list(answer)
+    answer = entry.get("solution")
+    if answer == "" and "split" in entry:      # a row left wholly empty: nothing in each square (left_bare)
+        return entry["split"].split("/")
+    return entry["split"].split("/") if answer and entry.get("split") else list(answer or "")
+
+
+def left_bare(entry, raw):
+    """Whether `raw` gives every square of `entry` as left empty: a stroke between each two ("//" over three). A row of
+    one square has no two to stand between, so it is given as "" or "/" (Listener 3674); a row left out of the fill
+    (`raw` None) is no answer."""
+    n = entry.get("length", 0)
+    return raw is not None and str(raw).strip() in (("", "/") if n == 1 else ("/" * (n - 1),))
 
 
 def laid(puzzle, entry, raw, held):
@@ -85,6 +95,8 @@ def laid(puzzle, entry, raw, held):
     that same answer, else a letter a square. `held` spells an answer as the puzzle holds it."""
     if square_values.KEY in puzzle:
         return square_values.cut(puzzle, raw)
+    if KEY in puzzle and left_bare(entry, raw):
+        return [""] * entry["length"]
     if KEY in puzzle and "/" in str(raw):
         return [held(p) for p in str(raw).split("/")]
     answer = held(raw)

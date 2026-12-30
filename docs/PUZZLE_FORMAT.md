@@ -637,7 +637,8 @@ deleted", Listener 3587: WRATH goes in as A), each line has to enter just those 
 anywhere, the lines of a `plain` or `either` page with no printed bar have to cut every row and every column into whole entries, each
 line used once, by bars of half-turn symmetry where the preamble says the solver's bars have it (`tools/kept_letters.py`). It needs its row in
 `listener_counts_altered.tsv`, and its bars are not filed. Where the preamble has squares left
-empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
+empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`; a row
+all empty is its strokes alone, `"///"` over four, and a row of one square `"/"` or `""`, `full_squares.left_bare`, Listener 3674) and a
 line reads past them; the grant's `count`, where the page says how many ("includes 22 blank squares", 3595), has to be met. Code reads the plain
 wordings itself, whatever the reader says (`preamble_grants.empty_squares`: "some spaces are left blank", "three cells will remain empty"), and a page
 that has some "on each disc" (1556) has one in every row. The page may

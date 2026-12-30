@@ -418,7 +418,9 @@ def puzzle_is_annotated(puzzle):
 def puzzle_is_solved(puzzle):
     """Every light, and every clue entered off the grid (but a `noAnswer` line), has its answer: the index's hasSolutions, and what
     /progress/ counts as solved (tools/progress_record.py reads it too)."""
-    return (all(e.get("solution") for e in puzzle["entries"])
+    # A row whose every square is listed as left empty has no answer to hold (full_squares.left_bare).
+    bare = {(s["x"], s["y"]) for s in puzzle.get("fullSquares") or [] if s.get("empty")}
+    return (all(e.get("solution") or bare and set(groups.cells(e)) <= bare for e in puzzle["entries"])
             and all(item.get("solution") for _, item in groups.off_grid(puzzle)))
 
 

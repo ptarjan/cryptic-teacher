@@ -335,14 +335,16 @@ def check_fill(puzzle, fill, unsolved=()):
         raw = fill.get(entry_id(entry))
         if entry_id(entry) in unsolved:
             continue
-        if raw is None or not str(raw).strip():
+        bare = "openGrid" in puzzle and full_squares.left_bare(entry, raw) and full_squares.fill_finds(puzzle)
+        if raw is None or not str(raw).strip() and not bare:
             problems.append(f"{entry_id(entry)}: no answer given")
             continue
         answer = as_held(puzzle, raw)
-        if not answer:
+        if not answer and not bare:
             problems.append(f"{entry_id(entry)}: {raw!r} has no letters in it")
             continue
-        laid = full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
+        # Before any square is listed, a row left empty is still one (laid reads a cut only of a page that lists them).
+        laid = [""] * entry["length"] if bare else full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
         if len(laid) != entry["length"]:
             hint = ""
             if len(answer) > entry["length"] and puzzle.get("preamble"):

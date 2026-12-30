@@ -466,6 +466,21 @@ def test_lines_are_named_by_the_letter_at_the_edge_and_share_no_square():
     assert open_grid.faults(filled(p, [["A", "", "T"], "NOD"], ["AN", "O", "TD", "NOD", "A", "T"])) == []
 
 
+def test_a_row_of_one_square_and_a_row_all_empty_may_be_given_as_empty():
+    """Listener 3674: single squares that no answer enters are rows of their own."""
+    rows = [{"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": length, "clue": {"lines": []}}
+            for n, x, y, length in ((1, 0, 0, 3), (2, 0, 1, 1), (3, 1, 1, 2))]
+    p = {"openGrid": True, "dimensions": {"cols": 3, "rows": 2}, "entries": rows}
+    gaps = lambda fill: [m for m in apply_solution.check_fill(p, fill)[2] if "no answer" in m or "no letters" in m]
+    for one in ("", "/"):
+        assert gaps({"1-across": "CAT", "2-across": one, "3-across": "/"}) == []
+    assert gaps({"1-across": "CAT", "3-across": "AT"}) == ["2-across: no answer given"]
+    assert gaps({"1-across": "", "2-across": "A", "3-across": "AT"}) == ["1-across: no answer given"]
+    filed = {**p, "entries": [{**rows[0], "solution": "CAT"}, rows[1], {**rows[2], "solution": "AT"}]}
+    assert not puzzle_io.puzzle_is_solved(filed)
+    assert puzzle_io.puzzle_is_solved({**filed, "fullSquares": [{"x": 0, "y": 1, "empty": True}]})
+
+
 def test_lines_are_named_by_what_their_first_square_prints_and_end_at_a_bar():
     keys = {"1-across": "2,1", "4-across": "3", **{f"{n}-down": "2" for n in (1, 2, 3)}}
     p = named(["...", "..."], {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4}, keys, "edge printed")
