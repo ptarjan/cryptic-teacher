@@ -12,6 +12,7 @@ puzzle_integrity.check_reprint refuses a reprint file, so no filer can write
 one. PENDING lists the reprint files held before the rule, each to be folded
 into its original; it only shrinks.
 """
+import copy
 import json
 import os
 import re
@@ -317,6 +318,40 @@ def carried(target, source):
     if given["origin"] in ("model", "writeup") and solutions.get("check"):
         solutions["check"] = f"{solutions['check']}; carried from {source['id']}, another print of this puzzle"
     return {**target, "entries": entries, "solutions": solutions}
+
+
+def hinted(target, source):
+    """(`target` with the hints `source`, another print of it, holds for lights `target` leaves unhinted, or None
+    where none travels; [entry ids left for a rewrite]). A hint is written against its clue's words, so it travels only
+    to the same answer under the same words and count; punctuation may differ, and every offset into the text is then
+    placed again (definitions.set_clue_text). A light whose wording differs, or whose hint quotes another clue, is left
+    and named. Call mismatch() first, after carried() has given `target` its answers."""
+    from definitions import set_clue_text
+    from groups import entry_id
+    held = {light(e): e for e in source["entries"]}
+    entries, left, took = [], [], False
+    for e in target["entries"]:
+        s = held[light(e)]
+        if s.get("annotation") and not e.get("annotation") and e.get("solution"):
+            text = e["clue"].get("text")
+            holder = {"clue": copy.deepcopy(s["clue"]), "annotation": copy.deepcopy(s["annotation"])}
+            same = (e["solution"] == s.get("solution") and text and _words(text) == _words(s["clue"].get("text"))
+                    and e["clue"].get("enumeration") == s["clue"].get("enumeration")
+                    and not s.get("definitionSource") and not s.get("alsoLeads"))
+            if same:
+                try:
+                    set_clue_text(holder, text, entry_id(e))
+                except ValueError:
+                    same = False
+            if same:
+                e, took = {**e, "annotation": holder["annotation"]}, True
+            else:
+                left.append(entry_id(e))
+        entries.append(e)
+    if not took:
+        return None, left
+    by = sorted({*target.get("annotatedBy", ()), *source.get("annotatedBy", ())})
+    return {**target, "entries": entries, **({"annotatedBy": by} if by else {})}, left
 
 
 def lost(reprint, held):

@@ -24,6 +24,11 @@ one of the two is a book, the rule reprints.same_print goes by. 12-25: seven
 newspaper and book puzzles sat with no answers beside a solved and hinted copy.
 Two newspaper files alike are a rerun, or one filed under a wrong number: a
 person says which, in a REPRINTS row.
+
+A held book renamed_ids.json redirects to its other copy is always looked at,
+in both modes: its reader lands on that copy, so the copy takes the book's
+answers and then its hints (reprints.hinted). A hint whose clue is worded
+differently stays off and the light is named, to be hinted from its own words.
 """
 import argparse
 import json
@@ -34,6 +39,7 @@ import clue_index
 import provenance
 import puzzle_integrity
 import puzzle_paths
+import renamed_ids
 import reprints
 from puzzle_write import grade_model_fill, is_book, write_puzzle_file
 from puzzle_io import read_puzzle_file
@@ -78,6 +84,32 @@ def held_copies(puzzle):
     found = []
     clues_only.copy_of(puzzle, None, lambda other: found.append(other) and False)
     return list(dict.fromkeys(found))
+
+
+def redirected_pairs(only=()):
+    """[(the copy readers are sent to, the hidden book)] of renamed_ids.json, narrowed to those naming one of `only`."""
+    rows = renamed_ids.read()
+    return [(to, old) for old, to in renamed_ids.hidden_copies(rows, lambda pid: puzzle_paths.find(pid) is not None)
+            if not only or {old, to} & set(only)]
+
+
+def carry_hints(prints, write=False, err=sys.stderr):
+    """([(target id, source id, hints carried)], [notes]) of the (target, source) `prints`, writing each with
+    `write`. The answers go first (carry()): a light with none takes no hint."""
+    done, notes = [], []
+    for tid, sid in prints:
+        path = puzzle_paths.find(tid)
+        target, source = read_puzzle_file(path), read_puzzle_file(puzzle_paths.find(sid))
+        if reprints.mismatch(target, source, MAX_DIFFERING):
+            continue    # carry() has named it
+        new, left = reprints.hinted(target, source)
+        if left:
+            notes.append(f"{tid}: {', '.join(left)} left for a rewrite (not worded as in {sid})")
+        if new is None or write and not write_carried(tid, sid, new, path, err):
+            continue
+        count = lambda p: sum(bool(e.get("annotation")) for e in p["entries"])
+        done.append((tid, sid, count(new) - count(target)))
+    return done, notes
 
 
 def plan(only=(), found=()):
@@ -154,16 +186,25 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--unsolved", action="store_true", help="the pairs found by clues (above), of these ids or all")
     a = ap.parse_args(argv)
-    prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
-    if a.unsolved and not prints:
-        print("no unsolved puzzle has another print held")
-        return 0
-    done, notes, found = carry(a.ids, a.write, found=prints)
+    redirected = redirected_pairs(a.ids)
+    if a.unsolved:
+        batches = [list(dict.fromkeys(found_pairs(a.ids or unsolved_ids()) + redirected))]
+    else:
+        batches = [(), redirected]  # () is every REPRINTS pair
+    done, notes, found = [], [], 0
+    for i, batch in enumerate(batches):
+        if not batch and (a.unsolved or i):
+            continue
+        d, n, f = carry(a.ids, a.write, found=batch)
+        done, notes, found = done + d, notes + n, found + f
+    hints, left = carry_hints(redirected, a.write)
     for tid, sid, origin in done:
         print(f"{tid} <- {sid} ({origin})")
-    for n in notes:
+    for tid, sid, n in hints:
+        print(f"{tid} <- {sid} ({n} hints)")
+    for n in dict.fromkeys(notes + left):
         print(n, file=sys.stderr)
-    print(f"{'carried' if a.write else 'would carry'} {len(done)} of {found}")
+    print(f"{'carried' if a.write else 'would carry'} {len(done)} of {found}, hints to {len(hints)}")
     return 0
 
 

@@ -133,4 +133,28 @@ run((
     ("an unprinted light with the same words still takes the key",
      [e["solution"] for e in R.carried(wrong, key)["entries"]], ["CAT", "DOT", "EEL"]),
 ))
+# A copy the reader is redirected to takes the hints too: a hint travels to the same answer under the same words,
+# its offsets placed again, and a light worded differently is left and named.
+def hinted_light(n, text, answer, hint=False):
+    e = {"number": n, "direction": "across", "position": {"x": 0, "y": n}, "length": 3,
+         "clue": {"text": text, "enumeration": "3"}, "solution": answer}
+    if hint:
+        e["annotation"] = {"definitions": [{"text": "pet", "at": text.index("pet")}]}
+    return e
+
+
+book = {"id": "book-1", "annotatedBy": ["m"], "entries": [
+    hinted_light(1, '"A pet", said', "CAT", True), hinted_light(2, "A pet at home", "DOG", True)]}
+paper = {"id": "sundaytel-1", "entries": [
+    hinted_light(1, "A pet, said", "CAT"), hinted_light(2, "Pet at home", "DOG")]}
+took, left = R.hinted(paper, book)
+run((
+    ("the hint travels across punctuation", took["entries"][0]["annotation"]["definitions"][0]["at"], 2),
+    ("the copy keeps its own words", took["entries"][0]["clue"]["text"], "A pet, said"),
+    ("a reworded light is left", "annotation" in took["entries"][1], False),
+    ("and named", left, ["2-across"]),
+    ("who hinted it travels", took["annotatedBy"], ["m"]),
+    ("the source is untouched", book["entries"][0]["annotation"]["definitions"][0]["at"], 3),
+    ("nothing to carry twice", R.hinted(took, book), (None, ["2-across"])),
+))
 sys.exit(1 if fails else 0)

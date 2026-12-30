@@ -135,6 +135,13 @@ def without_copies(paths, renamed=None, reprints=None):
             if not ((to := renamed.get(path.stem)) in held and _book_copy(path.stem, to, renamed, reprints))]
 
 
+def hidden_copies(renamed, held):
+    """[(old id, the id it redirects to)] of the held books without_copies hides, `held(id)` saying whether a puzzle
+    is: a reader of the first is sent to the second."""
+    return [(old, to) for old, to in sorted(renamed.items())
+            if _book_copy(old, to, renamed) and held(old) and held(to)]
+
+
 def _book_copy(old, to, renamed, reprints=None):
     """Whether the row old -> to says `old` is a book's print of the puzzle `to` (without_copies has the rule)."""
     import series as series_meta
