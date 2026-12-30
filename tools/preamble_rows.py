@@ -16,12 +16,21 @@ def held():
     return json.loads(DATA.read_text(encoding="utf-8"))
 
 
+def read_further(puzzle, row):
+    """Whether `puzzle`'s own reading holds every grant of `row` for the same words, and so stands: the file is where a
+    reading lives, and a later one (tools/read_preamble.py --missing) adds to it there and nowhere else. The row's grants are
+    the least the file may hold; `[]` is none. To take a grant back, edit the file as well as the row."""
+    held = puzzle.get("preambleGrants")
+    return (held is not None and all(puzzle.get(k) == row[k] for k in ("preamble", "preambleReport") if row.get(k))
+            and all(g in held for g in row.get("preambleGrants") or []))
+
+
 def apply(puzzle, row):
     """`puzzle` with `row`'s preamble, themeClue and preambleGrants on it, and whether it changed."""
     out = dict(puzzle)
     for key in ("preamble", "preambleReport", "themeClue", "preambleGrants"):
         # [] is a preambleGrants too: read, and grants nothing.
-        if row.get(key) or (key == "preambleGrants" and key in row):
+        if (key in row and not read_further(puzzle, row)) if key == "preambleGrants" else row.get(key):
             out[key] = row[key]
     if row.get("cluesUnplaced"):
         out["cluesUnplaced"] = True

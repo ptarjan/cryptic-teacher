@@ -41,6 +41,24 @@ for said, puzzle in ((True, {"id": pid}), (False, preamble_rows.apply({"id": pid
     puzzle_integrity.check_preamble(puzzle, flags)
     check(f"a row {'left off' if said else 'on'} its puzzle's file", said, any("file_preambles.py" in str(f) for f in flags))
 
+# A reading made after the row (tools/read_preamble.py --missing) lives on the file: a row that grants less does not refuse it,
+# as canberra-910630's `[]` did. Its report and its own grants must still be there.
+step = {"grants": ["noDefinition"], "words": "Five across answers are undefined"}
+more = {"grants": ["letterStep"], "words": "across answers are undefined"}
+real = preamble_rows.held
+for said, in_row, on_file, report in ((False, [], [more], REPORT), (False, [step], [step, more], REPORT), (False, [], [], REPORT),
+                                      (True, [step], [more], REPORT), (True, [step], [], REPORT), (True, [], None, REPORT),
+                                      (True, [], [more], None), (True, [], [more], {**REPORT, "text": "Another wording."})):
+    preamble_rows.held = lambda row={"preambleReport": REPORT, "preambleGrants": in_row}: {"genius-1": row}
+    reread = {"id": "genius-1", **({} if report is None else {"preambleReport": report}),
+              **({} if on_file is None else {"preambleGrants": on_file})}
+    flags = []
+    puzzle_integrity.check_preamble(reread, flags)
+    check(f"row grants {in_row}, file {on_file} under {report and report['text']}", said, any("file_preambles.py" in str(f) for f in flags))
+    if not said:
+        check("and the row leaves the later reading on it", (reread, False), preamble_rows.apply(reread, preamble_rows.held()["genius-1"]))
+preamble_rows.held = real
+
 for kind, note in preamble_grants.REPORT_NOTE.items():
     check(f"a run is told a {kind} report is not the printed wording", True, "printed" in note)
 check("the schema takes both kinds", True,

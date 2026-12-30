@@ -838,7 +838,8 @@ tree.
   as words too (`puzzle_integrity.table_run`): the filer takes them out of a typed preamble that ran them in, line by line or
   block by block.
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
-  `tools/data/preambles.json` (`tools/file_preambles.py`).
+  `tools/data/preambles.json` (`tools/file_preambles.py`). A row's `preambleGrants` are the least its file may hold: a later
+  reading adds to the file alone (`preamble_rows.read_further`), and to take a grant back the file is edited too.
   Where the paper miscounts its own unclued lights, `tools/data/unclued_count_wrong.json`
   (`tools/unclued_miscount.py`) takes a row only if the printed solution, quoted with its page, answers
   exactly the lights with no clue, that many; the preamble stays as printed and `paperErrorNote` tells the miscount.
