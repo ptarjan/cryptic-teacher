@@ -125,6 +125,8 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: {ring from 0: [segments]}, the squares with a thick line on their inner side, beside its `bars`. Its lights, of three
 #: squares or more, are read off those, an inner ring's wider square being in the light of each it lies under: clue 6 is the light that goes round from the square of 6, and the clue typed "6-2"
 #: the one that goes in from it. `headings` are its two, for the lights round and the lights in: ["ARCS", "RADIALS"].
+#: `looseRings` are rings whose words, bar to bar, the page clues with no number ("unnumbered-1"), under a heading of their
+#: own, the second of `headings` (["RADIAL", "ROTARY"], Listener 3954): which clue is for which is left to the solver.
 #:
 #: A grid of hexagons or triangles says its `shape`, `columns` as in the puzzle file, and `lines`, each [how far in it
 #: starts, in half squares, "its tokens"]. For `hex` they are the rows (with `columns`, the upright columns, from the
@@ -142,7 +144,7 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: but where the board or its row says the lights itself, tools/tiled_pages.py files the page from --boards.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
-              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts"}
+              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures"}
@@ -478,6 +480,11 @@ def round_puzzle(clues, grid):
         grid = without_number_ring(grid)
     rings, turned = grid["rings"], grid.get("turned") or [0] * len(grid["rings"])
     cols, rows = rings[0], len(rings)
+    looser = grid.get("looseRings") or []
+    unplaced = {k: c for k, c in clues.items() if k.startswith("unnumbered-")} if looser else {}
+    clues = {k: c for k, c in clues.items() if k not in unplaced}
+    if looser and (not unplaced or {"pairs", "numberRing", "numbers"} & set(grid) or len(grid.get("headings") or ()) != 2):
+        return None, "held: `looseRings` are for clues with no number, under the second of two `headings`, beside numbered radii"
     if any(cols % n for n in rings):
         return None, f"held: rings {rings} do not share the segments of the outer one"
     wide = [cols // n for n in rings]
@@ -554,7 +561,22 @@ def round_puzzle(clues, grid):
     # a one-letter word between two bars is no light of its own (a lone square is one the page boxes in)
     unclued = wordless + [light for y in grid.get("unclued") or ()
                           for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()), turned[y]) if len(light["cells"]) > 1]
-    headed = dict(zip(("across", "down"), grid.get("headings") or ()))
+    if looser:
+        free = [light["cells"] for y in looser for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()), turned[y])]
+        counts = sorted((enumeration.worded(c[0]) or [0])[0] or sum(enumeration.counts(c[1] or "")) for c in unplaced.values() if c)
+        if counts != sorted(map(len, free)):
+            return None, f"held: the clues with no number are {counts} letters long, and the words between the bars {sorted(map(len, free))}"
+        last = max(e["number"] for e in entries)
+        entries += [{"number": last + i, "direction": "across", "unnumbered": True, "position": cells[0], "length": len(cells),
+                     # a word that does not go over the join is the plain run, which the file leaves unsaid
+                     **({} if all(d["x"] == c["x"] + 1 for c, d in zip(cells, cells[1:])) else {"cells": cells}),
+                     "clue": {"lines": []}, "solution": None}
+                    for i, cells in enumerate(sorted(free, key=lambda cells: (cells[0]["y"], cells[0]["x"])), 1)]
+        lines = [{"clue": {"text": text, "enumeration": count}}
+                 for _, (text, count) in sorted(unplaced.items(), key=lambda kv: int(kv[0].split("-")[1]))]
+        lines[0] = {"heading": grid["headings"][1], **lines[0]}
+        loose = True
+    headed = {} if looser else dict(zip(("across", "down"), grid.get("headings") or ()))
     groups_ = [{"heading": head, "lights": [f"{e['number']}-{way}" for e in entries if e["direction"] == way]} for way, head in headed.items()]
     if headed and (len(headed) != 2 or loose or not all(g["lights"] for g in groups_)):
         return None, "held: `headings` are two, over the lights that go round and those that go in"

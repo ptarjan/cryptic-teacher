@@ -280,4 +280,17 @@ check("the packet says how a round grid lies, its dots and its outer ring", "THE
       and "numbers of the clues" in said and "0,3 0.5,-0.5" in said and solve_packet.board_lines(DIAMOND) == [])
 check("and the lights a clue may be for", "goes in one of 1-down, 2-down" in "\n".join(solve_packet.line_lines(PAIRS)))
 
+# Numbered radii, and a ring whose words, bar to bar, are clued under a heading of their own with no number (Listener 3954).
+ROTARY = {"rings": [6, 6], "bars": {"1": [1, 5]}, "looseRings": [1], "headings": ["RADIAL", "ROTARY"]}
+ROTARY_READ = {name: {"clues": {**{str(n): {"clue": f"Clue {n}", "enum": "2"} for n in range(1, 7)},
+                                "unnumbered-1": {"clue": "Pair", "enum": "2"}, "unnumbered-2": {"clue": "Four", "enum": "4"}},
+                      "labels": {}, "preamble": ""} for name in ("one", "two")}
+body, why = made((ROTARY, ROTARY), ROTARY_READ)
+check("a ring's clues with no number are loose lines under their heading, and its words bar to bar are lights of no number",
+      why is None and faults({"id": "round-3", **body}) == [] and [o.get("heading") for o in body["offGrid"]] == ["ROTARY", None]
+      and sorted(e["length"] for e in body["entries"] if e.get("unnumbered")) == [2, 4], why or body)
+ROTARY_READ["one"]["clues"]["unnumbered-2"]["enum"] = ROTARY_READ["two"]["clues"]["unnumbered-2"]["enum"] = "3"
+check("and are held where they are not as long as the words between the bars",
+      "letters long" in (made((ROTARY, ROTARY), ROTARY_READ)[1] or ""))
+
 sys.exit(1 if fails else 0)
