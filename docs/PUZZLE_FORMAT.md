@@ -325,7 +325,8 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   square (Listener 1599, "A Thorny Problem": "27 'haves' and 31 'have-nots'", TH as a thorn) proves them by that count, and code reads
   its words (`preamble_grants.HAVES`). Where the preamble leaves the halving to the solver
   (Listener 3354), a person files `halves: true` on the item: the two letters then stand in either order, and no count is
-  needed. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
+  needed. An answer of such a page is altered by one step, `halving`, checked pair by pair (Listener 1047: BASEBALL goes in as `"B/A/SL/EL"`,
+  BALL over BASE), which no other puzzle may have. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
   blank ("20 squares where crossing words clash ... should be left blank in the final grid", Listener 3569) are the same: both letters
   are what the solver finds there. Code reads those words and their count (`preamble_grants.blank_clashes`), whatever the reader says.
   So too where the page says only that its entry method affects squares, all of them checked (Listener 3994, `preamble_grants.shown_by_entry`):

@@ -2893,6 +2893,9 @@ ALTERATION_OPS = {
     # The answer as the dictionary says it (WHEUGH as HU): no letters relate them, so only in a `respelt` puzzle, whose
     # `length` it is held to (_respelling), and nowhere else.
     "respelling": lambda before, after: False,
+    # The answer's second half laid over its first, a square a pair (BASEBALL as B/A/SL/EL): only on a page that says so
+    # (full_squares.halving).
+    "halving": lambda before, after: False,
 }
 
 
@@ -2937,7 +2940,8 @@ def fill_ops(puzzle, eid):
     """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, one
     writing digits only where the puzzle grants it."""
     return {op for op in ALTERATION_OPS if (op not in DIGIT_OPS or states_digit_op(puzzle, op, eid))
-            and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))}
+            and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))
+            and (op != "halving" or full_squares.halved_page(puzzle))}
 
 
 def alteration_ops(puzzle):
@@ -2952,6 +2956,8 @@ def alteration_ops(puzzle):
         out = {**out, "symbol": shared_signs.shares}
     if mixed_alphabet(puzzle):
         out = {**out, "translation": ALTERATION_OPS["replacement"]}
+    if full_squares.halved_page(puzzle):
+        out = {**out, "halving": full_squares.halving(puzzle)}
     if respelt(puzzle):
         out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):

@@ -30,8 +30,10 @@ KEY = "fullSquares"
 #: How many clashes must stand the same steps apart in the alphabet before that proves them (worked_out).
 SAME_STEP = 6
 
-#: A page where each answer's two halves are laid one over the other (Listener 1704: PITPAT is P/IA/T).
-HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) letters\b", re.I)
+#: A page where each answer's two halves are laid one over the other (Listener 1704: PITPAT is P/IA/T; 1047, after "the number
+#: of letters in the word": "only half of that number of squares is to be used in writing the answer").
+HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) letters\b"
+                    r"|\bnumber of letters\b[^.]{0,60}\.\s+But only half of that number of squares (?:is|are) to be used\b", re.I)
 
 #: A page that counts the clashes light by light, by the letters of each clue that no answer uses (Listener 3305: "each
 #: light has one such "defect" for each letter ignored in its clue").
@@ -237,6 +239,26 @@ def halves(answer):
     """What `answer` puts in each square with its second half laid over its first, or None: its halves do not pair."""
     n, odd = divmod(len(answer or ""), 2)
     return [a if a == b else a + b for a, b in zip(answer[:n], answer[n:])] if n and not odd else None
+
+
+def halved_page(puzzle):
+    """Whether the page lays each answer's halves one over the other: the preamble says it (HALVED), or a grant files `halves`."""
+    return any(g.get("halves") for g in granted(puzzle or {})) or bool(HALVED.search(preamble_grants.stated(puzzle or {})))
+
+
+def halving(puzzle):
+    """The alteration step `halving` as `puzzle` reads it: BASEBALL to BASLEL, B/A/SL/EL, BALL laid over BASE. The two letters of a
+    square stand in either order where `halves` is filed."""
+    either = any(g.get("halves") for g in granted(puzzle))
+
+    def step(before, after):
+        at, laid_ = 0, halves(before)
+        for pair in laid_ or ():
+            got, at = after[at:at + len(pair)], at + len(pair)
+            if got != pair and not (either and sorted(got) == sorted(pair)):
+                return False
+        return bool(laid_) and at == len(after)
+    return step
 
 
 def _halved(puzzle, laid_in, wholes, counts):

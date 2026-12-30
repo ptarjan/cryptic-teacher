@@ -229,6 +229,7 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
   // but for one whose name alone says nothing.
   export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: letterValueWords(),
     respelling: "written as the dictionary says it", translation: "put into another language",
+    halving: "the second half written over the first, two letters to a square where they differ",
     symbol: hasSharedSigns() ? "a printed sign for part of its own name" : hasFlats() ? "a sharp or flat sign put before one letter, changed to suit it" : hasDigits() && `written as ${hasSymbols() ? "a figure or symbol" : "figures"}` }[op] || op);
   // `lettersAsNumbers`: the numbering the preamble gives every letter.
   function letterValueWords() {
