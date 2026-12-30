@@ -908,7 +908,8 @@ tree.
 - `board` is the shape of a grid that is no rectangle of squares. Rows, columns, entries, `bars` and answers stay as in
   any puzzle; only the drawing and the arrow keys follow the shape (`web/app/board.js`). It goes with `lightPaths: line`
   and `squareLabels`, which hold the printed numbers (`puzzle_integrity.board_faults`). `tools/file_typed_pages.py --boards` files a typed page
-  with a round grid; two agreeing readings of the grid go in `tools/data/listener_boards_eye.tsv`.
+  with a round grid; two agreeing readings of the grid, its bars, black squares and marked squares, go in
+  `tools/data/listener_boards_eye.tsv`.
   - `{"shape": "diamond"}`: the grid stood on its first corner (Listener 3290). Across lights run down to the right,
     down lights down to the left, and the numbers run 1, 2, 3 ... line by line down the page.
   - `{"shape": "round", "rings": [48, 24], "sectors": ["Goat", ...]}`: row 0 is the outer ring, column 0 the first

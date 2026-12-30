@@ -99,11 +99,20 @@ check("a radius runs into the wide square of the ring inside",
 check("a bar stands where the numbered segment begins", body["bars"] == ["....", "r.r.", "..r."])
 check("an unclued circle is cut at its bars, one of them through the top",
       [[c["x"] for c in u["cells"]] for u in body["unclued"]] == [[1, 2], [3, 0], [0, 2]])
+body, why = made(marked={"1": {"3": "x"}, "0": {"2": ""}})
+check("a marked square stands where its segment begins", why is None and faults({"id": "round-2", **body}) == []
+      and body["marked"] == [{"x": 1, "y": 0}, {"x": 2, "y": 1, "text": "x"}])
+body, why = made(black={"0": [4]}, clues={"2": "Whole words"},
+                 typed_={k: {**v, "clues": {n: c for n, c in v["clues"].items() if n != "4"}} for k, v in READ.items()})
+check("a black outer square takes its radius and leaves its circle", why is None
+      and [e["number"] for e in body["entries"]] == [1, 2, 3]
+      and all({"x": 3, "y": 0} not in u["cells"] for u in body["unclued"]))
 for what, got, said in (
         ("one reading of the grid", made(seen=(SEEN,)), "no two readings"),
         ("two that differ", made(seen=(SEEN, {**SEEN, "unclued": [1]})), "no two readings"),
         ("one reader", made(typed_={"one": READ["one"]}), "one reader alone"),
         ("a bar inside a wide square", made(bars={"2": [2]}), "no square of ring 2"),
+        ("a mark inside a wide square", made(marked={"2": {"2": "x"}}), "no square of ring 2"),
         ("fewer clues than radii", made(rings=[8, 4]), "not the same"),
         ("differing words", made(clues={}), "differ on clues"),
         ("a label no field holds", made(typed_={**READ, "two": {**READ["two"], "labels": {"2": "2R"}}}), "typed a label")):

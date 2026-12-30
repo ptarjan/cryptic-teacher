@@ -4977,11 +4977,14 @@ def typed_answers(path):
 #: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:
 #: `rings` counts the squares of each ring, outer first; `bars` {ring from 0: [numbers]} are the thick radial lines, each
 #: where the segment of that number begins; `unclued` are the rings no clue leads to, cut at their bars into lights.
+#: `black` {ring from 0: [numbers]} are squares printed solid black (a black outer square has no radius of its own).
 #: `lights` {clue: [x, y, direction, length]} places what is not a whole radius from the segment of its own number, and
-#: `clues` {clue: words} and `preamble` give the words of a page whose typed picture cut them off. `doc` is the id of the
-#: scan looked at, for a page the ledger does not hold.
+#: `marked` {ring from 0: {number: text}} are the squares the page prints something in ("" for an outline alone), each
+#: the square of that ring beginning at that segment. `clues` {clue: words} and `preamble` give the
+#: words of a page whose typed picture cut them off. `doc` is the id of the scan looked at, for a page the ledger does
+#: not hold.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
-BOARD_KEYS = {"rings", "bars", "unclued", "lights", "clues", "preamble", "doc"}
+BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc"}
 
 
 def seen_boards(path=BOARDS_SEEN):
@@ -4997,10 +5000,10 @@ def seen_boards(path=BOARDS_SEEN):
     return dict(out)
 
 
-def ring_lights(ring, y, wide, cols):
+def ring_lights(ring, y, wide, cols, black=()):
     """The lights of ring `y` whose squares are `wide` columns each: cut where a bar ends one (`ring`, the ring's row of
     `bars`), the whole ring from the top where none does."""
-    xs = list(range(0, cols, wide))
+    xs = [x for x in range(0, cols, wide) if x + 1 not in black]
     ends = [i for i, x in enumerate(xs) if ring[x] == "r"]
     turned = xs[ends[0] + 1:] + xs[:ends[0] + 1] if ends else xs
     out = [[]]
@@ -5040,7 +5043,11 @@ def board_puzzle(typed, readings):
     clues, _, _, lines = settled(read)
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
-    placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols)} | (grid.get("lights") or {})
+    black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
+    if bad := [(y, n) for y, at in black.items() for n in at if not 1 <= n <= cols or (n - 1) % wide[y]]:
+        return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
+    placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols) if x + 1 not in black.get(0, ())}
+    placed |= grid.get("lights") or {}
     if odd := set(numbers) ^ set(placed):
         return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
     entries, labels = [], [[""] * cols for _ in range(rows)]
@@ -5062,7 +5069,14 @@ def board_puzzle(typed, readings):
                 return None, f"held: no square of ring {y} begins at segment {number}"
             bars[int(y)][(x - wide[int(y)]) % cols] = "r"
     bars = ["".join(row) for row in bars]
-    unclued = [light for y in grid.get("unclued") or () for light in ring_lights(bars[y], y, wide[y], cols)]
+    marked = []
+    for y, at in (grid.get("marked") or {}).items():
+        for number, text in at.items():
+            x = int(number) - 1
+            if not 0 <= x < cols or x % wide[int(y)]:
+                return None, f"held: no square of ring {y} begins at segment {number}"
+            marked.append({"x": x, "y": int(y), **({"text": text} if text else {})})
+    unclued = [light for y in grid.get("unclued") or () for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()))]
     said = {name: grid.get("preamble") or t["preamble"] for name, t in typed.items() if t.get("preamble")}
     preamble, _ = preamble_of(None, said)
     if said and not preamble:
@@ -5070,7 +5084,9 @@ def board_puzzle(typed, readings):
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
             "board": {"shape": "round", **({"rings": rings} if set(wide) != {1} else {})},
             **({"bars": bars} if grid.get("bars") else {}), "squareLabels": labels, "entries": entries,
-            **({"unclued": unclued} if unclued else {}), **({"preamble": preamble} if preamble else {})}, None
+            **({"unclued": unclued} if unclued else {}),
+            **({"marked": sorted(marked, key=lambda m: (m["y"], m["x"]))} if marked else {}),
+            **({"preamble": preamble} if preamble else {})}, None
 
 
 def file_lists(args):
