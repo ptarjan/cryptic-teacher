@@ -159,6 +159,19 @@ main(async () => {
   check(spot(S.cur) === "1,0" && S.cur.dir === "down", "and typing goes the way the line runs: " + S.cur.dir);
   const byCount = flat(3, 2, { openGrid: { way: "edge", order: "first", wraps: true } }, [["1", "Across"], ["1"], ["2"], ["3", "Down"]]);
   check(byCount.join("|") === "0,0 1,0 2,0||0,1 1,1 2,1|2,0 2,1", "or of its count, a second clue under a name none: " + byCount.join("|"));
+  // a page whose answers go on over the edge (openGrid `wraps`): so does typing, and backspace
+  const typeOver = (openGrid, x, y, dir) => {
+    flat(3, 2, { openGrid }, [["1", "Across"], ["2", "Down"]]);
+    S.pick = null;
+    Object.assign(S.cur, { x, y, dir });
+    typeLetter("A");
+    const on = spot(S.cur);
+    backspace();
+    return on + " " + spot(S.cur);
+  };
+  check(typeOver({ way: "plain", wraps: true }, 2, 1, "across") === "0,1 2,1", "a row goes on at its start");
+  check(typeOver({ way: "plain", wraps: true }, 1, 1, "down") === "1,0 1,1", "and a column at its top");
+  check(typeOver({ way: "plain" }, 2, 1, "across") === "2,1 2,1", "but not on a page that does not say so");
   const parted = flat(5, 1, { openGrid: { way: "edge", order: "any", across: [0, 0, 2, 1], down: [3, 0, 2, 1] } }, [["1", "Across"], ["2", "Down"]]);
   check(parted.join("|") === "0,0 1,0|4,0", "each list in its own diagram: " + parted.join("|"));
   const cited = flat(3, 2, { openGrid: { way: "sum" }, edgeLabels: { left: { labels: ["S", "H"] } } }, [["2S-H"], ["H1-2"], ["Q"]]);

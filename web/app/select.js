@@ -285,8 +285,20 @@ import { refreshAll } from "./open.js";
   }
   // Moves the cursor `delta` squares along that column, no further than its end.
   function stepDown(delta) {
+    if (stepOver(delta)) return;
     const run = downSquares(), i = run.findIndex((c) => c.y === S.cur.y);
     S.cur.y = run[Math.min(run.length - 1, Math.max(0, i + delta))].y;
+  }
+  // On a page whose answers go on over the edge (openGrid `wraps`), moves the cursor from the last square of its row or
+  // column to the first, or back; false where it does not stand at such an edge.
+  function stepOver(delta) {
+    if (!rightOrDown() || !S.P.openGrid.wraps || Math.abs(delta) !== 1) return false;
+    const down = S.cur.dir === "down", { cols, rows } = S.P.dimensions, n = down ? rows : cols, at = down ? S.cur.y : S.cur.x;
+    if (at !== (delta > 0 ? n - 1 : 0)) return false;
+    const to = delta > 0 ? 0 : n - 1, next = down ? (S.cells[to] || [])[S.cur.x] : S.cells[S.cur.y][to];
+    if (!next) return false;
+    S.cur.x = next.x; S.cur.y = next.y;
+    return true;
   }
   // The squares [x, y] that line k (from 0) of an `edge` page is named by, none where the page leaves its row to the solver
   // (tools/open_grid.py edge_lines), or that a `sum` page's label cites, "8S-C" or "S1-5" (cited_squares).
@@ -391,6 +403,7 @@ import { refreshAll } from "./open.js";
 
   export function moveInEntry(delta) {
     if (downSquares().length) { stepDown(delta); return; }
+    if (stepOver(delta)) return;
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
     if (S.P.startHidden) { standOn(e, aroundFrom(e, indexIn(e), delta)); return; }

@@ -53,8 +53,9 @@ RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
 #: the page's jigsaw pieces are to be turned over; and `morse`, it prints a cross at every corner of the squares, and clues the lines
 #: of crosses beside the lights (morse_faults).
 LINED = ("cardinal", "straight", "heading", "armorial")
+#: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
-           "morse": ("plain",)}
+           "morse": ("plain",), "wraps": ("plain", "either")}
 #: Morse code, the letters alone.
 MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))
@@ -296,6 +297,11 @@ def strung(puzzle):
     return {"across": rest, "down": sorted(rest)}
 
 
+def runs_in(answer, run, ring=False):
+    """Whether `answer` reads in `run`, the letters of a row or a column (read_off); on a `ring` its end goes on to its start."""
+    return answer in run or ring and len(answer) <= len(run) and answer in run * 2
+
+
 def pairs_unread(puzzle, letters, lines):
     """The squares of a solved `string` page that hold several letters and that no one of the `lines`, answers, runs through
     whole each way: nothing else shows what is in them."""
@@ -322,6 +328,8 @@ def plain_faults(puzzle):
         return edge_faults(puzzle)
     if way == "sum":
         return sum_faults(puzzle)
+    if option(puzzle, "wraps") and way not in OPTIONS["wraps"]:
+        return [f"openGrid {way}: takes no `wraps`"]
     names = [name for row in puzzle["squareLabels"] for name in row]
     # The clues of an `either` page may call the squares by number: then each has its own, in reading order. A `string`'s
     # numbers are its two ends.
@@ -353,7 +361,8 @@ def plain_faults(puzzle):
         out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
     return out + [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
-            if item.get("solution") and at != "drawn" and not any(item["solution"] in run for run in runs[at])]
+            if item.get("solution") and at != "drawn" and not any(
+                runs_in(item["solution"], run, option(puzzle, "wraps")) for run in runs[at])]
 
 
 def lattice(puzzle):

@@ -311,6 +311,8 @@ def open_way(puzzle):
     said = OPEN_WAYS[open_grid.way_of(puzzle)]
     if open_grid.option(puzzle, "stops"):
         said = said.replace(", on at the opposite edge", ", not past an edge")
+    if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":
+        said += " One that goes over the right or the bottom edge goes on at the start of the same row or column."
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
     if open_grid.option(puzzle, "morse"):

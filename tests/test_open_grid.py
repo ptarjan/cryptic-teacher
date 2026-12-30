@@ -103,6 +103,21 @@ def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its
     assert "neither an Across nor a Down" in open_grid.faults(p)[0]
 
 
+def test_an_answer_of_a_plain_page_that_wraps_goes_on_at_the_start_of_its_row_or_column():
+    p = named(["....", "....", "...."], {}, {"1-across": None, "2-across": None, "1-down": None}, "plain wraps")
+    assert p["openGrid"] == {"way": "plain", "wraps": True} and open_grid.faults(p) == []
+    rows = ["RSGA", "TEXN", "ILEO"]
+    assert open_grid.faults(filled(p, rows, ["GARS", "TEX", "GXE"])) == []
+    assert open_grid.faults(filled(p, rows, ["GARS", "TEX", "EGX"])) == []
+    assert "GARS does not read across" in open_grid.faults({**filled(p, rows, ["GARS", "TEX", "EGX"]), "openGrid": {"way": "plain"}})[0]
+    assert "GARSG does not read across" in open_grid.faults(filled(p, rows, ["GARSG", "TEX", "GXE"]))[0]   # more than once round
+    barred = {**p, "bars": ["r...", "....", "...."]}
+    assert "GARS does not read" in open_grid.faults(filled(barred, rows, ["GARS", "TEX", "GXE"]))[0]
+    assert "at the start of the same row" in solve_packet.open_way(p) and "start of the same row" not in solve_packet.open_way(
+        {**p, "openGrid": {"way": "plain"}})
+    assert open_grid.faults({**p, "openGrid": {"way": "string", "wraps": True}}) == ["openGrid string: takes no `wraps`"]
+
+
 def blank(way, *words):
     return {"dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "openGrid": {"way": way}, "looseClues": True,
             "squareLabels": [[""] * 4 for _ in range(2)], "entries": open_grid.row_entries(["...."] * 2),

@@ -374,7 +374,8 @@ these must prove their own paths (`open_grid.unproved`): the letters that two li
 (`fullSquares`), which needs no grant. `{"way": "plain"}` is a page
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
-and a solved line reads along a row or down a column. Any bars and black squares the page does print are filed as in any
+and a solved line reads along a row or down a column; with `"wraps": true` one that goes over the right or the bottom edge goes on at
+the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
 (Listener 4003). `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else
@@ -424,7 +425,7 @@ line works out to its square's letter. Bars that are the solver's to find are no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
 the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`,
 `edge any across=0,0,9,9 down=10,0,9,9`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
-`cardinal stops unprinted`, `heading unprinted` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
+`cardinal stops unprinted`, `heading unprinted`, `plain wraps` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
 list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
 
