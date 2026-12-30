@@ -8,6 +8,11 @@ git-moves the file into NEW_ID's place (the year folder of --date, else of the p
 and date, and stages it with the renamed_ids.json row and every side list's rows (tools/renamed_ids.py --stage).
 Hints, answers and solutions are the file's own and go with it. It refuses a NEW_ID that is filed: in a chain,
 free the number first and COMMIT that move before the next, so git sees each as a rename.
+
+    python3 tools/renumber_puzzle.py --swap A B   # each of two filed under the other's number and day
+
+A swap exchanges the two puzzles' ids, numbers and dates and their side lists' rows. Both ids stay live, so it
+adds no renamed_ids.json row.
 """
 import argparse
 import datetime
@@ -55,13 +60,42 @@ def renumber(old, new, date=None):
     return target
 
 
+def swap_rows(a, b, data):
+    """Exchange the side lists' rows of ids `a` and `b` under `data`, by way of an id no puzzle has; returns the
+    paths changed."""
+    held = f"{series.parse_id(a)[0]}-999999999"
+    changed = [path for pair in ((a, held), (b, a), (held, b)) for path in renamed_ids.carry([pair], data)]
+    return sorted(set(changed))
+
+
+def swap(a, b):
+    """Stage the exchange of `a` and `b`; returns their paths."""
+    paths = [filed(a), filed(b)]
+    if not all(paths) or series.parse_id(a)[0] != series.parse_id(b)[0]:
+        raise SystemExit("renumber_puzzle: --swap takes two filed puzzles of one series")
+    one, two = (json.loads((ROOT / path).read_text(encoding="utf-8")) for path in paths)
+    places = [{key: puzzle[key] for key in ("id", "number", "date")} for puzzle in (one, two)]
+    for path, puzzle, place in zip(paths, (two, one), places):
+        puzzle.update(place)
+        json_merge.write_atomic(ROOT / path, json_merge.puzzle_text(puzzle_schema.order(puzzle)))
+    changed = swap_rows(a, b, renamed_ids.MAP.parent)
+    gitio.out("add", "--sparse", "--", *paths, *map(str, changed), repo=ROOT)
+    return paths
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("old")
     ap.add_argument("new")
     ap.add_argument("--date")
+    ap.add_argument("--swap", action="store_true")
     args = ap.parse_args(argv)
-    print(renumber(args.old, args.new, args.date))
+    if args.swap:
+        if args.date:
+            ap.error("--swap exchanges the dates")
+        print(*swap(args.old, args.new))
+    else:
+        print(renumber(args.old, args.new, args.date))
     return 0
 
 
