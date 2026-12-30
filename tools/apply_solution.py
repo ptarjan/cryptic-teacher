@@ -2084,7 +2084,7 @@ def main():
             entry[WITHHELD] = withheld_note(unsolved.get(entry_id(entry), PARTIAL_WHY), entry)
             continue
         if (entry.get(WITHHELD) or {}).get("why") in (PARTIAL_WHY, ALONE_WHY) or retry and entry_id(entry) in was_blank:
-            entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
+            entry.pop(WITHHELD, None)     # the retry filled the blank light (some have no note): it is hinted like any other
         # Read as check_fill read it: a numerical's digits passed there and were stripped here (listener-1996).
         new = as_held(puzzle, fill[entry_id(entry)])
         # A hint explains the answer it was written for (a reopened puzzle
