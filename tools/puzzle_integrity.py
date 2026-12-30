@@ -1469,12 +1469,20 @@ def check_paths(puzzle, flags):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
+    if puzzle.get("looseClues") and (sides := puzzle.get("edgeLabels")) and any(
+            light_squares(sides, line.get("label") or "", line.get("clue", {}).get("text") or "")
+            for line in puzzle.get("offGrid") or []):
+        bad("a clue line names its own squares by the names along the grid's edges: it is a listed light, not a line")
     unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
     edges = puzzle.get("edgeLabels") if way == "listed" and puzzle.get("noNumbers") is True and names is None else None
     if edges:
         for e in entries:
-            if "route" in e or not e.get("cells") or groups.cells(e) != runs_named(edges, e.get("label") or ""):
-                bad(f"{entry_id(e)}: its label {e.get('label')!r} is not its cells by the names along the grid's edges")
+            # Its squares are named by its route, else by its label: straight runs by their ends, or square by square.
+            key = "route" if "route" in e else "label"
+            said = e.get(key) or ""
+            named = squares_named(edges, said) if key == "route" else runs_named(edges, said) or squares_named(edges, said)
+            if not e.get("cells") or groups.cells(e) != named:
+                bad(f"{entry_id(e)}: its {key} {e.get(key)!r} is not its cells by the names along the grid's edges")
     elif unprinted:
         starts = sorted({(e["position"]["y"], e["position"]["x"]) for e in entries})
         if off := [entry_id(e) for e in entries
@@ -1998,17 +2006,49 @@ def headed_link(e):
 
 
 def square_named(edges, name):
-    """The one square (x, y) that `name` ("B3", "3B", or "B3-B7" by its first) calls by the names along the grid's
-    `edges` (`edgeLabels`), or None."""
-    first = re.split(r"\s*[-\u2013\u2014]\s*", name)[0].replace(" ", "").upper()
+    """The one square (x, y) that `name` ("B3", "3B", "Hr", or "B3-B7" by its first) calls by the names along the
+    grid's `edges` (`edgeLabels`), or None. Where one side's letters are capitals and the other's small (Listener 1841),
+    their case tells a column from a row."""
+    first = re.split(r"\s*[-\u2013\u2014]\s*", name)[0].replace(" ", "")
 
     def names(*sides):
         """The names of each column or row, which either of its two ends may give."""
         printed = [(edges.get(side) or {}).get("labels") or [] for side in sides]
-        return [{text.upper() for text in ends if text} for ends in zip_longest(*printed)]
-    found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
-             if any(first in (c + r, r + c) for c in cols for r in rows)]
+        return [{text for text in ends if text} for ends in zip_longest(*printed)]
+    for fold in (str, str.upper):
+        found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
+                 if any(fold(first) in (fold(c + r), fold(r + c)) for c in cols for r in rows)]
+        if found:
+            break
     return found[0] if len(found) == 1 else None
+
+
+#: A square's name by a letter and a number, and the run of them a clue ends in.
+NUMBERED_SQUARE = r"(?:[A-Za-z]\d{1,2}|\d{1,2}[A-Za-z])"
+SQUARES_AT_END = re.compile(rf"\s+({NUMBERED_SQUARE}(?:[\s,\u2013\u2014-]+{NUMBERED_SQUARE})+)\.?\s*$")
+#: A square's name in a list of them: those, or two letters, a capital and a small one ("HrCqJm").
+SQUARE_IN_LIST = rf"(?:{NUMBERED_SQUARE}|[A-Z][a-z])"
+
+
+def squares_named(edges, text):
+    """The squares (x, y), two or more, that `text` lists by the names along the grid's `edges` ("H12 C7\u2014A6",
+    "HrCqJm"), in order, or None where it is no such list."""
+    names = re.findall(SQUARE_IN_LIST, text)
+    if len(names) < 2 or re.sub(rf"{SQUARE_IN_LIST}|[\s,.\u2013\u2014-]", "", text):
+        return None
+    squares = [square_named(edges, name) for name in names]
+    return None if None in squares else squares
+
+
+def light_squares(edges, label, text):
+    """(route, clue words, squares (x, y)) of a clue which itself names its light's squares by the names along the
+    grid's `edges`: a run the clue ends in (Listener 1682), or the clue's name, and then no route (Listener 1841).
+    None where it does neither."""
+    if (end := SQUARES_AT_END.search(text)) and (squares := squares_named(edges, end[1])):
+        return end[1], text[:end.start()].rstrip(), squares
+    if squares := squares_named(edges, label):
+        return None, text, squares
+    return None
 
 
 def runs_named(edges, label):

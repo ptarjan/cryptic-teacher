@@ -411,6 +411,8 @@ def packet(puzzle):
             lines.append(said)
         if coded := e["clue"].get("coded"):
             lines.append(f"    printed before it: {'. ' * len(coded)}= {coded} (the letters in code, blanks for the plain ones)")
+        if e.get("route"):
+            lines.append(f"    goes in these squares, in order, as printed: {e['route']}")
         if "printedNumber" in e:
             lines.append(f"    the page misprints its number as {e['printedNumber']}")
         for clue in e.get("alsoClued") or []:

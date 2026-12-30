@@ -6228,8 +6228,9 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     unless the readers agree on the layout and, by settled(), on the clues, each count fills its light, and the lights
     and the unclued paths cover the open squares. Where the preamble says answers run on along a chain, the clues whose
     names place no light are lines (`looseClues`) of the typed paths with no clue, and which squares each fills, the page
-    leaves open. Where every placed light is one of the ACROSS or DOWN list by its bare number and runs that way
-    (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label.
+    leaves open; unless each names its own squares by the edges' names (light_squares), when they are `listed` lights
+    and the typed paths stay unclued. Where every placed light is one of the ACROSS or DOWN list by its bare number and
+    runs that way (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label.
     A page whose typings give no square a number is taken only as unprinted_path allows; `edges` is the
     page's `edgeLabels`, or None."""
     import groups
@@ -6311,6 +6312,27 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
         if groups.straight([(c, r) for r, c in cells]) == entry["direction"] and cells[0] == min(cells):
             del entry["cells"]  # the plain run
         entries.append(entry)
+    named = {}
+    if lines and unprinted and edges:
+        from puzzle_integrity import light_squares
+        named = {label: found for label in lines if (found := light_squares(edges, label, clues[keys[label]][0]))}
+    if named:
+        if placed or len(named) != len(lines):
+            return None, "held: the page places some answers by the squares' names, and not every clue's squares read"
+        for i, label in enumerate(lines, 1):
+            route, text, squares = named[label]
+            count = clues[keys[label]][1]
+            cells = [(y, x) for x, y in squares]
+            if not set(cells) <= white:
+                return None, f"held: light {label} leaves the open squares"
+            if count and sum(map(int, re.findall(r"\d+", count))) != len(cells):
+                return None, f"held: light {label} has {len(cells)} squares, its count is ({count})"
+            covered.update(cells)
+            entries.append({"number": i, "direction": "across", "label": label, **({"route": route} if route else {}),
+                            "position": {"x": squares[0][0], "y": squares[0][1]}, "length": len(cells),
+                            "cells": [{"x": x, "y": y} for x, y in squares],
+                            "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
+        lines = []
     if off := [cell for cells in chains for cell in cells if cell not in white]:
         return None, f"held: an unclued path leaves the open squares at {off[0]}"
     if missed := sorted(white - covered - {cell for cells in chains for cell in cells}):
@@ -6338,9 +6360,10 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     unclued = [{"cells": [{"x": c, "y": r} for r, c in cells],
                 **({"solution": "".join(grid[r][c] for r, c in cells).upper()} if solutions else {})} for cells in chains]
     bars = [row.replace("#", ".") for row in rows]
-    return {"dimensions": {"cols": width, "rows": height}, "lightPaths": "line",
+    squares = [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)]
+    return {"dimensions": {"cols": width, "rows": height}, "lightPaths": "listed" if named else "line",
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
-            "squareLabels": [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)],
+            **({"noNumbers": True} if named else {"squareLabels": squares}),
             "entries": entries, **({"unclued": unclued} if unclued else {}),
             **({"looseClues": True, "offGrid": offgrid} if offgrid else {}),
             **({"edgeLabels": edges} if edges else {}),
