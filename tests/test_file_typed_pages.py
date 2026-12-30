@@ -2440,11 +2440,12 @@ def test_a_typed_light_the_page_prints_no_clue_for_is_laid_blank_only_when_named
     assert why is None and got["3-across"] == ("", None, None)
 
 
-def test_a_misnumbered_clue_frees_its_printed_light_of_our_reading(monkeypatch):
-    monkeypatch.setitem(source_rows.CLUE_NUMBER_WRONG, ("canberra-0", "2-down"), ["1 Old oak (3)", "2 Old oak (3)", ""])
+def test_a_misnumbered_clue_frees_its_printed_light_of_our_reading():
     own = {"1-down": ("Old oak", "3")}
-    assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3")}, own) == {}
-    assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3"), "1-down": ("Elm", "3")}, own) == own
+    row = {("canberra-0", "2-down"): ["1 Old oak (3)", "2 Old oak (3)", ""]}
+    with mock.patch.dict(source_rows.CLUE_NUMBER_WRONG, row):
+        assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3")}, own) == {}
+        assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3"), "1-down": ("Elm", "3")}, own) == own
 
 
 def test_a_linked_lights_own_printed_count_is_taken_for_it():

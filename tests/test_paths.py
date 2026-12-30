@@ -508,9 +508,9 @@ check("every typed dotted line has two agreeing readings", all(
     len(r) == 2 and r[0] == r[1] for r in file_typed_pages.seen_dotted().values()))
 
 # A blank area lies on black cells, a drawn line on the grid.
-def shape_faults(**keys):
-    """(the CELLS faults, the schema's faults) of LISTED with `keys`."""
-    flags, puzzle = [], {**LISTED, **keys}
+def shape_faults(base=LISTED, **keys):
+    """(the CELLS faults, the schema's faults) of `base` with `keys`."""
+    flags, puzzle = [], {**base, **keys}
     pi.check_extra_cells(puzzle, flags)
     return ([why for _, _, why in flags],
             [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if any(k in why for k in keys)])
@@ -536,7 +536,8 @@ check("a side the grid has not, and a side with nothing on it, are refused by th
 check("edge labels on a round grid are flagged",
       "board" in str(pi.edge_faults({**LISTED, "board": {"shape": "round"}, "edgeLabels": NESW})))
 # A page that prints no entry numbers, and so names no square by one.
-check("a grid may print no numbers", shape_faults(noNumbers=True) == ([], []))
+check("a grid may print no numbers",
+      shape_faults({k: v for k, v in LISTED.items() if k != "squareLabels"}, noNumbers=True) == ([], []))
 check("but not beside printed names", "`noNumbers`" in str(shape_faults(noNumbers=True, squareLabels=[[""] * 4] * 4)[0]))
 # A letter printed in a square of no light, which bars shut in on every side or not.
 BOXED = {"id": "boxed-1", "dimensions": {"cols": 3, "rows": 3}, "marked": [{"x": 1, "y": 1, "text": "A"}],
