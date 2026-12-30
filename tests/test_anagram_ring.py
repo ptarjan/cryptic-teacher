@@ -43,7 +43,10 @@ if fails:
 JS = r"""
 const src = require("./tools/app_src").read(".");
 const wp = src.indexOf("  const wpLetters"), s = src.indexOf("  function ringAnagram"), e = src.indexOf("function ringFodder");
-const f = new Function(src.slice(wp, src.indexOf("\n", wp)) + "\n" + src.slice(s, src.indexOf("\n  }\n", e) + 4) + "; return { ringFodder };")();
+// wpLetters asks ownLetters of a text with no A-Z letter, which reads ALPHABETS.
+const lift = (from, to) => { const i = src.indexOf(from); return src.slice(i, src.indexOf(to, i) + to.length); };
+const own = lift("  const ALPHABETS = {", "\n  };\n") + lift("  function ownLetters", "\n  }\n");
+const f = new Function(own + src.slice(wp, src.indexOf("\n", wp)) + "\n" + src.slice(s, src.indexOf("\n  }\n", e) + 4) + "; return { ringFodder };")();
 let fails = 0;
 const check = (name, got, want) => {
   const ok = got === want; fails += !ok;
@@ -56,6 +59,8 @@ check("a part-anagram deals its fodder (CHO(MP)ED)",
 check("the whole-answer anagram wins over a longer part",
   f.ringFodder({ answer: "ABCDE", assembly: { anagrams: [{ fodder: "ZYXWVUT", gives: "TUVWXYZ" }, { fodder: "EDCBA", gives: "ABCDE" }] } }), "EDCBA");
 check("no anagram, no fodder", f.ringFodder({ answer: "X" }), "");
+check("a Greek anagram deals its own letters",
+  f.ringFodder({ answer: "ΝΗΣΙΣ", assembly: { anagrams: [{ fodder: "ΣΗΣ ΙΝ", gives: "ΝΗΣΙΣ" }] } }), "ΣΗΣΙΝ");
 process.exit(fails ? 1 : 0);
 """
 sys.stdout.flush()
