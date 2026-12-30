@@ -57,6 +57,13 @@ def changed(puzzle, mutate):
     return p
 
 
+# Listener 1306's chessboard: no square prints a name, the edges do, and a light is listed by the ends of its runs.
+EDGED = {"id": "edged-1", "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "listed", "noNumbers": True,
+         "edgeLabels": {"left": {"labels": list("4321")}, "bottom": {"labels": list("abcd")}},
+         "entries": [entry([(0, 0), (1, 1), (2, 2), (3, 3)], "PLUM", number=1, label="a4-d1*"),
+                     entry([(0, 3), (1, 3), (2, 1), (2, 0)], "POST", number=2, label="a1-b1+c3-c4")]}
+
+
 def refuses(puzzle, what, needle, mutate):
     said = paths(changed(puzzle, mutate))
     check(f"refuses {what}", any(needle in why for why in said))
@@ -64,7 +71,7 @@ def refuses(puzzle, what, needle, mutate):
         print(f"    said {said}", file=sys.stderr)
 
 
-for p in (LISTED, LINE):
+for p in (LISTED, LINE, EDGED):
     check(f"{p['id']} passes check_paths", paths(p) == [])
     check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
 
@@ -100,6 +107,8 @@ refuses(LISTED, "one name on two squares", "names two squares",
         lambda p, a, b: p["squareLabels"][1].__setitem__(0, "1"))
 refuses(LISTED, "a label on only some entries", "some entries have a label", lambda p, a, b: b.pop("label"))
 refuses(LISTED, "one label twice", "two entries have one label", lambda p, a, b: b.update(label="a"))
+refuses(EDGED, "a label whose ends are not the light's", "by the names along the grid's edges", lambda p, a, b: a.update(label="a4-c2"))
+refuses(EDGED, "a light with no label", "by the names along the grid's edges", lambda p, a, b: (a.pop("label"), b.pop("label")))
 refuses(LISTED, "a square off the board", "is off the 4x4 grid", lambda p, a, b: a["cells"][1].update(x=4))
 refuses(LISTED, "a length that is not the cells'", "position and length", lambda p, a, b: a.update(length=3))
 refuses(LISTED, "a light with no route", "both its cells and its route", lambda p, a, b: a.pop("route"))

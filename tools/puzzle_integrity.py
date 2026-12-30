@@ -1463,7 +1463,12 @@ def check_paths(puzzle, flags):
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
     unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
-    if unprinted:
+    edges = puzzle.get("edgeLabels") if way == "listed" and puzzle.get("noNumbers") is True and names is None else None
+    if edges:
+        for e in entries:
+            if "route" in e or not e.get("cells") or groups.cells(e) != runs_named(edges, e.get("label") or ""):
+                bad(f"{entry_id(e)}: its label {e.get('label')!r} is not its cells by the names along the grid's edges")
+    elif unprinted:
         starts = sorted({(e["position"]["y"], e["position"]["x"]) for e in entries})
         if off := [entry_id(e) for e in entries
                    if e["number"] != starts.index((e["position"]["y"], e["position"]["x"])) + 1]:
@@ -1473,7 +1478,7 @@ def check_paths(puzzle, flags):
         return
     if way == "listed":
         counted = defaultdict(int)
-        for row in names:
+        for row in names or []:
             for name in row:
                 counted[name] += 1
         if twice := sorted(n for n, k in counted.items() if n and k > 1):
@@ -1533,6 +1538,8 @@ def check_paths(puzzle, flags):
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")
+        elif edges:
+            continue
         elif not listed or not e.get("route"):
             bad(f"{eid}: a listed light has both its cells and its route")
         else:
@@ -1963,6 +1970,22 @@ def square_named(edges, name):
     found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
              if any(first in (c + r, r + c) for c in cols for r in rows)]
     return found[0] if len(found) == 1 else None
+
+
+def runs_named(edges, label):
+    """The squares (x, y) of the straight runs a light's `label` gives by their two end squares, named along the grid's
+    `edges` ("a1-d1", "a8-d8+e8-h8": Listener 1306), in order; [] where it names no such runs."""
+    out = []
+    for run in label.rstrip(" .*").split("+"):
+        ends = [square_named(edges, name) for name in run.split("-")]
+        if len(ends) != 2 or None in ends:
+            return []
+        (x, y), (u, v) = ends
+        far = max(abs(u - x), abs(v - y))
+        if not far or {abs(u - x), abs(v - y)} - {0, far}:
+            return []
+        out += [(x + (u - x) // far * k, y + (v - y) // far * k) for k in range(far + 1)]
+    return out
 
 
 def line_named(puzzle, e):

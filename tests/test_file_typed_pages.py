@@ -1095,6 +1095,9 @@ def test_a_light_two_links_take_names_both_their_leaders():
     assert puzzle_io.leaders_named("See 8D and 43A.") == 2 and puzzle_io.leaders_named("See 8D.") == 1
     assert puzzle_io.leaders_named("See 8 and a half") == 0
     assert typed.overlinked(groups, {"26-across": ("See 8D and 43A.", None)}) == []
+    # Listener 3796 prints "or", each with its direction
+    assert typed.overlinked(groups, {"26-across": ("See 8 down or 43 across", None)}) == []
+    assert typed.overlinked(groups, {"26-across": ("See 8 down or 42 across", None)}) == ["26-across"]
     for said in ("See 8D.", "See 8D and 44A.", "See 8D or 43A.", ""):  # the line does not name both leaders
         assert typed.overlinked(groups, {"26-across": (said, None)}) == ["26-across"], said
     # a light heading its own link ends no other

@@ -1603,9 +1603,10 @@ def has_own_clue(light, clues):
 def overlinked(groups, clues, silent=(), own=None):
     """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
     only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
-    and 43A."), or is told to have no line (`silent`); one named under a single leader, or set twice in one link, is a
-    label misread. A light an answer takes that is one of its own (`own`: self_clued's) is not that answer's tail."""
-    from puzzle_io import leaders_named
+    and 43A.", "See 1 across or 19 down"), or is told to have no line (`silent`); one named under a single leader, or set
+    twice in one link, is a label misread. A light an answer takes that is one of its own (`own`: self_clued's) is not
+    that answer's tail."""
+    from puzzle_io import names_leaders
     heads = {}
     for head, group in groups.items():
         for light in group[1:]:
@@ -1615,7 +1616,7 @@ def overlinked(groups, clues, silent=(), own=None):
     for light, of in heads.items():
         said = (clues.get(light) or ("",))[0] or ""
         if light in groups or len(of) > 1 and (
-                len(set(of)) < len(of) or light not in silent and (leaders_named(said) != len(of)
+                len(set(of)) < len(of) or light not in silent and (not names_leaders(said, of)
                 or {int(n) for n in re.findall(r"\d+", said)} != {int(h.split("-")[0]) for h in of})):
             out.append(light)
     return sorted(out)
