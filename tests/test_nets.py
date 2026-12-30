@@ -32,6 +32,7 @@ BOARDS = {   # name: (columns, rows, the board, its area or None where its cells
     "diamonds": (6, 9, {"net": "diamonds"}, 24),
     "solid": (4, 9, {"net": "isometric", "heights": [[1, 2, 2, 2], [0, 1, 2, 2], [0, 1, 1, 2]]}, None),
     "shield": (7, 8, {"net": "shield", "straight": 2, "tips": [6, 4, 2, 1]}, None),
+    "split shield": (7, 8, {"net": "shield", "straight": 2, "tips": [6, 4, 2, 0], "split": 1}, None),
     "dome": (10, 6, {"net": "dome", "layers": 2, "spaces": 2, "sectors": RIM, "radius": [4, 2], "heights": [1, 1, 1.5]}, None),
     "triangle of circles": (9, 4, {"net": "circles", "sides": 3, "corners": ["A", "B", "C"]}, None),
     "square of circles": (12, 4, {"net": "circles", "sides": 4, "corners": ["A", "B", "C", "D"], "joins": "edges"}, None)}
@@ -47,6 +48,8 @@ check("a solid shows as many faces as its piles have each way", len(cells["solid
 outline = sum(tiles.area(q) for (x, y), q in cells["shield"].items() if y >= 2)
 strips = sum((7 - 2 * nets._bend(0, j / 40 + 1 / 80, 7, [6, 4, 2, 1])) / 40 for j in range(240))
 check("a shield has no gap inside its outline", abs(outline - strips) < .15, (outline, strips))
+check("the middle line of a shield may part the first cells under the squares in two",
+      [x for x, y in sorted(cells["split shield"]) if y == 2] == [0, 1, 2, 4, 5, 6] and (3, 3) in cells["split shield"])
 check("circles count 1, 3, 6, 9", [sum(y == k for _, y in cells["triangle of circles"]) for k in range(4)] == [1, 3, 6, 9])
 
 JS = """import("./web/app/tiles.js").then(({ tiles }) => {
@@ -84,6 +87,7 @@ for what, name, change, needle in (
         ("a shield of even width", "shield", {"cols": 6}, "is odd"),
         ("a line that turns back", "shield", {"tips": [6, 7, 2, 1]}, "less deep than the one before"),
         ("a line too shallow for an arc", "shield", {"tips": [6, 2, 1.6, 1]}, "far from the middle"),
+        ("a middle line past the columns it parts", "split shield", {"split": 3}, "end after 2"),
         ("a shield of other rows", "shield", {"straight": 3}, "has 9 rows"),
         ("sectors that share no space", "dome", {"spaces": 3}, "do not fit"),
         ("two radii of one name", "dome", {"sectors": ["a"] * 8}, "one name"),

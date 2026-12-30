@@ -84,13 +84,17 @@ def shield(x, y, cols, rows, board):
         return [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
     j, k = y - straight, min(x, cols - 1 - x)
     inmost = max(n for n, tip in enumerate(tips) if tip > j)
-    if inmost <= k < mid:
+    halved = j < board.get("split", 0)
+    if k == mid if halved else inmost <= k < mid:
         return None
 
     def line(n, turned=False):
         got = [(_bend(n, j + i / CURVE, cols, tips), y + i / CURVE) for i in range(CURVE + 1)]
         return [(cols - u, v) for u, v in got] if turned else got
-    if k == mid:
+    if halved and k >= inmost:   # the middle line parts this row's middle cell in two
+        middle = [(cols / 2, y + i / CURVE) for i in range(CURVE + 1)]
+        left, right = (line(k), middle) if x < mid else (middle, line(k, True))
+    elif k == mid:
         left, right = line(inmost), line(inmost, True)
     elif x < mid:
         left, right = line(k), line(k + 1)
@@ -181,7 +185,7 @@ def linked(one, two, board):
 #: {net: its corners(x, y, cols, rows, board)}.
 NETS = {"diamonds": diamonds, "isometric": isometric, "shield": shield, "dome": dome, "circles": circles}
 #: The keys of each beyond `shape`, `net` and `bars`: those it cannot do without, and the others.
-KEYS = {"diamonds": ((), ()), "isometric": (("heights",), ()), "shield": (("straight", "tips"), ()),
+KEYS = {"diamonds": ((), ()), "isometric": (("heights",), ()), "shield": (("straight", "tips"), ("split",)),
         "dome": (("layers", "spaces", "sectors", "radius"), ("heights",)), "circles": (("sides", "corners"), ("joins",))}
 
 
@@ -234,8 +238,10 @@ def size_fault(board, cols, rows):
         tips = board["tips"]
         if not cols % 2 or len(tips) != cols // 2 + 1 or any(a <= b for a, b in itertools.pairwise(tips)):
             return f"a shield of {cols} columns is odd, and has {cols // 2 + 1} `tips`, each less deep than the one before"
-        if any(tip < cols / 2 - k for k, tip in enumerate(tips)):
+        if any(tip and tip < cols / 2 - k for k, tip in enumerate(tips)):   # 0: that line ends at the squares
             return "a line of the shield is less deep than it is far from the middle"
+        if board.get("split", 0) > tips[-2]:
+            return f"the middle line of the shield parts {board['split']} rows, and the columns beside it end after {tips[-2]}"
         if rows != board["straight"] + tips[0]:
             return f"a shield of {board['straight']} rows of squares and {tips[0]} below has {board['straight'] + tips[0]} rows, not {rows}"
     if net == "dome":

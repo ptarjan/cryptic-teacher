@@ -1530,7 +1530,8 @@ tree.
       bar goes on over a step of the solid, where its two cells share no side.
     - `shield`: `straight` rows of squares, an odd number to a row, over columns that bend to the middle line. `tips` is how many rows below
       the squares each line between two columns meets it, the edge first: `[11, 9, 8, 6, 4, 3, 1]` for 13 columns. The cell on the
-      middle line stands in the middle column, and a column that has bent into it goes on there.
+      middle line stands in the middle column, and a column that has bent into it goes on there. `split` is how many of the first
+      rows under the squares have that cell cut in two by the middle line, a half to the column on either side (Listener 1690).
     - `dome`: half a circle over a grid of squares: `layers` rings, of as many radii as `sectors` has names, printed at their outer ends from the left;
       then a row of `spaces` in the middle, each at its first column and numbered 1, 2, 3 ...; then the squares, the dome over their middle. `radius` is the dome's
       and its middle's, in those squares, and `heights` how high each of their rows is where they are not all 1. A radius runs inwards, its `label` its space and its letter ("1a").

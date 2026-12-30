@@ -45,7 +45,7 @@
 
   // Rows of squares over columns that bend, each by an arc, to a tip on the middle line.
   const CURVE = 4;
-  function shield(size, { straight, tips }) {
+  function shield(size, { straight, tips, split = 0 }) {
     const { cols } = size, mid = (cols - 1) / 2;
     const bend = (k, down) => {
       const far = cols / 2 - k, radius = (tips[k] ** 2 + far ** 2) / (2 * far);
@@ -58,8 +58,9 @@
     return { put: each(size, (x, y) => {
       if (y < straight) return [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]];
       const j = y - straight, k = Math.min(x, cols - 1 - x), inmost = tips.findLastIndex((tip) => tip > j);
-      if (inmost <= k && k < mid) return null;
-      const [left, right] = k === mid ? [line(inmost, j), line(inmost, j, true)] : x < mid ? [line(k, j), line(k + 1, j)] : [line(k + 1, j, true), line(k, j, true)];
+      const halved = j < split, middle = Array.from({ length: CURVE + 1 }, (_, i) => [cols / 2, y + i / CURVE]);
+      if (halved ? k === mid : inmost <= k && k < mid) return null;
+      const [left, right] = halved && k >= inmost ? (x < mid ? [line(k, j), middle] : [middle, line(k, j, true)]) : k === mid ? [line(inmost, j), line(inmost, j, true)] : x < mid ? [line(k, j), line(k + 1, j)] : [line(k + 1, j, true), line(k, j, true)];
       const points = [left[0], ...right, ...left.slice(1).reverse()];
       return points.filter((q, i) => { const p = points[(i || points.length) - 1]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6; });
     }) };
