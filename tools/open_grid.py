@@ -1,6 +1,6 @@
 """The `openGrid` puzzles (docs/PUZZLE_FORMAT.md): the page prints where an answer starts, or less, and leaves the way it
 runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
-clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
+clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it or a solve proves it, is how a line reads from
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
 or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482). On a `value` one
@@ -12,7 +12,10 @@ from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "touching", "plain", "either", "value")
+WAYS = ("straight", "stairs", "touching", "plain", "either", "value")
+#: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
+#: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
+PROVABLE = ("straight", "stairs")
 #: The ways of a page whose diagram is empty.
 EMPTY = ("plain", "either")
 
@@ -43,7 +46,8 @@ def row_entries(rows):
 
 def reads(letters, size, start, answer, way):
     """Whether `answer` reads from the square `start` of `letters` {(x, y): letter}: in one straight line, on at the
-    opposite edge of the `size` (cols, rows) grid, or from square to touching square, none used twice."""
+    opposite edge of the `size` (cols, rows) grid, right one square and down one in turn (`stairs`, which stops at an
+    edge), or from square to touching square, none used twice."""
     cols, rows = size
 
     def step(at, by):
@@ -60,6 +64,9 @@ def reads(letters, size, start, answer, way):
             else:
                 return True
         return False
+    if way == "stairs":
+        x, y = start   # right first: k // 2 squares down and the rest of k to the right after k steps
+        return all(letters.get((x + k - k // 2, y + k // 2)) == ch for k, ch in enumerate(answer))
 
     def go(at, i, used):
         return i == len(answer) or any(
@@ -124,6 +131,31 @@ def plain_faults(puzzle):
             if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
 
 
+def starts(puzzle):
+    """{label: the squares it is printed in} of each line of `offGrid`."""
+    at = {}
+    for y, row in enumerate(puzzle["squareLabels"]):
+        for x, name in enumerate(row):
+            if name:
+                at.setdefault(name, []).append((x, y))
+    # "6a" and "6b" are two clues of the one printed 6: a lettered label reads from its number's square.
+    return {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z]$", "", item.get("label") or ""), [])
+            for _, item in off_grid(puzzle)}
+
+
+def proved_way(puzzle):
+    """The way of a solved `openGrid` that says none: the one of PROVABLE by which every line reads from its number, where
+    the lines cross as much as once each. None where no way fits, both do, a letter or an answer is missing, or the lines
+    cross too little to check one another."""
+    lines = [item.get("solution") for _, item in off_grid(puzzle)]
+    if way_of(puzzle) or not lines or not all(lines) \
+            or any(len(e.get("solution") or "") != e["length"] for e in puzzle["entries"]) \
+            or sum(map(len, lines)) - sum(e["length"] for e in puzzle["entries"]) < len(lines):
+        return None
+    fits = [way for way in PROVABLE if not faults({**puzzle, "openGrid": {"way": way}})]
+    return fits[0] if len(fits) == 1 else None
+
+
 def faults(puzzle):
     """What is wrong with an `openGrid` puzzle: its entries are the runs of its rows and name no line, its numbered lines
     are printed in the grid, and a solved line reads from its number the `way` the page says."""
@@ -143,15 +175,7 @@ def faults(puzzle):
         out.append("openGrid: its rows are not numbered in reading order, each once")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
-    at = {}
-    for y, row in enumerate(names):
-        for x, name in enumerate(row):
-            if name:
-                at.setdefault(name, []).append((x, y))
-    way = way_of(puzzle)
-    # "6a" and "6b" are two clues of the one printed 6: a lettered label reads from its number's square.
-    start = {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z]$", "", item.get("label") or ""), [])
-             for _, item in off_grid(puzzle)}
+    way, start = way_of(puzzle), starts(puzzle)
     if way and (lost := [label for label, squares in start.items() if len(squares) != 1]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if out or not way or not all(e.get("solution") for e in entries):

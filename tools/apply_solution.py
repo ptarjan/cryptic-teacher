@@ -1744,6 +1744,8 @@ def loose_fill(puzzle, fill):
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
+    if "openGrid" in puzzle and not open_grid.way_of(puzzle) and (way := open_grid.proved_way(filled)):
+        puzzle["openGrid"], filled["openGrid"] = {"way": way}, {"way": way}
     if "openGrid" in puzzle and not open_grid.way_of(puzzle):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
         printed = provenance.printed_answers(puzzle)

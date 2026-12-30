@@ -222,7 +222,11 @@ reads along its letters.
 `lightPaths: "line"`, `squareLabels` and `looseClues`: the entries are the runs of open squares along the rows, which hold
 the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` line that no entry names. `{"way":
 "straight"}` (on at the opposite edge) or `{"way": "touching"}` (from square to touching square) is what the page says of
-a line's squares after its number, and a solved line is held to it; `true` says neither. `{"way": "plain"}` is a page
+a line's squares after its number, and a solved line is held to it. `{"way": "stairs"}` is right one square and down
+one in turn, right first, not past an edge. `true` says none: its letters are filed from the printed solution, or
+from a solve that proves the way, every line reading from its number by exactly one of `straight` and `stairs` and
+the lines crossing as much as once each, which `apply_solution.py` then writes (never `touching`, which bends
+wherever the solve's own letters suit it). `{"way": "plain"}` is a page
 whose diagram is empty, no bar, block or number, and whose answers run across or down, unnumbered, for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column. `{"way": "either"}` is the same empty diagram with a list

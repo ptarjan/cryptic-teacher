@@ -116,6 +116,25 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     assert set(solve_packet.OPEN_WAYS) == set(open_grid.WAYS)
 
 
+def stairs(way, rows=("CATX", "XROE", "XXWS")):
+    return {"dimensions": {"cols": 4, "rows": 3}, "lightPaths": "line", "openGrid": {"way": way} if way else True,
+            "looseClues": True, "squareLabels": [["1", "2", "", ""], ["3", "4", "", ""], [""] * 4],
+            "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["...."] * 3), rows)],
+            "offGrid": [{"label": str(n), "clue": {}, "solution": answer}
+                        for n, answer in enumerate(("CAROWS", "ATOE", "XRXW", "ROWS"), 1)]}
+
+
+def test_stairs_go_right_then_down_and_a_solve_can_prove_them():
+    assert open_grid.faults(stairs("stairs")) == []
+    wrong = stairs("stairs", ("CATX", "XRAE", "XXWS"))      # one square where three lines cross
+    assert open_grid.faults(wrong) == [f"openGrid: {n}: {a} does not read from its number in the grid"
+                                       for n, a in ((1, "CAROWS"), (2, "ATOE"), (4, "ROWS"))]
+    assert open_grid.proved_way(stairs(None)) == "stairs" and open_grid.proved_way(wrong) is None
+    apart = stairs(None)
+    apart["offGrid"] = apart["offGrid"][:1]                  # nothing crosses it
+    assert open_grid.proved_way(apart) is None
+
+
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
     assert open_grid.value_letter("PUSHCARTFIVE") == "L"       # the page's own example, 64 x 42 / 42
     assert open_grid.value_letter("HEDONISTFLAN") is None and open_grid.value_letter("PUSHCART") is None

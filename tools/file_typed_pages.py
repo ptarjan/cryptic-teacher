@@ -5502,7 +5502,7 @@ def clue_lines(loose, preamble, rest):
 
 
 #: The pages that leave the way a light runs to the solver (`openGrid`): a row a page, with the preamble's own words for
-#: it and the way they say, if any, that a line reads on from its number (tools/open_grid.py WAYS).
+#: it and the way, if any, that a line reads on from its number, as they say or a solve proved (tools/open_grid.py WAYS).
 OPEN_SEEN = Path(__file__).resolve().parent / "data" / "listener_open_eye.tsv"
 
 

@@ -75,6 +75,7 @@ def preamble_lines(puzzle):
 #: What an `openGrid`'s way (tools/open_grid.py) asks of a line's answer in the grid.
 OPEN_WAYS = {
     "straight": "Each answer reads in one straight line from the square of its number, on at the opposite edge.",
+    "stairs": "Each answer reads from the square of its number one square right, then one down, and so on in turn.",
     "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",
