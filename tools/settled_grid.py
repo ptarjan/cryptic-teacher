@@ -168,10 +168,14 @@ SEE = re.compile(r"\s*see\W*", re.IGNORECASE)
 
 def points_on(light, clue, lights):
     """`lights`: {light: its cells, or how many}. Whether the bracket that ends `clue` (text, count) names another light and is no count: "See (12)" alone, 12 a number the
-    diagram prints and not the squares of this light (Listener 209's 11 down, of three)."""
+    diagram prints and not the squares of this light (Listener 209's 11 down, of three); or after other words, where a crop was seen to print the clue so
+    (source_rows.seen_print: 209's "would also hamper (32).")."""
+    import source_rows
     text, n = clue[0] or "", printed_total(clue)
     said = SEE.fullmatch(re.sub(r"\(\d+\)\W*$", "", text))
     size = lights[light] if isinstance(lights[light], int) else len(lights[light])
+    if not said:
+        said = any(source_rows.seen_print(whole) for whole in (text, f"{text} ({n})", f"{text} ({n})."))
     return bool(said and n and n != size and any(k.split("-")[0] == str(n) and k != light for k in lights))
 
 

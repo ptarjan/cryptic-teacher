@@ -205,10 +205,10 @@ def readers_of(folder):
 
 
 def looks_marked(looks, folder, stem):
-    """`looks` ({name: folder}, readers_of) of page `stem` with the looks in the --looks `folder` that hold its <stem>.marks
-    or <stem>.loose alone: readers_of lists only a folder with a .txt, and what the others saw would be lost unsaid."""
+    """`looks` ({name: folder}, readers_of) of page `stem` with the looks in the --looks `folder` that hold its <stem>.marks,
+    <stem>.loose or <stem>.note.txt alone (Listener 4228: a preamble looked at and no clue): readers_of lists only a folder with a .txt, and what the others saw would be lost unsaid."""
     alone = {d.name: d for d in sorted(folder.iterdir())
-             if any((d / f"{stem}{end}").exists() for end in (".marks", ".loose"))} if folder else {}
+             if any((d / f"{stem}{end}").exists() for end in (".marks", ".loose", ".note.txt"))} if folder else {}
     return {**alone, **(looks or {})}
 
 
@@ -745,6 +745,8 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         # that one, before ours ("'Be thou me, impetuous one'?", listener-2349, which one typing opened with no mark)
         set_so = {" ".join(quotes.straight(v[0]).split()) for v in seen.values() if v[1] == texts[0][1]}
         near = [v for v in texts if " ".join(quotes.straight(v[0]).split()) in set_so] if len(set_so) == 1 else []
+        # a crop seen to print one of them letter for letter settles it ("disfecìmi", listener-128, typed "disfecimi" too)
+        near = [v for v in near or texts if source_rows.seen_print(v[0])] or near
         text, count = next((v for v in near or texts if held_copies.exact(v[0]) == mine), (near or texts)[0])
         text = greek_marks(text, [v[0] for v in (*picked.values(), *(v for n, v in seen.items() if n not in picked))
                                   if v[1] == count and same_words(v[0], text)])
@@ -2086,7 +2088,10 @@ def label_clues(puzzle, labels):
     for light, label in labels.items():
         entries[light]["label"] = label
         words = entries[light]["clue"].get("text") or ""
-        if own := without_copy(words, label):
+        mark = re.sub(r"^\(?\d+\)?\.?\s*", "", label)  # "11 rev.*" typed as "D 11 rev.* Hephæstus ..." (Listener 137)
+        own = without_copy(words, label) or (words.removeprefix(f"{mark} ") if re.search(r"\brev\b", mark)
+                                             and not re.search(r"\d", mark) else None)
+        if own:
             entries[light]["clue"]["text"] = own
         link_label(entries, light, label)
     turned -= read_both_ways(puzzle, turned)
@@ -2193,7 +2198,8 @@ def without_copy(text, label):
     m = LINK_COPY.match(text)
     if not m or len(said) < 2 or [int(n) for n in re.findall(r"\d+", m.group())] not in (said, said[1:]):
         return None
-    return text[m.end():]
+    whole = label[at:] if (at := label.find(m.group().strip())) > 0 else ""   # words too: "36 rev. and 2 letters transposed."
+    return text[len(whole):].lstrip() if whole and text.startswith(whole) else text[m.end():]
 
 
 def link_label(entries, light, label):
@@ -2856,9 +2862,11 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
             e["unnumbered"] = True
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
     loose = [lid for lid in blank if lid not in printed]
-    if any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
-        puzzle["unnumberedRuns"] = [{"x": cells[lid][0][1], "y": cells[lid][0][0], "direction": lid.split("-")[1],
-                                     **({"length": n} if (n := len(cells[lid])) > 2 else {})} for lid in loose]
+    shut = puzzle.get("unnumberedRuns") or []  # the runs of two shut for the join
+    if shut and loose or any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
+        named = [{"x": cells[lid][0][1], "y": cells[lid][0][0], "direction": lid.split("-")[1],
+                  **({"length": n} if (n := len(cells[lid])) > 2 else {})} for lid in loose]
+        puzzle["unnumberedRuns"] = [*shut, *(run for run in named if run not in shut)]
     if loose := [lid for lid in loose if len(cells[lid]) > 2]:
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells[lid]]} for lid in loose] + [
             light for light in puzzle.get("unclued") or () if tuple((c["y"], c["x"]) for c in light["cells"])
@@ -4480,10 +4488,11 @@ def cut_preamble(said, filed):
 
 
 def wall_off(puzzle):
-    """Mark `uncrossed` each light of `puzzle` with a clue of its own that the typed grid shuts off from every other light. One
-    with no clue is so only where the page was seen to number it (listener_puzzle), or a clue's link names it ("40, 44.")."""
+    """Mark `uncrossed` each light of `puzzle` with a clue, its own or its group's, that the typed grid shuts off from every
+    other light. One with no clue is so only where the page was seen to number it (listener_puzzle), or a clue's link names
+    it ("40, 44.")."""
     import groups
-    linked = {k for e in puzzle["entries"] for k in e.get("group") or ()}
+    linked = {k for e in puzzle["entries"] for k in [*(e.get("group") or ()), *(e["clue"].get("text") and e["clue"].get("group") or ())]}
     if not puzzle.get("lightPaths"):
         alone = groups.crossing_nothing(puzzle, puzzle["entries"])
         for e in puzzle["entries"]:
@@ -5050,6 +5059,11 @@ def preamble_of(own, notes, looks=None):
     got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
     if got and (loose_notice(got) or len(got.split()) < gale_preamble.MIN_WORDS):
         got = None
+    if not got:  # a closer look and one reader alike in every letter: the look's order and stops (Listener 4228, whose
+        # other typing sets the parts of its instructions in another order)
+        got = next((v for n, v in said.items() if n.startswith("look ") and len(v.split()) >= gale_preamble.MIN_WORDS
+                    and any(squashed(v) == squashed(t) for m, t in said.items() if not m.startswith("look "))
+                    and not loose_notice(v)), None)
     if got:  # in the quote marks of the reading that has it whole
         return next((t for t in (own, *notes.values()) if t and underscores_in(quotes.straight(t)) == underscores_in(quotes.straight(got))), got), None
     return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
@@ -5247,6 +5261,8 @@ def typed_preamble(puzzle, folders, looks, stem):
                 if (text := note_of(folder / f"{stem}.note.txt").get("preamble"))
                 and not ((gale_preamble.NOT_PREAMBLE.search(text) or "correct solutions opened" in text) and not PUZZLE_TALK.search(text))}
     said, looked = said_in(folders), said_in(looks)
+    if not said and (notes := footnoted(puzzle["id"], None) if "id" in puzzle else None):
+        puzzle["preamble"] = notes
     if not said or in_story(puzzle, said.values()):
         return None
     preamble = preamble_of(None, said, looked)[0]
@@ -5258,10 +5274,11 @@ def typed_preamble(puzzle, folders, looks, stem):
 
 def footnoted(pid, preamble):
     """The `preamble` to file with the footnotes the readers left off it: the puzzle's row in preambles.json where that
-    is these words and more after them (Listener 279's "*End letter missing."), else `preamble`."""
+    is these words and more after them (Listener 279's "*End letter missing."), else `preamble`. Under a page of no
+    preamble the row stands where it is footnotes alone (Listener 99)."""
     import puzzle_write
     row = puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble") or ""
-    return row if preamble and row.startswith(preamble) else preamble
+    return row if (row.startswith(preamble) if preamble else row.startswith("*")) else preamble
 
 
 def headed(puzzle, folders, looks, stem):
@@ -7798,6 +7815,7 @@ def main(argv=None):
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
             told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
             seen_bare = set(seen_rows().get(pid) or ()) if pid in looked_twice() else set()  # two saw the page print no clue for it
+            seen_bare |= set((told_of.get(pid) or {}).get("silent") or ())  # told so: a link's tail the page prints no line for
             unnamed = functools.partial(clues_elsewhere, dirs, looks_of.get(stem) or {}, stem, functools.partial(unsaid, told))
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
                                             lambda lights, bare, agreed: unnamed(lights, [k for k in bare if k not in seen_bare], agreed),
@@ -8476,7 +8494,7 @@ def main(argv=None):
                         f"and all but {len(off)} of the page's counts fill their lights"))
                     proven[light] = cells[light]
             by_row = sorted(set(meant_counts(pid, laid["clues"])[1]) - set(proven))
-        looked = {n: v for n, d in looks_of.get(stem_of[pid], {}).items()
+        looked = {n: v for n, d in (looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]) or {}).items()
                   if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
         preamble = footnoted(pid, preamble)

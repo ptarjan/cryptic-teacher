@@ -2459,7 +2459,8 @@ def cols_cut(cols, lid):
 #: answers ("(two words each*)").
 SPELT_COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 _SPELT = "(?:" + "|".join(SPELT_COUNT) + ")"
-COUNT_WORDS_OPEN = re.compile(r"\(\s*(" + _SPELT + r")\s+words?\s+(?!\d{1,2}\s*\))(?!each\b[^A-Za-z()]*\))(?=[^()\s,;:\-–—])[^()]*\)(?=[^A-Za-z]*$)", re.I)
+COUNT_WORDS_OPEN = re.compile(r"\(\s*(" + _SPELT + r")\s+words?\s+(?!\d{1,2}\s*\))(?!each\b[^A-Za-z()]*\))(?!of\s+"
+                              + _SPELT + r"(?:\s+letters?)?\s*\))(?=[^()\s,;:\-–—])[^()]*\)(?=[^A-Za-z]*$)", re.I)
 COUNT_WORD_MISREAD = re.compile(r"\(\s*(" + _SPELT + r")\s+(?!words?\b)[A-Za-z][^()]*\)(?=[^A-Za-z]*$)", re.I)
 
 

@@ -1,15 +1,16 @@
 """A clued light that the bars or black squares shut off from every other light (`uncrossed`): the filer marks it from the typed
 grid, and the mark is refused where a light crosses it."""
-import _listener_page  # before any tool: it sets the media folder
-
 import copy
 
 import _calls
+import _path  # puts tools/ on sys.path
+import _listener_page  # before any tool: it sets the media folder
 import apply_solution
 import file_gale_listener as fgl
 import file_typed_pages as typed
 import groups
 import reconstruct_grid
+
 
 BARRED = "......\n......\nbbbbbb\nbbbbbb\n......\n......\n......\n"
 BLOCKED = "......\n......\n......\n######\n......\n######\n......\n......\n......\n"
@@ -34,6 +35,19 @@ def test_the_filer_marks_the_light_the_grid_shuts_off(tmp_path, monkeypatch):
     result, p = filed(tmp_path, monkeypatch)
     assert result.startswith("passes on Actions"), result
     assert walled(p) == [({"x": 0, "y": 3}, 6, "across", True)] and apply_solution.check_geometry(p) == []
+
+
+def test_a_light_its_group_clues_is_walled_off_too():
+    clues = {f"{n}-{way}": {"text": f"The {word}", "enumeration": str(size)} for (n, way, size), word in clued(BLOCKED)}
+    p = fgl.build({"number": 7, "name": "Listener Crossword No 7", "date": "1950-01-05", "source": {"url": "u"}, "clues": clues}, BLOCKED.split())
+    shut, other = (next(e for e in p["entries"] if (e["position"] == {"x": 0, "y": 4}) is at) for at in (True, False))
+    ids = [f"{e['number']}-{e['direction']}" for e in (other, shut)]
+    shut["clue"] = {"missing": True}
+    typed.wall_off(p)
+    assert walled(p) == []
+    other["group"] = shut["group"] = ids   # "38, 49. Which far outshone ...": the clue is both lights'
+    typed.wall_off(p)
+    assert walled(p) == [({"x": 0, "y": 4}, 6, "across", True)]
 
 
 def test_black_squares_shut_one_off_as_bars_do():
