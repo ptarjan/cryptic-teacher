@@ -41,6 +41,14 @@
    "words": "a three-word phrase which defines the words to be Playfair-coded into the forms at 1, 6, 32 and 33 across"
   }
  ],
+ "messages": [
+  {
+   "text": "THE FOUR SEASONS",
+   "kind": "alteration",
+   "direction": "across",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -68,8 +76,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 86 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "NODDLE",
+    "sure": 93,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "STEEP",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -82,6 +108,35 @@
    "clue": {
     "text": "Coded word",
     "enumeration": "6"
+   },
+   "solution": "EZEXNC",
+   "alteration": {
+    "from": "AUTUMN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coded word",
+       "at": 0,
+       "note": "the clue gives no wordplay: the word is found from the preamble's phrase and entered in Playfair code"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The code square is built on CHIMNEYSTALK, then B D F G O P Q R U V W X Z. The pairs AU, TU, MN become EZ, EX, NC.",
+     "definitionFit": "Autumn is the part of the year between summer and winter, one of the group the preamble's phrase describes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -95,6 +150,35 @@
    "clue": {
     "text": "Coded word",
     "enumeration": "6"
+   },
+   "solution": "ISMAAG",
+   "alteration": {
+    "from": "WINTER",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coded word",
+       "at": 0,
+       "note": "the clue gives no wordplay: the word is found from the preamble's phrase and entered in Playfair code"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the square built on CHIMNEYSTALK, the pairs WI, NT, ER become IS, MA, AG.",
+     "definitionFit": "Winter is the coldest part of the year, one of the group the preamble's phrase describes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -108,6 +192,57 @@
    "clue": {
     "text": "Heath, going round Ulster, could offer advice",
     "enumeration": "7"
+   },
+   "solution": "MONIOR",
+   "alteration": {
+    "from": "MONITOR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could offer advice",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 7,
+       "note": "going round means encircling, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heath",
+       "at": 0,
+       "gives": "MOOR",
+       "note": "a heath is an open stretch of wild land, a moor"
+      },
+      {
+       "words": "Ulster",
+       "at": 19,
+       "gives": "NI",
+       "note": "NI is the abbreviation for Northern Ireland, loosely called Ulster"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The politician Ted Heath, touring Northern Ireland, might have had some counsel to give.",
+     "walkthrough": "Edward Heath was Britain's prime minister in the early 1970s; here he is only open land. The wordplay gives the entry, one letter short of the defined word.",
+     "definitionFit": "To monitor once meant to act as an adviser, and one who admonishes or counsels is in a position to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heath"
+    }
    }
   },
   {
@@ -121,6 +256,51 @@
    "clue": {
     "text": "Police station returning beneficiary's money",
     "enumeration": "7"
+   },
+   "solution": "TANNA",
+   "alteration": {
+    "from": "THANNAH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Police station",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 15,
+       "note": "returning means coming back, so what it points at is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beneficiary's money",
+       "at": 25,
+       "gives": "ANNAT",
+       "note": "annat was a payment due from a church living, in Scotland to a dead minister's heirs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police station hands back cash belonging to someone who was left it.",
+     "walkthrough": "The defined word is Indian and has several spellings in Chambers; the longest fits the clue's count of seven.",
+     "definitionFit": "In India this is the local headquarters of the constabulary, a word borrowed from Hindi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
@@ -134,6 +314,65 @@
    "clue": {
     "text": "Name cheat sign's false — signing on back of cheque, as before?",
     "enumeration": "9"
+   },
+   "solution": "NDOSSING",
+   "alteration": {
+    "from": "ENDOSSING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "signing on back of cheque, as before?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "cheat",
+       "at": 5,
+       "gives": "DO",
+       "note": "to do someone is to cheat or swindle them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "false",
+         "at": 18,
+         "note": "something false is not in its true form, so the letters it goes with are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sign's",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swindler's bogus signature goes on the back of a cheque, just as it did last time.",
+     "walkthrough": "'As before' does not mean a second time: it marks an old spelling of the word for what one does to a cheque.",
+     "definitionFit": "To endoss is the obsolete form, used by Spenser, of the verb endorse, to write one's name on the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -147,6 +386,49 @@
    "clue": {
     "text": "Exhausted? A bit of sweetening is required",
     "enumeration": "6"
+   },
+   "solution": "EETE",
+   "alteration": {
+    "from": "EFFETE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhausted?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 11,
+       "note": "a bit of something is a portion of it, so a run of letters is taken from inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweetening",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worn out needs a little sugar to get going again.",
+     "walkthrough": "The hidden run is the entry, already missing its repeated letter.",
+     "definitionFit": "Something effete is worn out, its strength or vigour spent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -160,6 +442,58 @@
    "clue": {
     "text": "One leaving gets free jugs",
     "enumeration": "7"
+   },
+   "solution": "CLERS",
+   "alteration": {
+    "from": "COOLERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jugs",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 4,
+       "note": "leaving means going away, so something departs from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gets free",
+       "at": 12,
+       "gives": "CLEARS",
+       "note": "clears can mean gets free of, as a horse clears a fence"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one is the article a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody on the way out is handed complimentary pitchers.",
+     "walkthrough": "'Free jugs' looks like a giveaway of pitchers; both words belong to the prison, one to getting out and the other to being in.",
+     "definitionFit": "A cooler and a jug are both slang for a prison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jugs"
+    }
    }
   },
   {
@@ -173,6 +507,69 @@
    "clue": {
     "text": "Plant structures placed around outside of colleges",
     "enumeration": "9"
+   },
+   "solution": "THALLSES",
+   "alteration": {
+    "from": "THALLUSES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant structures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside of",
+       "at": 31,
+       "note": "outside of means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 24,
+         "note": "around can mean turned about, so the piece it goes with runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "placed",
+         "at": 17,
+         "gives": "SET",
+         "note": "set means placed, as in a stone set in a ring"
+        }
+       ]
+      },
+      {
+       "words": "colleges",
+       "at": 42,
+       "gives": "HALLS",
+       "note": "halls are university residences, and some colleges are called Hall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greenery has been set out round the edge of some university buildings.",
+     "walkthrough": "'Placed around outside of' reads as one phrase, but it holds a word to turn, the turning and then the container.",
+     "definitionFit": "A thallus is a plant body with no separate root, stem or leaf, as in seaweeds and lichens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -186,6 +583,43 @@
    "clue": {
     "text": "Folded up?",
     "enumeration": "7"
+   },
+   "solution": "CEASED",
+   "alteration": {
+    "from": "CREASED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Folded up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Folded up?",
+       "at": 0,
+       "note": "read it once of paper or cloth doubled over, and once of a business that has shut down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two readings differ by the omitted letter: paper folded up gives the full word, a firm that folded up gives what is entered.",
+     "definitionFit": "Paper or cloth that has been doubled over is left with a line, a crease, in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Folded"
+    }
    }
   },
   {
@@ -199,6 +633,72 @@
    "clue": {
     "text": "Name an obligation to follow spiritual Father endlessly?",
     "enumeration": "7"
+   },
+   "solution": "BAPTIE",
+   "alteration": {
+    "from": "BAPTISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 19,
+       "note": "to follow means to come behind, so this piece stands after the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 46,
+         "note": "endlessly means without its end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spiritual Father",
+         "at": 29,
+         "gives": "BAPU",
+         "note": "bapu is an Indian title for a spiritual father, famously given to Gandhi"
+        },
+        {
+         "gives": "U"
+        }
+       ]
+      },
+      {
+       "words": "an obligation",
+       "at": 5,
+       "gives": "TIE",
+       "note": "a tie can be a duty or bond that holds someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say what duty there might be to obey a holy man for ever.",
+     "walkthrough": "'Name' is a verb here. The capital in 'Father' suggests a priest, but the title is Indian.",
+     "definitionFit": "To christen a child is to give it a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -212,6 +712,49 @@
    "clue": {
     "text": "Son wants different tools for workshop",
     "enumeration": "9"
+   },
+   "solution": "TNONSAWS",
+   "alteration": {
+    "from": "TENONSAWS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tools for workshop",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 10,
+       "note": "different means changed from what it was, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Son wants",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy would like another set of equipment for his workbench.",
+     "walkthrough": "'Different' seems to describe the tools, but it acts on the words before it.",
+     "definitionFit": "They are fine-toothed hand implements a carpenter uses to cut joints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -225,6 +768,49 @@
    "clue": {
     "text": "With something to hold tends to topple",
     "enumeration": "7"
+   },
+   "solution": "NSTED",
+   "alteration": {
+    "from": "ANSATED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With something to hold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to topple",
+       "at": 29,
+       "note": "to topple is to fall over, so the letters it goes with tumble into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tends",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anything carrying a load is inclined to fall over.",
+     "walkthrough": "'With something to hold' seems to describe a person whose hands are full; it is the object that offers something to be held by.",
+     "definitionFit": "An object described this way has a handle, from the Latin ansa."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -238,6 +824,50 @@
    "clue": {
     "text": "Small lump returns — it's only a trifle",
     "enumeration": "5"
+   },
+   "solution": "TRAW",
+   "alteration": {
+    "from": "STRAW",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only a trifle",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 11,
+       "note": "returns means comes back, so what it goes with is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Small lump",
+       "at": 0,
+       "gives": "WART",
+       "note": "a wart is a small hard growth on the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little swelling has come back, but it is nothing to worry about.",
+     "definitionFit": "Something not worth a straw has next to no value, so the word stands for a thing of no importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -251,6 +881,50 @@
    "clue": {
     "text": "Flexible tiles which can produce revolutionary art shape",
     "enumeration": "9"
+   },
+   "solution": "PERAHATS",
+   "alteration": {
+    "from": "OPERAHATS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flexible tiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can produce revolutionary",
+       "at": 21,
+       "note": "something revolutionary overturns the old order, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "art shape",
+       "at": 47
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bendy ceramic squares let an artist make a startling new form.",
+     "walkthrough": "'Tile' is old British slang for a hat, so nothing here belongs on a wall or floor.",
+     "definitionFit": "These are collapsible top hats, sprung so that they fold flat, and a tile is slang for a hat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tiles"
+    }
    }
   },
   {
@@ -264,6 +938,49 @@
    "clue": {
     "text": "A dame in a frenzy",
     "enumeration": "6"
+   },
+   "solution": "MAEAD",
+   "alteration": {
+    "from": "MAENAD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dame in a frenzy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a frenzy",
+       "at": 7,
+       "note": "in a frenzy means wildly agitated, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dame",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lady has lost all control of herself.",
+     "walkthrough": "The whole clue does both jobs: it describes the woman and also spells out the entry.",
+     "definitionFit": "She was a female follower of Bacchus, god of wine, given to ecstatic raving."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -277,6 +994,67 @@
    "clue": {
     "text": "Force in middle of match shown by Hunter",
     "enumeration": "7"
+   },
+   "solution": "TORION",
+   "alteration": {
+    "from": "TORSION",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "shown by",
+       "at": 25,
+       "note": "shown by sets one piece next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 9,
+         "note": "the middle of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "match",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "Hunter",
+       "at": 34,
+       "gives": "ORION",
+       "note": "Orion is the giant hunter of Greek myth, now a constellation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Halfway through the game, a player named Hunter puts on a display of strength.",
+     "walkthrough": "Norman Hunter was a famously hard English footballer of the time; the hunter needed is in the night sky.",
+     "definitionFit": "It is the twisting kind of strain, as when one end of a rod is turned against the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hunter"
+    }
    }
   },
   {
@@ -290,6 +1068,35 @@
    "clue": {
     "text": "Coded word",
     "enumeration": "6"
+   },
+   "solution": "BWPNCR",
+   "alteration": {
+    "from": "SPRING",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coded word",
+       "at": 0,
+       "note": "the clue gives no wordplay: the word is found from the preamble's phrase and entered in Playfair code"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the square built on CHIMNEYSTALK, the pairs SP, RI, NG become BW, PN, CR.",
+     "definitionFit": "Spring is the part of the year when plants begin to grow, one of the group the preamble's phrase describes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -303,6 +1110,35 @@
    "clue": {
     "text": "Coded word",
     "enumeration": "6"
+   },
+   "solution": "EWTTAG",
+   "alteration": {
+    "from": "SUMMER",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Coded word",
+       "at": 0,
+       "note": "the clue gives no wordplay: the word is found from the preamble's phrase and entered in Playfair code"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the square built on CHIMNEYSTALK, the pairs SU, MM, ER become EW, TT, AG; a double letter takes the letter below it twice.",
+     "definitionFit": "Summer is the warmest part of the year, one of the group the preamble's phrase describes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -316,6 +1152,50 @@
    "clue": {
     "text": "Insects stop me getting up",
     "enumeration": "6"
+   },
+   "solution": "EMMETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "getting up",
+       "at": 16,
+       "note": "getting up means rising, so in a down clue the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "stop",
+         "at": 8,
+         "gives": "STEM",
+         "note": "to stem a flow is to stop it"
+        },
+        {
+         "words": "me",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bugs keep someone from rising out of bed.",
+     "definitionFit": "This is an old dialect word for ants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -329,6 +1209,63 @@
    "clue": {
     "text": "Girdle enabling woman to hold in top of nylons",
     "enumeration": "4"
+   },
+   "solution": "ZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girdle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enabling",
+       "at": 7,
+       "note": "enabling lets the named piece do the holding that comes next"
+      },
+      {
+       "text": "to hold in",
+       "at": 22,
+       "note": "to hold in means to contain, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 16,
+       "gives": "ZOE",
+       "note": "Zoe is a woman's name"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 33,
+         "note": "the top of a word in a down clue is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nylons",
+         "at": 40
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of underwear keeps a lady's stockings from slipping.",
+     "walkthrough": "'Girdle' looks like a corset, but it is a belt in an older and wider sense.",
+     "definitionFit": "In poetry and in Latin a zone is a belt worn round the waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Girdle"
+    }
    }
   },
   {
@@ -342,6 +1279,74 @@
    "clue": {
     "text": "Women losing head meddle without hesitation — to impress",
     "enumeration": "7"
+   },
+   "solution": "ENSTAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to impress",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing head",
+         "at": 6,
+         "note": "losing head means the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Women",
+         "at": 0,
+         "gives": "HENS",
+         "note": "hen is slang for a woman, as in a hen party"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 25,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meddle",
+         "at": 18,
+         "gives": "TAMPER",
+         "note": "to tamper with something is to meddle with it"
+        },
+        {
+         "words": "hesitation",
+         "at": 33,
+         "gives": "ER",
+         "note": "er is a sound made when hesitating"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Panicking ladies interfere at once, hoping to be admired.",
+     "walkthrough": "'Impress' is meant physically, not as winning admiration.",
+     "definitionFit": "To press a mark into a surface, as with a die, is what both verbs mean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impress"
+    }
    }
   },
   {
@@ -355,6 +1360,34 @@
    "clue": {
     "text": "Characteristic of Father William: fellow could stand on …",
     "enumeration": "6"
+   },
+   "solution": "NODDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Characteristic of Father William: fellow could stand on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Characteristic of Father William: fellow could stand on",
+       "at": 0,
+       "note": "in Lewis Carroll's verse, old Father William incessantly stands upside down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'You are old, Father William' is recited by Alice in Wonderland; the young man in it asks why he keeps balancing upside down at his age.",
+     "definitionFit": "It is an informal word for the head, which is what Carroll's old man balanced on."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -368,6 +1401,54 @@
    "clue": {
     "text": "Sort of MP who'd be 9 if he lost his seat",
     "enumeration": "12"
+   },
+   "solution": "CROSSBENCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of MP",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "who'd be",
+       "at": 11,
+       "note": "who'd be says what remains in a certain case, here with a piece absent"
+      },
+      {
+       "text": "if he lost",
+       "at": 22,
+       "note": "if he lost something, he must have it now, so the lost piece sits inside what would be left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 20,
+       "gives": "CROSSER",
+       "note": "the answer at 9 down means more cross"
+      },
+      {
+       "words": "his seat",
+       "at": 33,
+       "gives": "BENCH",
+       "note": "a bench is a long seat, and members of parliament sit on them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician would drop to number nine if voters threw him out.",
+     "walkthrough": "The figure points to the clue at 9, not to a number. Losing 'his seat' means losing the furniture, not an election.",
+     "definitionFit": "In the British parliament this is a member who sits apart from both the government and the opposition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seat"
+    }
    }
   },
   {
@@ -381,6 +1462,58 @@
    "clue": {
     "text": "In flood, 'ero gets drowned — you need body for examination",
     "enumeration": "12"
+   },
+   "solution": "INSPECTORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body for examination",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gets drowned",
+         "at": 15,
+         "note": "something drowned is engulfed, so one piece is swallowed by another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flood",
+         "at": 3,
+         "gives": "SPATE",
+         "note": "a spate is a sudden flood in a river"
+        },
+        {
+         "words": "'ero",
+         "at": 10,
+         "gives": "ECTOR",
+         "note": "Hector was the Trojan hero; as 'hero' has dropped its h, so does he"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave Cockney dies in rising water and the coroner wants the corpse.",
+     "walkthrough": "The missing h in ''ero' is a Cockney accent, and it tells you to treat the hero's name the same way. The 'body' is a group of people.",
+     "definitionFit": "It is an official group of people who go round checking on schools, factories and the like."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -394,6 +1527,46 @@
    "clue": {
     "text": "British lags aim somehow to produce them",
     "enumeration": "8"
+   },
+   "solution": "MAILBAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British lags aim somehow to produce them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 17,
+       "note": "somehow means in one way or another, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "words": "lags aim",
+       "at": 8
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Convicts in the UK are trying to make something or other.",
+     "walkthrough": "'Lags' is British slang for convicts, whose traditional prison work was sewing these. The whole clue is both wordplay and definition.",
+     "definitionFit": "Sewing sacks for the Post Office was the standard labour of British convicts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "lags"
+    }
    }
   },
   {
@@ -407,6 +1580,42 @@
    "clue": {
     "text": "Something stuck on end of letter to Mark?",
     "enumeration": "5"
+   },
+   "solution": "ANNEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something stuck on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "end of letter to Mark",
+       "at": 19,
+       "gives": "ANNE",
+       "note": "Princess Anne was married to Captain Mark Phillips when this appeared, so she might sign off a note to him"
+      },
+      {
+       "words": "end of letter to Mark",
+       "at": 19,
+       "gives": "X",
+       "note": "a loving letter closes with a cross, standing for a kiss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stamp or a seal has been added at the close of a note to a friend.",
+     "walkthrough": "The capital in 'Mark' matters: it is a man's name, not a mark on paper. The close of a loving letter is a signature and a cross for a kiss.",
+     "definitionFit": "It is a part added to a building or a document, so an attachment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -420,6 +1629,53 @@
    "clue": {
     "text": "A troubled reign with Queen less serene",
     "enumeration": "7"
+   },
+   "solution": "ANGRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less serene",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 2,
+         "note": "troubled means disturbed, so the letters are put out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reign",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "Queen",
+       "at": 22,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch's time on the throne is stormy and she is losing her calm.",
+     "definitionFit": "Someone in a worse temper is not so calm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,6 +1689,47 @@
    "clue": {
     "text": "There's a fish around fool boasted",
     "enumeration": "6"
+   },
+   "solution": "GASSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boasted",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 15,
+       "note": "around means on both sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 10,
+       "gives": "GED",
+       "note": "ged is a Scots and northern word for the pike"
+      },
+      {
+       "words": "fool",
+       "at": 22,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot bragged that fish were swimming all about.",
+     "definitionFit": "To gas is slang for talking at length, often in a bragging way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -446,6 +1743,39 @@
    "clue": {
     "text": "Hun, later converted, becoming a German Protestant?",
     "enumeration": "8"
+   },
+   "solution": "LUTHERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a German Protestant?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted, becoming",
+       "at": 11,
+       "note": "converted means changed into another form, so the letters are rearranged becoming says that the letters turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hun, later",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of Attila's men has a change of faith and joins a reformed church.",
+     "definitionFit": "This is a follower of Martin, the leader of the Reformation in Germany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
@@ -459,6 +1789,49 @@
    "clue": {
     "text": "Fellow overlooking Olde Bath? There's a breeze there",
     "enumeration": "7"
+   },
+   "solution": "CATSPAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a breeze",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overlooking",
+       "at": 7,
+       "note": "overlooking means having a view from above, so in a down clue one piece stands on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fellow",
+       "at": 0,
+       "gives": "CAT",
+       "note": "cat is jazz slang for a man"
+      },
+      {
+       "words": "Olde Bath",
+       "at": 19,
+       "gives": "SPAW",
+       "note": "Bath is an English spa town, and 'Olde' asks for the old spelling of spa"
+      }
+     ]
+    },
+    "spelling": "CAT'SPAW",
+    "explanation": {
+     "surface": "Somebody with a view over the ancient city of Bath feels a pleasant wind.",
+     "walkthrough": "The spelling 'Olde' is the hint that an old spelling is wanted.",
+     "definitionFit": "At sea this is a light wind that ruffles small patches of water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
    }
   },
   {
@@ -472,6 +1845,48 @@
    "clue": {
     "text": "Sailor's entering narrow passage — such a night might help",
     "enumeration": "7"
+   },
+   "solution": "STARLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a night might help",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 9,
+       "note": "entering means going in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "narrow passage",
+       "at": 18,
+       "gives": "SLIT",
+       "note": "a slit is a narrow opening"
+      },
+      {
+       "words": "Sailor's",
+       "at": 0,
+       "gives": "TAR",
+       "note": "a tar is an old word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mariner steers into a tight channel, glad of a clear sky.",
+     "walkthrough": "'Such a night' stands for the kind of night the answer describes, one on which a sailor can see and steer.",
+     "definitionFit": "This describes a clear night sky that gives some light to steer by."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
@@ -485,6 +1900,71 @@
    "clue": {
     "text": "Almost constrain boss, almost render powerless",
     "enumeration": "6"
+   },
+   "solution": "BENUMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "render powerless",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite all, so a last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "constrain",
+         "at": 7,
+         "gives": "BEND",
+         "note": "to bend someone to your will is to constrain them"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 23,
+         "note": "almost means not quite complete, so again a last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boss",
+         "at": 17,
+         "gives": "UMBO",
+         "note": "an umbo is the boss, or raised knob, at the centre of a shield"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers come close to holding the manager back and leaving the poor soul helpless.",
+     "walkthrough": "The 'boss' is part of a shield, not a manager.",
+     "definitionFit": "To take away feeling, as cold does to the fingers, is to leave a limb unable to act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boss"
+    }
    }
   },
   {
@@ -498,6 +1978,41 @@
    "clue": {
     "text": "At home, lodge somewhere in Devon",
     "enumeration": "6"
+   },
+   "solution": "INSTOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "somewhere in Devon",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "At home",
+       "at": 0,
+       "gives": "IN",
+       "note": "in means at home"
+      },
+      {
+       "words": "lodge",
+       "at": 9,
+       "gives": "STOW",
+       "note": "to stow is to put or lodge something in a place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a cottage to live in down in the south-west of England.",
+     "walkthrough": "Devon is a county in south-west England.",
+     "definitionFit": "It is a seaside village where the rivers Taw and Torridge meet, on the north coast of that English county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lodge"
+    }
    }
   },
   {
@@ -511,6 +2026,47 @@
    "clue": {
     "text": "Oscillating so far on flight",
     "enumeration": "6"
+   },
+   "solution": "ASWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oscillating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down clue, a piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so far",
+       "at": 12,
+       "gives": "AS",
+       "note": "as can mean to such an extent, so far"
+      },
+      {
+       "words": "flight",
+       "at": 22,
+       "gives": "WING",
+       "note": "wing can mean flight, as in to take wing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The plane has been rocking from side to side since take-off.",
+     "definitionFit": "Something moving to and fro like a pendulum is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -524,6 +2080,30 @@
    "clue": {
     "text": "To fall precipitously — like Goliath once?",
     "enumeration": "5"
+   },
+   "solution": "STEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To fall precipitously",
+      "at": 0,
+      "meaning": "Chambers has a verb for ground that drops away sharply, like a cliff"
+     },
+     {
+      "text": "like Goliath once?",
+      "at": 24,
+      "meaning": "Goliath was the giant killed by David, and 'once' marks an old word for lofty"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone topples headlong, as the giant did when David's stone struck.",
+     "walkthrough": "'Once' does double duty in the story, but its job is to flag an obsolete sense: very tall.",
+     "definitionFit": "As a verb it means to drop sharply like a cliff; as an adjective it formerly meant high or towering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -537,6 +2117,53 @@
    "clue": {
     "text": "A friend of animals clipped a wild ox",
     "enumeration": "4"
+   },
+   "solution": "ANOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wild ox",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "clipped",
+         "at": 20,
+         "note": "clipped means cut short, so a letter comes off the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "friend of animals",
+         "at": 2,
+         "gives": "NOAH",
+         "note": "Noah saved the animals from the Flood in his ark"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal lover gave a shaggy beast a haircut.",
+     "definitionFit": "It is a small wild member of the cattle family found in Sulawesi, Indonesia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clipped"
+    }
    }
   }
  ]
