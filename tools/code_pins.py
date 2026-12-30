@@ -446,4 +446,8 @@ STANDS = {
     # which two typed rows file. So no read or join changes. The keys named are those the results stand under.
     "bb6e9c17b067e2c0": "920390185d31ad2c",  # the readKey: laptop_ocr.read_key, warm_first
     "9d7a0cd85658d737": "4f6ab13852d0ea72",  # file_gale_listener's join_key
+    # puzzle_integrity asks added_blocks_faults of a puzzle: it says nothing of one without `blocksToAdd`, which only typed pages file.
+    # So no read or join changes. The keys named are those the results stand under.
+    "c8a3cdfdd96bdeb5": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
+    "2bf77824361d92d0": "f6f79eb42c00968b",  # file_gale_listener's join_key
 }

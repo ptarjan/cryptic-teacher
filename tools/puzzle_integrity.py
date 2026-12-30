@@ -2522,6 +2522,7 @@ def check_extra_cells(puzzle, flags):
     if "finish" in puzzle:
         flags.extend(("CELLS", pid, why) for why in finish_faults(puzzle, letters))
     flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle))
+    flags.extend(("CELLS", pid, why) for why in added_blocks_faults(puzzle))
     if "noNumbers" in puzzle and "squareLabels" in puzzle:
         flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))
     for p in puzzle.get("printed") or []:
