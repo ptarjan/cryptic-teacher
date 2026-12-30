@@ -11,6 +11,12 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # Answers laid in halves, by a heading's code, with one group of letters or blanks to a square (full_squares,
+    # heading_code, preamble_grants, and puzzle_integrity's step halving), and listed routes put right (listed_routes):
+    # asked only of a puzzle whose preamble says so, of its fill, or with lightPaths listed, which only typed pages file.
+    # So no read or join changes. The keys named are those the results stand under.
+    "1820c319319d5dca": "fe2a2678a2cff32f",  # the readKey: laptop_ocr.read_key, warm_first
+    "635bc3557ede0878": "f3a74658eacde4d0",  # file_gale_listener's join_key
     # The alphabet a Listener's title names (source_rows.alphabet_titled, through puzzle_write.prepared and
     # puzzle_integrity.check_alphabet): asked only of a page titled Greek, and the writer sets the key before the check
     # asks for it. So no read or join changes. The keys named are those the results stand under.

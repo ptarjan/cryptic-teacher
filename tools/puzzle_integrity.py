@@ -3438,7 +3438,7 @@ def check_alphabet(puzzle, flags):
     that puts figures or symbols there. A Listener whose title is that language has the key (source_rows.alphabet_titled), before
     a solve is spent on answers its file would refuse."""
     if "alphabet" not in puzzle:
-        if series_meta.of(puzzle) == "listener" and (named := alphabet_titled(puzzle)):
+        if (named := alphabet_titled(puzzle)) and series_meta.of(puzzle) == "listener":
             flags.append(("SHAPE", puzzle.get("id"), f"the title says the answers are in {named}: file alphabet: {named!r}"))
         return
     pid = puzzle.get("id")
