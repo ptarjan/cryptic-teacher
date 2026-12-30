@@ -21,7 +21,8 @@ here releases it, and the correction of the grid (the puzzle's hash moves) relea
 measured to print asymmetric grids from their own source are exempt (ASYMMETRIC_SERIES); a barred grid is not held.
 A puzzle whose file says `asymmetric: true` (its printed grid is itself lopsided, confirmed from the page) is not
 held either, and failed_inputs.due releases its held record at once. puzzle_write.write_puzzle_file keeps the
-attribute across a rewrite of the same grid (carry()).
+attribute across a rewrite of the same grid (carry()). Nor is a grid the printed counts and numbers prove light
+by light (pinned()).
 """
 import json
 import re
@@ -110,7 +111,7 @@ def broken(puzzle):
 def held(puzzle):
     """The reason the burn must not send this puzzle to the model, else None."""
     bad = broken(puzzle)
-    if not bad:
+    if not bad or pinned(puzzle):
         return None
     return HELD.format(n=len(bad), x=bad[0][0], y=bad[0][1])
 
@@ -195,6 +196,42 @@ def mend(puzzle):
     if not [1 for e, n in zip(entries, new) if (e["position"], e["length"]) != (n["position"], n["length"])]:
         return None, "no light changes"
     return dict(puzzle, entries=new), None
+
+
+def pinned(puzzle):
+    """Whether the print itself proves this grid, lopsided or not: the stored numbers are the grid's own, every
+    light is clued, and every light is as long as its printed count (a bare "See N" tail that prints none is
+    covered by the head's count, which sums the head and its tails). A cell lost or gained by the scan shortens, splits or joins a light.
+    A count filled from the grid (`countFrom: grid`) proves nothing."""
+    from clue_text import SEE_NUMBER, SEE_WORD, see_number, see_numeral, see_one
+
+    bare_see = re.compile(rf"\(?\s*{SEE_WORD}\s*({SEE_NUMBER}|[lI])\s*(across|down|ac|dn|a|d)?\.?\s*\)?$", re.I)
+
+    cols, rows, white = grid_of(puzzle)
+    entries = puzzle["entries"]
+    lights = [{k: e[k] for k in ("number", "direction", "position", "length")} for e in entries]
+    if relight(lights, white, cols, rows)[0] != lights:
+        return False
+
+    def see(e):
+        if enum_total(e) == e["length"]:  # "See 9 (3)" counts itself
+            return None
+        return bare_see.match(see_one(see_numeral((e.get("clue") or {}).get("text") or "")).strip())
+
+    linked = {}  # (head number, direction) -> the letters its tails hold
+    for tail in entries:
+        ref = see(tail)
+        if not ref:
+            continue
+        heads = [h for h in entries if h["number"] == see_number(ref[1]) and not see(h)
+                 and h["direction"].startswith((ref[2] or "")[:1].lower()) and (enum_total(h) or 0) > h["length"]]
+        if len(heads) != 1:
+            return False
+        key = (heads[0]["number"], heads[0]["direction"])
+        linked[key] = linked.get(key, 0) + tail["length"]
+    return all(see(e) or ((e.get("clue") or {}).get("countFrom") != "grid"
+                          and enum_total(e) == e["length"] + linked.get((e["number"], e["direction"]), 0))
+               for e in entries)
 
 
 def main(argv):

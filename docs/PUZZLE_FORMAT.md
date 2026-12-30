@@ -420,6 +420,8 @@ or from a blog post's picture of the grid that its answers fill (`tools/post_pic
 that rule at once, and the grid solver may take its one unique grid with no symmetry (`tools/times_grids.py`; a
 clues-only record may say it too). A rewrite of the same grid keeps it (`grid_halfturn.carry`); it is refused on a
 half-turn symmetric grid (`puzzle_integrity.check_asymmetric`).
+A lopsided grid whose numbers are its own and whose every light is as long as its printed count is not held either,
+with no flag (`grid_halfturn.pinned`; a count with `countFrom: "grid"` proves nothing).
 
 A page of a diagram and a preamble with no clue at all (Listeners 1489, 1572) files `noClueList: true`: each entry's clue is `"lines": []`,
 as a light no clue is printed for, there is no `offGrid`, and the preamble says what every light holds. A ring read from no told start is

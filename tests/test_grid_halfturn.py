@@ -57,6 +57,22 @@ bare = [entry(1, "across", 0, 0, 5), entry(4, "across", 0, 2, 5), entry(5, "acro
         entry(1, "down", 0, 0, 4), entry(2, "down", 2, 0, 5), entry(3, "down", 4, 0, 5)]
 check("no counts: 3-down would lose its first cell", None, g.mend(puzzle(bare))[1])
 
+# Lopsided, but every light is as long as its printed count and the numbers are the grid's own: the print's grid.
+counted = [dict(e) for e in CUT]
+counted[2] = entry(5, "across", 1, 4, 4, "4")
+counted[3] = entry(1, "down", 0, 0, 4, "4")
+check("lopsided as its counts print it", None, g.held(puzzle(counted)))
+filled = [dict(e) for e in counted]
+filled[3] = dict(filled[3], clue=dict(filled[3]["clue"], countFrom="grid"))
+check("a count filled from the grid proves nothing", True, bool(g.held(puzzle(filled))))
+# 3-down's letters run on into 5-across: the head prints the sum, the tail only "See 3".
+linked = [dict(e) for e in counted]
+linked[5] = entry(3, "down", 4, 0, 5, "9")
+linked[2] = dict(entry(5, "across", 1, 4, 4), clue={"text": "See 3 down"})
+check("a See tail counted by its head", None, g.held(puzzle(linked)))
+linked[5] = entry(3, "down", 4, 0, 5, "8")
+check("a head whose count does not cover the tail", True, bool(g.held(puzzle(linked))))
+
 # `asymmetric: true` in the puzzle's own file (its printed grid is lopsided): not held.
 import json
 import tempfile
