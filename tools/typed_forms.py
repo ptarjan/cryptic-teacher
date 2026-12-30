@@ -345,6 +345,74 @@ def untabled(folders, stem, into, table):
     return out
 
 
+def running_parts(text):
+    """[(heading, words, {letters before a line end: how many ends})] of a reader's .loose file that is all running text
+    under a SETTING, its paragraphs and " / " line ends taken as one; None where a line is a clue or has a label."""
+    parts, heading, setting = [], None, None
+    for line in filter(None, map(str.strip, text.splitlines())):
+        if m := SETTING.match(line):
+            setting = m[1]
+        elif m := HEADING.match(line):
+            heading = m[1]
+            parts.append((heading, [], {}))
+        elif not setting or not (m := re.fullmatch(r"=\s*([^\s\[<].*)", line)):
+            return None
+        else:
+            if not parts:
+                parts.append((None, [], {}))
+            _, words, ends = parts[-1]
+            if words:
+                ends.setdefault(len(squashed("".join(words))), 1)
+            for word in m[1].split():
+                if word in ("/", "//"):
+                    ends[len(squashed("".join(words)))] = len(word)
+                else:
+                    words.append(word)
+    return parts or None
+
+
+def rejoined(sides, stem, into):
+    """`sides` (each {reader: folder}) with the .loose files of page `stem` that differ only in where running text breaks
+    its lines rewritten alike: a paragraph under each heading, a line end where every reader has one. Such a folder is a
+    copy under `into`. A word, heading or mark that differs leaves them all as typed, for the readers' check to hold."""
+    texts = {(k, name): (folder / f"{stem}.loose").read_text(encoding="utf-8") for k, side in enumerate(sides)
+             for name, folder in side.items() if (folder / f"{stem}.loose").exists()}
+    read = {key: running_parts(text) for key, text in texts.items()}
+    if len(read) < 2 or not all(read.values()):
+        return sides
+
+    def said(parts):
+        return [(heading, re.sub(r" *(['\"]) *", r"\1", dashes.normal(quotes.straight(" ".join(words))))) for heading, words, _ in parts]
+    # a stroke every reader types where no verse is said may be the page's own
+    slashed = [None if re.search(r"^##\s*verse", t, re.I | re.M) else set(re.findall(r"(\S+) /+ (\S+)", t)) for t in texts.values()]
+    if None not in slashed and set.intersection(*slashed):
+        return sides
+    first, *others = read.values()
+    if any(said(o) != said(first) for o in others)\
+            or len({(tuple(quotes.straight(t).split())) for t in texts.values()}) == 1:
+        return sides
+    out = [dict(side) for side in sides]
+    for (k, name), parts in read.items():
+        lines = ["## verse"]
+        for at, (heading, words, _) in enumerate(parts):
+            theirs = [p[at][2] for p in read.values()]
+            kept = {n: min(t[n] for t in theirs) for n in theirs[0] if all(n in t for t in theirs)}
+            line, count = [], 0
+            for i, word in enumerate(words):
+                count += len(squashed(word))
+                line.append(word)
+                # the end stands before the next word with a letter: marks alone ("...") stay on their line
+                if count in kept and i + 1 < len(words) and squashed(words[i + 1]):
+                    line.append("/" * kept[count])
+            lines += [*([f"# {heading}"] if heading else []), "= " + " ".join(line)]
+        folder = out[k][name] = into / str(k) / str(name)
+        folder.mkdir(parents=True, exist_ok=True)
+        for path in sides[k][name].glob(f"{stem}.*"):
+            (folder / path.name).write_bytes(path.read_bytes())
+        (folder / f"{stem}.loose").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
 def agreed(typings, one_reader):
     """({what: value} that two or more of `typings`, and more than half, hold alike, None), or (None, why). With
     `one_reader` one alone is taken."""

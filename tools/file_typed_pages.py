@@ -3824,21 +3824,32 @@ def paired_brackets(puzzle, by):
             clue["pairedCount"] = True
 
 
+def typist(reader):
+    """The model a reader's folder is named for ("opus", "sonnet" of "sonnet56marks"), or None."""
+    m = re.match(r"(?:look )?(opus|sonnet|haiku|fable)(?![a-z])", str(reader).casefold())
+    return m and m.group(1)
+
+
 def printed_twice(puzzle, typings):
     """Mark `printedTwice` on lights of one list filed with the same words where the typing itself prints them twice: a
     reader typed those words on each of the lights, each with a count of its own (Listener 1309 clues foods by their
     region alone, "China" (8) and "China" (5)). `typings`: {reader: {light: (text, count)}}. One line read onto two lights
-    carries one count with it, so like counts, or none, mark nothing. Without the mark the write is refused as that."""
+    carries one count with it, so like counts, or none, mark nothing by one reader alone. Two readers of different models
+    (typist) who each typed the words on every one of the lights, with the same count at each, or none, saw the page
+    print them there ("Title (12)" at 19 and 54). Without the mark the write is refused as one line read twice."""
     by = {held_copies.light_of(e): e for e in puzzle["entries"]}
     for ids in source_rows.duplicated_clues(puzzle["entries"], one_list=True, counts=False):
         words = clue_words(by[ids[0]]["clue"]["text"])
-        for typing in typings.values():
+        whole = {}
+        for reader, typing in typings.items():
             said = [typing[i] for i in ids if i in typing and clue_words(typing[i][0]) == words]
-            counts = {count for _, count in said if count}
-            if len(said) == len(ids) == len(counts):
-                for i in ids:
-                    by[i]["clue"]["printedTwice"] = True
-                break
+            if len(said) == len(ids):
+                whole[reader] = tuple(count or None for _, count in said)
+        apart = any(None not in counts and len(set(counts)) == len(ids) for counts in whole.values())
+        if apart or any(whole[a] == whole[b] and typist(a) and typist(b) and typist(a) != typist(b)
+                        for a, b in itertools.combinations(whole, 2)):
+            for i in ids:
+                by[i]["clue"]["printedTwice"] = True
 
 
 def printed_repeats(puzzle, by, readers):
@@ -4827,8 +4838,13 @@ def label_tails(laid, own, clues, cells):
         # a bare number is the light of the head's direction, as label_groups() reads it. A join whose reader lost the
         # head clue cites nothing, so it holds no such light: the label both typings set still says it. Not where our reading
         # links the head to other lights: the two disagree. A link of ours holding only some of them lost the rest
-        unlisted = unlisted_tails(head, clues, cells) if head in cells and not count else None
-        if unlisted and (any(((own.get(k) or {}).get("text") or "").strip() for k in unlisted)
+        # A pointer of ours back at the head is no words of the tail's own ("36D See 22A." under "(22, 14, 36D)")
+        each = own_counts(head, text, count)
+        unlisted = unlisted_tails(head, clues, cells) if head in cells and (each or not count) else None
+        ours = {k: ((own.get(k) or {}).get("text") or "", None) for k in unlisted or ()}
+        if unlisted and each:
+            unlisted = None if any(ours[k][0].strip() and not points_at(k, head, ours) for k in unlisted) else unlisted
+        elif unlisted and (any(t.strip() and not points_at(k, head, ours) for k, (t, _) in ours.items())
                          or not (all(k in own for k in unlisted)
                                  or tails == unlisted and set((own.get(head) or {}).get("group") or ()) <= {head, *unlisted})):
             unlisted = None
@@ -4838,7 +4854,7 @@ def label_tails(laid, own, clues, cells):
         clued = self_clued({head: [head, *tails]}, clues, cells).get(head, ()) if tails and not count else ()
         if clued:
             back = all(k in clued or points_at(k, head, clues) for k in tails)
-        if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
+        if tails and (each or sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
                       back or (unlisted and tails == unlisted) or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             words = unlabelled(head, text)[0]
             if (back or count) and (m := CHAINED.match(words)) and "s" not in m.group():
@@ -4865,6 +4881,16 @@ def label_tails(laid, own, clues, cells):
                 laid[tail] = {"text": mine, "ours": True}
             elif not mine or m or held_copies.words(mine)[:len(said := held_copies.words(laid[head]["text"]))] == said:
                 laid[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
+
+
+def own_counts(head, text, count):
+    """Whether `count` gives each light of the LABEL of `head`'s clue `text` a count of its own, semicolons between them
+    ("(1, 33) ... (7;7)"): the page says so itself that the label's lights share the clue, whatever squares they fill
+    (a page whose answers are altered before entry: the check of the counts judges them, not the link)."""
+    if not labelled(head, text):
+        return False
+    lights = len(re.findall(r"\d+", LABEL.match(text).group(1)))
+    return lights > 1 and bool(re.fullmatch(r"\d{1,2}(?:\s*;\s*\d{1,2})+", count or "")) and count.count(";") + 1 == lights
 
 
 def unlisted_tails(head, clues, cells):
@@ -7385,6 +7411,10 @@ def main(argv=None):
                 key = pid if dirs is pages else stem_of[pid]
                 if key in dirs:
                     dirs[key] = typed_forms.untabled(dirs[key], stem_of[pid], Path(plain_pages.name) / f"{pid}.{which}", table)
+        pages[pid], looks = typed_forms.rejoined([pages[pid], looks_of.get(stem_of[pid], {})], stem_of[pid],
+                                                 Path(plain_pages.name) / f"{pid}.joined")
+        if looks:
+            looks_of[stem_of[pid]] = looks
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
