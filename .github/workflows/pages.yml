@@ -2,6 +2,8 @@
 # by tools/build_seo_pages.py" block is committed. It is written here, on a
 # clean checkout, and handed to Pages. The smoke test is not run here
 # (tests.yml runs it on the same push), and a broken test never blocks a deploy.
+# What does: a puzzle that does not open in the built site (tools/site_opens.js),
+# a broken link, a failed annotation check.
 name: Build and deploy the site
 
 # A push to master starts this workflow unless it changes only the burn's puzzle
@@ -340,7 +342,7 @@ jobs:
         run: |
           bash tools/cache_bg.sh wait restore gz
           python3 tools/stage_site.py --list "$RUNNER_TEMP/site.list"
-      # Both read every published page and write nothing the archive holds, so
+      # They read the published files and write nothing the archive holds, so
       # they run in the background beside Archive and Upload. Wait for the site
       # checks collects them before the deploy, so a broken link ships nothing.
       - name: Start the site checks
@@ -350,6 +352,8 @@ jobs:
           bash tools/bg_job.sh start links python3 tools/stage_site.py --check "$RUNNER_TEMP/site.list"
           bash tools/bg_job.sh start indexnow \
             python3 tools/indexnow.py changed . .indexnow/words.json indexnow-urls.txt "$RUNNER_TEMP/site.list"
+          # Puzzles opened in a real Chrome off the listed files: a page that cannot draw them ships nothing.
+          bash tools/bg_job.sh start opens node tools/site_opens.js "$RUNNER_TEMP/site.list"
           # What fills the artifact, printed by Wait for the site checks; it
           # gates nothing.
           bash tools/bg_job.sh start size python3 tools/site_size.py "$RUNNER_TEMP/site.list"
@@ -505,7 +509,7 @@ jobs:
           BG_JOB_TIMEOUT: 300
         run: |
           rc=0
-          bash tools/bg_job.sh wait indexnow links || rc=$?
+          bash tools/bg_job.sh wait opens indexnow links || rc=$?
           bash tools/bg_job.sh wait size || echo "the size report failed; it gates nothing"
           exit "$rc"
       # validate and, in a full check, every annotate shard (tools/wait_for_build.py).
