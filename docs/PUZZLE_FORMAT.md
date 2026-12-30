@@ -321,7 +321,9 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   `count`, if the preamble says how many squares there are, the list matches. Where the preamble leaves it to the message its clues
   spell, the words are that message's (`messages`, Listener 3404: "FOURTEEN SQUARES MUST BE FILLED"). `[]` is a puzzle not solved yet whose preamble says
   so; a write adds it once the preamble is read. A page that prints an answer in halves (`full_squares.halves`) proves which
-  squares they are where every crossing agrees and the count matches. Where the preamble leaves the halving to the solver
+  squares they are where every crossing agrees and the count matches. A page that counts the answers holding a group of letters which takes one
+  square (Listener 1599, "A Thorny Problem": "27 'haves' and 31 'have-nots'", TH as a thorn) proves them by that count, and code reads
+  its words (`preamble_grants.HAVES`). Where the preamble leaves the halving to the solver
   (Listener 3354), a person files `halves: true` on the item: the two letters then stand in either order, and no count is
   needed. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
   blank ("20 squares where crossing words clash ... should be left blank in the final grid", Listener 3569) are the same: both letters

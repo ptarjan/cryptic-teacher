@@ -190,6 +190,9 @@ def problems(puzzle):
     if len(listed(puzzle)) != len(squares):
         out.append(f"{KEY}: a square is listed twice")
     held = _lights(puzzle)
+    if squares and entries and preamble_grants.haves(puzzle) and all(e.get("solution") for e in entries) and (
+            why := _haves_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
+        out.append(f"{KEY}: {why}")
     for cell, square in listed(puzzle).items():
         lights = held.get(cell)
         why = None
@@ -453,6 +456,24 @@ def _words():
     return frozenset(line.split("\t", 1)[0] for line in text.splitlines())
 
 
+def _haves_unproved(puzzle, laid_in, held):
+    """Why the squares of a page that counts the answers with a group of letters to a square (preamble_grants.HAVES) are not proved, or
+    None: one group alone is ever put in a square, wherever an answer has it; every crossing agrees; and as many answers have it,
+    and have it not, as the preamble says. The fill then chose no cut: the group settles them all."""
+    runs = {part for got in laid_in.values() for part in got if len(part) > 1}
+    if len(runs) != 1:
+        return f"the haves put {' and '.join(sorted(runs)) or 'no group of letters'} in a square, and the preamble speaks of one adjustment"
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}"
+    run = next(iter(runs))
+    if split := sorted(eid for eid, got in laid_in.items() if "".join(got).count(run) != got.count(run)):
+        return f"{', '.join(split)} has {run} in two squares, where another answer has it in one"
+    have = sum(run in got for got in laid_in.values())
+    said = preamble_grants.haves(puzzle)
+    return None if (have, len(laid_in) - have) == said else (
+        f"{have} answers have {run} and {len(laid_in) - have} have not, and the preamble says {said[0]} and {said[1]}")
+
+
 def _three_ways_unproved(counts, laid_in, held, squares):
     """Why the one square of a page that has a solution read there three ways (THREE_WAYS) is not proved, or None: it is one
     square, each light through it is a word with its one letter, the other and both, and cut nowhere else is it so."""
@@ -589,6 +610,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
       * or no words say so and the page's printed counts do, over some lights' squares (preamble_grants.BY_COUNTS): the same
         proof, for any number of letters too many (_counted_unproved).
       * or the preamble has clashing letters give way to numbers (clash_numbers): every square is worked out from whole answers.
+      * or it counts the answers that have a group of letters which takes one square (preamble_grants.HAVES), and just those do
+        (_haves_unproved).
       * or it has one square that gives a solution with either of its letters and with both (THREE_WAYS), and the light there
         does (_three_ways_unproved). Such a light may print no definition: its three words are asked instead.
 
@@ -639,6 +662,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     import clash_numbers    # it imports this module
     numbered = clash_numbers.stated(puzzle)     # each square of two digits is worked out from the answers that cross there
     why = ("; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+           else _haves_unproved(puzzle, {entry_id(e): laid_in[entry_id(e)] for e in entries}, held) if preamble_grants.haves(puzzle)
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
            else _shown_unproved(puzzle, laid_in, held, squares) if not counts and preamble_grants.shown_by_entry(puzzle)
