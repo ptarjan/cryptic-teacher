@@ -15,8 +15,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "STRICT",
+    "sure": 95,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "NISI",
+    "sure": 99,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "SPITFIRE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PILOTS",
+    "sure": 96,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "ANNOYED",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CROWDS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LEFTHANDED",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FIFTEEN",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "EQUALLY",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SLUR",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "WHIP",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "OFFDUTY",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "UNHAPPY",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "EXILED",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ENNUYE",
+    "sure": 98,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "SIDE",
+    "sure": 97,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "NOGO",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +122,61 @@
    "clue": {
     "text": "It comes from 8 across if excluded",
     "enumeration": "6"
+   },
+   "solution": "SPRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It",
+      "at": 0,
+      "note": "in E. Nesbit's children's book Five Children and It, 'It' is a sand-fairy"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes from",
+       "at": 3,
+       "note": "one thing coming from another is made out of it, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "excluded",
+         "at": 26,
+         "note": "something excluded is shut out, so its letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "8 across",
+         "at": 14,
+         "gives": "SPITFIRE",
+         "note": "this stands for the answer to 8 across, which has to be solved first"
+        },
+        {
+         "words": "if",
+         "at": 23,
+         "gives": "IF",
+         "note": "the word is used just as printed, as letters to be lost"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something arises out of another clue once a condition has been ruled out.",
+     "walkthrough": "'If' looks like the start of a condition, but it is just two letters to lose, and they are not side by side in the other answer. The definition is thin.",
+     "definitionFit": "'It' in E. Nesbit's Five Children and It is a sand-fairy, a small supernatural being."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
    }
   },
   {
@@ -42,6 +190,33 @@
    "clue": {
     "text": "Stern",
     "enumeration": "6"
+   },
+   "solution": "STRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stern",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stern",
+       "at": 0,
+       "note": "the everyday adjective, severe or demanding, not the back of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The only trap is the other meaning of the word, the rear end of a ship; the clue is otherwise a plain synonym.",
+     "definitionFit": "A severe teacher who insists on rules being obeyed can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stern"
+    }
    }
   },
   {
@@ -55,6 +230,30 @@
    "clue": {
     "text": "Unless in Latin, it follows a decree",
     "enumeration": "4"
+   },
+   "solution": "NISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unless in Latin",
+      "at": 0,
+      "meaning": "the Latin word that translates 'unless'"
+     },
+     {
+      "text": "it follows a decree",
+      "at": 17,
+      "meaning": "in English divorce law, the word written after 'decree' for a provisional ruling"
+     }
+    ],
+    "explanation": {
+     "surface": "Something obeys an order, except when it is written in Latin.",
+     "walkthrough": "In English law a divorce was first granted by a provisional decree, which became final 'unless' somebody showed good cause against it.",
+     "definitionFit": "The Latin for 'unless' is also the word that comes after 'decree' in the name of a provisional divorce ruling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follows"
+    }
    }
   },
   {
@@ -68,6 +267,12 @@
    "clue": {
     "text": "Deranged in 15 across",
     "enumeration": "4"
+   },
+   "solution": "DEAN",
+   "annotationWithheld": {
+    "why": "'Deranged in 15 across' (4): 'Deranged' reads as an anagram signal for letters inside the answer to 15 across, but no word defines the answer",
+    "clue": "Deranged in 15 across",
+    "answer": "DEAN"
    }
   },
   {
@@ -81,6 +286,41 @@
    "clue": {
     "text": "Room number, arranged at intervals",
     "enumeration": "6"
+   },
+   "solution": "SPACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arranged at intervals",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Room",
+       "at": 0,
+       "gives": "SPACE",
+       "note": "room can mean space, as in room to move"
+      },
+      {
+       "words": "number",
+       "at": 5,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The digits on a hotel door have been set out with gaps between them.",
+     "walkthrough": "'Room number' looks like a single phrase from a hotel; split it, and 'room' is no longer something with a door.",
+     "definitionFit": "Things set out at intervals have gaps left between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Room"
+    }
    }
   },
   {
@@ -94,6 +334,41 @@
    "clue": {
     "text": "Not a singer of the highest rank, so to speak, but can make a lot",
     "enumeration": "4"
+   },
+   "solution": "ALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a singer of the highest rank, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but can make",
+       "at": 47,
+       "note": "to make one thing from another is to rework it, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lot",
+       "at": 60
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A second-rate vocalist can still earn plenty of money.",
+     "walkthrough": "'Highest rank' sounds like quality or fame, but it is about pitch: in a choir this voice sings below the sopranos.",
+     "definitionFit": "This choir voice is pitched below the soprano, so its singer is not the highest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highest"
+    }
    }
   },
   {
@@ -107,6 +382,45 @@
    "clue": {
     "text": "It will help to keep things together for most of the work-room",
     "enumeration": "4"
+   },
+   "solution": "STUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will help to keep things together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "most of",
+       "at": 41,
+       "note": "most of something is not quite all of it, so the end is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the work-room",
+       "at": 49,
+       "gives": "STUDY",
+       "note": "a study is a room set aside for reading, writing and other work"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tidy-minded person has something to keep the office in order.",
+     "walkthrough": "'Studio' cut short would give the same letters.",
+     "definitionFit": "This is a kind of fastener, such as the one that holds a collar to a shirt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "together"
+    }
    }
   },
   {
@@ -120,6 +434,30 @@
    "clue": {
     "text": "Ill-tempered person of great value in the war …",
     "enumeration": "8"
+   },
+   "solution": "SPITFIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill-tempered person",
+      "at": 0,
+      "meaning": "someone hot-headed and quick to flare up, especially a fierce woman"
+     },
+     {
+      "text": "of great value in the war …",
+      "at": 20,
+      "meaning": "the famous British fighter aircraft of the Battle of Britain in 1940"
+     }
+    ],
+    "explanation": {
+     "surface": "A bad-tempered character turned out to be a wartime asset.",
+     "walkthrough": "The surface runs both halves into one difficult but useful person; the second half is a machine, and the sentence carries on into the next two clues.",
+     "definitionFit": "A hot-headed person who flares up goes by this name, and so does the RAF fighter plane that helped win the Battle of Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
    }
   },
   {
@@ -133,6 +471,33 @@
    "clue": {
     "text": "… controlled by these experts but …",
     "enumeration": "6"
+   },
+   "solution": "PILOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "… controlled by these experts but …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "… controlled by these experts but …",
+       "at": 0,
+       "note": "the sentence continues from 8 across, so ask who sits at the controls of the wartime machine described there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dots join this clue to the ones on either side: what is being controlled is the answer to 8 across.",
+     "definitionFit": "The skilled people at the controls of an aircraft are its trained flyers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "controlled"
+    }
    }
   },
   {
@@ -146,6 +511,42 @@
    "clue": {
     "text": "… not by this polite Scotsman",
     "enumeration": "8"
+   },
+   "solution": "CIVILIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not by this",
+      "at": 2,
+      "note": "carrying on from 8 and 9 across, someone who would not be in control of a warplane"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "polite",
+       "at": 14,
+       "gives": "CIVIL",
+       "note": "civil means courteous"
+      },
+      {
+       "words": "Scotsman",
+       "at": 21,
+       "gives": "IAN",
+       "note": "Ian is a typical Scottish man's name, a crossword regular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courteous man from Scotland is told he is not the one in charge.",
+     "walkthrough": "The dots carry on the sentence from the two clues before, so the definition asks who does not fly a warplane.",
+     "definitionFit": "Warplanes are flown by members of the armed forces, not by someone outside the services."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scotsman"
+    }
    }
   },
   {
@@ -159,6 +560,35 @@
    "clue": {
     "text": "Put out perhaps, but not thrown out",
     "enumeration": "7"
+   },
+   "solution": "ANNOYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out perhaps, but not thrown out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put out perhaps, but not thrown out",
+       "at": 0,
+       "note": "'put out' has several senses, and the end of the clue rules out the one about being ejected"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been shown the door, though not violently.",
+     "walkthrough": "'Put out' is the phrase to turn over: here it is about someone's feelings, not about leaving a building.",
+     "definitionFit": "Someone who is put out may simply be irritated or vexed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -172,6 +602,34 @@
    "clue": {
     "text": "One might expect to find a fight in such large numbers",
     "enumeration": "6"
+   },
+   "solution": "CROWDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might expect to find a fight in such large numbers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might expect to find a fight in such large numbers",
+       "at": 0,
+       "note": "think of people packed together, where a quarrel easily starts; 'in' can also be taken literally of the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Where there are this many people, trouble is likely to break out.",
+     "walkthrough": "'Find a fight in' works twice: brawls break out among packed people, and a short word for a noisy quarrel can be seen in the middle of the answer.",
+     "definitionFit": "Large numbers of people gathered together are throngs, where scuffles often start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -191,6 +649,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WELLPUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nicely expressed",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Water supply",
+       "at": 0,
+       "gives": "WELL",
+       "note": "a well is a shaft sunk to reach underground water"
+      },
+      {
+       "words": "laid",
+       "at": 13,
+       "gives": "PUT",
+       "note": "laid can mean put, as in laid on the table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks whether the mains have been connected and praises the way it was said.",
+     "walkthrough": "'Water supply laid' suggests pipes under a street, but the supply is a much older, simpler one.",
+     "definitionFit": "A remark that is nicely expressed has been phrased skilfully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "laid"
+    }
    }
   },
   {
@@ -204,6 +697,12 @@
    "clue": {
     "text": "Describes one on the wrong road, but light at heart",
     "enumeration": "7"
+   },
+   "solution": "STRAYED",
+   "annotationWithheld": {
+    "why": "'Describes one on the wrong road, but light at heart' (7): RAY (light) is at the heart of the answer, but no clue word gives the letters ST and ED around it",
+    "clue": "Describes one on the wrong road, but light at heart",
+    "answer": "STRAYED"
    }
   },
   {
@@ -223,6 +722,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LEFTHANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a batsman does not appear to do things rightly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such a batsman does not appear to do things rightly",
+       "at": 0,
+       "note": "'rightly' can mean correctly, or it can mean in the manner of the right side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer seems to be getting his technique wrong.",
+     "walkthrough": "'Rightly' looks like 'correctly', but it is about which side he favours. A batsman is the player who hits the ball in cricket.",
+     "definitionFit": "A cricketer who bats from the opposite side to most does not do it with the right as his leading side."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rightly"
+    }
    }
   },
   {
@@ -236,6 +764,48 @@
    "clue": {
     "text": "To get on in a sheltered spot is beastly",
     "enumeration": "7"
+   },
+   "solution": "LEONINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beastly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "To get",
+       "at": 0,
+       "note": "to get something is to take it in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sheltered spot",
+       "at": 13,
+       "gives": "LEE",
+       "note": "the lee is the side protected from the wind"
+      },
+      {
+       "words": "on in",
+       "at": 7,
+       "note": "these two words are used just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making progress in a cosy position is a nasty business.",
+     "walkthrough": "'Get on in' reads as making progress, and 'beastly' as unpleasant; here 'beastly' means like one particular beast.",
+     "definitionFit": "The word means like a lion, so it describes something resembling a beast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beastly"
+    }
    }
   },
   {
@@ -249,6 +819,33 @@
    "clue": {
     "text": "A 30 down, maybe",
     "enumeration": "7"
+   },
+   "solution": "FIFTEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A 30 down, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A 30 down, maybe",
+       "at": 0,
+       "note": "put the answer to 30 down in place of the number; 'maybe' says that this is one example, from a particular sport"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 30 down first. Its own clue uses the number of players in a cricket or football team, and this one uses rugby union instead.",
+     "definitionFit": "A rugby union team is known by its number of players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -262,6 +859,50 @@
    "clue": {
     "text": "This age may be something of a drag",
     "enumeration": "4"
+   },
+   "solution": "HAUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This age may be something of a drag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "'this' stands for the answer, and it needs the word after it to complete a longer word, so that word is taken away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something of a drag",
+       "at": 16,
+       "gives": "HAULAGE",
+       "note": "haulage is the business of pulling or carrying loads"
+      },
+      {
+       "words": "age",
+       "at": 5,
+       "gives": "AGE",
+       "note": "the word is used just as printed, as letters to be lost"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The times we live in can seem rather tedious.",
+     "walkthrough": "Read 'This age' as the answer with 'age' joined to its end. 'Drag' looks like a bore, but it means pulling.",
+     "definitionFit": "To drag a heavy load is to pull it along with effort, and the act of doing so has this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drag"
+    }
    }
   },
   {
@@ -275,6 +916,33 @@
    "clue": {
     "text": "Uniformly",
     "enumeration": "7"
+   },
+   "solution": "EQUALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uniformly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Uniformly",
+       "at": 0,
+       "note": "an adverb meaning evenly, in the same way throughout; it has nothing to do with uniforms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here: it is a plain synonym, though the word may call soldiers' clothes to mind.",
+     "definitionFit": "Something shared out uniformly is divided evenly, in the same amounts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Uniformly"
+    }
    }
   },
   {
@@ -288,6 +956,35 @@
    "clue": {
     "text": "A pianist does not regard it as a stigma",
     "enumeration": "4"
+   },
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A pianist does not regard it as a stigma",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A pianist does not regard it as a stigma",
+       "at": 0,
+       "note": "to most people the word is a stain on someone's reputation, but in printed music it is a harmless curved line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician refuses to feel any disgrace about something.",
+     "walkthrough": "To a pianist the word is only the curved line over notes that are to be played smoothly.",
+     "definitionFit": "An insult that stains a reputation shares its name with the curved line in music that tells a player to join notes smoothly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stigma"
+    }
    }
   },
   {
@@ -301,6 +998,35 @@
    "clue": {
     "text": "That cruel man in the H. of C.?",
     "enumeration": "4"
+   },
+   "solution": "WHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That cruel man in the H. of C.?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That cruel man in the H. of C.?",
+       "at": 0,
+       "note": "the H. of C. is the House of Commons in the British Parliament; think of an official there whose title is also an instrument of punishment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One Member of Parliament has a reputation for brutality.",
+     "walkthrough": "He only sounds cruel: his title is also the name of a lash. In the British Parliament he makes sure that his party's members turn up and vote.",
+     "definitionFit": "The party official who enforces discipline among Members of Parliament shares his title with a lash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cruel"
+    }
    }
   },
   {
@@ -320,6 +1046,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OFFDUTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free from his custom-ary job?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Free from his custom-ary job?",
+       "at": 0,
+       "note": "the odd hyphen brings out 'custom', pointing at the officers who collect tax on imports as well as at usual work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man has got away from his usual work.",
+     "walkthrough": "The hyphen in 'custom-ary' is the giveaway: a customs officer's job is collecting a tax on imports, and the word for that tax also means a spell of work.",
+     "definitionFit": "Someone not at work is free from their job, and a customs man's job is to collect import tax."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "custom-ary"
+    }
    }
   },
   {
@@ -333,6 +1088,33 @@
    "clue": {
     "text": "\"Plaintive numbers flow for old, ——, far-off things\" (Wordsworth)",
     "enumeration": "7"
+   },
+   "solution": "UNHAPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Plaintive numbers flow for old, ——, far-off things\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Plaintive numbers flow for old, ——, far-off things\" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation with one word missing, from Wordsworth's poem The Solitary Reaper; 'numbers' are verses or music"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight quotation to complete. The poem is The Solitary Reaper, about a Highland girl singing a sad song at her work, and the next line is 'And battles long ago'.",
+     "definitionFit": "The missing word in Wordsworth's line describes the sorrowful events the girl may be singing about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "numbers"
+    }
    }
   },
   {
@@ -346,6 +1128,42 @@
    "clue": {
     "text": "The day from which to get a 30 down",
     "enumeration": "4"
+   },
+   "solution": "IDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from which to get",
+       "at": 8,
+       "note": "one thing is to be got out of the other, so the same letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a 30 down",
+       "at": 26,
+       "gives": "SIDE",
+       "note": "this stands for the answer to 30 down, a team"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The date is fixed for picking a team.",
+     "walkthrough": "The reference has to be solved first: the answer to 30 down supplies the letters. The day is the one in the Roman calendar that Julius Caesar was warned about.",
+     "definitionFit": "In the Roman calendar this was the name of a particular day, the 15th of March, for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "day"
+    }
    }
   },
   {
@@ -359,6 +1177,42 @@
    "clue": {
     "text": "With a plate added but head still not right",
     "enumeration": "10"
+   },
+   "solution": "ADDLEPATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a plate added but head still not right",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "not right",
+       "at": 34,
+       "note": "something not right is out of order, so the letters it applies to are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plate added",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Surgery has put a metal plate in someone's skull, but the patient is still confused.",
+     "walkthrough": "The whole clue serves as the definition, a picture of someone whose head is still muddled, while part of it also supplies the letters. 'Pate' is an old word for the head.",
+     "definitionFit": "Someone whose head is not right is muddled or confused in the brain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -372,6 +1226,42 @@
    "clue": {
     "text": "Make them and the morning's over",
     "enumeration": "6"
+   },
+   "solution": "AMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make them",
+      "at": 0,
+      "note": "the clue leaves a gap for a plural noun that commonly follows 'make'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 14,
+       "gives": "AM",
+       "note": "a.m. is the abbreviation for the hours before noon"
+      },
+      {
+       "words": "'s over",
+       "at": 25,
+       "gives": "ENDS",
+       "note": "if something is over, it ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get those things made and half the day has gone.",
+     "walkthrough": "'Them' stands for the answer: ask what people are said to 'make' when they put right a wrong.",
+     "definitionFit": "To make up for a wrong is to make these, a form of compensation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "them"
+    }
    }
   },
   {
@@ -385,6 +1275,40 @@
    "clue": {
     "text": "A paper may come to light here",
     "enumeration": "6"
+   },
+   "solution": "APPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "come to light here",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may",
+       "at": 8,
+       "note": "'may' says that something is possible, so the letters could be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A paper",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lost document might be discovered in this place.",
+     "walkthrough": "The surface suggests a document being discovered; 'here' adds little beyond pointing to the grid.",
+     "definitionFit": "Something that comes to light becomes visible or emerges into view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
@@ -398,6 +1322,32 @@
    "clue": {
     "text": "Sent out of one's own country",
     "enumeration": "6"
+   },
+   "solution": "EXILED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sent out of one's own country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sent out of one's own country",
+       "at": 0,
+       "note": "a straight description of somebody banished from their homeland"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay to look for: the clue is a plain definition.",
+     "definitionFit": "A person banished from their homeland has been sent out of their own country."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -411,6 +1361,34 @@
    "clue": {
     "text": "A Frenchman is bored thus",
     "enumeration": "6"
+   },
+   "solution": "ENNUYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Frenchman is bored thus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Frenchman is bored thus",
+       "at": 0,
+       "note": "the clue asks how a man in France would describe himself when bored, so a French adjective is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from France is finding life tedious.",
+     "walkthrough": "The nationality tells you which language the answer is in; English has borrowed the related noun 'ennui'.",
+     "definitionFit": "This is the French adjective for a man suffering from boredom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thus"
+    }
    }
   },
   {
@@ -424,6 +1402,43 @@
    "clue": {
     "text": "Feature of sound disapprovers",
     "enumeration": "4"
+   },
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOSE",
+     "indicators": [
+      {
+       "text": "sound",
+       "at": 11,
+       "note": "'sound' says that a word is to be taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "disapprovers",
+       "at": 17,
+       "gives": "NOES",
+       "note": "the noes are the people who vote against something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reliable critics have one characteristic in common.",
+     "walkthrough": "'Sound' looks like an adjective meaning reliable, and 'feature' like a characteristic; this feature is on the face.",
+     "definitionFit": "It is one of the features of the face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -440,6 +1455,12 @@
     "asPrinted": [
      "thummim"
     ]
+   },
+   "solution": "URIM",
+   "annotationWithheld": {
+    "why": "'One rum as associated with thummim' (4): I (one) and RUM give the letters, but 'rum' would have to be both the fodder and the only anagram signal",
+    "clue": "One rum as associated with thummim",
+    "answer": "URIM"
    }
   },
   {
@@ -453,6 +1474,41 @@
    "clue": {
     "text": "Briefly son is spy and one must build up from that",
     "enumeration": "8"
+   },
+   "solution": "SYNOPSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Briefly",
+      "at": 0,
+      "note": "the adverb hints at a thing: a statement of something in brief"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one must build up from that",
+       "at": 23,
+       "note": "building up from something means using it as material for a new construction, so the letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "son is spy",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In short, someone's boy is a secret agent, and the rest of the story has to be developed from there.",
+     "walkthrough": "The surface sounds like a plot outline for a spy story, which suits the answer. The definition is loose: an adverb pointing to a noun.",
+     "definitionFit": "A short outline of a story gives its plot in brief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "build"
+    }
    }
   },
   {
@@ -466,6 +1522,33 @@
    "clue": {
     "text": "Eleven, perhaps",
     "enumeration": "4"
+   },
+   "solution": "SIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eleven, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eleven, perhaps",
+       "at": 0,
+       "note": "think of the number of players who take the field together in cricket or football"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number stands for a group of players; 'perhaps' marks it as an example, since other sports use other numbers.",
+     "definitionFit": "Cricket and football are played by teams of eleven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eleven"
+    }
    }
   },
   {
@@ -485,6 +1568,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without spirit",
+      "at": 0,
+      "meaning": "'go' can mean energy or liveliness, so this is a lack of it"
+     },
+     {
+      "text": "nothing can be done",
+      "at": 16,
+      "meaning": "said of a plan or situation that is hopeless or impossible"
+     }
+    ],
+    "explanation": {
+     "surface": "If people have no courage, they will achieve nothing.",
+     "walkthrough": "The comma makes the two halves look like cause and effect, but each gives the answer separately.",
+     "definitionFit": "Lacking energy is having none of the 'get up and' quality, and the same phrase says a plan is impossible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -498,6 +1605,12 @@
    "clue": {
     "text": "Detected it was mostly parti-coloured",
     "enumeration": "6"
+   },
+   "solution": "ESPIED",
+   "annotationWithheld": {
+    "why": "'Detected it was mostly parti-coloured' (6): most of the answer is PIED (parti-coloured), but no clue word gives the opening letters ES",
+    "clue": "Detected it was mostly parti-coloured",
+    "answer": "ESPIED"
    }
   },
   {
@@ -517,6 +1630,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DOGEARED",
+   "annotationWithheld": {
+    "why": "'\"Dead ogre\" (anag.)' (3-5): only the anagram fodder and its label are printed, and no word defines the answer",
+    "clue": "\"Dead ogre\" (anag.)",
+    "answer": "DOGEARED"
    }
   }
  ]

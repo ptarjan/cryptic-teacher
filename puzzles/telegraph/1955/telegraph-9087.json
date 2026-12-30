@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-down": "FIACRE",
+   "2-down": "MEDICINE",
+   "3-down": "CICERONE",
+   "4-down": "CENTRAL",
+   "7-down": "RESOURCE",
+   "8-across": "FIRESIDE",
+   "10-across": "SCRIBE",
+   "11-across": "TRAPDOOR",
+   "12-across": "MERINO",
+   "13-across": "ALHAMBRA",
+   "14-down": "LEAL",
+   "15-across": "NILE",
+   "16-down": "ISIS",
+   "20-down": "SERAGLIO",
+   "21-down": "INSCRIBE",
+   "24-across": "SUITCASE",
+   "25-down": "TREATY",
+   "26-down": "ALIENS",
+   "27-across": "RUSTLE",
+   "30-across": "GARAGE",
+   "31-across": "BRETON"
+  },
+  "looked": {
+   "17-across": {
+    "answer": "BREEZES",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ROUNDERS",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "DEFENCE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,48 @@
     "text": "Suitable vehicle for an airman in a hot situation",
     "enumeration": "6"
    },
-   "solution": "FIACRE"
+   "solution": "FIACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed within the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hot situation",
+       "at": 34,
+       "gives": "FIRE",
+       "note": "a fire is a very hot place to be"
+      },
+      {
+       "words": "an airman",
+       "at": 21,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in the Royal Air Force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flier in serious danger needs the right transport to get clear.",
+     "walkthrough": "The vehicle has nothing to do with flying or rescue: it is horse-drawn, and takes its name from a hotel in Paris.",
+     "definitionFit": "This was a small four-wheeled horse-drawn carriage, once hired out like a taxi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hot"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +131,12 @@
     "text": "Remedy introduced by an Italian family",
     "enumeration": "8"
    },
-   "solution": "MEDICINE"
+   "solution": "MEDICINE",
+   "annotationWithheld": {
+    "why": "'Remedy introduced by an Italian family': 'an Italian family' gives MEDICI as the opening letters, but no clue word gives the final NE",
+    "clue": "Remedy introduced by an Italian family",
+    "answer": "MEDICINE"
+   }
   },
   {
    "number": 3,
@@ -58,7 +150,12 @@
     "text": "Guide introduced by an Italian author",
     "enumeration": "8"
    },
-   "solution": "CICERONE"
+   "solution": "CICERONE",
+   "annotationWithheld": {
+    "why": "'Guide introduced by an Italian author': 'an Italian author' gives CICERO as the opening letters, but no clue word gives the final NE",
+    "clue": "Guide introduced by an Italian author",
+    "answer": "CICERONE"
+   }
   },
   {
    "number": 4,
@@ -72,7 +169,35 @@
     "text": "Does this define the place of the middle-man?",
     "enumeration": "7"
    },
-   "solution": "CENTRAL"
+   "solution": "CENTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this define the place of the middle-man?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this define the place of the middle-man?",
+       "at": 0,
+       "note": "take 'middle-man' literally, as a man standing in the middle, and ask what word describes his position"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders about the standing of a trader who buys and sells between others.",
+     "walkthrough": "A middle-man is normally a dealer between producer and customer; here only the word 'middle' matters.",
+     "definitionFit": "Whoever stands in the middle has a position at the core, with others on every side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "middle-man"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,6 +210,40 @@
    "clue": {
     "text": "Has the making of a kind of cover",
     "enumeration": "6"
+   },
+   "solution": "SHEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a kind of cover",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "making of",
+       "at": 8,
+       "note": "making suggests constructing something new, so the letters are built into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something shows the potential to become a covering.",
+     "walkthrough": "'Has the making of' reads as one idiom about promise; cut it after 'the'.",
+     "definitionFit": "A close-fitting case for a blade or knife covers and protects it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
    }
   },
   {
@@ -98,6 +257,63 @@
    "clue": {
     "text": "Far from accurate, and nothing in the marines is left to chance",
     "enumeration": "6"
+   },
+   "solution": "RANDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Far from accurate",
+      "at": 0,
+      "meaning": "said of a shot or guess made without careful aim"
+     },
+     {
+      "text": "left to chance",
+      "at": 49,
+      "meaning": "said of something decided by luck and not by plan"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "one piece is placed within the other, between its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the marines",
+       "at": 34,
+       "gives": "RM",
+       "note": "RM is the abbreviation for Royal Marines"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "and",
+         "at": 19
+        },
+        {
+         "words": "nothing",
+         "at": 23,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor shooting is contrasted with the thorough planning of a military corps.",
+     "walkthrough": "The clue describes the answer at both ends, with the wordplay between; the small word 'and' supplies letters.",
+     "definitionFit": "A shot made without aim is wide of the mark, and a choice made without method is decided by luck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marines"
+    }
    }
   },
   {
@@ -112,7 +328,35 @@
     "text": "An expedient to show where the sappers came from",
     "enumeration": "8"
    },
-   "solution": "RESOURCE"
+   "solution": "RESOURCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An expedient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE SOURCE",
+     "parts": [
+      {
+       "words": "to show where the sappers came from",
+       "at": 13,
+       "note": "sappers are the Royal Engineers, RE for short, and where something came from is its origin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone devises a trick to reveal the origin of some army engineers.",
+     "walkthrough": "Sappers are military engineers in the British Army, almost always their initials in a crossword.",
+     "definitionFit": "Something one can turn to for help in a difficulty is a means to an end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sappers"
+    }
+   }
   },
   {
    "number": 8,
@@ -126,7 +370,54 @@
     "text": "If coming back to occupy the house, you may find this offers a warm welcome",
     "enumeration": "8"
    },
-   "solution": "FIRESIDE"
+   "solution": "FIRESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you may find this offers a warm welcome",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming back",
+         "at": 3,
+         "note": "coming back means returning, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "gives": "IF",
+         "note": "the word is used just as it is written"
+        }
+       ]
+      },
+      {
+       "words": "to occupy the house",
+       "at": 15,
+       "gives": "RESIDE",
+       "note": "to live in a home is to reside there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone returning to live in their home can expect a friendly greeting.",
+     "walkthrough": "'Warm' is meant literally as well as kindly: the welcome comes from the hearth.",
+     "definitionFit": "The place by the hearth is literally warm, and is the traditional spot for greeting a guest at home."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
+   }
   },
   {
    "number": 9,
@@ -139,6 +430,47 @@
    "clue": {
     "text": "Being quite better again he'd swallowed some beer",
     "enumeration": "6"
+   },
+   "solution": "HEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being quite better again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 30,
+       "note": "swallowing takes something inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he'd",
+       "at": 25,
+       "gives": "HED",
+       "note": "the letters are used as written, without the apostrophe"
+      },
+      {
+       "words": "some beer",
+       "at": 40,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man fully recovered from illness has had a drink.",
+     "definitionFit": "Someone restored to health after illness or injury has been made well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowed"
+    }
    }
   },
   {
@@ -153,7 +485,12 @@
     "text": "The writer who has his copy at heart",
     "enumeration": "6"
    },
-   "solution": "SCRIBE"
+   "solution": "SCRIBE",
+   "annotationWithheld": {
+    "why": "'The writer who has his copy at heart': 'copy' gives CRIB as the middle of the answer, but no clue word gives the outer S and E",
+    "clue": "The writer who has his copy at heart",
+    "answer": "SCRIBE"
+   }
   },
   {
    "number": 11,
@@ -167,7 +504,35 @@
     "text": "It is not always wise or safe to make a stand on it",
     "enumeration": "8"
    },
-   "solution": "TRAPDOOR"
+   "solution": "TRAPDOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is not always wise or safe to make a stand on it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is not always wise or safe to make a stand on it",
+       "at": 0,
+       "note": "take 'make a stand' physically, as putting your feet on something, and think what might give way beneath you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious person warns against taking a firm position over an issue.",
+     "walkthrough": "'Make a stand' suggests holding to a principle; here it is simply where you put your feet.",
+     "definitionFit": "It is a hinged panel in a floor or stage, and anyone standing there may drop through when it opens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
+   }
   },
   {
    "number": 12,
@@ -181,7 +546,40 @@
     "text": "A sheep to be found in Rome",
     "enumeration": "6"
    },
-   "solution": "MERINO"
+   "solution": "MERINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sheep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be found",
+       "at": 8,
+       "note": "something to be found has to be searched for, so the letters must be sorted out into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Rome",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal is wandering about the Italian capital.",
+     "walkthrough": "'In' looks like an instruction to put something inside, or a sign of a hidden word, but it is part of the letters to be used.",
+     "definitionFit": "This breed, long associated with Spain and Australia, is prized for its fine wool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 13,
@@ -195,7 +593,46 @@
     "text": "Abraham needed help from only fifty to build it",
     "enumeration": "8"
    },
-   "solution": "ALHAMBRA"
+   "solution": "ALHAMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to build",
+       "at": 36,
+       "note": "building means putting parts together, so the letters are assembled into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Abraham",
+       "at": 0
+      },
+      {
+       "words": "fifty",
+       "at": 30,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The biblical patriarch put up a structure with a workforce of just fifty.",
+     "walkthrough": "The patriarch had no part in the real building: it is the Moorish palace and fortress at Granada in Spain.",
+     "definitionFit": "The 'it' that gets built is the famous Moorish palace at Granada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "help"
+    }
+   }
   },
   {
    "number": 14,
@@ -209,7 +646,34 @@
     "text": "The land o' the this is paradise (not Scotland)",
     "enumeration": "4"
    },
-   "solution": "LEAL"
+   "solution": "LEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The land o' the this is paradise (not Scotland)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The land o' the this is paradise (not Scotland)",
+       "at": 0,
+       "note": "'this' stands for the missing word of a Scots phrase for heaven, made famous by a song of Lady Nairne"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheeky aside denies that Scotland is heaven.",
+     "walkthrough": "The missing word is Scots for loyal or faithful, so the phrase means the land of the faithful; it is not a name for Scotland, though it sounds like one.",
+     "definitionFit": "This Scots word for loyal completes the old song title that means heaven, the home of the faithful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 15,
@@ -223,7 +687,35 @@
     "text": "It can be white, blue, or just plain",
     "enumeration": "4"
    },
-   "solution": "NILE"
+   "solution": "NILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It can be white, blue, or just plain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It can be white, blue, or just plain",
+       "at": 0,
+       "note": "the colours are parts of a name on the map of Africa, and 'plain' means the name with no colour in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes in a choice of colours, or undecorated.",
+     "walkthrough": "'Plain' seems to continue a list of fabric or paint finishes, but it means the name without a colour attached.",
+     "definitionFit": "The African river has a White branch and a Blue branch, which join at Khartoum and carry the bare name onward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plain"
+    }
+   }
   },
   {
    "number": 16,
@@ -237,7 +729,34 @@
     "text": "Of the same kind as 15 across, but more humble",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the same kind as 15 across, but more humble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of the same kind as 15 across, but more humble",
+       "at": 0,
+       "note": "both answers are names of the same sort of natural feature, this one being far smaller and in England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One thing is compared with another and found more modest.",
+     "walkthrough": "The name is the local one for the Thames as it flows through Oxford; it is also that of an Egyptian goddess.",
+     "definitionFit": "This is the Thames at Oxford, a river like the other but far shorter and less grand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "humble"
+    }
+   }
   },
   {
    "number": 17,
@@ -253,6 +772,35 @@
     "asPrinted": [
      "flag-waggers"
     ]
+   },
+   "solution": "BREEZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airy flag-waggers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Airy flag-waggers",
+       "at": 0,
+       "note": "'airy' is literal, made of air, so think what sets a flag moving on its pole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Light-hearted patriots are out waving their banners.",
+     "walkthrough": "Flag-waggers are usually noisy patriots, or signallers; these do the job without hands.",
+     "definitionFit": "Light winds are moving air, and they make flags flutter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flag-waggers"
+    }
    }
   },
   {
@@ -266,6 +814,35 @@
    "clue": {
     "text": "For hit-and-run people with base objectives",
     "enumeration": "8"
+   },
+   "solution": "ROUNDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For hit-and-run people with base objectives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For hit-and-run people with base objectives",
+       "at": 0,
+       "note": "'hit', 'run' and 'base' are all meant as in a bat-and-ball game, not as crime and wickedness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heartless drivers with wicked aims flee the scene of an accident.",
+     "walkthrough": "It is a British school game, much like baseball, in which players strike the ball and run round four posts or bases.",
+     "definitionFit": "In this British game a batter strikes the ball and then dashes for the bases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -279,6 +856,42 @@
    "clue": {
     "text": "Like matters of dimensions, judgment is important here",
     "enumeration": "7"
+   },
+   "solution": "ASSIZES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "judgment is important here",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "AS",
+       "note": "like means as, in making a comparison"
+      },
+      {
+       "words": "matters of dimensions",
+       "at": 5,
+       "gives": "SIZES",
+       "note": "sizes are measurements of how big things are"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good judgment matters when measuring things up.",
+     "walkthrough": "Judgment here is what a judge gives. These were the periodic courts held in English and Welsh county towns until 1972.",
+     "definitionFit": "These were county court sessions where visiting judges tried serious cases and passed sentence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "judgment"
+    }
    }
   },
   {
@@ -293,7 +906,35 @@
     "text": "One might associate it with sultanas, or possibly Turkish delight",
     "enumeration": "8"
    },
-   "solution": "SERAGLIO"
+   "solution": "SERAGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One might associate it with sultanas, or possibly Turkish delight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One might associate it with sultanas, or possibly Turkish delight",
+       "at": 0,
+       "note": "neither item is food: a sultana is also a sultan's wife, and the delight is that of a Turkish ruler"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks of dried fruit and sticky sweets.",
+     "walkthrough": "Sultanas are pale raisins in Britain and Turkish delight is a jelly sweet, so the clue looks like a shopping list; both point to a palace.",
+     "definitionFit": "This is a harem, the part of an Ottoman palace where the sultan's wives and concubines lived."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sultanas"
+    }
+   }
   },
   {
    "number": 21,
@@ -307,7 +948,42 @@
     "text": "Make some lasting impression in 10 across",
     "enumeration": "8"
    },
-   "solution": "INSCRIBE"
+   "solution": "INSCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make some lasting impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 29,
+       "gives": "IN",
+       "note": "the word is used just as it is written"
+      },
+      {
+       "words": "10 across",
+       "at": 32,
+       "gives": "SCRIBE",
+       "note": "the answer to that clue, a word for a writer or copyist, is used whole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hopes to be remembered for their part in another clue.",
+     "walkthrough": "The impression is physical, cut into a surface, not an effect on people's memories.",
+     "definitionFit": "Words cut into stone or metal leave a mark that endures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "impression"
+    }
+   }
   },
   {
    "number": 22,
@@ -320,6 +996,39 @@
    "clue": {
     "text": "Being self-indulgent in placid leisure",
     "enumeration": "4"
+   },
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being self-indulgent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "the answer lies within the words that follow, as an unbroken run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "placid leisure",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is enjoying a quiet, lazy time.",
+     "definitionFit": "Someone lazy indulges themselves by avoiding work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -333,6 +1042,35 @@
    "clue": {
     "text": "Properly conducted in court it could prove a life-preserver!",
     "enumeration": "7"
+   },
+   "solution": "DEFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Properly conducted in court it could prove a life-preserver!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Properly conducted in court it could prove a life-preserver!",
+       "at": 0,
+       "note": "think of a trial for a crime that carried the death penalty, and what might save the accused"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something handled well before a judge might save somebody from drowning.",
+     "walkthrough": "A life-preserver suggests a lifebelt, or the weighted stick of that name. Britain still had hanging for murder when this appeared in 1955.",
+     "definitionFit": "The case made for an accused person, if argued well, could save them from the gallows."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life-preserver"
+    }
    }
   },
   {
@@ -347,7 +1085,40 @@
     "text": "The wise traveller selects it to fit the particular circumstance",
     "enumeration": "8"
    },
-   "solution": "SUITCASE"
+   "solution": "SUITCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wise traveller selects it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fit",
+       "at": 33,
+       "gives": "SUIT",
+       "note": "to suit someone is to fit or be right for them"
+      },
+      {
+       "words": "the particular circumstance",
+       "at": 37,
+       "gives": "CASE",
+       "note": "a case is a particular instance or situation, as in 'in that case'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensible tourist chooses whatever is right for the occasion.",
+     "definitionFit": "A traveller picks one of these to carry clothes on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
+   }
   },
   {
    "number": 25,
@@ -361,7 +1132,48 @@
     "text": "Post-war arrangement often to take food in some points",
     "enumeration": "6"
    },
-   "solution": "TREATY"
+   "solution": "TREATY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post-war arrangement often",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 40,
+       "note": "one piece is placed within the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some points",
+       "at": 43,
+       "gives": "TRY",
+       "note": "a try is a score in rugby, worth several points"
+      },
+      {
+       "words": "to take food",
+       "at": 27,
+       "gives": "EAT",
+       "note": "to eat is to take food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a conflict, nations agree to accept supplies at certain places.",
+     "walkthrough": "'Points' suggests compass letters; it is a rugby score instead. The 'often' admits that not every such agreement follows a war.",
+     "definitionFit": "A formal agreement between nations is often what ends a conflict and settles the peace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 26,
@@ -375,7 +1187,48 @@
     "text": "Outsiders as right inside",
     "enumeration": "6"
    },
-   "solution": "ALIENS"
+   "solution": "ALIENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outsiders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 19,
+       "note": "inside means one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 10,
+       "gives": "AS",
+       "note": "the word is used just as it is written"
+      },
+      {
+       "words": "right",
+       "at": 13,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to keep someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangers behave as though they were properly part of the group.",
+     "walkthrough": "'Right' would usually be R; here it is a legal term.",
+     "definitionFit": "Foreigners, or beings from another world, come from outside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 27,
@@ -389,7 +1242,47 @@
     "text": "There's little noise as a rule around a short street",
     "enumeration": "6"
    },
-   "solution": "RUSTLE"
+   "solution": "RUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "little noise",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 31,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as a rule",
+       "at": 21,
+       "gives": "RULE",
+       "note": "the word 'rule' is used just as it is written"
+      },
+      {
+       "words": "a short street",
+       "at": 38,
+       "gives": "ST",
+       "note": "ST is the shortened form of street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small side road is usually quiet.",
+     "definitionFit": "The soft sound of dry leaves or paper moving is a slight one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rule"
+    }
+   }
   },
   {
    "number": 28,
@@ -402,6 +1295,46 @@
    "clue": {
     "text": "Carry around a negative in Switzerland",
     "enumeration": "6"
+   },
+   "solution": "LUGANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Switzerland",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Carry around",
+       "at": 0,
+       "gives": "LUG",
+       "note": "to lug something is to carry it about with effort"
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "words": "negative",
+       "at": 15,
+       "gives": "NO",
+       "note": "no is a negative answer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer takes a piece of film about with them among the Alps.",
+     "walkthrough": "A negative could be a photographer's film, but it is only a refusal. 'Around' belongs with 'carry' and does not put one piece round another.",
+     "definitionFit": "This lakeside city lies in the Italian-speaking south of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negative"
+    }
    }
   },
   {
@@ -415,6 +1348,49 @@
    "clue": {
     "text": "He's in an act of plunging, the sort of thing that makes parting difficult",
     "enumeration": "8"
+   },
+   "solution": "ADHESIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the sort of thing that makes parting difficult",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "one piece is placed within the other, splitting it open"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an act of plunging",
+       "at": 8,
+       "gives": "ADIVE",
+       "note": "a dive is a plunge, and 'an' supplies the article 'a' before it"
+      },
+      {
+       "words": "He's",
+       "at": 0,
+       "gives": "HES",
+       "note": "the letters are used as written, without the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man leaping into something makes his farewells painful.",
+     "walkthrough": "The parting is not a tearful goodbye but two surfaces coming away from each other.",
+     "definitionFit": "Glue holds two surfaces together, so they are hard to separate."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parting"
+    }
    }
   },
   {
@@ -429,7 +1405,49 @@
     "text": "One of the plums for an artist to drop into, but he would find the work in it rather mechanical",
     "enumeration": "6"
    },
-   "solution": "GARAGE"
+   "solution": "GARAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "but he would find the work in it rather mechanical",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to drop into",
+       "at": 31,
+       "note": "dropping into something means going inside it, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One of the plums",
+       "at": 0,
+       "gives": "GAGE",
+       "note": "a gage, as in greengage, is a kind of plum"
+      },
+      {
+       "words": "an artist",
+       "at": 21,
+       "gives": "RA",
+       "note": "RA is a Royal Academician, a member of the Royal Academy of Arts in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter gets a choice job but finds it dull and repetitive.",
+     "walkthrough": "'Plums' suggests the best jobs, but it is the fruit; and 'mechanical' means the work of mechanics, not dull routine.",
+     "definitionFit": "The work done in this place is repairing cars, a job for mechanics."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mechanical"
+    }
+   }
   },
   {
    "number": 31,
@@ -443,7 +1461,48 @@
     "text": "A foreigner who is so very nearly one of us",
     "enumeration": "6"
    },
-   "solution": "BRETON"
+   "solution": "BRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreigner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "so very nearly",
+       "at": 19,
+       "note": "very nearly means almost but not exactly, so a single letter has to be different"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of us",
+       "at": 34,
+       "gives": "BRITON",
+       "note": "the clue speaks for the paper's British readers, so one of them is a Briton"
+      },
+      {
+       "gives": "I"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone from abroad has almost been accepted as a local.",
+     "walkthrough": "'Us' means the British, as the newspaper's readers. The clue does not say which letter changes, so the crossing letters help.",
+     "definitionFit": "A person from Brittany, in north-west France, is foreign to a British reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nearly"
+    }
+   }
   },
   {
    "number": 32,
@@ -456,6 +1515,59 @@
    "clue": {
     "text": "The doctor and I stick around on the way up",
     "enumeration": "8"
+   },
+   "solution": "CLIMBING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the way up",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 23,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stick",
+       "at": 17,
+       "gives": "CLING",
+       "note": "to cling is to stick or hold tight"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "I",
+         "at": 15,
+         "gives": "I",
+         "note": "the word is used just as it is written"
+        },
+        {
+         "words": "The doctor",
+         "at": 0,
+         "gives": "MB",
+         "note": "MB is the abbreviation for Bachelor of Medicine, a doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man and a friend linger during an ascent.",
+     "walkthrough": "'Stick around' looks like one phrase meaning stay; split it. The doctor and 'I' go in the opposite order to the clue's.",
+     "definitionFit": "Someone making an ascent, as on a mountain, is going higher."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   }
  ]

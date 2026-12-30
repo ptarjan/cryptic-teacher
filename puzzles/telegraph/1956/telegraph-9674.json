@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CAPSTAN",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "LETTERING",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FOCUS",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "WHISPERED",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "GENTLES",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "NEGUS",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "SUEZCANAL",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SPLICED",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "AIRRAID",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "DESKS",
+    "sure": 92,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "MAILTRAIN",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "MOLAR",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "TIGHT",
+    "sure": 92,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CHANNEL",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SATCHEL",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,62 @@
    "clue": {
     "text": "The sort of shape that is not quite nice in fuel",
     "enumeration": "7"
+   },
+   "solution": "CONICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of shape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 44,
+       "gives": "COAL",
+       "note": "coal is a common household fuel"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 26,
+         "note": "not quite means falling just short, so the word it goes with loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 36,
+         "note": "nice is taken from the clue as printed, ready to be shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about the design of this fuel strikes the speaker as slightly unpleasant.",
+     "walkthrough": "'Not quite nice' reads as mild disapproval, but 'not quite' is an instruction about spelling.",
+     "definitionFit": "A traffic marker or a witch's hat has this shape, tapering from a round base to a point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nice"
+    }
    }
   },
   {
@@ -42,6 +181,35 @@
    "clue": {
     "text": "Sailors, after their spree ashore, used to wind up with this",
     "enumeration": "7"
+   },
+   "solution": "CAPSTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailors, after their spree ashore, used to wind up with this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sailors, after their spree ashore, used to wind up with this",
+       "at": 0,
+       "note": "to wind up can mean to finish, but here it means to turn a machine that hauls in the anchor cable before sailing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seamen on leave always ended their wild night out in the same way.",
+     "walkthrough": "'Wind up with' suggests how the party ended; say 'wind' to rhyme with 'kind' and think of the ship's departure.",
+     "definitionFit": "Crews pushed this revolving drum round to haul up the anchor when leave was over and the ship was sailing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -55,6 +223,49 @@
    "clue": {
     "text": "A noble vocation that seems to make the railwaymen happy",
     "enumeration": "7"
+   },
+   "solution": "NURSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A noble vocation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seems to make",
+       "at": 22,
+       "note": "to make something is to put it together, so the pieces are joined up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the railwaymen",
+       "at": 36,
+       "gives": "NUR",
+       "note": "NUR was the National Union of Railwaymen, a British trade union until 1990"
+      },
+      {
+       "words": "happy",
+       "at": 51,
+       "gives": "SING",
+       "note": "to be happy is, in this setter's loose sense, to sing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Railway workers are apparently cheered by an honourable calling.",
+     "walkthrough": "The idea is that the union bursts into song. 'Happy' is a loose pointer to that, since it describes the mood and not the act.",
+     "definitionFit": "Caring for the sick is often described as a calling, and an honourable one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "railwaymen"
+    }
    }
   },
   {
@@ -68,6 +279,48 @@
    "clue": {
     "text": "Bird call that brings many good fortune",
     "enumeration": "5"
+   },
+   "solution": "CLUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird call",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "brings",
+       "at": 15,
+       "note": "to bring something is to have it come along with you, so one piece arrives beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "many",
+       "at": 22,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred, which stands for a large number"
+      },
+      {
+       "words": "good fortune",
+       "at": 27,
+       "gives": "LUCK",
+       "note": "luck is good fortune, as in 'wish me luck'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hearing a certain bird is a lucky omen for lots of people.",
+     "walkthrough": "'Many' seems to be the people who benefit, but it is a number.",
+     "definitionFit": "It is the noise a hen makes, especially when sitting on eggs or calling chicks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -81,6 +334,35 @@
    "clue": {
     "text": "Making a literal impression",
     "enumeration": "9"
+   },
+   "solution": "LETTERING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Making a literal impression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Making a literal impression",
+       "at": 0,
+       "note": "literal is taken in its old sense, to do with the characters of the alphabet, and the impression is a mark left on a surface"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is being taken exactly at their word.",
+     "walkthrough": "'Literal' comes from the Latin for a character of the alphabet, and that is the sense wanted.",
+     "definitionFit": "A signwriter or engraver puts alphabet characters on a surface, and so leaves a mark made of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literal"
+    }
    }
   },
   {
@@ -94,6 +376,42 @@
    "clue": {
     "text": "Golf win leads to shooting birdies!",
     "enumeration": "7"
+   },
+   "solution": "FOWLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shooting birdies",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "leads to",
+       "at": 9,
+       "note": "leads to means results in, so the letters beside it turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Golf win",
+       "at": 0,
+       "note": "these two words supply all seven letters needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer's victory brings on a run of holes played in one under par.",
+     "walkthrough": "On a golf course a birdie is a hole completed in one stroke under par; here the birdies have feathers and the shooting is done with a gun.",
+     "definitionFit": "Hunting wild birds with a gun is a country sport, and the birds are taken literally here."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "birdies"
+    }
    }
   },
   {
@@ -107,6 +425,35 @@
    "clue": {
     "text": "A point of definition important for snap results",
     "enumeration": "5"
+   },
+   "solution": "FOCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A point of definition important for snap results",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A point of definition important for snap results",
+       "at": 0,
+       "note": "snap is short for snapshot, a photograph, and definition is the sharpness of its image"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question of what a word means must be settled to get quick answers.",
+     "walkthrough": "'Definition' suggests a dictionary and 'snap' something done in a hurry; both belong to photography.",
+     "definitionFit": "It is the point where light rays meet, and a photograph is sharp only if the camera is adjusted to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "snap"
+    }
    }
   },
   {
@@ -120,6 +467,35 @@
    "clue": {
     "text": "Said to be only very locally received",
     "enumeration": "9"
+   },
+   "solution": "WHISPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Said to be only very locally received",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Said to be only very locally received",
+       "at": 0,
+       "note": "said to be can mean rumoured to be, but here it means spoken in order to be, and locally means by those close at hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radio station is rumoured to have an extremely small broadcasting area.",
+     "walkthrough": "'Said to be' looks like 'reputed to be'; read it as 'spoken so as to be'.",
+     "definitionFit": "Words spoken very softly are meant to be heard only by somebody right beside the speaker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Said"
+    }
    }
   },
   {
@@ -133,6 +509,41 @@
    "clue": {
     "text": "Progress in the right direction, for which I'm to give indisputable evidence",
     "enumeration": "7"
+   },
+   "solution": "IMPROVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Progress in the right direction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 43,
+       "gives": "IM",
+       "note": "the apostrophe is ignored, leaving two letters"
+      },
+      {
+       "words": "give indisputable evidence",
+       "at": 50,
+       "gives": "PROVE",
+       "note": "to prove something is to show beyond doubt that it is true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness must offer solid proof that things are moving the right way.",
+     "walkthrough": "'Progress' looks like a noun, but here it is a verb.",
+     "definitionFit": "To move forward in the right direction is to get better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Progress"
+    }
    }
   },
   {
@@ -146,6 +557,35 @@
    "clue": {
     "text": "Immature flies that fish will take",
     "enumeration": "7"
+   },
+   "solution": "GENTLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Immature flies that fish will take",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Immature flies that fish will take",
+       "at": 0,
+       "note": "flies suggests the feathered lures of a fly fisherman, but these are real insects at an early stage, before they have wings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler's half-made lures are still good enough to attract a bite.",
+     "walkthrough": "Anglers have their own name for the bait, and it looks like an everyday adjective with an S added.",
+     "definitionFit": "It is an angler's word for maggots, the larvae of the bluebottle, used as bait on a hook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
    }
   },
   {
@@ -159,6 +599,12 @@
    "clue": {
     "text": "Following with a court affair as the end",
     "enumeration": "7"
+   },
+   "solution": "PURSUIT",
+   "annotationWithheld": {
+    "why": "Following with a court affair as the end (7): 'Following' defines PURSUIT and 'a court affair as the end' gives SUIT, but no clue word gives the opening PUR",
+    "clue": "Following with a court affair as the end",
+    "answer": "PURSUIT"
    }
   },
   {
@@ -172,6 +618,40 @@
    "clue": {
     "text": "It's fragile in a patron of cobblers",
     "enumeration": "7"
+   },
+   "solution": "CRISPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a patron of cobblers",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's fragile",
+       "at": 0,
+       "gives": "CRISP",
+       "note": "something crisp is brittle and snaps easily"
+      },
+      {
+       "words": "in",
+       "at": 13,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delicate object has turned up inside someone who gives shoemakers their custom.",
+     "walkthrough": "A patron looks like a paying customer, but this one is a saint, whose feast day is 25 October, the date of the battle of Agincourt.",
+     "definitionFit": "He is the Christian saint traditionally regarded as protector of shoemakers and leather workers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "patron"
+    }
    }
   },
   {
@@ -185,6 +665,44 @@
    "clue": {
     "text": "Ailment with a lisp, all the way through",
     "enumeration": "9"
+   },
+   "solution": "THICKNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all the way through",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "THICKNESS",
+     "indicators": [
+      {
+       "text": "with a lisp",
+       "at": 8,
+       "note": "a person with a lisp says an S as TH, so the word is entered as that speaker would say it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ailment",
+       "at": 0,
+       "gives": "SICKNESS",
+       "note": "an ailment is an illness, or sickness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient suffers from a speech impediment from start to finish.",
+     "walkthrough": "'All the way through' suggests something lasting the whole time, but it is a measurement.",
+     "definitionFit": "It is the distance through a solid object from one face to the opposite one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "through"
+    }
    }
   },
   {
@@ -198,6 +716,12 @@
    "clue": {
     "text": "Seek for prey, and get a bird at last",
     "enumeration": "5"
+   },
+   "solution": "PROWL",
+   "annotationWithheld": {
+    "why": "Seek for prey, and get a bird at last (5): 'Seek for prey' defines PROWL and 'a bird at last' gives OWL, but no clue word gives the opening PR",
+    "clue": "Seek for prey, and get a bird at last",
+    "answer": "PROWL"
    }
   },
   {
@@ -211,6 +735,35 @@
    "clue": {
     "text": "A punch that has floored many a good man",
     "enumeration": "5"
+   },
+   "solution": "NEGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A punch that has floored many a good man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A punch that has floored many a good man",
+       "at": 0,
+       "note": "the punch comes in a bowl or glass, not from a fist, and the men who fell had drunk too much of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer's best blow has knocked out plenty of worthy opponents.",
+     "walkthrough": "The drink is hot sweetened port or sherry with lemon and spice, named after an eighteenth-century English colonel.",
+     "definitionFit": "It is a hot, spiced drink of wine and water, strong enough to leave drinkers on the floor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "punch"
+    }
    }
   },
   {
@@ -230,6 +783,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SUEZCANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When its waters are troubled, oh where is the oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When its waters are troubled, oh where is the oil",
+       "at": 0,
+       "note": "the troubled waters are a shipping route caught up in political conflict, which stops tankers getting through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone facing a rough sea longs for oil to pour on it.",
+     "walkthrough": "The saying is 'to pour oil on troubled waters', meaning to calm a quarrel. The puzzle dates from 1956, when a crisis in Egypt cut off tanker traffic to Europe.",
+     "definitionFit": "Tankers from the Persian Gulf used this Egyptian waterway to reach Europe, so conflict there held up fuel supplies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "troubled"
+    }
    }
   },
   {
@@ -243,6 +825,12 @@
    "clue": {
     "text": "There's a French author buried in a cape in Scotland",
     "enumeration": "9"
+   },
+   "solution": "INVERNESS",
+   "annotationWithheld": {
+    "why": "There's a French author buried in a cape in Scotland (9): VERNE is inside INVERNESS, which is a cape and a Scottish town, but no clue word gives the remaining letters IN and SS",
+    "clue": "There's a French author buried in a cape in Scotland",
+    "answer": "INVERNESS"
    }
   },
   {
@@ -256,6 +844,41 @@
    "clue": {
     "text": "Diver's rig shows evidence of neglect on some metal parts",
     "enumeration": "9"
+   },
+   "solution": "VERDIGRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evidence of neglect on some metal parts",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shows",
+       "at": 12,
+       "note": "shows means displays or reveals, so the letters beside it are to be seen in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diver's rig",
+       "at": 0,
+       "note": "these words supply all nine letters needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underwater worker's equipment has been badly looked after and is corroding.",
+     "walkthrough": "The surface is so natural that the diving gear seems to be what has been neglected; it is only there for its letters.",
+     "definitionFit": "It is the green coating that forms on copper, brass or bronze left exposed and uncleaned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rig"
+    }
    }
   },
   {
@@ -269,6 +892,48 @@
    "clue": {
     "text": "Apply a little science to one who exacts vengeance; and he cleans up!",
     "enumeration": "9"
+   },
+   "solution": "SCAVENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he cleans up",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Apply",
+       "at": 0,
+       "note": "to apply one thing to another is to put it on, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little science",
+       "at": 6,
+       "gives": "SC",
+       "note": "Sc is the short form of science, as in the degree BSc"
+      },
+      {
+       "words": "one who exacts vengeance",
+       "at": 26,
+       "gives": "AVENGER",
+       "note": "an avenger is a person who takes revenge for a wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A methodical approach helps a man bent on revenge to make a handsome profit.",
+     "walkthrough": "'Cleans up' can mean makes a large profit, but here it is about clearing away rubbish.",
+     "definitionFit": "This person, once an official street cleaner, collects and removes what others throw away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cleans"
+    }
    }
   },
   {
@@ -282,6 +947,35 @@
    "clue": {
     "text": "Joined up with the seamen's union",
     "enumeration": "7"
+   },
+   "solution": "SPLICED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joined up with the seamen's union",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Joined up with the seamen's union",
+       "at": 0,
+       "note": "the union is not a body of workers but a way sailors have of uniting two ropes, by weaving their strands together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor has become a member of his trade union.",
+     "walkthrough": "'Joined up' suggests enrolling, and 'union' an organisation with subscriptions; both are about rope.",
+     "definitionFit": "Sailors unite two rope ends by interweaving the strands, and ropes treated so are joined in the seamen's way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "union"
+    }
    }
   },
   {
@@ -301,6 +995,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "AIRRAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flying visit in wartime which often had desolate consequences",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A flying visit in wartime which often had desolate consequences",
+       "at": 0,
+       "note": "a flying visit is usually a very short call on someone; here the visitors really did fly, and brought bombs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hurried call on someone during the war frequently ended in misery.",
+     "definitionFit": "Enemy bombers came over by plane, attacked and left, and whole streets could be laid waste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flying"
+    }
    }
   },
   {
@@ -314,6 +1036,35 @@
    "clue": {
     "text": "Receivers of initial recordings by schoolboys",
     "enumeration": "5"
+   },
+   "solution": "DESKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receivers of initial recordings by schoolboys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Receivers of initial recordings by schoolboys",
+       "at": 0,
+       "note": "the initials are the first letters of the boys' names, and they are recorded with a penknife in classroom furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils have made their first records, and somebody is taking delivery of them.",
+     "walkthrough": "'Initial' looks like an adjective meaning first, and 'recordings' like something for a gramophone.",
+     "definitionFit": "Bored pupils traditionally carved the first letters of their names into the wooden furniture they sat at."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "initial"
+    }
    }
   },
   {
@@ -327,6 +1078,48 @@
    "clue": {
     "text": "Cut fiercely about six, but with no free result",
     "enumeration": "7"
+   },
+   "solution": "SLAVISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with no free result",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut fiercely",
+       "at": 0,
+       "gives": "SLASH",
+       "note": "to slash is to cut with violent sweeping strokes"
+      },
+      {
+       "words": "six",
+       "at": 19,
+       "gives": "VI",
+       "note": "VI is six in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hacked away at roughly half a dozen things but had nothing free to show for it.",
+     "walkthrough": "'About six' looks like an approximate number; take the two words separately.",
+     "definitionFit": "It describes work, such as a translation, that copies its original without any freedom or independence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -340,6 +1133,41 @@
    "clue": {
     "text": "Whence, oddly enough, come N.E. gales",
     "enumeration": "7"
+   },
+   "solution": "SENEGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly enough, come",
+       "at": 8,
+       "note": "what comes out oddly is not in its usual form, so the letters beside it are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "N.E. gales",
+       "at": 27,
+       "note": "these letters, stops ignored, are all seven that are needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strangely, this is the place that strong winds from the north-east blow from.",
+     "walkthrough": "'Whence' asks for a place of origin, so the answer is a country; the winds are there for their letters.",
+     "definitionFit": "'Whence' means 'from which place', and the place wanted is a country on the west coast of Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
    }
   },
   {
@@ -353,6 +1181,12 @@
    "clue": {
     "text": "Cyril's contribution to literature",
     "enumeration": "5"
+   },
+   "solution": "LYRIC",
+   "annotationWithheld": {
+    "why": "Cyril's contribution to literature (5): LYRIC is an anagram of CYRIL defined by 'contribution to literature', but no clue word signals the anagram",
+    "clue": "Cyril's contribution to literature",
+    "answer": "LYRIC"
    }
   },
   {
@@ -372,6 +1206,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAILTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It travels post-haste along the line, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It travels post-haste along the line, of course",
+       "at": 0,
+       "note": "post is letters and parcels, the line is a railway, and the course is the route it keeps to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is naturally rushing along at top speed.",
+     "walkthrough": "'Post-haste' simply means very quickly; the clue wants you to notice the 'post' in it.",
+     "definitionFit": "It carries letters and parcels at speed by rail, sticking to a fixed route."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post-haste"
+    }
    }
   },
   {
@@ -385,6 +1248,35 @@
    "clue": {
     "text": "Not an incisive factor in the treatment of food",
     "enumeration": "5"
+   },
+   "solution": "MOLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an incisive factor in the treatment of food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an incisive factor in the treatment of food",
+       "at": 0,
+       "note": "the treatment of food is chewing, and incisive points to the incisors, the cutting teeth at the front, which are ruled out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One ingredient makes no sharp difference to the way a meal is prepared.",
+     "walkthrough": "'Incisive' normally describes a sharp mind or remark; here it is about teeth.",
+     "definitionFit": "This tooth at the back of the mouth grinds food, while the incisors at the front cut it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "incisive"
+    }
    }
   },
   {
@@ -398,6 +1290,30 @@
    "clue": {
     "text": "Compact in a state of tension",
     "enumeration": "5"
+   },
+   "solution": "TIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compact",
+      "at": 0,
+      "meaning": "closely packed together, with little space between the parts"
+     },
+     {
+      "text": "in a state of tension",
+      "at": 8,
+      "meaning": "stretched taut, as a rope is when it is pulled hard"
+     }
+    ],
+    "explanation": {
+     "surface": "A treaty has been signed in a country where nerves are on edge.",
+     "walkthrough": "'Compact' could be a treaty and 'state' a country, but both are plain description here.",
+     "definitionFit": "A close formation of people is packed together, and a rope pulled taut is under strain: one adjective does for both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -411,6 +1327,35 @@
    "clue": {
     "text": "What the Englishman in France has had to get over?",
     "enumeration": "7"
+   },
+   "solution": "CHANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Englishman in France has had to get over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Englishman in France has had to get over",
+       "at": 0,
+       "note": "to get over something can mean to recover from it, but here it means to cross it, as a stretch of water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Englishman living in France has been recovering from some unhappy experience.",
+     "walkthrough": "The puzzle dates from 1956, long before the rail tunnel, so the journey was made by boat or plane.",
+     "definitionFit": "This stretch of sea separates England from France, so anyone travelling between them had to cross it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -424,6 +1369,60 @@
    "clue": {
     "text": "Equipping a gee-gee and self in the ring",
     "enumeration": "7"
+   },
+   "solution": "RIGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Equipping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ring",
+       "at": 32,
+       "gives": "RING",
+       "note": "ring is taken from the clue as printed, without its article"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "self",
+         "at": 24,
+         "gives": "I",
+         "note": "I is how a speaker refers to himself or herself"
+        },
+        {
+         "words": "a gee-gee",
+         "at": 10,
+         "gives": "GG",
+         "note": "a gee is the letter G, so gee-gee spells out G twice"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider gets a horse and himself ready to perform at the circus.",
+     "walkthrough": "'Gee-gee' is British children's talk for a horse, but here it is to be read as the names of two letters.",
+     "definitionFit": "To fit out a ship with sails and ropes, or a person with clothes, is to equip them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gee-gee"
+    }
    }
   },
   {
@@ -437,6 +1436,12 @@
    "clue": {
     "text": "A common cheat did for a start",
     "enumeration": "7"
+   },
+   "solution": "DIDDLER",
+   "annotationWithheld": {
+    "why": "A common cheat did for a start (7): 'A common cheat' defines DIDDLER and 'did for a start' gives DID, but no clue word gives the remaining letters DLER",
+    "clue": "A common cheat did for a start",
+    "answer": "DIDDLER"
    }
   },
   {
@@ -450,6 +1455,34 @@
    "clue": {
     "text": "The hanger-on the schoolboy has to bear",
     "enumeration": "7"
+   },
+   "solution": "SATCHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The hanger-on the schoolboy has to bear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The hanger-on the schoolboy has to bear",
+       "at": 0,
+       "note": "a hanger-on is usually an unwanted companion; this one is an object that hangs from the shoulder, and to bear it is to carry it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy at school must put up with a tiresome companion who will not leave him alone.",
+     "definitionFit": "This bag for books hangs by a strap from a pupil's shoulder and is carried to school."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hanger-on"
+    }
    }
   }
  ]

@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "HAC",
+    "sure": 93,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HEADBOY",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MICROPHONE",
+    "sure": 99,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "HAIR",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "BLUBBER",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "LARGEORDER",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BABYSITTER",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "COMUS",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BATON",
+    "sure": 77,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "DOT",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "GRIT",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "INSIDELEFT",
+    "sure": 97,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "LOCK",
+    "sure": 98,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "FINE",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,12 @@
    "clue": {
     "text": "Town from but not near 8 ac.",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotationWithheld": {
+    "why": "'Town from but not near 8 ac.': the letters can all be found in the answer at 8 across, but in another order, and no clue word signals a rearrangement, so 'from' would have to do two jobs",
+    "clue": "Town from but not near 8 ac.",
+    "answer": "ETON"
    }
   },
   {
@@ -42,6 +126,12 @@
    "clue": {
     "text": "This nation will give musical utterance",
     "enumeration": "4"
+   },
+   "solution": "INTO",
+   "annotationWithheld": {
+    "why": "'This nation will give musical utterance': the answer plus 'nation' makes a word for musical utterance, but no word of the clue defines the answer itself",
+    "clue": "This nation will give musical utterance",
+    "answer": "INTO"
    }
   },
   {
@@ -55,6 +145,58 @@
    "clue": {
     "text": "With heart broken in Civil Defence though all mapped out",
     "enumeration": "7"
+   },
+   "solution": "CHARTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all mapped out",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Civil Defence",
+       "at": 21,
+       "gives": "CD",
+       "note": "CD is the abbreviation for Civil Defence, the British wartime and Cold War volunteer service"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 11,
+         "note": "something broken is in bits, so the letters it applies to must be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "heart",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartbroken volunteer serves in Civil Defence, although everything has been carefully planned.",
+     "walkthrough": "Civil Defence was the British organisation that protected the public in air raids; its initials were on every volunteer's badge.",
+     "definitionFit": "Making a map or plan of something, especially at sea, is recording it on a chart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -68,6 +210,48 @@
    "clue": {
     "text": "Difficulties of having a horse on board",
     "enumeration": "5"
+   },
+   "solution": "SNAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficulties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 16,
+       "note": "having can mean holding or containing, so one piece carries another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on board",
+       "at": 31,
+       "gives": "SS",
+       "note": "to be on board is to be in a ship, and SS is the abbreviation for steamship"
+      },
+      {
+       "words": "a horse",
+       "at": 23,
+       "gives": "NAG",
+       "note": "a nag is a horse, often an old or worn-out one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keeping a horse on a ship causes all sorts of trouble.",
+     "walkthrough": "In crosswords 'on board' very often means inside SS, the letters that stand before a steamship's name.",
+     "definitionFit": "Unexpected hitches or problems that hold up a plan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -81,6 +265,34 @@
    "clue": {
     "text": "Letters, honourable and military",
     "enumeration": "3"
+   },
+   "solution": "HAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Letters, honourable and military",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Letters, honourable and military",
+       "at": 0,
+       "note": "read 'Letters' as a set of initials: they belong to an old British regiment whose title begins with the word Honourable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Correspondence of an upright and soldierly kind.",
+     "walkthrough": "The regiment is the Honourable Artillery Company, based in the City of London and the oldest in the British Army.",
+     "definitionFit": "These are the initials of the Honourable Artillery Company, a British army regiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letters"
+    }
    }
   },
   {
@@ -100,6 +312,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HEADBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A person to be looked up to at school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A person to be looked up to at school",
+       "at": 0,
+       "note": "being looked up to means being respected, and here it is a senior pupil who holds the top post, not a member of staff"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some admirable figure, probably a teacher, whom the pupils respect.",
+     "walkthrough": "A teacher or headmaster is the natural first thought, but the person wanted is a pupil. British schools often appoint one as leader of the prefects.",
+     "definitionFit": "The chief prefect is the senior male pupil, someone younger children are expected to respect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "person"
+    }
    }
   },
   {
@@ -119,6 +359,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CHIFFCHAFF",
+   "annotationWithheld": {
+    "why": "'Warbler to be taken half jokingly': only the second half of the answer is clued, by 'jokingly' (chaff); no clue word gives the first five letters",
+    "clue": "Warbler to be taken half jokingly",
+    "answer": "CHIFFCHAFF"
    }
   },
   {
@@ -132,6 +378,34 @@
    "clue": {
     "text": "Words picked up by this alone have a widespread audience",
     "enumeration": "10"
+   },
+   "solution": "MICROPHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words picked up by this alone have a widespread audience",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Words picked up by this alone have a widespread audience",
+       "at": 0,
+       "note": "'picked up' is meant in the broadcasting sense: a device detects the speech and passes it on to listeners everywhere"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vocabulary learnt from one source has become known to a great many people.",
+     "walkthrough": "'Words picked up' suggests learning a language; here it is a piece of equipment that does the picking up.",
+     "definitionFit": "A broadcaster speaks into this device, which turns speech into a signal for listeners far away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "picked"
+    }
    }
   },
   {
@@ -145,6 +419,57 @@
    "clue": {
     "text": "Ancient place which gets rough about one hen",
     "enumeration": "10"
+   },
+   "solution": "STONEHENGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 25,
+         "note": "rough means disordered or uneven, so the letters it applies to are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gets",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "one hen",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old settlement turns violent over a single chicken.",
+     "walkthrough": "'About' looks like 'concerning', the cause of the quarrel, but it is a matter of position. The place is a prehistoric monument on Salisbury Plain in England.",
+     "definitionFit": "The prehistoric circle of standing stones in Wiltshire is several thousand years old."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -158,6 +483,34 @@
    "clue": {
     "text": "To a this is exactly it",
     "enumeration": "4"
+   },
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To a this is exactly it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To a this is exactly it",
+       "at": 0,
+       "note": "'this' stands for the missing word in a set phrase, 'to a ...', which means exactly or with great precision"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baffled speaker insists that something is just right.",
+     "walkthrough": "Put the answer in place of 'this' and you have an idiom for perfect accuracy. 'To a T' means the same, but is far too short.",
+     "definitionFit": "The idiom 'to a hair' means with perfect accuracy, down to the finest strand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -171,6 +524,40 @@
    "clue": {
     "text": "Emboldened here, it may have been argued once",
     "enumeration": "10"
+   },
+   "solution": "ENCOURAGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emboldened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "here, it may have been",
+       "at": 11,
+       "note": "saying what something may have been suggests that its letters could once have stood in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "argued once",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody grown braver in this place may once have debated the matter.",
+     "walkthrough": "The clue reads as a report of an old debate; 'may have been' is really telling you how the answer's letters were found.",
+     "definitionFit": "Someone given heart or confidence feels bolder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "argued"
+    }
    }
   },
   {
@@ -184,6 +571,54 @@
    "clue": {
     "text": "Returning water from 12 ac. returning",
     "enumeration": "3"
+   },
+   "solution": "EBB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Returning water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 28,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "from",
+         "at": 16,
+         "note": "from tells you that only a part is taken out of a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12 ac.",
+         "at": 21,
+         "gives": "BLUBBER",
+         "note": "this points to the answer at 12 across, whose letters are to be used here"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water flows back from some place, and then flows back again.",
+     "walkthrough": "'Returning' is printed twice with separate jobs: the first describes the tide, the second is an instruction.",
+     "definitionFit": "When the tide goes out, the sea flows back from the shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -197,6 +632,35 @@
    "clue": {
     "text": "Choice of letters to be used defensively",
     "enumeration": "4"
+   },
+   "solution": "FORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be used defensively",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "F OR T",
+     "parts": [
+      {
+       "words": "Choice of letters",
+       "at": 0,
+       "note": "a choice of letters offers one letter or another, so spell out two alternatives with 'or' between them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picking one's correspondence, or one's words, so as to ward off criticism.",
+     "walkthrough": "'Letters' are characters of the alphabet, not mail, and the choice is between just two of them.",
+     "definitionFit": "It is a stronghold, a building used for defence against attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -210,6 +674,31 @@
    "clue": {
     "text": "To cry does a fat lot of good to the Eskimos!",
     "enumeration": "7"
+   },
+   "solution": "BLUBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To cry",
+      "at": 0,
+      "meaning": "to weep noisily and without control"
+     },
+     {
+      "text": "does a fat lot of good to the Eskimos!",
+      "at": 7,
+      "meaning": "take 'fat' literally: it is the thick layer under the skin of whales and seals, valued in the Arctic as food and fuel"
+     }
+    ],
+    "explanation": {
+     "surface": "Weeping is of no use whatever to people who live in the Arctic.",
+     "walkthrough": "'A fat lot of good' is British sarcasm for 'no use at all', but here the fat really does do good. 'Eskimos' is the 1950s term, now widely considered offensive.",
+     "definitionFit": "One sense is to sob noisily; the other is whale or seal fat, a traditional Arctic source of food and lamp oil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fat"
+    }
    }
   },
   {
@@ -229,6 +718,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LARGEORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agreeable offering to a traveller",
+      "at": 0,
+      "meaning": "the traveller is a commercial one, a travelling salesman, who is pleased when a customer buys a lot"
+     },
+     {
+      "text": "it may be a difficult job",
+      "at": 38,
+      "meaning": "an idiom for a demanding task, one that is hard to fulfil"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone on a journey is offered something pleasant that could prove troublesome.",
+     "walkthrough": "The 'traveller' is a commercial traveller, the old British term for a salesman on the road, not a tourist.",
+     "definitionFit": "A salesman welcomes a customer's big purchase, and the same phrase, more often 'a tall order', describes a demanding task."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "traveller"
+    }
    }
   },
   {
@@ -248,6 +761,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "BABYSITTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evening worker",
+      "at": 0,
+      "meaning": "someone paid to look after children while their parents are out for the night"
+     },
+     {
+      "text": "popular with child photographers?",
+      "at": 15,
+      "meaning": "someone who poses for a portrait is called a sitter, so think of a very young person posing"
+     }
+    ],
+    "explanation": {
+     "surface": "A person on a late shift is well liked by youngsters with cameras.",
+     "walkthrough": "'Child photographers' are not children holding cameras but people who photograph children, and the one posing for them is very young.",
+     "definitionFit": "One minds children while parents go out; the other is an infant posing for a portrait."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "child"
+    }
    }
   },
   {
@@ -261,6 +799,36 @@
    "clue": {
     "text": "Commit another crime, by gum!",
     "enumeration": "5"
+   },
+   "solution": "RESIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gum",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RE SIN",
+     "parts": [
+      {
+       "words": "Commit another crime",
+       "at": 0,
+       "note": "to do wrong again could be put as a verb for doing wrong with a prefix meaning 'again' in front"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exasperated voice urges somebody to break the law a second time.",
+     "walkthrough": "'By gum!' is a mild oath from the north of England, but here the gum is a sticky substance.",
+     "definitionFit": "Both are sticky substances that ooze from trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gum"
+    }
    }
   },
   {
@@ -274,6 +842,12 @@
    "clue": {
     "text": "Once found in a general idea",
     "enumeration": "7"
+   },
+   "solution": "CONCEPT",
+   "annotationWithheld": {
+    "why": "'Once found in a general idea': 'Once' can be found inside the answer, but no clue word gives the remaining letters C, P and T",
+    "clue": "Once found in a general idea",
+    "answer": "CONCEPT"
    }
   },
   {
@@ -287,6 +861,32 @@
    "clue": {
     "text": "The god of revelry",
     "enumeration": "5"
+   },
+   "solution": "COMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The god of revelry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The god of revelry",
+       "at": 0,
+       "note": "this is a straight description that calls for knowledge of Greek myth: the wanted god presides over feasting and night-time merrymaking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here. Bacchus and Dionysus come to mind first, but both are too long; this one is also the title character of a masque by Milton.",
+     "definitionFit": "In Greek myth he is the son and cup-bearer of Dionysus and presides over festivity."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -300,6 +900,12 @@
    "clue": {
     "text": "It attracts but to some extent is shy",
     "enumeration": "5"
+   },
+   "solution": "DECOY",
+   "annotationWithheld": {
+    "why": "'It attracts but to some extent is shy': only the last three letters are clued, by 'shy' (coy); no clue word gives the first two letters",
+    "clue": "It attracts but to some extent is shy",
+    "answer": "DECOY"
    }
   },
   {
@@ -313,6 +919,48 @@
    "clue": {
     "text": "Examine softly with something to put on",
     "enumeration": "5"
+   },
+   "solution": "PROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with means accompanied by, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "softly",
+       "at": 8,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical instruction to play softly"
+      },
+      {
+       "words": "something to put on",
+       "at": 20,
+       "gives": "ROBE",
+       "note": "a robe is a garment, so it is something to put on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look over a patient gently, having some ointment ready to apply.",
+     "walkthrough": "'Something to put on' could be cream or a dressing after a medical examination, but it is simply clothing.",
+     "definitionFit": "To investigate or search into something closely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -326,6 +974,34 @@
    "clue": {
     "text": "A signalling instrument for sound indoor use",
     "enumeration": "5"
+   },
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A signalling instrument for sound indoor use",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A signalling instrument for sound indoor use",
+       "at": 0,
+       "note": "the instrument makes no noise itself: it is waved in a concert hall to signal to the people who produce the sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable piece of equipment for sending messages inside a building.",
+     "walkthrough": "'Signalling instrument' suggests a bell, horn or telegraph; this one is silent, and the sound comes from an orchestra.",
+     "definitionFit": "A conductor waves this stick to direct the musicians in a concert hall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "instrument"
+    }
    }
   },
   {
@@ -339,6 +1015,47 @@
    "clue": {
     "text": "A man of Rome to us is really poison",
     "enumeration": "5"
+   },
+   "solution": "VIRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poison",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to can mean up against, so one piece is placed next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A man of Rome",
+       "at": 0,
+       "gives": "VIR",
+       "note": "vir is the Latin word for man, so it is what a Roman would have called one"
+      },
+      {
+       "words": "us",
+       "at": 17,
+       "gives": "US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We regard a certain Italian as thoroughly toxic.",
+     "walkthrough": "The 'man of Rome' is not a named Roman such as Titus but the word a Roman would use for a man.",
+     "definitionFit": "The word is Latin for a venom or poisonous fluid, a sense it once had in English too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -352,6 +1069,57 @@
    "clue": {
     "text": "Rain upset in a large container is quite a different version",
     "enumeration": "7"
+   },
+   "solution": "VARIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite a different version",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a large container",
+       "at": 14,
+       "gives": "VAT",
+       "note": "a vat is a large tank or tub, used in brewing and dyeing"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset means disturbed or knocked over, so the letters it applies to are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rain",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rainwater spilt inside a big tub makes for another story altogether.",
+     "definitionFit": "It is a form of something that differs from the standard one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -365,6 +1133,12 @@
    "clue": {
     "text": "Worked hard and finally passed out!",
     "enumeration": "7"
+   },
+   "solution": "STUDIED",
+   "annotationWithheld": {
+    "why": "'Worked hard and finally passed out!': only the last four letters are clued, by 'finally passed out' (died); no clue word gives the first three letters",
+    "clue": "Worked hard and finally passed out!",
+    "answer": "STUDIED"
    }
   },
   {
@@ -378,6 +1152,42 @@
    "clue": {
     "text": "One of Napier's cats, perhaps",
     "enumeration": "7"
+   },
+   "solution": "PERSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cats",
+      "at": 16,
+      "note": "the clue asks for 'one of' the cats, so a single long-haired breed is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 22,
+       "note": "perhaps suggests another possibility, so the letters it applies to may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Napier's",
+       "at": 7,
+       "gives": "NAPIERS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet belonging to someone called Napier, possibly.",
+     "walkthrough": "Napier's name brings to mind 'Napier's bones', the calculating rods of the inventor of logarithms, but only its letters matter here.",
+     "definitionFit": "It is a long-haired breed of domestic cat, named after the country now called Iran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Napier's"
+    }
    }
   },
   {
@@ -391,6 +1201,60 @@
    "clue": {
     "text": "The end has gone rapidly, its start goes back and all out of breath",
     "enumeration": "7"
+   },
+   "solution": "STIFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "all out of breath",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "The end",
+       "at": 0,
+       "note": "the end says where a piece belongs: it comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "goes back",
+         "at": 36,
+         "note": "going back means moving in the opposite direction, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "its start",
+         "at": 26,
+         "gives": "ITS",
+         "note": "the word 'its' is itself the start of the answer, once it has been treated as the clue says"
+        }
+       ]
+      },
+      {
+       "words": "has gone rapidly",
+       "at": 8,
+       "gives": "FLED",
+       "note": "someone who has fled has gone away rapidly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A runner's finish has flashed past, the starting line recedes, and everyone is panting.",
+     "walkthrough": "'Start' and 'end' suggest a race, but they are the two parts of the answer.",
+     "definitionFit": "Someone smothered or suffocated is deprived of air and cannot breathe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -404,6 +1268,30 @@
    "clue": {
     "text": "Just a spot of money to a French bridegroom perhaps",
     "enumeration": "3"
+   },
+   "solution": "DOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a spot",
+      "at": 0,
+      "meaning": "a tiny round mark, like a full stop"
+     },
+     {
+      "text": "money to a French bridegroom perhaps",
+      "at": 15,
+      "meaning": "a French word, also used in English, for the dowry a bride brings to her husband"
+     }
+    ],
+    "explanation": {
+     "surface": "A Frenchman getting married receives only a small amount of cash.",
+     "walkthrough": "'A spot of money' means a little cash in British speech; divide the clue after 'spot' and there are two separate meanings.",
+     "definitionFit": "One sense is a small round mark; the other is a dowry, the property a bride brings to a marriage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    }
    }
   },
   {
@@ -417,6 +1305,48 @@
    "clue": {
     "text": "It has been customary for a long time with us",
     "enumeration": "5"
+   },
+   "solution": "USAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has been customary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 38,
+       "note": "with means accompanied by, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us",
+       "at": 43,
+       "gives": "US",
+       "note": "the word is used just as it is printed"
+      },
+      {
+       "words": "a long time",
+       "at": 26,
+       "gives": "AGE",
+       "note": "an age is a long time, as in 'I waited an age'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We have followed this tradition for many years.",
+     "walkthrough": "The whole clue is one natural remark about tradition, so it is hard to see where the definition stops.",
+     "definitionFit": "It is established practice, the way people habitually do or say things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -430,6 +1360,35 @@
    "clue": {
     "text": "The stones that help you to keep going",
     "enumeration": "4"
+   },
+   "solution": "GRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stones that help you to keep going",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The stones that help you to keep going",
+       "at": 0,
+       "note": "tiny stones are spread on icy roads to keep traffic moving, and the same word means the courage to carry on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some pebbles or milestones encourage a weary traveller along the road.",
+     "walkthrough": "The phrase 'keep going' works twice: wheels that do not slip on ice, and a person who does not give up.",
+     "definitionFit": "Small stones on an icy road stop wheels slipping, and strength of character makes a person persevere."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -449,6 +1408,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INSIDELEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the wingers are injured during the game, at least the team has this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the wingers are injured during the game, at least the team has this",
+       "at": 0,
+       "note": "wingers play on the outside of a football forward line, so without them think of which part of the line remains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football side loses its wide players but can take some comfort.",
+     "walkthrough": "In the old five-man football attack, the forwards between the wingers and the centre were called 'inside' players. With the outside men gone, the inside remains.",
+     "definitionFit": "It is an old football position, next to the winger, and read literally it says which part of the attack remains."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wingers"
+    }
    }
   },
   {
@@ -462,6 +1450,35 @@
    "clue": {
     "text": "A contrivance for river traffic Would a quay undo it?",
     "enumeration": "4"
+   },
+   "solution": "LOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contrivance for river traffic Would a quay undo it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A contrivance for river traffic Would a quay undo it?",
+       "at": 0,
+       "note": "boats use it to pass from one water level to another, and 'quay' is said the same way as the thing that opens a door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a landing stage would ruin a device for boats.",
+     "walkthrough": "'Quay' is pronounced 'key', and a key would undo the household kind of this device.",
+     "definitionFit": "Boats are raised or lowered by it on a river, and the door kind is opened with a key."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quay"
+    }
    }
   },
   {
@@ -475,6 +1492,31 @@
    "clue": {
     "text": "Grand for some people, but not those in the docks",
     "enumeration": "4"
+   },
+   "solution": "FINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grand for some people",
+      "at": 0,
+      "meaning": "grand is meant as excellent or splendid"
+     },
+     {
+      "text": "not those in the docks",
+      "at": 27,
+      "meaning": "the dock is where the accused stands in a court, and what they may be ordered to pay is far from splendid"
+     }
+    ],
+    "explanation": {
+     "surface": "Some folk have a splendid time, but the workers at the port do not.",
+     "walkthrough": "The 'docks' look like a harbour, but they are the enclosures for prisoners in British courtrooms.",
+     "definitionFit": "One sense is excellent; the other is a sum of money that a court makes an offender pay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "docks"
+    }
    }
   },
   {
@@ -488,6 +1530,48 @@
    "clue": {
     "text": "The place in which he joins the sappers",
     "enumeration": "4"
+   },
+   "solution": "HERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place in which",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 22,
+       "note": "joins means becomes attached to, so one piece is fixed to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 19,
+       "gives": "HE",
+       "note": "the word is used just as it is printed"
+      },
+      {
+       "words": "the sappers",
+       "at": 28,
+       "gives": "RE",
+       "note": "sappers are the soldiers of the Royal Engineers, abbreviated to RE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The recruiting office where a man enlists in the army's engineers.",
+     "walkthrough": "Sappers are military engineers. The nickname comes from digging saps, or trenches, and is still used in the British Army.",
+     "definitionFit": "The word means 'in this place', the spot where the speaker is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joins"
+    }
    }
   },
   {
@@ -501,6 +1585,12 @@
    "clue": {
     "text": "It is growing dark but there is some fragrance finally",
     "enumeration": "10"
+   },
+   "solution": "NIGRESCENT",
+   "annotationWithheld": {
+    "why": "'It is growing dark but there is some fragrance finally': only the last five letters are clued, by 'some fragrance finally' (scent); no clue word gives the first five letters",
+    "clue": "It is growing dark but there is some fragrance finally",
+    "answer": "NIGRESCENT"
    }
   },
   {
@@ -514,6 +1604,43 @@
    "clue": {
     "text": "Sailor returns but this one doesn't when the ship founders",
     "enumeration": "3"
+   },
+   "solution": "RAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one doesn't when the ship founders",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 7,
+       "note": "returns means comes back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a sailor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One seaman comes home, but his shipmate is lost when their vessel goes down.",
+     "walkthrough": "'This one' looks like a second sailor, drowned in the wreck, but it is an animal proverbially quick to leave a sinking ship.",
+     "definitionFit": "By proverb these rodents desert a sinking ship, and so do not come back to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "one"
+    }
    }
   }
  ]

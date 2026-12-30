@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "SPUD",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CONSONANCE",
+    "sure": 93,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "UPON",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "OFT",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "WEEDKILLER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "EYE",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "PROVINCIAL",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "DEFOE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ANGER",
+    "sure": 88,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SEINE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "GIANT",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "SOBER",
+    "sure": 96,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "RAM",
+    "sure": 90,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "STAVE",
+    "sure": 97,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "LIVINGROOM",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,51 @@
    "clue": {
     "text": "It is certain you'll have no hit if you get it from 24 across",
     "enumeration": "4"
+   },
+   "solution": "SURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certain",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "you'll have no",
+       "at": 14,
+       "note": "having none of something means its letters are to be thrown out"
+      },
+      {
+       "text": "if you get it from",
+       "at": 33,
+       "note": "getting one thing from another means the letters needed are drawn out of a longer word, in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24 across",
+       "at": 52,
+       "gives": "HIRSUTE",
+       "note": "the grid answer at that number supplies the letters to start from"
+      },
+      {
+       "words": "hit",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned that a source is guaranteed never to produce a success.",
+     "walkthrough": "The clue leans on another light, so solve that one first; what is left of it also has to be rearranged.",
+     "definitionFit": "To be certain of something is to have no doubt about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -42,6 +170,29 @@
    "clue": {
     "text": "Vegetable implement?",
     "enumeration": "4"
+   },
+   "solution": "SPUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vegetable",
+      "at": 0,
+      "meaning": "an informal word for a potato"
+     },
+     {
+      "text": "implement",
+      "at": 10,
+      "meaning": "a small narrow spade used for digging up weeds"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a single question about a kitchen gadget; cut it in two and each word is a separate meaning.",
+     "definitionFit": "One sense is slang for a potato, the other a narrow-bladed digging tool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "implement"
+    }
    }
   },
   {
@@ -55,6 +206,48 @@
    "clue": {
     "text": "Dresses but only to grow weary in the former service of women",
     "enumeration": "7"
+   },
+   "solution": "ATTIRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dresses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "former service of women",
+       "at": 38,
+       "gives": "ATS",
+       "note": "the ATS was the Auxiliary Territorial Service, the women's branch of the British Army in the Second World War"
+      },
+      {
+       "words": "to grow weary",
+       "at": 17,
+       "gives": "TIRE",
+       "note": "to tire is to grow weary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman puts on her uniform, only to become exhausted in wartime service.",
+     "walkthrough": "'Dresses' looks like a noun or a woman's action in the forces; it is simply a verb for putting clothes on somebody.",
+     "definitionFit": "Both are verbs for clothing a person, usually in something smart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dresses"
+    }
    }
   },
   {
@@ -68,6 +261,12 @@
    "clue": {
     "text": "They look sleek when turned over on the beach",
     "enumeration": "5"
+   },
+   "solution": "KEELS",
+   "annotationWithheld": {
+    "why": "They look sleek when turned over on the beach: SEALS as held has no wordplay; 'sleek' turned over is KEELS, which fits both crossings, so the filed answer needs correcting",
+    "clue": "They look sleek when turned over on the beach",
+    "answer": "KEELS"
    }
   },
   {
@@ -81,6 +280,47 @@
    "clue": {
     "text": "One can keep a thing out of the way in this or in a stage",
     "enumeration": "7"
+   },
+   "solution": "STORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can keep a thing out of the way in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 47,
+       "pick": 2,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stage",
+       "at": 50,
+       "gives": "STAGE",
+       "note": "a stage is a platform in a theatre, or one part of a journey"
+      },
+      {
+       "words": "or",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unwanted things can be tucked away, perhaps somewhere in a theatre.",
+     "walkthrough": "The small word 'or' looks like a mere joining word offering an alternative place, but it supplies letters.",
+     "definitionFit": "Goods put away in a warehouse or cupboard are kept there until they are needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -94,6 +334,41 @@
    "clue": {
     "text": "Am I too blue for this form of transport?",
     "enumeration": "10"
+   },
+   "solution": "AUTOMOBILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for this form of",
+       "at": 14,
+       "note": "a form is a shape, so the letters are to be put into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Am I too blue",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy traveller wonders whether they are too miserable to go by this vehicle.",
+     "walkthrough": "'Blue' suggests sadness or a colour, but the whole question is only a supply of letters.",
+     "definitionFit": "A motor car is a means of getting people from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -107,6 +382,29 @@
    "clue": {
     "text": "A word with a pleasant sound for anything but vowels",
     "enumeration": "10"
+   },
+   "solution": "CONSONANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word with a pleasant sound",
+      "at": 0,
+      "meaning": "a term for harmony, the agreeable agreement of sounds"
+     },
+     {
+      "text": "anything but vowels",
+      "at": 33,
+      "meaning": "in verse, a term for matching the letters other than vowels, as in 'pitter patter'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half points at the poetic device in which every letter sound except the vowels is echoed.",
+     "definitionFit": "In music it is an agreeable combination of notes; in poetry it is the repetition of the sounds that are not vowels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pleasant"
+    }
    }
   },
   {
@@ -126,6 +424,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OUTPATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's unlikely to be very bad",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Away from home",
+       "at": 0,
+       "gives": "OUT",
+       "note": "someone who is away from home is out"
+      },
+      {
+       "words": "long-suffering",
+       "at": 19,
+       "gives": "PATIENT",
+       "note": "a long-suffering person is patient"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An absent husband who puts up with a lot is probably not such a villain.",
+     "walkthrough": "'Bad' suggests wickedness, but here it means ill: someone seriously ill would be kept in a hospital bed.",
+     "definitionFit": "A person who visits hospital for treatment but goes home afterwards is probably not seriously ill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -139,6 +473,34 @@
    "clue": {
     "text": "Once this a time may be long ago",
     "enumeration": "4"
+   },
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once this a time may be long ago",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Once this a time may be long ago",
+       "at": 0,
+       "note": "put the missing word where 'this' stands and the opening words of a fairy tale appear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that happened at one time may be far in the past.",
+     "walkthrough": "'This' is a gap to fill, not a pointer to something in the clue.",
+     "definitionFit": "Fairy tales set long ago traditionally open with a four-word phrase, and this is its second word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -152,6 +514,35 @@
    "clue": {
     "text": "Frequently used in poetry",
     "enumeration": "3"
+   },
+   "solution": "OFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frequently used in poetry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Frequently used in poetry",
+       "at": 0,
+       "note": "read it as 'the word for frequently that is used in poetry', not as something poets often use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns up again and again in verse.",
+     "walkthrough": "'Frequently' seems to tell how often poets use the word; it is really what the word means.",
+     "definitionFit": "Poets use this short old form where everyday speech would say 'many times'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Frequently"
+    }
    }
   },
   {
@@ -171,6 +562,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WEEDKILLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some growers quickly succumb to its application",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some growers quickly succumb to its application",
+       "at": 0,
+       "note": "the growers are the things that grow, not the people who tend them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain gardeners or farmers soon give in when something is applied for.",
+     "walkthrough": "'Growers' suggests gardeners and 'application' a request or hard work; these growers are unwanted plants, and something is sprayed on them.",
+     "definitionFit": "It is a chemical put on unwanted garden plants, which soon die from it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "growers"
+    }
    }
   },
   {
@@ -184,6 +604,34 @@
    "clue": {
     "text": "Of old this feature had to be swapped for another on level terms",
     "enumeration": "3"
+   },
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of old this feature had to be swapped for another on level terms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of old this feature had to be swapped for another on level terms",
+       "at": 0,
+       "note": "the feature is part of a face, and the swap is the Old Testament law of like-for-like retaliation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In former times some characteristic had to be traded for an equal one.",
+     "walkthrough": "The Book of Exodus lists the exchanges demanded for an injury, with this one and the tooth the best known.",
+     "definitionFit": "The biblical law of retaliation demanded one of these facial organs in payment for another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -197,6 +645,54 @@
    "clue": {
     "text": "River that might run to fifty and so get the bird",
     "enumeration": "4"
+   },
+   "solution": "OUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that might run to",
+       "at": 6,
+       "note": "running to something means reaching it as an extra, so the answer is the longer word before that extra arrives"
+      },
+      {
+       "text": "and so get",
+       "at": 30,
+       "note": "what is got is the longer word, so the answer is what stands there before the addition"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bird",
+       "at": 41,
+       "gives": "OUSEL",
+       "note": "an ousel, also spelt ouzel, is an old name for the blackbird, and the ring ousel is its mountain cousin"
+      },
+      {
+       "words": "fifty",
+       "at": 24,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river that could stretch to fifty miles is booed off the stage.",
+     "walkthrough": "To 'get the bird' is British theatre slang for being booed, but here a real bird is meant. The clue says what the answer would become with an addition.",
+     "definitionFit": "This is the name of several English waterways, the best known flowing through York."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -210,6 +706,12 @@
    "clue": {
     "text": "Went fast to turn back the deeps first …",
     "enumeration": "7"
+   },
+   "solution": "SPEEDED",
+   "annotationWithheld": {
+    "why": "Went fast to turn back the deeps first …: 'deeps' turned back gives only SPEED, and no clue word gives the final ED of SPEEDED",
+    "clue": "Went fast to turn back the deeps first …",
+    "answer": "SPEEDED"
    }
   },
   {
@@ -223,6 +725,34 @@
    "clue": {
     "text": "Capital antithesis",
     "enumeration": "10"
+   },
+   "solution": "PROVINCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital antithesis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Capital antithesis",
+       "at": 0,
+       "note": "take capital as the chief city of a country, and look for a word for whatever lies outside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has come up with an excellent contrast.",
+     "walkthrough": "'Capital' suggests money, an upper-case letter or 'excellent'; it is the seat of government.",
+     "definitionFit": "Someone or something from the regions is traditionally contrasted with the metropolis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -236,6 +766,41 @@
    "clue": {
     "text": "In the country he might make a neat squire",
     "enumeration": "10"
+   },
+   "solution": "EQUESTRIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the country he might make a neat squire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make a",
+       "at": 18,
+       "note": "what something might make is what it could be turned into, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "neat squire",
+       "at": 31
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A tidy fellow would do well as a rural landowner.",
+     "walkthrough": "The whole clue doubles as the definition: a man on horseback looks the part of a country landowner.",
+     "definitionFit": "A horse rider out in the countryside could well pass for a trim landed gentleman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -249,6 +814,35 @@
    "clue": {
     "text": "One writer who always created an enemy in the end",
     "enumeration": "5"
+   },
+   "solution": "DEFOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One writer who always created an enemy in the end",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One writer who always created an enemy in the end",
+       "at": 0,
+       "note": "look at how the writer's surname finishes: its last three letters are a word for an enemy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrelsome author sooner or later fell out with everybody.",
+     "walkthrough": "'In the end' is about the end of the name, which the author produced at every signature, not about the end of a friendship.",
+     "definitionFit": "The author of Robinson Crusoe had a surname that finishes with a word for an adversary."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -262,6 +856,12 @@
    "clue": {
     "text": "… and here is at rest with no guard",
     "enumeration": "7"
+   },
+   "solution": "AGROUND",
+   "annotationWithheld": {
+    "why": "… and here is at rest with no guard: AGROUND is an anagram of 'no guard', but no word of the clue signals an anagram",
+    "clue": "… and here is at rest with no guard",
+    "answer": "AGROUND"
    }
   },
   {
@@ -275,6 +875,33 @@
    "clue": {
     "text": "Synonym of the last part of 5 down",
     "enumeration": "5"
+   },
+   "solution": "ANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synonym of the last part of 5 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synonym of the last part of 5 down",
+       "at": 0,
+       "note": "take the final four letters of that other light as a word of their own, and find another word for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The last part could be three letters or four; the three-letter word means a period of time, and the crossings show that the four-letter one is meant.",
+     "definitionFit": "The last four letters of that light spell a word for fury, and this is another word for the same feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -288,6 +915,35 @@
    "clue": {
     "text": "A French net which supplies its own water",
     "enumeration": "5"
+   },
+   "solution": "SEINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A French net which supplies its own water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A French net which supplies its own water",
+       "at": 0,
+       "note": "one word names both a kind of fishing net and a river in France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever piece of French fishing tackle comes complete with water.",
+     "walkthrough": "The net hangs upright in the water, with floats along the top and weights along the bottom; the water is the river that runs through Paris.",
+     "definitionFit": "It is a fishing net that shares its name with the river of Paris."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -301,6 +957,41 @@
    "clue": {
     "text": "A morass to you and me but altogether quite false",
     "enumeration": "5"
+   },
+   "solution": "BOGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "altogether quite false",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "morass",
+       "at": 2,
+       "gives": "BOG",
+       "note": "a morass is a bog, an area of soft wet ground"
+      },
+      {
+       "words": "you and me",
+       "at": 12,
+       "gives": "US",
+       "note": "you and me together are us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What looks like a swamp to the two of us is not one at all.",
+     "walkthrough": "'To you and me' suggests 'in our opinion', but the pair of people is a piece of the answer.",
+     "definitionFit": "Something sham or counterfeit is not genuine at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "me"
+    }
    }
   },
   {
@@ -314,6 +1005,35 @@
    "clue": {
     "text": "A prominent figure in many tall stories",
     "enumeration": "5"
+   },
+   "solution": "GIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A prominent figure in many tall stories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A prominent figure in many tall stories",
+       "at": 0,
+       "note": "the tallness belongs to the figure as much as to the stories"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone important keeps turning up in unlikely yarns.",
+     "walkthrough": "'Tall stories' are unbelievable ones, but here the character is tall too, as in Jack and the Beanstalk.",
+     "definitionFit": "A huge man, like the one at the top of Jack's beanstalk, stands out in many fairy tales."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tall"
+    }
    }
   },
   {
@@ -327,6 +1047,34 @@
    "clue": {
     "text": "Epithet for a good judge",
     "enumeration": "5"
+   },
+   "solution": "SOBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Epithet for a good judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Epithet for a good judge",
+       "at": 0,
+       "note": "think of the adjective in a well-known comparison that ends 'as a judge'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wants a flattering word for a fine magistrate.",
+     "walkthrough": "The judge comes from a stock British simile for a person who has had nothing to drink.",
+     "definitionFit": "In the proverbial comparison, a judge is the model of someone who is not drunk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "judge"
+    }
    }
   },
   {
@@ -340,6 +1088,49 @@
    "clue": {
     "text": "Very softly in the obstacle to work a little dottily",
     "enumeration": "7"
+   },
+   "solution": "STIPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to work a little dottily",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the obstacle",
+       "at": 15,
+       "gives": "STILE",
+       "note": "a stile is a set of steps over a fence or wall, an obstacle to cross on a country walk"
+      },
+      {
+       "words": "Very softly",
+       "at": 0,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone creeps quietly behind a barrier and labours there a little crazily.",
+     "walkthrough": "'Dottily' suggests madness, but here it means 'with dots'.",
+     "definitionFit": "This is to draw, paint or engrave with small dots instead of lines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dottily"
+    }
    }
   },
   {
@@ -353,6 +1144,40 @@
    "clue": {
     "text": "May be round and recoil",
     "enumeration": "7"
+   },
+   "solution": "REBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "recoil",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "May",
+       "at": 0,
+       "note": "may expresses possibility, so the letters could possibly appear in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "be round",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something might be circular and spring back.",
+     "walkthrough": "'Round' suggests a ball, which does bounce back, but the word is there for its letters.",
+     "definitionFit": "Both are verbs for springing back after hitting something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -366,6 +1191,40 @@
    "clue": {
     "text": "This description of Bluebeard is his true make-up",
     "enumeration": "7"
+   },
+   "solution": "HIRSUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This description of Bluebeard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make-up",
+       "at": 42,
+       "note": "make-up is the way something is put together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his true",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An account of a wife-murderer reveals his real character.",
+     "walkthrough": "'Make-up' suggests character or cosmetics. Bluebeard is the wife-killing husband of a French folk tale, and only his beard matters here.",
+     "definitionFit": "The folk-tale villain is named after his beard, so a word for 'hairy' describes him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -379,6 +1238,49 @@
    "clue": {
     "text": "Always in the red but respected by all",
     "enumeration": "7"
+   },
+   "solution": "REVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "respected by all",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the red",
+       "at": 10,
+       "gives": "RED",
+       "note": "red is the colour, used as it stands"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever is another word for always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person permanently overdrawn at the bank still has everyone's good opinion.",
+     "walkthrough": "'In the red' means owing money to the bank; here it says literally where a word goes.",
+     "definitionFit": "Someone held in deep honour is looked up to by everybody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -392,6 +1294,35 @@
    "clue": {
     "text": "When shorn this animal might be an ammonite",
     "enumeration": "3"
+   },
+   "solution": "RAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When shorn this animal might be an ammonite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When shorn this animal might be an ammonite",
+       "at": 0,
+       "note": "write 'shorn' after the animal's name and move the gap one letter along: the result is the curled thing on its head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm animal that has lost its wool looks like a fossil.",
+     "walkthrough": "An ammonite is a fossil with a coiled shell, named after the curled horns of the god Ammon.",
+     "definitionFit": "This male sheep has curled horns shaped like the coiled fossil shell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shorn"
+    }
    }
   },
   {
@@ -405,6 +1336,35 @@
    "clue": {
     "text": "A bit of music for a cooper to sing?",
     "enumeration": "5"
+   },
+   "solution": "STAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of music for a cooper to sing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of music for a cooper to sing?",
+       "at": 0,
+       "note": "a cooper makes barrels, and one word names both a part of a barrel and a part of written music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman looks for a short song to perform at work.",
+     "walkthrough": "A cooper is a barrel-maker, so the musical term has to be one that is also found in the workshop.",
+     "definitionFit": "It is the set of lines on which music is written, and also a curved plank in the side of a barrel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cooper"
+    }
    }
   },
   {
@@ -418,6 +1378,45 @@
    "clue": {
     "text": "Mark part of an Egyptian gem",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 5,
+       "note": "part of something means only some of its letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Egyptian gem",
+       "at": 13,
+       "gives": "SCARAB",
+       "note": "a scarab is a gem cut in the shape of a beetle, worn in ancient Egypt"
+      },
+      {
+       "gives": "AB"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to put a mark on one portion of an ancient jewel.",
+     "walkthrough": "'Mark' looks like an order to label something; it is a noun.",
+     "definitionFit": "A healed wound leaves this lasting blemish on the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -431,6 +1430,40 @@
    "clue": {
     "text": "Copy Martin for it and claim this name as a right",
     "enumeration": "10"
+   },
+   "solution": "PATRONYMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "claim this name as a right",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for it",
+       "at": 12,
+       "note": "for it says that the words given are to be exchanged for something else made from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Copy Martin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Imitate a man called Martin, and you can demand the name as your due.",
+     "walkthrough": "'Copy Martin' looks like advice to imitate a man, but only the letters of the two words matter.",
+     "definitionFit": "A name taken from one's father, such as Johnson, comes to a person by birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Copy"
+    }
    }
   },
   {
@@ -444,6 +1477,36 @@
    "clue": {
     "text": "A choice of letters rose in this city",
     "enumeration": "4"
+   },
+   "solution": "YORK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rose in this city",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "Y OR K",
+     "parts": [
+      {
+       "words": "A choice of letters",
+       "at": 0,
+       "note": "a choice between two letters is one letter or another, written out as a phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alternative sets of mail came up in a town.",
+     "walkthrough": "'Rose' suggests getting up, or an upward reading in a down clue; it is the flower, the white badge of a royal house.",
+     "definitionFit": "The white rose is the badge of the royal house that took its title from this cathedral city in northern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rose"
+    }
    }
   },
   {
@@ -457,6 +1520,49 @@
    "clue": {
     "text": "Give this boy cause and he might become veracious",
     "enumeration": "4"
+   },
+   "solution": "IVOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this boy",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving something to somebody adds its letters to the ones already there"
+      },
+      {
+       "text": "and he might become",
+       "at": 20,
+       "note": "becoming something else means the combined letters are rearranged into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "veracious",
+       "at": 40
+      },
+      {
+       "words": "cause",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Provide a lad with a good reason and he may start telling the truth.",
+     "walkthrough": "'Give cause' suggests giving a reason, but the word 'cause' is handed over as letters.",
+     "definitionFit": "This is a male first name, common in Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
    }
   },
   {
@@ -470,6 +1576,42 @@
    "clue": {
     "text": "The irreverent spirit of an egoistic parliamentarian?",
     "enumeration": "3"
+   },
+   "solution": "IMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The irreverent spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "egoistic",
+       "at": 28,
+       "gives": "I",
+       "note": "an egoist is always saying I"
+      },
+      {
+       "words": "parliamentarian",
+       "at": 37,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited politician has a disrespectful attitude.",
+     "walkthrough": "'Spirit' suggests an attitude or mood, but it is a supernatural being.",
+     "definitionFit": "A small mischievous demon has no respect for anybody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -483,6 +1625,48 @@
    "clue": {
     "text": "North Wales lake where sheep sound about fifty",
     "enumeration": "4"
+   },
+   "solution": "BALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North Wales lake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sheep sound",
+       "at": 23,
+       "gives": "BAA",
+       "note": "baa is the noise a sheep makes"
+      },
+      {
+       "words": "fifty",
+       "at": 41,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Around fifty sheep are bleating beside a Welsh lake.",
+     "walkthrough": "'About fifty' looks like an estimate of the flock, and 'sound' like a verb; it is a noun here.",
+     "definitionFit": "This is the largest natural lake in Wales, in the old county of Merioneth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -502,6 +1686,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIVINGROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should certainly be able to breathe in this part of the house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One should certainly be able to breathe in this part of the house",
+       "at": 0,
+       "note": "anyone who can breathe is alive, and that gives the first word of the name of this part of a house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One area of a stuffy home has enough fresh air.",
+     "walkthrough": "The clue suggests good ventilation, but breathing matters only as the sign of being alive.",
+     "definitionFit": "It is the sitting area of a home, and its name suggests space for being alive."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breathe"
+    }
    }
   }
  ]
