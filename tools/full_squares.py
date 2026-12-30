@@ -19,6 +19,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import arrow_squares
 import enumeration
 import preamble_grants
 import provenance
@@ -195,6 +196,9 @@ def problems(puzzle):
     held = _lights(puzzle)
     if squares and entries and preamble_grants.haves(puzzle) and all(e.get("solution") for e in entries) and (
             why := _haves_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
+        out.append(f"{KEY}: {why}")
+    if squares and entries and arrow_squares.stated(puzzle) and all(e.get("solution") for e in entries) and (
+            why := arrow_squares.unproved(puzzle, {entry_id(e): parts(e) for e in entries})):
         out.append(f"{KEY}: {why}")
     for cell, square in listed(puzzle).items():
         lights = held.get(cell)
@@ -632,6 +636,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         answers can be cut in no other way at all with every crossing agreeing (_shown_unproved).
       * or no words say so and the page's printed counts do, over some lights' squares (preamble_grants.BY_COUNTS): the same
         proof, for any number of letters too many (_counted_unproved).
+      * or the preamble enters the points of the compass as arrows, another letter across than down (arrow_squares): every crossing is
+        one arrow or one letter, and the answers can be cut in no other way.
       * or the preamble has clashing letters give way to numbers (clash_numbers): every square is worked out from whole answers.
       * or it counts the answers that have a group of letters which takes one square (preamble_grants.HAVES), and just those do
         (_haves_unproved).
@@ -684,7 +690,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     three_ways = bool(THREE_WAYS.search(says))
     import clash_numbers    # it imports this module
     numbered = clash_numbers.stated(puzzle)     # each square of two digits is worked out from the answers that cross there
-    why = ("; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+    why = (arrow_squares.unproved(puzzle, laid_in) if arrow_squares.stated(puzzle)
+           else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _haves_unproved(puzzle, {entry_id(e): laid_in[entry_id(e)] for e in entries}, held) if preamble_grants.haves(puzzle)
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)

@@ -16,6 +16,7 @@ Usage: python3 tools/solve_packet.py 30080
 """
 import argparse
 
+import arrow_squares
 import clash_dots
 import clash_numbers
 import clue_text
@@ -141,7 +142,7 @@ def preamble_lines(puzzle):
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
                 'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
-    out += entry_marks.told(puzzle) + clash_numbers.told(puzzle) + heading_code.told(puzzle) + clash_dots.told(puzzle)
+    out += entry_marks.told(puzzle) + clash_numbers.told(puzzle) + heading_code.told(puzzle) + clash_dots.told(puzzle) + arrow_squares.told(puzzle)
     entries = puzzle.get("entries") or []
     if held := [entry_id(e) for e in entries if definitions.misplaced_definitions(puzzle, entry_id(e))]:
         lists = {i.rpartition("-")[2] for i in held}
