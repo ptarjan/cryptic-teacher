@@ -422,7 +422,7 @@ def bar_lines(puzzle):
 
 
 #: What the rows and columns are on the figures of tools/nets.py.
-FIGURES = {
+BOARD_FIGURES = {
     "diamonds": "THE GRID IS SQUARES WITH A DIAMOND IN EACH: three columns by three rows to a square, the diamond at its middle and a triangle in "
                 "each corner.",
     "isometric": "THE GRID IS A SOLID seen from above its south-west corner, its three sides one under the other in the rows: the south "
@@ -436,7 +436,7 @@ FIGURES = {
 
 def figure_board_lines(puzzle):
     """What a solver is told of a `tiles` board that is a figure, of lights that close on themselves, and of a page with no clue."""
-    out = [FIGURES[net]] if (net := (puzzle.get("board") or {}).get("net")) in FIGURES else []
+    out = [BOARD_FIGURES[net]] if (net := (puzzle.get("board") or {}).get("net")) in BOARD_FIGURES else []
     if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("squares") == "light":
         rule = puzzle["startHidden"]
         out.append("LIGHTS THAT GO ROUND: where a light's squares close on themselves its answer is read round them, clockwise"

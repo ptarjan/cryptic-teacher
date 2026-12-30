@@ -176,7 +176,7 @@ for name in ("circles", "one ring"):
     check(f"{name}: a page with no clue counts as whole, all digits", p["noClueList"] and p["numeric"] and puzzle_io.clue_coverage(p)["present"] == len(p["entries"]))
 check("a ring begins at its first letter", groups.cells(filed["one ring"]["entries"][0])[0] == (1, 0) and filed["one ring"]["squareLabels"][0][4] == "B")
 
-NO_LIGHTS = "The rest."
+NO_LIGHTS = "Each hexagon holds a word of four letters."
 for what, name, change, needle in (
         ("a clue too few", "pentagon", lambda t, g: t["clues"].pop("4"), "not the same"),
         ("words that tell no way round", "pentagon", lambda t, g: t.update(preamble=NO_LIGHTS), "which way a light goes round"),
@@ -243,7 +243,7 @@ refuses("a page of blank clues that does not say so", "circles", "clues are blan
 
 # ---------- what a solver is told
 said = {name: "\n".join(solve_packet.board_lines(p)) for name, p in filed.items()}
-check("the packet says what the rows of each figure are", all(solve_packet.FIGURES[name] in said[name] for name in solve_packet.FIGURES))
+check("the packet says what the rows of each figure are", all(solve_packet.BOARD_FIGURES[name] in said[name] for name in solve_packet.BOARD_FIGURES))
 check("and which way a light goes round, and that a page has no clue", "clockwise, from a square" in said["pentagon"] and "or anticlockwise" in said["diamonds"]
       and "in the middle" in said["diamonds"] and all("PRINTS NO CLUE" in said[name] for name in ("circles", "one ring")))
 check("and that a line has an answer for each of its lights", "goes in each of" in "\n".join(solve_packet.line_lines(filed["diamonds"])))
