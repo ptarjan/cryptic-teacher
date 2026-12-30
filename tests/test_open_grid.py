@@ -50,14 +50,121 @@ def test_the_rows_are_the_entries_and_the_clues_keep_their_names():
 def test_the_packet_shows_where_the_page_prints_its_numbers_and_its_bars():
     p = {**page(), "id": "made-1", "name": "Made up"}
     said = solve_packet.packet(p)
-    plan = said.split("PRINTED IN THE SQUARES")[1].splitlines()[1:6]
-    assert [row.split() for row in plan] == [
-        ["0", "1", "2", "3"], ["0:", *"...1"], ["1:", *"..#."], ["2:", *"2..."], ["3:", *"...."]]
+    plan = said.split("THE GRID AS PRINTED")[1].splitlines()[1:11]
+    assert plan == [
+        "       0   1   2   3",
+        "     +---+---+---+---+",
+        "   0 | .   .   .   1 |",
+        "     +   +   +   +   +",
+        "   1 | .   . | #   . |",
+        "     +   +   +   +   +",
+        "   2 | 2   .   .   . |",
+        "     +   +   +   +   +",
+        "   3 | .   .   .   . |",
+        "     +---+---+---+---+"]
     assert "BARS RIGHT OF these squares (column,row from 0): 1,1\n" in said and "BARS UNDER" not in said
     p["bars"] = [".r..", "....", "+...", "...."]
     said = solve_packet.packet(p)
+    assert "   2 | 2 | .   .   . |\n     +---+   +   +   +\n" in said
     assert "BARS RIGHT OF these squares (column,row from 0): 1,0 0,2\n" in said and "BARS UNDER these squares (column,row from 0): 0,2\n" in said
     assert "PRINTED IN" not in "\n".join(solve_packet.number_lines({**p, "squareLabels": [[""] * 4] * 4}))
+
+
+def test_the_packet_says_that_lights_are_traced_from_their_numbers_and_that_its_rows_are_no_lights():
+    p = {**page(), "id": "made-1", "name": "Made up", "openGrid": {"way": "touching"}}
+    p["bars"] = ["....", "..b.", "....", "...."]
+    said = solve_packet.packet(p)
+    assert "THE LIGHTS ARE TRACED" in said and "the bars drawn there" in said and "no reason to withdraw" in said
+    assert "you may give every line's \"path\"" in said and "tools/place_lines.py made-1" in said
+    assert "2-across  2A (2) [squares 0,1 to 1,1: a row of the grid, no light of its own]" in said and "one of the lines above" not in said
+    del p["bars"]
+    plan = solve_packet.packet(p).split("PRINTED IN THE SQUARES")[1].splitlines()[1:6]
+    assert [row.split() for row in plan] == [["0", "1", "2", "3"], ["0:", *"...1"], ["1:", *"..#."], ["2:", *"2..."], ["3:", *"...."]]
+    # a page that prints no number has nothing to trace from
+    assert "TRACED" not in solve_packet.packet({**p, "openGrid": {"way": "either"}, "squareLabels": [[""] * 4] * 4})
+
+
+MAZE = ["CAT", "OXE", "DEN"]
+
+
+def maze():
+    """Three squares by three, a wall right of the middle one: CATEN winds round it, and COD goes down the side."""
+    names = [["1", "", ""], ["", "", ""], ["", "2", ""]]
+    line = lambda name, count: {"label": name, "clue": {"text": "Any", "enumeration": count}}
+    return {"id": "made-3", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "openGrid": {"way": "touching"}, "looseClues": True,
+            "squareLabels": names, "bars": ["...", ".r.", "..."], "entries": open_grid.row_entries(["...", "...", "..."]),
+            "offGrid": [line("1a", "5"), line("1b", "3"), line("2", "4")], "solutions": {"origin": "unsolved"}}
+
+
+TRACES = {"1-offgrid": ("CATEN", "0,0 1,0 2,0 2,1 2,2"), "2-offgrid": ("COD", "0,0 0,1 0,2"), "3-offgrid": ("EXOD", "1,2 1,1 0,1 0,2")}
+
+
+def traces(**other):
+    return {cid: {"answer": word, "definition": "Any", "path": path} for cid, (word, path) in {**TRACES, **{
+        f"{name[1:]}-offgrid": said for name, said in other.items()}}.items()}
+
+
+def test_a_fill_of_traced_paths_alone_gives_the_rows():
+    fill, why = apply_solution.trace_rows(maze(), traces())
+    assert why == [] and [fill[f"{k}-across"] for k in (1, 2, 3)] == MAZE and fill["1-offgrid"]["answer"] == "CATEN"
+    p = maze()
+    p["bars"] = ["...", "...", "..."]
+    assert apply_solution.loose_fill(p, fill)[1] == [] and not any("path" in item for item in p["offGrid"])
+    # a fill with rows of its own is left alone, and so is one of a grid of ordinary lights
+    rows = {**traces(), "1-across": "CAT"}
+    assert apply_solution.trace_rows(maze(), rows) == (rows, [])
+    plain = {"entries": [], "id": "x"}
+    assert apply_solution.trace_rows(plain, rows) == (rows, [])
+
+
+def test_a_traced_path_is_held_to_the_page_and_to_the_other_paths():
+    def why(p=None, **other):
+        fill = traces(**other)
+        got, said = apply_solution.trace_rows(p or maze(), fill)
+        assert got is fill
+        return " / ".join(said)
+    assert "through a bar or aslant" in why(_3=("EXEN", "1,2 1,1 2,1 2,2"))
+    assert "through a bar or aslant" in why(_3=("EO", "1,2 0,1"))
+    assert "do not touch" in why(_2=("CD", "0,0 0,2"))
+    assert "uses a square twice" in why(_2=("COC", "0,0 0,1 0,0"))
+    assert "does not start at its number, 0,0" in why(_2=("OD", "0,1 0,2"))
+    assert "2 squares for 3 letters" in why(_2=("COD", "0,0 0,1"))
+    assert "leaves the grid at 0,3" in why(_2=("CODE", "0,0 0,1 0,2 0,3"))
+    assert "is not squares as column,row" in why(_2=("COD", "a1 a2 a3"))
+    assert "puts B at 0,1, where 2-offgrid [1b] has O" in why(_3=("EXBD", "1,2 1,1 0,1 0,2"))
+    assert "no line runs through these squares (column,row): 1,1" in why(_3=("ED", "1,2 0,2"))
+    p = traces()
+    del p["2-offgrid"]["path"]
+    assert "2-offgrid [1b]: no path" in apply_solution.trace_rows(maze(), p)[1][0]
+    # a page whose rows a path does not give
+    assert "give each row's letters" in why({**maze(), "openGrid": {"way": "snooker"}})
+
+
+def test_a_page_of_two_ways_may_leave_open_which_a_line_goes():
+    letters = {(x, y): ch for y, row in enumerate(("TAC", "ABS", "CXD")) for x, ch in enumerate(row)}
+    goes = lambda word, start: open_grid.reads(letters, (3, 3), start, word, "own")
+    assert goes("CAT", (0, 2)) and goes("CBC", (0, 2)) and goes("TAS", (0, 0)) and goes("CABS", (2, 0))
+    assert not goes("DBA", (2, 2)) and not goes("CXB", (0, 2))     # up with a bend; along, and then up
+    p, why = typed.open_puzzle(["...", "...", "..."], {(2, 0): 1, (0, 0): 2}, {"1": ("Pet", "3"), "2": ("Try", "3")},
+                               "Snakes go in any direction except upwards.", ("in any direction except upwards", "own"))
+    p = {"id": "made-4", "dimensions": {"cols": 3, "rows": 3}, **p}
+    assert why is None and open_grid.faults(p) == [] and not any("way" in item for item in p["offGrid"])
+    assert "which the list does not say" in " ".join(solve_packet.line_lines(p))
+    p["offGrid"][0]["way"] = "up"
+    assert "or none has" in open_grid.faults(p)[0]
+    p["offGrid"][1]["way"] = "down"
+    assert open_grid.faults(p) == [] and "which the list does not say" not in " ".join(solve_packet.line_lines(p))
+
+
+def test_the_paths_of_a_bending_line_are_listed_up_to_a_limit():
+    nine = {(x, y) for x in range(3) for y in range(3)}
+    assert open_grid.bent_runs("touching", (0, 0), 2, nine) == [[(0, 0), (1, 1)], [(0, 0), (0, 1)], [(0, 0), (1, 0)]]
+    assert open_grid.bent_runs("touching", (0, 0), 2, nine, ["r..", "...", "..."]) == [[(0, 0), (0, 1)]]
+    assert open_grid.bent_runs("own", (1, 1), 2, nine, end=(0, 0)) == [[(1, 1), (0, 0)]]
+    assert len(open_grid.bent_runs("own", (1, 1), 1, nine)) == 1
+    wide = {(x, y) for x in range(12) for y in range(12)}
+    assert open_grid.bent_runs("touching", (5, 5), 9, wide) is None
+    assert len(open_grid.bent_runs("touching", (5, 5), 9, wide, fits=lambda k, sq: sq == (5 + min(k, 6), 5) or k > 6 and sq == (11, k - 2))) == 1
 
 
 def test_a_line_reads_from_its_number_the_way_the_page_says():

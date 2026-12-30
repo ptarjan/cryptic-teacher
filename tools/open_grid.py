@@ -35,7 +35,7 @@ WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "eith
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
         "armorial", "jigsaw", "centred")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
-#: square, none twice and never upwards.
+#: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
@@ -67,6 +67,12 @@ MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
 #: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
+#: The ways that bend from square to square, whose paths are listed only as far as BENT_MOST of them (bent_runs).
+BENT = ("touching", "own")
+#: The most paths, and the most steps to find them, that are listed for one line of a BENT page.
+BENT_MOST, BENT_STEPS = 400, 6000
+#: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
+TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips")
 #: The ways of a page whose diagram gives no line its place.
 EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
@@ -98,10 +104,13 @@ def stops(puzzle):
 
 
 def placeable(puzzle):
-    """Whether each line has a finite list of places from its printed number (tools/place_lines.py): not where the list alone
+    """Whether tools/place_lines.py can search for each line's place from its printed number: not where the list alone
     gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
     import full_squares
-    return way_of(puzzle) in LAID and not option(puzzle, "unprinted") and not (way_of(puzzle) in LINED and full_squares.fill_finds(puzzle))
+    way = way_of(puzzle)
+    if way in BENT:
+        return all(len(squares) == 1 for squares in begins(puzzle)) and not full_squares.fill_finds(puzzle)
+    return way in LAID and not option(puzzle, "unprinted") and not (way in LINED and full_squares.fill_finds(puzzle))
 
 
 def row_entries(rows):
@@ -210,9 +219,11 @@ def walled(at, to, bars):
 def reads(letters, size, start, answer, way, bars=None, end=None):
     """Whether `answer` reads from the square `start` of `letters` {(x, y): letter} along one of its `runs`, or, `touching`,
     from square to touching square, none used twice and none `walled` off by the page's `bars`; to the square `end`, if any.
-    `up` and `down` are LINE_WAYS."""
+    `up` and `down` are LINE_WAYS, and `own` is either of them."""
     if letters.get(start) != answer[0]:
         return False
+    if way == "own":
+        return any(reads(letters, size, start, answer, one, bars, end) for one in LINE_WAYS)
     if way == "up":
         lines = [[(start[0] + k * dx, start[1] - k) for k in range(len(answer))] for dx in (-1, 0, 1)]
         return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) and end in (None, run[-1])
@@ -224,8 +235,114 @@ def reads(letters, size, start, answer, way, bars=None, end=None):
     def go(at, i, used):
         return end in (None, at) if i == len(answer) else any(
             letters.get(to) == answer[i] and to not in used and not (bars and walled(at, to, bars)) and go(to, i + 1, used | {to})
-            for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS if way == "touching" or dy >= 0))
+            for to in bent_steps(way, at))
     return go(start, 1, {start})
+
+
+def bent_steps(way, at, bars=None):
+    """The squares next to `at` that a line of a `touching` or a `down` way may go on to, through no printed bar."""
+    return [to for dx, dy in STEPS if way == "touching" or dy >= 0
+            for to in [(at[0] + dx, at[1] + dy)] if not (bars and to[0] >= 0 <= to[1] and walled(at, to, bars))]
+
+
+def bent_runs(way, start, n, squares, bars=None, end=None, fits=None):
+    """Every path of `n` of the `squares` from `start` on a BENT page, or None where there are too many to list. `way` as
+    reads() has it. `fits(k, square)`: whether letter k may stand there, which cuts the search short."""
+    if way == "own":
+        both = [bent_runs(one, start, n, squares, bars, end, fits) for one in LINE_WAYS]
+        return None if None in both else [run for i, some in enumerate(both) for run in some if not (i and n == 1)]
+    if fits and not fits(0, start):
+        return []
+    if way == "up":
+        lines = [[(start[0] + k * dx, start[1] - k) for k in range(n)] for dx in ((-1, 0, 1) if n > 1 else (0,))]
+        return [run for run in lines if squares.issuperset(run) and end in (None, run[-1])
+                and not (bars and any(walled(a, b, bars) for a, b in zip(run, run[1:])))
+                and (not fits or all(fits(k, sq) for k, sq in enumerate(run)))]
+    found, steps, left = [], 0, [[start]]
+    while left:
+        run = left.pop()
+        steps += 1
+        if len(run) == n:
+            if end in (None, run[-1]):
+                found.append(run)
+        else:
+            left += [[*run, to] for to in bent_steps(way, run[-1], bars)
+                     if to in squares and to not in run and (not fits or fits(len(run), to))]
+        if len(found) > BENT_MOST or steps > BENT_STEPS:
+            return None
+    return found
+
+
+def trace_fault(puzzle, item, run, at):
+    """Why the squares `run` are no path the page allows the line `item` from its number `at`, or None. A STATED way's is
+    stated_path's, and past its two ends a straight one's is left to faults(), which reads the answer in the rows."""
+    way, bars, end = way_of(puzzle), puzzle.get("bars"), square_of(item, "ends")
+    if at and run[0] != at:
+        return f"its path does not start at its number, {at[0]},{at[1]}"
+    if end and run[-1] != end:
+        return f"its path does not end at the square its clue names, {end[0]},{end[1]}"
+    if way not in BENT:
+        return None
+    ways = [item["way"]] if "way" in item else LINE_WAYS if way == "own" else [way]
+    if len(set(run)) != len(run):
+        return "its path uses a square twice"
+    if "up" in ways and run in (bent_runs("up", run[0], len(run), set(run), bars) or []):
+        return None
+    down = next((one for one in ways if one != "up"), None)
+    if not down:
+        return "its path does not go straight up, or up at 45 degrees"
+    if off := [(a, b) for a, b in zip(run, run[1:]) if b not in bent_steps(down, a, bars)]:
+        (a, b), (c, d) = off[0]
+        return f"its path steps from {a},{b} to {c},{d}, " + (
+            "which do not touch" if max(abs(a - c), abs(b - d)) > 1 else "through a bar or aslant" if bars else "which is upwards")
+    return None
+
+
+def rows_traced(puzzle, words, paths):
+    """({entry number: its row as a fill gives it}, None) that the traced `paths` {line id: "0,0 1,1"} of the answers `words`
+    {line id: letters} lay down, or (None, [why not]): each path has to be one the page allows, no two may put different
+    letters in one square, and only a page that leaves squares empty (CROSSED) may have some that no line runs through."""
+    import full_squares
+    way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    white = {sq for e in puzzle["entries"] for sq in cells(e)}
+    if way not in TRACED or way in LINED and full_squares.fill_finds(puzzle):
+        return None, ["the lines of this page do not give its rows by their paths: give each row's letters by its light"]
+    laid, out = {}, []
+    for (cid, item), first in zip(off_grid(puzzle), begins(puzzle)):
+        if item.get("noAnswer") or marked(puzzle, {**item, "solution": words.get(cid) or "", "path": str(paths.get(cid) or "")}):
+            continue
+        name = f"{cid}" + (f" [{item['label']}]" if item.get("label") else "")
+        if not words.get(cid) or not paths.get(cid):
+            out.append(f"{name}: no {'path' if words.get(cid) else 'answer'}. A fill gives every line's path, or else every row's letters")
+            continue
+        if not re.fullmatch(r"\d+,\d+( \d+,\d+)*", str(paths[cid])):
+            out.append(f"{name}: its path is not squares as column,row with a space between: {str(paths[cid])[:40]!r}")
+            continue
+        line, at = {**item, "solution": words[cid], "path": paths[cid]}, next(iter(first), None)
+        if way in STATED:
+            run, word, why = stated_path(puzzle, line, at)
+        else:
+            run, word = [tuple(map(int, sq.split(","))) for sq in paths[cid].split()], words[cid]
+            why = f"its path has {len(run)} squares for {len(word)} letters" if len(run) != len(word) else None
+        if not why and (off := [sq for sq in run if sq not in white]):
+            why = f"its path leaves the grid at {off[0][0]},{off[0][1]}"
+        if why := why or (None if way in STATED else trace_fault(puzzle, line, run, at)):
+            out.append(f"{name} {words[cid]}: {why}")
+            continue
+        for sq, ch in zip(run, word):
+            was, by = laid.setdefault(sq, (ch, name))
+            if was != ch:
+                out.append(f"{name} {words[cid]} puts {ch} at {sq[0]},{sq[1]}, where {by} has {was}")
+    if not out and way not in CROSSED and (bare := sorted(white - set(laid), key=lambda sq: sq[::-1])):
+        out.append("no line runs through these squares (column,row): " + " ".join(f"{x},{y}" for x, y in bare[:12])
+                   + (f" and {len(bare) - 12} more" if len(bare) > 12 else ""))
+    if out:
+        return None, out
+    rows = {}
+    for e in puzzle["entries"]:
+        row = [laid[sq][0] if sq in laid else "" for sq in cells(e)]
+        rows[e["number"]] = "".join(row) if all(row) else "/".join(row)
+    return rows, None
 
 
 def free(puzzle, item, at):
@@ -1684,8 +1801,9 @@ def faults(puzzle):
         out += jigsaw_page_faults(puzzle)
     if way == "centred" and not out:
         out += centred_page_faults(puzzle)
-    if odd := [item.get("label") for _, item in off_grid(puzzle) if (item.get("way") in LINE_WAYS) != (way == "own")]:
-        out.append(f"openGrid: each line has a `way` of its own on a page of the way `own`, and there alone: {odd[:5]}")
+    told = way == "own" and any("way" in item for _, item in off_grid(puzzle))     # or no list says which of the two a line is
+    if odd := [item.get("label") for _, item in off_grid(puzzle) if (item.get("way") in LINE_WAYS) != told]:
+        out.append(f"openGrid: each line has a `way` of its own on a page of the way `own`, or none has, and there alone: {odd[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}

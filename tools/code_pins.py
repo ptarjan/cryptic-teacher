@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The paths of bending lines, and rows worked out from traced ones (open_grid.bent_runs, rows_traced, through puzzle_integrity
+    # and apply_solution): asked only of a puzzle with `openGrid`, which only typed pages file. So no read or join changes. The
+    # keys named are those of master before the edit.
+    "26fd61a547e13535": "4c81ea9be9106b0b",  # the readKey: laptop_ocr.read_key, warm_first
+    "c9f78dc5dc93b8e6": "71139c2aa4f2285d",  # file_gale_listener's join_key
     # One method of entry for every square (entry_method, through puzzle_integrity.check_alterations, preamble_grants and
     # apply_solution): asked only of a puzzle whose preamble says so, for its solved entries or a fresh reading. So no read
     # or join changes. The keys named are those the results stand under.

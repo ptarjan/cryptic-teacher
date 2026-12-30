@@ -13,6 +13,11 @@ THE COVER. Where the page's lines run across and down only (`cardinal`) and thei
 square is in one across line and one down line (solved Listener 2342 is so throughout), and each row and column is
 tiled by the lines that start in it. That settles many directions before any clue is solved. The output says when it was used.
 
+THE BENDS. A line of a maze (`touching`, Listener 2448) or of snakes and ladders (`own`, 1205) bends from square to square, so
+its paths are listed only as far as open_grid.BENT_MOST: a long one waits until the first letters of the answers at the numbers
+it could pass, and the letters other lines fix, leave fewer. Once every line is solved, the tool looks for the grids that hold
+them all and fill every square, prints one and says whether there is another.
+
 A line with a known answer is laid by its letters. When the answers cannot all stand, the tool finds small sets of them that
 clash with one another whatever the rest are, and sets the fewest it can aside to go on with the others: one of each
 set is wrong, not always one set aside.
@@ -31,6 +36,10 @@ from puzzle_io import read_puzzle_view
 ANY = "?"
 #: Seconds the search for further forced directions may take. What it has not reached by then is printed as open.
 SECONDS = 20
+#: The same on a BENT page, where a trial of each path settles little that the answers do not.
+BENT_SECONDS = 6
+#: How many paths, or patterns, of one line of a BENT page are printed in full.
+SHOWN = 6
 ARROWS = {(1, 0): "right", (-1, 0): "left", (0, 1): "down", (0, -1): "up", (1, 1): "down-right", (-1, -1): "up-left",
           (1, -1): "up-right", (-1, 1): "down-left"}
 #: Of these, the ones a line's first step names in full.
@@ -57,6 +66,7 @@ class Page:
         self.at = {cid: (first[cid] or [None])[0] for cid, _ in self.lines}
         self.count = {cid: groups.off_grid_count(puzzle, cid) for cid, _ in self.lines}
         self.holes, self.inferred = open_grid.pockets(puzzle), None
+        self.bent = {}      # {(line, word, the letters held near its start): its paths}
 
     def tiled(self, known):
         """Whether each square is in one across and one down line, by the counts. One line with no count takes what is left."""
@@ -92,29 +102,62 @@ class Page:
         return out
 
 
+    def bends(self, cid, item, word, held):
+        """layings() of a line of a BENT page over the letters `held` {square: those it may be}, or None: too many, or no count."""
+        n, at = len(word) if word else self.count[cid], self.at[cid]
+        if not n:
+            return None
+        near = {sq: said for sq, said in held.items() if max(abs(sq[0] - at[0]), abs(sq[1] - at[1])) < n}
+        key = cid, word, frozenset((sq, frozenset(said)) for sq, said in near.items())
+        if key not in self.bent:
+            runs = open_grid.bent_runs(item.get("way", self.way), at, n, self.squares, self.puzzle.get("bars"), open_grid.square_of(item, "ends"),
+                                       (lambda k, sq: sq not in near or word[k] in near[sq]) if word else None)
+            laid, seen = [], set()
+            for run in runs or ():
+                one = dict(zip(run, word or ANY * n))
+                # two paths that put the same letters in the same squares are one
+                if not word or (same := frozenset(one.items())) not in seen:
+                    laid.append((one, "by " + " ".join(f"{x},{y}" for x, y in run)))
+                    if word:
+                        seen.add(same)
+            self.bent[key] = None if runs is None else laid
+        return self.bent[key]
+
+
 class Board:
     """What each line may still be: `can[line]` its layings, `letters[square]` the letters it may hold (None: any)."""
 
     def __init__(self, page, known, tiled):
-        self.page, self.can = page, {}
+        self.page, self.can, self.tilings = page, {}, []
+        if page.way in open_grid.BENT:
+            self.bend(known)
+            return
         for cid, item in page.lines:
             if (laid := page.layings(cid, item, known.get(cid))) is not None:
                 self.can[cid] = laid
         self.tilings = tilings(page, self.can) if tiled else []
+
+    def bend(self, known):
+        """Lay the lines of a BENT page: those with few paths first, whose letters then leave the others fewer."""
+        held = {}
+        for cid, word in known.items():
+            held.setdefault(self.page.at[cid], []).append({word[0]})
+        held = {sq: set.intersection(*said) for sq, said in held.items()}
+        while True:
+            more = {cid: laid for cid, item in self.page.lines if cid not in self.can
+                    and (laid := self.page.bends(cid, item, known.get(cid), held)) is not None}
+            if not more:
+                return
+            self.can = self.settle({**self.can, **more})
+            for sq, said in fixed(self.can).items():
+                held[sq] = held[sq] & said if sq in held else said
 
     def settle(self, can):
         """`can` less the layings that clash with the letters all layings of some other line put down, or that no tiling
         of a row or column has. Raises Clash when a line is left with none."""
         can, tiles, holes = dict(can), self.tilings, self.page.holes
         while True:
-            letters = {}
-            for laid in can.values():
-                if not laid:
-                    raise Clash
-                for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])) - holes:
-                    said = {one[sq] for one, _ in laid}
-                    if ANY not in said:
-                        letters[sq] = letters[sq] & said if sq in letters else said
+            letters = fixed(can, holes)
             was = sum(map(len, can.values()))
             for cid, laid in can.items():
                 can[cid] = [(one, by) for one, by in laid
@@ -155,6 +198,51 @@ class Board:
                         again = True
                         break
         return can
+
+
+def fixed(can, holes=frozenset()):
+    """{square: the letters it may be} by the lines all of whose layings `can` run through it. Raises Clash where a line has none."""
+    letters = {}
+    for laid in can.values():
+        if not laid:
+            raise Clash
+        for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])) - holes:
+            said = {one[sq] for one, _ in laid}
+            if ANY not in said:
+                letters[sq] = letters[sq] & said if sq in letters else said
+    return letters
+
+
+def grids(board, can, until, most=2):
+    """Up to `most` different grids {square: letter} that hold a laying of every line and fill every square, and whether the
+    search ended before `until`."""
+    found, whole = [], True
+
+    def go(can):
+        nonlocal whole
+        if len(found) >= most:
+            return
+        if time.monotonic() >= until:
+            whole = False
+            return
+        try:
+            can = board.settle(can)
+        except Clash:
+            return
+        reach = set().union(*(one for laid in can.values() for one, _ in laid))
+        if not reach >= board.page.squares:
+            return
+        open_ones = [cid for cid, laid in can.items() if len(laid) > 1]
+        if not open_ones:
+            grid = {sq: ch for laid in can.values() for sq, ch in laid[0][0].items()}
+            if grid not in found:
+                found.append(grid)
+            return
+        cid = min(open_ones, key=lambda c: len(can[c]))
+        for one in can[cid]:
+            go({**can, cid: [one]})
+    go(can)
+    return found, whole
 
 
 def tilings(page, can):
@@ -211,6 +299,13 @@ def sorted_out(page, known, tiled):
         if not first:
             return None, sets, aside
         sets.append(first)
+        if page.way in open_grid.BENT:
+            # Its paths give way to one another, so a set is large. The answers without any one of which the rest stand tell more.
+            alone = [cid for cid in first if stands(page, {c: w for c, w in good.items() if c != cid}, tiled)]
+            aside.append(alone or list(first))
+            for cid in aside[-1]:
+                good.pop(cid)
+            continue
         blame = {}
         for cid in first:
             rest = {c: w for c, w in good.items() if c != cid}
@@ -235,12 +330,19 @@ def pattern(one, letters, n):
     return " ".join(f"{x},{y}={letters[x, y]}" for x, y in one if (x, y) in letters) or "no letter known"
 
 
+def common(ways):
+    """The letters that all the patterns `ways`, of one length, have in the same place, "." for any other."""
+    return "".join(some[0] if len(set(some)) == 1 else "." for some in zip(*ways))
+
+
 def report(puzzle, known, seconds=SECONDS):
     """The lines to print."""
     if not open_grid.placeable(puzzle):
         return [f"{puzzle['id']}: its page's rule (openGrid way {open_grid.way_of(puzzle) or 'none'}) gives a line no finite list of "
-                "places, so this tool has nothing to say of it."]
+                "places from a printed number, so this tool has nothing to say of it."]
     page = Page(puzzle)
+    if page.way in open_grid.BENT:
+        seconds = min(seconds, BENT_SECONDS)
     name = {cid: f"{cid}" + (f" [{item['label']}]" if item.get("label") else "") for cid, item in page.lines}
     if lost := [name[cid] for cid in page.at if not page.at[cid]]:
         return [f"{puzzle['id']}: no square prints the number of {', '.join(lost)}"]
@@ -259,7 +361,8 @@ def report(puzzle, known, seconds=SECONDS):
         out.append(f"CONTRADICTION: these cannot all stand: {', '.join(f'{name[c]} {known[c]}' for c in clash)}. "
                    + (f"The other answers speak against {name[suspects[0]]} {known[suspects[0]]}: it is left out below."
                       if len(suspects) == 1 else f"{', '.join(name[c] for c in suspects)}: one of them is wrong, and the other answers "
-                      "do not tell which, so all are left out below."))
+                      "do not tell which, so all are left out below." if len(suspects) < len(clash) or page.way not in open_grid.BENT else
+                      "At least one is wrong, and no single one: all are left out below."))
     if good is None:
         return [*out, "No answers at all fit the printed numbers and counts: a number or a count is misread."]
     board, can = stands(page, good, tiled, until) or (None, None)
@@ -267,6 +370,11 @@ def report(puzzle, known, seconds=SECONDS):
         # Clashes that only a trial of a direction shows: name the answers, setting none aside.
         return [*out, "CONTRADICTION: the answers left clash wherever the lines run, though no small set of them does by itself. "
                 "Drop the ones you are least sure of and run again."]
+    bent, whole = page.way in open_grid.BENT, None
+    if bent and len(good) == len(page.lines) == len(can):
+        whole = grids(board, can, max(until, time.monotonic() + seconds))
+        if whole[0] and len(whole[0]) == 1 and whole[1]:
+            can = {cid: [(one, by) for one, by in laid if all(whole[0][0][sq] == ch for sq, ch in one.items())] for cid, laid in can.items()}
     letters = {}
     for laid in can.values():
         for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])):
@@ -281,22 +389,40 @@ def report(puzzle, known, seconds=SECONDS):
                 out.append(f"  {name[cid]} {good[cid]} {laid[0][1]}")
     if waiting := [cid for cid in good if len(can.get(cid, [])) > 1]:
         out.append("SOLVED, WAY STILL OPEN:")
-        out += [f"  {name[cid]} {good[cid]}: " + " or ".join(by for _, by in can[cid]) for cid in waiting]
+        out += [f"  {name[cid]} {good[cid]}: " + (f"{len(can[cid])} paths" if len(can[cid]) > SHOWN and bent else
+                                                  " or ".join(by for _, by in can[cid])) for cid in waiting]
+    if far := [cid for cid in good if cid not in can]:
+        out.append(f"SOLVED, TOO MANY PATHS TO LIST YET: {', '.join(f'{name[cid]} {good[cid]}' for cid in far)}")
     cols, rows = page.size
     out.append(f"LETTERS FIXED: {len(letters)} of {len(page.squares)} squares ('.' open, '#' in no light); columns and rows from 0")
     out += ["  " + "".join(letters.get((x, y), "." if (x, y) in page.squares else "#") if len(letters.get((x, y), "")) < 2
                            else f"({letters[x, y]})" for x in range(cols)) for y in range(rows)]
     if every := all(sq in letters for sq in page.squares):
         out.append("Every square has its letter: these rows are the fill's.")
+    elif whole and whole[0]:
+        out.append("One grid that holds every answer and fills every square" + (
+            ":" if len(whole[0]) == 1 and whole[1] else ". Another differs from it at " + " ".join(
+                f"{x},{y} ({ch} or {whole[0][1][x, y]})" for (x, y), ch in sorted(whole[0][0].items()) if whole[0][1][x, y] != ch)
+            + ", so look at the lines there again:" if len(whole[0]) > 1 else " (the search stopped before it could tell whether there is another):"))
+        out += ["  " + "".join(whole[0][0].get((x, y), "#") for x in range(cols)) for y in range(rows)]
+    elif whole and whole[1]:
+        out.append("No grid holds every answer and fills every square: an answer is wrong.")
     out.append("UNSOLVED LINES, with the pattern of each way left:" if len(good) < len(page.lines) else "Every line is solved.")
     for cid, item in page.lines:
         if cid in good:
             continue
         gave = f" (you gave {known[cid]})" if cid in known else ""
         if cid not in can:
-            out.append(f"  {name[cid]}{gave}: " + ("laid only once it is solved" if page.way == "split" else "its clue has no count to lay it by"))
+            out.append(f"  {name[cid]}{gave}: " + ("laid only once it is solved" if page.way == "split" else "too many paths to list yet"
+                                               if bent and page.count[cid] else "its clue has no count to lay it by"))
         else:
             n = page.count[cid]
+            if bent and len(can[cid]) > 1:
+                ways = list(dict.fromkeys(pattern(one, letters, n) for one, _ in can[cid]))
+                out.append(f"  {name[cid]} ({n}){gave}: {len(can[cid])} paths; " + (
+                    " or ".join(ways) if len(ways) <= SHOWN and "." * n not in ways else common(ways) if common(ways).strip(".") else
+                    "no letter is in all of them"))
+                continue
             out.append(f"  {name[cid]} ({n}){gave}: " + "; ".join(f"{by} {pattern(one, letters, n)}" for one, by in can[cid]))
     if not every and time.monotonic() >= until:
         out.append(f"(stopped after {seconds} seconds: more may follow from these answers)")
