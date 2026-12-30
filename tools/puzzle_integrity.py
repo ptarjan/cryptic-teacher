@@ -3036,7 +3036,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle)]
     ops = alteration_ops(puzzle)
-    values = {}   # letter -> the digit the first letterValue step met gives it
+    values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
     lines = [groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle) if "alteration" in item]
     row = counts_altered(pid, counts_said(puzzle)) if lines and "openGrid" in puzzle else None

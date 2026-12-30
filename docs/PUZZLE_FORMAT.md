@@ -248,6 +248,9 @@ and `n` a whole number, and the solver's packet names it. A `numeric` puzzle has
 A preamble may have every answer encoded by a code "deduced from the puzzle's heading" (Listener 2401: CROSSWORD 2401 SQUARE BY SABRE is 26
 characters, one for each letter from A). `tools/heading_code.py` works it out from the number, the title and the setter, a fill then sets `digits` by itself,
 and each clued answer, given with its `from`, is held to the code letter by letter, in the fill and in the file.
+A page that says each letter or cell is "encoded to a digit" (Listeners 2536, 4299: `source_rows.DIGITS_STATED`) lets a fill set `digits`: each
+`answer` is its digits and `from` the word. Where the title is "a key to match these groups to the digits 0 to 9" its ten letters are held to
+0 to 9 in order as well (`heading_code.title_digits`: GODLY MIX-UP, G is 0).
 
 Where figures stand for the number words in an answer (Listener 2502: SEVENTEENHUNDER as 17HUNDER), the alteration is a
 `symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too (SQUARED and CUBED as 2 and 3),

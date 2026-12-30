@@ -11,6 +11,9 @@ import preamble_grants
 from groups import entry_id
 
 STATED = re.compile(r"\bencoded\b[^.;]{0,40}\bsimple substitution cipher\b[^.]*\bdeduce the code from the puzzle.s heading\b", re.I)
+#: A page whose title gives the letters of its digits: Listener 4299, "Godly Mix-up", "Using the title as a key to match these groups
+#: to the digits 0 to 9".
+TITLE_KEY = re.compile(r"\busing the title as (?:a|the) key to match\b[^.;]{0,40}\bto the digits 0 to 9\b", re.I)
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
@@ -21,6 +24,15 @@ def code(puzzle):
         return None
     heading = re.sub(r"[^A-Z0-9]", "", f"CROSSWORD {p.get('number')} {p.get('title')} BY {p.get('setter')}".upper())
     return dict(zip(ALPHABET, heading, strict=True)) if len(heading) == len(ALPHABET) else None
+
+
+def title_digits(puzzle):
+    """{letter: its digit} for the ten letters of a title that is the key to a page's digits, G 0, O 1, D 2 ... in GODLY MIX-UP; {} for
+    any other page, or a title that has not ten different letters. The other letters' digits are the solver's to find."""
+    p = puzzle or {}
+    title = re.sub(r"[^A-Z]", "", str(p.get("title") or "").upper())
+    stated = len(title) == len(set(title)) == 10 and TITLE_KEY.search(preamble_grants.stated(p))
+    return {letter: str(n) for n, letter in enumerate(title)} if stated else {}
 
 
 def faults(puzzle, entered, froms):

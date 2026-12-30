@@ -206,11 +206,13 @@ ALPHABET_POSITIONS = re.compile("(?i)" + _POSITIONS)
 
 #: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204;
 #: "figures must be substituted for any of the following Roman numerals", Listener 1313;
-#: "entered the numerical equivalents of the letters of the solutions", Listener 834).
+#: "entered the numerical equivalents of the letters of the solutions", Listener 834; "each cell's contents must be
+#: encoded to a digit", 4299; "encoded as a single digit by numerical substitution", 2536).
 DIGITS_STATED = re.compile(
     r"(?i)\b(?:entered|entering|enter|written|put|filled|inserted)\s+(?:figuratively|as\s+(?:figures|digits|numerals))\b"
     r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
     r"|\bfigures\s+must\s+be\s+substituted\s+for\b"
+    r"|\bencoded\s+(?:to|into|as)\s+a\s+(?:single\s+)?digit\b"
     r"|\b(?:numerical|numeric)\s+equivalents?\s+of\s+(?:the|their|its|all)\s+letters\b"
     r"|" + _POSITIONS +
     # A 6x6 Playfair square holds 36 characters: the 26 letters and the ten digits.

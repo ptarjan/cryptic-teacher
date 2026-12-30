@@ -32,4 +32,25 @@ flags = []
 puzzle_integrity.check_alterations({**held, "digits": True, "entries": [entry("OCC", "CAT")]}, flags)
 same("the write gate asks it", sum("page's heading" in why for _, _, why in flags), 1)
 same("the packet says what the fill needs", (len(heading_code.told(PAGE)), heading_code.told({})), (2, []))
+
+# A title that is the key to the digits (Listener 4299): its ten letters are 0 to 9 in order, and the other letters' digits stay the solver's.
+KEYED = {**PAGE, "title": "Big Lunch-fry", "digits": True, "preamble": "Using the title as a key to match these groups to the digits 0 to 9, each cell's "
+         "contents must be encoded to a digit.", "preambleGrants": [{"grants": ["lettersAsDigits"], "words": "encoded to a digit"}]}
+same("eleven letters are no key", heading_code.title_digits(KEYED), {})
+KEYED["title"] = "Big Lunch-fo"
+same("the title's letters in order", heading_code.title_digits(KEYED), dict(zip("BIGLUNCHFO", "0123456789", strict=True)))
+same("a letter twice is no key", heading_code.title_digits({**KEYED, "title": "Big Lunch-fi"}), {})
+same("nor a title the preamble does not name", heading_code.title_digits({**KEYED, "preamble": "Each cell must be encoded to a digit."}), {})
+
+
+def by_title(solution, answer):
+    flags = []
+    e = {**entry(solution), "alteration": {"from": answer, "steps": [{"op": "letterValue"}]}}
+    puzzle_integrity.check_alterations({**KEYED, "entries": [e]}, flags)
+    return [why for _, _, why in flags]
+
+
+same("a word entered by the key", by_title("247", "GUH"), [])
+same("a letter not in the title is free", by_title("245", "GUT"), [])
+same("one against the key", by_title("248", "GUH"), ["1-across: one letter is one digit throughout, not H=8, elsewhere 7"])
 sys.exit(1 if fails else 0)

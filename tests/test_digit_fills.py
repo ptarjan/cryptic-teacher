@@ -46,6 +46,9 @@ same("spacing counts a figure as a square", annotation.spaced("127HOURS", {
 six = {"preamble": "Encoded by a Playfair square. It will be seen that, in this case, the square must be 6×6."}
 same("6x6 Playfair states digits", source_rows.digits_stated(six), True)
 same("5x5 Playfair does not", source_rows.digits_stated({"preamble": "Encoded by a 5x5 Playfair square."}), False)
+same("a digit for each letter states digits", [source_rows.digits_stated({"preamble": t}) for t in (
+    "The contents of every cell must be encoded to a digit.", "Each letter is to be encoded as a single digit before entry.")], [True, True])
+same("a code of letters does not", source_rows.digits_stated({"preamble": "Each answer is encoded to a word of digit names."}), False)
 same("a preamble alone waives nothing", source_rows.digits_waived(six), False)
 
 # The alteration check keeps the figures of both the answer and the entry.
