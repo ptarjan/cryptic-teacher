@@ -2,13 +2,18 @@
 """A grid that is several diagrams (`numberedParts`): made-up pages filed from two readers' typing, held to their rules, solved,
 and shown to a solver; and the layers of a solid (`openGrid` way `block`)."""
 import copy
+import json
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 import _path  # puts tools/ on sys.path
 import apply_solution
+import file_archive_org_puzzles
 import file_gale_listener as fgl
 import file_typed_pages as typed
+import gale_listener
 import grid_parts
 import open_grid
 import parted_pages
@@ -288,6 +293,32 @@ def test_layers_are_parts_of_one_size_and_go_with_block_alone():
     assert open_grid.faults({**p, "openGrid": {"way": "straight"}})
     assert open_grid.faults({k: v for k, v in p.items() if k != "numberedParts"})
     assert "layers of a solid" in "\n".join(solve_packet.line_lines(p))
+
+
+def test_a_page_of_layers_is_filed_from_the_lists_route():
+    said, got = "Each entry goes in one of six directions from its number.", []
+    clues = {"1": "A gentle river past the old wall", "2": "People prefer a quiet life", "2-2": "The teacher found a window"}
+    files = {"json": json.dumps({"preamble": said, "clues": {k: {"clue": c, "enum": "4"} for k, c in clues.items()}}),
+             "grid": "#######\n" + APART, "numbers": "Top 0 0\nBottom 0 4\n1 1 0\n2 1 2\n",
+             "parts": "part 0 1 3 3 Top\npart 4 1 3 3 Bottom\npaper white\n"}
+    reading = {"id": "listener-9998", "number": 9998, "name": "Made up", "date": "2015-01-07", "source": {"url": "u"}, "clues": {}}
+
+    def write(tool, series, puzzle, *rest, **kw):
+        got.append(puzzle)
+        return "files", puzzle
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.multiple(
+            typed, seen_open=lambda *a: {"listener-9998": ("one of six directions", "block")}, write_checked=write,
+            unread_reading=lambda *a: dict(reading)), mock.patch.multiple(
+            gale_listener, index=lambda **kw: [], load_ledger=lambda *a: {}, page_files=lambda *a: []), \
+            mock.patch.object(file_archive_org_puzzles, "held_dates", lambda series: {}):
+        for reader in "ab":
+            for kind, text in files.items():
+                Path(tmp, f"listener-9998.{reader}.{kind}").write_text(text, encoding="utf-8")
+        typed.file_lists(SimpleNamespace(lists=Path(tmp), boards=None, listed=[9998], file=False, show=None, out=Path(tmp, "out")))
+        result = Path(tmp, "out").read_text()
+    assert got, result
+    assert got[0]["openGrid"] == {"way": "block"} and [p["name"] for p in got[0]["numberedParts"]] == ["Top", "Bottom"]
+    assert got[0]["squareLabels"][0][4] == "Bottom" and got[0]["blank"][1] == "...o..." and faults(got[0]) == [], faults(got[0])
 
 
 if __name__ == "__main__":

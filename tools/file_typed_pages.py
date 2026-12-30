@@ -6966,8 +6966,10 @@ def file_lists(args):
         read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
         if bad := next((bad for _, bad in read if bad), None):
             return None, f"held: .loose: {bad}"
+        # the layers of a solid print headings too, which their own reader takes (parted_pages.layout)
+        layers = opened.get(f"listener-{number}", ("", ""))[1] == "block"
         # numbers_of has none for a file with a line it cannot read, which a page that names its own lines would file without
-        if bad := next((p.name for name in sorted(typed) if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
+        if bad := not layers and next((p.name for name in sorted(typed) if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
                         and p.read_text(encoding="utf-8").strip() and numbers_of(p) is None), None):
             return None, f"held: {bad}: a line is not a number or a letter, its row and its column"
         shapes, why = shape_values(outlined.get(f"listener-{number}", {}))
@@ -6978,7 +6980,6 @@ def file_lists(args):
             return None, why
         if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened:
             return edge_puzzle(fgl, reading, typed, layout, shapes)
-        layers = opened.get(f"listener-{number}", ("", ""))[1] == "block"
         if layers:
             told, why = parted_pages.layout([args.lists / f"listener-{number}.{name}" for name in sorted(typed)])
             if not told:
