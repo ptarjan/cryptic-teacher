@@ -5671,10 +5671,54 @@ def open_puzzle(rows, numbers, clues, preamble, told):
             "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None
 
 
-def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None):
+def partly_numbered(rows, numbers):
+    """Whether the page's printed `numbers` ({cell: number}) leave the start of a light of the grid `rows` without one."""
+    import reconstruct_grid as rg
+    return bool(numbers) and not {cells[0] for cells in rg.light_cells(rows).values()} <= set(numbers)
+
+
+def edge_lights(rows, edges, keys):
+    """{typed clue key: light id} of a page that prints no entry numbers and names each light by the label at the edge
+    of the row or column it fills whole (`edges`, its `edgeLabels`): "a", or "3-across" where a row and a column share
+    a name. None where a key names no light or two, or two keys the same one."""
+    import reconstruct_grid as rg
+    from puzzle_integrity import line_named
+    size, named = {"cols": len(rows[0]), "rows": len(rows)}, collections.defaultdict(set)
+    for (n, way), cells in rg.light_cells(rows).items():
+        light = {"direction": way, "length": len(cells), "position": {"x": cells[0][1], "y": cells[0][0]}}
+        for name in line_named({"dimensions": size, "edgeLabels": edges}, light):
+            named[name.lower()].add(f"{n}-{way}")
+            named[f"{name}-{way}".lower()].add(f"{n}-{way}")
+    found = {k: named.get(k.lower(), ()) for k in keys}
+    if any(len(ids) != 1 for ids in found.values()):
+        return None
+    out = {k: next(iter(ids)) for k, ids in found.items()}
+    return out if len(set(out.values())) == len(out) else None
+
+
+def edge_puzzle(fgl, reading, typed, layout, shapes):
+    """(the unsolved puzzle, None) of a page with `noNumbers` whose clues are named by its `edgeLabels` (`shapes`, its
+    shape_values), or (None, why it is held): grid_puzzle's under the grid's own numbers, each light `label`led with the
+    name the page gives it."""
+    rows = next(iter(layout.values()))[0] if layout else None
+    lights = {name: edge_lights(rows, shapes["edgeLabels"], t["clues"]) for name, t in typed.items()} if rows else {}
+    if not lights or None in lights.values():
+        return None, "held: a clue's name is not that of one whole row or column at the grid's edge"
+    typed = {name: {**t, "clues": {lights[name][k]: c for k, c in t["clues"].items()}} for name, t in typed.items()}
+    puzzle, why = grid_puzzle(fgl, reading, typed, layout)
+    if why:
+        return None, why
+    label = {light: re.sub(r"-(?:across|down)$", "", k).upper() for k, light in next(iter(lights.values())).items()}
+    for e in puzzle["entries"]:
+        e["label"] = label[held_copies.light_of(e)]
+    return {**puzzle, **shapes}, None
+
+
+def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
-    their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's own lights, a clue under a light's number and list on that light and
-    any other a line of `offGrid` (`looseClues`); or (None, why it is held). `reading` is unread_reading's, with no clue;
+    their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's
+    own lights, a clue under a light's number and list on that light and any other a line of `offGrid` (`looseClues`),
+    where some lights have no printed number as unnumbered_puzzle files them (`seen`, the page's UNCLUED_SEEN rows); or (None, why it is held). `reading` is unread_reading's, with no clue;
     `loose` the .loose lines of each reader who typed one, which stand for the page's unplaced clues. Held unless two
     readers agree on the grid, the numbers and, by settled(), the words, and the lights are as many and as long as the
     clues and the preamble make (typed_fit, unclued_counts.loose_misfit)."""
@@ -5717,6 +5761,15 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None):
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
     placed = {k: clues[light] for k, light in keys.items() if re.fullmatch(r"\d+-(?:across|down)", k)}
     rest = [k for k in keys if k not in placed]
+    if rest and partly_numbered(rows, numbers or {}):
+        # some lights have no number, and a clue of the unplaced ones may be any of theirs
+        items, why = clue_lines(loose, preamble, {k: clues[keys[k]] for k in rest})
+        puzzle = None
+        if not why:
+            laid = {**reading, "clues": {k: {"text": text, "enumeration": count} for k, (text, count) in placed.items()}}
+            puzzle, _, why = unnumbered_puzzle(fgl, laid, rows, items, numbers, preamble, None, seen)
+            why = why and f"held: {why}"
+        return (None, why) if why else (puzzle, None)
     if why := typed_fit(fgl, rows, placed, preamble):
         return None, f"held: the typed grid: {why}"
     numbering, why = loose_numbering(rows, [n[1] for n in layout.values() if n[1]], placed, preamble)
@@ -5731,7 +5784,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None):
     if why:
         return None, why
     lengths = lengths_of(rows)
-    if why := unclued_counts.loose_misfit(preamble, items, [n for light, n in lengths.items() if light not in placed]):
+    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [n for light, n in lengths.items() if light not in placed]):
         return None, f"held: {why}"
     return loose_puzzle(fgl, reading, rows, items, numbering), None
 
@@ -6047,7 +6100,7 @@ def file_lists(args):
     where.update({p.name: p for p in gl.page_files(gl.SAVED)})
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
-    opened, naming = seen_open(), seen_names()
+    opened, naming, unclued, outlined = seen_open(), seen_names(), seen_rows(), seen_shapes()
 
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
@@ -6069,8 +6122,14 @@ def file_lists(args):
         read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
         if bad := next((bad for _, bad in read if bad), None):
             return None, f"held: .loose: {bad}"
-        return grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
-                           opened.get(f"listener-{number}"))
+        shapes, why = shape_values(outlined.get(f"listener-{number}", {}))
+        if why:
+            return None, why
+        if {"noNumbers", "edgeLabels"} <= set(shapes):
+            return edge_puzzle(fgl, reading, typed, layout, shapes)
+        puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
+                           opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"))
+        return (None, why) if why else ({**puzzle, **shapes}, None)
 
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))

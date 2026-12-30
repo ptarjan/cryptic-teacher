@@ -1699,7 +1699,8 @@ def check_puzzle_text(puzzle, flags):
 LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges).
-NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b", re.I)
+NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b"
+                         r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b", re.I)
 
 
 def chain_faults(puzzle, named):
@@ -3239,7 +3240,9 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  "independent-7369": ({"13-across", "21-across"},),
                  # unclued lights, each printed "Themeword" (48) or "See across clues" (734): seen on the pages
                  "beelzebub-48": ({"8-across", "26-across", "29-across", "35-across", "38-across"},),
-                 "beelzebub-734": ({"10-down", "11-down", "26-down"},)}
+                 "beelzebub-734": ({"10-down", "11-down", "26-down"},),
+                 # the product 0 of three rows and of three columns, read on the page
+                 "listener-4023": ({"14-across", "15-across", "16-across"}, {"5-down", "6-down", "7-down"})}
 
 
 def check_duplicated_clues(puzzle, flags):

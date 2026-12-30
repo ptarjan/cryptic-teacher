@@ -93,6 +93,11 @@ def loose_misfit(preamble, lines, sizes):
         return None  # the clues in one running text, which does not say how many they are
     text = " ".join(str(preamble or "").split())
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
+    if not answers and any(line.get("notEntered") for line in lines):
+        # a ladder: its words between are not entered, and a line that is a light's name alone stands for that light
+        # (Listener 2883), once or, where the ladder comes round to it, at both ends
+        named = {(line.get("clue") or {}).get("text", "").strip(" .:") for line in lines if line.get("noAnswer")}
+        return None if len(named) == len(sizes) else f"{len(sizes)} lights, where the ladder names {len(named)}"
     if long := {number(g) for m in UNCLUED_LONG.finditer(text) for g in m.groups() if g}:
         # these lengths have no clue at all, so no line's count may be one of them
         unclued, sizes = 0, [size for size in sizes if size not in long]
