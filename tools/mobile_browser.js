@@ -10,6 +10,9 @@
 // protocol (Node's global WebSocket, so no npm dependency). withPhone resolves
 // to false, after saying why, when there is no Chromium: callers skip (in CI it throws).
 //
+// withPhone(body, { files, root }) serves a built site instead: the paths in `files` as they are under `root` (the
+// checkout unless said), and 404 for the rest.
+//
 // A script that exits red prints what its page went through (`story`): where it navigated, its
 // errors, the requests that failed.
 "use strict";
@@ -20,7 +23,6 @@ const http = require("http");
 const zlib = require("zlib");
 const { spawn } = require("child_process");
 const ROOT = path.join(__dirname, "..");
-const SERVED = ROOT + path.sep;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json", ".png": "image/png" };
 
@@ -32,7 +34,8 @@ function findChromium() {
   return null;
 }
 
-async function withPhone(body) {
+async function withPhone(body, { files, root = ROOT } = {}) {
+  const served = root + path.sep;
   const bin = findChromium();
   // CI has both; skipped there (Node 20 has no WebSocket), these tests passed for weeks having run nothing.
   if ((!bin || typeof WebSocket !== "function") && process.env.GITHUB_ACTIONS) throw new Error(`no ${bin ? "global WebSocket: Node 22 or later has one" : "Chromium"}`);
@@ -40,17 +43,18 @@ async function withPhone(body) {
   // puzzles/idx is generated, as for fake_dom; a rebuild reads every puzzle
   // file (minutes), so one already on disk is used as it is, unless its shims
   // were not all checked (puzzles/shims.lazy: tools/reindex.js).
-  if (!fs.existsSync(path.join(ROOT, "puzzles", "idx", "head-live.json"))
-      || fs.existsSync(path.join(ROOT, "puzzles", "shims.lazy"))) require("./reindex.js").reindex();
+  if (!files && (!fs.existsSync(path.join(ROOT, "puzzles", "idx", "head-live.json"))
+      || fs.existsSync(path.join(ROOT, "puzzles", "shims.lazy")))) require("./reindex.js").reindex();
   // `up` false is a dead connection: every request, the service worker's too,
   // has its socket dropped unanswered.
   let up = true;
   // The app as the deploy builds it: a checkout holds only its sources (web/app/).
-  const app = require("./web_build.js").outputs(ROOT);
+  const app = files ? {} : require("./web_build.js").outputs(ROOT);
   const server = http.createServer((req, res) => {
     if (!up) { req.socket.destroy(); return; }
     let rel = decodeURIComponent(req.url.split("?")[0].split("#")[0]);
     if (rel.endsWith("/")) rel += "index.html";
+    if (files && !files.has(rel.slice(1))) { res.writeHead(404); res.end(); return; }
     if (Object.hasOwn(app, rel.slice(1))) {
       res.writeHead(200, { "content-type": TYPES[path.extname(rel)] });
       res.end(app[rel.slice(1)]);
@@ -58,13 +62,13 @@ async function withPhone(body) {
     }
     // Each path is resolved and checked against the checkout before any file
     // access, so nothing outside it is served.
-    const p = path.resolve(ROOT, "." + rel);
-    if (!p.startsWith(SERVED)) { res.writeHead(404); res.end(); return; }
+    const p = path.resolve(root, "." + rel);
+    if (!p.startsWith(served)) { res.writeHead(404); res.end(); return; }
     // The deploy ships each puzzle shim as <id>.js.gz (tools/stage_site.py);
     // the checkout holds the .js, so it is gzipped here as asked for.
     if (rel.endsWith(".js.gz") && !fs.existsSync(p)) {
-      const js = path.resolve(ROOT, "." + rel.slice(0, -3));
-      if (js.startsWith(SERVED) && fs.existsSync(js)) {
+      const js = path.resolve(root, "." + rel.slice(0, -3));
+      if (js.startsWith(served) && fs.existsSync(js)) {
         res.writeHead(200, { "content-type": "application/gzip" });
         res.end(zlib.gzipSync(fs.readFileSync(js)));
         return;
@@ -84,16 +88,21 @@ async function withPhone(body) {
   // Port 0: Chromium takes a free one and writes it in its own profile. A number picked here can be one that another
   // Chromium has: the second then runs on with no port at all, and its script drives the first one's page.
   const ch = spawn(bin, ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=0",
+    // No other host: the tests have no network in CI, and the deploy's gate has one, with the live counters on it.
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
     "--user-data-dir=" + dir, "about:blank"], { stdio: ["ignore", "ignore", err] });
   fs.closeSync(err);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const lines = [];
+  const uncaught = [];   // every error the page let go, for a script to judge
   const note = (what) => { lines.push(`${((Date.now() - began) / 1000).toFixed(1)}s ${String(what).slice(0, 400)}`); };
   const story = () => (lines.length > 60 ? [`(${lines.length - 60} earlier)`, ...lines.slice(-60)] : lines).join("\n");
   process.once("exit", (code) => {
     if (ch.exitCode === null && ch.signalCode === null) ch.kill("SIGKILL");   // the script left without waiting for it
     if (code) console.error(`What the page at ${site} went through:\n${story()}`);
   });
+  const over = () => ch.exitCode !== null || ch.signalCode !== null;
+  let close = () => {};
   try {
     let tgt;
     // Up to a minute: on a CI runner sharing its cores with three other tests, 12 s was not enough.
@@ -115,7 +124,10 @@ async function withPhone(body) {
       if (method === "Page.frameNavigated" && !p.frame.parentId) {
         note(p.frame.unreachableUrl ? `navigated to an error page, for ${p.frame.unreachableUrl}` : `navigated to ${p.frame.url}`);
       } else if (method === "Page.navigatedWithinDocument") note(`address now ${p.url}`);
-      else if (method === "Runtime.exceptionThrown") note("uncaught: " + ((p.exceptionDetails.exception || {}).description || p.exceptionDetails.text));
+      else if (method === "Runtime.exceptionThrown") {
+        uncaught.push((p.exceptionDetails.exception || {}).description || p.exceptionDetails.text);
+        note("uncaught: " + uncaught.at(-1));
+      }
       else if (method === "Runtime.consoleAPICalled" && p.type === "error") note("console.error: " + p.args.map((a) => a.description || a.value).join(" "));
       else if (method === "Log.entryAdded" && p.entry.level === "error") note(`${p.entry.source} error: ${p.entry.text} ${p.entry.url || ""}`);
       else if (method === "Inspector.targetCrashed") note("the page crashed");
@@ -140,6 +152,7 @@ async function withPhone(body) {
       if (threw) throw new Error("page threw: " + ((threw.exception && threw.exception.description) || JSON.stringify(threw)).slice(0, 600));
       return r.result.result.value;
     };
+    close = () => { send("Browser.close"); };
     for (const domain of ["Page", "Runtime", "Log", "Inspector"]) await send(domain + ".enable");
     await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
     await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
@@ -178,9 +191,6 @@ async function withPhone(body) {
           .catch((e) => e.message);
         throw new Error(`goto ${p}: ${failed || `no tab bar in ${ms / 1000}s`}; the page is ${held}`);
       }
-      // A fresh profile gets the first-visit welcome dialog (a fixed, full-screen
-      // modal), which would catch every touch; the people this tests are returning.
-      await ev("(document.getElementById('welcome-skip') || { click() {} }).click()");
       await sleep(500);
     };
     // A plane: the server stops answering and the page reads navigator.onLine
@@ -202,14 +212,24 @@ async function withPhone(body) {
     };
     await network(true);   // the phone starts on wifi
     // The people these tests are have solved here before, so `/` is the solver and not the home page (#ct-front in
-    // index.html). The save is of no real puzzle: nothing is fetched for it or counted.
+    // index.html). The save is of no real puzzle: nothing is fetched for it or counted. Nor do they get the first
+    // visit's welcome (ct:nux), a full-screen dialog that would catch every touch: closed by a click on each load, it
+    // threw where the machine was slow, since no puzzle was drawn yet and no visitor sees it before one is.
     await send("Page.addScriptToEvaluateOnNewDocument", { source:
-      'try { localStorage.setItem("ct:cryptic-0", JSON.stringify({ letters: {} })); } catch (e) { /* no page yet */ }' });
-    await body({ goto, ev, until, swipe, lift, sleep, send, site, network, story });
-    ws.close();
+      'try { localStorage.setItem("ct:cryptic-0", JSON.stringify({ letters: {} })); localStorage.setItem("ct:nux", "9"); } catch (e) { /* no page yet */ }' });
+    await body({ goto, ev, until, swipe, lift, sleep, send, site, network, story, uncaught });
     return true;
   } finally {
-    if (ch.exitCode === null && ch.signalCode === null) await new Promise((r) => { ch.once("exit", r); ch.kill("SIGKILL"); });
+    // Asked to close, it ends its helpers first. Killed, it left them writing in the profile while that was deleted
+    // (ENOTEMPTY, and a script whose checks had all passed was red).
+    if (!over()) {
+      const gone = new Promise((r) => { ch.once("exit", r); });
+      close();
+      const late = setTimeout(() => ch.kill("SIGKILL"), 5000);
+      await gone;
+      clearTimeout(late);
+    }
+    server.closeAllConnections();
     server.close();
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }

@@ -247,9 +247,9 @@ if (shardIds.length >= 2) {
       `tools/ci_shards.js deals ${f} in ${n} slices, and the script cuts itself in ${own && (own[1] || 3)}`);
   });
   // What drives a real Chrome is on shard 0, the one shard that fetches it (tools/arm_chrome.sh).
-  const drives = files.filter((f) => /mobile_browser(?:\.js)?"/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
+  const drives = files.filter((f) => /(?:mobile_browser|site_opens)(?:\.js)?"/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
   assert(drives.length > 0 && drives.join() === [...CHROME].sort().join(),
-    `tools/ci_shards.js, CHROME lists ${[...CHROME].join(", ")}; tools/mobile_browser.js is used by ${drives.join(", ")}`);
+    `tools/ci_shards.js, CHROME lists ${[...CHROME].join(", ")}; tools/mobile_browser.js or tools/site_opens.js is used by ${drives.join(", ")}`);
   drives.forEach((f) => assert(lateSplit[0].includes(f), `${f} needs Chrome and is not on shard 0`));
   assert(/if \[ "\$SHARD" = 0 \]; then\n[^\n]*arm_chrome\.sh get'/.test(testJob) && /export CHROMIUM=/.test(testJob),
     "tests.yml has shard 0 fetch Chrome and names it to the scripts");

@@ -956,6 +956,13 @@ changing a file's bytes means changing its URL.**
 - Stamping does not fix caches still holding the old URL. Re-share a link to
   force a refetch, and expect a day's lag.
 
+### Nothing goes up that cannot open a puzzle
+
+Before a build is published, `tools/site_opens.js` opens a few puzzles of
+different shapes in it, in a real Chrome, beside the upload. An uncaught error,
+no grid or no clues fails the run, and the site stays as it was. The tests do
+not hold a deploy; this does. A new way of drawing a grid gets a puzzle in its list.
+
 ### The deploy stays fast
 
 The site is static, but the build reads every puzzle file, and the corpus
