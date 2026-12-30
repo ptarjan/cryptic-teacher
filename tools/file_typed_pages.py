@@ -4823,8 +4823,8 @@ def dotted_rows(readings, cols, rows):
                     for n in range(y * cols + 1, (y + 1) * cols + 1)) for y in range(rows)], None
 
 
-#: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, and lines
-#: drawn over the grid. A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page
+#: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
+#: arrows drawn over the grid, labels along its edges, and that it prints no entry numbers. A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page
 #: and attribute, which must agree.
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
@@ -4834,7 +4834,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("blank", "drawn"):
+        if attribute not in ("blank", "drawn", "edgeLabels", "noNumbers"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))

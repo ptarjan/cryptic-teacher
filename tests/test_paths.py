@@ -461,7 +461,7 @@ def shape_faults(**keys):
     flags, puzzle = [], {**LISTED, **keys}
     pi.check_extra_cells(puzzle, flags)
     return ([why for _, _, why in flags],
-            [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "blank" in why or "drawn" in why])
+            [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if any(k in why for k in keys)])
 
 
 check("a blank area on a black cell passes", shape_faults(blank=[".o..", "....", "....", "...."]) == ([], []))
@@ -473,6 +473,32 @@ check("a drawn line on the grid passes", shape_faults(drawn=[{"points": [[0, 0.5
 check("a drawn line off the grid is flagged",
       "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [4.1, 1]]}])[0]))
 check("a drawn line of one point is refused", shape_faults(drawn=[{"points": [[0, 0]]}])[1] != [])
+check("a drawn line may end in an arrowhead", shape_faults(drawn=[{"points": [[0, 0], [1, 1]], "arrow": True}]) == ([], []))
+# What the page prints outside the grid: a label a square, a caption a side.
+NESW = {"top": {"labels": ["1", "2", "", "4"], "caption": "NORTH"}, "left": {"caption": "WEST"}}
+check("edge labels, one a square, and captions pass", shape_faults(edgeLabels=NESW) == ([], []))
+check("an edge with too few labels, or none that says anything, is flagged", all(
+    "the right edge" in str(shape_faults(edgeLabels={"right": {"labels": labels}})[0]) for labels in (["1"], [""] * 4)))
+check("a side the grid has not, and a side with nothing on it, are refused by the schema",
+      all(shape_faults(edgeLabels=bad)[1] for bad in ({"north": {"caption": "N"}}, {"top": {}}, {})))
+check("edge labels on a round grid are flagged",
+      "board" in str(pi.edge_faults({**LISTED, "board": {"shape": "round"}, "edgeLabels": NESW})))
+# A page that prints no entry numbers, and so names no square by one.
+check("a grid may print no numbers", shape_faults(noNumbers=True) == ([], []))
+check("but not beside printed names", "`noNumbers`" in str(shape_faults(noNumbers=True, squareLabels=[[""] * 4] * 4)[0]))
+# A letter printed in a square of no light, which bars shut in on every side or not.
+BOXED = {"id": "boxed-1", "dimensions": {"cols": 3, "rows": 3}, "marked": [{"x": 1, "y": 1, "text": "A"}],
+         "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "A"}}]}
+def boxed_faults(bars, **keys):
+    flags = []
+    pi.check_extra_cells({**BOXED, "bars": bars, **keys}, flags)
+    return flags
+
+
+check("a mark in a square boxed in on all four sides passes", boxed_faults([".b.", "r+.", "..."]) == [])
+check("one open on any side, or a box marked without a text, is flagged",
+      all(boxed_faults(bars) for bars in (["...", "r+.", "..."], [".b.", ".+.", "..."], [".b.", "rb.", "..."], [".b.", "rr.", "..."]))
+      and boxed_faults([".b.", "r+.", "..."], marked=[{"x": 1, "y": 1, "shaded": True}]))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",
       file_typed_pages.shape_values({"blank": two}) == ({"blank": ["o.", ".."]}, None)

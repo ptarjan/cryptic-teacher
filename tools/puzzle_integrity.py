@@ -1774,6 +1774,27 @@ def blank_faults(puzzle, white):
     return out if area else ["`blank` has no cell"]
 
 
+def edge_faults(puzzle):
+    """What is wrong with the puzzle's `edgeLabels`: a grid with no four sides, or a side with more or fewer labels than
+    it has squares, or with none that says anything."""
+    if "board" in puzzle:
+        return ["`edgeLabels` on a `board`, whose edges are not the grid's four"]
+    size = {"top": "cols", "bottom": "cols", "left": "rows", "right": "rows"}
+    out = []
+    for side, printed in puzzle["edgeLabels"].items():
+        labels, many = printed.get("labels"), puzzle["dimensions"][size[side]]
+        if labels is not None and (len(labels) != many or not any(labels)):
+            out.append(f"the {side} edge has {len([x for x in labels if x])} labels in a list of {len(labels)} for {many} squares")
+    return out
+
+
+def shut_in(puzzle, x, y):
+    """Is the square closed on all four sides by the puzzle's `bars` or the grid's edge?"""
+    rows, cols, bars = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle.get("bars")
+    return bool(bars) and ((x == 0 or bars[y][x - 1] in "r+") and (x == cols - 1 or bars[y][x] in "r+")
+                           and (y == 0 or bars[y - 1][x] in "b+") and (y == rows - 1 or bars[y][x] in "b+"))
+
+
 def drawn_faults(puzzle):
     """What is wrong with the puzzle's `drawn` lines: a point off the grid."""
     rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
@@ -1806,7 +1827,8 @@ def dotted_faults(puzzle, white):
 def check_extra_cells(puzzle, flags):
     """The squares that are not entries' own: `unclued` lights and `printed`
     letters; the `marked` squares, each a white one unless it says it is
-    `black`, and then a black one with a `text`; and the `dotted` line
+    `black`, and then a black one with a `text`, or one in no light that is shut
+    in on all four sides (shut_in), for its `text`; and the `dotted` line
     (dotted_faults). An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
     no solution is unsolved, and only its squares are checked. One of a single
@@ -1852,7 +1874,7 @@ def check_extra_cells(puzzle, flags):
                 flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
             if "text" not in m or "shaded" in m or "stroke" in m:
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
-        elif at not in letters or not inside:
+        elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
         if at in seen:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is listed twice"))
@@ -1865,6 +1887,10 @@ def check_extra_cells(puzzle, flags):
         flags.extend(("CELLS", pid, why) for why in blank_faults(puzzle, letters))
     if "drawn" in puzzle:
         flags.extend(("CELLS", pid, why) for why in drawn_faults(puzzle))
+    if "edgeLabels" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
+    if "noNumbers" in puzzle and "squareLabels" in puzzle:
+        flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))
     for p in puzzle.get("printed") or []:
         x, y, letter = p.get("x"), p.get("y"), p.get("letter")
         if (x, y) not in letters:

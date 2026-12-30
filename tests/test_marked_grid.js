@@ -54,4 +54,26 @@ main(async () => {
     "a blank area is edged where it meets the rest of the grid: " + [left.className, right.className]);
   check(element("grid").innerHTML.includes('<polyline class="dashed" points="0,0.5 1.5,2"'),
     "drawn lines are laid over the grid: " + element("grid").innerHTML);
+  draw({ drawn: [{ points: [[0, 0.5], [1, 0.5]], arrow: true }] });
+  check(/points="0,0.5 1,0.5".*points="0.781,0.62 1,0.5 0.781,0.38"/.test(element("grid").innerHTML),
+    "an arrow has its head at the line's last point: " + element("grid").innerHTML);
+
+  // The page's own numbers and names.
+  const numbered = () => element("grid").children.filter((el) => /class="num"/.test(el.innerHTML)).length;
+  draw({});
+  const before = numbered();
+  const hidden = draw({ noNumbers: true });
+  check(before === 2 && numbered() === 0 && hidden.size === 6 && S.byId["1-across"].number === 1,
+    "a grid the page prints no numbers in shows none, and its entries keep theirs: " + before + "/" + numbered());
+  const edged = draw({ edgeLabels: { top: { labels: ["1", "", "<"], caption: "NORTH" }, left: { labels: ["A", "B"] } } });
+  const html = element("grid").innerHTML;
+  check(edged.size === 6 && html.includes('<div class="edge edge-top"><span>1</span><span></span><span>&lt;</span></div>')
+        && html.includes('<div class="edge edge-top caption outer">NORTH</div>')
+        && html.includes('<div class="edge edge-left"><span>A</span><span>B</span></div>') && !/edge-(right|bottom)/.test(html),
+    "labels and a caption stand along the sides that have them, after the squares: " + html);
+  // The last square is in no light: with a text it is white and holds it, and its bars are drawn.
+  const given = draw({ bars: [".rb", ".r."], marked: [{ x: 2, y: 1, text: "K" }] });
+  const box = element("grid").children[5];
+  check(box.className.split(" ").includes("given") && !wears(box, "block") && given.last.includes(">K<") && !S.cells[1][2],
+    "a printed letter in a square of no light is drawn, and nothing is typed there: " + box.className);
 });

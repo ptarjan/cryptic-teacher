@@ -370,6 +370,27 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid > svg.drawn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   fill: none; stroke: var(--cellfg); stroke-width: 2px; }
 #grid > svg.drawn .dashed { stroke-dasharray: 7 5; }
+/* What the page prints outside the grid (`edgeLabels`): lines of 16px, inside #grid so that they print and in its
+   margin so that they take their room from the squares. */
+#grid.edged { margin: calc(var(--edge-top) * 16px) calc(var(--edge-right) * 16px) calc(var(--edge-bottom) * 16px) calc(var(--edge-left) * 16px); }
+.edge {
+  position: absolute; display: flex; pointer-events: none; color: var(--fg);
+  font: 600 11px/14px Helvetica, Arial, sans-serif;
+}
+.edge span { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.edge.caption { justify-content: center; letter-spacing: .1em; white-space: nowrap; }
+.edge:is(.edge-top, .edge-bottom) { left: 0; right: 0; height: 14px; }
+.edge:is(.edge-left, .edge-right) { top: 0; bottom: 0; width: 14px; flex-direction: column; }
+.edge.caption:is(.edge-left, .edge-right) { flex-direction: row; writing-mode: vertical-rl; }
+.edge.caption.edge-left { transform: rotate(180deg); }
+.edge-top { bottom: calc(100% + 2px); }
+.edge-bottom { top: calc(100% + 2px); }
+.edge-left { right: calc(100% + 2px); }
+.edge-right { left: calc(100% + 2px); }
+.edge-top.outer { bottom: calc(100% + 18px); }
+.edge-bottom.outer { top: calc(100% + 18px); }
+.edge-left.outer { right: calc(100% + 18px); }
+.edge-right.outer { left: calc(100% + 18px); }
 /* A grid that is no rectangle (`board`, board.js): each square is put in its place and cut to its outline, and one
    drawing holds every line. The square's --cellsize is its letter's, --unit the board's. */
 #grid.board {
@@ -403,6 +424,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font-size: max(8px, calc(var(--cellsize) * .28)); line-height: 1; color: var(--cellfg);
 }
 .cell.sel .mark { color: #1a1a1a; }
+/* A square in no light, with what the page prints in it: nothing is typed there, so the print has the whole square. */
+.cell.given { cursor: default; }
+.cell.given .mark { position: static; font-size: calc(var(--cellsize) * .5); }
 /* A line the paper prints across a square, corner to corner. */
 .cell .stroke {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
@@ -946,8 +970,8 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
 #hint-clue.near-panel + #hint-panel { margin-top: 0; border-top: 0; border-radius: 0 0 8px 8px; padding-top: 0; }
 @media (min-width: 1280px) and (min-aspect-ratio: 13/10) and (min-height: 560px) {
   #app .layout {
-    --wide-cap: calc((100dvh - var(--lay-top, 150px) - 16px) / var(--rows, 15) - 1px);
-    --wide-col: min(calc(var(--cols, 15) * (var(--wide-cap) + 1px) + 4px), 52%);
+    --wide-cap: calc((100dvh - var(--lay-top, 150px) - 16px - var(--edge-y, 0) * 16px) / var(--rows, 15) - 1px);
+    --wide-col: min(calc(var(--cols, 15) * (var(--wide-cap) + 1px) + 4px + var(--edge-x, 0) * 16px), 52%);
     display: grid; gap: 8px 28px; align-items: stretch;
     grid-template-columns: var(--wide-col) minmax(0, 1fr);
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;

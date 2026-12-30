@@ -892,6 +892,8 @@ tree.
   characters printed inside it (an asterisk, a letter naming the square):
   `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
   from entries, and a letter the setter gives the solver is `printed`.
+  A square with `text` may be in no light, where bars or the grid's edge shut it in on
+  all four sides (`shut_in`): it is drawn white and nothing is typed in it.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
   `stroke` is a line printed across a square from corner to corner, written as the
   character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
@@ -941,7 +943,18 @@ tree.
   - `"bars": [[x, y, u, v], ...]` on either is the thick lines, each the side two squares share.
 - `drawn` is lines the paper prints over the grid, decoration only:
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
-  corner, fractions allowed; `dashed` absent is solid (`drawn_faults`).
+  corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`
+  puts an arrowhead at the line's last point (Listener 1463's word chains).
+- `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
+  each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
+  for each column or row and `""` for none, and its `caption`, printed outside them:
+  `{"top": {"labels": ["1", "2", ...], "caption": "NORTH"}, "left": {"labels": ["A", ...]}}`.
+  A clue that names squares by them keeps the name as its entry's `label` (`edge_faults`).
+- `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
+  their `number`, which the clue list, links and keyboard use; the squares show none. Never
+  with `squareLabels`, which are printed.
+- `blank`, `drawn`, `edgeLabels` and `noNumbers` are filed from two agreeing rows of
+  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

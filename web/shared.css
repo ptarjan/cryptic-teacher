@@ -232,7 +232,8 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
 /* The boot skeleton's grid (.bg-grid, 15x15, no --cols) shares this sum, so the breakpoints tune both by
    --cellcap. */
 #grid, .bg-grid {
-  --gridspace: calc(100cqi - 4px);   /* 4px = the grid's own 2px border each side */
+  /* 4px is the grid's own 2px border each side; a line of labels beside it (`edgeLabels`, grid.js) takes 16px. */
+  --gridspace: calc(100cqi - 4px - var(--edge-x, 0) * 16px);
   --cellcap: 40px;
   --cellsize: min(calc(var(--gridspace) / var(--cols, 15) - 1px), var(--cellcap));
 }
@@ -253,7 +254,7 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
 /* Browsers without container units: --gridspace would be invalid and collapse the grid, so they get viewport
    maths. tools/smoke/static_checks.js forbids viewport units in any #grid rule outside this branch. */
 @supports not (width: 1cqi) {
-  #grid { --gridspace: calc(100vw - 40px); }
+  #grid { --gridspace: calc(100vw - 40px - var(--edge-x, 0) * 16px); }
 }
 @media (prefers-color-scheme: dark) {
   #grid {

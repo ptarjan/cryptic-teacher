@@ -7,6 +7,27 @@ import { cellInEntry, gridEntry, keyboardUp, onCellClick, selectEntry } from "./
 import { esc } from "./text.js";
 
   // ---------- grid rendering ----------
+  const SIDES = ["top", "right", "bottom", "left"];
+  // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption.
+  function edgeHtml(edges) {
+    return SIDES.filter((side) => edges[side]).map((side) => {
+      const { labels, caption } = edges[side];
+      return (labels ? `<div class="edge edge-${side}">${labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : "") +
+        (caption ? `<div class="edge edge-${side} caption${labels ? " outer" : ""}">${esc(caption)}</div>` : "");
+    }).join("");
+  }
+
+  const polyline = (points, dashed) => `<polyline${dashed ? ' class="dashed"' : ""} ` +
+    `points="${points.map(([x, y]) => `${+x},${+y}`).join(" ")}" vector-effect="non-scaling-stroke"/>`;
+
+  // The two strokes of the arrowhead at the end of a `drawn` line, in squares.
+  function arrowHead(points) {
+    const [[x0, y0], [x, y]] = points.slice(-2);
+    const back = Math.atan2(y0 - y, x0 - x);
+    return [back - 0.5, null, back + 0.5].map((a) =>
+      (a === null ? [x, y] : [x + 0.25 * Math.cos(a), y + 0.25 * Math.sin(a)]).map((v) => +v.toFixed(3)));
+  }
+
   export function renderGrid() {
     const grid = $("grid");
     grid.innerHTML = "";
@@ -18,14 +39,23 @@ import { esc } from "./text.js";
     grid.style.gridTemplateColumns = board ? "" : `repeat(${wide}, var(--cellsize))`;
     grid.style.setProperty("--cols", wide);
     grid.style.setProperty("--rows", high);
+    // How many lines of labels and captions stand beside the grid, and above and below it together.
+    const edges = S.P.edgeLabels || {};
+    const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length, 0);
+    grid.classList.toggle("edged", !!S.P.edgeLabels);
+    grid.style.setProperty("--edge-x", lines("left", "right"));
+    for (const side of SIDES) grid.style.setProperty("--edge-" + side, lines(side));
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
     // the numbers go on their shared parent.
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--cols", wide);
       lay.style.setProperty("--rows", high);
+      lay.style.setProperty("--edge-x", lines("left", "right"));
+      lay.style.setProperty("--edge-y", lines("top", "bottom"));
     }
     if (!layoutTracked) { layoutTracked = true; trackLayoutTop(); }
+    const boxes = {};
     for (let y = 0; y < S.P.dimensions.rows; y++) {
       for (let x = 0; x < S.P.dimensions.cols; x++) {
         const div = document.createElement("div");
@@ -45,6 +75,13 @@ import { esc } from "./text.js";
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
+          // A white square in no light, shut in by bars, for what the page prints in it: there is nothing to type there.
+          const given = (S.P.marked || []).find((m) => m.text && !m.black && m.x === x && m.y === y);
+          if (given) {
+            div.className = "cell given" + (given.shaded ? " shaded" : "");
+            div.innerHTML = `<span class="mark">${esc(given.text)}</span>`;
+            boxes[[x, y]] = div;
+          }
           // The number a light goes round (`startHidden`) stands in a square of its own; a tap on it picks the light.
           const hub = S.P.startHidden && S.P.squareLabels[y][x];
           const round = hub && S.entries.find((e) => (e.label || String(e.number)) === hub);
@@ -59,7 +96,7 @@ import { esc } from "./text.js";
             (c.marked ? " marked" : "") +
             (c.shaded ? " shaded" : "");
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
-          const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && c.num;
+          const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && !S.P.noNumbers && c.num;
           if (name) div.innerHTML = `<span class="num">${esc(name)}</span>`;
           const span = document.createElement("span");
           span.className = "letter";
@@ -101,17 +138,17 @@ import { esc } from "./text.js";
       const { cols, rows } = S.P.dimensions;
       grid.insertAdjacentHTML("beforeend", `<svg class="drawn" viewBox="0 0 ${cols} ${rows}" ` +
         `preserveAspectRatio="none" aria-hidden="true">` + S.P.drawn.map((l) =>
-          `<polyline${l.dashed ? ' class="dashed"' : ""} points="${l.points.map(([x, y]) => `${+x},${+y}`).join(" ")}" ` +
-          `vector-effect="non-scaling-stroke"/>`).join("") + `</svg>`);
+          polyline(l.points, l.dashed) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
     }
+    if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.
     [["bar", S.P.bars], ["dot", S.P.dotted]].forEach(([kind, rows]) => (rows || []).forEach((row, y) => {
       [...row].forEach((ch, x) => {
-        const c = S.cells[y] && S.cells[y][x];
-        if (!c || !c.el) return;
-        if (ch === "r" || ch === "+") c.el.classList.add(kind + "-r");
-        if (ch === "b" || ch === "+") c.el.classList.add(kind + "-b");
+        const c = S.cells[y] && S.cells[y][x], el = c ? c.el : boxes[[x, y]];
+        if (!el) return;
+        if (ch === "r" || ch === "+") el.classList.add(kind + "-r");
+        if (ch === "b" || ch === "+") el.classList.add(kind + "-b");
       });
     }));
     // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.

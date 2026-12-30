@@ -493,7 +493,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). With none of `text`, `shaded` and `stroke` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like. `black` is a black square with `text` printed in it, and is never shaded and has no stroke. The app and its print view draw them.",
+   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). One in no light is a square with `text` that bars or the grid's edge shut in on all four sides: nothing is typed in it. With none of `text`, `shaded` and `stroke` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like. `black` is a black square with `text` printed in it, and is never shaded and has no stroke. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -606,7 +606,7 @@
    }
   },
   "drawn": {
-   "description": "Lines the paper prints over the grid, decoration only: each a polyline of [x, y] points in squares from the grid's top left corner (fractions allowed), dashed or solid. Nothing that finds, numbers or marks lights reads it (tools/puzzle_integrity.py drawn_faults).",
+   "description": "Lines the paper prints over the grid, decoration only: each a polyline of [x, y] points in squares from the grid's top left corner (fractions allowed), dashed or solid, with an arrowhead at its last point where `arrow` says so. Nothing that finds, numbers or marks lights reads it (tools/puzzle_integrity.py drawn_faults).",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -624,9 +624,58 @@
        "items": {"type": "number"}
       }
      },
-     "dashed": {"type": "boolean"}
+     "dashed": {"type": "boolean"},
+     "arrow": {"const": true}
     }
    }
+  },
+  "edgeLabels": {
+   "description": "What the paper prints along the grid's edges: for each side it prints anything on, `labels`, one for each column (top, bottom) or row (left, right), \"\" for none, and `caption`, the side's own name, printed outside them. Decoration only: clues that name squares by them hold their own `cells` (tools/puzzle_integrity.py edge_faults).",
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": false,
+   "properties": {
+    "top": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+     }
+    },
+    "right": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+     }
+    },
+    "bottom": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+     }
+    },
+    "left": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": false,
+     "properties": {
+      "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+     }
+    }
+   }
+  },
+  "noNumbers": {
+   "description": "The paper prints no entry numbers in its grid. The entries keep the numbers we count, which name them in the clue list and in links; the app and its print view leave them out of the squares. Never with `squareLabels`, which are printed.",
+   "const": true
   },
   "printed": {
    "description": "Letters the setter printed in the grid, which the player is given rather than asked for. Each is on a white square, an entry's or an unclued light's, 0-based from the top left, and is the solution's letter there (tools/puzzle_integrity.py check_extra_cells).",
