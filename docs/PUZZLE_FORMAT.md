@@ -234,6 +234,10 @@ clued answer's `from` (Listener 4248: an unclued 4468 across 4FLUSH, 4BYTWO, 6AI
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, whose clues are sums (`source_rows.number_clues`), or whose preamble plainly says every entry is a number (`source_rows.numbers_stated`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues or the preamble whichever reader files the puzzle. A numerical that neither shows needs it set by hand. Where the clues of a numerical lead to "words of the indicated length" (Listener 2987), its counts are those words' and no light's (`source_rows.words_counted`): the length check passes them over and the site prints "(clued words: 7)".
 
+A preamble may have every answer encoded by a code "deduced from the puzzle's heading" (Listener 2401: CROSSWORD 2401 SQUARE BY SABRE is 26
+characters, one for each letter from A). `tools/heading_code.py` works it out from the number, the title and the setter, a fill then sets `digits` by itself,
+and each clued answer, given with its `from`, is held to the code letter by letter, in the fill and in the file.
+
 Where figures stand for the number words in an answer (Listener 2502: SEVENTEENHUNDER as 17HUNDER), the alteration is a
 `symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too (SQUARED and CUBED as 2 and 3),
 and is checked word against figure. A 1 may also stand for the letter I and a 0 for the letter O (Listener 3507: OX as 0X,

@@ -101,6 +101,7 @@ import this_clue
 import shared_signs
 import square_values
 import groups
+import heading_code
 import entry_marks
 import entry_method
 import wordplay
@@ -2314,7 +2315,7 @@ def main():
     entered, _ = split_fill({eid: v for eid, v in fill.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     crossed = crossed_characters(puzzle, entered, given_froms)
     if (crossed & set("0123456789")
-            or digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in entered.values())):
+            or (digits_stated(puzzle) or heading_code.code(puzzle)) and any(re.search(r"[0-9]", str(v)) for v in entered.values())):
         puzzle["digits"] = True
     # The same for printed symbols (`symbols: true`, source_rows.SYMBOLS_STATED).
     if not respelt(puzzle) and (    # whose hyphens and stress marks `respelt` itself allows
@@ -2337,6 +2338,7 @@ def main():
     fill, defs = split_fill({eid: v for eid, v in raw.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
+    unlaid = unlaid + heading_code.faults(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items() if word}, froms)
     if puzzle.get("startHidden"):
         unlaid = unlaid + ring_lights.turn(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items()})
     squares, unproved = find_squares(puzzle, fill, defs, froms)

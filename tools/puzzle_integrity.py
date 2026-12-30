@@ -221,6 +221,7 @@ import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
 import groups  # linked answers
+import heading_code
 import hidden_messages  # a message a grant quotes
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import kept_letters  # an open grid whose lines enter some of their letters
@@ -3026,7 +3027,7 @@ def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
-    flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle)]
+    flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle)]
     ops = alteration_ops(puzzle)
     values = {}   # letter -> the digit the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

@@ -26,6 +26,7 @@ import entry_marks
 import entry_method
 import full_squares
 import grid_parts
+import heading_code
 import kept_letters
 import left_blank
 import open_grid
@@ -138,7 +139,7 @@ def preamble_lines(puzzle):
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
                 'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
-    out += entry_marks.told(puzzle) + clash_numbers.told(puzzle)
+    out += entry_marks.told(puzzle) + clash_numbers.told(puzzle) + heading_code.told(puzzle)
     entries = puzzle.get("entries") or []
     if held := [entry_id(e) for e in entries if definitions.misplaced_definitions(puzzle, entry_id(e))]:
         lists = {i.rpartition("-")[2] for i in held}
