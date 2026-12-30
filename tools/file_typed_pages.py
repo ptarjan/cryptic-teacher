@@ -1333,10 +1333,11 @@ def unlike_ours(ours, rows, at):
     return printed, None
 
 
-def typed_listener_grids(fgl, ours, typed, clues):
+def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset()):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
-    it fits their clues (typed_fit), and every number our reader read off a grid of its size starts that light."""
+    it fits their clues (typed_fit, with the squares `boxed` in on the page), and every number our reader read off a grid
+    of its size starts that light."""
     import reconstruct_grid as rg
     if not typed:
         return ours, None
@@ -1345,7 +1346,7 @@ def typed_listener_grids(fgl, ours, typed, clues):
     rows = next(iter(typed.values()))
     if len(typed) < 2 or any(g != rows for g in typed.values()):
         return None, "held: the typed grid is not our reader's, and not two typed alike"
-    if why := typed_fit(fgl, rows, clues):
+    if why := typed_fit(fgl, rows, clues, boxed=boxed):
         return None, f"gate: the typed grid: {why}"
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
     printed, why = unlike_ours(ours, rows, at)
@@ -1452,6 +1453,25 @@ def lights_holding(lights, cell, clued):
         n, way = key.split("-")
         out[key] = next((f"{m}-{d}" for (m, d), cells in lights.items() if d == way and cell.get(int(n)) in cells), None)
     return out if None not in out.values() and len(set(out.values())) == len(out) else None
+
+
+def overlinked(groups, clues):
+    """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
+    only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
+    and 43A."); one named under a single leader, or set twice in one link, is a label misread."""
+    from puzzle_io import leaders_named
+    heads = {}
+    for head, group in groups.items():
+        for light in group[1:]:
+            heads.setdefault(light, []).append(head)
+    out = []
+    for light, of in heads.items():
+        said = (clues.get(light) or ("",))[0] or ""
+        if light in groups or len(of) > 1 and (
+                len(set(of)) < len(of) or leaders_named(said) != len(of)
+                or {int(n) for n in re.findall(r"\d+", said)} != {int(h.split("-")[0]) for h in of}):
+            out.append(light)
+    return sorted(out)
 
 
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
@@ -3371,6 +3391,20 @@ def join_semicolons(puzzle):
             clue["enumeration"] = enumeration.comma_misread(clue["enumeration"], cells)
 
 
+def cut_preamble(said, filed):
+    """The sentences of the preamble `said` that the write's `filed` lacks and no rule names, else None: a preamble is
+    filed whole or refused. Only the paper's own notes (boilerplate.SENTENCE, CLAUSE) may go; what the write takes for a
+    correction of the print (errata.apply) or for clue lines (boilerplate.scraps) is print a reader typed, and is not
+    dropped without a word."""
+    import boilerplate
+    if not said:
+        return None
+    want = said if boilerplate.scraps(said) else boilerplate.strip(said) or ""
+    if squashed(want) == squashed(filed):
+        return None
+    return [s for s in re.split(r"(?<=[.!?])\s+", want) if squashed(s) not in squashed(filed)] or [want]
+
+
 def write_checked(tool, series, puzzle, file, dated, replace=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
@@ -3394,6 +3428,8 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         return "gate: " + str(verdict.get("refusedWrite") or verdict.get("writeFailed"))[:300], None
     if lost := reworded(seen[0], {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}):
         return f"held: the write would change the typed words of {lost}", None
+    if cut := cut_preamble(puzzle.get("preamble"), seen[0].get("preamble")):
+        return f"held: the write would leave out of the preamble: {'; '.join(repr(s[:160]) for s in cut)}", None
     if file:
         path.parent.mkdir(parents=True, exist_ok=True)
         if not scan_queue.file_puzzle(write_puzzle_file, tool, path, copy.deepcopy(puzzle), verdict):
@@ -6737,7 +6773,7 @@ def main(argv=None):
             to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
-            if not why and len(tails) != len(set(tails)):
+            if not why and overlinked(groups, clues):
                 why = "two links take one light"
             if why:
                 row["result"] = f"held: printed numbers: {why}"
@@ -6795,7 +6831,7 @@ def main(argv=None):
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:
-                found_grids, why = typed_listener_grids(fgl, page, typed, clues)
+                found_grids, why = typed_listener_grids(fgl, page, typed, clues, fgl.boxed_seen(pid))
             if why:
                 return None, {}, why
             rows_lit = rows_told or (numbered and numbered[0])

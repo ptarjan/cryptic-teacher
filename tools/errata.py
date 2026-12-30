@@ -102,7 +102,11 @@ CORRECTED = re.compile(
     # solver corrects, not the paper.
     # "Each clue contains a misprint that must be corrected before solving" (Listener 4111, 4180) is the same.
     r"|(?<!\bmust be )(?<!\bmust first be )(?<!\bmust each be )(?<!\bshould be )(?<!\bto be )"
-    r"\bcorrected\b(?!(?:/\w+)*\s+(?:letters?|misprints?)\b)|\bnot originally (?:published|uploaded)\b|\bare now in the correct order\b"
+    # "... but the corrected clue does not necessarily make sense" (Listener 3332) says what the solver's mending gives.
+    r"\bcorrected\b(?!(?:/\w+)*\s+(?:letters?|misprints?)\b)"
+    r"(?!\s+(?:clues?|words?|versions?|forms?)\s+(?:(?:does|do|will|is|are) not (?:necessarily|always)"
+    r"|(?:need|may|might) not|(?:(?:does|do|will) )?(?:(?:still|also|always) )?makes? (?:\w+ )?sense)\b)"
+    r"|\bnot originally (?:published|uploaded)\b|\bare now in the correct order\b"
     r"|\bchanged solution\b|\bwas missing\b|\bpublished in error\b|\bshould have been\b"
     r"|\bgave the number of letters\b|\bto correct an error\b|\boriginally failed\b"
     # "All clues to six-letter words are wrongly numbered" is the setter's instruction, not the paper's slip.

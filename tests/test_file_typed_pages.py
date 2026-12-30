@@ -10,11 +10,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import boilerplate
 import clue_text
+import errata
 import file_held_copies as held
 import enumeration
 import file_typed_pages as typed
 import puzzle_io
+import puzzle_write
+import scan_queue
 import source_rows
 
 LIST = {"1-across": ("Well-known café, it's shut", "5"), "2-down": ("A nice day", "4")}
@@ -1047,6 +1051,18 @@ def test_a_label_left_on_the_words_links_where_the_count_is_theirs():
     # an "(R)" the group cannot say keeps its label in the words (lost_print holds a puzzle that drops one)
     assert laid["40-across"]["group"] == ["40-across", "36-across"] and laid["40-across"]["text"] == clues["40-across"][0]
     assert laid["34-down"]["group"] == ["34-down", "25-down"] and laid["34-down"]["text"] == clues["34-down"][0]
+
+
+def test_a_light_two_links_take_names_both_their_leaders():
+    groups = {"8-down": ["8-down", "26-across"], "43-across": ["43-across", "26-across"]}
+    assert puzzle_io.leaders_named("See 8D and 43A.") == 2 and puzzle_io.leaders_named("See 8D.") == 1
+    assert puzzle_io.leaders_named("See 8 and a half") == 0
+    assert typed.overlinked(groups, {"26-across": ("See 8D and 43A.", None)}) == []
+    for said in ("See 8D.", "See 8D and 44A.", "See 8D or 43A.", ""):  # the line does not name both leaders
+        assert typed.overlinked(groups, {"26-across": (said, None)}) == ["26-across"], said
+    # a light heading its own link ends no other
+    assert typed.overlinked({**groups, "26-across": ["26-across", "2-down"]},
+                            {"26-across": ("See 8D and 43A.", None)}) == ["26-across"]
 
 
 def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
@@ -3042,6 +3058,18 @@ def test_two_boxed_squares_that_adjoin():
     assert "seen boxed in" in typed.typed_fit(fgl, rows, {}, "", {(2, 4), (0, 4)})
 
 
+def test_two_typed_alike_with_boxed_squares():
+    """Listener 4046: the open cells of a grid typed with no .numbers are the squares the page boxes in."""
+    import file_gale_listener as fgl
+    rows = ["...r.", "...rb", "...r."]
+    two = {"a": rows, "b": rows}
+    ours = [{"grid": {"rows": ["....."] * 3}, "fit": {"rows": None, "printed": [[0, 0, 1]]}}]  # our reader: the numbers only
+    got, why = typed.typed_listener_grids(fgl, ours, two, {}, {(0, 4), (1, 4), (2, 4)})
+    assert why is None and got[0]["fit"]["rows"] == rows
+    got, why = typed.typed_listener_grids(fgl, ours, two, {}, {(0, 4), (1, 4)})
+    assert got is None and "seen boxed in" in why
+
+
 def test_unclued_lights_counted_a_part_at_a_time():
     says = ("Each of six unclued entries is part of a phrase. Three other unclued entries are synonyms. Solvers must "
             "highlight the remaining two unclued entries. One unclued entry has lost its article.")
@@ -3777,6 +3805,30 @@ def test_a_typists_remark_on_a_clue_is_no_preamble():
         for text in ("A 12-letter word runs round the edge.", "Each answer to 21 down is entered reversed."):
             path.write_text(f"preamble:\n{text}\n", encoding="utf-8")
             assert typed.note_of(path) == {"preamble": text}
+
+
+def test_a_preamble_is_filed_whole_or_held():
+    # Listener 3332: the write took "the corrected clue" for the paper's correction and filed the rest without a word
+    said = ("The removal of an extraneous letter always leaves a word, but the corrected clue does not necessarily "
+            "make sense.")
+    told = {"preamble": "Twenty-one is the theme. " + said, "entries": []}
+    assert errata.apply(told) == set() and told["preamble"].endswith(said)
+    assert errata.CORRECTED.search("This is the corrected clue.")
+    whole = "Twenty-one is the theme. The clue for 5 down has been corrected."
+    assert typed.cut_preamble(whole, "Twenty-one is the theme.") == ["The clue for 5 down has been corrected."]
+    assert typed.cut_preamble(said, None) == [said]
+    # a sentence a rule names may go: the paper's prize notice
+    prize = "Twenty-one is the theme. Three winners will each receive book tokens."
+    assert boilerplate.strip(prize) == "Twenty-one is the theme."
+    assert typed.cut_preamble(prize, "Twenty-one is the theme.") is None
+    # the write gate itself: a write that leaves a sentence out holds the page
+    def cutting(path, puzzle, **kw):
+        puzzle["preamble"] = "Twenty-one is the theme."
+    with mock.patch.object(puzzle_write, "write_puzzle_file", cutting), \
+            mock.patch.object(scan_queue, "file_puzzle", lambda write, tool, path, puzzle, verdict: write(path, puzzle) or True):
+        result, wrote = typed.write_checked("test", "listener", {"number": 999999, "date": "2999-01-01",
+                                                                 "preamble": whole, "entries": []}, False, {})
+    assert result.startswith("held: the write would leave out of the preamble") and wrote is None, result
 
 
 if __name__ == "__main__":
