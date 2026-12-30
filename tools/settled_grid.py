@@ -294,11 +294,12 @@ def by_readings(rows, paths, look):
     return None
 
 
-def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None):
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False):
     """({"rows", "numbers", "unnumbered", "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
-    `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them."""
+    `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
+    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
@@ -312,7 +313,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
-    if not lists and (not letters or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
+    if not lists and (not (letters or story) or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"
     unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
     lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})

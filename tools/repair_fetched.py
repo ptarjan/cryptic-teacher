@@ -361,6 +361,8 @@ def mend_clue_text(puzzle, learned_only=False, skip=(), log=None):
                     last = new
             else:
                 new = clue_repair.mend_text(text, enum, is_word, uses, lights=lights)
+            if any(new.split().count(w) < text.split().count(w) for w in clue.get("asPrinted") or ()):
+                new = text  # the print's own slip, seen on the page twice: no mend's to put right
             return new, offsets(text, new)
 
         if enumeration.rewrite_entry(e, mapper):

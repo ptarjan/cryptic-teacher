@@ -25,7 +25,7 @@ alike. In <id>.txt:
     A 1/5 one line // another (3,8)     a block of the list beside two numbers or more: a line for each light, in the order of the numbers, and
                                one count at its end, a part for each
     A 9 <DLM> the clue (5)     the letters printed between the number and the words that say what kind of clue it is, each named by the preamble
-    the _Times_ (5)            words in italics
+    the _Times_ (5)            words in italics, or the front of a word, "_bright_est"
     = {(d + 1)/2}² (5)         curly brackets the page prints; {?} and {word?} are the reader's own, for what cannot be read
 
 <id>.loose takes the "##" lines, the line ends and the italics too. A text that does not say where one clue ends and the
@@ -113,7 +113,8 @@ SEEN = re.compile(r"^([AD]) (\d{1,2}) (?:\[([^\[\]]+)\]|_([^_]+)_)$")
 THROUGH = re.compile(r"^T (\d{1,2}) (\S.*)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
 LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
-ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
+#: Words in italics, or the front of one, "the _bright_est"; a mark that could as well open the next pair ("_a_b_") is neither.
+ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?!_|[^\W_]+_)")
 #: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
 ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 #: The name of a light that is no number of ours: the letter its first square prints ("[A]", Listener 4223), or under an

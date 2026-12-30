@@ -491,6 +491,16 @@ def either_or_kept(clue, totals=()):
     return bool(m) and alternative_total(m) in set(totals) - {None}
 
 
+def figure_kept(clue, totals=()):
+    """True when the clue is marked `pairedCount` with no `enumeration` and ends in one bracketed digit that is the length
+    of neither its light nor its group (`totals`): the print means something else by it, such as the answer's digit total
+    (Listener 3652's "H,F,H,F,H (2)" on a light of five). With no `totals` to judge by, False."""
+    if not clue.get("pairedCount") or "enumeration" in clue:
+        return False
+    m = re.search(r"\((\d)\)$", clue.get("text") or "")
+    return bool(m and set(totals) - {None}) and int(m[1]) not in totals
+
+
 def counts(enumeration):
     """The letter counts an enumeration prints: "2-3,4" -> [2, 3, 4]."""
     return [int(n) for n in re.findall(r"\d+", enumeration or "")]
@@ -532,7 +542,7 @@ def unsplit(clue, totals=()):
     linked group's, or the stored enumeration's (`totals`): "Set meal (5,1'4)"
     over "5,5". A bracket whose numbers are no such total is the clue's own
     words ("... (1917)", "... (500)") and stays."""
-    if either_or_kept(clue, totals) or totals and bracketed_pointer(clue.get("text"), totals):
+    if either_or_kept(clue, totals) or figure_kept(clue, totals) or totals and bracketed_pointer(clue.get("text"), totals):
         return False
     m = _tail(clue.get("text") or "")
     if m and m.group(1) and (_paired(m) or clue.get("pairedCount")) and "enumeration" in clue:

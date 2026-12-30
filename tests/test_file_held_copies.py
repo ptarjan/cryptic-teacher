@@ -376,6 +376,23 @@ def test_an_earlier_reads_link_goes_where_the_typed_page_clues_its_tail():
     assert not why and "group" not in puzzle["entries"][0]
 
 
+def test_typed_copy_unprinted_tail():
+    """A light two linked answers end on and the page prints no line for (cryptic-20578's 24-across under the heads "10,24"
+    and "23,24") is filed with no clue, in both groups, and no pointer of ours is written on it."""
+    from types import SimpleNamespace
+    lights = [(10, 4), (23, 10), (24, 4)]
+    copy_ = {"id": "cryptic-1", "entries": [{"number": n, "direction": "across", "length": size, "position": {"x": 0, "y": y},
+                                             "clue": {"text": "", "missing": True}} for y, (n, size) in enumerate(lights)]}
+    fa = SimpleNamespace(GALE_TELEGRAPH=None, concise_gale=lambda *a, **k: False)
+    puzzle, why = held.typed_copy(fa, copy_, {"10-across": ("Enterprising person takes wrong view", "4,4"),
+                                              "23-across": ("Choose characters for rail crew", "10,4")},
+                                  unprinted={"24-across"}, groups={"10-across": ["10-across", "24-across"],
+                                                                   "23-across": ["23-across", "24-across"]})
+    assert not why, why
+    assert [e.get("group") for e in puzzle["entries"]] == [["10-across", "24-across"], ["23-across", "24-across"], None]
+    assert puzzle["entries"][2]["clue"] == {"missing": True}
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

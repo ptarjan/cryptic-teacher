@@ -484,6 +484,28 @@ def counted_label(light, clues, cells):
     return list(fits[0]), m.end()
 
 
+def repeating_label(light, clues, cells):
+    """(the group the label of `light`'s clue names, in its order, where the words start) of an answer that reads a light
+    twice (FT 9,383: "26,7,26,28,26,17,26,18 A little gold leaf ..." (9,3,9,3,9,8,9,4)), or None. The label names the
+    clue's own light again, and the count prints one part for each number, the length of a light so numbered: of an across
+    and a down, one alone. That proof stands for every link, so a light named may have a clue, or a link, of its own."""
+    text, count = clues[light]
+    if not (label := label_of(light, text)):
+        return None
+    number, direction = light.split("-")
+    parts = re.findall(r"\d+", count or "")
+    if not any(int(n) == int(number) and way in (None, direction) for n, way in label[0]) or len(parts) != len(label[0]) + 1 \
+            or int(parts[0]) != cells.get(light):
+        return None
+    group = [light]
+    for (n, way), part in zip(label[0], parts[1:]):
+        fits = [k for w in ([way] if way else ["across", "down"]) if cells.get(k := f"{int(n)}-{w}") == int(part)]
+        if len(fits) != 1:
+            return None
+        group += fits
+    return group, label[1]
+
+
 def label_links(copy_, clues):
     """(`clues` with each LINK_LABEL taken off its leader's words and the lights it names given their "See 1", `copy_`
     with that group on the leader), for linked_tails to lay if the typed count fills the group. A light named is the said
@@ -499,6 +521,11 @@ def label_links(copy_, clues):
     misprinted = {(tail, leader.split("-")[1]): leader for tail, leader in misprinted_tails(copy_, clues, cells).items()}
     for leader, (text, count) in clues.items():
         if not (label := label_of(leader, text)):
+            continue
+        if found := repeating_label(leader, clues, cells):
+            groups[leader], out[leader] = found[0], (text[found[1]:], count)
+            if clued := [k for k in dict.fromkeys(found[0][1:]) if k != leader and k in clues and not points_at(clues[k][0], *leader.split("-"))]:
+                own[leader] = clued
             continue
         number, direction = leader.split("-")
         other = "down" if direction == "across" else "across"
@@ -623,7 +650,7 @@ def linked_tails(copy_, clues, lengths):
             continue  # a list without counts names its linked lights in the label alone
         short = {"across": "ac", "down": "dn"}[e["direction"]]
         # "See 1 down" (or "1 dn.") names 1 down
-        see = re.compile(rf"see {e['number']}( {e['direction']}| {short}\.?)?\.?", re.IGNORECASE)
+        see = re.compile(rf"see {e['number']}( {e['direction']}| {short}\.?| \({e['direction']}\))?\.?", re.IGNORECASE)
         if len(group) > 1:
             if leader not in group or set(group) - set(by_id) or not all(
                     points_at(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "",
@@ -704,9 +731,10 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
     # a line that is its number alone, no words and no count, is no line for the gates
     clues = {k: ("\u2205" if k in alone else text, n) for k, (text, n) in clues.items()  # no words to be unread
              if k not in unprinted or k in alone or text.strip() or n}
+    cells = dict(lengths)  # of every light: a linked answer fills a further light the page prints no line for, too
     lengths = {k: v for k, v in lengths.items() if k not in unprinted or k in alone}
     drawn = {k for k, v in bare.items() if v.get("countFrom") == "grid"}  # a count of ours, no word of the print's
-    tails = {**linked_tails(copy_, {k: (t, None if k in drawn else n) for k, (t, n) in clues.items()}, lengths),
+    tails = {**linked_tails(copy_, {k: (t, None if k in drawn else n) for k, (t, n) in clues.items()}, cells),
              **(groups or {})}
     own = {k for e in copy_["entries"] for k in e.get("selfClued") or ()}  # a tail with an answer of its own too
     kept = {k for leader, group in tails.items() for k in group if k != leader} - own
@@ -728,8 +756,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
                      if k not in typed_lights and said.get(k) == f"See {number}" and not k.endswith(way)})
     if left := sorted(k for k, (text, _) in clues.items() if file_typed_pages.labelled(k, text)):
         return None, f"held: a head's label is not linked in {left}"
-    cells = dict(lengths)
-    lengths = {k: sum(cells[g] for g in tails[k]) if k in tails else v for k, v in cells.items() if k not in kept}
+    lengths = {k: sum(cells[g] for g in tails[k]) if k in tails else v for k, v in lengths.items() if k not in kept}
     for k in drawn & set(tails):  # a linked leader's runs over its whole group
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))

@@ -47,15 +47,16 @@ def diagonal(rows, at, ends):
     return None if any(rows[r][c] == "#" for r, c in cells) else cells
 
 
-def read(texts, grids, numbers, over=()):
+def read(texts, grids, numbers, over=(), head=None):
     """What a page is whose typed preambles are `texts`, its typed grids `grids` and their printed `numbers` ({(y, x): n}), a
     list each by reader: None where it is no story, else ({"preamble", "story", "turned": the lights entered backwards,
     "cited": the numbers the page names, "aslant": {"11-59": the squares of the light between those numbers},
     "uncited": the lights of three squares or more it does not cite}, None) or (None, why it is held). `over`: the lights that two
-    readers say have squares of several letters, whose counts are over them (file_typed_pages.lay_counted holds them to it)."""
+    readers say have squares of several letters, whose counts are over them (file_typed_pages.lay_counted holds them to it).
+    `head`: the instructions of a page whose `texts` are typed apart from them and are the story alone."""
     if len(texts) < 2 or len(grids) < 2 or len(numbers) < 2:
         return None
-    preamble, story = split(texts[0])
+    preamble, story = split(texts[0]) if head is None else (head, texts[0])
     rows, at = grids[0], numbers[0]
     starts = collections.defaultdict(dict)
     for (_, way), cells in rg.light_cells(rows).items():

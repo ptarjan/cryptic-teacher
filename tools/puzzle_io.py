@@ -203,7 +203,8 @@ def links_printed(tail, leaders):
     """Whether the entry `tail`, which ends the answers of several `leaders` (entries), may point back at one of them alone ("See
     3A." at 3 down): each leader's clue prints its link, in its `label` ("3A-3D") or in the bracket its words open on, and the
     links name this light's number after their own (Listener 946)."""
-    pointed = {int(n) for n in re.findall(r"\d+", tail["clue"].get("text") or "")} if leaders_named(tail["clue"].get("text")) else set()
+    said = re.sub(r"\((\d+)\)", r"\1", tail["clue"].get("text") or "")  # "See (20)." (Listener 244)
+    pointed = {int(n) for n in re.findall(r"\d+", said)} if leaders_named(said) else set()
 
     def names(e):
         said = e.get("label") or next(iter(re.findall(r"^\(([^()]*)\)", e["clue"].get("text") or "")), "")

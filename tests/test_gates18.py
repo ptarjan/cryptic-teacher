@@ -1,6 +1,7 @@
 """Rules of tools/file_typed_pages.py for a black-square grid printed lopsided, and a look that saw no count. Made-up words."""
 import _calls
 import _path  # puts tools/ on sys.path
+import enumeration
 import file_typed_pages as typed
 
 
@@ -31,6 +32,35 @@ def test_a_look_that_saw_no_count_drops_a_typed_one():
     assert left("Iron used so. (no count printed)", row=False)[0] == "7"
     assert left("Tin used so. (no count printed)")[0] == "7"
     assert left("Iron used so. (no count printed)", more={"opus-2": {"4-down": ("Iron used so.", "7")}})[0] == "7"
+
+
+def test_a_figure_that_is_a_digit_total_is_no_count():
+    said = {"opus": {"9-down": ("K + L", "1"), "10-down": ("M + N (j)", None)}}
+    says = "solvers must use the answer's SDT (given in parentheses)."
+    typed.totals_not_counts(said, [says, "Another preamble."])
+    assert said["opus"]["9-down"] == ("K + L", "1")
+    typed.totals_not_counts(said, [says, says])
+    assert said["opus"] == {"9-down": ("K + L (1)", None), "10-down": ("M + N (j)", None)}
+
+
+def test_a_digit_total_is_marked_so_the_writer_keeps_it():
+    def marked(preamble, **clue):
+        puzzle = {"preamble": preamble, "entries": [{"clue": clue}]}
+        typed.totals_marked(puzzle)
+        return clue.get("pairedCount")
+    says = "using the answer's SDT (given in parentheses)."
+    assert marked(says, text="K,L,M (2)") is True
+    assert marked(says, text="K,L,M (j)") is None
+    assert marked(says, text="K,L,M (2)", enumeration="3") is None
+    assert marked("Another preamble.", text="K,L,M (2)") is None
+
+
+def test_a_marked_figure_that_is_no_lights_length_stays_on_the_words():
+    kept = {"text": "K,L,M,N,P (2)", "pairedCount": True}
+    assert not enumeration.unsplit(kept, {5})
+    assert enumeration.unsplit(kept, {2})  # it fills the light: a count
+    assert enumeration.unsplit(kept)
+    assert enumeration.unsplit({"text": "K,L,M,N,P (2)"}, {5})
 
 
 if __name__ == "__main__":
