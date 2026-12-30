@@ -274,7 +274,6 @@ ask() {
         "${run[@]}" python3 "$here/$1" "${@:2}"); rc=$?
   if [ "$rc" != 0 ] || ! git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}" >/dev/null; then
     echo "push_puzzle_commit: $1 $(how_it_ended "$rc"); pushing it unchecked" >&2
-    ASKED_ALL=0
     return 0
   fi
   PUSH_SHA=$(head -n 1 <<<"$out")
@@ -286,19 +285,26 @@ ask() {
 # checked (tools/push_checks.py --hold) before it is pushed.
 # Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
 # going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
-# A push that lost the race comes back with the same change on a newer master. Checked and found clean, it is not asked
-# again, so that only a fetch and a replay stand between it and its next push: the checks take longer than master stays
-# still (12-29: 8 races lost in a row, then a failed push). A change that files something is asked each time, as what
-# master filed meanwhile may be a copy of it (tools/push_fold.py) or its neighbour by date.
-CLEAN_CHANGE=""
+# A push that lost the race comes back with the same change on a newer master. Asked and nothing held, it is not asked
+# again, even where a check ran out of time, so that only a fetch and a replay stand between it and its next push: the
+# checks take longer than master stays still (12-29: 8 races lost in a row, then a push that went round for 40 minutes
+# holding the lock). Only a change that files something is asked again, and only when master filed something meanwhile,
+# which may be a copy of it (tools/push_fold.py) or its neighbour by date.
+CLEAN_CHANGE="" CLEAN_BASE=""
 check_rows() {
-  local change adds
-  PUSH_SHA="$1" ROW_REPORT="" ASKED_ALL=1
-  change=$(git diff-tree -r --no-renames "$2" "$1") && [ "$change" != "$CLEAN_CHANGE" ] || return 0
-  adds=$(git diff-tree -r --no-renames --diff-filter=A --name-only "$2" "$1" -- puzzles)
+  local change
+  PUSH_SHA="$1" ROW_REPORT=""
+  change=$(git diff-tree -r --no-renames "$2" "$1") || return 0
+  if [ -n "$CLEAN_BASE" ] && [ "$change" = "$CLEAN_CHANGE" ] &&
+     { ! files_puzzles "$2" "$1" || ! files_puzzles "$CLEAN_BASE" "$2"; }; then return 0; fi
   [ ! -f "$here/push_fold.py" ] || git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data || ask push_fold.py "$2" "$1" "${3:-$2}"
   [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
-  if [ "$ASKED_ALL" = 1 ] && [ "$PUSH_SHA" = "$1" ] && [ -z "$ROW_REPORT" ] && [ -z "$adds" ]; then CLEAN_CHANGE=$change; fi
+  if [ "$PUSH_SHA" = "$1" ] && [ -z "$ROW_REPORT" ]; then CLEAN_CHANGE=$change CLEAN_BASE=$2; fi
+}
+
+# files_puzzles <from> <to>: whether <to> has a puzzle file <from> lacks.
+files_puzzles() {
+  [ -n "$(git diff-tree -r --no-renames --diff-filter=A --name-only "$1" "$2" -- puzzles)" ]
 }
 
 # report_rows <sha>: once the push is out, say what check_rows found. What was held
@@ -360,11 +366,11 @@ publish() {
   return 2
 }
 
-# net_git <args...>: git, cut off after CT_NET_TIMEOUT seconds (120): a stalled ssh to
+# net_git <args...>: git, cut off after CT_NET_TIMEOUT seconds (300: on a loaded machine a good push took over 120, 12-29): a stalled ssh to
 # github.com (10-23) would hold the checkpoint, and the job's move to master, for good.
 # Cut off (124) is tried once more (cut_off_once), then failed, and the commit goes with the next checkpoint.
 net_git() {
-  if command -v timeout >/dev/null 2>&1; then timeout "${CT_NET_TIMEOUT:-120}" git "$@"; else git "$@"; fi
+  if command -v timeout >/dev/null 2>&1; then timeout "${CT_NET_TIMEOUT:-300}" git "$@"; else git "$@"; fi
 }
 
 # cut_off_once <rc>: whether <rc> is a git cut off by net_git, for the first time in this run. A loaded machine can be
@@ -379,7 +385,7 @@ cut_off_once() {
 # how_it_ended <rc>: "timed out after 120s", "was killed by SIGBUS (exit 135)"
 # or "exited 1", for a message about a git that failed.
 how_it_ended() {
-  if [ "$1" = 124 ]; then echo "timed out after ${CT_NET_TIMEOUT:-120}s"
+  if [ "$1" = 124 ]; then echo "timed out after ${CT_NET_TIMEOUT:-300}s"
   elif [ "$1" -gt 128 ]; then echo "was killed by SIG$(kill -l "$(($1 - 128))" 2>/dev/null || echo "?") (exit $1)"
   else echo "exited $1"; fi
 }
