@@ -26,4 +26,15 @@ else echo "FAIL a blank solved twice with no parse fails the loss check"; fails=
 if python3 tools/check_annotation_loss.py "$scratch/blank.json" >/dev/null; then
   echo "FAIL a blank never reopened passes the loss check"; fails=$((fails + 1))
 else echo "ok   a blank never reopened fails"; fi
+azed=$(python3 tools/puzzle_paths.py azed-2679)
+python3 - "$azed" "$scratch/lines.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+d["offGrid"][0]["annotation"] = {"definition": "x"}
+d["offGrid"][1].pop("annotation", None)
+json.dump(d, open(sys.argv[2], "w"))
+PY
+if python3 tools/check_annotation_loss.py "$scratch/lines.json" | grep "no clue text" >/dev/null; then
+  echo "FAIL a light clued by a numbered line is called wordless"; fails=$((fails + 1))
+else echo "ok   a light clued by a numbered line is not called wordless"; fi
 exit $((fails > 0))

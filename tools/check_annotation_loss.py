@@ -58,8 +58,9 @@ def main(argv):
         if not path.exists():
             continue
         puzzle = read_puzzle_view(path)
-        missing = puzzle_io.unannotated(puzzle, every=True)
-        total = len(puzzle_io.clues_by_id(puzzle))
+        # A light clued by numbered lines (looseClues) has its hint on the line, itself a clue here.
+        missing = [(cid, e) for cid, e in puzzle_io.unannotated(puzzle, every=True) if "lines" not in e["clue"]]
+        total = sum("lines" not in e["clue"] for _, e in puzzle_io.clues_by_id(puzzle))
         # A file with nothing in it was never attempted — that is the backlog,
         # not a loss. A file with SOME annotations is a run that tried and came
         # up short, and that is the case worth waking someone for.
