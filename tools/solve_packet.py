@@ -201,7 +201,7 @@ def line_lines(puzzle):
            "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
            "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
     if traced and open_grid.way_of(puzzle) in open_grid.LAID:
-        out[0] = out[0].replace(" The lines:", " " + PLACE_LINES.format(id=puzzle["id"]) + " The lines:")
+        out[0] = out[0].replace(" The lines:", " " + PLACE_LINES.format(id=puzzle.get("id", "<id>")) + " The lines:")
     for k, item in enumerate(puzzle["offGrid"], 1):
         if item.get("heading"):
             out.append(f"  {item['heading']}")
