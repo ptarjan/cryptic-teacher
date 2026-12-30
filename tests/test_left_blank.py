@@ -16,7 +16,7 @@ from groups import cells, entry_id
 OCCUR = "subtractions (always producing an actual word) and/or additions (not substantially changing anything) occur in all solutions"
 SAYS = f"Cluing is normal, but {OCCUR} going into its grid. A solitary ambiguity in placing additions wants fixing so that nothing shows what is missing."
 #: One way to space the answers, and a grid with two, of which the first draws its blanks in fewer strokes.
-ONE = ["AB.D", ".FGH", "IJ.K", "LM.."]
+ONE = ["ST.P", "TAR.", ".RAN", "P.NS"]
 TWO, OTHER = ["..A.", "S..S", ".STS", ".BTB"], ["..A.", ".S.S", "S.TS", ".BTB"]
 
 
@@ -33,26 +33,26 @@ def proof(rows, wholes=None, preamble=SAYS, counts=None, defined=True, parts=Non
     return full_squares.worked_out(p, laid, set(laid) if defined else set(), wholes)
 
 
-got, why = proof(ONE, {"1-across": "ABED"})
+got, why = proof(ONE, {"1-across": "STEP"})
 check("the squares left blank are filed", got == [{"x": x, "y": y, "empty": True} for y, row in enumerate(ONE) for x, ch in enumerate(row) if ch == "."], why)
 got, why = proof(TWO, {"3-across": "STES"})
-check("of two spacings, the one that draws the letter in fewer strokes", len(got) == 8 and left_blank.strokes({(s["x"], s["y"]) for s in got}) == 10, why)
+check("of two spacings, the one that draws the letter in fewer strokes", len(got) == 7 and left_blank.strokes({(s["x"], s["y"]) for s in got}) == 10, why)
 for what, rows, more, says in (
         ("the other spacing", OTHER, {"wholes": {"3-across": "STES"}}, "the one ambiguity can be settled with"),
         ("two spacings where the preamble speaks of no ambiguity", TWO, {"wholes": {"3-across": "STES"}, "preamble": SAYS.split(" A solitary")[0]}, "in more ways than the preamble says"),
-        ("an answer of another length than its clue counts", ONE, {"wholes": {"1-across": "ABED"}, "counts": {"1-across": 5}}, "ABED, 4 letters, and its clue counts 5"),
-        ("two letters subtracted", ONE, {"wholes": {"1-across": "ABED", "2-across": "FIGH"}}, "the letters subtracted are E, I"),
+        ("an answer of another length than its clue counts", ONE, {"wholes": {"1-across": "STEP"}, "counts": {"1-across": 5}}, "STEP, 4 letters, and its clue counts 5"),
+        ("two letters subtracted", ONE, {"wholes": {"1-across": "STEP", "2-across": "TIAR"}}, "the letters subtracted are E, I"),
         ("no letter subtracted", ONE, {}, "the letters subtracted are none"),
-        ("one of two Es left in", ["AB.E", ".FGH", "IJ.K", "LM.."], {"wholes": {"1-across": "ABEE"}}, "more or less than every one of one letter"),
-        ("the letter left in another answer", ["AB.D", ".FEH", "IJ.K", "LM.."], {"wholes": {"1-across": "ABED"}}, "still has the letter"),
-        ("a light that is not altered", ["AB.D", "NFGH", "IJ.K", "LM.."], {"wholes": {"1-across": "ABED"}}, "2-across goes in with nothing subtracted"),
-        ("a crossing that disagrees", ONE, {"wholes": {"1-across": "ABED"}, "parts": {"1-down": ["A", "", "X", "L"]}}, "cell (0, 2) takes X and I"),
-        ("a blank in one of two answers", ONE, {"wholes": {"1-across": "ABED"}, "parts": {"1-down": ["A", "I", "", "L"]}}, "cell (0, 1) takes I and nothing"),
-        ("two letters in a square", ONE, {"wholes": {"1-across": "ABED"}, "parts": {"1-across": ["AB", "", "", "D"]}}, "a letter or nothing in each"),
-        ("an answer with no definition", ONE, {"wholes": {"1-across": "ABED"}, "defined": False}, "no definition is given")):
+        ("one of two Es left in", ["ST.E", "TAR.", ".RAN", "P.NS"], {"wholes": {"1-across": "STEE"}}, "more or less than every one of one letter"),
+        ("the letter left in another answer", ["ST.P", "TER.", ".RAN", "P.NS"], {"wholes": {"1-across": "STEP"}}, "still has the letter"),
+        ("a light that is not altered", ["ST.P", "TARB", ".RAN", "P.NS"], {"wholes": {"1-across": "STEP"}}, "2-across goes in with nothing subtracted"),
+        ("a crossing that disagrees", ONE, {"wholes": {"1-across": "STEP"}, "parts": {"1-down": ["S", "T", "", "X"]}}, "cell (0, 3) takes X and P"),
+        ("a blank in one of two answers", ONE, {"wholes": {"1-across": "STEP"}, "parts": {"1-down": ["S", "", "T", "P"]}}, "cell (0, 1) takes nothing and T"),
+        ("two letters in a square", ONE, {"wholes": {"1-across": "STEP"}, "parts": {"1-across": ["ST", "", "", "P"]}}, "a letter or nothing in each"),
+        ("an answer with no definition", ONE, {"wholes": {"1-across": "STEP"}, "defined": False}, "no definition is given")):
     got, why = proof(rows, **more)
     check(f"{what} proves nothing", not got and says in str(why), why)
-got, why = proof(ONE, {"1-across": "ABED"}, "Subtractions occur in all solutions.")
+got, why = proof(ONE, {"1-across": "STEP"}, "Subtractions occur in all solutions.")
 check("another preamble's blanks are not proved so", not got, why)
 
 # The preamble says it in no word a reader is sure of, so code reads it.
