@@ -27,6 +27,7 @@ import entry_method
 import full_squares
 import grid_parts
 import kept_letters
+import left_blank
 import open_grid
 import paper_notes
 import preamble_grants
@@ -146,6 +147,9 @@ def preamble_lines(puzzle):
     if entry_method.stated(puzzle):
         out += ["In the fill give each answer plain, as its clue has it, and an answer for every light: the check works out from the crossings that "
                 "clash how the page has its squares entered, and enters the answers so. Two letters may clash only where that one method gives both the same."]
+    if left_blank.words_of(puzzle):
+        out += ["One letter of the alphabet is subtracted from every answer that has it, and the additions are squares left blank. In the fill give each answer as "
+                "it goes in, with a stroke between squares and nothing where one is blank (\"A/N//T\"), and the whole answer, as the clue counts it, as its \"from\"."]
     if traded := preamble_grants.swapped(puzzle):
         out += [f"By the preamble, as a person read it, the definitions are swapped in pairs: each of the {len(traded)} clues with words of its own has the "
                 "wordplay of its own light and, at one end, the definition of another light of the same length, whose clue holds this one's. "

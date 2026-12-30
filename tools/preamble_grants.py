@@ -277,10 +277,11 @@ def blank_clashes(puzzle):
 
 
 def with_squares_read(puzzle, grants):
-    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, in place of any `fullSquares` of the reader's own;
+    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes or left_blank, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method)."""
-    import entry_method    # it imports this module
-    said = blank_clashes(puzzle)
+    import entry_method    # both import this module
+    import left_blank
+    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle)) and {"grants": [FULL_SQUARES], "words": words})
     if not (said or entry_method.stated(puzzle)) or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])

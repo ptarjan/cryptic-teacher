@@ -535,6 +535,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
       * or it has one square that gives a solution with either of its letters and with both (THREE_WAYS), and the light there
         does (_three_ways_unproved). Such a light may print no definition: its three words are asked instead.
 
+    A page whose answers lose a letter and go in with blank squares has a proof of its own (left_blank).
     A page whose bars the solver finds (`openGrid`) lists instead the squares its fill leaves empty (_left_empty).
 
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
@@ -547,6 +548,15 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     entries = puzzle["entries"]
     if "openGrid" in puzzle:
         return _left_empty(puzzle, laid_in)
+    import left_blank    # it reads the preamble as this module does
+    if left_blank.words_of(puzzle):
+        if not all(laid_in.get(entry_id(e)) for e in entries):
+            return [], None     # not complete: that is said of the light itself
+        if not (why := left_blank.unproved(puzzle, laid_in, wholes)) and defined is not None and (
+                bare := sorted({entry_id(e) for e in entries} - set(defined))):
+            why = f"no definition is given for {', '.join(bare)}"
+        return ([], why) if why else ([{"x": x, "y": y, "empty": True} for x, y in sorted(
+            {c for e in entries for c, part in zip(cells(e), laid_in[entry_id(e)]) if not part}, key=lambda c: c[::-1])], None)
     held = {}
     for e in entries:
         got = laid_in.get(entry_id(e)) or []

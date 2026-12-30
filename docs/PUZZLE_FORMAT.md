@@ -340,6 +340,11 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 - A square the setter leaves empty is listed as `{"x": 6, "y": 6, "empty": true}`, and an answer that jumps it has an empty part there
   (`"ANAEST//HETIST"`). The player is right when nothing is typed in it.
 
+- A page may say of its blank squares only that "additions (not substantially changing anything) occur in all solutions" (Listener 3871, a
+  preamble with no E in it). Code reads those words as the grant (`tools/left_blank.py`), and a complete fill, each answer with its strokes and its
+  `from`, files the squares: one letter is subtracted wherever it stands, every light is altered, each `from` has the letters its clue counts,
+  and the crossings leave one way to space the answers, or the two of the "solitary ambiguity", settled by the fewer strokes.
+
 `tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A complete
 fill also files the squares the setter meant, when `preambleGrants` has the item and the fill proves them
 (`full_squares.worked_out`): it makes exactly the `count` the preamble gives, with none of
