@@ -73,7 +73,7 @@ SPACED_COMMA = re.compile(r"(?<=[A-Za-z]) ,(?=[ A-Za-z]|$)")
 MIDDLE_DOT = re.compile(r"(?!(?<=\d)·\d) ?· ?")
 LONE_STOP = re.compile(r"(?<=\S) \.(?= \S)")
 DOUBLE_STOP = re.compile(r"^\.\.(?![.…])|(?<![.…])\.\.$")
-ARTICLE_STOP = re.compile(r"(?<![\w.])[Aa]\.(?= [a-z])")
+ARTICLE_STOP = re.compile(r"(?<![\w.])(?<!\b[A-Z]\. )[Aa]\.(?= [a-z])")
 #: A space a reader lost after a mark no print sets against the next word: a comma
 #: after a word ("saw I,never felt,a", "No,I'm"; not figures, "1,000", nor letters, "A,B"), a closing double
 #: quote before its source's bracket ('howling"(Hamlet)', 'provoke"(Pope)'), and a
