@@ -1843,10 +1843,24 @@ def square_named(edges, name):
     return found[0] if len(found) == 1 else None
 
 
+def line_named(puzzle, e):
+    """The names printed at the ends (`edgeLabels`) of the row or column that the entry fills whole: none of a shorter
+    entry."""
+    across = e["direction"] == "across"
+    size, at = puzzle["dimensions"], e.get("position") or {}
+    if e.get("length") != size["cols" if across else "rows"]:
+        return set()
+    ends = [(puzzle["edgeLabels"].get(side) or {}).get("labels") or [] for side in
+            (("left", "right") if across else ("top", "bottom"))]
+    return {names[at["y" if across else "x"]] for names in ends if names} - {"", None}
+
+
 def own_label(puzzle, e):
-    """Does the entry's `label` say its own number (number_label), or its own first square by the page's `edgeLabels`?"""
+    """Does the entry's `label` say its own number (number_label), or by the page's `edgeLabels` its own first square, or
+    the whole row or column it fills (Listener 4023)?"""
     at = e.get("position") or {}
     return (number_label(e["number"], e["label"])
+            or "edgeLabels" in puzzle and e["label"] in line_named(puzzle, e)
             or "edgeLabels" in puzzle and square_named(puzzle["edgeLabels"], e["label"]) == (at.get("x"), at.get("y")))
 
 

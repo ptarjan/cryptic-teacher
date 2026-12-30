@@ -591,6 +591,18 @@ check("on a grid named along its edges a label may name the light's first square
       all(referred(label, edgeLabels=MAP) == [] for label in ("A1", "1A", "A1-C1")))
 check("but no other square, and none without the edges' names", all("label without lightPaths" in str(why) for why in (
     referred("B2", edgeLabels=MAP), referred("D4", edgeLabels=MAP), referred("A2"))))
+ROWED = {"dimensions": {"cols": 3, "rows": 2}, "edgeLabels": {"top": {"labels": ["1", "2", "3"]}, "left": {"labels": ["1", "2"]}}}
+
+
+def rowed(label, direction="across", x=0, y=1, length=3):
+    return pi.own_label(ROWED, {"number": 4, "direction": direction, "position": {"x": x, "y": y}, "length": length,
+                                "label": label})
+
+
+check("a label may be the edge's name of the whole row or column its light fills",
+      rowed("2") and rowed("3", "down", 2, 0, 2))
+check("but not of another, of the lines across it, or of a light that fills only part",
+      not any((rowed("1"), rowed("2", length=2), rowed("1", "down", 2, 0, 2), rowed("3"))))
 check("a light labelled as entered backwards is turned round, its number where it was", (lambda p: (
     file_typed_pages.label_clues(p, {"1-across": "1B"}), p["lightPaths"], p["entries"][0]["position"],
     p["squareLabels"][0]))({**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]})

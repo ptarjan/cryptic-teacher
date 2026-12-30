@@ -5544,16 +5544,18 @@ def open_lines(rest):
 def open_puzzle(rows, numbers, clues, preamble, told):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
-    printed once in the grid, and each number has a clue."""
+    printed once in the grid, and each number has a clue; or the page prints no number, or two that are no clue's (a
+    `string`), and names no clue."""
     import open_grid
     words, way = told
     if " ".join(words.split()) not in " ".join((preamble or "").split()):
         return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
     lines = open_lines(clues)
     printed, named = collections.Counter(map(str, numbers.values())), {item.get("label") for item in lines}
+    bare = named == {None} and (way == "string" or not printed)
     if odd := sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
-    if not printed or odd:
+    if not bare and (not printed or odd):
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
     if off := [n for (r, c), n in numbers.items() if rows[r][c] == "#"]:
         return None, f"held: the number {off[0]} is printed in a black square"

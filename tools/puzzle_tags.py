@@ -533,7 +533,7 @@ def tags(puzzle):
     """The puzzle's tags, in TAGS order, all but big-grid: that one compares a
     puzzle with the rest of its series, so reindex() adds it (big_grids)."""
     way = open_grid.way_of(puzzle)
-    blank = way in open_grid.EMPTY
+    blank = way in open_grid.EMPTY or "openGrid" in puzzle and not any(map(any, puzzle.get("squareLabels") or []))
     found = {
         "special-rules": bool(RULE_PHRASES.search(puzzle.get("preamble", ""))),
         "hidden-message": has_message(puzzle),

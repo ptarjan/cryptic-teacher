@@ -10,6 +10,7 @@ import file_typed_pages as typed
 import full_squares
 import open_grid
 import puzzle_integrity
+import puzzle_tags
 import solve_packet
 
 ROWS = ["....", ".r#.", "....", "...."]
@@ -65,7 +66,7 @@ def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its
     p["offGrid"][2]["solution"] = "GARS"     # an across answer in the Down list
     assert open_grid.faults(p) == ["openGrid: line 3: GARS does not read down in the grid"]
     p["squareLabels"][0][0] = "1"
-    assert "empty grid" in open_grid.faults(p)[0]
+    assert "prints no number" in open_grid.faults(p)[0]
     p["squareLabels"][0][0], p["offGrid"][0]["heading"] = "", "Clues"
     assert "neither an Across nor a Down" in open_grid.faults(p)[0]
 
@@ -88,11 +89,55 @@ def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
     p["squareLabels"] = [["1", "2", "3", "4"], ["5", "6", "7", "8"]]
     assert open_grid.faults(p) == []
     p["squareLabels"][1][3] = ""
-    assert "empty grid" in open_grid.faults(p)[0]
+    assert "prints no number" in open_grid.faults(p)[0]
     p["squareLabels"] = [[""] * 4 for _ in range(2)]
     p["offGrid"][0]["heading"] = "Across"
     assert "says which way" in open_grid.faults(p)[0]
     assert "neither an Across nor a Down" in open_grid.faults(blank("plain", "GARS"))[0]
+
+
+def test_a_page_with_no_number_keeps_the_bars_and_blocks_it_prints_and_no_line_runs_over_one():
+    clues = {"unnumbered-across-1": ("Fish", None), "unnumbered-across-2": ("Cut", None), "unnumbered-down-1": ("As", None)}
+    told = ("bars have been omitted", "plain")
+    body, why = typed.open_puzzle([".r..", "..#."], {}, clues, "Two bars have been omitted.", told)
+    p = {"dimensions": {"cols": 4, "rows": 2}, **body}
+    assert why is None and p["bars"] == [".r..", "...."] and open_grid.faults(p) == []
+    assert [(i.get("heading"), i.get("label")) for i in p["offGrid"]] == [("Across", None), (None, None), ("Down", None)]
+    assert [e["length"] for e in p["entries"]] == [2, 2, 2, 1]
+    for e, letters in zip(p["entries"], ("GA", "RS", "EX", "O")):
+        e["solution"] = letters
+    for item, answer in zip(p["offGrid"], ("GA", "RS", "GE")):
+        item["solution"] = answer
+    assert open_grid.faults(p) == []
+    for answer in ("GARS", "EXO"):  # over the bar, and over the block
+        p["offGrid"][0]["solution"] = answer
+        assert open_grid.faults(p) == [f"openGrid: line 1: {answer} does not read across in the grid"]
+
+
+def test_a_page_with_no_number_names_no_clue_and_may_leave_the_way_open():
+    told = ("must deduce the rule", "")
+    body, why = typed.open_puzzle(["..", ".."], {}, {"unnumbered-1": ("One", "2")}, "Solvers must deduce the rule.", told)
+    p = {"dimensions": {"cols": 2, "rows": 2}, **body}
+    assert why is None and p["openGrid"] is True and open_grid.faults(p) == [] and puzzle_tags.has_tag(
+        puzzle_tags.tags({**p, "preamble": ""}), "blank-grid")
+    assert "not one printed number" in typed.open_puzzle(
+        ["..", ".."], {}, {"1": ("One", "2")}, "Solvers must deduce the rule.", told)[1]
+    assert "not one printed number" in typed.open_puzzle(
+        ["..", ".."], {(0, 0): 1}, {"unnumbered-1": ("One", "2")}, "Solvers must deduce the rule.", told)[1]
+
+
+def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column():
+    body, why = typed.open_puzzle(["...", "..."], {(0, 0): 1, (1, 2): 2}, {"unnumbered-1": ("A", None), "unnumbered-2": (
+        "B", None)}, "Each row is joined to the next.", ("joined to the next", "string"))
+    p = {"dimensions": {"cols": 3, "rows": 2}, **body}
+    assert why is None and p["squareLabels"] == [["1", "", ""], ["", "", "2"]] and open_grid.faults(p) == []
+    for e, letters in zip(p["entries"], ("ABC", "DEF")):
+        e["solution"] = letters
+    for item, answer in zip(p["offGrid"], ("BCDE", "DBE")):
+        item["solution"] = answer
+    assert open_grid.faults(p) == []
+    p["offGrid"][0]["solution"] = "FA"
+    assert open_grid.faults(p) == ["openGrid: line 1: FA does not read across or down in the grid"]
 
 
 def test_squares_left_empty_are_filed_from_the_rows_and_read_past():

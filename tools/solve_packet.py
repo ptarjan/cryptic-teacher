@@ -79,6 +79,7 @@ OPEN_WAYS = {
     "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",
+    "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way.",
     "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
              "square of the line's number.",
     "quadrangle": "An odd number's answer starts in its square and goes on in every other square, straight left, right, up "

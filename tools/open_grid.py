@@ -2,8 +2,9 @@
 runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
 clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it or a solve proves it, is how a line reads from
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
-it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
-or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482). On a `value` one
+it. A `plain` one (an Azed "Carte Blanche") prints a diagram with no number, for answers that run across or down as
+their list's heading says; an `either` one's list does not say which way (Listener 3482); a `string` one joins each row on to
+the next, and each column (Listener 3042). On a `value` one
 an answer goes in as the one letter its numbers work out to (value_letter).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
@@ -18,7 +19,7 @@ from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "stairs", "touching", "plain", "either", "value", "quadrangle", "reflect", "snooker", "split", "points", "path")
+WAYS = ("straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points")
@@ -27,8 +28,8 @@ CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs")
-#: The ways of a page whose diagram is empty.
-EMPTY = ("plain", "either")
+#: The ways of a page whose diagram gives no line its place.
+EMPTY = ("plain", "either", "string")
 
 
 def way_of(puzzle):
@@ -114,29 +115,41 @@ def headings(puzzle):
     return out
 
 
+def lines_of(puzzle, letters):
+    """{"across", "down", None (either): the strings a line of an EMPTY way reads in}: the rows and the columns, cut at the
+    bars and the blocks the page prints, or, for `string`, all the rows end to end and all the columns."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    bars = puzzle.get("bars") or ["." * cols] * rows
+
+    def run(squares, bar):
+        return "".join(letters.get((x, y), " ") + (" " if bars[y][x] in (bar, "+") else "") for x, y in squares)
+    out = {"across": [run([(x, y) for x in range(cols)], "r") for y in range(rows)],
+           "down": [run([(x, y) for y in range(rows)], "b") for x in range(cols)]}
+    if way_of(puzzle) == "string":
+        out = {way: ["".join(runs)] for way, runs in out.items()}
+    return {**out, None: out["across"] + out["down"]}
+
+
 def plain_faults(puzzle):
-    """What is wrong with an `openGrid` whose way is `plain` or `either`: the page prints nothing in the grid, each line is
-    in the Across or the Down list (`plain`) or under neither heading, and in a solved puzzle it reads along a row or down a
-    column, past any square the setter leaves empty (`fullSquares`)."""
+    """What is wrong with an `openGrid` whose way is one of EMPTY: no line is named by a number the page prints, each line is
+    in the Across or the Down list (`plain`) or under neither heading (`either`), and in a solved puzzle it reads along a row
+    or down a column, past any square the setter leaves empty (`fullSquares`), and across no bar the page prints."""
     out, way = [], way_of(puzzle)
     names = [name for row in puzzle["squareLabels"] for name in row]
-    # The clues of an `either` page may call the squares by number: then each has its own, in reading order.
+    # The clues of an `either` page may call the squares by number: then each has its own, in reading order. A `string`'s
+    # numbers are its two ends.
     counted = way == "either" and names == [str(n) for n in range(1, len(names) + 1)]
-    if "bars" in puzzle or any(names) and not counted:
-        out.append(f"openGrid {way}: the page prints an empty grid, so no bars and no squareLabels")
+    if way != "string" and any(names) and not counted:
+        out.append(f"openGrid {way}: the page prints no number, so no squareLabels")
     lines, entries = headings(puzzle), puzzle["entries"]
     if way == "either":
         if any(at for _, at in lines):
             out.append("openGrid either: a list headed Across or Down says which way its answers run")
-    elif lost := [k for k, (_, at) in enumerate(lines, 1) if not at]:
+    elif way == "plain" and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
         out.append(f"openGrid plain: lines in neither an Across nor a Down list: {lost[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
-    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))}
-    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    runs = {"across": ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
-            "down": ["".join(letters.get((x, y), " ") for y in range(rows)) for x in range(cols)]}
-    runs[None] = runs["across"] + runs["down"]
+    runs = lines_of(puzzle, {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))})
     return [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
             if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
