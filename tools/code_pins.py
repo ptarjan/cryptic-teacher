@@ -310,4 +310,9 @@ STANDS = {
     # again by itself. The keys named are those of master before the edit.
     "92f28a84fcd4d023": "95f2dafb468cd74c",  # the readKey: laptop_ocr.read_key, warm_first
     "b6c9bf92ed375b4e": "78e1245e6e873e83",  # file_gale_listener's join_key
+    # A `lightPaths` page that prints no numbers (Listener 4246): puzzle_integrity.check_paths takes `noNumbers` in place of
+    # `squareLabels`. Asked of a puzzle with `lightPaths` only, which only typed pages file. The keys named are those of
+    # master before the edit.
+    "ee44346d7bd36f1e": "95f2dafb468cd74c",  # the readKey: laptop_ocr.read_key, warm_first
+    "1e1eff02776fdd4c": "78e1245e6e873e83",  # file_gale_listener's join_key
 }
