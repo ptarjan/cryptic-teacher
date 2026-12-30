@@ -457,7 +457,14 @@ unit_checks() {
   # The filer's queue caps them hourly, but only on a machine whose queue runs.
   # A `.copying` file in the crop folder means it is part-filled by a copy from another
   # machine: nothing is evicted until the copy ends and the file is removed.
-  if [ -e "$HOME/.cache/archive_org_crops/.copying" ]; then
+  # A crop folder linked onto the media drive is left to the queue's cap: this unit reads
+  # nothing there (readlink reads only the link).
+  local crops_at media
+  crops_at=$(readlink "$HOME/.cache/archive_org_crops" || true)
+  media=$(python3 tools/local_config.py media_root)
+  if [[ -n "$media" && "$crops_at" == "$media"/* ]]; then
+    echo "step crop_cap skipped: the crop folder is on the media drive; only the filer queue's hourly cap covers it"
+  elif [ -e "$HOME/.cache/archive_org_crops/.copying" ]; then
     echo "step crop_cap skipped: the crop folder is still being copied in"
   elif step crop_cap; then
     python3 tools/file_archive_org_puzzles.py --crop-cap evict 2>&1 || true
