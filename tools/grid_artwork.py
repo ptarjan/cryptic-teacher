@@ -32,12 +32,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import drawn_art
 import groups
 import listener_grid
 import puzzle_io
 import puzzle_paths
 import trove_grid
-from puzzle_integrity import drawn_out
 
 PICTURES = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp", ".gif", ".bmp"}
 #: A picture's puzzle, in its file name.
@@ -189,8 +189,8 @@ def drawn_over(shape, puzzle, ys, xs):
     traced by eye."""
     mask = np.zeros(shape, bool)
     reach = PITCH / 5
-    for line in puzzle.get("drawn") or []:
-        points = [(xs[0] + x * PITCH, ys[0] + y * PITCH) for x, y in line["points"]]
+    for ring, closed in (one for shape in puzzle.get("drawn") or [] for _, lines, _ in drawn_art.laid(shape) for one in lines):
+        points = [(xs[0] + x * PITCH, ys[0] + y * PITCH) for x, y in (*ring, *(ring[:1] if closed else ()))]
         for (x0, y0), (x1, y1) in zip(points, points[1:] or points, strict=False):
             for t in np.linspace(0, 1, 2 + int(np.hypot(x1 - x0, y1 - y0) / 3)):
                 x, y = x0 + t * (x1 - x0), y0 + t * (y1 - y0)
@@ -346,7 +346,7 @@ def look(picture, puzzle):
     x0, x1, y0, y1 = int(xs[0]), int(xs[-1]), int(ys[0]), int(ys[-1])
     strips = {"top": ink[max(0, y0 - far):max(0, y0 - near), x0:x1], "right": ink[y0:y1, x1 + near:x1 + far],
               "bottom": ink[y1 + near:y1 + far, x0:x1], "left": ink[y0:y1, max(0, x0 - far):max(0, x0 - near)]}
-    edges = {**(puzzle.get("edgeLabels") or {}), **drawn_out(puzzle)}
+    edges = {**(puzzle.get("edgeLabels") or {}), **drawn_art.runs_out(puzzle)}
     found["round"] = {name for name, strip in strips.items() if name not in edges and min(strip.shape) >= near and strip.mean() >= ROUND_INK}
     return {k: v for k, v in found.items() if v}
 

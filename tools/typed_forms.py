@@ -48,6 +48,9 @@ square, "-" none, anything else what is printed in it.
     line: 0,0 4,0 4,3 dashed arrow
     circle: 2,1.5 0.5          its middle and its radius
     word: 2,1.5 A              the middle of what is printed there
+    # art                      the artwork printed behind, over or beside the grid (`drawn`): a shape a line, as the JSON the puzzle
+    {"circle": [3, 4, 0.5]}    holds. The second reader lays tools/draw_art.py's drawing of it beside the page and types the one
+                               word "same", or the shapes put right (drawn_art.agreed)
     # stave treble             a line of music and its clef, then its notes: letter, any sharp (#), flat (b) or natural (n)
     A3 G#4 Eb4                 printed before it, and octave (middle C is C4)
 
@@ -63,9 +66,11 @@ have its cells run on as words, or not at all: they come off here (untabled), so
 """
 import collections
 import itertools
+import json
 import re
 
 import dashes
+import drawn_art
 import enumeration
 import file_held_copies as held_copies
 import preamble_grants
@@ -99,10 +104,10 @@ BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
 AT = re.compile(r"^at:\s*(\d{1,2}(?:\.\d{1,2})?)$", re.IGNORECASE)
-FIGURE = re.compile(r"^#\s*(code|piece|box|lines|stave|diagram|sketch)\b\s*(.*?)\s*$", re.IGNORECASE)
+FIGURE = re.compile(r"^#\s*(code|piece|box|lines|stave|diagram|sketch|art)\b\s*(.*?)\s*$", re.IGNORECASE)
 #: A diagram whose empty squares are the solver's; one of its squares; and the lines under a figure that are no row of it.
 TO_FILL = re.compile(r"^\[to fill\]\s*", re.IGNORECASE)
-SQUARE = re.compile(r"(\()?(?:(\d{1,3}):)?([^\s()]{1,3})(?(1)\))")
+SQUARE = re.compile(r"(\()?(?:(\d{1,3}[ad]?):)?([^\s()]{1,3})(?(1)\))")
 AFTER = re.compile(r"^after:\s*(\S.*)$", re.IGNORECASE)
 KEYED = re.compile(r"^(bars|shaded|size|line|circle|word):\s*(\S.*)$", re.IGNORECASE)
 PLACE = re.compile(r"\d+(?:\.\d+)?,\d+(?:\.\d+)?")
@@ -292,10 +297,19 @@ def read_figures(text):
             name = TO_FILL.sub("", m[2])
             out.append({"kind": "diagram", **({"name": name} if name else {}), **({"fill": True} if name != m[2] else {}),
                         "rows": [], "numbers": [], "circled": []})
+        elif m and m[1].lower() == "art":
+            if any(f["kind"] == "art" for f in out):
+                return None, f"a second {m[0]}"
+            out.append({"kind": "art", "said": []})
         elif m:
             out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
         elif not out:
             return None, f"a line under no \"# code\", \"# piece\", \"# box\", \"# lines\", \"# diagram\", \"# sketch\" or \"# stave\": {line[:60]!r}"
+        elif out[-1]["kind"] == "art":
+            try:
+                out[-1]["said"].append("same" if line == "same" else json.loads(line))
+            except ValueError:
+                return None, f"not a shape as JSON: {line[:60]!r}"
         elif m := AFTER.match(line):
             if "after" in out[-1]:
                 return None, f"a second place for one figure: {line[:60]!r}"
@@ -316,7 +330,7 @@ def read_figures(text):
                 return None, f"not a row of a diagram: {line[:60]!r}"
         else:
             out[-1]["rows"].append(["" if s == "." else s for s in line.split()])
-    if not all(f.get("rows") or f.get("notes") or f["kind"] == "sketch" for f in out):
+    if not all(f.get("rows") or f.get("notes") or f.get("said") or f["kind"] == "sketch" for f in out):
         return None, "a figure with no squares"
     for figure in out:
         for key in ("numbers", "circled"):  # a diagram with none has no such key
@@ -325,7 +339,7 @@ def read_figures(text):
         if "edges" in figure:
             figure["edges"] = {side: figure["edges"][side] for side in SIDES if side in figure["edges"]}
     # the preamble a figure stands in is judged with the puzzle's
-    why = puzzle_integrity.figure_faults({"figures": [{k: v for k, v in f.items() if k != "after"} for f in out]})
+    why = puzzle_integrity.figure_faults({"figures": [{k: v for k, v in f.items() if k != "after"} for f in out if "said" not in f]})
     return (None, why[0]) if why else (out, None)
 
 
@@ -480,7 +494,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
     `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
     `edgeLabels`."""
-    sources, plain, clues, loose, figures, words, texts = {}, {}, [], [], [], collections.defaultdict(set), []
+    sources, plain, clues, loose, figures, words, texts, art = {}, {}, [], [], [], collections.defaultdict(set), [], []
     letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
                for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
     for name, folder in folders.items():
@@ -504,11 +518,13 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
             found, why = read_figures(path.read_text(encoding="utf-8"))
             if why:
                 return folders, None, f"held: {name}: .figures: {why}"
-            figures.append({"figures": found})
+            beside = [f for f in found if "said" not in f]
+            figures.append({"figures": beside} if beside else {})
+            art += [f["said"] for f in found if f["kind"] == "art"]
     seen, why = seen_marks(looks, stem)
     if why := why or seen and as_seen(clues, texts, seen):
         return folders, None, f"held: {why}"
-    if not any((*clues, *loose, *figures)):
+    if not any((*clues, *loose, *figures, *art)):
         return folders, {}, None
     forms = {}
     for typings in (clues, loose, figures):
@@ -516,6 +532,10 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
         if why:
             return folders, None, f"held: {why}"
         forms.update(got)
+    if art:     # the folders are in no order: a reader who says "same" looked after the one who typed the shapes
+        forms["drawn"], why = drawn_art.agreed(sorted(("same" if a == ["same"] else a for a in art), key=lambda a: a == "same"))
+        if why:
+            return folders, None, f"held: .figures: {why}"
     out = {}
     for name, files in sources.items():
         out[name] = into / str(name)
@@ -613,12 +633,25 @@ def lay(puzzle, forms):
         return f"held: the running text cites lights the numbering does not have, or other lengths: {', '.join(bad[:8])}"
     if "unnumbered" in forms:
         puzzle["noNumbers"] = True
-    if "figures" in forms:
-        puzzle["figures"] = [as_printed(f, puzzle.get("preamble") or "") for f in forms["figures"]]
-        if lost := [why for f in puzzle["figures"] for why in puzzle_integrity.placed_faults(puzzle, f)]:
-            return f"held: a figure in the preamble {lost[0]}"
+    if "figures" in forms or "drawn" in forms:
+        laid, why = figured(puzzle, forms)
+        if why:
+            return why
+        puzzle.update(laid)
     return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()],
                       forms.get("wide"), forms.get("feet"))
+
+
+def figured(puzzle, forms):
+    """(`puzzle` with the figures and the art typed in `forms`, None), or (None, why it is held)."""
+    out = dict(puzzle)
+    if "drawn" in forms:
+        out["drawn"] = forms["drawn"]
+    if "figures" in forms:
+        out["figures"] = [as_printed(f, puzzle.get("preamble") or "") for f in forms["figures"]]
+        if lost := [why for f in out["figures"] for why in puzzle_integrity.placed_faults(out, f)]:
+            return None, f"held: a figure in the preamble {lost[0]}"
+    return out, None
 
 
 def as_printed(figure, preamble):

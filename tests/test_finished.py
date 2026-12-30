@@ -46,7 +46,7 @@ for said, got in {
         "colour at (2, 2) is on no square": faults(cells=["...", "...", "..r"]), "(0, 0) is printed shaded": faults(cells=["s..", "...", "..."]),
         "bars` on a `board`": faults(ROUND, bars=[".r.", "...", "..."]), "right of (2, 0) is not between": faults(bars=["..r", "...", "..."]),
         "below (2, 1) is not between": faults(bars=["...", "..b", "..."]), "right of (0, 0) is printed": faults(bars=["+..", "...", "..."]),
-        "off the grid by more": faults(lines=[{"points": [[0, 0], [9, 0]]}]), "finished dot": faults(lines=[{"points": [[1, 1]], "arrow": True}]),
+        "off the grid by more": faults(lines=[{"points": [[0, 0], [19, 0]]}]), "finished dot": faults(lines=[{"points": [[1, 1]], "arrow": True}]),
         "is printed already": faults(lines=GRID["drawn"]), "a hex board": faults(HEX, lines=[{"points": [[0, 0], [1, 2]]}]),
         "two finished signs": faults(signs=[{"x": 0, "y": 1}, {"x": 0, "y": 1, "circle": True}]),
         "sign at (2, 2) is on no": faults(signs=[{"x": 2, "y": 2}]), "sign at (1, 0) is printed": faults(signs=[{"x": 1, "y": 0, "circle": True}]),

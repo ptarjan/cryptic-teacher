@@ -236,7 +236,7 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
   --gridspace: calc(100cqi - 4px - var(--edge-x, 0) * 16px);
   --cellcap: 40px;
   /* `drawn` lines may run out past the grid (--out-x squares, left and right together), and take their room too. */
-  --cellsize: min(calc(var(--gridspace) / (var(--cols, 15) + var(--out-x, 0)) - 1px), var(--cellcap));
+  --cellsize: min(calc(var(--gridspace) / (var(--cols, 15) + var(--out-fit, var(--out-x, 0))) - 1px), var(--cellcap));
 }
 #grid {
   --gridline: #9199a3;
@@ -251,6 +251,11 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
   display: grid; gap: 1px; background: var(--gridline);
   border: 2px solid var(--blockfill); width: fit-content; max-width: 100%;
   touch-action: manipulation; outline: none;
+}
+/* On a phone wide art takes only so much from the squares (--out-near, grid.js): the rest is scrolled to, sideways. */
+@media screen and (max-width: 700px) {
+  #grid { --out-fit: var(--out-near, var(--out-x, 0)); }
+  #grid-wrap.art-wide { overflow-x: auto; overflow-y: hidden; }
 }
 /* Browsers without container units: --gridspace would be invalid and collapse the grid, so they get viewport
    maths. tools/smoke/static_checks.js forbids viewport units in any #grid rule outside this branch. */

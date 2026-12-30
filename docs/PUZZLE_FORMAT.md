@@ -1334,15 +1334,30 @@ tree.
       their place in `points` from 0, and, for a cell that recurs, how often in all, with the step along the rows and columns
       and on the page from each to the next, in one direction or two.
     - Two agreeing rows of `listener_boards_eye.tsv` hold the `board` as it is here; its lights are typed as those of a grid of squares.
-- `drawn` is lines the paper prints over the grid or beside it, decoration only:
-  `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
-  corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`
-  puts an arrowhead at the line's last point (Listener 1463's word chains).
-  A line of one point is a dot, neither dashed nor an arrow (Listener 1531).
-  A line may run up to three squares outside the grid (below 0 to the left or above), for a frame printed beside it:
-  `{"points": [[12.5, 0], [13.5, 0], [13.5, 12], [12.5, 12], [12.5, 0]]}` and a line `[[12.5, y], [13.5, y]]` under each row
-  is a column of 12 boxes to the right of a 12-square grid. The app gives it room by making the squares smaller. On a side that has `edgeLabels` too, begin
-  it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
+- `drawn` is the artwork the paper prints over the grid, behind it or beside it, decoration only: a list of shapes, drawn in its order, in
+  squares from the grid's top left corner, x to the right and y down, fractions allowed, below 0 to the left or above. No shape runs more than ten squares
+  outside the grid. The checks are `faults` in `tools/drawn_art.py`; the app draws it with `web/app/art.js`, in its own ink and paper, dark schemes too, and in print.
+  - A plain line is `{"points": [[x, y], ...]}`, with `"dashed": true` or not, and `"arrow": true` for an arrowhead at its last point (Listener 1463's
+    word chains). One point alone is a dot, neither dashed nor an arrow (Listener 1531). `{"points": [[12.5, 0], [13.5, 0], [13.5, 12], [12.5, 12], [12.5, 0]]}`
+    and a line `[[12.5, y], [13.5, y]]` under each row is a column of 12 boxes to the right of a 12-square grid.
+  - Any other shape is one of: `points` with `"closed": true`; `path`, a line with curves as SVG writes it, of the letters M L C Q A and Z and plain numbers alone;
+    `circle` `[x, y, r]`; `ellipse` `[x, y, rx, ry]`, a fifth number turning it clockwise; `{"words": "MOTTO", "at": [x, y], "size": 0.5}`, the middle of
+    the words and the height of a capital, `turn` them if they slope; `{"sign": "Goat", "at": [x, y], "size": 2}`, one of the app's own twelve outlines of the zodiac
+    (`web/app/signs.js`; the names are in the schema); or `shapes`, a group in units of its own, put `at` a place, `turn`ed and `size`d as one.
+  - `fill` is `black`, `paper`, `grey`, `stipple`, `brick` or `hatch`, whose lines rise to the right by `angle` degrees (45 unless said). `width` is `thin`,
+    `bar` or a number of squares; `"line": false` is a fill with no edge. A path left open is filled as if closed, and its open side has no edge.
+  - `layer` is `behind` for a shape seen only where there is no square, as a black surround, and `both` for one whose fill is behind and whose edge lies in
+    front, where the outline cuts corners off the squares (Listener 1850). Without it a shape lies over the squares. A letter and a number stand over all of it
+    but on a `board`. Once a shape is behind, the grid has no frame of its own round its corners: nothing hides the drawing at `blank` cells, or in a grid with `bars` at black ones that
+    join on to the edge. Other black squares stay black: a page with no `bars` says which cells are paper in `blank`.
+  - `"mirror": {"x": 5.5}` is the shape and its image across that x (or `y`, or both), so half an outline whose ends lie on the mirror is the whole of it.
+    `"repeat": {"times": 4, "step": [2, 0]}` is four in all, each so far from the last; `{"times": 12, "turn": 30, "about": [x, y]}` turns them about a place. A mirror is applied after the repeat.
+  - A letter is never hidden: a fill, words or a sign over a square of a light is refused (a square printed shaded is `marked`), and so is a line there heavier than a bar.
+  - The page's squares are not always square (2322's are wider than tall, 3564's taller). Measure x in columns and y in rows. A `circle` is round on the screen
+    whatever comes of that, its radius in columns; do not type an ellipse for one.
+  - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units.
+  - The art takes its room from the squares, on a phone a quarter of their size at most; what is then too wide is reached by a sideways scroll, the grid showing first (Listener 3564's loose piece of shell).
+    On a side that has `edgeLabels` too, begin it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
   for each column or row and `""` for none, and its `caption`, printed outside them:
@@ -1373,6 +1388,8 @@ tree.
   [".r.", "..."], "circled": [[1, 0]], "shaded": [[0, 1]]}` is a small grid the page prints: `"#"` a black square, `"-"` none, `numbers` the
   small ones in the corners, `bars` as the grid's (one on the shape's outline may be the absent square's beside it), `circled` and `shaded` squares by column and row from 0, and `edges` as a code's. With
   `fill: true` its empty squares are the solver's to write in (Listener 2999's second diagram); without, it is an example (Listener 1615).
+  A number may have its way printed with it (`"13d"`). A row of boxes under the grid is a `code` of one row, of any length, and a plain line to write on is `lines` with one row `["", ""]` (Listener 3319).
+  Figures are printed under the grid, over the clues.
   A second diagram that the page's own numbered clues fill is no figure: both are one grid of `numberedParts`.
   `{"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": true, "arrow": true}], "circles": [[2, 1.5, 0.5]],
   "words": [{"at": [2, 1.5], "text": "A"}]}` is a small drawing that is no grid of squares, its places `[x, y]` from the top left in the units
@@ -1400,8 +1417,8 @@ tree.
   apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`; or `# stave treble`, then its notes;
   or `# diagram NAME` (`# diagram [to fill] NAME`), rows as a code's with `4:R` for a number and `(R)` for a circle, then `bars: .r.` a row and
   `shaded: 0,1`; or `# sketch NAME`, then `size: 4 3`, `line: 0,0 4,3 dashed arrow`, `circle: 2,1.5 0.5` and `word: 2,1.5 A`; and `after: as shown here:`
-  under any of them that is printed inside the preamble. An `<id>.figures` alone, with `--replace`,
-  puts its figures on a puzzle already filed. In `<id>.loose`, a list of clues with no numbers under its title (Listener 3591's misprinted
+  under any of them that is printed inside the preamble. There too, `# art` has the shapes of `drawn`, each a line of JSON, or the second reader's `same`. An `<id>.figures` alone, with `--replace`,
+  puts its figures and its art on a puzzle already filed. In `<id>.loose`, a list of clues with no numbers under its title (Listener 3591's misprinted
   definitions, 3519's Set A and Set B): `# Set A`, then a line `- the clue (5)` for each, the numbered clues, if any, in `<id>.txt`.
 - `barsToAdd`: `true` where the page leaves bars of its grid for the solver to add and its preamble says so (`added_bars_faults`). `bars`
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
@@ -1417,7 +1434,10 @@ tree.
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
 - `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `drawn`, `edgeLabels`, `finish`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
-  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
+  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
+  is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page
+  (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the
+  shapes put right, which want a `"same"` after them (`drawn_art.agreed`). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"` or `"14, 44U"`, links lights that print only
   "See 23" in a `group`, and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
   lights in the same order; a clue whose number is printed plain needs no row, `file_typed_pages.without_copy`), `italicClues` (`["5-across"]`, each clue's `italics`

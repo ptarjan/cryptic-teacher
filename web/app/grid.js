@@ -1,4 +1,5 @@
 import { S } from "./state.js";
+import { artOf } from "./art.js";
 import { boardFrame, boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
@@ -23,47 +24,14 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     }).join("");
   }
 
-  // How many squares the print runs out past each side of the grid: `drawn` lines, a frame the page prints beside it, and
-  // the box under it (figures.js), a little deeper than a square.
-  function runOut({ drawn, figures, dimensions: { cols, rows } }) {
-    const by = { top: 0, right: 0, bottom: (figures || []).some((f) => f.kind === "box") ? 1.25 : 0, left: 0 };
-    (drawn || []).forEach((l) => l.points.forEach(([x, y]) => {
-      by.top = Math.max(by.top, -y); by.right = Math.max(by.right, x - cols);
-      by.bottom = Math.max(by.bottom, y - rows); by.left = Math.max(by.left, -x);
-    }));
-    return by;
-  }
-  // Whether a line leaves the grid: it is then drawn in the page's colour, as no white square lies under it.
-  const leaves = (points, { cols, rows }) => points.some(([x, y]) => x < 0 || y < 0 || x > cols || y > rows);
-
-  const polyline = (points, dashed, out) => `<polyline${dashed || out ? ` class="${[dashed && "dashed", out && "out"].filter(Boolean).join(" ")}"` : ""} ` +
-    `points="${points.map(([x, y]) => `${+x},${+y}`).join(" ")}" vector-effect="non-scaling-stroke"/>`;
-
-  // A `drawn` line of one point: a stroke of no length, which its round ends make a dot.
-  const dot = ([x, y]) => `<path class="dot" d="M${+x},${+y}h0" vector-effect="non-scaling-stroke"/>`;
-
-  // The page's `drawn` lines, on a sheet `w` by `h`; `at` puts a point where a board has it.
-  const drawnHTML = (drawn, w, h, at = (q) => q, out = () => false, cls = "drawn") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" ` +
-    `preserveAspectRatio="none" aria-hidden="true">` + drawn.map((l) => {
-      const points = l.points.map(at);
-      return (points.length > 1 ? polyline(points, l.dashed, out(points)) : dot(points[0])) + (l.arrow ? polyline(arrowHead(points), false, out(points)) : "");
-    }).join("") + `</svg>`;
-
-  // The two strokes of the arrowhead at the end of a `drawn` line, in squares.
-  function arrowHead(points) {
-    const [[x0, y0], [x, y]] = points.slice(-2);
-    const back = Math.atan2(y0 - y, x0 - x);
-    return [back - 0.5, null, back + 0.5].map((a) =>
-      (a === null ? [x, y] : [x + 0.25 * Math.cos(a), y + 0.25 * Math.sin(a)]).map((v) => +v.toFixed(3)));
-  }
-
-  // `lines` over the grid of puzzle `p`, in squares from its top left. Drawn as SVG so that they print.
+  // `lines` over the grid of puzzle `p`, drawn as `drawn` is (art.js), as one more layer of class `cls`.
   export function linesHtml(p, lines, cls) {
-    const board = boardOf(p), { cols, rows } = p.dimensions;
-    if (!board) return drawnHTML(lines, cols, rows, undefined, (points) => leaves(points, p.dimensions), cls);
-    return board.place ? drawnHTML(lines, board.width.toFixed(3), (board.height || board.width).toFixed(3),
-      ([x, y]) => board.place(x, y).map((v) => v.toFixed(3)), undefined, cls) : "";
+    return artOf({ ...p, drawn: lines, numberedParts: undefined }, { white: shown, board: boardOf(p), name: "lines" }).over.replace('class="drawn"', `class="${cls}"`);
   }
+
+  // Whether the puzzle in front has something to show at a square: a light's, or one with a print of its own (`blank` ruled in squares, `marked`, `startHidden`).
+  const shown = (x, y) => !!(S.cells[y] && S.cells[y][x]) || !!(S.P.blank && S.P.blank[y][x] === "s")
+    || (S.P.marked || []).some((m) => m.text && !m.black && m.x === x && m.y === y) || !!(S.P.startHidden && S.P.squareLabels[y][x]);
 
   // What is marked in one square: a text, a line across it, a circle. Drawn as SVG, not a background, so
   // that it prints.
@@ -76,17 +44,26 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
         `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
   }
 
-  // The room the grid leaves for what puzzle `p` prints outside it, which it takes from its squares.
+  // The room the grid leaves for what puzzle `p` prints outside it, which it takes from its squares; its art (artOf), or
+  // null. The box under the grid (figures.js) is a little deeper than a square.
   export function makeRoom(p) {
-    const grid = $("grid"), out = runOut(p);
-    grid.classList.toggle("edged", !!p.edgeLabels || SIDES.some((side) => out[side]));
+    const grid = $("grid"), art = artOf(p, { white: shown, board: boardOf(p) });
+    const out = art ? { ...art.out } : { top: 0, right: 0, bottom: 0, left: 0 };
+    if ((p.figures || []).some((f) => f.kind === "box")) out.bottom = Math.max(out.bottom, 1.25);
+    for (const [cls, on] of [["edged", !!p.edgeLabels || SIDES.some((side) => out[side])], ["has-drawn", !!art],
+      ["alone", !!art && art.alone], ["sheeted", !!art && art.sheet]]) grid.classList.toggle(cls, on);
     for (const side of SIDES) grid.style.setProperty("--out-" + side, out[side]);
     grid.style.setProperty("--out-x", out.left + out.right);
+    // On a phone the squares give up a quarter of their size at most, and what is then too wide is scrolled to.
+    const near = art ? art.near : 0, wrap = $("grid-wrap");
+    grid.style.setProperty("--out-near", near);
+    if (wrap) wrap.classList.toggle("art-wide", near < out.left + out.right);
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--out-x", out.left + out.right);
       lay.style.setProperty("--out-y", out.top + out.bottom);
     }
+    return art;
   }
 
   export function renderGrid() {
@@ -103,7 +80,7 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     // How many lines of labels and captions stand beside the grid, and above and below it together.
     const edges = S.P.edgeLabels || {};
     const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length, 0);
-    makeRoom(S.P);
+    const art = makeRoom(S.P);
     grid.style.setProperty("--edge-x", lines("left", "right"));
     for (const side of SIDES) grid.style.setProperty("--edge-" + side, lines(side));
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
@@ -129,11 +106,14 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
           // meets the rest of the grid.
           const area = S.P.blank && S.P.blank[y][x];
           const blank = (dx, dy) => S.P.blank[y + dy][x + dx] === area;
-          if (area && area !== ".") {
+          if (art && art.through(x, y)) div.className += " through";
+          else if (area && area !== ".") {
             const { cols, rows } = S.P.dimensions;
             div.className += " blank" + (area === "s" ? " ruled" : "") + [["t", 0, -1], ["r", 1, 0], ["b", 0, 1], ["l", -1, 0]].filter(([, dx, dy]) =>
               x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows && !blank(dx, dy))
               .map(([side]) => " blank-" + side).join("");
+          }
+          if (area === "o") {
             // What the page prints on the paper beside its diagrams: a heading over one, the name of a row (`numberedParts`).
             const beside = S.P.numberedParts && S.P.squareLabels[y][x];
             if (beside) div.innerHTML = `<span class="beside${beside.length > 2 ? " heading" : ""}">${esc(beside)}</span>`;
@@ -197,13 +177,22 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
         grid.appendChild(div);
       }
     }
+    // What the page draws behind its squares and over them. Drawn as SVG so that it prints.
+    function layArt() {
+      if (!art) return;
+      if (art.behind) grid.insertAdjacentHTML("afterbegin", art.behind);
+      if (art.over) grid.insertAdjacentHTML("beforeend", art.over);
+      // Wide art is scrolled to on a phone: the grid shows first.
+      const wrap = $("grid-wrap");
+      if (wrap && wrap.classList.contains("art-wide")) wrap.scrollLeft = grid.offsetLeft - (wrap.clientWidth - grid.offsetWidth) / 2;
+    }
     if (board) {
       grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, board.has || ((x, y) => !!S.cells[y][x])));
-      if (S.P.drawn) grid.insertAdjacentHTML("beforeend", linesHtml(S.P, S.P.drawn));
+      layArt();
       refreshGrid();
       return;
     }
-    if (S.P.drawn) grid.insertAdjacentHTML("beforeend", linesHtml(S.P, S.P.drawn));
+    layArt();
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // Lines of the grid the page leaves out (`unruled`): each such square grows over the line beside it.
     if (S.P.unruled) {

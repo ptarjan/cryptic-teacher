@@ -396,7 +396,7 @@ def board_lines(puzzle):
     if "numberRing" in board:
         out.append("Outside row 0 the page has one more ring, for the numbers of the clues. It is no part of a fill: each light's "
                    '"line" says which number stands over it.')
-    if dots := [f"{x:g},{y:g}" for line in puzzle.get("drawn") or [] if len(line["points"]) == 1 for x, y in line["points"]]:
+    if dots := [f"{x:g},{y:g}" for line in puzzle.get("drawn") or [] if len(line.get("points") or ()) == 1 for x, y in line["points"]]:
         out.append("DOTS the page prints (segments clockwise from the top, rings in from the outer edge of row 0): " + " ".join(dots))
     return [*out, ""]
 

@@ -210,6 +210,7 @@ import cryptic_epoch
 import damaged_print
 import dashes
 import definitions
+import drawn_art
 import enumeration
 import errata
 import full_squares
@@ -1414,7 +1415,7 @@ def board_faults(puzzle):
     out = [f"{len(sectors)} sectors do not share {cols} columns"] if cols % len(sectors) else []
     out += number_ring_faults(puzzle, rings)
     low = -1 if "numberRing" in board else 0
-    out += [f"a drawn point ({x}, {y}) is off the round board" for line in puzzle.get("drawn") or [] for x, y in line["points"]
+    out += [f"a drawn point ({x}, {y}) is off the round board" for line in puzzle.get("drawn") or [] if drawn_art.is_plain(line) for x, y in line["points"]
             if not (0 <= x <= cols and low <= y <= rows)]
     if (sides := board.get("sides")) and (board.get("arrow") or any(n % sides for n in rings)):
         out.append(f"{sides} sides do not share the rings {rings}, or stand under an arrow")
@@ -2281,9 +2282,9 @@ def figure_faults(puzzle):
     boxes = sum(f["kind"] == "box" for f in puzzle["figures"])
     if boxes > 1:
         out.append("two boxes under one grid")
-    rows = (puzzle.get("dimensions") or {}).get("rows", 0)
+    drawn = "drawn" in puzzle and not drawn_art.written_wrong(puzzle)
     if boxes and ("board" in puzzle or "bottom" in (puzzle.get("edgeLabels") or {})
-                  or any(y > rows for line in puzzle.get("drawn") or () for _, y in line["points"])):
+                  or drawn and "bottom" in drawn_art.runs_out(puzzle)):
         out.append("a box under the grid, where the page prints something else, or whose grid has no straight lower edge")
     return out + [f"two pieces are named {n}" for n, many in names.items() if many > 1]
 
@@ -2312,29 +2313,6 @@ def shut_in(puzzle, x, y):
     rows, cols, bars = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle.get("bars")
     return bool(bars) and ((x == 0 or bars[y][x - 1] in "r+") and (x == cols - 1 or bars[y][x] in "r+")
                            and (y == 0 or bars[y - 1][x] in "b+") and (y == rows - 1 or bars[y][x] in "b+"))
-
-
-#: How many squares outside the grid a `drawn` line may run: a frame the page prints beside it.
-DRAWN_OUT = 3
-
-
-def drawn_out(puzzle):
-    """{side: how many squares the puzzle's `drawn` lines run out past that side of the grid}, only the sides they do."""
-    points = [p for line in puzzle.get("drawn") or [] for p in line["points"]]
-    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    out = {"top": max((-y for _, y in points), default=0), "right": max((x - cols for x, _ in points), default=0),
-           "bottom": max((y - rows for _, y in points), default=0), "left": max((-x for x, _ in points), default=0)}
-    return {side: by for side, by in out.items() if by > 0}
-
-
-def drawn_faults(puzzle):
-    """What is wrong with the puzzle's `drawn` lines: a point more than DRAWN_OUT squares outside the grid, or a dot (one
-    point) said to be dashed or an arrow."""
-    rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
-    return [f"a drawn dot at {line['points'][0]} is dashed or an arrow" for line in puzzle["drawn"]
-            if len(line["points"]) == 1 and (line.get("dashed") or line.get("arrow"))] + [
-        f"a drawn line's point ({x}, {y}) is off the grid by more than {DRAWN_OUT} squares" for line in puzzle["drawn"]
-            for x, y in line["points"] if not (-DRAWN_OUT <= x <= cols + DRAWN_OUT and -DRAWN_OUT <= y <= rows + DRAWN_OUT)]
 
 
 #: The boards that place a line drawn over them (`place` in web/app/board.js).
@@ -2377,7 +2355,9 @@ def finish_faults(puzzle, letters):
     if "lines" in finish:
         if board and board["shape"] not in LINED_BOARDS:
             out.append(f"finished lines on a {board['shape']} board, which has no place for them yet")
-        out += [why.replace("drawn", "finished") for why in drawn_faults({**puzzle, "drawn": finish["lines"]})]
+        out += [why.replace("drawn", "finished") for why in drawn_art.faults({**puzzle, "drawn": finish["lines"]}, set(letters))]
+        if any("layer" in shape for shape in finish["lines"]):
+            out.append("a finished shape has a `layer`, and all of them lie over the squares")
         out += [f"a finished line from {line['points'][0]} is printed already" for line in finish["lines"]
                 if line in (puzzle.get("drawn") or []) and "points" in line]
     for key, word in (("signs", "sign"), ("letters", "letter")):
@@ -2534,7 +2514,7 @@ def check_extra_cells(puzzle, flags):
     if "blank" in puzzle:
         flags.extend(("CELLS", pid, why) for why in blank_faults(puzzle, letters))
     if "drawn" in puzzle:
-        flags.extend(("CELLS", pid, why) for why in drawn_faults(puzzle))
+        flags.extend(("CELLS", pid, why) for why in drawn_art.faults(puzzle, letters))
     if "edgeLabels" in puzzle:
         flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
     if "figures" in puzzle:

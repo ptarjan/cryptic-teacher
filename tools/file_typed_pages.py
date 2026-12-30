@@ -133,6 +133,7 @@ from pathlib import Path
 
 import byline
 import damaged_print
+import drawn_art
 import enumeration
 import file_held_copies as held_copies
 import json_merge
@@ -6064,7 +6065,7 @@ def dotted_rows(readings, cols, rows):
 #: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars or black squares to the solver, a table inside its preamble, and
 #: the letters it prints in the grid's squares (`printed`); or that its rows of squares are octagons and small squares (`board`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
-#: must agree. Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
+#: must agree (a curve of `drawn` as drawn_art.agreed says). Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
 #: `damagedClues` (damaged_print).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
@@ -6101,10 +6102,22 @@ def finish_agreed(values):
 
 def shape_values(readings):
     """({attribute: value} of one page's readings (seen_shapes), None), or (None, why the page is held)."""
+    out = {}
     for attribute, values in readings.items():
-        if finish_agreed(values) is None if attribute == "finish" else len(values) < 2 or any(v != values[0] for v in values):
+        if attribute == "drawn":
+            out[attribute], why = drawn_art.agreed(values)
+            if why:
+                return None, f"held: the page prints `drawn`: {why}"
+            continue
+        if attribute == "finish":
+            if (picture := finish_agreed(values)) is None:
+                return None, "held: the page prints `finish`, and no two readings of which agree are typed"
+            out[attribute] = picture
+            continue
+        if len(values) < 2 or any(v != values[0] for v in values):
             return None, f"held: the page prints `{attribute}`, and no two readings of which agree are typed"
-    return {attribute: finish_agreed(values) if attribute == "finish" else values[0] for attribute, values in readings.items()}, None
+        out[attribute] = values[0]
+    return out, None
 
 
 def lay_shapes(puzzle, values):
@@ -7459,7 +7472,7 @@ def main(argv=None):
         return not why
 
     def figured_page(pid):
-        """Put the figures typed of a filed page on its puzzle, and nothing else."""
+        """Put the figures and the art typed of a filed page on its puzzle, and nothing else."""
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
         path = puzzle_path(series, number)
@@ -7467,7 +7480,10 @@ def main(argv=None):
             rows[pid]["result"] = "held: no puzzle file here"
             return
         was = json.loads(path.read_text(encoding="utf-8"))
-        puzzle = {**was, "figures": [typed_forms.as_printed(f, was.get("preamble") or "") for f in forms_of[pid]["figures"]]}
+        puzzle, why = typed_forms.figured(was, forms_of[pid])
+        if why:
+            rows[pid]["result"] = why
+            return
         if puzzle == was:
             rows[pid]["result"] = "already filed: every figure as typed"
             return

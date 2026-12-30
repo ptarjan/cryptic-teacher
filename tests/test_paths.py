@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import apply_solution
 import file_archive_org_puzzles
 import file_gale_listener
+import drawn_art
 import file_typed_pages
 import gale_listener
 import groups
@@ -661,10 +662,10 @@ check("a blank area of another shape, or of no cell, is flagged",
       "4 rows of 4" in str(shape_faults(blank=["..o."])[0]) and "no cell" in str(shape_faults(blank=["...."] * 4)[0]))
 check("a drawn line on the grid passes", shape_faults(drawn=[{"points": [[0, 0.5], [4, 4]], "dashed": True}]) == ([], []))
 check("a drawn line off the grid is flagged",
-      "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [7.1, 1]]}])[0]))
+      "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [14.1, 1]]}])[0]))
 check("a frame printed beside the grid passes, and says how far out it runs",
       shape_faults(drawn=[{"points": [[4.5, 0], [5.5, 0], [5.5, 4], [4.5, 4], [4.5, 0]]}]) == ([], [])
-      and pi.drawn_out({**LISTED, "drawn": [{"points": [[-1, 0], [5.5, 4]]}]}) == {"right": 1.5, "left": 1})
+      and drawn_art.runs_out({**LISTED, "drawn": [{"points": [[-1, 0], [5.5, 4]]}]}) == {"right": 1.5, "left": 1})
 check("a drawn line of one point is a dot", shape_faults(drawn=[{"points": [[1, 1]]}]) == ([], []))
 check("a dashed dot is flagged, and no point at all refused",
       "dashed" in str(shape_faults(drawn=[{"points": [[1, 1]], "dashed": True}])[0])
