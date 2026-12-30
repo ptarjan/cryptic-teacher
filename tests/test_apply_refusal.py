@@ -243,7 +243,7 @@ def refused(anns):
     return ""
 check("a wordless clue is not owed an annotation", "12-across" not in refused({}))
 check("an annotation on a wordless clue is refused",
-      "printed no words for 12-across" in refused({"12-across": {"def": "spirit", "wp": "GIN"}}))
+      "we hold no clue words for 12-across" in refused({"12-across": {"def": "spirit", "wp": "GIN"}}))
 # A redo that kept every old hint names the clue the checker refused and the rule (indysunday-1478 4-across:
 # 207 parked puzzles said only "the checker refused each new parse or the hint came out unchanged").
 import json, tempfile
