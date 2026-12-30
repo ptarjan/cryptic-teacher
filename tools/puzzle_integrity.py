@@ -949,8 +949,26 @@ def preamble_table_faults(puzzle):
         + (["preambleTable beside a preambleReport, which is shown in the preamble's place"] if "preambleReport" in puzzle else [])
 
 
+def also_label_faults(puzzle):
+    """What is wrong with the `label` of a further linked clue (an `alsoLeads` item): it says the light's own number with
+    what the page prints about it, as an entry's does (number_label), and no two clues of the light are called alike."""
+    out = []
+    for e in puzzle.get("entries") or []:
+        said = [e.get("label")]
+        for k, item in enumerate(e.get("alsoLeads") or []):
+            if "label" not in item:
+                continue
+            if not number_label(e["number"], item["label"]):
+                out.append(f"{groups.clue_id(e, k)}: label {item['label']!r} is not the light's number with its clue's print")
+            if item["label"] in said:
+                out.append(f"{groups.clue_id(e, k)}: label {item['label']!r} is another clue's of the light")
+            said.append(item["label"])
+    return out
+
+
 def check_also_printed(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *preamble_table_faults(puzzle)))
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *also_label_faults(puzzle),
+                                                              *preamble_table_faults(puzzle)))
 
 
 def type_mark_faults(puzzle):

@@ -245,7 +245,8 @@ def packet(puzzle):
         for item in e.get("alsoLeads") or []:
             cells = sum(by_id[g]["length"] for g in item["group"])
             count = f" ({item['clue']['enumeration']})" if item["clue"].get("enumeration") else ""
-            lines.append(f"    a second clue starts here, for the answer that runs through {' + '.join(item['group'])} "
+            named = f"printed \"{item['label']}\", " if item.get("label") else ""
+            lines.append(f"    a second clue starts here, {named}for the answer that runs through {' + '.join(item['group'])} "
                          f"({cells}): {item['clue'].get('text', '')}{count}")
         if entry_id(e) in suspect:
             lines.append(f"    may be misprinted: {suspect[entry_id(e)]}")

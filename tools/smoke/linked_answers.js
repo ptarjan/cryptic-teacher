@@ -73,7 +73,7 @@ const { ROOT, assert, entryId, fs, path, stripTags } = T;
     entries: [
       E(1, "across", 0, 0, "ABCDE", { text: "First lead", enumeration: "5,5" },
         { group: ["1-across", "3-down"],
-          alsoLeads: [{ clue: { text: "Second lead", enumeration: "5,5" }, group: ["1-across", "2-down"] }] }),
+          alsoLeads: [{ label: "1R-2", clue: { text: "Second lead", enumeration: "5,5" }, group: ["1-across", "2-down"] }] }),
       E(4, "across", 0, 4, "IRMSQ", { text: "Bottom row", enumeration: "5" }),
       E(1, "down", 0, 0, "AFGHI", { text: "Left column", enumeration: "5" }),
       E(2, "down", 2, 0, "CJKLM", { text: "See 1 across" }),
@@ -95,6 +95,8 @@ const { ROOT, assert, entryId, fs, path, stripTags } = T;
   assert(String(across) === "clue-1-across,clue-1-across~2,clue-4-across",
     "a light leading two answers lists both clues, the second straight after the first: " + across);
   const text = (id) => (reg[id] ? reg[id].querySelector(".clue-text").innerHTML : "");
+  assert(/1R-2/.test(reg["clue-1-across~2"].innerHTML) && !/1R-2/.test(reg["clue-1-across"].innerHTML),
+    "the second row is called what the paper prints at it: " + reg["clue-1-across~2"].innerHTML);
   assert(/First lead/.test(text("clue-1-across")) && /Second lead/.test(text("clue-1-across~2")),
     "each row prints its own clue: " + text("clue-1-across") + " | " + text("clue-1-across~2"));
   assert(/Solved <strong>0\/4<\/strong>/.test(reg["scorebar"].innerHTML),

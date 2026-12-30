@@ -239,7 +239,7 @@ LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d
 #: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails).
 RUN_ON = re.compile(r"^(?:\(R\)\s*)?(?:and\b|&)\s*(\d{1,2})([ADUB]?)\s*(?:\(R\))?\s*[.:]")
 #: A label chaining its numbers with hyphens ("(4-32-s)"). Anything after them is part of the clue as printed, so this
-#: label only names lights, and only on our reading's word (label_tails): it stays in the text.
+#: label only names lights, on our reading's word or the printed count's (label_tails): without either it stays in the text.
 CHAINED = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*-\s*\d{1,2}[ADUBR]?)+)\s*(?:-\s*s\s*)?\)")
 #: A linked head's further numbers as a reader types them after the first: ", 3", "and 8.", ", 14, 12".
 LINKED_NUMBERS = re.compile(r"^(?:(?:,|&|and\b)\s*\d{1,2}(?:\s*(?:across|down))?\s*)+[.,]?\s*")
@@ -4357,7 +4357,7 @@ def label_tails(laid, own, clues, cells):
     """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
     of the grid and the printed count is the cells of them all; with no count, where our reading's group names exactly
     the same lights (whatever its words for the head), or each of them is typed as a pointer back at the head ("(35-43)
-    Dangerous corner" with 43 across "See 35.": No 221), and then a hyphened label leaves the text too. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
+    Dangerous corner" with 43 across "See 35.": No 221), and then a hyphened label leaves the text too, as it does where the count bears it out. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
     ours where we read that pointer. A tail two clues name, or one our reading has other words on (its head's
     clue, run on into it, is not other words), is left."""
     groups = {}
@@ -4384,7 +4384,7 @@ def label_tails(laid, own, clues, cells):
         if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
                       back or (unlisted and tails == unlisted) or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             words = unlabelled(head, text)[0]
-            if back and (m := CHAINED.match(words)) and "s" not in m.group():
+            if (back or count) and (m := CHAINED.match(words)) and "s" not in m.group():
                 words = words[m.end():].lstrip()
             if count and (m := RUN_ON.match(words)):
                 words = ("(R) " if words.startswith("(R)") else "") + words[m.end():].lstrip()
@@ -5013,8 +5013,7 @@ def shared_lights(shared, clues, cells):
     """([(clue, None)] as groups.join_shared takes them, None) of the settled lines split_shared() took out ({light: (text,
     count)}) on a grid of `cells` ({light: length}), or (None, why): each label must name lights of the grid, none of its
     further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells. A
-    label that turns a light round ("(16R-57)") stays in the words, as label_tails keeps a first clue's: the group cannot
-    say it."""
+    label that turns a light round ("(16R-57)") is kept as the item's `label`: the group cannot say it."""
     out = []
     for head, (text, count) in shared.items():
         tails = resolved_tails(head, {**clues, head: (text, count)}, cells) if head in cells else None
@@ -5027,8 +5026,9 @@ def shared_lights(shared, clues, cells):
             return None, f"held: the second clue at {head} takes {own}, which has a clue of its own"
         lights = [(int(k.split("-")[0]), k.split("-")[1]) for k in group]
         label = head_label(head, text)[1]
-        said = f"{text if not label or SIDED.search(label.group(1)) else text[label.end():].lstrip()} ({count})"
-        out.append(({"lights": lights, "clue": said, "enumeration": count}, None))
+        said = f"{text[label.end():].lstrip() if label else text} ({count})"
+        turned = {"label": label.group(1)} if label and SIDED.search(label.group(1)) else {}
+        out.append(({"lights": lights, "clue": said, "enumeration": count, **turned}, None))
     return out, None
 
 
@@ -7213,6 +7213,8 @@ def main(argv=None):
             # every light of a link starts at its printed number, typed a line of its own or not
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             tails = [t for g in groups.values() for t in g]
+            # a second clue at a light (split_page) starts there and ends on lights of its own
+            tails += [t for k, v in second.items() if k in cells for t in resolved_tails(k, {**clues, k: v}, cells) or ()]
             # runs of two the page makes no light of are shut for the join; page_bars files them "unnumberedRuns"
             rows_print = rows_typed
             noted = sum((d / f"{stem_of[pid]}.note.txt").exists() for d in pages[pid].values())
@@ -7245,8 +7247,8 @@ def main(argv=None):
         laid = lay_unprinted(pid, laid, clues, seen["own"])
         seconds = []
         if second:
-            if given or numbered or told.get("clueNumber"):
-                row["result"] = "held: two clues at one light on a told or numbered page"
+            if given or told.get("clueNumber"):
+                row["result"] = "held: two clues at one light on a told page"
                 return
             seconds, why = shared_lights(second, clues, cells)
             if why:

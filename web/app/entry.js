@@ -15,7 +15,7 @@ import { wholeWord } from "./blocks.js";
   export const expandEntries = (list) => (list || []).flatMap((e) => [e, ...furtherClues(e).map((l, k) => {
     const vid = entryId(e) + "~" + (k + 2);
     const v = { number: e.number, direction: e.direction, position: e.position, length: e.length, cells: e.cells,
-                label: e.label, route: e.route,
+                label: l.label || e.label, route: e.route,
                 solution: e.solution, clue: l.clue, vid, base: entryId(e),
                 group: [vid, ...(l.group || []).slice(1)] };
     if (l.annotation) v.annotation = l.annotation;
