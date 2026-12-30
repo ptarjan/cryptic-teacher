@@ -15,7 +15,8 @@ column,row from 0 at the top left:
                                  g green, b blue, p purple, k pink, n brown
     bars: .r.b+.                 a line a row, only the bars added at the end, as <id>.grid writes the grid's
     line: 0,0 4,0 4,3 dashed arrow       in squares from the top left corner, fractions allowed; one point is a dot
-    drawn: {"points": [[0, 0], [4, 3]]}  anything else that `drawn` takes, one item as the puzzle holds it
+    drawn: {"circle": [3, 3, 1.5]}       anything else that `drawn` takes, a curve or a filled shape, as the puzzle holds it
+    drawn: same                  in place of all its lines, from a later reader who laid our drawing of a curve beside the page
     sign: 3,4 "*" stroke / circle        what is put in a square, as listener_marks_eye.tsv writes it; alone, an outline
     letter: 3,4 X                a letter that is another at the end than its answer has there
 
@@ -56,7 +57,7 @@ def read(text):
             out.setdefault("caption", []).append(dashes.normal(quotes.straight(" ".join(said.split()))))
         elif key in ("cells", "bars"):
             out.setdefault(key, []).append(said)
-        elif key == "line":
+        elif key == "line" and out.get("lines") != "same":
             words = said.split()
             point = [w.split(",") for w in words]
             if len(words) == 1 and typed_forms.PLACE.fullmatch(said):  # a dot, which no sketch has
@@ -65,6 +66,10 @@ def read(text):
                 out.setdefault("lines", []).append(sketch["lines"].pop())
             else:
                 return None, bad
+        elif key == "drawn" and said == "same":
+            out["lines"] = "same"
+        elif out.get("lines") == "same" and key in ("line", "drawn"):
+            return None, bad
         elif key == "drawn":
             try:
                 out.setdefault("lines", []).append(json.loads(said))
@@ -104,6 +109,7 @@ def settled(texts):
         found[reader], why = read(text)
         if why:
             return None, None, f"held: {reader}: {why}"
+    found = dict(sorted(found.items(), key=lambda item: item[1].get("lines") == "same"))  # after the shapes it is said of
     if (value := file_typed_pages.finish_agreed(list(found.values()))) is None:
         return None, None, "held: no two readings of the finished picture which agree are typed"
     return found, value, None

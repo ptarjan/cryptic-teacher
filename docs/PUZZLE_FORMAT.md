@@ -1421,8 +1421,8 @@ tree.
   (`.` none, `s` shaded, `x` black, `r` red, `o` orange, `y` yellow, `g` green, `b` blue, `p` purple, `k` pink, `n` brown); `bars`, only
   those added, in the form of the puzzle's own; `lines`, what `drawn` takes; `signs`, `{x, y}` with `text`, `stroke` or `circle` as in
   `marked`, an outline with none; `letters`, `[{"x": 2, "y": 3, "letter": "Z"}]`, for letters that are others at the end than the answers
-  the entries hold, shown in the picture alone. Nothing the starting grid prints is in it. A `board` takes `cells` and `signs`, a round
-  one `lines` too, and none `bars` (`puzzle_integrity.finish_faults`). It is typed as `<id>.finish`, two readers alike, and filed by
+  the entries hold, shown in the picture alone. Nothing the starting grid prints is in it. A `board` takes all but
+  `bars` (`puzzle_integrity.finish_faults`). It is typed as `<id>.finish`, two readers alike, and filed by
   `python3 tools/finished.py file FOLDER --file`, whose notes say how; `python3 tools/finished.py missing` lists the puzzles without one.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues

@@ -2328,15 +2328,11 @@ def shut_in(puzzle, x, y):
                            and (y == 0 or bars[y - 1][x] in "b+") and (y == rows - 1 or bars[y][x] in "b+"))
 
 
-#: The boards that place a line drawn over them (`place` in web/app/board.js).
-LINED_BOARDS = ("round",)
-
-
 def finish_faults(puzzle, letters):
     """What is wrong with `finish`, the picture the solver ends with; `letters` is {white square: its answer letter, "" for
     one not held}. A picture of nothing; rows of another shape than the grid's, or with nothing in them; a colour, sign or
-    changed letter on a square that holds no letter; bars or lines on a board that has no place for them; a bar that is not
-    between two white squares; and whatever the starting grid prints already."""
+    changed letter on a square that holds no letter; bars on a board, which has no place for them; a bar that is not between
+    two white squares; what drawn_art.faults says of its lines; and whatever the starting grid prints already."""
     rows, cols, finish = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["finish"]
     out, board = [], puzzle.get("board")
     if not set(finish) - {"caption"}:
@@ -2366,13 +2362,10 @@ def finish_faults(puzzle, letters):
                     elif "bars" in puzzle and puzzle["bars"][y][x] in (side, "+"):
                         out.append(f"the bar {word} ({x}, {y}) is printed already")
     if "lines" in finish:
-        if board and board["shape"] not in LINED_BOARDS:
-            out.append(f"finished lines on a {board['shape']} board, which has no place for them yet")
         out += [why.replace("drawn", "finished") for why in drawn_art.faults({**puzzle, "drawn": finish["lines"]}, set(letters))]
         if any("layer" in shape for shape in finish["lines"]):
             out.append("a finished shape has a `layer`, and all of them lie over the squares")
-        out += [f"a finished line from {line['points'][0]} is printed already" for line in finish["lines"]
-                if line in (puzzle.get("drawn") or []) and "points" in line]
+        out += [f"finished shape {k} is printed already" for k, line in enumerate(finish["lines"], 1) if line in (puzzle.get("drawn") or [])]
     for key, word in (("signs", "sign"), ("letters", "letter")):
         listed = [(item["x"], item["y"]) for item in finish.get(key) or []]
         out += [f"two finished {word}s at {at}" for at in sorted({at for at in listed if listed.count(at) > 1})]

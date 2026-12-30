@@ -39,7 +39,7 @@ for name, got in {
         "signs": faults(signs=[{"x": 0, "y": 1, "text": "*"}, {"x": 2, "y": 0, "stroke": "/"}, {"x": 0, "y": 2}, {"x": 0, "y": 0, "circle": True}]),
         "changed letters": faults(letters=[{"x": 0, "y": 0, "letter": "Z"}]),
         "colours, signs and lines on a round board": faults(ROUND, cells=["r..", "...", "..."], signs=[{"x": 0, "y": 1}], lines=[{"points": [[0, 0], [1, 1]], "dashed": True}]),
-        "colours on a hexagon board": faults(HEX, cells=["r..", "...", "..."])}.items():
+        "a curve": faults(lines=[{"circle": [1.5, 1.5, 1]}]), "colours on a hexagon board": faults(HEX, cells=["r..", "...", "..."])}.items():
     check(f"{name} pass", got == [], got)
 for said, got in {
         "no picture": faults(), "not 3 rows": faults(cells=["s..", "..."]), "`bars` is not 3 rows": faults(bars=["r...", "...", "..."]),
@@ -48,7 +48,7 @@ for said, got in {
         "bars` on a `board`": faults(ROUND, bars=[".r.", "...", "..."]), "right of (2, 0) is not between": faults(bars=["..r", "...", "..."]),
         "below (2, 1) is not between": faults(bars=["...", "..b", "..."]), "right of (0, 0) is printed": faults(bars=["+..", "...", "..."]),
         "off the grid by more": faults(lines=[{"points": [[0, 0], [19, 0]]}]), "finished dot": faults(lines=[{"points": [[1, 1]], "arrow": True}]),
-        "is printed already": faults(lines=GRID["drawn"]), "a hex board": faults(HEX, lines=[{"points": [[0, 0], [1, 2]]}]),
+        "shape 1 is printed already": faults(lines=GRID["drawn"]), "has a `layer`": faults(lines=[{"circle": [1, 1, 0.5], "layer": "behind"}]),
         "two finished signs": faults(signs=[{"x": 0, "y": 1}, {"x": 0, "y": 1, "circle": True}]),
         "sign at (2, 2) is on no": faults(signs=[{"x": 2, "y": 2}]), "sign at (1, 0) is printed": faults(signs=[{"x": 1, "y": 0, "circle": True}]),
         "sign at (1, 1) is printed": faults(signs=[{"x": 1, "y": 1}]),
@@ -87,6 +87,10 @@ for bad in ("cells: .s.", "caption: A\nshaded: 1,1", "caption: A\nline: 0,0 1,1 
 check("two readers alike settle it, one alone or two that differ do not", finished.settled({"a": TYPED, "b": TYPED})[1] == WANT
       and finished.settled({"a": TYPED})[1] is None and finished.settled({"a": TYPED, "b": TYPED.replace("rgb", "rgg")})[1] is None
       and finished.settled({"a": TYPED, "b": TYPED.replace("line: 1,1\n", "")})[1] is None)
+CURVED = TYPED.replace("line: 0,0 1.5,2 dashed arrow\nline: 1,1\n", 'drawn: {"circle": [1.3, 1.2, 0.9]}\n')
+DRAWN = 'drawn: {"points": [[0, 0], [2, 1]], "dashed": true}\n'
+check("a curve wants a later reader's \"same\", as one of `drawn` does", finished.settled({"b": CURVED, "a": CURVED.replace(
+    'drawn: {"circle": [1.3, 1.2, 0.9]}\n' + DRAWN, "drawn: same\n")})[1]["lines"][0] == {"circle": [1.3, 1.2, 0.9]})
 with mock.patch.object(file_typed_pages, "shape_values", lambda readings: ({"drawn": readings["drawn"][0]}, None)):
     near = {**WANT, "lines": [{"points": [[0, 0.1], [1.5, 2]]}]}
     check("lines are compared by the rule for `drawn`", file_typed_pages.finish_agreed([WANT, near]) == WANT)
