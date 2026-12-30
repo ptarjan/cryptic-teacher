@@ -92,7 +92,7 @@ def drain(name, share, ledger, drop, state):
                          "none of its new rows were taken")
     new = missing(data[at:], _read(ledger)) if len(data) > at else b""
     if new:
-        put_drop(drop, f"{Path(name).stem}.media{time.strftime('%Y%m%dT%H%M%S')}.jsonl", new)
+        put_drop(drop, f"{Path(name).stem}.media{time.time_ns()}.jsonl", new)
     state["media"][name] = [len(data), _sha(data)]
     return new.count(b"\n")
 
@@ -290,13 +290,13 @@ def _pass(mirror, here, share, state_path):
 
 
 def _unmerged(drop, pc_state):
-    """The drop files of `drop` not merged yet."""
+    """The drop files of `drop` neither merged nor refused (a refused one is reported and stays as it is)."""
     try:
         names = [n for n in os.listdir(drop) if pc.NAME.fullmatch(n)]
     except FileNotFoundError:
         return []
-    merged = pc._load(pc_state)["merged"]
-    return [n for n in names if n not in merged]
+    state = pc._load(pc_state)
+    return [n for n in names if n not in state["merged"] and n not in state["failed"]]
 
 
 if __name__ == "__main__":
