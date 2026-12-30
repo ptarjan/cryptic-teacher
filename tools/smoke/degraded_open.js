@@ -16,10 +16,11 @@ const { allPuzzles, assert, btnNames, canonicalLink, htmlEsc, onPages, pickerRow
 // clue, so such a puzzle opens on a real ladder and correctly shows no Reveal —
 // asserting the degraded panel on it tests the picker's luck, not the app.
 // Nor one whose clues are unplaced: it opens with no clue picked, so with no panel and no clue in its address.
+// Nor one with a light that prints no words (blank, or its clue a line of a list): the panel says that instead.
 // Nor one that opens on a light the page prints no clue for (Listener 4268's 1 across), whose panel says that instead.
 const noneAnnotated = (p) => {
   const puz = global.window.CRYPTIC_PUZZLES[p.id];
-  return puz && !puz.blog && !puz.cluesUnplaced && !!(puz.entries[0].clue || {}).text && puz.entries.every((e) => !e.annotation);
+  return puz && !puz.blog && !puz.cluesUnplaced && !!(puz.entries[0].clue || {}).text && puz.entries.every((e) => !e.annotation && e.clue.text);
 };
 const autoPuzzle = allPuzzles.find((p) => !p.annotated && p.hasSolutions && noneAnnotated(p));
 const autoRow = shape("a puzzle with no annotation and no blog", autoPuzzle)
