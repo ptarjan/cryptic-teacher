@@ -327,6 +327,10 @@ _oh = "Oh then, then oh: oh then, then oh: This 34A last"
 check("... but one most readings print twice stands (mirror)", "Whit oh then, then oh oh then, then oh: This",
       al.undoubled("Whit oh then, then oh oh then, then oh: This", ["Whit oh then, then oh oh then, then oh: This"] * 2))
 check("a refrain's capital keeps it apart (mirror)", _oh, al.undoubled(_oh, [_oh]))
+_linked = {"across": [{"tokens": [{12}, set()], "text": "One of two", "enums": {"7"}, "see": None},
+                      {"tokens": [{14}, {15}], "text": "Both of two", "enums": {"9"}, "see": None}], "down": []}
+check("a linked clue whose second number was not read is its first light's alone, never a crash",
+      {"12-across": ("One of two", "7", None), "14-across": ("Both of two", "9", ["14-across", "15-across"])}, al.lay(_linked))
 
 print("FAILS", len(fails))
 raise SystemExit(1 if fails else 0)

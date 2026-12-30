@@ -74,7 +74,8 @@ CRASH_LIMIT = 3
 #: 4: gale_listener.tesseract_safe and read_words_safe read a picture over that width in parts, whichever code built it.
 #: 5: gale_listener.times_read refuses a page no block was cut on ("list index out of range").
 #: 6: gale_listener reads its kept words again where a power cut left the file empty ("Expecting value").
-CRASH_FIX = 6
+#: 7: archive_org_listener.lay takes a linked clue whose second number was not read ("min() iterable argument is empty").
+CRASH_FIX = 7
 
 
 #: A read the VLM's outage cut short is a deferral, never a crash: the page stays due, uncounted (rows written before

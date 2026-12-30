@@ -400,8 +400,9 @@ def lay(parsed, guessed=None):
             enums = sorted(clue["enums"])
             # One clue for two lights (LINKED): the corpus's linked form,
             # its group on the first, the second filled "See N" after the vote.
-            group = [f"{last}-{direction}"] + [f"{min(t)}-{direction}" for t in clue["tokens"][1:]] \
-                if len(clue["tokens"]) > 1 else None
+            # A second number read as nothing links nothing: its light is left without a clue.
+            also = [f"{min(t)}-{direction}" for t in clue["tokens"][1:] if t]
+            group = [f"{last}-{direction}", *also] if also else None
             out[f"{last}-{direction}"] = (clue["text"], enums[0] if len(enums) == 1 else None, group)
     return out
 
