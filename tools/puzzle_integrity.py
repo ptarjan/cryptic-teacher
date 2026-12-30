@@ -1339,7 +1339,7 @@ def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
     one is the squares its `route` names. The squares' names are the page's (`squareLabels`), so they stand in for
-    the numbering check. Without `lightPaths` no entry has `cells` or `route`, nor a `label` but by `numberedParts`. The
+    the numbering check, or are none where the page prints no number (`noNumbers`). Without `lightPaths` no entry has `cells` or `route`, nor a `label` but by `numberedParts`. The
     other forms a page's numbers and lights take are held here too (parts_faults, no_number_faults, lone_faults)."""
     pid, entries = puzzle.get("id"), puzzle.get("entries") or []
 
@@ -1371,7 +1371,13 @@ def check_paths(puzzle, flags):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
-    if not names or len(names) != rows or any(len(row) != cols for row in names):
+    unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
+    if unprinted:
+        starts = sorted({(e["position"]["y"], e["position"]["x"]) for e in entries})
+        if off := [entry_id(e) for e in entries
+                   if e["number"] != starts.index((e["position"]["y"], e["position"]["x"])) + 1]:
+            bad(f"{off[0]}: with noNumbers the lights take 1, 2, 3 ... by their first squares in reading order")
+    elif not names or len(names) != rows or any(len(row) != cols for row in names):
         bad(f"lightPaths needs squareLabels of {rows} rows of {cols}")
         return
     if way == "listed":
@@ -1412,7 +1418,7 @@ def check_paths(puzzle, flags):
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
-            if e.get("unnumbered") or "openGrid" in puzzle:
+            if unprinted or e.get("unnumbered") or "openGrid" in puzzle:
                 continue  # an openGrid's entries are its rows, counted down the page: open_grid.faults has them
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there

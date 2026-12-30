@@ -556,6 +556,18 @@ unnumbered = []
 pi.check_extra_cells({**UNNUMBERED, "noNumbers": True}, unnumbered)
 check("a grid may print no numbers", unnumbered == [] and shape_faults(noNumbers=True)[1] == [])
 check("but not beside printed names", "`noNumbers`" in str(shape_faults(noNumbers=True, squareLabels=[[""] * 4] * 4)[0]))
+# Listener 4246's rows, open at both edges, on a page with no numbers: the lights are counted by their first squares.
+def open_edged(second):
+    flags = []
+    pi.check_paths({"id": "open-1", "noNumbers": True, "lightPaths": "line", "dimensions": {"cols": 4, "rows": 2},
+                    "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4},
+                                {"number": second, "direction": "across", "position": {"x": 3, "y": 1}, "length": 3,
+                                 "cells": [{"x": 3, "y": 1}, {"x": 0, "y": 1}, {"x": 1, "y": 1}]}]}, flags)
+    return [why for _, _, why in flags]
+
+
+check("lights that run off an edge need no printed names where the page prints no number", open_edged(2) == [])
+check("their numbers are counted", len(open_edged(5)) == 1 and "reading order" in open_edged(5)[0])
 # A letter printed in a square of no light, which bars shut in on every side or not.
 BOXED = {"id": "boxed-1", "dimensions": {"cols": 3, "rows": 3}, "marked": [{"x": 1, "y": 1, "text": "A"}],
          "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "A"}}]}

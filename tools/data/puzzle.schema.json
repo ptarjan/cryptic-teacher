@@ -291,7 +291,7 @@
    "const": true
   },
   "lightPaths": {
-   "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels` (tools/puzzle_integrity.py check_paths).",
+   "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels`, or a `line` one `noNumbers` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]
   },
   "startHidden": {
@@ -758,7 +758,7 @@
    }
   },
   "noNumbers": {
-   "description": "The paper prints no entry numbers in its grid. The entries keep the numbers we count, which name them in the clue list and in links; the app and its print view leave them out of the squares. Never with `squareLabels`, which are printed.",
+   "description": "The paper prints no entry numbers in its grid. The entries keep the numbers we count, which name them in the clue list and in links; the app and its print view leave them out of the squares. Never with `squareLabels`, which are printed. A `lightPaths` line page may have it in their place.",
    "const": true
   },
   "printed": {
