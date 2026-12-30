@@ -340,11 +340,12 @@ for text in ["AO UI T", "AU OI TG", "AIG", "UI AO TG"]:
     check(f"... and nothing else: {text}", True, both(text=text))
 check("an answer that gains a letter has no pair", True, both(es=[*slips[:2], {**slips[2], "alteration": {
     "from": "DO", "steps": [{"op": "insertion"}]}}]))
-check("both letters are read only where the preamble says so", (True, True, False), (
-    bool(both("Each answer has a misprint. The correct letters spell a name.")),
-    bool(both("To encode a word, split it into pairs of letters. Each answer has a misprint.")),
-    bool(both("A name is given by both of the letters involved in substitutions."))))
-check("`both` reads alterations, and not with `correct`", (True, True), (bool(both(kind="misprint")), bool(both(correct=True))))
+for said, ok in [("Each answer has a misprint. The correct letters spell a name.", False),
+                 ("To encode a word, split it into pairs of letters. Each answer has a misprint.", False),
+                 ("A name is given by both of the letters involved in substitutions.", True)]:
+    check(f"both letters are read {'' if ok else 'not '}where the preamble says: {said[:40]}", not ok, both(said))
+check("`both` reads alterations only", True, both(kind="misprint"))
+check("... and not with `correct`", True, both(correct=True))
 # An altered square two lights share is one letter (listener-2548): COT across and OAT down share their O.
 crossed = [{"number": 1, "direction": d, "position": {"x": x, "y": y}, "length": 3, "solution": got,
             "clue": {"text": "x"}, "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}
