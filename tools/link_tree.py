@@ -256,16 +256,22 @@ ENTRY = re.compile(rb"(100\d{3}) ([0-9a-f]+) 0\t([^\0]+)\0  ctime: \d+:\d+\n  mt
                    rb"  dev: \d+\tino: (\d+)\n  uid: \d+\tgid: \d+\n  size: (\d+)\tflags: [0-9a-f]+\n")
 
 
+def index_entries(tree, *paths):
+    """(mode, blob, name, mtime ns, inode, size), the first three as bytes, of each file the index of `tree`
+    holds under `paths`: the index alone is read, no file is stat'ed."""
+    for m in ENTRY.finditer(git(tree, "ls-files", "-z", "-s", "--debug", "--", *paths)):
+        mode, blob, name, sec, ns, ino, size = m.groups()
+        yield mode, blob, name, int(sec) * 10 ** 9 + int(ns), int(ino), int(size)
+
+
 def settled(tree, names):
     """{path: (mode, blob, mtime ns, inode, size)} of the checkout's puzzles
     in `names` as git last found them, without those as new as the index itself."""
     index = os.stat(git_path(tree, "--git-path", "index")).st_mtime_ns
     out = {}
-    for m in ENTRY.finditer(git(tree, "ls-files", "-z", "-s", "--debug", "--", SHARED)):
-        mode, blob, name, sec, ns, ino, size = m.groups()
-        at = int(sec) * 10 ** 9 + int(ns)
+    for mode, blob, name, at, ino, size in index_entries(tree, SHARED):
         if at < index and (name := os.fsdecode(name)) in names:
-            out[name] = (mode, blob, at, int(ino), int(size))
+            out[name] = (mode, blob, at, ino, size)
     return out
 
 

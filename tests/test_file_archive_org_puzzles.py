@@ -31,7 +31,7 @@ _stdout, sys.stdout = sys.stdout, _buf
 import json, os
 from pathlib import Path
 import file_archive_org_puzzles as f
-f.HELD_SERIES_CACHE = None  # no on-disk snapshot leaking in from ~/.cache; the snapshot case sets its own
+f.HELD_SERIES_CACHE = None  # nothing kept on disk between runs
 f.trove_solution_ocr.filed_words = lambda: frozenset()  # no repo answer vouches for a test's reply; filed_word's cases set their own
 # Nor does the checkout's corpus (its three readers each parse ~100k puzzle files at their first use, ~50 s a
 # CI runner, and made the answer depend on what the corpus holds today); the cases that want past answers or
@@ -5037,14 +5037,6 @@ check("a loaded parse stands for an unmoved file; a moved one is read again",
       (loaded[2][0], loaded[1][0], f._HELD_MOVED))
 f.save_held(hc)
 check("save_held writes only after a parse", [], f._HELD_MOVED)
-# A series' snapshot carries its parses to a new process, keyed on each file's stat.
-f.HELD_SERIES_CACHE = str(hp / "series_cache")
-f._HELD_LISTED.clear(); f._HELD.clear(); f._HELD_SAVED.clear()
-f.held_files("zz")
-f._HELD.clear(); f._HELD_LISTED.clear()
-f._load_series_snapshot("zz")
-check("series snapshot holds the series' parses", True, any("/zz/" in k for k in f._HELD))
-f.HELD_SERIES_CACHE = None
 # Across briefs the last listing stands while no year folder moved and it
 # is under HELD_FRESH old: no file is stat'ed again. A file filed (its
 # folder moves) is seen at once; an in-place rewrite once HELD_FRESH passes.

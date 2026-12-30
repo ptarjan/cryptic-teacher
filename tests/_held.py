@@ -3,10 +3,10 @@
     import _held; _held.keep(f)     # f: file_archive_org_puzzles
 
 The listing (file_archive_org_puzzles._held_list) parses every file of a series at a process's first question: ~14k Times
-files, 10 s of CPU in each test that asks. Its own snapshot goes by a file's time and size, and a CI checkout's files are
-new each run. With CT_SOLVED naming a folder (tests.yml), the parses are kept there by each file's git blob instead, under
-the code the listing reaches: the listing itself runs as ever, over every file there is, and parses those whose bytes no run
-has seen. Without it, or under another root or snapshot folder (the cases that set their own), nothing is changed.
+files, 10 s of CPU in each test that asks. It keeps each parse as a row_cache row by the file's git blob, in the store under
+the git dir, which a CI checkout starts without. With CT_SOLVED naming a folder (tests.yml), those rows are kept there
+instead, as are the answers to which filed puzzles lack theirs. Without it, or under another root or snapshot setting (the
+cases that set their own), nothing is changed.
 """
 import functools
 import os
@@ -17,6 +17,7 @@ import tempfile
 from pathlib import Path
 
 import code_reach
+import row_cache
 
 
 def _git(root, *args):
@@ -27,9 +28,6 @@ def keep(f):
     folder, root, snapshots = os.environ.get("CT_SOLVED"), f.ROOT, f.HELD_SERIES_CACHE
     if not folder:
         return
-    load, save = f._load_series_snapshot, f._save_series_snapshot
-    held = {}   # {series: {blob: entry}} as the store holds them
-
     @functools.cache
     def blobs(series):
         """{file: its blob}, less the files whose bytes are not the index's."""
@@ -38,40 +36,23 @@ def keep(f):
         rows = (row.split("\t", 1) for row in _git(root, "ls-files", "-s", "-z", "--", under) if row)
         return {os.fspath(root / name): meta.split()[1] for meta, name in rows if name.endswith(".json") and name not in edited}
 
-    @functools.cache
-    def at(series):
-        code = code_reach.key("file_archive_org_puzzles", {"_held_list"})
-        return Path(folder) / f"held-{series}-{code}-{sys.version_info[0]}.{sys.version_info[1]}.pickle"
-
     def own():
         return f.ROOT == root and f.HELD_SERIES_CACHE == snapshots
 
-    def load_kept(series):
-        if not own():
-            return load(series)
+    # The listing's own rows (row_cache, by git blob) are kept in the folder the CI run saves.
+    rows = f.held_rows
+
+    def held_rows(paths):
+        if not own() or len(paths) <= f.HELD_STORE_MIN:
+            return rows(paths)
+        was, row_cache.STORE = row_cache.STORE, Path(folder) / "held-rows.sqlite"
         try:
-            held[series] = pickle.loads(at(series).read_bytes())
-        except (OSError, EOFError, pickle.UnpicklingError, ValueError):
-            held[series] = {}
-        for path, blob in blobs(series).items():
-            if blob in held[series] and path not in f._HELD:
-                st = os.stat(path)
-                f._HELD[path] = ((st.st_mtime_ns, st.st_size), held[series][blob])
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            return f.held_stored(paths)
+        finally:
+            row_cache.STORE = was
 
-    def save_kept(series, force=False):
-        if not own():
-            return save(series, force)
-        now = {blob: f._HELD[path][1] for path, blob in blobs(series).items() if path in f._HELD}
-        if now.items() <= held.get(series, {}).items():
-            return
-        held[series] = now
-        at(series).parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=folder, suffix=".tmp")
-        with os.fdopen(fd, "wb") as out:
-            pickle.dump(now, out, protocol=pickle.HIGHEST_PROTOCOL)
-        os.replace(tmp, at(series))
-
-    f._load_series_snapshot, f._save_series_snapshot = load_kept, save_kept
+    f.held_rows = held_rows
 
     # The same of the question which filed puzzles lack answers, which parses every file of a series again: what
     # filed_state makes of each file's bytes, under the code it reaches. One it has not kept it parses, as ever.

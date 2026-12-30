@@ -45,6 +45,7 @@ from pathlib import Path
 
 import budget
 import code_reach
+import link_tree
 import parallel
 import puzzle_paths
 import unit_more
@@ -207,6 +208,31 @@ def _blobs(paths, listed=None):
         listed = puzzle_integrity.listing()
     rels = puzzle_paths.relatives(paths, root)
     return {p: listed.get(rels[p]) or _blob_sha(p) for p in paths}
+
+
+def vouched(paths):
+    """cached_map's `listed`, {name under the repo root: git blob sha}, of each of `paths` whose file git's
+    index vouches for: its mtime and size are those the index recorded, so it is not opened (a new or edited
+    file is left to be hashed). Unlike puzzle_integrity.listing() it stats these paths alone, not the corpus.
+    None outside a git checkout, where the store has no home either."""
+    root = puzzle_paths.PUZZLE_DIR.parent
+    want = {rel: p for p, rel in puzzle_paths.relatives(paths, root).items() if rel}
+    if not want:
+        return {}
+    listed = {}
+    try:
+        # An entry as new as the index may have been rewritten within the same tick: not vouched for.
+        index = os.stat(link_tree.git_path(root, "--git-path", "index")).st_mtime_ns
+        for _, blob, name, mtime, _, size in link_tree.index_entries(root, os.path.commonpath(list(want))):
+            name = os.fsdecode(name)
+            if (p := want.get(name)) is None or mtime >= index:
+                continue
+            sig = _sig(p)
+            if sig and sig[0] == mtime and sig[1] & 0xFFFFFFFF == size:
+                listed[name] = blob.decode()
+    except (OSError, link_tree.CannotLink):
+        return None
+    return listed
 
 
 #: Seconds a file counts as just written: its row is checked by hash, not stat.

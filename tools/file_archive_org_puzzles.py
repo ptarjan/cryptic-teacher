@@ -197,6 +197,7 @@ import file_trove_puzzles as ftp
 import clue_preamble
 import answer_waits
 import ocr_clues
+import row_cache
 import provenance
 import puzzle_schema
 import punctuation
@@ -9040,55 +9041,40 @@ def _held_listing(series):
     return got
 
 
-#: Where each series' parses are kept between processes (a fresh read unit
-#: would else parse all ~15k times puzzles, 15 s of CPU, for held_dates):
-#: {file path: (stamp, entry)} of one series a file, each entry standing only
-#: while its file's (mtime, size) does, as _HELD's. None turns it off.
+#: Off (None), held_files keeps nothing on disk between processes: else what it reads of each file is a
+#: row_cache row by the file's git blob, so a new worktree opens no file another has read (a fresh read unit
+#: would else parse all ~15k times puzzles for held_dates), and the ledger folds are kept beside it.
 HELD_SERIES_CACHE = os.path.expanduser("~/.cache/held_dates")
-#: {series: when its snapshot was last written (monotonic)}.
-_HELD_SAVED = {}
-#: Seconds between a series' snapshot writes while files keep being parsed.
-HELD_SAVE_EVERY = 30
+#: held_files asks the store only for more files than this: a few cost less parsed than looked up.
+HELD_STORE_MIN = 200
 
 
-def _series_snapshot_path(series):
-    return os.path.join(HELD_SERIES_CACHE, f"{series}.pickle") if HELD_SERIES_CACHE else None
-
-
-def _load_series_snapshot(series):
-    """Take the parses _save_series_snapshot wrote for a series, for each
-    file this process has not parsed."""
-    path = _series_snapshot_path(series)
-    if path is None:
-        return
+def held_entry(path):
+    """(date or None, source.url, date's first 10 characters) of a puzzle file; None if it is not parsable:
+    a write cut off by a kill leaves an empty file, and one torn puzzle mustn't crash every read of its
+    series."""
     try:
-        with open(path, "rb") as f:
-            snap = pickle.load(f)
-    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ValueError):
-        return
-    if isinstance(snap, dict):
-        for k, v in snap.items():
-            _HELD.setdefault(k, v)
+        d = json.loads(path.read_text())
+    except ValueError:
+        print(f"held listing: {path} is not parsable; skipped", file=sys.stderr)
+        return None
+    date = d.get("date")
+    return date and datetime.date.fromisoformat(date[:10]), (d.get("source") or {}).get("url"), (date or "")[:10]
 
 
-def _save_series_snapshot(series, force=False):
-    """Write the series' parses (at most every HELD_SAVE_EVERY seconds; an
-    older snapshot only costs the next process a few re-parses)."""
-    path = _series_snapshot_path(series)
-    now = time.monotonic()
-    if path is None or not force and now - _HELD_SAVED.get(series, float("-inf")) < HELD_SAVE_EVERY:
-        return
-    _HELD_SAVED[series] = now
-    prefix = os.fspath(ROOT / "puzzles" / series) + os.sep
-    snap = {k: v for k, v in list(_HELD.items()) if k.startswith(prefix)}
-    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
-    try:
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(tmp, "wb") as f:
-            pickle.dump(snap, f, protocol=pickle.HIGHEST_PROTOCOL)
-        os.replace(tmp, path)
-    except OSError:
-        pass
+def held_stored(paths):
+    """[held_entry(p)] off row_cache, parsing only the blobs no checkout has had parsed."""
+    listed = row_cache.vouched(paths)
+    if listed is None:
+        return [held_entry(p) for p in paths]
+    return row_cache.cached_map("file_archive_org_puzzles", held_entry, paths, listed=listed)
+
+
+def held_rows(paths):
+    """[held_entry(p)] for held_files' files not yet read by this process."""
+    if HELD_SERIES_CACHE and len(paths) > HELD_STORE_MIN:
+        return held_stored(paths)
+    return [held_entry(p) for p in paths]
 
 
 def _held_list(series):
@@ -9101,51 +9087,47 @@ def _held_list(series):
     # for in-place rewrites, comes HELD_FRESH after the one before.
     folders = _held_folders(series)
     hit = _HELD_LISTED.get(series)
-    if hit is None:
-        _load_series_snapshot(series)
-    parsed = 0
     now = time.monotonic()
     if hit is not None and hit[1] == folders and now - hit[0] < HELD_FRESH:
         return hit[2]
     partial = hit is not None and now - hit[0] < HELD_FRESH and len(hit) > 3
     listed_at = hit[0] if partial else now
-    out, by_folder = [], {}
+    scanned, unread = {}, {}   # {folder: [(path str, name, stamp)]}, {path str: (Path, stamp)}
     for name, mtime in folders.items():
         if partial and hit[1].get(name) == mtime and name in hit[3]:
+            continue
+        files = scanned[name] = []
+        for de in os.scandir(ROOT / "puzzles" / series / name):
+            if not de.name.endswith(".json"):
+                continue
+            st = de.stat()
+            stamp = (st.st_mtime_ns, st.st_size)
+            ps = de.path
+            files.append((ps, de.name, stamp))
+            seen = _HELD.get(ps)
+            if seen is None or seen[0] != stamp:
+                unread[ps] = (Path(ps), stamp)
+    if unread:
+        for (ps, (p, stamp)), entry in zip(unread.items(), held_rows([p for p, _ in unread.values()])):
+            if entry is None:
+                _HELD.pop(ps, None)
+                continue
+            _HELD[ps] = (stamp, entry)
+            _HELD_MOVED.append(p)
+    out, by_folder = [], {}
+    for name in folders:
+        if name not in scanned:
             entries = hit[3][name]
         else:
-            entries = []
-            for de in os.scandir(ROOT / "puzzles" / series / name):
-                if not de.name.endswith(".json"):
-                    continue
-                p = Path(de.path)
-                st = de.stat()
-                stamp = (st.st_mtime_ns, st.st_size)
-                ps = de.path
-                seen = _HELD.get(ps)
-                if seen is None or seen[0] != stamp:
-                    try:
-                        d = json.loads(p.read_text())
-                    except ValueError:
-                        # A write cut off by a kill leaves an empty file: one torn
-                        # puzzle mustn't crash every read of its series.
-                        print(f"held listing: {p} is not parsable; skipped", file=sys.stderr)
-                        continue
-                    date = d.get("date")
-                    seen = _HELD[ps] = (stamp, (date and datetime.date.fromisoformat(date[:10]),
-                                               (d.get("source") or {}).get("url"), (date or "")[:10]))
-                    _HELD_MOVED.append(p)
-                    parsed += 1
-                # The number off the entry's name: Path.stem parses the path (~2 s a full listing).
-                entries.append((int(de.name[:-5].split("-")[1]), seen[1], p))
+            # The number off the entry's name: Path.stem parses the path (~2 s a full listing).
+            entries = [(int(file[:-5].split("-")[1]), seen[1], Path(ps)) for ps, file, _ in scanned[name]
+                       if (seen := _HELD.get(ps))]
         by_folder[name] = entries
         for number, entry, p in entries:
             out.append((number, entry))
             _HELD_PATH[series, number] = p
             _HELD_FOLDER[series, number] = name
     out = tuple(out)
-    if parsed:
-        _save_series_snapshot(series)
     if hit is None or hit[2][1] != out:
         _HELD_VERSION[series] = _HELD_VERSION.get(series, 0) + 1
     got = (_HELD_VERSION[series], out)

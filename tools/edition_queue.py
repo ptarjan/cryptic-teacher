@@ -1244,7 +1244,6 @@ def drop_reads(*paths):
     try:
         import mem_frugal
         mem_frugal.drop_files(DIR_CACHE, HELD_CACHE, LIKELY_CACHE, COUNT_LEFT_CACHE, f"{fa.LEDGER_FOLDS}/*.pickle",
-                              *([f"{fa.HELD_SERIES_CACHE}/*.pickle"] if fa.HELD_SERIES_CACHE else []),
                               "~/.cache/cryptic-teacher/scan-kept-*.pickle", f"{plan_saved.dir_()}/*.pickle", *paths)
     except Exception:
         pass
