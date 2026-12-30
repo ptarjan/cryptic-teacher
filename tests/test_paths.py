@@ -558,7 +558,8 @@ check("one open on any side, or a box marked without a text, is flagged",
 # What a clue prints after its number, on a grid of plain lights.
 def labelled(label):
     puzzle = {**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]}
-    return file_typed_pages.label_clues(puzzle, {"1-across": label}) or paths(puzzle)
+    puzzle["entries"][0]["label"] = label
+    return paths(puzzle)
 
 
 check("a label of the clue's number and what is printed about it passes",
@@ -576,6 +577,10 @@ check("on a grid named along its edges a label may name the light's first square
       all(referred(label, edgeLabels=MAP) == [] for label in ("A1", "1A", "A1-C1")))
 check("but no other square, and none without the edges' names", all("label without lightPaths" in str(why) for why in (
     referred("B2", edgeLabels=MAP), referred("D4", edgeLabels=MAP), referred("A2"))))
+check("a light labelled as entered backwards is turned round, its number where it was", (lambda p: (
+    file_typed_pages.label_clues(p, {"1-across": "1B"}), p["lightPaths"], p["entries"][0]["position"],
+    p["squareLabels"][0]))({**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]})
+      == (None, "line", {"x": 2, "y": 0}, ["1", "", ""]))
 check("a label for no light holds the page", "9-down" in file_typed_pages.label_clues(BOXED, {"9-down": "9U"}))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",

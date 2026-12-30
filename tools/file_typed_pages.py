@@ -1599,14 +1599,43 @@ def closed_marks(clues):
     return {k: (WAY_LABEL.sub(r"(\1\2) ", text or "") or text, count) for k, (text, count) in clues.items()}
 
 
+#: A light a printed label marks as entered backwards, "25B" across and "30U" up, where the page heads its clues
+#: "B: across reversed. U: down reversed" (Listeners 446 478 499): each such mark in a label turns its own light.
+TURNED = re.compile(r"\b(\d+)([BU])\b")
+
+
 def label_clues(puzzle, labels):
     """Put `labels` ({"22-across": "22B"}, a shape row's `clueLabels`) on the entries they name, as the page prints them
-    at their clues; why the page is held, or None."""
+    at their clues, and turn round the lights they mark as entered backwards (TURNED); why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
-    if stray := sorted(set(labels) - set(entries)):
+    turned = {f"{int(n)}-{'across' if mark == 'B' else 'down'}"
+              for label in labels.values() for n, mark in TURNED.findall(label)}
+    if stray := sorted((set(labels) | turned) - set(entries)):
         return f"held: a clue label is typed for {stray[0]}, which is no light"
     for light, label in labels.items():
         entries[light]["label"] = label
+    return turn_lights(puzzle, turned) if turned else None
+
+
+def turn_lights(puzzle, turned):
+    """Make the numbered grid `puzzle` a `lightPaths` "line" one whose lights `turned` run from their far end back to
+    their number, so that an answer as clued meets its crossings; why the page is held, or None."""
+    if "lightPaths" in puzzle or any("cells" in e for e in puzzle["entries"]):
+        return "held: a light is entered backwards in a grid whose lights are already paths"
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    names = [[""] * cols for _ in range(rows)]
+    for e in puzzle["entries"]:
+        x, y, way = e["position"]["x"], e["position"]["y"], e["direction"]
+        names[y][x] = str(e["number"])
+        e.setdefault("label", f"{e['number']}{way[0].upper()}")
+        if f"{e['number']}-{way}" not in turned:
+            continue
+        cells = [{"x": x + i, "y": y} if way == "across" else {"x": x, "y": y + i} for i in range(e["length"])][::-1]
+        e["cells"], e["position"] = cells, dict(cells[0])
+        if e.get("solution"):
+            e["solution"] = e["solution"][::-1]
+    puzzle.update({"lightPaths": "line", "squareLabels": names})
+    puzzle.pop("unnumberedRuns", None)
     return None
 
 
