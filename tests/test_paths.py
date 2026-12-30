@@ -588,12 +588,33 @@ check("a split square has a stroke and no text", all("is split" in str(mark_faul
     {"x": 0, "y": 0, "split": True}, {**struck, "split": True, "text": "A"})))
 check("a struck black square is flagged", "than a text" in str(mark_faults(
     {"x": 1, "y": 0, "text": "*", "black": True, "stroke": "/"})[0]))
-for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded black', "1 stroke", "1 stroke x", "1 split"):
+for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded black', "1 stroke", "1 stroke x", "1 split", "1 dot", "1 dot up"):
     try:
         file_typed_pages.read_marks(bad)
         check(f"a row of marks {bad!r} is refused", False)
     except ValueError:
         check(f"a row of marks {bad!r} is refused", True)
+
+# A small dot in a corner is about the light that runs that way: (0, 0) of DOTTED has one each way, (1, 0) no down light.
+DOTTED = {"id": "x-1", "dimensions": {"cols": 3, "rows": 2}, "bars": [".b.", "..."], "entries": [
+    {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "a"}},
+    {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 2, "clue": {"text": "b"}}]}
+
+
+def dot_faults(mark):
+    flags = []
+    pi.check_extra_cells({**DOTTED, "marked": [mark]}, flags)
+    return str([why for *_, why in flags])
+
+
+check("a typed dot's keys", file_typed_pages.read_marks("1 dot across, 2 shaded dot down, 3 dot across down") == {
+    1: {"dots": ["across"]}, 2: {"shaded": True, "dots": ["down"]}, 3: {"dots": ["across", "down"]}})
+check("a dot for each light of a square passes", dot_faults({"x": 0, "y": 0, "dots": ["across", "down"]}) == "[]")
+check("a dot for a way the square has no light in is flagged", "a dot for its light down" in dot_faults({"x": 1, "y": 0, "dots": ["down"]}))
+check("a dot on a black square is flagged", "than a text" in dot_faults({"x": 1, "y": 1, "text": "*", "black": True, "dots": ["across"]})
+      and "not a white square" in dot_faults({"x": 1, "y": 1, "dots": ["across"]}))
+check("a dot beside a text in its corner is flagged", "share a corner" in dot_faults({"x": 0, "y": 0, "text": "*", "dots": ["across"]}))
+check("a dot no light way is named for is refused", mark_faults({"x": 0, "y": 0, "dots": []})[1] != [])
 
 # A black square may have a text printed in it, and says it is black; no other mark goes on one. (1, 0) of LISTED is black.
 arrow = {"x": 1, "y": 0, "text": "↘", "black": True}

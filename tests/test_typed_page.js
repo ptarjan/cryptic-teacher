@@ -18,6 +18,11 @@ const PUZZLES = {
   past: { id: "test-2", dimensions: { rows: 3, cols: 3 }, bars: ["...", "...", "..."], squareLabels: [["1", "2", "3"], ["4", "", ""], ["", "", ""]],
     entries: [light(1, "across", 0, 0, 3, { text: "One" }), light(4, "across", 0, 1, 3, { text: "Four" }), light(5, "across", 0, 2, 3, { text: "Five", enumeration: "3" }, { unnumbered: true }),
       light(1, "down", 0, 0, 3, { text: "Down" }), light(2, "down", 1, 0, 3, { text: "Two" }), light(3, "down", 2, 0, 3, { text: "Three" })] },
+  // Twelve squares a row, as wide as a phone shows them, with a dot in each corner a page prints one in.
+  dots: { id: "test-3", dimensions: { rows: 2, cols: 12 }, bars: [".".repeat(12), ".".repeat(12)],
+    marked: [{ x: 1, y: 0, dots: ["across"] }, { x: 3, y: 0, dots: ["across", "down"] }],
+    entries: [light(1, "across", 0, 0, 12, { text: "One" }), light(13, "across", 0, 1, 12, { text: "Two" }),
+      ...Array.from({ length: 12 }, (_, x) => light(x + 1, "down", x, 0, 2, { text: "Down" }))] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -30,6 +35,24 @@ const LOOKS = {
   async past(ev, says) {
     const got = await ev(`({ name: clue("5-across").querySelector(".clue-num").innerText, squares: [at(0, 1), at(0, 2)].map((el) => (el.querySelector(".num") || {}).textContent || "") })`);
     assert(got.name === "5" && got.squares.join() === "4,", says("a light is called by its clue's number, and its square prints none: " + JSON.stringify(got)));
+  },
+  async dots(ev, says) {
+    const got = await ev(`(() => {
+      S.cells.flat().forEach((c) => { c.el.querySelector(".letter").textContent = "W"; });
+      const el = at(3, 0), svg = el.querySelector(".dots"), style = getComputedStyle(svg), [l, t, r, b] = box(el), size = (n) => parseFloat(getComputedStyle(n).fontSize);
+      const text = (n) => { const range = document.createRange(); range.selectNodeContents(n); return box(range); };
+      // Each dot as the page draws it: the middle and half the width of its stroke, in tenths of the square.
+      const dots = [...svg.querySelector("path").getAttribute("d").matchAll(/M([\\d.]+) ([\\d.]+)/g)].map((m) => [l + m[1] * (r - l) / 10, t + m[2] * (b - t) / 10]);
+      return { square: [l, t, r, b], svg: box(svg), dots, half: parseFloat(style.strokeWidth) * (r - l) / 20, round: style.strokeLinecap, ink: style.stroke, taps: style.pointerEvents,
+        num: text(el.querySelector(".num")), letter: text(el.querySelector(".letter")), size: size(el.querySelector(".letter")), one: at(1, 0).querySelector(".dots path").getAttribute("d"), none: !at(0, 0).querySelector(".dots") };
+    })()`);
+    const [top, foot] = got.dots, [l, t, r, b] = got.square, middle = (got.letter[1] + got.letter[3]) / 2;
+    assert(got.none && got.one.split("M").length === 2 && got.dots.length === 2, says("a dot stands where the page has one: " + JSON.stringify(got)));
+    assert(got.round === "round" && got.half >= 1.5 && got.taps === "none" && got.svg.every((v, i) => Math.abs(v - got.square[i]) < 1), says("it is round, large enough to see and takes no tap: " + got.half));
+    assert(top[0] > (l + r) / 2 && top[1] < (t + b) / 2 && foot[0] < (l + r) / 2 && foot[1] > (t + b) / 2, says("one at the top right and one at the bottom left: " + JSON.stringify(got.dots)));
+    // A capital is .72 of its font's size high, about the middle of its line.
+    assert(top[1] + got.half <= middle - 0.36 * got.size + 1 && foot[1] - got.half >= middle + 0.36 * got.size - 1, says("clear of the letter: " + JSON.stringify(got)));
+    assert(top[0] - got.half > got.num[2], says("and of the number: " + JSON.stringify(got)));
   },
 };
 

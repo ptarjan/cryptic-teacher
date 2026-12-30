@@ -59,6 +59,9 @@ main(async () => {
   const ringed = element("grid").children;
   check(/<circle /.test(ringed[1].innerHTML) && !wears(ringed[1], "marked") && !/<circle /.test(ringed[0].innerHTML),
     "a circle is drawn in its square alone, with no outline");
+  draw({ marked: [{ x: 1, y: 0, dots: ["across"] }, { x: 0, y: 1, dots: ["across", "down"] }] });
+  const dotted = element("grid").children, dotsAt = (i) => ((/class="stroke dots".*?d="([^"]*)"/.exec(dotted[i].innerHTML) || [])[1] || "").split("M").length - 1;
+  check(dotsAt(1) === 1 && dotsAt(3) === 2 && dotsAt(0) === 0 && !wears(dotted[1], "marked"), "a dot is drawn for each light the page gives one, with no outline");
   // The black square listed as a light of its own is boxed in; (1, 0) is crossed by an entry.
   const light = (x, y, solution) => ({ cells: [{ x, y }], solution });
   draw({ unclued: [light(2, 1, "F"), light(1, 0, "B")] });

@@ -526,7 +526,8 @@ def marked_lines(puzzle):
         if m.get("split"):
             split.append(f"{at} ({m['stroke']})")
         what = ([repr(m["text"])] if "text" in m else []) + [k for k in ("black", "shaded", "circle") if m.get(k)] \
-            + ([f"stroke {m['stroke']}"] if "stroke" in m and "split" not in m else [])
+            + ([f"stroke {m['stroke']}"] if "stroke" in m and "split" not in m else []) \
+            + [f"a dot in the {'top right' if way == 'across' else 'bottom left'} corner" for way in m.get("dots") or ()]
         if what or "split" not in m:
             said.append(f"{at} {' '.join(what) or 'outlined'}")
     return ([f"MARKED SQUARES the page prints (column,row from 0): {'; '.join(said)}", ""] if said else []) + (

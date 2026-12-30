@@ -57,7 +57,7 @@ import { refreshAll } from "./open.js";
     S.unclued.forEach((l) => {
       if (l.length === white || l.every((c) => !c.across && !c.down)) l.forEach((c) => { c.boxed = true; });
     });
-    (S.P.marked || []).forEach(({ x, y, text, shaded, stroke, split, circle }) => {
+    (S.P.marked || []).forEach(({ x, y, text, shaded, stroke, split, circle, dots }) => {
       const c = S.cells[y] && S.cells[y][x];
       if (!c) return;
       // A mark with none of these keys is an outline.
@@ -66,7 +66,8 @@ import { refreshAll } from "./open.js";
       if (stroke) c.stroke = stroke;
       if (split) c.split = true;
       if (circle) c.circle = true;
-      if (!text && !shaded && !stroke && !circle) c.marked = true;
+      if (dots) c.dots = dots;
+      if (!text && !shaded && !stroke && !circle && !dots) c.marked = true;
     });
     // Nothing on the page says which squares these are.
     (S.P.fullSquares || []).forEach((f) => {

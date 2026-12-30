@@ -1354,10 +1354,13 @@ tree.
   the square: `{"x": 4, "y": 0, "circle": true}`. `split: true` beside a `stroke` is a square the page prints parted in two halves that
   take a letter each (Listeners 2584, 2840): the app shows two letters typed there one in each half, the first in the half on the left or the upper one, and
   where the `fullSquares` grant is read a complete fill files as `fullSquares` those where its answers differ, and is refused if they differ anywhere else. It is typed
-  `12 stroke / split` (`12 stroke | split`, `13 stroke - split`) in `tools/data/listener_marks_eye.tsv`. Squares the page only speaks of, and prints whole, are `fullSquares` alone. A square may have more than one of
+  `12 stroke / split` (`12 stroke | split`, `13 stroke - split`) in `tools/data/listener_marks_eye.tsv`. Squares the page only speaks of, and prints whole, are `fullSquares` alone.
+  `dots` is a small solid dot printed in a corner of the square, about one of its lights: `"across"` at the top right, `"down"` at the bottom left, or
+  `["across", "down"]`, both (Listener 1917; the preamble says what they mean). `{"x": 2, "y": 0, "dots": ["across"]}` is typed `3 dot across` in that file, and
+  `3 dot down` and `3 dot across down` the others. The square is in a light that way, and prints no `text`, whose corner is the same. A square may have more than one of
   these keys, and is then not outlined. All of these are white squares. A black
   square with something printed in it (an arrow in a corner) says so with
-  `black: true`, always has a `text` and is never `shaded`, stroked or circled:
+  `black: true`, always has a `text` and is never `shaded`, stroked, circled or dotted:
   `{"x": 0, "y": 0, "text": "↘", "black": true}`. Headings that name zones
   of the grid have no key: they go in the `preamble` as printed.
 - `clueGroups` is the page's own headings over its clues, where they are not a

@@ -149,8 +149,8 @@ def off_board(entry, cols, rows):
     return None
 
 
-def crossing_nothing(puzzle, entries):
-    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
+def ways_through(puzzle, entries):
+    """{(x, y): {"across", "down"}}: which ways the lights of `puzzle`, its `entries` and unclued ones, run through each square."""
     # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
     ways = defaultdict(set)
     for light in puzzle.get("unclued") or []:
@@ -161,6 +161,12 @@ def crossing_nothing(puzzle, entries):
     for entry in entries:
         for at in groups.cells(entry):
             ways[at].add(entry["direction"])
+    return ways
+
+
+def crossing_nothing(puzzle, entries):
+    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
+    ways = ways_through(puzzle, entries)
     return {entry_id(e) for e in entries if e["length"] > 1 and all(ways[at] == {e["direction"]} for at in groups.cells(e))}
 
 

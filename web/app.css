@@ -596,6 +596,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   stroke: var(--cellfg); stroke-width: 1px;
 }
 .cell.sel .stroke { stroke: #1a1a1a; }
+/* A small solid dot in a corner of the square, in tenths of it. */
+.cell .stroke.dots { stroke-width: 1.4; stroke-linecap: round; }
 /* A bar between a square and the one behind it in the next layer of a cube (`throughBars`). */
 .cell .stroke.through-bar { stroke-width: 3px; }
 /* The square that meets the cursor's when a net is folded (`edgesMatch`). */

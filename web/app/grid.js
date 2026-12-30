@@ -36,15 +36,16 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   const shown = (x, y) => !!(S.cells[y] && S.cells[y][x]) || !!(S.P.blank && S.P.blank[y][x] === "s")
     || (S.P.marked || []).some((m) => m.text && !m.black && m.x === x && m.y === y) || !!(S.P.startHidden && S.P.squareLabels[y][x]);
 
-  // What is marked in one square: a text, a line across it, a circle. Drawn as SVG, not a background, so
+  // What is marked in one square: a text, a line across it, a circle, a dot in the top right corner or the bottom left. Drawn as SVG, not a background, so
   // that it prints.
-  export function signHtml({ text, stroke, circle }) {
+  export function signHtml({ text, stroke, circle, dots }) {
     const [x1, y1, x2, y2] = stroke ? STROKES[stroke].line : [];
     return (text ? `<span class="mark">${esc(text)}</span>` : "") +
       (stroke ? `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
         `aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>` : "") +
       (circle ? `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
-        `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
+        `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "") +
+      (dots ? `<svg class="stroke dots" viewBox="0 0 10 10" aria-hidden="true"><path d="${dots.map((way) => (way === "across" ? "M8.2 1.1h0" : "M1.6 8.1h0")).join("")}"/></svg>` : "");
   }
 
   // The most columns of a grid in several diagrams, or with a second one beside it (`annex`), that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
@@ -165,7 +166,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           span.className = "letter";
           div.appendChild(span);
           if (S.P.throughBars && S.P.throughBars[y][x] === "t") div.insertAdjacentHTML("beforeend", THROUGH_BAR);
-          div.insertAdjacentHTML("beforeend", signHtml({ text: c.mark, stroke: c.stroke, circle: c.circle && !board }));
+          div.insertAdjacentHTML("beforeend", signHtml({ text: c.mark, stroke: c.stroke, circle: c.circle && !board, dots: c.dots }));
           c.el = div;
           const tapped = (at) => {
             // The squares keep a tap from moving the focus, so a box of the page's (`data-square`, figures.js) lets go here:

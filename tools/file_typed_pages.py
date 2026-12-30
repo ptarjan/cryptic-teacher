@@ -6203,16 +6203,17 @@ def listed_light(clue, label):
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
 #: along the rows from 1, commas between: `12` is outlined, `12 "*"` has that printed in it, `12 shaded` is shaded,
 #: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it, `12 stroke \` (or `/`, or `|` and `-` through
-#: its middle) has a line printed across it, `12 stroke \ split` one whose halves take a letter each, `12 circle` a circle printed in it.
+#: its middle) has a line printed across it, `12 stroke \ split` one whose halves take a letter each, `12 circle` a circle printed in it,
+#: `12 dot across` a small solid dot in its top right corner, `12 dot down` in its bottom left one, `12 dot across down` both.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
-MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/|-])(\s+split)?)?(?:\s+(circle))?\s*(?:,|$)')
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/|-])(\s+split)?)?(?:\s+(circle))?(?:\s+dot(\s+across)?(\s+down)?(?<!dot))?\s*(?:,|$)')
 
 
 def read_marks(squares):
-    """{square number: its `text`, `shaded`, `black`, `stroke`, `split` and `circle` keys} of one row's `squares`; ValueError where it is
+    """{square number: its `text`, `shaded`, `black`, `stroke`, `split`, `circle` and `dots` keys} of one row's `squares`; ValueError where it is
     not such a list."""
     out, at = {}, 0
     while at < len(squares):
@@ -6220,7 +6221,8 @@ def read_marks(squares):
         if not m or int(m[1]) in out:
             raise ValueError(f"not a list of marked squares, each once: {squares!r}")
         out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({m[3]: True} if m[3] else {}),
-                          **({"stroke": m[4]} if m[4] else {}), **({"split": True} if m[5] else {}), **({"circle": True} if m[6] else {})}
+                          **({"stroke": m[4]} if m[4] else {}), **({"split": True} if m[5] else {}), **({"circle": True} if m[6] else {}),
+                          **({"dots": [way for way, said in (("across", m[7]), ("down", m[8])) if said]} if m[7] or m[8] else {})}
         at = m.end()
     return out
 
