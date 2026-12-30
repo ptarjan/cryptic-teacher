@@ -292,8 +292,9 @@ the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` lin
 "cardinal"}` (left, right, up or down, on at the opposite edge), `{"way": "straight"}` (the same in any of eight directions, Listener 3363) or `{"way": "touching"}` (from square to touching square; through the sides
 that have no bar, where the page prints `bars`: Listener 2448, a maze) is what the page says of
 a line's squares after its number, and a solved line is held to it. `{"way": "stairs"}` is right one square and down
-one in turn, right first, not past an edge. `true` says none: its letters are filed from the printed solution, or
-from a solve that proves the way, every line reading from its number by exactly one of `straight` and `stairs` and
+one in turn, right first, not past an edge, and `{"way": "diagonal"}` along any diagonal, as a bishop moves, not past an edge
+(Listener 2951). `true` says none: its letters are filed from the printed solution, or
+from a solve that proves the way, every line reading from its number by exactly one of `straight`, `stairs` and `diagonal` (the last where every line is one) and
 the lines crossing as much as once each, which `apply_solution.py` then writes (never `touching`, which bends
 wherever the solve's own letters suit it), or from a solve that gives each line's `path` ("0,0 1,1 2,2": column and row, from
 0, of the square of each letter), which stays on the line in the file. `{"way": "path"}` is the same where the page says a line

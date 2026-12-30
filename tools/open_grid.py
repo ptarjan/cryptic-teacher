@@ -21,8 +21,8 @@ import ring_lights
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-#: `cardinal` runs in the four of them across and down, `straight` in any of the eight.
-WAYS = ("cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
+#: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
+WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
@@ -34,9 +34,9 @@ CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
 CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
-PROVABLE = ("straight", "stairs")
+PROVABLE = ("straight", "stairs", "diagonal")
 #: The ways that lay an answer along one of its `runs`.
-RUNS = ("cardinal", "straight", "stairs")
+RUNS = ("cardinal", "straight", "stairs", "diagonal")
 #: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
@@ -70,12 +70,15 @@ def row_entries(rows):
 
 def runs(way, start, n, size):
     """The squares of every line of `n` letters from the square `start` of a `size` (cols, rows) grid, in the order of its
-    letters: straight on at the opposite edge in four directions (`cardinal`) or eight (`straight`), or right one square
-    and down one in turn (`stairs`, which stops at an edge)."""
+    letters: straight on at the opposite edge in four directions (`cardinal`) or eight (`straight`), or, stopping at an
+    edge, right one square and down one in turn (`stairs`) or as a bishop moves (`diagonal`, Listener 2951)."""
     (x, y), (cols, rows) = start, size
     if way == "stairs":     # right first: k // 2 squares down and the rest of k to the right after k steps
         run = [(x + k - k // 2, y + k // 2) for k in range(n)]
         return [run] if all(inside(sq, size) for sq in run) else []
+    if way == "diagonal":
+        lines = [[(x + k * dx, y + k * dy) for k in range(n)] for dx, dy in STEPS if dx * dy]
+        return [run for run in lines if inside(run[-1], size)]
     return [[((x + k * dx) % cols, (y + k * dy) % rows) for k in range(n)]
             for dx, dy in STEPS if way == "straight" or not dx * dy]
 
@@ -530,14 +533,17 @@ def crossed_faults(puzzle, letters):
 
 def proved_way(puzzle):
     """The way of a solved `openGrid` that says none: the one of PROVABLE by which every line reads from its number, where
-    the lines cross as much as once each. None where no way fits, both do, a letter or an answer is missing, or the lines
-    cross too little to check one another."""
+    the lines cross as much as once each. Lines that are all `diagonal` are `straight` too, and the narrower way is theirs.
+    None where no way fits, two others do, a letter or an answer is missing, or the lines cross too little to check one
+    another."""
     lines = [item.get("solution") for _, item in off_grid(puzzle)]
     if way_of(puzzle) or not lines or not all(lines) \
             or any(len(e.get("solution") or "") != e["length"] for e in puzzle["entries"]) \
             or sum(map(len, lines)) - sum(e["length"] for e in puzzle["entries"]) < len(lines):
         return None
     fits = [way for way in PROVABLE if not faults({**puzzle, "openGrid": {"way": way}})]
+    if "diagonal" in fits:
+        fits = [way for way in fits if way != "straight"]
     return fits[0] if len(fits) == 1 else None
 
 

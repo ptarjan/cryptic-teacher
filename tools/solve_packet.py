@@ -135,6 +135,7 @@ OPEN_WAYS = {
     "straight": "Each answer reads in one straight line, in any of the eight directions, from the square of its number, on at "
                 "the opposite edge.",
     "stairs": "Each answer reads from the square of its number one square right, then one down, and so on in turn.",
+    "diagonal": "Each answer reads along a diagonal, as a bishop moves, up or down from the square of its number, not past an edge.",
     "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",

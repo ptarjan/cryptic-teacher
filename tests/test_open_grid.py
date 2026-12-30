@@ -278,6 +278,37 @@ def test_stairs_go_right_then_down_and_a_solve_can_prove_them():
     assert open_grid.proved_way(apart) is None
 
 
+def bishops(way, rows=("CXRX", "XATO", "AXTX", "XIOE")):
+    names = [["1", "", "2", ""], ["", "", "", ""], ["3", "", "", ""], ["", "", "", "4"]]
+    lines = ("CATE", "RAA", "AAR", "ETAC", "IT")
+    names[3][1] = "5"
+    return {"dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "openGrid": {"way": way} if way else True,
+            "looseClues": True, "squareLabels": names,
+            "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["...."] * 4), rows)],
+            "offGrid": [{"label": str(n), "clue": {}, "solution": answer} for n, answer in enumerate(lines, 1)]}
+
+
+def test_bishops_go_along_diagonals_and_not_past_an_edge():
+    assert open_grid.faults(bishops("diagonal")) == []
+    assert open_grid.runs("diagonal", (0, 0), 4, (4, 4)) == [[(0, 0), (1, 1), (2, 2), (3, 3)]]
+    assert open_grid.runs("diagonal", (1, 0), 4, (4, 4)) == []      # `straight` goes on at the opposite edge
+    assert sorted(run[1] for run in open_grid.runs("diagonal", (1, 1), 2, (4, 4))) == [(0, 0), (0, 2), (2, 0), (2, 2)]
+    across = bishops("diagonal")
+    across["offGrid"][0]["solution"] = "CXRX"
+    assert open_grid.faults(across) == ["openGrid: 1: CXRX does not read from its number in the grid"]
+
+
+def test_a_solve_whose_lines_are_all_diagonal_proves_that_way():
+    crossed = bishops(None)
+    assert open_grid.proved_way(crossed) is None                    # five lines that share too few squares
+    again = {str(n): item for n, item in enumerate(crossed["offGrid"], 1)}
+    crossed["offGrid"] = [*again.values()] * 4                      # sixty-four letters over sixteen squares
+    assert open_grid.proved_way(crossed) == "diagonal"
+    one = bishops(None)
+    one["offGrid"] = [*again.values()] * 4 + [{"label": "1", "clue": {}, "solution": "CXRX"}]
+    assert open_grid.proved_way(one) == "straight"
+
+
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
     assert open_grid.value_letter("PUSHCARTFIVE") == "L"       # the page's own example, 64 x 42 / 42
     assert open_grid.value_letter("HEDONISTFLAN") is None and open_grid.value_letter("PUSHCART") is None

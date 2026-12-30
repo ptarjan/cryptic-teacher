@@ -328,7 +328,7 @@
    ]
   },
   "openGrid": {
-   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `cardinal` (left, right, up or down) or `straight` (any of eight directions), on at the opposite edge, `stairs`, right one square and down one in turn, not past an edge, or from square to `touching` square; `plain` is a grid with no number printed, whose answers run across or down as their list's heading says (an Azed Carte Blanche), `either` one whose list does not say which way, and `string` one whose rows join on to one another, and its columns (Listener 3042); on a `value` page a line's answers, the one of eight letters before the one of four, are entered as the one letter their numbers work out to, in the square of the line's number. `quadrangle`, `reflect`, `snooker` and `split` are the rules of one page each (tools/open_grid.py layings); on a `points` or `path` page, and one with no way (`true`), each solved line states its `path`. Only with `lightPaths` line and `looseClues`.",
+   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `cardinal` (left, right, up or down) or `straight` (any of eight directions), on at the opposite edge, `stairs`, right one square and down one in turn, not past an edge, `diagonal`, as a bishop moves, not past an edge, or from square to `touching` square; `plain` is a grid with no number printed, whose answers run across or down as their list's heading says (an Azed Carte Blanche), `either` one whose list does not say which way, and `string` one whose rows join on to one another, and its columns (Listener 3042); on a `value` page a line's answers, the one of eight letters before the one of four, are entered as the one letter their numbers work out to, in the square of the line's number. `quadrangle`, `reflect`, `snooker` and `split` are the rules of one page each (tools/open_grid.py layings); on a `points` or `path` page, and one with no way (`true`), each solved line states its `path`. Only with `lightPaths` line and `looseClues`.",
    "anyOf": [
     {
      "const": true
@@ -339,7 +339,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips"]
       }
      }
     }
