@@ -312,6 +312,7 @@ KEY_TAGS = {
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
+        "path": NO_TAG + "where a solve found the line; its puzzle is `winding` by its openGrid",
     },
 }
 
