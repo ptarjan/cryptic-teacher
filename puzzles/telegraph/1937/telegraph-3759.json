@@ -15,8 +15,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "37 entries, 70 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "STATUE",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "TACKLE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TARGET",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CONCAVE",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "RANCID",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "AREA",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PURSE",
+    "sure": 93,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "CLASP",
+    "sure": 82,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "INDIA",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "RICE",
+    "sure": 93,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "GARLAND",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CONTEMPLATION",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "TINDER",
+    "sure": 98,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "MIDWAY",
+    "sure": 94,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "ORCHID",
+    "sure": 96,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "DRAWBACK",
+    "sure": 98,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "ATHLETIC",
+    "sure": 92,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "MARKER",
+    "sure": 91,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +127,12 @@
    "clue": {
     "text": "This ally is not outside",
     "enumeration": "6"
+   },
+   "solution": "INTERN",
+   "annotationWithheld": {
+    "why": "'This ally is not outside': INTERN + ALLY makes INTERNALLY (not outside), so every word is wordplay and no word defines INTERN",
+    "clue": "This ally is not outside",
+    "answer": "INTERN"
    }
   },
   {
@@ -42,6 +146,48 @@
    "clue": {
     "text": "This part of the body would be less coarse without the fourth letter",
     "enumeration": "6"
+   },
+   "solution": "FINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This part of the body",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 43,
+       "note": "without tells you one letter is missing from the word being described, so it has to be put back in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would be less coarse",
+       "at": 22,
+       "gives": "FINER",
+       "note": "less coarse means finer, as of sand or cloth"
+      },
+      {
+       "words": "the fourth letter",
+       "at": 51,
+       "gives": "G",
+       "note": "the clue does not say which letter this is, only its place; G is the one that fits there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's body would seem more refined if a certain letter were lost.",
+     "walkthrough": "The clue is built back to front: it describes what the answer becomes when it loses a letter, so you restore that letter to get the answer.",
+     "definitionFit": "One of the five digits on a hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coarse"
+    }
    }
   },
   {
@@ -55,6 +201,12 @@
    "clue": {
     "text": "A reformed slayer",
     "enumeration": "6"
+   },
+   "solution": "RELAYS",
+   "annotationWithheld": {
+    "why": "'A reformed slayer': RELAYS is an anagram of 'slayer', signalled by 'reformed', and no word defines RELAYS",
+    "clue": "A reformed slayer",
+    "answer": "RELAYS"
    }
   },
   {
@@ -68,6 +220,35 @@
    "clue": {
     "text": "Perhaps a brazen image",
     "enumeration": "6"
+   },
+   "solution": "STATUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps a brazen image",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps a brazen image",
+       "at": 0,
+       "note": "brazen has an old literal sense, made of brass, as well as its everyday sense of shameless"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is showing the world a shamelessly bold public face.",
+     "walkthrough": "'Perhaps' marks an example: brass is only one of the materials such an image can be made from.",
+     "definitionFit": "A sculpted figure is an image, and it may well be cast in brass or bronze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "brazen"
+    }
    }
   },
   {
@@ -81,6 +262,31 @@
    "clue": {
     "text": "Gear that should be low in one sport at least",
     "enumeration": "6"
+   },
+   "solution": "TACKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gear",
+      "at": 0,
+      "meaning": "equipment for a job or hobby, such as an angler's"
+     },
+     {
+      "text": "should be low in one sport at least",
+      "at": 10,
+      "meaning": "in rugby a player is taught to bring an opponent down by the legs, not by the neck"
+     }
+    ],
+    "explanation": {
+     "surface": "A driver or cyclist is advised to pick a low gear for a certain sport.",
+     "walkthrough": "'Low' and 'gear' together suggest driving; the sport is rugby, where grabbing an opponent too high is dangerous and penalised.",
+     "definitionFit": "Fishing equipment goes by this name, and so does the rugby challenge that ought to be made below the shoulders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Gear"
+    }
    }
   },
   {
@@ -94,6 +300,33 @@
    "clue": {
     "text": "A butt",
     "enumeration": "6"
+   },
+   "solution": "TARGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A butt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A butt",
+       "at": 0,
+       "note": "butt has several senses: a cask, a goat's shove, a cigarette end, and the thing that archers or mockers aim at"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The difficulty is only in choosing the right sense of a short word: here it is something aimed at, by arrows or by jokes.",
+     "definitionFit": "The butt of a joke is the person it is aimed at, and archers' butts are what they shoot at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "butt"
+    }
    }
   },
   {
@@ -107,6 +340,35 @@
    "clue": {
     "text": "A depression may be, but bosses are not",
     "enumeration": "7"
+   },
+   "solution": "CONCAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A depression may be, but bosses are not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A depression may be, but bosses are not",
+       "at": 0,
+       "note": "a depression can be a dip in a surface, and a boss can be a raised stud, as on the middle of a shield"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard times may come in an economic slump, but employers never suffer.",
+     "walkthrough": "The surface is about slumps and employers; the real subject is the shape of surfaces, one sinking in and the other bulging out.",
+     "definitionFit": "It describes a surface that curves inwards, as a hollow does and a protruding stud does not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bosses"
+    }
    }
   },
   {
@@ -120,6 +382,41 @@
    "clue": {
     "text": "Lo wrath flows on the Continent",
     "enumeration": "5"
+   },
+   "solution": "LOIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flows on the Continent",
+      "at": 9,
+      "note": "the phrase stands for something that flows in mainland Europe"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lo",
+       "at": 0,
+       "gives": "LO"
+      },
+      {
+       "words": "wrath",
+       "at": 3,
+       "gives": "IRE",
+       "note": "wrath and ire both mean anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Behold, anger is spreading across Europe.",
+     "walkthrough": "'Flows' looks like what the wrath is doing, but it points to a river. The Continent is a British name for mainland Europe.",
+     "definitionFit": "It is the longest river in France, so it flows on the European mainland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flows"
+    }
    }
   },
   {
@@ -133,6 +430,12 @@
    "clue": {
     "text": "Roundabout, with calamitous heart",
     "enumeration": "8"
+   },
+   "solution": "INDIRECT",
+   "annotationWithheld": {
+    "why": "'Roundabout, with calamitous heart': 'calamitous' gives DIRE at the heart of INDIRECT, but no clue word gives the outside letters IN and CT",
+    "clue": "Roundabout, with calamitous heart",
+    "answer": "INDIRECT"
    }
   },
   {
@@ -146,6 +449,34 @@
    "clue": {
     "text": "No epithet for the best butter",
     "enumeration": "6"
+   },
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No epithet for the best butter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No epithet for the best butter",
+       "at": 0,
+       "note": "an epithet is a describing word, so think of one that nobody could apply to butter in good condition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is failing to find words fine enough to praise a superb butter.",
+     "walkthrough": "It sounds like praise beyond words, but it asks for an adjective that good butter never earns.",
+     "definitionFit": "Butter that has gone off, with a stale smell and taste, is described this way, so the best butter never is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "epithet"
+    }
    }
   },
   {
@@ -159,6 +490,43 @@
    "clue": {
     "text": "Stuff insect with distinguishing stripes",
     "enumeration": "8"
+   },
+   "solution": "SERGEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with distinguishing stripes",
+      "at": 13,
+      "note": "the phrase stands for a person with such stripes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stuff",
+       "at": 0,
+       "gives": "SERGE",
+       "note": "stuff is an old word for woven cloth, and serge is a hard-wearing kind used for uniforms"
+      },
+      {
+       "words": "insect",
+       "at": 6,
+       "gives": "ANT",
+       "note": "an ant is a small insect that lives in colonies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A taxidermist is told to preserve a striped insect, perhaps a wasp.",
+     "walkthrough": "'Stuff' looks like an order to a taxidermist, and the stripes seem to belong to a wasp; they are on a uniform sleeve.",
+     "definitionFit": "This army or police rank is shown by three chevrons worn on the sleeve."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stuff"
+    }
    }
   },
   {
@@ -172,6 +540,30 @@
    "clue": {
     "text": "This part of a house may be of any extent",
     "enumeration": "4"
+   },
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This part of a house",
+      "at": 0,
+      "meaning": "in British town houses, the sunken yard in front of the basement"
+     },
+     {
+      "text": "may be of any extent",
+      "at": 21,
+      "meaning": "a measure of surface, which can be large or small"
+     }
+    ],
+    "explanation": {
+     "surface": "One portion of a house can be built as large or small as you like.",
+     "walkthrough": "The house sense is chiefly British: the railed-off space below street level that gives light and access to the basement.",
+     "definitionFit": "It names the sunken court outside a basement, and also the size of any surface, great or small."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extent"
+    }
    }
   },
   {
@@ -185,6 +577,12 @@
    "clue": {
     "text": "This range is set out again",
     "enumeration": "4"
+   },
+   "solution": "REAR",
+   "annotationWithheld": {
+    "why": "'This range is set out again': REAR + RANGE makes REARRANGE (set out again), so every word is wordplay and no word defines REAR",
+    "clue": "This range is set out again",
+    "answer": "REAR"
    }
   },
   {
@@ -198,6 +596,40 @@
    "clue": {
     "text": "Each provides a hurt",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hurt",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "provides",
+       "at": 5,
+       "note": "provides says the letters supply something else, so they are to be made into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Each",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every one of them causes an injury.",
+     "walkthrough": "'Provides' is a gentle signal: it means the four letters beside it can be used to make another word.",
+     "definitionFit": "A hurt, as a noun, is a pain, especially a dull and lasting one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Each"
+    }
    }
   },
   {
@@ -211,6 +643,12 @@
    "clue": {
     "text": "\"Covert in spite\" (anag.)",
     "enumeration": "13"
+   },
+   "solution": "INTROSPECTIVE",
+   "annotationWithheld": {
+    "why": "'\"Covert in spite\" (anag.)': only anagram fodder and its label, and no word defines INTROSPECTIVE",
+    "clue": "\"Covert in spite\" (anag.)",
+    "answer": "INTROSPECTIVE"
    }
   },
   {
@@ -224,6 +662,12 @@
    "clue": {
     "text": "When this I sing some administrators are busy",
     "enumeration": "5"
+   },
+   "solution": "ORGAN",
+   "annotationWithheld": {
+    "why": "'When this I sing some administrators are busy': ORGAN + I SING makes ORGANISING (what administrators do), and no word defines ORGAN",
+    "clue": "When this I sing some administrators are busy",
+    "answer": "ORGAN"
    }
   },
   {
@@ -237,6 +681,35 @@
    "clue": {
     "text": "This is carried unanimously by the ladies",
     "enumeration": "5"
+   },
+   "solution": "PURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is carried unanimously by the ladies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is carried unanimously by the ladies",
+       "at": 0,
+       "note": "a motion is carried when it is voted through, but carried can also mean simply held in the hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a women's meeting, a motion passes without a single vote against.",
+     "walkthrough": "The language is that of a committee vote; take 'carried' literally and think of an everyday object that every lady has with her.",
+     "definitionFit": "It is the small bag for money that women of the day all had with them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
    }
   },
   {
@@ -250,6 +723,35 @@
    "clue": {
     "text": "This may apply the closure to 16 down",
     "enumeration": "5"
+   },
+   "solution": "CLASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may apply the closure to 16 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may apply the closure to 16 down",
+       "at": 0,
+       "note": "the closure is a parliamentary device for ending a debate, but it can also mean the plain act of shutting something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parliamentary procedure may cut short the debate on another motion.",
+     "walkthrough": "It carries on the meeting-room language of the clue it refers to; the closure here is a physical fastening.",
+     "definitionFit": "It is the metal catch that snaps a small money bag shut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "closure"
+    }
    }
   },
   {
@@ -263,6 +765,33 @@
    "clue": {
     "text": "Somewhere east of Suez",
     "enumeration": "5"
+   },
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somewhere east of Suez",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Somewhere east of Suez",
+       "at": 0,
+       "note": "the phrase echoes Kipling's poem 'Mandalay', and in British use it meant the Empire's lands beyond the Suez Canal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier longs to be shipped off to the distant East.",
+     "walkthrough": "The words recall Kipling's line 'Ship me somewheres east of Suez'. The clue is a broad description, so the crossing letters choose the country.",
+     "definitionFit": "This country lies beyond the Suez Canal on the sea route from Britain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -276,6 +805,12 @@
    "clue": {
     "text": "Mostly a tidy town, in Wales",
     "enumeration": "5"
+   },
+   "solution": "NEATH",
+   "annotationWithheld": {
+    "why": "'Mostly a tidy town, in Wales': 'tidy' gives NEAT, which is most of NEATH, but no clue word gives the final H",
+    "clue": "Mostly a tidy town, in Wales",
+    "answer": "NEATH"
    }
   },
   {
@@ -289,6 +824,12 @@
    "clue": {
     "text": "This bard housed a killer",
     "enumeration": "4"
+   },
+   "solution": "SCAB",
+   "annotationWithheld": {
+    "why": "'This bard housed a killer': SCAB + BARD makes SCABBARD (which housed a sword), so every word is wordplay and no word defines SCAB",
+    "clue": "This bard housed a killer",
+    "answer": "SCAB"
    }
   },
   {
@@ -302,6 +843,33 @@
    "clue": {
     "text": "Food from 18 down?",
     "enumeration": "4"
+   },
+   "solution": "RICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food from 18 down?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Food from 18 down?",
+       "at": 0,
+       "note": "the number sends you to another answer, a place, so think of a staple crop grown and eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what there is to eat from a neighbouring part of the grid.",
+     "walkthrough": "Solve the other clue first. The question mark admits that this is just one example of what comes from there.",
+     "definitionFit": "It is a grain grown in paddy fields, and a staple of the country the other clue describes."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -315,6 +883,35 @@
    "clue": {
     "text": "A blooming decoration for the May Queen",
     "enumeration": "7"
+   },
+   "solution": "GARLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blooming decoration for the May Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A blooming decoration for the May Queen",
+       "at": 0,
+       "note": "blooming is a mild British swear word, but it can also be taken literally, as being in flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody grumbles about the wretched finery put on a village beauty.",
+     "walkthrough": "The May Queen is the girl crowned with flowers at an English village's May Day festival. 'Blooming' is meant literally.",
+     "definitionFit": "It is a wreath of flowers, just what is placed on the girl chosen to preside on May Day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -328,6 +925,12 @@
    "clue": {
     "text": "Form of chain",
     "enumeration": "5"
+   },
+   "solution": "CHINA",
+   "annotationWithheld": {
+    "why": "'Form of chain': CHINA is an anagram of 'chain', signalled by 'Form of', and no word defines CHINA",
+    "clue": "Form of chain",
+    "answer": "CHINA"
    }
   },
   {
@@ -341,6 +944,53 @@
    "clue": {
     "text": "This part of England would not have any population if the third letter went",
     "enumeration": "7"
+   },
+   "solution": "NORFOLK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This part of England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 51,
+       "note": "if sets up a supposed change to the finished word, which you have to undo to get back to it"
+      },
+      {
+       "text": "went",
+       "at": 71,
+       "note": "went tells you one letter is missing from the phrase being described, so it has to be put back in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would not have any population",
+       "at": 21,
+       "gives": "NOFOLK",
+       "note": "a place without population has no folk"
+      },
+      {
+       "words": "the third letter",
+       "at": 54,
+       "gives": "R",
+       "note": "the clue does not say which letter this is, only its place; R is the one that fits there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A region of England would be deserted if a certain letter disappeared.",
+     "walkthrough": "The clue works backwards from what the answer becomes when it loses a letter. The result is two words, saying that nobody lives there.",
+     "definitionFit": "It is a county in East Anglia, on the North Sea coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -354,6 +1004,33 @@
    "clue": {
     "text": "Just thinking",
     "enumeration": "13"
+   },
+   "solution": "CONTEMPLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just thinking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just thinking",
+       "at": 0,
+       "note": "just can mean fair, but it can also mean merely, so this is thinking and doing nothing else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Just' might suggest a fair-minded judge; here it means 'only', the thought that is not accompanied by any action.",
+     "definitionFit": "It is quiet, prolonged reflection, thought pursued for its own sake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -367,6 +1044,35 @@
    "clue": {
     "text": "This had its uses in the matchless old days",
     "enumeration": "6"
+   },
+   "solution": "TINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This had its uses in the matchless old days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This had its uses in the matchless old days",
+       "at": 0,
+       "note": "matchless usually means without equal, but it can also be read literally, as having no matches to strike"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks back fondly on the incomparable days of the past.",
+     "walkthrough": "'Matchless' sounds like nostalgia for a golden age; it means the time before matches were invented.",
+     "definitionFit": "It is the dry material that caught the spark from flint and steel before friction matches existed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matchless"
+    }
    }
   },
   {
@@ -380,6 +1086,35 @@
    "clue": {
     "text": "Only half there",
     "enumeration": "6"
+   },
+   "solution": "MIDWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only half there",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only half there",
+       "at": 0,
+       "note": "the phrase usually describes someone not very bright, but it can be taken literally about a journey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being described as rather dim or absent-minded.",
+     "walkthrough": "It sounds like a remark about someone's wits; read it as a traveller's report, with as much road ahead as behind.",
+     "definitionFit": "At this point on a journey, half the distance has been covered and half remains."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "there"
+    }
    }
   },
   {
@@ -393,6 +1128,40 @@
    "clue": {
     "text": "By no means like hot ale mixture",
     "enumeration": "6"
+   },
+   "solution": "LOATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By no means like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 25,
+       "note": "a mixture is things stirred together, so the letters are to be jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hot ale",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is nothing at all like a warm, spiced beer.",
+     "walkthrough": "'Like' looks like a comparison with the drink, but it is a verb, and 'by no means' turns it into its opposite.",
+     "definitionFit": "To dislike something intensely is to be very far from liking it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -406,6 +1175,41 @@
    "clue": {
     "text": "May commemorate some confused battle perhaps",
     "enumeration": "6"
+   },
+   "solution": "TABLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May commemorate some confused battle perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 21,
+       "note": "confused means thrown into disorder, so the letters are to be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "battle",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A memorial may recall a chaotic military engagement.",
+     "walkthrough": "The whole clue describes the answer, while its middle words also supply the letters.",
+     "definitionFit": "An inscribed slab or plaque on a wall may serve as a memorial to a battle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {
@@ -419,6 +1223,32 @@
    "clue": {
     "text": "Flower",
     "enumeration": "6"
+   },
+   "solution": "ORCHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flower",
+       "at": 0,
+       "note": "in crosswords this word can mean a river, something that flows, but here it has its ordinary garden sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain description with no letter play, so it depends on the crossing letters. A practised solver may waste time looking for a river.",
+     "definitionFit": "It is a plant prized for its showy, often exotic blooms."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -432,6 +1262,12 @@
    "clue": {
     "text": "To mystify would be wild in this",
     "enumeration": "4"
+   },
+   "solution": "BEER",
+   "annotationWithheld": {
+    "why": "'To mystify would be wild in this': WILD in BEER makes BEWILDER (to mystify), so every word is wordplay and no word defines BEER",
+    "clue": "To mystify would be wild in this",
+    "answer": "BEER"
    }
   },
   {
@@ -445,6 +1281,12 @@
    "clue": {
     "text": "A bit of complex tracery",
     "enumeration": "5"
+   },
+   "solution": "EXTRA",
+   "annotationWithheld": {
+    "why": "'A bit of complex tracery': EXTRA is hidden in 'complex tracery', signalled by 'A bit of', and no word defines EXTRA",
+    "clue": "A bit of complex tracery",
+    "answer": "EXTRA"
    }
   },
   {
@@ -458,6 +1300,35 @@
    "clue": {
     "text": "Artistic disadvantage of not having a front view?",
     "enumeration": "8"
+   },
+   "solution": "DRAWBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artistic disadvantage of not having a front view?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artistic disadvantage of not having a front view?",
+       "at": 0,
+       "note": "an artist who cannot see the front of a sitter has only the other side to sketch, and the answer's two halves describe that task"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter complains of a poor seat from which to see the subject.",
+     "walkthrough": "Split the answer in two and it says what the artist is forced to do; joined up, it is an ordinary word for a disadvantage.",
+     "definitionFit": "It means a disadvantage or snag, and its parts suggest sketching a sitter from behind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Artistic"
+    }
    }
   },
   {
@@ -471,6 +1342,12 @@
    "clue": {
     "text": "English town",
     "enumeration": "6"
+   },
+   "solution": "STROUD",
+   "annotationWithheld": {
+    "why": "'English town': a bare description with no wordplay, probably cut short; the crossings _T_O_D fit STROUD and STROOD equally, so nothing in the clue decides the answer",
+    "clue": "English town",
+    "answer": "STROUD"
    }
   },
   {
@@ -484,6 +1361,35 @@
    "clue": {
     "text": "One may make this progress by leaps and bounds",
     "enumeration": "8"
+   },
+   "solution": "ATHLETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may make this progress by leaps and bounds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may make this progress by leaps and bounds",
+       "at": 0,
+       "note": "the idiom means very rapid improvement, but leaps and bounds can also be real jumps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is improving at a remarkable rate.",
+     "walkthrough": "Take the idiom literally: progress made by actually jumping. The word wanted is an adjective describing such progress.",
+     "definitionFit": "Progress made by real running and jumping is of a physically vigorous, sporting kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaps"
+    }
    }
   },
   {
@@ -497,6 +1403,35 @@
    "clue": {
     "text": "Rifles, or cannons, may keep him busy",
     "enumeration": "6"
+   },
+   "solution": "MARKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rifles, or cannons, may keep him busy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Rifles, or cannons, may keep him busy",
+       "at": 0,
+       "note": "rifles are fired at a shooting range, and a cannon is also a scoring stroke in billiards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier or gunsmith has his hands full with weapons.",
+     "walkthrough": "The guns belong to two different pastimes: in billiards a cannon is a shot in which the cue ball hits both other balls.",
+     "definitionFit": "He records the scores, either at a rifle range or at a billiard table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cannons"
+    }
    }
   }
  ]
