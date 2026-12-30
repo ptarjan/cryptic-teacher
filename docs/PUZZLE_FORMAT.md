@@ -681,7 +681,8 @@ filed, and the expression cannot write one. The tree, in brief:
   (two definitions and no wordplay, in a clue that hides the answer across words or holds
   its letters in a run of whole words: parse it) and `spelling.unsaid` (an answer with an
   apostrophe or accent and no `spelling`; the known ones are in
-  `tools/data/lexicons/spellings.json`, which `tools/build_spellings.py` extends).
+  `tools/data/lexicons/spellings.json`, which `tools/build_spellings.py` extends; one whose
+  letters are also a plain word, 'SNAILS or WE'RE, is asked for only where the prose writes it).
   A run's own `annotate_check` reports every one as an error, and so do
   `tools/push_checks.py` and CI
   (the grace window that once let a finding with no allowance through is gone).

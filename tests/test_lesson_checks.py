@@ -48,6 +48,17 @@ check("a phrase that counts more words than the enumeration is not one", None,
       L.spelling_unsaid(prose("I'm port"), "IMPORT", "6"))
 check("a known two-word spelling is not wanted by a one-word enumeration", None,
       L.spelling_unsaid(prose("a plain word"), "IMPATIENT", "9"))
+check("a plain word is not asked for the apostrophe of another word with its letters (listener-1124 SNAILS)", None,
+      L.spelling_unsaid(prose("Helicidae are land snails"), "SNAILS", "6"))
+check("a quoted plain word is not the oath", None, L.spelling_unsaid(prose("the word 'snails' is meant"), "SNAILS", "6"))
+check("the oath is still asked for its apostrophe where the prose writes it", "'SNAILS",
+      L.spelling_unsaid(prose("The old oath ’snails is short for God's nails"), "SNAILS", "6"))
+check("a contraction whose letters are no plain word is asked for it whatever the prose says", "WASN'T",
+      L.spelling_unsaid(prose("a plain word"), "WASNT", "5"))
+check("an accent is asked for whatever the prose says", "FLÂNEUR", L.spelling_unsaid(prose("an idler"), "FLANEUR", "7"))
+check("the known spellings that share their letters with a plain word",
+      ["BUTCHER'S", "'SNAILS", "WE'RE"], [s for s in ("BUTCHER'S", "'SNAILS", "WE'RE", "DON'T", "O'CLOCK", "BULL'S-EYE",
+                                                        "TEACHER'S PET", "FLÂNEUR") if L.two_words(s)])
 check("an unaccented answer with nothing to say is fine", None, L.spelling_unsaid(prose("a plain word"), "PLAIN"))
 
 spellings = L.known_spellings()

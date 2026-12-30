@@ -11,6 +11,7 @@ own ratchet field:
     (SPELLING_UNSAID).
 """
 import functools
+import gzip
 import json
 import re
 import unicodedata
@@ -152,6 +153,30 @@ def known_spellings():
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+@functools.lru_cache(maxsize=None)
+def _dictionary():
+    """The words of WordNet (tools/build_wordnet.py), lower case."""
+    path = Path(__file__).resolve().parent / "data" / "wordnet.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return frozenset(json.load(f)["words"])
+
+
+def two_words(said):
+    """Whether a one-word apostrophe spelling shares its letters with a plain
+    word or a plain -S form ('SNAILS the oath and SNAILS the molluscs, WE'RE and
+    WERE), so the letters alone do not say which of the two an answer is."""
+    if "'" not in said or re.search(r"[^A-Z']", said):
+        return False
+    plain = letters(said).lower()
+    return plain in _dictionary() or (plain.endswith("s") and plain[:-1] in _dictionary())
+
+
+def _prose_writes(ann, said):
+    """Whether the annotation's prose has `said`, apostrophe and all, as a word of its own."""
+    word = re.compile(rf"(?<![\w']){re.escape(said)}(?![\w'])")
+    return any(word.search(text.replace("’", "'").upper()) for text in _prose(ann))
+
+
 def _fits(said, enumeration):
     """Whether an apostrophe spelling of several words has the words the printed
     enumeration counts ("3,8,4"); a single word needs the known list, because
@@ -191,7 +216,8 @@ def prose_spellings(ann, answer, enumeration=None):
 def spelling_unsaid(ann, answer, enumeration=None):
     """The answer with the apostrophe or accent it takes, when the annotation has
     no `spelling` and either its own prose writes the answer so or another
-    annotation gave this answer that spelling; else None."""
+    annotation gave this answer that spelling (which decides nothing for letters
+    that are also a plain word, two_words); else None."""
     if ann.get("spelling") or not answer:
         return None
     ans = letters(answer)
@@ -203,6 +229,9 @@ def spelling_unsaid(ann, answer, enumeration=None):
         # printed enumeration counts a different number of words (IMPATIENT, 9).
         groups = re.fullmatch(r"[\d,\-\s]+", enumeration or "")
         if groups and len(re.findall(r"\d+", enumeration)) != len(said.split()):
+            return None
+        # Nor is it when the letters are a plain word too: then the prose says which.
+        if two_words(said) and not _prose_writes(ann, said):
             return None
         return said
     return next(iter(prose_spellings(ann, answer, enumeration)), None)
