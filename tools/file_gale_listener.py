@@ -1381,6 +1381,8 @@ def reads_whole(puzzle):
 #: A grid with this share of its cells blocks, or in no light, is a blocked one. Of 265 grids read for 99 Listeners on
 #: Times pages, 102 have under 0.2 (bars) and 163 have 0.25 or over (the page's quick crossword); none is between.
 BLOCKED = 0.2
+#: Black squares side by side along the edge of the rectangle that are paper outside the outline and no blocks (outside).
+FRAME = 6
 #: The share of the clues read, before any mend, that stand on the lights of the grid they are joined with.
 OWN_LIST = 0.9
 
@@ -1399,7 +1401,8 @@ def uncounted_blocked(reading):
 
 def outside(rows):
     """The cells of `rows` that lie off a shaped grid (No 3770, a map in a frame): black ones joined side by side to the
-    edge in an area that holds a square of four. A blocked crossword prints no four blacks in a square."""
+    edge in an area that holds a square of four, or that takes FRAME squares in a line of the edge itself (No 4166, a square
+    with one more cell on each side). A blocked crossword prints no four blacks in a square and no such edge."""
     left = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}
     off = set()
     while left:
@@ -1410,8 +1413,11 @@ def outside(rows):
             near = {(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)} & left
             left -= near
             todo += near
-        if any(r in (0, len(rows) - 1) or c in (0, len(rows[0]) - 1) for r, c in area) and any(
-                {(r + 1, c), (r, c + 1), (r + 1, c + 1)} <= area for r, c in area):
+        ends = (0, len(rows) - 1), (0, len(rows[0]) - 1)
+        if any(r in ends[0] or c in ends[1] for r, c in area) and any(
+                {(r + 1, c), (r, c + 1), (r + 1, c + 1)} <= area
+                or r in ends[0] and {(r, c + n) for n in range(FRAME)} <= area
+                or c in ends[1] and {(r + n, c) for n in range(FRAME)} <= area for r, c in area):
             off |= area
     return off
 

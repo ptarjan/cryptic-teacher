@@ -4958,6 +4958,10 @@ def without_notice(texts):
 AWARDS = re.compile(r"\b(?:will|shall|is\s+to|are\s+to)\s+(?:each\s+)?(?:receive|be\s+(?:given|awarded|sent|presented))\b", re.IGNORECASE)
 
 
+#: Another paper's editor, in the preamble's own story: "The Editor of Reader's Digest once was heard to remark" (Listener 2912).
+OTHER_EDITOR = re.compile(r"\bEditor\s+of\s+_?((?!The\b|THE\b|Listener\b|LISTENER\b)[A-Z][\w'\u2019]*(?:\s+[A-Z][\w'\u2019]*)*)")
+
+
 def loose_notice(text):
     """Whether `text`, read alike as a preamble, holds the competition's notice, which is none of it. A sentence that says who
     wins what, after one that instructs the solver, is the preamble's own though it names the Editor or a book token
@@ -4965,6 +4969,8 @@ def loose_notice(text):
     is an award that stands ahead of the instructions: the reader ran on from the column's head."""
     import boilerplate
     import gale_preamble
+    for name in OTHER_EDITOR.findall(text):  # that editor, by the paper's name before or after, is not the notice's
+        text = re.sub(rf"\bEditor(?=\s+of\s+_?{re.escape(name)})|(?<={re.escape(name)} )Editor\b", "editor", text)
     told = False
     for sentence in boilerplate._sentences(text):
         own = told and AWARDS.search(sentence) and not re.search(r"closing\s*date|marked", sentence, re.IGNORECASE)
@@ -5166,6 +5172,22 @@ def unfiled_lines(puzzle, folders, stem):
         if loose > filed:
             lost.append(f"{name}: {loose} loose clues typed, {filed} filed")
     return "held: typed lines are in no field: " + "; ".join(lost[:3]) if lost else None
+
+
+def less_clue_verse(clues, text):
+    """The preamble `text` less a verse typed onto its end that is every clue of one list of `clues` ({light: text}), in
+    the numbers' order and letter for letter (Listener 1457's doggerel): those lines are filed as the clues. Anything
+    else is left as typed."""
+    for way in ("across", "down"):
+        lights = sorted((int(m.group(1)), k) for k in clues if (m := re.fullmatch(rf"(\d+)-{way}", k)))
+        lines = [t for _, k in lights if (t := squashed(clues[k]))]
+        verse = "".join(lines)
+        if len(lines) < CLUE_LINES or not squashed(text).endswith(verse):
+            continue
+        for m in re.finditer(r"(?<=\s)\S", text):
+            if squashed(text[m.start():]) == verse and squashed(text[:m.start()]):
+                return text[:m.start()].rstrip()
+    return text
 
 
 def typed_preamble(puzzle, folders, looks, stem):
@@ -5758,7 +5780,7 @@ def entry_box(preamble, rows, runs):
 #: A preamble's word on what stands in a light it names by number and direction: "1 down is an extract from the verse",
 #: "a phrase from the stanza appears at 1 down". Its answer is given so, and needs no clue.
 _PASSAGE = r"(?:extract|excerpt|phrase|quotation|line|passage|words?)\s+(?:taken\s+)?(?:from|of|in)\s+(?:the|this|that|a|an)\b"
-_LIGHT = r"(\d{1,2})\s*(across|down|ac|dn)\b\.?"
+_LIGHT = r"(\d{1,2})\s*(across|down|ac|dn|(?<=\d)[ad])\b\.?"  # "1D", closed up, is one too (Listener 1457)
 TOLD_LIGHT = re.compile(rf"\b{_LIGHT},?\s+(?:which\s+)?(?:is|gives|contains|comprises|consists\s+of)\s+(?:\w+\s+){{0,3}}?{_PASSAGE}"
                         rf"|\b{_PASSAGE}[^.;:]{{0,60}}?\b(?:at|in|is|forms)\s+{_LIGHT}", re.IGNORECASE)
 
@@ -8324,7 +8346,7 @@ def main(argv=None):
                 row["result"] = saved_scans.unreached(unreached)
                 return
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
-        said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
+        said = {n: less_clue_verse({k: text for k, (text, _) in clues.items()}, v["preamble"]) for n, v in notes.items() if v.get("preamble")}
         typed = bars_of(pid)
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()

@@ -971,5 +971,7 @@ for read, held in ((silent, True), (reading(1, TEXT), False)):
 shaped = ["b....####", "..b..####", ".b...####", "rr.b.####", ".....####"]
 check("a barred grid with cells outside its shape is not a blocked one", (False, 20), (f.blocked(shaped), len(f.outside(shaped))))
 lattice = ["#.#.#.#.#" if r % 2 else "." * 9 for r in range(9)]
+nubs = ["#######.#######", *["#.............#"] * 6, "...............", *["#.............#"] * 6, "#######.#######"]
+check("a square with one more cell on each side is no blocked one (No 4166)", (False, 52), (f.blocked(nubs), len(f.outside(nubs))))
 check("a blocked crossword is still one, none of its blacks outside", (True, set()), (f.blocked(lattice), f.outside(lattice)))
 sys.exit(1 if fails else 0)
