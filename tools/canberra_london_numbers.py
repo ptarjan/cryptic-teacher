@@ -140,6 +140,16 @@ def _ruled_out(cache, last):
     return quick, later
 
 
+def _ids(root):
+    """The article ids cached under `root`: off the trove-titles manifest (on the local disk,
+    fetch_trove appends each article it writes) where it is complete, so the media drive is
+    not listed; else listed."""
+    import media_manifest
+    if media_manifest.on_media(root) and media_manifest.complete(media_manifest.TROVE_TITLES):
+        return sorted(a for a in media_manifest.memo(media_manifest.TROVE_TITLES, "article", "title") if a.isdigit())
+    return sorted(e.name for e in os.scandir(root) if e.name.isdigit())
+
+
 def articles(cache=CACHE, last=LAST_REPRINT, memo=None, counts=MIN_COUNTS):
     """[(id, date, ocr text)] of every cached cryptic article up to `last` printing `counts` enumerations."""
     root = Path(cache)
@@ -148,7 +158,7 @@ def articles(cache=CACHE, last=LAST_REPRINT, memo=None, counts=MIN_COUNTS):
         seen = json.loads(Path(memo).read_text())
     except (OSError, ValueError):
         seen = {}
-    ids = sorted(e.name for e in os.scandir(root) if e.name.isdigit())
+    ids = _ids(root)
     new = [a for a in ids if a not in seen]
     quick, later = _ruled_out(root, last) if len(new) >= INDEX_FROM else (set(), set())
     seen |= {a: None for a in new if a in quick}
