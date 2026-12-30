@@ -1473,12 +1473,14 @@ def _trove_listed():
     return [p.parent.name for p in TROVE.glob("*/meta.json")]
 
 
-#: The desktop's live Trove filer ledger, published to the share beside the
-#: manifests this host copies out (tmp name, then rename). The desktop files
+#: The desktop's live Trove filer ledger, published (tmp name, then rename) to
+#: its mirror, from which tools/pc_ledgers.py copies it to TROVE_LIVE_HERE; to
+#: the share (TROVE_LIVE) until then. The desktop files
 #: Trove, so its ledger is the current one; the copy on this host's SSD is
 #: only what was last copied to it (Oct 17 on 2026-12-12, before the desktop's
 #: re-reads of the zones-not-fetched rows).
-TROVE_LIVE = downloads.ROOT / "_manifests" / "trove-filed.live.jsonl"
+TROVE_LIVE = downloads.ROOT / downloads.TROVE_LIVE
+TROVE_LIVE_HERE = downloads.TROVE_LIVE_HERE
 #: A Trove ledger older than this (days) is flagged in the canberra notes.
 TROVE_STALE_DAYS = 3
 
@@ -1486,10 +1488,11 @@ TROVE_STALE_DAYS = 3
 def trove_ledger_path():
     """(path, age in days) of the newest Trove filer ledger this host can
     read: media_manifest.trove_ledger(TROVE) or the desktop's published
-    TROVE_LIVE."""
+    one (TROVE_LIVE_HERE, TROVE_LIVE while there is no such copy)."""
     now = datetime.datetime.now().timestamp()
     found = []
-    for path in (media_manifest.trove_ledger(TROVE), TROVE_LIVE):
+    live = TROVE_LIVE_HERE if TROVE_LIVE_HERE and TROVE_LIVE_HERE.exists() else TROVE_LIVE
+    for path in (media_manifest.trove_ledger(TROVE), live):
         try:
             found.append((path.stat().st_mtime, path))
         except OSError:

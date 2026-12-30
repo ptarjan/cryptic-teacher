@@ -589,6 +589,12 @@ LEDGER_DIR = (Path(local_config.path("ledger_root")) / ARCHIVE_ORG.name
               if local_config.get("ledger_root") and not os.environ.get("CT_DOWNLOADS") else None)
 
 
+#: Under the share's root and the PC's mirror: the desktop's published live Trove filer ledger, and where
+#: tools/pc_ledgers.py keeps the mirror's copy here (None without LEDGER_DIR).
+TROVE_LIVE = "_manifests/trove-filed.live.jsonl"
+TROVE_LIVE_HERE = LEDGER_DIR.parent / TROVE_LIVE if LEDGER_DIR else None
+
+
 def ledger(name, cache=None):
     """The path of archive ledger (or file kept with them) `name` for a run whose scans are under `cache` (None:
     ARCHIVE_ORG): in LEDGER_DIR for the real archive, else in `cache`."""

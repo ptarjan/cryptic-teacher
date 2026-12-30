@@ -10,6 +10,10 @@ own in the mirror's _from_pc/; they are copied into the _from_pc/ beside the led
 (tools/merge_pc_rows.py). The mirror is checked by the sha256 of everything it holds, never by size or tail, so a
 ledger rewritten in place (same length) is sent whole.
 
+The mirror also holds what only the PC writes, copied one way to beside ledger_root's folder of ledgers: its live
+Trove filer ledger (downloads.TROVE_LIVE, read by tools/coverage.py), whole, checked by sha256, renamed into place,
+with the PC's mtime.
+
 The old route, ledgers beside the scans on the media share, is served until it is retired:
 
   - a row added to a share ledger (a process that began before the move) is drained into the ledger here, past the
@@ -122,7 +126,8 @@ class Mirror:
     """The folder of copies on the PC (`root`, a path in its WSL, no spaces), over ssh."""
 
     def __init__(self, root, run=None):
-        self.root, self.run = f"{root.rstrip('/')}/{downloads.ARCHIVE_ORG.name}", run or self._ssh
+        self.base, self.run = root.rstrip("/"), run or self._ssh
+        self.root = f"{self.base}/{downloads.ARCHIVE_ORG.name}"
         self.host = None
 
     def _ssh(self, command, data=None):
@@ -180,6 +185,28 @@ class Mirror:
                 for part in (name, name + ".sha256"):  # the sum last: the merge waits for it
                     json_merge.write_atomic(drop / part, self.run(f"cat {self.root}/_from_pc/{part}"))
         return names
+
+
+def fetch_file(mirror, name, dest):
+    """Make `dest` the mirror's `name`, a file only the PC writes, with the PC's mtime; returns the bytes copied.
+    Nothing while the mirror has none (its folder is made, for the PC to write into). OSError, `dest` untouched,
+    when the bytes copied are not those summed."""
+    path = f"{mirror.base}/{name}"
+    held = mirror.run(f"mkdir -p {path.rsplit('/', 1)[0]} && if [ -f {path} ]; then stat -c %Y {path} "
+                      f"&& sha256sum {path}; fi").split()
+    if not held:
+        return 0
+    at, digest = int(held[0]), held[1].decode()
+    copied = 0
+    if not dest.exists() or _sha(dest.read_bytes()) != digest:
+        data = mirror.run(f"cat {path}")
+        if _sha(data) != digest:
+            raise OSError(f"the mirror's {name} changed while it was copied")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        json_merge.write_atomic(dest, data)
+        copied = len(data)
+    os.utime(dest, (at, at))
+    return copied
 
 
 def _share_requests(here, share):
@@ -279,6 +306,12 @@ def _pass(mirror, here, share, state_path):
             except OSError as e:
                 print(f"pc ledgers: {name} not sent to the PC: {e}", flush=True)
                 break
+        try:
+            got = fetch_file(mirror, downloads.TROVE_LIVE, here.parent / downloads.TROVE_LIVE)
+            if got:
+                print(f"pc ledgers: {got} bytes of the PC's Trove ledger copied here", flush=True)
+        except OSError as e:
+            print(f"pc ledgers: the PC's Trove ledger not copied: {e}", flush=True)
     if old and state.get("switched"):
         state["quiet"] = state.get("quiet", 0) + 1 if quiet else 0
         if state["quiet"] >= QUIET:

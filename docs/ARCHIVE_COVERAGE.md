@@ -153,6 +153,9 @@ shows whether it is running, held or idle, and how the last pass ended.
   works from a copy on its own disk (`desktop_ledger_mirror`), written over
   ssh and compared whole by sha256. The ledgers on the Media drive are drained
   and fed only until the PC uses the mirror and they have been quiet for a day.
+  The same mirror brings the PC's live Trove filer ledger here
+  (`_manifests/trove-filed.live.jsonl`, the PC's to write, one way), which the
+  coverage ledger reads in place of the Media drive's once there is a copy.
 - **`cryptic-archive-coverage`** runs `tools/coverage_try.sh daily` at 05:50, and again
   at 09:50 and 13:50 for a day whose ledger is not saved yet: the
   coverage ledger (`tools/coverage.py`, see "The coverage ledger" below).

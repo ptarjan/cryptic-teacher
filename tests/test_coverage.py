@@ -653,14 +653,18 @@ with tempfile.TemporaryDirectory() as _d:
     _local, _live = _d / "trove-filed.jsonl", _d / "live.jsonl"
     _local.write_text("{}\n")
     os.utime(_local, (1_700_000_000, 1_700_000_000))
-    _saved = cov.media_manifest.trove_ledger, cov.TROVE_LIVE
-    cov.media_manifest.trove_ledger, cov.TROVE_LIVE = lambda cache: _local, _live
+    _saved = cov.media_manifest.trove_ledger, cov.TROVE_LIVE, cov.TROVE_LIVE_HERE
+    cov.media_manifest.trove_ledger, cov.TROVE_LIVE, cov.TROVE_LIVE_HERE = lambda cache: _local, _live, _d / "here"
     assert cov.trove_ledger_path()[0] == _local and cov.trove_ledger_path()[1] > 3
     _live.write_text("{}\n")
     assert cov.trove_ledger_path()[0] == _live and cov.trove_ledger_path()[1] < 1
-    _local.unlink(), _live.unlink()
+    # The copy of the mirror's, once there is one, is read in the share's place.
+    cov.TROVE_LIVE_HERE.write_text("{}\n")
+    os.utime(cov.TROVE_LIVE_HERE, (1_700_000_100, 1_700_000_100))
+    assert cov.trove_ledger_path()[0] == cov.TROVE_LIVE_HERE
+    cov.TROVE_LIVE_HERE.unlink(), _local.unlink(), _live.unlink()
     assert cov.trove_ledger_path() == (_local, None)
-    cov.media_manifest.trove_ledger, cov.TROVE_LIVE = _saved
+    cov.media_manifest.trove_ledger, cov.TROVE_LIVE, cov.TROVE_LIVE_HERE = _saved
 
 # Gale pages already downloaded are never "no source": each is downloaded and
 # awaiting reading, read and incomplete, or filed, whichever paper it is of.

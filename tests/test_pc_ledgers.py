@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -90,6 +91,28 @@ class ExchangeTest(unittest.TestCase):
         self.mirrored().write_bytes(good.replace(b"A/1", b"A/9"))
         self.tick()
         self.assertEqual(self.mirrored().read_bytes(), good)
+
+    def test_the_trove_ledger_comes_whole_from_the_mirror(self):
+        here = self.here.parent / "_manifests" / "trove-filed.live.jsonl"
+        theirs = self.pc / "_manifests" / "trove-filed.live.jsonl"
+        self.tick()
+        self.assertTrue(theirs.parent.is_dir())  # for the PC to write into
+        self.assertFalse(here.exists())
+        for text in ('{"article": "1"}\n', '{"article": "2"}\n'):  # rewritten, the same length
+            theirs.write_text(text)
+            os.utime(theirs, (1_700_000_000, 1_700_000_000))
+            self.tick()
+            self.assertEqual(here.read_text(), text)
+            self.assertEqual(here.stat().st_mtime, 1_700_000_000)
+
+        def torn(command, data=None):
+            out = sh(command, data)
+            return out[:-1] if command.startswith("cat ") else out
+
+        theirs.write_text('{"article": "3"}\n')
+        with self.assertRaises(OSError):
+            pc_ledgers.fetch_file(pc_ledgers.Mirror(str(self.pc), torn), "_manifests/trove-filed.live.jsonl", here)
+        self.assertEqual(here.read_text(), '{"article": "2"}\n')
 
     def test_a_rewritten_share_ledger_is_reported_once_and_not_taken(self):
         self.tick()
