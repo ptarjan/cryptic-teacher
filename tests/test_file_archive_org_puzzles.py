@@ -10395,8 +10395,8 @@ check("a desktop that is off: read here, the reason logged, not retried at once,
 os.environ.pop("OCR_REMOTE")
 
 # A Sunday edition filed under "The Times" is refused: the daily prints none.
-sunday = {"date": "1994-08-14", "puzzles": [{"number": 19620}]}
-n, day, why = f.filed_number(Path("x/NewsUK1994UKEnglish/ed"), sunday, {"number": 19620, "leaf": 1})
+sunday = {"date": "1994-08-14", "puzzles": [{"number": 3561}]}
+n, day, why = f.filed_number(Path("x/NewsUK1994UKEnglish/ed"), sunday, {"number": 3561, "leaf": 1})
 check("a Sunday Times-item puzzle is refused, not filed on a Sunday", (None, True), (n, bool(why and "Sunday" in why)))
 n, day, why = f.filed_number(Path("x/GaleTimes1994UKEnglish/1994-08-14"), sunday, {"number": 19620, "leaf": 1})
 check("and so is one off a Gale page", (None, True), (n, bool(why and "Sunday" in why)))
