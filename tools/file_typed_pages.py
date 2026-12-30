@@ -7064,13 +7064,17 @@ def seen_open(path=OPEN_SEEN):
 
 
 def open_lines(rest):
-    """The `offGrid` lines of {key: (text, count)} as the page heads and names them: "4-2" is the second clue printed at
-    4, "3-down" stands under Down, "unnumbered-5" has no name, "K", "K-2" and "K-across" are K's, and
-    "B7 #2" is the second named by the square B7."""
+    """The `offGrid` lines of {key: (text, count)} as the page heads and names them: "10-diagonal" stands under Diagonal, and on a page
+    with such a clue a bare "10" is the light along the row, the lists parted by heading; "4-2" is the second clue printed at 4, "3-down" stands under Down, "unnumbered-5" has no name,
+    "K", "K-2" and "K-across" are K's, and "B7 #2" is the second named by the square B7."""
     out, under = [], None
+    if any(re.search(r"\d-diagonal(?:-\d+)?$", k) for k in rest):
+        rest = {re.sub(r"^(\d+)$", r"\1-across", k): clue for k, clue in rest.items()}
+        order = ("across", "down", "diagonal")
+        rest = dict(sorted(rest.items(), key=lambda one: next((i for i, way in enumerate(order) if way in one[0].split("-")), len(order))))
     for k, (text, count) in rest.items():
         k = re.sub(r" #\d+$", "", k)
-        m = re.fullmatch(r"(\d+|[A-Za-z]|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
+        m = re.fullmatch(r"(\d+|[A-Za-z]|unnumbered)(?:-(across|down|diagonal))?(?:-\d+)?", k)
         name, heading = (m[1], m[2]) if m else (k, None)
         if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
             text, count = m.groups()
@@ -7202,6 +7206,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     listed = {n for n in named if n and n.isdigit() and n not in printed} if unprinted else set()
     unlisted = {*printed} - named if unprinted or way == "heading" and any(
         ";" in (item["clue"].get("enumeration") or "") for item in lines) else set()
+    if way == "heading":    # a number that heads a diagonal alone
+        unlisted |= {item.get("label") for item in loose_ones} & {*printed}
     if odd := way != "chess" and sorted({*named, *printed} - listed, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named and n not in unlisted]
     if not bare and (not printed or odd):

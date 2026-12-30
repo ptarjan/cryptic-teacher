@@ -69,6 +69,20 @@ def test_a_line_reads_from_its_number_the_way_the_page_says():
     assert open_grid.faults(p) == []
 
 
+def test_one_number_heads_a_row_and_its_diagonals():
+    words = "Diagonals run where they fit."
+    clues = {"1": ("One", "4"), "2-down": ("Two", "3"), "5": ("Five", "4"), "5-diagonal": ("Slant", "3"), "5-diagonal-2": ("Slope", "2"),
+             "7-diagonal": ("Aslant", "2")}
+    body, why = typed.open_puzzle(["...."] * 4, {(0, 0): 1, (0, 1): 2, (2, 0): 5, (3, 3): 7}, clues, words, ("run where they fit", "heading"))
+    assert why is None
+    assert [(i.get("heading"), i["label"]) for i in body["offGrid"]] == [
+        ("Across", "1"), (None, "5"), ("Down", "2"), ("Diagonal", "5"), (None, "5"), (None, "7")]
+    p = {"dimensions": {"cols": 4, "rows": 4}, "preamble": words, **body}
+    assert open_grid.faults(p) == [] and [i["label"] for i in open_grid.free_lines(p)] == ["5", "5", "7"]
+    _, why = typed.open_puzzle(["...."] * 4, {(0, 0): 1, (0, 1): 2, (2, 0): 5}, {**clues, "9": ("Nine", "4")}, words, ("run where they fit", "heading"))
+    assert "not one printed number with a clue" in why
+
+
 def test_a_line_of_a_maze_goes_through_no_wall_and_never_slantwise():
     letters = {(x, y): ch for y, row in enumerate(("CA", "XT")) for x, ch in enumerate(row)}
 

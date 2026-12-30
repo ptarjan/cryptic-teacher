@@ -7,7 +7,6 @@ import _path  # puts tools/ on sys.path
 import barred_lights
 import file_typed_pages as typed
 import open_grid
-import pytest
 import solve_packet
 
 SAID = "Only some of the two-letter lights are clued."
@@ -39,6 +38,14 @@ def told(text=STORY, edged=EDGED):
     return {"dimensions": {"cols": 5, "rows": 5}, "preamble": "A tale.", **body}
 
 
+def refused(act):
+    try:
+        act()
+    except ValueError as err:
+        return str(err)
+    return ""
+
+
 def filled(puzzle, rows, answers=()):
     puzzle = copy.deepcopy(puzzle)
     for e in puzzle["entries"]:
@@ -58,15 +65,15 @@ def test_a_run_of_two_may_go_unclued_where_the_preamble_says_so():
     assert "no run between the bars (across) holds BC" in open_grid.faults(filled(puzzle, rows, ["BC", *answers[1:]]))[0]
 
 
-@pytest.mark.parametrize("change, why", [
-    ({"way": "plain barred", "said": ""}, "2 runs of 2 squares (across) between the bars, and 1 clues of 2"),
-    ({"across": ("2", "2", "2", "3", "3", "5")}, "2 runs of 2 squares (across) between the bars, and 3 clues of 2"),
-    ({"across": ("2", "2", "3", "3", "5")}, "as many clues of two letters as runs"),
-    ({"across": ("2", "3", "5")}, "2 runs of 3 squares (across) between the bars, and 1 clues of 3"),
-    ({"across": ("2", None, "3", "5")}, "have no count"),
-])
-def test_a_list_that_does_not_fit_the_runs_is_refused(change, why):
-    assert why in open_grid.faults(listed(**change))[0]
+def test_a_list_that_does_not_fit_the_runs_is_refused():
+    for change, why in [
+        ({"way": "plain barred", "said": ""}, "2 runs of 2 squares (across) between the bars, and 1 clues of 2"),
+        ({"across": ("2", "2", "2", "3", "3", "5")}, "2 runs of 2 squares (across) between the bars, and 3 clues of 2"),
+        ({"across": ("2", "2", "3", "3", "5")}, "as many clues of two letters as runs"),
+        ({"across": ("2", "3", "5")}, "2 runs of 3 squares (across) between the bars, and 1 clues of 3"),
+        ({"across": ("2", None, "3", "5")}, "have no count"),
+    ]:
+        assert why in open_grid.faults(listed(**change))[0]
 
 
 def test_the_words_have_to_be_the_preambles_and_go_with_the_bars():
@@ -74,8 +81,7 @@ def test_the_words_have_to_be_the_preambles_and_go_with_the_bars():
     assert "has not the words" in open_grid.faults({**puzzle, "preamble": "Another."})[0]
     assert "whose bars mark every light" in open_grid.faults({**puzzle, "openGrid": {"way": "plain", "spareTwos": SAID}})[0]
     assert open_grid.faults({**puzzle, "openGrid": {"way": "string", "barred": True}}) == ["openGrid string: takes no `barred`"]
-    with pytest.raises(ValueError):
-        open_grid.typed_way("plain spare-twos")
+    assert "no way an open grid is read" in refused(lambda: open_grid.typed_way("plain spare-twos"))
 
 
 def test_a_text_cites_the_lights_of_a_grid_that_wraps_and_the_file_does_not_say_where_the_numbers_begin():
@@ -91,16 +97,15 @@ def test_a_text_cites_the_lights_of_a_grid_that_wraps_and_the_file_does_not_say_
     assert "as one answer" in open_grid.faults(filled(puzzle, ["AAAAA"] * 3 + ["AAAAB", "AAAAA"]))[0]
 
 
-@pytest.mark.parametrize("was, now, why", [
-    ("1 (4)", "1 (5)", "from no first square"), ("7 (3) had", "", "cites no light of 1 runs"), ("(=2A)", "(=8A)", "from no first square"),
-    ("(=2A)", "(=2)", "from no first square"), (STORY, "1 (4)", "from 2 squares"), (STORY, "Nothing.", "cites no light")])
-def test_a_text_that_does_not_fit_the_bars_from_one_square_alone_is_refused(was, now, why):
-    assert why in open_grid.faults(told(STORY.replace(was, now)))[0]
+def test_a_text_that_does_not_fit_the_bars_from_one_square_alone_is_refused():
+    for was, now, why in [
+        ("1 (4)", "1 (5)", "from no first square"), ("7 (3) had", "", "cites no light of 1 runs"), ("(=2A)", "(=8A)", "from no first square"),
+        ("(=2A)", "(=2)", "from no first square"), (STORY, "1 (4)", "from 2 squares"), (STORY, "Nothing.", "cites no light")]:
+        assert why in open_grid.faults(told(STORY.replace(was, now)))[0]
 
 
 def test_both_ends_of_a_row_agree_and_a_light_has_a_first_square():
-    with pytest.raises(ValueError, match="column 4"):
-        told(edged=["...b..", *EDGED[1:]])
+    assert "column 4" in refused(lambda: told(edged=["...b..", *EDGED[1:]]))
     assert "no bar anywhere along row 1" in open_grid.faults(told(edged=["......"] * 6))[0]
 
 

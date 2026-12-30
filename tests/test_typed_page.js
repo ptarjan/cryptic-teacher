@@ -48,6 +48,9 @@ const PUZZLES = {
     entries: [light(1, "across", 0, 0, 4, { text: "First line", enumeration: "4" }, { block: ["1-across", "6-across"] }), light(5, "across", 0, 1, 4, { text: "Five", enumeration: "4" }),
       light(6, "across", 0, 2, 4, { text: "Second line", enumeration: "4" }), light(7, "across", 0, 3, 4, { text: "Seven", enumeration: "4" }), light(1, "down", 0, 0, 4, { text: "One" }),
       light(2, "down", 1, 0, 4, { text: "Two" }), light(3, "down", 2, 0, 4, { lines: [] }), light(4, "down", 3, 0, 4, { lines: [] })] },
+  // The box under a grid, with a heading over its blank room.
+  headed: { id: "test-10", dimensions: { rows: 2, cols: 8 }, bars: ["........", "........"], figures: [{ kind: "box", name: "True Title", rows: [[""]] }],
+    entries: [light(1, "across", 0, 0, 8, { text: "One" }), light(9, "across", 0, 1, 8, { text: "Nine" }), ...Array.from({ length: 8 }, (_, x) => light(x + 1, "down", x, 0, 2, { text: "Down" }))] },
   // A grid with every bar and no number, whose rows and columns go on over an edge that has none.
   joined: { id: "test-9", dimensions: { rows: 5, cols: 5 }, lightPaths: "line", openGrid: { way: "either", wraps: true, barred: true }, looseClues: true, runningClues: true,
     bars: ["b.+..", "rb.bb", "b+r.b", "r...r", "r.+b."], squareLabels: Array.from({ length: 5 }, () => Array(5).fill("")), offGrid: [{ noAnswer: true, clue: { text: "In 1 (4) I met 2A (4)." } }],
@@ -102,6 +105,15 @@ const LOOKS = {
       down: [...document.querySelectorAll("#clues-down li")].map((li) => li.id.slice(5)).join(" "), joint: document.querySelector("#clue-1-offgrid .clue-num").innerText })`);
     assert(got.across === "1 First line|6 Second line (4,4)|5 Five (4)|7 Seven (4)", says("a block is a line for each number and one count: " + got.across));
     assert(got.down === "1-down 2-down 1-offgrid 3-down 4-down" && got.joint === "3/4", says("two clues run together stand once under both numbers: " + JSON.stringify(got)));
+  },
+  async headed(ev, says, width) {
+    const got = await ev(`(async () => {
+      (await import("/web/app/figures.js")).renderFigures();
+      const [frame, head, room, clues] = [".grid-box", ".box-head", ".box-room", "#clues-across-h"].map((s) => box(document.querySelector(s)));
+      return { frame, head, room, clues, last: box(at(7, 1)), said: document.querySelector(".box-head").textContent };
+    })()`);
+    assert(got.said === "True Title" && got.head[1] >= got.last[3] - 1 && got.head[3] <= got.room[1] + 1 && got.room[3] <= got.frame[3] + 1, says("the heading stands over the room: " + JSON.stringify(got)));
+    assert(got.room[3] - got.room[1] >= 20 && got.room[2] - got.room[0] > 150 && got.frame[2] <= width && got.frame[3] <= got.clues[1], says("the room is wide enough to write in and covers nothing: " + JSON.stringify(got)));
   },
   async joined(ev, says) {
     const got = await ev(`(async () => {

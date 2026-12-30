@@ -529,6 +529,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   position: absolute; top: 100%; left: -2px; right: -2px; height: calc(var(--cellsize) * 1.2 + 2px); box-sizing: border-box;
   display: flex; align-items: stretch; border: 2px solid var(--blockfill); background: var(--cellbg); cursor: text;
 }
+/* A heading the page prints in the box stands over its room. */
+.grid-box.headed { height: calc(var(--cellsize) * 1.9 + 2px); padding-top: calc(var(--cellsize) * .7); }
+.box-head { position: absolute; top: 0; left: 0; right: 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--cellfg); font: 600 calc(var(--cellsize) * .45)/calc(var(--cellsize) * .7) -apple-system, Helvetica, Arial, sans-serif; }
 .box-print, .box-room { color: var(--cellfg); font: 700 calc(var(--cellsize) * .85)/1 -apple-system, Helvetica, Arial, sans-serif; }
 .box-print { flex: 0 0 calc(var(--cellsize) * 1.2); display: flex; align-items: center; justify-content: center; }
 .box-room { flex: 1 1 0; min-width: 0; margin: 0; padding: 0 2px; border: 0; border-radius: 0; background: none; text-transform: uppercase; }

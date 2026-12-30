@@ -485,7 +485,8 @@ solver's to find. Its clue's count is of what it enters (digits, in 4062), not o
 lines are read square by square, so under a `fullSquares` grant a square may hold several letters, which some line must run through
 to show, or none. A clue that runs the answers of one row together keeps its count as printed, "4;4" (Listener 3768), and its
 `solution` is those letters end to end; the numbers of the later ones have no clue. A line under another title, or
-with a name that is no number (4059's lettered clues), starts and goes where the solve finds, so it states its `path`, and those
+with a name that is no number (4059's lettered clues), or under Diagonal (Listener 3534, whose number may head a row and its
+diagonals: a reader's keys are `10`, `10-diagonal`, `13-diagonal-2`), starts and goes where the solve finds, so it states its `path`, and those
 paths are held to their crossings as below. `"unprinted": true` beside `cardinal` or `heading` is a diagram that prints a few of the
 numbers and leaves the rest to the list (Listeners 4323, 4024): they go along the rows in turn, each after the one before, and a
 solved line reads from such a square (`open_grid.in_order`). Where the page gives each line's start, way and squares there is
@@ -1640,7 +1641,9 @@ tree.
   piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`). `{"kind": "box", "rows": [["", "W", ""]],
   "at": 2.1}` is the one undivided box printed under the grid, joined to it and as wide (Listener 3930): `""` is room for the
   solver to write any number of characters in, the other string the letter or word the page prints there (`"ROCK:"`). As many lines to
-  write on either side of it, three at most, are as many rooms: `["", "", "by", "", ""]`, typed `. . by . .` (Listener 4031). A page that prints no divisions has no
+  write on either side of it, three at most, are as many rooms: `["", "", "by", "", ""]`, typed `. . by . .` (Listener 4031). A heading the
+  page prints in it, over blank room, is its `name` (`{"kind": "box", "name": "True Title", "rows": [[""]]}`, Listener 3969), typed `# box True Title` with
+  a line `.` under it. A page that prints no divisions has no
   count and no letter places, and none is stored; `at` is only where the middle of the print stands on the paper, in squares of
   the grid from the box's left end, so that the app draws it there. A frame of separate squares is a `code`.
   `{"kind": "lines", "name": "Complete key-words", "rows": [["A", ""], ["B", ""]]}` is a box of its own with lines to write on, a row a

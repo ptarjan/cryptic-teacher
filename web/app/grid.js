@@ -65,7 +65,8 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   export function makeRoom(p) {
     const grid = $("grid"), art = artOf(p, { white: shown, board: boardOf(p) });
     const out = art ? { ...art.out } : { top: 0, right: 0, bottom: 0, left: 0 };
-    if ((p.figures || []).some((f) => f.kind === "box")) out.bottom = Math.max(out.bottom, 1.25);
+    const box = (p.figures || []).find((f) => f.kind === "box");
+    if (box) out.bottom = Math.max(out.bottom, box.name ? 1.95 : 1.25);
     for (const [cls, on] of [["edged", !!p.edgeLabels || SIDES.some((side) => out[side])], ["has-drawn", !!art],
       ["alone", !!art && art.alone], ["sheeted", !!art && art.sheet]]) grid.classList.toggle(cls, on);
     for (const side of SIDES) grid.style.setProperty("--out-" + side, out[side]);

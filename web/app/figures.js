@@ -195,7 +195,8 @@ import { refreshGrid } from "./grid.js";
       const first = x < at ? 0 : at + 1, rooms = (x < at ? at : row.length) - first;
       return `${x < at ? "Before" : "After"} the printed ${row[at]}` + (rooms > 1 ? `, line ${x - first + 1}` : "");
     };
-    return `<div class="grid-box" role="group" aria-label="${esc(fig.name || "Box under the grid")}">` + row.map((text, x) => (text
+    return `<div class="grid-box${fig.name ? " headed" : ""}" role="group" aria-label="${esc(fig.name || "Box under the grid")}">` +
+      (fig.name ? `<span class="box-head">${esc(fig.name)}</span>` : "") + row.map((text, x) => (text
       ? `<span class="box-print"${wide > 1.2 ? ` style="flex-basis: calc(var(--cellsize) * ${wide})"` : ""}>${esc(text)}</span>`
       : `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" maxlength="${BOX_MAX}" autocomplete="off" ` +
         `autocapitalize="characters" spellcheck="false" aria-label="${esc(named(x))}"${x ? "" : before}>`)).join("") + `</div>`;

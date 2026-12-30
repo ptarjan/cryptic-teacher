@@ -236,6 +236,8 @@ check("figures are read as typed", not why and forms["figures"] == [
 _, forms, why = page(*[{".txt": PLAIN, ".figures": "# box\nat: 1.5\n. Q .\n"}] * 2)
 check("the box under the grid is read, with the place of its print", not why and forms["figures"] == [
     {"kind": "box", "at": 1.5, "rows": [["", "Q", ""]]}])
+check("a heading over the blank room of the box is its name", typed_forms.read_figures("# box True Title\n.\n") == (
+    [{"kind": "box", "name": "True Title", "rows": [[""]]}], None))
 RUNG = {"after": "rings:", "rows": [["1 2 3", "1 2 3 4"], ["2 1 3", "2 1 4 3"]]}
 with tempfile.TemporaryDirectory() as tmp:
     typed = {}
