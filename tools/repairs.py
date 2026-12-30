@@ -741,6 +741,9 @@ MENDERS = (
            left_said="definition `at` offsets that do not point at their text, and the text does not occur "
                      "exactly once, so none is chosen (set `at` to the right offset)",
            issue="{} definition offset(s) not at their text", stored="stale_offsets"),
+    Mender("removed_word_ends", "applied", "repairs",
+           "definitions that quoted the clue's `removedWord` at an end, cut to the words before or after it",
+           stored="removed_word_ends"),
 )
 
 
@@ -748,6 +751,12 @@ def stale_offsets(puzzle, path):
     """The "stale_offsets" mender (definitions.mend_stale_offsets)."""
     import definitions
     return definitions.mend_stale_offsets(puzzle)
+
+
+def removed_word_ends(puzzle, path):
+    """The "removed_word_ends" mender (definitions.mend_removed_word_ends)."""
+    import definitions
+    return definitions.mend_removed_word_ends(puzzle)
 
 
 def mender_fn(mender, half):

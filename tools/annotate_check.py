@@ -1179,6 +1179,43 @@ def read_by_id(entries, ann):
     return out
 
 
+_SURPLUS = r"(?:superfluous|redundant|surplus|extra|extraneous)"
+#: The two ways a walkthrough says which word of the clue the preamble takes out: "'memo' is the superfluous word",
+#: "the redundant word is 'food'".
+SAID_REMOVED = re.compile(rf"""['"‘“]([^'"‘’“”]+)['"’”]\s+is\s+(?:the|an?)\s+{_SURPLUS}\s+word\b"""
+                          rf"""|\b{_SURPLUS}\s+word\s+is\s+['"‘“]([^'"‘’“”]+)['"’”]""", re.IGNORECASE)
+
+
+def fill_removed_word(a, eid, draft):
+    """Give `removedWord` to a clue whose own walkthrough names the word the preamble takes out and whose run left the
+    field out, which the check met as a word that is no link (linkVocab). Only where the preamble lets the clue hold one,
+    the walkthrough names one word, the clue prints it once, and no `def`, leaf or indicator holds it."""
+    clue = draft.clue(eid)
+    if "removedWord" in a or not a.get("wp") or not definitions.removed_word_device(draft.puzzle, eid):
+        return False
+    said = str((annotation.nest(a).get("explanation") or {}).get("walkthrough") or "")
+    named = {(m.group(1) or m.group(2)).strip().casefold() for m in SAID_REMOVED.finditer(said)}
+    found = [m for w in named for m in re.finditer(r"(?<!\w)" + re.escape(w) + r"(?!\w)", clue, re.IGNORECASE)]
+    if len(named) != 1 or len(found) != 1:
+        return False
+    at, end = found[0].span()
+    defs = a.get("def") if isinstance(a.get("def"), list) else [a.get("def")]
+    held = []
+    for text in defs:
+        if not isinstance(text, str) or clue.count(text) != 1:
+            return False        # where the definition stands is not known
+        held.append((clue.index(text), clue.index(text) + len(text)))
+    try:
+        tree = wordplay.locate(wordplay.parse(a["wp"], clue), clue, held)
+    except wordplay.WordplayError:
+        return False
+    held += [(s, s + len(text)) for s, text in annotation.tree_spans(tree)]
+    if any(s < end and at < e for s, e in held):
+        return False
+    a["removedWord"] = clue[at:end]
+    return True
+
+
 def mend_misprinted_clues(a, eid, draft):
     """Give `printedClue` to a clue of an OCR'd source whose quotes name a clue
     word the clue prints misspelt (mend_misprinted_clue: the quote a word, the clue's not).
@@ -2104,6 +2141,8 @@ STEPS = (
     Step("mend_phrase_recut", mend_phrase_recut,
          "a `phrase` reading cut where the enumeration cuts, written as the double definition "
          "it is (two `def`s with the notes given, no `wp`) in {file}: {ids}"),
+    Step("fill_removed_word", fill_removed_word,
+         "clues whose walkthrough names the word the preamble takes out, given it as `removedWord` in {file}: {ids}"),
     *menders("blocks"),
     Step("mend_jokingly", mend_jokingly,
          "walkthroughs using the hedge 'jokingly', the word dropped in {file}: {ids}"),

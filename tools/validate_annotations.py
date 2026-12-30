@@ -416,6 +416,11 @@ def tree_view(puzzle):
     ones annotation_backlog.json allows it: new annotations may add none."""
     problems = []
     viewed = annotation.view_puzzle(puzzle, problems)
+    # view() leaves `removedWord` out, as the page shows nothing of it; the checks below judge it.
+    removed = {where: ann["removedWord"] for where, _, ann in puzzle_schema.annotations(puzzle) if "removedWord" in ann}
+    for where, _, ann in puzzle_schema.annotations(viewed) if removed else ():
+        if where in removed:
+            ann["removedWord"] = removed[where]
     errors = [f"{_tag_of(puzzle, where)}: wordplay: {msg}" for where, msg in problems]
     warnings = []
     for where, held, ann in puzzle_schema.annotations(puzzle):
@@ -673,6 +678,29 @@ FLAG_REFUSAL_REASON = {"wordplayOnly": "wordplayOnly outside era",
                        "definedByPreamble": "definedByPreamble outside preamble device"}
 
 
+#: {puzzle: {clue: its `removedWord`}} published while the check of that field never ran (until 12-30), on puzzles that hold
+#: no preamble to license it. The four Genius files with several hold a hidden message those words' initials spell, so what is
+#: missing there is the paper's own instructions, not the hint's sense; Genius 38 and Canberra 841012 have one each and
+#: nothing to bear it out. Each is a warning for that very word, and any other is refused. Take a row out when its puzzle
+#: gets a preamble or its clue a new hint; add none.
+REMOVED_WORD_KNOWN = {
+    "canberra-841012": {"8-across": "Strangely"},
+    "genius-38": {"24-down": "total"},
+    "genius-62": {"4-across": "memo", "5-down": "evil", "6-down": "Afro", "10-across": "aloof", "17-across": "nice"},
+    "genius-73": {"3-down": "bowler", "8-down": "intolerant", "10-across": "nostalgic", "15-down": "nice",
+                  "16-down": "indigestion", "18-down": "naughty", "27-across": "modern"},
+    "genius-95": {"4-down": "glib", "7-across": "organic", "8-across": "recitalist", "17-down": "anti-capitalist",
+                  "19-across": "mob", "21-across": "estuary"},
+    "genius-104": {"1-down": "around", "2-down": "fire", "4-down": "ecstasy", "10-down": "exposed", "16-across": "forest",
+                   "17-down": "yesterday", "18-across": "ideology", "19-down": "formula", "22-down": "ran"},
+}
+
+
+def removed_word_known(pid, eid, word):
+    """Whether `word` is the `removedWord` the clue `eid` of `pid` was published with before the check ran."""
+    return isinstance(word, str) and REMOVED_WORD_KNOWN.get(pid, {}).get(eid) == word
+
+
 def queued_for(pid, tag, why):
     """True when the redo list holds this clue ("times-100#12a") with `why` in its reason: a stored
     annotation a stricter rule newly fails, awaiting re-annotation (a warning until then, so CI stays green)."""
@@ -888,13 +916,15 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                         and wc[at:at + len(words)] != words):
                     warnings.append(f"{tag}: wordplay {words!r} is not at {at} in {wc!r}: {STALE_OFFSET}")
         if "removedWord" in ann:
+            # One published before this check ran is a warning, for the very word it holds (REMOVED_WORD_KNOWN).
+            found = warnings if removed_word_known(puzzle.get("id"), entry_id(e), ann["removedWord"]) else errors
             if not definitions.removed_word_device(puzzle, entry_id(e)):
-                errors.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "
-                              f"to remove from the clue. Drop it: the word is a definition, a leaf, an "
-                              f"indicator or a link word")
+                found.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "
+                             f"to remove from the clue. Drop it: the word is a definition, a leaf, an "
+                             f"indicator or a link word")
             elif not definitions.removed_word_span(ann, clue):
-                errors.append(f"{tag}: removedWord {ann['removedWord']!r} is no whole word of {clue!r} "
-                              f"outside the definitions; give the clue's own word")
+                found.append(f"{tag}: removedWord {ann['removedWord']!r} is no whole word of {clue!r} "
+                             f"outside the definitions; give the clue's own word, and leave it out of `def`")
         for ind in indicator_texts(ann):
             if ind not in wc:
                 errors.append(f"{tag}: indicator {ind!r} not found in clue {wc!r}"

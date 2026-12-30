@@ -124,18 +124,32 @@ def definition_elsewhere(puzzle):
 #: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
 #: leaf, indicator or link, so an annotation files it as `removedWord`. Or in two sentences: "one word ...
 #: When this is deleted" (Listener 3243); or "an extraneous word ..., the deletion of which leaves a normal clue" (3432).
+#: Or the surplus is called a part, a phrase or a definition ("a redundant one-word definition", Listener 3786), is said
+#: after the word ("a word superfluous to the definition or wordplay", Genius 155), or is something the setter put into the
+#: clue ("has been added to the across clue which ...", Listener 2748). A word taken out of the ANSWER is none (Genius 57).
+_SURPLUS = r"(?:redundant|superfluous|surplus|extraneous)"
 REMOVED_WORD = re.compile(
     r"(?is)\b(?:redundant|superfluous|surplus|extra|extraneous|unwanted)\s+words?\b"
+    rf"|\b{_SURPLUS}\s+(?:[\w-]+\s+)?(?:words?|phrases?|parts?|definitions?)\b"
+    rf"|\bwords?\b[^.]{{0,30}}?\b{_SURPLUS}\s+to\b"
+    r"|\b(?:words?|phrases?)\b[^.]{0,40}?\botherwise\s+(?:redundant|irrelevant|superfluous)\b"
+    r"|\bfound\s+redundant\s+in\b[^.]{0,30}?\bclues?\b"
+    r"|\bwords?\s+removed\s+before\s+solving\b"
+    r"|\bwords?\s+(?:must|has\s+to|have\s+to|should|is|are)\s+(?:to\s+)?be\s+omitted\s+from\b[^.]{0,40}?\bclues?\b"
+    r"|\badded,?\s+superfluously,?\s+to\b[^.]{0,40}?\bclues?\b"
+    r"|\bdefinition\b[^.]{0,80}?\b(?:has|have)\s+been\s+added\s+to\s+the\s+(?:\w+\s+)?clues?\b"
+    r"|\binserted\s+(?:\w+\s+)?into\s+(?:the|a)\s+clues?\s+and\s+must\s+be\s+removed\b"
     r"|\bwords?\b[^.]{0,60}?\bthe\s+(?:deletion|removal|omission)\s+of\s+which\s+leaves\b"
     r"|\b(?:one|a)\s+word\b[^.]{0,90}\.\s+When\s+(?:this|it)\s+is\s+(?:deleted|removed)\b"
-    r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b")
+    r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b"
+    r"(?!\s+from\s+(?:the|each|its|their|every)\s+answers?\b)")
 
 
 def removed_word_device(puzzle, eid):
-    """Whether the clue `eid` may hold a word to be removed before solving: the puzzle's preamble says some clues do
-    (Genius's redundant-word specials), or `preambleGrants` gives the entry `removedWord`. Only then may an annotation
-    file a `removedWord`."""
-    return bool(REMOVED_WORD.search((puzzle or {}).get("preamble") or "")) \
+    """Whether the clue `eid` may hold a word to be removed before solving: the puzzle's preamble, or the report of it
+    where that is all we hold (preamble_grants.stated), says some clues do (Genius's redundant-word specials), or
+    `preambleGrants` gives the entry `removedWord`. Only then may an annotation file a `removedWord`."""
+    return bool(REMOVED_WORD.search(preamble_grants.stated(puzzle or {}))) \
         or preamble_grants.allows(puzzle, preamble_grants.REMOVED_WORD, eid)
 
 
@@ -712,6 +726,43 @@ def mend_stale_offsets(puzzle):
                 refused.append(f"{eid} {text!r} is not at {d.get('at')!r} in {clue!r}; it occurs "
                                + (f"at {', '.join(map(str, found))}" if found else "nowhere in it"))
     return mended, refused
+
+
+#: What may join a removed word to the definition it stands at an end of, and goes with it ("recoil, disgusted").
+_REMOVED_JOIN = r"[\s,;:/\u2013\u2014-]*"
+
+
+def without_removed_end(d, word):
+    """The definition `d` ({text, at}) as (text, at) less the removed `word` at one end of it; None when it does not
+    stand there once, or nothing would be left."""
+    text, word = d.get("text") or "", (word or "").strip()
+    whole = r"(?<!\w)" + re.escape(word) + r"(?!\w)"
+    if not word or len(re.findall(whole, text, re.IGNORECASE)) != 1:
+        return None
+    lead = re.match(whole + _REMOVED_JOIN, text, re.IGNORECASE)
+    tail = re.search(_REMOVED_JOIN + whole + r"$", text, re.IGNORECASE)
+    a, b = lead.end() if lead else 0, tail.start() if tail else len(text)
+    if (a, b) == (0, len(text)) or not re.search(r"\w", text[a:b]):
+        return None
+    return text[a:b], d.get("at", 0) + a
+
+
+def mend_removed_word_ends(puzzle):
+    """([clues mended], []) for each clue of `puzzle` whose `removedWord` stands in its clue only at an end of a definition
+    ("cyst ruptures", less "ruptures"): the hint itself says the word is no part of the clue, so the definition is cut to
+    the rest. Only where the puzzle lets the clue hold such a word (removed_word_device)."""
+    mended = []
+    for eid, h, clue in held_clues(puzzle):
+        ann = h["annotation"]
+        word = ann.get("removedWord")
+        if not isinstance(word, str) or not removed_word_device(puzzle, eid) or removed_word_span(ann, clue):
+            continue
+        for d in ann["definitions"]:
+            cut = without_removed_end(d, word) if span_ok(d, clue) else None
+            if cut:
+                mended.append(f"{eid} {d['text']!r} to {cut[0]!r}")
+                d["text"], d["at"] = cut
+    return mended, []
 
 
 def _carried(ann, old, text):

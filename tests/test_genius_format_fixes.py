@@ -112,6 +112,19 @@ for text, want in [("In each clue, one word is an indication of the word to be e
                    ("Each clue contains an extraneous word (of two or more syllables), the deletion of which leaves a normal clue "
                     "to the light.", True),  # listener-3432
                    ("Each clue has one word the deletion of which leaves a normal clue.", True),
+                   ("Six down clues contain a word superfluous to the definition or wordplay involved.", True),  # genius-155
+                   ("All clues must have a word removed before solving.", True),  # genius-271
+                   ("Definitions have been removed and added, superfluously, to eight different clues.", True),  # genius-117
+                   ("A one word definition of each has been added to the across clue which precedes it.", True),  # listener-2748
+                   ("Definitions of the English meanings are to be found redundant in the other clues.", True),  # 2898
+                   ("Each contains two adjacent words surplus to the clue.", True),  # 3352
+                   ("Each clue contains an explanatory word that is otherwise irrelevant.", True),  # 3387
+                   ("Each clue contains a redundant part (one or more words).", True),  # 3482
+                   ("One word must be omitted from the other clues before solving.", True),  # 3732
+                   ("Down clues contain a redundant one-word definition.", True),  # 3786
+                   ("A word for a property must be removed from the answer before it is entered.", False),  # genius-57
+                   ("One letter must be omitted from the other answers.", False),
+                   ("The definition has been added to by the editor.", False),
                    ("Each answer loses a letter, the deletion of which leaves a word.", False),
                    ("One word in the grid is unclued. When this is solved, the theme will be clear.", False),
                    ("Each clue leads to one word. Solvers must enter it. When this is deleted, nothing remains.", False)]:
@@ -121,6 +134,9 @@ room = "With one drawing room undecorated at first"
 for quote, want in [("With one drawing room", (9, "drawing")), ("With one drawing", None), ("With one", (9, "drawing"))]:
     same(f"the removed word, the definition being {quote!r}",
          definitions.removed_word_span({"removedWord": "drawing", "definitions": [{"text": quote, "at": 0}]}, room), want)
+same("a report of a preamble we do not hold licenses it too",
+     definitions.removed_word_device({"preambleReport": {"from": "blog", "text": "Each clue contains one extraneous word."}},
+                                     "1-across"), True)
 lost = {"preamble": "I did write a preamble but somehow it got misplaced.",   # listener-3366
         "preambleGrants": [{"grants": ["removedWord"], "clues": ["across"], "words": "somehow it got misplaced"}]}
 same("a person's removedWord grant, for the clues it covers",
