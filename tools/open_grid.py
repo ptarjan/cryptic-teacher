@@ -540,7 +540,7 @@ def morse_faults(puzzle, drawn):
     """What is wrong with a `morse` page (Listener 1569), whose crosses stand at the corners of the squares: each line of crosses
     has a clue named by a letter (`drawn`), whose answer in Morse, with no gap, puts one dot or dash between each two crosses, and a
     dash is a bar. In a solved puzzle the runs of three squares or more between the bars are the answers of the Across and the
-    Down list, in order."""
+    Down list, each in the order of their first squares, row by row."""
     lines, numbered = lattice(puzzle), headings(puzzle)[len(drawn):]
     if len(drawn) != len(lines) or not all(re.fullmatch("[A-Za-z]", item.get("label") or "") for item in drawn) \
             or len({item["label"] for item in drawn}) != len(drawn) or any(at for _, at in headings(puzzle)[:len(drawn)]):
@@ -556,8 +556,12 @@ def morse_faults(puzzle, drawn):
     letters = {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), parts(e))}
     for way, side, runs in (("across", "r", [[(x, y) for x in range(cols)] for y in range(rows)]),
                             ("down", "b", [[(x, y) for y in range(rows)] for x in range(cols)])):
-        cut = " ".join("".join(letters[sq] + " " * ((*sq, side) in shut) for sq in run) for run in runs).split()
-        want, said = [word for word in cut if len(word) > 2], [item["solution"] for item, at in numbered if at == way]
+        cut = []
+        for run in runs:
+            ends = [i + 1 for i, sq in enumerate(run) if i + 1 == len(run) or (*sq, side) in shut]
+            cut += [(run[a][::-1], "".join(letters[sq] for sq in run[a:b])) for a, b in zip([0, *ends], ends)]
+        # A list is in the order of its answers' first squares, row by row, the down answers' too.
+        want, said = [word for _, word in sorted(cut) if len(word) > 2], [item["solution"] for item, at in numbered if at == way]
         if want != said:
             k = next((k for k, (a, b) in enumerate(zip(want, said)) if a != b), min(len(want), len(said)))
             out.append(f"openGrid morse: the bars cut {len(want)} answers {way}, and its list has {len(said)}: number {k + 1} is "

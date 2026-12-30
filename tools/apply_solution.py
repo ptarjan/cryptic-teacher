@@ -1912,7 +1912,7 @@ def unsolved_lights(puzzle, raw, squares=()):
 #: What a preamble says of the answers for each op a stated step may be (altered): its own words, printed or reported.
 #: An `insertion` in a square that takes several letters goes by the `fullSquares` grant instead.
 STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
-    "anagram": r"anagram|jumbl|re-?arrang|scrambl|shuffl|permut",
+    "anagram": r"anagram|jumbl|re-?arrang|scrambl|shuffl|permut|residue\b[\w ]{0,20}\bform(?:s|ed|ing)? (?:a )?new word",
     "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
