@@ -176,6 +176,18 @@ An entry's `chain: true` is one light through many squares (`cells`, with `light
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions
 joined. No key says where one word ends. A fill gives a chain's lines their answers itself (`"3-offgrid"`).
+`chain: "open"` is one whose page leaves the squares of each word to the solver: they share letters, take every other
+square, or start anywhere along it (Listener 1403). It names no line, and in a solved puzzle each line that no light names
+reads along its letters.
+
+`openGrid` is for a page that prints where an answer starts, or less, and leaves the way it runs to the solver (Listener
+2055's lines run left, right, up or down and on at the opposite edge), so that no light can be filed. It goes with
+`lightPaths: "line"`, `squareLabels` and `looseClues`: the entries are the runs of open squares along the rows, which hold
+the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` line that no entry names. `{"way":
+"straight"}` (on at the opposite edge) or `{"way": "touching"}` (from square to touching square) is what the page says of
+a line's squares after its number, and a solved line is held to it; `true` says neither. The page shows no list of the
+rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
+the preamble's words for it.
 
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`

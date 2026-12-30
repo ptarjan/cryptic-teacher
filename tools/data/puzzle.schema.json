@@ -277,6 +277,24 @@
     }
    ]
   },
+  "openGrid": {
+   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `straight`, on at the opposite edge, or from square to `touching` square (tools/open_grid.py). Only with `lightPaths` line and `looseClues`.",
+   "anyOf": [
+    {
+     "const": true
+    },
+    {
+     "type": "object",
+     "required": ["way"],
+     "additionalProperties": false,
+     "properties": {
+      "way": {
+       "enum": ["straight", "touching"]
+      }
+     }
+    }
+   ]
+  },
   "numbersInside": {
    "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
    "const": true
@@ -984,8 +1002,11 @@
      }
     },
     "chain": {
-     "description": "A light through many squares (`cells`) that holds the answers of its `clue.lines` end to end, in that order, where the page says the words run on from one square to another (Genius No 251). Nothing filed says where one word ends (tools/puzzle_integrity.py chain_faults).",
-     "const": true
+     "description": "A light through many squares (`cells`) that holds the answers of its `clue.lines` end to end, in that order, where the page says the words run on from one square to another (Genius No 251). Nothing filed says where one word ends (tools/puzzle_integrity.py chain_faults). `open`: the page does not settle which squares each word takes (they share letters, take every other square, or start anywhere), so its `clue.lines` stay empty (Listener 1403).",
+     "enum": [
+      true,
+      "open"
+     ]
     },
     "unnumbered": {
      "description": "The page prints no numbered clue for this light (Listener 4245): it answers one of the `looseClues` lines or is unclued, and `number` is ours, after the last one printed (tools/puzzle_integrity.py no_number_faults).",

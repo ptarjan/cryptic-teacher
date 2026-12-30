@@ -226,6 +226,7 @@ import redaction
 import style_profile
 import reprints
 import ring_lights  # startHidden
+import open_grid
 import series as series_meta
 import az_letters
 import unclued_counts
@@ -1117,6 +1118,9 @@ def no_number_faults(puzzle):
         # Clue lines for a ring's words answer no light.
         if len(flagged) > len(lines):
             out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines")
+    elif any(e.get("chain") == "open" for e in flagged):
+        if len(flagged) > len(lines):
+            out.append(f"{len(flagged)} chains, but {len(lines)} clue lines")
     elif why := unclued_counts.loose_misfit(
             paper_notes.mended(paper_notes.MISCOUNTS.get(puzzle.get("id")), puzzle.get("preamble")),
             lines, unclued_counts.unclaimed_sizes(puzzle)):
@@ -1288,6 +1292,8 @@ def check_paths(puzzle, flags):
         bad("numbersInside is for squareLabels without lightPaths")
     if "startHidden" in puzzle and way != "line":
         bad("startHidden goes with lightPaths line")
+    if "openGrid" in puzzle and way != "line":
+        bad("openGrid goes with lightPaths line")
     if not way:
         if "squareLabels" in puzzle and (why := page_numbers_fault(puzzle)):
             bad(why)
@@ -1296,7 +1302,7 @@ def check_paths(puzzle, flags):
                 if key in e and not (key == "label" and "numberedParts" in puzzle):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
-    if "board" not in puzzle and not any(e.get("cells") for e in entries):
+    if "board" not in puzzle and "openGrid" not in puzzle and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1310,7 +1316,7 @@ def check_paths(puzzle, flags):
                 counted[name] += 1
         if twice := sorted(n for n, k in counted.items() if n and k > 1):
             bad(f"squareLabels names two squares {twice[0]!r}")
-    labels = [e.get("label") for e in entries]
+    labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     if any(labels) and not all(labels):
         bad("some entries have a label and some none")
     if len({x for x in labels if x}) != len([x for x in labels if x]):
@@ -1622,7 +1628,8 @@ NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b", re
 
 
 def chain_faults(puzzle, named):
-    """What is wrong with the `chain` lights (one light through many squares holding its lines' answers end to end).
+    """What is wrong with the `chain` lights (one light through many squares holding its lines' answers end to end, or,
+    an `open` one, in squares the page does not settle: it names no line, and each line no light names reads along it).
     `named` is line_lights."""
     out, items = [], puzzle["offGrid"]
     for e in puzzle["entries"]:
@@ -1631,6 +1638,10 @@ def chain_faults(puzzle, named):
             continue
         if puzzle.get("lightPaths") != "line" or not e.get("cells"):
             out.append(f"{eid}: a chain has its squares (`cells`, lightPaths \"line\")")
+        if e["chain"] == "open":
+            if lines != []:
+                out.append(f"{eid}: an open chain names no line")
+            continue
         if len(lines or []) < 2:
             out.append(f"{eid}: a chain names the two or more lines whose answers it holds")
             continue
@@ -1664,7 +1675,12 @@ def loose_faults(puzzle):
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named)
+    out += open_grid.faults(puzzle)
+    runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
     solved = puzzle_is_solved(puzzle)
+    if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
+                                                     if not item.get("noAnswer") and not item.get("solution")]):
+        out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
     if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or ""):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     for k in sorted(set(named) | set(range(1, len(items) + 1))):
@@ -1687,7 +1703,8 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and lit and not lights and not item.get("notEntered"):
+        if solved and lit and not lights and not item.get("notEntered") and "openGrid" not in puzzle \
+                and not (answer and any(open_grid.along(run, answer) for run in runs)):
             out.append(f"{name}: the puzzle is solved and no light names this line")
         if solved and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
@@ -1781,7 +1798,9 @@ def check_extra_cells(puzzle, flags):
         if "solution" in light and len(sol) != len(cells):
             flags.append(("CELLS", pid, f"unclued light {n}: solution {light['solution']!r} has "
                           f"{len(sol)} letters for {len(cells)} squares"))
-        if len(set(cells)) != len(cells):
+        # A chain that ends in the square it starts from (Listener 1217) has that one square twice.
+        looped = puzzle.get("lightPaths") == "line" and len(cells) > 3 and cells[0] == cells[-1]
+        if len(set(cells)) != len(cells) - looped:
             flags.append(("CELLS", pid, f"unclued light {n}: lists a square twice"))
         if len(cells) == 1 and (cells[0] in covered or any(
                 cells[0][::-1] in run for run in light_cells(grid_of(

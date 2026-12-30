@@ -1,0 +1,102 @@
+"""The `openGrid` puzzles (docs/PUZZLE_FORMAT.md): the page prints where an answer starts, or less, and leaves the way it
+runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
+clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
+the square its label is printed in, and a solved line is held to it."""
+from groups import cells, off_grid
+
+#: The step (x, y) to each touching square.
+STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
+WAYS = ("straight", "touching")
+
+
+def way_of(puzzle):
+    """How the page says an answer runs from its number: one of WAYS, or None where it says neither."""
+    said = puzzle.get("openGrid")
+    return said.get("way") if isinstance(said, dict) else None
+
+
+def row_entries(rows):
+    """The entries of a grid typed as `rows`: each run of open squares along a row, cut at blocks and at printed bars."""
+    entries = []
+    for y, row in enumerate(rows):
+        x = 0
+        while x < len(row):
+            if row[x] == "#":
+                x += 1
+                continue
+            start = x
+            while row[x] not in "r+" and x + 1 < len(row) and row[x + 1] != "#":
+                x += 1
+            x += 1
+            entries.append({"number": len(entries) + 1, "direction": "across", "position": {"x": start, "y": y},
+                            "length": x - start, "clue": {"lines": []}, "solution": None})
+    return entries
+
+
+def reads(letters, size, start, answer, way):
+    """Whether `answer` reads from the square `start` of `letters` {(x, y): letter}: in one straight line, on at the
+    opposite edge of the `size` (cols, rows) grid, or from square to touching square, none used twice."""
+    cols, rows = size
+
+    def step(at, by):
+        return (at[0] + by[0]) % cols, (at[1] + by[1]) % rows
+    if letters.get(start) != answer[0]:
+        return False
+    if way == "straight":
+        for by in STEPS:
+            at = start
+            for ch in answer[1:]:
+                at = step(at, by)
+                if letters.get(at) != ch:
+                    break
+            else:
+                return True
+        return False
+
+    def go(at, i, used):
+        return i == len(answer) or any(
+            letters.get(to) == answer[i] and to not in used and go(to, i + 1, used | {to})
+            for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS))
+    return go(start, 1, {start})
+
+
+def along(letters, answer):
+    """Whether `answer` reads along the chain of `letters`, on from its end to its start, forwards or backwards, in
+    squares next to one another or in every other one."""
+    n = len(letters)
+    return len(answer) <= n and any(
+        all(letters[(at + by * i) % n] == ch for i, ch in enumerate(answer)) for by in (1, 2, -1, -2) for at in range(n))
+
+
+def faults(puzzle):
+    """What is wrong with an `openGrid` puzzle: its entries are the runs of its rows and name no line, its numbered lines
+    are printed in the grid, and a solved line reads from its number the `way` the page says."""
+    if "openGrid" not in puzzle:
+        return []
+    names = puzzle.get("squareLabels")
+    if puzzle.get("lightPaths") != "line" or puzzle.get("looseClues") is not True or not names:
+        return ["openGrid goes with lightPaths line, looseClues and squareLabels"]
+    entries, out = puzzle["entries"], []
+    if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or "cells" in e for e in entries):
+        out.append("openGrid: an entry is a row of squares, with no clue and no line")
+    runs = {}
+    for e in entries:
+        runs.setdefault(e["position"]["y"], []).append((e["position"]["x"], e["length"]))
+    if [e["number"] for e in entries] != list(range(1, len(entries) + 1)) or list(runs) != sorted(runs) \
+            or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
+        out.append("openGrid: its rows are not numbered in reading order, each once")
+    at = {}
+    for y, row in enumerate(names):
+        for x, name in enumerate(row):
+            if name:
+                at.setdefault(name, []).append((x, y))
+    way = way_of(puzzle)
+    if way and (lost := [item.get("label") for _, item in off_grid(puzzle) if len(at.get(item.get("label"), ())) != 1]):
+        out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
+    if out or not way or not all(e.get("solution") for e in entries):
+        return out
+    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), e["solution"])}
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
+            for _, item in off_grid(puzzle)
+            if item.get("solution") and not reads(letters, size, at[item["label"]][0], item["solution"], way)]

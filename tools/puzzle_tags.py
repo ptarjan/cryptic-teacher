@@ -203,6 +203,7 @@ KEY_TAGS = {
         "sharedLights": "overlapping",
         "lightPaths": "winding",
         "startHidden": "winding",
+        "openGrid": "winding",
         "bars": "barred",
         "fullSquares": "full-squares",
         "unclued": "unclued",

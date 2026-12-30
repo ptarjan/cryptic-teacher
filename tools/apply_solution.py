@@ -85,6 +85,7 @@ import preamble_grants
 import puzzle_schema
 from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
+import open_grid
 import ring_lights
 import groups
 import wordplay
@@ -1695,6 +1696,12 @@ def loose_fill(puzzle, fill):
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
+    if "openGrid" in puzzle and not open_grid.way_of(puzzle):
+        # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
+        printed = provenance.printed_answers(puzzle)
+        if any(entry_id(e) not in printed for e in puzzle["entries"]):
+            return puzzle, ["openGrid with no `way`: no answer can be checked against the grid, so its letters are "
+                            "filed only from the printed solution"]
     judged = copy.deepcopy(puzzle)
     for e in judged["entries"]:
         lines = e["clue"].get("lines") or []

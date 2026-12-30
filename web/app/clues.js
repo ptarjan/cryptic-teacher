@@ -45,6 +45,8 @@ import { refreshAll } from "./open.js";
       : !oneList ? "Across" : S.P.looseClues ? "Lights" : "Clues";  // loose clues have a list of their own
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
+    // The rows of a grid whose lights the solver traces (`openGrid`) have no clue to list.
+    $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";

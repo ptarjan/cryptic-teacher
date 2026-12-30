@@ -4868,13 +4868,19 @@ def path_between(label, at, rows):
     return cells, None
 
 
+#: Words of a preamble that say its answers run on from one another along a chain or spiral.
+CHAINED = re.compile(r"\b(?:chains?|spirals?)\b", re.IGNORECASE)
+
+
 def path_puzzle(typed, layout, solutions=()):
     """(the puzzle's dimensions, squareLabels, entries, unclued lights and preamble, its rows; why it is held) of a page
     whose lights run where their names say (`lightPaths` "line"): between two printed numbers, from one the way named, or
     along a typed path. `typed` as listed_puzzle's; `layout` {reader: (rows of its .grid or None, its numbers_of or None,
     its light_paths)}. No .grid: every square is open; no .numbers: only where the page numbers every square. Held
     unless the readers agree on the layout and, by settled(), on the clues, each count fills its light, and the lights
-    and the unclued paths cover the open squares."""
+    and the unclued paths cover the open squares. Where the preamble says answers run on along a chain, the clues whose
+    names place no light are lines (`looseClues`) of the typed paths with no clue, and which squares each fills, the page
+    leaves open."""
     import groups
     if len(typed) < 2 or len(layout) < 2:
         return None, "held: one reader alone typed the page or its layout"
@@ -4917,8 +4923,14 @@ def path_puzzle(typed, layout, solutions=()):
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     if stray := sorted(set(paths) - set(keys) - {"-"}):
         return None, f"held: a typed path names {stray[0]}, which has no clue"
-    entries, covered = [], set()
-    for i, (label, light) in enumerate(keys.items(), 1):
+    entries, covered, chains = [], set(), paths.get("-", [])
+    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, "held: the typed preambles do not agree"
+    lines = [label for label in keys if label not in paths and not ENDS.fullmatch(label)
+             and not HEADING_WAY.fullmatch(label)] if chains and CHAINED.search(preamble or "") else []
+    for i, (label, light) in enumerate(((k, v) for k, v in keys.items() if k not in lines), 1):
         cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
         if why:
             return None, f"held: light {label}: {why}"
@@ -4934,7 +4946,6 @@ def path_puzzle(typed, layout, solutions=()):
         if cells == [(cells[0][0], cells[0][1] + n) for n in range(len(cells))]:
             del entry["cells"]  # the plain run across
         entries.append(entry)
-    chains = paths.get("-", [])
     if off := [cell for cells in chains for cell in cells if cell not in white]:
         return None, f"held: an unclued path leaves the open squares at {off[0]}"
     if missed := sorted(white - covered - {cell for cells in chains for cell in cells}):
@@ -4946,10 +4957,19 @@ def path_puzzle(typed, layout, solutions=()):
             return None, "held: the typed solution grid is not one full grid of letters"
         for e in entries:
             e["solution"] = "".join(grid[y][x] for x, y in groups.cells(e)).upper()
-    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
-    preamble, _ = preamble_of(None, said)
-    if said and not preamble:
-        return None, "held: the typed preambles do not agree"
+    offgrid = []
+    if lines:
+        if solutions:
+            return None, "held: a printed solution does not say which letters of a chain each line is"
+        capital = any(re.match(r"[A-Z]\b", label) for label in lines)
+        offgrid = [{**({} if label.startswith("unnumbered") else {"label": label.upper() if capital else label}),
+                    "clue": {"text": text, **({"enumeration": count} if count else {})}}
+                   for label in lines for text, count in [clues[keys[label]]]]
+        for n, cells in enumerate(sorted(chains, key=lambda c: c[0]), highest + 1):
+            entries.append({"number": n, "direction": "across", "unnumbered": True, "chain": "open",
+                            "position": {"x": cells[0][1], "y": cells[0][0]}, "length": len(cells),
+                            "cells": [{"x": c, "y": r} for r, c in cells], "clue": {"lines": []}, "solution": None})
+        chains = []
     unclued = [{"cells": [{"x": c, "y": r} for r, c in cells],
                 **({"solution": "".join(grid[r][c] for r, c in cells).upper()} if solutions else {})} for cells in chains]
     bars = [row.replace("#", ".") for row in rows]
@@ -4957,6 +4977,7 @@ def path_puzzle(typed, layout, solutions=()):
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             "squareLabels": [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)],
             "entries": entries, **({"unclued": unclued} if unclued else {}),
+            **({"looseClues": True, "offGrid": offgrid} if offgrid else {}),
             **({"preamble": preamble} if preamble else {})}, None
 
 
@@ -5087,9 +5108,60 @@ def clue_lines(loose, preamble, rest):
              "clue": {"text": text, **({"enumeration": count} if count else {})}} for k, (text, count) in rest.items()], None
 
 
-def grid_puzzle(fgl, reading, typed, layout, loose=()):
+#: The pages that leave the way a light runs to the solver (`openGrid`): a row a page, with the preamble's own words for
+#: it and the way they say, if any, that a line reads on from its number (tools/open_grid.py WAYS).
+OPEN_SEEN = Path(__file__).resolve().parent / "data" / "listener_open_eye.tsv"
+
+
+def seen_open(path=OPEN_SEEN):
+    """{page: (the preamble's words, the way or "")} of OPEN_SEEN's rows that say who looked."""
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
+        page, words, way, who = line.split("\t")
+        if who.strip():
+            out[page] = words, way
+    return out
+
+
+def open_lines(rest):
+    """The `offGrid` lines of {key: (text, count)} as the page heads and names them: "4-2" is the second clue printed at
+    4, "3-down" stands under Down, and "unnumbered-5" has no name."""
+    out, under = [], None
+    for k, (text, count) in rest.items():
+        m = re.fullmatch(r"(\d+|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
+        name, heading = (m[1], m[2]) if m else (k, None)
+        out.append({**({"heading": heading.capitalize()} if heading and heading != under else {}),
+                    **({} if name == "unnumbered" else {"label": name}),
+                    "clue": {"text": text, **({"enumeration": count} if count else {})}})
+        under = heading
+    return out
+
+
+def open_puzzle(rows, numbers, clues, preamble, told):
+    """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
+    `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
+    printed once in the grid, and each number has a clue."""
+    import open_grid
+    words, way = told
+    if " ".join(words.split()) not in " ".join((preamble or "").split()):
+        return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
+    lines = open_lines(clues)
+    printed, named = collections.Counter(map(str, numbers.values())), {item.get("label") for item in lines}
+    if odd := sorted({*named, *printed}, key=str):
+        odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
+    if not printed or odd:
+        return None, f"held: these are not one printed number with a clue: {odd[:5]}"
+    if off := [n for (r, c), n in numbers.items() if rows[r][c] == "#"]:
+        return None, f"held: the number {off[0]} is printed in a black square"
+    bars = [row.replace("#", ".") for row in rows]
+    return {"lightPaths": "line", "openGrid": {"way": way} if way else True, "looseClues": True,
+            **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
+            "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None
+
+
+def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None):
     """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
-    their numbers (ring_puzzle), or fill the grid's own lights, a clue under a light's number and list on that light and
+    their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's own lights, a clue under a light's number and list on that light and
     any other a line of `offGrid` (`looseClues`); or (None, why it is held). `reading` is unread_reading's, with no clue;
     `loose` the .loose lines of each reader who typed one, which stand for the page's unplaced clues. Held unless two
     readers agree on the grid, the numbers and, by settled(), the words, and the lights are as many and as long as the
@@ -5115,6 +5187,9 @@ def grid_puzzle(fgl, reading, typed, layout, loose=()):
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
     reading = {**reading, "preamble": preamble}
+    if told:
+        body, why = open_puzzle(rows, numbers or {}, {k: clues[light] for k, light in keys.items()}, preamble, told)
+        return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
     rule, why = ring_rule(rows, numbers or {}, preamble)
     if why:
         return None, why
@@ -5294,6 +5369,7 @@ def file_lists(args):
     where.update({p.name: p for p in gl.page_files(gl.SAVED)})
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
+    opened = seen_open()
 
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
@@ -5311,7 +5387,8 @@ def file_lists(args):
         read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
         if bad := next((bad for _, bad in read if bad), None):
             return None, f"held: .loose: {bad}"
-        return grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines])
+        return grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
+                           opened.get(f"listener-{number}"))
 
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
@@ -5325,7 +5402,8 @@ def file_lists(args):
                 typed = answers(number)
                 layout = layout_of(args.lists, number, typed)
                 # its lights are those of the typed grid, unless its clues name or list where they run
-                by_grid = any(rows for rows, _, _ in layout.values()) and not placed_by_name(typed, layout)
+                by_grid = any(rows for rows, _, _ in layout.values()) and (
+                    pid in opened or not placed_by_name(typed, layout))
             if not by_grid:
                 body, why = listed(number, typed, layout) if args.lists else boarded(number)
         except ValueError as err:
