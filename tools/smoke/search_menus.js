@@ -150,8 +150,9 @@ const { FULL, allPuzzles, allReprints, assert, chooseIn, choosePaper, inSlice, p
   if (assert(band, `some band has ${biggest} puzzles`)) {
     choosePaper(biggest);
     chooseIn("picker-band", band);
-    const both = allPuzzles.filter((p) => p.series === biggest
-      && p.difficulty && p.difficulty.band.toLowerCase() === band).length;
+    // A reprint's row has its original's difficulty, and is listed under the paper that printed it again.
+    const both = [...allPuzzles, ...allReprints.map((r) => Object.assign({}, r.original, { series: r.series }))]
+      .filter((p) => p.series === biggest && p.difficulty && p.difficulty.band.toLowerCase() === band).length;
     assert(matched() === both,
       `${biggest} + ${band} matches the ${both} puzzles that are both: ${matched()}`);
     assert(registry["picker-paper"].classList.contains("on"),

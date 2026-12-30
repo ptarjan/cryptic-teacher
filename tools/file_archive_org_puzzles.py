@@ -22981,7 +22981,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# ios_barred.agreement is quicker, its answer the same: no solution grid reads otherwise.
+_SOLUTION_PINS = {# light_cells stands in grid_lights, moved word for word out of reconstruct_grid: the one definition of the reach that differs.
+                "9f629ea9f865a741": "432a5818529a9b11",
+                # ios_barred.agreement is quicker, its answer the same: no solution grid reads otherwise.
                 "202bf9869140de38": "432a5818529a9b11",
                 # listener_grid measures a bar by its ink (whole at an askew rule's end, no wider than a rule is a rule): an Independent
                 # on Sunday barred solution's bars can read otherwise raw, and they only say whose solution the grid is (SOLUTION_MATCH);
@@ -24192,7 +24194,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# ios_barred.agreement is quicker (_SOLUTION_PINS): no kept reading moves.
+_SOLVED_PINS = {# light_cells stands in grid_lights, word for word (_SOLUTION_PINS): no kept reading moves.
+                "968b4911bd6e4a1f": "38e723ed4569aa42",
+                # ios_barred.agreement is quicker (_SOLUTION_PINS): no kept reading moves.
                 "91b457d6e6fa0288": "38e723ed4569aa42",
                 # listener_grid measures a bar by its ink (_SOLUTION_PINS): no kept reading's letters move.
                 "ecdb400f64a73d62": "38e723ed4569aa42",
