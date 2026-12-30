@@ -380,4 +380,8 @@ STANDS = {
     # The keys named are those the results stand under.
     "78957bee326bbde8": "7679fb82223cc4d6",  # the readKey: laptop_ocr.read_key, warm_first
     "52f7f2033e8897d7": "fd7887cd9d1f8586",  # file_gale_listener's join_key
+    # groups.line_lights looks lights up by id only for a line that names its own, and named_faults asks one thing more: a puzzle
+    # with those keys alone reaches either. So no read or join changes. The keys named are those the results stand under.
+    "5c9bafa12ee92e86": "1d509f9e412eaa2a",  # the readKey: laptop_ocr.read_key, warm_first
+    "05f24c269d5d1720": "f40fcba316a46e32",  # file_gale_listener's join_key
 }
