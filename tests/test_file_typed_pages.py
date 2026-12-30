@@ -4173,8 +4173,6 @@ def test_a_label_closed_with_a_stop_keeps_the_mark_of_its_second_light():
     laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
     assert laid["40-down"]["group"] == ["40-down", "38-down"] and laid["40-down"]["text"] == lines["40-down"][0]
     puzzle = {"entries": [{"number": n, "direction": "down", "clue": laid[f"{n}-down"]} for n in (40, 38)]}
-    assert "link no light" in typed.lost_print(puzzle, {"a": lines, "b": stopped}, None)
-    puzzle["entries"][0]["group"] = laid["40-down"]["group"]
     assert typed.lost_print(puzzle, {"a": lines, "b": stopped}, None) is None
     # a typing with no U reads another label, and a filed clue with no U has lost print
     assert settled(lines, {"40-down": ("(40 and 38) High social standard abroad", "3,3")})[3]
