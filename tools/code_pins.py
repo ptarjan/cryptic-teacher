@@ -330,4 +330,9 @@ STANDS = {
     # changes. The keys named are those of master before the edit.
     "84bf10f0fdd860b2": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "d7e5d1d9f8fb8392": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # az_letters.letters reads a text of another alphabet's capitals alone as those letters: an English page has none, and
+    # any text with an A-Z letter reads as before. So no read or join changes. The keys named are those of master before the
+    # edit.
+    "03c25a38639940e2": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "8fb199488da6b313": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }
