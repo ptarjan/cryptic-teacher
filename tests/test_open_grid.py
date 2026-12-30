@@ -406,6 +406,178 @@ def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
     assert apply_solution.find_squares({**p, "fullSquares": []}, {**rows, "2-across": "E/XX/X/E"}, {})[1]
 
 
+def headed(rows, numbers, lines, way="heading", **options):
+    """A page of ordinary lights that prints no bars: `rows` the letters of each row ("CA/T": a square between two strokes),
+    `numbers` {(column, row): number}, `lines` (heading or None, number, answer)."""
+    parts = [row.split("/") if "/" in row else list(row) for row in rows]
+    names = [[str(numbers.get((x, y), "")) for x in range(len(parts[0]))] for y in range(len(rows))]
+    p = {"dimensions": {"cols": len(parts[0]), "rows": len(rows)}, "lightPaths": "line", "looseClues": True,
+         "openGrid": {"way": way, **options}, "squareLabels": names, "entries": open_grid.row_entries(["." * len(parts[0])] * len(rows)),
+         "offGrid": [{**({"heading": at} if at else {}), "label": n, "clue": {"text": "A clue", "enumeration": str(len(answer))},
+                      "solution": answer} for at, n, answer in lines]}
+    for e, row in zip(p["entries"], parts):
+        e["solution"] = "".join(row)
+        if any(len(part) != 1 for part in row):
+            e["split"] = "/".join(row)
+    return p
+
+
+SMALL = ("CATS", "OXAP", "DOGY", "EXSX")
+AT = {(0, 0): 1, (3, 0): 2, (0, 2): 3}
+SMALL_LINES = [("Across", "1", "CAT"), (None, "3", "DOG"), ("Down", "1", "CODE"), (None, "2", "SPYX")]
+
+
+def test_a_heading_line_goes_the_way_of_its_list_and_no_other():
+    assert open_grid.faults(headed(SMALL, AT, SMALL_LINES)) == [] == puzzle_integrity.loose_faults(headed(SMALL, AT, SMALL_LINES))
+    for k, answer in ((1, "GOD"), (2, "CATS"), (3, "SC"), (0, "CATSO")):     # back, across, over the edge, on to the next row
+        p = headed(SMALL, AT, SMALL_LINES)
+        p["offGrid"][k]["solution"] = answer
+        assert open_grid.faults(p) == [f"openGrid: {p['offGrid'][k]['label']}: {answer} does not read from its number in the grid"]
+    twice = headed(SMALL, AT, [*SMALL_LINES[:2], (None, "3", "DO"), *SMALL_LINES[2:]])
+    assert "2 lines at 3 across" in open_grid.faults(twice)[0]
+    over = headed(SMALL, {**AT, (1, 0): 4}, [*SMALL_LINES[:2], (None, "4", "ATS"), *SMALL_LINES[2:]])
+    assert open_grid.faults(over) == ["openGrid: 1 and 4 run across over one square"]
+    assert "winding" not in puzzle_tags.tags({**headed(SMALL, AT, SMALL_LINES), "preamble": ""})
+    assert "takes no `stops`" in open_grid.faults(headed(SMALL, AT, SMALL_LINES, stops=True))[0]
+
+
+def test_a_heading_line_stops_at_a_printed_bar():
+    p = headed(SMALL, AT, SMALL_LINES)
+    p["bars"] = ["..r.", "....", "....", "...."]
+    assert not any("does not read" in why for why in open_grid.faults(p))
+    p["bars"] = [".r..", "b...", "....", "...."]
+    said = open_grid.faults(p)
+    assert any("1: CAT does not" in why for why in said) and any("1: CODE does not" in why for why in said)
+
+
+def test_a_heading_page_whose_list_has_no_headings_takes_a_line_either_way():
+    lines = [(None, n, answer) for _, n, answer in SMALL_LINES]
+    assert open_grid.faults(headed(SMALL, AT, lines)) == []
+    p = headed(SMALL, AT, lines)
+    p["offGrid"][2]["solution"] = "CATS"
+    assert open_grid.faults(p) == ["openGrid: 1: CAT and CATS run the same way from one number"]
+    assert "3 lines at 1" in open_grid.faults(headed(SMALL, AT, [*lines, (None, "1", "CA")]))[0]
+
+
+def test_a_line_that_stops_does_not_go_on_over_an_edge():
+    # 3 reads back along its row, on over the edge
+    for way in ("cardinal", "straight"):
+        lines = [(None, "3", "DYGO"), (None, "1", "CODE")]
+        assert open_grid.faults(headed(SMALL, AT, lines, way)) == []
+        assert open_grid.faults(headed(SMALL, AT, lines, way, stops=True)) == [
+            "openGrid: 3: DYGO does not read from its number in the grid"]
+    assert open_grid.runs("straight", (0, 0), 3, (4, 4), True) == [
+        [(0, 0), (1, 0), (2, 0)], [(0, 0), (0, 1), (0, 2)], [(0, 0), (1, 1), (2, 2)]]
+    assert "not past an edge" in solve_packet.open_way(headed(SMALL, AT, lines, "straight", stops=True))
+
+
+def test_a_line_reads_a_square_of_two_letters_and_past_one_left_empty_where_the_preamble_grants_them():
+    words = "Some squares take two letters"
+    p = {**headed(("C/AR/T/S", "O/X//P", "D/O/G/Y", "E/X/S/X"), AT, [("Across", "1", "CART"), (None, "3", "DOG"), ("Down", "1", "CODE"),
+                                                                      (None, "2", "SPYX")]),
+         "preamble": words, "preambleGrants": [{"grants": ["fullSquares"], "words": words}], "fullSquares": []}
+    assert open_grid.faults(p) == [] and not open_grid.placeable(p)
+    rows = {f"{e['number']}-across": e.get("split") or e["solution"] for e in p["entries"]}
+    squares, why = apply_solution.find_squares(p, rows, {})
+    assert squares == [{"x": 1, "y": 0, "holds": "AR"}, {"x": 2, "y": 1, "empty": True}] and not why
+    assert full_squares.problems({**p, "fullSquares": squares}) == []
+    p["offGrid"][0]["solution"] = "CAR"     # a line ends with a whole square, not in the middle of one
+    assert open_grid.faults(p) == []
+    p["offGrid"][0]["solution"] = "CA"
+    assert "1: CA does not read" in open_grid.faults(p)[0]
+    p = headed(("C/A/T/SO", "O/X/A/P", "D/O/G/Y", "E/X/S/X"), AT, SMALL_LINES[:3])
+    assert "no line runs through to show it: [(3, 0)]" in open_grid.faults(p)[0]
+
+
+def test_the_numbers_a_diagram_leaves_out_go_along_the_rows_in_turn():
+    lines = [("Across", "1", "CAT"), (None, "4", "DOG"), ("Down", "1", "CODE"), (None, "2", "TAGS"), (None, "3", "SPYX")]
+    p = headed(SMALL, {(0, 0): 1, (0, 2): 4}, lines, unprinted=True)
+    assert open_grid.faults(p) == [] and open_grid.in_order(p, {(x, y): ch for y, row in enumerate(SMALL) for x, ch in enumerate(row)}) == (
+        {1: (0, 0), 2: (2, 0), 3: (3, 0), 4: (0, 2)}, None)
+    assert "none or two such numbers printed" in open_grid.faults(headed(SMALL, {(0, 0): 1, (0, 2): 4}, lines))[0]
+    swapped = copy.deepcopy(p)
+    swapped["offGrid"][3]["solution"], swapped["offGrid"][4]["solution"] = "SPYX", "TAGS"
+    assert "3 has no square after" in open_grid.faults(swapped)[0]
+    lost = copy.deepcopy(p)
+    lost["offGrid"][3]["solution"] = "TANS"
+    assert open_grid.faults(lost) == ["openGrid: 2: TANS does not read from one square of the grid"]
+    assert "2 has no square after" in open_grid.faults(headed(SMALL, {(3, 3): 1, (0, 2): 4}, lines, unprinted=True))[0]
+    assert "prints some" in open_grid.faults(headed(SMALL, {}, lines, unprinted=True))[0]
+    assert "along the rows in turn" in solve_packet.open_way(p) and not open_grid.placeable(p)
+    # four directions: 2 goes down, 3 back along the top row, 4 up
+    turned = headed(SMALL, {(0, 0): 1, (0, 3): 4}, [("Across", "1", "CAT"), (None, "3", "STAC"), ("Down", "2", "TAGS"), (None, "4", "EDOC")],
+                    "cardinal", stops=True, unprinted=True)
+    assert open_grid.faults(turned) == []
+
+
+FULL = ("ABCDE", "FGHIJ", "KLMNO", "PQRST", "UVWXY")
+
+
+def starred(*paths):
+    """FULL, a line across each row from its number, and lines named a, b ... along `paths`."""
+    p = headed(FULL, {(0, y): y + 1 for y in range(5)}, [("Across" if not y else None, str(y + 1), row) for y, row in enumerate(FULL)]
+               + [("Set A" if not k else None, "abcdefgh"[k], "".join(FULL[y][x] for x, y in run)) for k, run in enumerate(paths)])
+    for item, run in zip(p["offGrid"][5:], paths):
+        item["path"] = " ".join(f"{x},{y}" for x, y in run)
+    return p
+
+
+COLUMNS = [[(x, y) for y in range(5)] for x in range(5)]
+
+
+def test_a_line_of_a_heading_page_with_no_number_states_its_squares_and_proves_them():
+    p = starred(*COLUMNS)
+    assert [item["label"] for item in open_grid.free_lines(p)] == ["a", "b", "c", "d", "e"] and open_grid.faults(p) == []
+    said = solve_packet.open_way(p)
+    assert "The lines a, b, c, d, e start at no number" in said and '"path"' in said
+    p["offGrid"][5]["path"] = "0,0 0,1 0,2 0,3 1,3"
+    assert "a AFKPU: does not read along its path" in open_grid.faults(p)[0]
+    del p["offGrid"][5]["path"]
+    assert "its path has 0 squares" in open_grid.faults(p)[0]
+    one = starred(COLUMNS[0])
+    assert any("too few to prove a fill" in why for why in open_grid.faults(one))
+    p = starred(*COLUMNS)
+    p["offGrid"][0]["path"] = "0,0 1,0 2,0 3,0 4,0"     # one that reads from its number states none
+    assert "states no rule" in open_grid.faults(p)[0]
+
+
+def test_a_fill_gives_the_paths_of_the_lines_with_no_number():
+    p = starred(*COLUMNS)
+    fill = {f"{k}-offgrid": {"answer": item.pop("solution"), "definition": "A clue", **({"path": item.pop("path")} if "path" in item else {})}
+            for k, item in enumerate(p["offGrid"], 1)}
+    for e, row in zip(p["entries"], FULL):
+        fill[f"{e['number']}-across"] = {"answer": row}
+        del e["solution"]
+    bare = {cid: {k: v for k, v in given.items() if k != "path"} for cid, given in fill.items()}
+    assert "give each line's" in apply_solution.loose_fill(copy.deepcopy(p), bare)[1][0]
+    assert apply_solution.loose_fill(p, fill)[1] == [] and p["offGrid"][5]["path"] == "0,0 0,1 0,2 0,3 0,4" and "path" not in p["offGrid"][0]
+
+
+def test_a_heading_page_is_filed_with_its_options_and_the_numbers_only_one_side_has():
+    rows, said = ["....", "....", "....", "...."], "Bars are left out."
+
+    def filed(way, numbers, clues, loose=()):
+        body, why = typed.open_puzzle(rows, numbers, clues, said, ("are left out", way), loose)
+        return why or open_grid.faults({"dimensions": {"cols": 4, "rows": 4}, **body}) or body
+    clues = {"1-across": ("Pet", "3"), "3-across": ("Hound", "3"), "1-down": ("Cipher", "4"), "2-down": ("Agents", "4")}
+    p = filed("heading", {(0, 0): 1, (0, 3): 2, (2, 0): 3}, clues)
+    assert p["openGrid"] == {"way": "heading"} and [(i.get("heading"), i["label"]) for i in p["offGrid"]] == [
+        ("Across", "1"), (None, "3"), ("Down", "1"), (None, "2")]
+    assert "['3']" in filed("heading", {(0, 0): 1, (0, 3): 2}, clues)
+    assert "[4]" in filed("heading", {(0, 0): 1, (0, 3): 2, (2, 0): 3, (3, 0): 4}, clues).replace("'", "")
+    p = filed("heading unprinted", {(0, 0): 1, (2, 2): 9}, clues)
+    assert p["openGrid"] == {"way": "heading", "unprinted": True} and p["squareLabels"][2][2] == "9"
+    assert filed("cardinal stops unprinted", {(0, 0): 1}, clues)["openGrid"] == {"way": "cardinal", "stops": True, "unprinted": True}
+    assert "no way an open grid is read" in filed("heading stops", {(0, 0): 1}, clues)
+    # answers that run on along one line: the second one's number has no clue of its own
+    p = filed("heading", {(0, 0): 1, (0, 2): 2}, {"1-across": ("Pet; hound", "2; 2")})
+    assert p["offGrid"][0]["clue"]["enumeration"] == "2;2" and p["squareLabels"][0][2] == "2"
+    lines = [{"heading": "Across", "label": "1", "clue": {"text": "Pet", "enumeration": "3"}},
+             {"heading": "Set A", "label": "a", "clue": {"text": "Hidden", "enumeration": "4"}}]
+    p = filed("heading", {(0, 0): 1}, {"1-across": ("Pet", "3"), "a": ("Hidden", "4")}, [lines, lines])
+    assert p["offGrid"] == lines
+
+
 def test_a_solving_run_is_told_to_give_rows_and_lines():
     said = "\n".join(solve_packet.line_lines(blank("either", None)))
     assert "-offgrid" in said and "reads across or down" in said and "two strokes" not in said and "No line named" not in said

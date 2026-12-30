@@ -1931,12 +1931,13 @@ def loose_fill(puzzle, fill):
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and (way := open_grid.proved_way(filled)):
         puzzle["openGrid"], filled["openGrid"] = {"way": way}, {"way": way}
-    if "openGrid" in puzzle and open_grid.way_of(puzzle) in open_grid.STATED:
+    # On a page whose lines read from their numbers, those that have none state their squares (open_grid.free_lines).
+    stated = "openGrid" in puzzle and (open_grid.way_of(puzzle) in open_grid.STATED or bool(open_grid.free_lines(puzzle)))
+    if stated:
         for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)):
             if isinstance(given := fill.get(cid), dict) and given.get("path"):
                 item["path"] = given["path"]
-    if "openGrid" in puzzle and open_grid.way_of(puzzle) in open_grid.STATED \
-            and not any("path" in item for _, item in groups.off_grid(filled)):
+    if stated and not any("path" in item for _, item in groups.off_grid(filled)):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
         printed = provenance.printed_answers(puzzle)
         if any(entry_id(e) not in printed for e in puzzle["entries"]):

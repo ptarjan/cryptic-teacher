@@ -3,7 +3,7 @@ import { boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
-import { cellInEntry, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
+import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
 import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
@@ -224,7 +224,7 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     const e = gridEntry();
     const showCur = cursorWasShown = cursorVisible();
     const typeIt = !S.jigsaw && nuxTypeIt(e);
-    const light = currentLight(), named = namedSquares(S.pick), own = S.P.barsToAdd && ownBars();
+    const light = currentLight(), named = S.pick ? namedSquares(S.pick) : downSquares(), own = S.P.barsToAdd && ownBars();
     const blocks = S.P.blocksToAdd && ownBlocks();
     // A line picked off an `openGrid`'s list lights its own squares or, where the page names none, no row of the grid.
     const lined = named.length || (S.P.openGrid && S.pick && S.pick.offGrid);

@@ -65,6 +65,18 @@ for way in ("cardinal", "touching"):
     packet = "\n".join(solve_packet.line_lines(page(way)))
     check(f"the packet of a {way} page names the tool where it can help", way == "cardinal", "tools/place_lines.py made-1 --fill" in packet)
 
+# A `heading` page: each line goes the way of its list, no further than the edge or a printed bar.
+names = [["1", "", "", "2"], [""] * 4, ["3", "", "", ""], [""] * 4]
+headed = {"id": "made-2", "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "heading"},
+          "squareLabels": names, "entries": open_grid.row_entries(["...."] * 4),
+          "offGrid": [{"label": n, **({"heading": at} if at else {}), "clue": {"text": "x", "enumeration": count}}
+                      for at, n, count in (("Across", "1", "4"), (None, "3", "3"), ("Down", "1", "4"), (None, "2", "4"))]}
+has("a line of a list goes its way", "\n".join(place_lines.report(headed, {"1-offgrid": "STAR", "3-offgrid": "SPAT"})),
+    "SPAT down", "[3] (3): right A..", "[2] (4): down R...", no=["CONTRA"])
+has("and through no bar", "\n".join(place_lines.report({**headed, "bars": ["....", "....", ".r..", "...."]}, {})), "No answers at all fit")
+has("a page whose list alone has the numbers is left alone", "\n".join(place_lines.report(
+    {**headed, "openGrid": {"way": "heading", "unprinted": True}}, {})), "no finite list")
+
 if fails:
     raise SystemExit(len(fails))
 print("all placement checks passed")

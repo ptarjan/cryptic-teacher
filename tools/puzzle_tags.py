@@ -564,8 +564,9 @@ def tags(puzzle):
         "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
-        # but for one with an empty diagram, whose answers run across and down, and one whose answers are a letter each.
-        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank and way != "value",
+        # but for one whose answers run across and down, its diagram empty or not, and one whose answers are a letter each.
+        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank \
+            and way not in ("value", "heading"),
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
         "altered": any("alteration" in e for e in puzzle["entries"]),

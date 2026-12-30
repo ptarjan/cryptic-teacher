@@ -6519,7 +6519,8 @@ def clue_lines(loose, preamble, rest):
 
 
 #: The pages that leave the way a light runs to the solver (`openGrid`): a row a page, with the preamble's own words for
-#: it and the way, if any, that a line reads on from its number, as they say or a solve proved (tools/open_grid.py WAYS).
+#: it and the way, if any, that a line reads on from its number, as they say or a solve proved (tools/open_grid.py WAYS), with
+#: what the way takes after it ("cardinal stops unprinted", open_grid.typed_way).
 #: `plain`, `either`, `edge` and `sum` also say that no square prints where a clue of that name starts, whatever else it prints.
 OPEN_SEEN = Path(__file__).resolve().parent / "data" / "listener_open_eye.tsv"
 
@@ -6543,7 +6544,7 @@ def open_lines(rest):
         name, heading = (m[1], m[2]) if m else (k, None)
         if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
             text, count = m.groups()
-        count = re.sub(r"(?<=\d),\s+(?=\d)", ",", count or "")
+        count = re.sub(r"(?<=\d)([,;])\s+(?=\d)", r"\1", count or "")
         if re.fullmatch(r"\d+, *[a-z][a-z ]*", count):  # a count in words stays on the text (worded_misfit)
             text, count = f"{text} ({count})", None
         out.append({**({"heading": heading.capitalize()} if heading and heading != under else {}),
@@ -6571,9 +6572,14 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902).
     Where the way itself says that no square prints where a clue starts (`plain`, `either`, `edge`, `sum`), a clue keeps the name
     its list gives it, and what the readers typed as printed in squares is `marked`, but for an `edge` page's, whose first
-    squares may name its lines (open_grid.edge_names)."""
+    squares may name its lines (open_grid.edge_names). On a `heading`
+    page a line may have a name that is no number, or a title of its own (open_grid.free), and a number no clue where one clue's
+    answers run on along its line, each with a count ("4;4"). An `unprinted` page's list has numbers the diagram leaves out."""
     import open_grid
-    words, way = told
+    words, (way, *options) = told[0], told[1].split() or [""]
+    if odd := [o for o in options if way not in open_grid.OPTIONS.get(o, ())]:
+        return None, f"held: a page of the way {way or 'none'} has no {odd[0]!r}"
+    said = {"way": way, **dict.fromkeys(options, True)} if way else True
     if " ".join(words.split()) not in " ".join((preamble or "").split()):
         return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
     try:
@@ -6609,8 +6615,16 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     counted = way == "either" and [n for _, n in sorted(numbers.items())] == list(range(1, len(rows) * len(rows[0]) + 1))
     unplaced = way in ("plain", "either", "edge", "sum") and not counted
     bare = unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
-    if odd := way != "chess" and sorted({*named, *printed}, key=str):
-        odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
+    if way == "heading":    # those of its lines that start at a number
+        loose_ones = open_grid.free_lines({"openGrid": said, "offGrid": lines})
+        named = {item.get("label") for item in lines if not any(item is one for one in loose_ones)}
+    # the list has the numbers the diagram leaves out, or the diagram those of a clue's further answers
+    unprinted = open_grid.option({"openGrid": said}, "unprinted")
+    listed = {n for n in named if n and n.isdigit() and n not in printed} if unprinted else set()
+    unlisted = {*printed} - named if unprinted or way == "heading" and any(
+        ";" in (item["clue"].get("enumeration") or "") for item in lines) else set()
+    if odd := way != "chess" and sorted({*named, *printed} - listed, key=str):
+        odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named and n not in unlisted]
     if not bare and (not printed or odd):
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
     if off := [n for (r, c), n in numbers.items() if rows[r][c] == "#"]:

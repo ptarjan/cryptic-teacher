@@ -412,4 +412,9 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "bf7c961b5143cfc5": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
     "33ee632655f3275e": "ac4681181d1a9888",  # file_gale_listener's join_key
+    # openGrid's way `heading` and its options (open_grid, and full_squares and puzzle_integrity through it): asked only of a
+    # puzzle with that key, which only typed pages file. So no read or join changes. The keys named are those of master before
+    # the edit.
+    "a011342af11b18a7": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
+    "bfca9135583a03be": "ac4681181d1a9888",  # file_gale_listener's join_key
 }

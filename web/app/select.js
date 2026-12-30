@@ -205,7 +205,7 @@ import { refreshAll } from "./open.js";
     const from = { ...S.cur };
     if (S.cur.x === c.x && S.cur.y === c.y) {
       const other = S.cur.dir === "across" ? "down" : "across";
-      if (c[other]) S.cur.dir = other;
+      if (c[other] || rightOrDown()) S.cur.dir = other;
       // Listed paths of one direction cross each other: a second tap takes the next of those through the square.
       else if (S.P.lightPaths && c.shares && c.shares[S.cur.dir]) {
         const all = c.shares[S.cur.dir];
@@ -213,7 +213,7 @@ import { refreshAll } from "./open.js";
       }
     } else {
       S.cur.x = c.x; S.cur.y = c.y;
-      if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
+      if (!c[S.cur.dir] && !rightOrDown()) S.cur.dir = c.across ? "across" : "down";
       noteTurn(from);
     }
     // Picking a square picks a clue and does not raise the keyboard, which would cover the question the ladder
@@ -244,8 +244,45 @@ import { refreshAll } from "./open.js";
     if (labels && ["edge", "sum"].includes(S.P.openGrid.way)) {
       return lineSquares(e.number - 1).map(([x, y]) => (S.cells[y] || [])[x]).filter(Boolean);
     }
-    return !labels ? [] : (String(e.label || "").match(/\d+|[a-z]+/gi) || [])
+    const at = !labels ? [] : (String(e.label || "").match(/\d+|[a-z]+/gi) || [])
       .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name));
+    return at.length === 1 && rightOrDown() ? countedSquares(e, at[0]) : at;
+  }
+  // A page whose lines run right or down from their numbers (openGrid `heading`): its entries are rows, but the cursor
+  // may go down a column as well.
+  export const rightOrDown = () => (S.P.openGrid || {}).way === "heading";
+  // The list a line is printed in, "across" or "down"; "" for one under any other title, or none.
+  function listOf(e) {
+    const said = (S.P.offGrid || []).slice(0, e.number).map((o) => o.heading).filter(Boolean).pop() || "";
+    return /^(across|down)$/i.test(said) ? said.toLowerCase() : "";
+  }
+  // The open squares from c on along the row or down the column, to the next printed bar or block.
+  function squaresFrom(c, down, delta = 1) {
+    const out = [c], bars = S.P.bars || [], wall = down ? "b+" : "r+";
+    for (;;) {
+      const at = out[out.length - 1], x = at.x + (down ? 0 : delta), y = at.y + (down ? delta : 0);
+      const next = S.cells[y] && S.cells[y][x], first = delta > 0 ? at : next;
+      if (!next || wall.includes((bars[first.y] || "")[first.x] || ".")) return out;
+      out.push(next);
+    }
+  }
+  // The squares of a line from its number's square on, where the page tells them: its list says the way, and its one
+  // count is of squares (not where a square may take several letters or none, nor where answers run on, "4;4").
+  function countedSquares(e, start) {
+    const way = listOf(e), count = (e.clue || {}).enumeration || "";
+    const n = S.P.fullSquares || S.P.numeric || count.includes(";") ? 0 : (count.match(/\d+/g) || []).reduce((sum, d) => sum + Number(d), 0);
+    const run = way ? squaresFrom(start, way === "down") : [];
+    return n && run.length >= n ? run.slice(0, n) : [start];
+  }
+  // The column the cursor is typing down, on such a page; [] while it goes along a row.
+  export function downSquares() {
+    const c = rightOrDown() && S.cur.dir === "down" && S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
+    return c ? [...squaresFrom(c, true, -1).reverse(), ...squaresFrom(c, true).slice(1)] : [];
+  }
+  // Moves the cursor `delta` squares along that column, no further than its end.
+  function stepDown(delta) {
+    const run = downSquares(), i = run.findIndex((c) => c.y === S.cur.y);
+    S.cur.y = run[Math.min(run.length - 1, Math.max(0, i + delta))].y;
   }
   // The squares [x, y] that line k (from 0) of an `edge` page is named by, none where the page leaves its row to the solver
   // (tools/open_grid.py edge_lines), or that a `sum` page's label cites, "8S-C" or "S1-5" (cited_squares).
@@ -293,6 +330,7 @@ import { refreshAll } from "./open.js";
     S.pick = e;
     const [start] = namedSquares(e);
     if (start) { S.cur.x = start.x; S.cur.y = start.y; }
+    if (start && rightOrDown()) S.cur.dir = listOf(e) || "across";
     refreshAll();
   }
 
@@ -348,6 +386,7 @@ import { refreshAll } from "./open.js";
   }
 
   export function moveInEntry(delta) {
+    if (downSquares().length) { stepDown(delta); return; }
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
     if (S.P.startHidden) { standOn(e, aroundFrom(e, indexIn(e), delta)); return; }
@@ -365,7 +404,7 @@ import { refreshAll } from "./open.js";
     S.cur.x = x; S.cur.y = y;
     const c = S.cells[y][x];
     const wantDir = dx !== 0 ? "across" : "down";
-    if (c[wantDir]) S.cur.dir = wantDir;
+    if (c[wantDir] || rightOrDown()) S.cur.dir = wantDir;
     else S.cur.dir = c.across ? "across" : "down";
     noteTurn(from);
   }
@@ -374,6 +413,12 @@ import { refreshAll } from "./open.js";
   // filled. When the square just typed in already held a letter, go to the very next square that is not locked,
   // filled or not, so a filled word can be retyped straight through.
   export function advanceToGap(overtype) {
+    const column = downSquares();
+    if (column.length) {
+      const next = column.find((c) => c.y > S.cur.y && (overtype ? !cellConfirmed(c) : !c.letter));
+      if (next) S.cur.y = next.y; else stepDown(1);
+      return;
+    }
     const e = gridEntry();
     if (e && S.P.startHidden) {
       const cells = walkCells(e), at = indexIn(e);

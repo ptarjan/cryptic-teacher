@@ -34,7 +34,7 @@ SECONDS = 20
 ARROWS = {(1, 0): "right", (-1, 0): "left", (0, 1): "down", (0, -1): "up", (1, 1): "down-right", (-1, -1): "up-left",
           (1, -1): "up-right", (-1, 1): "down-left"}
 #: Of these, the ones a line's first step names in full.
-STRAIGHT = ("cardinal", "straight")
+STRAIGHT = ("cardinal", "straight", "heading")
 
 
 class Clash(Exception):
@@ -48,7 +48,11 @@ class Page:
         self.puzzle, self.way = puzzle, open_grid.way_of(puzzle)
         self.size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         self.squares = {sq for e in puzzle["entries"] for sq in groups.cells(e)}
-        self.lines = groups.off_grid(puzzle)
+        # the lines that read from a number, with the way their list says, if it does
+        items, loose = puzzle.get("offGrid") or [], open_grid.free_lines(puzzle)
+        self.lines = [(cid, item) for cid, item in groups.off_grid(puzzle) if not any(item is one for one in loose)]
+        said = open_grid.headings(puzzle)
+        self.to = {f"{k}-{groups.OFF_GRID}": said[k - 1][1] for k in range(1, len(items) + 1)}
         self.at = {cid: (open_grid.starts(puzzle)[item.get("label")] or [None])[0] for cid, item in self.lines}
         self.count = {cid: groups.off_grid_count(puzzle, cid) for cid, _ in self.lines}
         self.holes, self.inferred = open_grid.pockets(puzzle), None
@@ -71,8 +75,10 @@ class Page:
         if not word and (not n or self.way == "split"):
             return None     # nothing says how far it goes
         # Unsolved, a line that fills its row lies there two ways, in the same squares: layings() would make them one.
-        laid = [dict.fromkeys(run, ANY) for run in open_grid.runs(self.way, self.at[cid], n, self.size)] \
-            if not word and self.way in open_grid.RUNS else open_grid.layings(self.puzzle, {**item, "solution": word or ANY * n}, self.at[cid])
+        laid = [dict.fromkeys(run, ANY) for run in open_grid.runs(self.way, self.at[cid], n, self.size, open_grid.stops(self.puzzle),
+                                                                  self.to[cid], self.puzzle.get("bars"))] \
+            if not word and self.way in open_grid.RUNS else open_grid.layings(self.puzzle, {**item, "solution": word or ANY * n},
+                                                                              self.at[cid], self.to[cid])
         out = []
         for one in laid:
             if set(one) <= self.squares:
@@ -229,10 +235,10 @@ def pattern(one, letters, n):
 
 def report(puzzle, known, seconds=SECONDS):
     """The lines to print."""
+    if not open_grid.placeable(puzzle):
+        return [f"{puzzle['id']}: its page's rule (openGrid way {open_grid.way_of(puzzle) or 'none'}) gives a line no finite list of "
+                "places, so this tool has nothing to say of it."]
     page = Page(puzzle)
-    if page.way not in open_grid.LAID:
-        return [f"{puzzle['id']}: its page's rule (openGrid way {page.way or 'none'}) gives a line no finite list of places, so "
-                "this tool has nothing to say of it."]
     name = {cid: f"{cid}" + (f" [{item['label']}]" if item.get("label") else "") for cid, item in page.lines}
     if lost := [name[cid] for cid in page.at if not page.at[cid]]:
         return [f"{puzzle['id']}: no square prints the number of {', '.join(lost)}"]

@@ -329,7 +329,20 @@ the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` lin
 that have no bar, where the page prints `bars`: Listener 2448, a maze) is what the page says of
 a line's squares after its number, and a solved line is held to it. `{"way": "stairs"}` is right one square and down
 one in turn, right first, not past an edge, and `{"way": "diagonal"}` along any diagonal, as a bishop moves, not past an edge
-(Listener 2951). `true` says none: its letters are filed from the printed solution, or
+(Listener 2951). `"stops": true` beside `cardinal` or `straight` is a page whose lines end at an edge (Listener 3273: as rooks and bishops
+move). `{"way": "heading"}` is a page of ordinary lights that prints their numbers and no bars (Listener 4062): a line runs right
+from its number in the Across list and down in the Down one, or whichever of the two the solve finds where the list has no such headings
+(Listener 3841, whose two clues at 22 go one each way), past no edge and through no bar the page does print, and where it stops is the
+solver's to find. Its clue's count is of what it enters (digits, in 4062), not of squares: `cardinal`, `straight` and `heading`
+lines are read square by square, so under a `fullSquares` grant a square may hold several letters, which some line must run through
+to show, or none. A clue that runs the answers of one row together keeps its count as printed, "4;4" (Listener 3768), and its
+`solution` is those letters end to end; the numbers of the later ones have no clue. A line under another title, or
+with a name that is no number (4059's lettered clues), starts and goes where the solve finds, so it states its `path`, and those
+paths are held to their crossings as below. `"unprinted": true` beside `cardinal` or `heading` is a diagram that prints a few of the
+numbers and leaves the rest to the list (Listeners 4323, 4024): they go along the rows in turn, each after the one before, and a
+solved line reads from such a square (`open_grid.in_order`). Where the page gives each line's start, way and squares there is
+nothing open, and its lights are filed as entries, as any grid's. The app lights a `heading` line's squares where its count tells
+them, and types down a column as well as along a row. `true` says none: its letters are filed from the printed solution, or
 from a solve that proves the way, every line reading from its number by exactly one of `straight`, `stairs` and `diagonal` (the last where every line is one) and
 the lines crossing as much as once each, which `apply_solution.py` then writes (never `touching`, which bends
 wherever the solve's own letters suit it), or from a solve that gives each line's `path` ("0,0 1,1 2,2": column and row, from
@@ -383,7 +396,8 @@ the line's `solution` is the answer of eight letters and then the one of four, w
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
 the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`,
-`edge any across=0,0,9,9 down=10,0,9,9` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
+`edge any across=0,0,9,9 down=10,0,9,9`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
+`cardinal stops unprinted`, `heading unprinted` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
 list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
 

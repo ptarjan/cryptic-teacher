@@ -1,13 +1,14 @@
 """The `openGrid` puzzles (docs/PUZZLE_FORMAT.md): the page prints where an answer starts, or less, and leaves the way it
 runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
-clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it or a solve proves it, is how a line reads from
-the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
+clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it or a solve proves it, is
+how a line reads from the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints a diagram with no number, for answers that run across or down as
 their list's heading says; an `either` one's list does not say which way (Listener 3482); a `string` one joins each row on to
 the next, and each column (Listener 3042); a `cyclic` one's rows and columns are rings of words (cyclic_faults), and a `dial`
 one's rows are the discs of a lock (dial_faults). An `edge` one's lines are named by the row or column they fill, one or
 several to each (edge_faults), and on a `sum` one a line's label is the squares whose cards add up to its word (sum_faults).
-On a `value` one an answer goes in as the one letter its numbers work out to (value_letter).
+On a `value` one an answer goes in as the one letter its numbers work out to (value_letter). On a `heading` one a line runs
+right or down, as its list is headed, and only where it stops is left open (laid_faults).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
@@ -25,7 +26,7 @@ import ring_lights
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points", "chess")
@@ -38,7 +39,12 @@ CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs", "diagonal")
 #: The ways that lay an answer along one of its `runs`.
-RUNS = ("cardinal", "straight", "stairs", "diagonal")
+RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
+#: Those whose squares may hold several letters or none, where the preamble says so, as each line is read square by square
+#: (lies); and what else such a page may say beside its way: `stops`, a line does not go on over an edge (a `heading` one
+#: never does), and `unprinted`, the diagram leaves out most of the numbers, which go in reading order (in_order).
+LINED = ("cardinal", "straight", "heading")
+OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading")}
 #: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
@@ -59,6 +65,24 @@ def way_of(puzzle):
     return said.get("way") if isinstance(said, dict) else None
 
 
+def option(puzzle, name):
+    """Whether the page's `openGrid` has the option `name` (OPTIONS)."""
+    said = puzzle.get("openGrid")
+    return isinstance(said, dict) and said.get(name) is True
+
+
+def stops(puzzle):
+    """Whether a line of the page ends at an edge, rather than going on at the opposite one."""
+    return way_of(puzzle) == "heading" or option(puzzle, "stops")
+
+
+def placeable(puzzle):
+    """Whether each line has a finite list of places from its printed number (tools/place_lines.py): not where the list alone
+    gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
+    import full_squares
+    return way_of(puzzle) in LAID and not option(puzzle, "unprinted") and not (way_of(puzzle) in LINED and full_squares.granted(puzzle))
+
+
 def row_entries(rows):
     """The entries of a grid typed as `rows`: each run of open squares along a row, cut at blocks and at printed bars."""
     entries = []
@@ -77,10 +101,44 @@ def row_entries(rows):
     return entries
 
 
-def runs(way, start, n, size):
+def rays(way, start, size, stop, to=None, bars=None):
+    """The squares from `start` on in each direction of a LINED way: to the edge where `stop`, else once round. A `heading`
+    line goes right or down, or the one of them `to` ("across", "down") says, and through none of the printed `bars`."""
+    steps = [by for by in STEPS if way == "straight" or not by[0] * by[1]]
+    if way == "heading":
+        steps = [by for by, name in (((1, 0), "across"), ((0, 1), "down")) if to in (None, name)]
+    out = []
+    for by in steps:
+        ray = [start]
+        while True:
+            on = moved(ray[-1], by)
+            if not inside(on, size):
+                if stop:
+                    break
+                on = on[0] % size[0], on[1] % size[1]
+            if on == start or way == "heading" and bars and walled(ray[-1], on, bars):
+                break
+            ray.append(on)
+        out.append(ray)
+    return out
+
+
+def lies(letters, ray, answer):
+    """The squares of `ray` that spell `answer` from its first on, each with all it holds (nothing, in one left empty), or None."""
+    said = ""
+    for k, sq in enumerate(ray, 1):
+        said += letters.get(sq, " ")
+        if said == answer:
+            return ray[:k]
+        if not answer.startswith(said):
+            return None
+    return None
+
+
+def runs(way, start, n, size, stop=False, to=None, bars=None):
     """The squares of every line of `n` letters from the square `start` of a `size` (cols, rows) grid, in the order of its
     letters: straight on at the opposite edge in four directions (`cardinal`) or eight (`straight`), or, stopping at an
-    edge, right one square and down one in turn (`stairs`) or as a bishop moves (`diagonal`, Listener 2951)."""
+    edge, right one square and down one in turn (`stairs`) or as a bishop moves (`diagonal`, Listener 2951). `stop`, `to`, `bars`: rays."""
     (x, y), (cols, rows) = start, size
     if way == "stairs":     # right first: k // 2 squares down and the rest of k to the right after k steps
         run = [(x + k - k // 2, y + k // 2) for k in range(n)]
@@ -88,6 +146,8 @@ def runs(way, start, n, size):
     if way == "diagonal":
         lines = [[(x + k * dx, y + k * dy) for k in range(n)] for dx, dy in STEPS if dx * dy]
         return [run for run in lines if inside(run[-1], size)]
+    if stop or way == "heading":
+        return [ray[:n] for ray in rays(way, start, size, True, to, bars) if len(ray) >= n]
     return [[((x + k * dx) % cols, (y + k * dy) % rows) for k in range(n)]
             for dx, dy in STEPS if way == "straight" or not dx * dy]
 
@@ -129,6 +189,19 @@ def reads(letters, size, start, answer, way, bars=None):
             letters.get(to) == answer[i] and to not in used and not (bars and walled(at, to, bars)) and go(to, i + 1, used | {to})
             for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS))
     return go(start, 1, {start})
+
+
+def free(puzzle, item, at):
+    """Whether the page leaves the start and the way of the line `item` of a `heading` page to the solver: it is under a
+    title other than Across and Down (`at`, headings()) in a list that has those, or its name is no number."""
+    label = item.get("label") or ""
+    return way_of(puzzle) == "heading" and (bool(label) and not label[0].isdigit()
+                                            or at is None and any(to for _, to in headings(puzzle)))
+
+
+def free_lines(puzzle):
+    """The lines of `offGrid` that are `free`."""
+    return [item for item, at in headings(puzzle) if not item.get("noAnswer") and free(puzzle, item, at)]
 
 
 def value_letter(answer):
@@ -253,15 +326,15 @@ def cyclic_faults(puzzle):
 def typed_way(text):
     """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and after
     `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
-    list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9". ValueError for
-    anything else."""
+    list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9".
+    After another way, its OPTIONS: "cardinal stops unprinted". ValueError for anything else."""
     if not text:
         return True
     way, *more = text.split()
     if way != "edge":
-        if more or way not in WAYS:
+        if way not in WAYS or any(way not in OPTIONS.get(word, ()) for word in more):
             raise ValueError(f"no way an open grid is read: {text!r}")
-        return {"way": way}
+        return {"way": way, **dict.fromkeys(more, True)}
     out = {"way": way}
     for word in more:
         if word in ORDERS and "order" not in out:
@@ -539,16 +612,17 @@ def split_layings(at, answer, apart, size):
                     yield laid
 
 
-def layings(puzzle, item, at):
+def layings(puzzle, item, at, to=None):
     """Every way the page's rule lets the line `item` lie from its number's square `at`, each {square: its letters there}.
-    `cardinal`, `straight` and `stairs`: one of its runs.
+    `cardinal`, `straight`, `stairs` and `heading` (whose list says `to`, "across" or "down"): one of its runs.
     `quadrangle` (Listener 1124): an odd number's letters go in every other square along a row or column, an even one's
     diagonally, off the walls. `reflect` (3584): a straight line, back over itself from an edge, the later letter staying.
     `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in a pocket it ends in.
     `split` (2568): split_layings."""
     way, answer, size = way_of(puzzle), item["solution"], (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
     if way in RUNS:
-        return unique(dict(zip(run, answer)) for run in runs(way, at, len(answer), size) if agrees(run, answer))
+        return unique(dict(zip(run, answer)) for run in runs(way, at, len(answer), size, stops(puzzle), to, puzzle.get("bars"))
+                      if agrees(run, answer))
     if way == "split":
         return unique(split_layings(at, answer, int(item["clue"]["enumeration"]), size))
     if way == "reflect":
@@ -672,17 +746,19 @@ def path_choices(lines, size):
     return total, own
 
 
-def unproved(names, laid, total, own):
+def unproved(names, laid, total, own, beside=()):
     """Why the lines `names` that lie in the squares `laid` do not prove the fill, []: they do. Each square that a further
     line runs through is a letter that had to agree, by chance one time in 15. A fill proves itself when those outweigh, by
     SURE, the bits `total` of choice that laying the lines took, and no line rests on its own choice: each shares more
     letters than its `own` bits explain, so at least one. A fill that bends its lines to suit itself fails: each bend no
-    other line makes costs 4 bits or more, and a shared letter is worth 3.9, where only some letters are shared."""
-    uses = Counter(sq for squares in laid for sq in squares)
+    other line makes costs 4 bits or more, and a shared letter is worth 3.9, where only some letters are shared. `beside`: the
+    squares of each line the page itself lays, whose crossings with one another prove nothing of these."""
+    uses = Counter(sq for squares in (*laid, *beside) for sq in squares)
     out = [f"openGrid: {name} crosses other lines at {shared} of its squares, too few to check where it was laid"
            for name, squares, bits in zip(names, laid, own)
            if AGREE * (shared := sum(uses[sq] > 1 for sq in squares)) <= bits]
-    agreed = uses.total() - len(uses)
+    known = Counter(sq for squares in beside for sq in squares)
+    agreed = uses.total() - len(uses) - (known.total() - len(known))
     if AGREE * agreed < total + SURE:
         out.append(f"openGrid: the lines agree at {agreed} crossings, worth {AGREE * agreed:.0f} bits, too few to prove a fill "
                    f"whose paths took {total:.0f} bits of choice: a wrong answer, or paths that follow no one method")
@@ -740,6 +816,110 @@ def crossed_faults(puzzle, letters):
     return out + unproved(names, laid, total, own)
 
 
+def placings(letters, square, lines, puzzle):
+    """The ways the `lines` [(answer, "across", "down" or None)] of one number all read from `square`, each a list of the
+    squares of each line. On a page of ordinary lights no two of one number go the same way."""
+    way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    apart = way == "heading" or option(puzzle, "unprinted")
+    found = [[]]
+    for answer, to in lines:
+        # (which direction, its squares)
+        mine = [(k if to != "down" else 1, run) for k, ray in enumerate(rays(way, square, size, stops(puzzle), to, puzzle.get("bars")))
+                if (run := lies(letters, ray, answer))]
+        found = [[*was, one] for was in found for one in mine if not apart or one[0] not in {k for k, _ in was}]
+    return found
+
+
+def number_of(label):
+    """The number of a line's `label`: "6b" is the second clue of 6."""
+    return int(re.match(r"\d+", label)[0])
+
+
+def in_order(puzzle, letters=None):
+    """({number: its square}, None) of an `unprinted` page, whose list alone gives most of the numbers: each number's square
+    comes after that of the one before, along the rows, the printed ones where they stand; or (None, why it cannot be). With the
+    `letters` of a solved grid each is where its lines read (placings)."""
+    lines, printed = {}, {}
+    for item, at in headings(puzzle):
+        if not item.get("noAnswer") and not free(puzzle, item, at):
+            lines.setdefault(number_of(item["label"]), []).append((item.get("solution"), at if way_of(puzzle) == "heading" else None))
+    for y, row in enumerate(puzzle["squareLabels"]):
+        for x, name in enumerate(row):
+            if name.isdigit():
+                printed[int(name)] = x, y
+    every = sorted({sq for e in puzzle["entries"] for sq in cells(e)}, key=lambda sq: sq[::-1])
+    at, out = (-1, -1), {}
+    for n in sorted({*lines, *printed}):
+        squares = [printed[n]] if n in printed else every
+        words = [line for line in lines.get(n, ()) if line[0]]
+        if letters and words:
+            squares = [sq for sq in squares if placings(letters, sq, words, puzzle)]
+            if not squares:
+                return None, f"openGrid: {n}: {', '.join(word for word, _ in words)} does not read from one square of the grid"
+        after = [sq for sq in squares if sq[::-1] > at]
+        if not after:
+            return None, f"openGrid: {n} has no square after that of the number before it, and the numbers go along the rows in turn"
+        out[n], at = after[0], after[0][::-1]
+    return out, None
+
+
+def laid_faults(puzzle, letters):
+    """What is wrong with the solved lines of a LINED page over the grid's `letters` {square: what it holds}. Each reads from
+    its number, square by square; on a `heading` page two that run one way share no square, as each stops where the next
+    begins; and a square of several letters is on some line, which is what shows it. A `free` line states its `path`, which
+    is held to its crossings (unproved), those of a page whose paper printed the solution but for the paths excepted."""
+    size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
+    out, by_name, loose, laid, sure = [], {}, [], [], []
+    for item, at in headings(puzzle):
+        if item.get("noAnswer") or not item.get("solution"):
+            continue
+        if free(puzzle, item, at):
+            loose.append(item)
+        else:
+            by_name.setdefault(item["label"], []).append((item["solution"], at if way_of(puzzle) == "heading" else None))
+    where, why = in_order(puzzle, letters) if option(puzzle, "unprinted") else ({}, None)
+    if why:
+        return [why]
+    for name, lines in by_name.items():
+        square = where[number_of(name)] if where else start[name][0]
+        ways = placings(letters, square, lines, puzzle)
+        if not ways:
+            lost = [answer for answer, to in lines if not placings(letters, square, [(answer, to)], puzzle)]
+            out += [f"openGrid: {name}: {answer} does not read from its number in the grid" for answer in lost] or [
+                f"openGrid: {name}: {' and '.join(answer for answer, _ in lines)} run the same way from one number"]
+            continue
+        laid += [run for _, run in ways[0]]
+        if len(ways) == 1 and not where:
+            sure += [(name, k, run) for k, run in ways[0]]
+    if out:
+        return out
+    if way_of(puzzle) == "heading":
+        taken = {}
+        for name, k, run in sure:
+            if met := next((taken[k, sq] for sq in run if (k, sq) in taken), None):
+                out.append(f"openGrid: {met} and {name} run {('across', 'down')[k]} over one square")
+            taken.update({(k, sq): name for sq in run})
+    seen = {sq for run in laid for sq in run}
+    if bare := sorted(sq for sq, part in letters.items() if len(part) > 1 and sq not in seen):
+        out.append(f"openGrid: squares of several letters that no line runs through to show it: {bare[:5]}")
+    if out or not any("path" in item for item in loose):
+        return out
+    names, told = [], []
+    for item in loose:
+        run, word, why = stated_path(puzzle, item, None)
+        if not why and any(letters.get(sq) != ch for sq, ch in zip(run, word)):
+            why = "does not read along its path"
+        names.append(f"{item.get('label') or 'a line'} {item['solution']}")
+        told.append((run, word, next(iter(run), None)))
+        if why:
+            out.append(f"openGrid: {names[-1]}: {why}")
+    if out:
+        return out
+    total, own = path_choices(told, size)
+    any_square = log2(len(letters))     # where it starts
+    return unproved(names, [run for run, _, _ in told], total + any_square * len(told), [bits + any_square for bits in own], laid)
+
+
 def proved_way(puzzle):
     """The way of a solved `openGrid` that says none: the one of PROVABLE by which every line reads from its number, where
     the lines cross as much as once each. Lines that are all `diagonal` are `straight` too, and the narrower way is theirs.
@@ -754,6 +934,13 @@ def proved_way(puzzle):
     if "diagonal" in fits:
         fits = [way for way in fits if way != "straight"]
     return fits[0] if len(fits) == 1 else None
+
+
+def heading_faults(puzzle):
+    """The numbers of a `heading` page that head two lines one way: one across and one down at most, or two under no heading."""
+    many = Counter((item.get("label"), at) for item, at in headings(puzzle)
+                   if not item.get("noAnswer") and not free(puzzle, item, at))
+    return [f"openGrid heading: {n} lines at {name}" + (f" {at}" if at else "") for (name, at), n in many.items() if n > (1 if at else 2)]
 
 
 def faults(puzzle):
@@ -782,8 +969,21 @@ def faults(puzzle):
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
-    if way not in STATED and any("path" in item for _, item in off_grid(puzzle)):
+    if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
+        out.append(f"openGrid {way}: takes no `{odd[0]}`")
+    loose = free_lines(puzzle)
+    if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in loose)):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
+    if way == "heading":
+        out += heading_faults(puzzle)
+    start = {name: squares for name, squares in start.items() if not any(item.get("label") == name for item in loose)}
+    if option(puzzle, "unprinted"):
+        if not any(map(any, names)):
+            out.append("openGrid: `unprinted` is of a diagram that prints some of its numbers")
+        # those the list alone gives
+        start = {name: squares for name, squares in start.items() if squares or not (name or "").isdigit()}
+        if not out and not any(len(squares) != 1 for squares in start.values()) and (why := in_order(puzzle)[1]):
+            out.append(why)
     # A page that says no way and prints no number leaves the start of each line to the solver too.
     bare = way is None and not any(name for row in names for name in row)
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
@@ -797,6 +997,9 @@ def faults(puzzle):
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
     if way in CROSSED:
         return crossed_faults(puzzle, letters)
+    if way == "heading" or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
+            len(part) != 1 for part in letters.values()):
+        return laid_faults(puzzle, letters)
     if way == "value":
         return [f"openGrid: {item['label']}: {item['solution']} works out to {value_letter(item['solution'])}, and its "
                 f"square holds {letters.get(start[item['label']][0])}" for _, item in off_grid(puzzle)

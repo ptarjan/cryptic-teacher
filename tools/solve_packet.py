@@ -160,6 +160,9 @@ OPEN_WAYS = {
     "stairs": "Each answer reads from the square of its number one square right, then one down, and so on in turn.",
     "diagonal": "Each answer reads along a diagonal, as a bishop moves, up or down from the square of its number, not past an edge.",
     "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
+    "heading": "Each answer reads right or down from the square of its number, as its list is headed; where the list has no Across "
+               "and Down, which of the two is for you to find, and two clues of one number go one each way. It goes past no edge and "
+               "through no printed bar, and stops where the next answer that way begins.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",
     "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way.",
@@ -205,6 +208,12 @@ GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the col
              'from 0 at the top left, in the order of its letters: "1-offgrid": {"answer": "CAT", "definition": "Pet", "path": '
              '"0,0 1,1 2,2"}. Write the fill as JSON. The check passes only paths that follow one method and cross often enough '
              "to prove it: bends made to fit an answer are refused.")
+#: Of a `heading` page that has lines beside those (open_grid.free_lines).
+FREE_LINES = ("The lines {names} start at no number the grid prints and go a way of their own, which is for you to find. For those "
+              "alone: ")
+#: Of a page that prints only some of the numbers its list has (open_grid.in_order).
+UNPRINTED = ("The grid prints only some of the numbers. The others are the list's alone, and go along the rows in turn: each number's "
+             "square comes after that of the number before it.")
 #: And of one whose lines must prove where they lie (open_grid.CROSSED).
 PROVE_PATHS = ("Every line must cross another, and every letter of a row must be on a line. A square no line runs through is "
                "nothing between two strokes, a letter a square: \"A/B//C\".")
@@ -245,16 +254,28 @@ def named_squares(puzzle):
     return out
 
 
+def open_way(puzzle):
+    """What the page's way asks of a line's answer, with what it says beside (open_grid.OPTIONS) and of the lines it leaves out."""
+    said = OPEN_WAYS[open_grid.way_of(puzzle)]
+    if open_grid.option(puzzle, "stops"):
+        said = said.replace(", on at the opposite edge", ", not past an edge")
+    if open_grid.option(puzzle, "unprinted"):
+        said += f" {UNPRINTED}"
+    if loose := open_grid.free_lines(puzzle):
+        said += " " + FREE_LINES.format(names=", ".join(item.get("label") or "with no number" for item in loose)) + GIVE_PATH
+    return said
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
         return []
-    lights, traced = groups.line_lights(puzzle), "openGrid" in puzzle
-    where = named_squares(puzzle) if open_grid.way_of(puzzle) == "edge" else {}
+    lights, traced, way = groups.line_lights(puzzle), "openGrid" in puzzle, open_grid.way_of(puzzle)
+    where = named_squares(puzzle) if way == "edge" else {}
     out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
-           + f" {OPEN_WAYS[way := open_grid.way_of(puzzle)]}"
+           + f" {open_way(puzzle)}"
            + (edge_said(puzzle) if way == "edge" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
@@ -268,7 +289,7 @@ def line_lines(puzzle):
            "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
            "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
            "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
-    if traced and open_grid.way_of(puzzle) in open_grid.LAID:
+    if traced and open_grid.placeable(puzzle):
         out[0] = out[0].replace(" The lines:", " " + PLACE_LINES.format(id=puzzle.get("id", "<id>")) + " The lines:")
     for k, item in enumerate(puzzle["offGrid"], 1):
         if item.get("heading"):

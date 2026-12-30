@@ -185,6 +185,9 @@ check("a Carte Blanche is a blank grid, found under jigsaw, and nothing in it wi
 for name, labels, want in (("no number", [["", ""]], "blank-grid"), ("a number", [["1", ""]], "winding")):
     got = tagged({**formed("puzzle", "openGrid"), "squareLabels": labels})
     check(f"an open grid that says no way and prints {name} is {want}", {"blank-grid", "winding"} & set(got) == {want}, got)
+heads = tagged({**formed("puzzle", "looseClues"), "lightPaths": "line", "openGrid": {"way": "heading"}, "squareLabels": [["1", ""]]})
+check("a page of lines that run right or down has loose clues, and none that winds",
+      "loose-clues" in heads and not {"winding", "blank-grid"} & set(heads), heads)
 loose = tagged(formed("puzzle", "looseClues"))
 check("a loose clue list is found under jigsaw, and keeps its grid numbers",
       pt.has_tag(loose, "jigsaw") and "jigsaw" not in loose, loose)

@@ -99,6 +99,37 @@ main(async () => {
   check(lit === `${spot(last26)} ${spot(first1)}` && spot(S.cur) === spot(last26),
     "a line names its squares and the cursor goes to the first: " + lit);
   check(!namedSquares(S.byId["2-offgrid"]).length, "a line with no number names none");
+  // Lines that run right or down from their numbers (openGrid `heading`): the squares a count gives are lit, and typing goes
+  // down for a line of the Down list.
+  const { onCellClick, moveSpatial, downSquares } = await app("select"), { typeLetter, backspace } = await app("typing");
+  const names = labels.map((r) => r.map(() => ""));
+  names[0][0] = "1"; names[0][2] = "2";
+  const rowsOnly = Array.from({ length: 5 }, (_, y) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length: 5, clue: { lines: [] } }));
+  const heads = { ...FIXTURE, openGrid: { way: "heading" }, squareLabels: names, entries: rowsOnly, offGrid: [
+    { heading: "Across", label: "1", clue: { text: "Fit", enumeration: "2,1" } }, { heading: "Down", label: "2", clue: { text: "Warn", enumeration: "4" } },
+    { heading: "Set A", label: "a", clue: { text: "Somewhere", enumeration: "3" } }] };
+  const lighted = (id) => { pickLine(S.byId[id], true); return namedSquares(S.pick).map(spot).join(" "); };
+  open(heads);
+  check(lighted("1-offgrid") === "0,0 1,0 2,0" && S.cur.dir === "across", "an across line's squares: " + lighted("1-offgrid"));
+  check(!lighted("3-offgrid"), "a line with no number has none");
+  check(lighted("2-offgrid") === "2,0 2,1 2,2 2,3" && S.cur.dir === "down", "a down line's: " + lighted("2-offgrid"));
+  S.pick = null;
+  ["A", "B"].forEach(typeLetter);
+  check(S.cells[0][2].letter + S.cells[1][2].letter === "AB" && spot(S.cur) === "2,2", "typing goes down the column: " + spot(S.cur));
+  backspace();
+  check(!S.cells[1][2].letter && spot(S.cur) === "2,1", "and backspace up it: " + spot(S.cur));
+  check(downSquares().length === 5, "the column is lit while it is typed");
+  onCellClick(S.cells[1][2]);
+  check(S.cur.dir === "across" && !downSquares().length, "a second tap on the square turns along the row");
+  moveSpatial(0, 1);
+  check(S.cur.dir === "down" && spot(S.cur) === "2,2", "the down arrow turns down");
+  open({ ...heads, bars: [".....", "..b..", ".....", ".....", "....."] });
+  check(lighted("2-offgrid") === "2,0", "a count that does not fit before a bar lights the number alone: " + lighted("2-offgrid"));
+  check(downSquares().map(spot).join(" ") === "2,0 2,1", "and typing stops there");
+  open({ ...heads, fullSquares: [] });
+  check(lighted("2-offgrid") === "2,0", "as does one whose squares may take two letters");
+  open({ ...FIXTURE, openGrid: { way: "chess" }, squareLabels: labels, entries: blankLights,
+         offGrid: FIXTURE.offGrid.map((o, i) => ({ ...o, label: i ? undefined : "K. 26-1" })) });
   renderScore();
   check(/<strong>0\/4<\/strong>/.test(element("scorebar").innerHTML), "only the lines are counted: " + element("scorebar").innerHTML);
 

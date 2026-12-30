@@ -393,13 +393,14 @@ def _unproved(counts, held, squares, by_light=None):
 def _left_empty(puzzle, laid_in):
     """worked_out for an `openGrid`, whose entries are its rows and cross nothing: the squares the fill leaves empty
     (Listener 3500), the pockets that take two letters and the cards numbered 10. They are the setter's where every clue line reads in the grid
-    past them, which open_grid.faults asks of every solved one; no other square takes several letters, as no crossing
-    would show it."""
+    past them, which open_grid.faults asks of every solved one. A square takes several letters only on a page whose lines are
+    read square by square (open_grid.LINED), where one has to run through it (laid_faults); else no crossing would show it."""
     import open_grid    # it imports this module
     laid = [(c, part) for e in puzzle["entries"] for c, part in zip(cells(e), laid_in.get(entry_id(e)) or [])]
     if len(laid) != sum(e["length"] for e in puzzle["entries"]) or not any(part for _, part in laid):
         return [], None     # not complete: that is said of the row itself
-    if full := sorted(c for c, part in laid if len(part) > 1 and not (len(part) == 2 and c in open_grid.pockets(puzzle))
+    shown = open_grid.way_of(puzzle) in open_grid.LINED and granted(puzzle)
+    if full := sorted(c for c, part in laid if not shown and len(part) > 1 and not (len(part) == 2 and c in open_grid.pockets(puzzle))
                       and not (open_grid.way_of(puzzle) == "sum" and part in open_grid.CARDS)):
         return [], f"cell {full[0]} takes several letters, and no light crosses a row of this page to show it"
     return [{"x": x, "y": y, **({"holds": part} if part else {"empty": True})}

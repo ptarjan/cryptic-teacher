@@ -3,7 +3,7 @@ import { $, reduceMotion, softKeyboardPossible } from "./dom.js";
 import { squareChars, squareKey } from "./text.js";
 import { beacon } from "./count.js";
 import { saveState } from "./progress.js";
-import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, stepEntry } from "./select.js";
+import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, rightOrDown, stepEntry } from "./select.js";
 import { checkSolvedEntries, entryCells, isEntrySolved, pulseCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
@@ -78,7 +78,7 @@ import { refreshAll } from "./open.js";
     else if (k === "Tab") { stepEntry(ev.shiftKey ? -1 : 1); ev.preventDefault(); }
     else if (k === "Enter" || k === " ") {
       const c = S.cells[S.cur.y][S.cur.x];
-      if (c) { const other = S.cur.dir === "across" ? "down" : "across"; if (c[other]) { S.cur.dir = other; refreshAll(); } }
+      if (c) { const other = S.cur.dir === "across" ? "down" : "across"; if (c[other] || rightOrDown()) { S.cur.dir = other; refreshAll(); } }
       ev.preventDefault();
     }
   }
