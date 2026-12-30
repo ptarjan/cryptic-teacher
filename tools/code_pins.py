@@ -300,4 +300,8 @@ STANDS = {
     # named are those of master before the edit.
     "a597b61380a3d32c": "876b614f6e474861",  # the readKey: laptop_ocr.read_key, warm_first
     "365f7abf13ebdb6d": "0ac68fc579af448e",  # file_gale_listener's join_key
+    # openGrid's way `string`, its printed bars, and a label by a whole row's edge name (open_grid, puzzle_integrity.own_label):
+    # asked only of a puzzle with those keys, which only typed pages file. The keys named are those of master before the edit.
+    "87562a14cfb39cbd": "68393bc61c276bf2",  # the readKey: laptop_ocr.read_key, warm_first
+    "306f2a2e194485f2": "5a50316587858264",  # file_gale_listener's join_key
 }
