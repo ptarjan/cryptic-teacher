@@ -4804,6 +4804,167 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
             "entries": entries, **({"preamble": preamble} if preamble else {})}, None
 
 
+#: A light named by the two printed numbers it runs between ("37-5"), and one by its number and the way it runs ("6SW",
+#: "12b": to the next bar, block or edge). Groups: the first number, the second or the way.
+ENDS = re.compile(r"(\d+)\s*[-\u2013\u2014]\s*(\d+)")
+HEADED = re.compile(r"(\d+)[\s\-\u2013\u2014]*(NE|NW|SE|SW|[NSEWabud])\.?")
+#: The step (down, across) of each way a label or a .lights run names.
+WAYS = {"N": (-1, 0), "S": (1, 0), "E": (0, 1), "W": (0, -1), "NE": (-1, 1), "NW": (-1, -1), "SE": (1, 1), "SW": (1, -1),
+        "a": (0, 1), "b": (0, -1), "d": (1, 0), "u": (-1, 0)}
+RUNS = {"R": "E", "L": "W", "U": "N", "D": "S", "UR": "NE", "UL": "NW", "DR": "SE", "DL": "SW"}
+
+
+def light_paths(path):
+    """{name: [cells, ...]} of a reader's <id>.lights, {} where there is none, or None where a line is not
+    "name row,col R6 D3 UL2": the light's name as its clue prints it, its first square (0-based) and its runs in steps.
+    "-" names a word or chain with no clue of its own, and may stand on many lines."""
+    out = {}
+    for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()) if path.exists() else ():
+        m = re.fullmatch(r"\s*(\S+)\s+(\d+),(\d+)((?:\s+[RLUD]{1,2}[1-9]\d*)*)\s*", line)
+        runs = re.findall(r"([A-Z]+)(\d+)", m[4]) if m else []
+        if not m or any(way not in RUNS for way, _ in runs) or m[1] in out and m[1] != "-":
+            return None
+        cells = [(int(m[2]), int(m[3]))]
+        for way, steps in runs:
+            r, c = WAYS[RUNS[way]]
+            cells += [(cells[-1][0] + r * i, cells[-1][1] + c * i) for i in range(1, int(steps) + 1)]
+        out.setdefault(m[1], []).append(cells)
+    return out
+
+
+def path_between(label, at, rows):
+    """(the squares, why there are none) of a light its `label` alone places: `at` {printed number: its square}, `rows`
+    the grid's (barred_rows)."""
+    if m := ENDS.fullmatch(label):
+        if missing := [n for n in m.groups() if int(n) not in at]:
+            return None, f"{missing[0]} is not among the typed numbers"
+        (r, c), (r2, c2) = at[int(m[1])], at[int(m[2])]
+        far = max(abs(r2 - r), abs(c2 - c))
+        if not far or {abs(r2 - r), abs(c2 - c)} - {0, far}:
+            return None, "its two numbers are not in a straight line"
+        return [(r + (r2 - r) // far * i, c + (c2 - c) // far * i) for i in range(far + 1)], None
+    m = HEADED.fullmatch(label)
+    if not m or int(m[1]) not in at:
+        return None, "neither its label nor a .lights line says its squares"
+    (r, c), (dr, dc) = at[int(m[1])], WAYS[m[2]]
+    cells = [(r, c)]
+    while 0 <= r + dr < len(rows) and 0 <= c + dc < len(rows[0]) and rows[r + dr][c + dc] != "#":
+        # the bar between two squares is the upper's "b" or the left one's "r"; a diagonal crosses none
+        if not (dr and dc) and rows[min(r, r + dr)][min(c, c + dc)] in ("b+" if dr else "r+"):
+            break
+        r, c = r + dr, c + dc
+        cells.append((r, c))
+    return cells, None
+
+
+def path_puzzle(typed, layout, solutions=()):
+    """(the puzzle's dimensions, squareLabels, entries, unclued lights and preamble, its rows; why it is held) of a page
+    whose lights run where their names say (`lightPaths` "line"): between two printed numbers, from one the way named, or
+    along a typed path. `typed` as listed_puzzle's; `layout` {reader: (rows of its .grid or None, its numbers_of or None,
+    its light_paths)}. No .grid: every square is open; no .numbers: only where the page numbers every square. Held
+    unless the readers agree on the layout and, by settled(), on the clues, each count fills its light, and the lights
+    and the unclued paths cover the open squares."""
+    import groups
+    if len(typed) < 2 or len(layout) < 2:
+        return None, "held: one reader alone typed the page or its layout"
+    sizes = {(t["diagram"]["rows"], t["diagram"]["columns"], t["diagram"]["highest_number"]) for t in typed.values()}
+    if len(sizes) != 1:
+        return None, f"held: the readers differ on the diagram: {sorted(sizes, key=str)}"
+    height, width, highest = sizes.pop()
+    first, *others = [layout[name] for name in sorted(layout)]
+    for i, what in enumerate(("grid", "printed numbers", "typed paths")):
+        if any(o[i] != first[i] for o in others):
+            return None, f"held: the readers differ on the {what}"
+    rows, numbers, paths = first
+    rows = rows or ["." * width] * height
+    if (len(rows), len(rows[0])) != (height, width):
+        return None, f"held: the typed grid is {len(rows[0])}x{len(rows)}, the diagram {width}x{height}"
+    if paths is None:
+        return None, "held: a .lights line does not read"
+    if numbers is None and highest == height * width:
+        numbers = {(r, c): r * width + c + 1 for r in range(height) for c in range(width)}
+    white = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch != "#"}
+    if numbers is None or sorted(numbers.values()) != list(range(1, highest + 1)) or not set(numbers) <= white:
+        return None, f"held: the typed numbers are not 1 to {highest}, each once in an open square"
+    at = {n: cell for cell, n in numbers.items()}
+    read, keys = {}, {}
+    for name, t in sorted(typed.items()):
+        labels = t.get("labels") or {}
+        for k, clue in t["clues"].items():
+            label = " ".join((labels.get(k) or "").split()).rstrip(".")
+            if not label or label.isdigit():
+                # a bare number runs the way of the list its clue is in: "12-back" is 12b
+                label = re.sub(r"^(\d+)-(a|b|d|u)[a-z]+$", r"\1\2", k)
+            light = keys.setdefault(label, f"{len(keys) + 1}-across")
+            if light in read.setdefault(name, {}):
+                return None, f"held: {name}: two clues are named {label}"
+            read[name][light] = clue.get("clue") or "", clue.get("enum")
+    if odd := [label for label, light in keys.items() if any(light not in r for r in read.values())]:
+        return None, f"held: one reader has no light {odd[0]}"
+    clues, _, _, lines = settled(read)
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    if stray := sorted(set(paths) - set(keys) - {"-"}):
+        return None, f"held: a typed path names {stray[0]}, which has no clue"
+    entries, covered = [], set()
+    for i, (label, light) in enumerate(keys.items(), 1):
+        cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
+        if why:
+            return None, f"held: light {label}: {why}"
+        if not set(cells) <= white:
+            return None, f"held: light {label} leaves the open squares"
+        text, count = clues[light]
+        if count and sum(map(int, re.findall(r"\d+", count))) != len(cells):
+            return None, f"held: light {label} has {len(cells)} squares, its count is ({count})"
+        covered.update(cells)
+        entry = {"number": i, "direction": "across", "label": label, "position": {"x": cells[0][1], "y": cells[0][0]},
+                 "length": len(cells), "cells": [{"x": c, "y": r} for r, c in cells],
+                 "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None}
+        if cells == [(cells[0][0], cells[0][1] + n) for n in range(len(cells))]:
+            del entry["cells"]  # the plain run across
+        entries.append(entry)
+    chains = paths.get("-", [])
+    if off := [cell for cells in chains for cell in cells if cell not in white]:
+        return None, f"held: an unclued path leaves the open squares at {off[0]}"
+    if missed := sorted(white - covered - {cell for cells in chains for cell in cells}):
+        return None, f"held: no light and no unclued path has the squares {missed}"
+    if solutions:
+        grids = {tuple(g) for g in solutions}
+        grid = next(iter(grids))
+        if len(grids) != 1 or [len(row) for row in grid] != [width] * height or not all(grid[r][c].isalpha() for r, c in white):
+            return None, "held: the typed solution grid is not one full grid of letters"
+        for e in entries:
+            e["solution"] = "".join(grid[y][x] for x, y in groups.cells(e)).upper()
+    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, "held: the typed preambles do not agree"
+    unclued = [{"cells": [{"x": c, "y": r} for r, c in cells],
+                **({"solution": "".join(grid[r][c] for r, c in cells).upper()} if solutions else {})} for cells in chains]
+    bars = [row.replace("#", ".") for row in rows]
+    return {"dimensions": {"cols": width, "rows": height}, "lightPaths": "line",
+            **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
+            "squareLabels": [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)],
+            "entries": entries, **({"unclued": unclued} if unclued else {}),
+            **({"preamble": preamble} if preamble else {})}, None
+
+
+def named_paths(typed, layout):
+    """Whether a page's lights are placed by their names or by typed paths (path_puzzle), not by lists of squares."""
+    labels = [(t.get("labels") or {}).get(k) or k for t in typed.values() for k in t["clues"]]
+    return bool(layout) or bool(labels) and all(ENDS.fullmatch(label.strip()) for label in labels)
+
+
+def layout_of(folder, number, readers):
+    """path_puzzle's `layout` for one Listener number: of each reader of `readers`, or none where no file is typed."""
+    stems = {name: folder / f"listener-{number}.{name}" for name in readers}
+    files = {name: [Path(f"{stem}.{kind}") for kind in ("grid", "numbers", "lights")] for name, stem in stems.items()}
+    if not any(p.exists() for those in files.values() for p in those):
+        return {}
+    return {name: (barred_rows(grid), numbers_of(numbers), light_paths(lights))
+            for name, (grid, numbers, lights) in files.items() if grid.exists() or numbers.exists() or lights.exists()}
+
+
 def typed_answers(path):
     """The JSON object a reader's whole answer holds ({"text": "...{...}..."}), or {} where there is none."""
     if not path.exists():
@@ -4832,7 +4993,12 @@ def file_lists(args):
         typed = answers(number)
         solutions = [s["grid"] for a in answers(number + 2).values()
                      if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
-        body, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
+        layout = layout_of(args.lists, number, typed)
+        if named_paths(typed, layout):
+            # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
+            body, why = path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
+        else:
+            body, why = listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
         reading = None if why else unread_reading(gl, number, idx, saved, where)
         if not why and not reading:
             why = "held: the index or no saved page knows the number"
@@ -4855,7 +5021,8 @@ def main(argv=None):
     ap.add_argument("--labels", type=Path, action="append",
                     help='in place of --readings: folders of one folder a reader, each line "label<TAB>clue (count)"')
     ap.add_argument("--lists", type=Path, help="a folder of listener-<n>.<reader>.json, the whole answers typed off "
-                    "pages that list each light's squares (listed_puzzle); with --listed")
+                    "pages that list each light's squares (listed_puzzle) or name where it runs (path_puzzle, with "
+                    "each reader's .grid, .numbers and .lights beside it); with --listed")
     ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists")
     ap.add_argument("--looks", type=Path, help="a folder of one folder a closer look: <id>.txt, only the clues looked at (settled)")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")

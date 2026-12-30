@@ -1345,6 +1345,12 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number) is printed where it starts,
             # or at the far end of a straight run (read from there backwards).
             name = re.sub(r"(?<=\d)[A-Za-z]+$", "", e["label"]) if e.get("label") else str(e["number"])
+            # A label "37-5" is the two printed numbers the light runs between.
+            if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
+                held = tuple(names[y][x] for x, y in (squares[0], squares[-1]))
+                if held != between.groups():
+                    bad(f"{eid}: its label {name!r} is not the numbers at its two ends, {'-'.join(held)}")
+                continue
             if "startHidden" in puzzle:
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")

@@ -5,7 +5,9 @@
 #     python3 tests/test_paths.py
 import copy
 import os
+import pathlib
 import sys
+import tempfile
 
 from _check import detailed_below as check, fails
 
@@ -201,6 +203,65 @@ check("a seen row for a light nobody typed holds it",
       "no reader typed" in file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [],
                                                           {"z": ("1-2", None, None)})[1])
 check("',-' separates squares", file_typed_pages.SQUARE_LIST.match("22,-32,-4: x")[1] == "22,-32,-4")
+
+# A page that names each light by the two printed numbers it runs between, or by one and a compass point, files as
+# line lights off the numbers' places; a chain with no clue of its own files as an unclued light along its typed path.
+def named(**clues):
+    clues = {"1-4": ("Slope", "3"), "4-3": ("Back", "3"), "2S": ("Down", "3"), **clues}
+    return {"clues": {f"{i}-across": {"clue": text, "enum": count} for i, (text, count) in enumerate(clues.values(), 1)},
+            "labels": {f"{i}-across": label for i, label in enumerate(clues, 1)},
+            "diagram": {"rows": 3, "columns": 3, "highest_number": 4}}
+
+
+PLACES, CHAIN = {(0, 0): 1, (0, 2): 2, (2, 0): 3, (2, 2): 4}, {"-": [[(1, 0), (0, 1)]]}
+
+
+def by_name(one=None, two=None, first=(None, PLACES, CHAIN), second=None, solutions=()):
+    one = one or named()
+    return file_typed_pages.path_puzzle({"one": one, "two": two or one}, {"one": first, "two": second or first}, solutions)
+
+
+body, why = by_name(solutions=[["PAN", "IOE", "SET"]])
+check("lights named by where they run file", why is None and [groups.cells(e) for e in body["entries"]] == [
+    [(0, 0), (1, 1), (2, 2)], [(2, 2), (1, 2), (0, 2)], [(2, 0), (2, 1), (2, 2)]]
+      and [e["label"] for e in body["entries"]] == ["1-4", "4-3", "2S"])
+check("with the solution grid's letters", why is None and [e["solution"] for e in body["entries"]] == ["POT", "TES", "NET"]
+      and body["unclued"] == [{"cells": [{"x": 0, "y": 1}, {"x": 1, "y": 0}], "solution": "IA"}])
+check("what they file passes check_paths", why is None and paths({"id": "named-1", **body}) == [])
+if why is None:
+    wrong = copy.deepcopy({"id": "named-1", **body})
+    wrong["entries"][0]["label"] = "1-3"
+    check("a label whose second number is not at the light's end is flagged", "two ends" in str(paths(wrong)))
+check("a square no light and no path has holds it", "no light" in by_name(first=(None, PLACES, {}))[1])
+check("one reader's number elsewhere holds it", "differ on the printed numbers" in by_name(
+    second=(None, {**PLACES, (2, 2): 3, (2, 0): 4}, CHAIN))[1])
+check("one reader's bar holds it", "differ on the grid" in by_name(second=(["...", "..b", "..."], PLACES, CHAIN))[1])
+check("a bar shortens a light named by its way, and its count holds it",
+      "light 2S has 2 squares" in by_name(first=(["...", "..b", "..."], PLACES, CHAIN))[1])
+check("two numbers off a straight line hold it", "straight line" in by_name(
+    first=(None, {(0, 0): 1, (0, 2): 2, (2, 0): 3, (1, 2): 4}, CHAIN))[1])
+check("a number missing from the typed places holds it", "not 1 to 4" in by_name(
+    first=(None, {k: n for k, n in PLACES.items() if n != 3}, CHAIN))[1])
+check("one layout alone holds it", "one reader alone" in file_typed_pages.path_puzzle(
+    {"one": named(), "two": named()}, {"one": (None, PLACES, CHAIN)})[1])
+bent = {**CHAIN, "1-4": [[(0, 0), (1, 1), (2, 1), (2, 2)]]}
+check("a typed path stands for a light that bends", "light 1-4 has 4 squares" in by_name(first=(None, PLACES, bent))[1])
+plain = {"clues": {"1-across": {"clue": "Slope", "enum": "3"}, "3-up": {"clue": "Up", "enum": "3"}},
+         "diagram": {"rows": 3, "columns": 3, "highest_number": 4}}
+body, why = by_name(plain, first=(None, PLACES, {"-": [[(1, 1), (1, 2), (2, 2), (2, 1)]]}))
+check("a clue under a bare number runs the way of its list", why is None and [
+    (e["label"], groups.cells(e), "cells" in e) for e in body["entries"]] == [
+        ("1a", [(0, 0), (1, 0), (2, 0)], False), ("3u", [(0, 2), (0, 1), (0, 0)], True)])
+with tempfile.TemporaryDirectory() as folder:
+    lights = pathlib.Path(folder) / "listener-1.one.lights"
+    lights.write_text("- 1,0 UR1\n1-4 0,0 D1 R1 DR1\n", encoding="utf-8")
+    check("a .lights file reads as squares", file_typed_pages.layout_of(pathlib.Path(folder), 1, ["one", "two"]) == {
+        "one": (None, None, {"-": [[(1, 0), (0, 1)]], "1-4": [[(0, 0), (1, 0), (1, 1), (2, 2)]]})})
+    lights.write_text("1-4 0,0 RL1\n", encoding="utf-8")
+    check("a run no way names does not read", file_typed_pages.light_paths(lights) is None)
+check("pages of number pairs are placed by name, lists of squares are not",
+      file_typed_pages.named_paths({"one": {"clues": {"1": {}}, "labels": {"1": "1-28"}}}, {})
+      and not file_typed_pages.named_paths({"one": reader()}, {}))
 
 # The squares a page outlines file as `marked` from two readings that agree.
 body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[{1: {}, 4: {}}] * 2)
