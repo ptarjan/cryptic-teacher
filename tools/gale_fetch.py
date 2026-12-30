@@ -72,7 +72,8 @@ set aside for the run. MAX_ERRORS different rows in a row getting one means
 the address changed, and it stops. A document answering HTTP 5xx MAX_ERRORS
 times in a row is skipped (BROKEN), provisionally: if the next document does
 the same before any download succeeds, Gale is failing broadly, so the skip is
-undone and it is treated as Gale's limit (recorded, probed every PROBE_EVERY). Resumable: a row whose document is in the Times folder,
+undone and it is treated as Gale's limit (recorded, probed every PROBE_EVERY).
+Resumable: a row whose document is in the Times folder,
 its Set aside folder, a Fetched folder or this script's own log (FETCHED),
 or whose date is staged, set aside or filed, is skipped. With no row left it waits IDLE
 seconds, at most IDLE_MAX times in a row.
