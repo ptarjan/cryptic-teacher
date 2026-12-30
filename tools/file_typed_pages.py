@@ -210,9 +210,6 @@ def label_lines(text, letters=True):
     return ("\n".join(out.values()) + "\n", None) if out else (None, "no clue line")
 
 
-heads_of, lettered_lines = lettered_pages.heads_of, lettered_pages.lettered_lines
-
-
 #: The competition's standing rules, which The Listener printed under a puzzle's own instructions in 1939 (No. 492).
 STANDING_RULES = re.compile(r"\s+CROSSWORD RULES\s*\.?\s*[\u2014-]\s*\(1\) .*$", re.DOTALL)
 
@@ -237,8 +234,8 @@ def from_labels(folders, out):
             for name, d in readers.items():
                 text = (d / f"{stem}.txt").read_text(encoding="utf-8")
                 if loose:
-                    heads, why = heads_of(d / f"{stem}.heads")
-                    lines, why = (None, why) if why else lettered_lines(text, heads)
+                    heads, why = lettered_pages.heads_of(d / f"{stem}.heads")
+                    lines, why = (None, why) if why else lettered_pages.lettered_lines(text, heads)
                     files = {".txt": "", ".loose": lines}
                     if not why and (note := d / f"{stem}.note.txt").exists():
                         count = sum(map(bool, map(str.strip, text.splitlines())))
@@ -7445,6 +7442,8 @@ def main(argv=None):
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
             looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]))
+        if not why and "lettered" in forms_of[pid] and stem_of[pid] in looks_of:
+            looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
         if not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener":
@@ -7958,8 +7957,7 @@ def main(argv=None):
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
                                   [g for gs in grids for g in gs if g["fit"]], by_letter):
             puzzle, under, why = formed
-            if not why and by_letter and source_rows.number_clues(puzzle) and (apart := lettered_pages.signs_apart(typings, laid["clues"])):
-                why = f"held: the readers do not type the signs of these sums alike: {apart}"
+            why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:
                 why = f"held: a second clue at {sorted(second)} on a page in a form of its own, which would lose it"
             if not why and told:

@@ -155,6 +155,16 @@ def test_how_readers_type_it(tmp_path):
         assert typed.numbers_of(tmp_path / "x.numbers") is None, bad
 
 
+def test_a_closer_look_types_letters_too(tmp_path):
+    readers = {"one": lay(tmp_path, "one", "A 1 = 3F\n")}
+    (tmp_path / "look").mkdir()
+    (tmp_path / "look" / "listener-7.txt").write_text("D [a] = D - c\n")
+    looks, why = lettered_pages.plain_looks({"look": tmp_path / "look"}, readers, "listener-7", tmp_path / "seen")
+    assert why is None and (looks["look"] / "listener-7.txt").read_text() == "D 1 = D - c\n"
+    (tmp_path / "look" / "listener-7.txt").write_text("A [a] = D - c\n")
+    assert "held: look look" in lettered_pages.plain_looks({"look": tmp_path / "look"}, readers, "listener-7", tmp_path / "seen")[1]
+
+
 def test_label_files_name_a_light_by_its_letter():
     assert typed.label_lines("a-across\tA clue (4)\naa-down\tAnother (3)\n")[0] == "A [a] A clue (4)\nD [aa] Another (3)\n"
     assert typed.label_lines("A\t= 3F\na\t= D - c\n")[0] == "A [A] = 3F\nD [a] = D - c\n"

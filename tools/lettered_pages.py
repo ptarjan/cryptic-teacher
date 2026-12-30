@@ -6,6 +6,7 @@ import re
 import file_held_copies as held_copies
 import lettered
 import puzzle_integrity
+import source_rows
 import typed_forms
 
 #: A label file's clue under the letter printed in its light's first square: "a-across", or "A" on a page whose capitals are
@@ -101,6 +102,27 @@ def is_lettered(folders, stem, forms):
     folders = list(folders)
     return not any((folder / f"{stem}.parts").exists() for folder in folders) \
         and ("lettered" in (forms or {}) or bool(folders) and all(map(letters, folders)))
+
+
+def plain_looks(looks, readers, stem, into):
+    """({name: folder} of a lettered page's closer `looks`, None), each clue "A [a] ..." under our number for its light by the grid and
+    letters of the first of the `readers`; such a look is a copy under `into`. Or (looks, why)."""
+    folder = readers[min(readers)]
+    grid = folder / f"{stem}.grid"
+    lit = typed_forms.lettered_lights(grid.exists() and grid.read_text(encoding="utf-8").split(), typed_forms.numbers_of(folder / f"{stem}.numbers"))
+    out = dict(looks)
+    for name, look in looks.items():
+        if not (look / f"{stem}.txt").exists():
+            continue
+        lines, _, why = typed_forms.read_clues((look / f"{stem}.txt").read_text(encoding="utf-8"), lit=lit)
+        if lines is None:
+            return looks, f"held: look {name}: {why}"
+        out[name] = into / str(name)
+        out[name].mkdir(parents=True, exist_ok=True)
+        for path in look.glob(f"{stem}.*"):
+            (out[name] / path.name).write_bytes(path.read_bytes())
+        (out[name] / f"{stem}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out, None
 
 
 def lengths(rows, numbers):
@@ -214,3 +236,9 @@ def signs_apart(typings, lights):
     def signs(text):
         return re.sub(r"\s", "", re.sub("[\u2212\u2010-\u2015]", "-", text or ""))
     return sorted(k for k in lights if len({signs(t[k][0]) for t in typings.values() if k in t}) > 1)
+
+
+def signs_held(puzzle, typings, lights):
+    """Why a page of sums is held for its signs (signs_apart), or None."""
+    apart = source_rows.number_clues(puzzle) and signs_apart(typings, lights)
+    return f"held: the readers do not type the signs of these sums alike: {apart}" if apart else None
