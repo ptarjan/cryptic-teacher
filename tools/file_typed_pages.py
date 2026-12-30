@@ -440,6 +440,8 @@ def one_spelling(said):
     if said and (noted := enumeration.noted_words(*said)):
         words, total, n = noted
         return f"{words} ({total}, {n} words)", None
+    if said and said[1]:  # "(7, 2, 4)" and "(7,2,4)" are one count
+        return said[0], re.sub(r"(?<=\d)\s*,\s*(?=\d)", ",", said[1])
     return said
 
 
@@ -5286,7 +5288,23 @@ def path_between(label, at, rows):
 SAYS_CHAIN = re.compile(r"\b(?:chains?|spirals?)\b", re.IGNORECASE)
 
 
-def path_puzzle(typed, layout, solutions=()):
+CO_ORDINATES = re.compile(r"\bco-?ordinat", re.IGNORECASE)
+
+
+def unprinted_path(labels, preamble, edges):
+    """Why a page of typed paths which prints no square numbers is held, or None. Its preamble must say how the path
+    runs, and a solver must be able to tell where each answer goes: the clues are named by their places in a sequence
+    (bare numbers), or their names and squares are read off `edges`, the labels printed along the grid's sides."""
+    if not SAYS_CHAIN.search(preamble or ""):
+        return "held: the page prints no square numbers, and its preamble does not say how the path runs"
+    if not edges and (CO_ORDINATES.search(preamble) or not all(label.isdigit() or label.startswith("unnumbered")
+                                                              for label in labels)):
+        return ("held: the page places its answers by co-ordinates, and the labels along its edges are not typed "
+                "(two readings of `edgeLabels`)")
+    return None
+
+
+def path_puzzle(typed, layout, solutions=(), edges=None):
     """(the puzzle's dimensions, squareLabels, entries, unclued lights and preamble, its rows; why it is held) of a page
     whose lights run where their names say (`lightPaths` "line"): between two printed numbers, from one the way named, or
     along a typed path. `typed` as listed_puzzle's; `layout` {reader: (rows of its .grid or None, its numbers_of or None,
@@ -5295,7 +5313,9 @@ def path_puzzle(typed, layout, solutions=()):
     and the unclued paths cover the open squares. Where the preamble says answers run on along a chain, the clues whose
     names place no light are lines (`looseClues`) of the typed paths with no clue, and which squares each fills, the page
     leaves open. Where every placed light is one of the ACROSS or DOWN list by its bare number and runs that way
-    (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label."""
+    (Listener 1888, whose two rings alone wind), it is filed under that number and way, with no label.
+    A page whose typings give no square a number is taken only as unprinted_path allows; `edges` is the
+    page's `edgeLabels`, or None."""
     import groups
     if len(typed) < 2 or len(layout) < 2:
         return None, "held: one reader alone typed the page or its layout"
@@ -5313,7 +5333,12 @@ def path_puzzle(typed, layout, solutions=()):
         return None, f"held: the typed grid is {len(rows[0])}x{len(rows)}, the diagram {width}x{height}"
     if paths is None:
         return None, "held: a .lights line does not read"
-    if numbers is None and highest == height * width:
+    # no number typed in any square, nor a highest one but the last of a side's labels
+    printed = {label for side in (edges or {}).values() for label in side.get("labels") or []}
+    unprinted = not numbers and bool(paths.get("-")) and (not highest or str(highest) in printed)
+    if unprinted:
+        numbers, highest = {}, 0
+    elif numbers is None and highest == height * width:
         numbers = {(r, c): r * width + c + 1 for r in range(height) for c in range(width)}
     white = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch != "#"}
     if numbers is None or sorted(numbers.values()) != list(range(1, highest + 1)) or not set(numbers) <= white:
@@ -5343,6 +5368,8 @@ def path_puzzle(typed, layout, solutions=()):
     preamble, _ = preamble_of(None, said)
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
+    if unprinted and (why := unprinted_path(keys, preamble, edges)):
+        return None, why
     lines = [label for label in keys if label not in paths and not ENDS.fullmatch(label)
              and not HEADING_WAY.fullmatch(label)] if chains and SAYS_CHAIN.search(preamble or "") else []
     placed = [k for k in keys if k not in lines]
@@ -5400,6 +5427,7 @@ def path_puzzle(typed, layout, solutions=()):
             "squareLabels": [[str(numbers.get((r, c), "")) for c in range(width)] for r in range(height)],
             "entries": entries, **({"unclued": unclued} if unclued else {}),
             **({"looseClues": True, "offGrid": offgrid} if offgrid else {}),
+            **({"edgeLabels": edges} if edges else {}),
             **({"preamble": preamble} if preamble else {})}, None
 
 
@@ -5970,10 +5998,14 @@ def file_lists(args):
     def listed(number, typed, layout):
         solutions = [s["grid"] for a in answers(number + 2).values()
                      if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
-        if named_paths(typed, layout):
-            # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
-            return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
         pid = f"listener-{number}"
+        if named_paths(typed, layout):
+            shapes, why = shape_values({k: v for k, v in seen_shapes().get(pid, {}).items() if k == "edgeLabels"})
+            if why:
+                return None, why
+            # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
+            return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions,
+                               shapes.get("edgeLabels"))
         return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
 
     def gridded(number, typed, layout, reading):
