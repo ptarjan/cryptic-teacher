@@ -59,6 +59,17 @@ for said, in_row, on_file, report in ((False, [], [more], REPORT), (False, [step
         check("and the row leaves the later reading on it", (reread, False), preamble_rows.apply(reread, preamble_rows.held()["genius-1"]))
 preamble_rows.held = real
 
+# A report worked out from the answers may say that the wordplay builds what goes in, but for a clue it names (listener-2454).
+row = preamble_rows.held()["listener-2454"]
+lights = [i for g in row["preambleGrants"] for i in g["clues"]]
+noon = preamble_rows.apply({"id": "listener-2454", "entries": [
+    {"number": int(i.split("-")[0]), "direction": i.split("-")[1], "clue": {"text": "x"}} for i in {*lights, "18-down"}]}, row)[0]
+check("its grants quote the report", [], preamble_grants.problems(noon))
+check("a clue builds what goes in, but the one the report sets apart", (True, False),
+      tuple(preamble_grants.allows(noon, preamble_grants.BUILDS_ENTRY, i) for i in ("8-across", "18-down")))
+check("one definition stands mid-clue", (True, False),
+      tuple(preamble_grants.allows(noon, preamble_grants.DEFINITION_ANYWHERE, i) for i in ("12-across", "8-across")))
+
 for kind, note in preamble_grants.REPORT_NOTE.items():
     check(f"a run is told a {kind} report is not the printed wording", True, "printed" in note)
 check("the schema takes both kinds", True,
