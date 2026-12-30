@@ -344,8 +344,9 @@ check("the grid's correction beats the blog's typo",
       'True',
       got('CORRECTED'))
 
-check('a prize puzzle takes its listed day, and one nothing dates a best fit',
-      '2026-01-11 2026-01-12',
+# 29000 was blogged on 12 January, a week after it ran at the earliest (file_blog_puzzles.every_day).
+check('a prize puzzle takes its listed day, and one nothing dates a best fit a week before its post',
+      '2026-01-11 2026-01-05',
       got('PRIZE_UNDATED'))
 
 check('a second run files nothing',
