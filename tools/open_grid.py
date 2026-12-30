@@ -50,9 +50,14 @@ RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
 #: Those whose squares may hold several letters or none, where the preamble says so, as each line is read square by square
 #: (lies); and what else such a page may say beside its way: `stops`, a line does not go on over an edge (a `heading` one
 #: never does), `unprinted`, the diagram leaves out most of the numbers, which go in reading order (in_order), and `faceDown`,
-#: the page's jigsaw pieces are to be turned over.
+#: the page's jigsaw pieces are to be turned over; and `morse`, it prints a cross at every corner of the squares, and clues the lines
+#: of crosses beside the lights (morse_faults).
 LINED = ("cardinal", "straight", "heading", "armorial")
-OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",)}
+OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
+           "morse": ("plain",)}
+#: Morse code, the letters alone.
+MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
+    ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))
 #: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
@@ -324,6 +329,10 @@ def plain_faults(puzzle):
     if way != "string" and any(names) and not counted:
         out.append(f"openGrid {way}: the page prints no number, so no squareLabels")
     lines, entries = headings(puzzle), puzzle["entries"]
+    if option(puzzle, "morse"):     # the lettered lines come first, under neither heading
+        many = len(lattice(puzzle))
+        out += morse_faults(puzzle, [item for item, _ in lines[:many]])
+        lines = [(item, "drawn" if k < many else at) for k, (item, at) in enumerate(lines)]
     if way == "either":
         if any(at for _, at in lines):
             out.append("openGrid either: a list headed Across or Down says which way its answers run")
@@ -344,7 +353,49 @@ def plain_faults(puzzle):
         out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
     return out + [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
-            if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
+            if item.get("solution") and at != "drawn" and not any(item["solution"] in run for run in runs[at])]
+
+
+def lattice(puzzle):
+    """The lines of crosses of a `morse` page, in the order of their clues, each the sides of squares along it, (x, y, "r" the
+    right side of that square or "b" the lower one; -1 is before the first): upright ones, left to right, then level ones."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    return [[(x - 1, y, "r") for y in range(rows)] for x in range(cols + 1)] + [
+        [(x, y - 1, "b") for x in range(cols)] for y in range(rows + 1)]
+
+
+def in_morse(answer):
+    """The dots and dashes of `answer`, run together."""
+    return "".join(MORSE.get(ch, "?") for ch in answer)
+
+
+def morse_faults(puzzle, drawn):
+    """What is wrong with a `morse` page (Listener 1569), whose crosses stand at the corners of the squares: each line of crosses
+    has a clue named by a letter (`drawn`), whose answer in Morse, with no gap, puts one dot or dash between each two crosses, and a
+    dash is a bar. In a solved puzzle the runs of three squares or more between the bars are the answers of the Across and the
+    Down list, in order."""
+    lines, numbered = lattice(puzzle), headings(puzzle)[len(drawn):]
+    if len(drawn) != len(lines) or not all(re.fullmatch("[A-Za-z]", item.get("label") or "") for item in drawn) \
+            or len({item["label"] for item in drawn}) != len(drawn) or any(at for _, at in headings(puzzle)[:len(drawn)]):
+        return [f"openGrid morse: the first {len(lines)} clues are not of its lines of crosses, each named by a letter, under neither heading"]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if puzzle.get("bars") or [e["length"] for e in puzzle["entries"]] != [cols] * rows:
+        return ["openGrid morse: the page prints a bar or a black square, where its dashes are the bars"]
+    out = [f"openGrid morse: {item['label']}: {item['solution']} is {len(in_morse(item['solution']))} dots and dashes, for {len(line)} spaces"
+           for item, line in zip(drawn, lines) if item.get("solution") and len(in_morse(item["solution"])) != len(line)]
+    if out or not all(item.get("solution") for item, _ in headings(puzzle)) or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    shut = {side for item, line in zip(drawn, lines) for side, sign in zip(line, in_morse(item["solution"])) if sign == "-"}
+    letters = {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), parts(e))}
+    for way, side, runs in (("across", "r", [[(x, y) for x in range(cols)] for y in range(rows)]),
+                            ("down", "b", [[(x, y) for y in range(rows)] for x in range(cols)])):
+        cut = " ".join("".join(letters[sq] + " " * ((*sq, side) in shut) for sq in run) for run in runs).split()
+        want, said = [word for word in cut if len(word) > 2], [item["solution"] for item, at in numbered if at == way]
+        if want != said:
+            k = next((k for k, (a, b) in enumerate(zip(want, said)) if a != b), min(len(want), len(said)))
+            out.append(f"openGrid morse: the bars cut {len(want)} answers {way}, and its list has {len(said)}: number {k + 1} is "
+                       f"{(want[k:] or ['none'])[0]} in the grid and {(said[k:] or ['none'])[0]} in the list")
+    return out
 
 
 def cyclic_faults(puzzle):
@@ -387,7 +438,7 @@ def typed_way(text):
     """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and after
     `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
     list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9".
-    After another way, its OPTIONS: "cardinal stops unprinted". ValueError for anything else."""
+    After another way, its OPTIONS: "cardinal stops unprinted", "plain morse". ValueError for anything else."""
     if not text:
         return True
     way, *more = text.split()

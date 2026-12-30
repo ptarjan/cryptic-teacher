@@ -257,6 +257,12 @@ FREE_LINES = ("The lines {names} start at no number the grid prints and go a way
 #: Of a page that prints only some of the numbers its list has (open_grid.in_order).
 UNPRINTED = ("The grid prints only some of the numbers. The others are the list's alone, and go along the rows in turn: each number's "
              "square comes after that of the number before it.")
+#: Of a page that clues its lines of crosses (open_grid.morse_faults).
+MORSE_LINES = ("The grid prints no bar, only a cross at each corner of its squares. The clues named by letters are of the lines of "
+               "crosses: the upright ones from left to right, both edges with them, then the level ones from top to bottom. Such an "
+               "answer goes in no square. In Morse, with no gap between letters, it is exactly one dot or dash for each space between "
+               "two crosses, from the top or the left, and a dash is a bar. The runs of three squares or more between the bars are "
+               "the numbered answers, in the order of their lists.")
 GIVE_SHAPES = ('Beside the "answer" and "definition" of each line with no number give "path", the column and row of the square of each '
                'of its letters, from 0 at the top left, in their order: "20-offgrid": {"answer": "LAMB", "definition": "Meat", "path": '
                '"0,0 0,1 0,2 1,2"}. Write the fill as JSON.')
@@ -307,6 +313,8 @@ def open_way(puzzle):
         said = said.replace(", on at the opposite edge", ", not past an edge")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
+    if open_grid.option(puzzle, "morse"):
+        said += f" {MORSE_LINES}"
     if loose := open_grid.free_lines(puzzle):
         said += " " + FREE_LINES.format(names=", ".join(item.get("label") or "with no number" for item in loose)) + GIVE_PATH
     return said

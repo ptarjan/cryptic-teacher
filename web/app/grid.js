@@ -6,7 +6,7 @@ import { nuxPointsStrip } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
-import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
+import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
   // ---------- grid rendering ----------
   // A line printed across a square, in tenths of it, and how the letters of its two halves are laid.
@@ -206,6 +206,10 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
         `<path d="${Array.from({ length: (cols - 1) * (rows - 1) }, (_, i) => `M${i % (cols - 1) + 0.88} ${Math.floor(i / (cols - 1)) + 1}h.24m-.12 -.12v.24`).join("")}" ` +
         `vector-effect="non-scaling-stroke"/></svg>`);
     }
+    if ((S.P.openGrid || {}).morse) {
+      grid.insertAdjacentHTML("beforeend", `<svg class="drawn elements" viewBox="0 0 ${S.P.dimensions.cols} ${S.P.dimensions.rows}" preserveAspectRatio="none" aria-hidden="true">` +
+        `<path class="dot" vector-effect="non-scaling-stroke"/><path class="dash" vector-effect="non-scaling-stroke"/></svg>`);
+    }
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.
     // `dashedBars` says which bars the page prints dashed.
@@ -253,6 +257,10 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     const light = currentLight(), named = S.pick ? namedSquares(S.pick) : downSquares(), own = S.P.barsToAdd && ownBars();
     const blocks = S.P.blocksToAdd && ownBlocks();
     // A line picked off an `openGrid`'s list lights its own squares or, where the page names none, no row of the grid.
+    if ((S.P.openGrid || {}).morse) {
+      const paths = elementPaths();
+      [".dot", ".dash"].forEach((cls, i) => { const path = $("grid").querySelector(".elements " + cls); if (path) path.setAttribute("d", paths[i]); });
+    }
     const lined = named.length || (S.P.openGrid && S.pick && S.pick.offGrid);
     forEachCell((c) => {
       const el = c.el;

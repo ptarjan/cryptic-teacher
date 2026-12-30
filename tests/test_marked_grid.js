@@ -121,6 +121,18 @@ main(async () => {
   check(!figureKeys().length, "and a page that leaves none has none");
   S.figureLetters = {};
 
+  // Lines of crosses whose words go in as Morse (openGrid `morse`): one dot or dash a space, once the word fills its line.
+  const { elementPaths } = await app("figures");
+  const lined = draw({ openGrid: { way: "plain", morse: true }, unruled: "crosses", offGrid: "abcdefg".split("").map((label) => ({ label, clue: { text: "A clue" } })) });
+  check(elementPaths().join() === "," && lined.size === 6 && /class="drawn elements"/.test(element("grid").innerHTML), "no word, no dot or dash");
+  // Four upright lines of two spaces, then three level ones of three.
+  const word = (k, typed) => { S.entries.find((e) => e.offGrid && e.number === k).typed = typed; };
+  word(1, "A"); word(4, "S"); word(5, "O"); word(7, "R"); word(6, "RA");
+  check(elementPaths().join("|") === "M0 0.5v0M0.5 2h0M2.5 2h0|M0 1.22v0.56M0.22 0h0.56M1.22 0h0.56M2.22 0h0.56M1.22 2h0.56",
+    "each word that fills its line is drawn along it, from the top or the left, and one of another length is not: " + elementPaths().join("|"));
+  draw({});
+  check(!/elements/.test(element("grid").innerHTML), "no other grid has them");
+
   // The page's own numbers and names.
   const numbered = () => element("grid").children.filter((el) => /class="num"/.test(el.innerHTML)).length;
   draw({});

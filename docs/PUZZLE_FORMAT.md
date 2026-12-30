@@ -377,7 +377,13 @@ whose diagram prints no number, and whose answers run across or down for the sol
 and a solved line reads along a row or down a column. Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
-(Listener 4003). `{"way": "either"}` is the
+(Listener 4003). `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else
+(`unruled: "crosses"`), and whose list opens with a clue for each line of crosses, under neither heading and named by a letter
+(Listener 1569): the upright lines left to right, the edges too, and then the level ones. Such a line's `solution` is a word that goes in
+no square: in Morse, with no gap, it is one dot or dash for each space between two crosses, and a dash is a bar. The bars are not filed,
+as they are the solver's to find. In a solved puzzle the runs of three squares or more between them are the numbered answers, in the
+order of their lists (`open_grid.morse_faults`). The app draws a word's dots and dashes once it fills its line. The row of
+`listener_open_eye.tsv` says `plain morse`; the letters by the crosses are `drawn` words. `{"way": "either"}` is the
 same diagram with a list that has neither heading (Listener 3482), each line reading along a row or down a column; where its
 clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order. Where the list is in
 titled groups, each numbered from 1 up (Listener 1768), those numbers are the list's own and the diagram prints none.

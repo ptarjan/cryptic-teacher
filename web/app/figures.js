@@ -45,6 +45,22 @@ import { refreshGrid } from "./grid.js";
     refreshGrid();
     saveState();
   }
+  const MORSE = ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..".split(" ");
+  // The dots and dashes of a page that clues its lines of crosses (openGrid `morse`, tools/open_grid.py lattice), one between
+  // each two crosses, as two paths in squares: [dots, dashes]. A line has them once its box holds a word that fills it.
+  export function elementPaths() {
+    const { cols, rows } = S.P.dimensions, out = ["", ""];
+    S.entries.filter((e) => e.offGrid && e.number <= cols + rows + 2).forEach((e) => {
+      const signs = [...(e.typed || "")].map((ch) => MORSE[ch.charCodeAt(0) - 65] || "").join("");
+      const upright = e.number <= cols + 1, at = upright ? e.number - 1 : e.number - cols - 2;
+      if (signs.length !== (upright ? rows : cols)) return;
+      [...signs].forEach((sign, i) => {
+        const [from, by] = sign === "." ? [0.5, 0] : [0.22, 0.56];
+        out[+(sign === "-")] += upright ? `M${at} ${i + from}v${by}` : `M${i + from} ${at}h${by}`;
+      });
+    });
+    return out;
+  }
   // The ring round the board that takes the numbers of the clues (`numberRing`), a box at each square of row 0.
   const ringId = (x) => `ring.${x}-offgrid`;
   const ringColumns = (puz) => (puz && puz.board && puz.board.numberRing ? Array.from({ length: puz.dimensions.cols }, (_, x) => x) : []);

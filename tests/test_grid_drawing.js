@@ -27,6 +27,10 @@ const PUZZLES = {
   edged: { id: "test-2", dimensions: SIZE, bars: ["....", "....", "....", "...."],
     edgeLabels: { top: { labels: LABELS, caption: "NORTH" }, left: { labels: LABELS }, bottom: { labels: LABELS } },
     entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
+  // Crosses at the corners of the squares, and words along two lines of them: M down the left edge, O across the middle.
+  crossed: { id: "test-6", dimensions: { cols: 3, rows: 2 }, lightPaths: "line", openGrid: { way: "plain", morse: true }, looseClues: true, unruled: "crosses",
+    squareLabels: [["", "", ""], ["", "", ""]], entries: [row(0, 0, 3), row(1, 0, 3)], words: { 1: "M", 6: "O", 7: "S" },
+    drawn: [{ words: "A", at: [0, -0.5], size: 0.3 }], offGrid: "abcdefg".split("").map((label) => ({ label, clue: { text: "A clue" } })) },
   // Row letters on the left, and a frame of four squares printed a little way off on the right and one above.
   framed: { id: "test-4", dimensions: SIZE, bars: ["....", "....", "....", "...."], edgeLabels: { left: { labels: ["A", "B", "C", "D"] } },
     drawn: [{ points: [[4.5, -1], [5.5, -1], [5.5, 4], [4.5, 4], [4.5, -1]] }, { points: [[4.5, 1], [5.5, 1]] }],
@@ -54,6 +58,7 @@ const draw = (name) => `(async () => {
   const first = (S.P.entries[0].cells || [S.P.entries[0].position])[0];
   S.cur = { x: first.x, y: first.y, dir: "across" };
   buildModel();
+  S.entries.forEach((e) => { if (e.offGrid) e.typed = (S.P.words || {})[e.number] || ""; });
   renderGrid();
   S.cells.flat().filter(Boolean).forEach((c) => { c.el.querySelector(".letter").textContent = "W"; });
   window.at = (x, y) => S.cells[y][x].el;
@@ -95,6 +100,16 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
         assert(/gradient/.test(plain.shade) && plain.plainSquare === "none", says("a shaded square shows its shade, selected too, and no other has one"));
         assert(plain.square > 12 && plain.right <= width, says(`the grid fits the page: squares of ${plain.square}, to ${plain.right} of ${width}`));
         if (media === "print") assert(plain.exact === "exact", says("the shade is printed though a browser leaves backgrounds out: " + plain.exact));
+
+        await open("crossed");
+        const crossed = await ev(`(() => {
+          const svg = document.querySelector("#grid > svg.elements"), a = box(at(0, 0)), z = box(at(2, 1)), [dot, dash] = svg.querySelectorAll("path");
+          return { lines: box(svg), squares: [a[0], a[1], z[2], z[3]], dots: dot.getTotalLength(), dash: dash.getTotalLength(), taps: getComputedStyle(svg).pointerEvents,
+            seen: [dot, dash].map((p) => parseFloat(getComputedStyle(p).strokeWidth)), count: [dot, dash].map((p) => p.getAttribute("d").split("M").length - 1),
+            right: box(document.getElementById("grid"))[2] };
+        })()`);
+        assert(near(crossed.lines, crossed.squares, 2) && crossed.taps === "none" && crossed.right <= width, says("dots and dashes stand between the crosses and take no tap: " + JSON.stringify(crossed)));
+        assert(crossed.count.join() === "3,5" && crossed.seen[0] > crossed.seen[1] && crossed.seen[1] >= 3, says("three dots and five dashes, thick enough to see: " + JSON.stringify(crossed)));
 
         await open("ruled");
         const ruled = await ev(`(() => {

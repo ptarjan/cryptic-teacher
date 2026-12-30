@@ -643,6 +643,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.open-r { width: calc(var(--cellsize) + 1px); margin-right: -1px; }
 .cell.open-b { height: calc(var(--cellsize) + 1px); margin-bottom: -1px; }
 #grid > svg.crosses { stroke-width: 1px; }
+/* The dots and dashes the solver's words put between the crosses (openGrid `morse`), in the colour of a bar of the solver's own. */
+#grid > svg.elements { stroke: var(--accent); }
+#grid > svg.elements .dash { stroke-width: 4px; }
 .cell.dot-r { border-right: 3px dotted var(--blockfill); }
 .cell.dot-b { border-bottom: 3px dotted var(--blockfill); }
 /* The bar sits inside its cell, so the 1px gap beside it would show as a grey line; a shadow paints the gap. */
