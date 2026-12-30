@@ -83,12 +83,12 @@ import { refreshAll } from "./open.js";
     // Every other tap here keeps a keyboard that is up and never raises one (keepKbd). Bound to the containers,
     // because refreshAll() rebuilds what is inside them. mousedown runs before the default focus transfer, so
     // activeElement still says whether the input had focus when the finger landed.
-    ["grid", "clues-across", "clues-down", "clues-unclued", "clues-offgrid", "hint-track", "hint-escape", "hint-body", "hint-clue"].forEach((id) =>
+    ["grid", "clues-across", "clues-down", "clues-both", "clues-unclued", "clues-offgrid", "hint-track", "hint-escape", "hint-body", "hint-clue"].forEach((id) =>
       $(id).addEventListener("mousedown", keepKbd));
 
     // On the lists, not the rows: the stray second click lands on a different row from the first
     // (clueTapIsAnAccident in clues.js).
-    ["clues-across", "clues-down", "clues-unclued", "clues-offgrid"].forEach((id) =>
+    ["clues-across", "clues-down", "clues-both", "clues-unclued", "clues-offgrid"].forEach((id) =>
       $(id).addEventListener("touchstart", () => { S.clueTouchAt = Date.now(); },
                              { passive: true }));
   }

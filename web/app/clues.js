@@ -45,10 +45,17 @@ import { refreshAll } from "./open.js";
   export function renderClues() {
     // Lights whose clue lines stand apart are no text to run on.
     const running = !!S.P.runningClues && S.P.entries.some((e) => clueText(e));
-    const groups = S.P.clueGroups || (running && runningGroup());
+    // A label the page prints across both columns, with any clues under it, stands above or below them as one block.
+    const wide = (S.P.clueGroups || []).find((g) => g.across);
+    const groups = S.P.clueGroups ? S.P.clueGroups.filter((g) => g !== wide) : running && runningGroup();
     const headed = groups && headedColumns(groups);
     // Listed paths all filed one way are one list, as the page prints them.
     const oneList = headed ? !headed.down.length : S.jigsaw || oneWay();
+    $("both-section").classList.toggle("hidden", !wide);
+    $("both-section").classList.toggle("above", !!wide && S.P.clueGroups[0] === wide);
+    $("clues-both-h").textContent = wide ? wide.heading : "";
+    const lists = $("both-section").closest && $("both-section").closest(".clues-col");
+    if (lists) lists.classList.toggle("labelled", !!wide);
     $("clues-across-section").classList.toggle("running", running);
     $("offgrid-section").classList.toggle("running", !!S.P.runningClues);
     $("clues-across-h").textContent = headed ? headed.across[0].heading || "Clues"
@@ -60,10 +67,10 @@ import { refreshAll } from "./open.js";
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
-    ["across", "down", "offgrid"].forEach((dir) => {
+    ["across", "down", "both", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
       ol.innerHTML = "";
-      const column = headed && headed[dir], inColumn = column && new Set(column.flatMap((g) => g.lights));
+      const column = dir === "both" ? (wide && wide.lights ? [wide] : []) : headed && headed[dir], inColumn = column && new Set(column.flatMap((g) => g.lights));
       const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)))
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
         : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])

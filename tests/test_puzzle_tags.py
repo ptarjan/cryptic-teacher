@@ -205,6 +205,8 @@ for name, want, got in (
         ("clues under a heading of their own", ["grouped-clues"], also(clueGroups=[{"heading": "DIAGONALS", "lights": ["1-across"]}])),
         ("another order under Across", [], also(clueGroups=[{"heading": "ACROSS", "lights": ["1-across"]}])),
         ("another order under nothing", [], also(clueGroups=[{"lights": ["1-across"]}])),
+        ("a label across both columns", [], also(clueGroups=[{"heading": "ACROSS", "lights": ["1-across"]}, {"heading": "Anag. 21", "across": True}])),
+        ("a damaged clue", [], also(clue={"damaged": [{"lost": 1}]})),
         ("a label with the number", ["marked-numbers"], also(entry={"label": "1B"})),
         ("a label by the edges' names", ["grid-references"], also(entry={"label": "A1"}, edgeLabels=EDGES)),
         ("names along the edges alone", [], also(edgeLabels=EDGES)),

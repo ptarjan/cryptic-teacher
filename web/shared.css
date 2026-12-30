@@ -235,7 +235,8 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
   /* 4px is the grid's own 2px border each side; a line of labels beside it (`edgeLabels`, grid.js) takes 16px. */
   --gridspace: calc(100cqi - 4px - var(--edge-x, 0) * 16px);
   --cellcap: 40px;
-  --cellsize: min(calc(var(--gridspace) / var(--cols, 15) - 1px), var(--cellcap));
+  /* `drawn` lines may run out past the grid (--out-x squares, left and right together), and take their room too. */
+  --cellsize: min(calc(var(--gridspace) / (var(--cols, 15) + var(--out-x, 0)) - 1px), var(--cellcap));
 }
 #grid {
   --gridline: #9199a3;

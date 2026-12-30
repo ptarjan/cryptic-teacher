@@ -135,6 +135,20 @@ fill. Its hints are written and checked as any other's: the letters a piece give
 (`[grizzled]ΠΟΛΙΟΣ`), and any text with no A-Z letter that is written in them is read so (`az_letters.letters`, `ownLetters` in
 the app); the run's copy says which alphabet it is. It never stands beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (`puzzle_integrity.check_alphabet`).
 
+A clue with a letter or two that the print itself destroyed, in any alphabet, holds a `▯` for each lost letter, and its `damaged`
+lists the damaged places in the text's order (`tools/damaged_print.py`):
+
+```json
+"clue": {"text": "Every d▯g has his d▯▯", "damaged": [{"lost": 1}, {"lost": 2, "restored": "ay", "from": "the proverb the clue quotes"}]}
+```
+
+`restored` is stored only with `from`, where it comes from, and never in `text`: the app says beside the clue that the print is damaged
+and what was restored, "not printed". Each word keeps at least one printed letter, and one place lost at most two: a clue that lost a whole word is
+held. A reader types `{?}`, which alone holds the page; two agreeing `damagedClues` rows of `tools/data/listener_shape_eye.tsv`,
+`{"12-across": [{"lost": 1}]}`, an item for each `{?}` of that clue in order, with `restored` and `from` where known, say the print is at fault
+and file it. A hint is written as for any clue. It quotes the marks: a word given whole, as if printed, is refused unless the
+sentence says its letter is restored (`hint_faults`).
+
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,
 `holds` every letter it takes, in the order the preamble gives. In any other square crossing answers agree, as always; in a
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is
@@ -1046,7 +1060,11 @@ tree.
   "lights": ["11-across", "13-across"]}, ...]`. Every light is in one group, once
   (`tools/puzzle_integrity.py` `check_clue_groups`). The clue list, the print view and
   Tab follow that order; groups of down lights alone at the end stand in the
-  second column. A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
+  second column. A label printed across both clue columns is a group with `"across": true`, first where it stands above them and
+  last where it stands below: `{"heading": "Anag. 21", "across": true}`, with `lights` for any clues printed under it. A label that
+  belongs to one clue, and so stands by its number ("Anag. 21" for the clue of light 21), is that entry's `label` instead.
+  A footnote to the clues ("** Two words. *** Three words.") ends the `preamble`, and the stars it explains are in the clues' labels
+  (`"21.**"`, `"**21"`). A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
   whose clues stand in another order than by number, or in one numbered list with no Across or Down (Listener 3816). The filer writes it from two agreeing rows of
   `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
   1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
@@ -1084,11 +1102,15 @@ tree.
     divisible by 3 is a corner where six triangles meet: a circle where it has a number, else `blank`. Every other
     square is the triangle between the three corners beside it.
   - `"bars": [[x, y, u, v], ...]` on either is the thick lines, each the side two squares share.
-- `drawn` is lines the paper prints over the grid, decoration only:
+- `drawn` is lines the paper prints over the grid or beside it, decoration only:
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
   corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`
   puts an arrowhead at the line's last point (Listener 1463's word chains).
   A line of one point is a dot, neither dashed nor an arrow (Listener 1531).
+  A line may run up to three squares outside the grid (below 0 to the left or above), for a frame printed beside it:
+  `{"points": [[12.5, 0], [13.5, 0], [13.5, 12], [12.5, 12], [12.5, 0]]}` and a line `[[12.5, y], [13.5, y]]` under each row
+  is a column of 12 boxes to the right of a 12-square grid. The app gives it room by making the squares smaller. On a side that has `edgeLabels` too, begin
+  it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for
   each side with anything on it (`top`, `right`, `bottom`, `left`) its `labels`, one
   for each column or row and `""` for none, and its `caption`, printed outside them:
@@ -1102,7 +1124,7 @@ tree.
   piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`).
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
-  after it, `# DIAGONALS`; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
+  after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
   verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
   and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
   of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE` or `# piece 4`, then its rows, squares
@@ -1114,9 +1136,9 @@ tree.
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
 - `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
-  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are three that go on clues:
+  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`), `italicClues` (`["5-across"]`, each clue's `italics`
-  over its whole text) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
+  over its whole text), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

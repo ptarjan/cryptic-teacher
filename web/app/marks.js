@@ -55,8 +55,18 @@ import { blockPieces } from "./pieces.js";
   // wordplay (schema clue.reconstructed): it shows every time the clue is drawn, since the words are not the paper's.
   const reconstructedHTML = (e) => (e.clue.reconstructed
     ? ` <span class="clue-reconstructed" title="The source lost words of this clue and no other print was found: these words are rebuilt from the answer's wordplay, not printed">reconstructed</span>` : "");
+  // The letters the print lost (schema clue.damaged), each a \u25af in the clue: said in words, as a phone has no
+  // tooltip, and any restored letter with where it comes from, apart from the clue, which never prints it.
+  const damagedHTML = (e) => {
+    const places = e.clue.damaged || [];
+    if (!places.length) return "";
+    const lost = places.reduce((n, p) => n + p.lost, 0);
+    const restored = places.map((p, k) => (p.restored
+      ? `; ${places.length > 1 ? `place ${k + 1} ` : ""}restored as ${esc(p.restored)}, not printed (from ${esc(p.from)})` : ""));
+    return ` <span class="clue-damaged">print damaged: ${lost} letter${lost > 1 ? "s" : ""} lost${restored.join("")}</span>`;
+  };
   export const enumHTML = (e) => (e.clue.enumeration
-    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e);
+    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
   export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e), false, breaksOf(e)) + enumHTML(e);

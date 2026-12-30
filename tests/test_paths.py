@@ -605,7 +605,10 @@ check("a blank area of another shape, or of no cell, is flagged",
       "4 rows of 4" in str(shape_faults(blank=["..o."])[0]) and "no cell" in str(shape_faults(blank=["...."] * 4)[0]))
 check("a drawn line on the grid passes", shape_faults(drawn=[{"points": [[0, 0.5], [4, 4]], "dashed": True}]) == ([], []))
 check("a drawn line off the grid is flagged",
-      "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [4.1, 1]]}])[0]))
+      "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [7.1, 1]]}])[0]))
+check("a frame printed beside the grid passes, and says how far out it runs",
+      shape_faults(drawn=[{"points": [[4.5, 0], [5.5, 0], [5.5, 4], [4.5, 4], [4.5, 0]]}]) == ([], [])
+      and pi.drawn_out({**LISTED, "drawn": [{"points": [[-1, 0], [5.5, 4]]}]}) == {"right": 1.5, "left": 1})
 check("a drawn line of one point is a dot", shape_faults(drawn=[{"points": [[1, 1]]}]) == ([], []))
 check("a dashed dot is flagged, and no point at all refused",
       "dashed" in str(shape_faults(drawn=[{"points": [[1, 1]], "dashed": True}])[0])
@@ -957,6 +960,13 @@ check("a group's light the puzzle lacks is flagged", "9-down is no light" in str
     [*GROUPS, {"heading": "MORE", "lights": ["9-down"]}])[0]))
 check("a group with no heading is refused after another",
       "group 3 has no heading" in str(group_faults([*GROUPS[:2], {"lights": ["1-down", "2-down"]}])[0]))
+WIDE = {"heading": "Anag. 21", "across": True}
+check("a label across both columns heads no clue or some, above the others or below", all(
+    group_faults(printed) == ([], []) for printed in (
+        [*GROUPS, WIDE], [WIDE, *GROUPS], [*GROUPS[:2], {"heading": "DOWN", "lights": ["1-down"]}, {**WIDE, "lights": ["2-down"]}])))
+check("one between them, two, or one of no words are flagged, and so is another heading over nothing", all(
+    group_faults(printed)[0] for printed in ([GROUPS[0], WIDE, *GROUPS[1:]], [WIDE, *GROUPS, WIDE], [*GROUPS, {"across": True}],
+                                             [*GROUPS, {"heading": "MORE"}])))
 check("clues before any heading, or on a page with none, are a first group without one", all(
     group_faults(printed) == ([], []) for printed in (
         [{"lights": GROUPS[0]["lights"]}, *GROUPS[1:]], [{"lights": ["2-down", *LIGHTS[:4]]}])))

@@ -125,6 +125,7 @@ import unicodedata
 from pathlib import Path
 
 import byline
+import damaged_print
 import enumeration
 import file_held_copies as held_copies
 import json_merge
@@ -5406,7 +5407,8 @@ def dotted_rows(readings, cols, rows):
 #: arrows drawn over the grid, labels along its edges, that it prints no entry numbers, a table inside its preamble, and
 #: the letters it prints in the grid's squares (`printed`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
-#: must agree. Three are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues) and `alsoClued` (add_clues).
+#: must agree. Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
+#: `damagedClues` (damaged_print).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
 
@@ -5415,7 +5417,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "blank", "clueLabels", "drawn", "edgeLabels", "italicClues", "noNumbers",
+        if attribute not in ("alsoClued", "blank", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
                              "preambleTable", "printed"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -6614,6 +6616,14 @@ def main(argv=None):
     typed_by = {}  # {a Nation page: its readings, their labels in (settled drops those)}
 
     read_by = {}  # {page: {reader: its lines}}, as settle() weighed them, for greek_alike
+
+    def damage_of(pid):
+        """The page's `damagedClues`, as two rows of SHAPES_SEEN agree; {} for none."""
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        said = cache["shapes"].get(pid, {}).get("damagedClues")
+        return (said and shape_values({"damagedClues": said})[0] or {}).get("damagedClues") or {}
+
     def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
@@ -6622,6 +6632,7 @@ def main(argv=None):
         row, readings, looks = rows[pid], {}, {}
         misprinted = holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
                                       *(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values())])
+        damage = damage_of(pid)
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
         for name, folder, into in sources:
@@ -6629,6 +6640,8 @@ def main(argv=None):
                 row["result"] = f"held: {name}: {lost}"[:300]
                 return None
             clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"], moved_lines(pid))
+            for light in damage.keys() & (clues or {}).keys():
+                clues[light] = damaged_print.marked(clues[light][0], damage[light]), clues[light][1]
             if not misprinted:  # under a misprinting preamble every mark stands as typed
                 clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
                                    for k, (t, n) in clues.items()}
@@ -6904,7 +6917,7 @@ def main(argv=None):
         if not why:
             puzzle, changed = replaced(copy_, puzzle, ocr_clues.compound)
             plain = copy.deepcopy(puzzle)
-            why = typed_forms.lay(puzzle, forms_of.get(pid))
+            why = damaged_print.lay(puzzle, damage_of(pid)) or typed_forms.lay(puzzle, forms_of.get(pid))
             formed = puzzle != plain
             said, looked = ({n: v for n, d in dirs.items() if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
                             for dirs in (pages[pid], looks_of.get(stem_of[pid], {})))
@@ -7113,7 +7126,8 @@ def main(argv=None):
                 return why
             if why := (label_clues(puzzle, values.pop("clueLabels", {}))
                        or slope_clues(puzzle, values.pop("italicClues", []))
-                       or add_clues(puzzle, values.pop("alsoClued", {}))):
+                       or add_clues(puzzle, values.pop("alsoClued", {}))
+                       or damaged_print.lay(puzzle, values.pop("damagedClues", {}))):
                 return why
             puzzle.update(values)
         if "marks" not in cache:

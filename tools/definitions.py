@@ -20,6 +20,7 @@ guess.
 import re
 import groups
 import preamble_grants
+import damaged_print
 from groups import entry_id
 
 
@@ -846,6 +847,8 @@ def set_clue_text(holder, text, label=""):
     import enumeration  # lazy, as dashes is
     if breaks := enumeration.moved_breaks(clue.pop("breaks", ()), old, text):
         clue["breaks"] = breaks
+    if "damaged" in clue and damaged_print.lost_in(text) != damaged_print.lost_in(old):
+        del clue["damaged"]     # the new words show what the old print lost
     if placed is not None:
         ann["definitions"] = placed
     for s, at in carried:

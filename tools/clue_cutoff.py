@@ -52,6 +52,7 @@ import re
 import sys
 from pathlib import Path
 
+import damaged_print
 import lean_tables
 
 HERE = Path(__file__).resolve().parent
@@ -134,7 +135,9 @@ def clue_why(text, enum, ocr=False):
     if ocr:
         lex = lexicon()
         # A word printed in Greek (listener-10's Homer) is in no English lexicon and is no misreading.
-        tokens = re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", _ABBREVIATED.sub(" ", text))
+        # ... nor is a word the print itself damaged, which is marked (damaged_print).
+        tokens = re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*",
+                            _ABBREVIATED.sub(" ", damaged_print.WORD.sub(lambda m: " " if damaged_print.MARK in m[0] else m[0], text)))
         tokens = [t for t in tokens if "'" not in t and "’" not in t and not GREEK.fullmatch(t)]
         scraps = [t for t in tokens if len(t) <= 2 and t.lower() not in SHORT_OK and not t.isupper()]
         unknown = [t for t in tokens if len(t) >= 3 and t.islower()
@@ -340,7 +343,10 @@ _QUOTED = re.compile(r"""(?<!\w)['"‘“].{1,300}?['"’”](?!\w)""")
 def blames_text(why, clue=""):
     """Whether the withheld reason `why` blames the held text of the clue, so that a look at its page may settle it. A
     clue that is what was printed ("no word defines the answer") is not changed by one. The clue's own words
-    say nothing of it: 'Mixed tail of 18 down', "This hall has upset fragments in it"."""
+    say nothing of it: 'Mixed tail of 18 down', "This hall has upset fragments in it". Nor does its page mend a clue whose
+    letters the print itself lost (damaged_print)."""
+    if damaged_print.MARK in clue:
+        return False
     if clue.strip():
         why = why.replace(clue.strip(), " ")
     return bool(FAULT.search(_QUOTED.sub(" ", why)))

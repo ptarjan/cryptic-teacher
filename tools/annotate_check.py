@@ -103,6 +103,7 @@ import source_rows
 import puzzle_io
 import clue_reads
 import clue_types
+import damaged_print
 import definitions
 import full_squares
 import groups
@@ -655,6 +656,8 @@ def write_view(path):
     if own := puzzle.get("alphabet"):
         view["alphabet"] = (f"{own}: the letters a piece gives, in `wp`, are that alphabet's capitals without accents, as the answers "
                             f"are; write notes and explanation in English")
+    if hurt := {entry_id(e): said for e in puzzle["entries"] if (said := damaged_print.told(e.get("clue") or {}))}:
+        view["damagedPrint"] = hurt
     # A run that started on the whole puzzle stays on it; one that started on
     # the missing clues keeps that list.
     allowed = [f for f in style_profile.CLUE_FLAGS if style_profile.of(puzzle).allows_flag(f)]

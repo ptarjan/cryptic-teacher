@@ -56,6 +56,29 @@ main(async () => {
   check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
   open(PUZZLE);
 
+  // A label printed across both clue columns.
+  const lit = (id) => element(id).classList;
+  const heads = [{ heading: "ACROSS", lights: ["1-across", "3-across"] }, { heading: "DOWN", lights: ["1-down"] }];
+  const labelled = (clueGroups) => { element("clues-both").children = []; open({ ...PUZZLE, runningClues: undefined, clueGroups }); };
+  labelled([...heads, { heading: "Anag. 21", across: true }]);
+  check(!lit("both-section").contains("hidden") && !lit("both-section").contains("above") && element("clues-both-h").textContent === "Anag. 21"
+    && !element("clues-both").children.length, "a label across both columns stands below the lists, over no clue");
+  check(rows().length === 2 && element("clues-down").children.length === 1 && element("clues-down-h").textContent === "DOWN",
+    "which are as without it");
+  labelled([{ heading: "Anag. 21", across: true, lights: ["1-down"] }, heads[0]]);
+  check(lit("both-section").contains("above") && element("clues-both").children.map((li) => li.id).join() === "clue-1-down" && rows().length === 2,
+    "or above them, with the clue printed under it");
+  open(PUZZLE);
+  check(lit("both-section").contains("hidden"), "a page with none shows none");
+
+  // Letters the print lost.
+  const hurt = (damaged) => plainClueHTML({ clue: { text: "Every d\u25AFg", enumeration: "3", damaged } });
+  check(/^Every d\u25AFg<.*\(3\)<\/span> <span class="clue-damaged">print damaged: 1 letter lost<\/span>$/.test(hurt([{ lost: 1 }])),
+    "a damaged clue shows its mark and says so: " + hurt([{ lost: 1 }]));
+  const mended = hurt([{ lost: 1, restored: "o", from: "the <proverb>" }]);
+  check(/^Every d\u25AFg</.test(mended) && /restored as o, not printed \(from the &lt;proverb&gt;\)/.test(mended),
+    "a restored letter is told beside the clue, with where it is from: " + mended);
+
   const drawn = element("figures").innerHTML;
   check(!element("figures-section").classList.contains("hidden") && /CODE/.test(drawn), "the figures are shown with their names");
   check((drawn.match(/<input/g) || []).length === 2 && /<span class="fig-square">P</.test(drawn),

@@ -23,6 +23,10 @@ const PUZZLES = {
   edged: { id: "test-2", dimensions: SIZE, bars: ["....", "....", "....", "...."],
     edgeLabels: { top: { labels: LABELS, caption: "NORTH" }, left: { labels: LABELS }, bottom: { labels: LABELS } },
     entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
+  // Row letters on the left, and a frame of four squares printed a little way off on the right and one above.
+  framed: { id: "test-4", dimensions: SIZE, bars: ["....", "....", "....", "...."], edgeLabels: { left: { labels: ["A", "B", "C", "D"] } },
+    drawn: [{ points: [[4.5, -1], [5.5, -1], [5.5, 4], [4.5, 4], [4.5, -1]] }, { points: [[4.5, 1], [5.5, 1]] }],
+    entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
   // Six triangles round a numbered circle that holds a letter of its own.
   circles: { id: "test-3", dimensions: { cols: 3, rows: 3 }, lightPaths: "line", board: { shape: "triangle", columns: true }, startHidden: true,
     blank: ["o..", "...", "..o"], squareLabels: [["", "", ""], ["", "12", ""], ["", "", ""]],
@@ -94,6 +98,17 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
           const [before, behind] = [edged.grid[0] - edged.wrap[0], edged.wrap[2] - edged.grid[2]];
           assert(Math.abs(before - behind) < 2, says(`a grid with names round it stands in the middle: ${before} and ${behind}`));
         }
+
+        await open("framed");
+        const framed = await ev(`({ wrap: box(document.getElementById("grid-wrap")), after: box(document.getElementById("after")), names: box(document.querySelector("#grid .edge")),
+          last: box(at(3, 0)), foot: box(at(3, 3)), frame: box(document.querySelector("#grid > svg.drawn polyline")), page: document.documentElement.scrollWidth,
+          ink: getComputedStyle(document.querySelector("#grid > svg.drawn polyline")).stroke, text: getComputedStyle(document.body).color })`);
+        const side = framed.last[2] - framed.last[0];
+        assert(framed.names[0] >= 0 && framed.frame[2] <= width && framed.page <= width && framed.frame[1] >= framed.wrap[1] - 2,
+          says(`a frame beside the grid, and the names on its other side, are on the page: ${framed.names[0]} to ${framed.frame[2]} of ${width}`));
+        assert(framed.frame[0] > framed.last[2] + side / 4 && Math.abs(framed.frame[3] - framed.foot[3]) < 4 && framed.last[1] - framed.frame[1] > side / 2,
+          says(`it stands clear of the squares and ends with them: ${framed.frame} by ${framed.last}`));
+        assert(framed.frame[3] <= framed.after[1] && framed.ink === framed.text, says(`it is drawn in the page's ink: ${framed.ink}`));
 
         await open("circles");
         const ring = await ev(`(() => {

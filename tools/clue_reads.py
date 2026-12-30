@@ -47,7 +47,7 @@ def clue_of(entry):
     clue = (entry or {}).get("clue") or {}
     if KEY not in clue:
         return clue
-    return {**{k: v for k, v in clue.items() if k not in (KEY, "italics", "breaks", "asPrinted")}, "text": clue[KEY]["text"]}
+    return {**{k: v for k, v in clue.items() if k not in (KEY, "italics", "breaks", "damaged", "asPrinted")}, "text": clue[KEY]["text"]}
 
 
 def _halves(own, reads, other):

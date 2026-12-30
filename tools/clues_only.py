@@ -1020,6 +1020,8 @@ def _printed_jigsaw_build(record, answers):
         printed = record["clues"]["unplaced"][parts[entry_id(e)][0]]["clue"]
         if printed.get("italics") and e["clue"].get("text") == printed["text"]:
             e["clue"]["italics"] = printed["italics"]
+        if printed.get("damaged") and e["clue"].get("text") == printed["text"]:
+            e["clue"]["damaged"] = printed["damaged"]
     if record.get("bars"):
         puzzle["bars"] = record["bars"]
     _mark_mirror(puzzle, record)

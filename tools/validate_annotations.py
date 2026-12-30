@@ -86,6 +86,7 @@ import validate_base  # FORCE_AUTHORED_CHECKS lives there
 from pathlib import Path
 import clue_reads  # a clue in code or in two places; tools/clue_reads.py
 import clue_types
+import damaged_print
 import definitions  # where each definition sits; tools/definitions.py
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import groups  # linked answers; tools/groups.py
@@ -796,6 +797,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             continue
 
         clue = e["clue"].get("text", "")
+        errors += [f"{tag}: {m}" for m in damaged_print.hint_faults(e["clue"], ann)]
         bare = bare_pointer(puzzle, e)
         if bare and not explanation(ann).get("definitionFit"):
             errors.append(f"{tag}: no definitionFit, which is all this hint has: {preamble_grants.POINTER_HOW}")

@@ -296,7 +296,7 @@ KEY_TAGS = {
     },
     "clue": {
         **dict.fromkeys(("text", "enumeration", "separators"), _PLAIN),
-        **dict.fromkeys(("italics", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
+        **dict.fromkeys(("italics", "damaged", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
                          "missingNote", "pairedCount", "printedTwice", "printedRepeat",
                          "printedReference", "reconstructed"), _WORDING),
         "reads": "coded-clues",
@@ -503,7 +503,7 @@ def has_full_squares(puzzle):
 
 def has_clue_headings(puzzle):
     """The page heads its clues its own way: any heading but a plain Across, Down or Clues."""
-    said = [g.get("heading") for g in puzzle.get("clueGroups") or ()] + [line.get("heading") for line in puzzle.get("offGrid") or ()]
+    said = [g.get("heading") for g in puzzle.get("clueGroups") or () if not g.get("across")] + [line.get("heading") for line in puzzle.get("offGrid") or ()]
     return any(h and not PLAIN_HEADING.fullmatch(h) for h in said)
 
 

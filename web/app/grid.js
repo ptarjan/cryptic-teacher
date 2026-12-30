@@ -17,7 +17,19 @@ import { esc } from "./text.js";
     }).join("");
   }
 
-  const polyline = (points, dashed) => `<polyline${dashed ? ' class="dashed"' : ""} ` +
+  // How many squares the `drawn` lines run out past each side of the grid: a frame the page prints beside it.
+  function runOut({ drawn, dimensions: { cols, rows } }) {
+    const by = { top: 0, right: 0, bottom: 0, left: 0 };
+    (drawn || []).forEach((l) => l.points.forEach(([x, y]) => {
+      by.top = Math.max(by.top, -y); by.right = Math.max(by.right, x - cols);
+      by.bottom = Math.max(by.bottom, y - rows); by.left = Math.max(by.left, -x);
+    }));
+    return by;
+  }
+  // Whether a line leaves the grid: it is then drawn in the page's colour, as no white square lies under it.
+  const leaves = (points, { cols, rows }) => points.some(([x, y]) => x < 0 || y < 0 || x > cols || y > rows);
+
+  const polyline = (points, dashed, out) => `<polyline${dashed || out ? ` class="${[dashed && "dashed", out && "out"].filter(Boolean).join(" ")}"` : ""} ` +
     `points="${points.map(([x, y]) => `${+x},${+y}`).join(" ")}" vector-effect="non-scaling-stroke"/>`;
 
   // A `drawn` line of one point: a stroke of no length, which its round ends make a dot.
@@ -45,7 +57,10 @@ import { esc } from "./text.js";
     // How many lines of labels and captions stand beside the grid, and above and below it together.
     const edges = S.P.edgeLabels || {};
     const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length, 0);
-    grid.classList.toggle("edged", !!S.P.edgeLabels);
+    const out = runOut(S.P);
+    grid.classList.toggle("edged", !!S.P.edgeLabels || SIDES.some((side) => out[side]));
+    for (const side of SIDES) grid.style.setProperty("--out-" + side, out[side]);
+    grid.style.setProperty("--out-x", out.left + out.right);
     grid.style.setProperty("--edge-x", lines("left", "right"));
     for (const side of SIDES) grid.style.setProperty("--edge-" + side, lines(side));
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
@@ -56,6 +71,8 @@ import { esc } from "./text.js";
       lay.style.setProperty("--rows", high);
       lay.style.setProperty("--edge-x", lines("left", "right"));
       lay.style.setProperty("--edge-y", lines("top", "bottom"));
+      lay.style.setProperty("--out-x", out.left + out.right);
+      lay.style.setProperty("--out-y", out.top + out.bottom);
     }
     if (!layoutTracked) { layoutTracked = true; trackLayoutTop(); }
     const boxes = {};
@@ -143,7 +160,7 @@ import { esc } from "./text.js";
       const { cols, rows } = S.P.dimensions;
       grid.insertAdjacentHTML("beforeend", `<svg class="drawn" viewBox="0 0 ${cols} ${rows}" ` +
         `preserveAspectRatio="none" aria-hidden="true">` + S.P.drawn.map((l) =>
-          (l.points.length > 1 ? polyline(l.points, l.dashed) : dot(l.points[0])) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
+          (l.points.length > 1 ? polyline(l.points, l.dashed, leaves(l.points, S.P.dimensions)) : dot(l.points[0])) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
     }
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"

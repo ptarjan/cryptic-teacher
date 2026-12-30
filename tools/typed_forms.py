@@ -9,6 +9,8 @@ alike. In <id>.txt:
     A [B3] the clue (5)        a page that names its lights by squares and prints no numbers: the light's first square, by the
                                names along the grid's edges (an `edgeLabels` row of data/listener_shape_eye.tsv)
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
+    # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
+                               printed under it, and there may be none
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
     the _Times_ (5)            words in italics
@@ -36,6 +38,8 @@ from groups import entry_id
 
 SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
+#: A heading printed across both clue columns.
+ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
 #: A clue line with the name the page gives its light, after our number for it or in its place.
 NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
@@ -94,7 +98,11 @@ def read_clues(text, rows=None, edges=None):
             found["setting"] = setting = m[1].lower()
             continue
         if m := HEADING.match(line):
-            groups.append([m[1], []])
+            if wide := ACROSS_BOTH.match(m[1]):
+                if "wide" in found:
+                    return None, None, "two labels across both clue columns"
+                found["wide"] = len(groups)
+            groups.append([wide[1] if wide else m[1], []])
             continue
         if m := NAMED.match(line):
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
@@ -123,13 +131,16 @@ def read_clues(text, rows=None, edges=None):
             order.append(light)
             groups[-1][1].append(light)
         plain.append(line)
-    if len(groups) > 1 and not all(lights for _, lights in groups[1:]):
+    if not all(lights or found.get("wide") == k for k, (_, lights) in enumerate(groups) if k):
         return None, None, "a heading over no clue line"
     twice = [light for light, many in collections.Counter(order).items() if many > 1]
     if twice and (len(groups) > 1 or found):
         return None, None, f"two clues at {twice[0]} on a page typed with names, headings or a setting, which hold one each"
     if order and (setting or len(groups) > 1):
-        found["groups"] = [g for g in groups if g[1]]
+        bare = not groups[0][1]     # no clue stands before the first heading
+        if "wide" in found:
+            found["wide"] -= bare
+        found["groups"] = groups[bare:]
     return plain, found, words
 
 
@@ -305,7 +316,8 @@ def lay(puzzle, forms):
         puzzle["noNumbers"] = True
     if "figures" in forms:
         puzzle["figures"] = forms["figures"]
-    return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()])
+    return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()],
+                      forms.get("wide"))
 
 
 #: A preamble that sets some clues in italics, and how many where it says.
@@ -345,10 +357,11 @@ def unkept(puzzle, page=""):
     return "held: print is lost: " + "; ".join(lost) if lost else None
 
 
-def lay_groups(puzzle, groups):
+def lay_groups(puzzle, groups, wide=None):
     """Put the clues' headings and order, `groups` [(heading or None, [light id])], on `puzzle` as `clueGroups`, unless they
     are the plain Across and Down by number. A light the page prints no clue line for stands after the light it is linked to,
-    or last. Why the page is held, or None."""
+    or last. The group at `wide` is a label across both columns: a page plain but for it still has its clues under it as it
+    says, and a page typed with no other heading its Across and Down. Why the page is held, or None."""
     if not groups:
         return None
     if any(light is None for _, lights in groups for light in lights):
@@ -360,15 +373,25 @@ def lay_groups(puzzle, groups):
         if light not in listed:
             under = next((under for _, under in groups if heads.get(light) in under), None)
             if under is None:
-                groups[-1][1].append(light)
+                [g for k, g in enumerate(groups) if k != wide or len(groups) == 1][-1][1].append(light)
             else:
                 under.insert(under.index(heads[light]) + 1, light)
     by_number = [(way, sorted((k for k in lights if k.endswith(way)), key=lambda k: int(k.split("-")[0]))) for way in WAYS.values()]
-    if [under for _, under in groups] == [ids for _, ids in by_number if ids] \
+    if wide is not None:
+        label, rest = groups[wide], [g for k, g in enumerate(groups) if k != wide]
+        if len(rest) == 1 and not rest[0][0]:
+            rest = [(way.upper(), under) for way in WAYS.values() if (under := [k for k in rest[0][1] if k.endswith(way)])] \
+                if rest[0][1] == [k for _, ids in by_number for k in ids if k in rest[0][1]] else rest
+        if wide not in (0, len(groups) - 1) or not rest:
+            return "held: a label across both columns stands above all the other clues or below them"
+        groups = [label, *rest] if wide == 0 else [*rest, label]
+        wide = 0 if wide == 0 else len(rest)
+    elif [under for _, under in groups] == [ids for _, ids in by_number if ids] \
             and [(h or "").strip(" .:").lower() for h, _ in groups] == [way for way, ids in by_number if ids] \
             or [tuple(g) for g in groups] == [(None, [k for _, ids in by_number for k in ids])]:
         return None
-    laid = [{**({"heading": heading} if heading else {}), "lights": under} for heading, under in groups]
+    laid = [{**({"heading": heading} if heading else {}), **({"across": True} if k == wide else {}), **({"lights": under} if under else {})}
+            for k, (heading, under) in enumerate(groups)]
     if puzzle.get("clueGroups", laid) != laid:
         return "held: the headings typed are not those of data/listener_headings_eye.tsv"
     puzzle["clueGroups"] = laid

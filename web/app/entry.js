@@ -188,7 +188,7 @@ import { wholeWord } from "./blocks.js";
   // open with the light's name, "1D: ..."), as one text (`runningClues`) or as a single group with no heading (`clueGroups`).
   function plainNumbers() {
     if (oneWay()) return true;
-    const groups = S.P.clueGroups;
+    const groups = S.P.clueGroups && S.P.clueGroups.filter((g) => !g.across);
     if (groups) return groups.length === 1 && !groups[0].heading;
     if (S.P.runningClues) return true;
     return !!S.P.looseClues && S.P.entries.every((e) => !!(e.clue || {}).lines)

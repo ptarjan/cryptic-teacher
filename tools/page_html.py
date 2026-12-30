@@ -9,6 +9,7 @@ import itertools
 import json
 from pathlib import Path
 
+import damaged_print
 import quotes  # curl(): clue text is stored straight, shown curled
 from stamp_assets import asset_url  # content-hashed asset URLs
 # Which clue a puzzle's card shows, and how to describe it. Imported rather than
@@ -101,6 +102,8 @@ def clue_html_text(clue):
         out.append(f"<i>{piece}</i>" if italic else piece)
     if clue.get("enumeration"):
         out.append(f"{' ' if text else ''}({esc(clue['enumeration'])})")
+    if clue.get("damaged"):
+        out.append(f" <small>[print damaged: each {damaged_print.MARK} is a lost letter]</small>")
     return "".join(out)
 
 

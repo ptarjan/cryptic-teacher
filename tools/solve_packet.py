@@ -18,6 +18,7 @@ import argparse
 
 import clue_text
 import clues_only
+import damaged_print
 import full_squares
 import open_grid
 import paper_notes
@@ -248,6 +249,8 @@ def packet(puzzle):
             named = f"printed \"{item['label']}\", " if item.get("label") else ""
             lines.append(f"    a second clue starts here, {named}for the answer that runs through {' + '.join(item['group'])} "
                          f"({cells}): {item['clue'].get('text', '')}{count}")
+        if said := damaged_print.told(e["clue"]):
+            lines.append(f"    {said}")
         if entry_id(e) in suspect:
             lines.append(f"    may be misprinted: {suspect[entry_id(e)]}")
         if entry_id(e) in printed:

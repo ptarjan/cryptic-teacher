@@ -446,7 +446,7 @@ HEADING_RUN = re.compile(r"(?:and )?(?:across|down)(?: (?:and )?(?:across|down))
 #: The keys of a clue that index into its text or spell its words: they go with
 #: the text that is kept, not with the reading's. The rest (the count and its
 #: separators) stay the reading's.
-TEXT_KEYS = ("italics", "asPrinted", "reconstructed")
+TEXT_KEYS = ("italics", "damaged", "asPrinted", "reconstructed")
 
 
 def clue_tokens(text):

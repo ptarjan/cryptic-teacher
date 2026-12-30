@@ -206,6 +206,7 @@ import clue_reads
 import clue_text
 import count_leak
 import cryptic_epoch
+import damaged_print
 import dashes
 import definitions
 import enumeration
@@ -996,7 +997,8 @@ def type_mark_faults(puzzle):
 
 
 def check_type_marks(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*type_mark_faults(puzzle), *break_faults(puzzle)))
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (
+        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle)))
 
 
 def check_apostrophes(puzzle, flags):
@@ -1280,7 +1282,8 @@ def paper_note_faults(puzzle):
 
 def check_clue_groups(puzzle, flags):
     """SHAPE: `clueGroups`, the page's own headings with the clues under each, that do not list every light once. The app
-    lists the clues by them, so a light left out would show no clue."""
+    lists the clues by them, so a light left out would show no clue. A label printed `across` both columns may head none:
+    there is one, first or last."""
     if "clueGroups" not in puzzle:
         return
     lights = [entry_id(e) for e in puzzle.get("entries") or []]
@@ -1288,6 +1291,12 @@ def check_clue_groups(puzzle, flags):
     faults = [f"{i} is in no group" for i in lights if i not in listed]
     faults += [f"{i} is listed {n} times" for i, n in listed.items() if n > 1]
     faults += [f"{i} is no light of the puzzle" for i in listed if i not in lights]
+    wide = [k for k, g in enumerate(puzzle["clueGroups"], 1) if g.get("across")]
+    faults += [f"group {k} has no clue, and is not printed `across` both columns"
+               for k, g in enumerate(puzzle["clueGroups"], 1) if not g.get("lights") and k not in wide]
+    if wide and (len(wide) > 1 or wide[0] not in (1, len(puzzle["clueGroups"])) or len(puzzle["clueGroups"]) == 1
+                 or not puzzle["clueGroups"][wide[0] - 1].get("heading")):
+        faults.append("a label printed `across` both columns has its words in `heading`, and is one, before or after the other groups")
     faults += [f"group {k} has no heading: only the first may stand before any"
                for k, g in enumerate(puzzle["clueGroups"], 1) if k > 1 and not g.get("heading")]
     flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
@@ -1877,8 +1886,8 @@ def blank_faults(puzzle, white):
 
 def number_label(number, label):
     """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back", "(**4U)",
-    or after the number of the pair it is printed in, "(2) 7"?"""
-    return bool(re.fullmatch(rf"(?:\(\d{{1,2}}\) ?)?\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+    after the number of the pair it is printed in, "(2) 7", or after a short word, "Anag. 21"?"""
+    return bool(re.fullmatch(rf"(?:\(\d{{1,2}}\) ?)?\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?|[A-Za-z]{{3,10}}\. )?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
 
 
 def headed_link(e):
@@ -2004,14 +2013,27 @@ def shut_in(puzzle, x, y):
                            and (y == 0 or bars[y - 1][x] in "b+") and (y == rows - 1 or bars[y][x] in "b+"))
 
 
+#: How many squares outside the grid a `drawn` line may run: a frame the page prints beside it.
+DRAWN_OUT = 3
+
+
+def drawn_out(puzzle):
+    """{side: how many squares the puzzle's `drawn` lines run out past that side of the grid}, only the sides they do."""
+    points = [p for line in puzzle.get("drawn") or [] for p in line["points"]]
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    out = {"top": max((-y for _, y in points), default=0), "right": max((x - cols for x, _ in points), default=0),
+           "bottom": max((y - rows for _, y in points), default=0), "left": max((-x for x, _ in points), default=0)}
+    return {side: by for side, by in out.items() if by > 0}
+
+
 def drawn_faults(puzzle):
-    """What is wrong with the puzzle's `drawn` lines: a point off the grid, or a dot (one point) said to be dashed or an
-    arrow."""
+    """What is wrong with the puzzle's `drawn` lines: a point more than DRAWN_OUT squares outside the grid, or a dot (one
+    point) said to be dashed or an arrow."""
     rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
     return [f"a drawn dot at {line['points'][0]} is dashed or an arrow" for line in puzzle["drawn"]
             if len(line["points"]) == 1 and (line.get("dashed") or line.get("arrow"))] + [
-        f"a drawn line's point ({x}, {y}) is off the grid" for line in puzzle["drawn"]
-            for x, y in line["points"] if not (0 <= x <= cols and 0 <= y <= rows)]
+        f"a drawn line's point ({x}, {y}) is off the grid by more than {DRAWN_OUT} squares" for line in puzzle["drawn"]
+            for x, y in line["points"] if not (-DRAWN_OUT <= x <= cols + DRAWN_OUT and -DRAWN_OUT <= y <= rows + DRAWN_OUT)]
 
 
 def dotted_faults(puzzle, white):

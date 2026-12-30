@@ -107,6 +107,19 @@ clue(bare, "4-across")["group"] = ["4-across", "5-across"]
 why = typed_forms.lay_groups(bare, [(None, ["3-down", "4-across", "1-across", "1-down", "2-down"])])
 check("a light with no clue line stands after the one it is linked to",
       not why and bare["clueGroups"] == [{"lights": ["3-down", "4-across", "5-across", "1-across", "1-down", "2-down"]}])
+both = [{"heading": way.upper(), "lights": [k for k in TEXT if k.endswith(way)]} for way in ("across", "down")]
+label = {"heading": "Anag. 21", "across": True}
+p, why = laid(PLAIN + "\n# Anag. 21 [both columns]")
+check("a label across both columns heads no clue, and the rest are under Across and Down", not why and p["clueGroups"] == [*both, label], why)
+p, why = laid("# Anag. 21 [both columns]\n# ACROSS\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# DOWN\n" + "\n".join(map(line, list(TEXT)[3:])))
+check("or stands above them", not why and p["clueGroups"] == [label, *both], why)
+p, why = laid("\n".join(map(line, list(TEXT)[:5])) + "\n# Anag. 21 [both columns]\n" + line("3-down"))
+check("the clue after it is printed under it", not why and p["clueGroups"] == [
+    both[0], {**both[1], "lights": ["1-down", "2-down"]}, {**label, "lights": ["3-down"]}], why)
+check("one between the others, and a second, hold the page", all("both" in str(laid(text)[1]) for text in (
+    "# ACROSS\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# Anag. 21 [both columns]\n# DOWN\n" + "\n".join(map(line, list(TEXT)[3:])),
+    PLAIN + "\n# Anag. 21 [both columns]\n# Anag. 22 [both columns]")))
+check("a name may open with a short word", [e.get("label") for e in laid(PLAIN.replace("A 4 ", "A 4 [Anag. 4] "))[0]["entries"]][1] == "Anag. 4")
 check("headings that differ from the table's hold the page", "listener_headings_eye" in str(
     laid("# ONE\n" + PLAIN, clueGroups=[{"heading": "TWO", "lights": list(TEXT)}])[1]))
 check("a heading of diagonals says lights run aslant", typed_forms.aslant({"groups": [("DIAGONALS", [])]})

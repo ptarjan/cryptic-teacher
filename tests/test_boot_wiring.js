@@ -42,7 +42,7 @@ const open = (more) => boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, ...
   check(!("spent" in S.timing), "and starts the clock over: " + JSON.stringify(S.timing));
 
   // keys.js: the double-tap guard (clueTapIsAnAccident) goes by the last touch of a clue list.
-  for (const id of ["clues-across", "clues-down", "clues-unclued", "clues-offgrid"]) {
+  for (const id of ["clues-across", "clues-down", "clues-both", "clues-unclued", "clues-offgrid"]) {
     S.clueTouchAt = 0;
     (reg[id].listeners.touchstart || []).forEach((f) => f({}));
     check(S.clueTouchAt > 0, `a touch of ${id} is noted`);
