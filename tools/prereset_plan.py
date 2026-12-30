@@ -199,7 +199,8 @@ BY_DEMAND = ["everyman", "indysunday", "quiptic", "cryptic", "independent"]
 # 1967-85 puzzles are London Times reprints whose originals Gale is filing (a
 # match renames the reprint to times-N), so solving the reprint first buys the
 # puzzle twice. Its 1986-95 Guardian reprints go last with it (owner 10-11).
-LAST = ["canberra"]
+# A Listener costs many times any other puzzle to solve, so every other paper goes before it (owner 12-30).
+LAST = ["canberra", "listener"]
 
 
 def row_hold(row):
