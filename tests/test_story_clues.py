@@ -1,0 +1,57 @@
+"""story_clues: a page whose story cites its lights by number is held to its grid, way letters, diagonals and all (plain
+script)."""
+import _calls
+import _path  # puts tools/ on sys.path
+import story_clues
+
+
+ROWS = [".....", ".#.#.", ".....", ".#.#.", "....."]
+AT = {(0, 0): 1, (0, 2): 2, (0, 4): 3, (2, 0): 4, (4, 0): 5}
+STORY = "Six 1A (5) met a 1D (5) by the 2 (5), and 3U (5) ran. Then 4B (5) sang of 5 (5)."
+
+
+def read(text, other=None):
+    return story_clues.read([text, other or text], [ROWS, ROWS], [AT, AT])
+
+
+def test_way_letters_turn_the_light():
+    found, why = read("B = Back : U = Up. " + STORY)
+    assert why is None, why
+    assert found["turned"] == {"3-down", "4-across"}, found
+    assert found["preamble"] == "B = Back : U = Up." and found["story"] == STORY, found
+
+
+def test_a_light_cited_both_ways_goes_forwards():
+    assert read(STORY + " And 3D (5) ran home.")[0]["turned"] == {"4-across"}
+
+
+def test_a_bare_number_two_lights_start_at_is_held():
+    assert "two lights at 1" in read(STORY.replace("1A", "1"))[1]
+
+
+def test_a_count_that_is_not_the_lights_is_held():
+    assert "cites do not fit" in read(STORY.replace("2 (5)", "2 (4)"))[1]
+
+
+def test_letters_every_answer_lacks_are_counted():
+    lacking = "The answers, as written, all lack three consecutive letters. " + STORY.replace("(5)", "(8)")
+    assert read(lacking)[1] is None
+    assert read(STORY.replace("(5)", "(8)"))[1]
+
+
+def test_readers_may_space_the_words_but_not_change_them():
+    assert read(STORY, STORY.replace("4B (5)", "4 B(5)"))[1] is None
+    assert "differ in their words" in read(STORY, STORY.replace("sang", "sank"))[1]
+
+
+def test_one_uncited_light_is_told_and_two_are_held():
+    assert read(STORY.replace("5 (5)", "it"))[0]["uncited"] == ["5 across"]
+    assert "no cite of" in read(STORY.replace("5 (5)", "it").replace("4B (5)", "she"))[1]
+
+
+def test_a_page_that_cites_few_lights_is_no_story():
+    assert read("See 1A and nothing else.") is None
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

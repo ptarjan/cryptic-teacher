@@ -11,6 +11,9 @@
                    line, "= the line" one with no answer of its own (a sum, a line of verse), either with the name the page
                    gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
                    beside it holds the clues that do print their light's number, and may be empty
+    <id>.heads     beside a label file (--labels), Listener: the clues' labels name no light. "grid: unnumbered", "labels:
+                   printed" or "labels: none", and "7<TAB>GROUP B" for a title over the seventh clue. Every reader writes
+                   one, and the label file is then taken as that page's <id>.loose (lettered_lines)
     <id>.figures   what the page prints beside its grid: a code square, jigsaw pieces. It, and what else a reader may type in
                    <id>.txt and <id>.loose of how a page prints its clues (names, headings, running text, verse, italics),
                    is typed_forms.py's: its notes say how each is written
@@ -191,23 +194,108 @@ def label_lines(text):
     return ("\n".join(out.values()) + "\n", None) if out else (None, "no clue line")
 
 
+#: A label file's clue whose label names no light: "A", "a-across" (a letter under an Across title), "jq", "7" or, for a
+#: clue the page prints no label by, "unnumbered-7".
+NO_LIGHT = re.compile(r"^(?:unnumbered-(?P<nth>\d{1,2})|(?P<label>[A-Za-z]{1,2}|\d{1,2})(?:-(?P<way>across|down))?)"
+                      r"\t[ \t]*(?P<clue>.*\S)\s*$")
+
+
+def heads_of(path):
+    """({"grid", "labels"}, {n: the title printed over the n-th clue}) of a reader's <id>.heads, or (None, why): what the page
+    prints round clues whose labels name no light."""
+    said, titles = {}, {}
+    for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
+        if m := re.fullmatch(r"(grid|labels): (\w+)\s*", line):
+            if m[1] in said:
+                return None, f"two lines say {m[1]}"
+            said[m[1]] = m[2]
+        elif (m := re.fullmatch(r"(\d{1,2})\t(\S.*?)\s*", line)) and int(m[1]) > max(titles, default=0):
+            titles[int(m[1])] = m[2]
+        else:
+            return None, f"no title line: {line[:60]!r}"
+    if said.get("grid") != "unnumbered":
+        return None, "its grid is not said to print no numbers, so its labels may name lights"
+    if said.get("labels") not in ("printed", "none"):
+        return None, "it does not say whether the clues' labels are printed"
+    return (said, titles), None
+
+
+def lettered_lines(text, heads):
+    """(the .loose lines of a label file whose labels name no light, None), or (None, why), with `heads` its reader's
+    heads_of: the clues in the page's order under its own titles and labels, each held by no light. The labels are only copied:
+    one that names a light, is typed twice, is not the kind the page is said to print or stands under no title of its own
+    direction refuses the file."""
+    said, titles = heads
+    out, seen, title = [], set(), ""
+    lines = [line for line in text.splitlines() if line.strip()]
+    for n, line in enumerate(lines, 1):
+        m = NO_LIGHT.match(line)
+        if not m or m["way"] and m["label"].isdigit():
+            return None, f"a label that is neither a letter nor a bare number on a page with no numbers: {line[:60]!r}"
+        if (m["nth"] is None) != (said["labels"] == "printed"):
+            return None, f"labels are said to be {said['labels']}: {line[:60]!r}"
+        if m["nth"] and int(m["nth"]) != n:
+            return None, f"clue {n} is typed as unnumbered-{m['nth']}"
+        if (typed := line.split("\t")[0]) in seen:
+            return None, f"two clues under {typed}"
+        seen.add(typed)
+        if n in titles:
+            title = titles[n]
+            out.append(f"# {title}")
+        if m["way"] and set(re.findall(r"across|down", title.lower())) != {m["way"]}:
+            return None, f"{typed} stands under no {m['way']} title"
+        if m["clue"][0] in "[<":
+            return None, f"a clue that opens with a bracket: {line[:60]!r}"
+        out.append(f"- [{m['label']}] {m['clue']}" if m["label"] else f"- {m['clue']}")
+    if not lines or max(titles, default=0) > len(lines):
+        return None, "a title over no clue" if lines else "no clue line"
+    return "\n".join(out) + "\n", None
+
+
+#: The competition's standing rules, which The Listener printed under a puzzle's own instructions in 1939 (No. 492).
+STANDING_RULES = re.compile(r"\s+CROSSWORD RULES\s*\.?\s*[\u2014-]\s*\(1\) .*$", re.DOTALL)
+
+
+def untitled(preamble, titles, clues):
+    """`preamble` without the page's titles over its clues where they were typed again after it: all of them in their order,
+    each alone or with the numbers of the clues under it, first and last."""
+    starts = sorted(titles)
+    tail = r"[ .]*".join(re.escape(titles[n]) + rf"(?:: {n}-{(starts[k:] + [clues + 1])[0] - 1})?"
+                         for k, n in enumerate(starts, 1))
+    return re.sub(rf"(?<=[.?!]) +{tail}\.?\s*$", "", preamble, flags=re.IGNORECASE) if starts else preamble
+
+
 def from_labels(folders, out):
     """Write the label files of `folders` (each holding one folder a reader) as a --readings folder `out`; {id: why}
-    of the ids refused. An id one reader's file is refused for is refused whole."""
+    of the ids refused. An id one reader's file is refused for is refused whole. Where every reader also wrote what the page
+    prints round clues that name no light (<id>.heads, heads_of), those are its .loose lines, and its .txt is empty."""
     made, refused = collections.defaultdict(list), {}
     for folder in folders:
         for stem, readers in readers_of(folder).items():
+            loose = all((d / f"{stem}.heads").exists() for d in readers.values())
             for name, d in readers.items():
-                lines, why = label_lines((d / f"{stem}.txt").read_text(encoding="utf-8"))
+                text = (d / f"{stem}.txt").read_text(encoding="utf-8")
+                if loose:
+                    heads, why = heads_of(d / f"{stem}.heads")
+                    lines, why = (None, why) if why else lettered_lines(text, heads)
+                    files = {".txt": "", ".loose": lines}
+                    if not why and (note := d / f"{stem}.note.txt").exists():
+                        count = sum(map(bool, map(str.strip, text.splitlines())))
+                        files[".note.txt"] = "".join(untitled(STANDING_RULES.sub("", line), heads[1], count).rstrip() + "\n"
+                                                     for line in note.read_text(encoding="utf-8").splitlines())
+                else:
+                    lines, why = label_lines(text)
+                    files = {".txt": lines}
                 if why:
                     refused[stem] = f"held: {name}: {why}"
                 else:
-                    made[stem].append((name, d, lines))
+                    made[stem].append((name, d, files))
     for stem, got in made.items():
-        for name, d, lines in got if stem not in refused else ():
+        for name, d, files in got if stem not in refused else ():
             (out / name).mkdir(parents=True, exist_ok=True)
-            (out / name / f"{stem}.txt").write_text(lines, encoding="utf-8")
-            if (note := d / f"{stem}.note.txt").exists():
+            for suffix, lines in files.items():
+                (out / name / f"{stem}{suffix}").write_text(lines, encoding="utf-8")
+            if ".note.txt" not in files and (note := d / f"{stem}.note.txt").exists():
                 (out / name / note.name).write_text(note.read_text(encoding="utf-8"), encoding="utf-8")
     return refused
 
@@ -1887,10 +1975,12 @@ def turn_lights(puzzle, turned):
         return "held: a light is entered backwards in a grid whose lights are already paths"
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = [[""] * cols for _ in range(rows)]
+    bare = any("unnumbered" in e for e in puzzle["entries"])  # its number is ours, not the page's: then no light has a label
     for e in puzzle["entries"]:
         x, y, way = e["position"]["x"], e["position"]["y"], e["direction"]
         names[y][x] = str(e["number"])
-        e.setdefault("label", f"{e['number']}{way[0].upper()}")
+        if not bare:
+            e.setdefault("label", f"{e['number']}{way[0].upper()}")
         if f"{e['number']}-{way}" not in turned:
             continue
         cells = [{"x": x + i, "y": y} if way == "across" else {"x": x, "y": y + i} for i in range(e["length"])][::-1]
@@ -1901,6 +1991,20 @@ def turn_lights(puzzle, turned):
     puzzle.pop("unnumberedRuns", None)
     puzzle.pop("numbersInside", None)
     return None
+
+
+def add_slants(puzzle, aslant):
+    """Give the numbered grid `puzzle` the lights `aslant` ({"11-59": [(y, x)]}) that run between two of its printed numbers,
+    numbered after its last and named by those two."""
+    last = max(e["number"] for e in puzzle["entries"])
+    printed = max(int(n) for row in puzzle["squareLabels"] for n in row if n)
+    for n, (name, cells) in enumerate(sorted(aslant.items()), max(last, printed) + 1):
+        squares = [{"x": x, "y": y} for y, x in cells]
+        puzzle["entries"].append({"number": n, "direction": "across", "position": dict(squares[0]), "length": len(squares),
+                                  "cells": squares, "label": name, "clue": {"lines": []}, "solution": None})
+    puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
+    puzzle["lightPaths"] = "line"
+    puzzle.pop("numbersInside", None)
 
 
 def slope_clues(puzzle, lights):
@@ -2515,16 +2619,17 @@ def loose_of(path):
 
 
 def unspaced_quotes(line):
-    """A loose line with the space on either side of each quote mark left out: what two readings of it compare on."""
-    return json.dumps(
-        {**line, "clue": {**line["clue"], "text": re.sub(r""" *(['"]) *""", r"\1", line["clue"]["text"])}}, sort_keys=True)
+    """A loose line with the space on either side of each quote mark and ellipsis, and before a stop ("given up ; try"), left
+    out: what two readings of it compare on."""
+    text = re.sub(r""" *(['"\u2026]) *| +(?=[;:?!])""", r"\1", line["clue"]["text"])
+    return json.dumps({**line, "clue": {**line["clue"], "text": text}}, sort_keys=True)
 
 
 def loose_quotes(line):
     """How badly the quote marks of a loose line are spaced: one detached from both words, and each opening one more
-    than closes or closing one more than opens."""
+    than closes or closing one more than opens. A stop with a space before it counts as one."""
     text = line["clue"]["text"]
-    detached = opening = closing = 0
+    detached, opening, closing = len(re.findall(r" [;:?!]", text)), 0, 0
     for m in re.finditer(r"""['"]""", text):
         before, after = text[:m.start()][-1:] or " ", text[m.end():][:1] or " "
         if before.isalnum() and after.isalnum():
@@ -2645,11 +2750,19 @@ PLACED_LINE = re.compile(r"^\d+\s*[AD]?\s*[.:]?(?=\s|$)")
 def ladder_lines(lines, preamble):
     """`lines` with each marked by what it says of its place, on a page whose preamble keeps some answers out of the grid
     (Tracer's word ladders, Listener 1146): "3." only names a light, so it has no answer of its own; "1D: Square." is
-    clued and placed; and a line with no place is a bridge, answered but not entered. Any other page's are returned as
-    they are."""
+    clued and placed; and a line with no place is a bridge, answered but not entered. Where the sentence that keeps answers
+    out names one of the page's own titles ("The H.C.F. clues are ... not required in the diagram", Listener 492), they are
+    the answers of the lines under it. Any other page's are returned as they are."""
     import puzzle_integrity
     if not puzzle_integrity.NOT_ENTERED.search(preamble or ""):
         return lines
+    said = " ".join(sentence.casefold() for sentence in re.split(r"(?<=[.;])\s+(?=[A-Z])", " ".join(preamble.split()))
+                    if puzzle_integrity.NOT_ENTERED.search(sentence))
+    titles = list(itertools.accumulate((line.get("heading") for line in lines), lambda over, own: own or over))
+    # a page's every clue is under "Clues", which names no part of them
+    if len(set(titles)) > 1 and (out := {t for t in titles if t and " " in t and t.casefold() in said}):
+        return [{**line, "notEntered": True} if title in out and not line.get("noAnswer") else line
+                for line, title in zip(lines, titles)]
     at = [PLACED_LINE.match(line["clue"]["text"]) for line in lines]
     bare = [bool(m) and m.end() == len(line["clue"]["text"].strip()) for m, line in zip(at, lines)]
     if not any(bare):
@@ -2788,6 +2901,26 @@ def loose_puzzle(fgl, reading, rows, lines, numbering=None):
         if not (e["clue"].get("text") or "").strip():
             e["clue"] = {"lines": []}
     return {**puzzle, "looseClues": True, "offGrid": ladder_lines(lines, puzzle.get("preamble") or reading.get("preamble"))}
+
+
+def loose_uncounted(puzzle):
+    """Why the lights of a page whose every clue is a loose line are not those its lines and preamble make (loose_misfit), or
+    None. The Listener prints no clue for some words of two letters: where every line prints its count and none is 2, such
+    lights are filed as ones the page has no clue for, and the lines must account for all the others."""
+    bare = [e for e in puzzle["entries"] if "lines" in e["clue"]]
+    if len(bare) != len(puzzle["entries"]):
+        return None
+    lines, preamble = puzzle["offGrid"], puzzle.get("preamble")
+    altered = source_rows.counts_altered(puzzle["id"], preamble)
+    why = unclued_counts.loose_misfit(preamble, lines, [e["length"] for e in bare], altered)
+    counts = [sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines]
+    short = [e for e in bare if e["length"] == 2]
+    if why and short and all(counts) and 2 not in counts:
+        why = unclued_counts.loose_misfit(preamble, lines, [e["length"] for e in bare if e["length"] != 2], altered)
+        if not why:
+            for e in short:
+                e["clue"] = {"missing": True}
+    return f"held: loose clues: {why}" if why else None
 
 
 def counted_grid(fgl, grids, clues):
@@ -4408,6 +4541,13 @@ def note_of(path):
 BYLINE = re.compile(r"^(?:set\s+)?by\s+", re.IGNORECASE)
 
 
+def in_story(puzzle, texts):
+    """Whether the running text of `puzzle`, after its preamble, holds every one of `texts`: a story that is the whole of
+    what is printed above the grid leaves no preamble."""
+    filed = squashed(" ".join([puzzle.get("preamble") or "", *(o["clue"]["text"] for o in puzzle.get("offGrid") or ())]))
+    return puzzle.get("runningClues") is True and all(squashed(t) in filed for t in texts)
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
@@ -4432,7 +4572,8 @@ def typed_heading(puzzle, dirs, stem, looks=None):
             return f"held: the setter {reader} typed is not filed: {setter[:80]!r}"
     if setters:
         puzzle.setdefault("setter", next(iter(setters.values())))
-    if not puzzle.get("preamble") and (lost := [n for n, v in notes.items() if v.get("preamble")]):
+    if not puzzle.get("preamble") and (lost := [n for n, v in notes.items() if v.get("preamble")
+                                                and not in_story(puzzle, [v["preamble"]])]):
         return f"held: the preamble typed by {lost} is not filed: {notes[lost[0]]['preamble'][:80]!r}"
     return None
 
@@ -4651,7 +4792,7 @@ def typed_preamble(puzzle, folders, looks, stem):
                 if (text := note_of(folder / f"{stem}.note.txt").get("preamble"))
                 and not ((gale_preamble.NOT_PREAMBLE.search(text) or "correct solutions opened" in text) and not PUZZLE_TALK.search(text))}
     said, looked = said_in(folders), said_in(looks)
-    if not said:
+    if not said or in_story(puzzle, said.values()):
         return None
     preamble = preamble_of(None, said, looked)[0]
     if why := unfiled_preamble(preamble, said, list(looked.values())):
@@ -6492,11 +6633,12 @@ def one_list(rows, keys):
     return out, None
 
 
-def running_puzzle(fgl, reading, rows, numbers, lines):
+def running_puzzle(fgl, reading, rows, numbers, lines, named=None, ends=()):
     """(the unsolved puzzle, None) of a page whose clues are running text alone, `lines` its paragraphs: every light's clue
     is somewhere in them. Where the page numbers its squares its own way (`numbers`, {(y, x): number}), a light at no number
     is `unnumbered`, and a number no light starts at is a light of that one square, across unless an across light runs
-    through it. The text must cite each number of the second kind, else it is a misread of the page. Else (None, why)."""
+    through it. The text must cite each number of the second kind (`named`: the numbers it does), else it is a misread of the
+    page; one that only ends a slanting light (`ends`) is no light. Else (None, why)."""
     import reconstruct_grid as rg
     puzzle = {**loose_puzzle(fgl, {**reading, "clues": {}}, rows, lines), "runningClues": True}
     lights = rg.light_cells(rows)
@@ -6504,9 +6646,9 @@ def running_puzzle(fgl, reading, rows, numbers, lines):
         return puzzle, None
     if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)):
         return None, "held: the printed numbers do not run 1, 2, 3 ... along the rows"
-    alone = {cell: n for cell, n in numbers.items() if cell not in {cells[0] for cells in lights.values()}}
+    alone = {cell: n for cell, n in numbers.items() if cell not in {cells[0] for cells in lights.values()} and n not in ends}
     text = " ".join(line["clue"]["text"] for line in lines)
-    if uncited := sorted(n for n in alone.values() if n not in {n for chain, _ in typed_forms.cited(text) for n, _ in chain}):
+    if uncited := sorted(n for n in alone.values() if n not in (named or {n for chain, _ in typed_forms.cited(text) for n, _ in chain})):
         return None, f"held: no light starts at the numbers {uncited} and the text does not cite them"
     entries = [e for e in puzzle["entries"] if (e["position"]["y"], e["position"]["x"]) in numbers]
     bare = sorted((e for e in puzzle["entries"] if e not in entries),
@@ -7702,6 +7844,38 @@ def main(argv=None):
             puzzle["marked"] = marked
         return why
 
+    def story_page(pid, reading):
+        """(the puzzle, None) of a page whose typed preamble is a story citing its lights (story_clues), or (None, why it is
+        held); None for any other page."""
+        import file_gale_listener as fgl
+        import dashes
+        import quotes
+        import story_clues
+        dirs, stem = pages[pid].values(), stem_of[pid]
+        texts = [t for d in dirs if (t := note_of(d / f"{stem}.note.txt").get("preamble"))]
+        grids = [g for d in dirs if (g := barred_rows(d / f"{stem}.grid"))]
+        numbers = [v for d in dirs if (v := numbers_of(d / f"{stem}.numbers"))]
+        if not (found := story_clues.read(texts, grids, numbers)) or found[1]:
+            return found
+        if told_of.get(pid):
+            return None, "held: a fault is told of a page whose clues are running text"
+        story = found[0]
+        if lost := [light for light in story["uncited"] if light not in (paper_notes.of(pid) or "")]:
+            return None, f"held: clues in running text: no cite of {', '.join(lost)}, and no row of paper_error_notes.json says so"
+        frame = {k: v for k, v in reading.items() if k != "preamble"}
+        line = {"noAnswer": True, "clue": {"text": dashes.normal(quotes.straight(" ".join(story["story"].split())))}}
+        puzzle, why = running_puzzle(fgl, frame, grids[0], numbers[0], [line], story["cited"],
+                                     {int(n) for name in story["aslant"] for n in name.split("-")})
+        if why:
+            return None, why
+        if story["preamble"]:
+            puzzle["preamble"] = story["preamble"]
+        if story["turned"] and (why := turn_lights(puzzle, story["turned"])):
+            return None, why
+        if story["aslant"]:
+            add_slants(puzzle, story["aslant"])
+        return puzzle, None
+
     def listener_page(pid):
         import file_gale_listener as fgl
         import grids_apart
@@ -7743,6 +7917,13 @@ def main(argv=None):
                 windows.extend(w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0])))
             return any(printed_in(w, text) for w in windows)
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
+        if story := story_page(pid, reading):
+            puzzle, why = story
+            if why := why or mark_page(pid, puzzle):
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, {}, {})
+            return
         loose, why = loose_lines(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], args.one_reader)
         if why:
             row["result"] = why
@@ -7788,7 +7969,7 @@ def main(argv=None):
         cells = typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
-        greek_alike(laid["clues"], read_by[pid])
+        greek_alike(laid["clues"], read_by.get(pid) or {})  # none where every clue is a loose line
         if why := silent_partners(told.get("groups") or (), told.get("silent") or (), clues):
             row["result"] = f"held: {why}"
             return
@@ -7899,14 +8080,16 @@ def main(argv=None):
                 puzzle = loose_puzzle(fgl, laid, rows_, loose, numbering)
                 if preamble:
                     puzzle["preamble"] = preamble
+                    puzzle["offGrid"] = ladder_lines(loose, preamble)
                 bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
+                spare_counts = loose_uncounted(puzzle)
                 # the test every filer files on knows a light with no clue of its own as one the page prints none for
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
                 # a page of the altered-counts table has each count judged as its light reads it, as a numbered page does
                 waived = source_rows.counts_altered(pid, preamble) and {held_copies.light_of(e): e["length"]
                                                                         for e in asked["entries"]}
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ()) or unwhole(fgl.fa, asked, bare, waived)
+                why = spare_counts or mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ()) or unwhole(fgl.fa, asked, bare, waived)
             if why:
                 row["result"] = why
                 return

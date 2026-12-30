@@ -1811,8 +1811,9 @@ def check_puzzle_text(puzzle, flags):
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
 LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers")
 
-#: The preamble's words for answers that no light holds (Listener 1146's bridges).
-NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b"
+#: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
+NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"
+                         r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b", re.I)
 
 

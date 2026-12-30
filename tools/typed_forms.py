@@ -686,7 +686,10 @@ def unkept(puzzle, page=""):
     if VERSE_SAID.search(preamble) and not any(c.get("breaks") for c in clues):
         lost.append("the preamble speaks of verse and no clue has its line ends (type \"## verse\" and \" / \")")
     labels = [str(item.get("label") or "") for item in items]
-    if unsaid := sorted({m[1] for m in WAY_KEY.finditer(preamble)} - {ch for label in labels for ch in label}):
+    told = {ch for label in labels for ch in label}
+    if puzzle.get("runningClues"):  # a story says the way at each cite, "48B"
+        told |= {way for c in clues for way in re.findall(r"\d([BURL])s?(?![A-Za-z])", c.get("text") or "")}
+    if unsaid := sorted({m[1] for m in WAY_KEY.finditer(preamble)} - told):
         lost.append(f"the preamble gives a meaning to {', '.join(unsaid)} beside a clue number and no label carries it")
     carried = squashed(" ".join([*labels, *(f"{c.get('text') or ''} {c.get('enumeration') or ''}" for c in clues)]))
     if marks := sorted({f"{n} {squashed(mark) or mark}" for n, mark in PAGE_MARK.findall(page)

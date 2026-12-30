@@ -1,6 +1,4 @@
 """file_typed_pages: two readers' clues settled into one list, and what holds a typed Telegraph, Mephisto, Jumbo or Listener page."""
-import _path  # puts tools/ on sys.path
-
 import copy
 import datetime
 import json
@@ -10,6 +8,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import _calls
+import _path  # puts tools/ on sys.path
 import boilerplate
 import clue_text
 import errata
@@ -21,6 +21,7 @@ import puzzle_io
 import puzzle_write
 import scan_queue
 import source_rows
+
 
 LIST = {"1-across": ("Well-known café, it's shut", "5"), "2-down": ("A nice day", "4")}
 
@@ -3026,6 +3027,96 @@ def test_label_lines_reads_only_labels_that_name_a_light():
         assert lines is None and why, bad
 
 
+def lettered(text, heads):
+    """What from_labels makes of two readers' label file `text` beside their .heads files: (refused, the loose lines)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp) / "in", Path(tmp) / "out"
+        for reader, said in zip(("opus", "sonnet"), heads, strict=True):
+            (src / reader).mkdir(parents=True)
+            (src / reader / "listener-1.txt").write_text(text)
+            if said is not None:
+                (src / reader / "listener-1.heads").write_text(said)
+        refused = typed.from_labels([src], out).get("listener-1")
+        if refused:
+            assert not out.exists() or not list(out.rglob("*"))
+            return refused, None
+        assert (out / "opus" / "listener-1.txt").read_text() == ""
+        return None, typed.loose_lines({r: out / r for r in ("opus", "sonnet")}, {}, "listener-1")
+
+
+def test_lettered_clues_are_loose_lines_under_the_page_s_titles():
+    page = "grid: unnumbered\nlabels: printed\n1\tCLUES\u2014ACROSS\n3\tDOWN\n"
+    text = "a-across\tA tree (3)\nb-across\tA fish (4)\na-down\tA bird (4)\n"
+    refused, (lines, why) = lettered(text, [page, page])
+    assert (refused, why) == (None, None)
+    assert [(x.get("heading"), x["label"], x["clue"]["enumeration"]) for x in lines] == [
+        ("CLUES \u2014 ACROSS", "a", "3"), (None, "b", "4"), ("DOWN", "a", "4")]
+    # a capital and a small letter are two labels, and no label typed is no label filed
+    _, (lines, _) = lettered("A\tOne\na\tTwo\njq\tThree\n", [page.replace("\u2014ACROSS", "").replace("DOWN", "MORE")] * 2)
+    assert [x["label"] for x in lines] == ["A", "a", "jq"]
+    _, (lines, _) = lettered("unnumbered-1\tOne\nunnumbered-2\tTwo\n", ["grid: unnumbered\nlabels: none\n"] * 2)
+    assert [x["clue"]["text"] for x in lines] == ["One", "Two"] and "label" not in lines[0]
+    # titles the readers read differently hold the page
+    _, (lines, why) = lettered(text, [page, page.replace("DOWN", "UP AND DOWN")])
+    assert lines is None and "differ" in why, why
+
+
+def test_lettered_clues_need_the_page_to_print_no_numbers_and_every_label_to_be_its_own():
+    page = "grid: unnumbered\nlabels: printed\n1\tCLUES\u2014ACROSS\n3\tDOWN\n"
+    text = "a-across\tA tree (3)\nb-across\tA fish (4)\na-down\tA bird (4)\n"
+    for typing, heads, said in (
+            (text, [page, None], "names no light"),  # one reader's word is not enough
+            (text, [page, page.replace("unnumbered", "numbered")], "may name lights"),
+            (text, [page, page.replace("grid: unnumbered\n", "")], "may name lights"),
+            (text, [page, page.replace("printed", "none")], "labels are said to be none"),
+            (text, [page.replace("3\tDOWN\n", "")] * 2, "under no down title"),
+            (text, [page + "9\tMORE\n"] * 2, "a title over no clue"),
+            (text.replace("b-", "a-"), [page] * 2, "two clues under a-across"),
+            (text.replace("b-across", "1-across"), [page] * 2, "neither a letter nor"),
+            (text.replace("b-across", "unnumbered-2"), [page] * 2, "labels are said to be printed"),
+            ("unnumbered-1\tOne\nunnumbered-3\tTwo\n", ["grid: unnumbered\nlabels: none\n"] * 2, "clue 2 is typed as"),
+            (text.replace("A fish", "[x] fish"), [page] * 2, "opens with a bracket")):
+        refused, _ = lettered(typing, heads)
+        assert refused and said in refused, (said, refused)
+
+
+def test_lettered_pages_lose_only_the_typed_titles_and_the_standing_rules_of_a_preamble():
+    titles = {1: "Group A", 5: "Group B"}
+    assert typed.untitled("Lights go across or down. Group A: 1-4. Group B: 5-9.", titles, 9) == "Lights go across or down."
+    assert typed.untitled("Lights of Group A go across.", titles, 9) == "Lights of Group A go across."
+    said = "They are not required. CROSSWORD RULES.\u2014(1) Entries should be on the diagram. (2) No traps."
+    assert typed.STANDING_RULES.sub("", said) == "They are not required."
+
+
+def test_the_lines_under_a_title_whose_answers_stay_out_of_the_diagram_are_not_entered():
+    lines = [{"heading": "CLUES", "label": "A", "clue": {"text": "A tree."}}, {"label": "b", "clue": {"text": "A fish."}},
+             {"heading": "H.C.F. CLUES", "label": "Ab", "clue": {"text": "A bird."}}]
+    marked = typed.ladder_lines(lines, "Clues are lettered. The H.C.F. clues are merely to assist, and are not required in the "
+                                       "diagram.")
+    assert [bool(line.get("notEntered")) for line in marked] == [False, False, True]
+    assert typed.ladder_lines(lines, "The H.C.F. clues are merely to assist.") == lines
+
+
+def test_loose_lines_differ_in_words_not_in_the_space_before_a_stop():
+    def key(text):
+        return typed.unspaced_quotes({"clue": {"text": text}})
+    assert key("Lamb's given up ; try a wing") == key("Lamb's given up; try a wing")
+    assert key("Lamb's given up, try a wing") != key("Lamb's given up; try a wing")
+
+
+def test_loose_pages_file_only_the_lights_their_lines_make():
+    def page(lengths, counts):
+        return {"id": "listener-1", "preamble": "Solvers must place the lights.",
+                "entries": [{"length": n, "clue": {"lines": []}} for n in lengths],
+                "offGrid": [{"clue": {"text": "A tree", "enumeration": str(n)}} for n in counts]}
+    assert typed.loose_uncounted(page([4, 5, 6], [6, 5, 4])) is None
+    for lengths, counts in (([4, 5, 6], [4, 5]), ([4, 5, 6], [4, 5, 5]), ([2, 4, 5], [4, 6]), ([2, 2, 4], [2, 4])):
+        assert "loose clues" in typed.loose_uncounted(page(lengths, counts)), (lengths, counts)
+    short = page([2, 4, 5], [5, 4])  # the page prints no clue for a word of two letters
+    assert typed.loose_uncounted(short) is None
+    assert [e["clue"] for e in short["entries"]] == [{"missing": True}, {"lines": []}, {"lines": []}]
+
+
 def test_from_labels_refuses_an_id_whole_and_keeps_the_note():
     with tempfile.TemporaryDirectory() as tmp:
         src, out = Path(tmp) / "in", Path(tmp) / "out"
@@ -4174,3 +4265,7 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
