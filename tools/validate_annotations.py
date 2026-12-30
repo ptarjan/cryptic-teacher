@@ -872,7 +872,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # A wordplay swapped into another clue (wordplaySource) is read against that clue,
         # with that clue's own definition as the words it leaves: `wann` and `wc` are the
         # annotation and clue every wordplay check reads (the entry's own, when not swapped).
-        wann, wc = ann, clue
+        # `theirs`: the source's own definition where nothing else tests the wordplay against it, for the coverage check alone.
+        wann, wc, theirs = ann, clue, []
         # A definition printed in another clue (definitionSource): only where the preamble says so, read against
         # that clue; this clue's own words are the wordplay and the definitions that entries took from it.
         dclue = clue
@@ -898,8 +899,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             if misplaced_definitions(puzzle):
                 # The source's marked definition is that entry's own stray word, which this wordplay
                 # uses as a leaf or indicator (azed-2053: 'broken' defines BUST and is ETUI's anagram
-                # indicator): it is no definition of the wordplay's clue, so none is tested against.
-                kept = []
+                # indicator): it is no definition of the wordplay's clue, so none is tested against. A word it does not
+                # use is still accounted for ('Fabrication', azed-2064 12-across).
+                kept, theirs = [], [{"text": t, "at": at} for at, t in kept]
             wann = {**ann, "definitions": [{"text": t, "at": at} for at, t in kept]}
 
         # Definitions and indicators must appear verbatim in the clue, and each
@@ -1066,7 +1068,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         emit(style, "puzzle.cdefCap", errors, warnings, check_cryptic_definition_blocks, tag, ann, errors, warnings)
 
         if not bare:    # the pointer's words have no job
-            emit(style, "coverage.allWordsClaimed", errors, warnings, check_coverage, tag, wann, wc, warnings)
+            emit(style, "coverage.allWordsClaimed", errors, warnings, check_coverage, tag,
+                 {**wann, "definitions": [*(wann.get("definitions") or []), *theirs]} if theirs else wann, wc, warnings)
         emit(style, "explanation.partOfSpeech", errors, warnings, check_part_of_speech, tag, ann, warnings)
         emit(style, "explanation.features", errors, warnings, check_features, tag, ann, f"{clue} {wc}" if wc != clue else clue, errors, warnings)
         emit(style, "explanation.surface", errors, warnings, check_surface, tag, wann, wc, warnings)

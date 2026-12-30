@@ -108,6 +108,24 @@ check("a source with no preamble is flagged", 1, len([f for f in flags(q) if "pr
 check("a plain puzzle is clean", [], flags({"id": "t-2", "entries": [E1, E2]}))
 check("the schema takes the field and the puzzle key", [], [m for m in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(p))) if not m.startswith(("$: missing required key", "$: matches none"))])
 
+# Azed 2064 12-across: where each clue holds a one-word definition of its own light but belongs as a whole to another, that
+# word is no stray word of the wordplay taken from there.
+WHOLE = ("Each clue includes a one-word definition of the answer required at the number where it stands but belongs as a whole "
+         "to a word of the same length elsewhere.")
+
+
+def loose(source_text, preamble=WHOLE):
+    """The words the coverage check finds loose in 1-across, whose wordplay is printed in clue 2, `source_text`."""
+    p = copy.deepcopy(PUZZLE)
+    p["preamble"] = preamble
+    p["entries"][1]["clue"]["text"] = source_text
+    return [m.split("clue word(s) ")[1].split(" belong")[0] for m in v.validate_puzzle(puzzle_schema.order(written(p)))[2]
+            if m.startswith("1A:") and "belong to neither" in m]
+
+
+check("the source clue's own definition is no loose word", [], loose("Hound; C and AT"))
+check("nor where the preamble only swaps the wordplay", [], loose("Hound; C and AT", PUZZLE["preamble"]))
+
 if fails:
     raise SystemExit(len(fails))
 print("all wordplaySource checks passed")
