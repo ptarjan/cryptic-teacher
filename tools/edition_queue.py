@@ -2153,6 +2153,59 @@ def _plan_kept(papers, cache, reread, out):
     return result
 
 
+def without_filed(reads, held_now):
+    """`reads` (plan units) without the first reads that held_now says can add no puzzle now (fa.issue_held). A read for
+    any other reason (a solution, a reread, an annotation's request) is kept."""
+    return [u for u in reads if u.get("reason") not in fa.ISSUE_FIRST_READS or not held_now(u)]
+
+
+def ledger_plural(paper, cache):
+    """Whether any row of `paper` in its ledger has a scan that found two puzzles on one edition (fa.scans_plural)."""
+    with open(fa.ledger_of(cache, paper), "rb") as f:
+        for line in f:
+            if b'"puzzles"' not in line:
+                continue
+            for row in scan_queue.parse_line(line):
+                if fa.scans_plural({0: row.get("scan") or {}}) and fa.paper_of(Path(row["edition"])).key == paper.key:
+                    return True
+    return False
+
+
+def filed_since(reads, cache, asked=None):
+    """A plan kept from before (keep_plan, plan_saved) still holds the first reads of pages whose puzzle has been filed
+    since it was made (12-28's typed pages: 2,025 puzzles, under a plan of 12-23): fa.plan's own ISSUE_HELD rule asked
+    again, of every paper it holds for, of `reads` as they are taken up. No solution is passed as linked, so a page
+    within reach after a puzzle filed without every answer stays. Any trouble keeps the plan as it was."""
+    held, plural, requests = {}, {}, [asked]
+
+    def held_now(u):
+        key = u.get("paper")
+        paper = fa.FILERS.get(key)
+        if paper is None:
+            return False
+        if key not in held:
+            held[key] = fa.held_dates(fa.filing_series(paper))
+        d = Path(u["rel"])
+        if not fa.issue_held(paper, d, held[key], False):
+            return False
+        if requests[0] is None:
+            requests[0] = asked_planned()
+        if u["rel"] in requests[0].get(key, ()):
+            return False
+        if key not in plural:  # a ledger read, only for a paper with a page to drop
+            try:
+                plural[key] = ledger_plural(paper, cache)
+            except OSError:
+                plural[key] = True  # no ledger to tell by: this paper's pages stay
+        return not plural[key]
+
+    try:
+        return without_filed(reads, held_now)
+    except Exception as e:
+        log(f"first reads of puzzles filed since the plan not dropped ({type(e).__name__}: {e})")
+        return reads
+
+
 def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
     """fa.plan(key's paper)'s raw answer (scans, reads) from the plan this paper's last pass saved (plan_saved) when
     nothing it is made of moved, else from fa.plan itself, saved as it lands: so a restart, a reload or a killed plan
@@ -2170,9 +2223,12 @@ def saved_paper_plan(key, cache, reread, asked, stamps, out=None):
         sc, rd, dirs, note = got
         if dirs is not None:
             fa._PLANNED_DIRS[(str(cache), paper.key)] = dirs
+            left = filed_since(rd, cache, {key: asked})
             if out is not None:
                 out.append(note)
-            return sc, rd
+                if len(left) < len(rd):
+                    out.append(f"{key}: left out {len(rd) - len(left)} first reads of puzzles filed since the saved plan")
+            return sc, left
     if out is not None and plan_saved.why_not() not in ("", "none saved", "CT_PLAN_SAVED=0"):
         out.append(f"{key}: saved plan not taken ({plan_saved.why_not()}); planned afresh")
     # In a plan child's own child (it exits with the plan): each edition's verdicts the last fresh plan worked out stand while its
@@ -6341,6 +6397,10 @@ class _Dispatch(_Poller, _FetchPool, _Children, _SlotBalancer, _RankPicker):
                 other_code = bool(kept)
             if kept:
                 self.scans, self.reads, self.fetches = kept
+                left = filed_since(self.reads, self.cache)
+                if len(left) < len(self.reads):
+                    log(f"left out {len(self.reads) - len(left)} first reads of puzzles filed since the last plan")
+                    self.reads = left
                 try:
                     doubt_listener_reads(self.reads, asked_doubted_pages())  # a plan kept by older code carries no stamp
                 except (OSError, ValueError):

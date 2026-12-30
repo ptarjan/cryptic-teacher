@@ -2845,6 +2845,18 @@ def run_reexec(extra_env=None):
     return subprocess.CompletedProcess([], pr.returncode, "", errf.read_text())
 
 
+# 12-29: a kept plan of 12-23 still read ~500 Nation pages whose puzzle 12-28's typed pages had filed (without_filed).
+def _filed_first_reads():
+    mk = lambda rel, reason: {"kind": "read", "paper": "nationmag", "rel": rel, "reason": reason}
+    units = [mk("held", eq.fa.ISSUE_FIRST_READS[0]), mk("held-fetch", eq.fa.ISSUE_FIRST_READS[1]),
+             mk("open", eq.fa.ISSUE_FIRST_READS[0]), mk("held", "annotation asked"), mk("held", "scan stale, answers linked")]
+    check("without_filed: only a first read of a held page is dropped; a solution or asked read stays",
+          [units[2], units[3], units[4]], eq.without_filed(units, lambda u: u["rel"].startswith("held")))
+
+
+_filed_first_reads()
+
+
 fake(rewrite_on="long", rewrite=str(driver), change=['VERSION = "p1"', 'VERSION = "p2"'], hold={"long": str(long_released)})
 p = run_reexec()
 parents = [l.split()[1:] for l in p.stderr.splitlines() if l.startswith("parent ")]
