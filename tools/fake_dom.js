@@ -188,11 +188,12 @@ function bootApp(opts) {
       return el;
     }
     // Adds to the markup and keeps the children, as a browser does; going
-    // through innerHTML would throw them away. Only "beforeend" is modelled.
+    // through innerHTML would throw them away. Before the first or after the last is all that is modelled.
     insertAdjacentHTML(where, html) {
-      if (where !== "beforeend") throw new Error("fake DOM: insertAdjacentHTML " + where + " is not modelled");
+      if (where !== "beforeend" && where !== "afterbegin") throw new Error("fake DOM: insertAdjacentHTML " + where + " is not modelled");
       this.writes++;
-      this._innerHTML = (this._innerHTML || "") + String(html);
+      const now = this._innerHTML || "";
+      this._innerHTML = where === "beforeend" ? now + String(html) : String(html) + now;
     }
     // Moving a node, not copying one: a real insertBefore detaches it from
     // wherever it was first, so a page that re-orders the same element on every
