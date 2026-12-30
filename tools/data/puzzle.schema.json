@@ -1001,7 +1001,7 @@
    }
   },
   "drawn": {
-   "description": "The artwork the paper prints over its grid, behind it or beside it, decoration only: shapes ($defs/drawnShape) in the order they are drawn, in squares from the grid's top left corner, below 0 to the left or above. On a `board` they are in its own units from its centre, but a plain line or dot on a round one is in columns clockwise from the top and rings in from row 0's outer edge, and on a `tiles` one in its net's own units. At most ten squares outside the grid. Nothing that finds, numbers or marks lights reads it (tools/drawn_art.py faults).",
+   "description": "The artwork the paper prints over its grid, behind it or beside it, decoration only: shapes ($defs/drawnShape) in the order they are drawn, in squares from the grid's top left corner, below 0 to the left or above. On a `board` they are in its own units from its centre (beside `curves`, in theirs), but a plain line or dot on a round one is in columns clockwise from the top and rings in from row 0's outer edge, and on a `tiles` one in its net's own units. At most ten squares outside the grid. Nothing that finds, numbers or marks lights reads it (tools/drawn_art.py faults).",
    "type": "array",
    "minItems": 1,
    "items": {"$ref": "#/$defs/drawnShape"}

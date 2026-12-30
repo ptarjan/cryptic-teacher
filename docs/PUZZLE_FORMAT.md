@@ -1519,6 +1519,11 @@ tree.
       as the page draws them, whole circles where it draws whole ones, in squares: a cell is about one across. A line ends on another, to
       0.02 of a square. Only the cells typed are drawn, so a circle may stand where the page has none to close the lens of its neighbour, and what no cell has for a side
       (a ring outside them all, a dot) is `drawn`. A cell where two bands cross is one cell, in the `cells` of both lights, whichever row and column it has.
+      A round board through part of a turn, or one with a square grid in its middle, is typed so too, and not as a `round` one (Listener 1356: three rings of 25 of
+      the 40 sectors that would go all the way round, about a black disc with a square of 5x5 in it): the ring lines as whole circles, one spoke `repeat`ed by a `turn`, the
+      lines of the square, those of its sides ending where the disc cuts its corners off, the disc `drawn` `black` and `behind`; a row for each ring, then the square's
+      rows. Where a light has a letter more than the squares the page gives it, as it goes in the square for the solver to place, its `cells` are those the page gives,
+      and its answer has an `alteration`: a fill gives `answer` as entered and the whole word as `from`.
       The rows and columns of such cells need not say which is beside which: a light that goes round (`startHidden`, `squares` `"light"`) is ordered by where its cells lie.
     - Two agreeing rows of `listener_boards_eye.tsv` hold the `board` as it is here; its lights are typed as those of a grid of squares.
       A page on one of the last five nets, or whose row has `headings`, `numbers` or `lights`, is filed from `--boards` in place of that
@@ -1546,7 +1551,7 @@ tree.
   - A letter is never hidden: a fill, words or a sign over a square of a light is refused (a square printed shaded is `marked`), and so is a line there heavier than a bar.
   - The page's squares are not always square (2322's are wider than tall, 3564's taller). Measure x in columns and y in rows. A `circle` is round on the screen
     whatever comes of that, its radius in columns; do not type an ellipse for one.
-  - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units.
+  - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units. Beside `curves` every shape is in the units, and from the origin, of those.
   - The art takes its room from the squares, on a phone a quarter of their size at most; what is then too wide is reached by a sideways scroll, the grid showing first (Listener 3564's loose piece of shell).
     On a side that has `edgeLabels` too, begin it a square out: the names take the first half square. Boxes the solver is to write in are a `code` in `figures`, one square a row.
 - `edgeLabels` is what the paper prints along the grid's edges, decoration only: for

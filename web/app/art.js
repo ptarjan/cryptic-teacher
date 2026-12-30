@@ -207,6 +207,7 @@ import { esc } from "./text.js";
     return k + (y0 <= y && y1 > y && left > 0) - (y0 > y && y1 <= y && left < 0);
   }, n), 0) !== 0;
 
+  const asGroup = ({ layer, ...shape }, at) => ({ shapes: [shape], at, ...(layer ? { layer } : {}) });
   const ART_SIDES = ["top", "right", "bottom", "left"];
   // What the grid of puzzle `p` needs of its art, or null where it prints none and stands in one piece. `white(x, y)` says
   // whether a square is shown there, `board` is the grid's shape (board.js) and `name` begins the ids used.
@@ -217,7 +218,8 @@ import { esc } from "./text.js";
   //   behind, over   the two layers' drawings
   export function artOf(p, { white, board, name = "art" }) {
     // On a round board a plain line's places are columns clockwise and rings in; any other shape has the board's own units.
-    const onRings = (s) => (board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
+    // On a board of `curves` every shape is in the curves' own units: one that is no plain line goes there as a group moved as a whole.
+    const onRings = (s) => (board && board.middle && !isPlain(s) ? asGroup(s, board.place(0, 0).map((v, k) => v - from[k])) : board && board.place && isPlain(s) ? { ...s, points: s.points.map(([x, y]) => board.place(x, y).map((v, k) => +(v - from[k]).toFixed(3))) } : s);
     const wide = board ? board.width : p.dimensions.cols, high = board ? board.height || board.width : p.dimensions.rows;
     const from = board ? [wide / 2, high / 2] : [0, 0];
     const items = (p.drawn || []).map(onRings), { cols, rows } = p.dimensions, parts = p.numberedParts || [];

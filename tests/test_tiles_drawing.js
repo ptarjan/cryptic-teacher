@@ -39,12 +39,23 @@ const BOARDS = {
 // Cells between curves: pin-wheels of seven by seven circles, and twelve ring-bands about a clock, whose crossings are cells of both.
 const steps = (cols, rows, on) => [[cols, [2, 0]], [rows, [0, 2]]].map(([times, by]) => ({ times, by, ...(on ? { at: by } : {}) }));
 BOARDS.wheels = filled(15, 15, tiles({ curves: [{ circle: [-1, -1, 1.4142], repeat: steps(9, 9) }],
-  cells: [[1, 1, 7, 7], [0, 1, 8, 7], [1, 0, 7, 8]].map(([x, y, cols, rows]) => ({ at: [x, y], in: [x, y], repeat: steps(cols, rows, true) })) }), (x, y) => x % 2 || y % 2);
+  cells: [[1, 1, 7, 7], [0, 1, 8, 7], [1, 0, 7, 8]].map(([x, y, cols, rows]) => ({ at: [x, y], in: [x, y], repeat: steps(cols, rows, true) })) }), (x, y) => x % 2 || y % 2, { bare: true });
+BOARDS.wheels.squareLabels = each(15, 15, (x, y) => (x % 2 && y % 2 ? String(9 + (x + 7 * y) / 2) : ""));
 const spokes = { times: 12, turn: 30, about: [0, 0] };
 BOARDS.clock = filled(9, 12, tiles({ curves: [{ circle: [0, -6.318, 3.03] }, { circle: [0, -6.318, 2.03] }, { points: [[0, -9.348], [0, -8.348]] },
   { points: [[1.9608, -5.7926], [2.9268, -5.5338]] }, { points: [[-1.9608, -5.7926], [-2.9268, -5.5338]] }].map((c) => ({ ...c, repeat: [spokes] })),
 cells: [[0.8653, -8.6954], [2.0918, -7.8069], [2.4893, -6.7132], [2.2927, -5.2489], [1.1814, -4.4093], [0, -3.788], [-2.2927, -5.2489], [-2.4893, -6.7132], [-0.8653, -8.6954]]
   .map((at, x) => ({ at: [x, 0], in: at, repeat: [{ ...spokes, at: [0, 1] }] })) }), () => true, { bare: true });
+// Three rings through five eighths of a turn about a black disc, and in it a square of five by five whose corners the disc cuts off.
+const about = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)].map((v) => +v.toFixed(4)), sector = { turn: 9, about: [0, 0] };
+BOARDS.part = filled(25, 8, tiles({ curves: [6.47, 5.5, 4.4, 3.45].map((r) => ({ circle: [0, 0, r] })).concat([
+  { points: [about(6.47, 180), about(3.45, 180)], repeat: [{ times: 26, ...sector }] }, { points: [[-2.1476, -2.7], [2.1476, -2.7]], repeat: [{ times: 4, turn: 90, about: [0, 0] }] },
+  { points: [[-2.7, -1.62], [2.7, -1.62]], repeat: [{ times: 4, by: [0, 1.08] }] }, { points: [[-1.62, -2.7], [-1.62, 2.7]], repeat: [{ times: 4, by: [1.08, 0] }] }]),
+cells: [5.985, 4.95, 3.925].map((r, y) => ({ at: [0, y], in: about(r, 184.5), repeat: [{ times: 25, at: [1, 0], ...sector }] }))
+  .concat([{ at: [0, 3], in: [-2.16, -2.16], repeat: [{ times: 5, at: [1, 0], by: [1.08, 0] }, { times: 5, at: [0, 1], by: [0, 1.08] }] }]),
+bars: [[0, 0, 1, 0], [2, 1, 3, 1], [4, 2, 5, 2]] }), (x, y) => y < 3 || x < 5, { bare: true });
+BOARDS.part.drawn = [{ circle: [0, 0, 3.45], fill: "black", layer: "behind" }];
+BOARDS.part.squareLabels = each(25, 8, (x, y) => (!y ? String(x + 10) : y > 2 && !x ? String(32 + y) : ""));
 const row = (y, length) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length, solution: null, clue: { text: "A clue" } });
 const SQUARES = {
   floor: { id: "test-2", dimensions: { cols: 4, rows: 2 }, unruled: ["r.b.", "...."], entries: [row(0, 4), row(1, 4)] },
@@ -124,6 +135,11 @@ const MISFITS = `(() => {
           assert(got.least >= 5 && got.right <= width, says(`letters can be read and the board fits: ${got.least}px, to ${got.right} of ${width}`));
           if (name === "crossed") assert(got.hubs === 25 && got.rim === 24, says(`numbers alone in their squares, a black rim: ${got.hubs}, ${got.rim}`));
           if (name === "bricks") assert(got.black === 1 && /^M[\d.]+ ([\d.]+)L[\d.]+ \1$/.test(got.thick), says(`one black cell, and a bar along part of a side: ${got.black} ${got.thick}`));
+          if (name === "part") {
+            const disc = await ev(`(() => { const grid = document.getElementById("grid").getBoundingClientRect(), unit = grid.width / board.width, r = document.querySelector(".drawn-behind path, .drawn-behind circle, .drawn-behind polygon").getBoundingClientRect();
+              return { off: Math.abs(r.left - grid.left - (6.47 - 3.45 + .05) * unit), wide: Math.abs(r.width - 6.9 * unit), bars: document.querySelector(".board-lines .thick").getAttribute("d").split("M").length - 1 }; })()`);
+            assert(disc.off < 1.5 && disc.wide < 3 && disc.bars === 3, says(`the disc lies inside the rings, and the bars are drawn: ${JSON.stringify(disc)}`));
+          }
           if (name === "wedges") assert(got.black === 1, says(`a black square of a ring is drawn: ${got.black}`));
         }
         await open("floor", SQUARES.floor);

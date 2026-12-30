@@ -305,10 +305,15 @@ class Grid:
 
 def on_rings(puzzle, shape):
     """`shape` in the measure the rest of the art has: a plain line on a round board is held in columns clockwise from the top
-    and rings in from row 0's outer edge, and one on a `tiles` board in its net's own units (board.js and tiles.js, `place`)."""
-    if (puzzle.get("board") or {}).get("shape") not in ("round", "tiles") or not is_plain(shape):
+    and rings in from row 0's outer edge, and one on a `tiles` board in its net's own units (board.js and tiles.js, `place`). On a
+    board of `curves` every shape is in theirs: one that is no plain line comes as a group moved as a whole."""
+    curved = "curves" in (puzzle.get("board") or {})
+    if (puzzle.get("board") or {}).get("shape") not in ("round", "tiles") or not is_plain(shape) and not curved:
         return shape
     grid = Grid(puzzle, ())
+    if not is_plain(shape):
+        return {"shapes": [{k: v for k, v in shape.items() if k != "layer"}], "at": [-n for n in grid.middle],
+                **({"layer": shape["layer"]} if "layer" in shape else {})}
     if puzzle["board"]["shape"] == "tiles":
         return {**shape, "points": [(x - grid.middle[0], y - grid.middle[1]) for x, y in shape["points"]]}
     turn = 2 * math.pi / grid.cols
