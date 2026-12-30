@@ -563,16 +563,30 @@ def as_printed(figure, preamble):
     return {**figure, "after": preamble[at:at + len(figure["after"])]}
 
 
+#: Lights cited in running text: "22U", "31A (4)", or several read on as one answer, "48B-47 (4)", "34U-41D (6) (2 words)".
+CITED = re.compile(r"(?<![\w])(\d{1,2}[ADURBL](?:[-\u2013]\d{1,2}[ADURBL]?)*)(?![\w])(?:\s?\((\d+)\b(?!\s+words?\b)[^)]*\))?")
+
+
+def cited(text):
+    """[([(number, letter or "")] of the lights read on as one, their count or None)] of the lights `text` cites."""
+    return [([(int(n), way) for n, way in re.findall(r"(\d+)([A-Z]?)", m[1])], m[2] and int(m[2])) for m in CITED.finditer(text)]
+
+
 def stray_refs(puzzle):
-    """The lights cited in running text ("22U", "31A (4)") that no entry answers, or answers at another length."""
-    lengths = {(str(e["number"]), e["direction"][0]): e["length"] for e in puzzle["entries"]}
+    """The lights cited in running text that no entry answers, or answers at another length: those joined by hyphens are
+    one answer, whose count is of them all. A number with no letter is the light of one square there, or its only one."""
+    lengths, alone = {}, {}
+    for e in puzzle["entries"]:
+        lengths[e["number"], e["direction"][0]] = e["length"]
+        alone.setdefault(e["number"], []).append(e["length"])
     text = " ".join([str((o.get("clue") or {}).get("text") or "") for o in puzzle.get("offGrid") or ()]
                     + [str(e.get("clue", {}).get("text") or "") for e in puzzle["entries"]])
     bad = []
-    for number, way, count in re.findall(r"(?<![\w])(\d{1,2})([ADURBL])(?![\w])(?:\s?\((\d+)\))?", text):
-        have = lengths.get((number, "d" if way in "DU" else "a"))
-        if have is None or count and int(count) != have:
-            bad.append(number + way + (f" ({count})" if count else ""))
+    for lights, count in cited(text):
+        have = [lengths.get((n, "d" if way in "DU" else "a")) if way
+                else alone[n][0] if len(alone.get(n, ())) == 1 else None for n, way in lights]
+        if None in have or count and count != sum(have):
+            bad.append("-".join(f"{n}{way}" for n, way in lights) + (f" ({count})" if count else ""))
     return bad
 
 

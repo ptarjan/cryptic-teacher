@@ -53,8 +53,8 @@ def test_the_solver_is_given_what_stands_by_the_grid():
 
 
 def test_the_solver_is_given_the_table():
-    lines = solve_packet.preamble_lines({"preamble": "On bells: ring.", "preambleTable": {"after": "bells:", "rows": [["1 2", "3"], ["2 1"]]}})
-    assert "  1 2 | 3" in lines and "  2 1" in lines
+    lines = solve_packet.preamble_lines({"preamble": "On bells: ring.", "preambleTable": {"after": "bells:", "rows": [["1 2", "3"], ["2 1"], ["", "4"]]}})
+    assert "  1 2 | 3" in lines and "  2 1" in lines and "  . | 4" in lines
 
 
 if __name__ == "__main__":

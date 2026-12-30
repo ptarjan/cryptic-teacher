@@ -76,7 +76,7 @@
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum."
   },
   "preambleTable": {
-   "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right. `boxed` where the page rules a box round every cell (a Playfair square).",
+   "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right, \"\" for a place left empty. `boxed` where the page rules a box round every cell (a Playfair square).",
    "type": "object",
    "required": [
     "after",
@@ -98,8 +98,7 @@
       "type": "array",
       "minItems": 1,
       "items": {
-       "type": "string",
-       "minLength": 1
+       "type": "string"
       }
      }
     }

@@ -129,8 +129,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     every line or on none, is the length of a light, all the lights where none is unclued. Where it speaks of unclued
     lights and gives no number, they are those left over, which the lines' own counts, each the length of a light, bear
     out. `altered`, the page's counts_altered row, says how many of those counts are not their light's."""
-    if len(lines) == 1 and lines[0].get("noAnswer"):
-        return None  # the clues in one running text, which does not say how many they are
+    if lines and all(line.get("noAnswer") for line in lines):
+        return None  # the paragraphs of a running text, which does not say how many clues it holds
     text = " ".join(str(preamble or "").split())
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
     if not answers and any(line.get("notEntered") for line in lines) and any(line.get("noAnswer") for line in lines):

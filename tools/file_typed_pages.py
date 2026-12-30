@@ -6418,6 +6418,37 @@ def one_list(rows, keys):
     return out, None
 
 
+def running_puzzle(fgl, reading, rows, numbers, lines):
+    """(the unsolved puzzle, None) of a page whose clues are running text alone, `lines` its paragraphs: every light's clue
+    is somewhere in them. Where the page numbers its squares its own way (`numbers`, {(y, x): number}), a light at no number
+    is `unnumbered`, and a number no light starts at is a light of that one square, across unless an across light runs
+    through it. The text must cite each number of the second kind, else it is a misread of the page. Else (None, why)."""
+    import reconstruct_grid as rg
+    puzzle = {**loose_puzzle(fgl, {**reading, "clues": {}}, rows, lines), "runningClues": True}
+    lights = rg.light_cells(rows)
+    if not numbers or numbers == {cells[0]: n for (n, _), cells in lights.items()}:
+        return puzzle, None
+    if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)):
+        return None, "held: the printed numbers do not run 1, 2, 3 ... along the rows"
+    alone = {cell: n for cell, n in numbers.items() if cell not in {cells[0] for cells in lights.values()}}
+    text = " ".join(line["clue"]["text"] for line in lines)
+    if uncited := sorted(n for n in alone.values() if n not in {n for chain, _ in typed_forms.cited(text) for n, _ in chain}):
+        return None, f"held: no light starts at the numbers {uncited} and the text does not cite them"
+    entries = [e for e in puzzle["entries"] if (e["position"]["y"], e["position"]["x"]) in numbers]
+    bare = sorted((e for e in puzzle["entries"] if e not in entries),
+                  key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
+    for e in entries:
+        e["number"] = numbers[e["position"]["y"], e["position"]["x"]]
+    for n, e in enumerate(bare, len(numbers) + 1):
+        e.update(number=n, unnumbered=True)
+    crossed = {cell for (_, way), cells in lights.items() if way == "across" for cell in cells}
+    entries += [{"number": n, "direction": "down" if (y, x) in crossed else "across", "position": {"x": x, "y": y}, "length": 1,
+                 "clue": {"lines": []}, "solution": None} for (y, x), n in alone.items()]
+    puzzle["entries"] = sorted([*entries, *bare], key=lambda e: (e["direction"], e["number"]))
+    puzzle = {k: v for k, v in puzzle.items() if k not in ("unnumberedRuns", "unclued")}
+    return {**puzzle, "squareLabels": print_labels(rows, numbers), **({"oneSquareLights": True} if alone else {})}, None
+
+
 def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
     their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's
@@ -6471,6 +6502,9 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
             if not why:
                 body.update(looseClues=True, offGrid=items)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
+    if not keys and loose and all(line.get("noAnswer") for line in loose[0]):
+        items, why = clue_lines(loose, preamble, {})
+        return (None, why) if why else running_puzzle(fgl, reading, rows, numbers, items)
     # a list of clues no light has the numbers of ("701 ...", the chain words of Listener 1314) names its lines by them
     apart = {line.get("label") for line in (loose[0] if loose else ())} - {str(n) for n in (numbers or {}).values()}
     lights, why = one_list(rows, [k for k in keys if k not in apart])

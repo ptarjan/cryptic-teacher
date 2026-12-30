@@ -1229,9 +1229,11 @@ def no_number_faults(puzzle):
         return []
     if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True:
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
-    out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
-           for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
     lines = puzzle.get("offGrid") or []
+    # in running text no light has a clue of its own, numbered or not
+    running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
+    out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
+           for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))]
     if "board" in puzzle:
         # Clue lines for a ring's words answer no light.
         if len(flagged) > len(lines):

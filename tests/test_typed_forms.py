@@ -8,7 +8,9 @@ from pathlib import Path
 import _path  # puts tools/ on sys.path
 from _check import plain as check, fails
 
+import file_gale_listener
 import file_typed_pages
+import puzzle_integrity
 import typed_dry_run
 import typed_forms
 
@@ -199,6 +201,27 @@ one = "## running text\n= It ran on (3) and on, no clue told from the next."
 _, forms, why = page(*[{".txt": "", ".loose": one}] * 2)
 p = puzzle(looseClues=True, offGrid=[{"noAnswer": True, "clue": {"text": one.split("= ")[1]}}])
 check("a text that does not part its clues is one running line", not why and not typed_forms.lay(p, forms) and p["runningClues"])
+ROWS = ["...", ".#.", "..."]
+AT = {(0, 0): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}  # 3 starts no light, and no light but 3-across is of one square
+
+
+def told(*paragraphs, at=AT):
+    lines = [{"noAnswer": True, "clue": {"text": t}} for t in paragraphs]
+    p, why = file_typed_pages.running_puzzle(file_gale_listener, {"id": "listener-0", "preamble": ""},
+                                             ROWS, at, lines)
+    return p, why or typed_forms.lay(p, {"setting": "running text", "words": {}}), p and puzzle_integrity.no_number_faults(p)
+
+
+p, why, faults = told("A 1A (3) met 4A-3 (4)", "and 1D.")
+check("a number in running text no light starts at is one square, read on with others", not why and not faults and [
+    (e["direction"], e["length"]) for e in p["entries"] if e["number"] == 3] == [("across", 1)] and p["oneSquareLights"])
+check("a number the text never cites holds the page", "does not cite" in told("A 1A (3) met 4A")[1])
+check("a joined count that is not its lights' holds the page", "4A-3 (5)" in told("A 1A met 4A-3 (5)")[1])
+p, why, faults = told("A 1A (3) met 3A", at={(0, 0): 1, (0, 2): 2, (2, 0): 3})
+check("running text on the grid's own numbers has no labels", not why and "squareLabels" not in p)
+p, why, faults = told("A 1A (3) met 2A", at={(0, 0): 1, (2, 0): 2})
+check("a light at no number is unnumbered", not why and not faults and [
+    (e["number"], e["position"]) for e in p["entries"] if e.get("unnumbered")] == [(3, {"x": 2, "y": 0})])
 
 # --- figures ---
 check("a line of music is its clef and its notes", typed_forms.read_figures("# stave treble\nA3 G#4\nEb4\n") == (

@@ -114,7 +114,7 @@ def preamble_lines(puzzle):
         out += ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
                 "and answers work):", text, ""]
     if table := puzzle.get("preambleTable"):
-        out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(row) for row in table["rows"]), ""]
+        out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(cell or "." for cell in row) for row in table["rows"]), ""]
     for figure in puzzle.get("figures") or ():
         out += figure_lines(figure)
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):

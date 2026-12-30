@@ -829,7 +829,8 @@ tree.
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
 - `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
   `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
-  stands under, found once in the preamble; a row is its cells left to right, and may be shorter or longer than another.
+  stands under, found once in the preamble; a row is its cells left to right, `""` for a place left empty
+  (Listener 1114), and may be shorter or longer than another.
   `"boxed": true` where the page rules a box round every cell: an example Playfair square, printed filled in (Listener 3622).
   It is an example, never for the solver to fill; a square he fills is a `code` in `figures`. The preamble does not hold the cells
   as words too (`puzzle_integrity.table_run`): the filer takes them out of a typed preamble that ran them in, line by line or
@@ -1122,8 +1123,9 @@ tree.
   ACROSS or DOWN); headings with no clue numbers go in the `preamble`.
 - `runningClues`: `true` where the page prints its clues one after another as one text, a story or a poem, not as a
   list. Each clue is its light's own, as ever; their order is `clueGroups`', or by number where there is none. A text
-  that does not say where one clue ends and the next begins is a `looseClues` puzzle with one `noAnswer` line, the whole
-  text, and every light `"lines": []`. The app sets the clues so, each still a tap of its own.
+  that does not say where one clue ends and the next begins is a `looseClues` puzzle whose lines are all `noAnswer`, a
+  line a paragraph, and every light `"lines": []` (Listeners 1196, 1114). A light at no printed number is `unnumbered`
+  there, and a printed number no light starts at is one of the `oneSquareLights`. The app sets the clues so, each still a tap of its own.
 - `dotted` is a dotted line the paper prints to divide the grid's areas, in the
   form of `bars` (a string per row; `r`, `b`, `+`, `.`). It is drawn and nothing
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
