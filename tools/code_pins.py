@@ -438,4 +438,8 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "02f158cdc68fd434": "b150e7d04c76e37c",  # the readKey: laptop_ocr.read_key, warm_first
     "f06578033c34e6ad": "4e11d1c53fda6ec9",  # file_gale_listener's join_key
+    # ADDS_BARS reads one more wording: asked only of a puzzle with `barsToAdd`, which only typed pages file. So no read or join
+    # changes. The keys named are those of master before the edit.
+    "07fed91efecd5edf": "920390185d31ad2c",  # the readKey: laptop_ocr.read_key, warm_first
+    "b930443934156f9c": "4f6ab13852d0ea72",  # file_gale_listener's join_key
 }

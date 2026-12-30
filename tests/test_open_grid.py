@@ -465,6 +465,12 @@ def test_a_heading_page_whose_list_has_no_headings_takes_a_line_either_way():
     assert "3 lines at 1" in open_grid.faults(headed(SMALL, AT, [*lines, (None, "1", "CA")]))[0]
 
 
+def test_bars_named_last_in_a_long_list_of_things_to_put_in_are_bars_to_add():
+    long = "Insert every small number, the right way up and in the usual corner of the square that it belongs to, as well as {}."
+    assert puzzle_integrity.added_bars_faults({"barsToAdd": True, "preamble": long.format("bars")}) == []
+    assert puzzle_integrity.added_bars_faults({"barsToAdd": True, "preamble": long.format("letters")})
+
+
 def test_a_line_that_stops_does_not_go_on_over_an_edge():
     # 3 reads back along its row, on over the edge
     for way in ("cardinal", "straight"):
