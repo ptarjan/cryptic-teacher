@@ -176,6 +176,13 @@ def readers_of(folder):
     return dict(out)
 
 
+def looks_marked(looks, folder, stem):
+    """`looks` ({name: folder}, readers_of) of page `stem` with the looks in the --looks `folder` that hold its <stem>.marks
+    alone: readers_of lists only a folder with a .txt, and the marks of the others would be lost unsaid."""
+    alone = {d.name: d for d in sorted(folder.iterdir()) if (d / f"{stem}.marks").exists()} if folder else {}
+    return {**alone, **(looks or {})}
+
+
 #: A clue of a label file: the label as printed, a tab, the clue and count. Only a label that names its light is read.
 LABELLED = re.compile(r"^(\d{1,2})-(across|down)\t[ \t]*(.*\S)\s*$")
 
@@ -7914,7 +7921,7 @@ def main(argv=None):
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
-            looks_of.get(stem_of[pid]))
+            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]))
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
         if not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener":
