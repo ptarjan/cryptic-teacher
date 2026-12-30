@@ -3226,7 +3226,7 @@ def check_preamble(puzzle, flags):
     elif puzzle.get("awaitsPreamble") is True and style_profile.of(puzzle).allows_flag("wordplayOnly"):
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble in a paper and year that printed clues with no "
                       "definition: they are wordplayOnly, no preamble is missing (await_preamble.py ID --release)"))
-    flags += [("SHAPE", puzzle.get("id"), p) for p in preamble_grants.problems(puzzle)]
+    flags += [("SHAPE", puzzle.get("id"), p) for p in (*preamble_grants.problems(puzzle), *damaged_print.preamble_faults(puzzle.get("preamble")))]
     for found in errata.find(puzzle.get("preamble")):
         flags.append(("SHAPE", puzzle.get("id"), f"preamble holds an erratum, not "
                       f"instructions: {found[:120]!r} (tools/errata.py applies it)"))

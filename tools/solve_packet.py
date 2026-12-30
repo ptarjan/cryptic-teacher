@@ -124,6 +124,8 @@ def preamble_lines(puzzle):
     if text := (puzzle.get("preamble") or "").strip():
         out += ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
                 "and answers work):", text, ""]
+        if damaged_print.MARK in text:
+            out += [f"A {damaged_print.MARK} in it is a word the print has lost, of unknown length: nobody can read it, so quote it as it stands.", ""]
     if table := puzzle.get("preambleTable"):
         out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(cell or "." for cell in row) for row in table["rows"]), ""]
     for figure in puzzle.get("figures") or ():

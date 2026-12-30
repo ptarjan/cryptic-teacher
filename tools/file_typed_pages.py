@@ -7806,6 +7806,7 @@ def main(argv=None):
                 key = pid if dirs is pages else stem_of[pid]
                 if key in dirs:
                     dirs[key] = typed_forms.untabled(dirs[key], stem_of[pid], Path(plain_pages.name) / f"{pid}.{which}", table)
+        pages[pid] = typed_forms.undamaged(pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.lost")
         pages[pid], looks = typed_forms.rejoined([pages[pid], looks_of.get(stem_of[pid], {})], stem_of[pid],
                                                  Path(plain_pages.name) / f"{pid}.joined")
         if looks:

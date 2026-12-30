@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # A word the print lost in a preamble (damaged_print.preamble_faults, through puzzle_integrity.check_preamble):
+    # asked only of a preamble that holds its mark, which two readers' typing alone writes. So no read or join
+    # changes. The keys named are those the results stand under.
+    "c653d95a2e166df3": "9fb7cb77e6ae757d",  # the readKey: laptop_ocr.read_key, warm_first
+    "af3fe57f5a40468a": "73d9a20e582b01fe",  # file_gale_listener's join_key
     # A clue that opens on its count of words and a stop (interleaved.figures_stand): asked only of a clue marked
     # printedReference, which typed pages are. So no read or join changes. The keys named are those the results stand
     # under.

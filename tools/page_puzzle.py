@@ -22,6 +22,7 @@ import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 from make_og_card import alt_text as card_alt
 from source_rows import words_counted
 import cube  # the clues of a Through list
+import damaged_print  # a word the print lost
 import groups  # item_entry(): a shared head's further clues
 import lettered  # a light's name where the page prints letters
 from groups import entry_id
@@ -447,6 +448,11 @@ def page_opening(n, puz, row, first_eid):
 BOXED = ' class="boxed"'
 
 
+def lost_words(text):
+    """The escaped preamble `text`, a word the print lost named as unreadable."""
+    return text.replace(damaged_print.MARK, f"<em>{damaged_print.WORD_LOST}</em>")
+
+
 def special_instructions(puz):
     """The preamble under the heading, chosen and worded as the solver does it (web/app/open.js drawHeading,
     text.js preambleReportHTML): a `preambleReport` is labelled as not the printed wording."""
@@ -459,11 +465,11 @@ def special_instructions(puz):
     if puz.get("preamble"):
         table = puz.get("preambleTable")
         if not table:
-            return [f'<p class="s-preamble">{esc(puz["preamble"])}</p>']
+            return [f'<p class="s-preamble">{lost_words(esc(puz["preamble"]))}</p>']
         head_, after, rest = puz["preamble"].partition(table["after"])
         rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
-        return [f'<p class="s-preamble">{esc(head_ + after)}</p>', f"<table{BOXED if table.get('boxed') else ''}>{rows}</table>",
-                *([f'<p class="s-preamble">{esc(rest.strip())}</p>'] if rest.strip() else [])]
+        return [f'<p class="s-preamble">{lost_words(esc(head_ + after))}</p>', f"<table{BOXED if table.get('boxed') else ''}>{rows}</table>",
+                *([f'<p class="s-preamble">{lost_words(esc(rest.strip()))}</p>'] if rest.strip() else [])]
     return []
 
 

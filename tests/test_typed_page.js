@@ -31,6 +31,8 @@ const PUZZLES = {
   shared: { id: "test-4", dimensions: { rows: 3, cols: 3 }, bars: ["...", "...", "..."],
     entries: [light(1, "across", 0, 0, 3, { text: "One" }, { group: ["1-across", "3-down"], label: "1, 3" }), light(4, "across", 0, 1, 3, { text: "Four" }, { group: ["4-across", "3-down"], label: "4, 3" }),
       light(5, "across", 0, 2, 3, { text: "Five" }), light(1, "down", 0, 0, 3, { text: "Down" }), light(2, "down", 1, 0, 3, { text: "Two" }), light(3, "down", 2, 0, 3, { text: "See 1." })] },
+  // A preamble with a word the print has lost.
+  lost: { id: "test-5", dimensions: { rows: 1, cols: 3 }, preamble: "Three men, a \u25af baker and a smith, go in.", bars: ["..."], entries: [light(1, "across", 0, 0, 3, { text: "One" })] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -53,6 +55,11 @@ const LOOKS = {
     })`);
     assert(got.two === "0,0 1,0" && got.four === "0,0 1,0 2,0 3,0", says("each light is as long as its name says: " + JSON.stringify(got)));
     assert(got.names === "A2,A4,B4,a2,b2" && got.num === "A a" && got.row === "1234", says("called so in the list, and typed along: " + JSON.stringify(got)));
+  },
+  async lost(ev, says, width) {
+    const got = await ev(`({ said: document.getElementById("puzzle-preamble").innerText, box: box(document.querySelector("#puzzle-preamble .clue-damaged")) })`);
+    assert(got.said === "Three men, a [a word unreadable in print] baker and a smith, go in.", says("a lost word is said to be unreadable: " + got.said));
+    assert(got.box[3] > got.box[1] && got.box[0] >= 0 && got.box[2] <= width, says("on the page: " + got.box));
   },
   async shared(ev, says) {
     const lit = await ev(`(async () => {

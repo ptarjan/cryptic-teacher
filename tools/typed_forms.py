@@ -76,6 +76,7 @@ import itertools
 import json
 import re
 
+import damaged_print
 import dashes
 import drawn_art
 import enumeration
@@ -445,6 +446,24 @@ def read_figures(text):
     # the preamble a figure stands in is judged with the puzzle's
     why = puzzle_integrity.figure_faults({"figures": [{k: v for k, v in f.items() if k != "after"} for f in out if "said" not in f]})
     return (None, why[0]) if why else (out, None)
+
+
+def undamaged(folders, stem, into):
+    """`folders` ({reader: folder}) with the mark of a word the print lost in place of the {?} that every note types at the same place of
+    its preamble (damaged_print.preambles_agreed): such folders are copies under `into`."""
+    notes = {name: path.read_text(encoding="utf-8") for name, folder in folders.items() if (path := folder / f"{stem}.note.txt").exists()}
+    parts = {name: re.split(r"(?im)^(?=\W*preamble\W*:)", text, maxsplit=1) for name, text in notes.items()}
+    told = {name: said[1] for name, said in parts.items() if len(said) > 1}
+    agreed = damaged_print.preambles_agreed(list(told.values()))
+    out = dict(folders)
+    for (name, was), now in zip(told.items(), agreed):
+        if now != was:
+            out[name] = into / str(name)
+            out[name].mkdir(parents=True, exist_ok=True)
+            for path in folders[name].glob(f"{stem}.*"):
+                (out[name] / path.name).write_bytes(path.read_bytes())
+            (out[name] / f"{stem}.note.txt").write_text(parts[name][0] + now, encoding="utf-8")
+    return out
 
 
 def untabled(folders, stem, into, table):

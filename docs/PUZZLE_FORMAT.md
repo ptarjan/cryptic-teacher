@@ -295,6 +295,11 @@ held. A reader types `{?}`, which alone holds the page; two agreeing `damagedClu
 and file it. A hint is written as for any clue. It quotes the marks: a word given whole, as if printed, is refused unless the
 sentence says its letter is restored (`hint_faults`).
 
+A preamble may have lost a short word in print too (Listener 2380): a `▯` standing alone in `preamble` is that word, of unknown length. The app,
+the page and the print view say "[a word unreadable in print]" there, and nothing guesses it. Each reader types `{?}` for it; every
+note must have the same words with it between the same two, two words lost at most, or the preamble is held as unread
+(`damaged_print.preambles_agreed`, `preamble_faults`).
+
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,
 `holds` every letter it takes, in the order the preamble gives. In any other square crossing answers agree, as always; in a
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is

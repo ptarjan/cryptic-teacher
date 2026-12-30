@@ -27,6 +27,32 @@ RUN = re.compile(MARK + "+")
 WORD = re.compile(rf"(?:[^\W\d_]|[\u0300-\u036f]|{MARK})+")
 
 
+#: What the reader of a preamble is told of a word its print has lost (Listener 2380): MARK there is a whole word, of how many
+#: letters nobody can say, and is never guessed.
+WORD_LOST = "[a word unreadable in print]"
+LONE_UNREAD = re.compile(r"(?<!\w)\{\?\}(?!\w)")
+
+
+def preambles_agreed(texts):
+    """`texts` (the preamble each reader typed) with MARK for each {?} that stands for a word, where two or more are all of them typed
+    with the same words and the {?} between the same two; `texts` themselves where not, or where more than MOST words are lost."""
+    def words(text):
+        return ["".join(ch for ch in part.lower() if ch.isalnum()) for part in LONE_UNREAD.split(text)]
+    said = [words(text) for text in texts]
+    if len(texts) < 2 or not 1 < len(said[0]) <= MOST + 1 or any(one != said[0] for one in said):
+        return texts
+    return [LONE_UNREAD.sub(MARK, text) for text in texts]
+
+
+def preamble_faults(text):
+    """What is wrong with the lost words of a preamble."""
+    if MARK not in (text or ""):
+        return []
+    lone = re.findall(rf"(?<!\w)(?<!{MARK}){MARK}(?!\w)(?!{MARK})", text)
+    return ([f"preamble: a {MARK} there is a whole word the print lost, and stands alone"] if len(lone) != text.count(MARK) else []) \
+        + ([f"preamble: {text.count(MARK)} words lost: read the page again"] if text.count(MARK) > MOST else [])
+
+
 def lost_in(text):
     """[how many letters each damaged place of `text` lost], in order."""
     return [len(run) for run in RUN.findall(text or "")]
