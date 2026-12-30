@@ -169,6 +169,13 @@ def points_of(shape):
     return [p for _, lines, _ in laid(shape) for points, _ in lines for p in points]
 
 
+def words(puzzle):
+    """Every word that the page's art prints."""
+    def said(shape):
+        return re.findall(r"\w+", shape.get("words", "")) + [w for inner in shape.get("shapes") or () for w in said(inner)]
+    return {w for shape in puzzle.get("drawn") or () for w in said(shape)}
+
+
 def is_plain(shape):
     """Whether a shape is a line, or a dot, of points and no more: the one form there was at first."""
     return "points" in shape and not {"closed", "fill", "angle", "width", "line", "layer", "mirror", "repeat"} & set(shape)

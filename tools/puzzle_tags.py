@@ -275,6 +275,7 @@ KEY_TAGS = {
         "board": "shaped-grid",
         "printed": "letters-given",
         "numeric": "numerical",
+        "squaresHold": NO_TAG + "a kind of numerical, which has a tag",
         "digits": "symbols",
         "figuresAsLetters": "symbols",
         "lettersAsNumbers": "symbols",

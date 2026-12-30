@@ -3,6 +3,7 @@ import { S } from "./state.js";
 import { wholeWord } from "./blocks.js";
 import { boardOf } from "./board.js";
 import { cubeNote } from "./cube.js";
+import { valueNote } from "./values.js";
 
   // An entry's id, "<number>-<direction>": what `group` lists. Derived; the puzzle file stores none.
   // A virtual lead (expandEntries) carries its own id, "22-across~2".
@@ -297,7 +298,7 @@ import { cubeNote } from "./cube.js";
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => placeOf(a) - placeOf(b)).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
-    })).concat(cubeNote(puz)).join(" ");
+    })).concat(cubeNote(puz)).concat(valueNote()).join(" ");
   }
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {

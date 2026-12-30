@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# Squares that hold a whole playing card or a number of two digits (`squaresHold`): the checks pass a right puzzle and refuse each
+# wrong copy, a fill is cut at its values, and two lights that cross have to give the whole card alike.
+#
+#     python3 tests/test_square_values.py
+import copy
+import sys
+
+import _path  # puts tools/ on sys.path
+from _check import detailed_below as check, fails
+
+import apply_solution
+import full_squares
+import puzzle_integrity as pi
+import puzzle_schema
+import solve_packet
+import square_values
+from groups import entry_id
+
+
+def light(number, direction, *cells, **more):
+    (x, y), down = cells[0], direction == "down"
+    plain = all(at == (x + i * (not down), y + i * down) for i, at in enumerate(cells))
+    return {"number": number, "direction": direction, "position": {"x": x, "y": y}, "length": len(cells),
+            **({} if plain else {"cells": [{"x": u, "y": v} for u, v in cells]}), "clue": {"text": "2 x 3"}, "solution": None, **more}
+
+
+#: A card over the corners of which lie the two below it, and a fourth card apart, in no light. The lights' letters stand beside the cards.
+CARDS = {"id": "cards-1", "dimensions": {"cols": 3, "rows": 2}, "numeric": True, "squaresHold": "card", "lightPaths": "line",
+         "squareLabels": [["", "", ""], ["", "", ""]],
+         "board": {"shape": "tiles", "curves": [
+             {"points": [[-0.72, 1.44], [0.28, 1.44], [0.28, 3.18], [-0.72, 3.18], [-0.72, 1.44]], "repeat": [{"times": 2, "by": [1.44, 0]}]},
+             {"points": [[0, 1.44], [0, 0], [1, 0], [1, 1.44]]}, {"points": [[0.28, 1.73], [0.72, 1.73]]},
+             {"points": [[3, 0], [4, 0], [4, 1.73], [3, 1.73], [3, 0]]}],
+             "cells": [{"at": [0, 0], "in": [0.5, 0.7]}, {"at": [0, 1], "in": [-0.2, 2], "repeat": [{"times": 2, "at": [1, 0], "by": [1.44, 0]}]},
+                       {"at": [2, 0], "in": [3.5, 0.7]}]},
+         "drawn": [{"words": "A", "at": [-3, 1], "size": 0.4}, {"words": "B", "at": [-1, -1.9], "size": 0.4}, {"words": "C", "at": [1, -1.9], "size": 0.4}],
+         "entries": [light(1, "across", (0, 1), (1, 1), label="A"), light(2, "down", (0, 0), (0, 1), label="B"),
+                     light(3, "down", (0, 0), (1, 1), label="C")],
+         "unclued": [{"cells": [{"x": 2, "y": 0}], "note": "The card left over"}]}
+FILL = {"1-across": "10H/AS", "2-down": "KC10H", "3-down": "K\u2663/a\u2660", "1-unclued": "7D"}
+#: Four squares that the page names and has no light through, for numbers that sums give.
+SUMS = {"id": "sums-1", "dimensions": {"cols": 2, "rows": 2}, "numeric": True, "squaresHold": "two digits", "looseClues": True, "lightPaths": "line",
+        "squareLabels": [["A", "C"], ["B", "D"]], "board": {"shape": "tiles", "points": [[0, 0], [1.4, 0], [1.4, 1], [0, 1]], "cells": [
+            {"at": [0, 0], "corners": [0, 1, 2, 3], "repeat": [{"times": 2, "at": [1, 0], "by": [2, 0]}, {"times": 2, "at": [0, 1], "by": [0, 1]}]}]},
+        "entries": [light(n, "across", at, label=name, clue={"lines": []}) for n, (name, at) in enumerate(
+            (("A", (0, 0)), ("B", (0, 1)), ("C", (1, 0)), ("D", (1, 1))), 1)],
+        "offGrid": [{"noAnswer": True, "clue": {"text": "2A = B"}}, {"noAnswer": True, "clue": {"text": "C + D = 99"}}]}
+
+
+def faults(puzzle):
+    flags = []
+    for ask in (pi.check_paths, pi.check_grid, pi.check_loose, pi.check_extra_cells):
+        ask(puzzle, flags)
+    keys = ("squaresHold", "split", "solution:")
+    return [why for *_, why in flags] + square_values.faults(puzzle) + full_squares.problems(puzzle) + [
+        why for why in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(puzzle))) if any(key in why for key in keys) and "null" not in why]
+
+
+def solved(puzzle, fill):
+    p = copy.deepcopy(puzzle)
+    p["entries"] = [apply_solution.with_split(p, e, fill[entry_id(e)]) for e in p["entries"]]
+    for n, light_ in enumerate(p.get("unclued") or (), 1):
+        light_.update(apply_solution.with_split(p, light_, fill[f"{n}-unclued"]))
+    return p
+
+
+KNOWN = solved(CARDS, FILL)
+TOTALS = solved(SUMS, {"1-across": "12", "2-across": "24", "3-across": "50", "4-across": "49"})
+for name, puzzle in {"cards": CARDS, "cards, solved": KNOWN, "sums": SUMS, "sums, solved": TOTALS}.items():
+    check(f"a page of {name} passes", faults(puzzle) == [], faults(puzzle))
+check("an answer is cut a card a square", [e["split"] for e in KNOWN["entries"]] == ["10H/AS", "KC/10H", "KC/AS"] and KNOWN["entries"][0]["solution"] == "10HAS")
+check("and a number of two digits", TOTALS["entries"][0]["split"] == "12")
+check("a fill agrees where the lights cross", apply_solution.check_fill(CARDS, FILL)[1:] == (3, []), apply_solution.check_fill(CARDS, FILL)[2])
+for what, answer in (("suit", "KC/AH"), ("rank", "KC/2S")):
+    check(f"another {what} at a crossing is refused", any("disagree" in why for why in apply_solution.check_fill(CARDS, {**FILL, "3-down": answer})[2]))
+check("an answer short of a card is refused", apply_solution.check_fill(CARDS, {**FILL, "3-down": "KC"})[2] != [])
+check("a solver is told what a square takes", "PLAYING CARD" in "\n".join(solve_packet.figure_board_lines(CARDS))
+      and "TWO DIGITS" in "\n".join(solve_packet.figure_board_lines(SUMS)))
+
+
+def refuses(what, puzzle, needle, mutate):
+    p = copy.deepcopy(puzzle)
+    mutate(p)
+    said = faults(p)
+    check(f"refuses {what}", any(needle in why for why in said), said)
+
+
+def held(n, **new):
+    return lambda p: p["entries"][n].update(new)
+
+
+refuses("cards in no numerical", CARDS, "goes with numeric", lambda p: p.pop("numeric"))
+refuses("cards beside squares said to take several letters", CARDS, "beside fullSquares", lambda p: p.update(fullSquares=[]))
+refuses("a kind of value there is none of", CARDS, "squaresHold", lambda p: p.update(squaresHold="domino"))
+refuses("a card with no suit", KNOWN, "10 is no card", held(0, solution="10AS", split="10/AS"))
+refuses("a card with no rank", KNOWN, "S is no card", held(0, solution="10HS", split="10H/S"))
+refuses("a rank there is none of", KNOWN, "1H is no card", held(0, solution="1HAS", split="1H/AS"))
+refuses("a letter no card has", KNOWN, "AX is no card", held(0, solution="10HAX", split="10H/AX"))
+refuses("an answer with no cut", KNOWN, "cut into its 2 squares", lambda p: p["entries"][0].pop("split"))
+refuses("a cut of another length", KNOWN, "cut into its 2 squares", held(0, split="10H/A/S"))
+refuses("a cut that is not the answer's", KNOWN, "cut into its 2 squares", held(0, split="10H/AC"))
+refuses("a number of one digit", TOTALS, "7 is no number of two digits", held(0, solution="7", split="7"))
+refuses("a number that begins with nought", TOTALS, "07 is no number of two digits", held(0, solution="07", split="07"))
+refuses("an unclued card of no kind", KNOWN, "unclued light 1: D is no card", lambda p: p["unclued"][0].update(solution="D", split="D"))
+refuses("a name the page prints nowhere", CARDS, "is not printed at its first square", held(0, label="X"))
+refuses("cards that lie apart on a page of letters", CARDS, "share no side", lambda p: (p.pop("squaresHold"), p["entries"].append(
+    light(4, "across", (0, 1), (2, 0), label="A2"))))
+
+sys.exit(1 if fails else 0)

@@ -22,6 +22,7 @@ from pathlib import Path
 import enumeration
 import preamble_grants
 import provenance
+import square_values
 from groups import cells, entry_id
 
 KEY = "fullSquares"
@@ -72,6 +73,8 @@ def parts(entry):
 def laid(puzzle, entry, raw, held):
     """What the answer `raw` puts in each square of `entry`: cut at its own strokes ("DO/U/B/LE") or as the file cuts
     that same answer, else a letter a square. `held` spells an answer as the puzzle holds it."""
+    if square_values.KEY in puzzle:
+        return square_values.cut(puzzle, raw)
     if KEY in puzzle and "/" in str(raw):
         return [held(p) for p in str(raw).split("/")]
     answer = held(raw)
@@ -156,7 +159,7 @@ def problems(puzzle):
     out = []
     for name, e, length in [(entry_id(e), e, e["length"]) for e in entries] + [
             (f"unclued light {n}", u, len(u["cells"])) for n, u in enumerate(puzzle.get("unclued") or [], 1)]:
-        if "split" not in e:
+        if "split" not in e or square_values.KEY in puzzle:   # (square_values.faults has those)
             continue
         got = e["split"].split("/")
         if KEY not in puzzle:

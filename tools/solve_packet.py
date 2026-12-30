@@ -472,6 +472,9 @@ def figure_board_lines(puzzle):
                    + (", and one in the middle holds a letter of it" if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")
+    if puzzle.get("squaresHold"):
+        out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
+                                           if puzzle["squaresHold"] == "card" else "A NUMBER OF TWO DIGITS: give a light's numbers with a stroke between two, \"37/52\"."))
     if puzzle.get("noClueList"):
         out.append("THE PAGE PRINTS NO CLUE: the preamble says what every light holds. A light that goes round (\"k-unclued\") is given clockwise "
                    "from its first square, whichever way it reads.")

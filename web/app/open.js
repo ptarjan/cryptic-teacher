@@ -1,7 +1,7 @@
 // Opening a puzzle: its address, its heading and the first draw.
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
-import { alphabetKeys, esc, hasFlats, puzzleDate, preambleHTML, preambleReportHTML, paperErrorNoteHTML } from "./text.js";
+import { esc, hasFlats, puzzleDate, preambleHTML, preambleReportHTML, paperErrorNoteHTML } from "./text.js";
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
@@ -17,7 +17,8 @@ import { refreshGrid, renderGrid } from "./grid.js";
 import { refreshClues, renderClues } from "./clues.js";
 import { preambleFigures, refreshFigures, renderFigures } from "./figures.js";
 import { currentEntry, leadsThrough, rightOrDown } from "./select.js";
-import { movePage } from "./typing.js";
+import { movePage, showKeys } from "./typing.js";
+import { holdsCards } from "./values.js";
 import { canCheck, checkHalfFilled, sealArrivedProgress } from "./check.js";
 import { forgetPanel } from "./help.js";
 import { renderHintPanel } from "./panel.js";
@@ -165,7 +166,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     }
     S.P = puzzle;
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
-    $("kbd").setAttribute("inputmode", S.P.numeric ? "numeric" : "text");
+    $("kbd").setAttribute("inputmode", holdsCards() ? "none" : S.P.numeric ? "numeric" : "text");
     S.meta = BY_ID[id] || { annotated: false };
     rowFlags();
     S.pick = null;
@@ -297,10 +298,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     if ($("draw-blocks")) $("draw-blocks").classList.toggle("hidden", !S.P.blocksToAdd);
     if ($("draw-bars")) $("draw-bars").classList.toggle("hidden", !S.P.barsToAdd);  // a page cached from before it has none
     ["sharp-key", "flat-key"].forEach((id) => $(id).classList.toggle("hidden", !hasFlats()));
-    if ($("alphabet-keys")) {   // a page cached from before it has none
-      $("alphabet-keys").innerHTML = alphabetKeys().map((c) => `<button type="button" class="tool" data-letter="${c}">${c}</button>`).join("");
-      $("alphabet-keys").classList.toggle("hidden", !alphabetKeys().length);
-    }
+    showKeys();
     $("puzzle-unverified").textContent = unverifiedNote(S.meta, S.P);
     $("puzzle-unverified").classList.toggle("hidden", !S.meta.solutionsUnofficial);
     $("puzzle-style").classList.toggle("hidden", S.meta.style !== "straight");

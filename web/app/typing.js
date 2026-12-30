@@ -1,10 +1,11 @@
 import { S } from "./state.js";
 import { $, reduceMotion, softKeyboardPossible } from "./dom.js";
-import { squareChars, squareKey } from "./text.js";
+import { alphabetKeys, squareChars, squareKey } from "./text.js";
 import { beacon } from "./count.js";
 import { saveState } from "./progress.js";
 import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, moveThrough, otherWay, stepEntry } from "./select.js";
 import { copyOver, layered } from "./cube.js";
+import { cardKeys, holdsCards, valueWith } from "./values.js";
 import { checkSolvedEntries, entryCells, isEntrySolved, pulseCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
@@ -21,20 +22,39 @@ import { refreshAll } from "./open.js";
   }
   export function cellConfirmed(c) { return !!c && !!c.letter && (c.printed || confirmedCells().has(c)); }
 
+  let typedOver = null;   // the square whose whole value is being typed over
   export function typeLetter(ch) {
     const c = S.cells[S.cur.y][S.cur.x];
     if (!c) return;
     if (cellConfirmed(c)) { pulseCells([c]); advanceToGap(true); refreshAll(); return; }
     const overtype = !!c.letter;
     beacon("letter");
-    const adding = S.adding && overtype;
-    c.letter = adding ? c.letter + ch : ch; c.wrong = false; c.revealed = false;
+    const adding = S.adding && overtype, value = valueWith(c.letter, ch);
+    // A square that takes a whole card or number (`squaresHold`) keeps the cursor until it has it.
+    if (value) typedOver = value.over || (typedOver === c && overtype) ? c : null;
+    c.letter = value ? value.letter : adding ? c.letter + ch : ch; c.wrong = false; c.revealed = false;
     copyOver(c, cellConfirmed);
     S.adding = false;
     checkSolvedEntries(true);
-    advanceToGap(overtype && !adding);
+    if (!value || value.full) advanceToGap(value ? typedOver === c : overtype && !adding);
     S.typedAt = { x: c.x, y: c.y, cur: S.cur.x + "," + S.cur.y };
     refreshAll(); saveState();
+  }
+
+  // The keys under the grid for what the open puzzle's squares take and a keyboard may lack: letters of another alphabet, printed
+  // signs, or a card's ranks and suits with a key that deletes.
+  export function showKeys() {
+    const row = $("alphabet-keys");
+    if (!row) return;   // a page cached from before it has none
+    const keys = alphabetKeys().map((c) => [c, c]).concat(cardKeys());
+    row.innerHTML = keys.map(([c, says]) => `<button type="button" class="tool" data-letter="${c}"${c ? "" : ' aria-label="Delete"'}>${says}</button>`).join("");
+    row.classList.toggle("hidden", !keys.length);
+    row.classList.toggle("cards", holdsCards());
+    row.onmousedown = (ev) => ev.preventDefault();   // the keyboard stays up
+    row.onclick = (ev) => {
+      const key = ev.target.closest("[data-letter]");
+      if (key && key.dataset.letter) typeLetter(key.dataset.letter); else if (key) backspace();
+    };
   }
 
   // The "add letter" key, on a puzzle some of whose squares take several (`fullSquares`): the next letter typed joins

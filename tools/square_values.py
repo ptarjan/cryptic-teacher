@@ -1,0 +1,52 @@
+"""Squares that hold a value of several characters (`squaresHold`, docs/PUZZLE_FORMAT.md): a playing card, its rank and its suit
+("10H"), or a number of two digits ("37").
+
+A light's `solution` is its values run together and its `split` cuts it a square at a time, "AS/10H/KC", as in a grid whose squares take
+several letters (tools/full_squares.py); here every square does, so none is listed and two lights that cross have to give the
+whole value alike. The clues are sums, so the puzzle is `numeric`. web/app/values.js has the same values for what is typed."""
+import re
+
+import groups
+
+KEY = "squaresHold"
+#: What a square holds, by the name of its kind.
+VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]"}
+#: Attributes that say something else of what a square takes.
+NOT_WITH = ("fullSquares", "digits", "symbols", "alphabet", "lettersAsNumbers", "respelt", "printed", "openGrid")
+_SUITS = str.maketrans("\u2663\u2667\u2666\u2662\u2665\u2661\u2660\u2664", "CCDDHHSS")
+
+
+def held(puzzle, answer):
+    """`answer` without anything a value does not have."""
+    return re.sub(r"[^0-9ACDHJKQS]" if puzzle[KEY] == "card" else r"[^0-9]", "", str(answer or "").translate(_SUITS).upper())
+
+
+def cut(puzzle, answer):
+    """The value `answer` puts in each square: cut at its strokes, or where the values themselves end."""
+    if "/" in str(answer):
+        return [held(puzzle, part) for part in str(answer).split("/")]
+    whole, value = held(puzzle, answer), VALUES[puzzle[KEY]]
+    return re.findall(value, whole) if re.fullmatch(f"(?:{value})+", whole) else list(whole)
+
+
+def faults(puzzle):
+    """What is wrong with `squaresHold`: a puzzle that is not `numeric`, or says something else of its squares; and an answer that
+    is not cut into one value a square."""
+    if KEY not in puzzle:
+        return []
+    if puzzle[KEY] not in VALUES:
+        return [f"{KEY} is {' or '.join(VALUES)}, never {puzzle[KEY]!r}"]
+    out = [f"{KEY} beside {key}" for key in NOT_WITH if key in puzzle]
+    if puzzle.get("numeric") is not True:
+        out.append(f"{KEY} goes with numeric: its clues are sums")
+    value = re.compile(VALUES[puzzle[KEY]])
+    for name, light, squares in [(groups.entry_id(e), e, e["length"]) for e in puzzle["entries"]] + [
+            (f"unclued light {n}", u, len(u["cells"])) for n, u in enumerate(puzzle.get("unclued") or [], 1)]:
+        answer, parts = light.get("solution"), (light.get("split") or "").split("/")
+        if not answer:
+            continue
+        if "".join(parts) != answer or len(parts) != squares:
+            out.append(f"{name}: split {light.get('split')!r} is not {answer} cut into its {squares} squares")
+        elif bad := [part for part in parts if not value.fullmatch(part)]:
+            out.append(f"{name}: {bad[0] or 'nothing'} is no {puzzle[KEY] if puzzle[KEY] == 'card' else 'number of two digits'}")
+    return out

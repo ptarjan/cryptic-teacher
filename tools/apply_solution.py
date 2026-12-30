@@ -98,6 +98,7 @@ import nets
 import ring_lights
 import this_clue
 import shared_signs
+import square_values
 import groups
 import entry_marks
 import wordplay
@@ -120,6 +121,8 @@ def normalise(answer, numeric=False, digits=False, symbols=False):
 
 def as_held(puzzle, answer):
     """normalise() as this puzzle's grid holds it."""
+    if square_values.KEY in puzzle:
+        return square_values.held(puzzle, answer)
     if own_alphabet(puzzle):
         return held_letters(puzzle, answer, normalise)
     if mixed_alphabet(puzzle):
@@ -266,6 +269,9 @@ def check_geometry(puzzle):
         return problems  # its entries are its rows (open_grid.faults); which lights cross where is the solver's to find
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
+
+    if square_values.KEY in puzzle and placed and all(e["length"] == 1 for e in placed):
+        return problems  # the page names each of its squares, and has no lights (Listener 2341)
 
     alone = groups.crossing_nothing(puzzle, placed)
     # The radii of a dome are jumbles between a letter and a space, and cross only what the page does not clue (nets.named).
@@ -2351,7 +2357,7 @@ def main():
         # is then the one hint owed (annotate_check.to_write; with none missing the run takes the whole puzzle).
         if entry.get("solution") != new and (entry.get("solution") or retry):
             entry.pop("annotation", None)
-        if full_squares.KEY in puzzle:
+        if full_squares.KEY in puzzle or square_values.KEY in puzzle:
             split = with_split(puzzle, entry, fill[entry_id(entry)]).get("split")
             entry.pop("split", None)
             if split:

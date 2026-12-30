@@ -6,6 +6,7 @@ import { nuxPointsStrip } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { twinsOf } from "./cube.js";
+import { holdsCards, squaresHold, valueHtml } from "./values.js";
 import { esc } from "./text.js";
 import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
@@ -259,7 +260,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   // typed letter goes. Without touch it always shows.
   let cursorWasShown = true;
   function cursorVisible() {
-    if (!softKeyboardPossible()) return true;
+    if (!softKeyboardPossible() || holdsCards()) return true;   // cards are typed with keys under the grid
     return keyboardUp();
   }
   // Redraw only on a change, from the events that raise or drop the keys.
@@ -287,8 +288,9 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       // A square the page prints split in halves shows two letters one in each: the first in the half on the left, or the upper one.
       const halved = c.split && c.letter.length === 2;
       if (halved) span.innerHTML = [...c.letter].map((l) => `<b>${esc(l)}</b>`).join("");
+      else if (squaresHold()) span.innerHTML = valueHtml(c.letter);
       else span.textContent = c.letter;
-      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : "");
+      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));

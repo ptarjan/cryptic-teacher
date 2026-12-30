@@ -564,6 +564,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .board .cell[style*="--figure"] :is(.num, .mark) { font-size: var(--figure); font-size: round(down, var(--figure), 1px); }
 /* In whole pixels, as a small letter at a part of one is drawn off its middle, and its cell may have no room for that. */
 .board .cell[style*="--figure"] .letter { font-size: round(down, calc(var(--cellsize) * .62), 1px); }
+/* A square's whole value (`squaresHold`): a card's rank and suit side by side, or in an upright cell one over the other. */
+.cell .letter.value, .board .cell[style] .letter.value { display: flex; font-size: calc(var(--cellsize) * .46); }
+.board .cell[data-tall] .letter.value { flex-direction: column; align-items: center; font-size: calc(var(--cellsize) * .52); }
 .board .cell.marked[style*="--figure"]:not(.walk-point) { outline: 0; }
 .board .cell.hub[style*="--figure"] { box-shadow: none; }
 .board-lines .thick { stroke: var(--cellfg); stroke-width: 3px; }
@@ -735,6 +738,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 .toolbar:not(:has(.tool:not(.hidden))) { display: none; }
 #alphabet-keys:not(.hidden) { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A card's ranks and suits: the only keyboard of a puzzle whose squares take cards, so its keys are a finger's size. */
+#alphabet-keys.cards:not(.hidden) { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; width: 100%; max-width: 480px; }
+#alphabet-keys.cards .tool { min-height: 40px; padding: 0; font-size: 1rem; font-weight: 600; }
 .tool[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 /* The title row's menu. Its actions are rare and two of them destroy work, so they sit behind a tap. */
 .menu-wrap { position: relative; margin-left: auto; align-self: center; }

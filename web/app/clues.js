@@ -16,6 +16,7 @@ import { scrollWithin } from "./typing.js";
 import { checkSolvedEntries, isEntrySolved, noHintsSolve } from "./check.js";
 import { indicatorKey, isShown } from "./steps.js";
 import { refreshAll } from "./open.js";
+import { squaresHold } from "./values.js";
 
   // ---------- clue lists ----------
   // One tap can choose only one clue. Choosing one moves the list under the finger, and iOS can then synthesise a
@@ -71,7 +72,8 @@ import { refreshAll } from "./open.js";
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
     // The rows of a grid whose lights the solver traces (`openGrid`) have no clue to list.
-    $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid);
+    // Nor have the squares of a page that only names each of them (`squaresHold`): its sums stand first.
+    $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid || (!!squaresHold() && !!S.P.looseClues && S.P.entries.every((e) => e.length === 1)));
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues && !S.P.offGrid.every((o) => o.lights) && !S.P.entries.some((e) => clueText(e)));
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";

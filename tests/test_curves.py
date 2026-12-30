@@ -99,7 +99,7 @@ refuses("a curve no cell lies along", BANDS, "curve 4 is no cell's side", lambda
 refuses("a point where nothing closes", BANDS, "close round no cell", cell(0, **{"in": [-8, 0]}))
 refuses("a point on a line", RULED, "is on a line", cell(0, **{"in": [0.01, 0.3]}))
 refuses("two cells that are one", RULED, "are one piece", cell(1, **{"in": [0.2, 0.2]}))
-refuses("a cell with a circle loose in it", RULED, "loose inside it", lambda p: p["board"]["curves"].append({"circle": [1.5, 0.5, 0.2]}))
+refuses("a cell with a circle loose in it", RULED, "loose inside it", lambda p: p["board"]["curves"].append({"circle": [1.6, 0.8, 0.1]}))
 refuses("lengths in other units", RULED, "type the curves in squares", lambda p: p["board"].update(
     curves=[{"points": [[100 * x, 100 * y] for x, y in c["points"]]} for c in p["board"]["curves"]],
     cells=[{**c, "in": [100 * v for v in c["in"]]} for c in p["board"]["cells"]]))

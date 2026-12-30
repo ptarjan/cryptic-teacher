@@ -10,6 +10,7 @@ import curves
 import groups
 import nets
 import ring_lights
+import square_values
 from curves import area, depth
 from curves import sides as _sides
 from groups import entry_id
@@ -213,7 +214,7 @@ def faults(puzzle):
     used += [(what, (m["x"], m["y"])) for key, what in (("marked", "a mark"), ("printed", "a printed letter")) for m in puzzle.get(key) or []]
     used += [(f"label {text!r}", (x, y)) for y, row in enumerate(puzzle["squareLabels"]) for x, text in enumerate(row) if text]
     out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
-    for who, run in lights:
+    for who, run in lights if puzzle.get(square_values.KEY) != "card" else ():   # cards lie apart, and a light may skip some
         about = ring_lights.round_it(puzzle, run)   # the cells of a light that goes round, the one inside them left out
         out += [f"{who}: {a} to {b} share no side" for a, b in itertools.pairwise([*about, about[0]] if about else run)
                 if a in has and b in has and not follows(board, has, a, b, bool(about))]

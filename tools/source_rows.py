@@ -181,6 +181,7 @@ def is_bare_letters(solution):
 
 
 NOT_A_DIGIT = re.compile(r"[^0-9]")
+NOT_A_CARD = re.compile(r"[^0-9ACDHJKQS]")   # square_values
 
 
 NOT_LETTER_OR_DIGIT = re.compile(r"[^A-Z0-9]")
@@ -578,8 +579,10 @@ def mixed_letters(puzzle, text):
 
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
-    forbidden ones: 0-9 only (numerical), another alphabet's letters
+    forbidden ones: those of ranks and suits (squares that hold cards), 0-9 only (numerical), another alphabet's letters
     (own_alphabet), A-Z and 0-9 (digits waived by a preamble), else A-Z."""
+    if (puzzle or {}).get("squaresHold") == "card":
+        return NOT_A_CARD
     if (puzzle or {}).get("numeric") is True:
         return NOT_A_DIGIT
     if own_alphabet(puzzle):

@@ -219,6 +219,20 @@ files it before the fill; a solved puzzle no answer of which needs it is refused
 Where the preamble has a sharp or flat sign added before one letter of each answer (`source_rows.ACCIDENTALS_STATED`,
 Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is that and nothing else: one sign, before the letter
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
+Where every square takes one value of several characters, the puzzle has `squaresHold` beside `numeric` (`tools/square_values.py`): `"card"`, a playing card, its rank
+and its suit, C, D, H or S ("Solvers should insert the rank and suit of each card", Listeners 2052, 2374, 2813), or `"two digits"`, a number (Listener 2341). Its clues are sums, so
+it is never queued for hints. A solved light has its values run together in `solution` and a square at a time in `split`, `"10H/AS/KC"`, also where the light is one square,
+and lights that cross give the whole value alike; a fill gives the strokes, or none. The app takes the rank and the suit in either order, by keys of its
+own under the grid, and a check asks for both. Nothing works the sums out.
+- Each card is a cell of a `tiles` board, typed as the part of it that shows: rectangles by their corners, or, where cards lie over one another, by the lines the page
+  draws (`curves`), a corner that is covered having none. Cards lie apart, so a light is any list of them, over a gap or by every other card, and none need share a side.
+  Two clues to one light, to its ranks and to its suits, are its `clue` and its `alsoClued`. Cards in no light, as those left in the pack, are `unclued`, with a `note`.
+- On any `board` a light whose letter or number stands beside the cells, by an arrow perhaps, has it as its `label`, and the letter is `drawn` there as `words`: `squareLabels`
+  has only what is printed in a cell.
+- A page with no lights that names each of its squares and gives sums of them (Listener 2341, a cube of 27 lettered cells and a table to fill) is a `tiles` board of the table's
+  boxes: an entry of one square for each, its letter the `label` and in `squareLabels`, `looseClues` with every sum a `noAnswer` line, and the picture of the cube a
+  `sketch` in `figures`, its cells' letters as `words`. The app shows the sums as the list, and does not list the squares.
+
 A puzzle that enters some answers as the dictionary's pronunciation of them (Listener 3429: MISHIT as MIS'HIT, WHEUGH as HU)
 files `respelt`: `{"words": "FOR six-letter solutions, entries ...", "length": 6}`, `words` the preamble's own and `length` the
 letters of the answers it covers, where it says so. A person files it before the fill, where the preamble says entries are as a

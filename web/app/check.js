@@ -10,6 +10,7 @@ import { paperHides } from "./paper.js";
 import { currentLight, forEachCell, rightIn } from "./model.js";
 import { cellAt, currentEntry } from "./select.js";
 import { copyOver } from "./cube.js";
+import { partRight } from "./values.js";
 import { cellConfirmed } from "./typing.js";
 import { ANSWER_RUNG, showHint } from "./steps.js";
 import {
@@ -53,7 +54,7 @@ import { refreshAll } from "./open.js";
     // A square with no answer held has nothing to be checked against (unheld).
     list = list.filter((c) => !c.printed && c.sol);
     list.forEach((c) => {
-      if (!c.letter) { blank++; return; }
+      if (!c.letter || partRight(c.letter, c.sol)) { blank++; return; }
       if (!rightIn(c, c.sol)) { c.wrong = true; wrong++; } else right++;
     });
     announceCheck(scope || "grid", wrong, right, blank);

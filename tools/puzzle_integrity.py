@@ -239,6 +239,7 @@ import style_profile
 import reprints
 import ring_lights  # startHidden
 import shared_signs  # sharedSigns
+import square_values  # squaresHold
 import open_grid
 import series as series_meta
 import az_letters
@@ -706,7 +707,7 @@ def check_shape(puzzle, today, flags):
         # not go through convert().
         if not is_grid_answer(solution, puzzle):
             flags.append(("SHAPE", pid, f"{eid}: solution {solution!r} is not bare "
-                          + ("digits" if puzzle.get("numeric") is True
+                          + ("cards" if puzzle.get(square_values.KEY) == "card" else "digits" if puzzle.get("numeric") is True
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
@@ -1569,6 +1570,7 @@ def check_paths(puzzle, flags):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
+    outside = drawn_art.words(puzzle) if "board" in puzzle else set()   # what the page prints beside its cells
     if puzzle.get("looseClues") and (sides := puzzle.get("edgeLabels")) and any(
             light_squares(sides, line.get("label") or "", line.get("clue", {}).get("text") or "")
             for line in puzzle.get("offGrid") or [] if "starts" not in line):   # only where it starts and ends, not how it goes
@@ -1659,6 +1661,8 @@ def check_paths(puzzle, flags):
                 for why in ring_lights.light_faults(puzzle, e, name):
                     bad(f"{eid}: {why}")
                 continue
+            if outside & set(re.findall(r"\w+", name)):
+                continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
             ends = [squares[0], squares[-1]] if groups.straight(squares) or board.get("shape") == "tiles" else [squares[0]]
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
@@ -3447,7 +3451,7 @@ def check_puzzle(puzzle, today, flags):
     check_apostrophes(puzzle, flags)
     check_cross(puzzle, checkable, flags)
     check_extra_cells(puzzle, flags)
-    flags += [("CELLS", puzzle.get("id"), why) for why in full_squares.problems(puzzle)]
+    flags += [("CELLS", puzzle.get("id"), why) for why in full_squares.problems(puzzle) + square_values.faults(puzzle)]
     check_alterations(puzzle, flags)
     check_wordplay_sources(puzzle, flags)
     check_clue_sources(puzzle, flags)

@@ -6305,7 +6305,7 @@ def seen_shapes(path=SHAPES_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
         if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "digits", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
-                             "preambleTable", "printed", "unruled"):
+                             "preambleTable", "printed", "squaresHold", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
