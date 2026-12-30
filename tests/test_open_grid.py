@@ -43,6 +43,19 @@ def test_the_rows_are_the_entries_and_the_clues_keep_their_names():
     assert open_grid.faults(p) == [] == open_grid.faults(solved())
 
 
+def test_the_packet_shows_where_the_page_prints_its_numbers_and_its_bars():
+    p = {**page(), "name": "Made up"}
+    said = solve_packet.packet(p)
+    plan = said.split("PRINTED IN THE SQUARES")[1].splitlines()[1:6]
+    assert [row.split() for row in plan] == [
+        ["0", "1", "2", "3"], ["0:", *"...1"], ["1:", *"...."], ["2:", *"2..."], ["3:", *"...."]]
+    assert "BARS RIGHT OF these squares (column,row from 0): 1,1\n" in said and "BARS UNDER" not in said
+    p["bars"] = [".r..", "....", "+...", "...."]
+    said = solve_packet.packet(p)
+    assert "BARS RIGHT OF these squares (column,row from 0): 1,0 0,2\n" in said and "BARS UNDER these squares (column,row from 0): 0,2\n" in said
+    assert "PRINTED IN" not in "\n".join(solve_packet.number_lines({**p, "squareLabels": [[""] * 4] * 4}))
+
+
 def test_a_line_reads_from_its_number_the_way_the_page_says():
     p = solved()
     p["offGrid"][2]["solution"] = "DIP"

@@ -147,6 +147,30 @@ def line_lines(puzzle):
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 
 
+def bar_lines(puzzle):
+    """The bars an `openGrid` page prints, which no light in its packet shows (Listener 2448's maze)."""
+    bars = puzzle.get("bars") if "openGrid" in puzzle else None
+    out = [f"PRINTED BARS {side} these squares (column,row from 0): " + " ".join(at) for side, mark in (("RIGHT OF", "r"), ("UNDER", "b"))
+           if (at := [f"{x},{y}" for y, row in enumerate(bars or []) for x, ch in enumerate(row) if ch in (mark, "+")])]
+    return [*out, ""] if out else []
+
+
+def number_lines(puzzle):
+    """The numbers the page prints in its squares, as a plan of the grid (none where `squareLabels` holds none). Where a line
+    starts is nowhere else in the packet of an `openGrid`; elsewhere a number may stand off its light's first square."""
+    names = puzzle.get("squareLabels") or []
+    if not any(map(any, names)):
+        return []
+    held = {sq for e in puzzle["entries"] for sq in groups.cells(e)}
+    rows = [[name or ("." if (x, y) in held else "#") for x, name in enumerate(row)] for y, row in enumerate(names)]
+    width = max(len(name) for row in [*rows, [str(len(names[0]) - 1)]] for name in row) + 1
+    unlit = any("#" in row for row in rows)
+    return ["PRINTED IN THE SQUARES: what the page prints in each square, by its column (along the top) and row, both from 0; "
+            "a dot is a square with nothing printed" + (", # one in no light" if unlit else "") + ":",
+            " " * 5 + "".join(str(x).rjust(width) for x in range(len(names[0]))),
+            *(f"{y:>4}:" + "".join(name.rjust(width) for name in row) for y, row in enumerate(rows)), ""]
+
+
 def unclued_lines(puzzle):
     """The unclued lights, with the name a fill answers each by."""
     lights, cross_of = groups.unclued(puzzle), {}
@@ -199,7 +223,8 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + line_lines(puzzle) + unclued_lines(puzzle)
+    lines += preamble_lines(puzzle) + number_lines(puzzle) + bar_lines(puzzle) + line_lines(puzzle) + \
+        unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # The answers the paper printed, where it printed some (a scan that kept
@@ -241,7 +266,8 @@ def packet(puzzle):
         named = e["clue"].get("lines")
         words = e["clue"].get("text", "") if named is None else \
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
-        lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {words}")
+        printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
+        lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
         for clue in e.get("alsoClued") or []:
             count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
             lines.append(f"    a further clue to this same light, whose answer goes in with the first's as the preamble says: "
