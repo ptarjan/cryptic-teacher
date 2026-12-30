@@ -320,12 +320,13 @@ def check_fill(puzzle, fill):
     return cells, crossings, problems
 
 
-def find_squares(puzzle, fill, defs):
+def find_squares(puzzle, fill, defs, wholes=None):
     """(the squares of several letters the fill proves, [why it proves none]): full_squares.worked_out of a fill."""
     opened = {**puzzle, full_squares.KEY: puzzle.get(full_squares.KEY) or []}   # so a cut answer is read as one
     laid = {entry_id(e): full_squares.laid(opened, e, fill.get(entry_id(e)) or "", lambda a: as_held(puzzle, a))
             for e in puzzle["entries"]}
-    squares, why = full_squares.worked_out(puzzle, laid, {eid for eid, d in defs.items() if str(d or "").strip()})
+    squares, why = full_squares.worked_out(puzzle, laid, {eid for eid, d in defs.items() if str(d or "").strip()},
+                                           wholes)
     return squares, [f"{full_squares.KEY}: the clashes are not proved the setter's: {why}"] if why else []
 
 
@@ -1870,7 +1871,7 @@ def main():
 
     if puzzle.get("startHidden"):
         unlaid = unlaid + ring_lights.turn(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items()})
-    squares, unproved = find_squares(puzzle, fill, defs)
+    squares, unproved = find_squares(puzzle, fill, defs, froms)
     if squares:
         puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares
     deferred = [] if waiting is not None else None

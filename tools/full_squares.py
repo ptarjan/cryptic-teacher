@@ -24,6 +24,9 @@ KEY = "fullSquares"
 #: How many clashes must stand the same steps apart in the alphabet before that proves them (worked_out).
 SAME_STEP = 6
 
+#: A page where each answer's two halves are laid one over the other (Listener 1704: PITPAT is P/IA/T).
+HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) letters\b", re.I)
+
 
 def listed(puzzle):
     """{(x, y): its item} of the squares the puzzle lists."""
@@ -171,6 +174,18 @@ def _steps(a, b):
     return min((ord(a) - ord(b)) % 26, (ord(b) - ord(a)) % 26)
 
 
+def halves(answer):
+    """What `answer` puts in each square with its second half laid over its first, or None: its halves do not pair."""
+    n, odd = divmod(len(answer or ""), 2)
+    return [a if a == b else a + b for a, b in zip(answer[:n], answer[n:])] if n and not odd else None
+
+
+def _halved(puzzle, laid_in, wholes):
+    """Whether the page lays each answer's halves one over the other, and every light holds its own whole answer's so."""
+    return bool(HALVED.search(preamble_grants.stated(puzzle))) and all(
+        halves((wholes or {}).get(entry_id(e))) == laid_in[entry_id(e)] for e in puzzle["entries"])
+
+
 def _unproved(counts, held, squares):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None."""
     runs = {c for c in squares if any(len(p) > 1 for p in held[c].values())}
@@ -200,10 +215,11 @@ def _unproved(counts, held, squares):
     return None
 
 
-def worked_out(puzzle, laid_in, defined=None):
+def worked_out(puzzle, laid_in, defined=None, wholes=None):
     """(the `fullSquares` a complete fill proves, why it proves none). ([], None) when the preamble grants none, the
     puzzle lists its squares already, or nothing clashes. `laid_in`: entry id -> what its answer puts in each square
     (laid). `defined`: the entry ids whose definition the fill gives; None: not asked, the answers are filed.
+    `wholes`: entry id -> the whole answer an altered light was made from.
 
     A wrong answer clashes too, so the clash and the grant together prove nothing: some fact the fill did not choose
     must agree with it. Every light is answered, every clashing answer has its definition, every other crossing agrees,
@@ -218,6 +234,8 @@ def worked_out(puzzle, laid_in, defined=None):
         in the alphabet (Listener 3660: neighbours, "don't always quite agree"). A wrong letter does so 8 times in
         100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
       * or nothing clashes at all: both answers put the same several letters in the square.
+      * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
+        answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met.
 
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
     the setter's clash, and a person files the squares. So too where the two answers put different runs in a square
@@ -238,7 +256,9 @@ def worked_out(puzzle, laid_in, defined=None):
     squares = {c for c, at in held.items() if len(set(at.values())) > 1 or any(len(p) > 1 for p in at.values())}
     if not squares:
         return [], None
-    why = _unproved({g["count"] for g in grants if "count" in g}, held, squares)
+    counts = {g["count"] for g in grants if "count" in g}
+    agreed = all(len(set(at.values())) == 1 for at in held.values())
+    why = None if agreed and counts == {len(squares)} and _halved(puzzle, laid_in, wholes) else _unproved(counts, held, squares)
     if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
         why = f"no definition is given for {', '.join(bare)}"
     if why:
@@ -251,7 +271,8 @@ def filed_by_fill(was, now):
     """Whether the squares `now` lists are the ones its own answers prove, on a puzzle `was` that listed none: a solve
     filed them (apply_solution). Anything else is a list somebody wrote."""
     return (not was.get(KEY) and bool(now.get(KEY)) and was.get("preambleGrants") == now.get("preambleGrants")
-            and worked_out({**now, KEY: []}, {entry_id(e): parts(e) for e in now["entries"]})[0] == now[KEY])
+            and worked_out({**now, KEY: []}, {entry_id(e): parts(e) for e in now["entries"]},
+                           wholes={entry_id(e): (e.get("alteration") or {}).get("from") for e in now["entries"]})[0] == now[KEY])
 
 
 def carry(old, puzzle):

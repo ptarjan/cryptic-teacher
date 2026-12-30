@@ -275,6 +275,25 @@ for count in (None, 1):
     got, why = grid(ROWS, down(ROWS, {}), count, {**both, "1-across": ["S", "LACK", "O", "A", "T"], "2-down": ["B", "A", "R", "O", "L"]})
     check(f"different runs in a square are refused, count {count} (listener-4291)", not got and "takes LACK and B" in why, why)
 
+# --- a page that lays each answer's halves one over the other (listener-1704)
+WHOLES = {"1-across": "PITPAT", "2-across": "SOSO", "1-down": "TATA"}
+
+
+def halved(wholes, count=1, cut=None, words="Each answer is to be written in half as many squares as there are letters."):
+    p = {"preamble": words, "preambleGrants": [{**GRANT, "count": count}], "entries": [
+        {"number": n, "direction": way, "position": {"x": x, "y": y}, "length": size} for n, way, x, y, size in
+        ((1, "across", 0, 0, 3), (2, "across", 0, 2, 2), (1, "down", 2, 0, 2))]}
+    lay = {"1-across": ["P", "IA", "T"], "2-across": ["S", "O"], "1-down": ["T", "A"], **(cut or {})}
+    return full_squares.worked_out(p, lay, wholes=wholes)
+
+
+check("a square no other answer crosses is proved by its own answer's halves", halved(WHOLES)[0] == [{"x": 1, "y": 0, "holds": "IA"}],
+      halved(WHOLES))
+check("... not without the whole answers", not halved({})[0])
+check("... nor where the count is another", not halved(WHOLES, count=2)[0])
+check("... nor cut otherwise than its halves", not halved(WHOLES, cut={"1-across": ["PI", "A", "T"]})[0])
+check("... nor on a page that does not say so", not halved(WHOLES, words="Each answer is written once.")[0])
+
 # --- readers of crossings leave a listed square open
 check("a second look is shown no letter in a full square", second_look.pattern(good, good["entries"][1]) == "?XE",
       second_look.pattern(good, good["entries"][1]))
