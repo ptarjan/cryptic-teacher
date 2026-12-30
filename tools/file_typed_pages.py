@@ -6470,11 +6470,6 @@ def main(argv=None):
             if not (got := settle(pid, own, prints, alone)):
                 return
         clues, by, alike, readers = got
-        # a clue the page prints under another light's number files under its own only on a recorded row
-        clues = moved_clues(pid, clues)
-        by = renumbered_by(pid, by, clues)
-        moved = renumbered_by(pid, dict(alike) if isinstance(alike, dict) else dict.fromkeys(alike), clues)
-        alike = moved if isinstance(alike, dict) else set(moved)
         second = {} if loose else second_clues(pid, taken)
         if second is None:
             return
