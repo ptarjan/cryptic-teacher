@@ -622,7 +622,7 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
         assert ('"path"' in said) == (way in open_grid.STATED) and ("must cross another" in said) == (
-            way in open_grid.CROSSED and way != "pieces")       # its lines do not cross one another
+            way in open_grid.CROSSED and way not in ("pieces", "jigsaw"))       # its lines do not cross one another
 
 
 def stairs(way, rows=("CATX", "XROE", "XXWS")):
@@ -673,6 +673,82 @@ def test_a_solve_whose_lines_are_all_diagonal_proves_that_way():
     one = bishops(None)
     one["offGrid"] = [*again.values()] * 4 + [{"label": "1", "clue": {}, "solution": "CXRX"}]
     assert open_grid.proved_way(one) == "straight"
+
+
+def armorial(rows, **answers):
+    """A shield of a row of four, one of three and one of one; 1 at its top left, 2 at the left of the second row."""
+    return {"preamble": "Some answers are shortened.", "preambleGrants": [{"grants": ["fullSquares"], "words": "Some answers are shortened"}],
+            "dimensions": {"cols": 4, "rows": 3}, "lightPaths": "line", "openGrid": {"way": "armorial"}, "looseClues": True,
+            "squareLabels": [["1", "", "", ""], ["2", "", "", ""], ["", "", "", ""]],
+            "entries": [{**e, "solution": row.replace("/", ""), **({"split": row} if "/" in row else {})}
+                        for e, row in zip(open_grid.row_entries(["....", "...#", "#.##"]), rows)],
+            "offGrid": [{"label": label[1], "clue": {}, "solution": answer} for label, answer in answers.items()]}
+
+
+def test_lines_on_a_shield_go_across_down_aslant_and_as_chevrons():
+    rows = ("GOLD", "RED/A/T", "S")
+    good = armorial(rows, n1="GOLD", n2="REDOT", m2="REDAT")         # 2: up to the O and down to the T, a chevron; and across
+    assert open_grid.faults(good) == []
+    assert open_grid.faults(armorial(rows, n2="REDS", m1="GRED")) == []                    # down aslant, and down
+    assert open_grid.faults(armorial(rows, n1="GOT")) == ["openGrid: 1: GOT does not read from its number in the grid"]
+    assert open_grid.faults(armorial(rows, n2="REDG")) == ["openGrid: 2: REDG does not read from its number in the grid"]   # up
+    assert "no line runs through" in open_grid.faults(armorial(rows, n1="GOLD"))[0]        # nothing shows its RED
+    # as far up as some square, then down: from the foot of a 3 x 3 square, a turn at each of the two squares above it
+    turns = [ray for ray in open_grid.rays("armorial", (0, 2), (3, 3), True) if ray[1:2] == [(1, 1)]]
+    assert turns == [[(0, 2), (1, 1), (2, 2)]]
+
+
+JIGSAW_ROWS = ("BATH", "OLEO", "LIAR", "TEND")
+
+
+def jigsaw(paths, pieces, face_down=True, rows=JIGSAW_ROWS):
+    pairs = [(str(n), word) for n, row in enumerate(JIGSAW_ROWS, 1) for word in (row[2:], row[:2])]
+    return {"dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "looseClues": True, "squareLabels": [[""] * 4] * 4,
+            "openGrid": {"way": "jigsaw", **({"faceDown": True} if face_down else {})},
+            "edgeLabels": {"left": {"labels": ["1", "2", "3", "4"]}},
+            "figures": [{"kind": "piece", "rows": [["" if ch == "X" else "-" for ch in row] for row in piece]} for piece in pieces],
+            "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["...."] * 4), rows)],
+            "offGrid": [{"label": label, "clue": {}, "solution": word} for label, word in pairs]
+            + [{"clue": {}, "solution": word, **({"path": path} if path else {})} for word, path in paths]}
+
+
+#  B A T H      four pieces, each drawn as its mirror image: BOLI, ATLE, HOAR and TEND
+#  O L E O
+#  L I A R
+#  T E N D
+PIECES = [["-X", "-X", "XX"], ["XX", "XX"], ["X-", "X-", "XX"], ["XXXX"]]
+PATHS = [("BOLI", "0,0 0,1 0,2 1,2"), ("ATLE", "1,0 2,0 1,1 2,1"), ("HOAR", "3,0 3,1 2,2 3,2"), ("TEND", "0,3 1,3 2,3 3,3")]
+
+
+def test_jigsaw_pieces_turned_over_fill_the_grid_and_a_pair_fills_each_row():
+    assert open_grid.faults(jigsaw(PATHS, PIECES)) == []
+    # one piece is the wrong one: its answer is not in the squares left over
+    assert open_grid.faults(jigsaw([*PATHS[:2], ("OARS", None), PATHS[3]], PIECES)) == []
+    assert "only one piece" in open_grid.faults(jigsaw([*PATHS[:2], ("OARS", None), ("TENT", None)], PIECES))[0]
+    said = open_grid.faults(jigsaw(PATHS, PIECES, rows=("BATH", "OLEO", "LIAR", "TEDN")))
+    assert said[0] == "openGrid: row 4: ND and TE do not fill it" and any("TEND: does not read" in w for w in said)
+    other = [PATHS[0], ("ATEO", "1,0 2,0 2,1 3,1"), PATHS[2], PATHS[3]]
+    assert any("no piece the page prints" in w for w in open_grid.faults(jigsaw(other, PIECES)))
+    twice = [PATHS[0], PATHS[1], ("TEND", "0,3 1,3 2,3 3,3"), PATHS[3]]
+    assert any("in two pieces" in w for w in open_grid.faults(jigsaw(twice, PIECES)))
+
+
+def test_a_piece_lying_face_down_is_its_own_mirror_image_only_once_turned_over():
+    ess = [["XX-", "-XX"], *PIECES[1:]]
+    shapes = open_grid.jigsaw_shapes(jigsaw(PATHS, ess))[0]
+    up = open_grid.jigsaw_shapes(jigsaw(PATHS, ess, face_down=False))[0]
+    over = frozenset({(1, 0), (2, 0), (0, 1), (1, 1)})
+    assert over in shapes and over not in up
+
+
+def test_a_jigsaw_page_has_its_pieces_and_its_rows():
+    unsolved = jigsaw(PATHS, PIECES)
+    for e in (*unsolved["entries"], *unsolved["offGrid"]):
+        e.pop("solution", None)
+        e.pop("path", None)
+    assert open_grid.faults(unsolved) == []
+    assert "as many squares as the grid" in open_grid.faults({**unsolved, "figures": unsolved["figures"][:3]})[0]
+    assert "each row is named" in open_grid.faults({**unsolved, "edgeLabels": {"left": {"labels": ["1", "2", "3", "5"]}}})[0]
 
 
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():

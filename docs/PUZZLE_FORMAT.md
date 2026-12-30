@@ -437,6 +437,13 @@ Each states its `path`, the squares of the letters that are entered. `{"way": "p
 its row from there, and every other line goes into the shapes the page prints (`figures` of kind `piece`, typed in
 `listener-<n>.<reader>.figures`, the clues in `.loose` under their titles), turned but not turned over, a word of twice the letters into two that share a side. They
 fall in the order of the clues and fill the grid (`open_grid.piece_faults`); each of these lines states its `path`.
+`{"way": "armorial"}` (3415, a shield): a line goes right, down, down aslant either way, or as a chevron, up aslant to the right as far as
+some square and from there down aslant, never past an edge; under a `fullSquares` grant a square may hold several of its letters, as a
+row's strokes say. `{"way": "jigsaw"}` (3438): the page prints jigsaw pieces beside its grid (`figures` of kind `piece`, drawn as they
+lie; `"faceDown": true` where each is to be turned over), as many squares as the grid. `edgeLabels` at the left names the rows, and the two
+lines with a row's name fill it, either first. Each line with no `label` is the letters of one piece, turned any way, and its `path` gives
+their squares in the order of the letters. One of these may have no `path`: its piece is the wrong one, and fits what the others leave
+(`open_grid.jigsaw_faults`).
 `{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
 degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
 `up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings.

@@ -16,7 +16,7 @@ that two lines share against the choices made."""
 import re
 from collections import Counter
 from itertools import permutations
-from math import comb, log2
+from math import comb, factorial, log2
 from operator import add, mul
 
 import grid_parts
@@ -28,14 +28,15 @@ import ring_lights
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
+        "armorial", "jigsaw")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
-#: with a number has none (piece_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces")
+#: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -48,9 +49,10 @@ PROVABLE = ("straight", "stairs", "diagonal")
 RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
 #: Those whose squares may hold several letters or none, where the preamble says so, as each line is read square by square
 #: (lies); and what else such a page may say beside its way: `stops`, a line does not go on over an edge (a `heading` one
-#: never does), and `unprinted`, the diagram leaves out most of the numbers, which go in reading order (in_order).
-LINED = ("cardinal", "straight", "heading")
-OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading")}
+#: never does), `unprinted`, the diagram leaves out most of the numbers, which go in reading order (in_order), and `faceDown`,
+#: the page's jigsaw pieces are to be turned over.
+LINED = ("cardinal", "straight", "heading", "armorial")
+OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",)}
 #: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
@@ -111,7 +113,18 @@ def row_entries(rows):
 
 def rays(way, start, size, stop, to=None, bars=None):
     """The squares from `start` on in each direction of a LINED way: to the edge where `stop`, else once round. A `heading`
-    line goes right or down, or the one of them `to` ("across", "down") says, and through none of the printed `bars`."""
+    line goes right or down, or the one of them `to` ("across", "down") says, and through none of the printed `bars`. An
+    `armorial` one (Listener 3415, on a shield) goes right, down or down aslant either way, never past an edge, or as a chevron:
+    up aslant to the right as far as some square, and from there down aslant."""
+    if way == "armorial":
+        def on(at, by):
+            out = [at]
+            while inside(moved(out[-1], by), size):
+                out.append(moved(out[-1], by))
+            return out
+        up = on(start, (1, -1))
+        return [on(start, by) for by in ((1, 0), (0, 1), (1, 1), (-1, 1))] + [
+            up[:k] + on(up[k], (1, 1)) for k in range(1, len(up)) if inside(moved(up[k], (1, 1)), size)]
     steps = [by for by in STEPS if way == "straight" or not by[0] * by[1]]
     if way == "heading":
         steps = [by for by, name in (((1, 0), "across"), ((0, 1), "down")) if to in (None, name)]
@@ -1029,6 +1042,83 @@ def piece_faults(puzzle, lines, letters):
     return out
 
 
+def jigsaw_rows(puzzle):
+    """{the name printed at the left of a row: its place} of a `jigsaw` page."""
+    names = ((puzzle.get("edgeLabels") or {}).get("left") or {}).get("labels") or []
+    return {name: y for y, name in enumerate(names) if name}
+
+
+def jigsaw_shapes(puzzle):
+    """The printed pieces of a `jigsaw` page, as printed_shapes has them, but turned over where the page lays them face down."""
+    if not option(puzzle, "faceDown"):
+        return printed_shapes(puzzle)
+    return [{turned({(-x, y) for x, y in way}) for way in ways} for ways in printed_shapes(puzzle)]
+
+
+def jigsaw_page_faults(puzzle):
+    """What is wrong with a `jigsaw` page, solved or not: its printed pieces have as many squares as the grid, each row is named
+    at the left and has two lines, and each other line is a piece's."""
+    rows, shapes, lines = jigsaw_rows(puzzle), jigsaw_shapes(puzzle), [item for _, item in off_grid(puzzle)]
+    names = Counter(item["label"] for item in lines if "label" in item)
+    out = []
+    if len(rows) != puzzle["dimensions"]["rows"] or names != dict.fromkeys(rows, 2):
+        out.append("openGrid jigsaw: each row is named by `edgeLabels` at the left, and two lines have its name")
+    if sum(len(next(iter(ways))) for ways in shapes) != sum(e["length"] for e in puzzle["entries"]):
+        out.append("openGrid jigsaw: the pieces the page prints (`figures` of kind `piece`) have as many squares as the grid")
+    if len(shapes) != sum("label" not in item for item in lines):
+        out.append("openGrid jigsaw: each line with no label is one piece's")
+    return out
+
+
+def jigsaw_faults(puzzle, lines, letters):
+    """What is wrong with the solved lines of a `jigsaw` page (Listener 3438). The two answers of a row fill it, either first.
+    Each other answer is the letters of one printed piece, turned any way, whose squares its `path` gives in the order of the
+    letters; no two pieces share a square. One line may have no `path`: its piece is the wrong one, whose letters are another
+    puzzle's, and it fits the squares left over. The page does not say how a word lies in its piece, so a path that does not
+    go along the piece's rows in reading order costs what the choice of that order is worth."""
+    (cols, rows), out, free = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), [], [item for item in lines if "label" not in item]
+    for name, y in jigsaw_rows(puzzle).items():
+        one, two = (item["solution"] for item in lines if item.get("label") == name)
+        if "".join(letters.get((x, y), "") for x in range(cols)) not in (one + two, two + one):
+            out.append(f"openGrid: row {name}: {one} and {two} do not fill it")
+    left, taken, bits, agreed = Counter(map(frozenset, jigsaw_shapes(puzzle))), set(), 0, 0
+
+    def places(ways):
+        return log2(sum((cols - max(x for x, _ in way)) * (rows - max(y for _, y in way)) for way in ways))
+    astray = [item for item in free if "path" not in item]
+    for item in free:
+        if "path" not in item:
+            continue
+        name = f"openGrid: {item['solution']}"
+        run, word, why = stated_path(puzzle, item, None)
+        if why:
+            out.append(f"{name}: {why}")
+            continue
+        shape = next((ways for ways in left if left[ways] and turned(run) in ways), None)
+        if len(set(run)) != len(run) or taken & set(run):
+            out.append(f"{name}: a square is in two pieces")
+        elif shape is None:
+            out.append(f"{name}: goes into no piece the page prints that is still to be placed")
+        elif wrong := [sq for sq, ch in zip(run, word) if letters.get(sq) != ch]:
+            out.append(f"{name}: does not read in the grid at {wrong[0][0]},{wrong[0][1]}")
+        else:
+            left[shape] -= 1
+            bits += places(shape) + (0 if run == sorted(run, key=lambda sq: sq[::-1]) else log2(factorial(len(run))))
+            agreed += len(run)
+        taken.update(run)
+    if out:
+        return out
+    if len(astray) > 1:
+        return [f"openGrid: only one piece is the wrong one, and these lines have no `path`: "
+                f"{', '.join(item['solution'] for item in astray[:5])}"]
+    if astray and turned(set(letters) - taken) not in next(ways for ways in left if left[ways]):
+        return ["openGrid: the last piece does not fit the squares the others leave"]
+    if AGREE * agreed < bits + SURE:
+        out.append(f"openGrid: the rows check {agreed} letters, worth {AGREE * agreed:.0f} bits, too few to prove a fill whose "
+                   f"pieces took {bits:.0f} bits of choice")
+    return out
+
+
 def shape_faults(puzzle):
     """What is wrong with a `pieces` page before it is solved: it prints its shapes, all of as many squares, and has lines
     with a number and lines with none."""
@@ -1050,6 +1140,8 @@ def crossed_faults(puzzle, letters):
         return []       # the paper's own solution: apply_solution.loose_fill takes no other without paths
     if way == "pieces":
         return piece_faults(puzzle, lines, letters)
+    if way == "jigsaw":
+        return jigsaw_faults(puzzle, lines, letters)
     numbered = any(start)
     names = [f"{item['label'] if numbered and 'label' in item else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
     out, laid, told, own, run_through = [], [], [], [], set()
@@ -1278,7 +1370,7 @@ def faults(puzzle):
     # A page that says no way and prints no number leaves the start of each line to the solver too.
     bare, first = way is None and not any(name for row in names for name in row), begins(puzzle)
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
-    if not bare and (lost := list(dict.fromkeys(
+    if way != "jigsaw" and not bare and (lost := list(dict.fromkeys(
             item.get("label") for (_, item), squares in zip(off_grid(puzzle), first)
             if len(squares) != 1 and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
             and (squares or item.get("label") in start)))):
@@ -1288,6 +1380,8 @@ def faults(puzzle):
         out.append(f"openGrid: lines that end at a number not printed: {lost[:5]}")
     if way == "pieces":
         out += shape_faults(puzzle)
+    if way == "jigsaw":
+        out += jigsaw_page_faults(puzzle)
     if odd := [item.get("label") for _, item in off_grid(puzzle) if (item.get("way") in LINE_WAYS) != (way == "own")]:
         out.append(f"openGrid: each line has a `way` of its own on a page of the way `own`, and there alone: {odd[:5]}")
     if out or not all(e.get("solution") for e in entries):
@@ -1295,7 +1389,7 @@ def faults(puzzle):
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
     if way in CROSSED:
         return crossed_faults(puzzle, letters)
-    if way == "heading" or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
+    if way in ("heading", "armorial") or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
             len(part) != 1 for part in letters.values()):
         return laid_faults(puzzle, letters)
     if way == "value":

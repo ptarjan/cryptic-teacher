@@ -359,7 +359,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw"]
       },
       "order": {
        "description": "Only on an `edge` page, and always there: how the answers of the clues that share a row's or a column's name stand in it. `printed`: in the order of the clues; `any`: the page does not say; `first`: the first clue is of the row it names, and each other one of a row the solver finds (Listener 3852).",
@@ -379,6 +379,10 @@
       },
       "stops": {
        "description": "`cardinal` and `straight` only: a line ends at an edge, and does not go on at the opposite one (Listener 3273).",
+       "const": true
+      },
+      "faceDown": {
+       "description": "Only on a `jigsaw` page: it prints its pieces face down, so each is turned over before it is placed.",
        "const": true
       },
       "unprinted": {
@@ -1656,7 +1660,7 @@
     "split": {
      "description": "The solution cut into its squares, when this light puts several letters in one: \"DO/U/B/LE\" over four squares; an empty part is a square left empty. Only on a puzzle with `fullSquares`.",
      "type": "string",
-     "pattern": "^[A-Z0-9]*(/[A-Z0-9]*)+$"
+     "pattern": "^[A-Z0-9]*(/[A-Z0-9]*)*$"
     },
     "solutionConfidence": {
      "description": "The letters are a model's likely fill, not the paper's.",

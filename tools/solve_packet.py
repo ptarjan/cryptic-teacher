@@ -230,6 +230,15 @@ OPEN_WAYS = {
              "starts in the square of its number and goes from square to square parallel to the solid's edges, in one of six "
              "directions, through the layers too, never twice through one square. After a letter whose value (A=1, B=2 ...) divides "
              "by 5, and where its next step would leave the solid, it turns 90 degrees; anywhere else it goes straight on.",
+    "armorial": "Each answer starts in the square of its number and goes straight across, straight down, down at 45 degrees to the "
+                "right or to the left, or as a chevron: up at 45 degrees to the right as far as one square, and from there down at "
+                "45 degrees to the right. It does not go past an edge. The clue's kind says which, as the preamble has it. A square "
+                "that takes several letters of an answer has them all between two strokes in its row: \"R/O/SE\" puts two "
+                "in the third.",
+    "jigsaw": "The two answers with a row's number fill that row between them, either first. Each other answer is the letters of one "
+              "of the pieces the page prints beside its grid, which fill the grid without overlapping. Turned any way they still "
+              "fit; where the page lays them face down, as printed they are mirror images. One piece may be the wrong one: its line "
+              "alone has no path, and its answer's letters are not in the squares it covers.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
 #: Where the page prints no number and its clues name their squares.
@@ -332,8 +341,8 @@ def line_lines(puzzle):
            + (f" {OCTAGONS.format(first='a small square' if puzzle['board'].get('squareFirst') else 'an octagon')}"
               if (puzzle.get("board") or {}).get("shape") == "octagon" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
-           + (f" {GIVE_SHAPES if way == 'pieces' else GIVE_PATH}" if way in open_grid.STATED else "")
-           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way != "pieces" else "")
+           + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
+           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."

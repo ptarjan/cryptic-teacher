@@ -261,6 +261,10 @@ check("a letter removed and the rest rearranged is worked out",
 for name, preamble, frm, to in (("only where the preamble says both", "Certain answers must have a letter removed.", "HARPIST", "ASHPIT"),
                                 ("one letter only", TAKEN, "HARPISTS", "ASHPIT"), ("no other letter put in", TAKEN, "HARPIST", "ASHPOT")):
     check(f"... {name}", apply_solution.altered({"preamble": preamble}, "5-down", frm, to)[0] is None)
+# --- a light of one square has no stroke to cut its answer at (listener-3415's lowest row)
+lone = {"length": 1, "number": 9, "direction": "across", "position": {"x": 0, "y": 0}}
+check("a light of one square holds a whole word where squares may", full_squares.laid({"fullSquares": []}, lone, "GOLD", str) == ["GOLD"])
+check("... and nowhere else", full_squares.laid({}, lone, "GOLD", str) == list("GOLD"))
 check("a puzzle with no grant is told of no proof", "not proved" not in solve(puzzle({}, **blank))[1])
 
 

@@ -75,6 +75,8 @@ def laid(puzzle, entry, raw, held):
     if KEY in puzzle and "/" in str(raw):
         return [held(p) for p in str(raw).split("/")]
     answer = held(raw)
+    if KEY in puzzle and entry.get("length") == 1 and answer:   # one square has no stroke to cut it at (Listener 3415's lowest)
+        return [answer]
     return parts(entry) if answer and answer == entry.get("solution") else list(answer)
 
 
