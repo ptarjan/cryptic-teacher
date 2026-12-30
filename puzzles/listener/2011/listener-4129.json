@@ -14,6 +14,14 @@
    "words": "In all clues, the wordplay leads to the grid entry"
   }
  ],
+ "messages": [
+  {
+   "text": "BUT",
+   "kind": "misprint",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -41,8 +49,21 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 84 crossings, 0 conflicts",
+  "looked": {
+   "20-across": {
+    "answer": "LAMER",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +76,79 @@
    "clue": {
     "text": "Old forester's frau frequently returned out of verdant foliage shattered",
     "enumeration": "11"
+   },
+   "solution": "EALDGRAVINE",
+   "alteration": {
+    "from": "WALDGRAVINE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old forester's frau",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shattered",
+       "at": 63,
+       "note": "something shattered is broken into pieces, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 40,
+         "note": "out of says that one run of letters is taken away from a longer one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "verdant foliage",
+         "at": 47
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "returned",
+           "at": 31,
+           "note": "returned means sent back the way it came, so this piece reads right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "frequently",
+           "at": 20,
+           "gives": "OFT",
+           "note": "oft is a poetic word for frequently"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gamekeeper's German wife keeps coming back from a ruined patch of greenery.",
+     "walkthrough": "A misprint clue: the definition is sound but one letter is entered wrongly, E standing where the title has W. Read 'frau' with the opening words, not with 'frequently'.",
+     "definitionFit": "A waldgrave was a head forester in old Germany, and this is the title of his wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frequently"
+    }
    }
   },
   {
@@ -67,6 +161,64 @@
    "length": 8,
    "clue": {
     "text": "Hour on the box is plugging stain commercial product of Lever (8, two words)"
+   },
+   "solution": "SHARKOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commercial product of Lever",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is plugging",
+       "at": 16,
+       "note": "a plug fills a gap, so one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stain",
+       "at": 28,
+       "gives": "SOIL",
+       "note": "to soil something is to stain or dirty it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hour",
+         "at": 0,
+         "gives": "H"
+        },
+        {
+         "words": "the box",
+         "at": 8,
+         "gives": "ARK",
+         "note": "an ark is a chest or box, as in the Ark of the Covenant"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television slot is given over to advertising a stain remover from Lever Brothers.",
+     "walkthrough": "Lever Brothers, the British soap makers, are a decoy: a misprint clue, where 'Lever' should be 'Liver'. The 'box' is a chest, not a television.",
+     "definitionFit": "With 'Lever' corrected to 'Liver', this is the fishy extract sold as a source of vitamin A."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "E",
+     "at": 57
+    }
    }
   },
   {
@@ -80,6 +232,35 @@
    "clue": {
     "text": "Having only one parent? This may damage child",
     "enumeration": "4"
+   },
+   "solution": "NOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may damage child",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO MA",
+     "parts": [
+      {
+       "words": "Having only one parent",
+       "at": 0,
+       "note": "one of the two parents is missing, here the mother, put in a homely way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worry is voiced about the effect of a single-parent home on a youngster.",
+     "walkthrough": "'This' is not the family situation but the answer itself, a disease.",
+     "definitionFit": "It is a gangrenous disease of the mouth that chiefly attacks malnourished children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "This"
+    }
    }
   },
   {
@@ -93,6 +274,65 @@
    "clue": {
     "text": "Fruit tart consumed has nothing to replace energy",
     "enumeration": "6"
+   },
+   "solution": "TOMATO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tart",
+       "at": 6,
+       "gives": "TOM",
+       "note": "tom is British slang for a prostitute, as tart can be"
+      },
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "to replace",
+         "at": 32,
+         "note": "to replace is to take the place of something, so one letter is swapped for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consumed",
+         "at": 11,
+         "gives": "ATE",
+         "note": "ate means consumed"
+        },
+        {
+         "words": "energy",
+         "at": 43,
+         "gives": "E",
+         "note": "E is the symbol for energy"
+        },
+        {
+         "words": "nothing",
+         "at": 24,
+         "gives": "O",
+         "note": "O looks like zero, nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone eats a fruity pastry and is left with no fuel.",
+     "walkthrough": "'Fruit tart' wants to be a pudding; the two words belong to different parts of the clue.",
+     "definitionFit": "Botanically it is a berry, though cooks treat it as a vegetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tart"
+    }
    }
   },
   {
@@ -106,6 +346,76 @@
    "clue": {
     "text": "Matted rhino hair finally may become so",
     "enumeration": "7"
+   },
+   "solution": "HORNIR",
+   "alteration": {
+    "from": "HORNIER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Matted rhino hair finally may become so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Matted",
+         "at": 0,
+         "note": "matted means tangled together, so the letters are in a tangle"
+        },
+        {
+         "text": "may become so",
+         "at": 26,
+         "note": "becoming something else suggests the letters turn into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rhino",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 18,
+         "note": "finally points to the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hair",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A rhinoceros's tangled coat ends up in a tough state.",
+     "walkthrough": "The whole clue serves as both definition and wordplay. This is a Letters Latent clue, so the wordplay omits the answer's E.",
+     "definitionFit": "Rhino horn is made of keratin, the stuff of hair, so tangled hair hardens to be more like it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Matted"
+    }
    }
   },
   {
@@ -119,6 +429,69 @@
    "clue": {
     "text": "Compound printing error in double spacing",
     "enumeration": "6"
+   },
+   "solution": "EPIMEM",
+   "alteration": {
+    "from": "EPIMER",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "double",
+         "at": 27,
+         "note": "double means two of the same thing, so the piece is used twice over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spacing",
+         "at": 34,
+         "gives": "EM",
+         "note": "an em is a unit of space in printing"
+        }
+       ]
+      },
+      {
+       "words": "printing error",
+       "at": 9,
+       "gives": "PI",
+       "note": "pi, or pie, is type that has been jumbled up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mistake in a typed page's line spacing is made worse.",
+     "walkthrough": "'Compound' looks like an adjective or verb, but is a noun from chemistry. A misprint clue: the definition is sound, but the last letter is entered as M where the word has R.",
+     "definitionFit": "In chemistry it is one of a pair of isomers differing in the arrangement at a single carbon atom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Compound"
+    }
    }
   },
   {
@@ -132,6 +505,68 @@
    "clue": {
     "text": "Eg rabbit fluff caught in rustic lure",
     "enumeration": "9"
+   },
+   "solution": "TERRCOLE",
+   "alteration": {
+    "from": "TERRICOLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eg rabbit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rustic lure",
+       "at": 26,
+       "gives": "TOLE",
+       "note": "tole is a dialect word meaning to lure or entice"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fluff",
+         "at": 10,
+         "gives": "ERR",
+         "note": "to fluff something is to make a mistake, to err"
+        },
+        {
+         "words": "caught",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fur from a bunny is snagged in a countryman's trap.",
+     "walkthrough": "'Rabbit fluff' tempts you to keep the pair together, but 'fluff' is a verb. This is a Letters Latent clue, so the wordplay omits the answer's I.",
+     "definitionFit": "The word covers any creature living in the ground, and a burrowing bunny is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fluff"
+    }
    }
   },
   {
@@ -145,6 +580,47 @@
    "clue": {
     "text": "Sounds possibly made by special wartime entertainment group",
     "enumeration": "5"
+   },
+   "solution": "SENSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "made by",
+       "at": 16,
+       "note": "made by says that the parts which follow are assembled to build the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "special",
+       "at": 24,
+       "gives": "S"
+      },
+      {
+       "words": "wartime entertainment group",
+       "at": 32,
+       "gives": "ENSA",
+       "note": "ENSA was the body that entertained British troops in the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troupe entertaining the forces may have been responsible for certain noises.",
+     "walkthrough": "'Sounds' is no homophone signal here: it is a plural noun, and 'possibly' marks it as an example.",
+     "definitionFit": "These are the objects of sense perception, and noises we hear are one kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
    }
   },
   {
@@ -158,6 +634,36 @@
    "clue": {
     "text": "More strikingly frocked, inspiration for a Darin hit",
     "enumeration": "5"
+   },
+   "solution": "LAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More strikingly frocked",
+      "at": 0,
+      "meaning": "with 'frocked' corrected to 'crocked', this is having a more noticeable limp"
+     },
+     {
+      "text": "inspiration for a Darin hit",
+      "at": 25,
+      "meaning": "Bobby Darin sang Beyond the Sea, an English version of a French song by Charles Trenet"
+     }
+    ],
+    "explanation": {
+     "surface": "A better-dressed admirer gave the singer Bobby Darin the idea for a chart success.",
+     "walkthrough": "A misprint clue: 'frocked' should be 'crocked', which removes the fashion entirely.",
+     "definitionFit": "Someone with a worse limp fits the first half once its misprint is corrected; Charles Trenet's French song about the sea, two words run together, fits the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frocked"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "C",
+     "printed": "F",
+     "at": 16
+    }
    }
   },
   {
@@ -170,6 +676,47 @@
    "length": 5,
    "clue": {
     "text": "Before even a surprise declaration, ruff King (5, two words)"
+   },
+   "solution": "OREER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before even",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a surprise declaration",
+       "at": 12,
+       "gives": "O",
+       "note": "O is an exclamation of surprise, a variant of oh"
+      },
+      {
+       "words": "ruff",
+       "at": 36,
+       "gives": "REE",
+       "note": "the ruff is a wading bird, and its female is called a ree or reeve"
+      },
+      {
+       "words": "King",
+       "at": 41,
+       "gives": "R",
+       "note": "R stands for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the bridge table someone trumps a king before an unexpected bid is made.",
+     "walkthrough": "'Ruff' suggests trumping at cards; here it is a bird, whose female has a name of her own.",
+     "definitionFit": "It is an archaic phrase in which 'or' has its old sense of 'ere', joined to a poetic contraction of 'ever'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruff"
+    }
    }
   },
   {
@@ -183,6 +730,57 @@
    "clue": {
     "text": "Friendly goblin in very Scottish cartoon",
     "enumeration": "5"
+   },
+   "solution": "ANISE",
+   "alteration": {
+    "from": "ANIME",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cartoon",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very Scottish",
+       "at": 19,
+       "gives": "AE",
+       "note": "ae is a Scots word that can mean very"
+      },
+      {
+       "words": "Friendly goblin",
+       "at": 0,
+       "gives": "NIS",
+       "note": "a nis is a brownie or friendly goblin in Scandinavian folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animated film set in the Highlands features a kindly sprite.",
+     "walkthrough": "'Scottish' belongs with 'very', not with 'cartoon'. A misprint clue: the definition is sound, but one letter is entered as S where the word has M.",
+     "definitionFit": "It is the Japanese style of animated film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -196,6 +794,67 @@
    "clue": {
     "text": "Stir crumbs with stale crust in fish dishes?",
     "enumeration": "8"
+   },
+   "solution": "TIRRINES",
+   "alteration": {
+    "from": "TERRINES",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish dishes",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crumbs",
+         "at": 5,
+         "note": "crumbs are what is left when something is broken up, so the letters are broken up too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stir",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "stale crust",
+       "at": 17,
+       "gives": "RINE",
+       "note": "rine is an old spelling of rind, a crust; stale says the word is past its best"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook mixes breadcrumbs from an old loaf into seafood recipes.",
+     "walkthrough": "'Stale' tells you the word for crust is obsolete. A misprint clue: the definition is sound, but one letter is entered as I where the word has E.",
+     "definitionFit": "These are coarse pates, often made with fish, named after the earthenware pots they are cooked in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stale"
+    }
    }
   },
   {
@@ -209,6 +868,68 @@
    "clue": {
     "text": "One venturing in Northern Territory and Niger welcomed by alien",
     "enumeration": "7"
+   },
+   "solution": "ENTRNT",
+   "alteration": {
+    "from": "ENTRANT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One venturing in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "welcomed by",
+       "at": 46,
+       "note": "to welcome someone is to take them in, so one part is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alien",
+       "at": 58,
+       "gives": "ET",
+       "note": "ET is the extraterrestrial of Spielberg's film"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Northern Territory",
+         "at": 17,
+         "gives": "NT",
+         "note": "NT is the abbreviation for Australia's Northern Territory"
+        },
+        {
+         "words": "Niger",
+         "at": 40,
+         "gives": "RN",
+         "note": "RN is the international vehicle registration code for Niger"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer in Australia and West Africa gets a greeting from a visitor from space.",
+     "walkthrough": "The first 'in' belongs to the definition rather than to the place that follows. This is a Letters Latent clue, so the wordplay omits the answer's A.",
+     "definitionFit": "Somebody who goes into a place or a competition is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alien"
+    }
    }
   },
   {
@@ -222,6 +943,67 @@
    "clue": {
     "text": "Rebutted in love, I, painfully eating away …",
     "enumeration": "7"
+   },
+   "solution": "EROSIO",
+   "alteration": {
+    "from": "EROSION",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eating away",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rebutted in",
+       "at": 0,
+       "note": "to rebut is to drive back, so what follows is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "love",
+         "at": 12,
+         "gives": "O",
+         "note": "love is a score of zero in tennis, written O"
+        },
+        {
+         "words": "I",
+         "at": 18
+        },
+        {
+         "words": "painfully",
+         "at": 21,
+         "gives": "SORE",
+         "note": "sore can be an adverb meaning painfully or grievously"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rejected suitor takes sadly to dining alone.",
+     "walkthrough": "'Eating away' sounds like dinner out, but nothing is on the menu. This is a Letters Latent clue, so the wordplay omits the answer's N.",
+     "definitionFit": "It is the gradual wearing down of rock or soil, by water or wind for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eating"
+    }
    }
   },
   {
@@ -235,6 +1017,46 @@
    "clue": {
     "text": "… hurt, I can't bottle up a weep",
     "enumeration": "6"
+   },
+   "solution": "URTICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a weep",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "bottle up",
+       "at": 16,
+       "note": "to bottle up is to keep inside, so the word is contained in the neighbouring text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurt, I can't",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in pain is unable to hold back the tears.",
+     "walkthrough": "A misprint clue: 'weep' should be 'weed', so the crying is a false trail.",
+     "definitionFit": "With 'weep' corrected to 'weed', this is the botanical name of the stinging nettle genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weep"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "P",
+     "at": 31
+    }
    }
   },
   {
@@ -248,6 +1070,48 @@
    "clue": {
     "text": "A giddy girl once I allowed to go",
     "enumeration": "6"
+   },
+   "solution": "ILET",
+   "alteration": {
+    "from": "GIGLET",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A giddy girl once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 18
+      },
+      {
+       "words": "allowed to go",
+       "at": 20,
+       "gives": "LET",
+       "note": "let can mean allowed to go, as in let out or let through"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The narrator recalls a scatterbrained lass whom they released.",
+     "walkthrough": "'Once' marks an old word. This is a Letters Latent clue, so the wordplay omits G at both places where the answer has it.",
+     "definitionFit": "It is an archaic term for a frivolous or flighty young woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -260,6 +1124,53 @@
    "length": 8,
    "clue": {
     "text": "In a tanker you'll need soft, apparently waterproof covering (8, two words)"
+   },
+   "solution": "OILPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waterproof covering",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one part within another"
+      },
+      {
+       "text": "you'll need",
+       "at": 12,
+       "note": "to need something here is to have to include it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tanker",
+       "at": 3,
+       "gives": "OILER",
+       "note": "an oiler is a ship that carries oil"
+      },
+      {
+       "words": "soft, apparently",
+       "at": 24,
+       "gives": "PAP",
+       "note": "pap is soft or mushy food, so it is soft by its nature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to sailors on a supply vessel about packing a gentle-looking raincoat.",
+     "walkthrough": "'Apparently' does no more than qualify 'soft'; it is not a sign that anything is said aloud.",
+     "definitionFit": "Sheets treated with grease or varnish to keep out the wet were once used for wrapping and for windows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -273,6 +1184,52 @@
    "clue": {
     "text": "This and a day is a period of mourning. Love them with wet tears",
     "enumeration": "11"
+   },
+   "solution": "HTEOMEVLEWT",
+   "alteration": {
+    "from": "TWELVEMOETH",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This and a day is a period of mourning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tears",
+       "at": 59,
+       "note": "to tear something is to rip it up, so the letters are pulled apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Love them",
+       "at": 40
+      },
+      {
+       "words": "wet",
+       "at": 55
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bereaved are to be cherished as they cry through the set time of grief.",
+     "walkthrough": "'Tears' here is what you do to paper. A misprint clue: the wordplay gives E where the word has N, and the result is entered backwards in the grid.",
+     "definitionFit": "In folk song a bereaved lover mourns at the grave for a year and a day, using an old word for the year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tears"
+    }
    }
   },
   {
@@ -286,6 +1243,42 @@
    "clue": {
     "text": "One of Finnish stock rarely used command to lower head",
     "enumeration": "4"
+   },
+   "solution": "ESTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Finnish stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "to lower head",
+       "at": 41,
+       "note": "the head is the first letter, which drops to the foot of this down entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rarely used command",
+       "at": 21,
+       "gives": "HEST",
+       "note": "hest is an archaic word for a command, as in behest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Finn seldom uses the order that tells an animal to bow down.",
+     "walkthrough": "Take 'rarely used' with 'command': it marks an old word rather than an unusual order.",
+     "definitionFit": "It names a member of the people of Estonia, whose language is closely related to Finnish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -299,6 +1292,69 @@
    "clue": {
     "text": "Temper's a bit short in road hog",
     "enumeration": "7"
+   },
+   "solution": "LATRINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hog",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "road",
+       "at": 24,
+       "gives": "LANE",
+       "note": "a lane is a small road"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "a bit short",
+         "at": 9,
+         "note": "a bit short means not quite complete, so a letter is lost from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Temper",
+         "at": 0,
+         "gives": "TRIM",
+         "note": "trim has an old sense of humour, disposition or temper"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inconsiderate driver gets irritable at the wheel.",
+     "walkthrough": "'Road hog' wants to stay together, but the two words do separate jobs. A misprint clue: 'hog' should be 'bog'.",
+     "definitionFit": "With 'hog' corrected to 'bog', British slang for a lavatory, this is the camp or barracks kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hog"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "B",
+     "printed": "H",
+     "at": 29
+    }
    }
   },
   {
@@ -312,6 +1368,54 @@
    "clue": {
     "text": "Recipe to infuse cooked ham",
     "enumeration": "5"
+   },
+   "solution": "DRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ham",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to infuse",
+       "at": 7,
+       "note": "to infuse is to pour into, so one part goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cooked",
+       "at": 17,
+       "gives": "DONE",
+       "note": "done means fully cooked"
+      },
+      {
+       "words": "Recipe",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for recipe, Latin for take, on old prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cookery instruction adds flavour to a joint of pork.",
+     "walkthrough": "A misprint clue: 'ham' should be 'hum', so there is no meat in the answer.",
+     "definitionFit": "With 'ham' corrected to 'hum', it is a low continuous sound, such as bees or bagpipes make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ham"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "U",
+     "printed": "A",
+     "at": 25
+    }
    }
   },
   {
@@ -325,6 +1429,65 @@
    "clue": {
     "text": "One, about to tuck into perch, chundered",
     "enumeration": "6"
+   },
+   "solution": "ROARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chundered",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to tuck into",
+       "at": 11,
+       "note": "to tuck something into a place is to put it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perch",
+       "at": 24,
+       "gives": "ROD",
+       "note": "a perch and a rod are the same old measure of length, five and a half yards"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "a can stand for one"
+        },
+        {
+         "words": "about",
+         "at": 5,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner on the point of starting a fish course was sick.",
+     "walkthrough": "'Perch' is a measurement and not a fish. A misprint clue: 'chundered', slang for vomited, should be 'thundered'.",
+     "definitionFit": "With 'chundered' corrected to 'thundered', it means bellowed or made a deep loud noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perch"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "C",
+     "at": 31
+    }
    }
   },
   {
@@ -338,6 +1501,50 @@
    "clue": {
     "text": "They may recommend fillets (elaborate striae)",
     "enumeration": "7"
+   },
+   "solution": "AITERS",
+   "alteration": {
+    "from": "WAITERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may recommend fillets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "elaborate",
+       "at": 28,
+       "note": "elaborate means worked out in intricate detail, so the letters are worked into a new pattern"
+      }
+     ],
+     "parts": [
+      {
+       "words": "striae",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Architects suggest decorative bands with intricate fluting.",
+     "walkthrough": "'Fillets' and 'striae' are both architectural terms, which hides the restaurant. This is a Letters Latent clue, so the wordplay omits the answer's W.",
+     "definitionFit": "Restaurant staff may steer diners towards a steak or a piece of fish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fillets"
+    }
    }
   },
   {
@@ -351,6 +1558,59 @@
    "clue": {
     "text": "Coloured component in say Chicken Tikka Masala is glucoside",
     "enumeration": "7"
+   },
+   "solution": "INDICAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "glucoside",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "say Chicken Tikka Masala",
+       "at": 22,
+       "gives": "INDIAN",
+       "note": "in Britain an Indian is a meal of the kind this curry exemplifies"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "component",
+         "at": 9,
+         "note": "a component is one part of a whole, so take one part of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Coloured",
+         "at": 0,
+         "gives": "C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A food chemist identifies the dye in a popular curry.",
+     "walkthrough": "'Component' is a loose signal for a single letter of 'Coloured'. Chicken tikka masala is a curry that is a favourite in British restaurants.",
+     "definitionFit": "It is a natural compound found in the indigo plant, yielding sugar and the source of the blue dye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "component"
+    }
    }
   },
   {
@@ -364,6 +1624,67 @@
    "clue": {
     "text": "Dorsal surface number with a bit of orthocaine injected",
     "enumeration": "5"
+   },
+   "solution": "NOUM",
+   "alteration": {
+    "from": "NOTUM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dorsal surface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "injected",
+       "at": 47,
+       "note": "to inject is to put into a body, so one part is put into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "number",
+       "at": 15,
+       "gives": "NUM"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 27,
+         "note": "a bit of something is a small part, here the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orthocaine",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's back is deadened with a small dose of local anaesthetic.",
+     "walkthrough": "'Number' hints at something that numbs, but it is the ordinary arithmetical word. This is a Letters Latent clue, so the wordplay omits the answer's T.",
+     "definitionFit": "It is the zoologist's name for the back of an insect's thorax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -377,6 +1698,46 @@
    "clue": {
     "text": "Clumsy? Sheer dead drunk",
     "enumeration": "8"
+   },
+   "solution": "HAMMERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drunk",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Clumsy",
+       "at": 0,
+       "gives": "HAM",
+       "note": "ham can mean clumsy or inexpert, as in ham-fisted"
+      },
+      {
+       "words": "Sheer",
+       "at": 8,
+       "gives": "MERE",
+       "note": "mere can mean sheer or absolute"
+      },
+      {
+       "words": "dead",
+       "at": 14,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is stumbling about because of extreme intoxication.",
+     "walkthrough": "'Dead drunk' is a set phrase, but it splits here. 'Drunk' looks ready to signal an anagram, but it is the definition.",
+     "definitionFit": "It is informal British usage for being very intoxicated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dead"
+    }
    }
   },
   {
@@ -390,6 +1751,67 @@
    "clue": {
     "text": "Raising son amid foreign roaming",
     "enumeration": "9"
+   },
+   "solution": "FOSERING",
+   "alteration": {
+    "from": "FOSTERING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raising",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "amid",
+       "at": 12,
+       "note": "amid means in the middle of, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roaming",
+         "at": 25,
+         "note": "roaming means wandering about, so the letters wander from their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "foreign",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "son",
+       "at": 8,
+       "gives": "S",
+       "note": "S is the genealogical abbreviation for son"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent brings up a boy while travelling overseas.",
+     "walkthrough": "In a down clue 'Raising' could signal an upward reading, but it is the definition. This is a Letters Latent clue, so the wordplay omits the answer's T.",
+     "definitionFit": "Both words describe bringing up a child, especially one who is not your own."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roaming"
+    }
    }
   },
   {
@@ -403,6 +1825,72 @@
    "clue": {
     "text": "Endless criticism follows TV communication with hidden message",
     "enumeration": "9"
+   },
+   "solution": "TELESTIC",
+   "alteration": {
+    "from": "TELESTICH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "communication with hidden message",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 18,
+       "note": "follows says that one part comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "TV",
+       "at": 26,
+       "gives": "TELE",
+       "note": "tele is an informal British short form of television"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Endless",
+         "at": 0,
+         "note": "endless means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "criticism",
+         "at": 8,
+         "gives": "STICK",
+         "note": "stick is informal British English for criticism or abuse"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broadcast with a subliminal message draws constant complaints.",
+     "walkthrough": "'TV communication' is no unit: 'communication' starts the definition. This is a Letters Latent clue, so the wordplay omits the answer's H.",
+     "definitionFit": "It is a poem or passage in which the final letters of the lines spell out a word or name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Endless"
+    }
    }
   },
   {
@@ -416,6 +1904,55 @@
    "clue": {
     "text": "Mysterious secretion, complex but not new",
     "enumeration": "8"
+   },
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mysterious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "complex",
+       "at": 22,
+       "note": "complex means intricate or tangled, so the letters are tangled up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not",
+         "at": 30,
+         "note": "but not excludes something, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "secretion",
+         "at": 11
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Doctors are baffled by an intricate bodily fluid they have seen before.",
+     "walkthrough": "'Mysterious' looks as if it describes the 'secretion', but it stands on its own as the definition.",
+     "definitionFit": "Both describe knowledge that is obscure and understood only by a small inner circle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "secretion"
+    }
    }
   },
   {
@@ -429,6 +1966,56 @@
    "clue": {
     "text": "Wrongly arrested, almost nicked",
     "enumeration": "7"
+   },
+   "solution": "SERRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "nicked",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly means not in the right way, so the letters are not in the right order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 18,
+         "note": "almost means not quite all, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "arrested",
+         "at": 8
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An innocent person came close to being taken in by the police.",
+     "walkthrough": "'Nicked' is British slang for arrested, which makes the clue seem to repeat itself; the answer uses a different sense.",
+     "definitionFit": "A saw-toothed edge has notches, or little cuts, all along it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nicked"
+    }
    }
   },
   {
@@ -442,6 +2029,71 @@
    "clue": {
     "text": "Fail to spot an unfilled pasty? It shouldn't pass quality control",
     "enumeration": "8"
+   },
+   "solution": "MISSAPE",
+   "alteration": {
+    "from": "MISSHAPE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It shouldn't pass quality control",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fail to spot",
+       "at": 0,
+       "gives": "MISS",
+       "note": "to miss something is to fail to notice it"
+      },
+      {
+       "words": "an",
+       "at": 13,
+       "gives": "A",
+       "note": "an and a are forms of the same indefinite article"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfilled",
+         "at": 16,
+         "note": "unfilled means with nothing inside, so the middle is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pasty",
+         "at": 25,
+         "gives": "PIE",
+         "note": "a pasty is a kind of small pie"
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bakery inspector overlooks a pastry that has been made with nothing inside.",
+     "walkthrough": "The 'It' is not the empty pasty but any badly made product. This is a Letters Latent clue, so the wordplay omits the answer's H.",
+     "definitionFit": "A badly formed item, such as a deformed chocolate, is rejected at the factory or sold off cheaply."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unfilled"
+    }
    }
   },
   {
@@ -455,6 +2107,44 @@
    "clue": {
     "text": "Provisional, fighting fit",
     "enumeration": "7"
+   },
+   "solution": "INTRIM",
+   "alteration": {
+    "from": "INTERIM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provisional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN TRIM",
+     "parts": [
+      {
+       "words": "fighting fit",
+       "at": 13,
+       "note": "someone in good physical condition may be said to be ..."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the Provisional IRA is in peak condition.",
+     "walkthrough": "'Provisional' next to 'fighting' suggests the IRA; it is the ordinary adjective. This is a Letters Latent clue, so the wordplay omits the answer's E.",
+     "definitionFit": "Both describe an arrangement that is temporary until a permanent one is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Provisional"
+    }
    }
   },
   {
@@ -468,6 +2158,53 @@
    "clue": {
     "text": "Rear young pig, a wriggler, small",
     "enumeration": "6"
+   },
+   "solution": "LEETLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rear",
+       "at": 0,
+       "note": "the rear is the back, so the run is read from the back"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "young pig",
+         "at": 5,
+         "gives": "ELT",
+         "note": "an elt is a dialect word for a young sow"
+        },
+        {
+         "words": "a wriggler",
+         "at": 16,
+         "gives": "EEL",
+         "note": "an eel is a fish known for wriggling"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is told to bring up a tiny squirming piglet.",
+     "walkthrough": "'Rear' reads as a farmer's instruction to bring up the animal; it is a direction for reading.",
+     "definitionFit": "It is a jocular lengthened pronunciation of 'little'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rear"
+    }
    }
   },
   {
@@ -481,6 +2218,65 @@
    "clue": {
     "text": "Injection of coke, all in lines",
     "enumeration": "5"
+   },
+   "solution": "LOCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Injection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one part within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lines",
+       "at": 26,
+       "gives": "LL",
+       "note": "L is the abbreviation for line, so two of them make lines"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "of",
+         "at": 10,
+         "gives": "O",
+         "note": "o' is a short form of of"
+        },
+        {
+         "words": "coke",
+         "at": 13,
+         "gives": "C",
+         "note": "C is slang for cocaine"
+        },
+        {
+         "words": "all",
+         "at": 19,
+         "gives": "A",
+         "note": "a' is the Scots form of all"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug user takes cocaine by the needle and also by snorting.",
+     "walkthrough": "'Lines' suggests cocaine laid out for snorting; here it is simply the abbreviation, twice over.",
+     "definitionFit": "It is short for an anaesthetic given by needle to numb one part of the body, as at the dentist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -494,6 +2290,38 @@
    "clue": {
     "text": "Sorrow no more, take refuge in wine …",
     "enumeration": "4"
+   },
+   "solution": "TNET",
+   "alteration": {
+    "from": "TENT",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sorrow no more",
+      "at": 0,
+      "meaning": "an obsolete word for grief, with 'no more' marking it as out of use"
+     },
+     {
+      "text": "take refuge in wine",
+      "at": 16,
+      "meaning": "to lodge under canvas, and also a deep red Spanish wine: both senses share one spelling"
+     }
+    ],
+    "explanation": {
+     "surface": "The heartbroken are told to stop grieving and turn to drink.",
+     "walkthrough": "A misprint clue: the word for sorrow is TENE, and its last E is entered as T, the form the second half gives. The result is then entered backwards.",
+     "definitionFit": "Tene is an old spelling of teen, meaning grief, here with its last letter misprinted; camping under canvas and a red Spanish wine give the misprinted form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "more"
+    }
    }
   },
   {
@@ -507,6 +2335,52 @@
    "clue": {
     "text": "… or in this road trip with top fully down?",
     "enumeration": "5"
+   },
+   "solution": "OURT",
+   "alteration": {
+    "from": "YOURT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in this",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "with top fully down",
+       "at": 23,
+       "note": "the top letter of a down entry drops all the way to the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "road trip",
+       "at": 13,
+       "gives": "TOUR",
+       "note": "a tour may be a journey by road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holiday drive in an open-topped convertible is another way to forget your sorrows.",
+     "walkthrough": "The clue runs on from its neighbour, so 'this' is somewhere to take refuge. This is a Letters Latent clue, so the wordplay omits the answer's Y.",
+     "definitionFit": "Carrying on 'take refuge' from the previous clue, this is the felt-covered home of Central Asian nomads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
    }
   }
  ]
