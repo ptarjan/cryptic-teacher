@@ -137,7 +137,7 @@ check("and a clue there runs the way typed", not why and next(e for e in sloped[
 across, down = list(TEXT)[:3], list(TEXT)[3:]
 p, why = laid("# ACROSS\n" + "\n".join(map(line, across)) + "\n#> Coded word  QRST\n# DOWN\n" + "\n".join(map(line, down)))
 check("a line under a group is its foot, on a page plain but for it", not why and p["clueGroups"] == [
-    {"heading": "ACROSS", "lights": across, "foot": "Coded word QRST"}, {"heading": "DOWN", "lights": down}], (p, why))
+    {"heading": "ACROSS", "lights": across, "foot": "Coded word QRST"}, {"heading": "DOWN", "lights": down}])
 check("one before any clue, a second under one group, and one beside a label across both columns hold the page", all(
     say in str(laid(text)[1]) for say, text in (("under no clue", "#> Code\n" + PLAIN), ("a second", PLAIN + "\n#> One\n#> Two"),
                                                 ("lines under its groups", PLAIN + "\n#> One\n# Anag. 21 [both columns]"))))

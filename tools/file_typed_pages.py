@@ -7864,7 +7864,7 @@ def main(argv=None):
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
             if not why:  # a light an answer takes that has its own clue is an answer of its own too
                 named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
-                                    filled if numbered else cells)
+                                    {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})
                 for e in puzzle["entries"]:
                     if held_copies.light_of(e) in named:
                         e["selfClued"] = named[held_copies.light_of(e)]
