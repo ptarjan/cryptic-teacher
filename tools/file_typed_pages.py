@@ -5121,7 +5121,7 @@ def lost_print(puzzle, typings, preamble, silent=()):
             elif marks_said(text) - marks_said(f"{names[light]} {filed[light]} {paired_head(light, filed)}"):
                 marks.add(light)
     # a label two typings set, still on the filed words of a clue that the puzzle links to nothing
-    unlinked = {k for e in puzzle["entries"] if not e.get("group") and not e.get("alsoLeads") and len(set(labelled(
+    unlinked = {k for e in puzzle["entries"] if not (e.get("group") or e["clue"].get("group") or e.get("alsoLeads")) and len(set(labelled(
         k := f"{e['number']}-{e['direction']}", filed[k]))) > 1 and sum(bool(labelled(k, t.get(k, ("",))[0])) for t in typings.values()) > 1}
     why = [f"{name} {sorted(found)}" for name, found in (("labels that link no light:", unlinked), ("marks or labels not carried on", marks),
                                                          ("typed lines filed nowhere:", lines),
