@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+# tools/typed_forms.py: the names, headings, running text, verse, italics and figures a reader types with a page's clues come
+# off its files, which are then plain, and go on the puzzle; two readers must type each alike.
+import sys
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+from _check import plain as check, fails
+
+import file_typed_pages
+import typed_dry_run
+import typed_forms
+
+EDGES = {"top": {"labels": ["A", "B", "C"]}, "left": {"labels": ["1", "2", "3"]}}
+OPEN = "...\n...\n...\n"  # lights 1, 4, 5 across and 1, 2, 3 down
+TEXT = {"1-across": "Cold dish left in lake", "4-across": "Old king", "5-across": "Bird on the wall",
+        "1-down": "Horse seen", "2-down": "River runs", "3-down": "Poet wrote"}
+
+
+def line(light, name="", text=None):
+    number, way = light.split("-")
+    return f"{way[0].upper()} {number} {name}{text or TEXT[light]} (3)"
+
+
+PLAIN = "\n".join(map(line, TEXT))
+
+
+def page(*readers, edges=None, one_reader=False):
+    """(each reader's plain <id>.txt, the forms, why) of a page whose readers typed `readers`, {file's end: text} each."""
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {}
+        for k, files in enumerate(readers):
+            folders[f"r{k}"] = Path(tmp, "typed", f"r{k}")
+            folders[f"r{k}"].mkdir(parents=True)
+            for end, text in {".grid": OPEN, **files}.items():
+                (folders[f"r{k}"] / f"listener-0{end}").write_text(text, encoding="utf-8")
+        faults = typed_dry_run.faults_of(Path(tmp, "typed"))
+        check(f"the dry run takes what is typed: {faults}", not faults)
+        out, forms, why = typed_forms.taken(folders, "listener-0", Path(tmp, "plain"), edges, one_reader)
+        return [(d / "listener-0.txt").read_text(encoding="utf-8").strip() for d in out.values()
+                if (d / "listener-0.txt").exists()], forms, why
+
+
+def puzzle(**keys):
+    return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t, "enumeration": "3"}}
+                        for k, t in TEXT.items()], **keys}
+
+
+def laid(text, edges=None, **keys):
+    """(the puzzle, why) of a page two readers typed as `text`, whose files must come out plain."""
+    plain, forms, why = page({".txt": text}, {".txt": text}, edges=edges)
+    if why:
+        return None, why
+    check("the files are left plain", all(sorted(t.splitlines()) == sorted(PLAIN.splitlines()) for t in plain))
+    p = puzzle(**keys)
+    return p, typed_forms.lay(p, forms)
+
+
+def clue(p, light):
+    return next(e for e in p["entries"] if f"{e['number']}-{e['direction']}" == light)
+
+
+check("a plain page has no forms and keeps its files", page({".txt": PLAIN}, {".txt": PLAIN})[1:] == ({}, None))
+
+# --- names ---
+p, why = laid("\n".join(line(k, {"4-across": "[4-5] ", "2-down": "[2U] ", "3-down": "[3 back] "}.get(k, "")) for k in TEXT))
+check("a name typed with its number is the light's label", not why and [e.get("label") for e in p["entries"]] == [
+    None, "4-5", None, None, "2U", "3 back"])
+check("a name of another number, and the marks typed in brackets before, stay in the words", all(
+    page({".txt": line("4-across", mark)}, {".txt": line("4-across", mark)})[1] == {} for mark in ("[9-6] ", "[R] ", "[U-4] ")))
+check("a name one of two readers types holds the page",
+      "do not type the name of 4-across alike" in str(page({".txt": PLAIN.replace("A 4 ", "A 4 [4-5] ")}, {".txt": PLAIN})[2]))
+linked = "A 4 [4-5] (4, 5) Old king (3)"
+check("a name leaves a link as typed", page({".txt": linked}, {".txt": linked})[0][0] == "A 4 (4, 5) Old king (3)")
+
+# --- lights named by their squares ---
+squares = "\n".join(f"{way} [{name}] {TEXT[k]} (3)" for (way, name), k in zip(
+    [("A", "A1"), ("A", "A2"), ("A", "A3"), ("D", "A1"), ("D", "B1"), ("D", "C1")], TEXT))
+p, why = laid(squares, EDGES)
+check("a light named by its square is found on the grid, and the page prints no numbers",
+      not why and p["noNumbers"] and [e["label"] for e in p["entries"]] == ["A1", "A2", "A3", "A1", "B1", "C1"])
+check("with no names along the edges, or no light at the square, the page is held",
+      "edgeLabels" in str(laid(squares)[1]) and "no across light" in str(laid(squares.replace("A [A2]", "A [B2]"), EDGES)[1]))
+
+# --- headings and order ---
+order = ["3-down", "1-across", "4-across", "5-across", "1-down", "2-down"]
+p, why = laid("# DIAGONALS\n" + "\n".join(map(line, order[:2])) + "\n# STRAIGHT CLUES\n" + "\n".join(map(line, order[2:])))
+check("headings are the clues' groups, in the page's order", not why and p["clueGroups"] == [
+    {"heading": "DIAGONALS", "lights": order[:2]}, {"heading": "STRAIGHT CLUES", "lights": order[2:]}])
+p, why = laid("# ACROSS\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# DOWN\n" + "\n".join(map(line, list(TEXT)[3:])))
+check("a plain Across and Down is none", not why and "clueGroups" not in p)
+check("a heading over nothing holds the page", "no clue line" in str(laid(PLAIN + "\n# MORE")[1]))
+bare = puzzle()
+clue(bare, "5-across")["clue"] = {"missing": True}
+clue(bare, "4-across")["group"] = ["4-across", "5-across"]
+why = typed_forms.lay_groups(bare, [(None, ["3-down", "4-across", "1-across", "1-down", "2-down"])])
+check("a light with no clue line stands after the one it is linked to",
+      not why and bare["clueGroups"] == [{"lights": ["3-down", "4-across", "5-across", "1-across", "1-down", "2-down"]}])
+check("headings that differ from the table's hold the page", "listener_headings_eye" in str(
+    laid("# ONE\n" + PLAIN, clueGroups=[{"heading": "TWO", "lights": list(TEXT)}])[1]))
+check("a heading of diagonals says lights run aslant", typed_forms.aslant({"groups": [("DIAGONALS", [])]})
+      and not typed_forms.aslant({"groups": [("ACROSS", []), (None, [])]}) and not typed_forms.aslant(None))
+GRID, AT = ["...", "...", "..."], {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (1, 1): 6, (2, 0): 5}
+typed = {**{k: (t, "3") for k, t in TEXT.items()}, "6-across": ("(6SE) Ship", "2")}
+sloped, why = file_typed_pages.line_puzzle(GRID, AT, {k: {"text": t, "enumeration": n} for k, (t, n) in typed.items()}, "", typed,
+                                           {"6-across": (6, "SE")})
+check("and a clue there runs the way typed", not why and next(e for e in sloped["entries"] if e["number"] == 6) == {
+    "number": 6, "direction": "across", "label": "6SE", "position": {"x": 1, "y": 1}, "length": 2,
+    "cells": [{"x": 1, "y": 1}, {"x": 2, "y": 2}], "clue": {"text": "Ship", "enumeration": "2"}, "solution": None})
+
+# --- running text, verse, italics ---
+p, why = laid("## running text\n" + PLAIN)
+check("running text in number order needs no groups", not why and p["runningClues"] and "clueGroups" not in p)
+verse = {"3-down": "Poet / wrote", "1-across": "Cold dish _left_ in lake"}
+p, why = laid("## verse\n" + "\n".join(line(k, "", verse.get(k)) + {"3-down": " //", "4-across": " /"}.get(k, "") for k in order))
+check("verse keeps its order and its line ends", not why and p["clueGroups"] == [{"lights": order}]
+      and clue(p, "3-down")["clue"]["breaks"] == [4, 10, 10] and clue(p, "4-across")["clue"]["breaks"] == [8])
+check("words between underscores are in italics", clue(p, "1-across")["clue"]["italics"] == [{"at": 10, "length": 4}])
+check("a stroke outside verse is the clue's own", page({".txt": "A 1 This / that (3)"}, {".txt": "A 1 This / that (3)"})[1] == {})
+check("a clue all in italics is so with its marks", typed_forms.placed_italics("'Who, me?'", [(5, 0)]) == [{"at": 0, "length": 10}])
+check("a line end stands before a quote mark that opens the next line", typed_forms.placed_ends("He said 'Go on'", [4]) == [7])
+moved = puzzle()
+clue(moved, "3-down")["clue"]["text"] = "Poet wrote badly"
+_, forms, _ = page(*[{".txt": "## verse\n" + line("3-down", "", "Poet / wrote")}] * 2)
+check("a line end in words that were filed otherwise holds the page", "do not fit" in str(typed_forms.lay(moved, forms)))
+one = "## running text\n= It ran on (3) and on, no clue told from the next."
+_, forms, why = page(*[{".txt": "", ".loose": one}] * 2)
+p = puzzle(looseClues=True, offGrid=[{"noAnswer": True, "clue": {"text": one.split("= ")[1]}}])
+check("a text that does not part its clues is one running line", not why and not typed_forms.lay(p, forms) and p["runningClues"])
+
+# --- figures ---
+FIGURES = "# code CODE SQUARE\ntop: 1 2 3\nP L .\n. I/J .\n# piece 4\n. .\n- 7\n"
+_, forms, why = page(*[{".txt": PLAIN, ".figures": FIGURES}] * 2)
+check("figures are read as typed", not why and forms["figures"] == [
+    {"kind": "code", "name": "CODE SQUARE", "rows": [["P", "L", ""], ["", "I/J", ""]], "edges": {"top": ["1", "2", "3"]}},
+    {"kind": "piece", "name": "4", "rows": [["", ""], ["-", "7"]]}])
+check("one reader alone, or two that differ, hold the page", all(why for why in (
+    page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN})[2],
+    page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN, ".figures": FIGURES.replace("7", "8")})[2])))
+check("one reader is taken where the run takes one", not page({".txt": PLAIN, ".figures": FIGURES}, one_reader=True)[2])
+check("a figure that is none holds the page", "piece is squares that join" in str(
+    page(*[{".txt": PLAIN, ".figures": "# piece 1\n. -\n- .\n"}] * 2)[2]))
+with tempfile.TemporaryDirectory() as tmp:
+    for name in ("a", "b"):
+        Path(tmp, name).mkdir()
+        Path(tmp, name, "listener-1.figures").write_text(FIGURES)
+        Path(tmp, name, "listener-2.txt").write_text(PLAIN)
+    check("figures alone are a page too", {k: sorted(v) for k, v in file_typed_pages.readers_of(Path(tmp)).items()} == {
+        "listener-1": ["a", "b"], "listener-2": ["a", "b"]})
+
+check("a mark a clue's label carries is not lost", file_typed_pages.lost_print(
+    {"entries": [{"number": 6, "direction": "down", "label": "6U", "clue": {"text": "A dimwit"}}]},
+    {"one": {"6-down": ("(6U) A dimwit", "5")}}, None) is None)
+
+sys.exit(1 if fails else 0)

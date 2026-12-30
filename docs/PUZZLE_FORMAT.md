@@ -970,6 +970,14 @@ tree.
   the names along its sides. `{"kind": "piece", "name": "4", "rows": [["", ""], ["-", "7"]]}` is a jigsaw piece laid out as
   printed: `"-"` is no square, `""` an empty one, `"7"` one with a number in it, and `name` a number or letter printed by the
   piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`).
+- How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
+  the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
+  after it, `# DIAGONALS`; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
+  verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
+  and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
+  of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE` or `# piece 4`, then its rows, squares
+  apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`. An `<id>.figures` alone, with `--replace`,
+  puts its figures on a puzzle already filed.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed.

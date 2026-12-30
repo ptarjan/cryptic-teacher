@@ -87,6 +87,8 @@ def loose_misfit(preamble, lines, sizes):
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
     one for each unclued light it counts; a count it gives of the lines is theirs; and each line's own count, printed on
     every line or on none, is the length of a light, all the lights where none is unclued."""
+    if len(lines) == 1 and lines[0].get("noAnswer"):
+        return None  # the clues in one running text, which does not say how many they are
     text = " ".join(str(preamble or "").split())
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
     if long := {number(g) for m in UNCLUED_LONG.finditer(text) for g in m.groups() if g}:

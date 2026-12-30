@@ -1,0 +1,333 @@
+"""How a reader types what a page prints about its clues beside their words, and how it is put on the puzzle.
+
+file_typed_pages.py reads plain clue lines, "A 1 the clue (5)". Everything here is taken off a page's typed files first
+(taken), so that every gate there judges a plain page, and laid on the finished puzzle after (lay). Two readers must type each
+alike. In <id>.txt:
+
+    A 3 [3-7] the clue (5)     the number as the page prints it, where it prints more than the number: [6U], [B12], [12 back].
+                               A link is still typed as one: "A 3 [3-7] (3, 7) the clue"
+    A [B3] the clue (5)        a page that names its lights by squares and prints no numbers: the light's first square, by the
+                               names along the grid's edges (an `edgeLabels` row of data/listener_shape_eye.tsv)
+    # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
+    ## running text            the clues are one text on the page, typed a clue a line in the page's order
+    ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
+    the _Times_ (5)            words in italics
+
+<id>.loose takes the "##" lines, the line ends and the italics too. A text that does not say where one clue ends and the
+next begins is one "= " line there under "## running text", and <id>.txt is empty.
+
+<id>.figures is what the page prints beside its grid, a figure under each "#", its squares apart by spaces: "." an empty
+square, "-" none, anything else what is printed in it.
+
+    # code CODE SQUARE         a code or Playfair square and its title, if any
+    top: 1 2 3                 what is printed along a side, if anything
+    P L .
+    # piece 4                  a jigsaw piece, as it lies on the page, and the number or letter by it, if any
+    . .
+    - 7
+"""
+import collections
+import re
+
+import enumeration
+import file_held_copies as held_copies
+import puzzle_integrity
+from groups import entry_id
+
+SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
+HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
+#: A clue line with the name the page gives its light, after our number for it or in its place.
+NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
+LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
+LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
+LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
+ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
+#: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
+ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
+WAYS = {"A": "across", "D": "down"}
+SIDES = ("top", "right", "bottom", "left")
+FIGURE = re.compile(r"^#\s*(code|piece)\b\s*(.*?)\s*$", re.IGNORECASE)
+SIDE = re.compile(r"^(top|right|bottom|left):\s*(\S.*)$", re.IGNORECASE)
+
+
+def squashed(text):
+    """The letters and digits of `text` alone."""
+    return "".join(ch for ch in (text or "").lower() if ch.isalnum())
+
+
+def uncounted(text):
+    """`text` without its line ends and the count after its last word."""
+    text = held_copies.RUN_ON.sub(r" \2 \1", " ".join(LINE_END.sub(" ", text).split()))
+    bare = held_copies.COUNT.sub("", text)
+    return bare if bare != text else enumeration.split(text)[0] or text
+
+
+def left(text):
+    """How many letters and digits `text` still has before its count: where a place in a clue is, whatever label or quote
+    mark the filing takes off its front."""
+    return len(squashed(uncounted(text)))
+
+
+def notation(text, verse):
+    """(`text` plain, the letters left after each of its line ends, [(letters left at the start, at the end)] of its
+    italics)."""
+    ends = [left(text[m.end():]) for m in LINE_END.finditer(text) for _ in m[1]] if verse else []
+    italics = [(left(text[m.start(1):]), left(text[m.end(1):])) for m in ITALIC.finditer(text)]
+    plain = ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text)
+    return " ".join(plain.split()), ends, italics
+
+
+def starts_at(rows, square, way):
+    """The number the grid `rows` gives the light that runs `way` from `square` (x, y), or None."""
+    import reconstruct_grid
+    return next((n for (n, d), cells in reconstruct_grid.light_cells(rows).items()
+                 if d == way and cells[0] == (square[1], square[0])), None)
+
+
+def read_clues(text, rows=None, edges=None):
+    """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
+    `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares."""
+    found, plain, order, groups, setting, words = {}, [], [], [[None, []]], None, {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if m := SETTING.match(line):
+            found["setting"] = setting = m[1].lower()
+            continue
+        if m := HEADING.match(line):
+            groups.append([m[1], []])
+            continue
+        if m := NAMED.match(line):
+            way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
+            if number and puzzle_integrity.number_label(int(number), name):
+                line = f"{way} {number} {said}"
+                found["name", f"{int(number)}-{WAYS[way]}"] = name
+            elif not number:
+                if not (rows and edges):
+                    return None, None, (f"a light named {name}, and no grid typed or no two alike `edgeLabels` rows of "
+                                        "listener_shape_eye.tsv to find it by")
+                square = puzzle_integrity.square_named(edges, name)
+                if not square or not (at := starts_at(rows, square, WAYS[way])):
+                    return None, None, f"no {WAYS[way]} light of the typed grid starts at {name}"
+                line = f"{way} {at} {said}"
+                found["name", f"{at}-{WAYS[way]}"] = name
+                found["unnumbered"] = True
+        if m := LINE.match(line):
+            light = f"{int(m[2])}-{WAYS[m[1]]}"
+            said, ends, italics = notation(m[3], setting == "verse")
+            if ends or italics:
+                line = f"{m[1]} {m[2]} {said}"
+            found.update({(what, light): value for what, value in (("ends", ends), ("italics", italics)) if value})
+            words[light] = squashed(uncounted(said))
+            order.append(light)
+            groups[-1][1].append(light)
+        plain.append(line)
+    if len(groups) > 1 and not all(lights for _, lights in groups[1:]):
+        return None, None, "a heading over no clue line"
+    if order and (setting or len(groups) > 1):
+        found["groups"] = [g for g in groups if g[1]]
+    return plain, found, words
+
+
+def read_loose(text):
+    """(the plain lines of a reader's <id>.loose, {what: value} of the forms it types)."""
+    found, plain, setting, at = {}, [], None, 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if m := SETTING.match(line):
+            found["setting"] = setting = m[1].lower()
+            continue
+        if m := LOOSE.match(line):
+            at += 1
+            said, ends, italics = notation(m[2], setting == "verse")
+            if ends or italics:
+                line = m[1] + said
+            found.update({(what, at): value for what, value in (("ends", ends), ("italics", italics)) if value})
+        plain.append(line)
+    return plain, found
+
+
+def read_figures(text):
+    """(the `figures` of a reader's file, None), or (None, why)."""
+    out = []
+    for line in filter(None, map(str.strip, text.splitlines())):
+        if m := FIGURE.match(line):
+            out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
+        elif not out:
+            return None, f"a line under no \"# code\" or \"# piece\": {line[:60]!r}"
+        elif m := SIDE.match(line):
+            out[-1].setdefault("edges", {})[m[1].lower()] = m[2].split()
+        else:
+            out[-1]["rows"].append(["" if s == "." else s for s in line.split()])
+    if not all(f["rows"] for f in out):
+        return None, "a figure with no squares"
+    for figure in out:
+        if "edges" in figure:
+            figure["edges"] = {side: figure["edges"][side] for side in SIDES if side in figure["edges"]}
+    why = puzzle_integrity.figure_faults({"figures": out})
+    return (None, why[0]) if why else (out, None)
+
+
+def agreed(typings, one_reader):
+    """({what: value} that two or more of `typings`, and more than half, hold alike, None), or (None, why). With
+    `one_reader` one alone is taken."""
+    out = {}
+    for what in dict.fromkeys(k for t in typings for k in t):
+        said = [t.get(what) for t in typings]
+        best = max(said, key=said.count)
+        if said.count(best) * 2 <= len(said) or len(said) < 2 and not one_reader:
+            name = " of ".join(map(str, what)) if isinstance(what, tuple) else what
+            return None, f"the readers do not type the {name} alike"
+        if best is not None:
+            out[what] = best
+    return out, None
+
+
+def taken(folders, stem, into, edges=None, one_reader=False):
+    """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
+    Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
+    `edgeLabels`."""
+    sources, plain, clues, loose, figures, words = {}, {}, [], [], [], collections.defaultdict(set)
+    for name, folder in folders.items():
+        files = {p.name[len(stem):]: p for p in folder.glob(f"{stem}.*")}
+        sources[name] = files
+        if (path := files.get(".txt")) and (text := path.read_text(encoding="utf-8")).strip() and "CUT" not in text:
+            rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
+            lines, found, why = read_clues(text, rows, edges)
+            if lines is None:
+                return folders, None, f"held: {name}: {why}"
+            clues.append(found)
+            plain[name, ".txt"] = lines
+            for light, said in why.items():
+                words[light].add(said)
+        if path := files.get(".loose"):
+            lines, found = read_loose(path.read_text(encoding="utf-8"))
+            loose.append(found)
+            plain[name, ".loose"] = lines
+        if path := files.get(".figures"):
+            found, why = read_figures(path.read_text(encoding="utf-8"))
+            if why:
+                return folders, None, f"held: {name}: .figures: {why}"
+            figures.append({"figures": found})
+    if not any((*clues, *loose, *figures)):
+        return folders, {}, None
+    forms = {}
+    for typings in (clues, loose, figures):
+        got, why = agreed(typings, one_reader)
+        if why:
+            return folders, None, f"held: {why}"
+        forms.update(got)
+    out = {}
+    for name, files in sources.items():
+        out[name] = into / str(name)
+        out[name].mkdir(parents=True, exist_ok=True)
+        for end, path in files.items():
+            if (name, end) in plain:
+                (out[name] / path.name).write_text("\n".join(plain[name, end]) + "\n", encoding="utf-8")
+            elif end != ".figures":
+                (out[name] / path.name).write_bytes(path.read_bytes())
+    return out, {**forms, "words": dict(words)}, None
+
+
+def aslant(forms):
+    """Whether a heading of the page says the lights under it run aslant."""
+    return any(ASLANT.search(heading or "") for heading, _ in (forms or {}).get("groups") or ())
+
+
+def letter_at(text, count):
+    """Where in `text` its last `count` letters and digits begin; its length for none."""
+    at = len(text)
+    while count and at:
+        at -= 1
+        count -= text[at].isalnum()
+    return at
+
+
+def placed_ends(text, ends):
+    """`ends`, the letters left after each line end, as `breaks` of the clue `text`: the last space before that letter."""
+    return [len(text) if not n else text.rfind(" ", 0, letter_at(text, n)) for n in ends]
+
+
+def placed_italics(text, spans):
+    """`spans`, the letters left where words in italics begin and end, as `italics` of the clue `text`. A clue in italics
+    from its first letter to its last is so with the marks round them."""
+    out = []
+    for start, end in spans:
+        a, b = letter_at(text, start), letter_at(text, end)
+        while b > a and not text[b - 1].isalnum():
+            b -= 1
+        if start == len(squashed(text)) and not end:
+            a, b = 0, len(text)
+        out.append({"at": a, "length": b - a})
+    return out
+
+
+def lay(puzzle, forms):
+    """Put the `forms` taken() found on `puzzle`; why the page is held, or None."""
+    if not forms:
+        return None
+    entries = {entry_id(e): e for e in puzzle["entries"]}
+    said = {k: squashed((e.get("clue") or {}).get("text")) for k, e in entries.items()}
+
+    def entry_of(light):
+        """The light whose clue is the one typed under `light`: on a page whose numbers are not the grid's it has another
+        id here."""
+        typed = forms["words"].get(light) or ()
+        holds = [k for k, words in said.items() if words and any(t.endswith(words) for t in typed)]
+        return holds[0] if len(holds) == 1 else light if light in entries and (light in holds or not holds) else None
+
+    for what, value in forms.items():
+        if not isinstance(what, tuple):
+            continue
+        what, where = what
+        if isinstance(where, int):
+            lines = puzzle.get("offGrid") or []
+            item = lines[where - 1] if where <= len(lines) else None
+        else:
+            item = entries.get(entry_of(where))
+        if item is None:
+            return f"held: the {what} typed at {where} is of no clue of the puzzle"
+        if what == "name":
+            item["label"] = value
+            continue
+        text = item["clue"].get("text") or ""
+        typed = forms["words"].get(where, ())
+        if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(squashed(text)):
+            return f"held: the {what} typed at {where} do not fit its words as filed"
+        item["clue"]["breaks" if what == "ends" else what] = (placed_ends if what == "ends" else placed_italics)(text, value)
+    if "setting" in forms:
+        puzzle["runningClues"] = True
+    if "unnumbered" in forms:
+        puzzle["noNumbers"] = True
+    if "figures" in forms:
+        puzzle["figures"] = forms["figures"]
+    return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()])
+
+
+def lay_groups(puzzle, groups):
+    """Put the clues' headings and order, `groups` [(heading or None, [light id])], on `puzzle` as `clueGroups`, unless they
+    are the plain Across and Down by number. A light the page prints no clue line for stands after the light it is linked to,
+    or last. Why the page is held, or None."""
+    if not groups:
+        return None
+    if any(light is None for _, lights in groups for light in lights):
+        return "held: the page's order names a clue that is of no light of the puzzle"
+    lights = [entry_id(e) for e in puzzle["entries"]]
+    listed = {light for _, under in groups for light in under}
+    heads = {tail: entry_id(e) for e in puzzle["entries"] for tail in (e.get("group") or ())[1:]}
+    for light in lights:
+        if light not in listed:
+            under = next((under for _, under in groups if heads.get(light) in under), None)
+            if under is None:
+                groups[-1][1].append(light)
+            else:
+                under.insert(under.index(heads[light]) + 1, light)
+    by_number = [(way, sorted((k for k in lights if k.endswith(way)), key=lambda k: int(k.split("-")[0]))) for way in WAYS.values()]
+    if [under for _, under in groups] == [ids for _, ids in by_number if ids] \
+            and [(h or "").strip(" .:").lower() for h, _ in groups] == [way for way, ids in by_number if ids] \
+            or [tuple(g) for g in groups] == [(None, [k for _, ids in by_number for k in ids])]:
+        return None
+    laid = [{**({"heading": heading} if heading else {}), "lights": under} for heading, under in groups]
+    if puzzle.get("clueGroups", laid) != laid:
+        return "held: the headings typed are not those of data/listener_headings_eye.tsv"
+    puzzle["clueGroups"] = laid
+    return None

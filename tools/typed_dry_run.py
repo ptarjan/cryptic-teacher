@@ -62,7 +62,8 @@ MARKUP = re.compile(r"</?[A-Za-z][\w-]*(?:\s[^<>]*)?/?>|&(?:#\d+|[a-z]{2,8});|ht
 
 def _clue_line(line):
     import file_held_copies as held
-    return line.startswith("CUT") or held.TYPED.match(held.apart(line)) or held.BARE.match(line)
+    import typed_forms as forms
+    return line.startswith("CUT") or any(p.match(line) for p in (forms.SETTING, forms.HEADING, forms.NAMED)) or held.TYPED.match(held.apart(line)) or held.BARE.match(line)
 
 
 def _note(lines):
@@ -82,7 +83,8 @@ FORMS = {
     ".grid": (_each(re.compile(r"[rb+.#]{3,40}").fullmatch), 40),
     ".numbers": (_each(re.compile(r"\d{1,3}\s+\d{1,2}\s+\d{1,2}").fullmatch), 20),
     ".blank": (_each(re.compile(r"whole|\d{1,2}[AD](?:\s+\d{1,2}[AD])*").fullmatch), 400),
-    ".loose": (_each(re.compile(r"[-=#]\s*\S.*").fullmatch), LINE_MOST),
+    ".loose": (_each(re.compile(r"[-=#]\s*\S.*").fullmatch), PREAMBLE_MOST),  # a line may be the clues in one running text
+    ".figures": (_each(re.compile(r"#\s*(?:code|piece)\b.*|(?:top|right|bottom|left):.*|\S{1,3}(?:\s+\S{1,3})*").fullmatch), 80),
     ".txt": (_each(_clue_line), LINE_MOST),
 }
 

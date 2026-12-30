@@ -287,4 +287,8 @@ STANDS = {
     # puzzle with those keys, which only typed pages file. The keys named are those of master before the edit.
     "d5e426185f0c93d6": "1ba5cc90bc367062",  # the readKey: laptop_ocr.read_key, warm_first
     "cdc54580bee88288": "c914f5844ea3d54c",  # file_gale_listener's join_key
+    # unclued_counts.loose_misfit counts no lights by a page's one line of running text: asked of a typed puzzle's unnumbered
+    # lights alone. The keys named are those of master before the edit.
+    "1c34e273f8c9b026": "7f7be99709419357",  # the readKey: laptop_ocr.read_key, warm_first
+    "2e055d158b262f2d": "2826a92c61d3be65",  # file_gale_listener's join_key
 }
