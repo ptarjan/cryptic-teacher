@@ -200,7 +200,7 @@ const where = (bar) => {
 // 6. A clue's label survives the address, whatever sign it is.
 {
   const { shareUrl } = boot({ expose: ["shareUrl"] }).app;
-  const id = global.window.CRYPTIC_INDEX.puzzles[0].id;
+  const id = global.window.CRYPTIC_INDEX.puzzles.find((p) => p.hasSolutions && !p.unlisted).id;
   for (const p of [id, "no-such-puzzle"]) for (const ref of ["#", "&", "3D"]) {
     const url = new URL(shareUrl(p, ref), HOME);
     check(url.searchParams.get("c") === ref && !url.hash, `${p}'s clue ${ref} is in its address (got ${url})`);
