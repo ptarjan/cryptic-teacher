@@ -244,6 +244,8 @@ for name, start, answers, defs, says in [
         ("one wrong answer makes a clash too many", unsolved, {**ANSWERS, "3-down": "TAD"}, DEFS, "makes 2, the preamble says 1"),
         ("a clash with no grant is refused as ever", puzzle({}, **blank), ANSWERS, DEFS, "crossing letters disagree"),
         ("one clash and no count proves nothing", puzzle({}, **meant, **blank, fullSquares=[]), ANSWERS, DEFS, "does not say how many"),
+        ("... and the refusal says how a person files the square", puzzle({}, **meant, **blank, fullSquares=[]), ANSWERS, DEFS,
+         "hand_answers.py --squares FILE --apply"),
         ("a clashing answer needs its definition", unsolved, ANSWERS, {k: v for k, v in DEFS.items() if k != "1-down"},
          "no definition is given for 1-down"),
         ("a fill with a light left out proves nothing", unsolved, {k: v for k, v in ANSWERS.items() if k != "5-across"}, DEFS,
@@ -296,6 +298,34 @@ check("the same letters put in a square by both answers need no count", got == [
 for count in (None, 1):
     got, why = grid(ROWS, down(ROWS, {}), count, {**both, "1-across": ["S", "LACK", "O", "A", "T"], "2-down": ["B", "A", "R", "O", "L"]})
     check(f"different runs in a square are refused, count {count} (listener-4291)", not got and "takes LACK and B" in why, why)
+
+# --- a page that counts each light's clashes by the letters of its clue that no answer uses (listener-3305)
+DEFECTS = 'Each light has one such "defect" for each letter ignored in its clue.'
+
+
+def ignored(clues, preamble=DEFECTS, change=None):
+    """worked_out of ROWS under columns that clash at (0, 0) and (3, 2): `clues` are the lights', a plain one elsewhere. No
+    answer uses J, K, M, V or W."""
+    downs = down(ROWS, change or {(0, 0): "G", (3, 2): "D"})
+    entries, lay = [], {}
+    for way, lines in (("across", ROWS), ("down", downs)):
+        for i, line in enumerate(lines):
+            eid = f"{i + 1}-{way}"
+            entries.append({"number": i + 1, "direction": way, "position": {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0},
+                            "length": 5, "clue": {"text": clues.get(eid, "Bread or toast")}})
+            lay[eid] = list(line)
+    return full_squares.worked_out({"preamble": preamble, "preambleGrants": [GRANT], "entries": entries}, lay)
+
+
+SAID = {"1-across": "Weasel", "1-down": "Jar", "3-across": "Kite (?)", "4-down": "Vole"}
+got, why = ignored(SAID)
+check("clashes counted light by light by the clues need no other count",
+      got == [{"x": 0, "y": 0, "holds": "SG"}, {"x": 3, "y": 2, "holds": "ND"}], why)
+got, why = ignored({**SAID, "5-across": "Moth"})
+check("... one light that has not its own number refuses them all", not got and "5-across clashes 0 times for 1" in why, why)
+got, why = ignored(SAID, change={(0, 0): "G", (3, 2): "D", (4, 4): "D"})
+check("... as a wrong answer's extra clash does", not got and "5-down clashes 1 times for 0" in why, why)
+check("... and a page that does not say so proves nothing so", not ignored(SAID, preamble="Some letters fail to agree.")[0])
 
 # --- a page that lays each answer's halves one over the other (listener-1704)
 WHOLES = {"1-across": "PITPAT", "2-across": "SOSO", "1-down": "TATA"}

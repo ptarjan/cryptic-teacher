@@ -160,8 +160,11 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 `tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A complete
 fill also files the squares the setter meant, when `preambleGrants` has the item and the fill proves them
 (`full_squares.worked_out`): it makes exactly the `count` the preamble gives; or, with no count, six or more clashes, in several answers, all
-stand the same steps apart in the alphabet; or both answers put the same several letters in the square. Any other
-clash is refused, as is a square that takes different runs from its two answers (LACK across, B down): a person lists those, and
+stand the same steps apart in the alphabet; or the preamble gives each light one clash for each letter of its clue that no
+answer uses, and every light has just that many (Listener 3305, which has the solver draw a symbol there: `holds` is the two
+letters it stands for, across then down); or both answers put the same several letters in the square. Any other
+clash is refused, as is a square that takes different runs from its two answers (LACK across, B down), or a cut one no other answer crosses
+(Listener 4305): a person lists those, and
 then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.
 
 A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page

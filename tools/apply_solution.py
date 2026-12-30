@@ -346,7 +346,7 @@ def find_squares(puzzle, fill, defs, wholes=None):
             for e in puzzle["entries"]}
     squares, why = full_squares.worked_out(puzzle, laid, {eid for eid, d in defs.items() if str(d or "").strip()},
                                            wholes)
-    return squares, [f"{full_squares.KEY}: the clashes are not proved the setter's: {why}"] if why else []
+    return squares, [f"{full_squares.KEY}: the clashes are not proved the setter's: {why}. {full_squares.BY_HAND}"] if why else []
 
 
 def with_split(puzzle, entry, raw):

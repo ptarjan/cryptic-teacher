@@ -28,6 +28,16 @@ SAME_STEP = 6
 #: A page where each answer's two halves are laid one over the other (Listener 1704: PITPAT is P/IA/T).
 HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) letters\b", re.I)
 
+#: A page that counts the clashes light by light, by the letters of each clue that no answer uses (Listener 3305: "each
+#: light has one such "defect" for each letter ignored in its clue").
+IGNORED = re.compile(r"\beach (?:light|answer|entry) has (?:just |exactly )?one (?:such )?\W?\w+\W? for (?:each|every) letter ignored in "
+                     r"its clue\b", re.I)
+
+#: What a refusal says of squares a fill cannot prove (apply_solution.find_squares).
+BY_HAND = ("If every clue is sure, a person files the squares: write {\"<puzzle id>\": [{\"x\": 4, \"y\": 2, \"holds\": \"AJ\"}, ...]} "
+           "(x and y from 0), run python3 tools/hand_answers.py --squares FILE --apply, and apply this same fill again, "
+           "a cut answer with its strokes")
+
 
 def listed(puzzle):
     """{(x, y): its item} of the squares the puzzle lists."""
@@ -206,8 +216,24 @@ def _halved(puzzle, laid_in, wholes, counts):
                else said.get(entry_id(e)) == laid_in[entry_id(e)] for e in puzzle["entries"])
 
 
-def _unproved(counts, held, squares):
-    """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None."""
+def _ignored_miscount(puzzle, laid_in, held, squares):
+    """Which lights do not clash once for each letter of their clue that no answer uses, as IGNORED has it, or None."""
+    used = {ch for parts in laid_in.values() for part in parts for ch in part}
+    off = []
+    for e in puzzle["entries"]:
+        eid = entry_id(e)
+        text = str((e.get("clue") or {}).get("text") or "").upper()
+        want = sum("A" <= ch <= "Z" and ch not in used for ch in text)
+        got = sum(eid in held[c] for c in squares)
+        if not text or want != got:
+            off.append(f"{eid} clashes {got} times for {want}")
+    return (f"the preamble gives each light one clash for each letter of its clue that no answer uses, and "
+            f"{', '.join(off)}") if off else None
+
+
+def _unproved(counts, held, squares, by_light=None):
+    """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
+    `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
     runs = {c for c in squares if any(len(p) > 1 for p in held[c].values())}
     for c in sorted(squares):
         at = held[c]
@@ -228,6 +254,8 @@ def _unproved(counts, held, squares):
     clashing = squares - runs
     if not clashing:
         return None
+    if by_light:
+        return by_light()
     if (len(clashing) < SAME_STEP or len({_steps(*held[c].values()) for c in clashing}) > 1
             or set.intersection(*(set(held[c]) for c in clashing))):
         return (f"the preamble does not say how many squares there are, and the {len(clashing)} clashes are not "
@@ -268,6 +296,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
       * it does not count them, but at least SAME_STEP clashes, not all one answer's, ALL stand the same steps apart
         in the alphabet (Listener 3660: neighbours, "don't always quite agree"). A wrong letter does so 8 times in
         100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
+      * or the preamble gives each light its own number of clashes, one for each letter of its clue that no answer uses
+        (IGNORED), and every light has just that many. Each light is then a check of its own, clue text against grid.
       * or nothing clashes at all: both answers put the same several letters in the square.
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
@@ -306,7 +336,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
     why = (None if halved else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed
-           else _unproved(counts, held, squares))
+           else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
+                          if IGNORED.search(preamble_grants.stated(puzzle)) else None))
     if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
         why = f"no definition is given for {', '.join(bare)}"
     if why:
