@@ -50,8 +50,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "67 entries, 115 crossings, 0 conflicts",
+  "looked": {
+   "10-across": {
+    "answer": "UNITE",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "STIPE",
+    "sure": 95,
+    "flag": false
+   },
+   "45-across": {
+    "answer": "ETERNAL",
+    "sure": 93,
+    "flag": false
+   },
+   "54-across": {
+    "answer": "TAX",
+    "sure": 91,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ICICLE",
+    "sure": 98,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "REINVEST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -573,7 +611,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "URSULA"
   },
   {
    "number": 10,
@@ -586,6 +625,30 @@
    "clue": {
     "text": "One English coin of the Jacobean period",
     "enumeration": "5"
+   },
+   "solution": "UNITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "an obsolete verb in Chambers: to one is to join into a single thing"
+     },
+     {
+      "text": "English coin of the Jacobean period",
+      "at": 4,
+      "meaning": "a gold piece of James I's reign, named for the joining of the English and Scottish crowns"
+     }
+    ],
+    "explanation": {
+     "surface": "A single coin survives from the reign of James I.",
+     "walkthrough": "'One' looks like a number counting the coins; it is an obsolete verb.",
+     "definitionFit": "To one was once to join together, and the gold coin of James I was named after the union of the two crowns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -598,7 +661,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "DROMIO"
   },
   {
    "number": 13,
@@ -611,6 +675,38 @@
    "clue": {
     "text": "Formerly worked up as a logotypic addition",
     "enumeration": "4"
+   },
+   "solution": "TNEM",
+   "alteration": {
+    "from": "MENT",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly worked up",
+      "at": 0,
+      "meaning": "an obsolete past form of a verb meaning to mix or mingle"
+     },
+     {
+      "text": "a logotypic addition",
+      "at": 22,
+      "meaning": "a suffix, a group of letters added to a word to make a noun, as at the end of 'enjoyment'"
+     }
+    ],
+    "explanation": {
+     "surface": "An addition to a company's logo was once devised in this way.",
+     "walkthrough": "'Logotypic' suggests a trade mark, but the Greek 'logos' is a word, so the addition is a suffix. The answer is entered backwards.",
+     "definitionFit": "The old past form of ming meant mixed, and the same letters are the noun suffix found in enjoyment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "logotypic"
+    }
    }
   },
   {
@@ -624,6 +720,65 @@
    "clue": {
     "text": "Partially prevent time-spinners' stealing away from Triceratops in repose",
     "enumeration": "8"
+   },
+   "solution": "RESTRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partially prevent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 64,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repose",
+       "at": 67,
+       "gives": "REST",
+       "note": "repose is rest"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "stealing away from",
+         "at": 33,
+         "note": "stealing away is leaving quietly, so some letters depart from a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Triceratops",
+         "at": 52
+        },
+        {
+         "words": "time-spinners'",
+         "at": 18,
+         "gives": "ERATOPS",
+         "note": "an era is a stretch of time and tops are spinners, run together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thieves are kept from robbing a sleeping dinosaur.",
+     "walkthrough": "The hyphen in 'time-spinners' suggests clocks; take the two halves separately.",
+     "definitionFit": "To limit something is to stop it in part but not altogether."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "spinners'"
+    }
    }
   },
   {
@@ -637,6 +792,49 @@
    "clue": {
     "text": "That which is, say, very musically circumscribed, is not without point",
     "enumeration": "7"
+   },
+   "solution": "ASSEGAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not without point",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circumscribed",
+       "at": 35,
+       "note": "circumscribed means enclosed all round, so one piece has another written about it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very musically",
+       "at": 20,
+       "gives": "ASSAI",
+       "note": "assai is the musical direction for very, as in allegro assai"
+      },
+      {
+       "words": "say",
+       "at": 15,
+       "gives": "EG",
+       "note": "e.g. means for example, or say"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A remark confined within strict musical limits still has some purpose.",
+     "walkthrough": "'Not without point' sounds like praise for an argument, but the point is a sharp metal one.",
+     "definitionFit": "A southern African spear has a sharp tip, so it is literally not lacking a point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -650,6 +848,45 @@
    "clue": {
     "text": "Such verses provide an apt finale in play-acting",
     "enumeration": "6"
+   },
+   "solution": "IONICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such verses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "provide an apt finale in",
+       "at": 12,
+       "note": "a finale is the closing part, so only the end of a longer word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "play-acting",
+       "at": 37,
+       "gives": "HISTRIONICS",
+       "note": "histrionics are theatrical behaviour"
+      },
+      {
+       "gives": "HISTR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lines of poetry make a fitting end to a performance.",
+     "walkthrough": "Ionics are verses in a classical metre whose foot has two long and two short syllables.",
+     "definitionFit": "Verses written in the Ionic foot of Greek and Latin metre are known by this plural noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finale"
+    }
    }
   },
   {
@@ -662,7 +899,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "KATHARINE"
   },
   {
    "number": 19,
@@ -676,10 +914,39 @@
     "text": "(19, 22R) Another way of saying what comparisons to Shakespeare were",
     "enumeration": "5"
    },
+   "solution": "OLE",
    "group": [
     "19-across",
     "22-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another way of saying what comparisons to Shakespeare were",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another way of saying what comparisons to Shakespeare were",
+       "at": 10,
+       "note": "Dogberry in Much Ado About Nothing says 'comparisons are odorous', meaning odious; a synonym of his wrong word is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics once had a particular view of being measured against the great playwright.",
+     "walkthrough": "The proverb says comparisons are odious, but Shakespeare gave the line to the blundering Dogberry, who picks the wrong adjective. The 22 across part is entered backwards.",
+     "definitionFit": "This rare adjective means fragrant or smelling, a synonym of the 'odorous' that Dogberry says of comparisons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "comparisons"
+    }
+   }
   },
   {
    "number": 20,
@@ -691,7 +958,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "JAQUES"
   },
   {
    "number": 21,
@@ -704,6 +972,46 @@
    "clue": {
     "text": "Winglike form of a Roman God",
     "enumeration": "4"
+   },
+   "solution": "ALAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Winglike",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 9,
+       "note": "the form of a thing is what it is made of, so the pieces that follow are put together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "Roman God",
+       "at": 19,
+       "gives": "LAR",
+       "note": "a lar was a Roman god of the household, usually met in the plural lares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman deity appears in the shape of a bird's wing.",
+     "walkthrough": "Mercury with his winged sandals comes to mind, but the god is a humbler household one.",
+     "definitionFit": "This adjective from the Latin 'ala' describes something shaped like or belonging to a wing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -716,6 +1024,15 @@
    "length": 2,
    "clue": {
     "text": "See 19 across"
+   },
+   "solution": "TN",
+   "alteration": {
+    "from": "NT",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -729,6 +1046,39 @@
    "clue": {
     "text": "Self-contained Zanzibarian community",
     "enumeration": "4"
+   },
+   "solution": "ZIBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "community",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Self-contained",
+       "at": 0,
+       "note": "self-contained means held within itself, so look inside the next word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zanzibarian",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An island people off East Africa manage without outside help.",
+     "definitionFit": "The Ziba, also called the Haya, are a people of north-west Tanzania, the country that includes Zanzibar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Self-contained"
+    }
    }
   },
   {
@@ -742,6 +1092,61 @@
    "clue": {
     "text": "Islam somehow needs 950 more as religious leaders",
     "enumeration": "5"
+   },
+   "solution": "IMAMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious leaders",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 6,
+       "note": "somehow means in one way or another, so the letters may be put in any order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "needs",
+         "at": 14,
+         "note": "needing more means a figure must be raised, so one Roman numeral gives way to a larger one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Islam",
+         "at": 0
+        },
+        {
+         "gives": "L"
+        },
+        {
+         "words": "950 more",
+         "at": 20,
+         "gives": "M",
+         "note": "adding 950 to the Roman numeral for fifty makes a thousand, M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faith is short of nearly a thousand clergy.",
+     "walkthrough": "The recruiting figure is arithmetic on a Roman numeral that stands in 'Islam'.",
+     "definitionFit": "They lead the prayers in a mosque, so they are religious leaders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "950"
+    }
    }
   },
   {
@@ -755,6 +1160,30 @@
    "clue": {
     "text": "Stalk a common paid J.P.",
     "enumeration": "5"
+   },
+   "solution": "STIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stalk",
+      "at": 0,
+      "meaning": "the stem of a mushroom or a fern frond"
+     },
+     {
+      "text": "a common paid J.P.",
+      "at": 6,
+      "meaning": "slang, hence 'common', for a stipendiary, a salaried magistrate; J.P. is Justice of the Peace"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone follows a vulgar salaried magistrate.",
+     "walkthrough": "'Stalk' looks like a verb, following the magistrate about; it is a noun from botany.",
+     "definitionFit": "It is the botanist's word for a mushroom stem, and slang for a stipendiary magistrate, who unlike most British magistrates was salaried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stalk"
+    }
    }
   },
   {
@@ -768,6 +1197,56 @@
    "clue": {
     "text": "A girl makes tea with one",
     "enumeration": "4"
+   },
+   "solution": "IAHC",
+   "alteration": {
+    "from": "CHAI",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 17,
+       "note": "with means accompanied by, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 13,
+       "gives": "CHA",
+       "note": "cha is an informal word for tea"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman and a companion brew up.",
+     "walkthrough": "The dictionary records this as a Romany word for a girl, the feminine of 'chal'. The answer is entered backwards.",
+     "definitionFit": "It is the Romany word for a young woman, the partner of chal, a fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -781,6 +1260,49 @@
    "clue": {
     "text": "A dish to note in Hants",
     "enumeration": "6"
+   },
+   "solution": "GNISAB",
+   "alteration": {
+    "from": "BASING",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Hants",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A dish",
+       "at": 0,
+       "gives": "BASIN",
+       "note": "a basin is a wide open dish"
+      },
+      {
+       "words": "note",
+       "at": 10,
+       "gives": "G",
+       "note": "G is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners in Hampshire should look out for a particular local speciality.",
+     "walkthrough": "Hants is the short form of Hampshire, a county in southern England. The answer is entered backwards.",
+     "definitionFit": "Basing, a village beside Basingstoke, is a place in the English county of Hampshire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -794,6 +1316,59 @@
    "clue": {
     "text": "Ravioli's capital, smothered with chips, for confessors",
     "enumeration": "8"
+   },
+   "solution": "SHRIVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confessors",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "smothered with",
+       "at": 19,
+       "note": "smothered means covered all over, so one piece is wrapped in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chips",
+       "at": 34,
+       "gives": "SHIVERS",
+       "note": "shivers are splinters or chips, as in 'shiver my timbers'"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 10,
+         "note": "a capital is the big letter at the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ravioli's",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Priests are served the finest pasta under a heap of fried potatoes.",
+     "walkthrough": "The chips are splinters of wood or glass, not potatoes.",
+     "definitionFit": "Priests who shrive hear confessions and give absolution, so they are confessors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "chips"
+    }
    }
   },
   {
@@ -807,6 +1382,60 @@
    "clue": {
     "text": "One transatlantic hazard is the returning American soldier — clutching his souvenir of the musical East?",
     "enumeration": "7"
+   },
+   "solution": "ICEBERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One transatlantic hazard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 32,
+       "note": "returning means coming back, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "clutching",
+         "at": 61,
+         "note": "clutching means holding tightly, so one piece grips another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "American soldier",
+         "at": 42,
+         "gives": "GI",
+         "note": "a GI is a private in the US Army"
+        },
+        {
+         "words": "his souvenir of the musical East",
+         "at": 71,
+         "gives": "REBEC",
+         "note": "a rebec is a medieval bowed instrument descended from the Arab rebab"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A GI sailing home is a danger to shipping because of his Oriental keepsake.",
+     "definitionFit": "Floating ice sank the Titanic on its Atlantic crossing, so it is a danger to ships on that route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "souvenir"
+    }
    }
   },
   {
@@ -820,6 +1449,41 @@
    "clue": {
     "text": "One bite, perhaps, and it'll break your teeth!",
     "enumeration": "7"
+   },
+   "solution": "EBONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it'll break your teeth",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests one possibility among several, so the letters may fall in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One bite",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single mouthful could cost someone a visit to the dentist.",
+     "walkthrough": "'It'll break your teeth' seems to describe the bite, but it is what would happen if you chewed the answer.",
+     "definitionFit": "It is a hard black vulcanized rubber, and biting something so hard would crack a tooth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "bite"
+    }
    }
   },
   {
@@ -833,6 +1497,57 @@
    "clue": {
     "text": "Brace a barrel with a built-in neck",
     "enumeration": "8"
+   },
+   "solution": "ACCOLADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with a built-in",
+         "at": 15,
+         "note": "built-in means made as part of the inside, so one piece is housed in another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "barrel",
+         "at": 8,
+         "gives": "CADE",
+         "note": "a cade is an old word for a barrel, especially of herrings"
+        },
+        {
+         "words": "neck",
+         "at": 31,
+         "gives": "COL",
+         "note": "a col is a neck or pass between mountain peaks"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to prop up a cask that has its own spout.",
+     "walkthrough": "'Brace' looks like an order to prop something up; it is the noun for a curly bracket.",
+     "definitionFit": "In printing and music this is the curved bracket, or brace, joining lines or staves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brace"
+    }
    }
   },
   {
@@ -846,6 +1561,60 @@
    "clue": {
     "text": "Authorizing Heather's first turn of destruction?",
     "enumeration": "8"
+   },
+   "solution": "ENABLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authorizing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 22,
+       "note": "first means at the front, so this piece leads the charade"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn of",
+         "at": 28,
+         "note": "a turn is a change of direction, so the letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "destruction",
+         "at": 36,
+         "gives": "BANE",
+         "note": "bane is ruin or destruction"
+        }
+       ]
+      },
+      {
+       "words": "Heather's",
+       "at": 12,
+       "gives": "LING",
+       "note": "ling is the common name of a kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives Heather permission to begin wrecking things.",
+     "walkthrough": "Heather is the moorland plant, not a woman.",
+     "definitionFit": "To give a person the power or legal right to act is to authorize them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heather's"
+    }
    }
   },
   {
@@ -859,6 +1628,32 @@
    "clue": {
     "text": "That city, Rome!",
     "enumeration": "7"
+   },
+   "solution": "ETERNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That city, Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That city, Rome",
+       "at": 0,
+       "note": "a traditional title joins an adjective to the word 'city' to name Rome; the adjective is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out the capital of Italy.",
+     "definitionFit": "Rome has been called the city that lasts for ever since classical times, and this is the adjective in that nickname."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -872,6 +1667,41 @@
    "clue": {
     "text": "Unusual for a Scot, at forty-nine, to unwind",
     "enumeration": "6"
+   },
+   "solution": "UNCOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to unwind",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unusual for a Scot",
+       "at": 0,
+       "gives": "UNCO",
+       "note": "unco is a Scots word for strange or unusual"
+      },
+      {
+       "words": "forty-nine",
+       "at": 23,
+       "gives": "IL",
+       "note": "IL is forty-nine written as one less than fifty in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged Scotsman rarely relaxes.",
+     "walkthrough": "The Scot is there for the language, not the age. The strict Roman numeral would be XLIX.",
+     "definitionFit": "To straighten out something wound in loops, such as a rope, is to unwind it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scot"
+    }
    }
   },
   {
@@ -885,6 +1715,60 @@
    "clue": {
     "text": "Leaves to ride round around Louisiana on a bike",
     "enumeration": "7"
+   },
+   "solution": "CALYCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to ride round",
+       "at": 7,
+       "note": "riding round something means circling it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on a bike",
+       "at": 38,
+       "gives": "CYCLE",
+       "note": "a cycle is a bike, the thing the rider is on"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 21,
+         "note": "around can mean turned about, so the letters go backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Louisiana",
+         "at": 28,
+         "gives": "LA",
+         "note": "LA is the postal abbreviation for Louisiana"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cyclist sets out on a tour of an American state.",
+     "walkthrough": "'Leaves' looks like a verb of departure, but these leaves grow on a plant.",
+     "definitionFit": "It is a whorl of bracts, or small leaves, just outside the calyx of a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leaves"
+    }
    }
   },
   {
@@ -898,6 +1782,58 @@
    "clue": {
     "text": "Temperament initially concealed by girl in films",
     "enumeration": "5"
+   },
+   "solution": "MISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "films",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealed by",
+       "at": 22,
+       "note": "concealed by means kept out of sight inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "girl",
+       "at": 35,
+       "gives": "MISS",
+       "note": "a miss is a girl or young woman"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 12,
+         "note": "initially means at the start, so only the opening letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Temperament",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actress hides her moods at first when on screen.",
+     "walkthrough": "The films are thin hazy layers, not pictures at a cinema.",
+     "definitionFit": "Thin layers of vapour that blur the view are films over it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "films"
+    }
    }
   },
   {
@@ -911,6 +1847,31 @@
    "clue": {
     "text": "Censure a Scot?",
     "enumeration": "3"
+   },
+   "solution": "TAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Censure",
+      "at": 0,
+      "meaning": "to accuse or take to task, as in charging someone with a fault"
+     },
+     {
+      "text": "a Scot",
+      "at": 8,
+      "meaning": "a scot was a payment or levy, the sense that survives in 'scot-free'"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wants a person from Scotland told off.",
+     "walkthrough": "The capital letter on 'Scot' is a disguise: it is the old word for a payment that survives in 'scot-free'.",
+     "definitionFit": "To take someone to task for a fault is to censure them, and a scot was a levy people had to pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scot"
+    }
    }
   },
   {
@@ -924,6 +1885,58 @@
    "clue": {
     "text": "Heraldic description appropriate to socially-acceptable, but troubled, Eden?",
     "enumeration": "5"
+   },
+   "solution": "UNDEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heraldic description",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appropriate to",
+       "at": 21,
+       "note": "appropriate to means belonging with, so the pieces stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "socially-acceptable",
+       "at": 36,
+       "gives": "U",
+       "note": "U means upper-class, and so correct in polite society"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "troubled",
+         "at": 61,
+         "note": "troubled means disturbed, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eden",
+         "at": 71
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coat of arms would suit a well-bred but unhappy Prime Minister.",
+     "walkthrough": "Eden is there for its letters, though Anthony Eden, the Prime Minister troubled by Suez, is the picture.",
+     "definitionFit": "In heraldry this adjective describes a line or division that is wavy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eden"
+    }
    }
   },
   {
@@ -937,6 +1950,48 @@
    "clue": {
     "text": "A piece of rope's only worth a dollar Mex?",
     "enumeration": "4"
+   },
+   "solution": "OSEP",
+   "alteration": {
+    "from": "PESO",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dollar Mex",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A piece of",
+       "at": 0,
+       "note": "a piece of something is only part of it, so the word is found within the text"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rope's only worth",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A length of cord can be had for a dollar in Mexico.",
+     "walkthrough": "'Mex' is short for Mexican, and the Mexican dollar was an old name for the coin. The answer is entered backwards.",
+     "definitionFit": "The Mexican unit of money was known to English speakers as the Mexican dollar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mex"
+    }
    }
   },
   {
@@ -950,6 +2005,60 @@
    "clue": {
     "text": "Plants to put a lily's head out of joint",
     "enumeration": "6"
+   },
+   "solution": "TULIPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of joint",
+       "at": 28,
+       "note": "out of joint means dislocated, so the letters are no longer in their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "put",
+       "at": 10
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 23,
+         "note": "the head is the front part, here the front half of the word it goes with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lily's",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is planning to injure a flower.",
+     "walkthrough": "'Head' has to supply two letters, the front half of 'lily', which is loose.",
+     "definitionFit": "It is the Latin name of the botanical genus of spring bulbs grown as garden flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -963,6 +2072,46 @@
    "clue": {
     "text": "Is to be found in Europe and also in 52",
     "enumeration": "5"
+   },
+   "solution": "AISNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be found in Europe",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "52",
+       "at": 37,
+       "gives": "ANE",
+       "note": "the reference is to the three squares numbered 52 down, not to the whole linked answer"
+      },
+      {
+       "words": "Is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something exists on the Continent and in another light of the puzzle.",
+     "walkthrough": "'Is' reads as the verb of the sentence, but its letters are wanted.",
+     "definitionFit": "It is a river of northern France, so it can be found in Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Is"
+    }
    }
   },
   {
@@ -975,7 +2124,8 @@
    "length": 2,
    "clue": {
     "text": "See 55 down"
-   }
+   },
+   "solution": "RT"
   },
   {
    "number": 3,
@@ -989,10 +2139,75 @@
     "text": "(3R, 46) Upset after a car-smash — and sent packing!",
     "enumeration": "6"
    },
+   "solution": "ARC",
+   "alteration": {
+    "from": "CRATES",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "SETARC"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
    "group": [
     "3-down",
     "46-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sent packing",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after says that this piece comes later than its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smash",
+         "at": 27,
+         "note": "a smash breaks something up, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "Upset",
+       "at": 9,
+       "gives": "TES",
+       "note": "read it as 'up' and 'set': the word set written upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distressed driver is dismissed following a road accident.",
+     "walkthrough": "'Sent packing' looks like dismissed, but here it is packing that gets sent. The first three letters are entered backwards.",
+     "definitionFit": "Goods travel in these wooden cases, so they are packing that is sent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "packing"
+    }
+   }
   },
   {
    "number": 4,
@@ -1005,6 +2220,51 @@
    "clue": {
     "text": "Bird surfaces — not on a canal, though!",
     "enumeration": "6"
+   },
+   "solution": "NOTAEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird surfaces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "on means next to or attached to, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 16,
+       "gives": "NOT"
+      },
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "words": "canal",
+       "at": 25,
+       "gives": "EA",
+       "note": "an ea is a dialect word for a drainage canal in the English Fens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A water bird comes up for air, but nowhere near a towpath.",
+     "walkthrough": "'Surfaces' looks like a verb, a diving bird coming up; it is a plural noun.",
+     "definitionFit": "The notaeum is the upper surface of a bird's trunk, and this is its plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surfaces"
+    }
    }
   },
   {
@@ -1018,6 +2278,38 @@
    "clue": {
     "text": "Prove to be in Bray?",
     "enumeration": "5"
+   },
+   "solution": "PMATS",
+   "alteration": {
+    "from": "STAMP",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prove to be",
+      "at": 0,
+      "meaning": "to show someone's character, as actions may mark a person as a hero"
+     },
+     {
+      "text": "Bray",
+      "at": 15,
+      "meaning": "to bray is to pound or crush small, as in a mortar"
+     }
+    ],
+    "explanation": {
+     "surface": "Something must be shown to exist in a Berkshire village.",
+     "walkthrough": "Bray is an English village by the Thames, famous for its turncoat vicar, but its capital letter hides an ordinary verb. The answer is entered backwards.",
+     "definitionFit": "Actions that mark someone as a hero prove them to be one, and to pound ore small is to bray it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bray"
+    }
    }
   },
   {
@@ -1030,7 +2322,8 @@
    "length": 4,
    "clue": {
     "text": "See 21 down"
-   }
+   },
+   "solution": "UISH"
   },
   {
    "number": 7,
@@ -1043,6 +2336,56 @@
    "clue": {
     "text": "Entrusts to soak in an early Roman copper",
     "enumeration": "5"
+   },
+   "solution": "STERA",
+   "alteration": {
+    "from": "ARETS",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrusts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an early Roman copper",
+       "at": 20,
+       "gives": "AS",
+       "note": "an as was a copper coin of ancient Rome"
+      },
+      {
+       "words": "to soak",
+       "at": 9,
+       "gives": "RET",
+       "note": "to ret flax is to soak it so that the fibres loosen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hands things over to be steeped in an antique pan.",
+     "walkthrough": "Aret is an old verb used by Spenser. The answer is entered backwards.",
+     "definitionFit": "This Spenserian verb means commits something to another person's care."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -1055,7 +2398,8 @@
    "length": 3,
    "clue": {
     "text": "See 49 down"
-   }
+   },
+   "solution": "UNG"
   },
   {
    "number": 9,
@@ -1068,6 +2412,48 @@
    "clue": {
     "text": "Was inclined to be fast without one",
     "enumeration": "5"
+   },
+   "solution": "LEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was inclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "without can mean outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast",
+       "at": 19,
+       "gives": "LENT",
+       "note": "Lent is the forty-day Christian fast before Easter"
+      },
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "A",
+       "note": "a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "He tended to hurry when he had nobody with him.",
+     "walkthrough": "'Inclined' suggests a tendency and 'fast' suggests speed; the slope is physical and the fast is a religious one.",
+     "definitionFit": "A tower that sloped to one side was inclined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -1081,6 +2467,58 @@
    "clue": {
     "text": "Prehistoric artifact — or a segment attached to one, perhaps",
     "enumeration": "7"
+   },
+   "solution": "NEOLITH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prehistoric artifact",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "attached to",
+       "at": 36,
+       "note": "attached to means fixed on, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 53,
+         "note": "perhaps suggests one possibility among several, so the letters may take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 48
+        }
+       ]
+      },
+      {
+       "words": "a segment",
+       "at": 26,
+       "gives": "LITH",
+       "note": "a lith is a joint or segment, in Scots use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An archaeologist cannot tell a whole relic from a broken piece.",
+     "walkthrough": "'One' seems to mean an artifact, but it is there for its letters.",
+     "definitionFit": "It is a stone implement made in the later Stone Age, before written history."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -1094,6 +2532,41 @@
    "clue": {
     "text": "Hell's still far from comfortable, that's obvious!",
     "enumeration": "8"
+   },
+   "solution": "DISQUIET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from comfortable, that's obvious",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hell's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is a name for the underworld and its Roman god"
+      },
+      {
+       "words": "still",
+       "at": 7,
+       "gives": "QUIET",
+       "note": "still means silent or calm"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The underworld remains an unpleasant place to live.",
+     "walkthrough": "'Still' reads as 'even now', but it is the adjective.",
+     "definitionFit": "It is an old adjective meaning uneasy or restless, so plainly not at ease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -1108,10 +2581,35 @@
     "text": "Receptacle for a 'snapper-up of unconsidered trifles' in fashion in Bristol?",
     "enumeration": "4"
    },
+   "solution": "TI",
    "group": [
     "15-down",
     "57-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Receptacle for a 'snapper-up of unconsidered trifles'",
+      "at": 0,
+      "meaning": "a small container for odds and ends, or, on a sink, for scraps"
+     },
+     {
+      "text": "in fashion in Bristol",
+      "at": 54,
+      "meaning": "the saying 'shipshape and Bristol fashion' means in good order"
+     }
+    ],
+    "explanation": {
+     "surface": "A thief like Autolycus needs a stylish bag in a West Country city.",
+     "walkthrough": "The quotation is Autolycus on himself in The Winter's Tale. Bristol is an English port, and 'shipshape and Bristol fashion' is a British saying for good order.",
+     "definitionFit": "It is a small container for odds and ends, and as an adjective it means neat, or shipshape and Bristol fashion."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fashion"
+    }
+   }
   },
   {
    "number": 18,
@@ -1124,6 +2622,54 @@
    "clue": {
     "text": "Russian flower, raised originally in a Mukachevo market-garden",
     "enumeration": "4"
+   },
+   "solution": "KUMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Russian flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 16,
+       "note": "raised means lifted up, so in a down light the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "originally in",
+         "at": 23,
+         "note": "originally in points to what is found at the beginning of the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Mukachevo market-garden",
+         "at": 37,
+         "gives": "AMUK"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom from Russia was first grown on a Ukrainian smallholding.",
+     "walkthrough": "The flower is something that flows. Mukachevo is a town in western Ukraine.",
+     "definitionFit": "It is a river in the north Caucasus, so it is a thing that flows in Russia."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -1137,6 +2683,58 @@
    "clue": {
     "text": "Once being seductive, took a mixed gin and splash first",
     "enumeration": "6"
+   },
+   "solution": "JAPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once being seductive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 50,
+       "note": "first says that this piece goes in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "splash",
+       "at": 43,
+       "gives": "JAP",
+       "note": "jap, a form of jaup, is a Scots word for splash"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a mixed",
+         "at": 27,
+         "note": "mixed means stirred together, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former temptress had a cocktail with soda poured before the spirit.",
+     "walkthrough": "'Once' flags an obsolete meaning: the verb now means to joke.",
+     "definitionFit": "The verb jape formerly meant to seduce, a sense now obsolete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "splash"
+    }
    }
   },
   {
@@ -1151,10 +2749,37 @@
     "text": "Play — 'to ease the … of a torturing hour?'",
     "enumeration": "7"
    },
+   "solution": "ANG",
    "group": [
     "21-down",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play — 'to ease the … of a torturing hour?'",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Play — 'to ease the … of a torturing hour?'",
+       "at": 0,
+       "note": "a quotation with one word missing: in A Midsummer Night's Dream, Theseus asks 'Is there no play...?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some entertainment is called for to make a dreadful wait more bearable.",
+     "walkthrough": "Theseus is calling for a show to fill the long evening after his wedding.",
+     "definitionFit": "It is the word missing from Theseus's line, and means severe suffering, which a play might relieve."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -1167,6 +2792,35 @@
    "clue": {
     "text": "Though pure and chaste, was coldly dependent on Dian's temple",
     "enumeration": "6"
+   },
+   "solution": "ICICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though pure and chaste, was coldly dependent on Dian's temple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Though pure and chaste, was coldly dependent on Dian's temple",
+       "at": 0,
+       "note": "in Coriolanus, Valeria is as chaste as something frozen that 'hangs on Dian's temple'; 'dependent' literally means hanging down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A virtuous but unfriendly woman relied on the shrine of Diana for her keep.",
+     "walkthrough": "'Dependent' suggests needing support, but its literal sense is hanging down.",
+     "definitionFit": "Coriolanus compares Valeria's chastity to a spike of frozen water hanging from the temple of Diana."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dependent"
+    }
    }
   },
   {
@@ -1180,6 +2834,56 @@
    "clue": {
     "text": "Many at the top of the tree get soft",
     "enumeration": "4"
+   },
+   "solution": "HSAL",
+   "alteration": {
+    "from": "LASH",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soft",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the top of",
+       "at": 5,
+       "note": "in a down light, at the top means placed before what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty, a large number"
+      },
+      {
+       "words": "the tree",
+       "at": 19,
+       "gives": "ASH",
+       "note": "an ash is a common broad-leaved tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Successful people often lose their edge.",
+     "walkthrough": "'Soft' looks like weakness of character, but this is a dialect adjective. The answer is entered backwards.",
+     "definitionFit": "Beside its usual senses this is a dialect adjective meaning slack, limp or watery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tree"
+    }
    }
   },
   {
@@ -1192,7 +2896,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SELEUCUS"
   },
   {
    "number": 31,
@@ -1206,10 +2911,34 @@
     "text": "Screw in place, of a winding stair",
     "enumeration": "4"
    },
+   "solution": "VI",
    "group": [
     "31-down",
     "39-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screw in place",
+      "at": 0,
+      "meaning": "a bench tool whose jaws are tightened to grip work"
+     },
+     {
+      "text": "a winding stair",
+      "at": 19,
+      "meaning": "an old term for a spiral staircase, or for the newel at its centre"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone fixes part of a spiral staircase.",
+     "walkthrough": "'Screw' looks like an instruction, but it can be read as a noun.",
+     "definitionFit": "A bench tool uses a screw to hold work in position, and an old sense of the same word is a spiral staircase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Screw"
+    }
+   }
   },
   {
    "number": 32,
@@ -1222,6 +2951,34 @@
    "clue": {
     "text": "Lay out for a gain again",
     "enumeration": "8"
+   },
+   "solution": "REINVEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay out for a gain again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lay out for a gain again",
+       "at": 0,
+       "note": "to lay out money for a gain is to put it to work for profit; 'again' says this is not the first time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spreads things out a second time in the hope of profit.",
+     "walkthrough": "'A gain again' plays on its own spelling; both words are needed.",
+     "definitionFit": "It means putting the profits from money back to work to earn more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lay"
+    }
    }
   },
   {
@@ -1236,10 +2993,44 @@
     "text": "Hoodwink by way of a second-class Shakespearian play",
     "enumeration": "5"
    },
+   "solution": "BL",
    "group": [
     "34-down",
     "35-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoodwink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second-class",
+       "at": 21,
+       "gives": "B",
+       "note": "B is the grade below A, so second-class"
+      },
+      {
+       "words": "Shakespearian play",
+       "at": 34,
+       "gives": "LEAR",
+       "note": "King Lear is one of Shakespeare's tragedies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tricks an audience with an inferior production of the Bard.",
+     "definitionFit": "To dim someone's eyes or blur their sight was used figuratively for deceiving them, which is to hoodwink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second-class"
+    }
+   }
   },
   {
    "number": 35,
@@ -1251,7 +3042,8 @@
    "length": 3,
    "clue": {
     "text": "See 34 down"
-   }
+   },
+   "solution": "EAR"
   },
   {
    "number": 37,
@@ -1264,6 +3056,45 @@
    "clue": {
     "text": "Where the French maid always stops short?",
     "enumeration": "4"
+   },
+   "solution": "BONN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "always stops short",
+       "at": 22,
+       "note": "stopping short is failing to reach the end, so the final letter is not there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French maid",
+       "at": 6,
+       "gives": "BONNE",
+       "note": "a bonne is a French maidservant"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some house or other a foreign servant never finishes her work.",
+     "walkthrough": "'Where' stands for a place: the answer is simply a city.",
+     "definitionFit": "It is the German city that was capital of West Germany, and so answers the question of place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -1276,7 +3107,8 @@
    "length": 2,
    "clue": {
     "text": "See 31 down"
-   }
+   },
+   "solution": "CE"
   },
   {
    "number": 40,
@@ -1289,6 +3121,51 @@
    "clue": {
     "text": "That which portends the start of a tumour in the peritoneal fold",
     "enumeration": "7"
+   },
+   "solution": "OMENTUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the peritoneal fold",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "That which portends",
+       "at": 0,
+       "gives": "OMEN",
+       "note": "an omen is a sign of what is to come"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 20,
+         "note": "the start of a word is its opening, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tumour",
+         "at": 33,
+         "note": "the opening letters are taken from the word tumour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign warns of disease in the lining of the belly.",
+     "definitionFit": "It is a fold of the peritoneum joining the stomach to other organs in the abdomen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -1302,6 +3179,58 @@
    "clue": {
     "text": "The old Manor gains no return for Francois",
     "enumeration": "6"
+   },
+   "solution": "VILLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Francois",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gains",
+       "at": 14,
+       "note": "gaining something means adding it, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The old Manor",
+       "at": 0,
+       "gives": "VILL",
+       "note": "a vill was a feudal township or manor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 23,
+         "note": "a return is a coming back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient estate makes no profit for its French owner.",
+     "walkthrough": "'Francois' is a first name: the man is a fifteenth-century French poet.",
+     "definitionFit": "The medieval French poet and thief who wrote of the snows of yesteryear had Francois as his first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -1315,6 +3244,44 @@
    "clue": {
     "text": "The wiles of a heartless 7R",
     "enumeration": "4"
+   },
+   "solution": "ARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 15,
+       "note": "heartless means lacking the centre, so the middle letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7R",
+       "at": 25,
+       "gives": "ARETS",
+       "note": "7 down reversed, that is, the word as clued there before it was turned for entry"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel person practises trickery.",
+     "definitionFit": "Cunning tricks and stratagems, as in feminine ones, are wiles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -1328,6 +3295,48 @@
    "clue": {
     "text": "Bet Luce comes round before noon!",
     "enumeration": "5"
+   },
+   "solution": "GAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes round",
+       "at": 9,
+       "note": "coming round something means surrounding it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Luce",
+       "at": 4,
+       "gives": "GED",
+       "note": "a luce is a pike, and ged is a Scots name for that fish"
+      },
+      {
+       "words": "before noon",
+       "at": 21,
+       "gives": "AM",
+       "note": "a.m. stands for the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two girls, Bet and Luce, are expected one morning.",
+     "walkthrough": "'Bet Luce' looks like a woman's name, but one half is a verb and the other a fish.",
+     "definitionFit": "Someone who gambled at cards or dice bet, in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Luce"
+    }
    }
   },
   {
@@ -1340,7 +3349,8 @@
    "length": 3,
    "clue": {
     "text": "See 3 down rev."
-   }
+   },
+   "solution": "TES"
   },
   {
    "number": 47,
@@ -1353,6 +3363,47 @@
    "clue": {
     "text": "In the nest, it's gay!",
     "enumeration": "5"
+   },
+   "solution": "NITID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gay",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the nest",
+       "at": 3,
+       "gives": "NID",
+       "note": "a nid is a pheasant's nest or brood"
+      },
+      {
+       "words": "it's",
+       "at": 13,
+       "gives": "IT",
+       "note": "only the word it is used; the rest is short for is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life among the baby birds is cheerful.",
+     "definitionFit": "It is a poetic adjective meaning shining or bright, and gay once meant brightly coloured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gay"
+    }
    }
   },
   {
@@ -1367,10 +3418,65 @@
     "text": "Stuck-up ruminant, appropriately at bottom of class",
     "enumeration": "5"
    },
+   "solution": "CL",
    "group": [
     "49-down",
     "8-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuck",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appropriately at bottom of",
+       "at": 19,
+       "note": "in a down light, at the bottom of means written below"
+      }
+     ],
+     "parts": [
+      {
+       "words": "class",
+       "at": 46,
+       "gives": "CL",
+       "note": "cl. is the abbreviation for class"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "up in a down light means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruminant",
+         "at": 9,
+         "gives": "GNU",
+         "note": "a gnu is an African antelope, which chews the cud"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snobbish cow deservedly gets the worst marks in school.",
+     "walkthrough": "'Stuck-up' has to be cut in two: its halves do different jobs.",
+     "definitionFit": "Something that held fast to a surface, such as wet clothing on skin, stuck to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Stuck-up"
+    }
+   }
   },
   {
    "number": 50,
@@ -1384,10 +3490,58 @@
     "text": "(50R, 59R) Sanctimonious clique, often with head in air or all at sea",
     "enumeration": "5"
    },
+   "solution": "LIP",
+   "alteration": {
+    "from": "PILOT",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "TOLIP"
+     },
+     {
+      "op": "deletion"
+     }
+    ]
+   },
    "group": [
     "50-down",
     "59-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "often with head in air or all at sea",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sanctimonious",
+       "at": 11,
+       "gives": "PI",
+       "note": "pi is British slang for smugly pious"
+      },
+      {
+       "words": "clique",
+       "at": 25,
+       "gives": "LOT",
+       "note": "a lot is a set or crowd of people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smug people in a set are either haughty or completely confused.",
+     "walkthrough": "Both idioms are literal: the air is the sky and the sea is the sea. Both halves are entered backwards.",
+     "definitionFit": "One who flies a plane is up in the air, and one who guides ships into harbour is at sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
+   }
   },
   {
    "number": 52,
@@ -1401,10 +3555,51 @@
     "text": "One in Scotland the French apparently administer extreme unction to",
     "enumeration": "5"
    },
+   "solution": "ANE",
    "group": [
     "52-down",
     "60-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "administer extreme unction to",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "apparently",
+       "at": 27,
+       "note": "apparently means as it appears, so the pieces are simply set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One in Scotland",
+       "at": 0,
+       "gives": "ANE",
+       "note": "ane is the Scots form of one"
+      },
+      {
+       "words": "the French",
+       "at": 16,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French visitors seem to give a dying Scotsman the last rites.",
+     "definitionFit": "This old verb means to anoint, especially to give a dying person the last rites with oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 55,
@@ -1418,10 +3613,53 @@
     "text": "Public's right behind the Primate, obviously",
     "enumeration": "5"
    },
+   "solution": "APE",
    "group": [
     "55-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Public",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 15,
+       "note": "behind means at the back of, so one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Primate, obviously",
+       "at": 22,
+       "gives": "APE",
+       "note": "an ape is a primate in the zoological sense"
+      },
+      {
+       "words": "right",
+       "at": 9,
+       "gives": "RT",
+       "note": "rt is an abbreviation for right, as in Rt Hon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The people clearly support the archbishop.",
+     "walkthrough": "The Primate looks like an archbishop, the head of a church, but it is the animal.",
+     "definitionFit": "This archaic adjective means open or undisguised, so public rather than secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Primate"
+    }
+   }
   },
   {
    "number": 57,
@@ -1433,7 +3671,8 @@
    "length": 2,
    "clue": {
     "text": "See 15 down"
-   }
+   },
+   "solution": "DY"
   },
   {
    "number": 59,
@@ -1445,6 +3684,15 @@
    "length": 2,
    "clue": {
     "text": "See 50 down rev."
+   },
+   "solution": "TO",
+   "alteration": {
+    "from": "OT",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
    }
   },
   {
@@ -1457,7 +3705,8 @@
    "length": 2,
    "clue": {
     "text": "See 52 down"
-   }
+   },
+   "solution": "LE"
   }
  ]
 }

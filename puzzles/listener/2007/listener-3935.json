@@ -46,6 +46,13 @@
    "words": "thus forming a sort of 2 down"
   }
  ],
+ "messages": [
+  {
+   "text": "CLUEDO",
+   "kind": "extra",
+   "order": "unordered"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -74,8 +81,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "47 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "16-across": {
+    "answer": "COMEHOME",
+    "sure": 88,
+    "flag": false
+   },
+   "41-across": {
+    "answer": "ART",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "LEAD",
+    "sure": 82,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SCENEAFAIRE",
+    "sure": 93,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "OCCAM",
+    "sure": 97,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "TATTS",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "marked": [
   {
    "x": 0,
@@ -113,6 +158,42 @@
    "length": 9,
    "clue": {
     "text": "To shake off Dracula, perhaps need to go back to the beginning? (9, two words)"
+   },
+   "solution": "LOSECOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "need to go back to the beginning",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To shake off",
+       "at": 0,
+       "gives": "LOSE",
+       "note": "to shake off a pursuer is to lose them"
+      },
+      {
+       "words": "Dracula, perhaps",
+       "at": 13,
+       "gives": "COUNT",
+       "note": "Dracula is an example of a count, the nobleman of Bram Stoker's novel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Escaping the vampire might mean retracing your steps to where you began.",
+     "walkthrough": "'Perhaps' marks Dracula as one example of a rank of nobleman.",
+     "definitionFit": "Anyone who forgets the running total has to start the tally again from one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dracula"
+    }
    }
   },
   {
@@ -125,6 +206,69 @@
    "length": 8,
    "clue": {
     "text": "An idiot wrapped in the torn towel (8, two words)"
+   },
+   "solution": "TEACLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "towel",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wrapped in",
+       "at": 9,
+       "note": "something wrapped has a covering on both sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "torn",
+         "at": 24,
+         "note": "torn means ripped apart, so the letters it touches are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0,
+         "gives": "A",
+         "note": "the indefinite article can equally be a"
+        },
+        {
+         "words": "idiot",
+         "at": 3,
+         "gives": "CLOT",
+         "note": "a clot is a British informal word for a fool"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool is bundled up in a ripped bathroom towel.",
+     "walkthrough": "'Torn' looks like a description of the towel, but it belongs to the word before it.",
+     "definitionFit": "It is what the British call the kitchen fabric used for drying dishes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
    }
   },
   {
@@ -138,6 +282,42 @@
    "clue": {
     "text": "Enjoy oneself in second half of game",
     "enumeration": "4"
+   },
+   "solution": "BALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoy oneself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "second half of",
+       "at": 17,
+       "note": "a second half is the closing part, so only the later letters are kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 32,
+       "gives": "FOOTBALL",
+       "note": "football is a game, one played in two halves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player has a good time after the interval of a match.",
+     "walkthrough": "The verb is chiefly American slang, and Chambers has it.",
+     "definitionFit": "In American slang the verb means to have a very good time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -151,6 +331,50 @@
    "clue": {
     "text": "I hope a cuckold catches his wife",
     "enumeration": "7"
+   },
+   "solution": "PEACOCK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "hope a cuckold",
+           "at": 2,
+           "gives": "PEACUCKO",
+           "note": "a run of neighbouring letters inside these words holds the entry in jumbled order, with one letter too many"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The speaker wants a deceived husband to discover the affair.",
+     "walkthrough": "The preamble's device needs no signal word. What is defined is a related word: 'wife' points to Mrs, the title this surname carries.",
+     "definitionFit": "It is the surname of a game suspect whose title, Mrs, is what a wife is called."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catches"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -164,6 +388,40 @@
    "clue": {
     "text": "She appears regularly in St Austell",
     "enumeration": "3"
+   },
+   "solution": "SUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "regular",
+     "indicators": [
+      {
+       "text": "appears regularly in",
+       "at": 4,
+       "note": "regularly means at even intervals, so letters are picked at a fixed spacing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "St Austell",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is often seen in a Cornish town.",
+     "walkthrough": "St Austell is a town in Cornwall. The spacing is every third letter, from the first.",
+     "definitionFit": "The pronoun stands for any female, and this is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "regularly"
+    }
    }
   },
   {
@@ -177,6 +435,60 @@
    "clue": {
     "text": "Nuclear structure I extracted from decomposition of Iodine and Titanium",
     "enumeration": "5"
+   },
+   "solution": "IDANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nuclear structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "decomposition of",
+       "at": 35,
+       "note": "decomposition is a breaking down, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "extracted from",
+         "at": 20,
+         "note": "to extract is to pull out, so a letter is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iodine and Titanium",
+         "at": 52,
+         "gives": "IANDTI",
+         "note": "I and Ti are the chemical symbols for the two elements, with the clue's own 'and' between them"
+        },
+        {
+         "words": "I",
+         "at": 18,
+         "gives": "I",
+         "note": "the clue's own single letter, taken as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physicist reports isolating an atomic arrangement by breaking down two elements.",
+     "walkthrough": "'Nuclear' suggests atoms, but the nucleus is that of a living cell.",
+     "definitionFit": "In old theories of heredity this was a unit in the cell nucleus, made up of ids."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nuclear"
+    }
    }
   },
   {
@@ -189,6 +501,30 @@
    "length": 8,
    "clue": {
     "text": "A couple of eye rhymes for \"slip\" (8, two words)"
+   },
+   "solution": "COMEHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A couple of eye rhymes",
+      "at": 0,
+      "meaning": "eye rhymes are words that look as if they rhyme but sound different; two such words side by side fit the lengths given"
+     },
+     {
+      "text": "slip",
+      "at": 28,
+      "meaning": "a ship's anchor is said to do this when it drags instead of holding"
+     }
+    ],
+    "explanation": {
+     "surface": "A poet looks for two words that seem to rhyme with 'slip'.",
+     "walkthrough": "The rhymes are with each other, not with 'slip', which is a nautical sense used of an anchor.",
+     "definitionFit": "The two words share an ending to the eye but not the ear, and together they describe an anchor dragging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -202,6 +538,40 @@
    "clue": {
     "text": "Daguerre catches malaria",
     "enumeration": "4"
+   },
+   "solution": "AGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "malaria",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "catches",
+       "at": 9,
+       "note": "to catch is to seize and hold, so a word is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Daguerre",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French pioneer of photography falls ill with a tropical fever.",
+     "walkthrough": "Louis Daguerre invented the daguerreotype, an early kind of photograph.",
+     "definitionFit": "It is an old name for a fever with recurring shivering fits, typically the mosquito-borne one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catches"
+    }
    }
   },
   {
@@ -215,6 +585,59 @@
    "clue": {
     "text": "Order one into mock corps",
     "enumeration": "5"
+   },
+   "solution": "DORIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 10,
+       "note": "into means entering, so one piece goes within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "mock",
+         "at": 15,
+         "gives": "DOR",
+         "note": "dor is an old word meaning to mock or make a fool of"
+        },
+        {
+         "words": "corps",
+         "at": 20,
+         "gives": "C",
+         "note": "C is an abbreviation for corps"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is commanded to join a pretend military unit.",
+     "walkthrough": "'Order' reads as a command, but it is a noun from architecture.",
+     "definitionFit": "It is one of the classical Greek styles of column, with Ionic and Corinthian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -228,6 +651,68 @@
    "clue": {
     "text": "Half of coal King put in my cupboard",
     "enumeration": "6"
+   },
+   "solution": "ALMERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cupboard",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "a half is one of two equal parts, so only two of four letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coal",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put in",
+         "at": 18,
+         "note": "put in means placed inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "my",
+         "at": 25
+        },
+        {
+         "words": "King",
+         "at": 13,
+         "gives": "ER",
+         "note": "ER stands for Edwardus Rex, King Edward"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mining magnate has been partly stowed away in the speaker's kitchen.",
+     "walkthrough": "'Coal King' sounds like Old King Cole or a mine owner, but the two words belong to separate pieces.",
+     "definitionFit": "It is an old form of ambry, a recess or store for church vessels or food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "King"
+    }
    }
   },
   {
@@ -241,6 +726,40 @@
    "clue": {
     "text": "Gather up, set free",
     "enumeration": "4"
+   },
+   "solution": "REEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "set",
+       "at": 11,
+       "note": "to set things is to arrange them, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "free",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Collect the captives and let them go.",
+     "walkthrough": "'Set free' looks like one phrase meaning release; split it, and 'free' is just letters.",
+     "definitionFit": "Sailors do this to a sail, rolling or folding part of it in to reduce its area."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -254,6 +773,55 @@
    "clue": {
     "text": "Prepare apple strudel with short-order cook",
     "enumeration": "5"
+   },
+   "solution": "WHITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short-order cook",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "strudel with",
+           "at": 14,
+           "gives": "ELWITH",
+           "note": "a run of neighbouring letters across these words holds the entry in jumbled order, with one letter too many"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone makes a dessert alongside a fast-food chef.",
+     "walkthrough": "The preamble's device needs no signal word. What is defined is a related word: 'cook' points to Mrs, as this surname belongs to the housekeeper-cook.",
+     "definitionFit": "It is the surname of the game suspect usually portrayed as the household's cook."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short-order"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -267,6 +835,58 @@
    "clue": {
     "text": "Deserve special note delivered by Oriental",
     "enumeration": "4"
+   },
+   "solution": "EARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deserve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "delivered by",
+       "at": 21,
+       "note": "what is delivered by someone is given up by them, so letters are handed over and lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oriental",
+       "at": 34,
+       "gives": "EASTERN",
+       "note": "oriental means of the east"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "special",
+         "at": 8,
+         "gives": "S"
+        },
+        {
+         "words": "note",
+         "at": 16,
+         "gives": "TE",
+         "note": "te is a note of the sol-fa scale"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone merits a particular message brought by a person from Asia.",
+     "walkthrough": "'Special note' looks like one thing, but it is an abbreviation followed by a musical note.",
+     "definitionFit": "To merit something, such as praise, is to have worked for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -280,6 +900,53 @@
    "clue": {
     "text": "Organic vitamin with carbon substituted for nitrogen",
     "enumeration": "6"
+   },
+   "solution": "BIOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "substituted for",
+       "at": 28,
+       "note": "substituted for means put in place of, so one letter is swapped for another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vitamin",
+       "at": 8,
+       "gives": "BIOTIN",
+       "note": "biotin is one of the B vitamins"
+      },
+      {
+       "words": "nitrogen",
+       "at": 44,
+       "gives": "N",
+       "note": "N is the chemical symbol for nitrogen"
+      },
+      {
+       "words": "carbon",
+       "at": 21,
+       "gives": "C",
+       "note": "C is the chemical symbol for carbon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist alters a natural nutrient by exchanging one element for another.",
+     "definitionFit": "Both adjectives can mean relating to living things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Organic"
+    }
    }
   },
   {
@@ -293,6 +960,80 @@
    "clue": {
     "text": "Missing first of landing-strips upset tense alien beings",
     "enumeration": "5"
+   },
+   "solution": "ENTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beings",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 32,
+       "note": "upset means disturbed, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Missing",
+         "at": 0,
+         "note": "missing means lacking, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "tense",
+           "at": 38,
+           "gives": "T",
+           "note": "T is the grammar abbreviation for tense"
+          },
+          {
+           "words": "alien",
+           "at": 44
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first of",
+           "at": 8,
+           "note": "the first of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "landing-strips",
+           "at": 17
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Extraterrestrials are annoyed and on edge at failing to find a runway.",
+     "walkthrough": "'Alien beings' looks like the definition, but only the second word is; 'alien' supplies letters.",
+     "definitionFit": "In philosophy these are things that exist, the plural of ens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "alien"
+    }
    }
   },
   {
@@ -306,6 +1047,40 @@
    "clue": {
     "text": "House near Kent, perhaps it's unusable in summer?",
     "enumeration": "4"
+   },
+   "solution": "HOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's unusable in summer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "House",
+       "at": 0,
+       "gives": "HO"
+      },
+      {
+       "words": "near Kent",
+       "at": 6,
+       "gives": "SE",
+       "note": "Kent is a county in the south-east corner of England, abbreviated SE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A property in south-east England may be uninhabitable in the hot months.",
+     "walkthrough": "In a dry British summer water companies may forbid garden watering, the so-called pipe ban.",
+     "definitionFit": "British water companies ban garden watering with one during a summer drought."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unusable"
+    }
    }
   },
   {
@@ -319,6 +1094,50 @@
    "clue": {
     "text": "Go-between delivers letter to classy femme fatale",
     "enumeration": "8"
+   },
+   "solution": "SCARLETT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "letter to classy",
+           "at": 20,
+           "gives": "TERTOCLAS",
+           "note": "a run of neighbouring letters across these words holds the entry in jumbled order, with one letter too many"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A messenger brings a note to an elegant and dangerous woman.",
+     "walkthrough": "The preamble's device needs no signal word. What is defined is a related word: 'femme fatale' points to Miss, the title this surname carries.",
+     "definitionFit": "It is the surname of the game suspect who is the seductive Miss of the party."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -332,6 +1151,43 @@
    "clue": {
     "text": "Outspoken diarist starts to appear",
     "enumeration": "5"
+   },
+   "solution": "PEEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "starts to appear",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PEEPS",
+     "indicators": [
+      {
+       "text": "Outspoken",
+       "at": 0,
+       "note": "outspoken is read as spoken out, so a word is taken as it sounds"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diarist",
+       "at": 10,
+       "gives": "PEPYS",
+       "note": "Samuel Pepys kept a famous diary in seventeenth-century London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frank writer of journals begins to turn up.",
+     "walkthrough": "'Outspoken' seems to describe the diarist's frankness, but it means said out loud.",
+     "definitionFit": "Something that just begins to show, like the sun from behind a cloud, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Outspoken"
+    }
    }
   },
   {
@@ -345,6 +1201,30 @@
    "clue": {
     "text": "Perhaps Paul's partner's painting",
     "enumeration": "3"
+   },
+   "solution": "ART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps Paul's partner",
+      "at": 0,
+      "meaning": "Paul Simon sang in a duo with Garfunkel, whose first name is wanted"
+     },
+     {
+      "text": "painting",
+      "at": 25,
+      "meaning": "one of the fine creative pursuits, or its products"
+     }
+    ],
+    "explanation": {
+     "surface": "A picture belongs to the wife or husband of someone called Paul.",
+     "walkthrough": "'Paul' could be McCartney or anyone else; it is the singer Paul Simon.",
+     "definitionFit": "Garfunkel's first name matches the general word for creative work such as pictures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partner's"
+    }
    }
   },
   {
@@ -358,6 +1238,50 @@
    "clue": {
     "text": "Die-hard teams up with soldier",
     "enumeration": "7"
+   },
+   "solution": "MUSTARD",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "hard teams up",
+           "at": 4,
+           "gives": "RDTEAMSU",
+           "note": "a run of neighbouring letters across these words holds the entry in jumbled order, with one letter too many"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A stubborn reactionary joins forces with a military man.",
+     "walkthrough": "The preamble's device needs no signal word. What is defined is a related word: 'soldier' points to Colonel, the rank this surname carries.",
+     "definitionFit": "It is the surname of the game suspect who holds the army rank of Colonel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "teams"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -371,6 +1295,43 @@
    "clue": {
     "text": "This space is said to be cold",
     "enumeration": "4"
+   },
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This space",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ROOM",
+     "indicators": [
+      {
+       "text": "is said to be",
+       "at": 11,
+       "note": "said means spoken, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 25,
+       "gives": "RHEUM",
+       "note": "rheum is an old word for a cold or the watery discharge it brings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People report that a certain area is chilly.",
+     "walkthrough": "'Cold' looks like a temperature, but it is the illness.",
+     "definitionFit": "It is the general word for available capacity, as in having enough to move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
    }
   },
   {
@@ -384,6 +1345,68 @@
    "clue": {
     "text": "Rewrite disordered précis in right tense",
     "enumeration": "8"
+   },
+   "solution": "RESCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rewrite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece goes within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "right",
+         "at": 29,
+         "gives": "R"
+        },
+        {
+         "words": "tense",
+         "at": 35,
+         "gives": "T",
+         "note": "T is the grammar abbreviation for tense"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disordered",
+         "at": 8,
+         "note": "disordered means out of sequence, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "précis",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor must redo a muddled summary with its verbs corrected.",
+     "walkthrough": "'Right tense' looks like one grammatical phrase, but it is two abbreviations standing apart.",
+     "definitionFit": "Chambers has it as a verb meaning to write again, as well as an official edict."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -397,6 +1420,58 @@
    "clue": {
     "text": "Print runs taken from demolished hot property",
     "enumeration": "9"
+   },
+   "solution": "PHOTOTYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Print",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "demolished",
+       "at": 22,
+       "note": "to demolish is to knock to pieces, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "taken from",
+         "at": 11,
+         "note": "taken from means removed, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot property",
+         "at": 33
+        },
+        {
+         "words": "runs",
+         "at": 6,
+         "gives": "RR",
+         "note": "R is the cricket abbreviation for run, and the plural calls for two"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Newspapers are carried out of a desirable house that has been knocked down.",
+     "walkthrough": "'Print runs' looks like a publishing phrase, but the words separate after the first.",
+     "definitionFit": "It is a picture reproduced from a plate made by a photographic process."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -410,6 +1485,30 @@
    "clue": {
     "text": "Head plate",
     "enumeration": "4"
+   },
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Head",
+      "at": 0,
+      "meaning": "to be at the front of, as with a procession"
+     },
+     {
+      "text": "plate",
+      "at": 5,
+      "meaning": "a thin strip of metal that printers used to space out lines of type"
+     }
+    ],
+    "explanation": {
+     "surface": "A piece of metal protects the skull.",
+     "walkthrough": "Say the second word to rhyme with 'bed'; the two senses are different words with one spelling.",
+     "definitionFit": "To be at the front is one sense; a printer's thin metal strip is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plate"
+    }
    }
   },
   {
@@ -422,6 +1521,27 @@
    "length": 11,
    "clue": {
     "text": "See preamble (11, three words)"
+   },
+   "solution": "SCENEAFAIRE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See preamble",
+       "at": 0,
+       "note": "the clue only sends the solver to the instructions, which describe the crime's details being set out in full"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue has no wordplay: crossing letters and the preamble's description give a French theatrical term.",
+     "definitionFit": "In French theatre it is the obligatory climactic episode, here the revelation of who did it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -435,6 +1555,56 @@
    "clue": {
     "text": "In Bow, he's dead? Cheer up!",
     "enumeration": "5"
+   },
+   "solution": "ELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheer up",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "In Bow",
+         "at": 0,
+         "note": "Bow is in the East End of London, where Cockneys drop their aitches"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he's",
+         "at": 8,
+         "gives": "HE",
+         "note": "the pronoun he, with the 's standing for is"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "dead",
+       "at": 13,
+       "gives": "LATE",
+       "note": "late means no longer living, as in the late Queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An East Ender has died, and someone tells the mourners to be happier.",
+     "walkthrough": "Bow is a district of east London, home of the Cockney accent.",
+     "definitionFit": "To raise someone's spirits is to make them happy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bow"
+    }
    }
   },
   {
@@ -448,6 +1618,50 @@
    "clue": {
     "text": "Instrument one has for Northern Irish Peter, maybe",
     "enumeration": "6"
+   },
+   "solution": "OTOOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irish Peter, maybe",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "has for",
+       "at": 15,
+       "note": "to have one thing for another is to hold it in the other's place, so letters are swapped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 11
+      },
+      {
+       "gives": "N"
+      },
+      {
+       "words": "Instrument",
+       "at": 0,
+       "gives": "TOOL",
+       "note": "an instrument is a tool, an implement for doing a job"
+      }
+     ]
+    },
+    "spelling": "O'TOOLE",
+    "explanation": {
+     "surface": "Someone owns a musical or medical device meant for a man from Ulster.",
+     "walkthrough": "'Northern Irish' looks like one phrase; separate it, and Peter is simply Irish.",
+     "definitionFit": "The film actor Peter, star of Lawrence of Arabia, had this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Northern"
+    }
    }
   },
   {
@@ -461,6 +1675,46 @@
    "clue": {
     "text": "Crept without hood — or anything else!",
     "enumeration": "5"
+   },
+   "solution": "NAKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "or anything else",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without hood",
+       "at": 6,
+       "note": "a hood covers the head, so without it a word loses its first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crept",
+       "at": 0,
+       "gives": "SNAKED",
+       "note": "to snake is to move in a creeping, winding way"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone moved stealthily with a bare head, and with nothing on at all.",
+     "walkthrough": "The hood is the first letter of a word for crept. After the dash 'without' is understood again, so the last words describe someone with no clothes.",
+     "definitionFit": "The 'without' before the dash carries over: a person without anything else on is completely bare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "hood"
+    }
    }
   },
   {
@@ -474,6 +1728,58 @@
    "clue": {
     "text": "Having to scrape about for food, soldiers have beaten up sailor",
     "enumeration": "8"
+   },
+   "solution": "RASORIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having to scrape about for food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 42,
+       "note": "to have something is to hold it alongside, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 33,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, a British Army regiment"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "beaten up",
+         "at": 47,
+         "note": "beaten up means knocked about, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 57
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hungry troops have attacked a seaman.",
+     "walkthrough": "The scraping is literal: it is what a hen does with its feet.",
+     "definitionFit": "It describes birds such as chickens, which scratch the ground to find something to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "scrape"
+    }
    }
   },
   {
@@ -487,6 +1793,50 @@
    "clue": {
     "text": "Don recognises Pam up close",
     "enumeration": "4"
+   },
+   "solution": "PLUM",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Pam up close",
+           "at": 15,
+           "gives": "MUPCL",
+           "note": "a run of neighbouring letters across these words holds the entry in jumbled order, with one letter too many"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "C"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A man called Don realises who Pam is when she is near.",
+     "walkthrough": "The preamble's device needs no signal word. What is defined is a related word: 'Don' points to Professor, the title this surname carries.",
+     "definitionFit": "It is the surname of the game suspect who is an academic, a Professor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -500,6 +1850,41 @@
    "clue": {
     "text": "The money in Tehran split three ways",
     "enumeration": "5"
+   },
+   "solution": "TRIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "split three ways",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "gives": "T",
+       "note": "T is a dialect form of the, as in northern English speech"
+      },
+      {
+       "words": "money in Tehran",
+       "at": 4,
+       "gives": "RIAL",
+       "note": "the rial is the currency of Iran, whose capital is Tehran"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash in Iran's capital is shared among three people.",
+     "walkthrough": "The definition is a rare adjective in Chambers, unrelated to courts.",
+     "definitionFit": "As a rare adjective it means threefold, formed from the Latin for three."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -513,6 +1898,30 @@
    "clue": {
     "text": "Language in which William began his career?",
     "enumeration": "5"
+   },
+   "solution": "OCCAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0,
+      "meaning": "a programming language of the 1980s, designed for parallel processing"
+     },
+     {
+      "text": "in which William began his career",
+      "at": 9,
+      "meaning": "the philosopher William, famous for his razor, took his name from the Surrey village where he started out"
+     }
+    ],
+    "explanation": {
+     "surface": "William's first job was carried out in a particular tongue.",
+     "walkthrough": "The language is for computers, and the fourteenth-century philosopher William is known for his razor. The village is now usually spelt Ockham.",
+     "definitionFit": "The programming language was named after the medieval philosopher William, who came from the village."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Language"
+    }
    }
   },
   {
@@ -526,6 +1935,41 @@
    "clue": {
     "text": "Physician sheltered surgeon",
     "enumeration": "5"
+   },
+   "solution": "LEECH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Physician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sheltered",
+       "at": 10,
+       "gives": "LEE",
+       "note": "lee describes the side away from the wind"
+      },
+      {
+       "words": "surgeon",
+       "at": 20,
+       "gives": "CH",
+       "note": "Ch. stands for the Latin for surgery or surgeon, as in the degree ChB"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One doctor gave refuge to another.",
+     "walkthrough": "'Sheltered' looks like a verb, but it is an adjective.",
+     "definitionFit": "It is an archaic word for a doctor, who once used blood-sucking worms."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sheltered"
+    }
    }
   },
   {
@@ -539,6 +1983,52 @@
    "clue": {
     "text": "I say yes to Eastern red fruit",
     "enumeration": "11"
+   },
+   "solution": "CHOKECHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "CH",
+       "note": "ch is an old dialect form of I, heard in King Lear"
+      },
+      {
+       "words": "say yes to",
+       "at": 2,
+       "gives": "OK",
+       "note": "to OK something is to approve it"
+      },
+      {
+       "words": "Eastern",
+       "at": 13,
+       "gives": "E"
+      },
+      {
+       "words": "red",
+       "at": 21,
+       "gives": "CHERRY",
+       "note": "cherry is a shade of red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker agrees to eat some crimson produce from Asia.",
+     "walkthrough": "'Red fruit' looks like the definition, but the colour is a piece of its own.",
+     "definitionFit": "It is a North American berry with an astringent taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {
@@ -552,6 +2042,41 @@
    "clue": {
     "text": "Take truck up to market",
     "enumeration": "4"
+   },
+   "solution": "MART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "market",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 11,
+       "note": "in a down entry up means towards the top, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truck",
+       "at": 5,
+       "gives": "TRAM",
+       "note": "a tram can be a truck used in mines"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives a lorry to the place where goods are sold.",
+     "definitionFit": "Both words name a place of trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -565,6 +2090,49 @@
    "clue": {
     "text": "Minister to those of confused gender",
     "enumeration": "5"
+   },
+   "solution": "GREEN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 21,
+       "note": "confused means muddled, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "gender",
+         "at": 30,
+         "note": "these letters hold the entry with one letter too many"
+        },
+        {
+         "gives": "D"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman looks after people unsure whether they are male or female.",
+     "walkthrough": "What is defined is a related word: 'Minister' points to Reverend, the title this surname carries.",
+     "definitionFit": "It is the surname of the game suspect who is a clergyman, the Reverend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minister"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -578,6 +2146,58 @@
    "clue": {
     "text": "Welshman is holding half of round",
     "enumeration": "5"
+   },
+   "solution": "IDRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welshman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 12,
+       "note": "to hold is to have within one's grasp, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 9
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half of",
+         "at": 20,
+         "note": "a half is one of two equal parts, so only three of six letters stay"
+        }
+       ],
+       "parts": [
+        {
+         "words": "round",
+         "at": 28,
+         "gives": "DRINKS",
+         "note": "a round in a pub is a set of drinks bought for the company"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Cardiff has one side of something circular in his hands.",
+     "walkthrough": "The round is the kind bought at the bar.",
+     "definitionFit": "It is a Welsh forename, as in the mountain Cadair, the seat of a legendary giant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -591,6 +2211,53 @@
    "clue": {
     "text": "I will taste broken rock",
     "enumeration": "8"
+   },
+   "solution": "TESTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I will",
+      "at": 0,
+      "note": "read as a statement by someone making a will: I bequeath"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 13,
+         "note": "broken means in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "taste",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "rock",
+       "at": 20,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, as on Dartmoor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker promises to sample some crushed stone.",
+     "walkthrough": "'Will' is a full verb here, to leave property after death, so the speaker is naming themselves.",
+     "definitionFit": "It is someone who leaves a will, and so could say this of themselves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   },
   {
@@ -604,6 +2271,54 @@
    "clue": {
     "text": "Announced high energy walk",
     "enumeration": "4"
+   },
+   "solution": "HIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "HI",
+       "indicators": [
+        {
+         "text": "Announced",
+         "at": 0,
+         "note": "announced means spoken to an audience, so a word is taken as it sounds"
+        }
+       ],
+       "parts": [
+        {
+         "words": "high",
+         "at": 10,
+         "gives": "HIGH",
+         "note": "the clue's own word, said out loud"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 15,
+       "gives": "KE",
+       "note": "KE is the physics abbreviation for kinetic energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lively stroll has been advertised.",
+     "walkthrough": "'High energy' looks like one phrase, but only the first word is spoken.",
+     "definitionFit": "It is a long ramble in the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    }
    }
   },
   {
@@ -617,6 +2332,41 @@
    "clue": {
     "text": "Demolish eskar for Emperor",
     "enumeration": "5"
+   },
+   "solution": "KESAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emperor",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Demolish",
+       "at": 0,
+       "note": "to demolish is to knock to pieces, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eskar",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gravel ridge must be flattened to please a ruler.",
+     "walkthrough": "An eskar is a ridge of gravel left by a glacier.",
+     "definitionFit": "It is an old variant of kaiser, from the Roman title Caesar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Demolish"
+    }
    }
   },
   {
@@ -630,6 +2380,42 @@
    "clue": {
     "text": "Start to use tritium compound",
     "enumeration": "6"
+   },
+   "solution": "OUTSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "compound",
+       "at": 21,
+       "note": "a compound is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to use tritium",
+       "at": 6,
+       "gives": "TOUSET",
+       "note": "the two short words are taken as they stand, and T is the symbol for tritium, a heavy form of hydrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A laboratory begins working with a radioactive substance.",
+     "walkthrough": "'Start' looks like a verb, but it is a noun.",
+     "definitionFit": "Both nouns name the beginning of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compound"
+    }
    }
   },
   {
@@ -643,6 +2429,30 @@
    "clue": {
     "text": "Makes lace from rags",
     "enumeration": "5"
+   },
+   "solution": "TATTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes lace",
+      "at": 0,
+      "meaning": "works thread into knotted trimming with a small shuttle"
+     },
+     {
+      "text": "rags",
+      "at": 16,
+      "meaning": "scraps of old cloth, a sense of a separate word in Chambers"
+     }
+    ],
+    "explanation": {
+     "surface": "A thrifty craftworker turns scraps into something delicate.",
+     "walkthrough": "Both senses use the variant spelling with a doubled consonant, which Chambers allows.",
+     "definitionFit": "One is a verb for making knotted trimming; the other is a plural noun for tattered cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rags"
+    }
    }
   },
   {
@@ -656,6 +2466,43 @@
    "clue": {
     "text": "Stunner turned up and did exam again",
     "enumeration": "5"
+   },
+   "solution": "RESAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "did exam again",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 8,
+       "note": "in a down entry turned up means facing the top, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stunner",
+       "at": 0,
+       "gives": "TASER",
+       "note": "a Taser is an electric weapon that stuns its target"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous person arrived and took the test a second time.",
+     "walkthrough": "The stunner is no beauty but a weapon used by police.",
+     "definitionFit": "Someone who failed a test took it a second time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stunner"
+    }
    }
   },
   {
@@ -669,6 +2516,58 @@
    "clue": {
     "text": "Alexandrian lady movingly entertaining harem's leaders?",
     "enumeration": "5"
+   },
+   "solution": "ALMEH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alexandrian lady movingly entertaining harem's leaders?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "leaders",
+       "at": 47,
+       "note": "leaders are those in front, so only opening letters count"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Alexandrian",
+       "at": 0
+      },
+      {
+       "words": "lady",
+       "at": 12
+      },
+      {
+       "words": "movingly",
+       "at": 17
+      },
+      {
+       "words": "entertaining",
+       "at": 26
+      },
+      {
+       "words": "harem's",
+       "at": 39
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An Egyptian woman's performance touches the important people of the harem.",
+     "walkthrough": "The whole clue serves as both definition and wordplay; 'movingly' describes her dancing, not emotion.",
+     "definitionFit": "It is an Egyptian dancing girl, who entertains by movement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movingly"
+    }
    }
   },
   {
@@ -682,6 +2581,40 @@
    "clue": {
     "text": "Age of English treaty",
     "enumeration": "5"
+   },
+   "solution": "EPACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Age",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 7,
+       "gives": "E"
+      },
+      {
+       "words": "treaty",
+       "at": 15,
+       "gives": "PACT",
+       "note": "a pact is a formal agreement between parties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The period belongs to an agreement signed by England.",
+     "walkthrough": "The age is that of the moon, not a period of history.",
+     "definitionFit": "It is the moon's age in days on the first of January, used in calendar reckoning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Age"
+    }
    }
   },
   {
@@ -695,6 +2628,41 @@
    "clue": {
     "text": "Yield from credit operation",
     "enumeration": "4"
+   },
+   "solution": "CROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "credit",
+       "at": 11,
+       "gives": "CR",
+       "note": "Cr is the bookkeeping abbreviation for credit"
+      },
+      {
+       "words": "operation",
+       "at": 18,
+       "gives": "OP",
+       "note": "op is the short form of operation, as in surgery"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank deal has brought in a return.",
+     "walkthrough": "'Yield' suggests interest on money, but it is the farmer's kind.",
+     "definitionFit": "It is the amount of produce a field gives at harvest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yield"
+    }
    }
   },
   {
@@ -708,6 +2676,39 @@
    "clue": {
     "text": "In rap, I perkily sing",
     "enumeration": "4"
+   },
+   "solution": "PIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so a word lies within others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rap, I perkily",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful performer describes taking part in hip-hop.",
+     "definitionFit": "To do this is to utter notes in a high, thin voice, as a bird does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   }
  ]
