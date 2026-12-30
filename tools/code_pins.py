@@ -399,4 +399,8 @@ STANDS = {
     # The keys named are those the results stand under.
     "15c365fc10568240": "2ea2debeb2cb76e5",  # the readKey: laptop_ocr.read_key, warm_first
     "d91f73dbc49c210f": "2cdf9c5c816153df",  # file_gale_listener's join_key
+    # ring_lights reads and holds what a preamble says the outer squares spell: asked only of a puzzle with startHidden,
+    # which only typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "35d932c78acb4a21": "2ea2debeb2cb76e5",  # the readKey: laptop_ocr.read_key, warm_first
+    "2409fc20a419ad07": "2cdf9c5c816153df",  # file_gale_listener's join_key
 }

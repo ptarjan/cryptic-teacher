@@ -1,9 +1,11 @@
 """The lights of a `startHidden` puzzle (docs/PUZZLE_FORMAT.md): each runs through the squares about the one its number is
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
-else its page does (`squares`, `centre`, `way`, `numbersSpell`). An unsolved light's `cells` go clockwise from the top left,
+else its page does (`squares`, `centre`, `way`, `numbersSpell`,
+`sidesSpell`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last; once every answer is known only one grid agrees at every crossing (`turn`)."""
 import math
+import re
 from collections import Counter, defaultdict
 
 import groups
@@ -125,20 +127,53 @@ def hubs(puzzle):
     return [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name]
 
 
+def sides(puzzle):
+    """The open squares of the grid's four outer lines, which hold the "extreme-most letters on each side"."""
+    dims = puzzle["dimensions"]
+    return sorted({(x, y) for e in puzzle["entries"] for x, y in groups.cells(e)
+                   if x in (0, dims["cols"] - 1) or y in (0, dims["rows"] - 1)})
+
+
+#: The preamble's words for what some letters of the finished grid make in some order: those of the numbered squares, and
+#: the extreme-most of each side (Listener 1550, 2049).
+_FORM = r"\s+may\s+be\s+(?:re)?arranged\s+to\s+(?:form|make|spell)\s*:\s*([^.;:]*[^.;:\s])"
+SAID = {"numbersSpell": re.compile(r"\bletters\s+(?:appearing\s+|which\s+appear\s+)?in\s+the\s+numbered\s+(?:squares|cells)" + _FORM, re.I),
+        "sidesSpell": re.compile(r"\bextreme-?\s?most\s+letters\s+(?:on|of|at)\s+each\s+side" + _FORM, re.I)}
+
+
+def said(preamble, room):
+    """{"numbersSpell" | "sidesSpell": the words `preamble` gives} of a page with `room` ({key: how many squares}) for them.
+    Words of another number of letters can be no arrangement of those squares, so they are left out."""
+    text = " ".join(str(preamble or "").split())
+    return {key: m[1] for key, says in SAID.items()
+            if (m := says.search(text)) and len(bare(m[1])) >= 8 and len(bare(m[1])) == room.get(key)}
+
+
+def spelt(puzzle):
+    """[(key, squares, words)] of what the rule says some squares make in some order."""
+    rule = rule_of(puzzle)
+    return [(key, at(puzzle), rule[key]) for key, at in (("numbersSpell", hubs), ("sidesSpell", sides)) if key in rule]
+
+
+#: How a fault names the squares of each.
+SQUARES = {"numbersSpell": "the numbered squares", "sidesSpell": "the outer squares of the four sides"}
+
+
 def spell_faults(puzzle):
-    """What is wrong with `startHidden.numbersSpell`, the preamble's words for what the letters in the numbered squares
-    make in some order (Listener 1550): the preamble prints them, and a solved grid's numbered squares hold just those letters."""
-    if "numbersSpell" not in (rule := rule_of(puzzle)):
-        return []
-    text, printed = " ".join(rule["numbersSpell"].split()), " ".join(str(puzzle.get("preamble") or "").split())
-    if text not in printed or "centre" not in rule:
-        return ["startHidden.numbersSpell is the preamble's own words, on a page whose numbered squares take a letter"]
-    if not all(e.get("solution") for e in puzzle["entries"]):
-        return []
-    letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
-    held = "".join(letters.get(at, "") for at in hubs(puzzle))
-    return [] if sorted(held) == sorted(bare(text)) else [
-        f"startHidden.numbersSpell: the letters in the numbered squares, {held}, do not make {text!r}"]
+    """What is wrong with `startHidden.numbersSpell` or `sidesSpell`, the preamble's words for what the letters in the numbered
+    squares, or in the outer lines of the grid, make in some order: the preamble prints them, and a solved grid holds just
+    those letters there."""
+    out, printed = [], " ".join(str(puzzle.get("preamble") or "").split())
+    for key, squares, words in spelt(puzzle):
+        text = " ".join(words.split())
+        if text not in printed or key == "numbersSpell" and "centre" not in rule_of(puzzle):
+            out.append(f"startHidden.{key} is the preamble's own words, on a page whose {SQUARES[key][4:]} take a letter")
+        elif all(e.get("solution") for e in puzzle["entries"]):
+            letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
+            held = "".join(letters.get(at, "") for at in squares)
+            if sorted(held) != sorted(bare(text)):
+                out.append(f"startHidden.{key}: the letters in {SQUARES[key]}, {held}, do not make {text!r}")
+    return out
 
 
 def apart(paths, word):
@@ -149,12 +184,12 @@ def apart(paths, word):
     return list(laid.values())
 
 
-def placings(rings, words, rule=None, given=None, spelt=None):
+def placings(rings, words, rule=None, given=None, made=()):
     """Up to two grids that hold each word in its ring with every crossing agreeing: {id: its squares in order}. Ways of
     one word that put the same letters in the same squares (TSETSE from either T, ZEBEDEE either way round) are one, the first
-    of `ways`. `given`: {square: the letter it is known to hold}. `spelt`: (squares, the letters they hold in some order)."""
+    of `ways`. `given`: {square: the letter it is known to hold}. `made`: [(squares, the letters they hold in some order)]."""
     found, letters = [], dict(given or {})
-    among, spare = set(spelt[0]) if spelt else set(), Counter(spelt[1] if spelt else ())
+    pools = [(set(squares), Counter(held)) for squares, held in made]
     orders = {eid: apart(ways(squares, rule), words[eid]) for eid, squares in rings.items()}
     crosses = defaultdict(set)
     for eid, squares in rings.items():
@@ -179,13 +214,15 @@ def placings(rings, words, rule=None, given=None, spelt=None):
             if any(letters.get(at, ch) != ch for at, ch in zip(way, words[eid])):
                 continue
             new = {at: ch for at, ch in zip(way, words[eid]) if at not in letters}
-            used = Counter(ch for at, ch in new.items() if at in among)
-            if used - spare:
+            used = [Counter(ch for at, ch in new.items() if at in among) for among, _ in pools]
+            if any(took - spare for took, (_, spare) in zip(used, pools)):
                 continue
-            spare.subtract(used)
+            for took, (_, spare) in zip(used, pools):
+                spare.subtract(took)
             letters.update(new)
             lay(k + 1, {**chosen, eid: way})
-            spare.update(used)
+            for took, (_, spare) in zip(used, pools):
+                spare.update(took)
             for at in new:
                 del letters[at]
     lay(0, {})
@@ -204,8 +241,7 @@ def turn(puzzle, words):
         for at, ch in zip(groups.cells(light), words.get(uid) or light.get("solution") or ""):
             if given.setdefault(at, ch) != ch:
                 return [f"{uid}: puts {ch} in square {at}, where another unclued light has {given[at]}"]
-    spelt = (hubs(puzzle), bare(rule["numbersSpell"])) if "numbersSpell" in rule else None
-    found = placings(rings, words, rule, given, spelt)
+    found = placings(rings, words, rule, given, [(squares, bare(text)) for _, squares, text in spelt(puzzle)])
     if len(found) != 1:
         return ["no way of turning the lights round their numbers agrees at every crossing" if not found
                 else "the answers fit round their numbers in more ways than one, and not with the same letters in every "

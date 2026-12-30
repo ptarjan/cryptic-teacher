@@ -142,6 +142,24 @@ for text, fits in (("E-A, D!", True), ("EAR", False)):
     for e, squares in zip(puzzle["entries"], first):
         e.update(solution=FILL7[f"{e['number']}-across"], cells=[{"x": x, "y": y} for x, y in squares])
     check(f"{text}: solved, it is asked again", (ring_lights.spell_faults(puzzle) == []) is fits, ring_lights.spell_faults(puzzle))
+# And the extreme-most letters on each side, which are the open squares of the four outer lines. HEXES has eight of them.
+SIDES = {at: ch for eid, squares in zip(FILL7, first) for at, ch in zip(squares, FILL7[eid]) if 0 in at or 3 in at}
+EDGE = "".join(SIDES.values())
+for text, fits in ((f"{EDGE[4:]}, {EDGE[:4]}".lower(), True), ("Z" * len(EDGE), False)):
+    puzzle = {**copy.deepcopy(HEXES), "startHidden": {"centre": "any", "sidesSpell": text}, "preamble": f"They make {text}"}
+    check(f"{text}: the sides are asked as the fill is laid", (ring_lights.turn(puzzle, FILL7) == []) is fits)
+    for e, squares in zip(puzzle["entries"], first):
+        e.update(solution=FILL7[f"{e['number']}-across"], cells=[{"x": x, "y": y} for x, y in squares])
+    check(f"{text}: and again once solved", (ring_lights.spell_faults(puzzle) == []) is fits, ring_lights.spell_faults(puzzle))
+check("refused: sides the preamble does not speak of", ring_lights.spell_faults({**puzzle, "preamble": "Go round."}) != [])
+
+# The preamble's own sentences, as three Listeners print them; words that cannot fill the squares are not taken.
+SAYS = ("The letters appearing in the numbered squares may be arranged to form: BEST, I AM IT. It may also be helpful to know "
+        "that the six extreme-most letters on each side may be arranged to form: LAUDS A LAGER'S EXTRA GRAVITY.")
+check("both sentences are read", ring_lights.said(SAYS, {"numbersSpell": 9, "sidesSpell": 24}) == {
+    "numbersSpell": "BEST, I AM IT", "sidesSpell": "LAUDS A LAGER'S EXTRA GRAVITY"})
+check("words of another number of letters are not", ring_lights.said(SAYS, {"numbersSpell": 10}) == {})
+check("a preamble that says nothing of it gives nothing", ring_lights.said("The numbered squares are empty.", {"numbersSpell": 9}) == {})
 found = ring_lights.ways(ring_lights.ring(1, 1, {"centre": "end"}), {"centre": "end"})
 check("a centre at either end: 32 ways", len(found) == 32 and all((1, 1) in (w[0], w[-1]) for w in found), len(found))
 

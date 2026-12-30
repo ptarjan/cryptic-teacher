@@ -6393,6 +6393,7 @@ TITLED = re.compile(r"\b(?:groups?|sections?|headed|headings?|rows? \d)\b", re.I
 def ring_rule(rows, numbers, preamble):
     """(the `startHidden` rule of a page, None) read from its preamble and its grid (tools/ring_lights.py), or (None, why it
     is held); (None, None) for a page whose answers do not go round their numbers."""
+    import ring_lights
     text, rule = preamble or "", {}
     said = {_LONG.index(n) + 4 if (n := m[1].lower()) in _LONG else int(n): m[1] for m in ANSWER_LONG.finditer(text)}
     block = IN_BLOCK.search(text)
@@ -6424,6 +6425,9 @@ def ring_rule(rows, numbers, preamble):
             CLOCKWISE.search(part) and re.search(r"\b(?:round|around|compass|inserted|entered)\b", part, re.IGNORECASE)
             for part in re.split(r"[.;]\s", text)):
         rule["way"] = "clockwise"
+    # What the preamble says the letters of some squares make in some order: a fill is held to it.
+    edges = {(x, y) for x, y in white if x in (0, len(rows[0]) - 1) or y in (0, len(rows) - 1)}
+    rule.update(ring_lights.said(text, {"sidesSpell": len(edges), **({"numbersSpell": len(numbers)} if "centre" in rule else {})}))
     return rule or True, None
 
 

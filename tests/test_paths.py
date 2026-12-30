@@ -417,6 +417,12 @@ for name, rows, numbers, text, rule, first in (
     body, why = gridded({"1": ("Ring", None)}, rows, numbers, text)
     check(f"{name} files by its rule", why is None and body["startHidden"] == rule and paths(body) == []
           and first == groups.cells(body["entries"][0]), (why, body and body["startHidden"]))
+SPELLS = BLOCK_TEXT + ". The letters appearing in the numbered squares may be arranged to form: "
+NINE = {(1, 1 + 3 * i): i + 1 for i in range(9)}
+for words, want in (("NINE OF US", None), ("ALL NINE OK", {"centre": "any", "numbersSpell": "ALL NINE OK"})):
+    body, why = gridded({str(n): ("Ring", None) for n in range(1, 10)}, ["." * 27] * 3, NINE, SPELLS + words + ".")
+    check(f"what the numbered squares spell is filed where it can fill them: {words}", why is None
+          and body["startHidden"] == (want or {"centre": "any"}), (why, body and body["startHidden"]))
 check("a ring whose letters go in any way is held", "any order" in gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
       "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")[1])
 CROSS_TEXT = "The four letters are arranged clockwise round the numeral. The clues are in groups."
