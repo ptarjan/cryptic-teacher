@@ -259,7 +259,7 @@ def number_clues(puzzle):
 
 
 _ENTRY = r"(?:(?:grid|diagram)\s+)?(?:entr(?:y|ies)|lights?)"
-_ZERO = r"(?:begins?|starts?)\s+with\s+(?:an?\s+)?(?:zero|nought|0)\b"
+_ZERO = r"(?:begins?|starts?|commences?)\s+with\s+(?:an?\s+)?(?:zero|nought|0)\b"
 
 #: A preamble that says of every entry that it is a number ("Every number entered in the grid is a prime number",
 #: Listener 2987; "Each grid entry consists of two numbers", 4164), or what only numbers can be asked ("No entry begins

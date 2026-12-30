@@ -153,6 +153,8 @@ main(async () => {
   const bySquare = flat(2, 3, { openGrid: { way: "edge", order: "printed" }, bars: ["..", ".b", ".."], edgeLabels: { left: { labels: ["1", "2", "3"] } },
     squareLabels: [["", "a"], ["", ""], ["", ""]] }, [["2", "Rows"], ["a", "Down (prime)"]]);
   check(bySquare.join("|") === "0,1 1,1|1,0 1,1", "or from the square that prints its name to the bar: " + bySquare.join("|"));
+  pickLine(S.byId["2-offgrid"], true);
+  check(spot(S.cur) === "1,0" && S.cur.dir === "down", "and typing goes the way the line runs: " + S.cur.dir);
   const byCount = flat(3, 2, { openGrid: { way: "edge", order: "first", wraps: true } }, [["1", "Across"], ["1"], ["2"], ["3", "Down"]]);
   check(byCount.join("|") === "0,0 1,0 2,0||0,1 1,1 2,1|2,0 2,1", "or of its count, a second clue under a name none: " + byCount.join("|"));
   const parted = flat(5, 1, { openGrid: { way: "edge", order: "any", across: [0, 0, 2, 1], down: [3, 0, 2, 1] } }, [["1", "Across"], ["2", "Down"]]);

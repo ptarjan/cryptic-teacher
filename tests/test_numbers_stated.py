@@ -25,6 +25,7 @@ YES = ["Every number entered in the grid is a prime number below 500. Clues lead
        "Every light is a three-digit number.",
        "Each clue gives the factors in order. No entry begins with a zero.",
        "No grid entry starts with a zero.",
+       "Each clue is of a row. No light commences with zero.",
        "All grid entries are different; none starts with a zero.",
        "These statements about the numbers 1 to 30 are also true of their respective lights."]
 NO = {"only mentions numbers": "Numbers in brackets give the length of each entry. Every clue has a misprint.",

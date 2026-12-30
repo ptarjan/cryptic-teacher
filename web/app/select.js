@@ -250,9 +250,9 @@ import { refreshAll } from "./open.js";
       .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name));
     return at.length === 1 && rightOrDown() ? countedSquares(e, at[0]) : at;
   }
-  // A page whose lines run right or down from their numbers (openGrid `heading`): its entries are rows, but the cursor
-  // may go down a column as well.
-  export const rightOrDown = () => (S.P.openGrid || {}).way === "heading";
+  // A page whose lines run right or down, from their numbers (openGrid `heading`) or wherever the solver puts them: its
+  // entries are rows, but the cursor may go down a column as well.
+  export const rightOrDown = () => ["heading", "plain", "either", "edge", "sum"].includes((S.P.openGrid || {}).way);
   // The list a line is printed in, "across" or "down"; "" for one under any other title, or none.
   function listOf(e) {
     const said = (S.P.offGrid || []).slice(0, e.number).map((o) => o.heading).filter(Boolean).pop() || "";
@@ -330,9 +330,9 @@ import { refreshAll } from "./open.js";
   export function pickOffGrid(e) {
     S.hintFocus = null;
     S.pick = e;
-    const [start] = namedSquares(e);
+    const [start, next] = namedSquares(e);
     if (start) { S.cur.x = start.x; S.cur.y = start.y; }
-    if (start && rightOrDown()) S.cur.dir = listOf(e) || "across";
+    if (start && rightOrDown()) S.cur.dir = listOf(e) || (next && next.x === start.x ? "down" : "across");
     refreshAll();
   }
 

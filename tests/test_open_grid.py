@@ -230,6 +230,11 @@ def test_a_clue_keeps_a_name_no_square_prints_and_what_the_squares_print_is_mark
     assert "another text" in typed.both_marked([{"x": 2, "y": 0, "text": "7"}], p["marked"])[1]
 
 
+def test_a_count_that_is_a_letter_or_words_stays_in_the_clue():
+    p = named(["..", ".."], {}, {"1-across": "m", "2-across": "2; twice"}, "plain")
+    assert [i["clue"] for i in p["offGrid"]] == [{"text": "Clue 1-across (m)"}, {"text": "Clue 2-across (2; twice)"}]
+
+
 def test_the_words_of_an_eye_row_say_the_order_the_wrap_and_the_two_diagrams():
     assert open_grid.typed_way("") is True and open_grid.typed_way("plain") == {"way": "plain"}
     assert open_grid.typed_way("edge any across=0,0,9,9 down=10,0,9,9") == {

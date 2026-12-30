@@ -421,4 +421,8 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "077ad717011dd506": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
     "b11b1b37ae910467": "ac4681181d1a9888",  # file_gale_listener's join_key
+    # NUMBERS_STATED takes "commences with zero" (source_rows), which no filed Listener's preamble says, and ADDS_BARS "partition"
+    # (puzzle_integrity), asked of `barsToAdd` alone. So no read or join changes. The keys named are those of master before the edit.
+    "d5dd754049245ed2": "7dc3ee6d3a604f09",  # the readKey: laptop_ocr.read_key, warm_first
+    "b12be0935dd7bf9e": "f56e2ba6d9b7f319",  # file_gale_listener's join_key
 }

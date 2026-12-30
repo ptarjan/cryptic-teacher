@@ -6547,7 +6547,8 @@ def open_lines(rest):
         if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
             text, count = m.groups()
         count = re.sub(r"(?<=\d)([,;])\s+(?=\d)", r"\1", count or "")
-        if re.fullmatch(r"\d+, *[a-z][a-z ]*", count):  # a count in words stays on the text (worded_misfit)
+        # a count in words stays on the text (worded_misfit), and so does the letter that stands for one ("def (m)", Listener 2997)
+        if re.fullmatch(r"\d+[,;] *[a-z][a-z ]*|[a-z]", count):
             text, count = f"{text} ({count})", None
         out.append({**({"heading": heading.capitalize()} if heading and heading != under else {}),
                     **({} if name == "unnumbered" else {"label": name}),
