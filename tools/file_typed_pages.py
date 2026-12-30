@@ -7224,7 +7224,18 @@ def round_puzzle(clues, grid):
              **({"numberRing": True} if numbered_ring else {})}
 
     def begins(x, y):
-        return 0 <= x < cols and number_rings.held(shape, cols, x, y) == x
+        return 0 <= x < cols and 0 <= y < rows and number_rings.held(shape, cols, x, y) == x
+    black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
+    if bad := [(y, n) for y, at in black.items() for n in at if not begins(n - 1, y)]:
+        return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
+    placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols) if x + 1 not in black.get(0, ())}
+    placed |= grid.get("lights") or {}
+    printed = {(x, y): k for k, (x, y, _, _) in placed.items()}
+    loose, barred = numbered_ring or grid.get("pairs"), "numbers" in grid
+    if loose and "lights" in grid:
+        return None, "held: the lights of a page whose clues are for one of several are its whole radii"
+    if not loose and not barred and (odd := set(clues) ^ set(placed)):
+        return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
     bars, inner = [["."] * cols for _ in rings], grid.get("inner") or {}
     for y, at in (grid.get("bars") or {}).items():
         for number in at:
@@ -7237,21 +7248,12 @@ def round_puzzle(clues, grid):
                 return None, f"held: ring {y}, segment {number}: no square with another inside it begins there"
             bars[int(y)][number - 1] = "+" if bars[int(y)][number - 1] == "r" else "b"
     bars = ["".join(row) for row in bars]
-    black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
-    if bad := [(y, n) for y, at in black.items() for n in at if not begins(n - 1, y)]:
-        return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
-    placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols) if x + 1 not in black.get(0, ())}
-    placed |= grid.get("lights") or {}
-    printed = {(x, y): k for k, (x, y, _, _) in placed.items()}
-    if "numbers" in grid:
+    if barred:
         placed, printed, why = barred_round(grid, bars)
         if why:
             return None, why
-    loose = numbered_ring or grid.get("pairs")
-    if loose and "lights" in grid:
-        return None, "held: the lights of a page whose clues are for one of several are its whole radii"
-    if not loose and (odd := set(clues) ^ set(placed)):
-        return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
+        if odd := set(clues) ^ set(placed):
+            return None, f"held: the clues and the lights the bars make are not the same: {sorted(odd)}"
     entries, wordless, labels = [], [], [[""] * cols for _ in range(rows)]
     for (x, y), k in printed.items():
         labels[y][x] = "" if numbered_ring else k

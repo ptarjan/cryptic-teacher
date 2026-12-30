@@ -88,14 +88,14 @@ import { panelView, settleAsk } from "./panelview.js";
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
         its words, so we have neither the clue nor its answer.${canCheck() ? " You can still check and reveal every other clue." : ""}</p></div>`
         : silence === "loose"
-        ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}`
+        ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
           : S.P.openGrid && S.P.openGrid.way === "value"
           ? "Each square takes one letter, worked out from the two answers of the clue with its number."
           : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
           : S.P.openGrid && S.P.openGrid.way === "heading"
           ? "A row holds letters of several answers. Each clue’s answer starts at its number and runs right or down; where it stops is for you to find."
           : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
-          : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p></div>`
+          : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p>${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}</div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote

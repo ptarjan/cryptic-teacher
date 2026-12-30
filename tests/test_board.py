@@ -170,6 +170,7 @@ check("two numbers in no line hold the page", "no straight line" in made(seen=(C
 
 # ---- Rings whose lines do not meet, a ring for the clues' numbers, dots and circles.
 def typed_page(names, count=lambda name: None):
+    names = list(names)
     return {who: {"clues": {n: {"clue": f"Clue {n}", "enum": count(n)} for n in names}, "labels": {}, "preamble": ""} for who in ("one", "two")}
 
 

@@ -59,8 +59,8 @@ main(async () => {
       light(2, "down", at(1, 0), 3, [at(1, 0), at(1, 1), at(1, 2)])] };
   buildModel();
   check(walk(0, 0, IN, IN, RIGHT) === "7,1 5,2 1,2", "a turned ring's square is held at its first column, over the top");
-  const ring = boardOf(S.P), centre = ring.width / 2, top = ring.square(7, 1).at;
-  check(Math.abs(top[0] - centre) < 1e-9 && top[1] < centre, "and stands across the top");
+  const ring = boardOf(S.P), centre = ring.width / 2, over = ring.square(7, 1).at;
+  check(Math.abs(over[0] - centre) < 1e-9 && over[1] < centre, "and stands across the top");
   const drawn = boardLines(ring, S.P, (x, y) => !!S.cells[y][x]);
   check((drawn.match(/M/g) || []).length === 8 + 6, "the ring for the numbers is outlined with the squares");
   check((drawn.match(/<ellipse/g) || []).length === 1, "a circle is drawn whole, in the board's own drawing");
