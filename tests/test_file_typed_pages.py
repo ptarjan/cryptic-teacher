@@ -4355,6 +4355,12 @@ def test_the_one_list_grid_takes_counts_the_preamble_says_are_off():
     assert why is None and puzzle["clueGroups"] == [{"lights": list(lights)}]
 
 
+def test_no_local_of_main_hides_a_function_of_the_module():
+    """A dict named `settled` in main() stood before settled() in every page it reads: each clue file then crashed the page."""
+    names = {*typed.main.__code__.co_varnames, *typed.main.__code__.co_cellvars}
+    assert not [name for name in names if callable(getattr(typed, name, None))]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

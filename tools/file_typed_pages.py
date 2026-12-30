@@ -7104,7 +7104,7 @@ def main(argv=None):
     printed = {r["page"]: r.get("number_printed", "") for r in numbers}
     cuts = cut_scans(args.cut)
     told_of = json.loads(args.told.read_text()) if args.told else {}
-    settled_lines, settled = settled_grid.settled_lines(args.grids), {}  # settled: {pid: its grid, the evidence run}
+    settled_lines, grid_told = settled_grid.settled_lines(args.grids), {}  # grid_told: {pid: its grid, the evidence run}
     looks_of = readers_of(args.looks) if args.looks else {}
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     away = json.loads(args.away.read_text(encoding="utf-8")) if args.away else None
@@ -7221,16 +7221,16 @@ def main(argv=None):
         return clues, by, alike, len(readings)
 
     def blocks_of(pid):
-        return settled_grid.witnesses(settled[pid]) if pid in settled else typed_grids(args.readings, stem_of[pid])
+        return settled_grid.witnesses(grid_told[pid]) if pid in grid_told else typed_grids(args.readings, stem_of[pid])
 
     def bars_of(pid):
-        if pid in settled:
-            return settled_grid.witnesses(settled[pid])
+        if pid in grid_told:
+            return settled_grid.witnesses(grid_told[pid])
         return {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
 
     def numbers_in(pid):
-        if pid in settled:
-            return [settled[pid]["numbers"] or None] * 2
+        if pid in grid_told:
+            return [grid_told[pid]["numbers"] or None] * 2
         return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]
 
     def two_or_settled(pid):
@@ -7243,7 +7243,7 @@ def main(argv=None):
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_lines(pid))[0] for d in pages[pid].values()]
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()])
             if got:
-                settled[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
+                grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
         if why:
             rows[pid]["result"] = why
         return not why
@@ -7251,7 +7251,7 @@ def main(argv=None):
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
-        grids = blocks_of(pid) if pid in settled else {**blocks_of(pid),
+        grids = blocks_of(pid) if pid in grid_told else {**blocks_of(pid),
                                                        **(typed_grids(args.looks, stem_of[pid]) if args.looks else {})}
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
@@ -7594,7 +7594,7 @@ def main(argv=None):
         clues, by, alike, _ = got
         typed = bars_of(pid)
         slips = []
-        grid = settled[pid]["rows"] if pid in settled else None
+        grid = grid_told[pid]["rows"] if pid in grid_told else None
         preambles = [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]
         shortened = bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)
         puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips, shortened=shortened,
@@ -7660,7 +7660,7 @@ def main(argv=None):
         if not (got := settle(pid, None, lambda text: any(same_words(text, w) for w in ours_))):
             return
         clues, by, alike, _ = got
-        typed = settled_grid.witnesses(settled[pid]) if pid in settled else {
+        typed = settled_grid.witnesses(grid_told[pid]) if pid in grid_told else {
             n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{stem_of[pid]}.grid"))}
         with tempfile.TemporaryDirectory() as tmp:
             _, ours, unread = gjr.page_grid(img, Path(tmp) / "grid.png")
@@ -8379,8 +8379,8 @@ def main(argv=None):
             traceback.print_exc()
         finally:
             saved_files.clear()
-        if rows[pid].get("result") == "filed" and pid in settled:
-            settled_grid.record(settled[pid])
+        if rows[pid].get("result") == "filed" and pid in grid_told:
+            settled_grid.record(grid_told[pid])
         if rows[pid].get("result") == "filed" and pid in witnessed:  # the recorded look, for every later gate
             sharded_table.update("printed_letters", {
                 f"{pid}/{held_copies.light_of(e)}": [text, text, "a reader and a closer look at the printed clue typed it "
