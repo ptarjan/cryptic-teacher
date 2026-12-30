@@ -154,7 +154,7 @@ def keep_letters(clues, alike):
     import ocr_clues
     for light in clues.keys() & set(alike):
         if odd := dict.fromkeys(raw for raw, _ in ocr_clues.suspect(clues[light]["text"])):
-            clues[light]["asPrinted"] = [*odd]
+            clues[light]["asPrinted"] = list(dict.fromkeys([*clues[light].get("asPrinted", ()), *odd]))
 
 
 def form(fgl, laid, loose, grids, numbers, preamble):
@@ -244,11 +244,14 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble):
     return puzzle, None
 
 
+def signs(text):
+    """What two typings of a sum are compared by: its characters, spaces and the length of a dash apart."""
+    return re.sub(r"\s", "", re.sub("[\u2212\u2010-\u2015]", "-", text or ""))
+
+
 def signs_apart(typings, lights):
     """The clues, of `lights`, whose signs two readers do not type alike ({reader: {light: (text, count)}}): settled() compares words, and
-    "a + b" has those of "a - b". Spaces and the length of a dash apart."""
-    def signs(text):
-        return re.sub(r"\s", "", re.sub("[\u2212\u2010-\u2015]", "-", text or ""))
+    "a + b" has those of "a - b"."""
     return sorted(k for k in lights if len({signs(t[k][0]) for t in typings.values() if k in t}) > 1)
 
 

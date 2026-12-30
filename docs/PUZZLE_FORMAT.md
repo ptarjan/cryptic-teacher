@@ -227,6 +227,11 @@ app has a key under the grid for each letter an English keyboard lacks, and take
 light's length and its crossings. A letter of that alphabet stands in no other entry (`puzzle_integrity.check_alphabet`). Its hints
 build the English word.
 
+Curly brackets that the page prints, as round a formula, are typed as printed, and the clue's `asPrinted` keeps each word of it
+that holds one (`{(d`, `1)/2}²`). A reader's own mark for what cannot be read always has a question mark in it, `{?}` or `{word?}`; a
+bracket without its pair, and a pair that only one reader typed, are unread too (`file_typed_pages.unread`). A brace that `asPrinted`
+does not keep is a blog's markup and refused.
+
 A clue with a letter or two that the print itself destroyed, in any alphabet, holds a `▯` for each lost letter, and its `damaged`
 lists the damaged places in the text's order (`tools/damaged_print.py`):
 

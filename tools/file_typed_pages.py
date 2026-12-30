@@ -162,6 +162,21 @@ from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counte
 #: What a reader leaves for what it cannot make out. A closing brace alone between spaces is the print's own, set beside
 #: lines it joins (No 1755's 25 across).
 UNREAD = re.compile(r"\{|\S\}|^\}|\}$|\[\?\]")
+#: A pair of curly brackets that the page prints: a reader's own mark always holds a question mark.
+OWN_CURLY = re.compile(r"\{[^{}?]*[^{}?\s][^{}?]*\}")
+
+
+def unread(text, beside=()):
+    """Whether `text` holds what its reader could not make out (UNREAD). A pair of curly brackets is the page's (OWN_CURLY) where
+    each typing of the same print in `beside` has it too, round the same."""
+    def pairs(said):
+        out = []
+        while m := OWN_CURLY.search(said):
+            out.append(lettered_pages.signs(m[0]))
+            said = f"{said[:m.start()]}0{said[m.end():]}"
+        return out, said
+    own, left = pairs(text)
+    return bool(UNREAD.search(left) or own and any(pairs(t)[0] != own for t in beside))
 
 
 # ------------------------------------------------------------ what the readers typed
@@ -629,7 +644,8 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         text, count = own.get(light) or ("", None)
         return bool(text.strip()) and same_words(text, said[0]) and (not count or not said[1] or count == said[1])
     def whole(v):
-        return v and (v[0].strip() or light in alone and v[1]) and not UNREAD.search(f"{v[0]}{v[1]}")
+        return v and (v[0].strip() or light in alone and v[1]) and not unread(
+            f"{v[0]}{v[1]}", [o[0] for n in names if (o := readings[n].get(light))])
     for light in dict.fromkeys(k for said in (*(readings[n] for n in names), *looks.values()) for k in said):
         said = {n: readings[n].get(light) for n in names}
         # a light the page was seen to print as its number alone (`alone`), with no words typed by anyone
@@ -2638,7 +2654,7 @@ def later_note(notes, pid, preamble):
     typed = [n["solution note"] for n in notes.values() if n.get("solution note")]
     if not typed:
         return None, None
-    if len(typed) < 2 or len({squashed(t) for t in typed}) > 1 or UNREAD.search(typed[0]):
+    if len(typed) < 2 or len({squashed(t) for t in typed}) > 1 or unread(typed[0], typed):
         return None, "held: a solution note wants two readers' typing alike"
     if not (m := NOTE_PAGE.match(typed[0])):
         return None, "held: the solution note does not open with its page"
@@ -2660,7 +2676,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     import reconstruct_grid as rg
     if by_letter:
         return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble)
-    whole = [t for n in notes.values() if (t := n.get("preamble")) and not UNREAD.search(t)]
+    texts = [t for n in notes.values() if (t := n.get("preamble"))]
+    whole = [t for t in texts if not unread(t, texts)]
     # beside a grid with no numbers typed the note only explains the counts of a page like any other (later_note)
     note = [n["solution note"] for n in notes.values() if carried and n.get("solution note")]
     parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
@@ -2675,7 +2692,7 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         return None, {}, "held: this form of page wants two readers who type the grid and the numbers alike"
     rows = [*typed.values()][0]
     if note:
-        if preamble or loose or len(note) < 2 or len({squashed(t) for t in note}) > 1 or UNREAD.search(note[0]):
+        if preamble or loose or len(note) < 2 or len({squashed(t) for t in note}) > 1 or unread(note[0], note):
             return None, {}, "held: a solution note wants two readers' typing alike, and a page with no preamble or loose clues"
         puzzle, why = one_square_puzzle(fgl, laid, rows, carried[0], pid, note[0])
         own = {k: k for k in laid["clues"]}
@@ -2772,7 +2789,7 @@ def loose_of(path):
     plain, forms = typed_forms.read_loose(path.read_text(encoding="utf-8"))
     for line in filter(None, plain):
         m = LOOSE.match(line)
-        if not m or UNREAD.search(line.replace(f"[{m.group(3)}]", "", 1)):
+        if not m or unread(line.replace(f"[{m.group(3)}]", "", 1)):
             return None, f"no whole clue line: {line[:80]!r}"
         kind, after, label, text = m.groups()
         text = dashes.normal(quotes.straight(" ".join(text.split())))
@@ -4855,9 +4872,9 @@ def preamble_of(own, notes, looks=None):
     (loose_notice); its own prize sentence stays in it here, and the write takes out what boilerplate names."""
     import gale_preamble
     import quotes
-    own = None if own and UNREAD.search(own) else own
+    own = None if own and unread(own) else own
     notes = {**notes, **{f"look {n}": t for n, t in (looks or {}).items()}}
-    said = without_notice({n: quotes.straight(t) for n, t in notes.items() if not UNREAD.search(t)})
+    said = without_notice({n: quotes.straight(t) for n, t in notes.items() if not unread(t, notes.values())})
     if not said:
         return own, None if own or not notes else "the preamble is not filed: no reading of it is whole"
     texts = [underscores_in(t) for t in (*said.values(), *([own] if own else []))]
@@ -5152,6 +5169,8 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
         # a bracketed side label two typings set ("[R]") is kept with the odd tokens: no clue prints a square bracket else
         if light in alike and (odd := held_copies.odd_alike(text, numbers_of) + SIDE_BRACKET.findall(text)):
             laid[light]["asPrinted"] = odd
+        if curly := [w for w in laid[light]["text"].split() if OWN_CURLY.search(text) and re.search("[{}]", w)]:  # settled() has asked every reader
+            laid[light]["asPrinted"] = list(dict.fromkeys([*laid[light].get("asPrinted", ()), *curly]))
         if mine.get("group") and same_words(mine.get("text"), text):
             laid[light]["group"] = mine["group"]
             for tail in mine["group"][1:]:
@@ -8302,7 +8321,7 @@ def main(argv=None):
             if second:
                 row["result"] = f"held: a second clue at {sorted(second)} on a page whose lights wrap, slope or run back, which would lose it"
                 return
-            whole = [t for t in said.values() if not UNREAD.search(t)]
+            whole = [t for t in said.values() if not unread(t, said.values())]
             if told or len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
                     or any(g != [*typed.values()][0] for g in typed.values()):
                 why = "held: lights that wrap, slope or run back want two readers who type the grid and the numbers alike"
@@ -8352,7 +8371,7 @@ def main(argv=None):
                 return
             rows_typed = [*typed.values()][0]
             # a cut reading is none (preamble_of), and a closer look's whole one is a reading more
-            whole = [t for t in (*said.values(), *looked.values()) if not UNREAD.search(t)]
+            whole = [t for t in (*said.values(), *looked.values()) if not unread(t, said.values())]
             # every light of a link starts at its printed number, typed a line of its own or not
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             tails = [t for g in groups.values() for t in g]

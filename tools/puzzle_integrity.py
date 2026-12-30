@@ -676,8 +676,8 @@ def check_shape(puzzle, today, flags):
             flags.append(("SHAPE", pid, f"{eid}: clue {clue!r} ends in a stray "
                           f"letter fused to its last mark"))
         # Braces are a blogger's markup for a deletion or a hidden word, and no
-        # paper prints one in a clue.
-        if "{" in clue or "}" in clue:
+        # paper prints one in a clue of words; a formula's own are kept in `asPrinted` (Listener 1642).
+        if any("{" in w or "}" in w for w in clue.split() if w not in (e["clue"].get("asPrinted") or ())):
             flags.append(("SHAPE", pid, f"{eid}: clue {clue!r} keeps a blog's "
                           f"brace markup; a clue line keeps the letters and "
                           f"loses only the braces"))

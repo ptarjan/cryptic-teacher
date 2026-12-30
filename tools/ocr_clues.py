@@ -3764,8 +3764,8 @@ def bled(text, printed=()):
     the page's own words (PAGE_TEXT), a list's heading (HEADING_IN), a
     bracket it never closes or opened (unpaired: a speck, or a count torn
     off) unless `printed` (the clue's asPrinted) keeps it, or a square
-    bracket or brace (a misread count or speck) no crop was seen to print, a SIDE_BRACKET the clue's asPrinted keeps
-    apart. No OCR filer writes such a
+    bracket or brace (a misread count or speck) no crop was seen to print, a SIDE_BRACKET and a brace the clue's asPrinted
+    keeps apart. No OCR filer writes such a
     clue (scan_queue.file_puzzle)."""
     text = text or ""
     # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
@@ -3802,7 +3802,8 @@ def bled(text, printed=()):
     k = unpaired(text)
     if k is not None and holding(text, k) not in printed:
         return f"holds a bracket it never pairs: {text[max(0, k - 12):k + 12].strip()!r}"
-    m = re.search(r"[\[\]{}]", SIDE_BRACKET.sub(lambda g: "   " if g.group() in printed else g.group(), text))
+    said = SIDE_BRACKET.sub(lambda g: "   " if g.group() in printed else g.group(), text)
+    m = next((m for m in re.finditer(r"[\[\]{}]", said) if m.group() in "[]" or holding(text, m.start()) not in printed), None)
     import source_rows  # not at the top: source_rows' imports come back round to this module
     # a square bracket a crop was seen to print (No 431's "[Chambers '88 not '93]") is the clue's own
     if m and not source_rows.seen_print(text):

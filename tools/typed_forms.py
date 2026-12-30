@@ -23,6 +23,7 @@ alike. In <id>.txt:
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
     the _Times_ (5)            words in italics
+    = {(d + 1)/2}² (5)         curly brackets the page prints; {?} and {word?} are the reader's own, for what cannot be read
 
 <id>.loose takes the "##" lines, the line ends and the italics too. A text that does not say where one clue ends and the
 next begins is one "= " line there under "## running text", and <id>.txt is empty.
