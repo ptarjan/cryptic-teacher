@@ -102,11 +102,11 @@ T.onPages = (name, check, any) => {
 // tools/make_hint_packets.js boots the same app to walk the same hint ladder.
 // One stub, so a grader can never mark a rung the app does not actually show.
 const { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
-        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["tokensOfClue", "enumBreaks", "ladderSteps"] });
+        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["tokensOfClue", "enumBreaks", "ladderSteps", "walkCells"] });
 // The app's own helpers, imported rather than retyped: a copy is how this file and the page came to disagree about
 // what an entry's id or a clue's printed line is.
 const { esc: htmlEsc } = require("../../web/app/text.js");
-const { cpToIdx, entryId } = require("../../web/app/entry.js");
+const { cpToIdx, entryId, squareOf } = require("../../web/app/entry.js");
 const { clueText, enumHTML } = require("../../web/app/marks.js");
 // Which blocks are building blocks and what each shows. Imported, it has no puzzle open, so its rules are the
 // cryptic ladder's whatever puzzle the page has (straightLadder).
@@ -217,7 +217,15 @@ const defTexts = (a) => ((a && a.definitions) || []).map((d) => d.text);
 // as something else. Quoted, so 1183 cannot match the row of 11830.
 const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 
+// An answer's letters in the order typing it straight through fills its squares: the answer's own, but round the squares
+// from the top left where the page leaves the solver to find which one the answer starts in (startHidden: Azed's
+// Eightsome Reels). The cursor stands there and says nothing of the start, so the solver goes round from it.
+const typedOrder = (e) => {
+  const at = Object.fromEntries([...e.solution].map((ch, i) => [squareOf(e, i), ch]));
+  return app.walkCells(e).map(({ x, y }) => at[x + "," + y]);
+};
+
 Object.assign(T, { APP_BLOCKS, CTQuotes, EVENTS, LADDER, ROOT, app, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   builtPage, nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
-  ladderTexts, LADDER_FILE, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });
+  ladderTexts, LADDER_FILE, saveFromAnotherTab, settledWords, storage, stripTags, typedOrder, winListeners });

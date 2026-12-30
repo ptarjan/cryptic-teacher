@@ -3,7 +3,7 @@
 "use strict";
 const T = require("./harness");
 const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners, entryId, ev, fs,
-  isAsking, kd, panelHTML, path, pickerRowFor, piecesTold, registry, settledWords, shape, storage, stripTags } = T;
+  isAsking, kd, panelHTML, path, pickerRowFor, piecesTold, registry, settledWords, shape, storage, stripTags, typedOrder } = T;
 // --- point at the words before the rung names them ---
 // Three rungs ask first and tell second. Two things have to hold and they pull
 // apart: the rung must still arrive whatever you answer (this is a lesson, not
@@ -258,7 +258,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   // Typed, not clicked square by square: a click on a crossing cell can pick
   // the other entry, and moving to another clue abandons the guess by design.
   // The solver being described here never left the clue.
-  for (let i = 0; i < found.e.length; i++) kd(ev(found.e.solution[i]));
+  typedOrder(found.e).forEach((ch) => kd(ev(ch)));
   html = registry["hint-body"].innerHTML;
   assert(!isAsking(registry["hint-body"]),
     `solving the clue takes the question away (${found.id} ${entryId(found.e)}): ` + html);
