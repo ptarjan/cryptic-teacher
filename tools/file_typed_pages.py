@@ -4808,7 +4808,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
 #: A light named by the two printed numbers it runs between ("37-5"), and one by its number and the way it runs ("6SW",
 #: "12b": to the next bar, block or edge). Groups: the first number, the second or the way.
 ENDS = re.compile(r"(\d+)\s*[-\u2013\u2014]\s*(\d+)")
-HEADED = re.compile(r"(\d+)[\s\-\u2013\u2014]*(NE|NW|SE|SW|[NSEWabud])\.?")
+HEADING_WAY = re.compile(r"(\d+)[\s\-\u2013\u2014]*(NE|NW|SE|SW|[NSEWabud])\.?")
 #: The step (down, across) of each way a label or a .lights run names.
 WAYS = {"N": (-1, 0), "S": (1, 0), "E": (0, 1), "W": (0, -1), "NE": (-1, 1), "NW": (-1, -1), "SE": (1, 1), "SW": (1, -1),
         "a": (0, 1), "b": (0, -1), "d": (1, 0), "u": (-1, 0)}
@@ -4844,7 +4844,7 @@ def path_between(label, at, rows):
         if not far or {abs(r2 - r), abs(c2 - c)} - {0, far}:
             return None, "its two numbers are not in a straight line"
         return [(r + (r2 - r) // far * i, c + (c2 - c) // far * i) for i in range(far + 1)], None
-    m = HEADED.fullmatch(label)
+    m = HEADING_WAY.fullmatch(label)
     if not m or int(m[1]) not in at:
         return None, "neither its label nor a .lights line says its squares"
     (r, c), (dr, dc) = at[int(m[1])], WAYS[m[2]]
