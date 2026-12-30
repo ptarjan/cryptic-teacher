@@ -98,6 +98,7 @@ import ring_lights
 import this_clue
 import shared_signs
 import groups
+import entry_marks
 import wordplay
 from groups import entry_id
 
@@ -940,8 +941,9 @@ def _part_beside(answer, before, after):
 
 def _at_an_end(text, d, spots, answer):
     """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
-    letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it."""
-    text = enumeration.unworded(text)
+    letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it, nor is a page's
+    "(middle letter missing)"."""
+    text = entry_marks.MIDDLE.sub("", enumeration.unworded(text))
     if _kind_said(answer, text):
         return True
     return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
@@ -1837,7 +1839,10 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
     import puzzle_integrity
     builds = definitions.wordplay_builds_entry(puzzle, eid)
     ops, allowed = puzzle_integrity.alteration_ops(puzzle), puzzle_integrity.fill_ops(puzzle, eid)
-    back = overrun(puzzle, eid, frm, entered, letters or {})
+    marked, off = entry_marks.steps(puzzle, eid, frm, entered)
+    if off:
+        return None, off
+    back = marked or overrun(puzzle, eid, frm, entered, letters or {})
     if back and via in (None, [back[0]["gives"]]):
         steps = back
     elif via:
@@ -1883,6 +1888,7 @@ def fill_alterations(puzzle, raw, fill, froms, left_out=()):
         out[eid], why = altered(puzzle, eid, froms[eid], words[eid], vias.get(eid), split, moved.get(eid), letters)
         if why:
             problems.append(why)
+    problems += entry_marks.unstated(puzzle, froms, {eid: word for eid, word in words.items() if eid not in left_out})
     # A line of an `openGrid`, which no light holds, keeps its own (Listener 3341: WHIRLIGIG goes in as WIRLIGIG).
     for cid, _ in groups.off_grid(puzzle) if "openGrid" in puzzle else ():
         if froms.get(cid) and words.get(cid) and froms[cid] != words[cid]:

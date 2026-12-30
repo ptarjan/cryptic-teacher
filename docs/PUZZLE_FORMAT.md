@@ -157,6 +157,12 @@ entered from either end of it: TITANIA goes in from the right, so 7 across reads
 the grid shows it: the answer's next letter has to stand aslant of the light's first square (`apply_solution.overrun`). Its fill
 needs only `answer`, as the light reads, and `from`, and gets two steps, a `deletion` and a `reversal`. With no such letter there it is refused.
 
+A page may mark at each clue how its answer goes in (Listeners 314 and 374; `tools/entry_marks.py`): stars that the preamble explains
+("* Last letter omitted ** Last two letters omitted"), "rev.", the light's number with B or U after it for one entered backwards ("(14B)",
+"(3U)"), "(middle letter missing)", and marks for the lights the clue goes on to ("(48-53B*, 31U)"). They are read from the clue as printed, with
+nothing filed. A fill gives each such light its `answer` as entered and the whole one as `from`; what the marks do not make of `from`, letter for letter, is
+refused, and an answer both cut and reversed gets its two steps with no `via`. The packet lists the marks.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each
@@ -214,7 +220,7 @@ A puzzle whose answers are written in another alphabet files `alphabet`: `"greek
 that alphabet's capitals only, without accents (`az_letters.ALPHABETS`), and every comparison of an answer drops the
 accents first (`source_rows.held_letters`). The app takes the letters from a keyboard set to that alphabet, or each from
 the Latin key in its place (`ALPHABETS` in `web/app/text.js`: A is Α, W and S are Σ). A person files it before the
-fill. Its hints are written and checked as any other's: the letters a piece gives are that alphabet's capitals
+fill, where the page settles it: Listeners 314 and 374 are titled "Greek". Its hints are written and checked as any other's: the letters a piece gives are that alphabet's capitals
 (`[grizzled]ΠΟΛΙΟΣ`), and any text with no A-Z letter that is written in them is read so (`az_letters.letters`, `ownLetters` in
 the app); the run's copy says which alphabet it is. It never stands beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (`puzzle_integrity.check_alphabet`).
 
