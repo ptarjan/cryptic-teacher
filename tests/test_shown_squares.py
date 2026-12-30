@@ -52,7 +52,8 @@ refused("a few squares only", proved([["A", "BC", "D", "E"], ["GH", "I", "J", "L
 short = {"preamble": SAYS, "preambleGrants": read(SAYS), "fullSquares": [], "entries": [
     {"number": 1, "direction": "across", "length": 2, "clue": {"text": "x"}, "position": {"x": 0, "y": 0}},
     {"number": 1, "direction": "down", "length": 2, "clue": {"text": "x"}, "position": {"x": 0, "y": 0}}]}
-refused("a full square nothing crosses", full_squares.worked_out(short, {"1-across": ["A", "BC"], "1-down": ["A", "D"]}), "no answer crosses there")
+got, why = full_squares.worked_out(short, {"1-across": ["A", "BC"], "1-down": ["A", "D"]})
+refused("a full square nothing crosses", (len(got), why), "no answer crosses there")
 
 # A page with no counts of letters ends its clues with "(three words)", which is no word after the definition.
 check("a note of words alone is no part of the clue", ["Ready to take", "Ready to take", "A clue of (three words) in it", "Tail (of words)"],
