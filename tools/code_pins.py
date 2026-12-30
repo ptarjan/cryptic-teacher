@@ -315,4 +315,9 @@ STANDS = {
     # master before the edit.
     "ee44346d7bd36f1e": "95f2dafb468cd74c",  # the readKey: laptop_ocr.read_key, warm_first
     "1e1eff02776fdd4c": "78e1245e6e873e83",  # file_gale_listener's join_key
+    # definitions.removed_word_device reads "an extraneous word" and removed_word_span finds the word inside a definition:
+    # asked of a hint alone. source_rows.PRINTED_COUNT_WRONG gains Listener 3432's row, found by its id. So no read or join
+    # changes. The keys named are those of master before the edit.
+    "4382965fdfbf0dd7": "68e01793edf48877",  # the readKey: laptop_ocr.read_key, warm_first
+    "d78a1ef3d0095801": "911eed5aa6232433",  # file_gale_listener's join_key
 }
