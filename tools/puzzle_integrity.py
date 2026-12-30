@@ -1036,6 +1036,13 @@ def check_also_printed(puzzle, flags):
                                                               *preamble_table_faults(puzzle)))
 
 
+def bold_faults(puzzle):
+    """The clues filed as printed in bold (`clue.bold`) that have no words to be."""
+    return [f"{entry_id(e) if 'direction' in e else 'a clue line'}: `bold` stands on a clue with no words"
+            for e in [*(puzzle.get("entries") or []), *(puzzle.get("offGrid") or [])]
+            if (e.get("clue") or {}).get("bold") and not e["clue"].get("text")]
+
+
 def type_mark_faults(puzzle):
     """What is wrong with the marks the page prints at its clues' numbers to say of what type each is (`clue.typeMark`):
     every clue that has words has one, or none has, and the preamble names each."""
@@ -1087,7 +1094,7 @@ def misnumbered_faults(puzzle):
 
 def check_type_marks(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (
-        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle),
+        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle), *bold_faults(puzzle),
         *misnumbered_faults(puzzle)))
 
 

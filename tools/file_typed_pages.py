@@ -546,10 +546,11 @@ def word_count_as_printed(said, sources):
 
 def needs_look(text):
     """Why a guard refuses clue `text` for what a print can itself set (a number, a count in brackets or a square bracket
-    inside it, a lone letter), so that only a crop seen to print it passes it (source_rows.seen_print); else None."""
+    inside it or after its last word, a lone letter), so that only a crop seen to print it passes it (source_rows.seen_print); else None."""
     import ocr_clues
     lone = ocr_clues.lone_printed(text)
-    return ocr_clues.bled(text) or next((f"{why}: {raw!r}" for raw, why in ocr_clues.suspect(text)
+    cited = enumeration.citing_end(text)
+    return ocr_clues.bled(text) or cited is not None and f"its words end in ({cited}), a light's number" or next((f"{why}: {raw!r}" for raw, why in ocr_clues.suspect(text)
                                          if why == "a stray letter" and raw not in lone), None)
 
 
@@ -1840,6 +1841,24 @@ def typed_cells(typed, numbers=()):
     return {k: len(c) for k, c in lit.items() if k[0].isdigit()}
 
 
+def numbered_on(numbers, typed, clues):
+    """`numbers` (one {cell: printed number} a reader, or None) with the lights the page leaves unnumbered after its last
+    printed number given the next ones, where a clue's LABEL names exactly those: Listener 348 prints 1 to 53 and
+    "49. (49, 54, 55) Fish and fleas (8 words)." over two more lights. `typed`: each reader's rows. As it is where the
+    readers differ, where the labels skip a number, or where the lights left are not as many or not all past the last."""
+    import reconstruct_grid as rg
+    said = [n for n in numbers if n]
+    if len(said) < 2 or len(typed) < 2 or any(n != said[0] for n in said) or any(list(t) != list(typed[0]) for t in typed) \
+            or any(isinstance(n, str) for n in said[0].values()):
+        return numbers
+    last = max(said[0].values())
+    named = sorted({n for k, c in clues.items() for lid in labelled(k, c[0]) if (n := int(lid.split("-")[0])) > last})
+    bare = sorted({c[0] for c in rg.light_cells(typed[0]).values()} - set(said[0]))
+    if not named or named != [*range(last + 1, last + 1 + len(bare))] or bare[0] < max(said[0]):
+        return numbers
+    return [{**n, **dict(zip(bare, named, strict=True))} if n else n for n in numbers]
+
+
 #: A preamble saying the grid's opposite edges join, so a light runs off one and on at the other.
 EDGES_JOINED = re.compile(r"\btop\s+edge\s+(?:is\s+)?joined\s+to\s+the\s+bottom\b[^.]*\bright\b[^.]*\bleft\b", re.I)
 #: The one length a preamble gives every light.
@@ -2098,6 +2117,17 @@ def slope_clues(puzzle, lights):
         if len(at) != 1:
             return f"held: {words!r}, typed as in italics, stands {len(at)} times in the clue of {light}"
         clue["italics"] = [{"at": at[0], "length": len(words)}]
+    return None
+
+
+def bold_clues(puzzle, lights):
+    """Mark the clue of each of `lights` (["15-across"], a shape row's `boldClues`) as printed in bold; why the page is
+    held, or None."""
+    entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    if stray := sorted(light for light in lights if not (entries.get(light, {}).get("clue") or {}).get("text")):
+        return f"held: a clue in bold is typed for {stray[0]}, which has no clue"
+    for light in lights:
+        entries[light]["clue"]["bold"] = True
     return None
 
 
@@ -5283,8 +5313,8 @@ def pointed_tails(laid, clues, cells, groups):
     return {head: tail for head, tail in out.items() if named[tail] == 1}
 
 
-#: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6".
-POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+(\d{1,2})\s*(across|down|ac|dn|a|d|u|b)?\W*", re.IGNORECASE)
+#: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6", "See (1) across" (Listener 348).
+POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+\(?(\d{1,2})\)?\s*(across|down|ac|dn|a|d|u|b)?\W*", re.IGNORECASE)
 
 
 def pointed(clues, heads):
@@ -6029,7 +6059,8 @@ def dotted_rows(readings, cols, rows):
 #: the letters it prints in the grid's squares (`printed`); which bars are dashed (`dashedBars`); that every answer is a number (`numeric`) where neither its clues nor its
 #: preamble show it (source_rows.number_clues, numbers_stated); or that its rows of squares are octagons and small squares (`board`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
-#: must agree (a curve of `drawn` as drawn_art.agreed says). Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
+#: must agree (a curve of `drawn` as drawn_art.agreed says). Five are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues),
+#: `boldClues` (bold_clues), `alsoClued` (add_clues) and
 #: `damagedClues` (damaged_print).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
@@ -6040,7 +6071,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "dashedBars", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "boldClues", "clueLabels", "damagedClues", "dashedBars", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
                              "preambleTable", "printed", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -6087,7 +6118,8 @@ def shape_values(readings):
 def lay_shapes(puzzle, values):
     """Put the attributes `values` (shape_values) on `puzzle`, those of its clues on their entries; why the page is held,
     or None."""
-    of_clues = {"fullSquares": (lay_counted, None), "clueLabels": (label_clues, {}), "italicClues": (slope_clues, []), "alsoClued": (add_clues, {}),
+    of_clues = {"fullSquares": (lay_counted, None), "clueLabels": (label_clues, {}), "italicClues": (slope_clues, []),
+                "boldClues": (bold_clues, []), "alsoClued": (add_clues, {}),
                 "damagedClues": (damaged_print.lay, {})}
     for attribute, (lay, none) in of_clues.items():
         if why := lay(puzzle, values.get(attribute, none)):
@@ -7168,12 +7200,15 @@ def main(argv=None):
 
     read_by = {}  # {page: {reader: its lines}}, as settle() weighed them, for greek_alike
 
-    def damage_of(pid):
-        """The page's `damagedClues`, as two rows of SHAPES_SEEN agree; {} for none."""
+    def seen_of(pid, attribute):
+        """The page's `attribute` of SHAPES_SEEN, as two rows of it agree; None for none."""
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
-        said = cache["shapes"].get(pid, {}).get("damagedClues")
-        return (said and shape_values({"damagedClues": said})[0] or {}).get("damagedClues") or {}
+        said = cache["shapes"].get(pid, {}).get(attribute)
+        return (said and shape_values({attribute: said})[0] or {}).get(attribute)
+
+    def damage_of(pid):
+        return seen_of(pid, "damagedClues") or {}
 
     def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
@@ -7514,7 +7549,8 @@ def main(argv=None):
         if not why:
             puzzle, changed = replaced(copy_, puzzle, ocr_clues.compound)
             plain = copy.deepcopy(puzzle)
-            why = damaged_print.lay(puzzle, damage_of(pid)) or typed_forms.lay(puzzle, forms_of.get(pid))
+            why = damaged_print.lay(puzzle, damage_of(pid)) or bold_clues(puzzle, seen_of(pid, "boldClues") or ()) \
+                or typed_forms.lay(puzzle, forms_of.get(pid))
             formed = puzzle != plain
             said, looked = ({n: v for n, d in dirs.items() if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
                             for dirs in (pages[pid], looks_of.get(stem_of[pid], {})))
@@ -7864,8 +7900,9 @@ def main(argv=None):
             grids = [[unseen_grid(rows) for rows in typed.values()]]
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
         # what the readers typed alike, else what every grid read off the page agrees on (its other puzzle's among them)
+        numbers = numbered_on(numbers_in(pid), [*typed.values()], clues)
         cells = lettered_pages.lengths(next(iter(typed.values()), None), next(iter(pages[pid].values())) / f"{stem_of[pid]}.numbers") if by_letter \
-            else typed_cells([*typed.values()], numbers_in(pid)) \
+            else typed_cells([*typed.values()], numbers) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
         greek_alike(laid["clues"], read_by.get(pid) or {})  # none where every clue is a loose line
@@ -7876,7 +7913,7 @@ def main(argv=None):
             return
         lay_told_groups(laid["clues"], told.get("groups") or (), told.get("silent") or ())
         given = "rows" in told or "add" in told
-        carried = [v for v in numbers_in(pid) if v]
+        carried = [v for v in numbers if v]
         # counts of whole words over lights whose squares take several letters: lay_counted holds the filed puzzle to them
         fuller = {k: cells[k] for k in counted_lights((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("fullSquares")) if k in cells}
         proven, by_row = {}, []

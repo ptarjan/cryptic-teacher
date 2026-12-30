@@ -1192,6 +1192,8 @@ tree.
     `","` for a word break or `"-"` for a hyphen, rarely `"'"`, `"."`, `"/"`,
     `":"`, `";"` or `"and"`.
   - `italics`: spans of `text` printed in italics, `{"at", "length"}`.
+  - `bold: true`: the page prints the whole clue in bold type, which the preamble may give a meaning to (Listener 1504's
+    sixteen are "hints rather than definitions"). The app and the page show it bold, and the solver's packet says so.
   - `breaks`: where the lines of a clue set as verse end, offsets into `text`: `[16, 42]` is one line end at the space at
     16 and, in a text 42 long, one after the whole clue and its count. The same offset twice is an empty line after it.
   - `printedRepeat: true`: the words this clue shares with another light's are
@@ -1497,11 +1499,11 @@ tree.
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
   is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page
   (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the
-  shapes put right, which want a `"same"` after them (`drawn_art.agreed`). So are four that go on clues:
+  shapes put right, which want a `"same"` after them (`drawn_art.agreed`). So are five that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"` or `"14, 44U"`, links lights that print only
   "See 23" in a `group`, and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
   lights in the same order; a clue whose number is printed plain needs no row, `file_typed_pages.without_copy`), `italicClues` (`["5-across"]`, each clue's `italics`
-  over its whole text), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
+  over its whole text), `boldClues` (the same list, each clue's `bold`), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
   One more, `fullSquares` (`{"why": "counts", "lights": ["22-down", "42-across"]}`), says that the page's counts are of whole words
   and names every light whose count is over its squares, where no words of the page say that squares take several letters (Listener
   1678). `file_typed_pages.lay_counted` holds the page unless its counts say just those lights, two or more, and none falls short,

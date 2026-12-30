@@ -102,6 +102,8 @@ def clue_html_text(clue, words=False):
         piece = esc(text[a:b])
         italic = any(r["at"] <= a < r["at"] + r["length"] for r in clue.get("italics", ()))
         out.append(f"<i>{piece}</i>" if italic else piece)
+    if clue.get("bold"):
+        out = ["<b>", *out, "</b>"]
     if clue.get("enumeration"):
         out.append(f"{' ' if text else ''}({'clued words: ' if words else ''}{esc(clue['enumeration'])})")
     if clue.get("damaged"):

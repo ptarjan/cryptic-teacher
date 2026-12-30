@@ -5,7 +5,7 @@ import { blockLetters, letterCount, wholeWord } from "./blocks.js";
 import { annOf } from "./entry.js";
 import { blockAskAt, blockPieces, lastPiece, nextPiece, pieceSold } from "./pieces.js";
 import {
-  bestOccurrence, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, typeMarkHTML, wordplayQuoted
+  bestOccurrence, boldHTML, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, typeMarkHTML, wordplayQuoted
 } from "./marks.js";
 import { nuxPointsWord } from "./newcomer.js";
 import { clueMarks } from "./clues.js";
@@ -300,7 +300,7 @@ import {
       at = t.i + t.text.length;
     });
     return `<span class="guess-clue ${ask || wheel ? "ask" : "still"} pick-${rungBase(rung || (wheel ? "letters" : "indicators"))}">${
-      typeMarkHTML(e) + out + slice(at, clueText(e).length) + enumHTML(e)}</span>`;
+      typeMarkHTML(e) + boldHTML(e, out + slice(at, clueText(e).length)) + enumHTML(e)}</span>`;
   }
 
   // The verdict on a picked family. A compound clue has several right families and the step goes on to name only

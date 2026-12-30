@@ -5,7 +5,7 @@ import { wholeWord } from "./blocks.js";
 import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
 import { partHolds } from "./parts.js";
 import { pieceOut } from "./pieces.js";
-import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
+import { boldHTML, breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { codedHTML, listenTo, preambleFigures } from "./figures.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
@@ -276,7 +276,7 @@ import { refreshAll } from "./open.js";
     return merged;
   }
 
-  const clueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), clueMarks(e), italicsOf(e), false, breaksOf(e)) + enumHTML(e);
+  const clueHTML = (e) => typeMarkHTML(e) + boldHTML(e, markUp(clueText(e), clueMarks(e), italicsOf(e), false, breaksOf(e))) + enumHTML(e);
 
   // One dot per checking square (one this entry shares with a crossing entry), in order, filled when the square
   // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.

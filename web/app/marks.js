@@ -74,7 +74,9 @@ import { blockPieces } from "./pieces.js";
     ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
-  export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e), false, breaksOf(e)) + enumHTML(e);
+  // A clue the page prints in bold keeps it, whatever marks or buttons its words hold.
+  export const boldHTML = (e, words) => (e.clue.bold ? `<b class="clue-bold">${words}</b>` : words);
+  export const plainClueHTML = (e) => typeMarkHTML(e) + boldHTML(e, markUp(clueText(e), [], italicsOf(e), false, breaksOf(e))) + enumHTML(e);
 
   // Where a fragment sits in the clue. The first substring match is wrong two ways: it can fall mid-word (the
   // indicator 'in' inside "Concluding"), or on words another fragment already holds. So each fragment takes the

@@ -179,11 +179,29 @@ def stray(clue, totals=()):
     return sum(counts(m.group(1))) in _own(clue, totals)
 
 
+#: A clue number in brackets that closes a clue as the object of its last word: "Describes practiser of (38)."
+_CITING = re.compile(r"[^\W\d_].*\b(?:as|by|for|from|in|like|of|on|than|to|with)\s*\((\d{1,3})\)\W*$", re.IGNORECASE | re.DOTALL)
+
+
+def citing_end(text):
+    """The number (int) in the bracket that closes clue `text` where the words before it need an object ("practiser of (38)."),
+    else None. The print may mean another light by it, or it may be a count misread ("(3,8)"): which, the words cannot say."""
+    m = _CITING.fullmatch((text or "").strip())
+    return int(m.group(1)) if m else None
+
+
 def bracketed_pointer(text, totals=()):
-    """Whether `text` is only "See" and a bracketed clue number, "See (41).", whose number fills none of `totals` (the
-    light's, its group's): a pointer to that clue, its number part of its words (Listener 279)."""
+    """Whether the bracketed number that ends `text` is another clue's, part of the words, and fills none of `totals` (the
+    light's, its group's): the text is only "See" and it, "See (41)." (Listener 279), or it is a citing_end() and the clue
+    was seen printed so, letter for letter (source_rows.seen_print)."""
     m = re.fullmatch(r"\s*see\s*\((\d{1,3})\)\W*", text or "", re.IGNORECASE)
-    return bool(m) and int(m.group(1)) not in set(totals)
+    if m:
+        return int(m.group(1)) not in set(totals)
+    cited = citing_end(text)
+    if cited is None or cited in set(totals):
+        return False
+    import source_rows  # not at the top: source_rows imports this module
+    return source_rows.seen_print(text)
 
 
 def disagrees(clue, totals=()):

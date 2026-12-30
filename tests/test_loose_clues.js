@@ -226,6 +226,13 @@ main(async () => {
     "a clue's type mark shows before its words: " + words("5-across"));
   check(/^<b class="type-mark">RL<\/b> /.test(words("1-offgrid")), "and a line's: " + words("1-offgrid"));
 
+  // A clue printed in bold keeps it in the list and the panel, its count apart; the others stay plain.
+  open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5
+    ? { ...e, clue: { text: "Bare rigid strengthener", enumeration: "5", bold: true } } : e)) });
+  check(/<b class="clue-bold">Bare rigid strengthener<\/b>/.test(words("5-across")) && /clue-bold/.test(named("5-across")),
+    "a clue printed in bold shows so: " + words("5-across"));
+  check(!/clue-bold/.test(words("4-across")), "and a plain one does not");
+
   // Lines the page prints under a numbered clue (`after`, Listener 1589) are listed there, in the order printed.
   const [first, second] = FIXTURE.offGrid;
   open({ ...FIXTURE, offGrid: [{ clue: first.clue, solution: first.solution, after: "1-across" },

@@ -1122,6 +1122,32 @@ def test_two_typed_labels_may_end_on_one_light():
     assert typed.overlinked(groups, clues) == ["7-down"] and typed.overlinked(groups, clues, ["7-down"]) == []
 
 
+def test_lights_past_the_last_printed_number_take_the_numbers_a_label_names():
+    # Listener 348's shape: the last two lights across print no number (a bar under each row, so no light down)
+    rows = ["bbb", "bbb", "..."]
+    printed = {(0, 0): 1}
+    clues = {"1-across": ("(1, 2, 3) Fish and fleas (8 words).", "")}
+    on = typed.numbered_on([printed, printed], [rows, rows], clues)
+    assert on == [{(0, 0): 1, (1, 0): 2, (2, 0): 3}] * 2
+    cells = typed.typed_cells([rows, rows], on)
+    assert typed.label_groups(clues, cells)[1] == {"1-across": ["1-across", "2-across", "3-across"]}
+    # a label misread (a number skipped, or one light too few), and readers who differ, number nothing
+    for text in ("(1, 2, 4) Fish.", "(1, 2) Fish.", "Fish."):
+        assert typed.numbered_on([printed] * 2, [rows, rows], {"1-across": (text, "")}) == [printed] * 2, text
+    assert typed.numbered_on([printed, {(1, 0): 1}], [rows, rows], clues) == [printed, {(1, 0): 1}]
+    past = {(1, 0): 1}  # a light before the last printed number has none: a number was missed
+    assert typed.numbered_on([past] * 2, [rows, rows], clues) == [past] * 2
+
+
+def test_a_pointer_may_bracket_the_number_it_cites():
+    clues = {"1-across": ("(1, 16, 30) A further grief (4 words).", ""), "16-down": ("See (1) across.", ""),
+             "30-across": ("See (1) across.", "")}
+    cells = dict.fromkeys(clues, 5)
+    assert typed.label_groups(clues, cells)[1] == {"1-across": ["1-across", "16-down", "30-across"]}
+    clues["16-down"] = ("See (2) across.", "")
+    assert not typed.label_groups(clues, cells)[1]
+
+
 def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
     rows = ["...", "...", "..."]
     numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}

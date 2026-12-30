@@ -38,6 +38,11 @@ STANDS = {
     # words (FILL_FIX): only the pages of tools/data/listener_fill_clues.json move; refused numbers elsewhere
     # are not rejoined (their cached transcriptions are read again by a page's own reread).
     "234ea287bf880305": "445be7454385737b",  # file_gale_listener's join_key
+    # Bold clues (`boldClues`, a clue's `bold`), a cited light's number at a clue's end (enumeration.citing_end) and a pointer's
+    # bracketed number: typed pages and shape rows, and a clue that ends in a count its light is not, which was refused before. So
+    # no read or join that stands changes. The keys named are those of master before the edit.
+    "a21d9e251b1f8af1": "bc20f3c73e4c1dfd",  # the readKey: laptop_ocr.read_key, warm_first
+    "12c6569d9d59d1e9": "cbb0a8460423d2b3",  # file_gale_listener's join_key
     # listener_gaps.fill/fill_columns report a spooled (unanswered) ask (Filled.pending) and run() then withholds
     # the verdict's joinKey (gapsPending): a number whose asks are answered is joined again, nothing else moves.
     "ec13d012a15c6479": "445be7454385737b",  # file_gale_listener's join_key

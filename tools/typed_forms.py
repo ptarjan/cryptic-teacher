@@ -763,6 +763,11 @@ def stray_refs(puzzle):
 #: A preamble that sets some clues in italics, and how many where it says.
 ITALIC_SAID = re.compile(r"(?:\b(\d{1,2})\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*\s+in\s+italics?\b|"
                          r"\bitalici[sz]ed\s+clues?\b|\bitalic\s+clues?\b)", re.IGNORECASE)
+#: A preamble that sets some clues in bold type, and how many where it says, in figures or a word.
+BOLD_SAID = re.compile(r"(?:\b(\w+)\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*\s+in\s+(?:bold|heavy)(?:\s+type)?\b|"
+                       r"\bbold(?:-type)?\s+clues?\b)", re.IGNORECASE)
+_SAID_WORDS = {w: n for n, w in enumerate(("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                           "sixteen seventeen eighteen nineteen twenty").split(), 2)}
 #: A preamble that sets its clues as verse.
 VERSE_SAID = re.compile(r"\b(?:verses?|couplets?|poem|sonnets?)\s+(?:given\s+|printed\s+)?below\b|"
                         r"\bclues?\b[^.;:]{0,60}?\b(?:in\s+(?:rhym(?:ed|ing)\s+)?(?:verse|couplets)\b|"
@@ -774,8 +779,8 @@ PAGE_MARK = re.compile(r"\(\s*(\d{1,2})\s*(anag|-\s*s(?=\s*\))|[BU](?=\s*\)))")
 
 
 def unkept(puzzle, page=""):
-    """Why `puzzle` would be filed without a form of its clues that the page prints, or None: italics or verse its preamble
-    speaks of, letters its preamble gives a meaning to, or a mark in `page` (our stored reading of it, as text)."""
+    """Why `puzzle` would be filed without a form of its clues that the page prints, or None: italics, bold or verse its
+    preamble speaks of, letters its preamble gives a meaning to, or a mark in `page` (our stored reading of it, as text)."""
     preamble = puzzle.get("preamble") or ""
     items = [*puzzle.get("entries", ()), *(puzzle.get("offGrid") or ())]
     clues = [item.get("clue") or {} for item in items]
@@ -785,6 +790,12 @@ def unkept(puzzle, page=""):
         if not got or said[1] and got < int(said[1]):
             lost.append(f"the preamble speaks of {said[1] + ' ' if said[1] else ''}clues in italics and {got} are so filed "
                         "(type the words as _words_)")
+    if said := BOLD_SAID.search(preamble):
+        word = (said[1] or "").lower()
+        many = int(word) if word.isdecimal() else _SAID_WORDS.get(word, 1)
+        if (got := sum(bool(c.get("bold")) for c in clues)) < many:
+            lost.append(f"the preamble speaks of {f'{word} ' if many > 1 else ''}clues in bold and {got} are so filed "
+                        "(two agreeing `boldClues` rows of tools/data/listener_shape_eye.tsv)")
     if VERSE_SAID.search(preamble) and not any(c.get("breaks") for c in clues):
         lost.append("the preamble speaks of verse and no clue has its line ends (type \"## verse\" and \" / \")")
     labels = [str(item.get("label") or "") for item in items]
