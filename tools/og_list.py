@@ -43,7 +43,13 @@ def _blog_hashes():
     return puzzle_io.blog_fact_hashes()
 
 
+#: The key of a row whose puzzle's card could not be planned or built.
+UNPLANNED = "unplanned"
+
+
 def blog_deps(path, row):
+    if row[1] == UNPLANNED:
+        return time.time_ns()   # never equal: made, and warned about, every run
     return _blog_hashes().get(path.stem)
 
 
@@ -57,10 +63,19 @@ def card_row(path):
 
     The puzzle is read once and pick()'s clue handed on: the key used to read
     it again for pick() and a third time to build, and that read (the
-    annotation view of every clue) was ~75% of the row (13ms of 17ms)."""
-    puz = make_og_card.load(path.stem, path)
-    wanted = make_og_card.pick(path.stem, puz)[0]
-    return bool(wanted), make_og_card.card_key(path.stem, wanted, puz) if wanted else None
+    annotation view of every clue) was ~75% of the row (13ms of 17ms).
+
+    One puzzle whose card cannot be made takes the site card, with a warning on
+    the run: twice one thumbnail stopped every deploy."""
+    try:
+        puz = make_og_card.load(path.stem, path)
+        wanted = make_og_card.pick(path.stem, puz)[0]
+        return bool(wanted), make_og_card.card_key(path.stem, wanted, puz) if wanted else None
+    except (Exception, SystemExit) as err:
+        why = f"{type(err).__name__}: {err}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::warning::og card for {path.stem} failed, it takes the site card: {why}",
+              file=sys.stderr, flush=True)
+        return False, UNPLANNED
 
 
 def took(what, since):

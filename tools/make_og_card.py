@@ -260,6 +260,9 @@ def plan(entry):
             p["fodder"] = fodder
         elif "anagram" in t:
             p["fodder"], p["partial"] = clue_fodder(clue, ann, fodder, t == ["anagram"])
+        if p["fodder"] and not re.search(r"[A-Za-z]", p["fodder"]):
+            # Greek letters or figures: no words of the clue for a rung to point at.
+            p["fodder"], p["partial"] = None, False
         if p["fodder"] and p["indicators"]:
             # The indicator that shuffles is the one marked for the anagram,
             # else the one touching its letters; the others do the rest of a

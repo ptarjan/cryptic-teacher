@@ -8,6 +8,8 @@ the clue word "hidden" meaning SECRET. The compound-anagram tail quotes it as
 “hidden” gives SECRET, and the check read that clue word as the card naming
 the hidden-word device, which stopped the whole deploy's card step.
 """
+import contextlib
+import io
 import sys
 from pathlib import Path
 
@@ -16,6 +18,7 @@ import _path  # puts tools/ on sys.path
 
 import clue_types
 import make_og_card as m
+import og_list
 from _check import indented as check, fails
 
 
@@ -45,6 +48,29 @@ except SystemExit:
 check("a hidden answer of digits is refused, not crashed on", refused)
 check("a hidden answer of letters is still found",
       m.hidden_span("Some pest omitted", "pest omitted", "PESTO") == (5, 11))
+
+# Fodder with no A-Z letters (a Greek answer, listener-330) has no words to find in the clue.
+# The indicator search then died with IndexError, which stopped every deploy (2026-12-30).
+greek = {"clue": {"text": "Word mixed up"},
+         "annotation": {"answer": "ΛΟΓΟΣ", "type": ["anagram"], "definitions": [{"text": "Word", "at": 0}],
+                        "indicators": [{"text": "mixed up", "for": "anagram"}]}}
+real, m.whole_anagram = m.whole_anagram, lambda ann: "ΓΟΛΟΣ"
+p = m.plan(greek)
+m.whole_anagram = real
+check("Greek fodder is dropped, not crashed on", p is not None and p["fodder"] is None)
+
+# Any other card that cannot be made costs that puzzle its card, not the deploy.
+real, m.load = m.load, lambda pid, path=None: {}["no entries"]
+said = io.StringIO()
+with contextlib.redirect_stderr(said):
+    row = og_list.card_row(Path("listener-1.json"))
+m.load = real
+check("a card that cannot be made takes the site card", row == (False, og_list.UNPLANNED))
+check("and warns, naming the puzzle and the error",
+      said.getvalue().startswith("::warning::") and "listener-1" in said.getvalue()
+      and "KeyError" in said.getvalue())
+check("its row is never reused",
+      og_list.blog_deps(Path("listener-1.json"), row) != og_list.blog_deps(Path("listener-1.json"), row))
 
 print("FAIL" if fails else "ok")
 sys.exit(1 if fails else 0)
