@@ -4956,6 +4956,13 @@ def named_paths(typed, layout):
     return bool(layout) or bool(labels) and all(ENDS.fullmatch(label.strip()) for label in labels)
 
 
+def placed_by_name(typed, layout):
+    """Whether any clue of a page says by name, or by a typed path, where its light runs, beyond a number and a list."""
+    return any(paths is None or paths for _, _, paths in layout.values()) or any(
+        ENDS.fullmatch(label) or HEADING_WAY.fullmatch(label)
+        for t in typed.values() for label in map(str.strip, (t.get("labels") or {}).values()) if label)
+
+
 def layout_of(folder, number, readers):
     """path_puzzle's `layout` for one Listener number: of each reader of `readers`, or none where no file is typed."""
     stems = {name: folder / f"listener-{number}.{name}" for name in readers}
@@ -4966,12 +4973,187 @@ def layout_of(folder, number, readers):
             for name, (grid, numbers, lights) in files.items() if grid.exists() or numbers.exists() or lights.exists()}
 
 
+#: A preamble whose answers go round their numbers (`startHidden`): about each number, in the block of nine it is the
+#: middle of, or in the squares it is printed in.
+ROUND_NUMBER = re.compile(r"\b(?:a?round|surround(?:s|ing|ed)?|compass)\b", re.IGNORECASE)
+IN_BLOCK = re.compile(r"\bcent(?:re|ral)\s+square\s+of\s+a\s+block\s+of\s+nine\b", re.IGNORECASE)
+LIKE_NUMBERED = re.compile(r"\blike-numbered\s+squares\b", re.IGNORECASE)
+_LONG = "four five six seven eight nine ten eleven twelve".split()
+#: A length a preamble gives its answers ("nine letters", "seven- or nine-letter words"), or the open squares of a ring.
+ANSWER_LONG = re.compile(rf"\b({'|'.join(_LONG)}|[4-9]|1\d)\b(?:(?=(?:[\s,-]|\b(?:or|and|to|{'|'.join(_LONG)}|\d+)\b)*letter)"
+                         r"|(?=\s+(?:blank|squares)\b))", re.IGNORECASE)
+#: Where a nine-letter answer has its number's own square; and an answer that goes by steps, not round.
+CENTRE_FIRST = re.compile(r"\bfirst\s+letter\s+in\s+the\s+numbered\s+square\b", re.IGNORECASE)
+BY_STEPS = re.compile(r"\b(?:vertically\s+or\s+horizontally|horizontally\s+or\s+vertically)[\s,]+but\s+not\s+diagonally\b", re.IGNORECASE)
+#: The surrounding letters in no order the page gives (Listener 3487).
+ANY_ORDER = re.compile(r"\bin\s+any\s+(?:way|order)\s+(?:a?round|surrounding)\b", re.IGNORECASE)
+CLOCKWISE = re.compile(r"(?<!anti)(?<!anti-)(?<!counter)(?<!counter-)\bclockwise\b", re.IGNORECASE)
+EITHER_WAY = re.compile(r"\b(?:anti|counter)-?\s?clockwise\b|\beither\s+(?:direction|way)\b", re.IGNORECASE)
+#: Words of a preamble that say its clue list has titles, which a reader's clue list does not hold: its .loose file does.
+TITLED = re.compile(r"\b(?:groups?|sections?|headed|headings?|rows? \d)\b", re.IGNORECASE)
+
+
+def ring_rule(rows, numbers, preamble):
+    """(the `startHidden` rule of a page, None) read from its preamble and its grid (tools/ring_lights.py), or (None, why it
+    is held); (None, None) for a page whose answers do not go round their numbers."""
+    text, rule = preamble or "", {}
+    said = {_LONG.index(n) + 4 if (n := m[1].lower()) in _LONG else int(n): m[1] for m in ANSWER_LONG.finditer(text)}
+    block = IN_BLOCK.search(text)
+    white = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
+    if len(set(numbers.values())) < len(numbers):
+        if not LIKE_NUMBERED.search(text):
+            return None, None
+        rule["squares"] = "printed"
+        size = len(numbers) // len(set(numbers.values()))
+    elif not (block or ROUND_NUMBER.search(text)):
+        return None, None
+    elif not any((c + x, r + y) in white for r, c in numbers for x in (-1, 1) for y in (-1, 1)):
+        rule["squares"] = "compass"
+        size = 4
+    elif not (block or 8 in said or 9 in said):
+        return None, None
+    else:
+        size = 8
+        if block or 9 in said and 8 not in said:
+            rule["centre"] = "first" if CENTRE_FIRST.search(text) else "any"
+            size = 9
+    if other := [word for n, word in said.items() if n != size]:
+        return None, f"held: the preamble gives answers of {other[0]} letters, and a light round its number has {size}"
+    if ANY_ORDER.search(text):
+        return None, "held: the preamble puts the letters round the number in any order"
+    if BY_STEPS.search(text):
+        rule["way"] = "steps"
+    elif not EITHER_WAY.search(text) and any(
+            CLOCKWISE.search(part) and re.search(r"\b(?:round|around|compass|inserted|entered)\b", part, re.IGNORECASE)
+            for part in re.split(r"[.;]\s", text)):
+        rule["way"] = "clockwise"
+    return rule or True, None
+
+
+def ring_puzzle(rows, numbers, clues, rule):
+    """(the keys of a `startHidden` puzzle, None) of a page whose clues, {printed number: (text, count)}, are each
+    answered round their number by `rule` (ring_rule), or (None, why it is held). No clue at all makes each light one
+    that a line of `looseClues` answers."""
+    import ring_lights
+    if not numbers or clues and set(numbers.values()) != set(clues):
+        return None, "held: the clues are not one for each printed number"
+    told = {} if rule is True else rule
+    at = collections.defaultdict(list)
+    for (r, c), n in sorted(numbers.items()):
+        at[n].append((c, r))
+    white = {(x, y) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"}
+    if told.get("squares") != "printed" and "centre" not in told:
+        white -= {(c, r) for r, c in numbers}
+    entries, covered = [], set()
+    for n, places in sorted(at.items()):
+        squares = ring_lights.printed_ring(places, told)
+        text, count = clues.get(n, (None, None))
+        if not set(squares) <= white:
+            return None, f"held: the {len(squares)} squares round {n} are not all open"
+        if count and sum(enumeration.counts(count)) not in (0, len(squares)):
+            return None, f"held: the count of {n} is ({count}), not {len(squares)} letters"
+        covered.update(squares)
+        entries.append({"number": n, "direction": "across", "position": {"x": squares[0][0], "y": squares[0][1]},
+                        "length": len(squares), "cells": [{"x": x, "y": y} for x, y in squares],
+                        "clue": {"text": text, **({"enumeration": count} if count else {})} if clues else {"lines": []},
+                        "solution": None})
+    if len({e["length"] for e in entries}) > 1:
+        return None, "held: the numbers are not each printed in as many squares"
+    if missed := sorted(white - covered):
+        return None, f"held: no light goes through the squares {missed}"
+    return {"lightPaths": "line", "startHidden": rule, "squareLabels": print_labels(rows, numbers), "entries": entries}, None
+
+
+def clue_lines(loose, preamble, rest):
+    """(the `offGrid` lines of the clues a page ties to no light, None): the .loose lines the readers typed alike
+    (`loose`), or `rest`, {key: (text, count)}, where the page prints them with no title; or (None, why it is held)."""
+    if loose:
+        if len(loose) < 2 or any(o != loose[0] for o in loose):
+            return None, "held: the readers differ on the clue lines, or one alone typed them"
+        return loose[0], None
+    if TITLED.search(preamble or "") or any(re.search(r"-(?:across|down)", k) for k in rest):
+        return None, "held: the clue list has titles, so its lines need each reader's .loose"
+    return [{**({} if k.startswith("unnumbered") else {"label": k}),
+             "clue": {"text": text, **({"enumeration": count} if count else {})}} for k, (text, count) in rest.items()], None
+
+
+def grid_puzzle(fgl, reading, typed, layout, loose=()):
+    """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
+    their numbers (ring_puzzle), or fill the grid's own lights, a clue under a light's number and list on that light and
+    any other a line of `offGrid` (`looseClues`); or (None, why it is held). `reading` is unread_reading's, with no clue;
+    `loose` the .loose lines of each reader who typed one, which stand for the page's unplaced clues. Held unless two
+    readers agree on the grid, the numbers and, by settled(), the words, and the lights are as many and as long as the
+    clues and the preamble make (typed_fit, unclued_counts.loose_misfit)."""
+    import unclued_counts
+    if len(typed) < 2 or len(layout) < 2:
+        return None, "held: one reader alone typed the page or its layout"
+    first, *others = [layout[name] for name in sorted(layout)]
+    if not first[0] or any(o[0] != first[0] for o in others):
+        return None, "held: no grid is typed, or the readers differ on it"
+    if any(o[1] != first[1] for o in others):
+        return None, "held: the readers differ on the printed numbers"
+    rows, numbers = first[:2]
+    if len({frozenset(t["clues"]) for t in typed.values()}) != 1:
+        return None, "held: the readers name different clues"
+    keys = {k: f"{i}-across" for i, k in enumerate(next(iter(typed.values()))["clues"], 1)}
+    clues, _, _, lines = settled({name: {keys[k]: (c.get("clue") or "", c.get("enum")) for k, c in t["clues"].items()}
+                                  for name, t in typed.items()})
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, "held: the typed preambles do not agree"
+    reading = {**reading, "preamble": preamble}
+    rule, why = ring_rule(rows, numbers or {}, preamble)
+    if why:
+        return None, why
+    if rule:
+        by_number = all(k.isdigit() for k in keys)
+        body, why = ring_puzzle(rows, numbers, {int(k): clues[light] for k, light in keys.items()} if by_number else {}, rule)
+        if not why and not by_number:
+            items, why = clue_lines(loose, preamble, {k: clues[light] for k, light in keys.items()})
+            if not why and (misfit := unclued_counts.loose_misfit(preamble, items, [e["length"] for e in body["entries"]])):
+                why = f"held: {misfit}"
+            if not why:
+                body.update(looseClues=True, offGrid=items)
+        return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
+    placed = {k: clues[light] for k, light in keys.items() if re.fullmatch(r"\d+-(?:across|down)", k)}
+    rest = [k for k in keys if k not in placed]
+    if why := typed_fit(fgl, rows, placed, preamble):
+        return None, f"held: the typed grid: {why}"
+    numbering, why = loose_numbering(rows, [n[1] for n in layout.values() if n[1]], placed, preamble)
+    if why:
+        return None, why
+    reading["clues"] = {k: {"text": text, "enumeration": count} for k, (text, count) in placed.items()}
+    if not rest:
+        if bare := sorted(set(lengths_of(rows)) - set(placed), key=fgl.order):
+            return None, f"held: lights with no clue: {bare}"
+        return fgl.build(reading, rows), None
+    items, why = clue_lines(loose, preamble, {k: clues[keys[k]] for k in rest})
+    if why:
+        return None, why
+    lengths = lengths_of(rows)
+    if why := unclued_counts.loose_misfit(preamble, items, [n for light, n in lengths.items() if light not in placed]):
+        return None, f"held: {why}"
+    return loose_puzzle(fgl, reading, rows, items, numbering), None
+
+
 def typed_answers(path):
-    """The JSON object a reader's whole answer holds ({"text": "...{...}..."}), or {} where there is none."""
+    """The JSON object a reader typed of a page, saved whole ({"text": "...{...}..."}) or as the object alone. {} for no
+    file; ValueError, naming the file, for one that holds no such object."""
     if not path.exists():
         return {}
-    text = json.loads(path.read_text(encoding="utf-8")).get("text") or ""
-    return json.loads(text[text.index("{"):text.rindex("}") + 1]) if "{" in text else {}
+    try:
+        said = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(said, dict) and "clues" not in said and "text" in said:
+            text = said["text"] or ""
+            said = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        if not isinstance(said, dict) or not said:
+            raise ValueError("no object")
+    except ValueError as err:
+        raise ValueError(f"{path.name} does not read as a typed page: {err}") from err
+    return said
 
 
 #: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:
@@ -5103,19 +5285,23 @@ def file_lists(args):
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
 
-    def listed(number):
-        def answers(n):
-            return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json"))
-                    if (a := typed_answers(p))}
+    def answers(n):
+        return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
+
+    def listed(number, typed, layout):
         solutions = [s["grid"] for a in answers(number + 2).values()
                      if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
-        pid = f"listener-{number}"
-        typed = answers(number)
-        layout = layout_of(args.lists, number, typed)
         if named_paths(typed, layout):
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
+        pid = f"listener-{number}"
         return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
+
+    def gridded(number, typed, layout, reading):
+        read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
+        if bad := next((bad for _, bad in read if bad), None):
+            return None, f"held: .loose: {bad}"
+        return grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines])
 
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
@@ -5123,16 +5309,29 @@ def file_lists(args):
         return board_puzzle(typed, boards.get(f"listener-{number}", ()))
     for number in args.listed:
         pid = f"listener-{number}"
-        body, why = (listed if args.lists else boarded)(number)
+        body, why, by_grid = None, None, False
+        try:
+            if args.lists:
+                typed = answers(number)
+                layout = layout_of(args.lists, number, typed)
+                # its lights are those of the typed grid, unless its clues name or list where they run
+                by_grid = any(rows for rows, _, _ in layout.values()) and not placed_by_name(typed, layout)
+            if not by_grid:
+                body, why = listed(number, typed, layout) if args.lists else boarded(number)
+        except ValueError as err:
+            why = f"held: {err}"
         reading = None if why else unread_reading(gl, number, idx, saved, where)
         if not why and not reading and args.boards and (doc := boards[pid][0].get("doc")):
             row = next((r for r in idx if r["number"] == number and gl.printed(r)), None)
             reading = row and gl.reading({"file": f"GALE_{doc}.pdf", "docId": doc, "times": doc.startswith("IF")}, row, {}, {})
         if not why and not reading:
             why = "held: the index or no saved page knows the number"
-        if not why:
+        if not why and by_grid:
+            puzzle, why = gridded(number, typed, layout, reading)
+        elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
             puzzle = {**frame, **body}
+        if not why:
             why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
             if args.show:
                 args.show.mkdir(parents=True, exist_ok=True)
@@ -5149,8 +5348,8 @@ def main(argv=None):
     ap.add_argument("--labels", type=Path, action="append",
                     help='in place of --readings: folders of one folder a reader, each line "label<TAB>clue (count)"')
     ap.add_argument("--lists", type=Path, help="a folder of listener-<n>.<reader>.json, the whole answers typed off "
-                    "pages that list each light's squares (listed_puzzle) or name where it runs (path_puzzle, with "
-                    "each reader's .grid, .numbers and .lights beside it); with --listed")
+                    "pages that list each light's squares (listed_puzzle) or name where it runs (path_puzzle), or "
+                    "leave it to a typed grid (grid_puzzle), each reader's .grid, .numbers, .lights and .loose beside it; with --listed")
     ap.add_argument("--boards", type=Path, help="a folder of one folder a reader, each the whole answers "
                     "(listener-<n>.json) typed off pages with a round grid (board_puzzle); with --listed")
     ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists or --boards")

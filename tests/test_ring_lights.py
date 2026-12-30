@@ -75,4 +75,25 @@ for name, change, says in (("a fill that crosses nowhere", {"2-across": "UVWXYZU
     why = ring_lights.turn(puzzle, {**FILL, **change})
     check(f"refused: {name}", any(says in w for w in why) and puzzle == RINGS, why)
 
+# Each rule an object says: the squares of a light, and the orders its answer may be read in.
+SQUARES = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1), (1, 1)]
+for name, rule, count in (("a cross read clockwise", {"squares": "compass", "way": "clockwise"}, 4),
+                          ("a cross read either way", {"squares": "compass"}, 8),
+                          ("a ring from its centre", {"centre": "first"}, 16),
+                          ("a ring with its centre anywhere", {"centre": "any"}, 144),
+                          ("a block walked by steps", {"centre": "any", "way": "steps"}, 40)):
+    found = ring_lights.ways(ring_lights.ring(1, 1, rule), rule)
+    check(f"{name}: {count} ways", len(found) == count and len(set(map(tuple, found))) == count, len(found))
+check("the centre goes last unsolved", ring_lights.ring(1, 1, {"centre": "first"}) == SQUARES)
+check("squares sort clockwise from any order", ring_lights.clockwise(sorted(SQUARES)) == SQUARES)
+
+LIKE = {"id": "listener-1", "dimensions": {"cols": 2, "rows": 2}, "lightPaths": "line",
+        "startHidden": {"squares": "printed", "way": "clockwise"}, "squareLabels": [["1", "1"], ["1", "1"]],
+        "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "solution": None,
+                     "cells": [{"x": x, "y": y} for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))], "clue": {"text": "A clue"}}]}
+check("a light in the squares of its number passes", faults(LIKE) == [], faults(LIKE))
+wrong = copy.deepcopy(LIKE)
+wrong["entries"][0].update(solution="ABCD", cells=[{"x": x, "y": y} for x, y in ((0, 0), (0, 1), (1, 1), (1, 0))])
+check("refused: it read the way its page rules out", any("do not go once round" in f for f in faults(wrong)), faults(wrong))
+
 sys.exit(1 if fails else 0)

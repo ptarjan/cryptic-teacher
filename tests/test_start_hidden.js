@@ -39,4 +39,16 @@ main(async () => {
   S.cells[0][0].letter = "X";
   select.advanceToGap(false);
   check(shown() === "1,0", "typing passes a filled square, over the end of the ring");
+
+  // Four squares about a number, and nine with the number's own.
+  const cross = [[1, 0], [2, 1], [1, 2], [0, 1]].map(([x, y]) => ({ x, y }));
+  for (const [rule, squares, says] of [
+    [{ squares: "compass", way: "clockwise" }, [...cross.slice(2), ...cross.slice(0, 2)], "1,0 2,1 1,2 0,1"],
+    [{ centre: "any" }, [{ x: 1, y: 1 }, ...ring(1, 1).reverse()], "0,0 1,0 2,0 2,1 2,2 1,2 0,2 0,1 1,1"]]) {
+    S.P = { id: "listener-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", startHidden: rule,
+      squareLabels: [["", "", ""], ["", "1", ""], ["", "", ""]],
+      entries: [{ ...light(1, squares, null), length: squares.length }] };
+    buildModel();
+    check(select.walkCells(S.entries[0]).map((c) => `${c.x},${c.y}`).join(" ") === says, "a ring's strip goes clockwise, the middle last");
+  }
 });

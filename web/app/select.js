@@ -273,13 +273,14 @@ import { refreshAll } from "./open.js";
   // The way typing goes round a light whose start the solver has to find (`startHidden`): clockwise, or the other way
   // once the solver's last move by hand was one square anticlockwise along it.
   let turn = 1;
-  const aroundFrom = (i, steps) => (i + steps * turn + 64) % 8;
+  const aroundFrom = (e, i, steps) => (i + (steps * turn) + 2 * e.length) % e.length;
   function noteTurn(from) {
     const e = S.P.startHidden && gridEntry();
     if (!e) return;
     const squares = walkOf(e), place = (at) => squares.findIndex((c) => c.x === at.x && c.y === at.y);
     const was = place(from), is = place(S.cur);
-    turn = was >= 0 && (was + 7) % 8 === is ? -1 : 1;
+    const ring = S.P.startHidden.centre ? e.length - 1 : e.length;   // the middle square is on no side of the others
+    turn = was >= 0 && was < ring && (was + ring - 1) % ring === is ? -1 : 1;
   }
 
   // Puts the cursor on square i of entry e, facing along the light it stands in when e runs through several.
@@ -293,7 +294,7 @@ import { refreshAll } from "./open.js";
   export function moveInEntry(delta) {
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
-    if (S.P.startHidden) { standOn(e, aroundFrom(indexIn(e), delta)); return; }
+    if (S.P.startHidden) { standOn(e, aroundFrom(e, indexIn(e), delta)); return; }
     standOn(e, Math.min(e.length - 1, Math.max(0, indexIn(e) + delta)));
   }
 
@@ -320,7 +321,7 @@ import { refreshAll } from "./open.js";
     const e = gridEntry();
     if (e && S.P.startHidden) {
       const cells = walkCells(e), at = indexIn(e);
-      const next = [1, 2, 3, 4, 5, 6, 7].map((k) => aroundFrom(at, k))
+      const next = cells.slice(1).map((_, k) => aroundFrom(e, at, k + 1))
         .find((j) => (overtype ? !cellConfirmed(cells[j]) : !cells[j].letter));
       if (next === undefined) moveInEntry(1); else standOn(e, next);
       return;

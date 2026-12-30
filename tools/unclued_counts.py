@@ -46,6 +46,11 @@ def counted_in_parts(text):
 SPLIT_LINES = re.compile(rf"\binto\s+{COUNT}\s+{COUNT}-letter\s+words\b", re.IGNORECASE)
 
 
+#: Lights left with no clue by their length ("including those of two and three letters, which are not clued", Listener 1115).
+UNCLUED_LONG = re.compile(rf"\b(?:those|{LIGHTS})\s+of\s+{COUNT}(?:\s+(?:and|or)\s+{COUNT})?\s+letters,?\s+(?:which\s+)?(?:are\s+)?"
+                          r"(?:not\s+clued|un-?clued)\b", re.IGNORECASE)
+
+
 def unclued_said(text):
     """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
     if (total := counted_in_parts(text)) is not None:
@@ -84,9 +89,13 @@ def loose_misfit(preamble, lines, sizes):
     every line or on none, is the length of a light, all the lights where none is unclued."""
     text = " ".join(str(preamble or "").split())
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
-    unclued, why = unclued_said(text)
-    if why:
-        return why
+    if long := {number(g) for m in UNCLUED_LONG.finditer(text) for g in m.groups() if g}:
+        # these lengths have no clue at all, so no line's count may be one of them
+        unclued, sizes = 0, [size for size in sizes if size not in long]
+    else:
+        unclued, why = unclued_said(text)
+        if why:
+            return why
     if (said := lines_said(text, [line.get("heading") or "" for line in lines])) and said != {len(answers)}:
         return f"{len(answers)} clue lines, where the preamble counts {sorted(said)}"
     split = {(number(m.group(1)), number(m.group(2))) for m in SPLIT_LINES.finditer(text)}

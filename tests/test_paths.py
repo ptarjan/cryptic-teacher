@@ -4,6 +4,7 @@
 #
 #     python3 tests/test_paths.py
 import copy
+import json
 import os
 import pathlib
 import sys
@@ -13,6 +14,7 @@ from _check import detailed_below as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
+import file_gale_listener
 import file_typed_pages
 import groups
 import paper_notes
@@ -262,6 +264,84 @@ with tempfile.TemporaryDirectory() as folder:
 check("pages of number pairs are placed by name, lists of squares are not",
       file_typed_pages.named_paths({"one": {"clues": {"1": {}}, "labels": {"1": "1-28"}}}, {})
       and not file_typed_pages.named_paths({"one": reader()}, {}))
+
+# A page whose layout is typed as a grid files its answers round their numbers, or its unplaced clues as loose lines.
+READING = {"number": 1, "name": "Listener 1", "date": "2000-01-01", "clues": {}, "source": {"url": "https://example.org"}}
+RING_TEXT = "Each answer has eight letters and is entered around its number, starting anywhere, in either direction."
+
+
+def gridded(clues, rows, numbers=None, preamble=None, other=None, loose=()):
+    page = {"clues": {k: {"clue": text, "enum": count} for k, (text, count) in clues.items()}, "preamble": preamble}
+    layout = {"one": (rows, numbers, {}), "two": (other or rows, numbers, {})}
+    return file_typed_pages.grid_puzzle(file_gale_listener, READING, {"one": page, "two": page}, layout, loose)
+
+
+body, why = gridded({"1": ("Ring", None)}, ["...", "...", "..."], {(1, 1): 1}, RING_TEXT)
+check("a clue answered round its number files as a ring", why is None and body.get("startHidden") is True
+      and groups.cells(body["entries"][0]) == [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1)]
+      and paths(body) == [])
+check("a ring with a block in it holds the page", "round 1 are not all open" in gridded(
+    {"1": ("Ring", None)}, ["#..", "...", "..."], {(1, 1): 1}, RING_TEXT)[1])
+check("a ring's count of another length holds it", "not 8 letters" in gridded(
+    {"1": ("Ring", "9")}, ["...", "...", "..."], {(1, 1): 1}, RING_TEXT)[1])
+check("a ring whose preamble gives other lengths holds the page", "answers of seven letters" in gridded(
+    {"1": ("Ring", None)}, ["...", "...", "..."], {(1, 1): 1},
+    RING_TEXT + " Squares round odd numbers are filled with seven- or nine-letter words.")[1])
+# The rule of a ring is read from the page: one form, whatever the squares and the way.
+BLOCK_TEXT = "Each numbered square is the centre square of a block of nine. Each light, of nine letters, is to be entered in its block"
+OPEN, CROSS = ["...", "...", "..."], ["#.#", "...", "#.#"]
+for name, rows, numbers, text, rule, first in (
+        ("a clockwise cross", CROSS, {(1, 1): 1}, "The four letters are arranged clockwise round the numeral.",
+         {"squares": "compass", "way": "clockwise"}, [(1, 0), (2, 1), (1, 2), (0, 1)]),
+        ("squares that share a number", ["..", ".."], {(0, 0): 1, (0, 1): 1, (1, 0): 1, (1, 1): 1},
+         "A word of four letters must be inserted, in a clockwise direction, in the four like-numbered squares.",
+         {"squares": "printed", "way": "clockwise"}, [(0, 0), (1, 0), (1, 1), (0, 1)]),
+        ("a block walked by steps", OPEN, {(1, 1): 1}, BLOCK_TEXT + ", in any direction vertically or horizontally but not diagonally.",
+         {"centre": "any", "way": "steps"}, [*groups.cells(gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1}, RING_TEXT)[0]["entries"][0]), (1, 1)]),
+        ("a block from its centre", OPEN, {(1, 1): 1},
+         BLOCK_TEXT + ", the first letter in the numbered square and the rest around it, in either direction. "
+         "The six extreme-most letters on each side make a phrase.", {"centre": "first"}, None)):
+    body, why = gridded({"1": ("Ring", None)}, rows, numbers, text)
+    check(f"{name} files by its rule", why is None and body["startHidden"] == rule and paths(body) == []
+          and first in (None, groups.cells(body["entries"][0])), (why, body and body["startHidden"]))
+check("a ring whose letters go in any way is held", "any order" in gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
+      "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")[1])
+CROSS_TEXT = "The four letters are arranged clockwise round the numeral. The clues are in groups."
+check("a ring page with a titled list waits for .loose",
+      ".loose" in gridded({"unnumbered-1": ("Ring", None)}, CROSS, {(1, 1): 1}, CROSS_TEXT)[1])
+ring_lines = [{"heading": "Group 1", "clue": {"text": "Ring"}}]
+body, why = gridded({"unnumbered-1": ("Ring", None)}, CROSS, {(1, 1): 1}, CROSS_TEXT, loose=[ring_lines, ring_lines])
+check("and files its lines", why is None and body["looseClues"] and body["offGrid"] == ring_lines
+      and body["entries"][0]["clue"] == {"lines": []} and paths(body) == [], why)
+LOOSE = {"unnumbered-1": ("First", "3"), "unnumbered-2": ("Second", "3"), "unnumbered-3": ("Third", "3"), "unnumbered-4": ("Fourth", "3")}
+SQUARE = ["...", ".#.", "..."]
+body, why = gridded(LOOSE, SQUARE)
+check("clues with no place file as loose lines", why is None and body["looseClues"] is True and len(body["offGrid"]) == 4
+      and all(e["clue"] == {"lines": []} for e in body["entries"]) and pi.loose_faults(body) == [])
+check("a line too many for the lights holds the page",
+      "clue lines" in gridded({**LOOSE, "unnumbered-5": ("Fifth", "3")}, SQUARE)[1])
+check("a count no light has holds it", "lengths" in gridded({**LOOSE, "unnumbered-4": ("Fourth", "4")}, SQUARE)[1])
+check("readers' differing grids hold it", "differ" in gridded(LOOSE, SQUARE, other=["...", "...", "..."])[1])
+check("a list whose preamble says it has groups waits for .loose", ".loose" in gridded(
+    LOOSE, SQUARE, preamble="The clues are in two groups.")[1])
+lined = [{"heading": "Group 1", "clue": {"text": text, "enumeration": "3"}} for text in ("First", "Second", "Third", "Fourth")]
+body, why = gridded(LOOSE, SQUARE, preamble="The clues are in two groups.", loose=[lined, lined])
+check("and files the lines of it", why is None and body["offGrid"] == lined)
+
+# A reader's page loads whole or as the bare object, and one that does not read is named, not counted as absent.
+with tempfile.TemporaryDirectory() as tmp:
+    page, said = pathlib.Path(tmp) / "listener-1.one.json", {"clues": {"a": {"clue": "x"}}}
+    for shape in (said, {"text": f"Here it is: {json.dumps(said)}"}):
+        page.write_text(json.dumps(shape), encoding="utf-8")
+        check("a typed page loads in either shape", file_typed_pages.typed_answers(page) == said)
+    for broken in ("{", '{"text": "nothing there"}', "[]"):
+        page.write_text(broken, encoding="utf-8")
+        try:
+            why = file_typed_pages.typed_answers(page)
+        except ValueError as err:
+            why = str(err)
+        check("one that does not read is refused by name", "listener-1.one.json does not read" in str(why), why)
+    check("no file is no reader", file_typed_pages.typed_answers(page.with_name("none.json")) == {})
 
 # The squares a page outlines file as `marked` from two readings that agree.
 body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[{1: {}, 4: {}}] * 2)

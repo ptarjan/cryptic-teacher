@@ -142,6 +142,10 @@ def test_a_line_may_be_clue_to_several_answers():
     assert "3 answers, but 2 lights name it" in refusal(lambda p: two(p, 3))
     lines = made(open_two)["offGrid"]
     assert loose_misfit("", lines, [5] * 5) is None
+    # a length the preamble leaves unclued is no light of a line's
+    unclued = "all lights (including those of two and three letters, which are not clued)"
+    assert loose_misfit(unclued, lines, [5] * 5 + [2, 3, 3]) is None
+    assert loose_misfit(unclued, lines, [5] * 5 + [4]) and loose_misfit("", lines, [5] * 5 + [2, 3, 3])
     assert "5 lights with no clue, where the clue lines and preamble make 6" in loose_misfit("", made(lambda p: open_two(p, 3))["offGrid"], [5] * 5)
     lines[0]["clue"]["enumeration"] = "5"
     assert "beside a count they print" in loose_misfit("", lines, [5] * 5)

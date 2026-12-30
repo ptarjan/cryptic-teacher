@@ -1334,7 +1334,8 @@ def check_paths(puzzle, flags):
                     bad(f"{eid}: a line passes a square twice")
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
                 ringed = (puzzle.get("board") or {}).get("shape") == "round"  # its steps are board_faults'
-                for (x, y), (u, v) in zip(squares, squares[1:]) if not ringed else ():
+                # a light round its number is judged whole (ring_lights.light_faults)
+                for (x, y), (u, v) in zip(squares, squares[1:]) if not ringed and "startHidden" not in puzzle else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
                         continue
                     step = ((u - x) % cols, (v - y) % rows)
