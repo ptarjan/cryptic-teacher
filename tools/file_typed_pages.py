@@ -7404,7 +7404,7 @@ def main(argv=None):
             rows[pid]["result"] = "held: no puzzle file here"
             return
         was = json.loads(path.read_text(encoding="utf-8"))
-        puzzle = {**was, "figures": forms_of[pid]["figures"]}
+        puzzle = {**was, "figures": [typed_forms.as_printed(f, was.get("preamble") or "") for f in forms_of[pid]["figures"]]}
         if puzzle == was:
             rows[pid]["result"] = "already filed: every figure as typed"
             return
