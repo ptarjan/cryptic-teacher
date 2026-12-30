@@ -3008,6 +3008,9 @@ def check_alterations(puzzle, flags):
     values = {}   # letter -> the digit the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
     lines = [groups.as_entry(puzzle, cid) for cid, item in groups.off_grid(puzzle) if "alteration" in item]
+    row = counts_altered(pid, counts_said(puzzle)) if lines and "openGrid" in puzzle else None
+    if row and (most := row["most"] if row["changed"] is None else row["changed"]) is not None and len(lines) > most:
+        flags.append(("ALTERED", pid, f"{len(lines)} lines are altered before entry, more than the {most} the page changes"))
     for e in [*(puzzle.get("entries") or []), *lines]:
         alt = e.get("alteration")
         if not isinstance(alt, dict):

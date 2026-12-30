@@ -1253,6 +1253,10 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     problems += [f"{eid}: the definition {definitions[eid]!r} is only in a clue another answer's definition takes "
                  f"({', '.join(sorted(homes[eid]))}): each wrongly numbered clue belongs to one answer"
                  for eid in _unplaced(homes)]
+    # A line of an `openGrid`, which no light holds, owes one too where the preamble counts the clues that have none.
+    if asked is None and "openGrid" in puzzle and any(
+            "count" in g and preamble_grants.NO_DEFINITION in g["grants"] for g in puzzle.get("preambleGrants") or []):
+        left_out += [cid for cid, _ in groups.off_grid(puzzle) if not _fold(definitions.get(cid) or "")]
     return problems + preamble_grants.over(puzzle, {preamble_grants.NO_DEFINITION: left_out,
                                                   preamble_grants.DEFINITION_ANYWHERE: mid_clue})
 

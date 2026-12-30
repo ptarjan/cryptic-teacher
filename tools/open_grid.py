@@ -321,6 +321,25 @@ def pairs_unread(puzzle, letters, lines):
     return sorted(out)
 
 
+#: A page that has every square no answer uses blacked out: "unused cells must be blacked out" (Listener 4278).
+UNUSED = re.compile(r"\bunused\s+(?:cells?|squares?)\b[^.;]{0,40}\b(?:black|shad|fill|block)", re.I)
+
+
+def unread_letters(puzzle, letters, lines):
+    """The squares of a solved page of UNUSED squares that hold a letter no line of `lines`, [(item, its list)], reads through."""
+    cols, rows, used = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"], set()
+    for way, run in [*(("across", [(x, y) for x in range(cols)]) for y in range(rows)), *(("down", [(x, y) for y in range(rows)]) for x in range(cols))]:
+        # each square's string, a bar after it too, so that a place in the run's string is a square
+        text, at = "", []
+        for square in run:
+            part = read_off(puzzle, letters, [square], way)
+            text, at = text + part, at + [square] * len(part)
+        for answer in {item["solution"] for item, listed in lines if listed in (way, None)}:
+            for m in re.finditer(f"(?={re.escape(answer)})", text):
+                used |= set(at[m.start():m.start() + len(answer)])
+    return sorted((square for square, part in letters.items() if part and square not in used), key=lambda c: c[::-1])
+
+
 def plain_faults(puzzle):
     """What is wrong with an `openGrid` whose way is one of EMPTY: no square prints a line's name (the names the list has are
     its own, "3" or "K", and say nothing of where a line starts; what else a square prints is `marked`), each line is
@@ -362,6 +381,9 @@ def plain_faults(puzzle):
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
             bare := pairs_unread(puzzle, letters, [item["solution"] for item, _ in lines])):
         out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
+    if way in ("plain", "either") and "blocksToAdd" in puzzle and UNUSED.search(puzzle.get("preamble") or "") \
+            and all(item.get("solution") for item, _ in lines) and (bare := unread_letters(puzzle, letters, lines)):
+        out.append(f"openGrid: the page has every unused square blacked out, and no line reads through {bare[:5]}")
     if way in ("plain", "either") and kept_letters.stated(puzzle) and "bars" not in puzzle and all(item.get("solution") for item, _ in lines):
         cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],

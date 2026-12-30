@@ -501,7 +501,10 @@ def over_count(puzzle):
     """over() for the stored hints of `puzzle`. A clue no grant reaches is its own check's business."""
     by_kind = {}
     if any("count" in g for g in puzzle.get("preambleGrants") or []):
-        for e in puzzle.get("entries") or []:
+        import groups
+        # the clue lines of an `openGrid` too, which no light holds
+        lines = [groups.as_entry(puzzle, cid) for cid, _ in groups.off_grid(puzzle)] if "openGrid" in puzzle else []
+        for e in [*(puzzle.get("entries") or []), *lines]:
             for kind in used(puzzle, e):
                 if allows(puzzle, kind, entry_id(e)):
                     by_kind.setdefault(kind, []).append(entry_id(e))

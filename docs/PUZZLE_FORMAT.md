@@ -540,7 +540,9 @@ number the words give, counted over the squares where the lines start, and the l
 grid, so an answer the page has reversed, cut or coded is given that way. Where the preamble alters answers before entry (Listener
 3341 bars the letters of THAT: WHIRLIGIG goes in as WIRLIGIG), the line keeps the answer its clue leads to in an `alteration`, as an entry
 does, and the printed count is that answer's: a line of another length than its count must have one, of just that many letters
-(`puzzle_integrity.line_miscount`). A fill gives `from`, and `via` for two steps; the box in the list takes either word. A line
+(`puzzle_integrity.line_miscount`). Where the page's row in `listener_counts_altered.tsv` says how many answers it changes, no more lines
+have an `alteration`, and where a `noDefinition` grant has a `count`, a fill gives every other line's definition (Listener 4278: eight clues of
+wordplay only, whose French answers are translated before entry). A fill gives `from`, and `via` for two steps; the box in the list takes either word. A line
 of any other puzzle has none, as its light has it. Where the preamble keeps only some letters ("every letter other than AEIOU must be
 deleted", Listener 3587: WRATH goes in as A), each line has to enter just those of its answer, and as so few letters read almost
 anywhere, the lines of a `plain` or `either` page with no printed bar have to cut every row and every column into whole entries, each
@@ -1651,7 +1653,8 @@ tree.
 - `blocksToAdd`: `true` where the page has the solver black out squares of its grid and its preamble speaks of them (`added_blocks_faults`,
   Listener 856). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
   by nothing. In an `openGrid` they are the squares a solve leaves empty (`fullSquares`, which then needs no grant), and no solved
-  line runs over one. A page may have `barsToAdd` too (Listener 4145).
+  line runs over one. Where the preamble has the "unused" squares blacked out (Listener 4278), a solved `plain` or `either` page holds no
+  letter that no line reads through (`open_grid.unread_letters`). A page may have `barsToAdd` too (Listener 4145).
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
