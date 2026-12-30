@@ -158,7 +158,7 @@ for level, held in keys.items():
     for key, tag in pt.KEY_TAGS[level].items():
         check(f"{level}.{key} names a tag or gives a reason", tag in pt.TAGS or tag.startswith(pt.NO_TAG), tag)
 
-NEW_TAGS = {"loose-clues", "shaped-grid", "winding", "full-squares", "overlapping", "altered",
+NEW_TAGS = {"loose-clues", "several-answers", "shaped-grid", "winding", "full-squares", "overlapping", "altered",
             "letter-tricks", "symbols", "off-grid"}
 # A key that only details another's form (a light's `cells` under `lightPaths`) is not read on its own.
 DETAILS = {("entry", "cells"), ("entry", "chain"), ("entry", "route"), ("entry", "split"),
