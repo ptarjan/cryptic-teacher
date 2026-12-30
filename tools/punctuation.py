@@ -103,6 +103,11 @@ def _glued(m):
     return not (after[:1].isupper() and len(after) == 1)
 
 
+def spaced_commas(text):
+    """The word before each comma `text` sets a space before ("Don – ah , he's": ["ah"])."""
+    return [re.search(r"[A-Za-z]*$", text[:m.start()])[0].lower() for m in SPACED_COMMA.finditer(text)]
+
+
 def faults(text, capitals=True):
     """[(rule, snippet)] for each punctuation fault in `text`, in order;
     none where a crop showed the print sets these very words (source_rows.seen_print).

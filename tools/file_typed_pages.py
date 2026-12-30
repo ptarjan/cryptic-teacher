@@ -152,6 +152,7 @@ import lettered_pages
 import numbered_lists
 import paper_notes
 import parted_pages
+import punctuation
 import renamed_ids
 import saved_scans
 import settled_grid
@@ -587,8 +588,11 @@ def word_count_as_printed(said, sources):
 
 def needs_look(text):
     """Why a guard refuses clue `text` for what a print can itself set (a number, a count in brackets or a square bracket
-    inside it or after its last word, a lone letter), so that only a crop seen to print it passes it (source_rows.seen_print); else None."""
+    inside it or after its last word, a lone letter, a space before a comma), so that only a crop seen to print it passes it
+    (source_rows.seen_print); else None. A quotation's spaced comma is a lost dash, which the write mends."""
     import ocr_clues
+    if punctuation.spaced_commas(text) and not punctuation.quotation(text):
+        return "a space before a comma"
     lone = ocr_clues.lone_printed(text)
     cited = enumeration.citing_end(text)
     return ocr_clues.bled(text) or cited is not None and f"its words end in ({cited}), a light's number" or next((f"{why}: {raw!r}" for raw, why in ocr_clues.suspect(text)
@@ -774,7 +778,9 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         # `witness` hears of a clue a reader and a closer look set alike to the space ("o u r" is not "our")
         set_as = lambda words: " ".join(quotes.straight(unlabelled(light, words)[0]).split())
         if witness and all(any(v[1] == count and set_as(v[0]) == set_as(clues[light][0]) for v in of.values())
-                           for of in (picked, looks_as)):
+                           for of in (picked, looks_as)) \
+                and all(punctuation.spaced_commas(v[0]) == punctuation.spaced_commas(clues[light][0])  # a comma's space: every typing's
+                        for of in (said, looked) for v in of.values() if v and v[0].strip()):
             witness(light, clues[light][0])
         # a letter standing alone is the print's only on two readers' word, ours no second
         # a crop seen to print these very words (source_rows.seen_print) is a second reading of them

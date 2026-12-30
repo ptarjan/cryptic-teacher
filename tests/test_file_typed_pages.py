@@ -4030,6 +4030,20 @@ def test_a_reader_and_a_look_alike_to_the_space_vouch_for_what_a_print_can_set()
     assert not heard
 
 
+def test_a_spaced_comma_every_typing_sets_passes_as_printed():
+    text = "Don – ah , he's gone"
+    read, look = {"1-across": (text, "4")}, {"1-across": (text, "4")}
+    heard = []
+    typed.settled({"r": read}, one_reader=True, looks={"c": look}, witness=lambda light, said: heard.append(said))
+    assert heard == [text] and typed.needs_look(text) == "a space before a comma"
+    heard.clear()
+    closed = {"1-across": ("Don – ah, he's gone", "4")}
+    for readings, looks in (({"r": read}, {}), ({"r": read}, {"c": closed}), ({"r": read, "s": closed}, {"c": look})):
+        typed.settled(readings, one_reader=True, looks=looks, witness=lambda light, said: heard.append(said))
+    assert not heard
+    assert typed.needs_look('"Roll over Beethoven , and tell" (Chuck Berry)') is None  # a quotation's lost dash
+
+
 def test_a_cited_count_is_the_clues_own_only_where_it_was_seen_printed():
     import ocr_clues
     text = "(13) Vessel is draughty"
