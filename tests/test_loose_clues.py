@@ -257,6 +257,14 @@ def test_a_line_answered_but_not_entered():
     assert puzzle_integrity.loose_faults(placed) == []
 
 
+def test_a_word_ladders_lines_are_marked_by_the_places_they_print():
+    lines = [{"label": str(401 + n), "clue": {"text": t}} for n, t in enumerate(["1D: Square.", "Reel drunkenly.", "3.", "22 A."])]
+    told = typed.ladder_lines(lines, "All other answers so clued are not for entry.")
+    assert [(x.get("noAnswer"), x.get("notEntered")) for x in told] == [(None, None), (None, True), (True, None), (True, None)]
+    assert typed.ladder_lines(lines, "Each answer is entered.") == lines
+    assert typed.ladder_lines(lines[:2], "Bridges are not for entry.") == lines[:2]     # no line prints a bare place
+
+
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():
     view = annotation.view_puzzle(made())
     lines = "".join(page_puzzle.line_list(view, True))

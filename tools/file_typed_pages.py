@@ -2159,6 +2159,25 @@ def loose_numbering(rows, numbers, clued, preamble):
     return (to_usual, unnumbered), None
 
 
+PLACED_LINE = re.compile(r"^\d+\s*[AD]?\s*[.:]?(?=\s|$)")
+
+
+def ladder_lines(lines, preamble):
+    """`lines` with each marked by what it says of its place, on a page whose preamble keeps some answers out of the grid
+    (Tracer's word ladders, Listener 1146): "3." only names a light, so it has no answer of its own; "1D: Square." is
+    clued and placed; and a line with no place is a bridge, answered but not entered. Any other page's are returned as
+    they are."""
+    import puzzle_integrity
+    if not puzzle_integrity.NOT_ENTERED.search(preamble or ""):
+        return lines
+    at = [PLACED_LINE.match(line["clue"]["text"]) for line in lines]
+    bare = [bool(m) and m.end() == len(line["clue"]["text"].strip()) for m, line in zip(at, lines)]
+    if not any(bare):
+        return lines    # its places are not printed this way, so a line without one says nothing
+    return [{**line, **({"noAnswer": True} if only else {} if m or line.get("noAnswer") else {"notEntered": True})}
+            for line, m, only in zip(lines, at, bare)]
+
+
 def loose_puzzle(fgl, reading, rows, lines, numbering=None):
     """The unsolved `looseClues` puzzle of `reading`'s clues on the grid `rows` and the clue `lines`: every light with no
     clue of its own is one whose line is not known. `numbering` (loose_numbering's) files it under the page's numbers,
@@ -2174,7 +2193,7 @@ def loose_puzzle(fgl, reading, rows, lines, numbering=None):
     for e in puzzle["entries"]:
         if not (e["clue"].get("text") or "").strip():
             e["clue"] = {"lines": []}
-    return {**puzzle, "looseClues": True, "offGrid": lines}
+    return {**puzzle, "looseClues": True, "offGrid": ladder_lines(lines, puzzle.get("preamble") or reading.get("preamble"))}
 
 
 def counted_grid(fgl, grids, clues):
