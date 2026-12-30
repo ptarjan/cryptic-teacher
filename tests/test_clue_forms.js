@@ -13,7 +13,8 @@ const PUZZLE = { id: "test-1", dimensions: { rows: 3, cols: 3 }, runningClues: t
             { kind: "piece", rows: [["", "-"], ["", "7"]] }] };
 
 main(async () => {
-  const { S } = await app("state"), { buildModel } = await app("model"), { renderClues } = await app("clues");
+  const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
+  const { preambleHTML } = await app("text");
   const { markUp, plainClueHTML } = await app("marks"), { figureKeys, renderFigures } = await app("figures");
   const open = (puz) => {
     S.P = JSON.parse(JSON.stringify(puz));
@@ -42,6 +43,18 @@ main(async () => {
   check(rows().map((li) => li.id).join() === "clue-1-across,clue-3-across,clue-1-down", "with no order told, by number");
   open({ ...PUZZLE, runningClues: undefined });
   check(!element("clues-across-section").classList.contains("running") && !/<br>$/.test(rows()[0].innerHTML), "a plain list is as ever");
+
+  const [one, ...others] = PUZZLE.entries;
+  open({ ...PUZZLE, entries: [{ ...one, alsoClued: [{ text: "Fish & chips" }] }, ...others] });
+  refreshClues();
+  const further = (id) => /<br>Fish &amp; chips$/.test(element("clue-" + id).querySelector(".clue-text").innerHTML);
+  check(further("1-across") && !further("3-across"),
+    "a light's further clue stands under its first, on that light alone");
+  check(preambleHTML({ preamble: "On <4> bells: ring.", preambleTable: { after: "bells:", rows: [["1 2", "3"], ["2 1"]] } })
+    === "On &lt;4&gt; bells:<table><tr><td>1 2</td><td>3</td></tr><tr><td>2 1</td></tr></table>ring.",
+    "a table stands under its words of the preamble");
+  check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
+  open(PUZZLE);
 
   const drawn = element("figures").innerHTML;
   check(!element("figures-section").classList.contains("hidden") && /CODE/.test(drawn), "the figures are shown with their names");

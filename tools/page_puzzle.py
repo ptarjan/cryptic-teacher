@@ -52,7 +52,8 @@ def clue_heading(e, pid, anchor):
     num = e.get("lineName") or f"{e['number']} {e['direction']}"
     return [f'<article id="{esc(anchor or entry_id(e))}">',
             # A clue the paper printed blank still heads its row with something.
-            f'<h3>{clue_html_text(e["clue"]) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}</h3>',
+            f'<h3>{clue_html_text(e["clue"]) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}'
+            + "".join(f"<br>{clue_html_text(clue)}" for clue in e.get("alsoClued", ())) + "</h3>",
             f'<p><span>{esc(num)}</span>'
             + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
             + '</p>']
@@ -445,7 +446,13 @@ def special_instructions(puz):
         return [f'<p class="s-preamble"><b>Special instructions {by}</b> (not the printed wording): '
                 f'{esc(report["text"])}</p>']
     if puz.get("preamble"):
-        return [f'<p class="s-preamble">{esc(puz["preamble"])}</p>']
+        table = puz.get("preambleTable")
+        if not table:
+            return [f'<p class="s-preamble">{esc(puz["preamble"])}</p>']
+        head_, after, rest = puz["preamble"].partition(table["after"])
+        rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
+        return [f'<p class="s-preamble">{esc(head_ + after)}</p>', f"<table>{rows}</table>",
+                *([f'<p class="s-preamble">{esc(rest.strip())}</p>'] if rest.strip() else [])]
     return []
 
 

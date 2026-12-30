@@ -9,6 +9,13 @@ import { S } from "./state.js";
     ? `<b>Special instructions as <a href="${esc(r.url)}" target="_blank" rel="noopener">a solver's blog</a> describes them</b>`
     : "<b>Special instructions as we worked them out from the answers</b>") +
     ` (not the printed wording): ${esc(r.text)}`;
+  // `preamble` as the page shows it, with the table the paper prints inside it (`preambleTable`) under the words it
+  // stands after.
+  export function preambleHTML({ preamble = "", preambleTable: table }) {
+    const end = table ? preamble.indexOf(table.after) + table.after.length : preamble.length;
+    return esc(preamble.slice(0, end)) + (table ? "<table>" + table.rows.map((row) =>
+      `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") + "</table>" : "") + esc(preamble.slice(end).trimStart());
+  }
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.
   export const paperErrorNoteHTML = (note) => `<b>Our note on a mistake in the paper</b> (not the paper's words): ${esc(note)}`;
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js). A redacted word is a run of "$",

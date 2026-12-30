@@ -3,7 +3,7 @@ import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { entryId, entryKey, holderOf, nameless, oneWay } from "./entry.js";
 import { pieceOut } from "./pieces.js";
-import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
+import { alsoCluedHTML, breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -245,7 +245,7 @@ import { refreshAll } from "./open.js";
       const solved = isEntrySolved(e);
       const lines = e.clue.lines && linesHTML(e);
       li.classList.toggle("bare", lines === "");
-      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : plainClueHTML(e)))
+      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : plainClueHTML(e))) + alsoCluedHTML(e)
         + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "")
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.

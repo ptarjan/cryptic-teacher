@@ -179,6 +179,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .puzzle-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 14px 0 4px; }
 .puzzle-head h2 { margin: 0; font-size: 1.15rem; }
 .puzzle-head .preamble { flex-basis: 100%; order: 1; margin: 0; font-style: italic; }
+/* A table the paper prints inside its preamble. */
+.preamble table { margin: 6px 0 6px 1.5em; font-style: normal; border-spacing: 0; }
+.preamble td { padding: 0 2.5em 0 0; }
 /* Shrinks and wraps its own text, so a long line never pushes the menu button down a row. */
 #scorebar { font-size: .85rem; color: var(--muted); flex: 1 1 0; min-width: 12em; }
 #scorebar strong { color: var(--fg); }
@@ -446,7 +449,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* A square in no light, with what the page prints in it: nothing is typed there, so the print has the whole square. */
 .cell.given { cursor: default; }
 .cell.given .mark { position: static; font-size: calc(var(--cellsize) * .5); }
-/* A line the paper prints across a square, corner to corner. */
+/* A line the paper prints across a square, corner to corner, or a circle in it. */
 .cell .stroke {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   stroke: var(--cellfg); stroke-width: 1px;

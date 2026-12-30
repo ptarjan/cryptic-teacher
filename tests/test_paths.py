@@ -442,6 +442,8 @@ check("typed marks file their keys", why is None and body["marked"] == [
     {"x": 0, "y": 1, "text": "A", "shaded": True}, {"x": 1, "y": 1}])
 check("readings whose text differs hold it", "marks squares" in file_typed_pages.listed_puzzle(
     {"one": reader(), "two": reader()}, [], marks=[{1: {"text": "A"}}, {1: {"text": "B"}}])[1])
+check("a typed circle's key", file_typed_pages.read_marks('1 circle, 2 shaded circle, 3') == {
+    1: {"circle": True}, 2: {"shaded": True, "circle": True}, 3: {}})
 check("a typed stroke's key", file_typed_pages.read_marks('1 stroke \\, 2 shaded stroke /, 3') == {
     1: {"stroke": "\\"}, 2: {"shaded": True, "stroke": "/"}, 3: {}})
 struck = {"x": 0, "y": 0, "stroke": "\\"}
@@ -591,6 +593,11 @@ check("a clue in italics is marked over its whole text", file_typed_pages.slope_
       and sloped["entries"][0]["clue"]["italics"] == [{"at": 0, "length": 8}])
 check("one typed for a light with no clue holds the page",
       all(file_typed_pages.slope_clues(sloped, [light]).startswith("held") for light in ("2-down", "9-down")))
+clued = {"entries": [{"number": 1, "direction": "across"}]}
+check("a further clue goes on its light, and one for no light holds the page",
+      file_typed_pages.add_clues(clued, {"1-across": [{"text": "Fish"}]}) is None
+      and clued["entries"][0]["alsoClued"] == [{"text": "Fish"}]
+      and "9-down" in file_typed_pages.add_clues(clued, {"9-down": [{"text": "Fish"}]}))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",
       file_typed_pages.shape_values({"blank": two}) == ({"blank": ["o.", ".."]}, None)

@@ -33,6 +33,12 @@ check("the report wins, as in the solver", "The theme is rivers." in got and "Pr
 got = body(preamble="Printed words.", paperErrorNote="A bar is <missing>.")
 check("our note of the paper's error, marked ours, beside the printed preamble",
       "Printed words." in got and "not the paper's words): A bar is &lt;missing&gt;." in got, got)
+got = body(preamble="On bells: 1 & 2: ring them.", preambleTable={"after": "bells: 1 & 2:", "rows": [["1 2", "<3"], ["2 1", "4"]]})
+check("a table stands under its words of the preamble, which runs on after it",
+      '1 &amp; 2:</p>\n<table><tr><td>1 2</td><td>&lt;3</td></tr><tr><td>2 1</td><td>4</td></tr></table>\n'
+      '<p class="s-preamble">ring them.</p>' in got, got)
+got = B.puzzle_page({**puz, "entries": [{**puz["entries"][0], "alsoClued": [{"text": "Second <one>"}]}]}, None, None, None)
+check("a light's further clue is on the page under its first", "Pet (3)<br>Second &lt;one&gt;</h3>" in got, got)
 check("nothing without either", "s-preamble" not in body())
 
 raise SystemExit(1 if fails else 0)

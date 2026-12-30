@@ -61,6 +61,8 @@ def preamble_lines(puzzle):
     if text := (puzzle.get("preamble") or "").strip():
         out += ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
                 "and answers work):", text, ""]
+    if table := puzzle.get("preambleTable"):
+        out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(row) for row in table["rows"]), ""]
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):
         out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
                 'put right, which its definition then quotes; for a code, also "clueCode": "WORD" beside the entries. The '
@@ -206,6 +208,10 @@ def packet(puzzle):
         words = e["clue"].get("text", "") if named is None else \
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
         lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {words}")
+        for clue in e.get("alsoClued") or []:
+            count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
+            lines.append(f"    a further clue to this same light, whose answer goes in with the first's as the preamble says: "
+                         f"{clue['text']}{count}")
         for item in e.get("alsoLeads") or []:
             cells = sum(by_id[g]["length"] for g in item["group"])
             count = f" ({item['clue']['enumeration']})" if item["clue"].get("enumeration") else ""

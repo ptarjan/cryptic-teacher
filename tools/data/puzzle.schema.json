@@ -75,6 +75,33 @@
    "minLength": 1,
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum."
   },
+  "preambleTable": {
+   "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right.",
+   "type": "object",
+   "required": [
+    "after",
+    "rows"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "after": {
+     "type": "string",
+     "minLength": 1
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   }
+  },
   "preambleReport": {
    "type": "object",
    "required": ["from", "text"],
@@ -512,7 +539,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). One in no light is a square with `text` that bars or the grid's edge shut in on all four sides: nothing is typed in it. With none of `text`, `shaded` and `stroke` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like. `black` is a black square with `text` printed in it, and is never shaded and has no stroke. The app and its print view draw them.",
+   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). One in no light is a square with `text` that bars or the grid's edge shut in on all four sides: nothing is typed in it. With none of `text`, `shaded`, `stroke` and `circle` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like, `circle` a circle printed in it. `black` is a black square with `text` printed in it, and is never shaded and has no stroke or circle. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -544,6 +571,9 @@
        "\\",
        "/"
       ]
+     },
+     "circle": {
+      "const": true
      },
      "black": {
       "const": true
@@ -1267,6 +1297,14 @@
      "description": "How many squares this light's two answers share: one printed clue leads to two answers written on one light, the last this-many letters of the first being the first of the second (Azed 2196's 1 across, OVERSHOT and HOTCHPOT, is OVERSHOTCHPOT with 3). The clue's enumeration counts the two answers, and `solution` holds the light's letters once.",
      "type": "integer",
      "minimum": 1
+    },
+    "alsoClued": {
+     "description": "Each further clue the paper prints for this light under the light's one number, where the preamble has two answers go into it together (Listener 3507: two answers jumbled in one light). `clue` is the first as printed, these the rest in order. Such a light has no `annotation`: no form explains two answers in one light (tools/puzzle_integrity.py also_clued_faults).",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/clue"
+     }
     },
     "alsoLeads": {
      "description": "Each further linked answer that starts on this light, in the order the paper prints their clues (Genius 209's 22 across, IVOR, starts both IVOR HUGH JEGO and IVOR SORE BEACH BUM). Beside a `group` the entry's own clue is the first such answer's; with none it is a plain clue, for this light alone (Listener 1418's 25 across, which also starts 25-1-52). Each carries its own clue, group (this entry first) and annotation; the light's `solution` is shared, and the answer's other lights are continuations as for `group`.",

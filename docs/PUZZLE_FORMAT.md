@@ -698,6 +698,12 @@ tree.
   2196's 1 across is OVERSHOT and HOTCHPOT, `"solution": "OVERSHOTCHPOT"`, `"overlap": 3`, under the printed count
   `8,8`. The checker wants exactly two counts there, each longer than the overlap, filling the light together. A light
   without the key is held to its count as ever.
+- `alsoClued` (entry level) lists the further clues the paper prints for one light under its one number, where the preamble
+  has two answers go into it together. Listener 3507 jumbles two answers in one light and prints the second clue indented
+  under the first, with no number: `clue` is the first, `"alsoClued": [{"text": "Wives found in Glasgow bars"}]` the rest.
+  The app and the static page show each on a line of its own. The preamble must say so, and such a light takes no
+  `annotation`, `group`, `alsoLeads`, `overlap` or `chain`: no form explains two answers in one light. Two answers that one
+  clue leads to are an `overlap`; two linked answers that start on one light are `alsoLeads`.
 - `preamble` (puzzle level) is the paper's note above the clues: a themed
   puzzle's special instructions ("Seven solutions, not defined, are linked"),
   or an erratum. The Guardian fetcher takes it from the page's `instructions`,
@@ -706,6 +712,9 @@ tree.
   Financial Times puzzle filed from its fifteensquared write-up has none until
   the FT's own PDF is read (`ft_pdf_puzzles.py preambles`: the PDF's JOTTER PAD
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
+- `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
+  `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
+  stands under, found once in the preamble; a row is its cells left to right, and may be shorter or longer than another.
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
   `tools/data/preambles.json` (`tools/file_preambles.py`).
   Where the paper miscounts its own unclued lights, `tools/data/unclued_count_wrong.json`
@@ -959,10 +968,11 @@ tree.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
   `stroke` is a line printed across a square from corner to corner, written as the
   character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
-  bottom right, `"/"` bottom left to top right. A square may have more than one of
+  bottom right, `"/"` bottom left to top right. `circle: true` is a circle printed in
+  the square: `{"x": 4, "y": 0, "circle": true}`. A square may have more than one of
   these keys, and is then not outlined. All of these are white squares. A black
   square with something printed in it (an arrow in a corner) says so with
-  `black: true`, always has a `text` and is never `shaded` or stroked:
+  `black: true`, always has a `text` and is never `shaded`, stroked or circled:
   `{"x": 0, "y": 0, "text": "↘", "black": true}`. Headings that name zones
   of the grid have no key: they go in the `preamble` as printed.
 - `clueGroups` is the page's own headings over its clues, where they are not a
@@ -1034,10 +1044,10 @@ tree.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed.
-- `blank`, `drawn`, `edgeLabels` and `noNumbers` are filed from two agreeing rows of
-  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are two that go on clues:
-  `clueLabels` (`{"14-across": "14R"}`, the entries' `label`) and `italicClues` (`["5-across"]`, each clue's `italics`
-  over its whole text).
+- `blank`, `drawn`, `edgeLabels`, `noNumbers` and `preambleTable` are filed from two agreeing rows of
+  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are three that go on clues:
+  `clueLabels` (`{"14-across": "14R"}`, the entries' `label`), `italicClues` (`["5-across"]`, each clue's `italics`
+  over its whole text) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

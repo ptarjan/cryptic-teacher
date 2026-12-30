@@ -111,6 +111,8 @@ import { esc } from "./text.js";
             div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
               `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>`);
           }
+          if (c.circle) div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
+            `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>`);
           c.el = div;
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); onCellClick(c); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the

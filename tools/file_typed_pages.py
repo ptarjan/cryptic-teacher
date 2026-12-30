@@ -1617,6 +1617,17 @@ def label_clues(puzzle, labels):
     return turn_lights(puzzle, turned) if turned else None
 
 
+def add_clues(puzzle, further):
+    """Put `further` ({"32-across": [{"text": …}]}, a shape row's `alsoClued`) on the entries they name; why the page is
+    held, or None."""
+    entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    if stray := sorted(set(further) - set(entries)):
+        return f"held: a further clue is typed for {stray[0]}, which is no light"
+    for light, clues in further.items():
+        entries[light]["alsoClued"] = clues
+    return None
+
+
 def turn_lights(puzzle, turned):
     """Make the numbered grid `puzzle` a `lightPaths` "line" one whose lights `turned` run from their far end back to
     their number, so that an answer as clued meets its crossings; why the page is held, or None."""
@@ -4942,16 +4953,16 @@ def listed_light(clue, label):
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
 #: along the rows from 1, commas between: `12` is outlined, `12 "*"` has that printed in it, `12 shaded` is shaded,
 #: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it, `12 stroke \` (or `/`) has a line
-#: printed across it from corner to corner.
+#: printed across it from corner to corner, `12 circle` a circle printed in it.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
-MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/]))?\s*(?:,|$)')
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/]))?(?:\s+(circle))?\s*(?:,|$)')
 
 
 def read_marks(squares):
-    """{square number: its `text`, `shaded`, `black` and `stroke` keys} of one row's `squares`; ValueError where it is
+    """{square number: its `text`, `shaded`, `black`, `stroke` and `circle` keys} of one row's `squares`; ValueError where it is
     not such a list."""
     out, at = {}, 0
     while at < len(squares):
@@ -4959,7 +4970,7 @@ def read_marks(squares):
         if not m or int(m[1]) in out:
             raise ValueError(f"not a list of marked squares, each once: {squares!r}")
         out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({m[3]: True} if m[3] else {}),
-                          **({"stroke": m[4]} if m[4] else {})}
+                          **({"stroke": m[4]} if m[4] else {}), **({"circle": True} if m[5] else {})}
         at = m.end()
     return out
 
@@ -5011,9 +5022,9 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, and that it prints no entry numbers. A row is a reading of one of
-#: the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which must agree. Two are of its
-#: clues: `clueLabels` (label_clues) and `italicClues` (slope_clues).
+#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers, and a table inside its preamble.
+#: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
+#: must agree. Three are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues) and `alsoClued` (add_clues).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
 
@@ -5022,7 +5033,8 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("blank", "clueLabels", "drawn", "edgeLabels", "italicClues", "noNumbers"):
+        if attribute not in ("alsoClued", "blank", "clueLabels", "drawn", "edgeLabels", "italicClues", "noNumbers",
+                             "preambleTable"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
@@ -6581,7 +6593,8 @@ def main(argv=None):
             if why:
                 return why
             if why := (label_clues(puzzle, values.pop("clueLabels", {}))
-                       or slope_clues(puzzle, values.pop("italicClues", []))):
+                       or slope_clues(puzzle, values.pop("italicClues", []))
+                       or add_clues(puzzle, values.pop("alsoClued", {}))):
                 return why
             puzzle.update(values)
         if "marks" not in cache:

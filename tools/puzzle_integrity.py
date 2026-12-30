@@ -909,6 +909,41 @@ def check_overlaps(puzzle, flags):
     flags.extend(("LENGTH", puzzle.get("id"), why) for why in overlap_faults(puzzle))
 
 
+#: A preamble that has two answers go into one light.
+TWO_IN_ONE = re.compile(r"\b(?:two|both|pairs? of) (?:\w+ )?(?:answers|clues|solutions|words)\b", re.IGNORECASE)
+
+
+def also_clued_faults(puzzle):
+    """What is wrong with the lights that have further clues of their own (`alsoClued`): each clue has words, the
+    preamble says two answers go into a light, and no key beside it speaks of one answer."""
+    out = []
+    for e in puzzle.get("entries") or []:
+        if "alsoClued" not in e:
+            continue
+        eid = entry_id(e)
+        out += [f"{eid}: alsoClued beside {key}" for key in ("group", "alsoLeads", "overlap", "chain", "annotation") if key in e]
+        if not all(clue.get("text") for clue in (e.get("clue") or {}, *e["alsoClued"])):
+            out.append(f"{eid}: alsoClued, but one of its clues has no words")
+        if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
+            out.append(f"{eid}: alsoClued, but the preamble does not say two answers go into a light")
+    return out
+
+
+def preamble_table_faults(puzzle):
+    """What is wrong with the table printed in the preamble (`preambleTable`): the words it stands under are the
+    preamble's, once, and the page shows that preamble."""
+    table = puzzle.get("preambleTable")
+    if not table:
+        return []
+    found = (puzzle.get("preamble") or "").count(table["after"])
+    return ([f"preambleTable stands after words found {found} times in the preamble: {table['after']!r}"] if found != 1 else []) \
+        + (["preambleTable beside a preambleReport, which is shown in the preamble's place"] if "preambleReport" in puzzle else [])
+
+
+def check_also_printed(puzzle, flags):
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *preamble_table_faults(puzzle)))
+
+
 def type_mark_faults(puzzle):
     """What is wrong with the marks the page prints at its clues' numbers to say of what type each is (`clue.typeMark`):
     every clue that has words has one, or none has, and the preamble names each."""
@@ -1972,7 +2007,7 @@ def check_extra_cells(puzzle, flags):
         if "black" in m:
             if at in letters or not inside:
                 flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
-            if "text" not in m or "shaded" in m or "stroke" in m:
+            if "text" not in m or {"shaded", "stroke", "circle"} & set(m):
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
         elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
@@ -2687,6 +2722,7 @@ def check_puzzle(puzzle, today, flags):
     check_unsolved_counts(puzzle, flags)
     check_overlaps(puzzle, flags)
     check_type_marks(puzzle, flags)
+    check_also_printed(puzzle, flags)
     check_semicolon_counts(puzzle, flags)
     check_unheld_pointers(puzzle, flags)
     check_group_order(puzzle, flags)

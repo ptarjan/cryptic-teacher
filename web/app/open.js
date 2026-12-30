@@ -1,7 +1,7 @@
 // Opening a puzzle: its address, its heading and the first draw.
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
-import { esc, hasFlats, puzzleDate, preambleReportHTML, paperErrorNoteHTML } from "./text.js";
+import { esc, hasFlats, puzzleDate, preambleHTML, preambleReportHTML, paperErrorNoteHTML } from "./text.js";
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
@@ -285,8 +285,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +
       (S.meta.tags ? " " + tagBadges(S.meta) : "");
     // A themed puzzle's special instructions: some answers are defined by nothing else.
-    if (S.P.preambleReport) $("puzzle-preamble").innerHTML = preambleReportHTML(S.P.preambleReport);
-    else $("puzzle-preamble").textContent = S.P.preamble || "";
+    $("puzzle-preamble").innerHTML = S.P.preambleReport ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P);
     $("puzzle-preamble").classList.toggle("hidden", !(S.P.preamble || S.P.preambleReport));
     $("puzzle-paper-error").innerHTML = S.P.paperErrorNote ? paperErrorNoteHTML(S.P.paperErrorNote) : "";
     $("puzzle-paper-error").classList.toggle("hidden", !S.P.paperErrorNote);
