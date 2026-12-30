@@ -73,7 +73,9 @@ A puzzle with a page image goes only while nothing asks for a look at it: no clu
 damaged (`cloud_burn.page_unasked`); one that does ask stays home, its page found on disk by name and not opened
 (`cloud_burn.page_held`). One still to be solved whole goes with its damaged clues, and its packet names them as
 possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture goes with any of these. The run is told that the page is kept elsewhere, and a clue it
-withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open. Its view names
+the clues in doubt (`pageAway`), and a `printedClue` that rewords a clue by more than a misread, or cites a scan the run cannot have seen, is never a
+stop there: the check withholds the clue itself, marked the same way, with the run's reading in the note (`annotate_check.drop_unread_rewords`).
 
 **Page pictures.** A puzzle whose run must read its page is home's unless the setting names it:
 

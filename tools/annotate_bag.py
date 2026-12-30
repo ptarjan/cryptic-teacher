@@ -111,7 +111,7 @@ def puzzle_block(pid, view):
     if keep:  # the words the redo gate refuses to lose (annotate_check.keep_words)
         out.append("keep these words in the new tree unless wrong: "
                    + "; ".join(f"{c}: {w}" for c, w in keep.items()))
-    for k in ("ourAnnotations", "draftAnnotations", "existingAnnotations", "grid", "scan"):
+    for k in ("ourAnnotations", "draftAnnotations", "existingAnnotations", "grid", "scan", "pageAway"):
         if view.get(k):
             out.append(f"{k}: {json.dumps(view[k], ensure_ascii=False, separators=(',', ':'))}")
     return "\n".join(out)

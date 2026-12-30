@@ -456,6 +456,16 @@ def scan_at_home(puzzle):
     return puzzle["id"] in os.environ.get(SCAN_AT_HOME_ENV, "").split(",")
 
 
+def page_out_of_reach(puzzle):
+    """Whether a page image of `puzzle` may exist and this run certainly cannot open it: home kept it when it lent the
+    puzzle out (scan_at_home) and lent no picture of it, or the run is at home while the media disk is away. What needs
+    the page is then no question for the run: the check withholds it, marked to be read again (drop_unread_rewords)."""
+    import scan_crop
+    if scan_crop.lent(puzzle["id"]):
+        return False
+    return scan_at_home(puzzle) or (from_ocr(puzzle) and scan_state(puzzle) == (None, False) and downloads.away())
+
+
 def _lent_beside(pid):
     """The pictures home lent this cloud session of `pid` (scan_crop.lent), copied beside its view; [] when none."""
     import scan_crop
@@ -556,6 +566,12 @@ def recheck_view(puzzle, only):
                     f"withheld before ({held.get('why', '')}); looked at again because {held[puzzle_io.RECHECK]}. "
                     f"Read `preamble` and hint it. If it still cannot be hinted honestly, withhold it again with "
                     f"{{\"withheld\": \"<why>\"}}.")
+                continue
+            if scan_at_home(puzzle):
+                out[cid] = (
+                    f"withheld before ({held.get('why', '')}); the page that would settle its text cannot be opened here "
+                    f"either. Hint it only if the text proves sound as it stands; else withhold it again with "
+                    f"{{\"withheld\": \"<what its text lacks>\"}}, and it is read off the page at home.")
                 continue
             out[cid] = (
                 f"withheld before ({held.get('why', '')}); looked at again because {held[puzzle_io.RECHECK]}. "
@@ -758,7 +774,16 @@ def write_view(path):
         view["scan"] = "none: no page image can be read for this puzzle, and tools/scan_crop.py finds no crop"
     elif scan_at_home(puzzle):
         view["scan"] = ("none: the page image is kept elsewhere and cannot be opened here. Withhold a clue that needs it, "
-                        "saying so; that clue is read again off the page")
+                        "saying so; that clue is read again off the page. The check itself withholds a `printedClue` that "
+                        f"changes more than {validate_annotations.OCR_MISREAD_EDITS} letters")
+        import solve_packet
+        # A clue already in `recheck` is told there. Nobody reads the view of hints being landed (PICTURES).
+        if doubted := {cid: why for cid, why in (solve_packet.damaged(puzzle) if PICTURES else {}).items()
+                       if (only is None or cid in only) and cid not in again}:
+            view["pageAway"] = {
+                "is": "the text of these clues may be misprinted or cut short, and only the page would show it: hint one if "
+                      "its text proves sound, else withhold it in the first write, saying what the text lacks",
+                "clues": doubted}
     view_path(path).write_text(json.dumps(view, indent=1, ensure_ascii=False) + "\n",
                                encoding="utf-8")
     return view_path(path)
@@ -1226,34 +1251,45 @@ def drop_unread_rewords(draft):
     the clue's text is not touched; what is left of the entry depends on the hint:
       withheld: no committed hint. The entry becomes {"withheld": why} (apply_annotations.
         take_withheld), why built from what the code holds: the clue as held, that no page image
-        exists or that it is at home (scan_at_home: then marked `recheck`), the run's own reading and evidence quoted as what the wordplay would need. A bare
-        null is "not done yet": the burn (prereset_plan) lists a blank clue again and again unless
-        withheld_stands, and all_written calls the file unfinished.
-      left null: a committed hint. A bare null keeps it (apply_annotations.keep_on_null: same answer
-        and clue text), so the hint is not discarded and the run's reworded one is not written.
+        exists or that this run cannot open it (page_out_of_reach: then marked `recheck`), the run's own reading and
+        evidence quoted as what the wordplay would need. A bare null is "not done yet": the burn
+        (prereset_plan) lists a blank clue again and again unless withheld_stands, and all_written calls the
+        file unfinished.
+      left null: a clue held with no words, which takes nothing else (apply_annotations.wordless_clues); or
+        a committed hint. A bare null keeps it (apply_annotations.keep_on_null: same answer and clue
+        text), so the hint is not discarded and the run's reworded one is not written.
       taken out: the run already withheld the clue; only its stale printedClue goes (the patch merge
         left it beside `withheld`).
-    With a crop the refusal stays: the run may still read it off (tools/scan_crop.py)."""
+    A run lent the puzzle without its page (scan_at_home) has seen no scan, so there a row whose evidence says "Scan
+    reads: " goes the same way. With a crop the refusal stays: the run may still read it off (tools/scan_crop.py)."""
     V = validate_annotations
     if not from_ocr(draft.puzzle):
         return []
+    import scan_crop
+    unseen = scan_at_home(draft.puzzle) and not scan_crop.lent(draft.puzzle["id"])
+    stands = (V.WEB_PAGE,) if unseen else (V.SCAN_READ, V.WEB_PAGE)
     out = {}
     for eid, a in draft.ann.items():
         v = printed_clue(a, eid, draft) if isinstance(a, dict) else None
         if not (v and len(v) == 2 and isinstance(v[1], str)):
             continue
-        shown = draft.shown(eid)
-        if (not V.is_blank_clue(shown) and not v[1].startswith((V.SCAN_READ, V.WEB_PAGE))
-                and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS):
+        shown, filed = draft.shown(eid), draft.row(eid)
+        if filed and list(filed[1:]) == v:
+            continue        # read off the page by an earlier run, and sent again
+        if not v[1].startswith(stands) and V.ocr_misread_edits(shown, v[0]) > V.OCR_MISREAD_EDITS:
             out[eid] = (shown, v)
-    away = bool(out) and scan_at_home(draft.puzzle)
+    away = bool(out) and page_out_of_reach(draft.puzzle)
     if not out or not (away or scan_state(draft.puzzle)[1]):
         return []
     no_page = ("the page image is not at hand here to read it off, so it could not be checked" if away else
                "no page image exists to read it off, so it cannot be checked")
+    wordless = apply_annotations.wordless_clues(draft.puzzle)
     done = []
     for eid, (shown, v) in out.items():
-        if "withheld" in draft.ann[eid]:
+        if eid in wordless:
+            draft.ann[eid] = None
+            how = "left null (we hold no words of it) in"
+        elif "withheld" in draft.ann[eid]:
             del draft.ann[eid]["printedClue"]
             how = "taken out of the withheld clue in"
         elif (draft.committed.get(eid) or {}).get("annotation"):
@@ -2043,7 +2079,7 @@ STEPS = (
     Step("drop_unread_rewords", drop_unread_rewords,
          f"printedClue that rewords the OCR's clue by more than {validate_annotations.OCR_MISREAD_EDITS} "
          f"letters with no \"{validate_annotations.SCAN_READ}\" or \"{validate_annotations.WEB_PAGE}\" evidence, "
-         "and this puzzle has no scan to read it off, so the row is not filed (the clue's text is unchanged, "
+         "and this run has no scan to read it off, so the row is not filed (the clue's text is unchanged, "
          "the rest of the puzzle is checked): {ids}. Do not file them again.", DRAFT, "; "),
     Step("file_rows", file_printed_rows, "filed in tools/data/ and taken off {file}: {ids}", DRAFT),
     Step("null_wordless", null_wordless,
