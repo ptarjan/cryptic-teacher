@@ -67,7 +67,7 @@ if (SLICE.i === 0) {
   // row that counts wrongly shows here. Shares rather than raw counts, because
   // the rows may be a few puzzles behind the files.
   const fams = CLUE_TYPES.families;
-  assert(fams.length === 9 && fams.every((f) => f.n > 0)
+  assert(fams.length === 10 && fams.every((f) => f.n > 0)
     && fams.filter((f) => f.picker).every((f) => fams.some((g) => g.name === f.picker && !g.picker)),
     "every clue family in clue_types.json declares its corpus count: " + JSON.stringify(fams.map((f) => [f.name, f.n])));
 

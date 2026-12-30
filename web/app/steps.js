@@ -31,7 +31,7 @@ import { addressUrl } from "./open.js";
 
   // The chips the type rung offers, commonest first: precedence order would open with some of the rarest families.
   //
-  // A family that names a `picker` (rebus, reverse clue) has no chip of its own: the chip `picker` names answers
+  // A family that names a `picker` (rebus, sum, reverse clue) has no chip of its own: the chip `picker` names answers
   // it, while the hint and the walkthrough still name the real type. Declared, not measured from `n`, which moves
   // as puzzles are annotated. See docs/APP.md.
   const PICKED = FAMILIES.filter((f) => !f.picker);

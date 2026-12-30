@@ -74,7 +74,7 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     "with no family chosen the one help button is Just tell me, in the question, and it arms: " + registry["hint-body"].innerHTML);
   assert(choices().size === 7,
     "all seven picker families are offered every time, never narrowed to the plausible "
-      + "ones — the list is the vocabulary (rebus and reverse clue are folded into "
+      + "ones — the list is the vocabulary (rebus, sum and reverse clue are folded into "
       + "their `picker` family, not offered): " + choices().size);
 
   // What it wanted, learned the expensive way, so the two answers below can be
@@ -146,12 +146,12 @@ const { isAsking, CLUE_TYPES, ROOT, TYPE_FAMILY, assert, clueText, entryId, fs, 
     "which the meter says, because that is the number this is all for: "
       + registry["hint-track"].children.map((b) => b.className).join("|"));
 
-  // A family with no chip (rebus, reverse clue) is answered by the chip its
+  // A family with no chip (rebus, sum, reverse clue) is answered by the chip its
   // `picker` names, while the rung still names the real family.
   {
     const fams = CLUE_TYPES.families;
     const folded = fams.filter((f) => f.picker);
-    assert(folded.length === 2, "two folded families, each with a picker: " + JSON.stringify(folded));
+    assert(folded.length === 3, "three folded families, each with a picker: " + JSON.stringify(folded));
     for (const f of folded) {
       const target = fams.find((g) => g.name === f.picker).label;
       // The first clues purely of the family that the app does offer a type rung on.
