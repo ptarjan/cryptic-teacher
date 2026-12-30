@@ -207,7 +207,8 @@ AT = {(0, 0): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}  # 3 starts no light, and no l
 
 def told(*paragraphs, at=AT):
     lines = [{"noAnswer": True, "clue": {"text": t}} for t in paragraphs]
-    p, why = file_typed_pages.running_puzzle(file_gale_listener, {"id": "listener-0", "preamble": ""},
+    p, why = file_typed_pages.running_puzzle(file_gale_listener, {"id": "listener-0", "preamble": "", "number": 0, "name": "n", "date": "2000-01-01",
+                                                                  "source": {"url": "https://example.org/"}},
                                              ROWS, at, lines)
     return p, why or typed_forms.lay(p, {"setting": "running text", "words": {}}), p and puzzle_integrity.no_number_faults(p)
 
@@ -273,7 +274,7 @@ check("diagrams and sketches are read as typed", not why and forms["figures"] ==
      "numbers": [["1", "", ""], ["", "4", ""]], "bars": [".r.", "..."]},
     {"kind": "diagram", "after": "thus:", "rows": [["C", "A"], ["T", ""]], "numbers": [["", ""], ["4", ""]], "circled": [[0, 0], [0, 1]]},
     {"kind": "sketch", "after": "folded so:", "size": [4, 2.5], "lines": [{"points": [[0, 0], [4, 0], [4, 2.5]], "dashed": True, "arrow": True}],
-     "circles": [[2, 1, 0.5]], "words": [{"at": [2, 1], "text": "FOLD A"}]}], (forms, why))
+     "circles": [[2, 1, 0.5]], "words": [{"at": [2, 1], "text": "FOLD A"}]}])
 p = puzzle(preamble="Enter ‘T’ thus: or folded so: here.")
 check("and laid where the preamble has their words", typed_forms.lay(p, forms) is None and [f.get("after") for f in p["figures"]] == [None, "thus:", "folded so:"])
 check("a figure whose words the preamble has not holds the page", "0 times" in str(typed_forms.lay(puzzle(preamble="Solve."), forms)))
