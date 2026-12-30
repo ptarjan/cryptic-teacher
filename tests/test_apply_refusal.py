@@ -156,6 +156,16 @@ check("notListed as the refusal gives it lets the answer stand", not listed("PER
 solved = lambda kept=None: [p for p in apply_solution.fill_problems(
     perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2] if "no word list here has PERY" in p]
 check("a solve's checks ask it", len(solved()) == 1)
+# listener-1109 EISSEN, right but given without its "from": the whole clue defines NESSIE, and nothing in it says reversed.
+ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw: apply_solution.check_backwards(
+    {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
+    {"15-across": ans}, {"15-across": text}, **kw)
+check("a word entered backwards with no from is refused, naming it", '"from": "NESSIE"' in "".join(ness("EISSEN")))
+check("one the clue says is turned passes", not ness("EISSEN", "Lacustrine monster going backwards"))
+check("one the clue's own letters spell passes", not ness("EISSEN", "Some of the leis, senna"))
+check("the word forwards passes", not ness("NESSIE"))
+check("one given with its from is not asked", not ness("EISSEN", skip={"15-across"}))
+check("notListed lets a word that is really that stand", not ness("EISSEN", rejects={"15-across": "NESSIE"}))
 rivals = solved()[0].split('"notListed": "')[1].split('"')[0]
 check("and take notListed as they gave it", not solved({"notListed": {"15-across": rivals}}))
 check("but not one that leaves a word out", solved({"notListed": {"15-across": rivals.split(",", 1)[1]}}))
