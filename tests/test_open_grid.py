@@ -127,6 +127,19 @@ def test_a_page_with_no_number_keeps_the_bars_and_blocks_it_prints_and_no_line_r
         assert open_grid.faults(p) == [f"openGrid: line 1: {answer} does not read across in the grid"]
 
 
+def test_a_list_with_no_numbers_may_stand_beside_a_numbered_one_where_no_way_is_said():
+    rows, numbers, said = ["....", "...."], {(0, 0): 1, (0, 2): 2}, "The entries go on elsewhere."
+    clues = {"1": ("Fish", "4"), "2": ("Cut", "2"), "unnumbered-1": ("As", None)}
+    lines = [{"label": "1", "clue": {"text": "Fish", "enumeration": "4"}}, {"label": "2", "clue": {"text": "Cut", "enumeration": "2"}},
+             {"heading": "Two letters", "clue": {"text": "As"}}]
+    body, why = typed.open_puzzle(rows, numbers, clues, said, ("entries go on elsewhere", ""), [lines, lines])
+    assert why is None and body["openGrid"] is True and body["offGrid"] == lines, why
+    assert open_grid.faults({"dimensions": {"cols": 4, "rows": 2}, **body}) == []
+    body, why = typed.open_puzzle(rows, numbers, {**clues, "unnumbered-1": ("Is", None)}, said,
+                                  ("entries go on elsewhere", ""), [lines, lines])
+    assert body is None and "not the clues as typed" in why
+
+
 def test_a_page_with_no_number_names_no_clue_and_may_leave_the_way_open():
     told = ("must deduce the rule", "")
     body, why = typed.open_puzzle(["..", ".."], {}, {"unnumbered-1": ("One", "2")}, "Solvers must deduce the rule.", told)

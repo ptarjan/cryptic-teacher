@@ -364,10 +364,10 @@ def crossed_faults(puzzle, letters):
     if stated and not any("path" in item for item in lines):
         return []       # the paper's own solution: apply_solution.loose_fill takes no other without paths
     numbered = any(start.values())
-    names = [f"{item['label'] if numbered else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
+    names = [f"{item['label'] if numbered and 'label' in item else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
     out, laid, told, own, run_through = [], [], [], [], set()
     for name, item in zip(names, lines):
-        at = start[item["label"]][0] if numbered else None
+        at = next(iter(start[item.get("label")]), None)
         if stated:
             run, word, why = stated_path(puzzle, item, at)
             fits = [] if why else [dict(zip(run, word))]
@@ -393,8 +393,8 @@ def crossed_faults(puzzle, letters):
     if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
         out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
-    if not numbered:    # each line's start is a choice of its own, any square of the grid
-        total, own = total + len(lines) * log2(len(letters)), [bits + log2(len(letters)) for bits in own]
+    free = [log2(len(letters)) * (not start[item.get("label")]) for item in lines]  # a start no number gives: any square
+    total, own = total + sum(free), [bits + more for bits, more in zip(own, free)]
     return out + unproved(names, laid, total, own)
 
 
@@ -435,7 +435,8 @@ def faults(puzzle):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     # A page that says no way and prints no number leaves the start of each line to the solver too.
     bare = way is None and not any(name for row in names for name in row)
-    if not bare and (lost := [label for label, squares in start.items() if len(squares) != 1]):
+    # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
+    if not bare and (lost := [label for label, squares in start.items() if len(squares) != 1 and not (way is None and label is None)]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out

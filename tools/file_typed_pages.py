@@ -5998,17 +5998,39 @@ def open_lines(rest):
     return out
 
 
-def open_puzzle(rows, numbers, clues, preamble, told):
+def unlike_typed(typed, lines):
+    """The clue texts, with their counts, that one of `typed` and `lines` (`offGrid` items) has and the other has not."""
+    def said(items):
+        return collections.Counter(re.sub(r"[\W_]+", "", f"{item['clue'].get('text')} {item['clue'].get('enumeration') or ''}").casefold()
+                                   for item in items)
+    a, b = said(typed), said(lines)
+    return sorted((a - b) + (b - a))
+
+
+def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
     printed once in the grid, and each number has a clue; or the page prints no number, or two that are no clue's (a
-    `string`), and names no clue."""
+    `string`), and names no clue. `loose`, the readers' .loose lines, stand for `clues` on a page that prints titles over
+    parts of its list. Of those, and with no way said, a list may have no number beside one that has (the "Three-letter
+    words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902)."""
     import open_grid
     words, way = told
     if " ".join(words.split()) not in " ".join((preamble or "").split()):
         return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
     lines = open_lines(clues)
+    if loose:
+        typed, (lines, why) = lines, clue_lines(loose, preamble, {})
+        if not why and (off := unlike_typed(typed, lines)):
+            why = f"held: the .loose lines are not the clues as typed: {off[:3]}"
+        if why:
+            return None, why
     printed, named = collections.Counter(map(str, numbers.values())), {item.get("label") for item in lines}
+    if loose and not way:
+        if printed:
+            named -= {None}
+        elif None in named:
+            named = {None}
     bare = named == {None} and (way == "string" or not printed)
     if odd := sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
@@ -6116,7 +6138,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
         return None, "held: the typed preambles do not agree"
     reading = {**reading, "preamble": preamble}
     if told:
-        body, why = open_puzzle(rows, numbers or {}, {k: clues[light] for k, light in keys.items()}, preamble, told)
+        body, why = open_puzzle(rows, numbers or {}, {k: clues[light] for k, light in keys.items()}, preamble, told, loose)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
     rule, why = ring_rule(rows, numbers or {}, preamble)
     if why:
@@ -6169,7 +6191,8 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     if why:
         return None, why
     lengths = lengths_of(rows)
-    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [n for light, n in lengths.items() if light not in placed]):
+    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [n for light, n in lengths.items() if light not in placed],
+                                          source_rows.counts_altered(reading["id"], preamble)):
         return None, f"held: {why}"
     return loose_puzzle(fgl, reading, rows, items, numbering), None
 

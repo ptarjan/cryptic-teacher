@@ -177,6 +177,27 @@ def test_a_line_may_be_clue_to_several_answers():
     assert "answers, but the puzzle has no looseClues" in refusal(lambda p: (two(p), own_clues(p), p.pop("looseClues")))
 
 
+def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
+    def lines(*counts):
+        return [{"clue": {"text": "Clue", **({"enumeration": str(n)} if n else {})}} for n in counts]
+    # the preamble speaks of them and gives no number: those left over, each printed count being a light's length
+    said = "The unclued entries are thematic."
+    assert loose_misfit(said, lines(5, 5, 7), [5, 5, 7, 9]) is None
+    assert loose_misfit(said, lines(5, 5, 7), [5, 5, 7]) and loose_misfit(said, lines(5, 5, 4), [5, 5, 7, 9])
+    assert loose_misfit(said, lines(0, 0, 0), [5, 5, 7, 9])
+    assert loose_misfit("there will be four blank entries", lines(5), [5, 6, 6, 7, 7]) is None
+    # one in each section, and a light too long for a section (Listener 4231)
+    said = "The grid has two 7x7 sections; in each section one appropriate 7-letter entry is unclued."
+    assert loose_misfit(said, lines(5, 5), [5, 5, 7, 7, 14]) is None and loose_misfit(said, lines(5, 5), [5, 5, 7])
+    # the page's own row for counts that are not their light's
+    said, row = "The unclued entries are thematic.", {"changed": 0, "most": 1}
+    assert loose_misfit(said, lines(5, 5, 4), [5, 5, 7, 9], row) is None
+    assert loose_misfit(said, lines(5, 3, 4), [5, 5, 7, 9], row)
+    # answers split between two lights (Listener 3409)
+    said = "There are 3 clues. Splits appear at hyphens."
+    assert loose_misfit(said, lines(0, 0, 0), [5] * 5) is None and loose_misfit(said, lines(0, 0, 0), [5] * 7)
+
+
 def test_the_flags_keys_are_refused_without_it():
     plain = made(own_clues)
     del plain["looseClues"], plain["offGrid"]
