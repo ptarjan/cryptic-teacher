@@ -109,7 +109,10 @@ def settle_copies(pid, fact, rows, ids):
 def post_gives(puzzle):
     """Whether a cached blog post gives answers `puzzle` lacks, or None when no post of it is here: home may have one."""
     import apply_blog_answers
-    if puzzle["id"].rsplit("-", 1)[0] not in apply_blog_answers.CACHE_SERIES or not apply_blog_answers.cache_records(puzzle):
+    import media_manifest
+    if (puzzle["id"].rsplit("-", 1)[0] not in apply_blog_answers.CACHE_SERIES
+            or not media_manifest.path("posts-fifteensquared").exists()
+            or not apply_blog_answers.cache_records(puzzle)):
         return None
     return apply_blog_answers.would_file(puzzle)
 

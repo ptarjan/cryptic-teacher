@@ -92,11 +92,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python3 tools/build_annotate_prompt.py
-          last="" made=0 failed=0
+          self=.github/workflows/burn-facts.yml
+          mine=$(git rev-parse "HEAD:$self") last="" made=0 failed=0
           while [ "$SECONDS" -lt 18000 ]; do
             if git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master &&
                { [ "$(git rev-parse origin/master)" != "$last" ] || [ $((SECONDS - made)) -ge 1800 ]; }; then
               git reset -q --hard origin/master
+              # The tools are master's newest but these steps are not: when they have changed, the next run has them.
+              [ "$(git rev-parse "HEAD:$self")" = "$mine" ] || break
               tools/file_posts.sh || echo "::warning::not every post's answers were filed"
               if python3 tools/burn_facts.py make "$RUNNER_TEMP/facts.jsonl.gz" &&
                  python3 tools/burn_facts.py publish "$RUNNER_TEMP/facts.jsonl.gz"; then

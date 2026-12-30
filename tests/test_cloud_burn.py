@@ -660,9 +660,12 @@ class Home(Case):
             self.assertEqual(err.getvalue().strip(), want)
 
     def test_the_status_counts_the_batches_that_make_up_for_home(self):
-        cb.main(["batches", "2"])
-        (cb.root() / "extra").write_text("3\n")
+        cb.main(["batches", "3"])
+        (cb.root() / "extra").write_text("2\n")
         self.assertEqual((cb.wanted(), cb.status()), (5, "0 of 5 batches out, 0 puzzles there, 0 back/h, 0 landed/h"))
+        (cb.root() / "extra").write_text("3\n")
+        self.assertEqual((cb.wanted(), cb.status()),
+                         (6, "0 of 6 batches out, 0 puzzles there, 0 back/h, 0 landed/h, the most the setting allows"))
         cb.main(["batches", "0"])
         self.assertEqual(cb.wanted(), 0)
 
