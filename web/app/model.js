@@ -49,9 +49,11 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? partOf(u, i) : null);
       return c;
     }));
-    // Squares in no entry (boxed in on all sides) are printed white: only `marked` shades them.
+    // Squares in no entry (boxed in on all sides) are printed white: only `marked` shades them. So is a light that reads
+    // the whole grid (Listener 1223's rows): shading every square would tell none from another.
+    const white = S.cells.flat().filter(Boolean).length;
     S.unclued.forEach((l) => {
-      if (l.every((c) => !c.across && !c.down)) l.forEach((c) => { c.boxed = true; });
+      if (l.length === white || l.every((c) => !c.across && !c.down)) l.forEach((c) => { c.boxed = true; });
     });
     (S.P.marked || []).forEach(({ x, y, text, shaded, stroke }) => {
       const c = S.cells[y] && S.cells[y][x];

@@ -46,6 +46,10 @@ main(async () => {
     "a square in no entry is drawn unshaded and can still be typed in: " + shown);
   draw({ unclued: [light(2, 1, "F")], marked: [{ x: 2, y: 1, shaded: true }] });
   check(wears(element("grid").children[5], "shaded"), "unless the paper shades it");
+  const all = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1]].map(([x, y]) => ({ x, y }));
+  draw({ unclued: [{ cells: all, solution: "ABCDE" }] });
+  check(!element("grid").children.some((el) => wears(el, "unclued")) && S.unclued[0].length === 5,
+    "a light that reads the whole grid shades none of it");
   // Two black squares left blank and white: the line between them is not drawn, nor one on the grid's own edge.
   draw({ entries: [across(1, 0, "ABC"), across(2, 1, "D")], blank: ["...", ".oo"],
          drawn: [{ points: [[0, 0.5], [1.5, 2]], dashed: true }] });
