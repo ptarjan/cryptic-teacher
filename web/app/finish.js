@@ -17,6 +17,9 @@ import { esc } from "./text.js";
   const squares = () => S.cells.flat().filter((c) => c && c.el);
   const pictureShown = () => S.figureLetters[PICTURE] === "1";
 
+  // A sign with nothing in it is an outline.
+  const bare = ({ text, stroke, circle }) => !text && !stroke && !circle;
+
   // Only what is on the page changes. The letters, notes and marks of the solver stay as they are, under it.
   function lay({ cells = [], bars = [], signs = [], letters = [], lines }) {
     const grid = $("grid"), board = boardOf(S.P), at = (list, c) => list.find((m) => m.x === c.x && m.y === c.y);
@@ -32,12 +35,12 @@ import { esc } from "./text.js";
         c.el.insertAdjacentHTML("beforeend", `<span class="fin-part fin-letter">${esc(now.letter)}</span>`);
       }
       if (sign) c.el.insertAdjacentHTML("beforeend", `<span class="fin-part fin-sign">${signHtml({ ...sign, circle: sign.circle && !board })}</span>`);
-      if (sign && !sign.text && !sign.stroke && !sign.circle) c.el.classList.add("fin-outline");
+      if (sign && !board && bare(sign)) c.el.classList.add("fin-outline");
     });
-    // On a board a circle is fitted to its square's shape, as a printed one is.
-    const rings = board && signs.filter((m) => m.circle);
-    if (rings && rings.length) {
-      grid.insertAdjacentHTML("beforeend", boardLines({ ...board, outer: 0, bars: [], names: [] }, { dimensions: S.P.dimensions, marked: rings }, () => false));
+    // On a board a circle and an outline follow their square's shape, as printed ones do.
+    if (board && signs.some((m) => m.circle || bare(m))) {
+      grid.insertAdjacentHTML("beforeend", boardLines({ ...board, outer: 0, tiled: false, bars: [], names: [], fills: [] },
+        { dimensions: S.P.dimensions, marked: signs }, (x, y) => signs.some((m) => m.x === x && m.y === y && bare(m))));
       grid.lastElementChild.classList.add("fin-part");
     }
     if (lines) {

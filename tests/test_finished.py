@@ -11,6 +11,7 @@ import tempfile
 from unittest import mock
 
 import annotate_check
+import annotation
 import file_typed_pages
 import finished
 import puzzle_integrity as pi
@@ -132,7 +133,7 @@ def whole(*solutions):
 check("a puzzle with all its answers carries it to the browser", shims.browser_puzzle(whole("CAT", "DOG")).get("finish"))
 check("one with an answer missing, or none, does not", all(SECRET not in shims.shim_text(pathlib.Path("listener-1.json"), whole(*s))
                                                             for s in (("CAT", None), (None, None))))
-check("a solver's packet does not speak of it", SECRET not in "\n".join(map(str, [solve_packet.packet(whole("CAT", None))])))
+check("a solver's packet does not speak of it", SECRET not in str(solve_packet.packet(annotation.view_puzzle(whole("CAT", None)))))
 check("nor does the view a hint is written from", "finish" not in annotate_check.VIEW_KEYS)
 
 # --- the paints ---

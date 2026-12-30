@@ -24,7 +24,7 @@ const PUZZLES = {
     letters: [{ x: 2, y: 3, letter: "Z" }], caption: "Stars" }),
   bars: barred("test-5", { bars: ["..r...", "..r...", "bb+bbb", "..r...", "..r...", "..r..."], caption: "A cross" }),
   // Three rings of eight, a radius a light.
-  board: { ...barred("test-6", { cells: ["r.r.r.r.", ".b.b.b.b", "ssssssss"], signs: [{ x: 1, y: 0, circle: true }],
+  board: { ...barred("test-6", { cells: ["r.r.r.r.", ".b.b.b.b", "ssssssss"], signs: [{ x: 1, y: 0, circle: true }, { x: 5, y: 0 }],
     lines: [{ points: [[0.5, 0.5], [4.5, 2.5]] }], caption: "A wheel" }),
     dimensions: { cols: 8, rows: 3 }, bars: undefined, lightPaths: "line", board: { shape: "round" },
     squareLabels: [["1", "2", "3", "4", "5", "6", "7", "8"], Array(8).fill(""), Array(8).fill("")],
