@@ -235,6 +235,7 @@ refuses("a radius of other cells", "dome", "the board's own light 1a", lambda p:
 refuses("circles no line joins", "circles", "share no side", lambda p: ring_lights.set_cells(entry(p, 2, "down"), [(0, 0), (1, 1), (0, 2)]))
 refuses("a line with fewer answers than lights", "diamonds", "not one for each", lambda p: p["offGrid"][1].pop("answers"))
 refuses("a side of a solid with a line too few", "isometric", "not one for each", lambda p: p["offGrid"][7].pop("among"))
+refuses("lines that share some lights, off a solid", "pentagon", "not one for each", lambda p: p["offGrid"][0]["among"].pop())
 refuses("a clue on a page with none", "circles", "has a clue", lambda p: p["entries"][0].update(clue={"text": "Words"}))
 refuses("no clue and no preamble", "circles", "no preamble says", lambda p: p.pop("preamble"))
 refuses("lines on a page with none", "circles", "clue lines", lambda p: p.update(offGrid=[{"clue": {"text": "Words"}}]))

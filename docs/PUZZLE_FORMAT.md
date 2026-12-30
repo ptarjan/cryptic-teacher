@@ -325,8 +325,8 @@ order, before any alteration (Listener 3509): each line's `solution` is its own 
 
 Where the page says a line's answer goes in one of a few lights and leaves which to the solver, the item has
 `"among": ["1-down", "2-down"]` (Listener 4221, two clues for each two radii side by side). As many lines name those lights as
-there are of them, and a solved light names one of its own (`puzzle_integrity.among_faults`). Lines may share some
-lights and not others (Listener 1789, each clue for one of two sides of a solid), or name one light alone; those that hang together have as many answers as lights. With `answers: 4` one goes in each of four, in no told order. The app has a button at the line
+there are of them, and a solved light names one of its own (`puzzle_integrity.among_faults`). On an `isometric` board alone lines share some
+lights and not others (Listener 1789, each clue for one of two sides of a solid), as many answers in all as lights. A line may name one light alone. With `answers: 4` one goes in each of four, in no told order. The app has a button at the line
 for each light, and at a light shows the clues it may answer, but not which.
 
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line

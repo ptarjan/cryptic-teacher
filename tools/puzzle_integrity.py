@@ -1294,7 +1294,7 @@ def no_number_faults(puzzle):
     if "board" in puzzle:
         # Clue lines for a ring's words answer no light.
         if len(flagged) > (answers := sum(line.get("answers", 1) for line in lines)):
-            out.append(f"{len(flagged)} lights with no clue, but {answers} answers to the clue lines")
+            out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines" + (f" of {answers} answers" if answers > len(lines) else ""))
     elif any(e.get("chain") == "open" for e in flagged):
         if len(flagged) > len(lines):
             out.append(f"{len(flagged)} chains, but {len(lines)} clue lines")
@@ -1969,12 +1969,14 @@ def among_faults(puzzle, items):
         name, sharing = groups.line_name(puzzle, k), [n for n, other in sets.items() if set(other) & set(lights)]
         if gone := [lid for lid in lights if "lines" not in ((by_id.get(lid) or {}).get("clue") or {})]:
             out.append(f"{name}: `among` names {', '.join(gone)}, no light that lacks a clue of its own")
-        # Two lines may share some of their lights and not others: all that hang together have an answer for each light.
+        # On a solid each clue is for one of the other two sides, so lines share some of their lights and not others: all that
+        # hang together have an answer for each light. Anywhere else such lines are a slip in one of them.
         near, held = {k}, set(lights)
         while more := {n for n, other in sets.items() if n not in near and set(other) & held}:
             near |= more
             held.update(*(sets[n] for n in more))
-        if (answers := sum(items[n - 1].get("answers", 1) for n in near)) != len(held):
+        answers = sum(items[n - 1].get("answers", 1) for n in near)
+        if any(set(sets[n]) != set(lights) for n in near) and (puzzle.get("board") or {}).get("net") != "isometric" or answers != len(held):
             out.append(f"{name}: the lines that share its lights {', '.join(lights)} have {answers} answers, not one for each of {len(held)}")
         if {"lights", "noAnswer", "notEntered"} & set(items[k - 1]) or items[k - 1].get("answers", 1) > len(lights):
             out.append(f"{name}: a line `among` lights has its answers in those lights, one in each")
