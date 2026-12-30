@@ -432,9 +432,10 @@ def built(name):
 
 def record(name, written, **row):
     """Append `row` (stamped "at" now unless given) to manifest `name` for
-    the file or dir `written`. One outside downloads.ROOT (a test's temp
-    folder) is not on the media disk and is not recorded."""
-    if not Path(written).resolve().is_relative_to(downloads.ROOT.resolve()):
+    the file or dir `written`. One outside downloads.ROOT and JOBS_ROOT (a
+    test's temp folder) is not recorded."""
+    at = Path(written).resolve()
+    if not any(at.is_relative_to(r.resolve()) for r in (downloads.ROOT, downloads.JOBS_ROOT)):
         return
     row.setdefault("at", time.time())
     DIR.mkdir(parents=True, exist_ok=True)
@@ -696,15 +697,15 @@ def comment_keys(comments_dir):
 #: {name: (folder getter, glob)}. build_files lists one once.
 FOLDERS = {
     # cross_validate.Independent.fetch_one; served() reads its rows' "pid".
-    "independent-source": (lambda: downloads.ROOT / "independent-source", "c_*.xml"),
+    "independent-source": (lambda: downloads.JOBS_ROOT / "independent-source", "c_*.xml"),
     # ft_pdf_puzzles.fetch_one / orphans; cross_validate.FT.ids.
     "ft-pdf": (lambda: downloads.FT_PDF / "pdf", "*.pdf"),
     # edition_commit.writer (file_archive_org_puzzles); cross_validate.ArchiveOrg.ids.
     "archiveorg-source": (lambda: downloads.ARCHIVE_ORG_SOURCE, "*.json"),
     # file_gale_listener.run; cross_validate.ListenerReport.ids.
-    "listenerreport-source": (lambda: downloads.ROOT / "listenerreport-source", "*.json"),
+    "listenerreport-source": (lambda: downloads.JOBS_ROOT / "listenerreport-source", "*.json"),
     # cross_validate.Globe.fetch_one: each day's payload (<date>.json) or its .404.
-    "globe-source": (lambda: downloads.ROOT / "globe-source", "*"),
+    "globe-source": (lambda: downloads.JOBS_ROOT / "globe-source", "*"),
 }
 
 
@@ -1046,8 +1047,8 @@ def build_andlit_copies(out=sys.stdout):
 
 BUILDERS = {BOOK_TEXTS: build_book_texts, "genius-files": build_genius_files, "andlit-copies": build_andlit_copies}
 for _blog in ("fifteensquared", "timesforthetimes", "bigdave44"):
-    BUILDERS[f"posts-{_blog}"] = (lambda b: lambda: build_posts(downloads.ROOT / b / "posts"))(_blog)
-    BUILDERS[f"comments-{_blog}"] = (lambda b: lambda: build_comments(downloads.ROOT / b / "comments"))(_blog)
+    BUILDERS[f"posts-{_blog}"] = (lambda b: lambda: build_posts(downloads.JOBS_ROOT / b / "posts"))(_blog)
+    BUILDERS[f"comments-{_blog}"] = (lambda b: lambda: build_comments(downloads.JOBS_ROOT / b / "comments"))(_blog)
 for _name in FOLDERS:
     BUILDERS[_name] = (lambda n: lambda: build_files(n))(_name)
 

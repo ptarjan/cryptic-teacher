@@ -51,7 +51,7 @@ import downloads
 import http_fetch
 import media_manifest
 
-DATA = downloads.ROOT
+DATA = downloads.JOBS_ROOT
 
 #: Only the fields a parser or a grid needs. The API will otherwise send
 #: rendered excerpts, yoast metadata and a _links block per post, which is most

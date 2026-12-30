@@ -38,6 +38,12 @@ ROOT = Path(os.environ.get("CT_DOWNLOADS") or local_config.path("media_root") + 
 #: The whole media disk (Gale's "Gale crosswords" folder is on it, beside ROOT); ROOT itself under CT_DOWNLOADS.
 MEDIA_ROOT = (ROOT if os.environ.get("CT_DOWNLOADS") or not local_config.path("media_root").strip()
               else Path(local_config.path("media_root")))
+#: Where the recurring jobs' caches are (blog posts, the cross-check's sources, their reports and
+#: replaced versions): the local config's jobs_root, on the local disk, so those jobs do not read the
+#: media disk. ROOT where that is empty, and under CT_DOWNLOADS (the desktop, CI, a test). The media
+#: disk's copies of these folders stop growing once jobs_root is set.
+JOBS_ROOT = (ROOT if os.environ.get("CT_DOWNLOADS") or not local_config.get("jobs_root").strip()
+             else Path(local_config.path("jobs_root")))
 #: The media disk's "Gale crosswords" folder, beside ROOT (on the Mac, and over its share on the
 #: desktop, where the local config's media_root is not the share's mount but CT_DOWNLOADS is):
 #: each Gale paper's pages, <paper>/ and <paper>/Fetched/ (tools/gale_fetch.py, tools/gale_listener.py).
@@ -582,7 +588,7 @@ ARCHIVE_ORG = ROOT / "archive_org_editions"
 #: the full pass's hold on <ARCHIVE_ORG>/filed.jsonl.
 GALE_LEDGER = ARCHIVE_ORG / "filed-gale.jsonl"
 # The archive.org filer's reading of each puzzle, for tools/cross_validate.py.
-ARCHIVE_ORG_SOURCE = ROOT / "archiveorg-source"
+ARCHIVE_ORG_SOURCE = JOBS_ROOT / "archiveorg-source"
 # Trove (National Library of Australia) articles, <article id>/, and the
 # clue-column crops of each scan (tools/fetch_trove.py).
 TROVE = ROOT / "trove"
@@ -600,7 +606,7 @@ IA_ACQUIRE = ROOT / "ia-acquire"
 SOURCE_DISCOVERY = Path.home() / ".cache" / "source-discovery"
 # YouTube solve-along subtitles, <channel>/subs/*.vtt (tools/ctc_transcripts.py).
 YOUTUBE = ROOT / "youtube"
-FT_PDF = ROOT / "ft-pdf"
+FT_PDF = JOBS_ROOT / "ft-pdf"
 GENIUS = ROOT / "genius"
 #: anagrammer.com's dated clue/answer pages, gzipped, <id>/<date>.html.gz, with manifest.jsonl and lists/
 #: (tools/fetch_anagrammer.py).
@@ -609,12 +615,12 @@ ANAGRAMMER = ROOT / "anagrammer"
 CRYPTONITE = ROOT / "cryptonite"
 LISTENER = ROOT / "listener"
 ANDLIT_AZED = ROOT / "andlit-azed"
-TELEGRAPH = ROOT / "telegraph-source"
-TIMES_FEED = ROOT / "times-feed"
-TIMES_LISTING = ROOT / "times-listing"
-FIFTEENSQUARED = ROOT / "fifteensquared"
-TIMESFORTHETIMES = ROOT / "timesforthetimes"
-GEORGEHO = ROOT / "georgeho"
+TELEGRAPH = JOBS_ROOT / "telegraph-source"
+TIMES_FEED = JOBS_ROOT / "times-feed"
+TIMES_LISTING = JOBS_ROOT / "times-listing"
+FIFTEENSQUARED = JOBS_ROOT / "fifteensquared"
+TIMESFORTHETIMES = JOBS_ROOT / "timesforthetimes"
+GEORGEHO = JOBS_ROOT / "georgeho"
 # times-for-the-times' old LiveJournal posts the WordPress blog never got,
 # html/<post id>.html, and their parsed.jsonl/grids.jsonl
 # (tools/file_livejournal_puzzles.py).
@@ -631,7 +637,7 @@ AZED_SCANS = ROOT / "azed-scans"
 # and the CDX listing of them (tools/privateeye_wayback.py).
 PRIVATE_EYE_WAYBACK = ROOT / "privateeye-wayback"
 # tools/cross_validate.py's per-source report, <source>.jsonl.
-CROSS_VALIDATE = ROOT / "cross-validate"
+CROSS_VALIDATE = JOBS_ROOT / "cross-validate"
 # Blog posts fetched ahead of an annotate run, in blog_post.py's shape
 # (tools/blog_prefetch.py).
 BLOG_PREFETCH = ROOT / "blog-prefetch"

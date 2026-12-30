@@ -64,7 +64,7 @@ import media_manifest
 REPO = "ptarjan/cryptic-teacher"
 #: cache name -> the folder of the media disk it mirrors.
 CACHES = {"telegraph-source": downloads.TELEGRAPH, "fifteensquared": downloads.FIFTEENSQUARED,
-          "timesforthetimes": downloads.TIMESFORTHETIMES, "bigdave44": downloads.ROOT / "bigdave44"}
+          "timesforthetimes": downloads.TIMESFORTHETIMES, "bigdave44": downloads.JOBS_ROOT / "bigdave44"}
 #: cache name -> the workflow file that writes it and uploads cache-<name>-<run id>.
 WORKFLOWS = {"telegraph-source": "telegraph-bucket.yml", "fifteensquared": "fifteensquared-fetch.yml",
              "timesforthetimes": "blog-fetch.yml", "bigdave44": "blog-fetch.yml"}
@@ -78,7 +78,7 @@ COMMENTED = {"timesforthetimes": "comments", "bigdave44": "comments"}
 #: category list. A differing copy is merged into the disk's one (merged()), so no row is lost.
 SUPERSEDABLE = {"comments", "categories.json"}
 #: Where a later copy that differs from the disk's is kept, one folder per cache.
-VERSIONS = downloads.ROOT / ".versions"
+VERSIONS = downloads.JOBS_ROOT / ".versions"
 #: Seconds one `gh api` call may take: a listing answers in seconds, an artifact zip in
 #: well under a minute. A call that hangs past it is retried like a dropped connection.
 API_TIMEOUT = 120

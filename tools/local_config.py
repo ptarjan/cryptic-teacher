@@ -49,6 +49,9 @@ DEFAULTS = {
     "mac_host": "",
     "mac_ssh_key": "",
     "media_root": "~/media",
+    # A folder on the local disk for the recurring jobs' own caches (downloads.JOBS_ROOT), so
+    # they do not read the media disk. Empty: they stay under media_root.
+    "jobs_root": "",
     "household_dir": "~/github/household",
     "host_disk_file": "",
     "pile_feed": "",

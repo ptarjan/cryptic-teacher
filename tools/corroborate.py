@@ -75,7 +75,7 @@ from groups import cells, entry_id
 
 TOOLS = Path(__file__).resolve().parent
 
-DATA = downloads.ROOT
+DATA = downloads.JOBS_ROOT
 GEORGEHO = DATA / "georgeho" / "data.db"
 GEORGEHO_URL = "https://cryptics.georgeho.org/data.db"
 # Our own rows out of GEORGEHO, keyed by puzzle id; rebuilt when data.db changes.

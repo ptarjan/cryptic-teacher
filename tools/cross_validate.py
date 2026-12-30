@@ -139,7 +139,7 @@ import whole_set
 from fetch_puzzle import puzzle_files
 from puzzle_io import read_puzzle_file
 
-DATA = downloads.ROOT
+DATA = downloads.JOBS_ROOT
 REPORTS = downloads.CROSS_VALIDATE
 CLASSES = ("GRID", "NUMBERING", "MISSING", "EXTRA", "ANSWER", "ENUMERATION", "CLUE")
 #: Source authority, best first: the paper's own print (its feed, app, page or
@@ -1142,7 +1142,7 @@ class CanberraReprint(Adapter):
 class ListenerReport(Adapter):
     """The answers a 1930s Listener's "Report on Crossword No. N" prints, as
     tools/file_gale_listener.py reads them off the report's filled grid in a
-    page saved from Gale, kept in downloads.ROOT/listenerreport-source/
+    page saved from Gale, kept in downloads.JOBS_ROOT/listenerreport-source/
     (listener-<No>.json) whether or not the puzzle filed. The filer files
     no answer it reads: the solve fills the key, and this copy is its check.
     A misread that is still a word (PERTS for AERTS) is a report's typical
