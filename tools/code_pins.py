@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # A clue that opens on its count of words and a stop (interleaved.figures_stand): asked only of a clue marked
+    # printedReference, which typed pages are. So no read or join changes. The keys named are those the results stand
+    # under.
+    "66ea11ac0e3a1aed": "9fb7cb77e6ae757d",  # the readKey: laptop_ocr.read_key, warm_first
+    "a9f2b8e288583443": "73d9a20e582b01fe",  # file_gale_listener's join_key
     # Lettered pages' lights with no letter or of one square (lettered, puzzle_integrity), a link label in round brackets
     # (check_paths), wordings of ADDS_BARS and ADDS_BLOCKS, a cube's net over its bars (cube), lights named by letter and length, and a light of cards with two clues: asked only of a puzzle with
     # letters in squareLabels, `lightPaths`, `barsToAdd`, `blocksToAdd`, `solid` or cards in its squares, which only typed pages file. A light that ends

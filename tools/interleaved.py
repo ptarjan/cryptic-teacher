@@ -44,6 +44,8 @@ _COUNT_WITH_WORDS = re.compile(r"\((?!\d{1,2};\s*\d{1,2},\s*two\s+words\))"
 _LEADING_COUNT = re.compile(r"^\(\d{1,2}\)\s+")
 #: A count in words the print sets before its clue ("(two words) Listen to the music"): a note, not a line run in.
 _LEADING_WORDS_NOTE = re.compile(r"^\((?:one|two|three|four|five|six|seven|eight|nine|ten) words?\)\s+", re.I)
+#: That count with a stop after it, which a typed page prints (Listener 248) and a scan's run-on may hold too.
+NOTE_THEN_STOP = re.compile(_LEADING_WORDS_NOTE.pattern.replace(r"\)\s+", r"\)[.,:;]\s+"), re.I)
 _STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
 
 
@@ -134,7 +136,7 @@ def figures_stand(light, texts):
     a clue known to end in a count that fills its light. A bracketed count is, where the sentence goes on after it in small
     letters ("read about it (51) going ahead"): a second clue opens on a capital or its number. A figure is, where no light
     of that number has the words after it on its own line, or has no line."""
-    text = texts[light]
+    text = NOTE_THEN_STOP.sub("", texts[light])
     if _STRAY_MARK.search(text) or _HYPHEN_NUMBER.search(text):
         return False
     for m in _COUNT_THEN_WORDS.finditer(text):

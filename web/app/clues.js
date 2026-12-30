@@ -2,7 +2,7 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, preambleHTML, squareChars } from "./text.js";
 import { wholeWord } from "./blocks.js";
-import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
+import { clueKeys, entryId, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
 import { partHolds } from "./parts.js";
 import { pieceOut } from "./pieces.js";
 import { boldHTML, breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
@@ -309,7 +309,7 @@ import { squaresHold } from "./values.js";
     ? ` <span class="muted misnumbered">(a misprint: this clue is for ${e.number} ${e.direction})</span>` : "");
 
   export function refreshClues() {
-    const curE = currentEntry();
+    const curE = currentEntry(), lit = curE ? clueKeys(curE) : [];
     S.entries.forEach((e) => {
       const li = $("clue-" + entryId(e));
       if (!li) return;
@@ -328,7 +328,7 @@ import { squaresHold } from "./values.js";
         if (box.value !== e.typed) box.value = e.typed;
         box.readOnly = solved;
       }
-      li.classList.toggle("active", !!curE && entryKey(curE) === entryKey(e));
+      li.classList.toggle("active", lit.length > 0 && clueKeys(e).some((k) => lit.includes(k)));
       li.classList.toggle("solved", solved);
       // The gold star must be right on every render, including a fresh boot that never ran celebrateSolve().
       li.classList.toggle("no-hints", solved && noHintsSolve(e));

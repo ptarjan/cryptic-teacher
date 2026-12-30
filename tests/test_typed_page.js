@@ -27,6 +27,10 @@ const PUZZLES = {
     marked: [{ x: 1, y: 0, dots: ["across"] }, { x: 3, y: 0, dots: ["across", "down"] }],
     entries: [light(1, "across", 0, 0, 12, { text: "One" }), light(13, "across", 0, 1, 12, { text: "Two" }),
       ...Array.from({ length: 12 }, (_, x) => light(x + 1, "down", x, 0, 2, { text: "Down" }))] },
+  // Two linked answers that end in one light, 3 down.
+  shared: { id: "test-4", dimensions: { rows: 3, cols: 3 }, bars: ["...", "...", "..."],
+    entries: [light(1, "across", 0, 0, 3, { text: "One" }, { group: ["1-across", "3-down"], label: "1, 3" }), light(4, "across", 0, 1, 3, { text: "Four" }, { group: ["4-across", "3-down"], label: "4, 3" }),
+      light(5, "across", 0, 2, 3, { text: "Five" }), light(1, "down", 0, 0, 3, { text: "Down" }), light(2, "down", 1, 0, 3, { text: "Two" }), light(3, "down", 2, 0, 3, { text: "See 1." })] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -49,6 +53,14 @@ const LOOKS = {
     })`);
     assert(got.two === "0,0 1,0" && got.four === "0,0 1,0 2,0 3,0", says("each light is as long as its name says: " + JSON.stringify(got)));
     assert(got.names === "A2,A4,B4,a2,b2" && got.num === "A a" && got.row === "1234", says("called so in the list, and typed along: " + JSON.stringify(got)));
+  },
+  async shared(ev, says) {
+    const lit = await ev(`(async () => {
+      const [{ selectEntry }, { refreshClues }] = await Promise.all(["select", "clues"].map((m) => import("/web/app/" + m + ".js")));
+      return ["3-down", "1-across", "4-across", "5-across"].map((id) => { selectEntry(S.byId[id]); refreshClues();
+        return [...document.querySelectorAll(".clue-list li.active")].map((li) => li.id.slice(5)).join(" "); });
+    })()`);
+    assert(lit.join("|") === "1-across 4-across 3-down|1-across 3-down|4-across 3-down|5-across", says("a light that ends two answers is lit with both: " + lit.join("|")));
   },
   async dots(ev, says) {
     const got = await ev(`(() => {

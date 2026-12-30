@@ -235,6 +235,12 @@ RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s
 LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?\s+|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
 
 
+#: A pointer whose number the page sets in brackets, "See (29)", which is no count.
+BRACKET_POINTER = re.compile(r"^see\s*\(\s*\d{1,2}\s*[ADUBR]?\s*\)\s*\.?$", re.IGNORECASE)
+#: A link label whose every number stands in brackets of its own, "(35) and (29)".
+EACH_BRACKETED = re.compile(r"^\(\s*\d{1,2}[ADUBR]?\s*\)(?:\s*(?:,|&|and\b)\s*\(\s*\d{1,2}[ADUBR]?\s*\))+(?=\s+\S)")
+
+
 def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue.
@@ -261,7 +267,9 @@ def typed_clues(paths, moved=None):
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
                 said = f"({', '.join([m.group(2), *(n + way[:1] for n, way in re.findall(r'([0-9]+) *(Across|Down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)
-            text, count = said, COUNT.search(said)
+            if each := EACH_BRACKETED.match(said):      # the label "(35, 29)"
+                said = f"({', '.join(re.findall(r'[0-9]+[ADUBR]?', each[0]))}){said[each.end():]}"
+            text, count = said, None if BRACKET_POINTER.match(said) else COUNT.search(said)
             if count and CITED_COUNTS.match(said):  # the last count is a cited light's: the clue's own stays in its words
                 count = None
             elif count:

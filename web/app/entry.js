@@ -122,6 +122,11 @@ import { valueNote } from "./values.js";
   // Kept for the open puzzle's entries (S.holders, set with byId): every redraw asks it of every clue, many times.
   export const holderOf = (e) => S.holders.get(e) || S.byId[S.leaderOf[entryId(e)]] || e;
   export const entryKey = (e) => entryId(holderOf(e));
+  // The clues light `e` is part of: its own, its leader's, or on a light that ends two linked answers both leaders'.
+  export const clueKeys = (e) => {
+    const heads = S.entries.filter((h) => h !== e && (h.group || []).includes(entryId(e)) && !(h.selfClued || []).includes(entryId(e)));
+    return heads.length > 1 ? heads.map(entryKey) : [entryKey(e)];
+  };
   // An annotation explains the clue's own word. An entry altered before it goes in the grid (`alteration`) holds
   // other letters there, so the annotation carries the alteration and those letters for the last rung.
   export const annOf = (e) => {

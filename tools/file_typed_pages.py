@@ -1734,8 +1734,9 @@ def self_clued(groups, clues, cells):
     """{leader: [light]} of the lights `groups` ({leader: its lights}) takes that are answers of their own too, as the
     print says it: the leader's typed label in `clues` ({light: (text, count)}) names the light's way ("(52-13U)" over a 13
     down that heads "(13-37)": Listener 439) or its count is the group's `cells`, and the light's own line is a clue, not
-    a pointer. A bare number with no count to bear it out may be a misread one: it is none."""
-    out = {}
+    a pointer. A bare number with no count to bear it out may be a misread one: it is none, but where no clue of the page has a
+    count (labels_alone) and the label is a plain list, "(35, 29)" and no chain "(35-29)" (Listener 248)."""
+    out, alone = {}, labels_alone(clues)
     for head, group in groups.items():
         text, count = clues.get(head) or ("", None)
         if head not in cells or resolved_tails(head, clues, cells) != group[1:]:
@@ -1743,7 +1744,7 @@ def self_clued(groups, clues, cells):
         m = LABEL.match(text) if labelled(head, text) else CHAINED.match(text)
         said = re.findall(r"\d+([ADUBR]?)", m.group(1))[1:] if m else [""] * len(group[1:])
         fills = bool(count) and sum(cells[k] for k in group) == sum(map(int, re.findall(r"\d+", count)))
-        if named := [k for k, letter in zip(group[1:], said) if (letter in LETTERED or fills)
+        if named := [k for k, letter in zip(group[1:], said) if (letter in LETTERED or fills or alone and labelled(head, text))
                      and has_own_clue(k, clues)]:
             out[head] = named
     return out
@@ -1761,14 +1762,14 @@ def shared_by_print(groups, clues, cells):
     """{leader: its link as printed, "3A-3D"} of the `groups` ({leader: its lights}) that end in a light another group ends in too,
     where the typed label of each of them (`clues`) names it and its own line points at one of them alone (Listener 946)."""
     from groups import is_pointer
-    out, tails = {}, collections.defaultdict(list)
+    out, tails, twice = {}, collections.defaultdict(list), tails_twice(clues, cells)
     for head, group in groups.items():
         for light in group[1:]:
             tails[light].append(head)
     for light, of in tails.items():
         said = (clues.get(light) or ("",))[0] or ""
         named = {int(n) for n in re.findall(r"\d+", said)}
-        if len(of) == len(set(of)) > 1 and light not in groups and is_pointer(said, counted=True) and named <= {int(h.split("-")[0]) for h in of} \
+        if len(of) == len(set(of)) > 1 and light not in groups and (not said.strip() and light in twice or is_pointer(said, counted=True) and named <= {int(h.split("-")[0]) for h in of}) \
                 and all(h in clues and light in (resolved_tails(h, clues, cells) or ()) for h in of):
             out.update({h: re.match(r"\(\s*([^()]*?)\s*\)", clues[h][0])[1] for h in of})
     return out
@@ -4282,6 +4283,8 @@ def printed_repeats(puzzle, by, readers):
         clue = entries[light]["clue"]
         if puzzle_integrity.names_lights(texts[light], words) and seen(light):
             clue["printedReference"] = True
+        if interleaved.NOTE_THEN_STOP.match(texts[light]) and interleaved.figures_stand(light, texts):
+            clue["printedReference"] = True     # every reader's clue opens on its count of words, "(two words). Caused ..."
         if light in stand and re.search(r"\(|\d", texts[light]) and interleaved.figures_stand(light, texts):
             if "stray mark" in interleaved.interleaved_clues({light: texts[light]}).get(light, ""):  # "20D as a" wants the look
                 clue["printedReference"] = True
@@ -5023,7 +5026,8 @@ def lost_print(puzzle, typings, preamble, silent=()):
             named = labelled(light, text)
             lettered = re.findall(r"\d+([ADUBR]?)", LABEL.match(text).group(1)) if named else []
             partners.update(n for k, letter in [*zip(named, lettered)][1:] if (n := int(k.split("-")[0])) in blank
-                            and not (letter in LETTERED and filed.get(k, "").strip()) and k not in groups.get(light, ()))
+                            and not (letter in LETTERED and filed.get(k, "").strip()) and k not in groups.get(light, ())
+                            and (letter in LETTERED or n not in {int(t.split("-")[0]) for t in groups.get(light, ())}))
             words = squashed(unlabelled(light, text)[0])
             if light not in filed:
                 if words and not any(words in t for t in everywhere):
@@ -5275,6 +5279,25 @@ def points_at(light, head, clues):
     return 0 <= at < len(listed) and head == f"{listed[at]}-{way}"
 
 
+def labels_alone(clues):
+    """Whether no clue of `clues` ({light: (text, count)}) prints a count of letters, so that the labels are all the page says of its
+    links (Listeners 471, 248)."""
+    return not any(re.search(r"\d", count or "") for _, count in clues.values())
+
+
+def tails_twice(clues, cells):
+    """{light: [heads]} of the lights that the labels of two clues or more name after their own on a page of labels_alone, each with a
+    line that is a pointer at one of them or at all, or none."""
+    from puzzle_io import names_leaders
+    named = collections.defaultdict(list)
+    for head in clues if labels_alone(clues) else ():
+        for light in resolved_tails(head, clues, cells) or () if head in cells else ():
+            named[light].append(head)
+    return {light: heads for light, heads in named.items() if len(heads) > 1
+            and (not (said := (clues.get(light) or ("",))[0].strip()) or any(points_at(light, head, clues) for head in heads)
+                 or names_leaders(said, heads) and {int(n) for n in re.findall(r"\d+", said)} == {int(head.split("-")[0]) for head in heads})}
+
+
 def label_tails(laid, own, clues, cells):
     """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
     of the grid and the printed count is the cells of them all; with no count, where our reading's group names exactly
@@ -5282,7 +5305,7 @@ def label_tails(laid, own, clues, cells):
     Dangerous corner" with 43 across "See 35.": No 221), and then a hyphened label leaves the text too, as it does where the count bears it out. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
     ours where we read that pointer. A tail two clues name, or one our reading has other words on (its head's
     clue, run on into it, is not other words), is left."""
-    groups = {}
+    groups, twice = {}, tails_twice(clues, cells)
     for head, (text, count) in clues.items():
         tails = resolved_tails(head, clues, cells) if head in cells else None
         # A label with no count whose further lights have no line of their own, and our reading has no words for them: each
@@ -5309,11 +5332,11 @@ def label_tails(laid, own, clues, cells):
                                  or not any(own.get(k) for k in (head, *unlisted)))):
             unlisted = None
         tails = tails or unlisted
-        back = bool(tails) and not count and all(points_at(k, head, clues) for k in tails)
+        back = bool(tails) and not count and all(points_at(k, head, clues) or head in twice.get(k, ()) for k in tails)
         # a further light the label gives the way of may be an answer of its own: its clue is no contradiction ("(52-13U)")
         clued = self_clued({head: [head, *tails]}, clues, cells).get(head, ()) if tails and not count else ()
         if clued:
-            back = all(k in clued or points_at(k, head, clues) for k in tails)
+            back = all(k in clued or points_at(k, head, clues) or head in twice.get(k, ()) for k in tails)
         if tails and (each or sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
                       back or (unlisted and tails == unlisted) or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             words = unlabelled(head, text)[0]
@@ -8596,7 +8619,8 @@ def main(argv=None):
                 if preamble:
                     puzzle["preamble"] = preamble
                 printed_repeats(puzzle, by, pages[pid])
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ())
+                unlined = [light for light in tails_twice(clues, cells) if not (clues.get(light) or ("",))[0].strip()]
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, [*(told.get("silent") or ()), *unlined])
             if not why and not away:
                 import black_cells
                 why = black_cells.why_held(puzzle, black_cells.views_of(puzzle, zip((p for _, p in mine), grids)))
