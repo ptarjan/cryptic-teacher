@@ -306,6 +306,43 @@ def lay(puzzle, forms):
     return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()])
 
 
+#: A preamble that sets some clues in italics, and how many where it says.
+ITALIC_SAID = re.compile(r"(?:\b(\d{1,2})\s+)?(?:\bclues?\b(?:\s+(?:are|is|printed|set))*\s+in\s+italics?\b|"
+                         r"\bitalici[sz]ed\s+clues?\b|\bitalic\s+clues?\b)", re.IGNORECASE)
+#: A preamble that sets its clues as verse.
+VERSE_SAID = re.compile(r"\b(?:verses?|couplets?|poem|sonnets?)\s+(?:given\s+|printed\s+)?below\b|"
+                        r"\bclues?\b[^.;:]{0,60}?\b(?:in\s+(?:rhym(?:ed|ing)\s+)?(?:verse|couplets)\b|"
+                        r"form(?:ing)?\s+(?:a\s+|an\s+)?(?:poem|sonnet)\b)", re.IGNORECASE)
+#: A preamble's key to the letters printed after clue numbers for a way that is not across or down, "B = Back".
+WAY_KEY = re.compile(r"(?<![\w.])([BURL])\s*=\s*(?:Back|Up|Left|Right|Revers)")
+#: A mark printed by a clue, as our reading of the page shows it: "(7 anag", "(23-s)", "(19U)".
+PAGE_MARK = re.compile(r"\(\s*(\d{1,2})\s*(anag|-\s*s(?=\s*\))|[BU](?=\s*\)))")
+
+
+def unkept(puzzle, page=""):
+    """Why `puzzle` would be filed without a form of its clues that the page prints, or None: italics or verse its preamble
+    speaks of, letters its preamble gives a meaning to, or a mark in `page` (our stored reading of it, as text)."""
+    preamble = puzzle.get("preamble") or ""
+    items = [*puzzle.get("entries", ()), *(puzzle.get("offGrid") or ())]
+    clues = [item.get("clue") or {} for item in items]
+    lost = []
+    if said := ITALIC_SAID.search(preamble):
+        got = sum(bool(c.get("italics")) for c in clues)
+        if not got or said[1] and got < int(said[1]):
+            lost.append(f"the preamble speaks of {said[1] + ' ' if said[1] else ''}clues in italics and {got} are so filed "
+                        "(type the words as _words_)")
+    if VERSE_SAID.search(preamble) and not any(c.get("breaks") for c in clues):
+        lost.append("the preamble speaks of verse and no clue has its line ends (type \"## verse\" and \" / \")")
+    labels = [str(item.get("label") or "") for item in items]
+    if unsaid := sorted({m[1] for m in WAY_KEY.finditer(preamble)} - {ch for label in labels for ch in label}):
+        lost.append(f"the preamble gives a meaning to {', '.join(unsaid)} beside a clue number and no label carries it")
+    carried = squashed(" ".join([*labels, *(f"{c.get('text') or ''} {c.get('enumeration') or ''}" for c in clues)]))
+    if marks := sorted({f"{n} {squashed(mark) or mark}" for n, mark in PAGE_MARK.findall(page)
+                        if squashed(n + mark) not in carried}):
+        lost.append(f"our reading of the page shows ({'), ('.join(marks)}) by a clue and the filed form has it nowhere")
+    return "held: print is lost: " + "; ".join(lost) if lost else None
+
+
 def lay_groups(puzzle, groups):
     """Put the clues' headings and order, `groups` [(heading or None, [light id])], on `puzzle` as `clueGroups`, unless they
     are the plain Across and Down by number. A light the page prints no clue line for stands after the light it is linked to,

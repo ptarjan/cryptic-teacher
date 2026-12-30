@@ -6368,6 +6368,7 @@ def main(argv=None):
                 puzzle["preamble"] = preamble
             why = why or lost or lost_print(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                              for n, d in pages[pid].items()}, preamble)
+            why = why or typed_forms.unkept(puzzle)
             why = why or typed_heading(puzzle, pages[pid], stem_of[pid], looks_of.get(stem_of[pid]))
             headed = reworded_preamble or puzzle.get("setter") != copy_.get("setter") or formed
             why = why or (unwhole(fa, puzzle) if changed or headed else "already filed: every clue as typed")
@@ -6400,6 +6401,11 @@ def main(argv=None):
             row["result"] = why
             return
         printed_repeats(puzzle, by, pages[pid])
+        import gale_listener as gl
+        stored = gl.STORE / f"{pid}.json"
+        if why := typed_forms.unkept(puzzle, stored.read_text(encoding="utf-8") if stored.exists() else ""):
+            row["result"] = why
+            return
         if why := unfiled_lines(puzzle, pages[pid], stem) or held_copies.refused_write(pid, puzzle):
             row["result"] = why
             return
