@@ -1210,7 +1210,7 @@ def page_numbers_fault(puzzle):
     names, size = puzzle["squareLabels"], puzzle.get("dimensions") or {}
     if len(names) != size.get("rows") or any(len(row) != size.get("cols") for row in names):
         return "squareLabels without lightPaths, not of the grid's size"
-    if lettered.printed(names):
+    if lettered.printed(names) and "numberedParts" not in puzzle:    # each part has names of its own (parts_faults)
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
         return next(iter(lettered.faults(puzzle, [(way, cells) for (_, way), cells in light_cells(grid_of(puzzle)).items()
                                                   if tuple(cells) not in listed])), None)
