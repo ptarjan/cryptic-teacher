@@ -505,7 +505,9 @@ them, and types down a column as well as along a row. `true` says none: its lett
 from a solve that proves the way, every line reading from its number by exactly one of `straight`, `stairs` and `diagonal` (the last where every line is one) and
 the lines crossing as much as once each, which `apply_solution.py` then writes (never `touching`, which bends
 wherever the solve's own letters suit it), or from a solve that gives each line's `path` ("0,0 1,1 2,2": column and row, from
-0, of the square of each letter), which stays on the line in the file. `{"way": "path"}` is the same where the page says a line
+0, of the square of each letter), which stays on the line in the file. Where the preamble says a word may be too long ("the ball is out (the word is too long)", Listener
+3520), a line's `path` may have fewer squares than its answer has letters: the letters past the edge are filed as the line's `out`, which
+the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). `{"way": "path"}` is the same where the page says a line
 starts at its number, and `{"way": "points"}` (Listener 1992) where the answer's own N, E, S and W are its directions and
 are not entered, and the clue counts the squares its line occupies: one it comes back to counts once there, and twice in the page's
 "used at least twice". `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and

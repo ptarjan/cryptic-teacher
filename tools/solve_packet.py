@@ -278,6 +278,9 @@ GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the col
              'from 0 at the top left, in the order of its letters: "1-offgrid": {"answer": "CAT", "definition": "Pet", "path": '
              '"0,0 1,1 2,2"}. Write the fill as JSON. The check passes only paths that follow one method and cross often enough '
              "to prove it: bends made to fit an answer are refused.")
+#: Of a page some of whose answers run off its edge (open_grid.runs_out).
+RUNS_OUT = ("An answer too long for the grid goes straight to the edge and past it: give the whole of it, with the \"path\" of only the "
+            "squares it has in the grid.")
 #: Of a `heading` page that has lines beside those (open_grid.free_lines).
 FREE_LINES = ("The lines {names} start at no number the grid prints and go a way of their own, which is for you to find. For those "
               "alone: ")
@@ -405,6 +408,7 @@ def line_lines(puzzle):
               if (puzzle.get("board") or {}).get("shape") == "octagon" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
+           + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)

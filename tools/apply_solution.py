@@ -2082,6 +2082,9 @@ def loose_fill(puzzle, fill):
         for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)):
             if isinstance(given := fill.get(cid), dict) and given.get("path"):
                 item["path"] = given["path"]
+                item.pop("out", None)
+                if past := open_grid.left_out(puzzle, {**item, "solution": as_held(puzzle, given.get("answer") or "")}):
+                    item["out"] = past
     if stated and not any("path" in item for _, item in groups.off_grid(filled)):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
         printed = provenance.printed_answers(puzzle)

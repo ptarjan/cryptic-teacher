@@ -917,6 +917,35 @@ def lattice(at=range(5)):
     return [(run, "") for one in runs for run in (one, one[::-1])]
 
 
+def court(cut=5):
+    """A page whose lines state their paths and whose words may be too long, the first one's last letter past the right edge."""
+    p = traced(None, [(lattice()[0][0], "S"), *lattice()[1:]])
+    line = p["offGrid"][0]
+    line.update(path=" ".join(line["path"].split()[:cut]), out=line["solution"][cut:])
+    return {**p, "preamble": "A rally continues until the ball is out (the word is too long)."}
+
+
+def test_a_word_too_long_for_the_grid_goes_straight_over_its_edge():
+    p = court()
+    line = p["offGrid"][0]
+    assert line["out"] == "S" and open_grid.faults(p) == []
+    assert open_grid.left_out(p, line) == "S" and open_grid.left_out({**p, "preamble": ""}, line) == ""
+    assert solve_packet.RUNS_OUT in "\n".join(solve_packet.line_lines(p))
+    assert solve_packet.RUNS_OUT not in "\n".join(solve_packet.line_lines({**p, "preamble": ""}))
+    assert "the line has not come to the edge" in open_grid.faults(court(4))[0]
+    assert "does not say that a word may be too long" in open_grid.faults({**p, "preamble": "Lights bend."})[0]
+    for change, why in (({"out": "T"}, "is not what its path of 5 squares leaves"),
+                        ({"path": "0,0 1,0 2,0 3,0 3,1"}, "goes straight, from square to touching square")):
+        bent = court()
+        bent["offGrid"][0].update(change)
+        assert why in open_grid.faults(bent)[0]
+    short = court()
+    del short["offGrid"][0]["out"]          # nothing is let through that the file does not declare
+    assert "its path has 5 squares of the grid for the 6 letters it enters" in open_grid.faults(short)[0]
+    del line["path"]
+    assert "only a line that states its `path`" in open_grid.faults(p)[0]
+
+
 def test_stated_paths_stand_when_they_follow_one_method_and_cross():
     for way in ("path", None):
         assert open_grid.faults(traced(way, lattice())) == []

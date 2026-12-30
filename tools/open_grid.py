@@ -951,17 +951,51 @@ def chess_moves(puzzle, piece, at):
             and (max(abs(u - x), abs(v - y)) == 1 if piece == "K" else u == x or v == y)}
 
 
+#: Some answers run off the grid's edge: "the ball is out (the word is too long)" (Listener 3520).
+TOO_LONG = re.compile(r"\b(?:word|answer|light|entry)\s+(?:is|may\s+be)\s+too\s+long\b", re.I)
+
+
+def runs_out(puzzle):
+    """Whether the page lets an answer run off the edge of the grid, its last letters in no square: its lines state their own
+    squares, and the preamble says that a word may be too long."""
+    return "openGrid" in puzzle and way_of(puzzle) in (None, "path") and bool(TOO_LONG.search(preamble_grants.stated(puzzle)))
+
+
+def left_out(puzzle, item):
+    """The letters of the line `item` that its `path` leaves no square for on a page that has such (runs_out): "" for none."""
+    word, n = item.get("solution") or "", len(item.get("path", "").split())
+    return word[n:] if n and runs_out(puzzle) else ""
+
+
+def out_faults(run, out, word, size):
+    """Why the letters `out` do not fall off the end of the squares `run`, None where they do: the line goes straight to the
+    edge, and its next square would be past it."""
+    if not word.endswith(out) or len(run) + len(out) != len(word):
+        return f"{out} is not what its path of {len(run)} squares leaves of its {len(word)} letters"
+    steps = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(run, run[1:])}
+    if len(steps) != 1 or not steps <= set(STEPS):
+        return "an answer that runs out of the grid goes straight, from square to touching square"
+    return f"{out} is left out, and the line has not come to the edge" if inside(moved(run[-1], *steps), size) else None
+
+
 def stated_path(puzzle, item, at):
     """(the squares of the line `item` as its `path` states them, the letters it enters there, None), or why they do not
     stand. `points` (Listener 1992): the answer's own N, E, S and W are its directions and are not entered, and the clue
     counts the squares the line occupies, one it comes back to once. `compass` (4217): the same letters, each point of the compass the way to the letters after it
-    (compass_ways). `mines` (3700) has its steps judged by mined()."""
+    (compass_ways). `mines` (3700) has its steps judged by mined(). Letters that fall `out` past the edge (3520) are
+    entered nowhere, and the line is held to the way there (out_faults)."""
     way, size, word = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), item["solution"]
     run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
     if way == "points":
         word = re.sub("[NESW]", "", word)
     if way == "compass":
         word, _ = compass_ways(word)
+    if out := item.get("out"):
+        if not runs_out(puzzle):
+            return run, word, f"{out} is `out` of the grid, and the preamble does not say that a word may be too long"
+        if all(inside(sq, size) for sq in run) and (why := out_faults(run, out, word, size)):
+            return run, word, why
+        word = word[:len(run)]
     if len(run) != len(word) or not all(inside(sq, size) for sq in run):
         return run, word, f"its path has {len(run)} squares of the grid for the {len(word)} letters it enters"
     if way == "points" and len(set(run)) != int(item["clue"]["enumeration"]):
@@ -1657,6 +1691,8 @@ def faults(puzzle):
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
     loose = free_lines(puzzle)
+    if any("out" in item and "path" not in item for _, item in off_grid(puzzle)):
+        out.append("openGrid: only a line that states its `path` has letters `out` of the grid")
     if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in loose)):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     if way == "heading":
