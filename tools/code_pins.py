@@ -601,8 +601,8 @@ STANDS = {
     # Bars a page must include or rearrange, lines named by their first squares, starred numbers, and "A: 3-5" (open_grid,
     # file_typed_pages.open_puzzle, ADDS_BARS): asked only of a puzzle with `openGrid` or `barsToAdd`, which only typed pages
     # file. So no read or join changes. The keys named are those the results stand under.
-    "f7e56ba970051986": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
-    "1b0fa73e504c16fa": "f6f79eb42c00968b",  # file_gale_listener's join_key
+    "12401d86bc2c66af": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
+    "ca056a63c1ec96f8": "f6f79eb42c00968b",  # file_gale_listener's join_key
 }
 
 
