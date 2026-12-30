@@ -648,7 +648,7 @@ normal, a solved puzzle's lines with no `alteration` have to begin with just tho
 the line's `solution` is the answer of eight letters and then the one of four, which the box in the list says, and a solved
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
-the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`, `edge printed runs-on`, `edge any plain=across whole`,
+the preamble's words for it, or, with no row, for one whose preamble and headings say its across clues go by row (`row_way`: Listeners 2780 and 3466). The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`, `edge printed runs-on`, `edge any plain=across whole`,
 `edge any across=0,0,9,9 down=10,0,9,9`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
 `cardinal stops unprinted`, `heading unprinted`, `plain wraps` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its

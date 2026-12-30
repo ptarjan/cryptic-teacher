@@ -1194,7 +1194,8 @@ def mend_left_counts(puzzle, generator=None):
         cut = enumeration.left_count(text, totals)
         words = text if cut is None else cut
         # The count left after the words or inside them, and a count of words said twice (tools/count_leak.py).
-        words = count_leak.mended(words, clue.get("enumeration"), max(totals, default=None), lights)
+        words = count_leak.mended(words, clue.get("enumeration"), max(totals, default=None), lights,
+                                  clue.get("asPrinted") or ())
         twice = count_leak.worded_twice(clue)
         if words == text and not twice:
             continue

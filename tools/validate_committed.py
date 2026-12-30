@@ -138,6 +138,8 @@ def check_groups(puzzle, errors):
     line for names no leader and contradicts none: Listener 3796's 4-down is in
     the chains headed at 1-across and 19-down, whose own printed heads list it. One whose line names a single leader may end
     two answers where each of their clues prints its link (puzzle_io.links_printed: Listener 946).
+    Several clues of one leader are one leader named: cryptic-20514's 3-down heads three clues
+    that all run through 4-down, and its tails read "See 3".
 
     A light may hold a plain clue of its own and further linked ones
     (alsoLeads, with no group on the entry): listener-1418's 25-across is "Site
@@ -235,7 +237,7 @@ def check_groups(puzzle, errors):
                               f"leads its own {starts[0]['group']} — a light starts "
                               f"one answer at most, and only as its first light")
     for gid, leads in held_by.items():
-        if len(leads) > 1 and not names_leaders(by_id[gid]["clue"].get("text", ""), leads) \
+        if len(set(leads)) > 1 and not names_leaders(by_id[gid]["clue"].get("text", ""), leads) \
                 and not (len(set(leads)) == len(leads) and (prints_no_line(by_id[gid]["clue"]) or links_printed(by_id[gid], [by_id[k] for k in leads]))):
             errors.append(f"{gid}: in the groups of {' and '.join(leads)}, but its "
                           f"clue names one leader. A light continues more than "

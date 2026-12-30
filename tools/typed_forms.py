@@ -613,8 +613,21 @@ def agreed(typings, one_reader):
 LABEL_STARS = re.compile(r"^(\s*[AD] \d+ \([^()]*\d[^()]*\))\s*\*+\s*")
 
 
-def seen_marks(looks, stem):
-    """({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
+#: The bracketed words that may close a mark a look saw: "(39) rev. ** (letter dropped)."
+SEEN_WORDS = re.compile(r"^(.*?[^\s(])\s+(\([^()\d]+\)\.?)$")
+
+
+def words_off(name, light, texts):
+    """The label `name` a look saw at `light`, less bracketed words at its end that every reader's typed clue (`texts`, each
+    one's <id>.txt) begins with: they are the clue's, and stay there (Listener 244)."""
+    m = SEEN_WORDS.match(name)
+    typed = [c[3] for t in texts for x in t.splitlines() if (c := re.match(r"\s*([AD]) (\d+) (.*)", x))
+             and f"{int(c[2])}-{WAYS[c[1]]}" == light]
+    return m[1] if m and len(typed) == len(texts) > 0 and all(t.startswith(m[2].rstrip(".")) for t in typed) else name
+
+
+def seen_marks(looks, stem, texts=()):
+    """`texts`: words_off's. ({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
     (None, None) with fewer than two of them, (None, why) where they differ or a line is no mark."""
     seen = []
     for name, folder in sorted((looks or {}).items()):
@@ -625,6 +638,9 @@ def seen_marks(looks, stem):
                 if not m or m[3] and not puzzle_integrity.number_label(int(m[2]), m[3]):
                     return None, f"look {name}: no mark of a clue: {line[:60]!r}"
                 seen[-1]["name" if m[3] else "italics", f"{int(m[2])}-{WAYS[m[1]]}"] = " ".join((m[3] or m[4]).split())
+                if m[3]:
+                    light = f"{int(m[2])}-{WAYS[m[1]]}"
+                    seen[-1]["name", light] = words_off(seen[-1]["name", light], light, texts)
     if len(seen) < 2:
         return None, None
     if differ := sorted({k for a in seen for k in a if any(b.get(k) != a[k] for b in seen)}):
@@ -693,7 +709,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             beside = [f for f in found if "said" not in f]
             figures.append({"figures": beside} if beside else {})
             art += [f["said"] for f in found if f["kind"] == "art"]
-    seen, why = seen_marks(looks, stem)
+    seen, why = seen_marks(looks, stem, texts)
     if why := why or seen and as_seen(clues, texts, seen):
         return folders, None, f"held: {why}"
     for key, lines in plain.items() if seen else ():  # "(14, 15)* Presumably": the star is the label's, which the looks saw

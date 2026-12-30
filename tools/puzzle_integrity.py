@@ -664,7 +664,8 @@ def check_shape(puzzle, today, flags):
               and (count_leak.worded_twice(e["clue"])
                    or count_leak.mended(clue,
                                         e["clue"].get("enumeration"), max(e.get("length") or 0, group_total) or None,
-                                        {x.get("number") for x in puzzle["entries"]}) != clue)):
+                                        {x.get("number") for x in puzzle["entries"]},
+                                        e["clue"].get("asPrinted") or ()) != clue)):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} keeps the letter count its own key holds "
                           f"(after its words, inside them, or twice beside a count of words); "
                           f"cut it (count_leak, source_rows.mend_left_counts)"))
@@ -1689,8 +1690,8 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
-            # The page may set the whole of it in round brackets, "(16 anag.)" (Listener 352).
-            label = re.sub(r"^\((.*)\)$", r"\1", e.get("label") or "")
+            # The page may set the whole of it in round brackets, "(16 anag.)", with its reference marks after, "(19)***" (Listener 352).
+            label = re.sub(r"^\((.*)\)$", r"\1", re.sub(r"(?<=\d\)|[A-Z.]\))[*\u2020\u2021\u00a7\u00b6]+$", "", e.get("label") or ""))
             name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+(?=\d)|(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", label) or label or str(e["number"])
             # What the page adds to the light's own number is no name: "20 rev.", or the lights it is linked to, "27-33",
             # "36 rev. & 8 Dn.". Another number is one of those, or the label is wrong.

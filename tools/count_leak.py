@@ -65,14 +65,15 @@ def standing(text, enum, cells, lights):
     return words
 
 
-def inside(text, enum):
+def inside(text, enum, printed=()):
     """`text` with the one closed count in the middle of its words that says `enum` taken out, else None: the
-    words before it and the words after it are both the clue's, so they are joined."""
+    words before it and the words after it are both the clue's, so they are joined. None too where `printed` holds the
+    count's tokens."""
     want = enumeration.counts(enum)
     if not want:
         return None
     hits = [m for m in INSIDE.finditer(text or "") if enumeration.counts(m.group(1)) == want]
-    if len(hits) != 1:
+    if len(hits) != 1 or set(hits[0].group().split()) <= set(printed):
         return None
     m = hits[0]
     before, after = text[:m.start()].rstrip(), text[m.end():]
@@ -89,12 +90,14 @@ def worded_twice(clue):
     return bool(said and enum and re.fullmatch(r"\d+", enum) and int(enum) == said[0])
 
 
-def mended(text, enum, cells, lights):
+def mended(text, enum, cells, lights, printed=()):
     """`text` with the count left in it taken out where it stands after the words or inside them (the glued and
-    bracketed ones are enumeration.left_count's, which the caller runs first), or `text` itself."""
+    bracketed ones are enumeration.left_count's, which the caller runs first), or `text` itself. A count
+    inside the words that `printed` (the clue's asPrinted) keeps is the print's own, "Little girl (10), outwardly brash"
+    (indysunday-298)."""
     found = standing(text, enum, cells, lights)
     text = text if found is None else found
-    found = inside(text, enum)
+    found = inside(text, enum, printed)
     return text if found is None else found
 
 

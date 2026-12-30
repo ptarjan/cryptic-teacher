@@ -231,8 +231,8 @@ COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:
 RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s?\.|\u2026)(?:\s*\1)?\s*$")
 
 
-#: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", "and 11 Across ".
-LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?\s+|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
+#: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ", "and 11 Across ".
+LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?(?:\s+|(?=[,&]))|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
 
 
 #: A pointer whose number the page sets in brackets, "See (29)", which is no count.
@@ -983,6 +983,10 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
             import repair_fetched
             # what the write's mends would leave of the typed words: a clue may lose none of them
             mended = repair_fetched.mechanical(written[0], repair_fetched.ARCHIVE_FILER)[0]
+            if dry_run:  # and what write_puzzle_file's own mends leave of them (indysunday-298 lost its "(10),")
+                import puzzle_write
+                from fetch_puzzle import puzzle_path
+                mended = puzzle_write.prepared(puzzle_path(series, copy_["number"]), copy.deepcopy(mended), fa.TOOL, dry_run=True)
             said = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
             final = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in mended["entries"]}
             if gone := lost_words(said, final):

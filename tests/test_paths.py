@@ -622,6 +622,8 @@ def labelled(label):
 
 
 check("a label in round brackets says its own number", all("is not printed" not in labelled(said) for said in ("(1 anag.)", "1 anag.", "(1)")))
+check("reference marks after the brackets are no part of it", all("is not printed" not in labelled(said) for said in ("(1)***", "(1B)*", "(1 anag.)*")))
+check("nor do they make another light's label this one's", all("is not printed" in labelled(said) for said in ("(2)***", "(2 anag.)*")))
 check("another light's in brackets does not", all("is not printed" in labelled(said) for said in ("(2 anag.)", "(1 anag. 7)")))
 
 # A small dot in a corner is about the light that runs that way: (0, 0) of DOTTED has one each way, (1, 0) no down light.
