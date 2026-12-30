@@ -116,7 +116,7 @@ import { esc } from "./text.js";
           at,
           round,
           size: round ? 2 * CIRCLE : triangles ? 0.75 : 0.9,
-          num: round ? [at[0], at[1] - 0.28] : inwards(high, triangles ? 0.45 : 0.3),
+          num: round ? [at[0], at[1] - 0.21] : inwards(high, triangles ? 0.45 : 0.3),
           mark: [at[0] + 0.3, at[1] - 0.2],
         };
       },

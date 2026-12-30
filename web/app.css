@@ -378,14 +378,16 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   box-shadow: 0 0 0 1px var(--blockfill); z-index: 1;
 }
 /* An area the page leaves blank and white (`blank`): no lines inside it, and its edge drawn. */
-.cell.block.blank { background: var(--cellbg); box-shadow: 0 0 0 1px var(--cellbg); border: 0 solid var(--blockfill); }
+.cell.block.blank { background: var(--cellbg); box-shadow: 0 0 0 1px var(--cellbg); z-index: auto; }
+/* The edge lies over the gap round the square, above the next square's shadow, so that it is one unbroken line. */
+.cell.block.blank::after { content: ""; position: absolute; inset: -1px; z-index: 2; pointer-events: none; border: 0 solid var(--blockfill); }
 /* The number a light goes round, in a square of its own. */
 .cell.block.hub { background: var(--cellbg); box-shadow: 0 0 0 1px var(--blockfill); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .hub-num { font-weight: 700; font-size: calc(var(--cellsize) * .5); }
-.cell.blank-t { border-top-width: 2px; }
-.cell.blank-r { border-right-width: 2px; }
-.cell.blank-b { border-bottom-width: 2px; }
-.cell.blank-l { border-left-width: 2px; }
+.cell.block.blank-t::after { border-top-width: 2px; }
+.cell.block.blank-r::after { border-right-width: 2px; }
+.cell.block.blank-b::after { border-bottom-width: 2px; }
+.cell.block.blank-l::after { border-left-width: 2px; }
 /* Lines the page prints over the grid (`drawn`): decoration, above every square and never taking a tap. */
 #grid { position: relative; }
 #grid > svg.drawn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
@@ -421,6 +423,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 .board .cell { position: absolute; }
 .board .cell[data-round] { z-index: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--blockfill); }
+/* Its number and its letter share the circle, one over the other. */
+.board .cell[data-round] .letter { font-size: calc(var(--unit) * .42); transform: translateY(calc(var(--unit) * .18)); }
 /* A number stands inside the outline of a square the paper outlines, not under it. Above the .board rules, which win. */
 .cell.marked .num { top: 4px; left: 5px; }
 .board .cell .num, .board .cell .mark { right: auto; transform: translate(-50%, -50%); line-height: 1; }
@@ -1233,6 +1237,7 @@ html.ct-nopush #btn-notify { display: none; }
   #app .left-col { display: block; }
   #grid { --cellcap: 28px; --gridline: #777; --blockfill: #000; --cellbg: #fff; --cellfg: #000; --numfg: #000;
     margin: 0 auto 10px; break-inside: avoid; }
+  #grid.edged { margin: calc(var(--edge-top) * 16px) auto calc(var(--edge-bottom) * 16px + 10px); }
   .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
   .cell.sel .mark { color: var(--cellfg); }
   .cell.sel .stroke { stroke: var(--cellfg); }

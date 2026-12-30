@@ -1,0 +1,115 @@
+// What a page prints on, in and round its grid, as a real Chromium lays it out on a phone and on paper: `blank` areas
+// with their edge, `drawn` lines over the squares, shaded squares, `edgeLabels`, and a number and letter in one circle.
+// tests/test_marked_grid.js sees the markup; only a browser sees which style rule wins.
+//
+//     node tests/test_grid_drawing.js
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { withPhone } = require("../tools/mobile_browser.js");
+const { read } = require("../tools/css_src.js");
+const { noted: assert, fails } = require("./_check.js");
+const ROOT = path.join(__dirname, "..");
+
+const row = (y, x, length) => ({ number: y + 1, direction: "across", position: { x, y }, length, solution: null, clue: { text: "A clue" } });
+const SIZE = { cols: 4, rows: 4 };
+const LABELS = ["1", "2", "3", "4"];
+const PUZZLES = {
+  // The top left four squares are blank; a line runs corner to corner; one square is shaded, and is in the first light.
+  plain: { id: "test-1", dimensions: SIZE, bars: ["....", "....", "....", "...."], blank: ["oo..", "oo..", "....", "...."],
+    drawn: [{ points: [[0, 0], [4, 4]], dashed: true }], marked: [{ x: 2, y: 0, shaded: true }],
+    entries: [row(0, 2, 2), row(1, 2, 2), row(2, 0, 4), row(3, 0, 4)] },
+  edged: { id: "test-2", dimensions: SIZE, bars: ["....", "....", "....", "...."],
+    edgeLabels: { top: { labels: LABELS, caption: "NORTH" }, left: { labels: LABELS }, bottom: { labels: LABELS } },
+    entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
+  // Six triangles round a numbered circle that holds a letter of its own.
+  circles: { id: "test-3", dimensions: { cols: 3, rows: 3 }, lightPaths: "line", board: { shape: "triangle", columns: true }, startHidden: true,
+    blank: ["o..", "...", "..o"], squareLabels: [["", "", ""], ["", "12", ""], ["", "", ""]],
+    entries: [{ ...row(0, 1, 7), cells: [[1, 0], [2, 0], [2, 1], [1, 2], [0, 2], [0, 1], [1, 1]].map(([x, y]) => ({ x, y })) }] },
+};
+
+const BODY = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${read(ROOT, ["web/shared.css", "web/app.css"])}</style>
+<div id="app"><div class="layout"><div class="left-col"><div id="grid-wrap"><div id="grid"></div></div></div>
+<div class="clues-col"><div class="clue-list" id="after"><h3>Across</h3></div></div></div></div>`;
+
+// Draws puzzle `name` with "W" in every square, its first square selected.
+const draw = (name) => `(async () => {
+  window.CTQuotes = {};
+  window.CRYPTIC_INDEX = ${JSON.stringify({ puzzles: [], clueTypes: require("../tools/data/clue_types.json"), words: require("../tools/data/site_words.json") })};
+  const [{ S }, { buildModel }, { renderGrid }] = await Promise.all(["state", "model", "grid"].map((m) => import("/web/app/" + m + ".js")));
+  S.P = ${JSON.stringify(PUZZLES[name])};
+  const first = (S.P.entries[0].cells || [S.P.entries[0].position])[0];
+  S.cur = { x: first.x, y: first.y, dir: "across" };
+  buildModel();
+  renderGrid();
+  S.cells.flat().filter(Boolean).forEach((c) => { c.el.querySelector(".letter").textContent = "W"; });
+  window.at = (x, y) => S.cells[y][x].el;
+  window.box = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+  return true;
+})()`;
+const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
+
+(async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ct-drawing-"));
+  try {
+    fs.writeFileSync(path.join(root, "page.html"), BODY);
+    fs.cpSync(path.join(ROOT, "web", "app"), path.join(root, "web", "app"), { recursive: true });
+    const files = new Set(["page.html", ...fs.readdirSync(path.join(ROOT, "web", "app")).map((f) => `web/app/${f}`)]);
+    const ran = await withPhone(async ({ ev, until, send, site }) => {
+      const open = async (name) => {
+        await send("Page.navigate", { url: `${site}/page.html?${name}` });
+        assert(await until(`location.search === "?${name}" && document.readyState === "complete" && !!document.getElementById("after")`), "the page opens");
+        await ev(draw(name));
+      };
+      for (const [where, width, media] of [["phone", 360, "screen"], ["paper", 718, "print"]]) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 2, mobile: media === "screen" });
+        await send("Emulation.setEmulatedMedia", { media });
+        const says = (what) => `${where}: ${what}`;
+
+        await open("plain");
+        const plain = await ev(`(() => {
+          const els = [...document.querySelectorAll("#grid .cell")], lines = document.querySelector("#grid > svg.drawn");
+          const edge = (el) => { const s = getComputedStyle(el, "::after"); return ["Top", "Right", "Bottom", "Left"].map((k) => parseFloat(s["border" + k + "Width"])).join(); };
+          const a = box(els[0]), z = box(els[15]), st = getComputedStyle(at(2, 0));
+          return { edges: [0, 1, 4, 5].map((i) => edge(els[i])), square: a[2] - a[0], squares: [a[0], a[1], z[2], z[3]], lines: box(lines),
+            taps: getComputedStyle(lines).pointerEvents, dashed: getComputedStyle(lines.querySelector("polyline")).strokeDasharray,
+            shade: st.backgroundImage, plainSquare: getComputedStyle(at(3, 0)).backgroundImage, exact: st.printColorAdjust || st.webkitPrintColorAdjust,
+            right: box(document.getElementById("grid"))[2] };
+        })()`);
+        assert(plain.edges.join(" ") === "0,0,0,0 0,2,0,0 0,0,2,0 0,2,2,0", says("a blank area is edged where it meets the squares, and has no line inside: " + plain.edges.join(" ")));
+        assert(near(plain.squares, plain.lines, 2), says(`drawn lines cover the squares and no more: ${plain.lines} over ${plain.squares}`));
+        assert(plain.taps === "none" && plain.dashed !== "none", says("a drawn line is dashed and takes no tap"));
+        assert(/gradient/.test(plain.shade) && plain.plainSquare === "none", says("a shaded square shows its shade, selected too, and no other has one"));
+        assert(plain.square > 12 && plain.right <= width, says(`the grid fits the page: squares of ${plain.square}, to ${plain.right} of ${width}`));
+        if (media === "print") assert(plain.exact === "exact", says("the shade is printed though a browser leaves backgrounds out: " + plain.exact));
+
+        await open("edged");
+        const edged = await ev(`({ grid: box(document.getElementById("grid")), wrap: box(document.getElementById("grid-wrap")), after: box(document.getElementById("after")),
+          labels: [...document.querySelectorAll("#grid .edge")].map(box) })`);
+        const [left, top, right, foot] = [0, 1, 2, 3].map((i) => (i < 2 ? Math.min : Math.max)(...edged.labels.map((b) => b[i])));
+        assert(left >= 0 && right <= width && top >= edged.wrap[1] - 1, says(`the names round the grid are on the page: ${[left, top, right, foot]}`));
+        assert(foot <= edged.after[1], says(`and clear of what follows: ${foot} above ${edged.after[1]}`));
+        if (media === "print") {
+          const [before, behind] = [edged.grid[0] - edged.wrap[0], edged.wrap[2] - edged.grid[2]];
+          assert(Math.abs(before - behind) < 2, says(`a grid with names round it stands in the middle: ${before} and ${behind}`));
+        }
+
+        await open("circles");
+        const ring = await ev(`(() => {
+          const el = at(1, 1), text = (n) => { const r = document.createRange(); r.selectNodeContents(n); return box(r); };
+          const num = el.querySelector(".num"), size = (n) => parseFloat(getComputedStyle(n).fontSize);
+          return { ring: box(el), num: text(num), letter: text(el.querySelector(".letter")), sizes: [size(num), size(el.querySelector(".letter"))] };
+        })()`);
+        // A capital or a figure is .72 of its font's size high, about the middle of its line.
+        const ink = ([, t, , b], size) => [(t + b) / 2 - 0.36 * size, (t + b) / 2 + 0.36 * size];
+        const [num, letter] = [ink(ring.num, ring.sizes[0]), ink(ring.letter, ring.sizes[1])];
+        assert(num[0] > ring.ring[1] && letter[1] < ring.ring[3], says(`a circle's number and letter are inside it: ${num} and ${letter} in ${ring.ring[1]} to ${ring.ring[3]}`));
+        assert(num[1] <= letter[0] + 1, says(`and the number stands over the letter: ${num} and ${letter}`));
+      }
+    }, { files, root });
+    if (ran === false) return;
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+  if (fails.length) { fails.forEach((f) => console.error("FAIL:", f)); process.exit(1); }
+  console.log("ok: grid drawing");
+})().catch((e) => { fails.forEach((f) => console.error("FAIL:", f)); console.error(e); process.exit(1); });
