@@ -2464,14 +2464,18 @@ def test_the_leaf_is_the_one_the_typed_picture_was_cut_from():
         assert typed.cut_leaf(leaves, t / "gone.jpg") is None
 
 
-def test_a_repeat_stands_only_on_two_readers_and_a_look_at_the_picture():
+#: A light whose clue no one typed: the list is not whole, so no clue is known for a line of its own (typed.standing).
+UNTYPED = {"number": 40, "direction": "down", "length": 3, "clue": {"text": ""}}
+
+
+def test_a_repeat_in_a_list_that_is_not_whole_stands_only_on_two_readers_and_a_look_at_the_picture():
     import interleaved
     import source_rows
 
-    def puzzle():
+    def puzzle(*more):
         clues = {(16, "across"): "Something to eat in the revolution", (18, "across"): "Something to eat in the lounge",
                  (1, "down"): "The food of love, say?", (9, "down"): "The food of love, say?"}
-        return {"entries": [{"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in clues.items()]}
+        return {"entries": [*({"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in clues.items()), *copy.deepcopy(more)]}
 
     def refused(p):
         texts = {typed.held_copies.light_of(e): e["clue"]["text"] for e in p["entries"]}
@@ -2480,13 +2484,16 @@ def test_a_repeat_stands_only_on_two_readers_and_a_look_at_the_picture():
     lights = ("16-across", "18-across", "1-down", "9-down")
     readers = {"opus": None, "sonnet": None}
     for names in (["opus", "sonnet"], ["opus", "eye"], ["opus"]):  # no look, or one reading alone
-        p = puzzle()
+        p = puzzle(UNTYPED)
         typed.printed_repeats(p, {k: names for k in lights}, readers)
         assert refused(p) == ([["1-down", "9-down"]], ["16-across", "18-across"]), names
-    p = puzzle()
+        p = puzzle()  # a whole list has each clue on its own line: the repeat is the page's
+        typed.printed_repeats(p, {k: names for k in lights}, readers)
+        assert refused(p) == ([], []), names
+    p = puzzle(UNTYPED)
     typed.printed_repeats(p, {k: ["opus", "sonnet", "eye"] for k in lights}, readers)
-    assert refused(p) == ([], []) and all(e["clue"]["printedRepeat"] for e in p["entries"])
-    p = puzzle()  # one of a pair unseen: the pair is still refused
+    assert refused(p) == ([], []) and all(e["clue"]["printedRepeat"] for e in p["entries"][:4])
+    p = puzzle(UNTYPED)  # one of a pair unseen: the pair is still refused
     typed.printed_repeats(p, {**{k: ["opus", "sonnet", "eye"] for k in lights}, "9-down": ["opus", "sonnet"]}, readers)
     assert refused(p) == ([["1-down", "9-down"]], [])
 
@@ -2496,8 +2503,8 @@ def test_a_clue_the_page_prints_again_with_a_word_more_is_not_read_twice_once_bo
 
     def puzzle():
         clues = {16: "Mixed in 31 across", 18: "Also mixed in 31 across"}
-        return {"entries": [{"number": n, "direction": "down", "length": 3, "clue": {"text": t, "enumeration": "3"}}
-                            for n, t in clues.items()]}
+        return {"entries": [*({"number": n, "direction": "down", "length": 3, "clue": {"text": t, "enumeration": "3"}}
+                              for n, t in clues.items()), copy.deepcopy(UNTYPED)]}
 
     both = [("16-down", "18-down")]
     p = puzzle()  # no look: still one clue on two lights
@@ -2518,7 +2525,7 @@ def test_on_a_page_with_one_reader_a_look_at_each_of_two_alike_clues_is_their_se
     lights = [f"{n}-{d}" for n, d in words]
 
     def refused(by):
-        p = {"entries": [{"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in words.items()]}
+        p = {"entries": [*({"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in words.items()), copy.deepcopy(UNTYPED)]}
         typed.printed_repeats(p, by, {"sonnet": None})
         texts = {typed.held_copies.light_of(e): e["clue"]["text"] for e in p["entries"]}
         return (source_rows.duplicated_clues(p["entries"]),
@@ -4405,13 +4412,6 @@ def test_no_local_of_main_hides_a_function_of_the_module():
     """A dict named `settled` in main() stood before settled() in every page it reads: each clue file then crashed the page."""
     names = {*typed.main.__code__.co_varnames, *typed.main.__code__.co_cellvars}
     assert not [name for name in names if callable(getattr(typed, name, None))]
-
-
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
 
 
 if __name__ == "__main__":

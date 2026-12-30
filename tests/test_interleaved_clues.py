@@ -67,13 +67,12 @@ for corrected, light6, want in ((said, "Be first to arrive", 0), (None, "Be firs
     check(f"the gate's flags with the correction {corrected!r}", want, len(flags))
 # A typed page's clue that two readings of the page agree on and a closer look reads the same (file_typed_pages
 # printed_repeats): the number it prints names a light (sundaytimes-1256 2d).
-# 20 down holds the words "as a" after "20D", so names_a_light refuses the clue. A closer look lets it pass, and so does a
-# whole typed list, where 20 down has its own line and it is not what follows the number (interleaved.figures_stand).
+# 20 down holds the words "as a" after "20D", so names_a_light refuses the clue and only the closer look lets it pass.
 typed = {"2-down": "Just fancy a composite 20D as a bogy.", "20-down": "Such as a real beauty."}
 pi.corrected_clue = lambda pid, lid: None
 run_in = {**typed, "2-down": "Just fancy 20 Such as a real beauty"}
 alone = {"2-down": typed["2-down"]}
-for by, texts, want in ((["sonnet", "eye"], typed, set()), (["sonnet"], typed, set()), (["sonnet"], run_in, {"2-down"}),
+for by, texts, want in ((["sonnet", "eye"], typed, set()), (["sonnet"], typed, {"2-down"}), (["sonnet"], run_in, {"2-down"}),
                         (["sonnet"], {**typed, "20-down": ""}, {"2-down"}), (["sonnet"], alone, {"2-down"}),
                         (["sonnet", "eye"], alone, {"2-down"})):
     puzzle = {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
