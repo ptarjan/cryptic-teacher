@@ -442,7 +442,8 @@ for text, kinds in [
         ("Each clue to an unclued word's neighbour has a missing letter. These letters spell a name.", ["omitted"]),
         # listener-4081
         ("Each clue is two clues, with a rogue letter either inserted or removed somewhere along its length, the rogue "
-         "letters spelling out a message.", ["added"]),
+         "letters spelling out a message.", ["extra", "added"]),
+        ("Each clue holds a rogue letter. In clue order the rogue letters give a message.", ["extra"]),
         ("One rogue letter is removed from each answer before entry.", [])]:
     check(f"{text[:60]!r} names {kinds}", True, hm.device_kinds(text) == kinds or [])
 

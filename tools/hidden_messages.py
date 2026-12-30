@@ -484,9 +484,13 @@ def message_problems(puzzle):
 # second half keeps out puzzles whose extra letters are only discarded
 # ("answers lose a letter before entry") and errata.
 
+#: The words for a letter or word that is no part of what it stands in. A "rogue letter" is one put into a clue
+#: (listener-4081, 3294); one taken out of it is `added` as well.
+SURPLUS = "extra|surplus|redundant|superfluous|spare|additional|unwanted|rogue"
+
 DEVICE_PATTERNS = {
     "misprint": r"\bmisprint",
-    "extra": (r"\b(extra|surplus|redundant|superfluous|spare|additional|unwanted)\s+(letter|word)s?\b"
+    "extra": (rf"\b({SURPLUS})\s+(letter|word)s?\b"
               r"|\bletters?\s+(superfluous|to\s+be\s+(disregarded|ignored|discarded))\b"
               r"|\bdiscarded\s+letters\b|\bletter\s+too\s+many\b|\bone\s+letter\s+more\b"
               r"|\bwordplay\b[^.]{0,60}\b(an?|one)\s+(extra|additional)\b"
@@ -519,14 +523,13 @@ SPELLS = r"(?<!\bcorrectly )\b(spell|spells|spelt|spelled)\b"
 #: letter before entry").
 READ_TOGETHER = re.compile(
     IN_ORDER + r"|\bclue\s+by\s+clue\b"
-    r"|\b(these|such|the|discarded|extra|superfluous|additional|omitted|surplus)\s+"
+    rf"|\b(these|such|the|discarded|omitted|{SURPLUS})\s+"
     r"((\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
     r"sixteen|seventeen|eighteen|nineteen|twenty)\s+)?(letters|omissions)\b"
     # not "the 26 letters of the alphabet", which explains a pangram (listener-4082)
     r"(?!(?<=\b26 letters)\s+of\s+the\s+alphabet\b)"
     r"|\bsuperfluous\s+material\b"
     r"|\bfirst\s+letters\b|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
-    r"|\brogue\s+letters\s+spelling\b"
     r"|" + SPELLS, re.I)
 
 
@@ -539,9 +542,9 @@ _OF_CLUES = re.compile(r"\b(clues?|wordplay|subsidiary)\b", re.I)
 
 #: Surplus words that are read as words: "The redundant words, in clue order, form ten definitions" (Listener 3340). No
 #: letter of them is read, so a clue's surplus word there names no hidden letter.
-_WORDS_DEFINE = re.compile(r"\b(?:extra|surplus|redundant|superfluous|spare|additional|unwanted)\s+words\b[^.;]{0,40}?"
+_WORDS_DEFINE = re.compile(rf"\b(?:{SURPLUS})\s+words\b[^.;]{{0,40}}?"
                            r"\b(?:form|make|give|provide|constitute)\s+(?:\w+\s+){0,3}?definitions\b", re.I)
-_SURPLUS_WORD = re.compile(r"\b(?:extra|surplus|redundant|superfluous|spare|additional|unwanted)\s+words?\b", re.I)
+_SURPLUS_WORD = re.compile(rf"\b(?:{SURPLUS})\s+words?\b", re.I)
 
 
 def device_kinds(preamble):
@@ -572,7 +575,7 @@ SAYS_SPELLED = re.compile(IN_ORDER + r"|\bclue\s+by\s+clue\b|\bfirst\s+letters\b
 #: A device that puts more than one letter in a clue ("2 unwanted consecutive letters", Listener 2920;
 #: "one or more letters omitted", 3900). `hiddenLetter` holds one letter a clue, so none can be filed.
 _SEVERAL = r"\b(?:[2-9]|two|three|four|five|six|several|one\s+or\s+more|more\s+than\s+one)\s+"
-_DEVICE = r"(?:extra|surplus|redundant|superfluous|spare|additional|unwanted|omitted|missing)"
+_DEVICE = rf"(?:{SURPLUS}|omitted|missing)"
 SEVERAL_LETTERS = re.compile(
     rf"{_SEVERAL}(?:{_DEVICE}\s+(?:\w+\s+)?letters?\b|(?:\w+\s+)?letters?\b[^.]{{0,40}}?\b{_DEVICE}\b)", re.I)
 
