@@ -141,6 +141,10 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 - The paper slipped, its own two answers disagreeing: the square has `slip`, a source's sentence (`words`) that names both
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.
+- The solver keeps one of the two letters ("Clashes in the grid must be resolved", Listener 4266): the square is no full one,
+  as it ends with one letter. The answer that loses its letter there has an `alteration`, a `substitution`, from the word
+  clued to what is left in its light, and the crossings agree. A fill says so with `answer` and `from`; which letters are
+  kept has to be known first. Its tag is `altered`.
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
   `length` counts the squares. An `unclued` light is cut the same way. The clue's count may be of the letters or of the
   squares ("numbers after clues refer to the length of the diagram entry", Listener 3531's (5) over H/E/CACTUS/O/R).

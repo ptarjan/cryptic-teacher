@@ -185,6 +185,16 @@ check("... and a cut means nothing on another puzzle", any("5 letters, grid want
 held = apply_solution.with_split(puzzle(**meant, fullSquares=two), puzzle()["entries"][2], "B/REA/D")
 check("a cut answer is stored whole beside its split", (held["solution"], held["split"]) == ("BREAD", "B/REA/D"), held)
 
+# --- where one letter of a clash is kept (Listener 4266) no square is full: the answer that loses its letter is altered
+kept = {**ANSWERS, "4-across": ANSWERS["1-down"][1] + ANSWERS["4-across"][1:]}
+told = apply_solution.check_fill(puzzle(first), kept)[2]
+check("the kept letter in both answers leaves no clash", not told, told)
+altered = puzzle(kept)
+altered["entries"][1]["alteration"] = {"from": ANSWERS["4-across"], "steps": [{"op": "substitution"}]}
+flags = []
+puzzle_integrity.check_alterations(altered, flags)
+check("... and the altered answer stands as a substitution", not flags and not full_squares.problems(altered), flags)
+
 # --- a complete fill files the squares it proves (full_squares.worked_out, apply_solution.main)
 DEFS = {"1-across": "Pet", "4-across": "Chop", "5-across": "Plot", "1-down": "Male swan", "2-down": "Cut down", "3-down": "Boy"}
 once = {"preambleGrants": [{**GRANT, "count": 1}]}
