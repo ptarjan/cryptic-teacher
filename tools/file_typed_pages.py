@@ -1757,12 +1757,29 @@ def has_own_clue(light, clues):
     return bool(re.search(r"[^\W\d_]", text)) and not only_pointer(text) and not is_pointer(text, counted=True)
 
 
-def overlinked(groups, clues, silent=(), own=None):
+def shared_by_print(groups, clues, cells):
+    """{leader: its link as printed, "3A-3D"} of the `groups` ({leader: its lights}) that end in a light another group ends in too,
+    where the typed label of each of them (`clues`) names it and its own line points at one of them alone (Listener 946)."""
+    from groups import is_pointer
+    out, tails = {}, collections.defaultdict(list)
+    for head, group in groups.items():
+        for light in group[1:]:
+            tails[light].append(head)
+    for light, of in tails.items():
+        said = (clues.get(light) or ("",))[0] or ""
+        named = {int(n) for n in re.findall(r"\d+", said)}
+        if len(of) == len(set(of)) > 1 and light not in groups and is_pointer(said, counted=True) and named <= {int(h.split("-")[0]) for h in of} \
+                and all(h in clues and light in (resolved_tails(h, clues, cells) or ()) for h in of):
+            out.update({h: re.match(r"\(\s*([^()]*?)\s*\)", clues[h][0])[1] for h in of})
+    return out
+
+
+def overlinked(groups, clues, silent=(), own=None, printed=()):
     """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
     only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
     and 43A.", "See 1 across or 19 down"), or is told to have no line (`silent`); one named under a single leader, or set
     twice in one link, is a label misread. A light an answer takes that is one of its own (`own`: self_clued's) is not
-    that answer's tail."""
+    that answer's tail; nor is one misread whose every leader's link is `printed` (shared_by_print's)."""
     from puzzle_io import names_leaders
     heads = {}
     for head, group in groups.items():
@@ -1773,7 +1790,7 @@ def overlinked(groups, clues, silent=(), own=None):
     for light, of in heads.items():
         said = (clues.get(light) or ("",))[0] or ""
         if light in groups or len(of) > 1 and (
-                len(set(of)) < len(of) or light not in silent and (not names_leaders(said, of)
+                len(set(of)) < len(of) or light not in silent and not set(of) <= set(printed) and (not names_leaders(said, of)
                 or {int(n) for n in re.findall(r"\d+", said)} != {int(h.split("-")[0]) for h in of})):
             out.append(light)
     return sorted(out)
@@ -7537,7 +7554,7 @@ def main(argv=None):
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
             told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told,
-                                            further_lights, functools.partial(unsaid, told))
+                                            further_lights, functools.partial(unsaid, told), seen_of(pid, "blank"))
             if got:
                 grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
         if why:
@@ -8430,7 +8447,8 @@ def main(argv=None):
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
             both = self_clued(groups, clues, cells)
-            if not why and overlinked(groups, clues, told.get("silent") or (), both):
+            links_said = shared_by_print(groups, clues, cells)
+            if not why and overlinked(groups, clues, told.get("silent") or (), both, links_said):
                 why = "two links take one light"
             if why:
                 row["result"] = f"held: printed numbers: {why}"
@@ -8522,6 +8540,8 @@ def main(argv=None):
                     for e in puzzle["entries"]:
                         if n := last.get(held_copies.light_of(e)):
                             e["label"] = f"{e['number']}-{n}"
+                        elif said_ := links_said.get(held_copies.light_of(e)):  # what shows that two answers end in one light
+                            e["label"] = said_
             if not why:  # a light an answer takes that has its own clue is an answer of its own too
                 named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
                                     {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})

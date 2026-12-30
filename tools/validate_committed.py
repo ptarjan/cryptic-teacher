@@ -21,7 +21,7 @@ import sharded_table
 import web_clue_proof
 from source_rows import corrected_clue, source_clue
 from source_rows import SOURCE_CLUE_WRONG
-from puzzle_io import clue_words, has_words, names_leaders, prints_no_line
+from puzzle_io import clue_words, has_words, links_printed, names_leaders, prints_no_line
 from groups import entry_id
 
 from validate_base import ROOT
@@ -136,7 +136,8 @@ def check_groups(puzzle, errors):
     puzzle_io.names_leaders on leaders_named, which prune_one_sided_members asks too, so the
     fetcher and this check exempt the same clues. A light the page prints no
     line for names no leader and contradicts none: Listener 3796's 4-down is in
-    the chains headed at 1-across and 19-down, whose own printed heads list it.
+    the chains headed at 1-across and 19-down, whose own printed heads list it. One whose line names a single leader may end
+    two answers where each of their clues prints its link (puzzle_io.links_printed: Listener 946).
 
     A light may hold a plain clue of its own and further linked ones
     (alsoLeads, with no group on the entry): listener-1418's 25-across is "Site
@@ -235,7 +236,7 @@ def check_groups(puzzle, errors):
                               f"one answer at most, and only as its first light")
     for gid, leads in held_by.items():
         if len(leads) > 1 and not names_leaders(by_id[gid]["clue"].get("text", ""), leads) \
-                and not (prints_no_line(by_id[gid]["clue"]) and len(set(leads)) == len(leads)):
+                and not (len(set(leads)) == len(leads) and (prints_no_line(by_id[gid]["clue"]) or links_printed(by_id[gid], [by_id[k] for k in leads]))):
             errors.append(f"{gid}: in the groups of {' and '.join(leads)}, but its "
                           f"clue names one leader. A light continues more than "
                           f"one answer only when its clue says so")

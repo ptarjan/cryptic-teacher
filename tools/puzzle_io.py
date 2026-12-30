@@ -199,6 +199,20 @@ def names_leaders(clue, leads):
                               re.findall(r"(\d+)\s+(across|down)", m.group(1), re.IGNORECASE)) == sorted(leads)
 
 
+def links_printed(tail, leaders):
+    """Whether the entry `tail`, which ends the answers of several `leaders` (entries), may point back at one of them alone ("See
+    3A." at 3 down): each leader's clue prints its link, in its `label` ("3A-3D") or in the bracket its words open on, and the
+    links name this light's number after their own (Listener 946)."""
+    pointed = {int(n) for n in re.findall(r"\d+", tail["clue"].get("text") or "")} if leaders_named(tail["clue"].get("text")) else set()
+
+    def names(e):
+        said = e.get("label") or next(iter(re.findall(r"^\(([^()]*)\)", e["clue"].get("text") or "")), "")
+        named = [(int(n), way) for n, way in re.findall(r"(\d+)\s?([ADU]?)", said)]
+        return named[:1] and named[0][0] == e["number"] and any(
+            n == tail["number"] and way in ("", *("A" if tail["direction"] == "across" else "DU")) for n, way in named[1:])
+    return bool(pointed) and pointed <= {e["number"] for e in leaders} and all(map(names, leaders))
+
+
 def prints_no_line(clue):
     """Whether a light's `clue` says the page prints nothing for it, no words and no count: beside a `group` that names
     it, a partner whose number stands only in its leaders' own heads ("14 and 15." and no "15. See 14", Listener 650)."""

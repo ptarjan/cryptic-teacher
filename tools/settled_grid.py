@@ -16,7 +16,8 @@ number the diagram does not print, one past its last (past_last).
     counts     no file: every light of the grid has a clue under its number, and every clue a count that fills it, in each
                reader's own list. A bar moved, lost or added changes a light's length or the numbering.
     picture    `file`: the bars measured on the scan ([{"lattice", "rows"}]). A side where they differ from `rows` stands
-               only where the lights both sides of it have a count that fills them.
+               only where the lights both sides of it have a count that fills them. Blocks must be as measured, but where the
+               page's `blank` row records an open panel (panel_of).
     solution   `file`: the grid typed off the printed solution, a picture of its own. The rows are the same.
     readings   `files`: two .grid files. Where they differ, `look`: the enlargement (an image) that settled them, and
                every side is as one of the two has it. Two that are both the rows need no look.
@@ -206,13 +207,23 @@ def steady_shift(pid, preamble):
         len(rule) == 1 and isinstance(rule[0], int) for rule in ways.values()) else None
 
 
-def by_picture(rows, path, lights, lists):
+def panel_of(rows, blank):
+    """{(row, col)} of the blocks of `rows` that the page's `blank` records as no black squares: an area of open or empty squares that
+    is in no light (Listener 397's lettered panel). A picture measures them as they look."""
+    if not blank or [len(row) for row in blank] != [len(row) for row in rows]:
+        return set()
+    return {(y, x) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#" and blank[y][x] in "os"}
+
+
+def by_picture(rows, path, lights, lists, panel=frozenset()):
     found = [one["rows"] for one in json.loads(path.read_text(encoding="utf-8"))
              if one.get("lattice") and sound(one.get("rows"))]
     found = [f for f in found if (len(f), len(f[0])) == (len(rows), len(rows[0]))]
     if not found:
         return None, "the picture has no measured grid of its size"
-    want = sides(rows)
+    # what the picture shows in the panel, and on its edge, is no block and no bar of the grid
+    want = {(y, x, way): v for (y, x, way), v in sides(rows).items()
+            if not {(y, x), {"r": (y, x + 1), "b": (y + 1, x)}.get(way, (y, x))} & panel}
     score, off = max(((sum(v == got[k] for k, v in want.items() if k[2] != "#") / sum(k[2] != "#" for k in want),
                        [k for k, v in want.items() if k[2] != "#" and v != got[k]]) for got in map(sides, found)),
                      key=lambda s: s[0])
@@ -249,11 +260,11 @@ def by_readings(rows, paths, look):
     return None
 
 
-def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
+def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None):
     """({"rows", "numbers", "unnumbered", "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
-    `tails_of`, `unsaid`: by_counts'."""
+    `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
@@ -299,7 +310,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
     if why or method == "counts" or alike and method == "readings":
         pass
     elif method == "picture":
-        score, why = by_picture(rows, files[0], lights, lists)
+        score, why = by_picture(rows, files[0], lights, lists, panel_of(rows, blank))
     elif method == "solution":
         why = "the look is no picture" if not picture(files[-1]) else \
             None if rows_in(files[0]) == rows else "it is not the printed solution's"
