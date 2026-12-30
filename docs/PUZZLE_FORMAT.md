@@ -603,7 +603,9 @@ anywhere, the lines of a `plain` or `either` page with no printed bar have to cu
 line used once, by bars of half-turn symmetry where the preamble says the solver's bars have it (`tools/kept_letters.py`). It needs its row in
 `listener_counts_altered.tsv`, and its bars are not filed. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
-line reads past them; the grant's `count`, where the page says how many ("includes 22 blank squares", 3595), has to be met. The page may
+line reads past them; the grant's `count`, where the page says how many ("includes 22 blank squares", 3595), has to be met. Code reads the plain
+wordings itself, whatever the reader says (`preamble_grants.empty_squares`: "some spaces are left blank", "three cells will remain empty"), and a page
+that has some "on each disc" (1556) has one in every row. The page may
 leave the number to the message its clues spell (3624: GRID HAS SEVEN BLANKS): a person files the message in `messages`, `kind` "clue", and a
 grant that quotes it. Its letters must be first letters of the clue lines, in order, and where the preamble says it is read off the clues left
 normal, a solved puzzle's lines with no `alteration` have to begin with just those (`hidden_messages.quoted_line_problems`). `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number

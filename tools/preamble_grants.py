@@ -76,6 +76,12 @@ BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^
 #: several letters to a square, so the grant they make takes only a fill whose crossings prove it (full_squares._shown_unproved).
 SHOWN_BY_ENTRY = re.compile(r"\b(?:entry method|method of entry)\b[^.]{0,80}?\b(?:affected|such|these) (?:squares|cells)\b[^.;\w]{0,3}"
                             r"(?:all (?:of (?:which|them) )?(?:are )?|every one (?:is )?)(?:cross-?)?checked\b", re.I)
+#: "On each disc some spaces are left blank" (Listener 1556), "three cells will remain empty" (4175), "will have seven blank cells"
+#: (4252): on an `openGrid` page these are squares no line fills, so the grant, by code, as a reader is told that a square left empty
+#: where nothing clashes is none. A square blank only at first ends with a letter.
+LEFT_EMPTY = re.compile(rf"\b(?:(?P<some>some)|{COUNT}) (?:squares|cells|spaces) (?:are|(?:will|must|should) (?:be|remain)|remain)(?: left)? "
+                        r"(?:blank|empty)\b(?! (?:initially|at first|for now|until))"
+                        rf"|\b(?:has|have|includes|contains) {COUNT} (?:blank|empty) (?:squares|cells|spaces)\b", re.I)
 #: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
 #: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
 #: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
@@ -287,12 +293,22 @@ def shown_by_entry(puzzle):
     return said and said[0]
 
 
+def empty_squares(puzzle):
+    """The `fullSquares` grant that the preamble of an `openGrid` page makes by LEFT_EMPTY, with the count it gives, or None."""
+    said = LEFT_EMPTY.search(stated(puzzle)) if "openGrid" in puzzle and "blocksToAdd" not in puzzle else None
+    if not said:
+        return None
+    number = next((g for g in said.groups() if g and g != said["some"]), None)
+    count = number and (int(number) if number.isdigit() else NUMBER_WORDS.get(number.lower()))
+    return {"grants": [FULL_SQUARES], **({"count": count} if count else {}), "words": said[0]} if count or said["some"] else None
+
+
 def with_squares_read(puzzle, grants):
-    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank or shown_by_entry, in place of any `fullSquares` of the reader's own;
+    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry or empty_squares, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method)."""
     import entry_method    # both import this module
     import left_blank
-    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words})
+    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle)
     if not (said or entry_method.stated(puzzle)) or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])

@@ -57,6 +57,9 @@ THREE_WAYS = re.compile(r"\bwhether (?:either )?one,? (?:or )?the other,? or bot
 #: an unclued answer)").
 NOT_UNCLUED = re.compile(r"\bclash\w*\W{1,3}never involv(?:ing|es?) (?:an )?unclued (?:answers?|entry|entries|lights?)\b", re.I)
 
+#: A page that has blank squares in every row of its grid (Listener 1556: "on each disc some spaces are left blank").
+BLANK_IN_EACH = re.compile(r"\bon each (?:disc|ring|row|line) some (?:spaces|squares|cells) (?:are|must be) (?:left )?(?:blank|empty)\b", re.I)
+
 #: What a refusal says of squares a fill cannot prove (apply_solution.find_squares).
 BY_HAND = ("If every clue is sure, a person files the squares: write {\"<puzzle id>\": [{\"x\": 4, \"y\": 2, \"holds\": \"AJ\"}, ...]} "
            "(x and y from 0), run python3 tools/hand_answers.py --squares FILE --apply, and apply this same fill again, "
@@ -538,6 +541,9 @@ def _left_empty(puzzle, laid_in):
     if full := sorted(c for c, part in laid if not shown and len(part) > 1 and not (len(part) == 3 and c in open_grid.pockets(puzzle))
                       and not (open_grid.way_of(puzzle) == "sum" and part in open_grid.CARDS)):
         return [], f"cell {full[0]} takes several letters, and no light crosses a row of this page to show it"
+    if BLANK_IN_EACH.search(preamble_grants.stated(puzzle)) and (
+            full := [entry_id(e) for e in puzzle["entries"] if all(laid_in[entry_id(e)])]):
+        return [], f"the preamble has blank squares in every row, and {', '.join(full)} has none"
     return [{"x": x, "y": y, **({"holds": part} if part else {"empty": True})}
             for (x, y), part in sorted(laid, key=lambda at: at[0][::-1]) if len(part) != 1], None
 
