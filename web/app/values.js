@@ -12,6 +12,8 @@ import { S } from "./state.js";
   export const cardKeys = () => (!holdsCards() ? [] : ["A", 2, 3, 4, 5, 6, 7, 8, 9, 10, "J", "Q", "K"].map((r) => [String(r), String(r)])
     .concat(Object.entries(SUITS).map(([c, sign]) => [c, sign + "\ufe0e"]), [["", "\u232b"]]));
 
+  // Whether a number may be of one digit, entered with a 0 before it.
+  const fromNought = () => squaresHold() === "00 to 99";
   const cardRank = (value) => value.replace(/[CDHS]$/, "");
   // Whether a square's value is whole: until then the cursor stays in it, and a check calls it blank if what is there is right.
   const wholeValue = (value) => (holdsCards() ? /^(A|[2-9]|10|J|Q|K)[CDHS]$/.test(value) : value.length > 1);
@@ -20,7 +22,7 @@ import { S } from "./state.js";
   export function valueWith(was, ch) {
     if (!squaresHold()) return null;
     let letter = was;
-    if (!holdsCards()) letter = was.length === 1 ? was + ch : ch === "0" ? was : ch;
+    if (!holdsCards()) letter = was.length === 1 ? was + ch : ch === "0" && !fromNought() ? was : ch;
     else if (SUITS[ch]) letter = (cardRank(was) === "1" ? "A" : cardRank(was)) + ch;
     else {
       const suit = wholeValue(was) ? "" : was.slice(cardRank(was).length);
@@ -36,4 +38,4 @@ import { S } from "./state.js";
   export const valueHtml = (value) => (!holdsCards() ? value : [cardRank(value), SUITS[value.slice(cardRank(value).length)]]
     .filter(Boolean).map((part) => `<b>${part}${/\d|[A-Z]/.test(part) ? "" : "\ufe0e"}</b>`).join(""));
   export const valueNote = () => (holdsCards() ? ["Each square takes a playing card, its rank and its suit. The keys under the grid type both."]
-    : squaresHold() ? ["Each square takes a number of two digits."] : []);
+    : squaresHold() ? [fromNought() ? "Each square takes a number from 00 to 99: one of a single digit has a 0 before it." : "Each square takes a number of two digits."] : []);

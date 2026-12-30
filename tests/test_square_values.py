@@ -106,6 +106,11 @@ refuses("a cut of another length", KNOWN, "cut into its 2 squares", held(0, spli
 refuses("a cut that is not the answer's", KNOWN, "cut into its 2 squares", held(0, split="10H/AC"))
 refuses("a number of one digit", TOTALS, "7 is no number of two digits", held(0, solution="7", split="7"))
 refuses("a number that begins with nought", TOTALS, "07 is no number of two digits", held(0, solution="07", split="07"))
+NOUGHT = solved({**SUMS, "squaresHold": "00 to 99"}, {"1-across": "07", "2-across": "14", "3-across": "00", "4-across": "99"})
+check("a page of 00 to 99 has a 0 before a single digit", faults(NOUGHT) == [] and [e["solution"] for e in NOUGHT["entries"]][::2] == ["07", "00"], faults(NOUGHT))
+check("and its solver is told so", "\"07/52\"" in "\n".join(solve_packet.figure_board_lines(NOUGHT)) and "07/52" not in "\n".join(solve_packet.figure_board_lines(SUMS)))
+check("a light of several is cut two digits a square", square_values.cut(NOUGHT, "070099") == ["07", "00", "99"])
+refuses("a single digit there without its 0", NOUGHT, "7 is no number of two digits", held(0, solution="7", split="7"))
 refuses("an unclued card of no kind", KNOWN, "unclued light 1: D is no card", lambda p: p["unclued"][0].update(solution="D", split="D"))
 refuses("a name the page prints nowhere", CARDS, "is not printed at its first square", held(0, label="X"))
 refuses("cards that lie apart on a page of letters", CARDS, "share no side", lambda p: (p.pop("squaresHold"), p["entries"].append(
