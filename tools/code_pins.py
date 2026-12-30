@@ -291,4 +291,8 @@ STANDS = {
     # lights alone. The keys named are those of master before the edit.
     "1c34e273f8c9b026": "7f7be99709419357",  # the readKey: laptop_ocr.read_key, warm_first
     "2e055d158b262f2d": "2826a92c61d3be65",  # file_gale_listener's join_key
+    # A light's label may open with the page's marks (puzzle_integrity.number_label): asked of a puzzle with labels, which only
+    # typed pages file. The keys named are those of master before the edit.
+    "efca7e425ae8f12b": "9e295d4d159078cc",  # the readKey: laptop_ocr.read_key, warm_first
+    "a84e87d2a7dff187": "2379938d54d6b8cc",  # file_gale_listener's join_key
 }

@@ -71,6 +71,15 @@ check("a name of another number, and the marks typed in brackets before, stay in
     page({".txt": line("4-across", mark)}, {".txt": line("4-across", mark)})[1] == {} for mark in ("[9-6] ", "[R] ", "[U-4] ")))
 check("a name one of two readers types holds the page",
       "do not type the name of 4-across alike" in str(page({".txt": PLAIN.replace("A 4 ", "A 4 [4-5] ")}, {".txt": PLAIN})[2]))
+marked = PLAIN.replace("A 1 ", "A 1 [**1] ").replace("D 2 ", "D 2 [(**2U)] ")
+check("marks before the number are of the name", [e.get("label") for e in laid(marked)[0]["entries"]] == [
+    "**1", None, None, None, "(**2U)", None])
+twice = PLAIN + "\nD 2 [2U-3U] Herb"
+check("two clues at one light, one of them named, hold the page", "two clues at 2-down" in str(page({".txt": twice}, {".txt": twice})[2]))
+check("and so does a second clue read backwards", "backwards" in str(file_typed_pages.shared_lights(
+    {"2-down": ("(2U, 3U) Herb", "6")}, {}, {"2-down": 3, "3-down": 3})[1]))
+check("one read forwards is laid", file_typed_pages.shared_lights(
+    {"2-down": ("(2, 3) Herb", "6")}, {}, {"2-down": 3, "3-down": 3})[1] is None)
 linked = "A 4 [4-5] (4, 5) Old king (3)"
 check("a name leaves a link as typed", page({".txt": linked}, {".txt": linked})[0][0] == "A 4 (4, 5) Old king (3)")
 

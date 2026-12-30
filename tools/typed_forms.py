@@ -4,7 +4,7 @@ file_typed_pages.py reads plain clue lines, "A 1 the clue (5)". Everything here 
 (taken), so that every gate there judges a plain page, and laid on the finished puzzle after (lay). Two readers must type each
 alike. In <id>.txt:
 
-    A 3 [3-7] the clue (5)     the number as the page prints it, where it prints more than the number: [6U], [B12], [12 back].
+    A 3 [3-7] the clue (5)     the number as the page prints it, where it prints more than the number: [6U], [B12], [12 back], [**4U].
                                A link is still typed as one: "A 3 [3-7] (3, 7) the clue"
     A [B3] the clue (5)        a page that names its lights by squares and prints no numbers: the light's first square, by the
                                names along the grid's edges (an `edgeLabels` row of data/listener_shape_eye.tsv)
@@ -123,6 +123,9 @@ def read_clues(text, rows=None, edges=None):
         plain.append(line)
     if len(groups) > 1 and not all(lights for _, lights in groups[1:]):
         return None, None, "a heading over no clue line"
+    twice = [light for light, many in collections.Counter(order).items() if many > 1]
+    if twice and (len(groups) > 1 or found):
+        return None, None, f"two clues at {twice[0]} on a page typed with names, headings or a setting, which hold one each"
     if order and (setting or len(groups) > 1):
         found["groups"] = [g for g in groups if g[1]]
     return plain, found, words

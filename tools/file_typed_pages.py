@@ -4694,6 +4694,8 @@ def shared_lights(shared, clues, cells):
     further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells."""
     out = []
     for head, (text, count) in shared.items():
+        if (m := LABEL.match(text)) and SIDED.search(m.group(1)):
+            return None, f"held: the second clue at {head} runs its lights backwards ({m.group(1)}), which no form holds"
         tails = resolved_tails(head, {**clues, head: (text, count)}, cells) if head in cells else None
         if not tails:
             return None, f"held: the second clue at {head} names no lights of the grid"
@@ -6539,14 +6541,17 @@ def main(argv=None):
             row["result"] = why
             return
         if loose and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
-            got = {}, {}, {}, len(pages[pid])   # no clue prints its light's number
+            got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
             if not (got := settle(pid, own, prints, alone)):
                 return
         clues, by, alike, readers = got
-        second = {} if loose else second_clues(pid, taken)
+        second = second_clues(pid, taken) if taken else {}
         if second is None:
+            return
+        if second and loose:
+            row["result"] = f"held: a second clue at {sorted(second)} on a page with loose clues, which would lose it"
             return
         told = told_of.get(pid) or {}
         if told.get("clueNumber"):  # the clue goes under its own light in every reading of it
@@ -6618,6 +6623,8 @@ def main(argv=None):
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
                                   [g for gs in grids for g in gs if g["fit"]]):
             puzzle, under, why = formed
+            if not why and second:
+                why = f"held: a second clue at {sorted(second)} on a page in a form of its own, which would lose it"
             if not why and told:
                 why = "held: a fault is told of a page in a form of its own"
             if not why:
@@ -6662,6 +6669,9 @@ def main(argv=None):
         aslant = marked and typed_forms.aslant(forms_of.get(pid))
         forms = [p for p in (EDGES_JOINED, SLOPING, *([ENTERED_BACK] if marked else [])) if p.search(preamble or "")]
         if carried and (forms or aslant):
+            if second:
+                row["result"] = f"held: a second clue at {sorted(second)} on a page whose lights wrap, slope or run back, which would lose it"
+                return
             whole = [t for t in said.values() if not UNREAD.search(t)]
             if told or len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
                     or any(g != [*typed.values()][0] for g in typed.values()):

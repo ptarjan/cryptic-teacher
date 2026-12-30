@@ -562,7 +562,7 @@ def labelled(label):
 
 
 check("a label of the clue's number and what is printed about it passes",
-      all(labelled(label) == [] for label in ("1B", "1B, 7D", "B1", "1-7", "1 back", "1 (R)")))
+      all(labelled(label) == [] for label in ("1B", "1B, 7D", "B1", "1-7", "1 back", "1 (R)", "**1", "(**1U)")))
 check("another number, or the number alone, is flagged",
       all("label without lightPaths" in str(labelled(label)) for label in ("2B", "12B", "1", "7-1", "B2")))
 MAP = {"top": {"labels": ["A", "B", "C"]}, "left": {"labels": ["1", "2", "3"]}}

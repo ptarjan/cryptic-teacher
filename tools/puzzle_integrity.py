@@ -1774,8 +1774,8 @@ def blank_faults(puzzle, white):
 
 
 def number_label(number, label):
-    """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back"?"""
-    return bool(re.fullmatch(rf"(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+    """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back", "(**4U)"?"""
+    return bool(re.fullmatch(rf"\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
 
 
 def square_named(edges, name):
