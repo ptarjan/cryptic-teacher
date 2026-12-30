@@ -223,8 +223,9 @@ import { adoptRow, at } from "./open.js";
     fetchWithin(at("puzzles/" + p.file + ".gz" + v))
       .then((r) => { answered = true; if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
       .then(unzipText)
-      .then((text) => { new Function("window", text)(window); settle(); })
-      .catch(() => (window.CRYPTIC_PUZZLES[id] || !answered ? settle() : script()));
+      .then((text) => { new Function("window", text)(window); })
+      // One or the other, never both: a callback that throws is that callback's own error, and is reported as it.
+      .then(settle, () => (window.CRYPTIC_PUZZLES[id] || !answered ? settle() : script()));
   }
 
   // The text in a .gz's bytes. inflate.js is for browsers without DecompressionStream (Safari before 16.4, Firefox

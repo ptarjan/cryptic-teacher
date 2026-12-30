@@ -7,7 +7,7 @@
 const { plain: check, fails } = require("./_check.js");
 const { page } = require("./_page.js");
 
-page({ puzzles: ["p1", "p2", "p3", "p4"].map((id) => ({ id, series: "cryptic", number: id.slice(1), file: id + ".js" })) });
+page({ puzzles: ["p1", "p2", "p3", "p4", "p5"].map((id) => ({ id, series: "cryptic", number: id.slice(1), file: id + ".js" })) });
 // Timers run only when the test says so. No script tag loads either: the network is down for it too.
 const timers = [];
 global.setTimeout = (fn) => timers.push(fn);
@@ -59,5 +59,17 @@ const tick = () => new Promise((ok) => setImmediate(ok));
   let threw = null;
   try { openPuzzle("nosuch"); } catch (e) { threw = e; }
   check(!threw, "opening an id no row names does nothing: " + threw);
+  // 5. What waits for a puzzle throws, as drawing any did on 29 Dec 2026: the page reported a second settling's
+  // "waiting.forEach is not a function", and not the real error.
+  const reported = [];
+  process.on("unhandledRejection", (e) => reported.push(e.message));
+  const text = 'window.CRYPTIC_PUZZLES.p5 = { id: "p5" };';
+  window.fetch = () => Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new TextEncoder().encode(text).buffer) });
+  let told = 0;
+  loadPuzzle("p5", () => { told++; throw new Error("no such element"); });
+  for (let i = 0; i < 20; i++) await tick();
+  check(told === 1, "a callback that throws is called once: " + told);
+  check(reported.join() === "no such element", "and its own error is the one reported: " + reported);
+  check(puzzleLoad.p5 === 1, "and the puzzle is settled: " + puzzleLoad.p5);
   process.exit(fails.length ? 1 : 0);
 })();
