@@ -36,6 +36,7 @@ the week to 2026-12-24, tools/ci_reds.py):
 Only what BASE did not already have wrong is refused.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
+    python3 tools/push_checks.py --arrived BASE TIP ASKED    # exit 1: ask --hold again
 
 Refuses nothing whole: the scan filer and the hint burn would stall on a failed push, and drop or set aside the
 commit. Run in the repo being pushed, it judges TIP against BASE and puts commits on top of TIP (the commits
@@ -773,12 +774,43 @@ def hold(base, tip):
     return push, banned + puzzle_lines + lines, wrong
 
 
+def arrived(base, tip, asked):
+    """What master gained from ASKED to BASE that may change the answer --hold gave for TIP's change when it sat on ASKED,
+    one line each. The change itself is the same, files, blobs and the blobs it replaced, so whatever is judged of those
+    alone (schema, validator, pictures, keys) stands. Left are a puzzle's neighbours by date, its clues-only copy and its
+    correction rows, each asked again where a file of its series or its rows' shard arrived."""
+    import sharded_table
+
+    def names(old, new, *how):
+        return [p for p in git("diff-tree", "-r", "--no-renames", "--name-only", *how, old, new, text=True).split("\n") if p]
+
+    changed, theirs = names(base, tip), names(asked, base)
+    if gone := [p for p in names(base, tip, "--diff-filter=D") if p.startswith("puzzles/")]:
+        return [f"{p} is taken out" for p in gone]
+    if (renamed := "tools/data/renamed_ids.json") in theirs:
+        return [f"{renamed} changed"]
+    ids = {Path(p).stem for p in changed if p.startswith("puzzles/") and p.endswith(".json")}
+    series = tuple({pid.rpartition("-")[0] + "-" for pid in ids})
+    shards = {f"tools/data/{table}/{sharded_table.shard_of(pid)}.json" for table in TABLES for pid in ids}
+    if not any(p in shards or (p.startswith(("puzzles/", "clues_only/")) and Path(p).stem.startswith(series))
+               for p in theirs):
+        return []
+    misfiled, faults = ledger_faults(base, base, changed, tip)
+    return [*date_problems(base, changed, tip), *twin_problems(base, changed, tip), *sorted(misfiled),
+            *(f"{table} {p}" for (table, _), f in sorted(faults.items()) for p in f.problems)]
+
+
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
-    if argv[:1] == ["--hold"]:
+    if argv[:1] in (["--hold"], ["--arrived"]):
         REPO = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
                                    check=True).stdout.strip())
+        if argv[0] == "--arrived":
+            found = arrived(*argv[1:4])
+            for line in found:
+                print(f"push_checks: what master gained asks for the checks again: {line}")
+            return 1 if found else 0
         push, held, wrong = hold(*argv[1:3])
         print("\n".join([push, *(f"held: {line}" for line in held), *(f"on master: {line}" for line in wrong)]))
         return 0

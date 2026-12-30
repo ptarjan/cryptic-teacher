@@ -50,6 +50,12 @@
 # A commit that deletes a puzzle folded into an original waits while that original's `source.reprintedIn` credit is
 # not going out (tools/drop_credit.py): it exits CONFLICT too.
 #
+# Master moves about once a minute, so what stands between a fetch and its push is kept to seconds. The fetch and the push
+# go past the clone's other refs (tools/push_store.sh). Checks that had to be asked in full, minutes on a loaded machine,
+# are not followed by a push that is late already: master is fetched once more first. From then on the commits
+# move to a newer master in one step (tools/replay_apart.py), the checks look at what arrived (check_rows), and the
+# clone's other pushers wait (take_turn). Each try's times go to stderr.
+#
 # A 3-way merge rather than copying this commit's blobs over origin/master, so
 # an edit someone else pushed to the same file in the meantime is merged, or
 # refused as a conflict, instead of silently reverted.
@@ -75,8 +81,8 @@ CONFLICT=3
 export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-Paul Tarjan}"
 export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-github@paulisageek.com}"
 here="$(cd "$(dirname "$0")" && pwd)"
-. "$here/index_lock.sh"
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
+. "$here/push_store.sh"
 BATCH_REF=refs/push-batch/tip
 # The oldest master commit a commit of the waiting batch was made on (made_on).
 BATCH_FROM=refs/push-batch/from
@@ -155,11 +161,17 @@ followed() {
 # onto_for <base>: what to build on, the batch when one waits, else <base>
 # (origin/master). A batch origin moved under is replayed onto <base> first.
 onto_for() {
-  local base="$1" tip c t prev rc cpaths p m
+  local base="$1" tip old c t prev rc cpaths p m
   tip=$(git rev-parse -q --verify "$BATCH_REF") || { echo "$base"; return 0; }
   if git merge-base --is-ancestor "$base" "$tip"; then echo "$tip"; return 0; fi
+  old=$(git merge-base "$base" "$tip") || return 1
+  if prev=$(moved "$old" "$base" "$tip"); then
+    # Nothing was left out of it, so the batch is this from now on, and a later run starts from here.
+    [ "$prev" = "$base" ] || git update-ref "$BATCH_REF" "$prev" "$tip" || return 1
+    echo "$prev"; return 0
+  fi
   prev=$base
-  for c in $(git rev-list --reverse "$(git merge-base "$base" "$tip")..$tip"); do
+  for c in $(git rev-list --reverse "$old..$tip"); do
     read -r p m <<<"$(followed "$c^" "$prev" "$c")"
     t=$(git merge-tree --write-tree -X no-renames --merge-base "$p" "$prev" "$m" 2>/dev/null); rc=$?
     if [ "$rc" = 0 ]; then
@@ -187,6 +199,20 @@ onto_for() {
     fi
   done
   echo "$prev"
+}
+
+# moved <old> <new> <tip>: the commits <old>..<tip> on the newer master commit <new>, where they need none of the settling
+# below (tools/replay_apart.py).
+moved() {
+  [ -f "$here/replay_apart.py" ] && python3 "$here/replay_apart.py" "$@"
+}
+
+# again <base>: $sha becomes the last try's commits, moved to <base>. Fails where they need the whole replay, and before
+# the first try.
+LAST_BASE="" LAST_SHA=""
+again() {
+  [ -n "$LAST_SHA" ] || return 1
+  if [ "$1" = "$LAST_BASE" ]; then sha=$LAST_SHA; else sha=$(moved "$LAST_BASE" "$1" "$LAST_SHA"); fi
 }
 
 # set_aside <commit> <path>...: keep a commit whose change to <path>... does not go onto master, and tell the room,
@@ -268,7 +294,7 @@ schedule_flush() {
   command -v setsid >/dev/null && run=(setsid nohup)
   # Nothing between here and the flusher may keep fd 9 (the push lock) open,
   # or the flusher waits on it forever.
-  ( exec 9>&- 8>&-
+  ( exec 9>&- 8>&- 7>&-
     # The main checkout, not its .git: git's safe.directory lists the checkout,
     # and from inside .git it refuses ("dubious ownership") on this box.
     cd "$common/.." || exit 1
@@ -313,18 +339,36 @@ ask() {
 # check ran out of time: what the checks put on top of it (a mend, a hold) is replayed onto the new commit and their
 # report kept, so that only a fetch and a replay stand between it and its next push. The
 # checks take longer than master stays still (12-29: 8 races lost in a row, then a push that went round for 40 minutes
-# holding the lock). Only a change that files something is asked again, and only when master filed something meanwhile,
-# which may be a copy of it (tools/push_fold.py) or its neighbour by date.
+# holding the lock). Only a change that files something has more to be asked, and only when master filed something
+# meanwhile, which may be a copy of it (tools/push_fold.py) or its neighbour by date: that is asked of what arrived alone
+# (arrived), and the whole again where it finds anything.
 ASKED_CHANGE="" ASKED_BASE="" ASKED_SHA="" ASKED_PUSH="" ASKED_REPORT=""
 check_rows() {
   local change
-  PUSH_SHA="$1" ROW_REPORT=""
-  change=$(git diff-tree -r --no-renames "$2" "$1") || return 0
-  if [ -n "$ASKED_BASE" ] && [ "$change" = "$ASKED_CHANGE" ] &&
-     { ! files_puzzles "$2" "$1" || ! files_puzzles "$ASKED_BASE" "$2"; } && answer_again "$1"; then return 0; fi
+  ASKED_IN_FULL=""
+  change=$(git diff-tree -r --no-renames "$2" "$1") || { PUSH_SHA="$1" ROW_REPORT=""; return 0; }
+  if [ -n "$ASKED_BASE" ] && [ "$change" = "$ASKED_CHANGE" ] && answer_again "$1"; then
+    { files_puzzles "$2" "$1" && files_puzzles "$ASKED_BASE" "$2"; } || return 0
+    if arrived "$2" "$PUSH_SHA" "$ASKED_BASE"; then
+      ASKED_BASE=$2 ASKED_SHA=$1 ASKED_PUSH=$PUSH_SHA
+      return 0
+    fi
+  fi
+  PUSH_SHA="$1" ROW_REPORT="" ASKED_IN_FULL=1
+  exec 7>&-   # nobody waits for a turn that is minutes away
   [ ! -f "$here/push_fold.py" ] || git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data || ask push_fold.py "$2" "$1" "${3:-$2}"
   [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
   ASKED_CHANGE=$change ASKED_BASE=$2 ASKED_SHA=$1 ASKED_PUSH=$PUSH_SHA ASKED_REPORT=$ROW_REPORT
+}
+
+# arrived <base> <sha> <asked>: whether what master gained from <asked> to <base> leaves the checks' answer on <sha> as it
+# was: no copy of a puzzle in it, no date, clues-only copy or correction row that says otherwise now.
+arrived() {
+  local check run=()
+  command -v timeout >/dev/null 2>&1 && run=(timeout "${CT_ROWS_TIMEOUT:-120}")
+  for check in push_fold.py push_checks.py; do
+    [ ! -f "$here/$check" ] || "${run[@]}" python3 "$here/$check" --arrived "$@" >&2 || return 1
+  done
 }
 
 # answer_again <sha>: the checks' last answer, put on <sha>: the commits they added, replayed, and their report.
@@ -383,14 +427,25 @@ publish() {
     schedule_flush
     return 0
   fi
-  local rc
+  local rc seen started=$SECONDS
+  LAST_BASE=$base LAST_SHA=$sha
   check_rows "$sha" "$base" "$since"
+  lap; times="$times, checks $took"
   if [ -n "${PUSH_WITH:-}" ] && [ -n "$ROW_REPORT" ]; then
     printf 'push_puzzle_commit: not pushed, puzzles or correction rows that would turn CI red:\n%s\n' "$ROW_REPORT" >&2
     return 1
   fi
-  out=$(net_git push -q --no-verify "${with[@]:0:2}" origin "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
+  if [ -n "$ASKED_IN_FULL" ] && [ $((SECONDS - started)) -gt "${PUSH_STALE_SECS:-10}" ]; then
+    echo "push_puzzle_commit: $times; checked, and taking master's newest before the push" >&2
+    return 2
+  fi
+  seen=$(git rev-parse -q --verify refs/remotes/origin/master)
+  out=$(net_git push -q --no-verify "${with[@]:0:2}" "$to" "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
+  exec 7>&-
+  lap; times="$times, push $took"
   if [ "$rc" = 0 ]; then
+    echo "push_puzzle_commit: $times; pushed $(git rev-list --count "$base..$PUSH_SHA") commit(s)" >&2
+    note_master "$PUSH_SHA" "$seen"
     date +%s >"$stamp"
     drop_batch
     report_rows "$sha"
@@ -403,7 +458,7 @@ publish() {
   if [ -n "${PUSH_WITH:-}" ] && grep "stale info" >/dev/null <<<"$out"; then return 1; fi
   if ref_refused "$out"; then clear_ref_locks
   else printf '%s' "$out" | grep -E "rejected|fetch first|non-fast-forward" >/dev/null || return 1; fi
-  echo "push_puzzle_commit: origin/master moved under us, rebuilding" >&2
+  echo "push_puzzle_commit: $times; origin/master moved under us, rebuilding" >&2
   return 2
 }
 
@@ -411,7 +466,7 @@ publish() {
 # github.com (10-23) would hold the checkpoint, and the job's move to master, for good.
 # Cut off (124) is tried once more (cut_off_once), then failed, and the commit goes with the next checkpoint.
 net_git() {
-  if command -v timeout >/dev/null 2>&1; then timeout "${CT_NET_TIMEOUT:-300}" git "$@"; else git "$@"; fi
+  CUTOFF="${CT_NET_TIMEOUT:-300}" remote "$@"
 }
 
 # cut_off_once <rc>: whether <rc> is a git cut off by net_git, for the first time in this run. A loaded machine can be
@@ -448,34 +503,51 @@ git_failed() {
 # fetch_base: fetch origin/master into $base; 0 ok, 2 try again (lost a ref
 # race, or git was killed by a signal or cut off once), 1 failed.
 fetch_base() {
-  local out rc
-  out=$(net_git fetch -q origin master 2>&1); rc=$?
+  local out rc seen onto
+  # A second try is made in turn with the clone's other pushers (push_checked.sh), who would make it late again.
+  [ -z "$LAST_SHA" ] || take_turn 7
+  lap
+  if [ -n "$own" ]; then
+    seen=$(git rev-parse -q --verify refs/remotes/origin/master)
+    out=$(CUTOFF="${CT_NET_TIMEOUT:-300}" fetch_master 2>&1); rc=$?
+  else
+    out=$(net_git fetch -q origin master 2>&1); rc=$?
+  fi
+  lap; times="fetch $took"
   if [ "$rc" != 0 ]; then
+    exec 7>&-
     git_failed "$rc" "$out" "git fetch origin master"
     ref_refused "$out" && { clear_ref_locks; return 2; }
     [ "$rc" -gt 128 ] && return 2
     cut_off_once "$rc" && return 2
     return 1
   fi
-  base=$(git rev-parse origin/master)
+  if [ -n "$own" ]; then
+    base=$(remote rev-parse --verify refs/heads/master) || return 1
+    note_master "$base" "$seen"
+  else
+    base=$(git rev-parse origin/master)
+  fi
 }
 
 # flush_once: under the lock, push the batch (or hold it again if another
 # push just went). 0 done, 1 failed.
 flush_once() {
-  local attempt rc onto
+  local attempt rc onto sha
   take_lock
+  LAST_BASE="" LAST_SHA=""
   for attempt in 1 2 3 4 5 6 7 8 9 10; do
     fetch_base; rc=$?
     [ $rc = 1 ] && break
     [ $rc = 2 ] && { sleep "$attempt"; continue; }
-    onto=$(onto_for "$base") || break
+    if again "$base"; then onto=$sha; else onto=$(onto_for "$base") || break; fi
+    lap; times="$times, replay $took"
     publish "$onto" "$base"; rc=$?
-    [ $rc = 0 ] && { exec 9>&-; return 0; }
+    [ $rc = 0 ] && { exec 9>&- 7>&-; return 0; }
     [ $rc = 1 ] && break
     sleep "$((RANDOM % 3 + 1))"
   done
-  exec 9>&-
+  exec 9>&- 7>&-
   return 1
 }
 
@@ -610,7 +682,7 @@ settle_conflict() {
 
 # Below every function: --flush replays the batch too, and needs settle_conflict.
 case "${1:-}" in
-  --flush) flush; exit 0 ;;
+  --flush) open_store || exit 1; flush; exit 0 ;;
   --sync-target)
     tip=$(git rev-parse -q --verify "$BATCH_REF") && git merge-base --is-ancestor origin/master "$tip" &&
       { echo "$tip"; exit 0; }
@@ -629,7 +701,8 @@ case "${1:-}" in
   --run)
     # Every commit HEAD has that origin/master lacks, each published as above, oldest first, so one that cannot go
     # never holds back the rest. 0: all are out or batched; 3: something was left out; 1: a push failed.
-    with_refs git fetch -q origin master
+    open_store || exit 1
+    fetch_base
     run_rc=0
     for c in $(git cherry origin/master HEAD | sed -n 's/^+ //p'); do
       bash "$here/push_puzzle_commit.sh" "$c"
@@ -642,6 +715,7 @@ case "${1:-}" in
     exit "$run_rc" ;;
 esac
 
+open_store || exit 1
 take_lock
 
 commit=$(git rev-parse --verify -q "${1:-HEAD}^{commit}") || {
@@ -649,12 +723,26 @@ commit=$(git rev-parse --verify -q "${1:-HEAD}^{commit}") || {
 parent=$(git rev-parse --verify -q "$commit^") || {
   echo "push_puzzle_commit: $commit has no parent to diff against" >&2; exit 2; }
 
+# out <sha>: publish it, and leave when it is out, or cannot go.
+out() {
+  lap; times="$times, replay $took"
+  publish "$1" "$base" "$made"; rc=$?
+  if [ $rc = 0 ]; then
+    [ "$final" != 0 ] || git update-ref -d "refs/push-batch/conflicts/$commit"
+    exit "$final"
+  fi
+  [ $rc = 1 ] && exit 1
+  echo "push_puzzle_commit: attempt $attempt did not go out" >&2
+  sleep "$((RANDOM % 3 + 1))"
+}
+
 final=0
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
-  final=0
   fetch_base; rc=$?
   [ $rc = 1 ] && exit 1
   [ $rc = 2 ] && { sleep "$attempt"; continue; }
+  if again "$base"; then out "$sha"; continue; fi
+  final=0 made=$(git merge-base "$parent" "$base")
   # The batch waiting to push, when there is one, else origin/master: the
   # commit replays onto that, so it conflicts now rather than at the flush.
   onto=$(onto_for "$base") || exit 1
@@ -710,14 +798,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
   else
     sha=$(make_commit "$tree" "$onto" "$commit") || exit 1
   fi
-  publish "$sha" "$base" "$(git merge-base "$parent" "$base")"; rc=$?
-  if [ $rc = 0 ]; then
-    [ "$final" != 0 ] || git update-ref -d "refs/push-batch/conflicts/$commit"
-    exit "$final"
-  fi
-  [ $rc = 1 ] && exit 1
-  echo "push_puzzle_commit: attempt $attempt lost the race" >&2
-  sleep "$((RANDOM % 3 + 1))"
+  out "$sha"
 done
 echo "push_puzzle_commit: gave up on $(git log -1 --format=%s "$commit") after 10 attempts (see above)" >&2
 exit 1

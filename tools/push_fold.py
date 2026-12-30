@@ -2,6 +2,7 @@
 """Fold the puzzles a push files with the copies of them pushed meanwhile, before it goes out.
 
     python3 tools/push_fold.py BASE TIP SINCE
+    python3 tools/push_fold.py --arrived BASE TIP ASKED    # exit 1: master filed a copy from ASKED to BASE
 
 Two trees can each file one side of one puzzle (a Canberra Times reprint, its Guardian original): neither saw the
 other's file when it filed (puzzle_write.check_not_copy), the two never conflict, and both on master turn the
@@ -62,13 +63,20 @@ def made_on(base, tip, since):
     return git("rev-list", "-1", f"--before={wrote}", base).strip() or since
 
 
-def pairs(base, tip, since):
+def arrived(base, tip, asked):
+    """The pairs of a puzzle TIP files and one master changed from ASKED, where this was last asked of the same change,
+    to BASE."""
+    ours = {Path(p).stem for p in puzzles_changed(base, tip)}
+    return [pair for pair in pairs(base, tip, asked, made=False)[0] if not {pair[0], pair[1]} <= ours]
+
+
+def pairs(base, tip, since, made=True):
     """[(id TIP files, id sharing its clues, "N of M clues")], and {id: path} of the files looked at."""
     checks = push_checks()
     ours = puzzles_changed(base, tip)
     if not ours:
         return [], {}
-    theirs = {p: sha for p, sha in puzzles_changed(made_on(base, tip, since), base).items() if p not in ours}
+    theirs = {p: sha for p, sha in puzzles_changed(made_on(base, tip, since) if made else since, base).items() if p not in ours}
     if len(ours) + len(theirs) < 2:
         return [], {}
     import clue_index
@@ -261,11 +269,18 @@ def fold(base, tip, since):
 
 
 def main(argv):
+    look = argv[:1] == ["--arrived"]
+    argv = argv[look:]
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
     push_checks().REPO = Path(gitio.out("rev-parse", "--show-toplevel").strip())
     base, tip, since = (gitio.out("rev-parse", "--verify", f"{rev}^{{commit}}").strip() for rev in argv)
+    if look:
+        found = arrived(base, tip, since)
+        for mine, other, shared in found:
+            print(f"push_fold: {mine} and {other}, pushed meanwhile, share {shared}")
+        return 1 if found else 0
     # Only the answer goes to stdout, whatever the modules a fold runs print.
     with contextlib.redirect_stdout(sys.stderr):
         push, held = fold(base, tip, since)

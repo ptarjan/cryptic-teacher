@@ -39,7 +39,7 @@ git clone -q "$sand/origin.git" "$sand/seed" 2>/dev/null
 cd "$sand/seed" || exit 1
 git symbolic-ref HEAD refs/heads/master
 mkdir -p tools/data puzzles/x
-cp "$REPO"/tools/*.py "$REPO/tools/push_checked.sh" "$REPO/tools/index_lock.sh" tools/
+cp "$REPO"/tools/*.py "$REPO/tools/push_checked.sh" "$REPO/tools/index_lock.sh" "$REPO/tools/push_store.sh" tools/
 cp "$REPO/tools/data/puzzle.schema.json" tools/data/
 cp "$REPO/.gitattributes" .
 # The checks on a push are their own tests'.

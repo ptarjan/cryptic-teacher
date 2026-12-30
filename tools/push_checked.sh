@@ -17,7 +17,7 @@
 #
 # A try is a few seconds, whatever the server's load: it works on git objects alone (`git merge-tree`, as
 # tools/push_puzzle_commit.sh does), with no index read and no file written, and fetches past the clone's other
-# refs (`remote` below). The tree moves to what was pushed once, at the end. Each try's times go to stderr.
+# refs (tools/push_store.sh). The tree moves to what was pushed once, at the end. Each try's times go to stderr.
 #
 # The scheduled workflows that commit fetched data call this with PUSH_TRIES=8 and
 # nothing else: this script is the only place the retry policy lives. Run
@@ -65,53 +65,9 @@ done
 
 common=$(git rev-parse --path-format=absolute --git-common-dir) || fail 1 "not a git repository"
 
-# lap: the seconds since the last lap, into $took.
-clock=${EPOCHREALTIME/[.,]/}
-lap() {
-  local now=${EPOCHREALTIME/[.,]/}
-  took=$(((now - clock) / 100000))
-  took="$((took / 10)).$((took % 10))s" clock=$now
-}
-
-# remote <git args>: git on master's side. Trees that share one clone share its hundreds of refs, and a fetch there reads
-# the commit of each (33 s of a 51 s fetch, the server's disk busy), reads the whole index, and loses the lock on
-# origin/master to any other tree's fetch. So there it runs in a git folder of this tree's own, holding one ref, master,
-# over the clone's object store. A lone clone (a workflow's, often shallow) has none of that and uses itself.
-own="" from=origin to=origin
-if [ -d "$common/worktrees" ] && [ ! -e "$common/shallow" ]; then
-  own=$(git rev-parse --path-format=absolute --git-path push-store)
-  from=$(git remote get-url origin) && to=$(git remote get-url --push origin) || fail 1 "no remote named origin"
-  [ -f "$own/HEAD" ] || git init -q --bare --template= "$own" >&2 || fail 1 "could not make $own"
-fi
-remote() {
-  # fd 9 is the turn (take_turn): nothing git leaves running may keep it.
-  if [ -n "$own" ]; then
-    GIT_DIR="$own" GIT_OBJECT_DIRECTORY="$common/objects" git -c gc.auto=0 -c maintenance.auto=false "$@" 9>&-
-  else
-    git "$@" 9>&-
-  fi
-}
-# A ref's lock is waited out, or cleared when its git is dead (with_refs).
-. "$here/index_lock.sh"
-REF_DIR=$own
-# Fetches start from what the clone already has of master.
-if [ -n "$own" ] && seen=$(git rev-parse -q --verify refs/remotes/origin/master); then
-  with_refs remote update-ref refs/heads/master "$seen" >&2
-fi
-
-# fetch_master: $onto becomes master's tip. By fetch-pack, which `git fetch` runs too: it leaves out the walk of every
-# tree that came (up to 60 s of cold disk, while master moves on). The ref moves only once the whole pack is in, and
-# fetch-pack asks again for whatever no ref reaches, so a fetch cut short is made good by the next.
-fetch_master() {
-  local got
-  if [ -n "$own" ]; then
-    got=$(remote fetch-pack -q --thin --no-progress "$from" refs/heads/master) &&
-      onto=$(awk '$2 == "refs/heads/master" {print $1}' <<<"$got") && [ -n "$onto" ] &&
-      with_refs remote update-ref refs/heads/master "$onto" >&2
-  else
-    with_refs remote fetch -q origin master >&2 && onto=$(git rev-parse --verify FETCH_HEAD)
-  fi
-}
+# remote, fetch_master, take_turn and lap: git on master's side, past what the clone's other trees do.
+. "$here/push_store.sh"
+open_store || fail 1 "could not set up this tree's git folder for pushing"
 
 for try in 1 2 3; do
   fetch_master && break
@@ -149,23 +105,6 @@ since=$(git merge-base "$mine" "$onto") || fail 1 "these commits share no histor
 # Commits of puzzles merge with git's rename guess off: it pairs one puzzle with another (tools/follow_renames.py).
 guess=()
 git diff-tree -r --quiet "$since" "$mine" -- puzzles || guess=(-X no-renames)
-
-# take_turn: hold the clone's push lock (fd 9) until it is closed, so its trees do not make each other's tries stale.
-# flock(2) by python, as macOS has no flock(1). A tree stuck in its push must not stop the rest: after PUSH_TURN_WAIT
-# seconds this one goes on without the lock, where the worst is a lost try.
-take_turn() {
-  exec 9>>"$common/push_checked.lock"
-  python3 -c '
-import fcntl, signal, sys
-try:
-    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
-except BlockingIOError:
-    print("push_checked: waiting for another tree to finish its push", file=sys.stderr, flush=True)
-    signal.signal(signal.SIGALRM, lambda *_: sys.exit(1))
-    signal.alarm(int(sys.argv[1]))
-    fcntl.flock(9, fcntl.LOCK_EX)
-' "${PUSH_TURN_WAIT:-300}" || echo "push_checked: no turn in ${PUSH_TURN_WAIT:-300}s; pushing without it" >&2
-}
 
 # recommit <commit> <tree> <parent>: <commit>'s author and message on <tree>.
 recommit() {
@@ -264,7 +203,7 @@ one_try() {
 tip=$mine base=$since refused_on="" n=1
 tries="${PUSH_TRIES:-3}"
 lap; echo "push_checked: commit and checks $took" >&2
-take_turn
+take_turn 9
 lap; echo "push_checked: its turn after $took" >&2
 until one_try; do
   [ "$n" -lt "$tries" ] || fail 1 "$why after $n tries; the commits are kept"
@@ -272,8 +211,7 @@ until one_try; do
 done
 exec 9>&-
 
-# git's own push notes this for a remote it knows by name. Not over a ref that moved meanwhile, which is newer.
-[ -z "$own" ] || git update-ref refs/remotes/origin/master "$out" "$seen" 2>/dev/null || true
+note_master "$out" "$seen"
 # move_tree: HEAD, the index and the files go from $mine to $out. Edits in the tree stay; where they are in files the push
 # changed, nothing moves. As `git reset --keep`, less its read of every folder of the new commit (97 s of cold disk; this
 # reads those that differ).

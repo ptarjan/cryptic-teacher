@@ -26,7 +26,7 @@ git init -q --bare -b master "$d/origin"
 git clone -q "$d/origin" "$d/run" 2>/dev/null
 cd "$d/run" || exit 1
 mkdir -p "puzzles/$P/1900" tools
-for f in cloud_publish.sh cloud_lane.sh puzzle_worker.sh claude_session.sh claude_path.sh index_lock.sh worker_verdict.py push_puzzle_commit.sh yield_cpu.sh; do cp "$REPO/tools/$f" tools/; done
+for f in cloud_publish.sh cloud_lane.sh puzzle_worker.sh claude_session.sh claude_path.sh index_lock.sh worker_verdict.py push_puzzle_commit.sh push_store.sh yield_cpu.sh; do cp "$REPO/tools/$f" tools/; done
 printf 'alert() { echo "$*"; }\n' >tools/alert.sh
 printf 'tools/_*\n.ct-runs/\n.failed_fills/\n' >.gitignore
 for n in $(seq 20); do echo "$P-$n" >"puzzles/$P/1900/$P-$n.json"; done
