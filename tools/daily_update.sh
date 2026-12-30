@@ -318,17 +318,6 @@ unit_fetch() {  # fetcher: the newest puzzle of its series (exit 3 = nothing new
 }
 
 
-# Cyclops numbers whose clues the Wayback/archive.org captures on the Media disk
-# print and no filing run has tried (privateeye_wayback.lost "not-read"): tried
-# once each (refused.json remembers the refusals), to the unit's soft deadline.
-# fetch_privateeye --latest itself runs in .github/workflows/fetch-puzzles.yml.
-unit_wayback_privateeye() {
-  [ -d "$(python3 -c 'import sys; sys.path.insert(0, "tools"); import downloads; print(downloads.PRIVATE_EYE_WAYBACK)')" ] || {
-    echo "no Wayback captures folder; nothing to file"; return 0; }
-  with_deadline
-  python3 tools/privateeye_wayback.py file --daily
-}
-
 # --- The Times and the Telegraph, rebuilt from the blogs that solve them ---
 # Run in GitHub Actions: the fetches in .github/workflows/blog-fetch.yml, then the
 # parse, the grid rebuild and the filing in .github/workflows/blog-chain.yml, which keeps the
@@ -1133,7 +1122,6 @@ if [ "${1:-}" = unit ]; then
   echo "=== cryptic-teacher $key $(date '+%Y-%m-%d %H:%M') ==="
   case "$key" in
     fetch:*) unit_fetch "${key#fetch:}" ;;
-    wayback:privateeye) unit_wayback_privateeye ;;
     cache-sync) unit_cache_sync ;;
     ft-pdf) unit_ft_pdf ;;
     progress-counts) unit_progress_counts ;;

@@ -104,8 +104,8 @@ HOUR = 3600
 DAY = 24 * HOUR
 #: The hourly fetchers the local tick still runs: none since 2026-11-15, when
 #: fetch_privateeye --latest joined CI_FETCHERS. Its Wayback pass
-#: (privateeye_wayback.py over the captures on the Media disk,
-#: downloads.PRIVATE_EYE_WAYBACK) stays here as the wayback:privateeye unit.
+#: (privateeye_wayback.py over the captures on the Media disk, a closed set) is
+#: run by hand, after a parser fix.
 FETCHERS = []
 #: The hourly fetchers GitHub Actions runs (.github/workflows/fetch-puzzles.yml,
 #: 2026-10-29): `--latest` needs only the network and the tracked puzzles. Never
@@ -169,9 +169,6 @@ PHASES = [
     # 3 when its newest is held), but outside FETCHERS: a fortnightly tool's
     # "nothing new" is no evidence about the dailies' fetchers in after_tick.
     *[(f"fetch:{f}", 6 * HOUR, 30 * 60, ()) for f in SLOW_FETCHERS],
-    # Cyclops numbers the Wayback captures on the Media disk print and no filing
-    # has tried (privateeye_wayback.py file --daily); the fetch itself is CI's.
-    ("wayback:privateeye", 6 * HOUR, 45 * 60, ()),
     ("solutions", 3 * HOUR, 60 * 60, ()),
     # The FT's printable PDFs, on the media disk: a closed set (2006-2018), nearly drained. The FT from
     # fifteensquared's posts is filed in CI (.github/workflows/ft-chain.yml).
@@ -203,7 +200,6 @@ PHASES = [
 #: kind daily_update.sh runs is named, so a new one has to choose.
 GENERATED = {
     "fetch": False,
-    "wayback": False,
     "solutions": False,
     "cache-sync": False,
     "xval": False,

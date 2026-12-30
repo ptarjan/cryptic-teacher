@@ -32,7 +32,7 @@ class Ledger:
 # Every unit plan() can emit has a kind GENERATED names.
 os.environ.update(DAILY_FRESH="p1", DAILY_PENDING="p2", DAILY_UNSOLVED="p1", DAILY_MISSES="p1 3a")
 keys = [u.key for u in du.plan(Ledger(), 0)]
-check("plan() emits annotate, miss and every phase", {k.split(":")[0] for k in keys} >= {"annotate", "miss", "wayback", "checks", "reports"}, True)
+check("plan() emits annotate, miss and every phase", {k.split(":")[0] for k in keys} >= {"annotate", "miss", "checks", "reports"}, True)
 for k in keys:
     check(f"{k} has a kind in GENERATED", k.split(":", 1)[0] in du.GENERATED, True)
 
@@ -208,7 +208,7 @@ check("a day with its row is not", sent, [])
 du.git = real_git
 
 # The choice, read off what each unit runs before its own build step.
-for k in [f"fetch:{f}" for f in du.FETCHERS + du.SLOW_FETCHERS] + ["wayback:privateeye", "solutions", "cache-sync",
+for k in [f"fetch:{f}" for f in du.FETCHERS + du.SLOW_FETCHERS] + ["solutions", "cache-sync",
           "ft-pdf", "progress-counts", "canberra-reprints", "minute", "reports", "checks", "annotate:p1"]:
     check(f"{k} skips the start rebuild", du.reads_generated(k), False)
 check("miss keeps the start rebuild", du.reads_generated("miss:p1:3a"), True)
