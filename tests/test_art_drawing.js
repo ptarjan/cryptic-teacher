@@ -101,7 +101,7 @@ const LOOK = `(() => {
           } else assert(l >= -1 && r <= width + 1, says(`none of it is cut off: ${[l, r]} of ${width}`));
           if (!board && where.includes("phone")) assert(seen.square >= 0.74 * ((seen.wrap[2] - seen.wrap[0] - 4) / cols - 1) || seen.square >= 29, says(`a square keeps three quarters of its size: ${seen.square}`));
           if (media === "screen") assert(seen.missed === 0, says(`every square on the screen takes a tap: ${seen.missed} do not`));
-          assert(seen.taps === "none" && seen.layers[0] === "1" && (seen.layers[1] === null || seen.layers[1] === "-1"), says(`the layers lie over and under the squares: ${seen.layers}`));
+          assert(seen.taps === "none" && seen.layers[0] === "1" && (seen.layers[1] === null || seen.layers[1] === "0"), says(`the layers lie over and under the squares: ${seen.layers}`));
           if (!board) assert(seen.letterOver.join() === "relative,2", says(`a letter stands over the art: ${seen.letterOver}`));
           assert(seen.ink === seen.letterInk, says(`the art is in the grid's own ink: ${seen.ink}`));
           if (["glass", "tower", "beside"].includes(name)) assert(seen.tiles > 0, says("hatching is drawn"));

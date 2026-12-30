@@ -452,7 +452,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid > svg:is(.drawn, .drawn-behind) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   fill: none; stroke: var(--cellfg); stroke-width: 2px; overflow: visible; }
 #grid > svg.drawn { z-index: 1; }
-#grid > svg.drawn-behind { z-index: -1; }
+#grid > svg.drawn-behind { z-index: 0; }  /* first in the grid, so every square is over it */
 #grid > svg.drawn .out { stroke: var(--fg); }
 #grid > svg.drawn .dashed { stroke-dasharray: 7 5; }
 #grid > svg.drawn .dot { stroke-width: 7px; stroke-linecap: round; }
@@ -471,7 +471,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Art of more than plain lines stands on a sheet of the grid's paper, as wide as the art, so that its black is black in a
    dark scheme too. */
 #grid.has-drawn { isolation: isolate; }
-#grid.sheeted::before { content: ""; position: absolute; z-index: -1; pointer-events: none; box-sizing: border-box;
+#grid.sheeted::before { content: ""; position: absolute; z-index: 0; pointer-events: none; box-sizing: border-box;
   inset: calc(-2px - var(--room-top, 0px)) calc(-2px - var(--room-right, 0px)) calc(-2px - var(--room-bottom, 0px)) calc(-2px - var(--room-left, 0px));
   /* Round a grid with a frame and lines of its own the sheet is all border, so that it does not lie over them. */
   border: 0 solid var(--cellbg); border-width: var(--room-top, 0px) var(--room-right, 0px) var(--room-bottom, 0px) var(--room-left, 0px); }
@@ -481,7 +481,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Squares with a drawing behind them, or in parts that stand apart, have no frame round them all: each edge that meets no
    square is drawn, and nothing hides the drawing where there is no square. */
 #grid.alone { background: none; border-color: transparent; }
-.cell.block.through { background: none; box-shadow: none; z-index: auto; }
+.cell.block.through { background: none; box-shadow: none; }
 #grid.alone:not(.sheeted) .beside { color: var(--fg); }
 #grid .slab { fill: var(--gridline); stroke: none; }
 #grid .rim { stroke: var(--blockfill); stroke-linecap: square; }
