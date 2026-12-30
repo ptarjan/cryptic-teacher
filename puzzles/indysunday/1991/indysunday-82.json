@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "28 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CATCHUP",
+    "sure": 88,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "NONPERSON",
+    "sure": 93,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "RESERVE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "HEATS",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "COBBLEDTOGETHER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,56 @@
    "clue": {
     "text": "Fellow being cold more content? That's not right",
     "enumeration": "7"
+   },
+   "solution": "CHAPPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cold",
+       "at": 13,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "That's not",
+         "at": 32,
+         "note": "that's not says something should be absent, so a letter is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "more content",
+         "at": 18,
+         "gives": "HAPPIER",
+         "note": "content here means happy, so more content means happier"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to the claim that a chilly chap is the more satisfied one.",
+     "walkthrough": "'That's not right' sounds like a protest at the claim; 'right' is only the letter to lose.",
+     "definitionFit": "Both are informal words for a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -48,6 +131,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CATCHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grab",
+      "at": 0,
+      "meaning": "to snatch something from where it lies"
+     },
+     {
+      "text": "something on the kitchen table?",
+      "at": 5,
+      "meaning": "a tomato sauce, in a less common spelling and written as one word"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sauce is more familiar with a K and an E; this variant spelling is printed as one word, so the (5,2) fits only 'Grab'.",
+     "definitionFit": "As a phrasal verb it means to seize or snatch, and as a single word it is a variant name for tomato sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grab"
+    }
    }
   },
   {
@@ -71,6 +177,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASKEDFORTROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "took stupid risks maybe",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Drunken",
+       "at": 0,
+       "note": "drunken suggests staggering about, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sot, rude RAF bloke",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An offensive, intoxicated airman behaves recklessly.",
+     "walkthrough": "'Drunken' seems merely to describe the sot, whose letters are part of the anagram.",
+     "definitionFit": "Someone who behaved recklessly was inviting problems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drunken"
+    }
    }
   },
   {
@@ -84,6 +224,47 @@
    "clue": {
     "text": "Vainglory: 'Notice my regal hairstyle!'",
     "enumeration": "9"
+   },
+   "solution": "POMPADOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hairstyle",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Vainglory",
+       "at": 0,
+       "gives": "POMP",
+       "note": "pomp can mean vain display or ostentation"
+      },
+      {
+       "words": "Notice",
+       "at": 12,
+       "gives": "AD",
+       "note": "a notice in a newspaper may be an ad, short for advertisement"
+      },
+      {
+       "words": "my regal",
+       "at": 19,
+       "gives": "OUR",
+       "note": "a monarch using the royal 'we' says our instead of my"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conceited monarch demands that everyone admire the royal hairdo.",
+     "walkthrough": "'Notice' looks like a command to admire, but it is a noun.",
+     "definitionFit": "It is hair swept up high from the forehead, named after a mistress of Louis XV of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Notice"
+    }
    }
   },
   {
@@ -104,10 +285,62 @@
      }
     ]
    },
+   "solution": "EDWIN",
    "group": [
     "4-down",
     "20-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "novel",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Editor",
+         "at": 0,
+         "gives": "ED"
+        },
+        {
+         "words": "cross",
+         "at": 7,
+         "gives": "ROOD",
+         "note": "a rood is a crucifix, especially one in a church"
+        }
+       ]
+      },
+      {
+       "words": "empty rhetoric",
+       "at": 19,
+       "gives": "WIND",
+       "note": "wind is an informal word for pompous, meaningless talk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A publisher's employee is annoyed by the hollow language in a work of fiction.",
+     "walkthrough": "'Cross about' reads as 'annoyed by', but the cross is a crucifix and 'about' means around.",
+     "definitionFit": "This is the short name of Dickens's last, unfinished book, a murder mystery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,6 +353,41 @@
    "clue": {
     "text": "Quiet, gentle movement, shuffle",
     "enumeration": "7"
+   },
+   "solution": "SHAMBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shuffle",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "words": "gentle movement",
+       "at": 7,
+       "gives": "AMBLE",
+       "note": "an amble is an unhurried walk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is moving softly and slowly, perhaps in slippers.",
+     "walkthrough": "'Shuffle' often signals an anagram, but here it is the definition.",
+     "definitionFit": "Each describes walking awkwardly, dragging the feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shuffle"
+    }
    }
   },
   {
@@ -133,6 +401,58 @@
    "clue": {
     "text": "Hampered, having broken leg in London street",
     "enumeration": "9"
+   },
+   "solution": "STRANGLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hampered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "London street",
+       "at": 31,
+       "gives": "STRAND",
+       "note": "the Strand is a well-known street in central London"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 17,
+         "note": "broken means in pieces, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone struggles to get about after a nasty fracture in the capital.",
+     "walkthrough": "The broken leg looks like the cause of the hampering, but it is only three letters to rearrange.",
+     "definitionFit": "Trade held back by red tape, for example, is choked or hampered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leg"
+    }
    }
   },
   {
@@ -146,6 +466,46 @@
    "clue": {
     "text": "Man using an untruth to ensnare female",
     "enumeration": "5"
+   },
+   "solution": "ALFIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to ensnare",
+       "at": 21,
+       "note": "to ensnare is to trap, so one piece is caught inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an untruth",
+       "at": 10,
+       "gives": "ALIE",
+       "note": "an untruth is a lie, with 'a' for 'an'"
+      },
+      {
+       "words": "female",
+       "at": 32,
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deceitful fellow lies to win a woman.",
+     "definitionFit": "It is a male first name, and a 1966 film with this title starred Michael Caine as a womaniser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ensnare"
+    }
    }
   },
   {
@@ -173,6 +533,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIRDSOFAFEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close friends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having gone awry",
+       "at": 32,
+       "note": "awry means askew or amiss, so the letters have ended up out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bothered, affairs",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Intimate companions are upset because their romances have failed.",
+     "walkthrough": "'Bothered' could itself signal an anagram, but here it is part of the letters to be rearranged.",
+     "definitionFit": "The proverb says that such similar people flock together, so they are natural companions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bothered"
+    }
    }
   },
   {
@@ -186,6 +580,42 @@
    "clue": {
     "text": "Understanding some of the innocent entertainment",
     "enumeration": "7"
+   },
+   "solution": "ENTENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understanding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 14,
+       "note": "some of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "innocent entertainment",
+       "at": 26,
+       "gives": "ENTENTE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grasps part of a harmless show.",
+     "walkthrough": "'Understanding' looks like a verb, but it is a noun: an agreement between parties.",
+     "definitionFit": "It is a friendly agreement between countries, such as the one between Britain and France in 1904."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Understanding"
+    }
    }
   },
   {
@@ -217,6 +647,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TAKEMYWORDFORIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's all right, I tell you!",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accept",
+       "at": 0,
+       "gives": "TAKE",
+       "note": "to accept something offered is to take it"
+      },
+      {
+       "words": "your setter's",
+       "at": 7,
+       "gives": "MY",
+       "note": "the setter is speaking, so your setter's means my"
+      },
+      {
+       "words": "'Vermouth'",
+       "at": 21,
+       "gives": "WORDFORIT",
+       "note": "in crosswords 'it' is Italian vermouth, as in gin and it, so the quoted name is a word for 'it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The setter offers you a drink and promises that there is nothing wrong with it.",
+     "walkthrough": "The quotation marks matter: 'Vermouth' is treated as a name for the drink called 'it'.",
+     "definitionFit": "Each is an assurance that the listener should trust the speaker without proof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Vermouth"
+    }
    }
   },
   {
@@ -230,6 +702,40 @@
    "clue": {
     "text": "Why dragon has eaten this water creature",
     "enumeration": "5"
+   },
+   "solution": "HYDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this water creature",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has eaten",
+       "at": 11,
+       "note": "what something has eaten is now inside it, so look within the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Why dragon",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders at a dragon's choice of dinner.",
+     "walkthrough": "The clue reads as a question about a dragon's diet, but only its spelling counts.",
+     "definitionFit": "A small freshwater polyp has this name, as does the many-headed water serpent killed by Hercules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eaten"
+    }
    }
   },
   {
@@ -243,6 +749,29 @@
    "clue": {
     "text": "Nobody an 'animal' or a 'thing'?",
     "enumeration": "9"
+   },
+   "solution": "NONPERSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody",
+      "at": 0,
+      "meaning": "someone of no importance, or whose existence is officially ignored"
+     },
+     {
+      "text": "an 'animal' or a 'thing'?",
+      "at": 7,
+      "meaning": "the category that both belong to: neither is a human being"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The quotation marks point to 'animal' and 'thing' as categories, both of which shut out human beings.",
+     "definitionFit": "Someone treated as not existing is a nobody, and beasts and objects are not human either."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nobody"
+    }
    }
   },
   {
@@ -256,6 +785,60 @@
    "clue": {
     "text": "Governor supporting trick, loveless soul",
     "enumeration": "9"
+   },
+   "solution": "PROCONSUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Governor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "supporting",
+       "at": 9,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "trick",
+       "at": 20,
+       "gives": "CON",
+       "note": "a con is a swindle"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loveless",
+         "at": 27,
+         "note": "love is a score of nil in tennis, so loveless means without the letter that looks like zero"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 36
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in power backs a deception and has no affection in their heart.",
+     "walkthrough": "'Supporting' looks like a placing instruction in a down clue, but this is an across clue and it means 'in favour of'.",
+     "definitionFit": "In ancient Rome this official ruled a province."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loveless"
+    }
    }
   },
   {
@@ -269,6 +852,45 @@
    "clue": {
     "text": "They can be made of the stakes (COD)",
     "enumeration": "9"
+   },
+   "solution": "STOCKADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can be made of the stakes (COD)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be made of",
+       "at": 5,
+       "note": "can be made of says that these letters are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stakes",
+       "at": 24
+      },
+      {
+       "words": "COD",
+       "at": 32
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something can be built from posts, and is paid for when it arrives.",
+     "walkthrough": "The whole clue is also the definition. 'COD' looks like 'cash on delivery' or a dictionary's initials, but it is just three more letters.",
+     "definitionFit": "These are defensive barriers built of upright posts driven into the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "COD"
+    }
    }
   },
   {
@@ -282,6 +904,45 @@
    "clue": {
     "text": "Toy with front removed can be a dangerous weapon",
     "enumeration": "5"
+   },
+   "solution": "RIFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dangerous weapon",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with front removed",
+       "at": 4,
+       "note": "the front of a word is its first letter, which is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Toy",
+       "at": 0,
+       "gives": "TRIFLE",
+       "note": "to toy with something is to trifle with it"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plaything becomes hazardous once its front has come off.",
+     "walkthrough": "'Toy' looks like a plaything, but it is the verb, as in toying with someone's affections.",
+     "definitionFit": "It is a long-barrelled gun fired from the shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Toy"
+    }
    }
   },
   {
@@ -295,6 +956,39 @@
    "clue": {
     "text": "Insensitivity no gushers could manifest",
     "enumeration": "9"
+   },
+   "solution": "ROUGHNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insensitivity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could manifest",
+       "at": 25,
+       "note": "could manifest says that these letters are able to show themselves in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no gushers",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who never enthuse might appear unfeeling.",
+     "definitionFit": "Harsh, ungentle treatment of others shows a lack of feeling for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gushers"
+    }
    }
   },
   {
@@ -308,6 +1002,57 @@
    "clue": {
     "text": "Discourage wild animal going round end of forest",
     "enumeration": "5"
+   },
+   "solution": "DETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discourage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 23,
+       "note": "going round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wild animal",
+       "at": 11,
+       "gives": "DEER",
+       "note": "a deer is an animal that lives wild in woods and on hills"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 35,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "forest",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to put off a beast prowling the edge of the woods.",
+     "definitionFit": "Both mean to put someone off doing something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -321,6 +1066,48 @@
    "clue": {
     "text": "Shortfall here in Paris — one's skilful concealing it",
     "enumeration": "7"
+   },
+   "solution": "DEFICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shortfall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealing it",
+       "at": 40,
+       "note": "concealing means hiding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one's skilful",
+       "at": 26,
+       "gives": "DEFT",
+       "note": "someone skilful is deft"
+      },
+      {
+       "words": "here in Paris",
+       "at": 10,
+       "gives": "ICI",
+       "note": "the French word for here is ici"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Paris office is short of money, and somebody is clever at covering it up.",
+     "walkthrough": "'Here in Paris' looks like the scene of a financial scandal, but it asks for a French word.",
+     "definitionFit": "It is the amount by which money falls short of what is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
    }
   },
   {
@@ -340,6 +1127,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDBUFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incompetent bloke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "past it",
+       "at": 50,
+       "gives": "OLD",
+       "note": "past it is an informal way to say too aged to be useful"
+      },
+      {
+       "words": "one at the end of the line",
+       "at": 19,
+       "gives": "BUFFER",
+       "note": "a buffer is the shock-absorbing stop where a railway track ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeless man has come last in the queue and is no longer up to the job.",
+     "walkthrough": "'The line' is a railway line, and the thing at its end is there to stop trains.",
+     "definitionFit": "This is a British phrase for a fusty, ineffectual man, usually elderly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -353,6 +1176,30 @@
    "clue": {
     "text": "Shyness — try to overcome the fault?",
     "enumeration": "7"
+   },
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shyness",
+      "at": 0,
+      "meaning": "a reluctance to show one's feelings"
+     },
+     {
+      "text": "try to overcome the fault?",
+      "at": 10,
+      "meaning": "in tennis a fault is a failed first delivery, after which the player puts the ball into play again"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The fault' looks like the shyness itself, but it belongs to tennis; for this sense, imagine a hyphen after the first two letters.",
+     "definitionFit": "As a noun it is a reticent manner; read with a hyphen, it is what a tennis player does after a fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fault"
+    }
    }
   },
   {
@@ -366,6 +1213,40 @@
    "clue": {
     "text": "Fickle Rod, on the loose, had fun",
     "enumeration": "9"
+   },
+   "solution": "FROLICKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had fun",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on the loose",
+       "at": 12,
+       "note": "on the loose means running free, so the letters escape their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fickle Rod",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inconstant man named Rod is out on the town, enjoying himself.",
+     "walkthrough": "'Fickle' could signal an anagram itself, but here its letters are needed.",
+     "definitionFit": "Both say that someone played about merrily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fickle"
+    }
    }
   },
   {
@@ -379,6 +1260,62 @@
    "clue": {
     "text": "I may get depressed having lost my dwelling",
     "enumeration": "5"
+   },
+   "solution": "IGLOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dwelling",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "may get",
+       "at": 2,
+       "note": "to get something is to acquire it, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having lost",
+         "at": 20,
+         "note": "what has been lost is no longer there, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "depressed",
+         "at": 10,
+         "gives": "GLOOMY",
+         "note": "someone depressed is gloomy"
+        },
+        {
+         "words": "my",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person fears the misery of becoming homeless.",
+     "walkthrough": "'My dwelling' reads as one phrase, but 'my' belongs to the wordplay and 'dwelling' alone is the definition.",
+     "definitionFit": "It is a dome-shaped Inuit house built from blocks of snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "my"
+    }
    }
   },
   {
@@ -391,7 +1328,8 @@
    "length": 5,
    "clue": {
     "text": "See 4"
-   }
+   },
+   "solution": "DROOD"
   },
   {
    "number": 21,
@@ -404,6 +1342,29 @@
    "clue": {
     "text": "Warms up for the races",
     "enumeration": "5"
+   },
+   "solution": "HEATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warms up",
+      "at": 0,
+      "meaning": "makes or becomes hotter"
+     },
+     {
+      "text": "the races",
+      "at": 13,
+      "meaning": "the preliminary rounds of an athletics event, which decide who reaches the final"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole clue suggests an athlete stretching before the start, but the warming is a rise in temperature.",
+     "definitionFit": "As a verb it means raises the temperature; as a noun it means the qualifying rounds of a sprint, for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Warms"
+    }
    }
   },
   {
@@ -423,6 +1384,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COBBLEDTOGETHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What team did at last?",
+      "at": 0,
+      "meaning": "a last is the foot-shaped block on which a shoemaker works, so this team mended shoes jointly"
+     },
+     {
+      "text": "Assembled in a shambolic sort of way",
+      "at": 23,
+      "meaning": "put in one piece roughly and hastily"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'At last' looks like 'finally', but a last is also a shoemaker's foot-shaped block.",
+     "definitionFit": "Shoe-repairers working as a team would do this, and it also describes something made hurriedly and roughly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "last"
+    }
    }
   },
   {
@@ -436,6 +1421,39 @@
    "clue": {
     "text": "Tom errs badly — it gives one the shakes",
     "enumeration": "7"
+   },
+   "solution": "TREMORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it gives one the shakes",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 9,
+       "note": "badly means in a poor way, so the letters are put in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tom errs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tom's dreadful mistake leaves somebody trembling.",
+     "definitionFit": "They are the involuntary quivers a nervous or ill person has, or the shocks of an earthquake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "errs"
+    }
    }
   },
   {
@@ -449,6 +1467,48 @@
    "clue": {
     "text": "Girl and father plunging into river",
     "enumeration": "7"
+   },
+   "solution": "DESIREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "plunging into",
+       "at": 16,
+       "note": "plunging into means diving inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "river",
+       "at": 30,
+       "gives": "DEE",
+       "note": "the Dee is a river in Scotland, and another flows through Wales to Chester"
+      },
+      {
+       "words": "father",
+       "at": 9,
+       "gives": "SIRE",
+       "note": "a sire is a male parent, especially of a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daughter and her dad take a dip together.",
+     "walkthrough": "'Girl and father' look like a pair of swimmers, but only the father goes into the water.",
+     "definitionFit": "It is a female first name of French origin, meaning 'desired'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Girl"
+    }
    }
   }
  ]
