@@ -312,7 +312,9 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
             continue
         found = {}
         for perm in itertools.permutations(ptrs):
-            got = _label_proof(entries, lead, perm, counted, breaks, mixed) or _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            if not got or got[0] != "count":
+                got = _label_proof(entries, lead, perm, counted, breaks, mixed) or got
             if not got and groups.head_names(lead, perm) and sum(enumeration.counts(_own_count(lead))) in (
                     0, lead["length"], lead["length"] + sum(p["length"] for p in perm)):
                 got = "head", _each_count([lead, *perm])
@@ -563,9 +565,14 @@ def link_heads(puzzle):
 
 
 def label_rows(pid, changed):
-    """File each clue of `changed` ({light: (was, now)}) as a source_clue_wrong row, as the garbled-clue mender files its own."""
-    import mend_garbled_clues
-    mend_garbled_clues.file_rows([(f"{pid}/{i}", was, now, "") for i, (was, now) in changed.items()], lambda _, now: LABEL_WHY)
+    """File each clue of `changed` ({light: (was, now)}) as a source_clue_wrong row, the text first served kept."""
+    import sharded_table
+    import source_rows
+    held = sharded_table.of_puzzle("source_clue_wrong", pid)
+    rows = {f"{pid}/{i}": [held.get(f"{pid}/{i}", [was])[0], now, LABEL_WHY] for i, (was, now) in changed.items()}
+    if rows:
+        sharded_table.update("source_clue_wrong", rows)
+        source_rows.SOURCE_CLUE_WRONG.update({(pid, key.partition("/")[2]): tuple(row) for key, row in rows.items()})
 
 
 #: The evidence of a row that took a label out of a linked clue's words, or gave a clue its run-in end back.
@@ -752,7 +759,8 @@ def main(argv=None):
             continue
         plans = [ordered(puzzle, order.split(","))] if args.order else proposals(puzzle, allow=set(args.allow))
         if args.labels:
-            plans = [p for p in plans if p["kind"] == "label" or (p["kind"] == "head" and p["enumeration"])]
+            plans = [p for p in plans if p["kind"] == "label" or (p["kind"] == "head" and p["enumeration"])
+                     or (p["kind"] == "count" and groups.may_label(by_id[p["leader"]]["clue"]["text"]))]
         for p in plans:
             lead = by_id[p["leader"]]
             print(f"{pid} {' + '.join(p['group'])} ({p['enumeration']}) [{p['kind']}] "
