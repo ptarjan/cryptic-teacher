@@ -739,6 +739,13 @@ blocked = {"dimensions": {"cols": 3, "rows": 3}, "unnumberedRuns": [one(0, 2)], 
     {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 3}]}
 check("a blocked grid lists its unnumbered run of two", None, puzzle_integrity.unnumbered_fault(
     {**blocked, "entries": blocked["entries"] + [{"number": 2, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3}]}))
+# A ring in reading order from its corner: the side through its last square and its first is a run of it too (No 3404).
+RING = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 1)]
+ringed = {"dimensions": {"cols": 3, "rows": 3}, "bars": [".b.", "r+.", "..."], "entries": [],
+          "unnumberedRuns": [{"x": 0, "y": 0, "direction": "down", "length": 3}]}
+for squares, fault in ((RING, None), (RING[:7], "is not listed in unclued")):
+    why = puzzle_integrity.unnumbered_fault({**ringed, "unclued": [{"cells": [{"x": x, "y": y} for x, y in squares]}]})
+    check(f"a side of a ring of {len(squares)}", True, why is None if fault is None else fault in (why or ""))
 check("a blocked grid's blocks and runs pass page_bars", None, f.page_bars(
     {"sides": {(r, c, s): 1.0 for r in range(3) for c in range(3) for s in "rb" if (c < 2 if s == "r" else r < 2)}, "thin": 1.0},
     ["r.#", "...", "..."])[2])

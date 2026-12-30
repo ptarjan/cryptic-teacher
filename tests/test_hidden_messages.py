@@ -81,6 +81,12 @@ bad = copy.deepcopy(MSG); bad[0]["text"] = "IH"
 check("letters out of order", True, problems(puzzle(entries(), bad)))
 un = copy.deepcopy(bad); un[0]["order"] = "unordered"
 check("unordered reads them in any order", False, problems(puzzle(entries(), un)))
+later = copy.deepcopy(bad); later[0]["from"] = "3-across"
+check("`from` reads round from a later clue", False, problems(puzzle(entries(), later)))
+later[0]["from"] = "9-across"
+check("`from` names a clue of the puzzle", True, problems(puzzle(entries(), later)))
+later[0].update({"from": "3-across", "order": "unordered"})
+check("`from` needs clue order", True, problems(puzzle(entries(), later)))
 wrong = entries(); wrong[1]["annotation"]["hiddenLetter"]["letter"] = "A"
 check("omitted letter the blocks do not lack", True, problems(puzzle(wrong, MSG)))
 wrong = entries(); wrong[2]["annotation"]["hiddenLetter"]["letter"] = "T"

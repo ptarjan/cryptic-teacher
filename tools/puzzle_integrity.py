@@ -1438,7 +1438,9 @@ def unnumbered_fault(puzzle):
         grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
     seen = set()
     starts = {(e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"]}
-    unclued = [tuple((c["y"], c["x"]) for c in light.get("cells") or []) for light in puzzle.get("unclued") or []]
+    def closed(light):
+        return light * 2 if len(light) > 3 and sum(abs(a - b) for a, b in zip(light[0], light[-1])) == 1 else light
+    unclued = [closed(tuple((c["y"], c["x"]) for c in light.get("cells") or [])) for light in puzzle.get("unclued") or []]
     for run in runs:
         way, cells = run["direction"], tuple(run_cells(run))
         at = f"unnumberedRuns: {way} from ({run['x']}, {run['y']})"
@@ -1451,7 +1453,8 @@ def unnumbered_fault(puzzle):
         seen.add((way, cells))
         if len(cells) > 2 and cells[0] in starts:
             return f"{at} starts where an entry does, so it has that number"
-        # An unclued light may bend, as a ring round the grid does (Azed 2000): its straight sides are runs of the grid.
+        # An unclued light may bend, as a ring round the grid does (Azed 2000): its straight sides are runs of the grid. One
+        # that closes, its last square beside its first, has a side through the two (`closed`, Listener 3404).
         if len(cells) > 2 and not any(way[i:i + len(cells)] == cells for light in unclued for way in (light, light[::-1])
                                       for i in range(len(light) - len(cells) + 1)):
             return f"{at} is not listed in unclued"

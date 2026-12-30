@@ -48,6 +48,11 @@ both = [{**TWO, "count": 1, "clues": ["1-across", "4-across"]}, {**TWO, "count":
 same("two grants share their clues out", G.over_count(puzzle("1-across", "4-across", grants=both)), [])
 
 same("a true reading has no problem", G.problems(p), [])
+FILLED = {"grants": ["fullSquares"], "count": 2, "words": "TWO SQUARES ARE FILLED"}
+said = {"messages": [{"text": "TWO SQUARES ARE FILLED", "kind": "extra", "order": "clues"}]}
+same("filled squares may be in the message the clues spell", G.problems({**puzzle(grants=[FILLED]), **said}), [])
+same("but not where no message says so", len(G.problems(puzzle(grants=[FILLED]))), 1)
+same("and no other grant may be", len(G.problems({**puzzle(grants=[{**FILLED, "grants": ["noDefinition"]}]), **said})), 1)
 same("words the preamble does not print are refused", len(G.problems(puzzle(grants=[{**TWO, "words": "All clues are undefined"}]))), 1)
 same("a clue the puzzle lacks is refused", len(G.problems(puzzle(grants=[{**TWO, "clues": ["9-down"]}]))), 1)
 same("grants with no preamble are refused", len(G.problems(puzzle(preamble=""))), 1)

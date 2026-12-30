@@ -284,7 +284,9 @@ import { refreshAll } from "./open.js";
     const msgs = (S.P && S.P.messages) || [];
     el.classList.toggle("hidden", !msgs.length || paperHides());
     el.innerHTML = msgs.map((m) => {
-      const givers = S.entries.filter((e) => holderOf(e) === e
+      // `from`: the clue the phrase starts at, read on round to the one before it.
+      const start = Math.max(0, S.entries.findIndex((e) => entryId(e) === m.from));
+      const givers = [...S.entries.slice(start), ...S.entries.slice(0, start)].filter((e) => holderOf(e) === e
         && (!m.direction || e.direction === m.direction)
         && [].concat(m.kind).includes((hiddenLetterOf(e) || {}).kind));
       // A message of several kinds reads both letters of a misprint.

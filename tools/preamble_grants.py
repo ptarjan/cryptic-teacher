@@ -59,6 +59,8 @@ STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS,
 
 #: "Where letters clash, enter both" (Beelzebub 1190): squares take several letters, `count` of them where the preamble
 #: says how many. A fact of the grid, not of a clue (tools/full_squares.py).
+#: The preamble may leave it to the message the clues spell ("Fourteen squares must be filled ...", Listener 3404): this
+#: grant alone may quote the text of one of the puzzle's `messages` instead, which each clue's own letter bears out.
 FULL_SQUARES = "fullSquares"
 
 #: "Surprises are in store" (Listener 4268): a covered clue prints letters to be struck out before it is read, a
@@ -120,6 +122,12 @@ def devilry_problems(puzzle):
 def unread(puzzle):
     """Whether the puzzle holds special instructions nobody has read for grants."""
     return bool(stated(puzzle)) and "preambleGrants" not in puzzle
+
+
+def quoted_message(puzzle, grant):
+    """Whether `grant`, the squares of several letters alone, quotes the text of one of the puzzle's `messages`."""
+    words = " ".join(str(grant.get("words") or "").split())
+    return grant["grants"] == [FULL_SQUARES] and any(words in m["text"] for m in puzzle.get("messages") or [])
 
 
 def covers(grant, eid):
@@ -356,7 +364,7 @@ def problems(puzzle):
     out = []
     for g in grants:
         words = " ".join(str(g.get("words") or "").split())
-        if len(words) < 8 or words not in preamble:
+        if len(words) < 8 or words not in preamble and not quoted_message(puzzle, g):
             out.append(f"preambleGrants: {g.get('words')!r} is not words of the preamble; quote it verbatim")
         out += [f"preambleGrants: {c} is no clue of this puzzle"
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]

@@ -1077,7 +1077,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
             puzzle["definitionSwap"] = definition_swap
         else:
             puzzle.pop("definitionSwap", None)
-    if messages is not None:
+    # One that a grant quotes was filed with the solution, whose filled squares rest on it: it stays.
+    if messages is not None and not any(preamble_grants.quoted_message(puzzle, g) for g in puzzle.get("preambleGrants") or []):
         if messages:
             puzzle["messages"] = messages
         else:

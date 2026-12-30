@@ -260,9 +260,12 @@ def spare_problems(puzzle):
     return out
 
 
-def clue_order(entries):
-    """Entries as the paper lists their clues: across by number, then down."""
-    return sorted(entries, key=lambda e: (e["direction"] != "across", e["number"]))
+def clue_order(entries, start=None):
+    """Entries as the paper lists their clues: across by number, then down; from the clue `start` ("25-down"), where one
+    is named, round to the clue before it."""
+    out = sorted(entries, key=lambda e: (e["direction"] != "across", e["number"]))
+    at = next((i for i, e in enumerate(out) if entry_id(e) == start), 0)
+    return out[at:] + out[:at]
 
 
 def dropped_throughout(whole, left):
@@ -338,7 +341,7 @@ def message_letters(puzzle, msg):
     import groups
     continuations = groups.leader_of(puzzle["entries"])
     got, complete, squares = [], True, set()
-    for e in clue_order(puzzle["entries"]):
+    for e in clue_order(puzzle["entries"], msg.get("from")):
         if entry_id(e) in continuations or e["clue"].get("missing"):
             continue
         if msg.get("direction") and e["direction"] != msg["direction"]:
@@ -438,6 +441,9 @@ def message_problems(puzzle):
         if msg.get("kind") == ALTERATION and msg.get("order") not in ("unordered", "clues"):
             out.append(f"message {msg['text']!r}: alteration letters are read in clue order "
                        f"or in no printed order: give `order` clues or unordered")
+            continue
+        if "from" in msg and (msg.get("order") != "clues" or msg["from"] not in map(entry_id, puzzle["entries"])):
+            out.append(f"message {msg['text']!r}: `from` is the clue its first letter comes from, read on in clue order")
             continue
         if msg.get("printed") and msg.get("kind") != "misprint":
             out.append(f"message {msg['text']!r}: `printed` reads misprints, and it "

@@ -123,7 +123,8 @@ listed one each light's letters are among `holds`, every letter of `holds` is so
 cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `puzzle_integrity`).
 
 - The setter meant it ("Where letters clash, enter both"): `preambleGrants` holds a `fullSquares` item quoting the words, whose
-  `count`, if the preamble says how many squares there are, the list matches. `[]` is a puzzle not solved yet whose preamble says
+  `count`, if the preamble says how many squares there are, the list matches. Where the preamble leaves it to the message its clues
+  spell, the words are that message's (`messages`, Listener 3404: "FOURTEEN SQUARES MUST BE FILLED"). `[]` is a puzzle not solved yet whose preamble says
   so; a write adds it once the preamble is read. A page that prints an answer in halves (`full_squares.halves`) proves which
   squares they are where every crossing agrees and the count matches. Where the preamble leaves the halving to the solver
   (Listener 3354), a person files `halves: true` on the item: the two letters then stand in either order, and no count is
@@ -827,7 +828,8 @@ tree.
   block with no `clueFragment`. The puzzle's `messages` lists each phrase the
   letters spell: `{"text": "SUM TO FINAL", "kind": "omitted", "direction":
   "across", "order": "clues", "placement": "belowGrid"}`. `order` is `clues`
-  (across by number, then down) or `unordered`; `direction` is absent when both
+  (across by number, then down) or `unordered`; `from` ("25-down") is the clue the first letter comes from, where the letters
+  are read round from a later clue than the first (Listener 3404); `direction` is absent when both
   directions spell it; `printed: true` reads a misprint's wrong letters;
   `placement` is absent when the preamble only asks that it be read. `kind` is a list
   when the phrase reads clues of different devices (`["added", "spare", "misprint"]`, Listener 4180: a letter left out
