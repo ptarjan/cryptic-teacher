@@ -182,7 +182,7 @@ for what, name, change, needle in (
         ("words that tell no way round", "pentagon", lambda t, g: t.update(preamble=NO_LIGHTS), "which way a light goes round"),
         ("headings that are not the page's", "pentagon", lambda t, g: g.update(headings=["LEVEL"]), "`headings`"),
         ("a letter with no line", "diamonds", lambda t, g: t["clues"].update(c=clue()), "not the same"),
-        ("a bar on one side of a solid alone", "isometric", lambda t, g: g.update(bars=[[0, 0, 1, 0]]), "as many lights each way"),
+        ("a bar on one side of a solid alone", "isometric", lambda t, g: g.update(bars=[[0, 0, 1, 0], [1, 0, 2, 0]]), "as many lights each way"),
         ("a count no light of the other sides has", "isometric", lambda t, g: t["clues"].update({"2-across": clue(4)}), "no light it may be for"),
         ("a count that is not the light's", "shield", lambda t, g: t["clues"].update({"1-down": clue(4)}), "has 5 cells"),
         ("a light with no clue", "shield", lambda t, g: t["clues"].pop("3-down"), "3-down"),
@@ -208,7 +208,7 @@ for t, g in zip(typed.values(), rows, strict=True):
 body, why = typed_boards.board_puzzle(typed, rows)
 check("a light typed as unclued is one", why is None and len(body["unclued"]) == 1 and faults({**SOURCE, **body}) == [], why)
 # a board typed by its corners, its lights by their cells
-typed, rows = page({"1-across": clue(2)}, "Two halves.", **T, points=[[0, 0], [1, 0], [1, 1], [0, 1]], cells=[{"at": [0, 0], "corners": [0, 1, 3]}, {"at": [1, 1], "corners": [1, 2, 3]}],
+typed, rows = page({"1-across": clue(2)}, "A square is cut in two halves.", **T, points=[[0, 0], [1, 0], [1, 1], [0, 1]], cells=[{"at": [0, 0], "corners": [0, 1, 3]}, {"at": [1, 1], "corners": [1, 2, 3]}],
                    size=[2, 2], lights={"1-across": [[0, 0], [1, 1]]}, numbers={"1": [0, 0]})
 body, why = typed_boards.board_puzzle(typed, rows)
 check("lights may be typed cell by cell", why is None and faults({**SOURCE, **body}) == [], why or faults({**SOURCE, **body}))
