@@ -377,17 +377,21 @@ def guard(root=None):
 
 
 _READ_AT = {}
+#: _read_at's "stood" of a row whose read found a puzzle: whatever its files do since, it is no page never read.
+FOUND = True
 
 
 def _read_at(ledger):
-    """{edition: its latest "readAt"} of `ledger`, only the appended lines parsed (a rewritten file read whole)."""
+    """({edition: its latest "readAt"}, {edition: what its last row's read stands on}) of `ledger`, only the appended lines
+    parsed (a rewritten file read whole). The second holds FOUND for a read that found a puzzle, the "inputs" of one that
+    found none, and nothing for a row never read (a scan alone, or its "inputs" taken away to have it read again)."""
     try:
         st = os.stat(ledger)
     except FileNotFoundError:
-        return {}
-    ino, done, last = _READ_AT.get(ledger, (None, 0, {}))
+        return {}, {}
+    ino, done, last, stood = _READ_AT.get(ledger, (None, 0, {}, {}))
     if ino != st.st_ino or st.st_size < done:
-        done, last = 0, {}
+        done, last, stood = 0, {}, {}
     with io.open(ledger, "rb") as f:
         f.seek(done)
         data = f.read()
@@ -396,10 +400,29 @@ def _read_at(ledger):
         try:
             r = json.loads(line.replace(b"\x00", b""))
             last[r["edition"]] = max(last.get(r["edition"], ""), r.get("readAt") or "")
+            if "inputs" in r:
+                found = r.get("verdicts") or (r.get("scan") or {}).get("puzzles")
+                stood[r["edition"]] = FOUND if found else r["inputs"]
+            else:
+                stood.pop(r["edition"], None)
         except (ValueError, KeyError, TypeError):
             pass
-    _READ_AT[ledger] = (st.st_ino, done + end, last)
-    return last
+    _READ_AT[ledger] = (st.st_ino, done + end, last, stood)
+    return last, stood
+
+
+def never_read_stands(unit, stood, top):
+    """Whether `unit`, planned "never read", is a page its ledger row shows read (`stood`, _read_at's): the planner's own
+    test (file_archive_org_puzzles.emptied) of the files that read was made with. False: it is still to be read, once,
+    for that read's row moves past the plan."""
+    was = stood.get(unit["rel"])
+    if was is None or was is FOUND:
+        return was is FOUND
+    import file_archive_org_puzzles as fa
+    try:
+        return not fa.emptied({"filesHash": was}, fa.input_hash(fa.Path(top) / unit["rel"]))
+    except OSError:  # not copied yet: it waits as before
+        return False
 
 
 #: The readers of the one-page Gale PDFs, by the prefix of their units' names.
@@ -422,7 +445,9 @@ def pdf_done(rel, ledgers):
 
 def saved_plan(plan_file):
     """(scans, reads, fetches) of the saved plan, without the reads a ledger row shows done since it was made,
-    or since the unit's own reread cutoff ("again") where a fix landed later than the plan.
+    or since the unit's own reread cutoff ("again") where a fix landed later than the plan. A page added by hand as
+    "never read" and in truth read before the plan was made is dropped too (never_read_stands): no read could close it, its
+    unit finding nothing due and writing no row (12-30: 211 Sunday Times pages, up to 26 starts each, one a queue restart).
     Read directly: its key holds the cache's folder, which moved; its units name editions only."""
     try:
         with io.open(plan_file) as f:
@@ -432,10 +457,15 @@ def saved_plan(plan_file):
         raise SystemExit(f"CT_LOCAL_MIRROR: no saved plan at {plan_file}, and none is made against a partial copy")
     since = datetime.datetime.fromtimestamp(kept.get("at") or 0, datetime.timezone.utc).isoformat(timespec="seconds")
     top = os.path.join(os.environ["CT_DOWNLOADS"], EDITIONS)
-    done = {name: _read_at(os.path.join(top, name)) for name in ("filed.jsonl", "filed-gale.jsonl")}
+    rows = {name: _read_at(os.path.join(top, name)) for name in ("filed.jsonl", "filed-gale.jsonl")}
+    done, stood = ({name: both[i] for name, both in rows.items()} for i in (0, 1))
+
+    def ledger(u):
+        return "filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"
     left = [u for u in reads
-            if done["filed-gale.jsonl" if u.get("paper") == "gale" else "filed.jsonl"].get(u["rel"], "")
-            <= max(since, u.get("again") or "")]
+            if done[ledger(u)].get(u["rel"], "")
+            <= max(since, u.get("again") or "")
+            and not (u.get("reason") == "never read" and not u.get("again") and never_read_stands(u, stood[ledger(u)], top))]
     # The queue starts over from this plan at each code change (12-25: every ~30 min): 128 finished PDFs were read 4-5 times.
     ledgers = {}
     # A page added to the saved plan by hand never met edition_queue's own filter: one from before cryptics files nothing.

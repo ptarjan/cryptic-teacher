@@ -1,0 +1,20 @@
+"""A lone letter of a clue that is all symbols (a letter-and-number pair, a sum) is the print's."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import _calls
+import file_held_copies
+import ocr_clues
+
+
+def test_symbol_clues():
+    for text in ("(j, 2)", "2w + 6x + z + 2", "4z - (x + y/2 - 6)", "2w \u2014 y \u2014 z \u2014 3"):
+        assert set(ocr_clues.lone_printed(text)) == set(text.split())
+        assert not [t for t, why in ocr_clues.suspect(text, printed=file_held_copies.odd_alike(text)) if why == "a stray letter"]
+    for text in ("round t the heart", "new t (5)", "Find the value x"):
+        assert not ocr_clues.symbolic(text)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

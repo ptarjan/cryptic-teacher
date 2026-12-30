@@ -2604,7 +2604,7 @@ def test_a_tls_page_takes_number_and_date_from_its_citation_and_a_stand_in_is_ne
     gts = SimpleNamespace(gi=SimpleNamespace(images=images), cite_of=lambda cite: cited[0],
                           page_grid=lambda img, gpath: ((0, 0, 1, 1), None, "grid unread"),
                           jr=SimpleNamespace(DOC_ID=re.compile(r"EX\d+")))
-    fa = SimpleNamespace(build=build)
+    fa = SimpleNamespace(build=build, held_dates=lambda series: {})
     with tempfile.TemporaryDirectory() as tmp:
         stand_in = Path(tmp) / "GALE_EX2.pdf"
         stand_in.symlink_to(Path(tmp) / ".not-copied")
@@ -3893,9 +3893,9 @@ def test_a_preamble_is_filed_whole_or_held():
     assert boilerplate.strip(prize) == "Twenty-one is the theme."
     assert typed.cut_preamble(prize, "Twenty-one is the theme.") is None
     # the write gate itself: a write that leaves a sentence out holds the page
-    def cutting(path, puzzle, **kw):
-        puzzle["preamble"] = "Twenty-one is the theme."
-    with mock.patch.object(puzzle_write, "write_puzzle_file", cutting), \
+    def cutting(path, puzzle, **kw):  # the writer mends a copy: the caller's puzzle keeps its words
+        return {**puzzle, "preamble": "Twenty-one is the theme."}
+    with mock.patch.object(puzzle_write, "prepared", cutting), \
             mock.patch.object(scan_queue, "file_puzzle", lambda write, tool, path, puzzle, verdict: write(path, puzzle) or True):
         result, wrote = typed.write_checked("test", "listener", {"number": 999999, "date": "2999-01-01",
                                                                  "preamble": whole, "entries": []}, False, {})
@@ -4094,6 +4094,23 @@ def test_two_clues_on_one_number_may_chain_their_labels_and_turn_the_light_round
     for wrong in ({**light, "label": "16R-57"}, {**light, "number": 17},
                   {**light, "alsoLeads": [{**light["alsoLeads"][0], "label": "16"}]}):
         assert puzzle_integrity.also_label_faults({"entries": [wrong]}), wrong
+
+
+def test_a_clue_typed_under_the_wrong_heading_moves_to_its_list():
+    """No 599: one reader typed the foot of the down list across; the other reader and a closer look read it down."""
+    clue = {"36-down": ("One of his fancies", "6")}
+    readings = {"opus": dict(clue), "sonnet": {"36-across": ("One of his fancies", "6")}}
+    assert typed.relisted(readings, {"look": dict(clue)})["sonnet"] == clue
+    assert typed.relisted(readings, {}) == readings, "never without a look"
+    assert typed.relisted(readings, {"look": {"36-down": ("Other words", "6")}}) == readings
+
+
+def test_a_message_diagonal_explains_its_end_numbers():
+    """No 940: "1-84, 14-80" are the grid's diagonals; 7-82 runs down, so the preamble's pair explains no number there."""
+    at = {1: (0, 0), 14: (0, 14), 80: (14, 0), 84: (14, 14), 7: (0, 7), 82: (14, 7)}
+    said = "1-84, 14-80, 7-82 carry a message to the solver"
+    assert typed.marker_numbers(said, at) == {1, 84, 14, 80}
+    assert typed.marker_numbers(said.replace("carry a message", "are easy"), at) == set()
 
 
 if __name__ == "__main__":

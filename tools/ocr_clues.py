@@ -3787,6 +3787,11 @@ def bled(text, printed=()):
         return f"holds the page's text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
     m = HEADING_IN.search(text)
     if m:
+        import source_rows  # lazy, as above
+        # a word a setter set in capitals ("KEEP IT DOWN!", No 4201): the clue's own where it was seen printed
+        if source_rows.seen_print(text):
+            m = None
+    if m:
         return f"holds a list's heading: {text[max(0, m.start() - 12):m.end() + 12].strip()!r}"
     m = PUZZLE_HEADING.search(text)
     if m:
@@ -4805,6 +4810,8 @@ def strays(text):
         nxt = bare[k + 1].lower() if k + 1 < len(raw) else ""
         if (s, nxt) in LETTER_PAIRS or (prev, s) in LETTER_PAIRS or prev in NAMES_LETTER:
             continue
+        if s == "s" and k and re.search(r"[—–]{2,}$", raw[k - 1]):
+            continue  # "Two —— s": the plural of the word the blank stands for (Listener 892)
         if s == "x" and FIGURE.fullmatch(prev) and FIGURE.fullmatch(nxt):
             continue  # TIMES_SIGN: "500 x 500 sheets", "3 x 3": the multiplication sign set between two figures, no worn letter
         out.append((k, "a stray letter"))
@@ -4823,12 +4830,25 @@ EARLIER_REPEAT = "an earlier word repeated inside the clue"
 EQUATION_SIGNS = frozenset("+=")
 
 
+#: A clue that is a letter and a number in brackets, "(j, 2)": the letter is the puzzle's symbol, its case its own.
+LETTER_PAIR = re.compile(r"\(\s*[A-Za-z]\s*,\s*\d{1,2}\s*\)")
+
+
+def symbolic(text):
+    """Whether clue `text` is all symbols: a letter-and-number pair ("(j, 2)"), or a sum of figures and letters
+    ("2w + 6x + z + 2"): no word longer than a product of three letters, an operator, and a figure or a "+"."""
+    text = (text or "").strip()
+    return bool(LETTER_PAIR.fullmatch(text) or re.fullmatch(r"[0-9A-Za-z+\u2212\u2013\u2014\u00d7/=()\- ]+", text)
+                and not re.search(r"[A-Za-z]{4}", text) and re.search(r"[+=\u00d7/]| [\u2212\u2013\u2014-] ", text)
+                and re.search(r"[0-9+]", text))
+
+
 def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
     "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"). So too a letter at a place that names
-    letters (letter_named). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
+    letters (letter_named). Every token of a clue that is all symbols (symbolic). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
     if source_rows.seen_print(text):
@@ -4850,6 +4870,8 @@ def lone_printed(text):
     def in_equation(i):
         return bool({*raw[max(i - 1, 0):i], *raw[i + 1:i + 2]} & EQUATION_SIGNS)
     out |= {t for t in raw if len(t) == 1 and t.islower() and all(in_equation(i) for i, u in enumerate(raw) if u == t)}
+    if symbolic(text):
+        return set(raw)
     named = letter_named(raw)
     return out | {raw[k] for k in named if all(i in named for i, u in enumerate(raw) if u == raw[k])}
 

@@ -197,6 +197,8 @@ def disagrees(clue, totals=()):
     total = sum(counts(m.group(1)))
     if total > JUNK_LIMIT or total in _own(clue, totals):
         return None
+    if before.strip().lower() == "see" and m.group(1).strip().isdigit():
+        return None  # "See (41).": a bracketed number after "See" that fills no light is a pointer to it (Listener 279)
     return m.group(1)
 
 

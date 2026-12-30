@@ -124,8 +124,12 @@ ENTERED = re.compile(r"\bbefore\s+(?:entry\b|being\s+(?:put|entered)\s+in(?:to)?
 CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
 #: What the setter did to the clues as a set is the puzzle's rule too: "the definitions in these clues have been modified"
 #: (Listener 3695), digits "replaced by underscores" (3802). A correction names its clue, or the new words.
+#: So is any sentence naming no number and speaking of "these clues" or "some or all of the" clues, and "Each of the
+#: 13 items of food or drink is clued (in italics) by ..." (2368).
 SET_RULE = re.compile(r"\bdefinitions in (?:these|those|the|all|most|some) clues have been (?:" + FIXED + r")\b"
-                      r"|\breplaced by (?:underscores|dashes|asterisks|dots|blanks)\b", re.I)
+                      r"|\breplaced by (?:underscores|dashes|asterisks|dots|blanks)\b"
+                      r"|\beach of\b[^.]*\bclued\b"
+                      r"|\A(?!\D*\d)[\s\S]*\b(?:these clues|some or all of the)\b", re.I)
 
 
 def _corrects(sentence):
@@ -462,7 +466,8 @@ def find(preamble):
     # An italics note names the clue it fixes (_italic acts on no other): a
     # special's "eight clues in italics must be encoded" is an instruction.
     found += [s for s in _sentences(text)
-              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or _corrects(s)]
+              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) and not SET_RULE.search(s)
+              or _corrects(s)]
     return found
 
 
@@ -487,6 +492,9 @@ def apply(puzzle):
     kept = []
     for sentence in _sentences(text):
         bare = sentence.strip()
+        if SET_RULE.search(bare):
+            kept.append(bare)
+            continue
         if ITALIC.search(bare) and not ITALIC_COUNT.search(bare) and _italic(puzzle, bare, unresolved):
             continue
         if _corrects(bare):

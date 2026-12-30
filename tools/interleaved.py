@@ -39,6 +39,8 @@ _COUNT_THEN_WORDS = re.compile(r"\((?:\d{1,2}(?:[,\-\s]+\d{1,2})*|(?:one|two|thr
 _COUNT_WITH_WORDS = re.compile(r"\((?:[^()\s]+\s+){3,}words?\)"
                                r"|[.?!]\s+\d{1,2}\s+(?!(?:Across|Down|across|down)\b)[A-Z][a-z]")
 _LEADING_COUNT = re.compile(r"^\(\d{1,2}\)\s+")
+#: A count in words the print sets before its clue ("(two words) Listen to the music"): a note, not a line run in.
+_LEADING_WORDS_NOTE = re.compile(r"^\((?:one|two|three|four|five|six|seven|eight|nine|ten) words?\)\s+", re.I)
 _STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
 
 
@@ -110,7 +112,7 @@ def interleaved_clues(texts, pid=None, repeats=()):
     out = {}
     for k, text in texts.items():
         for o in () if k in printed else texts:
-            if o == k or k in repeats and o in repeats:
+            if o == k or k in repeats and o in repeats or source_rows.no_clue_to_lose(texts[o] or ""):
                 continue
             if why := holds(toks[k], toks[o], o):
                 out[k] = why
@@ -118,6 +120,7 @@ def interleaved_clues(texts, pid=None, repeats=()):
         else:
             # a count opening a clue seen printed is a reference the paper set there ("(13) Cat and rabbit")
             body = _LEADING_COUNT.sub("", text) if text and source_rows.seen_print(text) else text or ""
+            body = _LEADING_WORDS_NOTE.sub("", body)
             m = _STRAY_MARK.search(body) or _COUNT_THEN_WORDS.search(body) or _COUNT_WITH_WORDS.search(body)
             if m:
                 out[k] = f"holds a column's line past its count or a stray mark: {body[max(0, m.start() - 8):m.end() + 8].strip()!r}"

@@ -121,6 +121,7 @@ import os
 import re
 import tempfile
 import traceback
+import unicodedata
 from pathlib import Path
 
 import byline
@@ -497,6 +498,22 @@ def slip_mended(text):
     return None if held_copies.words(now) == held_copies.words(text) else f"a mend would make it {now!r}"
 
 
+def relisted(readings, looks):
+    """`readings` with a clue one reader typed under the wrong heading moved to the other list, where every other reader and
+    a closer look read those words and that count under its number there (No 599: the foot of the down list typed across)."""
+    out = {n: dict(said) for n, said in readings.items()}
+    for name, said in readings.items():
+        others = [o for n, o in readings.items() if n != name]
+        for light, v in said.items():
+            number, direction = light.split("-")
+            there = f"{number}-{'down' if direction == 'across' else 'across'}"
+            alike = lambda o: o and o[1] == v[1] and same_words(unlabelled(there, o[0])[0], unlabelled(there, v[0])[0])
+            if others and v[0].strip() and there not in said and not any(light in o for o in (*others, *looks.values())) \
+                    and all(alike(o.get(there)) for o in others) and any(alike(o.get(there)) for o in looks.values()):
+                out[name][there] = out[name].pop(light)
+    return out
+
+
 def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False, witness=None):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -520,6 +537,7 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
     looks, readings = ({n: {k: one_spelling(v) for k, v in said.items()} for n, said in of.items()}
                        for of in (looks, readings))
     own = {k: one_spelling(v) for k, v in own.items()}
+    readings = relisted(readings, looks)
     letters = side_letters([*readings.values(), *looks.values()])
 
     def ours(light, said):
@@ -1242,6 +1260,23 @@ def lengths_of(rows):
 ISOLATED = re.compile(r"\bisolated\s+(?:cells?|squares?)\b", re.IGNORECASE)
 
 
+#: A preamble that says the lights run no usual way, so the finished diagram has nothing to bar: knight's moves (Listener
+#: 1590), the code square (3473), directions the solver must work out (3196), circles and the like. A preamble that only
+#: leaves the bars to the solver ("enter bars", "bars need not be added") does not count: its solution has bars, so a
+#: typed grid without them gives wrong lights (4145, 4222, 4323).
+BARS_LEFT_OUT = re.compile(r"\bknight's\s+moves?\b|\bthe\s+grid\s+is\s+the\s+code\s+square\b|\bwork\s+out\s+the\s+directions\b"
+                           r"|\bentered\s+individual|\bstraight\s+lines\b|\b(?:outer|inner|second|third)(?:most)?\s+circle\b"
+                           r"|\bsnakes\s+through\b", re.IGNORECASE)
+
+
+def next_to_unmarked(rows, preamble=None):
+    """Whether the typed barred grid `rows` carries at most three bars or blocks and the `preamble` does not say the
+    lights run no usual way: a diagram typed blank, every light its full width or height. A grid of under 49 squares
+    needs no more marks than that."""
+    cells = [cell for row in rows for cell in row]
+    return len(cells) >= 49 and sum(cell != "." for cell in cells) <= 3 and not BARS_LEFT_OUT.search(preamble or "")
+
+
 def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     """Why a typed barred grid does not fit the typed `clues` ({light: (text, count)}), or None: each on a light, each
     count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or they are exactly the `boxed`; two of
@@ -1259,6 +1294,8 @@ def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     lone = set(boxed) - {c for cells in pairs.values() for c in cells}
     if {tuple(c) for c in fgl.unlit(rows)} != lone and not ISOLATED.search(preamble or ""):
         return "the open cells of the typed grid in no light are not the squares seen boxed in"
+    if next_to_unmarked(rows, preamble):
+        return "the typed grid has next to no bar or block and the preamble does not say the page leaves them out"
     return fgl.stray_bar(rows)
 
 
@@ -1397,16 +1434,26 @@ def numbers_of(path):
 #: Numbers joined by dashes ("6-30-1-51"): the squares a preamble names a diagonal by.
 NUMBER_CHAIN = re.compile(r"(?<![\w(])\d+(?:\s*[-–—]\s*\d+)+(?![\w)])")
 
+#: Lines named by the numbers at their two ends, which the preamble says hold a message.
+MESSAGE_LINES = re.compile(r"\b(\d+[-–—]\d+(?:(?:,| and| &) \d+[-–—]\d+)*) (?:carry|give|contain|spell) a message\b", re.I)
+
 
 def marker_numbers(preamble, printed):
     """The numbers of `printed` that a sentence of `preamble` speaking of diagonals names squares by, in a chain of
-    printed numbers joined by dashes: the page prints such a number in a square that starts no light."""
+    printed numbers joined by dashes: the page prints such a number in a square that starts no light. So are the ends of a
+    diagonal it says carries a message, named by its two end numbers (`printed`: {number: square})."""
     text = " ".join(str(preamble or "").split())
     out = set()
     for m in re.finditer(r"\bdiagonals?\b", text, re.IGNORECASE):
         for chain in NUMBER_CHAIN.findall(sentence_of(text, m.start(), m.end())):
             if (named := {int(n) for n in re.findall(r"\d+", chain)}) <= set(printed):
                 out |= named
+    # "1-84, 14-80 carry a message to the solver" (No 940): two numbers joined are a diagonal where their squares are its ends
+    for m in MESSAGE_LINES.finditer(text):
+        for a, b in re.findall(r"(\d+)[-–—](\d+)", m.group(1)):
+            ends = [printed.get(int(n)) for n in (a, b)] if isinstance(printed, dict) else [None, None]
+            if all(ends) and abs(ends[0][0] - ends[1][0]) == abs(ends[0][1] - ends[1][1]) > 0:
+                out |= {int(a), int(b)}
     return out
 
 
@@ -3234,9 +3281,25 @@ def ledger_pages(fa, pids):
     return out
 
 
+def tls_numbered(fa, cited, number, day, held):
+    """Whether the TLS page cited `cited` (number, date), of day `day` ("": none told), is No `number`, the number read on
+    the page: the citation is Gale's typing (tls-629's says 639), so where it gives another number the page's stands if the
+    filed numbers either side of its date run unbroken, one a week, to it (`held`: {number: date})."""
+    if day not in ("", cited[1].isoformat()):
+        return False
+    if cited[0] == number:
+        return True
+    # the TLS is weekly (fa.implied counts a daily paper's issues): the filed neighbours either side run a number a week
+    before = max(((d, n) for n, d in held.items() if d < cited[1]), default=None)
+    after = min(((d, n) for n, d in held.items() if d > cited[1]), default=None)
+    if not before or not after or (after[0] - before[0]).days != 7 * (after[1] - before[1]):
+        return False
+    return (cited[1] - before[0]).days == 7 * (number - before[1])
+
+
 def tls_copy(gts, fa, path, number, day, typed, clues=None):
     """(copy, None) of a TLS page's saved one-page Gale PDF `path`, every clue unread, or (None, why): the number and date
-    are its citation's, and the typed grid must be our reader's picture of the page's (typed_grid; `day` "": none told).
+    are its citation's (the page's own number: tls_numbered), and the typed grid must be our reader's picture of the page's (typed_grid; `day` "": none told).
     A link to .not-copied stands in for a scan not yet on this machine: it is told by its target, never opened."""
     if path.is_symlink() and path.readlink().name == saved_scans.PLACEHOLDER:
         return None, "held: the page's PDF is not copied to this machine"
@@ -3244,7 +3307,7 @@ def tls_copy(gts, fa, path, number, day, typed, clues=None):
     cited = gts.cite_of(cite)
     if not cited or cited[0] is None:
         return None, "gate: no TLS citation with a number on the page"
-    if cited[0] != number or day not in ("", cited[1].isoformat()):
+    if not tls_numbered(fa, cited, number, day, fa.held_dates("tls")):
         return None, f"gate: number and date disagree: the page is cited as No {cited[0]} of {cited[1]}"
     with tempfile.TemporaryDirectory() as tmp:
         _, ours, unread = gts.page_grid(img, Path(tmp) / "grid.png")
@@ -3583,7 +3646,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
     import scan_queue
     from fetch_puzzle import puzzle_path
-    from puzzle_write import write_puzzle_file
+    from puzzle_write import prepared, write_puzzle_file
     path, day = puzzle_path(series, puzzle["number"]), str(puzzle["date"])[:10]
     if path.exists() and not replace:
         return "already filed", None
@@ -3594,14 +3657,14 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         return f"held: {why}", None
     verdict, seen = {}, []
 
-    def dry(path, puzzle, **kw):
-        seen[:] = [puzzle]
-        return write_puzzle_file(path, puzzle, dry_run=True, **kw)
+    def dry(path, puzzle, **kw):  # a dry write_puzzle_file that keeps the puzzle prepared to be written
+        seen[:] = [puzzle, prepared(path, puzzle, dry_run=True, **kw)]
+        return path
     if not scan_queue.file_puzzle(dry, tool, path, copy.deepcopy(puzzle), verdict):
         return "gate: " + str(verdict.get("refusedWrite") or verdict.get("writeFailed"))[:300], None
     if lost := reworded(seen[0], {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}):
         return f"held: the write would change the typed words of {lost}", None
-    if cut := cut_preamble(puzzle.get("preamble"), seen[0].get("preamble")):
+    if cut := cut_preamble(puzzle.get("preamble"), seen[1].get("preamble")):
         return f"held: the write would leave out of the preamble: {'; '.join(repr(s[:160]) for s in cut)}", None
     if file:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -4084,6 +4147,12 @@ def loose_notice(text):
     return False
 
 
+def underscores_in(text):
+    """`text` with an italic's closing underscore inside the punctuation before it, "_Fable._" as "_Fable_.": one print,
+    typed either way (Listener 3783)."""
+    return re.sub(r"(?<=\w)([.,;:!?]+)_(?!\w)", r"_\1", text or "")
+
+
 def preamble_of(own, notes, looks=None):
     """(the preamble to file or None, a remark or None): the one of `notes` ({reader: text}) and our reading's `own` two
     readings agree on word for word (gale_preamble.vote), as our own reader files one; else our own. A closer look's
@@ -4097,12 +4166,12 @@ def preamble_of(own, notes, looks=None):
     said = without_notice({n: quotes.straight(t) for n, t in notes.items() if not UNREAD.search(t)})
     if not said:
         return own, None if own or not notes else "the preamble is not filed: no reading of it is whole"
-    texts = [*said.values(), *([own] if own else [])]
+    texts = [underscores_in(t) for t in (*said.values(), *([own] if own else []))]
     got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
     if got and (loose_notice(got) or len(got.split()) < gale_preamble.MIN_WORDS):
         got = None
     if got:  # in the quote marks of the reading that has it whole
-        return next((t for t in (own, *notes.values()) if t and quotes.straight(t) == quotes.straight(got)), got), None
+        return next((t for t in (own, *notes.values()) if t and underscores_in(quotes.straight(t)) == underscores_in(quotes.straight(got))), got), None
     return own, "the preamble is not filed: its readings differ, one alone, or it holds the prize notice" if not own else None
 
 
@@ -4163,6 +4232,16 @@ def replaced_preamble(own, said, looked):
     return preamble, unfiled_preamble(preamble, said, list(looked.values()))
 
 
+def paired_head(light, filed):
+    """The clue of `filed` ({light: text}) that `light`'s "See N" points at where that clue's PAIR_LABEL names them both
+    (paired_clues), whose marks are then this light's too; else ""."""
+    if not (m := POINTER.fullmatch(filed.get(light) or "")):
+        return ""
+    head = filed.get(f"{int(m.group(1))}-{light.split('-')[1]}") or ""
+    label = PAIR_LABEL.match(head)
+    return head if label and light.split("-")[0] in (str(int(n)) for n in label.group(1, 2)) else ""
+
+
 def lost_print(puzzle, typings, preamble):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
@@ -4182,7 +4261,7 @@ def lost_print(puzzle, typings, preamble):
             if light not in filed:
                 if words and not any(words in t for t in everywhere):
                     lines.add(light)
-            elif marks_said(text) - marks_said(f"{names[light]} {filed[light]}"):
+            elif marks_said(text) - marks_said(f"{names[light]} {filed[light]} {paired_head(light, filed)}"):
                 marks.add(light)
     why = [f"{name} {sorted(found)}" for name, found in (("marks or labels not carried on", marks),
                                                          ("typed lines filed nowhere:", lines),
@@ -4285,6 +4364,24 @@ def pointed_way(head, tail, clues):
     return other if tail not in clues and said and said.group(1) == head.split("-")[0] else tail
 
 
+GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+
+
+def greek_alike(laid, readings):
+    """Keep in `asPrinted` each word of a clue of `laid` in Greek letters that two readers of `readings` ({reader:
+    {light: (text, count)}}) typed with the same letters: no English list can check it (Listener 100). Breathings and
+    accents, which readers set apart, are no letters."""
+    def letters(word):
+        return "".join(c for c in unicodedata.normalize("NFD", word).casefold() if c.isalpha() and GREEK.match(c))
+
+    for light, clue in laid.items():
+        typed = [{letters(w) for w in said[light][0].split()} for said in readings.values() if light in said]
+        kept = [w for w in clue["text"].split() if GREEK.search(w) and letters(w)
+                and sum(letters(w) in words for words in typed) > 1]
+        if kept:
+            clue["asPrinted"] = [*clue.get("asPrinted", ()), *kept]
+
+
 def listener_reading(reading, clues, alike, cells=None, alone=()):
     """Our stored `reading` with the typed clues for its own. A linked clue ("9,12") is typed under its first number: where our
     reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for.
@@ -4352,11 +4449,20 @@ def resolved_tails(head, clues, cells):
         ways = [LETTERED.get(letter, head.split("-")[1])] if letter else ["across", "down"]
         got = [k for way in ways if (k := f"{int(number)}-{way}") in cells and k != head]
         if len(got) > 1:
-            got = [k for k in got if not (t := clues.get(k, ("",))[0].strip()) or POINTER.fullmatch(t)]
+            got = points_back(head, got, clues) or [k for k in got
+                                                   if not (t := clues.get(k, ("",))[0].strip()) or POINTER.fullmatch(t)]
         if len(got) != 1 or got[0] in out:
             return None
         out.append(got[0])
     return out
+
+
+def points_back(head, lights, clues):
+    """[the light] the one of `lights` whose own typed line is "See" `head`'s number, or []: "(33, 29)" across with
+    "29. See 33." among the downs runs into 29 down, whichever way the head goes (Listener 369)."""
+    back = [k for k in lights if k != head and (m := POINTER.fullmatch(clues.get(k, ("",))[0].strip()))
+            and m.group(1) == head.split("-")[0]]
+    return back if len(back) == 1 else []
 
 
 def label_tails(laid, own, clues, cells):
@@ -4426,7 +4532,8 @@ def unlisted_tails(head, clues, cells):
     out = []
     for number, letter in re.findall(r"(\d+)([ADUBR]?)", LABEL.match(clues[head][0]).group(1))[1:]:
         ways = [LETTERED.get(letter, way)] if letter else [way, "down" if way == "across" else "across"]
-        light = next((k for w in ways if (k := f"{int(number)}-{w}") in cells), None)
+        got = [k for w in ways if (k := f"{int(number)}-{w}") in cells]
+        light = next(iter(points_back(head, got, clues) or got), None)
         own = light in clues and not ((m := POINTER.fullmatch(clues[light][0].strip())) and m.group(1) == head.split("-")[0])
         if light is None or own or light == head or light in out:
             return None
@@ -4523,6 +4630,29 @@ def link_groups(copy_, clues):
             way = "" if tail.split("-")[1] == direction else f" {direction}"
             by_id[tail]["clue"] = {"text": f"See {number}{way}"}
     return laid, groups
+
+
+#: A bracket label naming two lights of one list for one clue: "(36 and 37 rev.)", "(5 & 9)".
+PAIR_LABEL = re.compile(r"^\(\s*(\d{1,2})\s*(?:and\b|&)\s*(\d{1,2})(?:\s+rev\.?)?\s*\)\s*")
+
+
+def paired_clues(clues):
+    """`clues` ({light: (text, count)}) with a clue the page prints once under a PAIR_LABEL, typed on both its lights, on
+    the first of them (label kept) and "See N" on the second: No 233's "(36 and 37 rev.) ..." on 36 and 37 down."""
+    out = dict(clues)
+    for light, (text, count) in clues.items():
+        if not (m := PAIR_LABEL.match(text or "")):
+            continue
+        way = light.split("-")[1]
+        first, second = (f"{int(n)}-{way}" for n in m.group(1, 2))
+        other = second if light == first else first
+        if light not in (first, second) or first == second or other not in clues:
+            continue
+        said = clues[other][0] or ""
+        if held_copies.words(PAIR_LABEL.sub("", said)) == held_copies.words(text[m.end():]):
+            out[first] = text, clues[first][1]
+            out[second] = f"See {int(m.group(1))}", clues[second][1]
+    return out
 
 
 def link_labels(copy_, clues):
@@ -4743,6 +4873,15 @@ def seen_rows(path=UNCLUED_SEEN):
     return dict(out)
 
 
+def looked_twice(path=UNCLUED_SEEN):
+    """The pages every one of whose UNCLUED_SEEN rows names two different whole-page looks ("who; who" in `looked`)."""
+    looks = collections.defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
+        page, _, _, _, who = line.split("\t")[:5]
+        looks[page].append(len({w.split(",")[0].strip() for w in who.split(";") if w.strip()}) >= 2)
+    return {page for page, two in looks.items() if all(two)}
+
+
 def own_lights(pid, own, path=UNCLUED_SEEN):
     """The lights our reading (`own`, {light: (text, count)}) has words on, but for one whose UNCLUED_SEEN row gives those
     very words as another puzzle's on the page (`elsewhere`): our reader took No 4268's 14 and 17 across from the times2
@@ -4885,9 +5024,13 @@ def unclued_listed(page):
     "unclued", each reader typed it so, and any count it states is the rows' and runs' together. 2: each of two readers
     looked for each and saw no clue, and for no light another typed one for. 5: each row names the clue numbers its
     direction's typed list runs from and to, and none of our words are on its light. A preamble that does not say "unclued"
-    serves in 1 where it names every row's light by number (names_every)."""
+    serves in 1 where it names every row's light by number (names_every). Where two different readers' looks at the
+    whole page stand behind every row (`twice`, looked_twice), the preamble need do neither and no reader's blanks are
+    asked for."""
     said, filed, left = page["preambles"], page["preamble"], set(page["seen"])
-    if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) or names_every(p, left) for p in (filed, *said)):
+    twice = page.get("twice")
+    if not filed or len(said) < 2 or not (
+            twice or all(SAYS_UNCLUED.search(p) or names_every(p, left) for p in (filed, *said))):
         return None, "the preamble to file, and two readers' of it, must say unclued or name every such light"
     if any(held_copies.words(p) != held_copies.words(filed) for p in said):
         return None, "the readers' preambles differ"
@@ -4899,7 +5042,7 @@ def unclued_listed(page):
         return None, "one reader"
     typed = set().union(*(lines for lines, _ in page["readers"].values()))
     for name, (lines, looked) in sorted(page["readers"].items()):
-        if unconfirmed := sorted(k for k in left if k in lines or not (looked is True or k in (looked or ()))):
+        if unconfirmed := sorted(k for k in left if k in lines or not (twice or looked is True or k in (looked or ()))):
             return None, f"{name} did not look and see no clue for {unconfirmed}"
         if differ := sorted((typed if looked is True else typed & (looked or set())) - lines):
             return None, f"{name} saw no clue for lights another reader typed one for: {differ}"
@@ -6470,6 +6613,7 @@ def main(argv=None):
 
     typed_by = {}  # {a Nation page: its readings, their labels in (settled drops those)}
 
+    read_by = {}  # {page: {reader: its lines}}, as settle() weighed them, for greek_alike
     def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
@@ -6515,6 +6659,7 @@ def main(argv=None):
             if why := needs_look(text) or slip_mended(text):
                 source_rows.see_print(pid, light, text, f"a reader and a closer look at the clue typed it alike ({why})")
                 witnessed.setdefault(pid, {})[text] = why
+        read_by[pid] = readings
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted, witness)
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
@@ -6640,7 +6785,7 @@ def main(argv=None):
             clues = {light if k == printed else k: v for k, v in clues.items()}
             by = renumbered({"clueNumber": {"printed": printed, "light": light}}, by)
             alike = {light if k == printed else k for k in alike}
-        clues = dash_counts(clues)
+        clues = paired_clues(dash_counts(clues))
         clues, groups = link_groups(copy_, clues)
         if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
@@ -7032,6 +7177,7 @@ def main(argv=None):
             if not (got := settle(pid, own, prints, alone)):
                 return
         clues, by, alike, readers = got
+        clues = paired_clues(clues)
         second = second_clues(pid, taken) if taken else {}
         if second is None:
             return
@@ -7065,6 +7211,7 @@ def main(argv=None):
         cells = typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
+        greek_alike(laid["clues"], read_by[pid])
         if why := silent_partners(told.get("groups") or (), told.get("silent") or (), clues):
             row["result"] = f"held: {why}"
             return
@@ -7197,7 +7344,7 @@ def main(argv=None):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
         seen = {"own": own_lights(pid, own), "preamble": preamble, "preambles": list(said.values()),
-                "seen": seen_rows().get(pid, {}),
+                "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
                             for n, d in pages[pid].items()}, "inside": inside}
@@ -7248,7 +7395,7 @@ def main(argv=None):
             if why := miscounted(preamble or "", seen["runs"]):
                 row["result"] = f"held: {why}"
                 return
-        elif any(SAYS_UNCLUED.search(p) or names_every(p, seen["seen"]) for p in said.values()):  # lights left unclued are laid so before the join
+        elif seen["twice"] or any(SAYS_UNCLUED.search(p) or names_every(p, seen["seen"]) for p in said.values()):  # lights left unclued are laid so before the join
             left, refused = unclued_listed(seen)
             if left and (clued := sorted(k for k in left if k in laid["clues"])):
                 left, refused = None, f"a link lays a clue on {clued}"

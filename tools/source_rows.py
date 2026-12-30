@@ -599,6 +599,18 @@ def reconstructed_clue(pid, eid):
     return SOURCE_CLUE_WRONG.get((pid, eid), (None, None, ""))[2].startswith(RECONSTRUCTED)
 
 
+#: A clue that only says it has none ("Unclued (9)", "Thematic (5)"): printed on each such light.
+STUB_CLUE = re.compile(r"(?:unclued|thematic)[\s.,;:]*(?:\(\d+(?:[,-]\d+)*\))?[\s.]*", re.IGNORECASE)
+
+
+def no_clue_to_lose(text):
+    """Whether clue `text` loses no clue by standing on two lights: a preamble pointer, an "Unclued" stub, or notation
+    with no word in it (a formula "A - S", a factor "3", a pattern "_ 3 _ 8", letter codes "SNS")."""
+    text = text.strip(" .\u2026\t\n")
+    return bool(preamble_grants.only_points(text) or STUB_CLUE.fullmatch(text)
+                or not re.search(r"[a-z]{2}", re.sub(r"\(\d+(?:[,-]\d+)*\)\s*$", "", text)))
+
+
 #: Words a clue repeated across ACROSS and DOWN has before it is called a
 #: misread (puzzle_integrity.CROSS_DUP_WORDS says the same of the write).
 PRINTED_PAIR_WORDS = 6
@@ -662,7 +674,7 @@ def duplicated_clues(entries, one_list=False, times=False, counts=True):
     for e in entries:
         text = (e.get("clue") or {}).get("text") or ""
         words = " ".join(text.split()) if GAPPED_DIGITS.fullmatch(text) else clue_words(text)
-        if words and not is_continuation(text) and not preamble_grants.only_points(text):
+        if words and not is_continuation(text) and not no_clue_to_lose(text):
             seen.setdefault((e.get("direction") if one_list else None, words), []).append(entry_id(e))
     # With `times`, a printed_pair of the Times is no duplicate.
     # Each mark excuses only lights that all carry it: printedRepeat also excuses the run of words (interleaved), so it

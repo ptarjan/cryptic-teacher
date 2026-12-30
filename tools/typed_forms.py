@@ -98,6 +98,8 @@ def read_clues(text, rows=None, edges=None):
             continue
         if m := NAMED.match(line):
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
+            if number and re.fullmatch(r"\(\d{1,2}\)", name):
+                name = f"{name} {number}"  # the pair number printed before the clue's own
             if number and puzzle_integrity.number_label(int(number), name):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name

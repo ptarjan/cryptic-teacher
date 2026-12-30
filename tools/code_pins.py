@@ -355,4 +355,10 @@ STANDS = {
     # being read has none. So no read or join changes. The keys named are those of master before the edit.
     "28b1f578125760da": "6b7a179cf0b27b74",  # the readKey: laptop_ocr.read_key, warm_first
     "94ee0ed035cf9ec5": "2d069ff8141d47f2",  # file_gale_listener's join_key
+    # Refusals loosened for typed pages: a heading or lone letters seen printed, a clue all symbols, a plural "s" after a blank,
+    # stub and notation clues on two lights, a count in words, a setter's rule in errata. With them, the refusals and typed links
+    # master loosened after its last pin (85212ead8c9, db34c0652e5, 6151203ff4f and later). Refused numbers are not rejoined
+    # by themselves. The keys named are those the results stand under, as in the pins above.
+    "dc95941570a84891": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "84402f1faf4796fc": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }

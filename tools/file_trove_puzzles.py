@@ -2636,6 +2636,8 @@ def typed_vote(laid, grid, alike, unprinted=()):
         return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")
     bad = {}
     for lid, (text, enum, group) in laid.items():
+        if lid in unprinted and not text.strip():
+            continue  # the list prints its number and count alone: it files with the count and no words
         vouched = {w.strip(ocr_clues.EDGE).lower() for w in text.split()} if lid in alike else ()
         printed = typed_printed(text) if lid in alike else ()
         cells = sum(lengths[i] for i in group or [lid])

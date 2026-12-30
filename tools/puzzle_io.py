@@ -220,6 +220,8 @@ def separators(fmt, lengths):
     pos = 0
     for piece in re.split(r"([,\-'])", (fmt or "").replace("’", "'")):
         if piece in (",", "-", "'"):
+            if not pos:
+                continue  # a print's "(0,5,8)": a part of no letters breaks no word
             # Which entry does this boundary fall in? The last one that ends at
             # or after it, so a separator sitting exactly on an entry boundary
             # is recorded on the entry that ends there.

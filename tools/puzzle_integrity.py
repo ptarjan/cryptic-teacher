@@ -481,6 +481,9 @@ def content_hash(puzzle):
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 
 
+#: A clue ending in a masked word, "b!d": a lone letter, "!", a lone letter.
+MASKED_END = re.compile(r"(?<![^\s\"'(\u2018\u201c-])[A-Za-z]![A-Za-z]$")
+
 #: What a blog's clue number leaves when a parser takes the number and not
 #: its direction: "a Bizarre eponym ...", "ac. Seaman ...", "dFares ...", or a
 #: blogger's typo in the suffix's place, "s Sailor ...". A clue never opens
@@ -640,7 +643,8 @@ def check_shape(puzzle, today, flags):
                                          f"from the source")))
         # A letter left stuck to the clue's last mark ("gateau?d") is a source's
         # stray character: no clue prints a letter directly after "?" or "!".
-        if re.search(r"[?!][A-Za-z]{1,2}$", clue):
+        # But a word printed with its vowel struck out as "!" ("goin' b!d") is one letter, the mark, one letter.
+        if re.search(r"[?!][A-Za-z]{1,2}$", clue) and not MASKED_END.search(clue):
             flags.append(("SHAPE", pid, f"{eid}: clue {clue!r} ends in a stray "
                           f"letter fused to its last mark"))
         # Braces are a blogger's markup for a deletion or a hidden word, and no
@@ -1453,6 +1457,8 @@ def check_paths(puzzle, flags):
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
             name = re.sub(r"(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) if e.get("label") else str(e["number"])
+            if e.get("label") and headed_link(e):
+                name = str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
                 held = tuple(names[y][x] for x, y in (squares[0], squares[-1]))
@@ -1870,8 +1876,19 @@ def blank_faults(puzzle, white):
 
 
 def number_label(number, label):
-    """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back", "(**4U)"?"""
-    return bool(re.fullmatch(rf"\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+    """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back", "(**4U)",
+    or after the number of the pair it is printed in, "(2) 7"?"""
+    return bool(re.fullmatch(rf"(?:\(\d{{1,2}}\) ?)?\(?[*†‡§¶]*(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+
+
+def headed_link(e):
+    """Does the entry's `label` print its number and then the other lights of its `group`, in order ("17 and 6",
+    "36 and 39U and 40", "2-42 anag."), or its number with "anag." or "rev." after it ("21 anag.")?"""
+    if not number_label(e["number"], e["label"]):
+        return False
+    linked = [lid.split("-")[0] for lid in e.get("group") or []] or [str(e["number"])]
+    said = re.sub(r"\s*(?:anag|rev)\.?$", "", e["label"])
+    return (len(linked) > 1 or said != e["label"]) and re.findall(r"\d+", said) == linked
 
 
 def square_named(edges, name):
