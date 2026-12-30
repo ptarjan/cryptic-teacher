@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # Letters that clash give way to numbers (clash_numbers, through puzzle_integrity, apply_solution and full_squares) and one
+    # more sign (SYMBOL_NAMES): asked only of a puzzle whose preamble says so, or with `symbols`, which a solve's fill files. So
+    # no read or join changes. The keys named are those the results stand under.
+    "1513a1dbcb0bb304": "ccaa3eef84419e97",  # the readKey: laptop_ocr.read_key, warm_first
+    "c75c9dbc03b8bdf7": "07258a2ccbf76b46",  # file_gale_listener's join_key
     # The count of a wrongly numbered clue (preamble_grants.clue_fits, lengths_wrong): asked only of a puzzle with a
     # `clueElsewhere` grant, for its sources or a fill. So no read or join changes. The keys named are those the results stand
     # under.

@@ -76,6 +76,7 @@ from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
 import annex
 import annotation
+import clash_numbers
 import clue_reads
 import clue_text
 import clues_only
@@ -125,6 +126,8 @@ def as_held(puzzle, answer):
         return mixed_letters(puzzle, answer)
     if respelt(puzzle):
         return said_letters(answer)
+    if digits_waived(puzzle) and symbols_waived(puzzle) and clash_numbers.stated(puzzle):
+        answer = str(answer).replace("/", "")    # between squares, never a sign, on a page of numbers of two digits
     return normalise(answer, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle))
 
 
@@ -2219,6 +2222,10 @@ def main():
             crossed & set(SYMBOL_NAMES)
             or symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in entered.values() for c in str(v))):
         puzzle["symbols"] = True
+    # A page whose clashing letters give way to numbers, and a shape or two (tools/clash_numbers.py).
+    for key, held in zip(("digits", "symbols"), clash_numbers.claimed(puzzle, entered), strict=True):
+        if held:
+            puzzle[key] = True
     # A sign whose name is split between the two answers that cross there (tools/shared_signs.py), which the solve proves.
     unshared = []
     if signed := shared_signs.tried(puzzle, {eid: normalise(v, digits=True, symbols=True) for eid, v in entered.items() if v},

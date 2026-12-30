@@ -202,6 +202,7 @@ from pathlib import Path
 
 import annotation
 import boilerplate
+import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
 import count_leak
@@ -2882,6 +2883,8 @@ def alteration_ops(puzzle):
         out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):
         return {**out, "letterValue": _as_numbers(numbers["in"])}
+    if clash_numbers.stated(puzzle):
+        return {**out, "letterValue": clash_numbers.enters}
     if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):
         return {**out, "letterValue": _alphabet_positions}
     return out
@@ -3300,6 +3303,8 @@ def check_symbols(puzzle, flags):
     """check_digits for `symbols: true`, the waiver for printed keyboard symbols. Without a preamble to explain
     them, every one stands where two crossing answers both give it (Listener 532)."""
     pid = puzzle.get("id")
+    if clash_numbers.stated(puzzle) and all(e.get("solution") for e in puzzle.get("entries") or []):
+        flags += [("CELLS", pid, why) for why in clash_numbers.faults(puzzle)]
     if "sharedSigns" in puzzle:
         flags += [("SHAPE", pid, why) for why in shared_signs.faults(puzzle)]
         if puzzle.get("symbols") is not True:

@@ -1,6 +1,6 @@
 import { S } from "./state.js";
 import { lettered, spokenName } from "./entry.js";
-import { esc, escClue, hasDigits, hasFlats, hasSharedSigns, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
+import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
   // Every step is listed from the tree: each part's words and what they give, each operation's indicator and what
@@ -233,6 +233,7 @@ import { esc, escClue, hasDigits, hasFlats, hasSharedSigns, hasSymbols, LIST_SEP
   // `lettersAsNumbers`: the numbering the preamble gives every letter.
   function letterValueWords() {
     const numbers = S.P && S.P.lettersAsNumbers;
+    if (hasClashNumbers()) return "some squares take a number or a shape, as the preamble says, by the answers that cross there";
     if (!numbers) return "each letter written as its digit";
     return `each letter written as its number in the alphabet, in ${numbers.in === "roman" ? "Roman numerals" : `base ${numbers.in}`}`;
   }

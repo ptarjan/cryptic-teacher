@@ -35,7 +35,7 @@ import { S } from "./state.js";
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true);
-  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\u00b6\u00b8\u2021\u00f7\\-";
+  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\u00b6\u00b8\u2021\u00f7\u25cb\\-";
   // `respelt`: answers go in as the dictionary says them, so a square may hold the stress mark (an apostrophe) or a hyphen:
   // RESPELT_MARKS in tools/source_rows.py. An accent typed over a letter goes, and a schwa is E.
   export const hasMarks = () => !!(S.P && S.P.respelt);
@@ -60,7 +60,10 @@ import { S } from "./state.js";
   const mixed = () => MIXED[((S.P && S.P.alphabet) || {}).some];
   // `sharedSigns`: the signs of SYMBOL_CLASS that no keyboard has, a key each.
   export const hasSharedSigns = () => !!(S.P && S.P.sharedSigns);
-  export const alphabetKeys = () => (mixed() ? [...mixed().letters] : hasSharedSigns() ? [..."\u00b6\u00b8\u2021\u00f7"] : []);
+  // A page whose clashing letters give way to their difference (STATED in tools/clash_numbers.py), and a shape in a square or two.
+  export const hasClashNumbers = () => !!(S.P && S.P.digits) && /\bletters\b[^.;]*\bcrossing\b[^.;]*\bconflict\w*\b[^.;]*\bdifference\b/i.test(S.P.preamble || "");
+  export const alphabetKeys = () => (mixed() ? [...mixed().letters] : hasSharedSigns() ? [..."\u00b6\u00b8\u2021\u00f7"]
+    : hasClashNumbers() && hasSymbols() ? ["\u25cb"] : []);
   const asPrinted = (s) => [...(s || "").normalize("NFC").toUpperCase()]
     .map((c) => mixed().latin[1][mixed().latin[0].indexOf(c)] || c).join("");
   // The letters of a text written in another alphabet's capitals, "" for any other: a hint's pieces and answer in such a

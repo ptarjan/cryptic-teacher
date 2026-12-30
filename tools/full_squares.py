@@ -502,6 +502,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         and no other way to cut them has every crossing agree (_too_long_unproved).
       * or no words say so and the page's printed counts do, over some lights' squares (preamble_grants.BY_COUNTS): the same
         proof, for any number of letters too many (_counted_unproved).
+      * or the preamble has clashing letters give way to numbers (clash_numbers): every square is worked out from whole answers.
       * or it has one square that gives a solution with either of its letters and with both (THREE_WAYS), and the light there
         does (_three_ways_unproved). Such a light may print no definition: its three words are asked instead.
 
@@ -539,7 +540,9 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
     says = preamble_grants.stated(puzzle)
     three_ways = bool(THREE_WAYS.search(says))
-    why = (None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+    import clash_numbers    # it imports this module
+    numbered = clash_numbers.stated(puzzle)     # each square of two digits is worked out from the answers that cross there
+    why = ("; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
            else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
