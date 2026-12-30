@@ -20,6 +20,7 @@ import file_typed_pages as typed
 import gale_listener as gl
 import grid_parts
 import grids_apart
+import integrity_dates
 import page_puzzle
 import puzzle_integrity
 import puzzle_paths
@@ -69,6 +70,9 @@ def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The 
     patch.setattr(puzzle_paths, "PUZZLE_DIR", folder / "repo" / "puzzles")  # else its date and clues are held to every filed puzzle's
     patch.setattr(held, "filed_ids", lambda *a, **k: set())
     patch.setattr(grids_apart, "page_grids", lambda path, sha: [])
+    # the write gate's look at the puzzles filed beside this one: there are none
+    patch.setattr(puzzle_paths, "find", lambda *a, **k: None)
+    patch.setattr(integrity_dates, "_filed_numbers", lambda *a, **k: None)
     (folder / "away.json").write_text(json.dumps({PID: ["the picture"]}))
     more = []
     if look:
