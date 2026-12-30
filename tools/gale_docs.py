@@ -1351,8 +1351,8 @@ def matcher(prod, kind=None):
 def asked_page(prod, day, dvis, page, docs, exact=False):
     """The entry for `page` of the issue, after the article its contents name as the crossword when that is another
     than the day's entry has (whose page, saved already, was the wrong one: "held", never tried again). Marked
-    "alone", as no title need name it, and "asked". `exact` (a "scan-N" request: the clue page facing a grid, say):
-    that scan and no other, kept with or without a grid on it, its file named after an article no page request
+    "alone", as no title need name it, and "asked". With no page held, an article on `page` comes first.
+    `exact` (a "scan-N" request: the clue page facing a grid, say): that scan and no other, kept with or without a grid on it, its file named after an article no page request
     round it has taken."""
     if exact:
         return asked_scan(prod, day, dvis, page, docs)
@@ -1378,6 +1378,8 @@ def asked_page(prod, day, dvis, page, docs, exact=False):
             out.append(e)
     if not out:
         return {"why": f"no page {page} to ask for but the one held"}
+    if not held:  # no saved page to better: the page asked for comes before a crossword named elsewhere
+        out.sort(key=lambda e: e["page"] != page)
     return {**out[0], "how": "asked page", "alone": True, "asked": page, "held": held,
             **({"others": out[1:]} if out[1:] else {})}
 
