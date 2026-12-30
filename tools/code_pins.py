@@ -350,4 +350,9 @@ STANDS = {
     # refused numbers elsewhere are not rejoined. The keys named are those of master before the edit.
     "6319ada964bc5bf8": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "af59070ce30f57b2": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # definitions.REMOVED_WORD knows more preambles' words for a clue's surplus word, reads a report of one, and cuts a
+    # definition back from it; the noIndicator and linkVocab findings say the line to write: asked of a hint alone, and a page
+    # being read has none. So no read or join changes. The keys named are those of master before the edit.
+    "28b1f578125760da": "6b7a179cf0b27b74",  # the readKey: laptop_ocr.read_key, warm_first
+    "94ee0ed035cf9ec5": "2d069ff8141d47f2",  # file_gale_listener's join_key
 }
