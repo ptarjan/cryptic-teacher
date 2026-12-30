@@ -1379,7 +1379,11 @@ def no_number_faults(puzzle):
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in row if n.isdigit()),
                default=max((e["number"] for e in puzzle["entries"] if e not in flagged), default=0))
-    placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
+    # A ring's solved cells start where its answer does, so it is numbered by where it stands unsolved.
+    ringed = ring_lights.rule_of(puzzle).get("squares") == "light"
+    def stands(e):
+        return ring_lights.unlaid(puzzle, e)[0] if ringed else (e["position"]["x"], e["position"]["y"])
+    placed = sorted(flagged, key=lambda e: (e["direction"], stands(e)[1], stands(e)[0]))
     if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
         out.append(f"unnumbered lights take the numbers after {last}, the across ones in reading order and then the down")
     return out

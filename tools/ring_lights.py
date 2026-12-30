@@ -2,7 +2,7 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`). An unsolved light's `cells` go clockwise from the top left,
+`sidesSpell`, `centres`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import math
@@ -237,6 +237,14 @@ def spell_faults(puzzle):
     squares, or in the outer lines of the grid, make in some order: the preamble prints them, and a solved grid holds just
     those letters there."""
     out, printed = [], " ".join(str(puzzle.get("preamble") or "").split())
+    rule = rule_of(puzzle)
+    if "centres" in rule:
+        if rule["centres"] != "different" or "centre" not in rule or not re.search(r"\bdifferent\s+in\s+each\s+case\b", printed, re.I):
+            out.append('startHidden.centres is "different", on a page with a `centre` whose preamble says "different in each case"')
+        elif all(e.get("solution") for e in puzzle["entries"]):
+            letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
+            if repeats(middles({entry_id(e): groups.cells(e) for e in puzzle["entries"]}, rule), letters):
+                out.append("startHidden.centres: two of the middle squares hold the same letter")
     for key, squares, words in spelt(puzzle):
         text = " ".join(words.split())
         if text not in printed or key == "numbersSpell" and "centre" not in rule_of(puzzle):
@@ -263,6 +271,7 @@ def placings(rings, words, rule=None, given=None, made=()):
     of `ways`. `given`: {square: the letter it is known to hold}. `made`: [(squares, the letters they hold in some order)]."""
     found, letters = [], dict(given or {})
     pools = [(set(squares), Counter(held)) for squares, held in made]
+    unlike = middles(rings, rule) if (rule or {}).get("centres") == "different" else set()
     orders = {eid: apart(ways(squares, rule), words[eid]) for eid, squares in rings.items()}
     crosses = defaultdict(set)
     for eid, squares in rings.items():
@@ -287,6 +296,8 @@ def placings(rings, words, rule=None, given=None, made=()):
             if any(letters.get(at, ch) != ch for at, ch in zip(way, words[eid])):
                 continue
             new = {at: ch for at, ch in zip(way, words[eid]) if at not in letters}
+            if unlike & new.keys() and repeats(unlike, {**letters, **new}):
+                continue
             used = [Counter(ch for at, ch in new.items() if at in among) for among, _ in pools]
             if any(took - spare for took, (_, spare) in zip(used, pools)):
                 continue
@@ -300,6 +311,17 @@ def placings(rings, words, rule=None, given=None, made=()):
                 del letters[at]
     lay(0, {})
     return found
+
+
+def middles(rings, rule=None):
+    """The middle square of each of `rings` ({id: squares}) that has one inside the others."""
+    return {clockwise(squares, rule)[-1] for squares in rings.values() if centred(squares, rule)}
+
+
+def repeats(squares, letters):
+    """Whether two of `squares` hold one letter."""
+    held = [letters[at] for at in squares if at in letters]
+    return len(held) != len(set(held))
 
 
 def turn(puzzle, words):
