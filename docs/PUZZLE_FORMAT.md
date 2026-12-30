@@ -235,7 +235,9 @@ jigsaw's (`cluesUnplaced`).
 
 Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
 the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
-names it. The key is refused where the printed preamble does not say so. A line of that page that prints only where its
+names it. The key is refused where the printed preamble does not say so. A preamble may say it only by its lights: it
+speaks of unclued entries and counts none, every line has the key, and the lines' own counts are not all lengths of
+those lights (Listener 4050's ingredients). A line of that page that prints only where its
 answer goes ("404. 3") is a `noAnswer` line its light names: the light has no clue, so none is owed.
 
 Where the page prints some clues with no number among its numbered ones, each under a pair of them (Listener 1589), the
@@ -287,7 +289,8 @@ reads along its letters.
 2055's lines run left, right, up or down and on at the opposite edge), so that no light can be filed. It goes with
 `lightPaths: "line"`, `squareLabels` and `looseClues`: the entries are the runs of open squares along the rows, which hold
 the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` line that no entry names. `{"way":
-"cardinal"}` (left, right, up or down, on at the opposite edge), `{"way": "straight"}` (the same in any of eight directions, Listener 3363) or `{"way": "touching"}` (from square to touching square) is what the page says of
+"cardinal"}` (left, right, up or down, on at the opposite edge), `{"way": "straight"}` (the same in any of eight directions, Listener 3363) or `{"way": "touching"}` (from square to touching square; through the sides
+that have no bar, where the page prints `bars`: Listener 2448, a maze) is what the page says of
 a line's squares after its number, and a solved line is held to it. `{"way": "stairs"}` is right one square and down
 one in turn, right first, not past an edge. `true` says none: its letters are filed from the printed solution, or
 from a solve that proves the way, every line reading from its number by exactly one of `straight` and `stairs` and
@@ -295,7 +298,9 @@ the lines crossing as much as once each, which `apply_solution.py` then writes (
 wherever the solve's own letters suit it), or from a solve that gives each line's `path` ("0,0 1,1 2,2": column and row, from
 0, of the square of each letter), which stays on the line in the file. `{"way": "path"}` is the same where the page says a line
 starts at its number, and `{"way": "points"}` (Listener 1992) where the answer's own N, E, S and W are its directions and
-are not entered. Four pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
+are not entered. `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and
+the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line goes from numbered square to numbered square by
+that piece's moves, king or rook, and the lines use every square exactly twice. Four pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
 (2856, whose pockets hold two letters) and `split` (2568, whose clues print the difference of the two parts). The lines of all
 these must prove their own paths (`open_grid.unproved`): the letters that two lines share, each worth log2 15 bits, outweigh by
 20 bits the choices made in laying the lines, and every line shares one. A square no line runs through is left empty

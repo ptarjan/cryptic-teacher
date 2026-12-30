@@ -164,6 +164,9 @@ OPEN_WAYS = {
               "the square of its number, one or two together (S and E: south, east or south-east). The number its clue prints is "
               "the squares it uses. Every square of the grid is used at least twice.",
     "path": "Each answer starts in the square of its number; how it goes on is for you to find.",
+    "chess": "A line's label gives the squares of its answer's first and last letters. From one letter to the next it goes to "
+             "another numbered square by a king's move (K: one square, any direction) or a rook's (R: along the row or column, "
+             "over any number of squares). Every numbered square is used twice, and only twice.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
 #: What the fill of an `openGrid` whose lines state their own squares (open_grid.STATED) gives with each.
@@ -192,6 +195,7 @@ def line_lines(puzzle):
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
            + f" {OPEN_WAYS[way := open_grid.way_of(puzzle)]}"
+           + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "") + " The lines:"] if traced else [

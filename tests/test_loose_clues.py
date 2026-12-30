@@ -19,7 +19,7 @@ import puzzle_tags
 import puzzle_write
 import solve_packet
 from groups import entry_id
-from unclued_counts import loose_misfit
+from unclued_counts import loose_misfit, unentered
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
 OPERA, TITLE, ALERT = 1, 2, 4   # places in `entries`
@@ -294,6 +294,12 @@ def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
     said, row = "The unclued entries are thematic.", {"changed": 0, "most": 1}
     assert loose_misfit(said, lines(5, 5, 4), [5, 5, 7, 9], row) is None
     assert loose_misfit(said, lines(5, 3, 4), [5, 5, 7, 9], row)
+    # clue lines no light left has the length of: what they give is not entered (Listener 4050)
+    said, kept = "The unclued entries can be made using the ingredients.", [{**line, "notEntered": True} for line in lines(5, 7, 7)]
+    assert unentered(said, kept, [5, 7, 9]) and loose_misfit(said, kept, [5, 7, 9]) is None
+    assert loose_misfit(said, lines(5, 7, 7), [5, 7, 9])
+    assert not unentered(said, kept, [5, 7, 7, 9]) and not unentered("Two unclued entries are thematic.", kept, [5, 7, 9])
+    assert not unentered(said, lines(5, 7, 0), [5, 9])
     # answers split between two lights (Listener 3409)
     said = "There are 3 clues. Splits appear at hyphens."
     assert loose_misfit(said, lines(0, 0, 0), [5] * 5) is None and loose_misfit(said, lines(0, 0, 0), [5] * 7)
@@ -491,6 +497,15 @@ def test_a_lettered_down_list_is_loose_beside_numbered_acrosses():
     p["offGrid"] = [{**({"heading": "Down"} if not n else {}), "label": f"({'abcdefghijklm'[n]})",
                      "clue": {"text": f"A down clue {n}", "enumeration": str(e["length"])}} for n, e in enumerate(downs)]
     assert refusal(base=p) == "", refusal(base=p)
+
+
+def test_an_alphabetical_jigsaw_prints_its_letters_as_capitals():
+    # Listener 3409: two clues to a vowel, typed "a" and "a-2"
+    keys = [k for c in "abcdefghijklmnopqrstuvwxyz" for k in ([c, f"{c}-2"] if c in "aeiou" else [c])]
+    lines, held = typed.clue_lines((), "", {k: (f"clue {k}", None) for k in keys})
+    assert held is None and [line["label"] for line in lines[:4]] == ["A", "A", "B", "C"] and len(lines) == 31
+    lines, _ = typed.clue_lines((), "", {"a": ("one", "4"), "b": ("two", "5")})
+    assert [line["label"] for line in lines] == ["a", "b"]
 
 
 if __name__ == "__main__":

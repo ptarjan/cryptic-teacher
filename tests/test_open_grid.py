@@ -65,6 +65,21 @@ def test_a_line_reads_from_its_number_the_way_the_page_says():
     assert open_grid.faults(p) == []
 
 
+def test_a_line_of_a_maze_goes_through_no_wall_and_never_slantwise():
+    letters = {(x, y): ch for y, row in enumerate(("CA", "XT")) for x, ch in enumerate(row)}
+
+    def goes(answer, *bars):
+        return open_grid.reads(letters, (2, 2), (0, 0), answer, "touching", bars or None)
+    assert goes("CAT") and goes("CT") and goes("CAT", "..", "r.")
+    assert not goes("CT", "..", "..") and not goes("CAT", "r.", "..") and not goes("CAT", ".b", "..") and not goes("CAT", ".+", "..")
+
+
+def test_two_lettered_clues_start_at_one_printed_number():
+    clues = {"1a": ("Vehicle, from its end", "4"), "1b": ("Creature", None), "2": ("Fool", None)}
+    body, why = typed.open_puzzle(ROWS, {(0, 3): 1, (2, 0): 2}, clues, "Lights may run any way.", ("may run any way", "touching"))
+    assert why is None and [item["label"] for item in body["offGrid"]] == ["1a", "1b", "2"]
+
+
 def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its_list():
     p = {"dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "openGrid": {"way": "plain"}, "looseClues": True,
          "squareLabels": [[""] * 4 for _ in range(4)], "entries": open_grid.row_entries(["...."] * 4),
@@ -417,6 +432,40 @@ def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():
     p = page()
     p["offGrid"][0]["label"] = "9"
     assert open_grid.faults(p)
+
+
+def chess_page():
+    """A small board, squares 1 and 2 over 3 and 4 with a black square between, each used twice."""
+    names = [["1", None, "2", None], [None, "3", None, "4"]]
+    line = lambda label, word, path: {"label": label, "clue": {"text": "Any", "enumeration": str(len(word))}, "solution": word,
+                                      "path": path}
+    cells = [(0, 0, "A"), (2, 0, "B"), (1, 1, "C"), (3, 1, "D")]
+    return {"dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "looseClues": True, "openGrid": {"way": "chess"},
+            "squareLabels": names, "solutions": {"origin": "printed"},
+            "entries": [{"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": 1, "clue": {"lines": []},
+                         "solution": ch} for n, (x, y, ch) in enumerate(cells, 1)],
+            "offGrid": [line("K. 1-4", "ACBD", "0,0 1,1 2,0 3,1"), line("R. 2-1", "BA", "2,0 0,0"),
+                        line("R. 3-4", "CD", "1,1 3,1")]}
+
+
+def test_a_chess_line_goes_from_its_first_number_to_its_second_by_its_pieces_moves():
+    p = chess_page()
+    assert open_grid.chess_moves(p, "K", (1, 1)) == {(0, 0), (2, 0)}
+    assert open_grid.chess_moves(p, "R", (0, 0)) == {(2, 0)}
+    said = lambda q: " ".join(open_grid.faults(q))
+    assert not any(bad in said(p) for bad in ("move", "end at", "only twice", "printed"))
+    q = copy.deepcopy(p)
+    q["offGrid"][1]["label"] = "K. 2-1"
+    assert "no king's move" in said(q)
+    q = copy.deepcopy(p)
+    q["offGrid"][1]["label"] = "R. 2-3"
+    assert "does not end at 3" in said(q)
+    q = copy.deepcopy(p)
+    del q["offGrid"][2]
+    assert "only twice" in said(q)
+    q = copy.deepcopy(p)
+    q["offGrid"][2]["label"] = "R. 3-9"
+    assert "a number not printed" in said(q)
 
 
 def test_the_filer_holds_a_page_whose_preamble_or_numbers_do_not_say_it():

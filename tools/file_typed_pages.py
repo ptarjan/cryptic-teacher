@@ -119,6 +119,7 @@ import itertools
 import json
 import os
 import re
+import string
 import tempfile
 import traceback
 import unicodedata
@@ -6254,8 +6255,13 @@ def clue_lines(loose, preamble, rest):
         return loose[0], None
     if TITLED.search(preamble or "") or any(re.search(r"-(?:across|down)", k) for k in rest):
         return None, "held: the clue list has titles, so its lines need each reader's .loose"
-    return [{**({} if k.startswith("unnumbered") else {"label": k}),
-             "clue": {"text": text, **({"enumeration": count} if count else {})}} for k, (text, count) in rest.items()], None
+    # "a-2" is the second clue printed at A; the typings' keys are lower case, and an alphabetical jigsaw prints capitals
+    labels = [re.sub(r"-\d+$", "", k) for k in rest]
+    if set(string.ascii_lowercase) <= set(labels):
+        labels = [label.upper() if len(label) == 1 else label for label in labels]
+    return [{**({} if k.startswith("unnumbered") else {"label": label}),
+             "clue": {"text": text, **({"enumeration": count} if count else {})}}
+            for label, (k, (text, count)) in zip(labels, rest.items())], None
 
 
 #: The pages that leave the way a light runs to the solver (`openGrid`): a row a page, with the preamble's own words for
@@ -6280,6 +6286,8 @@ def open_lines(rest):
     for k, (text, count) in rest.items():
         m = re.fullmatch(r"(\d+|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
         name, heading = (m[1], m[2]) if m else (k, None)
+        if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
+            text, count = m.groups()
         count = re.sub(r"(?<=\d),\s+(?=\d)", ",", count or "")
         if re.fullmatch(r"\d+, *[a-z][a-z ]*", count):  # a count in words stays on the text (worded_misfit)
             text, count = f"{text} ({count})", None
@@ -6317,7 +6325,17 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
             why = f"held: the .loose lines are not the clues as typed: {off[:3]}"
         if why:
             return None, why
-    printed, named = collections.Counter(map(str, numbers.values())), {item.get("label") for item in lines}
+    # "6a" and "6b" are two clues of the one printed 6 (open_grid.starts)
+    printed = collections.Counter(map(str, numbers.values()))
+    if way == "chess":
+        # each line is named by its piece and the numbers of its two ends
+        ends = [m and m.groups()[1:] for item in lines for m in [open_grid.CHESS.fullmatch(item.get("label") or "")]]
+        if None in ends or any(printed[n] != 1 for pair in ends for n in pair) or max(printed.values()) > 1:
+            return None, "held: a clue is not named by a chess piece and two printed numbers"
+        size = sum(int(item["clue"].get("enumeration") or 0) for item in lines)
+        if size != 2 * len(printed):
+            return None, f"held: the clues count {size} letters, and the {len(printed)} numbered squares are used twice"
+    named = {re.sub(r"(?<=\d)[a-z]$", "", item["label"]) if "label" in item else None for item in lines}
     if loose and not way:
         if printed:
             named -= {None}
@@ -6326,7 +6344,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
     # its discs, typed as rows: open_grid.faults holds them to it
     bare = way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
-    if odd := sorted({*named, *printed}, key=str):
+    if odd := way != "chess" and sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
     if not bare and (not printed or odd):
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
@@ -6433,7 +6451,12 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
         return None, "held: the typed preambles do not agree"
     reading = {**reading, "preamble": preamble}
     if told:
-        body, why = open_puzzle(rows, numbers or {}, {k: clues[light] for k, light in keys.items()}, preamble, told, loose)
+        # a page whose clues have a printed name and no number ("K. 1-26.") names its lines by it
+        names, *other = [{k: (t.get("labels") or {}).get(k, k).strip().rstrip(".") if k.startswith("unnumbered") else k
+                          for k in keys} for t in typed.values()]
+        if any(o != names for o in other) or len(set(names.values())) != len(keys):
+            return None, "held: the readers differ on the clues' names, or two clues share one"
+        body, why = open_puzzle(rows, numbers or {}, {names[k]: clues[light] for k, light in keys.items()}, preamble, told, loose)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
     rule, why = ring_rule(rows, numbers or {}, preamble)
     if why:
@@ -6489,7 +6512,10 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     if why:
         return None, why
     lengths = lengths_of(rows)
-    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [n for light, n in lengths.items() if light not in placed],
+    left = {light: n for light, n in lengths.items() if light not in placed}
+    if seen == {k: listed_between(placed, k)[0] for k in left} and unclued_counts.unentered(preamble, items, [*left.values()]):
+        items = [{"notEntered": True, **item} for item in items]    # every light left is an unclued one, as the whole page shows
+    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [*left.values()],
                                           source_rows.counts_altered(reading["id"], preamble)):
         return None, f"held: {why}"
     return loose_puzzle(fgl, reading, rows, items, numbering), None

@@ -113,6 +113,15 @@ def in_sections(text, sizes):
     return number(each[1]) * number(parts[1]) + sum(size > int(parts[2]) for size in sizes) if each and parts else None
 
 
+def unentered(preamble, lines, sizes):
+    """Whether no light can be meant for the clue `lines`: the preamble speaks of unclued lights and does not count them,
+    and the lines' own counts, one on every line, are not all lengths of the lights with no clue, `sizes` (the
+    ingredients of Listener 4050, which make what its unclued lights hold)."""
+    counts = [sum(enumeration.counts((line.get("clue") or {}).get("enumeration") or "")) for line in lines]
+    return unclued_said(" ".join(str(preamble or "").split()))[1] == UNCOUNTED and bool(counts) and all(counts) \
+        and bool(Counter(counts) - Counter(sizes))
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -129,6 +138,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
         # (Listener 2883), once or, where the ladder comes round to it, at both ends
         named = {(line.get("clue") or {}).get("text", "").strip(" .:") for line in lines if line.get("noAnswer")}
         return None if len(named) == len(sizes) else f"{len(sizes)} lights, where the ladder names {len(named)}"
+    if all(line.get("notEntered") for line in lines) and unentered(preamble, lines, sizes):
+        return None
     if long := {number(g) for m in UNCLUED_LONG.finditer(text) for g in m.groups() if g}:
         # these lengths have no clue at all, so no line's count may be one of them
         unclued, sizes = 0, [size for size in sizes if size not in long]

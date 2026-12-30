@@ -1890,7 +1890,9 @@ def loose_faults(puzzle):
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
                                                      if not item.get("noAnswer") and not item.get("solution")]):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
-    if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or ""):
+    if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or "") \
+            and not (all(item.get("notEntered") for item in items)
+                     and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
                                  or e.get("solution"))

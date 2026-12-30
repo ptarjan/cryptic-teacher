@@ -22,10 +22,13 @@ from groups import cells, off_grid
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight.
 WAYS = ("cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial")
+        "split", "points", "path", "cyclic", "dial", "chess")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
-#: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
-STATED = (None, "path", "points")
+#: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
+STATED = (None, "path", "points", "chess")
+#: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
+#: square to another.
+CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
 #: The ways whose fill must prove itself by its crossings (unproved), and leaves empty the squares no line runs through.
 CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
@@ -76,9 +79,16 @@ def runs(way, start, n, size):
             for dx, dy in STEPS if way == "straight" or not dx * dy]
 
 
-def reads(letters, size, start, answer, way):
+def walled(at, to, bars):
+    """Whether a page that prints `bars` keeps a `touching` line from stepping between the squares `at` and `to`: a maze
+    (Listener 2448), whose lines go through no wall and only from side to side."""
+    (x, y), (dx, dy) = map(min, zip(at, to)), (abs(a - b) for a, b in zip(at, to))
+    return bool(dx and dy) or bars[y][x] in ("r+" if dx else "b+")
+
+
+def reads(letters, size, start, answer, way, bars=None):
     """Whether `answer` reads from the square `start` of `letters` {(x, y): letter} along one of its `runs`, or, `touching`,
-    from square to touching square, none used twice."""
+    from square to touching square, none used twice and none `walled` off by the page's `bars`."""
     if letters.get(start) != answer[0]:
         return False
     if way != "touching":
@@ -86,7 +96,7 @@ def reads(letters, size, start, answer, way):
 
     def go(at, i, used):
         return i == len(answer) or any(
-            letters.get(to) == answer[i] and to not in used and go(to, i + 1, used | {to})
+            letters.get(to) == answer[i] and to not in used and not (bars and walled(at, to, bars)) and go(to, i + 1, used | {to})
             for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS))
     return go(start, 1, {start})
 
@@ -238,6 +248,9 @@ def starts(puzzle):
         for x, name in enumerate(row):
             if name:
                 at.setdefault(name, []).append((x, y))
+    if way_of(puzzle) == "chess":
+        return {name: at.get(m[2], []) if (m := CHESS.fullmatch(name or "")) else []
+                for name in (item.get("label") for _, item in off_grid(puzzle))}
     # "6a" and "6b" are two clues of the one printed 6: a lettered label reads from its number's square.
     return {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z]$", "", item.get("label") or ""), [])
             for _, item in off_grid(puzzle)}
@@ -335,6 +348,13 @@ def agrees(run, answer):
     return len(set(run)) == len(set(zip(run, answer)))
 
 
+def chess_moves(puzzle, piece, at):
+    """The numbered squares one move of `piece` (K or R, a rook passing over any square) takes a line to from `at`."""
+    (x, y), names = at, puzzle["squareLabels"]
+    return {(u, v) for v, row in enumerate(names) for u, name in enumerate(row) if name and (u, v) != at
+            and (max(abs(u - x), abs(v - y)) == 1 if piece == "K" else u == x or v == y)}
+
+
 def stated_path(puzzle, item, at):
     """(the squares of the line `item` as its `path` states them, the letters it enters there, None), or why they do not
     stand. `points` (Listener 1992): the answer's own N, E, S and W are its directions and are not entered, and the clue
@@ -351,6 +371,12 @@ def stated_path(puzzle, item, at):
         return run, word, f"its path does not {'pass' if way is None else 'start at'} its number, {at[0]},{at[1]}"
     if not agrees(run, word):
         return run, word, "its path puts two letters in one square"
+    if way == "chess":
+        piece, _, end = CHESS.fullmatch(item["label"]).groups()
+        if puzzle["squareLabels"][run[-1][1]][run[-1][0]] != end:
+            return run, word, f"its path does not end at {end}"
+        if off := [b for a, b in zip(run, run[1:]) if b not in chess_moves(puzzle, piece, a)]:
+            return run, word, f"no {'king' if piece == 'K' else 'rook'}'s move to a numbered square leads to {off[0][0]},{off[0][1]}"
     if way == "points" and (off := [b for a, b in zip(run, run[1:]) if step(a, b, size) not in pointed(item["solution"])]):
         return run, word, f"no direction in it leads to {off[0][0]},{off[0][1]}"
     return run, word, None
@@ -451,7 +477,11 @@ def crossed_faults(puzzle, letters):
             run, word, why = stated_path(puzzle, item, at)
             fits = [] if why else [dict(zip(run, word))]
             told.append((run, word, at or next(iter(run), None)))
-            own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
+            if way == "chess":  # both its ends are given
+                piece = CHESS.fullmatch(item["label"])[1]
+                own.append(sum(log2(max(len(chess_moves(puzzle, piece, sq)), 1)) for sq in run[:-2]))
+            else:
+                own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
         else:
             fits, why = layings(puzzle, item, at), None
             own.append(log2(max(len(fits), 1)))
@@ -469,6 +499,9 @@ def crossed_faults(puzzle, letters):
         out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
     if way == "points" and (thin := sorted(sq for sq in letters if uses[sq] < 2)):
         out.append(f"openGrid: the page uses every square at least twice, and the lines do not use these so: {thin[:5]}")
+    passed = Counter(sq for run, _, _ in told for sq in run)  # a line may come back to a square
+    if way == "chess" and (odd := sorted(sq for sq in letters if passed[sq] != 2)):
+        out.append(f"openGrid: the page uses every square twice and only twice, and the lines do not use these so: {odd[:5]}")
     if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
         out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
@@ -517,6 +550,9 @@ def faults(puzzle):
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
     if not bare and (lost := [label for label, squares in start.items() if len(squares) != 1 and not (way is None and label is None)]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
+    if way == "chess" and (lost := [name for name in start if start[name] and not any(
+            CHESS.fullmatch(name)[3] in row for row in names)]):
+        out.append(f"openGrid: lines that end at a number not printed: {lost[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
@@ -529,4 +565,4 @@ def faults(puzzle):
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
             for _, item in off_grid(puzzle)
-            if item.get("solution") and not reads(letters, size, start[item["label"]][0], item["solution"], way)]
+            if item.get("solution") and not reads(letters, size, start[item["label"]][0], item["solution"], way, puzzle.get("bars"))]
