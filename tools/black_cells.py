@@ -25,7 +25,7 @@ def drawn_black(puzzle):
             lit |= {((y + k * (not across)) % rows, (x + k * across) % cols) for k in range(e["length"])}
     lit |= {(c["y"], c["x"]) for c in puzzle.get("printed") or []}
     blank = puzzle.get("blank") or []
-    lit |= {(y, x) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch == "o"}
+    lit |= {(y, x) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch in "os"}
     return {(y, x) for y in range(rows) for x in range(cols)} - lit
 
 

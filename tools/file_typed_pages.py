@@ -1355,7 +1355,7 @@ def outline_unheld(rows, blank=None):
     squares of the grid. A few blocks on an edge are blocks. `blank`: the rows of the area a person saw left white (the
     puzzle's `blank`, SHAPES_SEEN), whose squares the filed puzzle shows as no part of the grid."""
     if blank and len(blank) == len(rows):
-        rows = ["".join("." if b == "o" else c for c, b in zip(row, off, strict=True)) for row, off in zip(rows, blank)]
+        rows = ["".join("." if b in "os" else c for c, b in zip(row, off, strict=True)) for row, off in zip(rows, blank)]
     sides = {"top": rows[0], "bottom": rows[-1], "left": "".join(r[0] for r in rows), "right": "".join(r[-1] for r in rows)}
     if short := [name for name, side in sides.items() if 2 * side.count("#") > len(side)]:
         return (f"held: outline: most of the grid's {' and '.join(short)} edge is outside the print's outline, "

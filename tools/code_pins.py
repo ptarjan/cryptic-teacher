@@ -417,4 +417,8 @@ STANDS = {
     # the edit.
     "a011342af11b18a7": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
     "bfca9135583a03be": "ac4681181d1a9888",  # file_gale_listener's join_key
+    # A second character of blank: asked only of a puzzle with blank, which a person's rows file. So no read or join
+    # changes. The keys named are those the results stand under.
+    "077ad717011dd506": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
+    "b11b1b37ae910467": "ac4681181d1a9888",  # file_gale_listener's join_key
 }

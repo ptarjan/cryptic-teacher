@@ -2032,7 +2032,7 @@ def blank_faults(puzzle, white):
     rows, cols, blank = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["blank"]
     if len(blank) != rows or any(len(row) != cols for row in blank):
         return [f"`blank` is not {rows} rows of {cols}"]
-    area = {(x, y) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch == "o"}
+    area = {(x, y) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch in "os"}
     marked = {(m.get("x"), m.get("y")) for m in puzzle.get("marked") or []}
     out = [f"the blank cell ({x}, {y}) is a white square" for x, y in sorted(area & set(white))]
     out += [f"the blank cell ({x}, {y}) is marked" for x, y in sorted(area & marked)]

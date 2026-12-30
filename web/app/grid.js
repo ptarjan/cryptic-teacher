@@ -95,11 +95,13 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
         if (board) placeSquare(board, div, x, y);
         if (!c) {
           div.className = "cell block";
-          // An area the page leaves blank and white: its edge is drawn where it meets the rest of the grid.
-          const blank = (dx, dy) => S.P.blank && (S.P.blank[y + dy] || "")[x + dx] === "o";
-          if (blank(0, 0)) {
+          // An area the page leaves white and in no light, blank ("o") or ruled in squares ("s"): its edge is drawn where it
+          // meets the rest of the grid.
+          const area = S.P.blank && S.P.blank[y][x];
+          const blank = (dx, dy) => S.P.blank[y + dy][x + dx] === area;
+          if (area && area !== ".") {
             const { cols, rows } = S.P.dimensions;
-            div.className += " blank" + [["t", 0, -1], ["r", 1, 0], ["b", 0, 1], ["l", -1, 0]].filter(([, dx, dy]) =>
+            div.className += " blank" + (area === "s" ? " ruled" : "") + [["t", 0, -1], ["r", 1, 0], ["b", 0, 1], ["l", -1, 0]].filter(([, dx, dy]) =>
               x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows && !blank(dx, dy))
               .map(([side]) => " blank-" + side).join("");
           }

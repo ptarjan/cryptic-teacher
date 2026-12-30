@@ -160,7 +160,7 @@ def filed(puzzle):
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     white = {c for e in puzzle["entries"] if "position" in e or e.get("cells") for c in groups.cells(e)}
     white |= {(c["x"], c["y"]) for light in puzzle.get("unclued") or [] for c in light.get("cells") or []}
-    blank = {(x, y) for y, line in enumerate(puzzle.get("blank") or []) for x, ch in enumerate(line) if ch == "o"}
+    blank = {(x, y) for y, line in enumerate(puzzle.get("blank") or []) for x, ch in enumerate(line) if ch in "os"}
     marked = puzzle.get("marked") or []
     white |= {(m["x"], m["y"]) for m in marked if not m.get("black")}
     whole = {(m["x"], m["y"]) for m in marked if set(m) - {"x", "y", "shaded"} or not m.get("shaded")}

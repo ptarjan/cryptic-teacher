@@ -20,6 +20,10 @@ const PUZZLES = {
   plain: { id: "test-1", dimensions: SIZE, bars: ["....", "....", "....", "...."], blank: ["oo..", "oo..", "....", "...."],
     drawn: [{ points: [[0, 0], [4, 4]], dashed: true }], marked: [{ x: 2, y: 0, shaded: true }],
     entries: [row(0, 2, 2), row(1, 2, 2), row(2, 0, 4), row(3, 0, 4)] },
+  // The middle four squares are printed as squares, in no light (Listener 397).
+  ruled: { id: "test-5", dimensions: SIZE, bars: ["....", "....", "....", "...."], blank: ["....", ".ss.", ".ss.", "...."],
+    entries: [row(0, 0, 4), { ...row(1, 0, 4), direction: "down" }, { ...row(1, 3, 4), direction: "down", position: { x: 3, y: 0 }, number: 3 }, row(3, 0, 4)].map((e) =>
+      (e.number === 2 ? { ...e, position: { x: 0, y: 0 } } : e)) },
   edged: { id: "test-2", dimensions: SIZE, bars: ["....", "....", "....", "...."],
     edgeLabels: { top: { labels: LABELS, caption: "NORTH" }, left: { labels: LABELS }, bottom: { labels: LABELS } },
     entries: [0, 1, 2, 3].map((y) => row(y, 0, 4)) },
@@ -87,6 +91,16 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
         assert(/gradient/.test(plain.shade) && plain.plainSquare === "none", says("a shaded square shows its shade, selected too, and no other has one"));
         assert(plain.square > 12 && plain.right <= width, says(`the grid fits the page: squares of ${plain.square}, to ${plain.right} of ${width}`));
         if (media === "print") assert(plain.exact === "exact", says("the shade is printed though a browser leaves backgrounds out: " + plain.exact));
+
+        await open("ruled");
+        const ruled = await ev(`(() => {
+          const els = [5, 6, 9, 10].map((i) => document.querySelectorAll("#grid .cell")[i]);
+          const edge = (el) => { const s = getComputedStyle(el, "::after"); return ["Top", "Right", "Bottom", "Left"].map((k) => parseFloat(s["border" + k + "Width"])).join(); };
+          return { edges: els.map(edge), gap: box(els[1])[0] - box(els[0])[2], over: els.map((el) => getComputedStyle(el).boxShadow),
+            white: els.every((el) => getComputedStyle(el).backgroundColor === getComputedStyle(at(1, 0)).backgroundColor), letters: els.map((el) => el.textContent).join("") };
+        })()`);
+        assert(ruled.edges.join(" ") === "2,0,0,2 2,2,0,0 0,0,2,2 0,2,2,0", says("an area printed as squares is edged all round: " + ruled.edges.join(" ")));
+        assert(ruled.white && ruled.gap > 0 && ruled.over.every((s) => s === "none") && ruled.letters === "", says(`with the line between its squares, and nothing in them: ${JSON.stringify(ruled)}`));
 
         await open("edged");
         const edged = await ev(`({ grid: box(document.getElementById("grid")), wrap: box(document.getElementById("grid-wrap")), after: box(document.getElementById("after")),

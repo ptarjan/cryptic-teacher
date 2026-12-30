@@ -45,6 +45,8 @@ class BlackCells(unittest.TestCase):
         p = puzzle((1, 1), (3, 0), (2, 2))
         p["blank"] = ["....", "....", "..o.", "...."]
         self.assertIsNone(self.held(p))
+        p["blank"] = ["....", "....", "..s.", "...."]   # printed as a square, in no light
+        self.assertIsNone(self.held(p))
 
     def test_enclosed_white_cell_is_drawn_white(self):
         p = puzzle((1, 1), (3, 0), (2, 2))

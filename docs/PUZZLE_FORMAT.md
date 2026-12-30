@@ -1209,10 +1209,12 @@ tree.
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
   edge that is a bar is in `bars` alone, and a dotted edge lies between two white
   squares (`tools/puzzle_integrity.py` `dotted_faults`).
-- `blank` is an area the paper prints blank and white, neither squares nor black:
-  a string per row, `o` for a cell of the area, `.` for any other. The grid holds
-  those cells black, so no light or letter is in them; they are drawn white with
-  no lines inside and the area's edge drawn (`blank_faults`).
+- `blank` is an area in no light that the paper prints white: a string per row, `o` for a cell of an area with no squares
+  in it, `s` for a square of one printed as ordinary squares with their thin lines (Listener 397's middle five by five, shut off by
+  a thick bar), `.` for any other. The grid holds those cells black, so no light or letter is in them and no check asks for their
+  clues; they are drawn white, with lines between the `s` squares alone, and the area's edge drawn (`blank_faults`).
+  Readers type them `#` in `<id>.grid`, with no bar against them, and two rows of
+  `tools/data/listener_shape_eye.tsv` give the area. Where the preamble has the solver put letters there, they are `unclued` instead.
 - `board` is the shape of a grid that is no rectangle of squares. Rows, columns, entries, `bars` and answers stay as in
   any puzzle; only the drawing and the arrow keys follow the shape (`web/app/board.js`). It goes with `lightPaths: line`
   and `squareLabels`, which hold the printed numbers (`puzzle_integrity.board_faults`). `tools/file_typed_pages.py --boards` files a typed page
