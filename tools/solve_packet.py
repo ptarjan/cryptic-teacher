@@ -23,6 +23,7 @@ import damaged_print
 import definitions
 import full_squares
 import grid_parts
+import kept_letters
 import open_grid
 import paper_notes
 import preamble_grants
@@ -273,6 +274,12 @@ PROVE_PATHS = ("Every line must cross another, and every letter of a row must be
                "nothing between two strokes, a letter a square: \"A/B//C\".")
 
 
+#: Of a page that enters only some of each answer's letters (kept_letters).
+KEPT_LETTERS = ('A line goes in as its letters among {kept} alone, and its clue counts the whole answer: give both, "1-offgrid": {{"answer": '
+                '"<the letters entered>", "from": "<the whole answer>", "definition": ...}}. The lines fill the grid: they cut every row and '
+                "every column into whole entries, each line used once.")
+
+
 #: How a solve finds where the lines of a page of open_grid.LAID run.
 PLACE_LINES = ("WHERE THEY RUN: python3 tools/place_lines.py {id} --fill <your fill> takes the answers you have so far, any number of "
                "them missing (none: leave --fill out), and prints the directions they force, the letters fixed, the pattern of each "
@@ -365,6 +372,7 @@ def line_lines(puzzle):
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "")
+           + (f" {KEPT_LETTERS.format(kept=''.join(sorted(kept)))}" if (kept := kept_letters.stated(puzzle)) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
               if "blocksToAdd" in puzzle else "")
            + (" After each line, its squares (column,row from 0)." if where else "") + " The lines:"] if traced else [

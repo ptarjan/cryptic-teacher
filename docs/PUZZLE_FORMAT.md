@@ -475,7 +475,11 @@ grid, so an answer the page has reversed, cut or coded is given that way. Where 
 3341 bars the letters of THAT: WHIRLIGIG goes in as WIRLIGIG), the line keeps the answer its clue leads to in an `alteration`, as an entry
 does, and the printed count is that answer's: a line of another length than its count must have one, of just that many letters
 (`puzzle_integrity.line_miscount`). A fill gives `from`, and `via` for two steps; the box in the list takes either word. A line
-of any other puzzle has none, as its light has it. Where the preamble has squares left
+of any other puzzle has none, as its light has it. Where the preamble keeps only some letters ("every letter other than AEIOU must be
+deleted", Listener 3587: WRATH goes in as A), each line has to enter just those of its answer, and as so few letters read almost
+anywhere, the lines of a `plain` or `either` page with no printed bar have to cut every row and every column into whole entries, each
+line used once, by bars of half-turn symmetry where the preamble says the solver's bars have it (`tools/kept_letters.py`). It needs its row in
+`listener_counts_altered.tsv`, and its bars are not filed. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
 line reads past them. `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
 (Listener 3473: the values of the longer answer's halves multiplied and divided by the shorter's, `open_grid.value_letter`):

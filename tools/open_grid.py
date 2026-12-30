@@ -20,6 +20,7 @@ from math import comb, factorial, log2
 from operator import add, mul
 
 import grid_parts
+import kept_letters
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -359,6 +360,10 @@ def plain_faults(puzzle):
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
             bare := pairs_unread(puzzle, letters, [item["solution"] for item, _ in lines])):
         out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
+    if way in ("plain", "either") and kept_letters.stated(puzzle) and "bars" not in puzzle and all(item.get("solution") for item, _ in lines):
+        cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+        out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
+                                       [item["solution"] for item, _ in lines])
     return out + [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
             if item.get("solution") and at != "drawn" and not any(

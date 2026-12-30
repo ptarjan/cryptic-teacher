@@ -220,6 +220,7 @@ import grid_parts  # numberedParts
 import head_letters
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
+import kept_letters  # an open grid whose lines enter some of their letters
 import leading_quote
 import lettered  # squareLabels with letters
 import ocr_clues
@@ -2902,7 +2903,8 @@ def moved_steps(puzzle, fill, froms):
 def line_miscount(puzzle, count, answer, whole):
     """What is wrong with the count of a clue line of an `openGrid` that prints `count` letters, or None: `answer` is what
     goes in the grid, `whole` the answer it was altered from, or None. Where the preamble lets the two differ the count is
-    the clued answer's, so a line of another length has to say that one, and of that many letters."""
+    the clued answer's, so a line of another length has to say that one, and of that many letters. Where the preamble says
+    which letters are entered, those are what goes in (kept_letters)."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
         return None
     if not whole:
@@ -2910,7 +2912,7 @@ def line_miscount(puzzle, count, answer, whole):
                 "beside the letters entered")
     if len(whole) != count:
         return f"{whole}, the answer {answer} is altered from, is {len(whole)} letters, and its clue counts {count}"
-    return None
+    return kept_letters.misentered(puzzle, answer, whole)
 
 
 def check_alterations(puzzle, flags):
