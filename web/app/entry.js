@@ -79,7 +79,8 @@ import { wholeWord } from "./blocks.js";
   // The clue lines that name light `e` in their printed label (`lights`): the page's own words for it, or some of them.
   export const linesNaming = (e, puz) => (puz.offGrid || []).filter((o) => (o.lights || []).flat().includes(entryId(e)));
   // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.
-  export const countedByLine = (e, puz) => (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);
+  // The rows of an `openGrid` hold letters and have no clue at all.
+  export const countedByLine = (e, puz) => (!!puz.openGrid && !e.offGrid) || (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);
   export const buildLeaderOf = (list) => {
     const out = {};
     // A linked answer is one clue: only its leader carries `group` and the annotation, and a continuation belongs

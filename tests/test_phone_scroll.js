@@ -103,6 +103,20 @@ const { noted: assert, fails } = require("./_check.js");
     await swipe(200, 700, 200);
     assert(await num("scrollY") > 0, "the puzzle page scrolls again: " + await num("scrollY"));
 
+    // An answer of 25 squares (Listener 3298) wraps inside the panel, and one that fits stays on its line.
+    const strip = (n) => ev(`(() => {
+      const s = document.querySelector(".pat-boxes"), w = s.querySelector(".pat-word"), box = w.children[0];
+      s.replaceChildren(w);
+      w.replaceChildren(...Array.from({ length: ${n} }, () => box.cloneNode()));
+      s.style.setProperty("--n", ${n}); s.style.setProperty("--w", 0);
+      const at = [...w.children].map((b) => b.getBoundingClientRect());
+      return { lines: new Set(at.map((r) => Math.round(r.top))).size, right: Math.max(...at.map((r) => r.right)),
+               page: document.documentElement.scrollWidth, wide: document.documentElement.clientWidth };
+    })()`);
+    const long = await strip(25), fits = await strip(13);
+    assert(long.lines > 1 && long.right <= long.wide && long.page <= long.wide, "a 25-square answer wraps: " + JSON.stringify(long));
+    assert(fits.lines === 1 && fits.right <= fits.wide, "a 13-square one is one line: " + JSON.stringify(fits));
+
     // ---- 4. a tablet: the row sits right above the hint panel, not above the
     // tall grid, and does not float: static, in flow, the head of the hint card.
     await send("Emulation.setDeviceMetricsOverride", { width: 820, height: 1180, deviceScaleFactor: 2, mobile: true });

@@ -3,7 +3,7 @@ import { boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
-import { cellInEntry, gridEntry, keyboardUp, onCellClick, selectEntry } from "./select.js";
+import { cellInEntry, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
 import { ownBars, toggleOwnBar } from "./figures.js";
 
@@ -211,7 +211,7 @@ import { ownBars, toggleOwnBar } from "./figures.js";
     const e = gridEntry();
     const showCur = cursorWasShown = cursorVisible();
     const typeIt = !S.jigsaw && nuxTypeIt(e);
-    const light = currentLight(), own = S.P.barsToAdd && ownBars();
+    const light = currentLight(), named = namedSquares(S.pick), own = S.P.barsToAdd && ownBars();
     forEachCell((c) => {
       const el = c.el;
       if (!el) return;
@@ -226,7 +226,7 @@ import { ownBars, toggleOwnBar } from "./figures.js";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
-      const inEntry = e && cellInEntry(c.x, c.y, e);
+      const inEntry = named.length ? named.includes(c) : e && cellInEntry(c.x, c.y, e);
       el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
       el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
       // The walkthrough's last instruction is "type it in", so the empty squares wear its pointer.

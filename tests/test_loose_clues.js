@@ -85,6 +85,30 @@ main(async () => {
   const uncounted = boxes(row("1-offgrid"))[0];
   check(uncounted.maxLength === 30, "the box has room for more: " + uncounted.maxLength);
 
+  // An openGrid's rows are no clues, and a line lights the squares it names (Listener 1242, 3341), not the row last stood in.
+  const { selectEntry: pickLine, namedSquares } = await app("select");
+  const blankLights = FIXTURE.entries.map((e) => ({ ...e, clue: { lines: [] } }));
+  const labels = Array.from({ length: FIXTURE.dimensions.rows }, () => Array(FIXTURE.dimensions.cols).fill(""));
+  const spot = (c) => c.x + "," + c.y, first1 = FIXTURE.entries[0].position;
+  const last26 = FIXTURE.entries.map((e) => e.position).find((c) => spot(c) !== spot(first1));
+  labels[first1.y][first1.x] = "1"; labels[last26.y][last26.x] = "26";
+  open({ ...FIXTURE, openGrid: { way: "chess" }, squareLabels: labels, entries: blankLights,
+         offGrid: FIXTURE.offGrid.map((o, i) => ({ ...o, label: i ? undefined : "K. 26-1" })) });
+  pickLine(S.byId["1-offgrid"], true);
+  const lit = namedSquares(S.pick).map(spot).join(" ");
+  check(lit === `${spot(last26)} ${spot(first1)}` && spot(S.cur) === spot(last26),
+    "a line names its squares and the cursor goes to the first: " + lit);
+  check(!namedSquares(S.byId["2-offgrid"]).length, "a line with no number names none");
+  renderScore();
+  check(/<strong>0\/4<\/strong>/.test(element("scorebar").innerHTML), "only the lines are counted: " + element("scorebar").innerHTML);
+
+  // The list of lines is given the width only where the lights are names alone (not in Listener 4050).
+  const wide = () => element("offgrid-section").classList.contains("loose");
+  open({ ...FIXTURE, entries: blankLights });
+  check(wide(), "lights that are names alone leave the lines the width");
+  open({ ...FIXTURE, entries: blankLights.map((e, i) => (i ? e : { ...e, clue: { text: "Words", enumeration: "5" } })) });
+  check(!wide(), "lights with clues of their own share it");
+
   // A numerical's sums, tied to no light. open.js sets the phone's digit keypad off the same flag (`numeric`).
   open({ ...FIXTURE, numeric: true, entries: FIXTURE.entries.map((e) => ({ ...e, solution: "12345", clue: { lines: [] } })),
          offGrid: [{ label: "1", noAnswer: true, clue: { text: "(D, M, q')" } }] });
@@ -102,6 +126,12 @@ main(async () => {
     "a light printed with no number has none in the list or the panel: " + named("5-across"));
   check(/clue-num">4</.test(row("4-across").innerHTML) && /entry-tag">4A</.test(named("4-across")),
     "and a numbered one beside it keeps its own: " + named("4-across"));
+
+  // Which line a light answers is asked only where the lines are entered.
+  const silence = (offGrid) => { open({ ...FIXTURE, offGrid, entries: blankLights }); named("4-across"); return element("hint-body").innerHTML; };
+  check(/which of the lines/.test(silence(FIXTURE.offGrid)), "a light is said to answer one of the lines");
+  check(/prints no clue for this light/.test(silence(FIXTURE.offGrid.map((o) => ({ ...o, notEntered: true })))),
+    "but not one of lines that are never entered");
 
   // The mark a page prints at each clue's number, saying of what type it is (`typeMark`): in the list and the panel.
   const typed = FIXTURE.entries.map((e) => (e.number === 5

@@ -234,10 +234,22 @@ import { refreshAll } from "./open.js";
   // Picking a clue off the list. A jigsaw's clue, and an off-grid one, stays off the grid.
   export function selectEntry(e, jumpToStart) {
     if (!S.jigsaw && !e.offGrid) { moveToEntry(e, jumpToStart); return; }
+    pickOffGrid(e);
+    scrollToHintPanel();
+  }
+  // A line of an `openGrid` names squares by the numbers printed in them ("57", "K. 1-26"), the first where it starts:
+  // those are what the grid lights, and the cursor goes to the first.
+  export function namedSquares(e) {
+    const labels = S.P.openGrid && e && e.offGrid && S.P.squareLabels;
+    return !labels ? [] : (String(e.label || "").match(/\d+|[a-z]+/gi) || [])
+      .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name));
+  }
+  export function pickOffGrid(e) {
     S.hintFocus = null;
     S.pick = e;
+    const [start] = namedSquares(e);
+    if (start) { S.cur.x = start.x; S.cur.y = start.y; }
     refreshAll();
-    scrollToHintPanel();
   }
 
   function moveToEntry(e, jumpToStart) {

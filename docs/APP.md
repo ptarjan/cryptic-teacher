@@ -419,7 +419,7 @@ device is never handed back by another.
   blocks, no walkthrough. Its indicator rung does not pair words with jobs,
   because the blog does not say which does what.
 - **It says whose marks they are.** The title, the picker row and the archive
-  row read "hints via <blog>" in place of "answers only", the meter badges the clue, and the escape row links to the
+  row read "hints via <blog>" in place of "answers only" (or, where a puzzle's answers are not held, "no answers yet": `puzzleHas` in `badges.js` decides), the meter badges the clue, and the escape row links to the
   post ("Full explanation on <blog> →") on every clue we have not annotated.
 - **The nightly refreshes it** (`tools/daily_update.sh`, unit `blog-facts`, after any blog unit) with
   `--if-changed`, which skips the ~5-minute parse when the digest in
@@ -612,7 +612,7 @@ device is never handed back by another.
 - **Badge the exception, never the norm.** There is no "full hints" badge
   anywhere in the app, neither on picker rows nor on the puzzle title. Every
   listed puzzle is annotated, so that badge would say nothing. The
-  `hints via <blog>` and `answers only` badges stay, because they appear
+  `hints via <blog>`, `answers only` and `no answers yet` badges stay, because they appear
   exactly when a puzzle is the odd one out. The generated archive page (`tools/build_seo_pages.py`) does
   badge both states, correctly, because it lists every puzzle. In general: a
   label that every item carries is decoration, not information.
@@ -620,7 +620,7 @@ device is never handed back by another.
   A puzzle row has four axes:
   - which crossword it is (`series`): purple;
   - what the site has for it (`full hints` / `hints via <blog>` /
-    `answers only`): blue for ours, neutral for not;
+    `answers only` / `no answers yet`): blue for ours, neutral for not;
   - how hard we judged it (`gentle`…`brutal`): outlined rather than filled,
     because it is the only one we made up;
   - what is unusual about it (`pangram`, `barred grid`, `special rules`…):

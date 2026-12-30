@@ -8,7 +8,7 @@ import { codedHTML, listenTo } from "./figures.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
-import { crossed, currentEntry, selectEntry, walkCells } from "./select.js";
+import { crossed, currentEntry, pickOffGrid, selectEntry, walkCells } from "./select.js";
 import { scrollWithin } from "./typing.js";
 import { checkSolvedEntries, isEntrySolved, noHintsSolve } from "./check.js";
 import { indicatorKey, isShown } from "./steps.js";
@@ -66,7 +66,7 @@ import { refreshAll } from "./open.js";
     // The rows of a grid whose lights the solver traces (`openGrid`) have no clue to list.
     $("clues-across-section").classList.toggle("hidden", !!S.P.openGrid);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
-    $("offgrid-section").classList.toggle("loose", !!S.P.looseClues && !S.P.offGrid.every((o) => o.lights));
+    $("offgrid-section").classList.toggle("loose", !!S.P.looseClues && !S.P.offGrid.every((o) => o.lights) && !S.P.entries.some((e) => clueText(e)));
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
     ["across", "down", "both", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
@@ -194,7 +194,7 @@ import { refreshAll } from "./open.js";
     if (pair) { box.placeholder = "8, then 4"; box.size = 12; box.maxLength = 12; }
     box.setAttribute("aria-label", pair ? "Answers: the one of 8 letters, then the one of 4" : counted ? "Answer (" + (e.clue.enumeration || e.length) + ")" : "Answer");
     box.addEventListener("click", (ev) => ev.stopPropagation());
-    box.addEventListener("focus", () => { if (S.pick !== e) { S.hintFocus = null; S.pick = e; refreshAll(); } });
+    box.addEventListener("focus", () => { if (S.pick !== e) pickOffGrid(e); });
     box.addEventListener("input", () => {
       const v = squareChars(box.value).slice(0, box.maxLength);
       box.value = v;

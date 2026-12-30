@@ -84,11 +84,12 @@ import { panelView, settleAsk } from "./panelview.js";
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "unsourced"
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
-        its words, so we have neither the clue nor its answer. You can still check and reveal every other clue.</p></div>`
+        its words, so we have neither the clue nor its answer.${canCheck() ? " You can still check and reveal every other clue." : ""}</p></div>`
         : silence === "loose"
         ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
           : S.P.openGrid && S.P.openGrid.way === "value"
           ? "Each square takes one letter, worked out from the two answers of the clue with its number."
+          : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
@@ -96,9 +97,9 @@ import { panelView, settleAsk } from "./panelview.js";
           ? esc(e.clue.missingNote)
           : "Nothing was left to solve with, so there is no wordplay to explain."}
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
-        : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet
-        (<span class="badge auto">answers only</span>), so it has no hints.
-        You can still check your letters${canCheck() ? " and reveal the answer below" : ""}.</p></div>`;
+        : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet, so it has no hints.
+        ${canCheck() ? "You can still check your letters and reveal the answer below."
+          : `We don’t have ${S.entries.some((x) => x.solution) ? "all of " : ""}this puzzle’s answers yet, so there is nothing to check your letters against.`}</p></div>`;
   }
 
   // An open step with as much of it as has been handed over (paceOf).

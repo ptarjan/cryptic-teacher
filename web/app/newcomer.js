@@ -11,7 +11,7 @@ import { isEntrySolved } from "./check.js";
 import { ANSWER_RUNG, isShown, rungBase, shownRungs } from "./steps.js";
 import { ladderFor } from "./ladder.js";
 import { GUESSABLE, guessAsk } from "./ask.js";
-import { openAnswersOnly, refreshAll } from "./open.js";
+import { openHas, refreshAll } from "./open.js";
 
   /* ---------- new or returning visitors ----------
      The tally is kept in this browser and only a bucket leaves it, once a day, so the server cannot join two
@@ -238,7 +238,7 @@ import { openAnswersOnly, refreshAll } from "./open.js";
     if (tap) tap.classList.toggle("hidden", !(line && line.modal && !introOpen && !typedYet));
     const stuck = $("tap-stuck");
     if (stuck) {
-      const said = openAnswersOnly() ? "This one has no hints yet, but most here do." : "Stuck? Every clue has hints.";
+      const said = S.meta && ["answers", "none"].includes(openHas()) ? "This one has no hints yet, but most here do." : "Stuck? Every clue has hints.";
       if (stuck.textContent !== said) stuck.textContent = said;
     }
     const live = !!line && !line.modal

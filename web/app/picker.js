@@ -13,7 +13,7 @@ import { focusKbd } from "./typing.js";
 import { setHTML } from "./redraw.js";
 import { toggleStats } from "./stats.js";
 import {
-  difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, seriesBadge, seriesName, setterFansBadge, sourceBadge, tagBadges
+  difficultyBadge, hasTag, hintsBadge, JOY, joyBadge, puzzleHas, rowCheckable, seriesBadge, seriesName, setterFansBadge, sourceBadge, tagBadges
 } from "./badges.js";
 import { at, openPuzzle } from "./open.js";
 import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probeNet } from "./offline.js";
@@ -313,7 +313,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     // the date, which does not wrap, it would push everything else off the line.
     btn.innerHTML = `<span class="p-num" data-number="${p.number}">${title}</span>
         <span class="p-meta">${d}</span>
-        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${setterFansBadge(p)}${hintsBadge(p.annotated, p.blog)}${sourceBadge(p)}${tagBadges(p)}
+        <span class="p-tags">${seriesBadge(p)}${difficultyBadge(p)}${joyBadge(p)}${setterFansBadge(p)}${hintsBadge(puzzleHas(p.annotated, p.blog, rowCheckable(p)), p.blog)}${sourceBadge(p)}${tagBadges(p)}
           ${!st.filled ? ""
             : st.done ? `<span class="p-prog done" title="Every square filled in and correct">solved ✓</span>`
             : `<span class="p-prog">${st.filled}${st.total ? "/" + st.total : ""} letters filled</span>`}${held ? `<span class="p-prog">saved offline</span>` : ""}</span>`;

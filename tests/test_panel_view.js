@@ -4,7 +4,7 @@
 
      node tests/test_panel_view.js */
 "use strict";
-const { app, openClue } = require("./_app.js");
+const { app, element, openClue } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
 
 // Every rung, and three pieces.
@@ -78,6 +78,27 @@ main(async () => {
   check(await silence({ clue: { text: "", missing: true, redacted: true } }) === "redacted", "and so does one redacted by the puzzle");
   const unheld = await view({ text: "", answer: "", clue: { text: "", missing: true, unsourced: true } });
   check(unheld.silence === "unsourced" && !unheld.offerFill, "a printed clue we do not hold says so and offers no answer");
+
+  // A puzzle whose answers are not held offers no check, in the panel or on its badge.
+  const { hintsBadge, puzzleHas, rowCheckable, tagBadges } = await app("badges"), { renderHintPanel } = await app("panel");
+  const said = async (answer) => {
+    await openClue({ text: "Planted", answer });
+    renderHintPanel();
+    return element("hint-body").innerHTML;
+  };
+  const held = await said("CAT"), blank = await said();
+  check(/check your letters and reveal the answer/.test(held), "with answers it can be checked: " + held);
+  check(/don’t have this puzzle’s answers yet/.test(blank) && !/You can still/.test(blank), "without, nothing is offered: " + blank);
+  const badge = (row) => hintsBadge(puzzleHas(row.annotated, row.blog, rowCheckable(row)), row.blog);
+  check(/>answers only</.test(badge({ hasSolutions: true })) && />answers only</.test(badge({ hasSolutions: false, unsourced: 1 })),
+    "a row that can be checked says answers only, one short of clues we lack too");
+  check(/>no answers yet</.test(badge({ hasSolutions: false })) && !/you can check/.test(badge({ hasSolutions: false })), "one with no answers says so");
+  check(/>hints via B</.test(badge({ blog: "B" })) && badge({ annotated: true }) === "", "hints are named first, and ours need no badge");
+
+  // Badges in a row have a gap between them for a phone's line to break at.
+  const { INDEX } = await app("ids");
+  INDEX.tags = { a: { label: "A", blurb: "" }, b: { label: "B", blurb: "" } };
+  check(/<\/span> <span/.test(tagBadges({ tags: ["a", "b"] })), "two feature badges can part: " + tagBadges({ tags: ["a", "b"] }));
 
   // A 3x3 ring whose bottom light is unheld: the other three check and reveal, its middle square says nothing.
   const { canCheck, checkCells, fillAnswer, gridDone, revealLetter } = await app("check"), { letterOffered } = await app("ledger");

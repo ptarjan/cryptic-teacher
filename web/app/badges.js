@@ -47,11 +47,11 @@ import { INDEX } from "./ids.js";
   }
 
   // What is unusual about a puzzle (pangram, barred grid, special rules…), from tools/puzzle_tags.py. Labels and
-  // blurbs come from the index.
+  // blurbs come from the index. The space between two is where a line of them breaks on a phone.
   export function tagBadges(p) {
     const info = INDEX.tags || {};
     return (p.tags || []).filter((k) => info[k]).map((k) =>
-      `<span class="badge feature" title="${esc(info[k].blurb)}">${esc(info[k].label)}</span>`).join("");
+      `<span class="badge feature" title="${esc(info[k].blurb)}">${esc(info[k].label)}</span>`).join(" ");
   }
   // A tag includes the weaker one it `implies`: a double pangram is a pangram.
   // tools/puzzle_tags.has_tag is the same test, which /showcase/ picks by.
@@ -63,11 +63,17 @@ import { INDEX } from "./ids.js";
   // say nothing. The archive pages (tools/page_lists.py hub_row) badge both, because they list every puzzle.
   //
   // `blog` names the blog whose write-up some clues' hints are read off (has_blog_hints in tools/shims.py, the
-  // index's `blog`). With no blog either, the puzzle is "answers only".
-  export function answersOnly(annotated, blog) { return !annotated && !blog; }
-  export function hintsBadge(annotated, blog) {
-    if (annotated) return "";
-    if (!answersOnly(annotated, blog)) return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
+  // index's `blog`).
+  //
+  // What the site has for a puzzle, decided here and nowhere else: "hints" of ours, a "blog"'s, "answers" to check and
+  // reveal with no hints, or "none" of these. `checkable`: canCheck() of the open puzzle, rowCheckable() of a listed one.
+  export const puzzleHas = (annotated, blog, checkable) => (annotated ? "hints" : blog ? "blog" : checkable ? "answers" : "none");
+  // canCheck() as a row says it: `unsourced` is a puzzle whose only blanks are clues we do not hold (unheld in entry.js).
+  export const rowCheckable = (p) => !!(p.hasSolutions || p.unsourced);
+  export function hintsBadge(has, blog) {
+    if (has === "hints") return "";
+    if (has === "none") return `<span class="badge auto" title="We don't have the answers to this puzzle yet, so there are no hints, and nothing to check your letters against or reveal">no answers yet</span>`;
+    if (has === "blog") return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
     return `<span class="badge auto" title="No hints for this puzzle yet: you can check your letters and reveal answers, but nothing is explained">answers only</span>`;
   }
 

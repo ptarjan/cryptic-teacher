@@ -18,11 +18,11 @@ import { refreshClues, renderClues } from "./clues.js";
 import { preambleFigures, refreshFigures, renderFigures } from "./figures.js";
 import { currentEntry, leadsThrough } from "./select.js";
 import { movePage } from "./typing.js";
-import { checkHalfFilled, sealArrivedProgress } from "./check.js";
+import { canCheck, checkHalfFilled, sealArrivedProgress } from "./check.js";
 import { forgetPanel } from "./help.js";
 import { renderHintPanel } from "./panel.js";
 import { renderScore } from "./score.js";
-import { answersOnly, headingParts, hintsBadge, sourceBadge, tagBadges, unverifiedNote } from "./badges.js";
+import { headingParts, hintsBadge, puzzleHas, sourceBadge, tagBadges, unverifiedNote } from "./badges.js";
 import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
 
   // ---------- puzzle lifecycle ----------
@@ -267,8 +267,8 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
 
   // The blog the open puzzle's hints are read off, if any clue has one of them.
   function openBlog() { return S.P.blog && S.entries.some((e) => e.blog) && S.P.blog.name; }
-  // Whether the open puzzle's heading says "answers only".
-  export function openAnswersOnly() { return !!S.meta && answersOnly(S.meta.annotated, openBlog()); }
+  // What the site has for the open puzzle.
+  export const openHas = () => puzzleHas(S.meta.annotated, openBlog(), canCheck());
 
   // Everything on screen that reads S.meta: the title line and its badges, the notes and the reprint line.
   function drawHeading(id) {
@@ -279,11 +279,11 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       esc(heading.name) +
       (setter ? ` — set by <em>${setterLink(setter)}</em>` : "") +
       (when.words ? ` <span class="muted">· ${heading.date}</span>` : "") +
-      (S.meta.annotated ? "" : " " + hintsBadge(false, openBlog())) +
+      " " + hintsBadge(openHas(), openBlog()) +
       // Some answers are this site's own solve (tools/apply_solution.py), and the checker marks letters against
       // them, so the solver is told, in the picker badge's words.
       (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +
-      (S.meta.tags ? " " + tagBadges(S.meta) : "");
+      " " + tagBadges(S.meta);
     // A themed puzzle's special instructions: some answers are defined by nothing else.
     $("puzzle-preamble").innerHTML = S.P.preambleReport ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P, preambleFigures());
     $("puzzle-preamble").classList.toggle("hidden", !(S.P.preamble || S.P.preambleReport));

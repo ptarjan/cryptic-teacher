@@ -661,10 +661,11 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .hint-clue { font-size: 1.3rem; line-height: var(--gw-line); margin-bottom: 6px; }
 .hint-clue .entry-tag { font-weight: 700; font-family: -apple-system, Helvetica, sans-serif; margin-right: 6px; }
 #hint-meter { font-size: .8rem; margin-bottom: 8px; }
-.pat-boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.pat-boxes { --gap: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap); }
 /* One row per word of the enumeration, so a long entry wraps between words before it wraps inside one. The gap
-   between words must be plainly bigger than the gap between letters. */
-.pat-word { display: flex; gap: 3px; }
+   between words must be plainly bigger than the gap between letters. A word too long for the strip at the smallest
+   box (below) wraps too. */
+.pat-word { display: flex; flex-wrap: wrap; gap: var(--gap); }
 .pat-word.brk-space { margin-right: 10px; }
 .pat-sep { margin: 0 1px; color: var(--muted); font: 700 1.05rem/1 -apple-system, Helvetica, Arial, sans-serif; }
 /* These are tap targets that choose the square you type into. Sized in em off the box's own font-size, so one
@@ -675,8 +676,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font: 700 1.05rem/1 -apple-system, Helvetica, Arial, sans-serif;
   /* Shrink to fit, never grow past the size above. --n is the number of boxes and --w of word breaks
      (patternHTML in guess.js). 1.72 rather than the 1.7em width is slack for rounding; 12px is what a word
-     break adds. Below the floor the strip wraps between words instead. */
-  font-size: clamp(.62rem, calc((100cqw - (var(--n, 1) - 1) * 3px - var(--w, 0) * 12px) / var(--n, 1) / 1.72), 1.05rem);
+     break adds. Below the floor the strip wraps instead. */
+  font-size: clamp(.62rem, calc((100cqw - (var(--n, 1) - 1) * var(--gap) - var(--w, 0) * 12px) / var(--n, 1) / 1.72), 1.05rem);
   background: var(--bg); color: var(--fg); border: 1px solid var(--line);
   padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none;
   touch-action: manipulation;
@@ -1030,7 +1031,7 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
     font-size: 1.35rem;
     font-size: clamp(.62rem, calc((100cqw - (var(--n, 1) - 1) * 5px - var(--w, 0) * 15px) / var(--n, 1) / 1.72), 1.35rem);
   }
-  .pat-boxes, .pat-word { gap: 5px; }
+  .pat-boxes { --gap: 5px; }
   .pat-word.brk-space { margin-right: 13px; }
   .pat-sep { font-size: 1.35rem; }
   #hint-panel { padding: 14px 18px; }
@@ -1290,8 +1291,7 @@ html.ct-nopush #btn-notify { display: none; }
 .hint-track button.step.more::after { content: " +"; font-weight: 700; opacity: .75; }
 .ind-found { margin: 4px 0 6px; }
 
-/* Boxes shrink to fit the panel's width, and a word never breaks inside itself. */
-.pat-word { flex-wrap: nowrap; }
+/* Boxes shrink to fit the panel's width. */
 .pat-box { min-width: 0; flex: 0 1 auto; }
 
 /* Wrapped text leaves no orphan word, and no chip or button is wider than the panel. */
