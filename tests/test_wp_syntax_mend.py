@@ -87,9 +87,9 @@ for text, needle in (("sound<sounds>([entirely sticky]ALLGUM)", "sound<ind>([clu
         check("refusal names the form: " + text, needle in str(e), str(e))
 
 # annotate_check.mend_wp_syntax rewrites a model-shape clue's wp in the file, only when it mends.
-entries = [{"id": "1-across", "clue": {"text": "Vessel sealed in bistro theoretically (4)"}},
-           {"id": "2-across", "clue": {"text": "Mixed Poets join the fleet (6)"}},
-           {"id": "3-across", "clue": {"text": "Fine (4)"}}]
+entries = [{"number": 1, "direction": "across", "clue": {"text": "Vessel sealed in bistro theoretically (4)"}},
+           {"number": 2, "direction": "across", "clue": {"text": "Mixed Poets join the fleet (6)"}},
+           {"number": 3, "direction": "across", "clue": {"text": "Fine (4)"}}]
 with tempfile.TemporaryDirectory() as d:
     p = Path(d) / "pending.json"
     ann = {"1-across": {"def": "Vessel", "wp": "hid<sealed in>([bistro], [theoretically])", "surface": "s"},
@@ -97,8 +97,7 @@ with tempfile.TemporaryDirectory() as d:
                         "notes": {"join": "j", "the fleet": "f", "in confusion": "c"}},
            "3-across": {"def": "Fine", "wp": "ana<>([Large])", "surface": "s"}}
     p.write_text(json.dumps(ann), encoding="utf-8")
-    with mock.patch.object(C, "read_puzzle_file", return_value={"entries": entries}), \
-            mock.patch.object(C, "entry_id", side_effect=lambda e: e["id"]):
+    with mock.patch.object(C, "read_puzzle_file", return_value={"entries": entries}):
         changed = step("mend_wp_syntax", None, p)
     after = json.loads(p.read_text(encoding="utf-8"))
     check("mend_wp_syntax names the entries it changed", changed == ["1-across", "2-across"], changed)
