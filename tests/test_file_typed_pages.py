@@ -513,6 +513,7 @@ def test_a_typed_outline_that_is_no_rectangle_is_refused():
     assert typed.outline_unheld(["#...#", ".....", "..#..", ".....", "#...#"]) is None  # blocks, the corners among them
     tail = ["...##", "...##", "...##", "....."]
     assert typed.outline_unheld(tail).startswith("held: outline: most of the grid's right edge")
+    assert typed.outline_unheld(tail, ["...oo", "...oo", "...oo", "....."]) is None  # seen white: filed as `blank`
 
 
 def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():

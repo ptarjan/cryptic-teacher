@@ -1217,10 +1217,13 @@ def barred_rows(path):
     return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else unmargined(rows)
 
 
-def outline_unheld(rows):
+def outline_unheld(rows, blank=None):
     """Why a typed barred grid's outline is one a puzzle cannot carry, or None. A puzzle is a rectangle: where most of an
     edge row or column is typed "#", the print's outline is not that rectangle, and the squares outside it would file as
-    squares of the grid. A few blocks on an edge are blocks."""
+    squares of the grid. A few blocks on an edge are blocks. `blank`: the rows of the area a person saw left white (the
+    puzzle's `blank`, SHAPES_SEEN), whose squares the filed puzzle shows as no part of the grid."""
+    if blank and len(blank) == len(rows):
+        rows = ["".join("." if b == "o" else c for c, b in zip(row, off, strict=True)) for row, off in zip(rows, blank)]
     sides = {"top": rows[0], "bottom": rows[-1], "left": "".join(r[0] for r in rows), "right": "".join(r[-1] for r in rows)}
     if short := [name for name, side in sides.items() if 2 * side.count("#") > len(side)]:
         return (f"held: outline: most of the grid's {' and '.join(short)} edge is outside the print's outline, "
@@ -6908,7 +6911,10 @@ def main(argv=None):
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
-        if why := next(filter(None, map(outline_unheld, typed.values())), None):
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        white = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("blank")
+        if why := next(filter(None, (outline_unheld(g, white) for g in typed.values())), None):
             row["result"] = why
             return
         if away and not grids:
