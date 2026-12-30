@@ -268,7 +268,7 @@ def stated_path(puzzle, item, at):
             return run, word, f"enters {len(word)} letters, its clue counts {item['clue']['enumeration']} squares"
     if len(run) != len(word) or not all(inside(sq, size) for sq in run):
         return run, word, f"its path has {len(run)} squares of the grid for the {len(word)} letters it enters"
-    if at not in (run if way is None else run[:1]):
+    if at and at not in (run if way is None else run[:1]):
         return run, word, f"its path does not {'pass' if way is None else 'start at'} its number, {at[0]},{at[1]}"
     if not agrees(run, word):
         return run, word, "its path puts two letters in one square"
@@ -363,14 +363,15 @@ def crossed_faults(puzzle, letters):
     stated, holes = way in STATED, pockets(puzzle)
     if stated and not any("path" in item for item in lines):
         return []       # the paper's own solution: apply_solution.loose_fill takes no other without paths
-    names = [f"{item['label']} {item['solution']}" for item in lines]
+    numbered = any(start.values())
+    names = [f"{item['label'] if numbered else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
     out, laid, told, own, run_through = [], [], [], [], set()
     for name, item in zip(names, lines):
-        at = start[item["label"]][0]
+        at = start[item["label"]][0] if numbered else None
         if stated:
             run, word, why = stated_path(puzzle, item, at)
             fits = [] if why else [dict(zip(run, word))]
-            told.append((run, word, at))
+            told.append((run, word, at or next(iter(run), None)))
             own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
         else:
             fits, why = layings(puzzle, item, at), None
@@ -392,6 +393,8 @@ def crossed_faults(puzzle, letters):
     if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
         out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
+    if not numbered:    # each line's start is a choice of its own, any square of the grid
+        total, own = total + len(lines) * log2(len(letters)), [bits + log2(len(letters)) for bits in own]
     return out + unproved(names, laid, total, own)
 
 
@@ -430,7 +433,9 @@ def faults(puzzle):
     way, start = way_of(puzzle), starts(puzzle)
     if way not in STATED and any("path" in item for _, item in off_grid(puzzle)):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
-    if (lost := [label for label, squares in start.items() if len(squares) != 1]):
+    # A page that says no way and prints no number leaves the start of each line to the solver too.
+    bare = way is None and not any(name for row in names for name in row)
+    if not bare and (lost := [label for label, squares in start.items() if len(squares) != 1]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out

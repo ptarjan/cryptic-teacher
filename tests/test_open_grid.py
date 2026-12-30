@@ -96,6 +96,19 @@ def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
     assert "neither an Across nor a Down" in open_grid.faults(blank("plain", "GARS"))[0]
 
 
+def test_a_page_that_says_no_way_and_prints_no_number_is_held_to_the_paths_its_lines_state():
+    p = {**blank("either", "GARS", "GE"), "openGrid": True}
+    assert open_grid.faults({**p, "offGrid": [{"clue": {"text": "Fish"}}]}) == []
+    for e, row in zip(p["entries"], ("GARS", "EXXE")):
+        e["solution"] = row
+    assert open_grid.faults(p) == []
+    p["offGrid"][0]["path"], p["offGrid"][1]["path"] = "0,0 1,0 2,0 3,0", "0,0 1,1"
+    assert "line 2 GE: does not read" in open_grid.faults(p)[0]
+    p["offGrid"][1]["path"] = "0,0 0,1"
+    assert any("no line runs through" in fault for fault in open_grid.faults(p))
+    assert any("too few to prove a fill" in fault for fault in open_grid.faults(p))
+
+
 def test_a_page_with_no_number_keeps_the_bars_and_blocks_it_prints_and_no_line_runs_over_one():
     clues = {"unnumbered-across-1": ("Fish", None), "unnumbered-across-2": ("Cut", None), "unnumbered-down-1": ("As", None)}
     told = ("bars have been omitted", "plain")
