@@ -2553,6 +2553,8 @@ def named_lights(old):
     """{light} of the file `old` a source_clue_wrong / setter_error row names: its words are a correction's, never a misread,
     so no reread or mend path may blank the clue or drop the annotation (mend_held, fetch_puzzle.mend_left_counts)."""
     from fetch_puzzle import SOURCE_CLUE_WRONG, load_source_table
+    import source_rows
+    source_rows.refresh_rows()
     errors = load_source_table("setter_error")
     keys = {entry_id(e): (old.get("id"), entry_id(e)) for e in old.get("entries") or ()}
     return {lid for lid, key in keys.items() if key in SOURCE_CLUE_WRONG or key in errors}

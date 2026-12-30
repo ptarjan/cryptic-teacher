@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # source_clue_wrong is read again when its file is replaced (lean_tables.ShardRows.refresh, asked by fa_clues.named_lights
+    # and puzzle_write.prepared), and a clue set back to its row's raw reading is written as printed: with the rows a fresh
+    # process reads, nothing differs. So no read or join changes. The keys named are those of master before the edits.
+    "5ec1413911edd864": "b91c45fc8e712d53",  # the readKey: laptop_ocr.read_key, warm_first
+    "b9957a88556323fa": "15333ac519b7a9f0",  # file_gale_listener's join_key
     # The wordplay op of clues that are sums (letter_sums, through wordplay and puzzle_integrity): asked only of a hint with
     # a sum or a puzzle with sums, which a person files. So no read or join changes. The keys named are those of master
     # before the edits.

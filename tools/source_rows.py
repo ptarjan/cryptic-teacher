@@ -770,6 +770,56 @@ def corrected_clue(pid, eid):
     return SOURCE_CLUE_WRONG.get((pid, eid), (None, None, None))[1]
 
 
+def source_row(pid, eid):
+    """The (served, printed, why) of SOURCE_CLUE_WRONG for this light, or None."""
+    return SOURCE_CLUE_WRONG.get((pid, eid))
+
+
+def refresh_rows():
+    """Take up the correction rows written since this process read them: a queue and the units it forks outlive the moves of
+    their tree, and a puzzle filed with its rows an hour ago is then read off the disk without them (nation-1161: four
+    pointers its rows print, "See 7D.", mended back to the reader's "See 7"). Called where a held file has just been read."""
+    for table in (SOURCE_CLUE_WRONG, SOURCE_ANSWER_WRONG):
+        if refresh := getattr(table, "refresh", None):  # a test's stand-in is a plain dict
+            refresh()
+
+
+def set_back_lights(old, puzzle, rows):
+    """[lights] of `puzzle` whose clue is the raw reading its row in `rows` ({light: (served, printed, why)}) corrects, where
+    the held file `old` has the printed text at the same place: an older reading laid over the correction."""
+    def same(a, b):
+        return dashes.normal(quotes.straight(a).strip()) == dashes.normal(quotes.straight(b).strip())
+
+    def words(e):
+        clue = e.get("clue")
+        return (clue.get("text") if isinstance(clue, dict) else None) or ""
+
+    was = {entry_id(e): e for e in old.get("entries") or () if "number" in e and "direction" in e}
+    out = []
+    for e in puzzle.get("entries") or ():
+        lid = entry_id(e) if "number" in e and "direction" in e else None
+        if lid not in was or lid not in rows:
+            continue
+        held, (served, printed) = was[lid], rows[lid][:2]
+        if served.strip() and not same(served, printed) and same(words(e), served) and same(words(held), printed) \
+                and (held.get("position"), held.get("length")) == (e.get("position"), e.get("length")):
+            out.append(lid)
+    return out
+
+
+def put_back(old, puzzle, lights):
+    """`puzzle` with the clue of each of `lights` as the held file `old` has it, its annotation too where the answer is the same."""
+    was = {entry_id(e): e for e in old.get("entries") or () if "number" in e and "direction" in e}
+    puzzle = json.loads(json.dumps(puzzle))
+    for e in puzzle["entries"]:
+        lid = entry_id(e) if "number" in e and "direction" in e else None
+        if lid in lights:
+            e["clue"] = json.loads(json.dumps(was[lid]["clue"]))
+            if was[lid].get("annotation") and was[lid].get("solution") == e.get("solution"):
+                e["annotation"] = json.loads(json.dumps(was[lid]["annotation"]))
+    return puzzle
+
+
 #: How a SOURCE_CLUE_WRONG row's evidence opens when the source lost clue words
 #: that no other print of the puzzle supplies (quiptic-230's 9-across): the
 #: words are rebuilt from the answer's wordplay, not read off a page, so the

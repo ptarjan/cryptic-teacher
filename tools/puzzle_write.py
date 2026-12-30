@@ -42,7 +42,7 @@ from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
     clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
-    alphabet_clued, alphabet_titled, numbers_stated, source_clue)
+    alphabet_clued, alphabet_titled, numbers_stated, put_back, refresh_rows, set_back_lights, source_clue, source_row)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -182,6 +182,14 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     annotation.drop_retired_flags(puzzle)
     if old is not None:
         annotation.drop_retired_flags(old)
+    # A clue its source_clue_wrong row corrects is not set back to the reading the row corrects, whichever writer brings it. The
+    # rows are the disk's as it is now, not as this process first read them. To undo a row, drop the row first.
+    refresh_rows()
+    if old is not None:
+        rows = {entry_id(e): row for e in old.get("entries") or () if (row := source_row(puzzle["id"], entry_id(e)))}
+        if back := set_back_lights(old, puzzle, rows):
+            print(f"{puzzle['id']}: {', '.join(back)} kept as printed, not as first read (source_clue_wrong)", file=sys.stderr)
+            puzzle = put_back(old, puzzle, back)
     # The held clues the writer keeps as they are (kept_held_clues, below).
     kept = kept_clues(old, puzzle)
     # What each annotation was written for: the held file's words, or the

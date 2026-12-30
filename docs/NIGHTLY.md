@@ -131,7 +131,9 @@ committed is never filed again. These mechanisms, one shared helper
   which does not touch the working tree the job is still writing into.
 - **A bad puzzle or correction row never stops a push, and does not go out.**
   That script checks each push (`tools/push_checks.py --hold`). A stale
-  `seeClue` stamp is cleared. A changed puzzle with a new validator error, and a
+  `seeClue` stamp is cleared. A clue set back to the raw reading its
+  `source_clue_wrong` row corrects goes out as the row prints it (`set_back`;
+  the writer, `puzzle_write.prepared`, does the same). A changed puzzle with a new validator error, and a
   new or edited `source_clue_wrong` or `source_answer_wrong` row that does not
   hold, are left off `origin/master` by a commit on top and kept at
   `refs/push-held/<commit>`; a row the push broke by changing its puzzle is
@@ -142,6 +144,9 @@ committed is never filed again. These mechanisms, one shared helper
   (`--quick`). A check cut off, or over 10 s, writes a line to stderr with the
   seconds of each part, and how many of them went on waiting for a CPU
   (`tools/push_record.py`).
+- **A long-lived reader reads its rows again.** The page queue and the units it
+  forks outlive the moves of their tree, so correction rows are read off the disk
+  again beside each held file (`source_rows.refresh_rows`).
 - **A daily unit that cannot rebase publishes commit by commit.**
   `tools/push_puzzle_commit.sh --run` publishes every commit
   `origin/master` lacks, so a puzzle that cannot be merged is left out alone

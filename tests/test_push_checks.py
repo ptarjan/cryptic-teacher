@@ -236,6 +236,35 @@ def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
     assert puzzle == json.loads(annotated())
 
 
+def test_a_clue_set_back_to_the_reading_its_row_corrects_goes_out_as_printed(tmp_path, monkeypatch):
+    path, shard = "puzzles/t/2000/t-1.json", "tools/data/source_clue_wrong/t-00.json"
+
+    def pointer(text):
+        tail = {"number": 14, "direction": "down", "length": 4, "position": {"x": 0, "y": 0}, "clue": {"text": text}, "solution": "ROOM"}
+        return json.dumps({"id": "t-1", "entries": [tail]})
+
+    def rows(printed):
+        return json.dumps({"t-1/14-down": ["See 13", printed, "The page prints it so."]})
+
+    def pushed(name, before, after):
+        repo = tmp_path / name
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        push(repo, before)
+        push(repo, after)
+        monkeypatch.setattr(push_checks, "REPO", repo)
+        base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+        out = push_checks.printed_kept(base, tip, sorted(after))
+        return (json.loads(push_checks.blobs(out, [path])[path])["entries"][0]["clue"]["text"],
+                push_checks.set_back_problems(base, sorted(after)))
+
+    for name, printed in (("words", "See 13D."), ("marks", "See 13.")):
+        text, said = pushed(name, {path: pointer(printed), shard: rows(printed)}, {path: pointer("See 13")})
+        assert text == printed and len(said) == 1 and "14-down" in said[0], (text, said)
+    start = {path: pointer("See 13D."), shard: rows("See 13D.")}
+    assert pushed("dropped", start, {path: pointer("See 13"), shard: "{}"}) == ("See 13", [])
+    assert pushed("another", start, {path: pointer("See 15")}) == ("See 15", [])
+
+
 def test_a_hold_says_it_is_a_meant_roll_back(tmp_path, monkeypatch):
     held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
     base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()

@@ -10,8 +10,11 @@ ShardRows: the rows of a sharded ledger (tools/sharded_table.py) as the dict of 
 that load_source_table always gave, but a shard is read when a key of it is asked for, not at import. A
 process that asks for one puzzle's rows reads one shard (~50 kB) instead of the whole ledger (~5 MB of files,
 ~10 MB of tuples); anything that needs every row (iteration, len, items) reads them all first, and from then
-on it is the dict it always was.
+on it is the dict it always was. A process that outlives a move of its tree (a queue, and each unit it forks)
+calls refresh() before it trusts the rows beside a file it has just read.
 """
+import os
+import time
 
 
 class WordBuckets:
@@ -55,12 +58,27 @@ class WordBuckets:
         return sum(1 for _ in self)
 
 
+#: A folder's time younger than this may still gain a write under the same stamp (the kernel's clock ticks every few ms).
+SETTLED_NS = 100_000_000
+
+
+def _stamp(path):
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return st.st_mtime_ns, st.st_size, st.st_ino
+
+
 class ShardRows(dict):
     """A sharded ledger's rows, each shard read the first time a key of it is touched.
 
     `convert(row)` makes the stored row the value (a tuple); keys are (puzzle id, entry id) tuples. Every
     dict operation is the dict's own once the shards it needs are in: a lookup, write, delete or pop of one key
-    reads that key's shard first; every other operation reads them all."""
+    reads that key's shard first; every other operation reads them all.
+
+    refresh() takes up the shards replaced on disk since they were read. This process's own edits stand over them.
+    Iteration runs over the rows as they were when it began, so a refresh inside a loop over them is safe."""
 
     def __init__(self, name, convert=tuple):
         super().__init__()
@@ -68,6 +86,10 @@ class ShardRows(dict):
         self._convert = convert
         self._read = set()
         self._whole = False
+        self._stamps = {}  # {shard: its file's stamp when read, None where there was none}
+        self._keys = {}  # {shard: the keys its file gave}
+        self._edits = {}  # {key: (value,), or () where this process took the row out}
+        self._folder = None  # the folder's stamp at the last refresh that left nothing to look at again
 
     def _shard_of(self, key):
         import sharded_table
@@ -81,9 +103,54 @@ class ShardRows(dict):
         self._read.add(shard)
         import sharded_table
         path = sharded_table.folder(self._name) / f"{shard}.json"
+        self._stamps[shard] = _stamp(path)
         if path.exists():
-            for key, row in sharded_table._read(path).items():
-                dict.__setitem__(self, tuple(key.split("/", 1)), self._convert(row))
+            self._take(shard, sharded_table._read(path))
+
+    def _take(self, shard, rows):
+        rows = {tuple(key.split("/", 1)): self._convert(row) for key, row in rows.items()}
+        self._keys[shard] = set(rows)
+        for key, row in rows.items():
+            dict.__setitem__(self, key, row)
+
+    def refresh(self):
+        """Read again each shard this process holds whose file was replaced since. One stat of the folder when nothing in it
+        was: every writer replaces a file whole (json_merge.write_atomic, git), which moves the folder's own time. A file
+        that is gone or half written (git moving the tree) keeps its held rows and is looked at again next time."""
+        import sharded_table
+        folder = sharded_table.folder(self._name)
+        now = _stamp(folder)
+        if now is None or now == self._folder:
+            return
+        settled = time.time_ns() - now[0] > SETTLED_NS
+        for shard in list(self._read):
+            path = folder / f"{shard}.json"
+            stamp = _stamp(path)
+            if stamp == self._stamps.get(shard):
+                continue
+            try:
+                rows = sharded_table._read(path)
+            except (OSError, ValueError):
+                settled = False
+                continue
+            for key in self._keys.get(shard, ()):
+                dict.pop(self, key, None)
+            self._take(shard, rows)
+            self._stamps[shard] = stamp
+            for key, edit in self._edits.items():
+                if self._shard_of(key) == shard:
+                    if edit:
+                        dict.__setitem__(self, key, edit[0])
+                    else:
+                        dict.pop(self, key, None)
+        if self._whole:
+            for path in sharded_table.files(self._name):
+                self._load_shard(path.stem)  # a shard made since
+        self._folder = now if settled else None
+
+    def _held(self):
+        """The rows held now, as a plain dict. (dict.copy asks a subclass for its keys(), which would ask this again.)"""
+        return dict(dict.items(self))
 
     def _all(self):
         if self._whole:
@@ -115,28 +182,34 @@ class ShardRows(dict):
 
     def __setitem__(self, key, value):
         self._need(key)
+        self._edits[key] = (value,)
         dict.__setitem__(self, key, value)
 
     def __delitem__(self, key):
         self._need(key)
         dict.__delitem__(self, key)
+        self._edits[key] = ()
 
     def pop(self, key, *default):
         self._need(key)
+        if dict.__contains__(self, key):
+            self._edits[key] = ()
         return dict.pop(self, key, *default)
 
     def setdefault(self, key, default=None):
         self._need(key)
-        return dict.setdefault(self, key, default)
+        if not dict.__contains__(self, key):
+            self[key] = default
+        return dict.__getitem__(self, key)
 
     # Anything else: every shard.
     def __iter__(self):
         self._all()
-        return dict.__iter__(self)
+        return iter(list(dict.__iter__(self)))
 
     def __reversed__(self):
         self._all()
-        return dict.__reversed__(self)
+        return iter(list(dict.__reversed__(self)))
 
     def __len__(self):
         self._all()
@@ -174,31 +247,34 @@ class ShardRows(dict):
 
     def keys(self):
         self._all()
-        return dict.keys(self)
+        return self._held().keys()
 
     def values(self):
         self._all()
-        return dict.values(self)
+        return self._held().values()
 
     def items(self):
         self._all()
-        return dict.items(self)
+        return self._held().items()
 
     def copy(self):
         self._all()
-        return dict(self.items())
+        return self._held()
 
     def update(self, *args, **kwargs):
-        self._all()
-        dict.update(self, *args, **kwargs)
+        for key, value in dict(*args, **kwargs).items():
+            self[key] = value
 
     def clear(self):
         self._all()
+        self._edits = {key: () for key in dict.__iter__(self)}
         dict.clear(self)
 
     def popitem(self):
         self._all()
-        return dict.popitem(self)
+        key, value = dict.popitem(self)
+        self._edits[key] = ()
+        return key, value
 
 
 # ---------------------------------------------------------------------------------------------------------

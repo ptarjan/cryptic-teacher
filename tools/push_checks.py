@@ -46,6 +46,8 @@ commit. Run in the repo being pushed, it judges TIP against BASE and puts commit
 themselves are left as they are, so their trees still know them as published, but where one holds a picture):
 
   * what picture_guard bans is taken out, and the commits are pushed as one, so that none of them holds it;
+  * a clue set back to the raw reading its source_clue_wrong row corrects keeps the printed text (the full check
+    refuses it instead);
   * a `seeClue` stamp a later edit left stale is cleared;
   * a changed puzzle that still has a validator or schema error BASE did not is put back as BASE has it;
   * a correction row the push adds or edits that does not hold is taken back to what BASE has. A row nobody
@@ -622,6 +624,55 @@ def mended(tip, changed):
     return out
 
 
+def set_back(base, tip, changed):
+    """{path: (puzzle at `base`, puzzle at `tip`, [lights])} of the changed puzzles in which `tip` takes a light off the text its
+    source_clue_wrong row prints, back to the raw reading the row corrects, and leaves the row as it was. A reader whose
+    rows are older than the puzzle does this (nation-1161)."""
+    import sharded_table
+    import source_rows
+
+    paths = {Path(p).stem: p for p in changed if p.startswith("puzzles/") and p.endswith(".json")}
+    shards = {f"tools/data/source_clue_wrong/{sharded_table.shard_of(pid)}.json" for pid in paths}
+    now, was = blobs(tip, sorted(shards)), blobs(base, sorted(shards))
+    ruled = {}  # {puzzle id: {light: row}}, the rows both have
+    for shard in shards & now.keys() & was.keys():
+        before = json.loads(was[shard])
+        for key, row in json.loads(now[shard]).items():
+            pid, _, lid = key.partition("/")
+            if pid in paths and before.get(key) == row:
+                ruled.setdefault(pid, {})[lid] = row
+    at_base = puzzle_paths(base, set(ruled), changed) if ruled else {}
+    old, new = blobs(base, at_base.values()), blobs(tip, [paths[pid] for pid in ruled])
+    out = {}
+    for pid, rows in ruled.items():
+        if paths[pid] in new and at_base.get(pid) in old:
+            before, after = json.loads(old[at_base[pid]]), json.loads(new[paths[pid]])
+            if lights := source_rows.set_back_lights(before, after, rows):
+                out[paths[pid]] = (before, after, lights)
+    return out
+
+
+def printed_kept(base, tip, changed):
+    """`tip`, or a commit on it with the set_back() lights as `base` has them."""
+    import json_merge
+    import source_rows
+
+    if not (back := set_back(base, tip, changed)):
+        return tip
+    for path, (_, _, lights) in back.items():
+        print(f"push_checks: {path}: {', '.join(lights)} put back to what the source_clue_wrong row prints", file=sys.stderr)
+    # "Revert": the subject by which tools/clobber_guard.py knows a meant roll-back.
+    return commit_files(tip, {path: json_merge.puzzle_text(source_rows.put_back(old, new, lights)).encode("utf-8")
+                              for path, (old, new, lights) in back.items()},
+                        f"Revert {len(back)} puzzle(s)' corrected clues to the printed text")
+
+
+def set_back_problems(base, changed):
+    """The set_back() lights of HEAD, one line each."""
+    return [f"{path}: {', '.join(lights)}: set back to the reading its source_clue_wrong row corrects; keep the printed text, or drop the row"
+            for path, (_, _, lights) in sorted(set_back(base, HEAD, changed).items())]
+
+
 def as_base_has(base, changed, pids):
     """{path: its bytes at `base`, None where it is not there} of the `changed` files of the puzzles `pids`."""
     # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
@@ -633,7 +684,8 @@ def as_base_has(base, changed, pids):
 def hold_puzzles(base, tip, changed):
     """(the commit to push for `tip`, what was held out of it): keys reordered and stale stamps cleared (mended), and
     each puzzle that would still turn CI red (schema, validator, date order, clues-only copy left) put back as `base` has it (or left off, when new)."""
-    push = tip
+    push_record.phase("corrected clues")
+    push = tip = printed_kept(base, tip, changed)
     push_record.phase("key order")
     if fixes := mended(tip, changed):
         push = commit_files(push, fixes, "Put puzzle keys in the schema's order, clear stale seeClue stamps")
@@ -879,6 +931,7 @@ def main(argv):
     bad += module_problems(base) if any(p.startswith("web/app/") for p in changed) else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
+        bad += set_back_problems(base, changed)
         bad += provenance_problems(base, changed)
         bad += setter_problems(base, changed)
         bad += twin_problems(base, changed)

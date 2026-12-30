@@ -105,6 +105,24 @@ with tempfile.TemporaryDirectory() as d:
         check("iteration reads every shard", dict(again.items()) == eager and again._whole)
         check("pop, setdefault and update", again.pop(("times-2", "2-down")) == ("d", "e", "f")
               and again.setdefault(("times-2", "2-down"), 1) == 1)
+        # A queue holds its rows while the tree moves under it (nation-1161: rows filed with the puzzle, read as absent).
+        now = {**rows, "times-1/5-down": ["p", "q", "r"], "times-1/9-across": ["disk", "", ""], "sun-3/1-down": ["s", "t", "u"]}
+        del now["times-1/1-across"]
+        early = lean_tables.ShardRows("source_clue_wrong")
+        early.get(("times-1", "1-across"))
+        whole = lean_tables.ShardRows("source_clue_wrong")
+        len(whole)
+        whole[("times-1", "9-across")] = ("mine", "", "")
+        sharded_table.save("source_clue_wrong", now)
+        early.refresh()
+        whole.refresh()
+        check("refresh takes up a row filed since and drops one taken out", early.get(("times-1", "5-down")) == ("p", "q", "r")
+              and early.get(("times-1", "1-across")) is None and early._read == {"times-00"})
+        check("refresh takes up a new shard, and this process's own edit stands", whole.get(("sun-3", "1-down")) == ("s", "t", "u")
+              and whole.get(("times-1", "9-across")) == ("mine", "", "") and len(whole) == len(now))
+        (sharded_table.folder("source_clue_wrong") / "times-00.json").unlink()
+        early.refresh()
+        check("a shard git is moving keeps its rows", early.get(("times-1", "5-down")) == ("p", "q", "r"))
     finally:
         sharded_table.DATA = saved
 
