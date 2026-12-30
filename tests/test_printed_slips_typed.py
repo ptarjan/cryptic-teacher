@@ -37,6 +37,14 @@ def test_a_printed_slip_stays():
     assert kept(SPELT, "9", ())[0] is None  # one reading alone keeps nothing
 
 
+def test_a_number_before_the_count_and_an_unlisted_word_stay():
+    ends = "Initially a nursing organisation round about 51"
+    assert kept(ends, "5", ()) == (["51"], ends)
+    odd = 'Came mostly from other "thimble ninkers," \'tis said'
+    assert kept(odd, "6") == (['ninkers,"'], odd)
+    assert kept(odd, "6", ())[0] is None  # one reading alone keeps nothing
+
+
 def test_a_labels_wrong_number_is_the_light_that_points_back():
     def tail(**other):
         return ft.misnamed_tail("7-across", {**CLUES, **{k.replace("_", "-"): v for k, v in other.items()}}, CELLS)

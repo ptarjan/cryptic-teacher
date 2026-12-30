@@ -243,6 +243,28 @@ BRACKET_POINTER = re.compile(r"^see\s*\(\s*\d{1,2}\s*[ADUBR]?\s*\)\s*\.?$", re.I
 EACH_BRACKETED = re.compile(r"^\(\s*\d{1,2}[ADUBR]?\s*\)(?:\s*(?:,|&|and\b)\s*\(\s*\d{1,2}[ADUBR]?\s*\))+(?=\s+\S)")
 
 
+#: A list's heading a reader typed on a line of its own, "ACROSS." or "Down": each clue line names its own list.
+HEADING = re.compile(r"^\W*(?:across|down)\W*$", re.IGNORECASE)
+
+
+#: Two stops the page sets as an ellipsis, "The Justice . . full", apart from the word before them. No more than two (dashes.normal
+#: has those), and none closed on a word ("etc. .", "landl..d") or a bracket ("[. . = CA]", a letter each).
+TWO_STOPS = re.compile(r"(?:(?<=[^\W_]\s)|(?<=[,;:?!'\"\u2019\u201d\u2014]\s)|^)\.\s?\.(?!\s?[.\u2026])(?!\s?\d)")
+
+
+def two_stops(text):
+    """Typed clue `text` with each two-stop ellipsis as house style stores one. Left as typed: dots with no word of letters
+    beside them (Morse, ". \u2014 . ."), and dots for the letters of a word broken off ("m . . al . mania", "Landl . . d!")."""
+    import dashes
+    import ocr_clues
+
+    def mark(m):
+        left, right = re.search(r"([^\W\d_]+)\s$", text[:m.start()]), re.match(r"\s?([^\W\d_]+)", text[m.end():])
+        part = lambda w, whole: w and w[1].lower() not in whole and (len(w[1]) == 1 or not ocr_clues.is_word(w[1].lower()))
+        return m[0] if part(left, ("a", "i", "o")) or part(right, ("a", "i", "o")) else dashes.ELLIPSIS
+    return TWO_STOPS.sub(mark, text) if re.search(r"[^\W\d_]{2}", text) else text
+
+
 def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue.
@@ -260,6 +282,8 @@ def typed_clues(paths, moved=None):
                 continue
             if line.startswith("CUT"):
                 return None, "reader: " + line[:100]
+            if HEADING.match(line):
+                continue
             if BARE.match(line.strip()) and path.with_suffix(".numbers").exists():
                 continue  # a number the page prints with no words: no clue there, for printed_lights to hold to the page
             m = TYPED.match(apart(line))
@@ -281,7 +305,7 @@ def typed_clues(paths, moved=None):
                 if cut and printed and re.fullmatch(r"\d{1,2}(?:(?:[\s,.;\-]+|\s+and\s+)\d{1,2})+", printed):
                     text, count = cut, printed
             # a word typed letter by letter, as the print spaces one out, is the word
-            text = ocr_clues.spaced_joined(dashes.normal(" ".join(text.split())))
+            text = ocr_clues.spaced_joined(dashes.normal(two_stops(" ".join(text.split()))))
             if count and (unshut := UNCLOSED_NOTE.search(text)):  # "(two words\u2014 (4,7)": the count shut it
                 text = f"{text[:unshut.start()]}({unshut.group(1)})"
             text, count = note_apart(text, count)
@@ -994,7 +1018,7 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
             said = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in copy_["entries"]}
             final = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in mended["entries"]}
             if gone := lost_words(said, final):
-                result = f"held: the write would lose or change words of {gone}"
+                result = f"held: the write would lose or change words of {changes(said, final, gone)}"
     else:
         result = "held"
     if typed:
@@ -1038,6 +1062,11 @@ def lost_words(typed, filed):
         return re.findall(r"[^\W_]+", re.sub(r"[-'\u2019\u2010\u2011]", "", (text or "").lower()))
     return sorted(k for k, text in typed.items()
                   if k in filed and tokens(filed[k]) not in (tokens(text), tokens(unlabelled(k, text)[0])))
+
+
+def changes(typed, filed, lights):
+    """Each of `lights` with its clue as `typed` and as `filed`, for the row of a refused write."""
+    return "; ".join(f"{k}: {typed.get(k) or ''!r} -> {filed.get(k) or ''!r}" for k in lights)
 
 
 def why_held_before(was, row):

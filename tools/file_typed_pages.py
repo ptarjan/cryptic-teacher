@@ -725,6 +725,23 @@ def marked_by_two(text, count, looks):
     return out
 
 
+def look_hyphens(text, count, looks):
+    """`text` with each hyphen or dash as the closer looks at these very words set it: a hyphen the page spaces out ("Fish -
+    spears") reads as a dash until a look types it plain. Left as typed where the looks differ. `looks`: {name: (text, count)}."""
+    mark = re.compile(r"(?<=\w)(?:-|\s*\u2014\s*)(?=\w)")
+    letters = lambda words: re.sub(r"[\W_]", "", words).lower()
+
+    def marks(words):
+        return {len(letters(words[:m.start()])): m[0] for m in mark.finditer(words)}
+    seen = [marks(words) for words, n in looks.values() if n == count and letters(words) == letters(text)]
+
+    def as_seen(m):
+        at = len(letters(text[:m.start()]))
+        said = {of.get(at) for of in seen}
+        return said.pop() if len(said) == 1 and None not in said else m[0]
+    return mark.sub(as_seen, text)
+
+
 def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False, witness=None):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -828,6 +845,7 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         text, count = next((v for v in near or texts if held_copies.exact(v[0]) == mine), (near or texts)[0])
         text = greek_marks(text, [v[0] for v in (*picked.values(), *(v for n, v in seen.items() if n not in picked))
                                   if v[1] == count and same_words(v[0], text)])
+        text = look_hyphens(text, count, {n: v for n, v in seen.items() if n in looked})
         # A word one reader left broken at a line's end ("instruc-tion") and another typed whole is that word: the second
         # typing stands in for the page's line where our reader read none (line_end_hyphens' own tests hold)
         others = [v[0] for v in picked.values()]
@@ -4779,8 +4797,9 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     if lost := reworded(seen[0], {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}):
         return f"held: the write would change the typed words of {lost}", None
     told = {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in seen[0]["entries"]}
-    if lost := held_copies.lost_words(told, {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in seen[1]["entries"]}):
-        return f"held: the write would lose or change words of {lost}", None
+    final = {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in seen[1]["entries"]}
+    if lost := held_copies.lost_words(told, final):
+        return f"held: the write would lose or change words of {held_copies.changes(told, final, lost)}", None
     if cut := cut_preamble(puzzle.get("preamble"), seen[1].get("preamble")):
         return f"held: the write would leave out of the preamble: {'; '.join(repr(s[:160]) for s in cut)}", None
     if file:
@@ -5936,17 +5955,26 @@ def label_groups(clues, cells, links=None, lineless=()):
 def keep_printed(puzzle, alike):
     """Lay in `asPrinted` the tokens the write's mends would take off or change in a clue of `alike` (typed alike to the
     letter twice): a count inside the words ("Little girl (10), outwardly brash"), else the one or two words the paper
-    misspelt ("soneone"). A clue the mends change in more words than that is left for the write check to hold."""
+    misspelt ("soneone") or set as no word is spelt ("ninkers"). A clue the mends change in more words than that is left for
+    the write check to hold. A page typed once has its misprint typed alike by a closer look at the clue. In any clue typed
+    with its count, a number before that count is the words' own ("round about 51 (5)"), no count read twice."""
+    import file_archive_org_puzzles as fa
     import repair_fetched
     mended = repair_fetched.mechanical(copy.deepcopy(puzzle), repair_fetched.ARCHIVE_FILER)[0]
     now = {held_copies.light_of(e): (e.get("clue") or {}).get("text") or "" for e in mended["entries"]}
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
         text = clue.get("text") or ""
-        if light not in alike or not held_copies.lost_words({light: text}, now):
+        lost = held_copies.lost_words({light: text}, now)
+        end = text.split()[-1:]
+        if lost and clue.get("enumeration") and end[0].isdigit() and text.split()[:-1] == now[light].split():
+            clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *end]))
+            continue
+        if light not in alike:
             continue
         inner = [w for w in text.split()[:-1] if re.fullmatch(r"\(\d{1,2}\)\W*", w)]
-        gone = inner or list((collections.Counter(text.split()) - collections.Counter(now[light].split())))
+        gone = (inner or list((collections.Counter(text.split()) - collections.Counter(now[light].split())))) if lost else \
+            [raw for raw, why in fa.suspect(text, printed=clue.get("asPrinted") or ()) if why == "not a word"]
         if 0 < len(gone) <= 2:
             clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *gone]))
 
