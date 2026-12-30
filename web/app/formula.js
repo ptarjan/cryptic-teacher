@@ -1,5 +1,5 @@
 // The clue as a sum: what each piece gives and how they are put together.
-import { hasDigits, hasMarks, hasSymbols, squareChars } from "./text.js";
+import { alphabetKeys, hasDigits, hasMarks, hasSymbols, squareChars } from "./text.js";
 import { blockLetters, letterCount, maskAnswer, wholeWord } from "./blocks.js";
 import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./walkthrough.js";
 
@@ -219,7 +219,7 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
     const there = ((ann.alteration || {}).steps || []).find((x) => x.at);
     const after = there ? `then ${alterationWords(there.op)} \u2192 entered at ${there.at.replace("-across", "A").replace("-down", "D")}`
       : ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
-      ? `then ${(ann.alteration.steps || []).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() || hasMarks() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
+      ? `then ${(ann.alteration.steps || []).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() || hasMarks() || alphabetKeys().length ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
     const masked = (p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p);
     return { after, lead: maskAnswer(lead, built), parts: parts.map(masked), chips: chipsOf(ann, blocks, built),

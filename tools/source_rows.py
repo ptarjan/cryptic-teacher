@@ -22,7 +22,7 @@ import provenance  # where each puzzle came from; see tools/provenance.py
 import quotes
 import series as series_meta  # what each series IS; see tools/series.py
 import sharded_table
-from az_letters import ALPHABETS  # the letters of a puzzle answered in another alphabet
+from az_letters import ALPHABETS, MIXED, as_printed  # the letters of a puzzle answered in another alphabet
 from groups import entry_id
 from puzzle_io import CLUE_KEYS, clue_words, has_words, is_continuation, quoted, read_puzzle_file, separators
 from puzzle_paths import puzzle_files, puzzle_path
@@ -540,7 +540,21 @@ def said_letters(text):
 def own_alphabet(puzzle):
     """The regex class of the letters `puzzle` is answered in where they are not A-Z (`alphabet`: Listener 508 is
     solved in Greek), or None."""
-    return ALPHABETS.get((puzzle or {}).get("alphabet"))
+    named = (puzzle or {}).get("alphabet")
+    return ALPHABETS.get(named) if isinstance(named, str) else None
+
+
+def mixed_alphabet(puzzle):
+    """The regex class of the letters `puzzle`'s squares hold beside A-Z where some of its answers are in another alphabet
+    (`alphabet`: {"some": "russian", ...}, Listener 3126), or None."""
+    named = (puzzle or {}).get("alphabet")
+    return MIXED.get(named.get("some")) if isinstance(named, dict) else None
+
+
+def mixed_letters(puzzle, text):
+    """An answer as the squares of a mixed_alphabet() puzzle hold it: CAPA\u0419, its C, A and P the Latin letters they look like."""
+    own = mixed_alphabet(puzzle)
+    return "".join(c if re.match(f"[{own}]", c) else re.sub("[^A-Z]", "", bare_letters(c)) for c in as_printed(text))
 
 
 def grid_alphabet(puzzle=None):
@@ -551,6 +565,8 @@ def grid_alphabet(puzzle=None):
         return NOT_A_DIGIT
     if own_alphabet(puzzle):
         return re.compile(f"[^{own_alphabet(puzzle)}]")
+    if mixed_alphabet(puzzle):
+        return re.compile(f"[^A-Z{mixed_alphabet(puzzle)}]")
     if respelt(puzzle):
         return re.compile("[^A-Z" + re.escape(RESPELT_MARKS) + "]")
     if symbols_waived(puzzle):

@@ -123,6 +123,11 @@ def preamble_lines(puzzle):
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
                 'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
+    if isinstance(own := puzzle.get("alphabet"), dict):
+        out += [f"Some answers go into the grid translated into {own['some'].capitalize()}, in its own capitals, and their lights are as long as the "
+                "translation. Where such a light crosses an English one the square holds a letter that looks the same in both "
+                "(\u0412 and B, \u041d and H, \u0420 and P, \u0421 and C, \u0423 and Y, \u0425 and X). Give both words: "
+                '{"answer": "\u0421\u0410\u0420\u0410\u0419", "from": "SHED", "definition": ...}.', ""]
     if said := puzzle.get("respelt"):
         out += [(f"Each answer of {said['length']} letters" if "length" in said else "An answer the preamble speaks of")
                 + " goes into the grid as the dictionary's pronunciation of it, not as it is spelt, and its light is as long as that. "

@@ -1956,7 +1956,8 @@ def steps_for(before, after, allowed, replace=False, whole=False, ops=None):
             and sorted(before) != sorted(after) and ops["replacement"](before, after):
         return [{"op": "replacement"}]
     # The dictionary's way to say the word comes first: MIS'HIT is not MISHIT with a letter put in.
-    for op in ("respelling", "symbol", "numeral", "letterValue", "reversal", "move", "anagram", "deletion", "insertion", "substitution"):
+    for op in ("respelling", "symbol", "numeral", "letterValue", "reversal", "move", "anagram", "translation", "deletion", "insertion",
+               "substitution"):
         if op in allowed and ops[op](before, after):
             return [{"op": op}]
     if replace and {"deletion", "insertion"} <= set(allowed):

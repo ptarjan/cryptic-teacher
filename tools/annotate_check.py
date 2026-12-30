@@ -653,7 +653,11 @@ def write_view(path):
         view["paperErrorNote"] = {"is": paper_notes.IS, "text": note}
     if (puzzle.get("source") or {}).get("retrievedFrom"):
         view["source"] = {"retrievedFrom": puzzle["source"]["retrievedFrom"]}
-    if own := puzzle.get("alphabet"):
+    own = puzzle.get("alphabet")
+    if isinstance(own, dict):
+        view["alphabet"] = (f"some answers are entered in {own['some']}, a letter that looks like a Latin one held as that letter: `wp` "
+                            "builds the English word, the `alteration.from`, never the one entered")
+    elif own:
         view["alphabet"] = (f"{own}: the letters a piece gives, in `wp`, are that alphabet's capitals without accents, as the answers "
                             f"are; write notes and explanation in English")
     if puzzle.get("respelt"):

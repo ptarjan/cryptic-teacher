@@ -53,6 +53,14 @@ import { S } from "./state.js";
         F: "\u03a6", X: "\u03a7", C: "\u03a8", V: "\u03a9" } },
   };
   const ownAlphabet = () => ALPHABETS[S.P && S.P.alphabet];
+  // `alphabet: { some: "russian" }`: some answers are in that alphabet and the rest in A-Z (az_letters.MIXED). A letter that
+  // looks like a Latin one is that letter, whichever keyboard types it; each of the others has a key under the grid.
+  const MIXED = { russian: { letters: "\u0411\u0413\u0414\u0416\u0417\u0418\u0419\u041b\u041f\u0424\u0426\u0427\u0428\u0429\u042a\u042b\u042c\u042d\u042e\u042f",
+    latin: ["\u0410\u0412\u0415\u0401\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0423\u0425", "ABEEKMHOPCTYX"] } };
+  const mixed = () => MIXED[((S.P && S.P.alphabet) || {}).some];
+  export const alphabetKeys = () => (mixed() ? [...mixed().letters] : []);
+  const asPrinted = (s) => [...(s || "").normalize("NFC").toUpperCase()]
+    .map((c) => mixed().latin[1][mixed().latin[0].indexOf(c)] || c).join("");
   // The letters of a text written in another alphabet's capitals, "" for any other: a hint's pieces and answer in such a
   // puzzle. tools/az_letters.py letters() has the same rule, so a symbol in an English clue ("3\u03c0") is no letter.
   export function ownLetters(s) {
@@ -62,10 +70,10 @@ import { S } from "./state.js";
   }
   // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
   // and a Latin letter becomes its key's.
-  const inAlphabet = (s) => (hasMarks() ? asSaid(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
+  const inAlphabet = (s) => (hasMarks() ? asSaid(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
     .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
   const squareClass = () => (isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
-    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : ""));
+    : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : "") + alphabetKeys().join(""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the
   // sharp, held as "#".

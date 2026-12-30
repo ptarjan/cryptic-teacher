@@ -38,6 +38,10 @@ import { refreshAll } from "./open.js";
       $(id).onmousedown = (ev) => ev.preventDefault();
       $(id).onclick = () => typeLetter(sign);
     }
+    if ($("alphabet-keys")) {
+      $("alphabet-keys").onmousedown = (ev) => ev.preventDefault();
+      $("alphabet-keys").onclick = (ev) => { const key = ev.target.closest("[data-letter]"); if (key) typeLetter(key.dataset.letter); };
+    }
     if ($("draw-bars")) $("draw-bars").onclick = () => { S.barring = !S.barring; refreshAll(); };
     $("paper-done").onclick = () => { if (paperHides()) verifyPaper(); };
     $("paper-reveal").onclick = () => { if (paperHides()) endPaper(); };

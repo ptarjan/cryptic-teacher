@@ -152,6 +152,15 @@ fill. Its hints are written and checked as any other's: the letters a piece give
 (`[grizzled]ΠΟΛΙΟΣ`), and any text with no A-Z letter that is written in them is read so (`az_letters.letters`, `ownLetters` in
 the app); the run's copy says which alphabet it is. It never stands beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (`puzzle_integrity.check_alphabet`).
 
+A puzzle some of whose answers are entered in translation, across others in English (Listener 3126), files
+`alphabet: {"some": "russian", "words": "Russian Revolution"}`, `words` the title's or the preamble's own that say so. Which answers they are is the
+solver's to find. A Russian capital that looks like a Latin one is held as that letter (В is B, Н is H, С is C), so a square where the two
+languages cross holds the one shape both print; the rest (`az_letters.MIXED`) are held as they are, Й apart from И, and Ё as Е. The
+app has a key under the grid for each letter an English keyboard lacks, and takes a Russian keyboard too. A translated entry has an
+`alteration` with the step `translation`, from the English answer, which no other puzzle may have; code checks no meaning, only the
+light's length and its crossings. A letter of that alphabet stands in no other entry (`puzzle_integrity.check_alphabet`). Its hints
+build the English word.
+
 A clue with a letter or two that the print itself destroyed, in any alphabet, holds a `▯` for each lost letter, and its `damaged`
 lists the damaged places in the text's order (`tools/damaged_print.py`):
 

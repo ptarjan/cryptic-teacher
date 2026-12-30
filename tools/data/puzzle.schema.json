@@ -897,8 +897,19 @@
    "const": true
   },
   "alphabet": {
-   "description": "The alphabet the answers are written in where it is not A-Z: Listener 508 ('Greek') is solved in Greek capitals, without accents. Solutions then hold that alphabet's letters only (source_rows.ALPHABETS, grid_alphabet), and app.js takes them from a keyboard set to it, or from Latin letters as it maps them. Not beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (puzzle_integrity.check_alphabet).",
-   "enum": ["greek"]
+   "description": "The alphabet the answers are written in where it is not A-Z: Listener 508 ('Greek') is solved in Greek capitals, without accents. Solutions then hold that alphabet's letters only (source_rows.ALPHABETS, grid_alphabet), and app.js takes them from a keyboard set to it, or from Latin letters as it maps them. Not beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (puzzle_integrity.check_alphabet). `{\"some\": \"russian\", \"words\": ...}` is a puzzle some of whose answers are entered in translation (Listener 3126), `words` the title's or the preamble's own that say so: squares hold A-Z and the letters of that alphabet that look like none of them (az_letters.MIXED), and each such entry has an `alteration` with the step `translation`.",
+   "anyOf": [
+    {"enum": ["greek"]},
+    {
+     "type": "object",
+     "required": ["some", "words"],
+     "additionalProperties": false,
+     "properties": {
+      "some": {"enum": ["russian"]},
+      "words": {"type": "string", "minLength": 7}
+     }
+    }
+   ]
   },
   "asymmetric": {
    "description": "The printed grid itself is lopsided (not half-turn symmetric), confirmed from the page. Such a puzzle is not held by tools/grid_halfturn.py, and the grid solver may take its one unique grid with no symmetry (tools/times_grids.py). Kept across a rewrite of the same grid (grid_halfturn.carry); stale on a symmetric one (puzzle_integrity.check_asymmetric).",
@@ -1177,7 +1188,8 @@
     "insertion",
     "substitution",
     "replacement",
-    "respelling"
+    "respelling",
+    "translation"
    ]
   },
   "hiddenLetterKind": {

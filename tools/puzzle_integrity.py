@@ -243,7 +243,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -683,6 +683,7 @@ def check_shape(puzzle, today, flags):
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
+                             else f"letters, A-Z or {puzzle['alphabet']['some']} capitals" if mixed_alphabet(puzzle)
                              else "letters, stress marks or hyphens" if respelt(puzzle)
                              else "letters (a puzzle whose grid holds digits files "
                                   "`digits: true`, a themed one with symbols `symbols: true`)")))
@@ -2542,6 +2543,9 @@ ALTERATION_OPS = {
     # A whole word put in the clue's word's place (ELEPHANT entered as NELLIE): no letters relate them, so
     # check_alterations accepts it only in a puzzle whose preamble says so (replaces_word).
     "replacement": lambda before, after: bool(before) and bool(after) and before != after,
+    # The answer in another language, whose letters the grid holds beside A-Z (SHED as CAPA\u0419): only in a puzzle whose
+    # `alphabet` says some of its answers are.
+    "translation": lambda before, after: bool(before) and bool(after) and before != after,
     # The answer as the dictionary says it (WHEUGH as HU): no letters relate them, so only in a `respelt` puzzle, whose
     # `length` it is held to (_respelling).
     "respelling": lambda before, after: bool(before) and bool(after) and before != after,
@@ -2589,7 +2593,7 @@ def fill_ops(puzzle, eid):
     """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, one
     writing digits only where the puzzle grants it."""
     return {op for op in ALTERATION_OPS if (op not in DIGIT_OPS or states_digit_op(puzzle, op, eid))
-            and (op != "respelling" or respelt(puzzle))}
+            and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))}
 
 
 def alteration_ops(puzzle):
@@ -2679,12 +2683,16 @@ def check_alterations(puzzle, flags):
                               f"`gives`")))
                 break
             after = e["solution"] if last else step["gives"]
-            keep = symbols_waived(puzzle) or respelt(puzzle) or step.get("op") in DIGIT_OPS
+            keep = symbols_waived(puzzle) or respelt(puzzle) or mixed_alphabet(puzzle) or step.get("op") in DIGIT_OPS
             after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
             op = ops.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle, where):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
+                break
+            if step.get("op") == "translation" and not mixed_alphabet(puzzle):
+                flags.append(("ALTERED", pid, f"{where}: step {n} is a `translation`, but the puzzle's `alphabet` does not say some "
+                              "of its answers are in another"))
                 break
             if step.get("op") == "respelling" and not respelt(puzzle):
                 flags.append(("ALTERED", pid, f"{where}: step {n} is a `respelling`, but the puzzle files no `respelt`"))
@@ -3038,7 +3046,22 @@ def check_alphabet(puzzle, flags):
     if "alphabet" not in puzzle:
         return
     pid = puzzle.get("id")
-    if not own_alphabet(puzzle):
+    if isinstance(named := puzzle["alphabet"], dict):
+        said = " ".join(f"{puzzle.get('title') or ''} | {puzzle.get('preamble') or ''}".split())
+        if not mixed_alphabet(puzzle):
+            flags.append(("SHAPE", pid, f"alphabet: `some` is one of {sorted(MIXED)}, never {named.get('some')!r}"))
+        elif " ".join(str(named.get("words")).split()) not in said:
+            flags.append(("SHAPE", pid, "alphabet: its `words` are in neither the title nor the preamble"))
+        else:
+            entries = puzzle.get("entries") or []
+            moved = {entry_id(e) for e in entries
+                     if any(s.get("op") == "translation" for s in (e.get("alteration") or {}).get("steps") or [])}
+            flags += [("SHAPE", pid, f"{entry_id(e)}: {e['solution']} is in {named['some']} letters, and is no answer entered in "
+                       "translation (a `translation` step)") for e in entries
+                      if re.search(f"[{mixed_alphabet(puzzle)}]", e.get("solution") or "") and entry_id(e) not in moved]
+            if not moved and entries and all(e.get("solution") for e in entries):
+                flags.append(("SHAPE", pid, f"alphabet: no answer is entered in {named['some']}: drop the key"))
+    elif not own_alphabet(puzzle):
         flags.append(("SHAPE", pid, f"alphabet is one of {sorted(ALPHABETS)} or absent, never {puzzle['alphabet']!r}"))
     for key in ("numeric", "digits", "symbols", "lettersAsNumbers"):
         if key in puzzle:

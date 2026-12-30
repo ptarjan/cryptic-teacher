@@ -68,7 +68,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, own_alphabet, respelt, said_letters,
+from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, mixed_alphabet, mixed_letters, own_alphabet, respelt, said_letters,
                          symbols_stated, symbols_waived)
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
@@ -114,6 +114,8 @@ def as_held(puzzle, answer):
     """normalise() as this puzzle's grid holds it."""
     if own_alphabet(puzzle):
         return held_letters(puzzle, answer, normalise)
+    if mixed_alphabet(puzzle):
+        return mixed_letters(puzzle, answer)
     if respelt(puzzle):
         return said_letters(answer)
     return normalise(answer, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle))
