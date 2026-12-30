@@ -186,7 +186,11 @@ fill also files the squares the setter meant, when `preambleGrants` has the item
 (`full_squares.worked_out`): it makes exactly the `count` the preamble gives; or, with no count, six or more clashes, in several answers, all
 stand the same steps apart in the alphabet; or the preamble gives each light one clash for each letter of its clue that no
 answer uses, and every light has just that many (Listener 3305, which has the solver draw a symbol there: `holds` is the two
-letters it stands for, across then down); or both answers put the same several letters in the square. Any other
+letters it stands for, across then down); or the preamble lets any square hold two letters and does not say how many do
+("Every square in the completed grid contains either one or two letters", Listener 3781: `full_squares.ONE_OR_TWO`), and each
+full square is accounted for by its own lights, a letter from each of the two that cross there or two from one that nothing
+crosses there, with every answer as long as its clue's printed count, six such squares or more, and more crossings that agree
+than clash; or both answers put the same several letters in the square. Any other
 clash is refused, as is a square that takes different runs from its two answers (LACK across, B down), or a cut one no other answer crosses
 (Listener 4305): a person lists those, and
 then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.

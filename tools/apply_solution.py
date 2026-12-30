@@ -1926,7 +1926,8 @@ FULL_SQUARES_HOW = (
     "A clash is an answer that is wrong, unless the preamble says some squares take several letters. Then its reading must "
     "grant `fullSquares` (preambleGrants; if it does not, withdraw and quote the words), and a complete fill, each answer "
     "with its definition, files the squares itself. It must make as many as the preamble counts; with no count, six or "
-    "more clashes must all stand the same steps apart in the alphabet. If yours does neither, look for the wrong answer; "
+    "more clashes must all stand the same steps apart in the alphabet, or the preamble must let any square hold two letters "
+    "(then every answer has just the letters its clue counts). If yours does none of these, look for the wrong answer; "
     "if every clue is sure, withdraw and list the squares: a person files them.")
 
 

@@ -335,6 +335,60 @@ got, why = ignored(SAID, change={(0, 0): "G", (3, 2): "D", (4, 4): "D"})
 check("... as a wrong answer's extra clash does", not got and "5-down clashes 1 times for 0" in why, why)
 check("... and a page that does not say so proves nothing so", not ignored(SAID, preamble="Some letters fail to agree.")[0])
 
+# --- a page that lets any square hold two letters and gives no count (listener-3781)
+ANY_TWO = "Every square in the completed grid contains either one or two letters."
+SEVEN = {(0, 0): "G", (3, 0): "Y", (1, 1): "K", (4, 2): "O", (2, 3): "V", (0, 4): "B", (3, 4): "D"}
+
+
+def one_or_two(change, preamble=ANY_TWO, counts=None, cuts=None, **grant):
+    """worked_out of ROWS under columns with the letters `change`, on a page that says `preamble`. `counts`: the letter
+    count a clue prints where it is not its light's length (None: no count). `cuts`: what an answer puts in each of its
+    squares, by entry id; its light is as long as that."""
+    entries, lay = [], {}
+    for way, lines in (("across", ROWS), ("down", down(ROWS, change))):
+        for i, line in enumerate(lines):
+            eid = f"{i + 1}-{way}"
+            lay[eid] = (cuts or {}).get(eid) or list(line)
+            count = (counts or {}).get(eid, len(lay[eid]))
+            entries.append({"number": i + 1, "direction": way, "length": len(lay[eid]),
+                            "position": {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0},
+                            "clue": {"text": "A clue", **({"enumeration": str(count)} if count else {})}})
+    p = {"preamble": preamble, "preambleGrants": [{**GRANT, "words": preamble.rstrip("."), **grant}], "entries": entries}
+    return full_squares.worked_out(p, lay)
+
+
+got, why = one_or_two(SEVEN)
+check("a page of one or two letters a square needs no count, across letter first",
+      [s["holds"] for s in got] == ["SG", "AY", "AK", "AO", "BV", "PB", "ND"], why)
+check("... nor does one that says squares may hold two", len(one_or_two(SEVEN, "Some squares may contain two letters.")[0]) == 7)
+for says in ("Some letters fail to agree.", "Squares may not contain two letters.", "No square may contain two letters."):
+    got, why = one_or_two(SEVEN, says)
+    check(f"... but one that does not say it does: {says}", not got and "same steps apart" in why, why)
+got, why = one_or_two(dict(list(SEVEN.items())[:5]))
+check("... five squares may be a wrong answer's", not got and "5 are too few" in why, why)
+got, why = one_or_two({**SEVEN, (1, 0): "Q", (2, 0): "X"})
+check("... an answer that clashes nearly everywhere is wrong", not got and "1-across disagrees at 4 of its 5" in why, why)
+got, why = one_or_two({(x, y): "Q" for x in range(5) for y in range(5) if (x + y) % 2 == 0})
+check("... as is a fill most of whose crossings clash", not got and "13 of the 25 crossings" in why, why)
+got, why = one_or_two(SEVEN, count=6)
+check("... and a count the preamble gives still holds", not got and "makes 7, the preamble says 6" in why, why)
+got, why = one_or_two(SEVEN, counts={"2-down": 6})
+check("... an answer is as long as its clue says", not got and "2-down has 5 letters, and its clue prints 6" in why, why)
+
+# 5-down is a square shorter than the grid, so nothing crosses 5-across in the last: PLANET ends there with two letters.
+CUT = {"5-across": ["P", "L", "A", "N", "ET"], "5-down": list("TLON")}
+got, why = one_or_two(SEVEN, cuts=CUT, counts={"5-across": 6})
+check("an answer the page counts one longer than its light puts two letters where nothing crosses it",
+      {"x": 4, "y": 4, "holds": "ET"} in got and len(got) == 8, why)
+got, why = one_or_two(SEVEN, cuts=CUT, counts={"5-across": 5})
+check("... not one the page counts as long as its light", not got and "5-across has 6 letters, and its clue prints 5" in why, why)
+got, why = one_or_two(SEVEN, cuts=CUT, counts={"5-across": None})
+check("... nor one with no count", not got and "5-across is cut, and its clue prints no letter count" in why, why)
+got, why = one_or_two(SEVEN, cuts={**CUT, "5-across": ["P", "L", "AN", "E", "T"]}, counts={"5-across": 6})
+check("... nor in a square another answer crosses with one letter", not got and "takes AN and A" in why, why)
+got, why = one_or_two(SEVEN, cuts={**CUT, "5-across": ["P", "L", "A", "N", "ETS"]}, counts={"5-across": 7})
+check("... nor three letters", not got and "one or two letters" in why, why)
+
 # --- a page that lays each answer's halves one over the other (listener-1704)
 WHOLES = {"1-across": "PITPAT", "2-across": "SOSO", "1-down": "TATA"}
 

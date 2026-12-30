@@ -16,6 +16,7 @@ A person files the list (tools/hand_answers.py --squares), or a complete fill pr
 import re
 from collections import Counter
 
+import enumeration
 import preamble_grants
 import provenance
 from groups import cells, entry_id
@@ -32,6 +33,14 @@ HALVED = re.compile(r"\bhalf as many squares as (?:there are|it has|they have) l
 #: light has one such "defect" for each letter ignored in its clue").
 IGNORED = re.compile(r"\beach (?:light|answer|entry) has (?:just |exactly )?one (?:such )?\W?\w+\W? for (?:each|every) letter ignored in "
                      r"its clue\b", re.I)
+
+#: A page that lets any square hold two letters and leaves how many do to the solver (Listener 3781: "Every square in the
+#: completed grid contains either one or two letters").
+ONE_OR_TWO = re.compile(r"\b(?:squares?|cells?)\b[^.;]{0,60}\b(?:one|1) or (?:two|2) letters\b"
+                        r"|\b(?<!no )(?:squares?|cells?) (?:may|can|might)(?! not\b)[^.;]{0,30}\b(?:two|2) letters\b", re.I)
+#: On such a page a short answer may lie wholly under full squares, clashing at every
+#: crossing it has. One that clashes oftener than this, and more than twice for each agreement, is a wrong one.
+SHORT_CLASHES = 3
 
 #: What a refusal says of squares a fill cannot prove (apply_solution.find_squares).
 BY_HAND = ("If every clue is sure, a person files the squares: write {\"<puzzle id>\": [{\"x\": 4, \"y\": 2, \"holds\": \"AJ\"}, ...]} "
@@ -231,6 +240,41 @@ def _ignored_miscount(puzzle, laid_in, held, squares):
             f"{', '.join(off)}") if off else None
 
 
+def _one_or_two_unproved(puzzle, laid_in, held, squares):
+    """Why the `squares` of a page that lets any square hold two letters (ONE_OR_TWO) may be a wrong answer's, or None: each
+    has to be accounted for by its own lights, and the fill as a whole by the page's letter counts and its crossings."""
+    for c in sorted(squares):
+        at = held[c]
+        ways = {eid.rpartition("-")[2] for eid in at}
+        run = max(at.values(), key=len)
+        if len(run) > 2 or len(at) != len(ways):
+            return f"cell {c} takes {' and '.join(at.values())}, and the preamble gives a square one or two letters"
+        if len(at) == 2 and len(run) == 2 and len(set(at.values())) > 1:
+            return (f"cell {c} takes {' and '.join(at.values())}: two letters of one answer in a crossed square are proved "
+                    f"only by the crossing answer putting the same two there")
+    for e in puzzle["entries"]:
+        eid, got = entry_id(e), laid_in[entry_id(e)]
+        printed = 0 if e.get("group") else sum(enumeration.counts((e.get("clue") or {}).get("enumeration")))
+        size, cut = sum(map(len, got)), any(len(p) > 1 for p in got)
+        if cut and not printed:
+            return f"{eid} is cut, and its clue prints no letter count of its own that says it has more letters than squares"
+        if printed and size != printed:
+            return f"{eid} has {size} letters, and its clue prints {printed}"
+    crossed = [c for c, at in held.items() if len(at) > 1]
+    clashed = {c for c in crossed if len(set(held[c].values())) > 1}
+    if len(squares) < SAME_STEP:
+        return (f"the preamble does not say how many squares there are, and {len(squares)} are too few to tell from a wrong "
+                f"answer's: {SAME_STEP} or more are needed")
+    if 2 * len(clashed) >= len(crossed):
+        return f"{len(clashed)} of the {len(crossed)} crossings disagree: more must agree than do not"
+    for eid in sorted({e for c in clashed for e in held[c]}):
+        mine = [c for c in crossed if eid in held[c]]
+        bad = len(clashed.intersection(mine))
+        if bad > SHORT_CLASHES and 2 * (len(mine) - bad) < bad:
+            return f"{eid} disagrees at {bad} of its {len(mine)} crossings: that is a wrong answer's mark"
+    return None
+
+
 def _unproved(counts, held, squares, by_light=None):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
     `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
@@ -299,6 +343,13 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
       * or the preamble gives each light its own number of clashes, one for each letter of its clue that no answer uses
         (IGNORED), and every light has just that many. Each light is then a check of its own, clue text against grid.
       * or the page itself prints which squares are split in halves (`marked`, `split`), and every clash is in one of them.
+      * or the preamble lets any square hold two letters and gives no count (ONE_OR_TWO, Listener 3781), and every full
+        square is accounted for by its own lights (_one_or_two_unproved): a letter from each of the two that cross
+        there, or two letters of a light that nothing crosses there. Each answer has just as many letters as its clue
+        prints, so a light is cut only where the page says so; six squares or more are full, more crossings agree than
+        clash, and no answer but a short one clashes nearly everywhere. This is the weakest of these proofs: an answer
+        wrong in one letter passes it, and where in its light an answer is cut is the fill's word. The hints, which
+        must build every answer from its clue, are what then tells a wrong letter.
       * or nothing clashes at all: both answers put the same several letters in the square.
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
@@ -340,6 +391,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
            "not laid so, crosses other letters, or makes another number of full squares" if filed
            else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
            else _unproved(set(), held, squares, lambda: None) if split
+           else _one_or_two_unproved(puzzle, laid_in, held, squares) if not counts and ONE_OR_TWO.search(preamble_grants.stated(puzzle))
            else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
                           if IGNORED.search(preamble_grants.stated(puzzle)) else None))
     if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
