@@ -55,7 +55,7 @@ del bare["offGrid"][1]["clue"]["enumeration"]
 has("a line with no count takes what is left", "\n".join(place_lines.report(bare, {})), "[2] prints no count; 4 letters are left for it")
 has("with eight directions no square is asked to be in two lines", said(some, way="straight"), no=["twice the squares"])
 # A page whose lines bend: the paths are listed while they are few, and the answers together give the grid.
-has("a bending line's paths are counted", said({}, way="touching"), "[8] (2): 7 paths; no letter is in all of them")
+has("a bending line's paths are counted", said({}, way="touching"), "[8] (2): 8 paths; no letter is in all of them")
 nameless = page(way="touching")
 nameless["squareLabels"] = [[""] * 4 for _ in range(4)]
 has("a page that prints no number is left alone", "\n".join(place_lines.report(nameless, {})), "no finite list")
@@ -65,14 +65,17 @@ bent = {"id": "made-3", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "lin
         "offGrid": [{"label": n, "clue": {"text": "x", "enumeration": count}} for n, count in (("1a", "5"), ("1b", "3"), ("2", "4"))]}
 
 
-def traced(**known):
-    return "\n".join(place_lines.report(bent, {f"{k[1:]}-offgrid": w for k, w in known.items()}))
+def traced(bars=(".b.", ".r.", "r.."), **known):
+    return "\n".join(place_lines.report({**bent, "bars": list(bars)}, {f"{k[1:]}-offgrid": w for k, w in known.items()}))
 
 
 has("a maze is solved by its answers", traced(_1="CATEN", _2="COD", _3="EXOD"), "9 of 9", "\n  CAT\n  OXE\n  DEN\n", "Every line is solved", no=["CONTRA"])
 has("a letter two lines share leaves an unsolved one fewer paths", traced(_1="CATEN", _2="COD"), "[2] (4): ", "E", no=["CONTRA"])
 has("two answers of one square that start apart clash", traced(_1="CATEN", _2="ROD"), "CONTRADICTION", "1-offgrid [1a] CATEN", "2-offgrid [1b] ROD")
-has("answers that leave a square empty hold no grid", traced(_1="CATEN", _2="COD", _3="EDOC"), "No grid holds every answer and fills every square")
+has("two grids that hold the same answers are told apart", traced((*bent["bars"],), _1="CATEN", _2="COD", _3="EXOD"),
+    "Another differs from it at 0,2 (D or X) 1,1 (X or D)", "\n  CAT\n  OXE\n  DEN\n")
+has("a square that no path of the answers can fill leaves no grid", traced((".b.", "br.", "r.."), _1="CATEN", _2="CAT", _3="EXAC"),
+    "No grid holds every answer and fills every square")
 
 # The four directions of a `cardinal` page are not `straight`'s eight.
 letters = {(x, y): ch for y, row in enumerate(GRID) for x, ch in enumerate(row)}
