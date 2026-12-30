@@ -3955,6 +3955,87 @@ def test_a_pointer_the_paper_misprinted_stands_as_printed_under_the_head_that_na
         assert taken(**{"8_down": ("(8 and 9 across) You must be from someone", "16")}) == {}
 
 
+def test_a_label_closed_with_a_stop_keeps_the_mark_of_its_second_light():
+    """Listener 945: "(40 and 38U.)" in one typing and "(40 and 38U)" in the other are one label, and its U is print."""
+    lines = {"40-down": ("(40 and 38U) High social standard abroad", "3,3")}
+    stopped = {"40-down": ("(40 and 38U.) High social standard abroad", "3,3")}
+    clues, _, _, differ = settled(lines, stopped)
+    assert not differ and clues == lines
+    cells = {"40-down": 3, "38-down": 3}
+    laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
+    assert laid["40-down"]["group"] == ["40-down", "38-down"] and laid["40-down"]["text"] == lines["40-down"][0]
+    puzzle = {"entries": [{"number": n, "direction": "down", "clue": laid[f"{n}-down"]} for n in (40, 38)]}
+    assert typed.lost_print(puzzle, {"a": lines, "b": stopped}, None) is None
+    # a typing with no U reads another label, and a filed clue with no U has lost print
+    assert settled(lines, {"40-down": ("(40 and 38) High social standard abroad", "3,3")})[3]
+    puzzle["entries"][0]["clue"] = {"text": "High social standard abroad"}
+    assert "marks" in typed.lost_print(puzzle, {"a": lines}, None)
+
+
+def test_a_printed_number_with_no_clue_is_filed_only_where_another_clue_says_whose_it_is():
+    """Listener 210's 41 ("Add 41." opens 38 down) and Listener 245's 42 ("(43 rev. in 42)")."""
+    cells = {"38-down": 3, "41-down": 2, "43-across": 2, "42-across": 2, "44-across": 5}
+    lines = {"38-down": ("Add 41. 'Still would he loiter", None), "43-across": ("(43 rev. in 42) Alleged destroyers", None),
+             "44-across": ("With 10 men he took it", None)}
+    of = lambda a, b=None, **kw: typed.cited_unclued({"a": a, "b": b or a}, kw.get("cells", cells), kw.get("own", ()))
+    assert of(lines) == ([["38-down", "41-down"]], ["42-across"])
+    assert of({**lines, "38-down": ("With 41 rev.: Sagittarian victory", None)})[0] == [["38-down", "41-down"]]
+    # the typings differ on it, one alone cites it, or there is one typing
+    for other in ("Add 44. 'Still would he loiter", "'Still would he loiter"):
+        assert of(lines, {**lines, "38-down": (other, None)})[0] == [], other
+    assert typed.cited_unclued({"a": lines}, cells) == ([], [])
+    # one typing, or our reading, has a line for the number; a pointer says it has a clue both lost
+    assert of(lines, {**lines, "41-down": ("A clue", None)})[0] == [] and of(lines, own={"41-down"})[0] == []
+    assert of({**lines, "44-across": ("See 41.", None)})[0] == []
+    # no stop after the number: the clue's own words; a number two lights start at, or none; one two clues take
+    for text in ("Add 41 to the score", "Add 41 down and rest", "Total of 41. Add"):
+        assert of({**lines, "38-down": (text, None)})[0] == [], text
+    assert of(lines, cells={**cells, "41-across": 4})[0] == []
+    assert of(lines, cells={k: v for k, v in cells.items() if k != "41-down"})[0] == []
+    assert of({**lines, "44-across": ("Add 41. More", None)})[0] == []
+
+
+def test_a_light_another_answer_is_set_in_needs_no_word_of_the_preamble():
+    rows = ["...", "...", "..."]
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}
+    clued = ["1-across", "5-across", "1-down", "2-down", "3-down"]
+
+    def lay(**page):
+        return typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve."] * 2, {"readers": {"a": (set(clued), {})}, **page})
+    to_usual, blank, why = lay(inside=["4-across"])
+    assert why is None and blank == ["4-across"] and to_usual["4-across"] == "4-across", why
+    assert "no clue starts at: ['4-across']" in lay()[2] and lay(inside=["5-across"])[2]
+    assert "has a clue" in lay(inside=["4-across"], own={"4-across"})[2]
+
+
+def test_an_answer_may_run_through_a_light_that_heads_a_link_of_its_own():
+    """Listener 439: "(52-13U)" over a 13 down that is clued and heads "(13-37)"."""
+    cells = {"52-down": 3, "13-down": 2, "37-down": 2}
+    clues = {"52-down": ("(52-13U) Three heavenly dimensions", None), "13-down": ("(13-37) His descendants", None),
+             "37-down": ("See 13.", None)}
+
+    def groups_of(clues):
+        laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
+        return {k: c["group"] for k, c in laid.items() if c.get("group")}, laid
+    groups, laid = groups_of(clues)
+    assert groups == {"52-down": ["52-down", "13-down"], "13-down": ["13-down", "37-down"]}
+    assert laid["52-down"]["text"] == clues["52-down"][0]  # the U is print
+    own = typed.self_clued(groups, clues, cells)
+    assert own == {"52-down": ["13-down"]} and typed.overlinked(groups, clues, (), own) == []
+    assert typed.overlinked(groups, clues) == ["13-down"]
+    # a count that is the lights' bears out a bare number
+    counted = {**clues, "52-down": ("(52, 13) Three heavenly dimensions", "5")}
+    assert typed.self_clued(groups, counted, cells) == own
+    # a bare number with no count, a count that is not theirs, a pointer for a clue, another light on the label
+    for line in (("(52-13) Three heavenly dimensions", None), ("(52, 13) Three heavenly dimensions", "6"),
+                 ("(52-37U) Three heavenly dimensions", None), ("Three heavenly dimensions", None)):
+        assert typed.overlinked(groups, clues, (), typed.self_clued(groups, {**clues, "52-down": line}, cells)) == ["13-down"], line
+    assert "52-down" not in groups_of({**clues, "52-down": ("(52-13) Three heavenly dimensions", None)})[0]
+    pointed = {**clues, "13-down": ("See 52D.", None)}
+    assert typed.self_clued(groups, pointed, cells) == {}
+    assert typed.overlinked(groups, pointed, (), {}) == ["13-down"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

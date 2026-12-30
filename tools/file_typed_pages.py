@@ -231,8 +231,9 @@ def same_words(a, b):
 
 
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
-#: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)").
-LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
+#: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)"), and the page may set a stop
+#: after the last ("(40 and 38U.)", No 945).
+LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\.?\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
 #: A label whose first number is the clue's own on the page, the rest left before its words, and dropped from them once
 #: the group is laid: "(R) and 36 (R). He had" (No
 #: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails).
@@ -1409,6 +1410,47 @@ def marker_numbers(preamble, printed):
     return out
 
 
+#: A clue that opens on the further light its answer takes, set off by a stop or colon: "Add 41. 'Still would he ...'"
+#: (Listener 210), "With 39 rev.: Sagittarian victory" (245). "With 10 men ..." is the clue's own words.
+JOINED = re.compile(r"^(?:add|with)\s+(\d{1,2})(?:\s*(across|down|ac|dn|[adub])\b)?(?:\s*rev\b)?\s*[.:]", re.IGNORECASE)
+#: A label that sets its clue's answer inside another light: "(43 rev. in 42)" (Listener 245).
+SET_INSIDE = re.compile(r"^\(\s*(\d{1,2})[ADUBR]?\s*(?:rev\.?|anag\.?)?\s+in\s+(\d{1,2})([ADUB]?)\s*\)", re.IGNORECASE)
+
+
+def cited_unclued(typings, cells, own=()):
+    """([[head, light]], [light]) of the lights of `cells` ({light id: cells}, under the numbers two readers typed alike)
+    whose number the page prints and no clue starts at, where another clue says what the light is for: the first are taken
+    into the answer of a clue that opens "Add 41." (JOINED), the second hold another's ("(43 rev. in 42)", SET_INSIDE).
+    Each of two or more `typings` ({reader: {light: (text, count)}}) must cite it from the same one clue, and none have a
+    line for its number, nor our reading (`own`: the lights it has words for). A "See 41" anywhere says 41 has a clue,
+    which both lost: it is no such light then, nor is a number that could be either of two lights."""
+    lines = {k for said in typings.values() for k in said} | set(own)
+    spoken = {int(k.split("-")[0]) for k in lines}
+    pointed_at = {int(m.group(1)) for said in typings.values() for text, _ in said.values()
+                  if (m := POINTER.fullmatch(text or ""))}
+
+    def cites(said):
+        for head, (text, _) in said.items():
+            if m := JOINED.match(text or ""):
+                yield head, int(m.group(1)), LETTERED.get((m.group(2) or "")[:1].upper()), True
+            elif (m := SET_INSIDE.match(text or "")) and m.group(1) == head.split("-")[0]:
+                yield head, int(m.group(2)), LETTERED.get(m.group(3).upper()), False
+    found = [set(cites(said)) for said in typings.values()]
+    alike = set.intersection(*found) if len(found) > 1 else set()
+    times = collections.Counter(n for _, n, _, _ in set().union(*found))
+    groups, inside = [], []
+    for head, n, way, joined in sorted(alike, key=lambda c: c[1]):
+        lights = [k for k in (f"{n}-across", f"{n}-down") if k in cells and k.split("-")[1] == (way or k.split("-")[1])]
+        if n in spoken or n in pointed_at or times[n] > 1 or len(lights) != 1 or head not in cells:
+            continue
+        if joined:
+            groups.append([head, lights[0]])
+        else:
+            inside.append(lights[0])
+    heads = collections.Counter(head for head, _ in groups)
+    return [g for g in groups if heads[g[0]] == 1], inside
+
+
 #: A preamble's word that some light has no clue or no number: then a run of two with neither may be a light.
 MAY_BE_BARE = re.compile(r"\bun-?(?:clued|numbered)\b|\b(?:no|not|without)\s+(?:\w+\s+){0,2}(?:clue[ds]?|numbers?|numbered)\b",
                          re.IGNORECASE)
@@ -1478,16 +1520,44 @@ def lights_holding(lights, cell, clued):
     return out if None not in out.values() and len(set(out.values())) == len(out) else None
 
 
-def overlinked(groups, clues, silent=()):
+def self_clued(groups, clues, cells):
+    """{leader: [light]} of the lights `groups` ({leader: its lights}) takes that are answers of their own too, as the
+    print says it: the leader's typed label in `clues` ({light: (text, count)}) names the light's way ("(52-13U)" over a 13
+    down that heads "(13-37)": Listener 439) or its count is the group's `cells`, and the light's own line is a clue, not
+    a pointer. A bare number with no count to bear it out may be a misread one: it is none."""
+    out = {}
+    for head, group in groups.items():
+        text, count = clues.get(head) or ("", None)
+        if head not in cells or resolved_tails(head, clues, cells) != group[1:]:
+            continue
+        m = LABEL.match(text) if labelled(head, text) else CHAINED.match(text)
+        said = re.findall(r"\d+([ADUBR]?)", m.group(1))[1:] if m else [""] * len(group[1:])
+        fills = bool(count) and sum(cells[k] for k in group) == sum(map(int, re.findall(r"\d+", count)))
+        if named := [k for k, letter in zip(group[1:], said) if (letter in LETTERED or fills)
+                     and has_own_clue(k, clues)]:
+            out[head] = named
+    return out
+
+
+def has_own_clue(light, clues):
+    """Whether `light`'s line in `clues` ({light: (text, count)}) is a clue in words and not a pointer ("See 7 and 8"), its
+    label apart."""
+    from groups import is_pointer
+    text = unlabelled(light, (clues.get(light) or ("",))[0] or "")[0]
+    return bool(re.search(r"[^\W\d_]", text)) and not only_pointer(text) and not is_pointer(text, counted=True)
+
+
+def overlinked(groups, clues, silent=(), own=None):
     """The lights `groups` ({leader: [lights, the leader first]}) links more than the print says. A light ends two answers
     only where it heads none and its own line in `clues` ({light: (text, count)}) names each of their leaders ("See 8D
     and 43A."), or is told to have no line (`silent`); one named under a single leader, or set twice in one link, is a
-    label misread."""
+    label misread. A light an answer takes that is one of its own (`own`: self_clued's) is not that answer's tail."""
     from puzzle_io import leaders_named
     heads = {}
     for head, group in groups.items():
         for light in group[1:]:
-            heads.setdefault(light, []).append(head)
+            if light not in (own or {}).get(head, ()) or group.count(light) > 1:
+                heads.setdefault(light, []).append(head)
     out = []
     for light, of in heads.items():
         said = (clues.get(light) or ("",))[0] or ""
@@ -1505,7 +1575,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
     where every preamble has answers start "in the numbered cell" (puzzle_integrity.NUMBERED_CELL), the number may stand
     anywhere in the light instead (lights_holding). Lights an "alternate entries" page leaves out are alternate_lights'.
     `page` (unclued_listed's): no reader, nor our reading, may have a line for a light left with no clue, and any count
-    of unclued lights the preamble states must be theirs. A number no clue starts at is taken for an unclued light only
+    of unclued lights the preamble states must be theirs. Its "inside" are the lights another clue says its answer is set
+    in (cited_unclued), which need no other word. A number no clue starts at is taken for an unclued light only
     where the page's rows of what was seen on the whole of it (data/listener_unclued_eye.tsv) are exactly the numbered
     lights with no clue, or the preamble to file and each reader's name or count exactly the lights with none
     (accounts_for): "unclued" alone would pass a clue that both readers lost. A light with no clue that shares a clued
@@ -1555,6 +1626,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
                             f"({sorted(printed)}) and their places in the typed lists")
     edge = (perimeter_lights(rows, lights, blank, [preamble, *preambles])
             or alternate_lights(lights, blank, [preamble, *preambles]))
+    inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
+    edge = edge | {*inside.values()}
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
     bare -= {key for key, lid in printed.items() if lid in edge}
     if preamble and unsaid and (why := miscounted_lights(preamble, unsaid, "have no clue")):
@@ -1577,7 +1650,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
         if not named and (not preamble or len(preambles) < 2
                           or not all(SAYS_UNCLUED.search(p) for p in (preamble, *preambles))):
             return None, None, f"{len(unsaid)} lights have no clue and the preambles do not all say unclued"
-    return ({**to_usual, **printed} if seen or bare else to_usual), blank, None
+    return ({**to_usual, **printed} if seen or bare else {**to_usual, **inside}), blank, None
 
 
 def as_printed(lit, numbers):
@@ -4282,6 +4355,11 @@ def label_tails(laid, own, clues, cells):
         tails = tails or unlisted
         back = bool(tails) and not count and all((m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
                                                  for k in tails)
+        # a further light the label gives the way of may be an answer of its own: its clue is no contradiction ("(52-13U)")
+        clued = self_clued({head: [head, *tails]}, clues, cells).get(head, ()) if tails and not count else ()
+        if clued:
+            back = all(k in clued or (m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
+                       for k in tails)
         if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
                       back or (unlisted and tails == unlisted) or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             words = unlabelled(head, text)[0]
@@ -4327,14 +4405,6 @@ def unlisted_tails(head, clues, cells):
             return None
         out.append(light)
     return out
-
-
-def has_own_clue(light, clues):
-    """Whether `light`'s line in `clues` ({light: (text, count)}) is a clue in words and not a pointer ("See 7 and 8"), its
-    label apart."""
-    from groups import is_pointer
-    text = unlabelled(light, (clues.get(light) or ("",))[0] or "")[0]
-    return bool(re.search(r"[^\W\d_]", text)) and not only_pointer(text) and not is_pointer(text, counted=True)
 
 
 def spelled_tails(head, clues, cells):
@@ -6995,6 +7065,12 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
+        # a number both readers typed that no clue starts at, where another clue says what its light is for
+        joined, inside = [], []
+        if len(carried) > 1 and len(carried) == len(typed) and not SAYS_UNCLUED.search(preamble or ""):
+            joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
+            joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
+            lay_told_groups(laid["clues"], joined, [light for _, light in joined])
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
                                   [g for gs in grids for g in gs if g["fit"]]):
             puzzle, under, why = formed
@@ -7078,7 +7154,7 @@ def main(argv=None):
                 "seen": seen_rows().get(pid, {}),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
-                            for n, d in pages[pid].items()}}
+                            for n, d in pages[pid].items()}, "inside": inside}
         left = refused = None
         # The unclued lights told as unnumbered runs (told_grids): they are no light of the join, but the preamble's
         # count of unclued lights takes them in.
@@ -7105,14 +7181,15 @@ def main(argv=None):
             rows_print = rows_typed
             noted = sum((d / f"{stem_of[pid]}.note.txt").exists() for d in pages[pid].values())
             none = noted >= 2 and not (preamble or said or looked)  # two readers looked for a preamble and found none
-            if idle := idle_twos(rows_typed, carried[0], {*clues, *tails}, [preamble, *whole], none):
+            if idle := idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none):
                 rows_typed = __import__("reconstruct_grid").shut(rows_typed, idle)
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
-            if not why and overlinked(groups, clues, told.get("silent") or ()):
+            both = self_clued(groups, clues, cells)
+            if not why and overlinked(groups, clues, told.get("silent") or (), both):
                 why = "two links take one light"
             if why:
                 row["result"] = f"held: printed numbers: {why}"
@@ -7199,6 +7276,11 @@ def main(argv=None):
                     why = "held: the joined grid or its links are not the typed one's"
                 else:
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
+            if not why:  # a light an answer takes that has its own clue is an answer of its own too
+                named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues, cells)
+                for e in puzzle["entries"]:
+                    if held_copies.light_of(e) in named:
+                        e["selfClued"] = named[held_copies.light_of(e)]
             if not why and altered_row and (unsure := [k for k in ("mended", *UNSURE) if verdict.get(k)]):
                 why = f"held: counts the preamble alters, on a page not read outright: {unsure}"
             if not why and rows_told:
