@@ -37,6 +37,7 @@ light may be named too when it continues another answer: cryptic-25126's
 20-across MINOR, "See 17", ends MAJOR AND MINOR and also ASIA MINOR.
 """
 
+import itertools
 import re
 
 # What a continuation leg's clue is made of once its enumeration is off: the
@@ -440,3 +441,66 @@ def collapse(entries, kept=None):
         elif any(k != eid and v == g for k, v in kept.items()):
             del e["group"]
     return entries
+
+
+#: Where one word of an answer ends and the next begins, as printed. An
+#: apostrophe is inside a word (CAT O' NINE TAILS is four words); a comma is a
+#: word break in the eras that print RICE,PAPER.
+WORD_BREAK = re.compile(r"[ ,\-–—]+")
+#: No light in any of these puzzles, blocked or barred, is shorter than this.
+#: A "split" that hands a light one or two letters has found a word break that
+#: is not a light break — A,TSIXES,AND,SEVENS is one light and four words.
+MIN_LIGHT = 3
+
+
+def answer_words(printed):
+    """The words of a printed answer: "YORKSHIRE DALES" -> ["YORKSHIRE", "DALES"]."""
+    return [w for w in (re.sub(r"[^A-Z]", "", part)
+                        for part in WORD_BREAK.split(printed)) if w]
+
+
+def splits(group):
+    """Every way to share a linked answer's words out among its lights, in
+    order and at word breaks: [[(light, letters), ...], ...]. The words are
+    the printed answer's, or where the parser kept only its letters, the
+    enumeration's counts cut from them. An answer of fewer words than lights
+    runs a word on from one light into the next ("18, 23" PUTRID): it is cut
+    at every word break and between letters as many times more as it needs,
+    no light shorter than MIN_LIGHT. A light whose direction the post
+    left unsaid (None), or a continuation the post numbered with no suffix
+    and no pointer of its own to place (the Times blog parser's `guessed`), is tried
+    both ways."""
+    if group.get("answer_printed"):
+        words = answer_words(group["answer_printed"])
+    else:
+        counts = [int(n) for n in re.findall(r"\d+", group.get("enumeration") or "")]
+        letters = group.get("answer") or ""
+        if sum(counts) != len(letters):
+            return []
+        words, at = [], 0
+        for n in counts:
+            words.append(letters[at:at + n])
+            at += n
+    lights = [tuple(x) for x in group["lights"]]
+    whole = "".join(words)
+    breaks = list(itertools.accumulate(len(w) for w in words))[:-1]
+    if len(words) >= len(lights):
+        cuts_of = itertools.combinations(breaks, len(lights) - 1)
+    else:
+        inside = [i for i in range(1, len(whole)) if i not in breaks]
+        cuts_of = (sorted({*breaks, *more}) for more in
+                   itertools.combinations(inside, len(lights) - len(words)))
+    cuts_of = list(cuts_of)
+    loose = set(group.get("guessed") or ())
+    ways = [[(n, d)] if d and i not in loose else [(n, "across"), (n, "down")]
+            for i, (n, d) in enumerate(lights)]
+    out = []
+    for named in itertools.product(*ways):
+        for cuts in cuts_of:
+            bounds = (0, *cuts, len(whole))
+            if len(words) < len(lights) and min(
+                    b - a for a, b in itertools.pairwise(bounds)) < MIN_LIGHT:
+                continue
+            out.append([(light, whole[a:b])
+                        for light, a, b in zip(named, bounds, bounds[1:])])
+    return out

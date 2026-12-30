@@ -43,7 +43,7 @@ from pathlib import Path
 import provenance
 import known_grids
 import puzzle_paths
-from groups import pointer_target
+from groups import pointer_target, splits
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -588,7 +588,7 @@ def _cuts(light, total, lengths, words):
     """Each way to share a linked answer out among its lights, the leader's first: [[letters, ...]].
     `words` are the answers given for them: either each its own light's share, or the leader's the whole.
     The printed `lengths` cut it where they fit one light each; else the shares as given; else the word
-    breaks (times_grids.splits, the newspaper filers')."""
+    breaks (groups.splits)."""
     head, *tail = words
     shared = len(head) + sum(map(len, tail)) == total
     if shared:
@@ -605,7 +605,6 @@ def _cuts(light, total, lengths, words):
                 return [[whole[a:b] for a, b in itertools.pairwise(at)]]
     if shared:
         return [words]
-    from times_grids import splits   # late: it imports the newspaper parsers
     group = {"answer": whole, "enumeration": light["clue"].get("enumeration"),
              "lights": [(k, "across") for k in range(len(words))]}
     return [[letters for _, letters in split] for split in splits(group)

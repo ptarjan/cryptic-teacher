@@ -36,6 +36,7 @@ from pathlib import Path
 import barred_grid as bg
 import fetch_wp_blog
 import grid_halfturn
+from groups import splits
 import downloads
 import ocr_remote
 import parse_timesforthetimes as parser
@@ -993,53 +994,6 @@ def solve_barred(rec, n):
 #: search with every other answer written in, which fails in a fraction of a
 #: second, so this is cheap.
 MAX_SPLITS = 256
-
-
-def splits(group):
-    """Every way to share a linked answer's words out among its lights, in
-    order and at word breaks: [[(light, letters), ...], ...]. The words are
-    the printed answer's, or where the parser kept only its letters, the
-    enumeration's counts cut from them. An answer of fewer words than lights
-    runs a word on from one light into the next ("18, 23" PUTRID): it is cut
-    at every word break and between letters as many times more as it needs,
-    no light shorter than parser.MIN_LIGHT. A light whose direction the post
-    left unsaid (None), or a continuation the post numbered with no suffix
-    and no pointer of its own to place (the parser's `guessed`), is tried
-    both ways."""
-    if group.get("answer_printed"):
-        words = parser.answer_words(group["answer_printed"])
-    else:
-        counts = [int(n) for n in re.findall(r"\d+", group.get("enumeration") or "")]
-        letters = group.get("answer") or ""
-        if sum(counts) != len(letters):
-            return []
-        words, at = [], 0
-        for n in counts:
-            words.append(letters[at:at + n])
-            at += n
-    lights = [tuple(x) for x in group["lights"]]
-    whole = "".join(words)
-    breaks = list(itertools.accumulate(len(w) for w in words))[:-1]
-    if len(words) >= len(lights):
-        cuts_of = itertools.combinations(breaks, len(lights) - 1)
-    else:
-        inside = [i for i in range(1, len(whole)) if i not in breaks]
-        cuts_of = (sorted({*breaks, *more}) for more in
-                   itertools.combinations(inside, len(lights) - len(words)))
-    cuts_of = list(cuts_of)
-    loose = set(group.get("guessed") or ())
-    ways = [[(n, d)] if d and i not in loose else [(n, "across"), (n, "down")]
-            for i, (n, d) in enumerate(lights)]
-    out = []
-    for named in itertools.product(*ways):
-        for cuts in cuts_of:
-            bounds = (0, *cuts, len(whole))
-            if len(words) < len(lights) and min(
-                    b - a for a, b in itertools.pairwise(bounds)) < parser.MIN_LIGHT:
-                continue
-            out.append([(light, whole[a:b])
-                        for light, a, b in zip(named, bounds, bounds[1:])])
-    return out
 
 
 def choices(rec):

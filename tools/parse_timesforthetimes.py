@@ -26,7 +26,7 @@ from pathlib import Path
 import clue_text
 import downloads
 import media_manifest
-from groups import pointer_target
+from groups import MIN_LIGHT, WORD_BREAK, answer_words, pointer_target
 
 #: The lights this parser cannot read, transcribed from their posts.
 BY_EYE = Path(__file__).resolve().parent / "data" / "timesforthetimes_lights.json"
@@ -185,14 +185,6 @@ def is_continuation_line(text):
 #: "See 12a": a pointer with its direction glued on. "See 12 Down": one named.
 GLUED_POINTER = re.compile(r"^\s*See\s+(\d+)([ad])\s*$", re.IGNORECASE)
 NAMED_WAY = re.compile(r"^\s*See\s+\d+\s*(?:across|down|ac|dn|a|d)\b", re.IGNORECASE)
-#: Where one word of an answer ends and the next begins, as printed. An
-#: apostrophe is inside a word (CAT O' NINE TAILS is four words); a comma is a
-#: word break in the eras that print RICE,PAPER.
-WORD_BREAK = re.compile(r"[ ,\-–—]+")
-#: No light in any of these puzzles, blocked or barred, is shorter than this.
-#: A "split" that hands a light one or two letters has found a word break that
-#: is not a light break — A,TSIXES,AND,SEVENS is one light and four words.
-MIN_LIGHT = 3
 #: Blog slugs put the puzzle number first: times-29572-…, qc-1255-by-hurley,
 #: monthly-club-special-20231-…. The title is the fallback when it does not.
 NUMBER_IN = re.compile(r"(\d{3,5})")
@@ -875,12 +867,6 @@ def spaced_answer(printed):
     return out if re.search(r"[ -]", out) else None
 
 
-def answer_words(printed):
-    """The words of a printed answer: "YORKSHIRE DALES" -> ["YORKSHIRE", "DALES"]."""
-    return [w for w in (re.sub(r"[^A-Z]", "", part)
-                        for part in WORD_BREAK.split(printed)) if w]
-
-
 #: An answer run straight on into its wordplay, with no mark to stop at: "IDYLLS reversal of DI, YLLS",
 #: "CUSTARD (A CRUST)*". Read only on the line under a clue that prints no count, so nothing else says
 #: where the answer ends (countless_answer).
@@ -955,7 +941,7 @@ def place_continuations(entries, unsplit, guessed, pointers):
     list is YOKO at 16 across and ONO at 6 down, "6 (See 16 Across)" under
     Down; the pointer's own entry, blank or the same answer again, is the
     repeat one_entry_per_light drops. A linked answer left unsplit marks each continuation still unplaced as `guessed`, an index
-    into its lights, for the grid to try both ways (times_grids.splits)."""
+    into its lights, for the grid to try both ways (groups.splits)."""
     def other(light):
         n, d = light
         return (n, "down" if d == "across" else "across")
