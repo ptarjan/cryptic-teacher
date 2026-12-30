@@ -1,5 +1,5 @@
 // What a page prints on, in and round its grid, as a real Chromium lays it out on a phone and on paper: `blank` areas
-// with their edge, `drawn` lines over the squares, shaded squares, `edgeLabels`, and a number and letter in one circle.
+// with their edge, `drawn` lines over the squares, shaded squares, `edgeLabels`, and a number and letter in one circle or small square.
 // tests/test_marked_grid.js sees the markup; only a browser sees which style rule wins.
 //
 //     node tests/test_grid_drawing.js
@@ -35,6 +35,10 @@ const PUZZLES = {
   circles: { id: "test-3", dimensions: { cols: 3, rows: 3 }, lightPaths: "line", board: { shape: "triangle", columns: true }, startHidden: true,
     blank: ["o..", "...", "..o"], squareLabels: [["", "", ""], ["", "12", ""], ["", "", ""]],
     entries: [{ ...row(0, 1, 7), cells: [[1, 0], [2, 0], [2, 1], [1, 2], [0, 2], [0, 1], [1, 1]].map(([x, y]) => ({ x, y })) }] },
+  // Small squares and octagons by turns, eleven a side, a small one first: a number and a letter share the small one at 1,1.
+  tiles: { id: "test-5", dimensions: { cols: 11, rows: 11 }, lightPaths: "line", board: { shape: "octagon", squareFirst: true },
+    squareLabels: Array.from({ length: 11 }, (_, y) => Array.from({ length: 11 }, (__, x) => (x === 1 && y === 1 ? "42" : ""))),
+    entries: Array.from({ length: 11 }, (_, y) => row(y, 0, 11)) },
 };
 
 const BODY = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${read(ROOT, ["web/shared.css", "web/app.css"])}</style>
@@ -124,17 +128,19 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
           says(`it stands clear of the squares and ends with them: ${framed.frame} by ${framed.last}`));
         assert(framed.frame[3] <= framed.after[1] && framed.ink === framed.text, says(`it is drawn in the page's ink: ${framed.ink}`));
 
-        await open("circles");
-        const ring = await ev(`(() => {
-          const el = at(1, 1), text = (n) => { const r = document.createRange(); r.selectNodeContents(n); return box(r); };
-          const num = el.querySelector(".num"), size = (n) => parseFloat(getComputedStyle(n).fontSize);
-          return { ring: box(el), num: text(num), letter: text(el.querySelector(".letter")), sizes: [size(num), size(el.querySelector(".letter"))] };
-        })()`);
-        // A capital or a figure is .72 of its font's size high, about the middle of its line.
-        const ink = ([, t, , b], size) => [(t + b) / 2 - 0.36 * size, (t + b) / 2 + 0.36 * size];
-        const [num, letter] = [ink(ring.num, ring.sizes[0]), ink(ring.letter, ring.sizes[1])];
-        assert(num[0] > ring.ring[1] && letter[1] < ring.ring[3], says(`a circle's number and letter are inside it: ${num} and ${letter} in ${ring.ring[1]} to ${ring.ring[3]}`));
-        assert(num[1] <= letter[0] + 1, says(`and the number stands over the letter: ${num} and ${letter}`));
+        for (const name of ["circles", "tiles"]) {
+          await open(name);
+          const ring = await ev(`(() => {
+            const el = at(1, 1), text = (n) => { const r = document.createRange(); r.selectNodeContents(n); return box(r); };
+            const num = el.querySelector(".num"), size = (n) => parseFloat(getComputedStyle(n).fontSize);
+            return { ring: box(el), num: text(num), letter: text(el.querySelector(".letter")), sizes: [size(num), size(el.querySelector(".letter"))] };
+          })()`);
+          // A capital or a figure is .72 of its font's size high, about the middle of its line.
+          const ink = ([, t, , b], size) => [(t + b) / 2 - 0.36 * size, (t + b) / 2 + 0.36 * size];
+          const [num, letter] = [ink(ring.num, ring.sizes[0]), ink(ring.letter, ring.sizes[1])];
+          assert(num[0] > ring.ring[1] && letter[1] < ring.ring[3], says(`${name}: a square's number and letter are inside it: ${num} and ${letter} in ${ring.ring[1]} to ${ring.ring[3]}`));
+          assert(num[1] <= letter[0] + 1, says(`${name}: and the number stands over the letter: ${num} and ${letter}`));
+        }
       }
     }, { files, root });
     if (ran === false) return;

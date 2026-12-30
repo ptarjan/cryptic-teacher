@@ -817,6 +817,8 @@ def test_a_clue_names_the_first_and_last_squares_of_its_walk_by_the_edges_of_the
     assert "ends" not in p["offGrid"][1] and p["offGrid"][2]["starts"] == {"x": 1, "y": 1}
     p = {"dimensions": {"cols": 4, "rows": 3}, "edgeLabels": edges, **p}
     assert open_grid.faults(p) == []
+    puzzle_integrity.check_paths({**p, "id": "made-1"}, flags := [])
+    assert flags == []                                      # its name says where it starts and ends, not every square of it
     said = solve_packet.packet({**p, "id": "made-1", "name": "Made up"})
     assert "[A3-B1] Points (4) -- starts at 0,0, ends at 1,2" in said and solve_packet.NAMED_SQUARES in said
     for e, row in zip(p["entries"], ("SEXD", "RATO", "XSCG")):
@@ -903,9 +905,12 @@ def falling():
     rows, way = ("ABCD", "FGHI", "JKLM", "OPQR"), "across"
     page = {"dimensions": {"cols": 4, "rows": 4}}
     clues = {f"{n}-{way}": (f"Row {n}", None) for n in range(1, 5)} | {f"unnumbered-{n}": (f"Shape {n}", None) for n in range(1, 4)}
-    body, why = typed.open_puzzle(["...."] * 4, {(y, 0): 4 - y for y in range(4)}, clues, "Shapes drop from the top.",
-                                  ("drop from the top", "pieces"))
-    assert why is None
+    said = ["...."] * 4, {(y, 0): 4 - y for y in range(4)}, clues, "Shapes drop from the top.", ("drop from the top", "pieces")
+    assert "under no title" in typed.open_puzzle(*said)[1]
+    lines = [{**({"heading": "Rows"} if n == 1 else {}), "label": str(n), "clue": {"text": f"Row {n}"}} for n in range(1, 5)]
+    lines += [{**({"heading": "Shapes"} if n == 1 else {}), "clue": {"text": f"Shape {n}"}} for n in range(1, 4)]
+    body, why = typed.open_puzzle(*said, [lines, lines])
+    assert why is None and [item.get("heading") for item in body["offGrid"]] == ["Rows", None, None, None, "Shapes", None, None]
     p = {**page, **body, "figures": [{"kind": "piece", "name": "I", "rows": [[""]] * 4}, {"kind": "piece", "name": "O", "rows": [["", ""]] * 2},
                                      {"kind": "piece", "name": "T", "rows": [["", "", ""], ["-", "", "-"]]}]}
     return p, rows

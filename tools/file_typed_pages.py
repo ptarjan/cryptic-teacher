@@ -6650,6 +6650,9 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
             named = {None}
     if way == "pieces":
         named -= {None}
+        untitled = [i for i, item in enumerate(lines) if "label" not in item and "heading" not in item]
+        if any("label" in lines[i - 1] for i in untitled if i):
+            return None, "held: the clues of the shapes follow the numbered ones under no title, so each reader types a .loose"
     if by_edge := bool(edges) and not printed and (way or None) in open_grid.NAMED and named != {None}:
         lines, why = named_starts(lines, edges)
         if why:

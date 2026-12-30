@@ -1508,7 +1508,7 @@ def check_paths(puzzle, flags):
     names = puzzle.get("squareLabels")
     if puzzle.get("looseClues") and (sides := puzzle.get("edgeLabels")) and any(
             light_squares(sides, line.get("label") or "", line.get("clue", {}).get("text") or "")
-            for line in puzzle.get("offGrid") or []):
+            for line in puzzle.get("offGrid") or [] if "starts" not in line):   # only where it starts and ends, not how it goes
         bad("a clue line names its own squares by the names along the grid's edges: it is a listed light, not a line")
     unprinted = way == "line" and puzzle.get("noNumbers") is True and names is None
     edges = puzzle.get("edgeLabels") if way == "listed" and puzzle.get("noNumbers") is True and names is None else None

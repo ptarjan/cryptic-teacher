@@ -415,7 +415,7 @@ in an answer (N, NE, E ... NW) are not entered, each being the way to the letter
 its number an answer that gives no point yet goes any way; the clue counts the whole answer (under `points` it counts the squares).
 Each states its `path`, the squares of the letters that are entered. `{"way": "pieces"}` (4297): a line with a number reads along
 its row from there, and every other line goes into the shapes the page prints (`figures` of kind `piece`, typed in
-`listener-<n>.<reader>.figures`), turned but not turned over, a word of twice the letters into two that share a side. They
+`listener-<n>.<reader>.figures`, the clues in `.loose` under their titles), turned but not turned over, a word of twice the letters into two that share a side. They
 fall in the order of the clues and fill the grid (`open_grid.piece_faults`); each of these lines states its `path`.
 `{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
 degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
