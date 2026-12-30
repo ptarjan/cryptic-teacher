@@ -207,8 +207,8 @@ def right_edge(fa, edition, verdict, hit):
     return None
 
 
-#: A typed clue line: "A 1 the clue (4, 3)".
-TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
+#: A typed clue line: "A 1 the clue (4, 3)"; a stop the print sets after the number, "D 3. (rev.). Cunning", is no word.
+TYPED = re.compile(r"^([AD]) (\d{1,2})(?:\.?(?: |(?<=\.)(?=\())|(?=[&,]))\s*(.*\S)\s*$")
 #: A side letter printed against the number, "12R. Subversion" typed "A 12R Subversion": the number is 12 and the letter
 #: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters).
 GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")

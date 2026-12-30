@@ -322,6 +322,23 @@ def unlabelled(light, text):
 CHAIN = re.compile(r"^\(\s*(\d{1,2})\s*[-\u2013\u2014]\s*(\d{1,2})(?:\s+rev\.?)?\s*\)\s*(?=\W*[^\W\d_])")
 
 
+def count_alone(readings, own):
+    """The lights whose whole line is the number and its count, "5 (6)" (a themed puzzle's unclued words): two or more
+    `readings` ({reader: {light: (text, count)}}) each type a count and no word, and `own` (our reading) has no word there."""
+    def worded(light, text):
+        return re.search(r"[^\W\d_]", unlabelled(light, text or "")[0])
+    said = list(readings.values())
+    if len(said) < 2:
+        return set()
+    return {k for k in said[0] if all(k in r and r[k][1] and not worded(k, r[k][0]) for r in said)
+            and not worded(k, own.get(k, ("",))[0])}
+
+
+def addresses_solvers(words):
+    """Whether a page's head words (file_trove_puzzles.head_note's second) speak to the solver: a preamble, not furniture."""
+    return bool(re.search(r"\bsolvers\b|\bunclued\b", words, re.IGNORECASE))
+
+
 def chained(light, text):
     """The light the CHAIN label of `light`'s clue `text` runs on into, or None."""
     number, direction = light.split("-")
@@ -7256,7 +7273,11 @@ def main(argv=None):
         seen = [held_copies.words(p.read_text(encoding="utf-8"))
                 for p in ftp.readings_cached(aid, ftp.zones_of(ftp.CACHE)).values() if p.exists()]
         taken = split_page(pid)
-        if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)))):
+        typed_lines = {name: held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])[0] or {}
+                       for name, folder in pages[pid].items()}
+        bare = count_alone({name: said for name, said in typed_lines.items() if said}, own)
+        if not (got := settle(pid, own, lambda text: any(held_copies.words(text) in s for s in seen if held_copies.words(text)),
+                              alone=bare)):
             return
         clues, by, alike, _ = got
         own = own_left(pid, clues, own)
@@ -7277,7 +7298,7 @@ def main(argv=None):
         clues = ftp.typed_pointers({light: (linked_form(light, text), count) for light, (text, count) in clues.items()})
         laid, either = alternative_counts(clues)
         # the lights the page was seen to print no clue for (tools/data/unprinted_clues.json), neither typed nor read
-        unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues)
+        unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues) | bare
         verdict, puzzle, _ = ftp.consider(d, {}, typed=(laid, alike), drawn=drawn, unprinted=unprinted)
         if puzzle is None:
             row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
@@ -7304,6 +7325,11 @@ def main(argv=None):
         paired_brackets(puzzle, by)
         printed_repeats(puzzle, by, pages[pid])
         stem = stem_of[pid]
+        import puzzle_write
+        if (not (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"))
+                and addresses_solvers(ftp.head_note((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))[1])):
+            row["result"] = "held: the page prints a preamble and none would file (a row in tools/data/preambles.json)"
+            return
         if why := (typed_preamble(puzzle, pages[pid], looks_of.get(stem, {}), stem) or unfiled_lines(puzzle, pages[pid], stem)
                    or held_copies.refused_write(pid, puzzle)):
             row["result"] = why
