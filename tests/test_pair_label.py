@@ -28,3 +28,7 @@ def test_a_name_that_is_only_the_pair_number_takes_the_clue_number():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

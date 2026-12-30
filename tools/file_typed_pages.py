@@ -602,6 +602,8 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         mine = held_copies.exact((own.get(light) or ("",))[0])
         said_of = lambda words: held_copies.exact(unlabelled(light, words)[0])  # a link's label is no words
         text, count = next((v for v in texts if held_copies.exact(v[0]) == mine), texts[0])
+        text = greek_marks(text, [v[0] for v in (*picked.values(), *(v for n, v in seen.items() if n not in picked))
+                                  if v[1] == count and same_words(v[0], text)])
         # A word one reader left broken at a line's end ("instruc-tion") and another typed whole is that word: the second
         # typing stands in for the page's line where our reader read none (line_end_hyphens' own tests hold)
         others = [v[0] for v in picked.values()]
@@ -2317,8 +2319,9 @@ def loose_of(path):
     import quotes
     if not path.exists():
         return None, None
-    out, heading = [], None
-    for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
+    out, heading, at = [], None, 0
+    plain, forms = typed_forms.read_loose(path.read_text(encoding="utf-8"))
+    for line in filter(None, plain):
         m = LOOSE.match(line)
         if not m or UNREAD.search(line.replace(f"[{m.group(3)}]", "", 1)):
             return None, f"no whole clue line: {line[:80]!r}"
@@ -2329,6 +2332,9 @@ def loose_of(path):
             continue
         words, count = enumeration.split(text)
         clue = {"text": words, "enumeration": count} if kind == "-" and count and words else {"text": text}
+        at += 1
+        if ends := forms.get(("ends", at)):  # the line ends of verse, typed " / "
+            clue["breaks"] = typed_forms.placed_ends(clue["text"], ends)
         out.append({**({"heading": heading} if heading else {}), **({"after": after} if after else {}),
                     **({"label": label} if label else {}),
                     **({"noAnswer": True} if kind == "=" else {}), "clue": clue})
@@ -2377,6 +2383,12 @@ def loose_lines(folders, looks, stem, one_reader=False):
         return None, f"held: the readers typed {({n: len(lines) for n, lines in said.items()})} loose clues"
     out, differ = [], []
     for k, typed in enumerate(zip(*said.values(), strict=True), 1):
+        # line ends are compared apart from the words: a reading that typed none says nothing of them
+        ends = {tuple(typed_forms.left(line["clue"]["text"][at:]) for at in line["clue"]["breaks"])
+                for line in typed if "breaks" in line["clue"]}
+        if len(ends) > 1:
+            differ.append(k)
+        typed = [{**line, "clue": {key: v for key, v in line["clue"].items() if key != "breaks"}} for line in typed]
         keys = [unspaced_quotes(line) for line in typed]
         key = max(keys, key=keys.count)
         same = [line for line, other in zip(typed, keys) if other == key]
@@ -2386,6 +2398,8 @@ def loose_lines(folders, looks, stem, one_reader=False):
         # the same words spaced two ways: only the one whose quotes pair better than the other's is taken
         if len(typed) > 1 and (len(same) < 2 or any(line != best and kept.count(line) == kept.count(best) for line in kept)):
             differ.append(k)
+        if len(ends) == 1:
+            best = {**best, "clue": {**best["clue"], "breaks": typed_forms.placed_ends(best["clue"]["text"], *ends)}}
         out.append(best)
     return (None, f"held: the readers differ on the loose clues {differ}") if differ else (out, None)
 
@@ -4330,8 +4344,16 @@ def typed_preamble(puzzle, folders, looks, stem):
     preamble = preamble_of(None, said, looked)[0]
     if why := unfiled_preamble(preamble, said, list(looked.values())):
         return why
-    puzzle["preamble"] = preamble
+    puzzle["preamble"] = footnoted(puzzle["id"], preamble)
     return None
+
+
+def footnoted(pid, preamble):
+    """The `preamble` to file with the footnotes the readers left off it: the puzzle's row in preambles.json where that
+    is these words and more after them (Listener 279's "*End letter missing."), else `preamble`."""
+    import puzzle_write
+    row = puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble") or ""
+    return row if preamble and row.startswith(preamble) else preamble
 
 
 def headed(puzzle, folders, looks, stem):
@@ -4366,6 +4388,19 @@ def pointed_way(head, tail, clues):
 
 
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]")
+
+
+def greek_marks(text, typed):
+    """A Greek clue `text` with the breathings and accents that most of `typed`, the readings and closer looks that give
+    its words, set to the letter: same_words sets them apart from the words, so readings that differ in them agree. Two
+    or more must, and more than set those of `text`, which else stands (Listener 100: three of four "\u03c3\u1f40\u03c5\u03c3\u03c4\u03b9\u03bd")."""
+    import quotes
+    if not GREEK.search(text) or LABEL.match(text):
+        return text
+    said = collections.Counter(" ".join(quotes.straight(v).split()) for v in typed)
+    most = max(said.values(), default=0)
+    best = [v for v, n in said.items() if n == most]
+    return best[0] if most > 1 and len(best) == 1 else text
 
 
 def greek_alike(laid, readings):
@@ -4411,7 +4446,8 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
             continue
         if numbers and count and not (mine.get("group") and same_words(mine.get("text"), text)):  # the typed label's group
             tails = [pointed_way(light, k, clues) for k in labelled(light, clues[light][0]) if k != light]
-            laid[light].update(text=clues[light][0] if sided else rest, group=[light, *tails])
+            # a pair number typed into the label, "(1, 1)" at 1 across, comes off and links nothing
+            laid[light].update(text=clues[light][0] if sided else rest, **({"group": [light, *tails]} if tails else {}))
         # a bracketed side label two typings set ("[R]") is kept with the odd tokens: no clue prints a square bracket else
         if light in alike and (odd := held_copies.odd_alike(text, numbers_of) + SIDE_BRACKET.findall(text)):
             laid[light]["asPrinted"] = odd
@@ -4461,9 +4497,22 @@ def resolved_tails(head, clues, cells):
 def points_back(head, lights, clues):
     """[the light] the one of `lights` whose own typed line is "See" `head`'s number, or []: "(33, 29)" across with
     "29. See 33." among the downs runs into 29 down, whichever way the head goes (Listener 369)."""
-    back = [k for k in lights if k != head and (m := POINTER.fullmatch(clues.get(k, ("",))[0].strip()))
-            and m.group(1) == head.split("-")[0]]
+    back = [k for k in lights if k != head and points_at(k, head, clues)]
     return back if len(back) == 1 else []
+
+
+def points_at(light, head, clues):
+    """Whether the typed line of `light` is only a pointer to `head`: "See" its number, or "See below." ("above") where
+    `head` is the next (last) clue of the same list ("35 rev. See below." over "37 & 35 rev.": Listener 279)."""
+    text = clues.get(light, ("",))[0].strip()
+    if m := POINTER.fullmatch(text):
+        return m.group(1) == head.split("-")[0]
+    if not (m := re.fullmatch(r"\(?see (below|above)\)?\.?", text, re.IGNORECASE)):
+        return False
+    way = light.split("-")[1]
+    listed = sorted(int(k.split("-")[0]) for k in clues if k.split("-")[1] == way)
+    at = listed.index(int(light.split("-")[0])) + (1 if m.group(1).lower() == "below" else -1)
+    return 0 <= at < len(listed) and head == f"{listed[at]}-{way}"
 
 
 def label_tails(laid, own, clues, cells):
@@ -4487,13 +4536,11 @@ def label_tails(laid, own, clues, cells):
                                  or tails == unlisted and set((own.get(head) or {}).get("group") or ()) <= {head, *unlisted})):
             unlisted = None
         tails = tails or unlisted
-        back = bool(tails) and not count and all((m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
-                                                 for k in tails)
+        back = bool(tails) and not count and all(points_at(k, head, clues) for k in tails)
         # a further light the label gives the way of may be an answer of its own: its clue is no contradiction ("(52-13U)")
         clued = self_clued({head: [head, *tails]}, clues, cells).get(head, ()) if tails and not count else ()
         if clued:
-            back = all(k in clued or (m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
-                       for k in tails)
+            back = all(k in clued or points_at(k, head, clues) for k in tails)
         if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
                       back or (unlisted and tails == unlisted) or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
             words = unlabelled(head, text)[0]
@@ -7253,6 +7300,7 @@ def main(argv=None):
         looked = {n: v for n, d in looks_of.get(stem_of[pid], {}).items()
                   if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
+        preamble = footnoted(pid, preamble)
         if not preamble and (said or looked or reading.get("preamble")):  # a puzzle without its instructions
             row["result"] = ("held: the typed preambles do not agree, and we have no reading of one" if unread and said
                              else "held: the page prints a preamble and none is filed whole")

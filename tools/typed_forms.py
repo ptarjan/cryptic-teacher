@@ -312,12 +312,27 @@ def lay(puzzle, forms):
         item["clue"]["breaks" if what == "ends" else what] = (placed_ends if what == "ends" else placed_italics)(text, value)
     if "setting" in forms:
         puzzle["runningClues"] = True
+    if puzzle.get("runningClues") and (bad := stray_refs(puzzle)):
+        return f"held: the running text cites lights the numbering does not have, or other lengths: {', '.join(bad[:8])}"
     if "unnumbered" in forms:
         puzzle["noNumbers"] = True
     if "figures" in forms:
         puzzle["figures"] = forms["figures"]
     return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()],
                       forms.get("wide"))
+
+
+def stray_refs(puzzle):
+    """The lights cited in running text ("22U", "31A (4)") that no entry answers, or answers at another length."""
+    lengths = {(str(e["number"]), e["direction"][0]): e["length"] for e in puzzle["entries"]}
+    text = " ".join([str((o.get("clue") or {}).get("text") or "") for o in puzzle.get("offGrid") or ()]
+                    + [str(e.get("clue", {}).get("text") or "") for e in puzzle["entries"]])
+    bad = []
+    for number, way, count in re.findall(r"(?<![\w])(\d{1,2})([ADURBL])(?![\w])(?:\s?\((\d+)\))?", text):
+        have = lengths.get((number, "d" if way in "DU" else "a"))
+        if have is None or count and int(count) != have:
+            bad.append(number + way + (f" ({count})" if count else ""))
+    return bad
 
 
 #: A preamble that sets some clues in italics, and how many where it says.

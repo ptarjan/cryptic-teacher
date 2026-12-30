@@ -361,6 +361,10 @@ STANDS = {
     # by themselves. The keys named are those the results stand under, as in the pins above.
     "dc95941570a84891": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "84402f1faf4796fc": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # The same loosened refusals with REMOVED_WORD's hint checks above, and labels opening with a pair's number: typed pages only.
+    # The keys named are those the results stand under, as in the pins above.
+    "e9793e968e49ec1a": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "81dd6146f2f7384b": "ae84a17fb16d403a",  # file_gale_listener's join_key
     # Clues with letters the print lost (`clue.damaged`, damaged_print), `drawn` lines beside the grid, a label across both clue
     # columns and a label that opens with a short word: asked of a puzzle with those keys or that mark, which only typed pages
     # file. So no read or join changes. The keys named are those of master before the edit.

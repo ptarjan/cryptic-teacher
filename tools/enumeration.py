@@ -179,6 +179,13 @@ def stray(clue, totals=()):
     return sum(counts(m.group(1))) in _own(clue, totals)
 
 
+def bracketed_pointer(text, totals=()):
+    """Whether `text` is only "See" and a bracketed clue number, "See (41).", whose number fills none of `totals` (the
+    light's, its group's): a pointer to that clue, its number part of its words (Listener 279)."""
+    m = re.fullmatch(r"\s*see\s*\((\d{1,3})\)\W*", text or "", re.IGNORECASE)
+    return bool(m) and int(m.group(1)) not in set(totals)
+
+
 def disagrees(clue, totals=()):
     """The count closing a clue's text, as printed, when marks follow it and
     it names neither the light, its group nor the stored enumeration
@@ -197,8 +204,8 @@ def disagrees(clue, totals=()):
     total = sum(counts(m.group(1)))
     if total > JUNK_LIMIT or total in _own(clue, totals):
         return None
-    if before.strip().lower() == "see" and m.group(1).strip().isdigit():
-        return None  # "See (41).": a bracketed number after "See" that fills no light is a pointer to it (Listener 279)
+    if bracketed_pointer(clue.get("text"), totals):
+        return None
     return m.group(1)
 
 
@@ -503,7 +510,7 @@ def unsplit(clue, totals=()):
     linked group's, or the stored enumeration's (`totals`): "Set meal (5,1'4)"
     over "5,5". A bracket whose numbers are no such total is the clue's own
     words ("... (1917)", "... (500)") and stays."""
-    if either_or_kept(clue, totals):
+    if either_or_kept(clue, totals) or totals and bracketed_pointer(clue.get("text"), totals):
         return False
     m = _tail(clue.get("text") or "")
     if m and m.group(1) and (_paired(m) or clue.get("pairedCount")) and "enumeration" in clue:
@@ -542,6 +549,8 @@ def left_count(text, totals=()):
     cut into parts of one or two with the commas lost, fill one of `totals` (the light's, its group's) together:
     "(910)" is 9,10 over nineteen squares. Text with no letter before the bracket is no clue's words and is
     left to the caller."""
+    if totals and bracketed_pointer(text, totals):
+        return None
     m = _LEFT.search(text or "")
     if not m:
         glued = glued_count(text, totals)
