@@ -1240,8 +1240,8 @@ def page_numbers_fault(puzzle):
         return "squareLabels without lightPaths, not of the grid's size"
     if lettered.printed(names) and "numberedParts" not in puzzle:    # each part has names of its own (parts_faults)
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
-        return next(iter(lettered.faults(puzzle, [(way, cells) for (_, way), cells in light_cells(grid_of(puzzle)).items()
-                                                  if tuple(cells) not in listed])), None)
+        return next(iter(lettered.faults(puzzle, [*((way, cells) for (_, way), cells in light_cells(grid_of(puzzle)).items()
+                                                    if tuple(cells) not in listed), *((way, [cell]) for way, cell in lone_lights(puzzle))])), None)
     if "numberedParts" in puzzle:
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
@@ -1307,22 +1307,30 @@ def no_number_faults(puzzle):
     """What is wrong with the `unnumbered` lights: they are exactly the lights with no clue of their own (`clue.lines`),
     with those whose number has no clue as many and as long as the clue lines and the preamble make them
     (unclued_counts.loose_misfit), and the numbers filed for them are held to their places in the grid. One light alone
-    may be `unnumbered` with a clue (past_last_fault)."""
+    may be `unnumbered` with a clue (past_last_fault). On a page that names its lights by letters they are those that have none, and
+    no clue."""
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
-    if len(flagged) == 1 and "numberedParts" not in puzzle and (flagged[0].get("clue") or {}).get("text"):
+    names = puzzle.get("squareLabels") or []
+    if by_letter := lettered.by_letter(names) and "numberedParts" not in puzzle:
+        out = [f"{entry_id(e)}: `unnumbered` on a lettered page, and it has a clue" for e in flagged
+               if e.get("clue") not in ({"missing": True}, {"lines": []})]
+    elif len(flagged) == 1 and "numberedParts" not in puzzle and (flagged[0].get("clue") or {}).get("text"):
         return [f"{entry_id(flagged[0])}: {why}"] if (why := past_last_fault(puzzle, flagged[0])) else []
-    if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True and "numberedParts" not in puzzle:
+    elif "squareLabels" not in puzzle or puzzle.get("looseClues") is not True and "numberedParts" not in puzzle:
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
     if "numberedParts" in puzzle:   # each part has numbers of its own, which say what lights have none (grid_parts)
         return [f"{entry_id(e)}: `unnumbered`, and it has a clue" for e in flagged if (e.get("clue") or {}).get("text")]
     lines = puzzle.get("offGrid") or []
     # in running text no light has a clue of its own, numbered or not
     running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
-    out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
-           for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))]
-    if "board" in puzzle:
+    if not by_letter:
+        out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
+               for e in puzzle["entries"] if ("unnumbered" in e or running) != ("lines" in (e.get("clue") or {}))]
+    if by_letter:
+        pass    # lettered.faults has asked that no letter names them
+    elif "board" in puzzle:
         # Clue lines for a ring's words answer no light.
         if len(flagged) > (answers := sum(line.get("answers", 1) for line in lines)):
             out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines" + (f" of {answers} answers" if answers > len(lines) else ""))
@@ -1334,7 +1342,7 @@ def no_number_faults(puzzle):
             meant_lines(puzzle.get("id"), lines), unclued_counts.unclaimed_sizes(puzzle), counts_altered(puzzle.get("id"), counts_said(puzzle))):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
-    last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()),
+    last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in row if n.isdigit()),
                default=max((e["number"] for e in puzzle["entries"] if e not in flagged), default=0))
     placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
     if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
@@ -1777,7 +1785,7 @@ def check_numbering(puzzle, flags):
         number_at = lettered.numbers(names)
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
         bare = {(e["direction"], (e["position"]["y"], e["position"]["x"])) for e in puzzle["entries"] if e.get("unnumbered")}
-        last = max((int(n) for row in names for n in row if n.isdigit()), default=0)
+        last = max(number_at.values() if lettered.by_letter(names) else (int(n) for row in names for n in row if n.isdigit()), default=0)
         lit = [(d, c[0], len(c)) for (_, d), c in light_cells(grid_of(puzzle)).items() if tuple(c) not in listed]
         derived = []
         for d, (y, x), size in sorted([*lit, *((d, cell, 1) for d, cell in lone_lights(puzzle))]):

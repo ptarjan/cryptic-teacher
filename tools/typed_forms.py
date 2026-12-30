@@ -190,16 +190,18 @@ def print_labels(rows, numbers):
     return [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
 
 
-def lettered_lights(rows, numbers):
+def lettered_lights(rows, numbers, lone=False):
     """{(the letter that names it, way): (our number for it, its length)} of the lights of a typed grid whose squares print
-    letters; {} for a page with none."""
+    letters; {} for a page with none. `lone`: with each lettered square shut on both sides of a way, which a clue may make a
+    light of that square alone."""
     import reconstruct_grid
     if not rows or not any(isinstance(n, str) for n in (numbers or {}).values()):
         return {}
     names = print_labels(rows, numbers)
     at = lettered.numbers(names)
-    return {(name, way): (at[cells[0]], len(cells)) for (_, way), cells in reconstruct_grid.light_cells(rows).items()
-            if (name := lettered.name_of(names, *cells[0], way))}
+    runs = [(way, cells) for (_, way), cells in reconstruct_grid.light_cells(rows).items()]
+    runs += [(way, [cell]) for cell in numbers for way in WAYS.values() if lone and reconstruct_grid.alone(rows, *cell, way)]
+    return {(name, way): (at[cells[0]], len(cells)) for way, cells in runs if (name := lettered.name_of(names, *cells[0], way))}
 
 
 def our_halves(text, lit):
@@ -608,7 +610,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
         sources[name] = files
         if (path := files.get(".txt")) and (text := path.read_text(encoding="utf-8")).strip() and "CUT" not in text:
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
-            lit = lettered_lights(rows, numbers_of(files[".numbers"])) if rows and ".numbers" in files else None
+            lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
             lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None))
             if lines is None:

@@ -3,7 +3,8 @@
 file_typed_pages.py --grids takes JSON lines, one a grid:
 
     {"id": "listener-3752", "rows": [a .grid file's rows], "method": one of METHODS, "by": who settled it,
-     "evidence": [what they saw, in words], "file": the evidence, beside the JSON lines, "numbers": [[number, row, col]],
+     "evidence": [what they saw, in words], "file": the evidence, beside the JSON lines, "numbers": [[number, row, col]]
+     (or the letter that names a light, "a", one line for each where a square prints two),
      "unnumbered": [[row, col, "across" or "down"]]}
 
 `numbers` only where the page's numbers are not the usual ones. `unnumbered`: every light whose first square the page
@@ -33,6 +34,10 @@ import re
 from itertools import combinations
 from pathlib import Path
 
+import lettered
+import typed_forms
+
+WAYS = ("across", "down")
 METHODS = ("counts", "picture", "solution", "readings")
 RECORD = Path(__file__).resolve().parent / "data" / "settled_grids.tsv"
 #: The least share of sides a measured picture must have as the rows do: below it the lattice lies on something else.
@@ -82,10 +87,23 @@ def rows_in(path):
     return rows if sound(rows) else None
 
 
-def alone(rows, y, x, way):
-    """Whether the square is a part of one square by itself that `way`, a bar, a block or the edge on both sides of it."""
-    line, at, bar = (rows[y], x, "r+") if way == "across" else ([row[x] for row in rows], y, "b+")
-    return line[at] != "#" and (at == 0 or line[at - 1] in "#" + bar) and (at == len(line) - 1 or line[at] in bar or line[at + 1] == "#")
+def named_by_letter(rows, numbers, unnumbered=(), clued=()):
+    """lights_named of a page that names its lights by letters (tools/lettered.py), under our numbers for them, by which its typed
+    clues go to the filer."""
+    import reconstruct_grid as rg
+    names, left, out = typed_forms.print_labels(rows, numbers), set(unnumbered), {}
+    ours = lettered.numbers(names)
+    runs = {(cells[0], way): cells for (_, way), cells in rg.light_cells(rows).items()}
+    lone = {(at, way): [at] for at in numbers for way in WAYS if f"{ours[at]}-{way}" in clued and rg.alone(rows, *at, way)}
+    for (at, way), cells in {**runs, **lone}.items():
+        if names[at[0]][at[1]].isdigit() or lettered.name_of(names, *at, way):
+            out[f"{ours[at]}-{way}"] = [tuple(c) for c in cells]
+        elif (*at, way) in left:
+            left.remove((*at, way))
+            out[f"r{at[0] + 1}c{at[1] + 1}-{way}"] = [tuple(c) for c in cells]
+        elif len(cells) > 2:
+            return None
+    return None if left else out
 
 
 def lights_named(rows, numbers, unnumbered=(), clued=()):
@@ -94,14 +112,14 @@ def lights_named(rows, numbers, unnumbered=(), clued=()):
     An undeclared run of two squares with no printed number is no light (Listener 113) and has no line here. `clued`: the ids
     the typed clues are under. Where they are all of one way, the runs of the other are named by no number and are no
     lights here (the rows of Listener 1065, clued by its columns alone); whether the page says so is asked of its
-    preamble (file_typed_pages.silent_way). A clue's number may stand in a part of one square (`alone`): an answer in two
+    preamble (file_typed_pages.silent_way). A clue's number may stand in a part of one square (reconstruct_grid.alone): an answer in two
     parts, the first of one letter (Listener 2123)."""
     import reconstruct_grid as rg
     out, left = {}, set(unnumbered)
     ways = {k.split("-")[1] for k in clued}
     for (y, x), n in numbers.items():
         for way in ways:
-            if f"{n}-{way}" in clued and alone(rows, y, x, way):
+            if f"{n}-{way}" in clued and rg.alone(rows, y, x, way):
                 out[f"{n}-{way}"] = [(y, x)]
     for (n, way), cells in rg.light_cells(rows).items():
         if len(ways) == 1 and numbers and way not in ways and (*cells[0], way) not in left:
@@ -244,13 +262,16 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
         return None, "held: the settled grid does not say who settled it and what they saw"
     if not sound(rows):
         return None, "held: the settled grid is not the rows of a .grid file"
+    numbers = {}
+    for n, y, x in line.get("numbers") or ():
+        numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
+    letters = lettered.by_letter(typed_forms.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
-    if not lists:
+    if not lists and (not letters or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"
-    numbers = {(y, x): n for n, y, x in line.get("numbers") or ()}
     unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
-    lights = lights_named(rows, numbers, unnumbered, {k for clues in lists for k in clues})
-    if lights is None or numbers and set(numbers) != {c[0] for k, c in lights.items() if not k.startswith("r")}:
+    lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})
+    if lights is None or numbers and not letters and set(numbers) != {c[0] for k, c in lights.items() if not k.startswith("r")}:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
     lights, beyond, why = past_last(lights, numbers, lists)
     if why:
@@ -270,6 +291,8 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
     score, why, off = 1.0, None, {}
     if alike or method == "counts":
         shift = steady_shift(pid, preamble)
+        if alike and letters:     # lettered_pages.lettered_puzzle asks why a light has no clue
+            unsaid = lambda *_: []
         if alike and shift is None and (source_rows.counts_waived({"preamble": preamble}) or source_rows.counts_altered(pid, preamble)):
             lists = [{k: (NOTED.sub("", text or ""), None) for k, (text, _) in clues.items()} for clues in lists]  # the filer's to judge
         why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid)

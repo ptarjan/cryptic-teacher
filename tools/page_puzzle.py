@@ -563,6 +563,8 @@ def clue_list(label, entries, puz, blog_note):
     for e in entries:
         if lettered.names(e.get("label")) and "squareLabels" in puz and "numberedParts" not in puz:  # its number is ours, printed nowhere
             e = {**e, "lineName": f"{e['label']} {e['direction']}"}
+        elif e.get("unnumbered") and not e["clue"].get("text"):  # so is this one's
+            e = {**e, "lineName": f"An unnumbered light {e['direction']}"}
         elif cube.THROUGH.fullmatch(e.get("label") or ""):
             e = {**e, "lineName": e["label"]}
         out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))

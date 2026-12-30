@@ -1,9 +1,14 @@
 """Whole pages whose lights are named by letters, typed by two readers and judged by the filer (tests/_listener_page.py)."""
 import _listener_page  # before any tool: it sets the media folder
 
+import copy
+import json
+
 import _calls
 import file_typed_pages as typed
 import puzzle_integrity
+import reconstruct_grid
+import settled_grid
 from test_lettered import CASED, ROWS, SAID, SUMS
 
 NOTE = f"preamble: {SAID} Every entry is a whole number and none of them begins with a zero.\n"
@@ -26,6 +31,96 @@ def filed(folder, patch, second=None, **files):
 
 def passes(result):
     return result.startswith("passes on Actions")
+
+
+#: An across light in row 3 that bars shut in on every side, between two squares shut in alone.
+WALLED = [".......", ".......", "bbbbbbb", "+bbbb+b", ".......", ".......", "......."]
+ALONE = (3, 1, "across")
+#: A letter in each other light's first square and in the two lone ones: j and k.
+STARTS = sorted({cells[0] for (_, way), cells in reconstruct_grid.light_cells(WALLED).items() if (*cells[0], way) != ALONE} | {(3, 0), (3, 6)})
+LETTERS = dict(zip(STARTS, "abcdefghijklmnopqrstuvwxyz"))
+CLUES = {(LETTERS[cells[0]], way): f"Not much of clue {k} ({len(cells)})" for k, ((_, way), cells) in
+         enumerate(reconstruct_grid.light_cells(WALLED).items(), 1) if cells[0] in LETTERS}
+LONE = {("j", "across"): "Sound of the sea (1)", ("k", "down"): "Half a score (1)"}
+
+
+def settled(folder, rows, printed, unnumbered):
+    """The settled line of `rows`: two typings alike, the letters, and the lights that have none."""
+    for name in ("a.grid", "b.grid"):
+        (folder / name).write_text("\n".join(rows) + "\n")
+    return {"rows": rows, "method": "readings", "files": [str(folder / "a.grid"), str(folder / "b.grid")], "unnumbered": unnumbered,
+            "numbers": [[name, *at] for at, names in printed.items() for name in names.split()]}
+
+
+def of_grid(folder, patch, rows, printed, clues, unnumbered=(), note="A name goes in the light with no letter.", seen=None):
+    """The page of the grid `rows` whose squares print `printed`, `seen` a row or more of listener_unclued_eye.tsv."""
+    lines = settled(folder, rows, printed, [list(light) for light in unnumbered])
+    for at in (folder / "a.grid", folder / "b.grid"):
+        at.rename(folder.parent / f"{folder.name}-{at.name}")
+    lines["files"] = [str(folder.parent / f"{folder.name}-{name}") for name in ("a.grid", "b.grid")]
+    patch.setattr(typed, "seen_rows", lambda *a: {_listener_page.PID: seen} if seen else {})
+    return _listener_page.filed(folder, patch, {"grid": "\n".join(rows) + "\n", "numbers": number_lines(printed), "txt": clue_lines(clues),
+                                                "note.txt": f"preamble: {note}\n"}, settled=lines)
+
+
+def faults(puzzle):
+    flags = []
+    puzzle_integrity.check_puzzle(puzzle, puzzle_integrity.newest_today(), flags)
+    return [why for kind, _, why in flags if kind != "PROV"]
+
+
+def test_a_page_with_no_clue_and_sides_with_no_letter(tmp_path, monkeypatch):
+    rows, printed = ["....."] * 5, {(0, 1): "a", (0, 2): "b", (0, 3): "c", (1, 0): "d", (2, 0): "e", (3, 0): "f"}
+    sides = [(0, 0, "across"), (4, 0, "across"), (0, 0, "down"), (0, 4, "down")]
+    note = "The border holds one number read round it, and each lettered light is another of five digits."
+    result, p = of_grid(tmp_path, monkeypatch, rows, printed, {}, sides, note)
+    assert passes(result) and faults(p) == [] and p["noClueList"] is True, (result, p and faults(p))
+    assert [(e["number"], e.get("label"), e.get("unnumbered")) for e in p["entries"] if e["direction"] == "across"] == [
+        (4, "d", None), (5, "e", None), (6, "f", None), (7, None, True), (8, None, True)]
+    assert all(e["clue"] == {"lines": []} for e in p["entries"])
+    assert not passes(of_grid(tmp_path, monkeypatch, rows, printed, {}, sides[1:], note)[0])
+    for change, needle in (
+            (lambda e, b: e.pop("unnumbered"), "neither a number nor a letter"), (lambda e, b: b["squareLabels"][4].__setitem__(0, "g"), "has a name"),
+            (lambda e, b: e.update(clue={"text": "Five digits"}), "it has a clue"), (lambda e, b: e.update(number=9), "take the numbers after 6")):
+        bad = copy.deepcopy(p)
+        change(next(e for e in bad["entries"] if e["number"] == 8), bad)
+        assert any(needle in why for why in faults(bad)), (needle, faults(bad))
+
+
+def test_a_light_with_no_letter_that_nothing_crosses_and_lights_of_one_square(tmp_path, monkeypatch):
+    result, p = of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [ALONE])
+    assert passes(result) and faults(p) == [], (result, p and faults(p))
+    bare = [e for e in p["entries"] if "unnumbered" in e]
+    assert [(e["position"], e["length"], e["clue"], e["uncrossed"], e["number"]) for e in bare] == [({"x": 1, "y": 3}, 5, {"missing": True}, True, len(LETTERS) + 1)]
+    assert p["oneSquareLights"] is True and [(e["label"], e["direction"], e["clue"]["enumeration"]) for e in p["entries"] if e["length"] == 1] == [
+        ("j", "across", "1"), ("k", "down", "1")]
+    assert not passes(of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [])[0])
+    assert "seen boxed in" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, ("j", "across"): LONE["j", "across"]}, [ALONE])[0]
+    assert "a count at a light of one square" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE, ("k", "down"): "Ten (2)"}, [ALONE])[0]
+    bad = copy.deepcopy(p)
+    bad.pop("oneSquareLights")
+    assert any("no light starts at the letter 'j'" in why for why in faults(bad)), faults(bad)
+
+
+def test_a_lettered_light_that_nothing_clues_is_one_a_row_names(tmp_path, monkeypatch):
+    clues = {light: clue for light, clue in {**CLUES, **LONE}.items() if light != ("q", "down")}
+    assert "no clue is typed for the light q" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE])[0]
+    result, p = of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE], seen={"q-down": ("p", "r")})
+    assert passes(result) and faults(p) == [] and next(e for e in p["entries"] if e.get("label") == "q")["clue"] == {"missing": True}, result
+    # the row says between which clues of the printed list its own would stand, and none is typed of it
+    assert "no clue is typed for the light q" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE], seen={"q-down": ("o", "r")})[0]
+    assert "and one is typed" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [ALONE], seen={"q-down": ("p", "r")})[0]
+
+
+def test_a_row_may_name_its_light_by_a_letter(tmp_path):
+    (tmp_path / "rows.tsv").write_text("page\tlight\tbefore\tafter\tlooked\nlistener-1\tqD\tp\t-\ta person\nlistener-1\t5A\t4\t6\ta person\n")
+    assert typed.seen_rows(tmp_path / "rows.tsv") == {"listener-1": {"q-down": ("p", None), "5-across": (4, 6)}}
+
+
+def test_a_settled_line_names_lights_by_letters():
+    named = settled_grid.named_by_letter(["...", "...", "..."], {(0, 0): "A a", (0, 1): "b", (0, 2): "c", (1, 0): "B"}, {(2, 0, "across")})
+    assert sorted(named) == ["1-across", "1-down", "2-down", "3-down", "4-across", "r3c1-across"], json.dumps(sorted(named))
+    assert settled_grid.named_by_letter(["...", "...", "..."], {(0, 0): "A a", (0, 1): "b", (0, 2): "c", (1, 0): "B"}) is None
 
 
 def test_curly_brackets_the_page_prints(tmp_path, monkeypatch):

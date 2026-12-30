@@ -688,6 +688,8 @@ def packet(puzzle):
         named = e["clue"].get("lines")
         words = e["clue"].get("text", "") if named is None else \
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]" if not puzzle.get("noClueList") else "[no clue: see the preamble]"
+        if e.get("unnumbered") and e["clue"].get("missing"):
+            words = "[no clue, and neither a number nor a letter in its squares: see the preamble]"
         printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
         lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
         if said := shared_link(puzzle, e):

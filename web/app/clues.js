@@ -316,7 +316,7 @@ import { squaresHold } from "./values.js";
       const holder = holderOf(e);
       const solved = isEntrySolved(e);
       const lines = e.clue.lines && linesHTML(e);
-      li.classList.toggle("bare", lines === "");
+      li.classList.toggle("bare", lines === "" || (!!e.unnumbered && !clueText(e) && !lines));
       li.querySelector(".clue-text").innerHTML = (e.offGrid && e.vid ? `<span class="muted">Answer ${e.nth} to the same clue</span>`
         : lines || (holder === e ? clueHTML(e) : silentPartner(e) || plainClueHTML(e)))
         + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "") + misnumberedHTML(e)

@@ -1261,6 +1261,12 @@ def in_order(numbers, bare=()):
     return True
 
 
+def alone(rows, y, x, way):
+    """Whether the square is a part of one square by itself that `way`, a bar, a block or the edge on both sides of it."""
+    line, at, bar = (rows[y], x, "r+") if way == "across" else ([row[x] for row in rows], y, "b+")
+    return line[at] != "#" and (at == 0 or line[at - 1] in "#" + bar) and (at == len(line) - 1 or line[at] in bar or line[at + 1] == "#")
+
+
 def shut(rows, runs):
     """`rows` (light_cells' form) with each of `runs`, (direction, cells), barred into single cells, so light_cells
     numbers none of them."""

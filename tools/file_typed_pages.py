@@ -2679,16 +2679,16 @@ def later_note(notes, pid, preamble):
     return note, None
 
 
-def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False):
+def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False, bare=()):
     """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
     other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
     clue lines, `ours`: our reader's grids off the scan. A form takes two readers who type the grid and the numbers alike
     and both type the words that say it. Loose clues are such a form where the page's numbers are not the grid's own and
     the lights it leaves unnumbered are not just those its preamble counts unclued (loose_numbering). `by_letter`: the page
-    names its lights by the letters printed in their squares (lettered_pages.lettered_puzzle)."""
+    names its lights by the letters printed in their squares (lettered_pages.lettered_puzzle), and the settled line those that have none (`bare`)."""
     import reconstruct_grid as rg
     if by_letter:
-        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble)
+        return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid))
     texts = [t for n in notes.values() if (t := n.get("preamble"))]
     whole = [t for t in texts if not unread(t, texts)]
     # beside a grid with no numbers typed the note only explains the counts of a page like any other (later_note)
@@ -5699,7 +5699,7 @@ def accounts_for(preamble, blank, lights, runs=()):
 # ------------------------------------------------------------ lights a preamble leaves unclued without naming them
 
 #: A light left over under a preamble that says only that some are unclued: what a person saw on the whole page.
-#: page, light ("5A"), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who,
+#: page, light ("5A", or on a lettered page "jA", whose neighbours are letters too), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who,
 #: and, where our reading has another puzzle's clue of the page there, that clue's words (own_lights).
 UNCLUED_SEEN = Path(__file__).resolve().parent / "data" / "listener_unclued_eye.tsv"
 SAYS_UNCLUED = re.compile(r"\bun-?clued\b|\b(?:are|is)\s+not\s+clued\b"
@@ -5709,7 +5709,8 @@ UNSURE = ("lenient", "blanked", "numbersMisread", "numberMoved", "strayNumber", 
 
 
 def light_id(short):
-    return f"{int(short[:-1])}-{'across' if short[-1] == 'A' else 'down'}"
+    """"5A" as "5-across", and "jA" as "j-across" on a page that names its lights by letters."""
+    return f"{int(short[:-1]) if short[:-1].isdigit() else short[:-1]}-{'across' if short[-1] == 'A' else 'down'}"
 
 
 def seen_rows(path=UNCLUED_SEEN):
@@ -5718,7 +5719,7 @@ def seen_rows(path=UNCLUED_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
         page, light, before, after, who = line.split("\t")[:5]
         if who.strip():
-            out[page][light_id(light)] = tuple(None if n == "-" else int(n) for n in (before, after))
+            out[page][light_id(light)] = tuple(None if n == "-" else int(n) if n.isdigit() else n for n in (before, after))
     return dict(out)
 
 
@@ -8123,7 +8124,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        if loose and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
+        if (loose or by_letter) and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
             got, taken = ({}, {}, {}, len(pages[pid])), {}   # no clue prints its light's number
         else:
             taken = split_page(pid)
@@ -8287,7 +8288,7 @@ def main(argv=None):
             gale_page(pid, fgl.TOOL, puzzle, own, by)
             return
         if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
-                                  [g for gs in grids for g in gs if g["fit"]], by_letter):
+                                  [g for gs in grids for g in gs if g["fit"]], by_letter, grid_told.get(pid, {}).get("unnumbered", ())):
             puzzle, under, why = formed
             why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:
@@ -8297,7 +8298,7 @@ def main(argv=None):
             if not why:
                 bare = clueless(puzzle, seen_rows().get(pid, {}))
                 if by_letter:  # lettered_puzzle has asked for each light with no clue whether the page uses its letter
-                    bare |= {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
+                    bare |= {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] in ({"missing": True}, {"lines": []})}
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
                 # the clues under their printed numbers, which in a grid of parts are two lights' each

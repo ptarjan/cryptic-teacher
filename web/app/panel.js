@@ -125,9 +125,12 @@ import { panelView, settleAsk } from "./panelview.js";
           : S.P.headLetters ? headedHTML(e)
           : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p>${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}</div>`
+        : silence === "missing" && e.unnumbered
+        ? `<div class="hint-step"><p class="muted">The page prints neither a clue nor a name for this light: working out what goes in it is part of the puzzle.
+        ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "missing" && lettered(e)
-        ? `<div class="hint-step"><p class="muted">The page prints no clue for this light, only its ${halved(e) ? "number in the grid." : `letter in the grid, which other
-        clues use.`} ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
+        ? `<div class="hint-step"><p class="muted">The page prints no clue for this light, only its ${halved(e) ? "number in the grid." : `letter in the grid, by which other
+        clues may call it.`} ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote

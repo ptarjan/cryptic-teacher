@@ -83,11 +83,13 @@ def numbers(rows):
 
 def faults(puzzle, lights):
     """What is wrong with the letters printed in a puzzle's squares and the labels taken from them. `lights`: [(way, [(y, x)])]
-    of its grid's lights, but for those listed as unnumbered or unclued."""
+    of its grid's lights, those of one square (`oneSquareLights`) too, but for those listed as unnumbered or unclued. An entry that
+    is `unnumbered` is a light of three squares or more that the page prints neither a number nor a letter for (Listener 1707), and
+    no other may be without."""
     rows, out = puzzle["squareLabels"], []
     if odd := [text for row in rows for text in row if text and not text.isdigit() and not names(text)]:
         return [f"squareLabels has {odd[0]!r}, which is neither a number nor the letters of a light"]
-    if other := [key for key in ("numberedParts", "numbersInside", "oneSquareLights") if key in puzzle]:
+    if other := [key for key in ("numberedParts", "numbersInside") if key in puzzle]:
         return [f"letters in squareLabels go with no {other[0]}"]
     said = [int(text) for row in rows for text in row if text.isdigit()]
     if said != list(range(1, len(said) + 1)):
@@ -100,8 +102,12 @@ def faults(puzzle, lights):
     used = {name_of(rows, *cells[0], way) for way, cells in lights}
     if idle := [name for name in every if name not in used]:
         out.append(f"no light starts at the letter {idle[0]!r}")
+    nameless = {(e["direction"], e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"] if "unnumbered" in e}
     for way, cells in lights:
-        if not rows[cells[0][0]][cells[0][1]].isdigit() and not name_of(rows, *cells[0], way):
+        if (way, *cells[0]) in nameless:
+            if name_of(rows, *cells[0], way) or rows[cells[0][0]][cells[0][1]].isdigit() or len(cells) < 3:
+                out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} is `unnumbered`, and has a name or is a run of two")
+        elif not rows[cells[0][0]][cells[0][1]].isdigit() and not name_of(rows, *cells[0], way):
             out.append(f"the {way} light at row {cells[0][0] + 1}, column {cells[0][1] + 1} has neither a number nor a letter")
     for e in puzzle["entries"]:
         name = name_of(rows, e["position"]["y"], e["position"]["x"], e["direction"])
