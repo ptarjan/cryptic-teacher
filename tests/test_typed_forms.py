@@ -76,8 +76,9 @@ check("marks before the number are of the name", [e.get("label") for e in laid(m
     "**1", None, None, None, "(**2U)", None])
 twice = PLAIN + "\nD 2 [2U-3U] Herb"
 check("two clues at one light, one of them named, hold the page", "two clues at 2-down" in str(page({".txt": twice}, {".txt": twice})[2]))
-check("and so does a second clue read backwards", "backwards" in str(file_typed_pages.shared_lights(
-    {"2-down": ("(2U, 3U) Herb", "6")}, {}, {"2-down": 3, "3-down": 3})[1]))
+backwards = file_typed_pages.shared_lights({"2-down": ("(2U, 3U) Herb", "6")}, {}, {"2-down": 3, "3-down": 3})
+check("a second linked clue read backwards keeps the print's name for it", backwards == ([({
+    "lights": [(2, "down"), (3, "down")], "clue": "Herb (6)", "enumeration": "6", "label": "2U, 3U"}, None)], None))
 check("one read forwards is laid", file_typed_pages.shared_lights(
     {"2-down": ("(2, 3) Herb", "6")}, {}, {"2-down": 3, "3-down": 3})[1] is None)
 linked = "A 4 [4-5] (4, 5) Old king (3)"
