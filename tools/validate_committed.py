@@ -21,7 +21,7 @@ import sharded_table
 import web_clue_proof
 from source_rows import corrected_clue, source_clue
 from source_rows import SOURCE_CLUE_WRONG
-from puzzle_io import clue_words, has_words, leaders_named, prints_no_line
+from puzzle_io import clue_words, has_words, names_leaders, prints_no_line
 from groups import entry_id
 
 from validate_base import ROOT
@@ -133,7 +133,7 @@ def check_groups(puzzle, errors):
     19-down and MONDAY CLUB (6,4) at 22-down, and reads "See 19, 22". A
     continuation naming one leader is in one group: Cyclops 683's 23-down reads
     "see 9ac.", so 11-across listing it too is an error. The count lives in
-    puzzle_io.leaders_named, which prune_one_sided_members asks too, so the
+    puzzle_io.names_leaders on leaders_named, which prune_one_sided_members asks too, so the
     fetcher and this check exempt the same clues. A light the page prints no
     line for names no leader and contradicts none: Listener 3796's 4-down is in
     the chains headed at 1-across and 19-down, whose own printed heads list it.
@@ -234,7 +234,7 @@ def check_groups(puzzle, errors):
                               f"leads its own {starts[0]['group']} — a light starts "
                               f"one answer at most, and only as its first light")
     for gid, leads in held_by.items():
-        if len(leads) > 1 and leaders_named(by_id[gid]["clue"].get("text", "")) < 2 \
+        if len(leads) > 1 and not names_leaders(by_id[gid]["clue"].get("text", ""), leads) \
                 and not (prints_no_line(by_id[gid]["clue"]) and len(set(leads)) == len(leads)):
             errors.append(f"{gid}: in the groups of {' and '.join(leads)}, but its "
                           f"clue names one leader. A light continues more than "

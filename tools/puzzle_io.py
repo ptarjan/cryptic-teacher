@@ -185,6 +185,20 @@ def leaders_named(clue):
     return len(re.findall(r"\d+", m.group(1))) if m else 0
 
 
+#: "See 25 across, or 14 down": a pointer at one leader or another, each with its direction.
+_EITHER_LEADER = re.compile(r"\s*See\s+(\d+\s+(?:across|down)(?:,?\s+or\s+\d+\s+(?:across|down))+)\.?\s*", re.IGNORECASE)
+
+
+def names_leaders(clue, leads):
+    """Whether a bare continuation says it ends every answer of `leads` (their entry ids): it names several (leaders_named),
+    or names just these by "or", each with its direction (The Nation, No 729's 18 across, "See 25 across, or 14 down")."""
+    if leaders_named(clue) >= 2:
+        return True
+    m = _EITHER_LEADER.fullmatch(clue or "")
+    return bool(m) and sorted(f"{int(n)}-{way.lower()}" for n, way in
+                              re.findall(r"(\d+)\s+(across|down)", m.group(1), re.IGNORECASE)) == sorted(leads)
+
+
 def prints_no_line(clue):
     """Whether a light's `clue` says the page prints nothing for it, no words and no count: beside a `group` that names
     it, a partner whose number stands only in its leaders' own heads ("14 and 15." and no "15. See 14", Listener 650)."""

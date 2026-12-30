@@ -193,7 +193,7 @@ def test_a_light_number_a_clue_cites_stays_as_printed():
     reading = {"clues": {}, "number": 1}
     clues = {"40-across": ("See 38. Length about a bawbee", "5"), "38-across": ("Small coin", "4")}
     laid = typed.listener_reading(reading, clues, {"40-across"})["clues"]
-    assert laid["40-across"]["asPrinted"] == ["38"]
+    assert laid["40-across"]["asPrinted"] == ["38."]  # as printed: the write drops a token the text does not hold
 
 
 def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
@@ -3880,6 +3880,79 @@ def test_a_preamble_is_filed_whole_or_held():
         result, wrote = typed.write_checked("test", "listener", {"number": 999999, "date": "2999-01-01",
                                                                  "preamble": whole, "entries": []}, False, {})
     assert result.startswith("held: the write would leave out of the preamble") and wrote is None, result
+
+
+def test_a_cited_light_number_keeps_the_stop_the_print_sets_after_it():
+    assert held.odd_alike("Add 41. 'Still would he loiter", {41}) == ["41."]
+
+
+def nation_link(entries, clues, pid=None):
+    """typed_copy's groups, clue words and refusal of a blocked page's linked `clues`."""
+    copy_ = {"id": pid, "entries": [{"number": n, "direction": d, "length": k, "clue": {}} for n, d, k in entries]}
+    clues, groups = typed.link_groups(copy_, clues)
+    fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
+    with mock.patch("quick_set_held.parsed_of", lambda p: None):
+        puzzle, why = held.typed_copy(fa, copy_, clues, like={"entries": [{"clue": {"text": "a", "enumeration": "1"}}]}, groups=groups)
+    return ({held.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")},
+            {held.light_of(e): e["clue"].get("text") for e in puzzle["entries"]}, puzzle) if puzzle else why
+
+
+def test_a_pointer_that_says_its_label_again_is_no_head():
+    """The Nation, No 585: "1 and 5 see 15 down" under "15, 1 and 5 across, 34, 27"."""
+    entries = [(1, "across", 7), (5, "across", 7), (1, "down", 7), (5, "down", 4), (15, "down", 6), (34, "across", 5)]
+    clues = {"1-across": ("(1 and 5) see 15 down.", None), "1-down": ("Difficult shot", "7"), "5-down": ("Cronin's", "4"),
+             "15-down": ("(15, 1 and 5 across, 34) A question of swap", "1,5,1,5,2,7,4")}
+    groups, words, _ = nation_link(entries, clues)
+    assert groups == {"15-down": ["15-down", "1-across", "5-across", "34-across"]}
+    assert words["1-across"] == "see 15 down." and words["5-across"] == "See 15 down"
+    # a light the head does not name, and a pointer at another light's list
+    for line in ("(1 and 6) see 15 down.", "(1 and 5) see 15 across.", "(1 and 5) see 14 down."):
+        assert typed.pointer_labels({**clues, "1-across": (line, None)}, {f"{n}-{d}": k for n, d, k in entries})["1-across"][0] == line
+
+
+def test_a_pointer_at_one_head_or_another_ends_both_only_where_both_take_it():
+    """The Nation, No 729: 18 across, "See 25 across, or 14 down."."""
+    import validate_committed
+    entries = [(14, "down", 5), (15, "down", 4), (18, "across", 5), (25, "across", 3)]
+    clues = {"14-down": ("(14 and 18) Not satellite defenses", "10"), "15-down": ("Rest", "4"),
+             "18-across": ("See 25 across, or 14 down.", None), "25-across": ("(25 and 18) Plant", "3,5")}
+    groups, words, puzzle = nation_link(entries, clues)
+    assert groups == {"14-down": ["14-down", "18-across"], "25-across": ["25-across", "18-across"]}
+    assert words["18-across"] == clues["18-across"][0] and not any(e.get("selfClued") for e in puzzle["entries"])
+    errors = []
+    validate_committed.check_groups(puzzle, errors)
+    assert not errors, errors
+    for line in ("See 25 across, or 15 down.", "See 25 across or 14 across.", "See 25 across, 15 down or 14 down."):
+        assert isinstance(nation_link(entries, {**clues, "18-across": (line, None)}), str), line
+    leads = ["25-across", "14-down"]
+    assert puzzle_io.names_leaders("See 25 across, or 14 down.", leads) and puzzle_io.names_leaders("See 19, 22", leads)
+    for line in ("See 25 or 14", "See 25 across", "See 25 across, or 15 down.", "See 25 across, or 14 down if lost"):
+        assert not puzzle_io.names_leaders(line, leads), line
+
+
+def test_a_pointer_the_paper_misprinted_stands_as_printed_under_the_head_that_names_it():
+    """The Nation, No 720: 9 across reads "See 9 down", which is no light; 29 down's label and count say it is its."""
+    import paper_notes
+    entries = [(9, "across", 7), (29, "down", 5), (8, "down", 9)]
+    clues = {"9-across": ("See 9 down", None), "29-down": ("(29 and 9 across) Where Nelson put his glove", "2,3,3,4"),
+             "8-down": ("You must be from someone", "9")}
+    note = {"nation-1": "The paper printed a wrong number: \u201cSee 9 down\u201d should read \u201cSee 29 down\u201d."}
+    with mock.patch.object(paper_notes, "ROWS", note):
+        groups, words, puzzle = nation_link(entries, clues, "nation-1")
+        assert groups == {"29-down": ["29-down", "9-across"]} and words["9-across"] == "See 9 down"
+        assert not any(e.get("selfClued") for e in puzzle["entries"])
+
+        def taken(entries=entries, pid="nation-1", **lines):
+            copy_ = {"id": pid, "entries": [{"number": n, "direction": d, "length": k} for n, d, k in entries]}
+            cells = {f"{n}-{d}": k for n, d, k in entries}
+            return held.misprinted_tails(copy_, {**clues, **{k.replace("_", "-"): v for k, v in lines.items()}}, cells)
+        assert taken() == {"9-across": "29-down"}
+        assert taken(pid="nation-2") == {}  # no row for the misprint
+        assert taken(entries=[*entries, (9, "down", 5)]) == {}  # the light it names is there
+        assert taken(**{"9_across": ("See 8 down", None)}) == {}
+        assert taken(**{"29_down": ("(29 and 9) Where Nelson put his glove", "2,3,3,4")}) == {}
+        assert taken(**{"29_down": ("(29 and 9 across) Where Nelson put his glove", "2,3,3")}) == {}
+        assert taken(**{"8_down": ("(8 and 9 across) You must be from someone", "16")}) == {}
 
 
 if __name__ == "__main__":

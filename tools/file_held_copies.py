@@ -397,9 +397,9 @@ WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": 
 
 
 #: A pointer and nothing else as a list prints one: "See 1", "See 1 down", or, on a light two linked answers
-#: share, "See 7 and 8".
+#: share, "See 7 and 8" or "See 25 across, or 14 down" (The Nation, No 729: label_links holds such a one to its heads).
 SEE_ITEM = r"\d{1,2}(?:\s+(?:across|down|ac|dn)\b\.?)?"
-SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,|&|and\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
+SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,\s*or\b|,|&|and\b|or\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
 
 
 def points_at(text, number, direction):
@@ -407,6 +407,18 @@ def points_at(text, number, direction):
     m = SEE_LIST.fullmatch(text)
     return bool(m) and any(int(n) == int(number) and WAYS.get(way.lower(), "") in ("", direction)
                            for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
+
+
+def points_nowhere(copy_, light, text):
+    """Whether `text`, the line of `light`, is a pointer the paper misprinted: every light it names is none of `copy_`'s
+    ("See 9 down" where the grid has no 9 down: The Nation, No 720), and the note of the puzzle's row in
+    data/paper_error_notes.json quotes it. The words stay as printed; the head's own label says whose the light is."""
+    import paper_notes
+    m = SEE_LIST.fullmatch(text)
+    ids = {light_of(e) for e in copy_["entries"]}
+    return bool(m) and f"\u201c{text.rstrip('.')}\u201d" in (paper_notes.of(copy_.get("id")) or "") and not any(
+        f"{int(n)}-{d}" in ids for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)
+        for d in ([WAYS[way.lower()]] if way else ["across", "down"]))
 
 
 def label_of(light, text):
@@ -435,12 +447,14 @@ def label_links(copy_, clues):
     cells = {light_of(e): e.get("length") or 0 for e in copy_["entries"]}
     ids = {light_of(e) for e in copy_["entries"]}
     out, groups, own = dict(clues), {}, {}
+    misprinted = {(tail, leader.split("-")[1]): leader for tail, leader in misprinted_tails(copy_, clues, cells).items()}
     for leader, (text, count) in clues.items():
         if not (label := label_of(leader, text)):
             continue
         number, direction = leader.split("-")
         other = "down" if direction == "across" else "across"
-        pointer = lambda k: points_at(out[k][0], number, direction) or points_at(out[k][0], number, other)
+        pointer = lambda k: (points_at(out[k][0], number, direction) or points_at(out[k][0], number, other)
+                             or (k, direction) in misprinted and leader == misprinted[k, direction])
         group, unsaid = [leader], False
         for n, said in label[0]:
             ways = [said] if said else [direction, other]
@@ -460,6 +474,14 @@ def label_links(copy_, clues):
                 if tail in clues and not pointer(tail):
                     own.setdefault(leader, []).append(tail)
             groups[leader] = group
+    for tail, named in either_heads(clues).items():  # the "or" of a pointer is every head's that takes the light, or it is none
+        heads = {k for k, group in groups.items() if tail in group[1:]}
+        if len(heads) != len(named) or any(not any(k.split("-")[0] == n and way in ("", k.split("-")[1]) for k in heads)
+                                           for n, way in named):
+            for k in heads:
+                out[k] = clues[k]
+                groups.pop(k)
+                own.pop(k, None)
     for leader, tail in unlabelled_links(copy_, out, groups):
         out[tail] = (f"See {leader.split('-')[0]}", None)
         groups[leader] = [leader, tail]
@@ -468,6 +490,28 @@ def label_links(copy_, clues):
             {**e, "group": groups[k], **({"selfClued": own[k]} if k in own else {})} if (k := light_of(e)) in groups else e
             for e in copy_["entries"]]}
     return out, copy_
+
+
+def misprinted_tails(copy_, clues, cells):
+    """{tail: head} of each light whose line points nowhere (points_nowhere) and which one label alone names, saying its
+    direction, the printed count filling that label's lights exactly."""
+    out = collections.defaultdict(list)
+    for tail, (text, _) in clues.items():
+        if tail not in cells or not points_nowhere(copy_, tail, text):
+            continue
+        for head, (words_, count) in clues.items():
+            named = [f"{int(n)}-{said}" for n, said in (label_of(head, words_) or ((), 0))[0]]
+            if tail in named and head in cells and all(k in cells for k in named) \
+                    and sum(map(int, re.findall(r"\d+", count or ""))) == sum(cells[k] for k in (head, *named)):
+                out[tail].append(head)
+    return {tail: heads[0] for tail, heads in out.items() if len(heads) == 1}
+
+
+def either_heads(clues):
+    """{light: [(number, direction or "")]} of the lines of `clues` that point at one head "or" another."""
+    return {k: [(str(int(n)), WAYS.get(way.lower(), "")) for n, way in
+                re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)]
+            for k, (text, _) in clues.items() if (m := SEE_LIST.fullmatch(text or "")) and re.search(r"\bor\b", text, re.IGNORECASE)}
 
 
 def unlabelled_links(copy_, clues, grouped):
@@ -517,7 +561,7 @@ def linked_tails(copy_, clues, lengths):
         if len(group) > 1:
             if group[0] != leader or set(group) - set(by_id) or not all(
                     points_at(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "",
-                              e["number"], e["direction"])
+                              e["number"], e["direction"]) or k in clues and points_nowhere(copy_, k, clues[k][0])
                     for k in group[1:] if k not in (e.get("selfClued") or ())):
                 continue
         elif file_typed_pages.labelled(leader, text):
@@ -538,8 +582,10 @@ def odd_alike(text, numbers=()):
     number of the puzzle's lights (`numbers`) set before a capital is the clue citing that light ("One of 13 Mack
     saw"), kept too."""
     import ocr_clues
-    cited = [n for m in ocr_clues.NUMBERED_IN.finditer(text)
-             if (n := re.match(r"\s*(\d*)", m.group()).group(1)) and int(n) in numbers]
+    cited = {n for m in ocr_clues.NUMBERED_IN.finditer(text)
+             if (n := re.match(r"\s*(\d*)", m.group()).group(1)) and int(n) in numbers}
+    # with the stop the print sets after it ("Add 41. 'Still"): the write drops a token the text does not hold
+    cited = [t for t in text.split() if t.strip(ocr_clues.EDGE) in cited] if cited else []
     return list(dict.fromkeys(cited + [raw for raw, why in ocr_clues.suspect(text)
                                        if why != "a stray letter" or raw in ocr_clues.lone_printed(text)]))
 

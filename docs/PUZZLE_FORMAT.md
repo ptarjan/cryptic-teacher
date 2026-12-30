@@ -683,7 +683,9 @@ tree.
   group's letters must equal the answer's, so a light is repeated only where
   the answer repeats its word, and its wordplay builds every letter (a plain
   anagram of all 27), never a deletion that drops the second SEVEN. A light whose clue continues two answers
-  ("See 19, 22") is in both leaders' groups. A light the page prints nothing for, neither words nor "See 14", is
+  ("See 19, 22"; or nation-729's "See 25 across, or 14 down", where both leaders name it) is in both leaders' groups. A
+  pointer the paper misprinted stays as printed: nation-720's 9-across reads "See 9 down", is in 29-down's group as 29's
+  own label says, and has its row in `tools/data/paper_error_notes.json`. A light the page prints nothing for, neither words nor "See 14", is
   `{"missing": true}` in its leader's group: Listener 650 heads one clue "14 and 15." and has no line for 15. No pointer is
   written for it, and the app's list says whose answer it is part of. It may be in two groups, as the leaders' own heads name it
   (Listener 3796's 4-down, in the chains from 1-across and from 19-down); a light whose line names one leader may not.

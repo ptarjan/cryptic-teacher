@@ -4329,9 +4329,33 @@ def unlisted_tails(head, clues, cells):
     return out
 
 
+def has_own_clue(light, clues):
+    """Whether `light`'s line in `clues` ({light: (text, count)}) is a clue in words and not a pointer ("See 7 and 8"), its
+    label apart."""
+    from groups import is_pointer
+    text = unlabelled(light, (clues.get(light) or ("",))[0] or "")[0]
+    return bool(re.search(r"[^\W\d_]", text)) and not only_pointer(text) and not is_pointer(text, counted=True)
+
+
+def spelled_tails(head, clues, cells):
+    """resolved_tails() of a label that writes a direction out, "(15, 1 and 5 across, 34, 27)" (The Nation, No 585): the
+    label is held_copies.label_of's, and a number with no direction said is the one light it can be, of two the one with
+    no clue of its own; or None."""
+    out = []
+    for number, said in (held_copies.label_of(head, clues[head][0]) or ((), 0))[0]:
+        got = [k for way in ([said] if said else ["across", "down"]) if (k := f"{int(number)}-{way}") in cells and k != head]
+        if len(got) > 1:
+            got = [k for k in got if not has_own_clue(k, clues)]
+        if len(got) != 1 or got[0] in out:
+            return None
+        out.append(got[0])
+    return out or None
+
+
 def pointer_labels(clues, cells):
     """`clues` with the LABEL off each line that is nothing but a pointer to a head whose own label names every light the
-    line's does ("(12, 14) See 20 across" under "(20, 24, 1, 14, 12) What"): a tail saying its group again, no head."""
+    line's does ("(12, 14) See 20 across" under "(20, 24, 1, 14, 12) What", "(1 and 5) see 15 down" under "(15, 1 and 5
+    across, 34, 27) A question"): a tail saying its group again, no head."""
     out = dict(clues)
     for light, (text, count) in clues.items():
         if light not in cells or not labelled(light, text):
@@ -4340,7 +4364,8 @@ def pointer_labels(clues, cells):
         if not (m := POINTER.fullmatch(rest.strip())):
             continue
         heads = [k for k in clues if k.split("-")[0] == str(int(m.group(1))) and k != light and k in cells
-                 and light in (tails := resolved_tails(k, clues, cells) or ())
+                 and light in (tails := resolved_tails(k, clues, cells) or m.group(2) and held_copies.points_at(
+                     rest.strip(), *k.split("-")) and spelled_tails(k, clues, cells) or ())
                  and set(numbers) <= {int(t.split("-")[0]) for t in (k, *tails)}]
         if len(heads) == 1:
             out[light] = rest, count
