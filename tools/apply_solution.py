@@ -2455,6 +2455,9 @@ def main():
     unlaid = unlaid + heading_code.faults(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items() if word}, froms)
     if puzzle.get("startHidden"):
         unlaid = unlaid + ring_lights.turn(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items()})
+        if judged is not puzzle:    # the copy judged has the lights as they were before turning
+            for e, held in zip(puzzle["entries"], judged["entries"], strict=True):
+                held.update({key: copy.deepcopy(e[key]) for key in ("cells", "position") if key in e})
     squares, unproved = find_squares(puzzle, fill, defs, froms)
     if squares:
         puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares
