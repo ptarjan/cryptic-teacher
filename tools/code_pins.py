@@ -339,4 +339,10 @@ STANDS = {
     # never of a page's own reading. So no read or join changes. The keys named are those of master before the edit.
     "7eed532638c12517": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "f25868118e931080": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # A clue that only points at the preamble is told by one test, preamble_grants.only_points, which source_rows.duplicated_clues
+    # asks too: it also takes "special instructions", "Unclued - see preamble" and a count in words. A page's own reading
+    # that prints such words on two lights is no longer refused for it; that number is not joined again by itself. The hint
+    # checks that moved with it are asked of a hint alone. The keys named are those of master before the edit.
+    "5ff34be477aad920": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "6142bb2aa47d5aec": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }
