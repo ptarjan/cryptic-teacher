@@ -242,6 +242,10 @@ OPEN_WAYS = {
               "of the pieces the page prints beside its grid, which fill the grid without overlapping. Turned any way they still "
               "fit; where the page lays them face down, as printed they are mirror images. One piece may be the wrong one: its line "
               "alone has no path, and its answer's letters are not in the squares it covers.",
+    "centred": "The answer of a line named by a letter is the nine letters of the 3 x 3 block of squares centred on that letter, in any "
+               "order; blocks share the squares between them. The answer of a numbered line starts in the square of its number and goes "
+               "from square to touching square, aslant too, none twice and never over a square a letter is printed in, and ends in a "
+               "square touching the next number, or on that number where no clue has it. No path is asked for.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
 #: Where the page prints no number and its clues name their squares.

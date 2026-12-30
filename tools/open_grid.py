@@ -8,7 +8,8 @@ the next, and each column (Listener 3042); a `cyclic` one's rows and columns are
 one's rows are the discs of a lock (dial_faults). An `edge` one's lines are named by the row or column they fill, one or
 several to each (edge_faults), and on a `sum` one a line's label is the squares whose cards add up to its word (sum_faults).
 On a `value` one an answer goes in as the one letter its numbers work out to (value_letter). On a `heading` one a line runs
-right or down, as its list is headed, and only where it stops is left open (laid_faults).
+right or down, as its list is headed, and only where it stops is left open (laid_faults). On a `centred` one an answer fills the
+block about its letter in any order (centred_faults).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
@@ -30,7 +31,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw")
+        "armorial", "jigsaw", "centred")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards.
 LINE_WAYS = ("up", "down")
@@ -1262,6 +1263,82 @@ def shape_faults(puzzle):
         "openGrid pieces: some lines read along a row from their number, and the rest go into the shapes"]
 
 
+def about(at):
+    """The nine squares of the 3 x 3 block centred on the square `at`."""
+    return [(at[0] + dx, at[1] + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+
+
+def centred_ends(puzzle):
+    """({letter: the square it is printed in, the centre of its block}, {number: (its square, [the squares its answer may end
+    in])}) of the lines of a `centred` page. An answer ends beside the number after its own, or on it where no line has that number."""
+    at, names = starts(puzzle), {}
+    for y, row in enumerate(puzzle["squareLabels"]):
+        for x, name in enumerate(row):
+            if name:
+                names[name] = x, y
+    centres = {name: squares[0] for name, squares in at.items() if name and not name.isdigit() and squares}
+    ends = {}
+    for name, squares in at.items():
+        if name and name.isdigit() and squares:
+            to = names.get(following := str(int(name) + 1))
+            ends[name] = squares[0], [] if to is None else [sq for sq in about(to) if sq != to] if following in at else [to]
+    return centres, ends
+
+
+def centred_page_faults(puzzle):
+    """What is wrong with a `centred` page, solved or not: a line is named by a letter whose block lies in the grid, or by a number
+    that another follows."""
+    white, (centres, ends) = {sq for e in puzzle["entries"] for sq in cells(e)}, centred_ends(puzzle)
+    out = [f"openGrid centred: the block about {name} is not all in the grid" for name, at in centres.items() if not white.issuperset(about(at))]
+    out += [f"openGrid centred: no number after {name} is printed, so nothing says where its answer ends" for name, (_, to) in ends.items() if not to]
+    return out if centres else [*out, "openGrid centred: no line is named by a letter the grid prints"]
+
+
+def centred_faults(puzzle, letters):
+    """What is wrong with the solved lines of a `centred` page (Listener 3368) over the grid's `letters`. A lettered line's answer is
+    the nine letters of the 3 x 3 block centred on its letter, in any order, so what is laid there is a set and costs the choice
+    of that order. A numbered one goes from its number, from square to touching square and none twice, never over a lettered
+    square, to its end (centred_ends), and costs the choice of a way there. unproved() weighs those against the shared letters."""
+    (centres, ends), names, laid, own, out = centred_ends(puzzle), [], [], [], []
+    shut, white = set(centres.values()), set(letters)
+
+    def near(at):
+        return [sq for sq in about(at) if sq != at and sq in white and sq not in shut]
+
+    def walk(run, word, to):
+        if len(run) == len(word):
+            return run if run[-1] in to else None
+        return next((found for sq in near(run[-1]) if sq not in run and letters[sq] == word[len(run)]
+                     and (found := walk([*run, sq], word, to))), None)
+    for _, item in off_grid(puzzle):
+        name, word = item.get("label"), item.get("solution")
+        if not word:
+            return []       # said of the lines (puzzle_integrity.loose_faults)
+        names.append(f"{name} {word}")
+        if name in centres:
+            squares, count = about(centres[name]), Counter(word)
+            if count != Counter(letters.get(sq) for sq in squares):
+                out.append(f"openGrid: {names[-1]} is not the nine letters of the block about {name}, "
+                           f"{''.join(sorted(letters.get(sq) or '-' for sq in squares))}")
+            own.append(log2(factorial(len(word))) - sum(log2(factorial(n)) for n in count.values()))
+        else:
+            at, to = ends[name]
+            squares = walk([at], word, to) if letters.get(at) == word[0] else None
+            if not squares:
+                out.append(f"openGrid: {names[-1]} does not go from its number, square to touching square and past no lettered one, to "
+                           f"{'beside ' if len(to) > 1 else ''}the next number")
+            ways = Counter([at])
+            for _ in word[1:]:      # every walk of that length, those that cross themselves too: no fewer than the choices there are
+                ways = sum((Counter({sq: n for sq in near(was)}) for was, n in ways.items()), Counter())
+            own.append(log2(max(sum(ways[sq] for sq in to), 1)))
+        laid.append(squares)
+    if out:
+        return out
+    if bare := sorted(white - {sq for squares in laid for sq in squares}):
+        return [f"openGrid: no line runs through these squares: {bare[:5]}"]
+    return unproved(names, laid, sum(own), own)
+
+
 def crossed_faults(puzzle, letters):
     """What is wrong with the solved lines of a CROSSED page over the grid's `letters` {square: what it holds, "" empty}."""
     lines, start = [item for _, item in off_grid(puzzle)], begins(puzzle)
@@ -1515,11 +1592,15 @@ def faults(puzzle):
         out += shape_faults(puzzle)
     if way == "jigsaw":
         out += jigsaw_page_faults(puzzle)
+    if way == "centred" and not out:
+        out += centred_page_faults(puzzle)
     if odd := [item.get("label") for _, item in off_grid(puzzle) if (item.get("way") in LINE_WAYS) != (way == "own")]:
         out.append(f"openGrid: each line has a `way` of its own on a page of the way `own`, and there alone: {odd[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
+    if way == "centred":
+        return centred_faults(puzzle, letters)
     if way in CROSSED:
         return crossed_faults(puzzle, letters)
     if way in ("heading", "armorial") or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(
