@@ -152,6 +152,11 @@ those words. Each step must be one the preamble states: in its words for that op
 being one letter changed, or, for a letter in the corner of a square, by the `fullSquares` grant and the answer's own cut.
 The walkthrough shows each step and its word. `--check-only` runs every check of the write, the write gate's too.
 
+An answer that overruns its light and goes on aslant (Listener 3860: "overrun — the remainder bending at 45 degrees") may be
+entered from either end of it: TITANIA goes in from the right, so 7 across reads ATIT. The preamble says no word is reversed, but
+the grid shows it: the answer's next letter has to stand aslant of the light's first square (`apply_solution.overrun`). Its fill
+needs only `answer`, as the light reads, and `from`, and gets two steps, a `deletion` and a `reversal`. With no such letter there it is refused.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

@@ -1744,7 +1744,7 @@ STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
     "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
     "reversal": r"revers|backward",
     "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
-    "deletion": r"omit|omission|remov|delet|drop|discard|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
+    "deletion": r"omit|omission|remov|delet|drop|discard|swallow|los(?:e|es|ing|t)\b|do(?:es)? not occupy (?:cells|squares)\b",
     "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added",
 }.items()}
 
@@ -1777,15 +1777,51 @@ def removed_and_jumbled(puzzle, frm, entered, allowed):
     return [{"op": "deletion", "gives": left}, {"op": "anagram"}]
 
 
-def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None):
+#: A preamble whose answers run on past the space they are entered in, aslant through the grid (Listener 3860: "overrun — the
+#: remainder bending at 45 degrees").
+OVERRUNS = re.compile(r"(?i)\boverr[ua]n(?:s|ning)?\b[^.]*\b(?:45\s*(?:degrees|°)|diagonal)")
+
+
+def runs_on(squares, letters, rest):
+    """How many of the letters `rest` stand, one after another, in the squares aslant of the end of `squares`, going on the
+    way they go: the better of the two slants. `letters`: {square: its letter in the whole fill}."""
+    (ax, ay), (x, y) = squares[-2:]
+    best = 0
+    for sx, sy in ((x - ax or side, y - ay or side) for side in (1, -1)):
+        n = 0
+        while n < len(rest) and letters.get((x + (n + 1) * sx, y + (n + 1) * sy)) == rest[n]:
+            n += 1
+        best = max(best, n)
+    return best
+
+
+def overrun(puzzle, eid, frm, entered, letters):
+    """The two steps that enter the first letters of the answer `frm` from the far end of its light, which then reads
+    `entered`, or None. No preamble says "reversed": it says the answer overruns its light and goes on aslant (OVERRUNS), so
+    which end it was entered from is seen from where it goes on. Its next letter has to stand aslant of the light's first square
+    (Listener 3860: TITANIA, its N below and left of ATIT). The rest of it is swallowed or bent on, which is the deletion."""
+    kept = entered[::-1]
+    if len(entered) < 2 or len(frm) <= len(kept) or not frm.startswith(kept) or not OVERRUNS.search(preamble_grants.stated(puzzle)):
+        return None
+    light = next((e for e in puzzle["entries"] if entry_id(e) == eid), None)
+    if light is None or not runs_on(groups.cells(light)[::-1], letters, frm[len(kept):]):
+        return None
+    return [{"op": "deletion", "gives": kept}, {"op": "reversal"}]
+
+
+def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters=None):
     """(the `alteration` that turns the answer `frm` into `entered`, None), or (None, why none does). One step where the
     fill says no more. `via`, the words it passes on the way (RIMU, "via": ["MUIR"], MUDIR), makes a step to each in
-    turn, and each has to be one the preamble states (step_stated): a chain of any ops joins any two words."""
+    turn, and each has to be one the preamble states (step_stated): a chain of any ops joins any two words. `letters`, the
+    fill's {square: letter}, show an answer that overruns its light from its first square (overrun)."""
     import genius_puzzles   # both import this module
     import puzzle_integrity
     builds = definitions.wordplay_builds_entry(puzzle, eid)
     ops, allowed = puzzle_integrity.alteration_ops(puzzle), puzzle_integrity.fill_ops(puzzle, eid)
-    if via:
+    back = overrun(puzzle, eid, frm, entered, letters or {})
+    if back and via in (None, [back[0]["gives"]]):
+        steps = back
+    elif via:
         steps, before = [], frm
         for after in (*via, entered):
             fits = [op for op in ("reversal", "move", "anagram", "deletion", "insertion", "substitution")
@@ -1819,12 +1855,13 @@ def fill_alterations(puzzle, raw, fill, froms, left_out=()):
                 for eid in vias if eid not in froms]
     words = {eid: as_held(puzzle, word) for eid, word in fill.items() if word}
     moved, out = puzzle_integrity.moved_steps(puzzle, words, froms) if froms else {}, {}
+    letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), words.get(entry_id(e)) or "")} if froms else {}
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
         if eid in left_out or not froms.get(eid) or not words.get(eid) or froms[eid] == words[eid]:
             continue
         split = with_split(puzzle, entry, fill[eid]).get("split") if full_squares.KEY in puzzle else None
-        out[eid], why = altered(puzzle, eid, froms[eid], words[eid], vias.get(eid), split, moved.get(eid))
+        out[eid], why = altered(puzzle, eid, froms[eid], words[eid], vias.get(eid), split, moved.get(eid), letters)
         if why:
             problems.append(why)
     # A line of an `openGrid`, which no light holds, keeps its own (Listener 3341: WHIRLIGIG goes in as WIRLIGIG).
