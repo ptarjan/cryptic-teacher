@@ -165,7 +165,7 @@ def test_the_paths_of_a_bending_line_are_listed_up_to_a_limit():
     assert len(open_grid.bent_runs("own", (1, 1), 1, nine)) == 1
     wide = {(x, y) for x in range(12) for y in range(12)}
     assert open_grid.bent_runs("touching", (5, 5), 9, wide) is None
-    assert len(open_grid.bent_runs("touching", (5, 5), 9, wide, fits=lambda k, sq: sq == (5 + min(k, 6), 5) or k > 6 and sq == (11, k - 2))) == 1
+    assert len(open_grid.bent_runs("touching", (5, 5), 9, wide, fits=lambda k, sq: sq == (5 + min(k, 6), 5) or k > 6 and sq == (11, k - 1))) == 1
 
 
 def test_a_line_reads_from_its_number_the_way_the_page_says():
@@ -870,7 +870,7 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     assert set(solve_packet.OPEN_WAYS) == {*open_grid.WAYS, None}
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
-        assert ('"path"' in said) == (way in open_grid.STATED) and ("must cross another" in said) == (
+        assert ('"path"' in said) == (way in (*open_grid.STATED, *open_grid.TRACED)) and ("must cross another" in said) == (
             way in open_grid.CROSSED and way not in ("pieces", "jigsaw"))       # its lines do not cross one another
 
 
