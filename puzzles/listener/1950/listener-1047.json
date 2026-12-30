@@ -131,7 +131,88 @@
   "+.br.r...",
   "....r...."
  ],
- "fullSquares": [],
+ "fullSquares": [
+  {
+   "x": 1,
+   "y": 0,
+   "holds": "IA"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "holds": "AO"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "holds": "ZL"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "holds": "IA"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "holds": "BY"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "holds": "HB"
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "holds": "IU"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "holds": "HM"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "holds": "SL"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "holds": "IS"
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "holds": "LD"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "holds": "IO"
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "holds": "EL"
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "holds": "IA"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "holds": "HP"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "holds": "IO"
+  }
+ ],
  "source": {
   "publisher": "Listener",
   "url": "https://go.gale.com/ps/retrieve.do?docId=GALE%7CGM2500045196&prodId=LSNR&userGroupName=alberta_portal",
@@ -141,8 +222,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "47 entries, 59 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -156,6 +243,39 @@
    "clue": {
     "text": "Refuse the odd bits",
     "enumeration": "8"
+   },
+   "solution": "RIAFF",
+   "split": "R/IA/F/F",
+   "alteration": {
+    "from": "RIFFRAFF",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0,
+      "meaning": "refuse as a noun is rubbish, and by extension the people looked down on as worthless"
+     },
+     {
+      "text": "the odd bits",
+      "at": 7,
+      "meaning": "odd bits are worthless scraps, the leftovers nobody wants"
+     }
+    ],
+    "explanation": {
+     "surface": "An instruction to turn down whatever pieces are left over.",
+     "walkthrough": "'Refuse' reads as a verb of declining; stress its first syllable and it is a noun for rubbish.",
+     "definitionFit": "Both halves describe worthless stuff: rubbish or rabble, and the scraps left when the good things have gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Refuse"
+    }
    }
   },
   {
@@ -170,6 +290,43 @@
    "clue": {
     "text": "Defunct call to action",
     "enumeration": "4"
+   },
+   "solution": "DO",
+   "alteration": {
+    "from": "DODO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Defunct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DO DO",
+     "parts": [
+      {
+       "words": "call to action",
+       "at": 8,
+       "note": "a plain verb urging someone to act, given twice over for insistence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An appeal for people to act has fallen out of use.",
+     "walkthrough": "'Defunct' looks like a description of the call; it describes a bird that proverbially stands for whatever is dead and gone.",
+     "definitionFit": "The flightless bird of Mauritius died out in the seventeenth century and became the byword for anything extinct."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Defunct"
+    }
    }
   },
   {
@@ -184,6 +341,43 @@
    "clue": {
     "text": "Amalekite light-stepper",
     "enumeration": "4"
+   },
+   "solution": "AG",
+   "alteration": {
+    "from": "AGAG",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amalekite light-stepper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Amalekite light-stepper",
+       "at": 0,
+       "note": "in the First Book of Samuel the captured king of the Amalekites comes to the prophet Samuel 'delicately', so to tread like him is to walk warily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some nimble dancer from an ancient tribe of the Bible.",
+     "walkthrough": "The Authorised Version's word is 'delicately'; the clue turns that into stepping lightly. Samuel then hewed the king in pieces.",
+     "definitionFit": "He was the biblical king who 'came delicately' before Samuel, hoping the bitterness of death was past."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light-stepper"
+    }
    }
   },
   {
@@ -198,6 +392,43 @@
    "clue": {
     "text": "Natal native",
     "enumeration": "4"
+   },
+   "solution": "ZLU",
+   "split": "ZL/U",
+   "alteration": {
+    "from": "ZULU",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natal native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natal native",
+       "at": 0,
+       "note": "Natal is a province on the east coast of South Africa, and the clue wants a member of the people who live there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone belonging to a place from the moment of birth.",
+     "walkthrough": "'Natal' also means to do with birth, which makes the phrase look like a tautology; the capital letter belongs to the South African province.",
+     "definitionFit": "This Bantu-speaking people's homeland lies in the South African province of Natal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Natal"
+    }
    }
   },
   {
@@ -212,6 +443,44 @@
    "clue": {
     "text": "Trifle with somebody's affection, presumably",
     "enumeration": "10"
+   },
+   "solution": "KNIACK",
+   "split": "K/N/IA/C/K",
+   "alteration": {
+    "from": "KNICKKNACK",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trifle with somebody's affection, presumably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trifle with somebody's affection, presumably",
+       "at": 0,
+       "note": "take the first word as a noun, a small ornament of no great value, which presumably has somebody's affection or it would not be kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heartless flirt seems to be playing with another person's feelings.",
+     "walkthrough": "To trifle with someone's affections is to flirt insincerely. Here 'Trifle' is a thing, and 'with' says what goes along with it.",
+     "definitionFit": "A small worthless ornament is a trifle, usually kept because its owner is fond of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Trifle"
+    }
    }
   },
   {
@@ -226,6 +495,44 @@
    "clue": {
     "text": "A fig for India!",
     "enumeration": "6"
+   },
+   "solution": "BYAN",
+   "split": "BY/A/N",
+   "alteration": {
+    "from": "BANYAN",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fig for India!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fig for India!",
+       "at": 0,
+       "note": "'a fig for' something is an old way of scorning it, but here the words mean an actual kind of fig tree that grows in India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker snaps their fingers at a whole country.",
+     "walkthrough": "'A fig for ...!' is an old expression of contempt, meaning that one does not care a bit. Taken literally, it is botany.",
+     "definitionFit": "The Indian fig tree sends down roots from its branches, which thicken into extra trunks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fig"
+    }
    }
   },
   {
@@ -240,6 +547,42 @@
    "clue": {
     "text": "Israelite evil-liver",
     "enumeration": "4"
+   },
+   "solution": "AHB",
+   "split": "A/HB",
+   "alteration": {
+    "from": "AHAB",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Israelite evil-liver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Israelite evil-liver",
+       "at": 0,
+       "note": "an evil-liver is one who lives wickedly; the Bible says this king of Israel did more evil than all who were before him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked person among the people of the Old Testament.",
+     "walkthrough": "He was the husband of Jezebel, and took Naboth's vineyard after she had its owner killed.",
+     "definitionFit": "The First Book of Kings condemns this king of Israel, Jezebel's husband, for his wicked life."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -254,6 +597,44 @@
    "clue": {
     "text": "Fired repeatedly (for going to the dogs?)",
     "enumeration": "6"
+   },
+   "solution": "POM",
+   "alteration": {
+    "from": "POMPOM",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fired repeatedly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "POM POM",
+     "parts": [
+      {
+       "words": "going to the dogs",
+       "at": 22,
+       "note": "take the dogs literally: the short name for a Pomeranian, a small fluffy breed, and then another of the same"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker keeps losing jobs because of a slide into bad habits.",
+     "walkthrough": "'Fired' suggests the sack and 'going to the dogs' suggests ruin (or a night at greyhound racing); the first is gunfire and the second is a breed.",
+     "definitionFit": "It is an automatic quick-firing gun, named after its sound, so it is a thing fired again and again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fired"
+    }
    }
   },
   {
@@ -278,6 +659,43 @@
    "clue": {
     "text": "Non-competitive amusement for those who like pulling strings",
     "enumeration": "4"
+   },
+   "solution": "YO",
+   "alteration": {
+    "from": "YOYO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Non-competitive amusement for those who like pulling strings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Non-competitive amusement for those who like pulling strings",
+       "at": 0,
+       "note": "pulling strings usually means using private influence, but here a real string is pulled, to work a toy that one person plays with alone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who use their influence behind the scenes have a harmless hobby.",
+     "walkthrough": "Pulling strings is getting favours through well-placed friends. The string here is looped round a finger.",
+     "definitionFit": "The toy is a grooved disc that runs down and up its string, and nobody has to win."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strings"
+    }
    }
   },
   {
@@ -292,6 +710,42 @@
    "clue": {
     "text": "Sang in a Persian garden",
     "enumeration": "6"
+   },
+   "solution": "BUL",
+   "alteration": {
+    "from": "BULBUL",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sang in a Persian garden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sang in a Persian garden",
+       "at": 0,
+       "note": "the singer is a bird, the songster often called the nightingale of Persian poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone once gave a vocal performance among the roses of Persia.",
+     "walkthrough": "'In a Persian Garden' is also Liza Lehmann's song cycle on words from Omar Khayyam, so a human singer comes to mind before a bird. The clue names only what the bird did.",
+     "definitionFit": "This songbird is the nightingale of Persian verse, so it is what sang in such a garden."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Sang"
+    }
    }
   },
   {
@@ -306,6 +760,43 @@
    "clue": {
     "text": "One of the Daniels in a Lyon's den?",
     "enumeration": "4"
+   },
+   "solution": "BE",
+   "alteration": {
+    "from": "BEBE",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the Daniels in a Lyon's den?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the Daniels in a Lyon's den?",
+       "at": 0,
+       "note": "the surname is Daniels and the den is the home of Ben Lyon, the American actor she married, so the clue wants her first name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A namesake of the prophet Daniel has been thrown to the lions.",
+     "walkthrough": "The spelling 'Lyon' is the giveaway. Ben Lyon and his wife, born Daniels, were American stars popular on British radio in 'Hi Gang!' and 'Life with the Lyons'.",
+     "definitionFit": "It is the first name of the actress Miss Daniels, who shared a home with her husband Ben Lyon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "den"
+    }
    }
   },
   {
@@ -320,6 +811,40 @@
    "clue": {
     "text": "Valedictory",
     "enumeration": "6"
+   },
+   "solution": "BYE",
+   "alteration": {
+    "from": "BYEBYE",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valedictory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Valedictory",
+       "at": 0,
+       "note": "a valedictory is a farewell, and an informal, childlike way of saying it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain definition in a grand word for a homely answer; the same word is printed again for a shorter one.",
+     "definitionFit": "A valedictory is a parting message, and this is a familiar thing to say when leaving."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -334,6 +859,43 @@
    "clue": {
     "text": "If I'm not as funny as I sound, I'm sunk",
     "enumeration": "4"
+   },
+   "solution": "HA",
+   "alteration": {
+    "from": "HAHA",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If I'm not as funny as I sound, I'm sunk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If I'm not as funny as I sound, I'm sunk",
+       "at": 0,
+       "note": "the word sounds like laughter; when it is not a laugh, it is a boundary ditch sunk below ground level so as not to spoil the view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous comedian fears that the act will be a flop.",
+     "walkthrough": "'I'm sunk' sounds like a comic's despair. It is literally true of a wall or fence set in a ditch at the edge of a landscaped garden.",
+     "definitionFit": "It is either the sound of laughter or, in no way funny, a sunken fence round a park."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sunk"
+    }
    }
   },
   {
@@ -348,6 +910,43 @@
    "clue": {
     "text": "Hole-in-the-corner",
     "enumeration": "12"
+   },
+   "solution": "HMUGGER",
+   "split": "HM/U/G/G/E/R",
+   "alteration": {
+    "from": "HUGGERMUGGER",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hole-in-the-corner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hole-in-the-corner",
+       "at": 0,
+       "note": "a hole-in-the-corner affair is one carried on in an underhand, secretive way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a gap where two walls meet.",
+     "walkthrough": "It looks like a mouse's front door, but the hyphens make it a British adjective for shady dealings.",
+     "definitionFit": "Both describe something done secretly and furtively, away from public view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hole-in-the-corner"
+    }
    }
   },
   {
@@ -362,6 +961,42 @@
    "clue": {
     "text": "English alma mater borrows Egyptian ditto",
     "enumeration": "4"
+   },
+   "solution": "IS",
+   "alteration": {
+    "from": "ISIS",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English alma mater borrows Egyptian ditto",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "English alma mater borrows Egyptian ditto",
+       "at": 0,
+       "note": "alma mater is Latin for 'bounteous mother': the Egyptian one is a mother goddess, and Oxford uses the same name for its stretch of the Thames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A British university has something on loan from one in Egypt.",
+     "walkthrough": "'Alma mater' is one's old university, but the Romans used it of goddesses. 'Ditto' then stands for the older, literal sense.",
+     "definitionFit": "Oxford's name for the Thames, also that of an undergraduate magazine, is that of Egypt's great mother goddess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "ditto"
+    }
    }
   },
   {
@@ -376,6 +1011,44 @@
    "clue": {
     "text": "One from four makes five and three make eight",
     "enumeration": "4"
+   },
+   "solution": "SLO",
+   "split": "SL/O",
+   "alteration": {
+    "from": "SOLO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One from four makes five and three make eight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One from four makes five and three make eight",
+       "at": 0,
+       "note": "these are card players and tricks: one of the four players undertakes to make five tricks alone, leaving eight of the thirteen to the other three"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolchild's arithmetic has gone badly wrong.",
+     "walkthrough": "Subtraction kills it: one from four is three. In this form of whist, 'makes' means wins tricks, and five and eight add up to the thirteen in a hand.",
+     "definitionFit": "It is the whist call by which one player contracts to win five tricks against the other three."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -390,6 +1063,44 @@
    "clue": {
     "text": "Lightning non-conductor, Greek type",
     "enumeration": "4"
+   },
+   "solution": "AIS",
+   "split": "A/IS",
+   "alteration": {
+    "from": "AIAS",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lightning non-conductor, Greek type",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lightning non-conductor, Greek type",
+       "at": 0,
+       "note": "the Greek hero famous for defying the lightning, with his name spelt the Greek way rather than in the familiar Latin form ending in X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of electrical safety equipment is made to a pattern from Athens.",
+     "walkthrough": "'Greek type' asks for the spelling as well as the nationality: English usually takes the hero's name from Latin.",
+     "definitionFit": "This is the Greek form of Ajax, the hero proverbial for defying the lightning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "non-conductor"
+    }
    }
   },
   {
@@ -404,6 +1115,42 @@
    "clue": {
     "text": "Bohemian pet-name",
     "enumeration": "4"
+   },
+   "solution": "MI",
+   "alteration": {
+    "from": "MIMI",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bohemian pet-name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bohemian pet-name",
+       "at": 0,
+       "note": "Bohemian points to Puccini's opera La Boheme, whose heroine says that people call her by this name though her real one is Lucia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An affectionate name used by someone from the Prague region.",
+     "walkthrough": "The Bohemia here is the life of poor artists in Paris, not the Czech region. The seamstress explains her nickname in her first aria.",
+     "definitionFit": "It is what the seamstress Lucia is called by her friends in La Boheme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bohemian"
+    }
    }
   },
   {
@@ -418,6 +1165,45 @@
    "clue": {
     "text": "What percentage of people actually bathe here? Just over a half",
     "enumeration": "4"
+   },
+   "solution": "LDIO",
+   "split": "LD/IO",
+   "alteration": {
+    "from": "LIDO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What percentage of people actually bathe here?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "LI DO",
+     "parts": [
+      {
+       "words": "Just over a half",
+       "at": 47,
+       "note": "just over a half is 51 per cent, written in Roman numerals, and the short verb then answers the question: that many of them actually bathe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A survey finds that many visitors to the seaside never get wet.",
+     "walkthrough": "The question and its reply make one conversation. The reply hangs on Roman figures: fifty is L, so one more is just over half of a hundred.",
+     "definitionFit": "It is a bathing beach, from the one at Venice, or an open-air swimming pool."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -432,6 +1218,44 @@
    "clue": {
     "text": "Gesticulation as an aid to accountancy",
     "enumeration": "6"
+   },
+   "solution": "TIAC",
+   "split": "T/IA/C",
+   "alteration": {
+    "from": "TICTAC",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gesticulation as an aid to accountancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gesticulation as an aid to accountancy",
+       "at": 0,
+       "note": "bookmakers call themselves turf accountants, and on British racecourses their assistants pass the odds to each other by arm signals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone waves their arms about while doing the books.",
+     "walkthrough": "The accountants are turf accountants, a grand British name for bookmakers.",
+     "definitionFit": "This is the system of hand signals by which bookmakers' assistants send betting odds across a racecourse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accountancy"
+    }
    }
   },
   {
@@ -446,6 +1270,40 @@
    "clue": {
     "text": "Diminutive by which 29A might have expected to be called",
     "enumeration": "4"
+   },
+   "solution": "LU",
+   "alteration": {
+    "from": "LULU",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diminutive by which 29A might have expected to be called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Diminutive by which 29A might have expected to be called",
+       "at": 0,
+       "note": "29 across is an opera heroine whose real name is Lucia, so the clue wants a pet form that starts as her real name does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue depends on knowing that 29 across is a nickname. The heroine herself says that she does not know why she is called it.",
+     "definitionFit": "It is a natural pet form of Lucia, the heroine's real name, made by doubling its opening syllable."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -460,6 +1318,49 @@
    "clue": {
     "text": "I've gotta motto. Good! Good!",
     "enumeration": "6"
+   },
+   "solution": "BON",
+   "alteration": {
+    "from": "BONBON",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I've gotta motto",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 18,
+       "gives": "BON",
+       "note": "the French for good"
+      },
+      {
+       "words": "Good",
+       "at": 24,
+       "gives": "BON",
+       "note": "the French for good, used a second time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheerful speaker has found words to live by and is congratulated.",
+     "walkthrough": "The mottoes are the slips of paper found in Christmas crackers, the paper tubes pulled apart at British parties. The French name for the sweet was also used for a cracker.",
+     "definitionFit": "It is an old name for a Christmas cracker, which has a printed motto inside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "motto"
+    }
    }
   },
   {
@@ -474,6 +1375,43 @@
    "clue": {
     "text": "Prohibited like monkey-tricks",
     "enumeration": "10"
+   },
+   "solution": "HPANKY",
+   "split": "HP/A/N/K/Y",
+   "alteration": {
+    "from": "HANKYPANKY",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prohibited like monkey-tricks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prohibited like monkey-tricks",
+       "at": 0,
+       "note": "monkey-tricks are mischief, and like them this is usually mentioned only to be forbidden, in warnings that begin with 'No'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Performing apes have been banned from doing their act.",
+     "walkthrough": "The link is the set phrase: a warning says 'no monkey-tricks', and says 'no' to this in just the same way.",
+     "definitionFit": "It means mischief or underhand behaviour, and people are usually told that there must be none of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "monkey-tricks"
+    }
    }
   },
   {
@@ -488,6 +1426,40 @@
    "clue": {
     "text": "Tintinnabulation signifying feline immersion. It's tough",
     "enumeration": "8"
+   },
+   "solution": "DIONG",
+   "split": "D/IO/N/G",
+   "alteration": {
+    "from": "DINGDONG",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tintinnabulation signifying feline immersion",
+      "at": 0,
+      "meaning": "tintinnabulation is the ringing of bells, and in the nursery rhyme the bell tells us that pussy is in the well"
+     },
+     {
+      "text": "It's tough",
+      "at": 46,
+      "meaning": "used of a fight or argument, the word means one that is hard and fiercely contested"
+     }
+    ],
+    "explanation": {
+     "surface": "A bell rings to announce that a cat has fallen into the water, poor thing.",
+     "walkthrough": "The long words are a pompous version of the nursery rhyme in which little Johnny Flynn (or Green) puts the cat in the well.",
+     "definitionFit": "It is the sound of the bell that opens the pussy-in-the-well rhyme, and also a hard-fought contest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "tough"
+    }
    }
   },
   {
@@ -502,6 +1474,41 @@
    "clue": {
     "text": "Scottish chieftain",
     "enumeration": "6"
+   },
+   "solution": "ROBY",
+   "split": "R/O/BY",
+   "alteration": {
+    "from": "ROBROY",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish chieftain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish chieftain",
+       "at": 0,
+       "note": "the clue wants a particular Highlander, the outlaw of the clan MacGregor who gave Walter Scott the title of a novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description. The man was a cattle dealer turned outlaw, who died in 1734.",
+     "definitionFit": "He was the red-haired MacGregor outlaw of the Highlands, hero of a novel by Walter Scott."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -516,6 +1523,49 @@
    "clue": {
     "text": "Disinfectant used to make Eliza ladylike?",
     "enumeration": "4"
+   },
+   "solution": "IAZL",
+   "split": "IA/ZL",
+   "alteration": {
+    "from": "IZAL",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Disinfectant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used to make",
+       "at": 13,
+       "note": "what is used to make something is found in it, so the letters needed are there, in order, in the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Eliza ladylike",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eliza Doolittle is given a thorough scrub before she can pass in society.",
+     "walkthrough": "The surface recalls Shaw's 'Pygmalion', where the flower-seller Eliza is sent off to be washed with strong cleaner.",
+     "definitionFit": "This was a British brand of germicide, also used on a well-known hard, shiny lavatory paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ladylike"
+    }
    }
   },
   {
@@ -530,6 +1580,44 @@
    "clue": {
     "text": "Mountain air",
     "enumeration": "16"
+   },
+   "solution": "FUNICULIA",
+   "split": "F/U/N/I/C/U/L/IA",
+   "alteration": {
+    "from": "FUNICULIFUNICULA",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mountain air",
+       "at": 0,
+       "note": "air here means a tune: the clue wants the Neapolitan song written in 1880 about the railway up Mount Vesuvius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clear, healthy atmosphere of the high peaks.",
+     "walkthrough": "'Air' is what one breathes and also a melody. The mountain is a volcano, and the song celebrated the opening of its cable railway.",
+     "definitionFit": "It is a lively Neapolitan song, or air, about riding the cable railway up Vesuvius."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -544,6 +1632,39 @@
    "clue": {
     "text": "'Author!' 'Coming, sir!'",
     "enumeration": "4"
+   },
+   "solution": "AON",
+   "split": "AO/N",
+   "alteration": {
+    "from": "ANON",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 1,
+      "meaning": "a short label printed under a poem or saying when nobody knows who wrote it"
+     },
+     {
+      "text": "Coming, sir",
+      "at": 11,
+      "meaning": "an old reply meaning 'at once', which the tavern drawer Francis keeps calling out to Prince Hal in Shakespeare's Henry IV"
+     }
+    ],
+    "explanation": {
+     "surface": "A first-night audience shouts for the playwright, who answers politely.",
+     "walkthrough": "Theatre audiences used to shout 'Author!' to bring the playwright on stage. The reply is a Shakespearean waiter's.",
+     "definitionFit": "One sense marks a writer whose name is not known; the other is an old word for soon, a servant's promise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Author"
+    }
    }
   },
   {
@@ -558,6 +1679,43 @@
    "clue": {
     "text": "Low twins in no hurry",
     "enumeration": "10"
+   },
+   "solution": "DIALLY",
+   "split": "D/IA/L/L/Y",
+   "alteration": {
+    "from": "DILLYDALLY",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low twins in no hurry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Low twins in no hurry",
+       "at": 0,
+       "note": "the twins are the two matching halves of the word, alike but for a vowel; low suits its homely, informal style, and in no hurry gives the sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two disreputable brothers are taking their time.",
+     "walkthrough": "The twins are not people but the two halves of a rhyming-style colloquial word, familiar from the music-hall song 'My Old Man'.",
+     "definitionFit": "To loiter and waste time is to be in no hurry, and the word is a colloquial pair of near-identical halves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "twins"
+    }
    }
   },
   {
@@ -572,6 +1730,43 @@
    "clue": {
     "text": "Greek horse, possibly?",
     "enumeration": "10"
+   },
+   "solution": "GAMMA",
+   "alteration": {
+    "from": "GAMMAGAMMA",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek horse, possibly?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Greek horse, possibly?",
+       "at": 0,
+       "note": "a child's word for a horse is said like the letter G spoken twice, so put that pair of letters into the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wooden horse of Troy comes to mind.",
+     "walkthrough": "The Trojan horse is the natural first thought, but it gives nothing. A British child calls a horse a gee-gee, and the clue asks how a Greek might spell that out.",
+     "definitionFit": "A gee-gee is a horse, and this is what G G becomes when each letter is given its Greek name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Greek"
+    }
    }
   },
   {
@@ -586,6 +1781,40 @@
    "clue": {
     "text": "New Zealand parrot, certainly",
     "enumeration": "4"
+   },
+   "solution": "KA",
+   "alteration": {
+    "from": "KAKA",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New Zealand parrot, certainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "New Zealand parrot, certainly",
+       "at": 0,
+       "note": "a brownish-green forest bird of the parrot family, with a Maori name; certainly adds only the setter's assurance that the plain reading is right"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no trick here: 'certainly' vouches for a straight description, in a puzzle full of doubtful ones.",
+     "definitionFit": "This olive-brown bird is a forest parrot found only in New Zealand, related to the kea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -600,6 +1829,42 @@
    "clue": {
     "text": "Japanese headsman, for a time",
     "enumeration": "4"
+   },
+   "solution": "KO",
+   "alteration": {
+    "from": "KOKO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese headsman, for a time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Japanese headsman, for a time",
+       "at": 0,
+       "note": "a headsman is an executioner; the clue wants the Lord High Executioner of Titipu in Gilbert and Sullivan's comic opera The Mikado"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in Japan once held a job as an executioner.",
+     "walkthrough": "The character is a cheap tailor, let out of jail and raised to Lord High Executioner, so the headsman's job was not his for life.",
+     "definitionFit": "In The Mikado he is the tailor who becomes Lord High Executioner of the Japanese town of Titipu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "headsman"
+    }
    }
   },
   {
@@ -614,6 +1879,49 @@
    "clue": {
     "text": "Madagascan lemur, for ever and ever",
     "enumeration": "6"
+   },
+   "solution": "AYE",
+   "alteration": {
+    "from": "AYEAYE",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Madagascan lemur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ever",
+       "at": 22,
+       "gives": "AYE",
+       "note": "an old and poetic word for ever or always"
+      },
+      {
+       "words": "ever",
+       "at": 31,
+       "gives": "AYE",
+       "note": "an old and poetic word for ever or always, needed once more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal from Madagascar seems to be immortal.",
+     "walkthrough": "This 'aye', meaning always, is the one in 'for ever and aye'; it is not the sailor's word for yes.",
+     "definitionFit": "It is the nocturnal animal of Madagascar with big ears and one long thin finger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ever"
+    }
    }
   },
   {
@@ -628,6 +1936,43 @@
    "clue": {
     "text": "Voices raised in England",
     "enumeration": "6"
+   },
+   "solution": "HBUB",
+   "split": "HB/U/B",
+   "alteration": {
+    "from": "HUBBUB",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voices raised in England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voices raised in England",
+       "at": 0,
+       "note": "raised voices are loud ones, and many together make a din; the clue asks for the English word for such an uproar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People brought up in England are speaking.",
+     "walkthrough": "'Raised' could mean brought up, but it means loud. The clue has two companions, which move the voices to France and to a concert.",
+     "definitionFit": "It is a confused noise of many people talking or shouting at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
    }
   },
   {
@@ -642,6 +1987,43 @@
    "clue": {
     "text": "Important person vulgarly described",
     "enumeration": "6"
+   },
+   "solution": "BIUG",
+   "split": "B/IU/G",
+   "alteration": {
+    "from": "BIGBUG",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Important person vulgarly described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Important person vulgarly described",
+       "at": 0,
+       "note": "a slang term is wanted for somebody of consequence, one that likens the person to an insect of unusual size"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody eminent has been insulted in coarse language.",
+     "walkthrough": "'Vulgarly' only marks the answer as slang; it is not a rude description.",
+     "definitionFit": "This is slang for somebody of importance, much like 'bigwig'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vulgarly"
+    }
    }
   },
   {
@@ -656,6 +2038,42 @@
    "clue": {
     "text": "Cingalese disease",
     "enumeration": "8"
+   },
+   "solution": "BERI",
+   "alteration": {
+    "from": "BERIBERI",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cingalese disease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cingalese disease",
+       "at": 0,
+       "note": "Cingalese is an old spelling of Sinhalese, the language of Ceylon (now Sri Lanka), from which the name of this illness comes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An illness is sweeping through Ceylon.",
+     "walkthrough": "It is the name that is Cingalese, a doubled word for weakness; the illness itself occurs wherever people live on polished rice.",
+     "definitionFit": "It is a nerve and heart disease caused by lack of vitamin B1, with a name from Sinhalese."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cingalese"
+    }
    }
   },
   {
@@ -670,6 +2088,42 @@
    "clue": {
     "text": "Voices raised in France",
     "enumeration": "6"
+   },
+   "solution": "CHI",
+   "alteration": {
+    "from": "CHICHI",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voices raised in France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voices raised in France",
+       "at": 0,
+       "note": "raised voices suggest a fuss, and the clue asks for the French word for making one, which English has borrowed for something showy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People brought up in France are speaking.",
+     "walkthrough": "The clue echoes another in the puzzle, set in England. In English the borrowed word usually means fussily pretty or affected.",
+     "definitionFit": "In French this means fuss or a scene, the sort of thing that makes people raise their voices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    }
    }
   },
   {
@@ -684,6 +2138,51 @@
    "clue": {
     "text": "Low dance practised in America",
     "enumeration": "8"
+   },
+   "solution": "BASLEL",
+   "split": "B/A/SL/EL",
+   "alteration": {
+    "from": "BASEBALL",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practised in America",
+      "at": 10,
+      "note": "the words describe the answer as something played in America, so a noun is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Low",
+       "at": 0,
+       "gives": "BASE",
+       "note": "base means low in the moral sense, mean or dishonourable"
+      },
+      {
+       "words": "dance",
+       "at": 4,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Americans indulge in some disreputable kind of dancing.",
+     "walkthrough": "The definition is only a loose description, so the answer comes from the first two words. The limbo is a tempting low dance, but it comes from Trinidad.",
+     "definitionFit": "It is the national game of the United States, so it is something practised there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
    }
   },
   {
@@ -698,6 +2197,44 @@
    "clue": {
     "text": "Just the man!",
     "enumeration": "4"
+   },
+   "solution": "HMO",
+   "split": "HM/O",
+   "alteration": {
+    "from": "HOMO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the man!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just the man!",
+       "at": 0,
+       "note": "only the word for man is wanted, and it is the Latin one, used in science for the genus of human beings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exactly the right person has turned up at the right moment.",
+     "walkthrough": "The exclamation greets someone ideal for the job. Here 'Just' means only: the word for man and nothing more, with no 'sapiens' to follow.",
+     "definitionFit": "It is the Latin for man, and the genus to which human beings belong."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -712,6 +2249,44 @@
    "clue": {
     "text": "These vehicles come straight from the horse's mouth",
     "enumeration": "4"
+   },
+   "solution": "GIS",
+   "split": "G/IS",
+   "alteration": {
+    "from": "GIGS",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These vehicles come straight from the horse's mouth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These vehicles come straight from the horse's mouth",
+       "at": 0,
+       "note": "information from the horse's mouth is first-hand, but here a real horse is in front, with reins running back from its mouth to the driver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable tip has been received about some cars.",
+     "walkthrough": "The idiom means news from the best source. Taken literally, it follows the reins from the bit to the carriage behind.",
+     "definitionFit": "They are light two-wheeled carriages, each drawn by one horse and steered by reins from its mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mouth"
+    }
    }
   },
   {
@@ -726,6 +2301,43 @@
    "clue": {
     "text": "Voices raised in concert",
     "enumeration": "8"
+   },
+   "solution": "SIONG",
+   "split": "S/IO/N/G",
+   "alteration": {
+    "from": "SINGSONG",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voices raised in concert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voices raised in concert",
+       "at": 0,
+       "note": "in concert means together, and the voices are raised in tunes: an informal gathering where everybody joins in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The audience is making a noise during a musical performance.",
+     "walkthrough": "'In concert' suggests a formal hall, but it also means all together, as at a party round a piano.",
+     "definitionFit": "It is an informal session, in a pub or round a campfire, where everyone joins in the tunes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "concert"
+    }
    }
   },
   {
@@ -740,6 +2352,43 @@
    "clue": {
     "text": "Goes up and goes off",
     "enumeration": "6"
+   },
+   "solution": "ACK",
+   "alteration": {
+    "from": "ACKACK",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes up and goes off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Goes up and goes off",
+       "at": 0,
+       "note": "shells fired at aircraft go up into the sky and then go off, that is, explode; the word is wartime slang from signallers' spelling of AA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone climbs the stairs and leaves, or perhaps falls asleep.",
+     "walkthrough": "'Goes off' means explodes. In the old British signallers' alphabet the letter A had its own spoken name, and AA stood for anti-aircraft.",
+     "definitionFit": "It is anti-aircraft fire, which rises towards the planes and bursts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -768,6 +2417,41 @@
    "clue": {
     "text": "Bengalese bullet",
     "enumeration": "6"
+   },
+   "solution": "DUM",
+   "alteration": {
+    "from": "DUMDUM",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bengalese bullet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bengalese bullet",
+       "at": 0,
+       "note": "a soft-nosed bullet that expands on impact, named after the town near Calcutta in Bengal whose arsenal first made it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shot has been fired somewhere in Bengal.",
+     "walkthrough": "The adjective gives the place of origin: the British Indian arsenal that made these bullets stood just outside Calcutta.",
+     "definitionFit": "It is an expanding bullet first made at an arsenal in Bengal, and named after the town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -782,6 +2466,70 @@
    "clue": {
     "text": "Look North! It's nearly finished! Capital!",
     "enumeration": "6"
+   },
+   "solution": "LDON",
+   "split": "LD/O/N",
+   "alteration": {
+    "from": "LONDON",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capital",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning look"
+      },
+      {
+       "words": "North",
+       "at": 5,
+       "gives": "N"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It's nearly",
+         "at": 12,
+         "note": "nearly means not quite all the way, so the last letter is not reached"
+        }
+       ],
+       "parts": [
+        {
+         "words": "finished",
+         "at": 24,
+         "gives": "DONE",
+         "note": "done means finished"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excited guide points at a building that is almost complete and approves.",
+     "walkthrough": "'Capital!' was once a hearty British way to say 'Excellent!'; here it is simply a seat of government.",
+     "definitionFit": "It is the chief city of the United Kingdom and its seat of government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capital"
+    }
    }
   },
   {
@@ -796,6 +2544,40 @@
    "clue": {
     "text": "Valedictory",
     "enumeration": "4"
+   },
+   "solution": "TA",
+   "alteration": {
+    "from": "TATA",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Valedictory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Valedictory",
+       "at": 0,
+       "note": "a valedictory is a farewell, and a short informal British one, often taught to babies, is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is the same single word as an across clue; only the length tells the two farewells apart.",
+     "definitionFit": "A valedictory is a parting message, and this is a British nursery way to say one is off."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -810,6 +2592,42 @@
    "clue": {
     "text": "Author of a kind of affectation",
     "enumeration": "4"
+   },
+   "solution": "LY",
+   "alteration": {
+    "from": "LYLY",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author of a kind of affectation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Author of a kind of affectation",
+       "at": 0,
+       "note": "the affectation is euphuism, an over-elaborate prose style named after the book Euphues, by the Elizabethan writer wanted here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is to blame for a new way of showing off.",
+     "walkthrough": "'Author' is meant twice: he wrote books, and one of them started the fashion for the style.",
+     "definitionFit": "John, the Elizabethan writer of Euphues, gave English the ornate and affected style called euphuism."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Author"
+    }
    }
   },
   {
@@ -824,6 +2642,44 @@
    "clue": {
     "text": "Latin toper's confession?",
     "enumeration": "4"
+   },
+   "solution": "BIO",
+   "split": "B/IO",
+   "alteration": {
+    "from": "BIBO",
+    "steps": [
+     {
+      "op": "halving"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin toper's confession?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Latin toper's confession?",
+       "at": 0,
+       "note": "a toper is a habitual drinker, and a Roman one would own up to it in a single Latin verb meaning 'I drink'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drunkard from the Latin Quarter owns up to a priest.",
+     "walkthrough": "Latin verbs need no separate word for 'I', so a whole admission fits in one word.",
+     "definitionFit": "It is the Latin for 'I drink', exactly what a Roman drunkard would have to admit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "confession"
+    }
    }
   }
  ]
