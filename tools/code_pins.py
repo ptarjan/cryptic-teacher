@@ -304,4 +304,10 @@ STANDS = {
     # asked only of a puzzle with those keys, which only typed pages file. The keys named are those of master before the edit.
     "87562a14cfb39cbd": "68393bc61c276bf2",  # the readKey: laptop_ocr.read_key, warm_first
     "306f2a2e194485f2": "5a50316587858264",  # file_gale_listener's join_key
+    # A linked light the page prints no line for may stand in two groups (validate_committed.check_groups,
+    # puzzle_io.prints_no_line), and unclued_counts leaves such a light out of the lights a loose line is for: only a page
+    # filed with "silent" lights reaches either. No reading changes; a number refused for two such groups is not joined
+    # again by itself. The keys named are those of master before the edit.
+    "92f28a84fcd4d023": "95f2dafb468cd74c",  # the readKey: laptop_ocr.read_key, warm_first
+    "b6c9bf92ed375b4e": "78e1245e6e873e83",  # file_gale_listener's join_key
 }
