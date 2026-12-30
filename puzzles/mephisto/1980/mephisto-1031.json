@@ -29,8 +29,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "40 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SHAW",
+    "sure": 90,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "RACK",
+    "sure": 90,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "PSYCHE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +66,31 @@
    "clue": {
     "text": "Bernard's appearance at the Glasgow Empire",
     "enumeration": "4"
+   },
+   "solution": "SHAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bernard's",
+      "at": 0,
+      "meaning": "the surname that belongs to George Bernard, the Irish playwright"
+     },
+     {
+      "text": "appearance at the Glasgow Empire",
+      "at": 10,
+      "meaning": "Glasgow signals a Scots word, here the Scots form of 'show'; the Empire was a well-known variety theatre there"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer called Bernard plays a famous Scottish variety theatre.",
+     "walkthrough": "The Empire is there to make Bernard sound like a comedian; what matters is Glasgow, which calls for a Scots spelling.",
+     "definitionFit": "George Bernard is the dramatist of Pygmalion, and a Scot's word for a show or appearance is spelt the same way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bernard's"
+    }
    }
   },
   {
@@ -56,6 +104,42 @@
    "clue": {
     "text": "Aromatic odour, it's said, emanating from product of smelting",
     "enumeration": "6"
+   },
+   "solution": "SPEISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "product of smelting",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SPEISS",
+     "indicators": [
+      {
+       "text": "it's said",
+       "at": 16,
+       "note": "it's said means a word is spoken, so go by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Aromatic odour",
+       "at": 0,
+       "gives": "SPICE",
+       "note": "spice can mean a fragrant smell as well as a flavouring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pleasant smell reportedly drifts from a metalworks.",
+     "definitionFit": "This is the mass of arsenides formed when certain ores are smelted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odour"
+    }
    }
   },
   {
@@ -69,6 +153,76 @@
    "clue": {
     "text": "It's misshapen with a hump, seen on edges of river more than once? Hardly!",
     "enumeration": "12"
+   },
+   "solution": "HIPPOPOTAMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's misshapen with a hump, seen on edges of river more than once? Hardly!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen on edges of",
+       "at": 28,
+       "note": "what is seen on the edges of something lies on either side of it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "misshapen",
+         "at": 5,
+         "note": "misshapen means out of its proper form, so the letters are too"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0
+        },
+        {
+         "words": "a hump",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "more than once",
+         "at": 51,
+         "note": "more than once means the piece is used again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 45,
+         "gives": "PO",
+         "note": "the Po is a river in northern Italy"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An ugly humped creature is unlikely to be spotted twice on a riverbank.",
+     "walkthrough": "The clue describes the animal as well as building its name; the last word is a comment on the unlikely picture.",
+     "definitionFit": "A bulky, ungainly animal that lives in and beside African rivers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "edges"
+    }
    }
   },
   {
@@ -82,6 +236,38 @@
    "clue": {
     "text": "A small hard growth in a hard fruit",
     "enumeration": "5"
+   },
+   "solution": "ACORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hard fruit",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "small hard growth",
+       "at": 2,
+       "gives": "CORN",
+       "note": "a corn is a small patch of hardened skin on the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tough little lump has formed inside a piece of fruit.",
+     "definitionFit": "The oak's nut is, to a botanist, a dry fruit with a tough shell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growth"
+    }
    }
   },
   {
@@ -95,6 +281,46 @@
    "clue": {
     "text": "Maggot on child may cause swelling on the skin",
     "enumeration": "5"
+   },
+   "solution": "BOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swelling on the skin",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down answer, a piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maggot",
+       "at": 0,
+       "gives": "BOT",
+       "note": "a bot is the maggot of a botfly"
+      },
+      {
+       "words": "child",
+       "at": 10,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grub crawling over a youngster could leave a nasty lump.",
+     "definitionFit": "Long before it meant bungled work, this was a word for a boil or sore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -108,6 +334,70 @@
    "clue": {
     "text": "An accountant will hide one to remove bloodsuckers",
     "enumeration": "7"
+   },
+   "solution": "ACARIDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bloodsuckers",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "the indefinite article in its other form"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "will hide",
+         "at": 14,
+         "note": "to hide something is to cover it, so one piece goes round others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "accountant",
+         "at": 3,
+         "gives": "CA",
+         "note": "CA is the abbreviation for chartered accountant"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "one",
+           "at": 24,
+           "gives": "A",
+           "note": "a can stand for one, as in 'a hundred'"
+          },
+          {
+           "words": "to remove",
+           "at": 28,
+           "gives": "RID",
+           "note": "to rid is to clear away or remove"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper conceals somebody so as to get rid of extortionists.",
+     "walkthrough": "Bloodsuckers look like human extortionists, but these are the real, tiny kind.",
+     "definitionFit": "The order of mites and ticks, many of which feed on blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bloodsuckers"
+    }
    }
   },
   {
@@ -121,6 +411,62 @@
    "clue": {
     "text": "A bodyguard will go without what sounds like hired suit",
     "enumeration": "6"
+   },
+   "solution": "SPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suit",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will go without",
+       "at": 12,
+       "note": "without has its old sense of outside, so one piece stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bodyguard",
+       "at": 0,
+       "gives": "SS",
+       "note": "the SS began as Hitler's personal bodyguard"
+      },
+      {
+       "op": "homophone",
+       "spelt": "PADE",
+       "indicators": [
+        {
+         "text": "sounds like",
+         "at": 33,
+         "note": "sounds like means a word is taken by ear, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hired",
+         "at": 45,
+         "gives": "PAID",
+         "note": "someone hired is paid"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minder refuses to wear something that seems to be rented formal dress.",
+     "walkthrough": "The suit is not one you wear: it belongs in a pack of cards.",
+     "definitionFit": "One of the four sets of thirteen in a pack of playing cards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
    }
   },
   {
@@ -134,6 +480,53 @@
    "clue": {
     "text": "An awful lot of talk could turn into a tale",
     "enumeration": "4"
+   },
+   "solution": "SAGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tale",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "could turn",
+       "at": 21,
+       "note": "to turn is to go the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0,
+         "gives": "A",
+         "note": "the indefinite article in its other form"
+        },
+        {
+         "words": "awful lot of talk",
+         "at": 3,
+         "gives": "GAS",
+         "note": "gas is an informal word for long, empty talk"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Endless chatter might develop into a story.",
+     "walkthrough": "'Turn into' looks like 'become', but the turning is literal.",
+     "definitionFit": "Originally a Norse prose narrative, now any long story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -147,6 +540,67 @@
    "clue": {
     "text": "University official brings collapse to most of organised body that's revolutionary",
     "enumeration": "7"
+   },
+   "solution": "PROCTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that's revolutionary",
+       "at": 62,
+       "note": "a revolution is a turning round, so the letters are read in the other direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "collapse",
+         "at": 27,
+         "gives": "ROT",
+         "note": "rot can be a rapid collapse, as in 'the rot set in'"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "most of",
+           "at": 39,
+           "note": "most of a word is all but its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "organised body",
+           "at": 47,
+           "gives": "CORPS",
+           "note": "a corps is an organised body of people, such as the diplomatic corps"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campus administrator causes the downfall of a rebel group.",
+     "definitionFit": "At Oxford and Cambridge this officer enforces discipline among students."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -160,6 +614,57 @@
    "clue": {
     "text": "Dead current will be trapped in it, having two rays",
     "enumeration": "5"
+   },
+   "solution": "DIACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having two rays",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dead",
+       "at": 0,
+       "gives": "D",
+       "note": "d is an abbreviation for dead or died"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "will be trapped in",
+         "at": 13,
+         "note": "something trapped in another thing is enclosed by it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 32
+        },
+        {
+         "words": "current",
+         "at": 5,
+         "gives": "AC",
+         "note": "AC stands for alternating current"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lifeless flow is caught inside something that has a couple of beams.",
+     "walkthrough": "The rays are those of a sponge's spicule, not beams of light.",
+     "definitionFit": "In zoology it describes a two-rayed structure, such as a sponge spicule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -173,6 +678,39 @@
    "clue": {
     "text": "When sick I can't use this with passionate zeal",
     "enumeration": "12"
+   },
+   "solution": "ENTHUSIASTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with passionate zeal",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "When sick",
+       "at": 0,
+       "note": "sick means out of order, so the letters are out of order too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can't use this",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invalid cannot throw himself wholeheartedly into using something.",
+     "definitionFit": "Someone like this is full of keen, eager interest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sick"
+    }
    }
   },
   {
@@ -186,6 +724,48 @@
    "clue": {
     "text": "You'll have to make sure before going on soft ooze",
     "enumeration": "4"
+   },
+   "solution": "SEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ooze",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before going on",
+       "at": 25,
+       "note": "before going on says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You'll have to make sure",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see that something is done is to make sure of it"
+      },
+      {
+       "words": "soft",
+       "at": 41,
+       "gives": "P",
+       "note": "p, for piano, is the musical abbreviation for soft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Check carefully first when you are about to step on squelchy mud.",
+     "walkthrough": "'Soft ooze' suggests mud, but 'soft' is a musical instruction and 'ooze' is a verb.",
+     "definitionFit": "Both mean to leak out slowly, as damp does through a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -199,6 +779,83 @@
    "clue": {
     "text": "Stain for microscope work still, you might almost say, in favour in crude form of copier",
     "enumeration": "12"
+   },
+   "solution": "PICROCARMINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stain for microscope work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 65,
+       "pick": 2,
+       "note": "in places one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crude form of",
+         "at": 68,
+         "note": "a crude form is a rough version, so the letters are roughly rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "copier",
+         "at": 82
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "homophone",
+         "spelt": "CARM",
+         "indicators": [
+          {
+           "text": "you might almost say",
+           "at": 33,
+           "note": "what you might say is judged by the ear, and almost admits the match is approximate"
+          }
+         ],
+         "parts": [
+          {
+           "words": "still",
+           "at": 26,
+           "gives": "CALM",
+           "note": "still, as of the sea, means calm"
+          }
+         ]
+        },
+        {
+         "words": "in favour",
+         "at": 55,
+         "gives": "IN",
+         "note": "to be in is to be fashionable or in favour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smudge spoils laboratory work in a primitive photocopying machine.",
+     "walkthrough": "'Still' is an adjective here, not an adverb, and 'almost' warns that the two words sound alike only in accents that do not sound the R.",
+     "definitionFit": "This is a carmine dye mixed with picric acid, used to colour tissue on slides."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -212,6 +869,58 @@
    "clue": {
     "text": "Dad's in extremes of embarrassment — he used to know the mysteries",
     "enumeration": "5"
+   },
+   "solution": "EPOPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he used to know the mysteries",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in places one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "extremes of",
+         "at": 9,
+         "note": "the extremes of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "embarrassment",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "Dad's",
+       "at": 0,
+       "gives": "POP",
+       "note": "pop is a familiar word for dad, and the 's is short for 'is'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father is mortified, having once been wise about life's secrets.",
+     "walkthrough": "The mysteries are the secret religious rites held at Eleusis in ancient Greece.",
+     "definitionFit": "In ancient Greece this was a person fully initiated into the Eleusinian rites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mysteries"
+    }
    }
   },
   {
@@ -225,6 +934,48 @@
    "clue": {
     "text": "Hold forth and scold somebody — there's nothing to it, at first",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold forth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 55,
+       "note": "at first says that this piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 40,
+       "gives": "O",
+       "note": "nothing is zero, written as the figure that looks like a letter"
+      },
+      {
+       "words": "scold somebody",
+       "at": 15,
+       "gives": "RATE",
+       "note": "to rate someone is an old word for telling them off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lecturing and telling a person off seems easy to begin with.",
+     "walkthrough": "'There's nothing to it' reads as 'it is easy', but the nothing is a real piece to be put in place.",
+     "definitionFit": "Both mean to make a speech, especially a long or pompous one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -238,6 +989,53 @@
    "clue": {
     "text": "A bad-tempered person makes the Queen move back",
     "enumeration": "4"
+   },
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bad-tempered person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 43,
+       "note": "back tells you to read the letters from last to first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the Queen",
+         "at": 28,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, Queen when the puzzle appeared"
+        },
+        {
+         "words": "move",
+         "at": 38,
+         "gives": "GO",
+         "note": "to go is to move"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy individual forces Her Majesty to retreat.",
+     "walkthrough": "'Move back' looks like one action, but the two words have separate jobs.",
+     "definitionFit": "The man-eating giant of fairy tales lends the name to anyone fierce or cruel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -251,6 +1049,35 @@
    "clue": {
     "text": "Driving mist is torture — would lead to crash before",
     "enumeration": "4"
+   },
+   "solution": "RACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Driving mist",
+      "at": 0,
+      "meaning": "a word for cloud or mist blown along by the wind"
+     },
+     {
+      "text": "torture",
+      "at": 16,
+      "meaning": "to torment, as on the old instrument that stretched its victims"
+     },
+     {
+      "text": "crash before",
+      "at": 40,
+      "meaning": "before points to an obsolete sense, a crash or destruction, as in the phrase that ends 'and ruin'"
+     }
+    ],
+    "explanation": {
+     "surface": "A motorist finds fog agonising, and it would earlier have caused an accident.",
+     "walkthrough": "'Driving' describes mist driven by the wind, not a motorist; 'before' marks the last sense as one no longer in use.",
+     "definitionFit": "Wind-blown cloud, tormenting by stretching, and an obsolete word for a smash all share one spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Driving"
+    }
    }
   },
   {
@@ -264,6 +1091,52 @@
    "clue": {
     "text": "Very good thing, in a way, for a pop star",
     "enumeration": "7"
+   },
+   "solution": "SONGHIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very good thing, in a way, for a pop star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very good",
+       "at": 0,
+       "gives": "SO",
+       "note": "so is an old exclamation meaning very good, very well"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "in a way",
+         "at": 17,
+         "note": "in a way means after a fashion, so the letters are fashioned differently"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is rather beneficial to a chart performer.",
+     "walkthrough": "The whole clue describes the answer, while its opening words also carry the wordplay.",
+     "definitionFit": "A tune that sells hugely is just what a chart performer wants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -277,6 +1150,65 @@
    "clue": {
     "text": "It's retracted and thrust back in a canter",
     "enumeration": "5"
+   },
+   "solution": "TITUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a canter",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retracted",
+         "at": 5,
+         "note": "retracted means drawn back, so this piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's",
+         "at": 0,
+         "gives": "IT",
+         "note": "the clue's own word 'it', with 's short for 'is'"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 26,
+         "note": "back tells you to read this piece from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thrust",
+         "at": 19,
+         "gives": "PUT",
+         "note": "to thrust something somewhere is to put it there forcefully"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse's nose is pulled in and pushed out again at an easy gallop.",
+     "walkthrough": "'Thrust back' looks like one action; only 'thrust' is a piece.",
+     "definitionFit": "An old word, also a verb, for a horse's lively prancing or easy gallop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thrust"
+    }
    }
   },
   {
@@ -290,6 +1222,63 @@
    "clue": {
     "text": "Strut in lifts over back of door",
     "enumeration": "4"
+   },
+   "solution": "SPUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 15,
+         "note": "over means turned over, so this piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lifts",
+         "at": 9,
+         "gives": "UPS",
+         "note": "to up something is to raise it, so ups means lifts"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "back of",
+         "at": 20,
+         "note": "the back of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody swaggers about in elevators above a rear entrance.",
+     "walkthrough": "'Strut' wants to be a way of walking; it is a supporting piece of timber or masonry.",
+     "definitionFit": "Both can be a brace or prop that supports a structure, such as a post or rafter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strut"
+    }
    }
   },
   {
@@ -303,6 +1292,53 @@
    "clue": {
     "text": "A peg to turn fish traps",
     "enumeration": "7"
+   },
+   "solution": "STENGAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A peg",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to turn",
+       "at": 6,
+       "note": "turning takes you the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fish",
+         "at": 14,
+         "gives": "HAG",
+         "note": "a hag, or hagfish, is an eel-like sea creature"
+        },
+        {
+         "words": "traps",
+         "at": 19,
+         "gives": "NETS",
+         "note": "nets are used to trap things"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pin is twisted to work devices for catching fish.",
+     "walkthrough": "This peg is a drink: British India's word for a measure of spirits. 'Fish traps' is two pieces, not one.",
+     "definitionFit": "In Malaya this was a drink of whisky and soda, from a word meaning half."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peg"
+    }
    }
   },
   {
@@ -316,6 +1352,56 @@
    "clue": {
     "text": "Driver on the subject of his crashes can be boring",
     "enumeration": "7"
+   },
+   "solution": "DRONISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boring",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Driver",
+       "at": 0,
+       "gives": "DR",
+       "note": "DR is an abbreviation for driver"
+      },
+      {
+       "words": "on the subject of",
+       "at": 7,
+       "gives": "ON",
+       "note": "on can mean about, as in a book on gardening"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashes",
+         "at": 29,
+         "note": "a crash leaves things smashed up, so the letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist who keeps talking about his accidents gets tedious.",
+     "definitionFit": "Like someone who talks in a dull monotone, or like an idle male bee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crashes"
+    }
    }
   },
   {
@@ -329,6 +1415,41 @@
    "clue": {
     "text": "Take too much — and revive",
     "enumeration": "7"
+   },
+   "solution": "RECOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revive",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "REC",
+       "note": "rec is an abbreviation for recipe, Latin for 'take', the word that began a doctor's prescription"
+      },
+      {
+       "words": "too much",
+       "at": 5,
+       "gives": "OVER",
+       "note": "over means in excess, more than is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody overindulges and then comes round.",
+     "walkthrough": "'Recipe' was at first an instruction to the patient, which is why its abbreviation can stand for 'take'.",
+     "definitionFit": "To get better or regain consciousness after an illness or faint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -342,6 +1463,40 @@
    "clue": {
     "text": "Talent in drama from Japan and America",
     "enumeration": "4"
+   },
+   "solution": "NOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drama from Japan",
+       "at": 10,
+       "gives": "NO",
+       "note": "no, also spelt noh, is the traditional masked drama of Japan"
+      },
+      {
+       "words": "America",
+       "at": 31,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gifted actors appear in plays from two countries.",
+     "definitionFit": "Both can mean natural mental ability; the answer is a Greek word for intellect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drama"
+    }
    }
   },
   {
@@ -355,6 +1510,57 @@
    "clue": {
     "text": "Greek character in eccentric code of 2nd-century heretics",
     "enumeration": "7"
+   },
+   "solution": "DOCETAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "2nd-century heretics",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 19,
+         "note": "eccentric means odd or off centre, so the letters are oddly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "code",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "ETA",
+       "note": "eta is a letter of the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd Greek follows the strange rules of an ancient unorthodox sect.",
+     "definitionFit": "These early Christians held that Christ's body was only an appearance, a view condemned by the Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -368,6 +1574,47 @@
    "clue": {
     "text": "Old charm ring (double one)",
     "enumeration": "4"
+   },
+   "solution": "OBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old charm",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ring",
+       "at": 10,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of a letter"
+      },
+      {
+       "words": "double",
+       "at": 16,
+       "gives": "BI",
+       "note": "bi- is a prefix meaning double or two"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique trinket is a ring, in fact a pair of them.",
+     "walkthrough": "'Double one' looks like a pair of ones, but the two words are separate pieces.",
+     "definitionFit": "This is an old spelling of obeah, West Indian witchcraft and a fetish or spell used in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
    }
   },
   {
@@ -381,6 +1628,60 @@
    "clue": {
     "text": "It's on watch, round end of fob",
     "enumeration": "6"
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's on watch, round end of fob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 15,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on watch",
+       "at": 5,
+       "gives": "ALERT",
+       "note": "someone on watch is alert"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 21,
+         "note": "the end of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fob",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is attached to a pocket timepiece.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: first the watch is a timepiece, then it is a sentry's duty.",
+     "definitionFit": "A short watch chain, named after Queen Victoria's husband, which hangs from the timepiece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -394,6 +1695,48 @@
    "clue": {
     "text": "Stalk and shoot by casting down in different directions",
     "enumeration": "5"
+   },
+   "solution": "STIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stalk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in places one part of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "different directions",
+       "at": 35,
+       "gives": "SE",
+       "note": "south and east are two different compass points"
+      },
+      {
+       "words": "shoot by casting down",
+       "at": 10,
+       "gives": "TIP",
+       "note": "to shoot rubbish is to tip it out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter tracks prey and fires while throwing things all over the place.",
+     "walkthrough": "'Stalk and shoot' suggests deer hunting, but the stalk is botanical and the shooting is what is done with rubbish.",
+     "definitionFit": "In botany it is the stem of a mushroom or the stem-like support of a fern frond."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stalk"
+    }
    }
   },
   {
@@ -407,6 +1750,48 @@
    "clue": {
     "text": "Something that sticks around gold tooth",
     "enumeration": "5"
+   },
+   "solution": "IVORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tooth",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 22,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something that sticks",
+       "at": 0,
+       "gives": "IVY",
+       "note": "ivy is a climbing plant that clings to walls"
+      },
+      {
+       "words": "gold",
+       "at": 29,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Food or glue clings to an expensive piece of dental work.",
+     "walkthrough": "'Gold tooth' reads as one object, but the two words belong to different parts of the clue.",
+     "definitionFit": "Slang uses the name of the tusk material for one of the things you chew with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gold"
+    }
    }
   },
   {
@@ -420,6 +1805,58 @@
    "clue": {
     "text": "Charge in America brought against liberal after bill …",
     "enumeration": "7"
+   },
+   "solution": "ACCUSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 42,
+       "note": "after says that what is named earlier in the clue follows this piece"
+      },
+      {
+       "text": "brought against",
+       "at": 18,
+       "note": "brought against means set next to, so two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bill",
+       "at": 48,
+       "gives": "ACC",
+       "note": "acc is an abbreviation for account, which is a bill"
+      },
+      {
+       "words": "America",
+       "at": 10,
+       "gives": "USA",
+       "note": "USA is the abbreviation for the United States of America"
+      },
+      {
+       "words": "liberal",
+       "at": 34,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American politician faces prosecution once legislation is passed.",
+     "walkthrough": "The bill is one to be paid, not one before Congress.",
+     "definitionFit": "To charge someone is to say formally that they did wrong, and this is the noun for doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -433,6 +1870,43 @@
    "clue": {
     "text": "Some Like It Hot — has some terrific acting",
     "enumeration": "5"
+   },
+   "solution": "CACTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some Like It Hot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 23,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terrific acting",
+       "at": 28,
+       "gives": "CACTI",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Billy Wilder's film comedy with Marilyn Monroe is full of splendid performances.",
+     "walkthrough": "The film title is to be read as a plain statement about things that enjoy heat.",
+     "definitionFit": "Desert plants are among the things that thrive in high temperatures."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hot"
+    }
    }
   },
   {
@@ -446,6 +1920,55 @@
    "clue": {
     "text": "One needs areas of ground to reverse with a caravan",
     "enumeration": "5"
+   },
+   "solution": "SERAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One needs areas of ground to reverse with a caravan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to reverse",
+       "at": 26,
+       "note": "to reverse is to go backwards, and so do the letters"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "one is written as the Roman numeral"
+        },
+        {
+         "words": "areas of ground",
+         "at": 10,
+         "gives": "ARES",
+         "note": "an are is a metric unit of land, a hundred square metres"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A motorist towing a holiday home wants plenty of space to back up.",
+     "walkthrough": "The caravan is a company of desert travellers, not a holiday home on wheels, and the whole clue hints at the place.",
+     "definitionFit": "An eastern inn with a large courtyard where travelling companies and their camels rest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "caravan"
+    }
    }
   },
   {
@@ -459,6 +1982,47 @@
    "clue": {
     "text": "Your doctor will squeeze that, making you catch your breath",
     "enumeration": "4"
+   },
+   "solution": "GASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "catch your breath",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will squeeze",
+       "at": 12,
+       "note": "to squeeze something is to press it from both sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Your doctor",
+       "at": 0,
+       "gives": "GP",
+       "note": "a GP is a general practitioner, a British family doctor"
+      },
+      {
+       "words": "that",
+       "at": 25,
+       "gives": "AS",
+       "note": "as can mean that, in dialect: 'I don't know as I do'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician presses a tender spot and makes you wince.",
+     "definitionFit": "To draw in air sharply, from shock or pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -472,6 +2036,48 @@
    "clue": {
     "text": "… old fashioned fuss following him in some places results in ruin",
     "enumeration": "4"
+   },
+   "solution": "UNDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruin",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "following says that one piece comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "him in some places",
+       "at": 31,
+       "gives": "UN",
+       "note": "un is a dialect form of 'him'"
+      },
+      {
+       "words": "old fashioned fuss",
+       "at": 2,
+       "gives": "DO",
+       "note": "do is an old word for a fuss or ado"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outdated bother that trails a man about ends in disaster.",
+     "walkthrough": "'In some places' does not say where he goes: it marks a regional word.",
+     "definitionFit": "To bring someone to disaster or downfall, as a fatal flaw does to a tragic hero."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "places"
+    }
    }
   },
   {
@@ -485,6 +2091,40 @@
    "clue": {
     "text": "Fish may have deserted one",
     "enumeration": "4"
+   },
+   "solution": "DACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "deserted",
+       "at": 14,
+       "gives": "D",
+       "note": "d is an abbreviation for deserted, used in army records"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "ACE",
+       "note": "an ace is the one in cards or dice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely angler's catch may have abandoned him.",
+     "definitionFit": "A small freshwater swimmer of the carp family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deserted"
+    }
    }
   },
   {
@@ -498,6 +2138,39 @@
    "clue": {
     "text": "A local crowd has to get in",
     "enumeration": "5"
+   },
+   "solution": "AMONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "local crowd",
+       "at": 2,
+       "gives": "MONG",
+       "note": "local marks a dialect word: mong is an old regional word for a crowd or mixture"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from the neighbourhood must be let through the door.",
+     "walkthrough": "The definition is just the tiny last word; 'get in' only pretends to be a phrase.",
+     "definitionFit": "Both are prepositions meaning surrounded by, as in 'in the crowd'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "local"
+    }
    }
   },
   {
@@ -511,6 +2184,45 @@
    "clue": {
     "text": "Shortened form of challenge in a fencing position",
     "enumeration": "5"
+   },
+   "solution": "CARTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fencing position",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Shortened form of",
+       "at": 0,
+       "note": "a shortened form of a word has lost its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "challenge",
+       "at": 18,
+       "gives": "CARTEL",
+       "note": "a cartel was once a written challenge to a duel"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swordsman gives a brief version of his dare while on guard.",
+     "walkthrough": "The old sense of 'cartel', a letter of defiance, has nothing to do with business.",
+     "definitionFit": "In swordsmanship this is another spelling of quart, one of the standard parries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "challenge"
+    }
    }
   },
   {
@@ -524,6 +2236,68 @@
    "clue": {
     "text": "Like some missiles of USA Carter deployed to hem in invasion source",
     "enumeration": "12"
+   },
+   "solution": "SURFACETOAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like some missiles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to hem in",
+       "at": 42,
+       "note": "to hem in is to enclose, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "deployed",
+         "at": 33,
+         "note": "deployed means spread out into new positions, as these letters are"
+        }
+       ],
+       "parts": [
+        {
+         "words": "of USA Carter",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "source",
+         "at": 61,
+         "note": "the source of a word is where it starts, its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "invasion",
+         "at": 52
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "President Carter's American weapons are positioned to contain the origin of an attack.",
+     "walkthrough": "Jimmy Carter was US President when the puzzle appeared, which makes the fodder look like news.",
+     "definitionFit": "This describes a weapon fired from the ground at aircraft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carter"
+    }
    }
   },
   {
@@ -537,6 +2311,30 @@
    "clue": {
     "text": "This is a butterfly, mind!",
     "enumeration": "6"
+   },
+   "solution": "PSYCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a butterfly",
+      "at": 8,
+      "meaning": "in Greek the word meant this insect, and it is also used of certain moths and butterflies"
+     },
+     {
+      "text": "mind",
+      "at": 21,
+      "meaning": "the noun: the soul, spirit or mental self"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody points out an insect and insists on it.",
+     "walkthrough": "'Mind!' sounds like a warning or an afterthought; it is a noun and a second definition.",
+     "definitionFit": "The Greek word covered both the winged insect and the soul, and English uses it for the mental self."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mind"
+    }
    }
   },
   {
@@ -550,6 +2348,47 @@
    "clue": {
     "text": "Ancient Briton roughly existing in a hole",
     "enumeration": "4"
+   },
+   "solution": "PICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient Briton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "existing in",
+       "at": 23,
+       "note": "existing in means being inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hole",
+       "at": 35,
+       "gives": "PIT",
+       "note": "a pit is a hole in the ground"
+      },
+      {
+       "words": "roughly",
+       "at": 15,
+       "gives": "C",
+       "note": "c is short for circa, meaning about or roughly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prehistoric native lives in primitive fashion in a cave.",
+     "definitionFit": "One of a people who lived in what is now northern Scotland in Roman times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roughly"
+    }
    }
   }
  ]
