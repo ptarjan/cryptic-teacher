@@ -536,7 +536,11 @@ check("a side the grid has not, and a side with nothing on it, are refused by th
 check("edge labels on a round grid are flagged",
       "board" in str(pi.edge_faults({**LISTED, "board": {"shape": "round"}, "edgeLabels": NESW})))
 # A page that prints no entry numbers, and so names no square by one.
-check("a grid may print no numbers", shape_faults(noNumbers=True) == ([], []))
+# LISTED without the numbers it prints, which `noNumbers` says a page has none of
+UNNUMBERED = {k: v for k, v in LISTED.items() if k != "squareLabels"}
+unnumbered = []
+pi.check_extra_cells({**UNNUMBERED, "noNumbers": True}, unnumbered)
+check("a grid may print no numbers", unnumbered == [] and shape_faults(noNumbers=True)[1] == [])
 check("but not beside printed names", "`noNumbers`" in str(shape_faults(noNumbers=True, squareLabels=[[""] * 4] * 4)[0]))
 # A letter printed in a square of no light, which bars shut in on every side or not.
 BOXED = {"id": "boxed-1", "dimensions": {"cols": 3, "rows": 3}, "marked": [{"x": 1, "y": 1, "text": "A"}],
