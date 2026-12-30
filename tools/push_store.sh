@@ -20,12 +20,12 @@ whole_history() {
   done <"$common/shallow"
 }
 
-own="" from=origin to=origin
+own="" pull_url=origin push_url=origin
 # open_store: set the folder up. $CUTOFF, when set, is the seconds a git of `remote` may take.
 open_store() {
   local seen
   [ -d "$common/worktrees" ] && whole_history || return 0
-  from=$(git remote get-url origin) && to=$(git remote get-url --push origin) || return 1
+  pull_url=$(git remote get-url origin) && push_url=$(git remote get-url --push origin) || return 1
   own=$(git rev-parse --path-format=absolute --git-path push-store) || return 1
   [ -f "$own/HEAD" ] || git init -q --bare --template= "$own" >&2 || return 1
   # Fetches start from what the clone already has of master.
@@ -51,7 +51,7 @@ remote() {
 fetch_master() {
   local got
   if [ -n "$own" ]; then
-    got=$(remote fetch-pack -q --thin --no-progress "$from" refs/heads/master) || return
+    got=$(remote fetch-pack -q --thin --no-progress "$pull_url" refs/heads/master) || return
     onto=$(awk '$2 == "refs/heads/master" {print $1}' <<<"$got")
     [ -n "$onto" ] && REF_DIR=$own with_refs remote update-ref refs/heads/master "$onto" >&2
   else

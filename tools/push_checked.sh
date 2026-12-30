@@ -193,7 +193,7 @@ one_try() {
   lap; times="$times, fold $took"
   why="push rejected"
   seen=$(git rev-parse -q --verify refs/remotes/origin/master)
-  remote push -q "$to" "$out:refs/heads/master" >&2; rc=$?
+  remote push -q "$push_url" "$out:refs/heads/master" >&2; rc=$?
   lap; times="$times, push $took"
   [ "$rc" = 0 ] || { refused_on=$onto; times="$times, rejected"; }
   echo "push_checked: try $n of $tries: $times" >&2

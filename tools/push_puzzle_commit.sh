@@ -440,7 +440,7 @@ publish() {
     return 2
   fi
   seen=$(git rev-parse -q --verify refs/remotes/origin/master)
-  out=$(net_git push -q --no-verify "${with[@]:0:2}" "$to" "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
+  out=$(net_git push -q --no-verify "${with[@]:0:2}" "$push_url" "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
   exec 7>&-
   lap; times="$times, push $took"
   if [ "$rc" = 0 ]; then
