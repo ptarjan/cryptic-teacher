@@ -2,7 +2,9 @@
 """File the pages whose clues readers typed off the picture whole.
 
 --readings DIR holds one folder a reader (its name goes in the evidence: name it for the model), each with
-    <id>.txt       the clues, "A 1 the clue (5)" a line, {?} for what cannot be read, CUT where the picture is cut
+    <id>.txt       the clues, "A 1 the clue (5)" a line, {?} for what cannot be read, CUT where the picture is cut: "CUT D 14" for a
+                   clue its edge clips. Such a page is refused unless two closer looks (--looks) read each clue so named whole and
+                   alike, words and count, and no other reading says otherwise; they are then filed from the looks (uncut)
     <id>.grid      the grid's rows: Telegraph and Sunday Times, '.' a light's cell, '#' a block; Mephisto and Listener, one
                    character a cell, 'r' a bar on its right, 'b' below, '+' both, '.' neither, '#' a block
     (a folder with a page's .grid and no .txt reads its grid alone, a Telegraph's, Sunday Times's or Canberra's)
@@ -214,6 +216,66 @@ def looks_marked(looks, folder, stem):
     alone = {d.name: d for d in sorted(folder.iterdir())
              if any((d / f"{stem}{end}").exists() for end in (".marks", ".loose", ".note.txt"))} if folder else {}
     return {**alone, **(looks or {})}
+
+
+#: A line that says only which clues the picture cut: "CUT D 52", "CUT A 3, D 14". One with any other word names no clue.
+CUT_CLUES = re.compile(r"CUT:?((?:(?:\s*,)?\s+[AD] \d{1,2})+)\s*")
+
+
+def cut_lights(path):
+    """The lights the CUT lines of a reader's file name, set() where it has none; None where one names no light (CUT_CLUES)."""
+    out = set()
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
+        if line.startswith("CUT"):
+            if not (m := CUT_CLUES.fullmatch(line)):
+                return None
+            out |= {f"{int(n)}-{'across' if way == 'A' else 'down'}" for way, n in re.findall(r"([AD]) (\d+)", m[1])}
+    return out
+
+
+def looked_whole(light, looks, typings):
+    """Whether two closer looks or more (`looks`, [{light: (text, count)}]) read the clue of `light` whole and alike, words
+    and count, and nothing read whole says otherwise: no other look, and none of `typings`, the files that do not call it
+    cut. A look with no count is whole only where the page prints none, as no typed clue has one."""
+    whole = lambda v: v and v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")
+    seen = [v for look in looks if whole(v := look.get(light))]
+    counted = any(n for of in (*looks, *typings) for _, n in of.values())
+    alike = lambda v: v[1] == seen[0][1] and same_words(v[0], seen[0][0])
+    return (len(seen) > 1 and bool(seen[0][1] or not counted) and all(map(alike, seen))
+            and all(alike(v) for t in typings if whole(v := t.get(light))))
+
+
+def uncut(folders, looks, stem, into):
+    """`folders` ({reader: folder}) with each file of page `stem` that the picture's edge cut (CUT lines) made a reading
+    again, where looked_whole() holds for every clue it calls cut: a copy under `into` without those lines and without its
+    own typing of those clues, so that they are filed from the looks and never from the clipped picture. A file with one
+    clue not so read, or a CUT line naming none, stays as typed, and typed_clues refuses it."""
+    cut = {name: cut_lights(folder / f"{stem}.txt") for name, folder in folders.items()}
+    if not any(cut.values()):
+        return folders
+    seen = [held_copies.typed_clues([folder / f"{stem}.txt"])[0] or {} for folder in looks.values() if (folder / f"{stem}.txt").exists()]
+    out, typed = dict(folders), {}
+    for name, folder in folders.items():  # a cut file's own lines, but for those it calls cut
+        path = folder / f"{stem}.txt"
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        kept = [line for line in lines if not line.startswith("CUT") and not (
+            (m := held_copies.TYPED.match(held_copies.apart(line)))
+            and f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}" in (cut[name] or ()))]
+        typed[name] = kept
+    with tempfile.TemporaryDirectory() as tmp:
+        said = {}
+        for k, (name, kept) in enumerate(typed.items()):
+            (one := Path(tmp) / f"{k}.txt").write_text("\n".join(kept) + "\n", encoding="utf-8")
+            said[name] = held_copies.typed_clues([one])[0] or {}
+    for name, lights in cut.items():
+        if lights and not set(held_copies.typed_twice(folders[name] / f"{stem}.txt")) & lights \
+                and all(looked_whole(light, seen, list(said.values())) for light in lights):
+            out[name] = into / str(name)
+            out[name].mkdir(parents=True, exist_ok=True)
+            for path in folders[name].glob(f"{stem}.*"):
+                (out[name] / path.name).write_bytes(path.read_bytes())
+            (out[name] / f"{stem}.txt").write_text("\n".join(typed[name]) + "\n", encoding="utf-8")
+    return out
 
 
 def unread_beside(folder, stem=None):
@@ -4860,16 +4922,25 @@ def headed_as(gm, row, text, looked=False):
     return None
 
 
+def reads_concise(gjr, run, lists):
+    """Whether a list of clues off the page is as short in the word as the Concise's, by page_lists' own bar. page_lists
+    asks it of a whole column only, and leaves a scrap of one ("5 ..., 52 Owl's call (4)") among the cryptic lists."""
+    length = lambda of: sum(len(words.split()) for _, words, _ in of) / len(of)
+    longest = max((length(r) for r in (*lists[0], *lists[1]) if len(r) >= gjr.COLUMN_LEAST), default=0)
+    return length(run) < min(gjr.CONCISE_CLUE, gjr.CONCISE_RATIO * longest)
+
+
 def passed_over(gjr, light, clues, lists):
-    """Whether the page's cryptic lists print under `light`'s number a clue at least as long as the light's typed one
-    that none typed under that number is: the typing left a cryptic clue for the Concise's shorter one. The typed
-    clue's likeness to a list read as the Concise's is no proof alone: a column of short cryptic clues ("Dwarf fish
-    (5)") reads as one."""
+    """Whether the page prints under `light`'s number, in a list that does not itself read as the Concise's
+    (reads_concise), a clue at least as long as the light's typed one that none typed under that number is: the typing
+    left a cryptic clue for the Concise's shorter one. The typed clue's likeness to a list read as the Concise's is no
+    proof alone: a column of short cryptic clues ("Dwarf fish (5)") reads as one, and so does a cryptic list's end that
+    runs into the Concise's below it (Jumbo 649: "Enthusiastic cry (4)")."""
     number = int(light.split("-")[0])
     typed = [t for k, (t, _) in clues.items() if int(k.split("-")[0]) == number]
     return any(len(words.split()) >= len(clues[light][0].split())
                and all(gjr.page_match(number, t, [[(number, words, None)]])[0] < gjr.PAGE_ALIKE for t in typed)
-               for run in lists[0] for n, words, _ in run if n == number)
+               for run in lists[0] if run and not reads_concise(gjr, run, lists) for n, words, _ in run if n == number)
 
 
 def looked_number(n, how, number, printed, looked):
@@ -8508,6 +8579,7 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
+        pages[pid] = uncut(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.uncut")
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         edges = cache["shapes"].get(pid, {}).get("edgeLabels") or []

@@ -24,10 +24,9 @@ read_grid(path) returns (rows, None), each row a string of "#" (block) and
      guess. A cell whose rules a sticker hides is read from its mirror. The
      grid returned is symmetric by construction.
 
-Pure Pillow + numpy; the caller checks the result against the clue list.
+Pillow, numpy and OpenCV; the caller checks the result against the clue list.
 """
 import sys
-from collections import deque
 
 import numpy as np
 from PIL import Image
@@ -81,59 +80,33 @@ def otsu(gray):
     return cut if hist[:cut].any() else cut + 1
 
 
-def largest_component(ink, step=2):
-    """Bounding box (x0, y0, x1, y1) of the largest 4-connected ink patch,
-    found on a 1/step subsample (rules are thicker than step pixels)."""
-    small = ink[::step, ::step]
-    h, w = small.shape
-    seen = np.zeros_like(small, dtype=bool)
-    best, box = 0, None
-    ys, xs = np.nonzero(small)
-    for y0, x0 in zip(ys.tolist(), xs.tolist()):
-        if seen[y0, x0]:
-            continue
-        seen[y0, x0] = True
-        q, n = deque([(y0, x0)]), 0
-        bx0 = bx1 = x0
-        by0 = by1 = y0
-        while q:
-            y, x = q.popleft()
-            n += 1
-            bx0, bx1, by0, by1 = min(bx0, x), max(bx1, x), min(by0, y), max(by1, y)
-            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-                if 0 <= ny < h and 0 <= nx < w and small[ny, nx] and not seen[ny, nx]:
-                    seen[ny, nx] = True
-                    q.append((ny, nx))
-        if n > best:
-            best, box = n, (bx0 * step, by0 * step, bx1 * step + step, by1 * step + step)
-    return box
+def labelled(mask):
+    """`mask`'s 4-connected True patches as arrays in the order a row-by-row scan first meets them:
+    (area, left, top, width, height, sum of rows, sum of columns)."""
+    import cv2
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=4, ltype=cv2.CV_32S)
+    ys, xs = np.nonzero(mask)
+    of = labels[ys, xs]
+    first = np.zeros(count, dtype=np.int64)
+    first[of[::-1]] = np.arange(len(of) - 1, -1, -1)
+    order = 1 + np.argsort(first[1:], kind="stable")
+    rows, cols = np.bincount(of, ys, count), np.bincount(of, xs, count)
+    left, top, width, height, area = stats[order].T
+    return area, left, top, width, height, rows[order], cols[order]
 
 
 def patches(ink, step=2):
-    """[(cells, (x0, y0, x1, y1))] of every 4-connected ink patch of `ink`, the largest first (largest_component's
-    search on the same 1/step subsample; its boxes are in full pixels)."""
-    small = ink[::step, ::step]
-    h, w = small.shape
-    seen = np.zeros_like(small, dtype=bool)
-    out = []
-    ys, xs = np.nonzero(small)
-    for y0, x0 in zip(ys.tolist(), xs.tolist()):
-        if seen[y0, x0]:
-            continue
-        seen[y0, x0] = True
-        q, n = deque([(y0, x0)]), 0
-        bx0 = bx1 = x0
-        by0 = by1 = y0
-        while q:
-            y, x = q.popleft()
-            n += 1
-            bx0, bx1, by0, by1 = min(bx0, x), max(bx1, x), min(by0, y), max(by1, y)
-            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-                if 0 <= ny < h and 0 <= nx < w and small[ny, nx] and not seen[ny, nx]:
-                    seen[ny, nx] = True
-                    q.append((ny, nx))
-        out.append((n, (bx0 * step, by0 * step, bx1 * step + step, by1 * step + step)))
+    """[(cells, (x0, y0, x1, y1))] of every 4-connected ink patch of `ink`, the largest first, found on a 1/step
+    subsample (rules are thicker than step pixels); the boxes are in full pixels."""
+    area, left, top, width, height, _, _ = (v.tolist() for v in labelled(ink[::step, ::step]))
+    out = [(n, (x * step, y * step, (x + w) * step, (y + h) * step)) for n, x, y, w, h in zip(area, left, top, width, height)]
     return sorted(out, key=lambda p: -p[0])
+
+
+def largest_component(ink, step=2):
+    """Bounding box (x0, y0, x1, y1) of the largest of `ink`'s patches, None without ink."""
+    found = patches(ink, step)
+    return found[0][1] if found else None
 
 
 def whole_ink(ink, least=8):
@@ -159,29 +132,9 @@ def pooled(ink, step=2):
 def components(mask):
     """[(area, cy, cx, height, width, top, left)] of the 4-connected True
     patches."""
-    h, w = mask.shape
-    seen = np.zeros_like(mask, dtype=bool)
-    out = []
-    ys, xs = np.nonzero(mask)
-    for y0, x0 in zip(ys.tolist(), xs.tolist()):
-        if seen[y0, x0]:
-            continue
-        seen[y0, x0] = True
-        q, n, sy, sx = deque([(y0, x0)]), 0, 0, 0
-        by0 = by1 = y0
-        bx0 = bx1 = x0
-        while q:
-            y, x = q.popleft()
-            n += 1
-            sy += y
-            sx += x
-            by0, by1, bx0, bx1 = min(by0, y), max(by1, y), min(bx0, x), max(bx1, x)
-            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
-                    seen[ny, nx] = True
-                    q.append((ny, nx))
-        out.append((n, sy / n, sx / n, by1 - by0 + 1, bx1 - bx0 + 1, by0, bx0))
-    return out
+    area, left, top, width, height, rows, cols = (v.tolist() for v in labelled(mask))
+    return [(n, int(sy) / n, int(sx) / n, h, w, y, x)
+            for n, x, y, w, h, sy, sx in zip(area, left, top, width, height, rows, cols)]
 
 
 def steps(pos):

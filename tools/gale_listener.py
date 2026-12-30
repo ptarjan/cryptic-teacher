@@ -398,8 +398,9 @@ def page_words(img, key):
     """[(x0, y0, x1, y1, text)] the fine-tuned Tesseract reads over the
     whole page at its own size, to find the title and the clue lists; cached."""
     path = OCR_CACHE / f"{key}.page.{ocr_clues.reader_key('times')}.json"
-    if path.exists():
-        return [tuple(w) for w in json.loads(path.read_text())]
+    kept = read_json(path)  # None: not read yet, or left empty by a power cut
+    if kept is not None:
+        return [tuple(w) for w in kept]
     words = tesseract_safe(img.convert("RGB"), ocr_clues.TESS_MODELS["times"])
     path.parent.mkdir(parents=True, exist_ok=True)
     write_whole(path, json.dumps(words))
@@ -2514,7 +2515,7 @@ def times_block(img, key, cut=None, words=None):
             draw.rectangle((m[0] - x0, m[1] - y0, m[2] - x0, m[3] - y0), fill="white")
     ck = image_key(crop)
     path = OCR_CACHE / f"{ck}.page.{ocr_clues.reader_key('times')}.json"
-    if not path.exists():
+    if read_json(path) is None:
         path.parent.mkdir(parents=True, exist_ok=True)
         write_whole(path, json.dumps([(a - x0, b - y0, c - x0, d - y0, t) for a, b, c, d, t in words
                                       if x0 <= a and c <= x1 and y0 <= b and d <= y1 and not any(
@@ -2577,8 +2578,9 @@ def read_page(img, key, lengths=None, keep=None):
     words = {"page": located}
     for which in ocr_clues.READERS:
         path = OCR_CACHE / f"{key}.{'-'.join(map(str, box))}.{ocr_clues.reader_key(which)}.json"
-        if path.exists():
-            words[which] = figures([tuple(w) for w in json.loads(path.read_text())])
+        kept = read_json(path)
+        if kept is not None:
+            words[which] = figures([tuple(w) for w in kept])
             continue
         got = []
         for b in bands(box, located):
@@ -2751,8 +2753,9 @@ def read_box(img, key, box, which):
     """[(x0, y0, x1, y1, text)] reader `which` reads in `box` of the page,
     in page coordinates; cached in OCR_CACHE by the box."""
     path = OCR_CACHE / f"{key}.{'-'.join(map(str, box))}.{ocr_clues.reader_key(which)}.json"
-    if path.exists():
-        return [tuple(w) for w in json.loads(path.read_text())]
+    kept = read_json(path)  # None: not read yet, or left empty by a power cut
+    if kept is not None:
+        return [tuple(w) for w in kept]
     got = [(x0 + box[0], y0 + box[1], x1 + box[0], y1 + box[1], t)
            for x0, y0, x1, y1, t in read_words_safe(img.crop(box), which)]
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -2870,8 +2873,9 @@ def greek_box(img, key, box):
     one line (psm 7: over a looser crop it reads the neighbouring lines'
     edges as words), in page coordinates; cached in OCR_CACHE by the box."""
     path = OCR_CACHE / f"{key}.{'-'.join(map(str, box))}.{GREEK}.json"
-    if path.exists():
-        return [tuple(w) for w in json.loads(path.read_text())]
+    kept = read_json(path)  # None: not read yet, or left empty by a power cut
+    if kept is not None:
+        return [tuple(w) for w in kept]
     crop = img.crop(box).convert("RGB")
     if not crop.width or not crop.height:
         return []  # a box with no area (1607's, a word's box clipped off the page): nothing to read

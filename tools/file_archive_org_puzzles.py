@@ -321,8 +321,8 @@ from fa_page import (  # moved there; every name stays this module's too
     number_value, numbers_joined, offset_under, opening_numbers, order_placed, otsu_cut, overhang, overhang_deep,
     parse_text, past_last_edge, pitch_even, printed_heading, quarter_bands_rise, quarter_descents, quarter_gutters,
     quarter_lead, quarter_rising, quick_set, read_cache, reader_rows, right_foreign, route_note, row_next,
-    rule_residue, rule_runs, ruled_apart, run_on_foot, run_on_only, sides_columns, sized_for, small_grid, solo_cut,
-    solo_numbers, spaced, split_across, squared, stops, stray_runs, strip_over, sunday_lead_best, sunday_left,
+    rule_residue, rule_runs, ruled_apart, run_on_clues, run_on_foot, run_on_head,
+    run_on_only, run_on_text_cut, sides_columns, sized_for, small_grid, solo_cut, solo_numbers, spaced, split_across, squared, stops, stray_runs, strip_over, sunday_lead_best, sunday_left,
     sunday_notice_end, sunday_notice_line, sunday_single_laid, suntel_foot, tail_spliced, tele_left_due,
     tele_left_edge, tidied_lines, tidy, title_left, title_quarters, trimmed_lead, under_solution, under_three,
     under_unglued, unread_numbers, vlm_four, vlm_note_cut, wide_over, wide_shaped, widen_right, window_feet,
@@ -14754,6 +14754,11 @@ def readers_of(key):
         except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
             pass
         readers.append(windows)
+    # RUN_ON_FOOT, as the page's reading cuts it: one reader's run-on heading cuts every reader's words (one splits its lines).
+    foot = run_on_foot([[w] for windows in readers for _, ws in windows for w in ws])
+    if foot is not None:
+        readers = [[(right, kept) for right, ws in windows for kept in [[w for w in ws if w[1] < foot]] if kept]
+                   for windows in readers]
     return readers
 
 
@@ -19231,7 +19236,8 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
     ring_first = False  # RING_FIRST: set where the ringed window is queued ahead of this window's VLM asks
     every = lines + [ws for r in rapid.values() for ws in r]
     # RUN_ON_FOOT: a Quick set run on under the cryptic's columns is no part of them: every reader's words from it down are left out.
-    quick_foot = run_on_foot(every, gbox) if paper.key == "galesundaytelegraph" else None
+    # The rule is the page's layout (a second list of a direction the column already has), the same on every paper.
+    quick_foot = run_on_foot(every, gbox)
     if quick_foot is None:
         # QUICK_FOOT: a Quick set under the cryptic's lists, or under its grid, on any paper.
         quick_foot = quick_caption_foot(lines, *rapid.values(), grid_foot=gbox and gbox[3])
@@ -19713,7 +19719,9 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         if heading == "prize" and filing_series(paper) != GALE_INDY_SUNDAY.series:
             return refuse(verdict, "prize-heading", "the page's heading is the Prize Crossword's, not the Beelzebub's"), None
     # The daily Independent's too: 26 Feb 1991 prints only "CONCISE CROSSWORD No. 1362", cited as that day's number.
-    if paper.key == GALE_INDEPENDENT.key and ios_heading_kind(d, hit, over=True) == "concise":
+    # A Prize item's page prints both side by side, under one number (18 Jan 2015: "The Concise Crossword By Eimi No 1300" left
+    # of "The Prize Crossword By Hypnos No 1,300"): the heading over the clue block says whose clues they are.
+    if paper.key in (GALE_INDEPENDENT.key, GALE_INDY_PRIZE.key) and ios_heading_kind(d, hit, over=True) == "concise":
         verdict["heading"] = "concise"
         return refuse(verdict, "quick-set", "the page's heading is the Concise Crossword's, not the cryptic's"), None
     if (sunday and quick_set(parsed)) or concise_gale(paper, parsed):
@@ -22981,7 +22989,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# light_cells stands in grid_lights, moved word for word out of reconstruct_grid: the one definition of the reach that differs.
+_SOLUTION_PINS = {# trove_grid labels its patches with OpenCV, the same patches quicker: no solution grid reads otherwise.
+                "054f60188a2e04c7": "432a5818529a9b11",
+                # light_cells stands in grid_lights, moved word for word out of reconstruct_grid: the one definition of the reach that differs.
                 "9f629ea9f865a741": "432a5818529a9b11",
                 # ios_barred.agreement is quicker, its answer the same: no solution grid reads otherwise.
                 "202bf9869140de38": "432a5818529a9b11",
@@ -24194,7 +24204,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# light_cells stands in grid_lights, word for word (_SOLUTION_PINS): no kept reading moves.
+_SOLVED_PINS = {# trove_grid labels its patches with OpenCV, the same patches quicker (_SOLUTION_PINS): no kept reading moves.
+                "bdd60bc87e1933a3": "38e723ed4569aa42",
+                # light_cells stands in grid_lights, word for word (_SOLUTION_PINS): no kept reading moves.
                 "968b4911bd6e4a1f": "38e723ed4569aa42",
                 # ios_barred.agreement is quicker (_SOLUTION_PINS): no kept reading moves.
                 "91b457d6e6fa0288": "38e723ed4569aa42",
@@ -27559,7 +27571,7 @@ def quick_text_cut(text):
             continue
         counted_ = [bool(CLUE_COUNT_WORD.search(t)) for t in lines]
         return "\n".join(lines[:at]) if QUICK_FOOT and (not at or any(counted_[:at])) and not any(counted_[at:]) else text
-    return text
+    return run_on_text_cut(text)  # a Quick set that prints its counts, run on under the column's own list
 
 
 #: The reason of a Gale Telegraph 1980-99 page refused "the ink under the title is ~480x500, not a grid" (census r302: 122 rows,
@@ -38580,7 +38592,8 @@ def quick_taken(old, puzzle):
             readings.append([tuple(w) for o in [held, *(held.get("more") or ())] for w in o.get("words") or () if len(w) == 5])
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
-    foot = quick_caption_foot(*[[[w] for w in words] for words in readings])
+    run_on = run_on_foot([[w] for words in readings for w in words])
+    foot = quick_caption_foot(*[[[w] for w in words] for words in readings]) if run_on is None else run_on
     if foot is None:
         return []
 
@@ -38591,6 +38604,13 @@ def quick_taken(old, puzzle):
         text = str(w[4])
         bare = re.sub(r"^\W*\d{1,2}(?!\d)", "", text)
         (over if w[1] < foot else under).append((letters(bare), bare != text))
+    if run_on is not None:
+        # A run-on set prints several clues a line and breaks one over two: its clues, column by column, each a whole line.
+        for words in readings:
+            left = sorted({w[0] for w in words if w[1] >= foot and run_on_head(w[4])})
+            for x, right in zip(left, left[1:] + [float("inf")]):
+                column = sorted((w for w in words if w[1] >= foot and x - 40 <= w[0] < right - 40), key=lambda w: w[1])
+                under += [(letters(t), True) for t in run_on_clues([str(w[4]) for w in column])]
 
     def printed(clue, lines):
         parts = {line for line, _ in lines if len(line) >= 3}

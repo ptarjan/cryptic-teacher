@@ -404,25 +404,64 @@ def first_clue_set(text):
 #: stand alone. QUICKIE_WORD: the "Quickie No. 1494" band over that set.
 RUN_ON_HEAD = re.compile(r"^\W*(?:ACR[O0]SS|D[O0]WN)\s*[:.;]?\s*\d{1,2}\s*[A-Za-z]", re.I)
 QUICKIE_WORD = re.compile(r"qu[il1]c?k[il1]e", re.I)
+#: A clue's count within such a line, and how many of them make it a clue set.
+RUN_ON_COUNT, RUN_ON_COUNTS = re.compile(r"[(\uff08]\s*\d"), 2
 
 
-def run_on_foot(lines, grid):
-    """The y at which a run-on Quick clue set starts in the words of `lines` ([[word]]): the highest RUN_ON_HEAD line standing
-    under a heading of its own line (CLUE_HEADING) over the same column, or the QUICKIE_WORD between the two, right of the grid.
-    None where the window holds no such line."""
+def run_on_head(text):
+    """Whether the line `text` is a run-on set's heading (RUN_ON_HEAD) and no clue's own end ("across 28 Epithet for the", "down 9
+    across (5)"): a heading opens with a capital."""
+    return bool(RUN_ON_HEAD.match(str(text))) and re.sub(r"^\W+", "", str(text))[:1].isupper()
+
+
+def heading_way(text):
+    """"A" or "D": the direction the heading `text` opens with (its first letter that can be read as one)."""
+    return re.sub(r"^\W+", "", str(text))[:1].upper()
+
+
+def run_on_foot(lines, grid=None):
+    """The y at which a run-on Quick clue set starts in the words of `lines` ([[word]]), on any paper: the highest RUN_ON_HEAD
+    line standing under a heading of its own line (CLUE_HEADING) of the SAME direction over the same column (a second list
+    claiming the first one's numbers; a cryptic's own DOWN read onto its first clue stands under an ACROSS alone), or the
+    QUICKIE_WORD between the two, right of the `grid` where its box is known. It is a clue set only where RUN_ON_COUNTS clue
+    counts stand in its column from it down: the last puzzle's solution runs on the same way ("ACROSS: 5 Total, 8 Purse", the
+    Times to 1976) and prints none. None where the window holds no such line."""
     words = [w for ws in lines for w in ws]
     heads = [w for w in words if CLUE_HEADING.match(str(w[4]).strip())]
     runs = []
     for w in words:
-        if not RUN_ON_HEAD.match(str(w[4])):
+        if not run_on_head(w[4]):
             continue
-        over = [h[3] for h in heads if w[0] <= (h[0] + h[2]) / 2 <= w[2] and h[3] < w[1]]
-        if over:
+        over = [h[3] for h in heads if w[0] <= (h[0] + h[2]) / 2 <= w[2] and h[3] < w[1] and heading_way(h[4]) == heading_way(w[4])]
+        if over and sum(len(RUN_ON_COUNT.findall(str(v[4]))) for v in words
+                        if v[1] >= w[1] and w[0] <= (v[0] + v[2]) / 2 <= w[2]) >= RUN_ON_COUNTS:
             runs.append((w[1], max(over)))
     if not runs:
         return None
     foot, head = min(runs)
-    return min([foot] + [w[1] for w in words if w[0] > grid[2] and head < w[1] < foot and QUICKIE_WORD.search(str(w[4]))])
+    return min([foot] + [w[1] for w in words if (grid is None or w[0] > grid[2]) and head < w[1] < foot and QUICKIE_WORD.search(str(w[4]))])
+
+
+def run_on_text_cut(text):
+    """`text`, one column's reply, ended at its first RUN_ON_HEAD line whose direction already has a heading of its own line over
+    it (run_on_foot's rule on a reply with no boxes), or at the QUICKIE_WORD line between the two; `text` itself otherwise."""
+    lines, seen, band = (text or "").split("\n"), set(), None
+    for at, line in enumerate(lines):
+        if CLUE_HEADING.match(line.strip()):
+            seen.add(heading_way(line))
+            band = None
+        elif seen and len(line) < 40 and QUICKIE_WORD.search(line) and band is None:
+            band = at
+        elif run_on_head(line) and heading_way(line) in seen \
+                and len(RUN_ON_COUNT.findall(" ".join(lines[at:]))) >= RUN_ON_COUNTS:
+            return "\n".join(lines[:at if band is None else band])
+    return text
+
+
+def run_on_clues(lines):
+    """The clue texts of a run-on set's `lines` ([text], one column's in print order): "DOWN: 1 Funny (8) 2 Error (4) 3" / "Swiss
+    river (6)" gives Funny, Error, Swiss river."""
+    return [m.strip() for m in re.findall(r"(?<!\d)\d{1,2}\W{0,2}\s*([A-Za-z][^()]*?)\s*\(\s*\d", " ".join(lines))]
 
 
 def sunday_left(grid, quickie=False, k=1.0):
