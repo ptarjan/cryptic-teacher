@@ -793,6 +793,42 @@ def alarms(rows, state, now):
         yield text, {"unbagged": now.isoformat(timespec="seconds")}, "sessions of a few clues each"
 
 
+def decide_cloud(kinds, dry_run, now):
+    """should_wake over each cloud series of `kinds`, each with its own memory of what the room was told."""
+    commit = code_commit()
+    for kind in sorted(kinds):
+        try:
+            state = json.loads(STATE.read_text())
+        except (OSError, ValueError):
+            state = {}
+        rows = read_ledger(kind=kind)
+        note = None
+        text, told = unpriced(rows, state)
+        if text:
+            note = {"unpriced": told}
+        else:
+            reason, facts = should_wake(rows, commit[1], (state.get("cloud") or {}).get(kind, {}), now)
+            if not reason:
+                print(f"annotate ledger: {kind}: no wake - {facts}")
+                continue
+            text = (f"Cloud hint batches cost more per hinted clue ({kind}; tools/annotate_ledger.py, rows with "
+                    f"\"batch\"): {reason}\nLast batches: {', '.join(r['batch'] for r in window(rows))}. Find what "
+                    "costs more in their usage and fix it.")
+            note = {"cloud": {**(state.get("cloud") or {}), kind: {
+                "woken": now.isoformat(timespec="seconds"), "commit": commit[1]}}}
+        if dry_run:
+            print("annotate ledger: WOULD WAKE (dry run)\n" + text)
+            continue
+        rc = wake_room.wake(text, WAKE_ROOM, quiet=False)
+        if rc:
+            print(f"annotate ledger: wake.sh exited {rc}; nothing recorded")
+            return rc
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps({**state, **note}, indent=1) + "\n")
+        print(f"annotate ledger: woke the room ({kind})")
+    return 0
+
+
 def decide(dry_run=False, now=None):
     now = now or now_utc()
     rows = read_ledger()
@@ -835,7 +871,7 @@ def decide(dry_run=False, now=None):
     STATE.write_text(json.dumps({"woken": now.isoformat(timespec="seconds"), "top": top,
                                  "reason": reason, "commit": commit[1],
                                  "slow": facts["slow"] and facts["slow"].ratio,
-                                 **{k: state[k] for k in ("unbagged", "unpriced") if k in state}}, indent=1) + "\n")
+                                 **{k: state[k] for k in ("unbagged", "unpriced", "cloud") if k in state}}, indent=1) + "\n")
     print(f"annotate ledger: woke the room ({reason})")
     return 0
 
@@ -900,6 +936,74 @@ def _record(now, since, until, dry_run, clock=None):
     return row
 
 
+# Cloud batches (tools/cloud_burn.py) write most hints and no transcript here, so their rows come from the usage
+# each batch reports (tools/burn_cloud.py `ledger` appends them). A cold solve costs more by nature, and so does a Listener: each is a series of its own,
+# judged by should_wake like the home rows.
+CLOUD_KINDS = {(False, False): "cloud", (False, True): "cloud-listener",   # {(cold, listener): the row's kind}
+               (True, False): "cloud-cold", (True, True): "cloud-cold-listener"}
+CLOUD_ADD_H = 24     # a batch whose report is older than this is no longer added
+CLOUD_SETTLE_H = 6   # a puzzle not yet landed or refused this long after its batch's report counts as delivered
+CLOUD_FIT_DAYS = 7   # the batches whose totals say what a clue of each kind costs
+
+
+def cloud_settled(b, now_s):
+    return bool(b["usage"]) and (now_s - b["at"] >= CLOUD_SETTLE_H * 3600
+                                 or all(p["outcome"] != "pending" for p in b["puzzles"].values()))
+
+
+def cloud_rows(batches, kinds, records, sha, have, now):
+    """The ledger rows of the settled batches not in `have`, oldest first: one a batch and kind.
+    `batches` as burn_cloud.batches gives them, `kinds` {batch: {pid: (cold, listener)}}.
+
+    A batch reports one total for all its runs. It is split over its kinds by the clues each attempted times what a
+    clue of that kind costs, fitted to the totals of the last CLOUD_FIT_DAYS days' batches."""
+    now_s = now.timestamp()
+    keys = list(CLOUD_KINDS)
+    fit = [(n, b) for n, b in batches.items() if kinds.get(n) and b["usd"] and now_s - b["at"] < CLOUD_FIT_DAYS * 86400]
+    seen = {k: [p["clues"] for n, b in fit for pid, p in b["puzzles"].items() if kinds[n][pid] == k and p["clues"]]
+            for k in keys}
+    mean = {k: statistics.mean(v) if v else DEFAULT_CLUES_PER_PUZZLE for k, v in seen.items()}
+
+    def attempted(name, b):
+        """{kind: clues attempted}; a run that brought nothing back attempted its kind's mean."""
+        out = dict.fromkeys(keys, 0.0)
+        for pid, p in b["puzzles"].items():
+            out[kinds[name][pid]] += p["clues"] or mean[kinds[name][pid]]
+        return out
+
+    xs = [[attempted(n, b)[k] for k in keys] for n, b in fit]
+    coef = least_squares(xs, [b["usd"] for _, b in fit], [1 / b["usd"] ** 2 for _, b in fit]) if fit else None
+    total = sum(map(sum, xs))
+    flat = sum(b["usd"] for _, b in fit) / total if total else 1.0
+    rate = {k: (coef[i] if coef else 0) or flat for i, k in enumerate(keys)}   # a kind the fit cannot price: flat
+
+    iso = lambda s: datetime.datetime.fromtimestamp(s, datetime.timezone.utc).isoformat(timespec="seconds")
+    rows = []
+    for name, b in sorted(batches.items(), key=lambda kv: kv[1]["at"] or 0):
+        if name in have or not kinds.get(name) or not cloud_settled(b, now_s) or now_s - b["at"] > CLOUD_ADD_H * 3600:
+            continue
+        share = {k: rate[k] * n for k, n in attempted(name, b).items()}
+        withheld = records.get(name) or {}
+        unpriced = sorted({u["model"] for u in b["usage"] if token_prices.price(u["model"]) is None})
+        for k in keys:
+            mine = {pid: p for pid, p in b["puzzles"].items() if kinds[name][pid] == k}
+            if not mine:
+                continue
+            landed = [pid for pid, p in mine.items() if p["outcome"] in ("landed", "pending")]
+            gained = sum(mine[pid]["clues"] - withheld.get(pid, 0) for pid in landed)
+            cost = None if b["usd"] is None else round(b["usd"] * share[k] / sum(share.values()), 4)
+            row = {"start": iso(b["sent"]), "end": iso(b["at"]), "sha": sha, "kind": CLOUD_KINDS[k], "batch": name,
+                   "sessions": len(mine), "puzzles": len(mine), "clues": gained,
+                   "clues_without": sum(p["clues"] for p in mine.values()) - gained,
+                   "lost": len(mine) - len(landed), "cost": cost,
+                   "cost_per_clue": cost / gained if cost is not None and gained else None,
+                   "turns_per_clue": None, "first_fail": None, "top_causes": [], "basis": "end"}
+            if unpriced:
+                row["unpriced"] = unpriced
+            rows.append(row)
+    return rows
+
+
 REPRICE_DAYS = 3   # reprice looks this far back without --since: a new model's price is due within a day, and
                    # each row's audit reads every transcript written since it (all of 2026's took over 10 min)
 
@@ -912,7 +1016,8 @@ def reprice(since=None, dry_run=False, now=None):
     Returns the rows filled in."""
     now = now or now_utc()
     since = since or now - datetime.timedelta(days=REPRICE_DAYS)
-    due = lambda r: not r.get("cost") and r.get("sessions") and r.get("clues") and parse(r["end"]) >= since
+    due = lambda r: (not r.get("cost") and r.get("sessions") and r.get("clues") and parse(r["end"]) >= since
+                     and row_kind(r) in ("annotate", HINT))   # a cloud row has no transcripts here
     name = lambda r: (r["start"], r["end"], row_kind(r))
     priced = {}
     for row in filter(due, read_all(LEDGER)):
@@ -979,7 +1084,7 @@ def main(argv=None):
             reprice(audit.parse_time(args.since) if args.since else None, args.dry_run)
             return 0
         if args.cmd == "decide":
-            return decide(args.dry_run)
+            return decide(args.dry_run) or decide_cloud(CLOUD_KINDS.values(), args.dry_run, now_utc())
         row = record(audit.parse_time(args.since) if args.since else None,
                      audit.parse_time(args.until) if args.until else None, args.dry_run)
         return decide(args.dry_run) if row else 0

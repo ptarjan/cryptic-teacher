@@ -1917,7 +1917,9 @@ pool_checkpoint() {
 # time-boxed so it can neither hold the pool nor fail the burn.
 ledger_tick() {
   [ "$DRY_RUN" = 1 ] && return 0
-  ( setsid nice -n 19 timeout 600 python3 "$REPO/tools/annotate_ledger.py" record \
+  # The cloud batches' rows follow (burn_cloud.py), one after the other: both keep the same wake state.
+  ( setsid nice -n 19 bash -c 'timeout 600 python3 "$1/tools/annotate_ledger.py" record
+      timeout 600 python3 "$1/tools/burn_cloud.py" ledger' _ "$REPO" \
       </dev/null >>"${CT_MAIN_CHECKOUT:-$REPO}/.prereset.debug.log" 2>&1 & ) 2>/dev/null || true
   # A new GitHub security alert wakes the room; the script gates itself
   # to once an hour. Same detached, niced, time-boxed shape.

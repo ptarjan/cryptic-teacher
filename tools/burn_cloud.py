@@ -1,6 +1,8 @@
 """What the hint burn's cloud batches cost and what each puzzle of one came to, for tools/burn_review.py and
 tools/burn_nothing.py. Home transcripts hold none of it.
 
+    python3 tools/burn_cloud.py ledger [--dry-run]   # add the settled batches to the cost ledger, then its wake rule
+
 A batch is one session with one total: the Cloud-Usage trailers of its report, which tools/cloud_burn.py writes
 to its log.jsonl as a "usage" row (read from the fetched branch for a batch that has no row yet). So a puzzle's
 cost is its share of the batch, the total over the puzzles sent, and a refused puzzle costs that same share: what
@@ -14,6 +16,11 @@ A puzzle's outcome is the last thing the log says of it:
     moved       master changed it while the cloud had it
     not_back    the batch ended without a result home could take
 """
+import argparse
+import json
+import sys
+
+import annotate_ledger
 import cloud_burn
 import cloud_why
 import token_prices
@@ -36,7 +43,8 @@ def batches(rows, report=lambda batch: None):
         event, batch, pid = r.get("event"), r.get("batch"), r.get("id")
         if event == "sent":
             b = out.setdefault(batch, {"sent": r["at"], "at": None, "usage": [], "usd": None, "clues": {}, "puzzles": {}})
-            b["puzzles"][pid] = {"outcome": "pending", "clues": 0, "at": r["at"]}
+            b["puzzles"][pid] = {"outcome": "pending", "clues": 0, "at": r["at"],
+                                 **({"solve": r["solve"]} if "solve" in r else {})}
             latest[pid] = batch
         elif event == "usage" and batch in out:
             out[batch].update(at=r["at"], usage=r["usage"], clues=r.get("clues") or {})
@@ -177,3 +185,54 @@ def landed(all_batches, since):
     one."""
     return [(pid, b["sent"], p["at"]) for b in all_batches.values() for pid, p in b["puzzles"].items()
             if p["outcome"] == "landed" and p["at"] >= since]
+
+
+def cloud_kinds(batch, b, record):
+    """{pid: (cold, listener)} of a batch; None when neither its "sent" lines nor its record say which puzzles
+    were cold solves."""
+    solve = {p: j["solve"] for j in (cloud_burn.jobs_of(record) if record else []) for p in j["ids"]}
+    out = {}
+    for pid, p in b["puzzles"].items():
+        cold = p.get("solve", solve.get(pid))
+        if cold is None:
+            return None
+        out[pid] = (bool(cold), pid.lower().startswith("listener-"))
+    return out
+
+
+def record_rows(dry_run=False, now=None):
+    """Append the ledger rows of the batches settled since the last call; the kinds that got one."""
+    led = annotate_ledger
+    now = now or led.now_utc()
+    with led.audit._exclusive():
+        batches = load()
+        recs = cloud_burn.batches()
+        kinds = {n: cloud_kinds(n, b, recs.get(n)) for n, b in batches.items()}
+        have = {r["batch"] for r in led.read_all() if r.get("batch")}
+        withheld = {r["batch"]: r["withheld"] for r in cloud_burn.log_rows()
+                    if r.get("event") == "usage" and "withheld" in r}
+        rows = led.cloud_rows(batches, kinds, withheld, led.master_sha(), have, now)
+        for row in rows:
+            print("annotate ledger cloud row: " + json.dumps(row))
+        if rows and not dry_run:
+            led.LEDGER.parent.mkdir(parents=True, exist_ok=True)
+            with led.LEDGER.open("a") as fh:
+                fh.writelines(json.dumps(r) + "\n" for r in rows)
+    return {r["kind"] for r in rows}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cmd", choices=["ledger"])
+    ap.add_argument("--dry-run", action="store_true", help="print the rows and any wake, write and send nothing")
+    args = ap.parse_args(argv)
+    try:
+        fresh = record_rows(args.dry_run)
+        return annotate_ledger.decide_cloud(fresh, args.dry_run, annotate_ledger.now_utc())
+    except Exception as e:  # never fail the burn
+        print(f"annotate ledger: cloud rows skipped, {type(e).__name__}: {e}")
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -290,7 +290,8 @@ def money(start, end):
     """The window's five numbers together, with `home` and `cloud` apart."""
     import annotate_ledger as led
     import burn_cloud
-    rows = [r for r in led.read_all() if start <= led.parse(r["end"]) <= end]
+    rows = [r for r in led.read_all() if start <= led.parse(r["end"]) <= end
+            and led.row_kind(r) in ("annotate", led.HINT)]   # the cloud's money comes from burn_cloud below
     p = sum(r.get("puzzles") or 0 for r in rows)
     c = sum(r.get("clues") or 0 for r in rows)
     # A row of unknown cost (a model with no price) leaves the day's dollars unknown and stays out of the rates.

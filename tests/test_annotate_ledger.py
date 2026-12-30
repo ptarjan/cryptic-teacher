@@ -14,6 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
 import annotate_audit as A
 import annotate_ledger as L
+import burn_cloud as B
 from _check import label_last_indented as check, fails
 
 # Hermetic: the live /progress/ backlog must not decide these checks. 1,000 clues left makes
@@ -447,6 +448,23 @@ check((L.reprice(now=clock2), [json.loads(x) for x in L.LEDGER.read_text().split
 fin = lambda done, idle_min: A.finished({"end": sess_time(4, 0), "done": done}, sess_time(4, 0) + datetime.timedelta(minutes=idle_min))
 check((fin(True, 1), fin(True, 6), fin(False, 20), fin(False, 31)), (False, True, False, True),
       "finished: marker + grace, or a long silence")
+
+# cloud batches: one reported total is split over cold solves and answered puzzles at what each costs, waste included
+when = int(clock2.timestamp())
+def cloud_batch(usd, *puzzles):
+    return {"sent": when - 3600, "at": when - 600, "usd": usd, "usage": [{"model": "claude-opus-5-6"}],
+            "puzzles": {pid: {"outcome": outcome, "clues": n} for pid, outcome, n in puzzles}}
+batches = {"cold": cloud_batch(2.0, ("times-1", "landed", 100)), "held": cloud_batch(1.0, ("times-2", "landed", 100)),
+           "mixed": cloud_batch(1.5, ("times-3", "not_landed", 50), ("times-4", "landed", 50))}
+kinds = {n: B.cloud_kinds(n, b, {"ids": list(b["puzzles"]), "jobs": [
+    {"ids": [p], "solve": p in ("times-1", "times-3")} for p in b["puzzles"]]}) for n, b in batches.items()}
+got = {(r["batch"], r["kind"]): (r["cost"], r["clues"], r["clues_without"], r["lost"])
+       for r in L.cloud_rows(batches, kinds, {"mixed": {"times-4": 2}}, "sha", set(), clock2)}
+check((got[("mixed", "cloud-cold")], got[("mixed", "cloud")]), ((1.0, 0, 50, 1), (0.5, 48, 2, 0)),
+      "a mixed batch: cold and answered apart, a refused puzzle's cost kept and its clues without a hint")
+check([r["batch"] for r in L.cloud_rows(batches, kinds, {}, "sha", {"cold", "held"}, clock2)], ["mixed", "mixed"],
+      "a batch is added once")
+check(B.cloud_kinds("old", batches["cold"], None), None, "no record of which were cold solves: no row")
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

@@ -1263,8 +1263,9 @@ def send(batch, ids, run=subprocess.run):
             _batch_path(batch).unlink(missing_ok=True)
             print(f"cloud: batch {batch} did not start, its {len(ids)} puzzles are back: {said.strip()[-300:]}")
             return False
+        cold = {p for j in jobs if j["solve"] for p in j["ids"]}
         for p in ids:
-            log("sent", batch, p)
+            log("sent", batch, p, solve=p in cold)
     if land:
         cloud_landings.offer(batch, jobs, until)
     print(f"cloud: batch {batch} is out with {len(ids)} puzzles, due back within {HOURS:g} h"
@@ -1634,12 +1635,15 @@ def batch_report(ref):
         got = gitio.blobs([blob for _, blob in anns], repo=REPO, timeout=300)
     except subprocess.CalledProcessError:
         return None
-    clues = {}
+    clues, withheld = {}, {}
     for (pid, _), data in zip(anns, got):
         with contextlib.suppress(ValueError, AttributeError):
-            clues[pid] = sum(isinstance(v, dict) for v in json.loads(data).values())
+            entries = [v for v in json.loads(data).values() if isinstance(v, dict)]
+            clues[pid] = len(entries)
+            if kept := sum("withheld" in v for v in entries):
+                withheld[pid] = kept
     usage = [{"model": m[1], **dict(zip(USAGE_KEYS, map(int, m.groups()[1:])))} for m in USAGE.finditer(message)]
-    return {"at": int(at), "usage": usage, "clues": clues}
+    return {"at": int(at), "usage": usage, "clues": clues, "withheld": withheld}
 
 
 def record_usage(batch):

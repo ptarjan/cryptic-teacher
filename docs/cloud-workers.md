@@ -52,7 +52,10 @@ deleted some hours after its report. Who applies a result, home or a GitHub runn
 
 **What it cost.** `poll` writes the report's `Cloud-Usage` totals to the state folder's `log.jsonl`, which
 outlives the branch. The daily review prices them beside home's sessions (`tools/burn_cloud.py`), and says what a clue cost against the
-same kinds of puzzle in the week before (`like_for_like`).
+same kinds of puzzle in the week before (`like_for_like`). `tools/burn_cloud.py ledger` also gives each
+batch taken in a ledger (`tools/annotate_ledger.py`) row a kind (cold solves, puzzles with answers, and the Listeners of each apart), with
+its share of the batch's cost, the clues that gained a hint and those attempted without one; its wake rule
+judges each kind's $/clue against that kind's own best.
 
 ## Running batches
 
