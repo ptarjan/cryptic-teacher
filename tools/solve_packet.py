@@ -38,7 +38,7 @@ import groups
 from groups import entry_id
 import source_rows
 from provenance import model_partial, partial_lights, printed_answers
-from reconstruct_grid import grid_of, light_cells
+from puzzle_integrity import grid_of, light_cells   # the hints layer may not import reconstruct_grid (tools/data/layers.json)
 
 
 def crossing_map(entries):

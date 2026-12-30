@@ -335,7 +335,7 @@ def test_a_net_is_filed_with_its_lists_or_with_loose_lines(tmp_path, monkeypatch
     result, got = filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, shapes={"blank": round_, "drawn": discs, "digits": True}, **page)
     assert result.startswith("passes") and got["digits"] is True and got["blank"][1][1] == "s" and len(got["drawn"]) == 6, result
     # a preamble that says nothing of the edges
-    assert "does not say that meeting edges" in filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, **{**page, "preamble": "Fold it."})[0]
+    assert "does not say that meeting edges" in filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, **{**page, "preamble": "Fold the diagram to a cube, and then fill it in."})[0]
 
 
 def test_a_face_that_prints_one_number():
