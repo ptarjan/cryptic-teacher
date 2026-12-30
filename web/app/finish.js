@@ -84,9 +84,12 @@ import { esc } from "./text.js";
     const finish = complete && S.P.finish;
     const shown = !!finish && pictureShown(), square = squares()[0], on = square && square.el;
     if (laidOn && (!shown || laidOn !== on)) { lift(); laidOn = null; }
-    const high = () => $("grid").getBoundingClientRect().height, plain = high();
-    if (shown && !laidOn) { lay(finish); laidOn = on; }
-    const lost = Math.max(0, plain - high());
+    let lost = 0;
+    if (shown && !laidOn) {
+      const high = () => $("grid").getBoundingClientRect().height, plain = high();
+      lay(finish); laidOn = on;
+      lost = Math.max(0, plain - high());
+    }
     if (!finish) {
       if (box) box.all.remove();
       box = null;
