@@ -59,18 +59,20 @@ quietly, and one fresh-session download tried every PROBE_EVERY seconds
 until one works, each refused probe's time recorded, so the reset time is
 pinned to within PROBE_EVERY; that recovery starts a new window.
 
-It stops, and wakes the room (tools/wake.sh), at a captcha, a PDF too small
-or naming another document, the portal not opening a session, Gale still
-refusing after every probe, or MAX_ERRORS errors in a row (each retried
-after a backoff). When every error in that row is a failure to connect (no
-answer at all: a timeout, a refused, reset or closed connection, no DNS;
-unreachable), the network or the site is down for now: it waits
-OFFLINE_WAITS, longer each time, logging each wait and trying again in a
-fresh session, and stops and wakes the room only once that has gone on for
-about two hours. A document answering HTTP 5xx MAX_ERRORS times in a row is
-skipped (BROKEN), provisionally: if the next document does the same before any
-download succeeds, Gale is failing broadly, so the skip is undone and it is
-treated as Gale's limit (recorded, probed every PROBE_EVERY). Resumable: a row whose document is in the Times folder,
+It stops, and wakes the room (tools/wake.sh), at a captcha, a PDF too small or
+naming another document, the portal not opening a session, Gale still refusing
+after every probe, or MAX_ERRORS errors in a row (each retried after a
+backoff). When every error in that row is a failure to connect (no answer at
+all: a timeout, a refused, reset or closed connection, no DNS; unreachable),
+the network or the site is down for now: it waits OFFLINE_WAITS, longer each
+time, logging each wait and trying again in a fresh session, and stops and
+wakes the room only once that has gone on for about two hours. An HTTP 4xx
+(but 401, 403 and 429) to one row's lookup or download is that row's: it is
+set aside for the run. MAX_ERRORS different rows in a row getting one means
+the address changed, and it stops. A document answering HTTP 5xx MAX_ERRORS
+times in a row is skipped (BROKEN), provisionally: if the next document does
+the same before any download succeeds, Gale is failing broadly, so the skip is
+undone and it is treated as Gale's limit (recorded, probed every PROBE_EVERY). Resumable: a row whose document is in the Times folder,
 its Set aside folder, a Fetched folder or this script's own log (FETCHED),
 or whose date is staged, set aside or filed, is skipped. With no row left it waits IDLE
 seconds, at most IDLE_MAX times in a row.
@@ -473,6 +475,11 @@ def pdf_of(fetch, url, day, doc, text_of=None):
 def outage_of(ex):
     """Whether lookup error `ex` is Gale answering HTTP 5xx: an outage to wait out."""
     return isinstance(ex, urllib.error.HTTPError) and 500 <= ex.code < 600
+
+
+def row_refused(ex):
+    """Whether `ex` is an HTTP 4xx about the one row asked for. 401, 403 and 429 are the login's or a refusal."""
+    return isinstance(ex, urllib.error.HTTPError) and 400 <= ex.code < 500 and ex.code not in (401, 403, 429)
 
 
 def unreachable(ex):
@@ -1278,10 +1285,14 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
 
     wire = threading.Lock()  # held for each request to the archive: a download and a lookup never ask at once
     fetch_alone = fetch or real_fetch
+    aside = set()  # row_key of each row a 4xx set aside for this run (row_refused)
+    turned = {"lookup": set(), "download": set()}  # those of them since that kind of request last worked
 
     def fetch(url):
         with wire:
-            return fetch_alone(url)
+            body = fetch_alone(url)
+        turned["download"].clear()
+        return body
 
     store = store or file_page
     plan_of = plan_of or (lambda got: plan(got, skip))
@@ -1478,7 +1489,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         while looker and planner and not (dry or errors or outages) and len(todo) < LOOK_AHEAD and getattr(planner, "rows", None):
             more, rows = planner()
             got = got | more | mine | parked(broken, pacer.clock())
-            held = {row_key(r) for r in todo}
+            held = {row_key(r) for r in todo} | aside
             todo += [r for r in rows if row_key(r) not in held]
 
     downloading = [0.0]  # when the last download or lookup was about to start
@@ -1673,11 +1684,26 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         gale = None
         pacer.sleep(OFFLINE_WAITS[turn])
 
+    def set_aside(ex, row, asked, what):
+        """`row`'s `asked` ("lookup" or "download") got a 4xx: not asked again this run. Raises Stop when MAX_ERRORS
+        different rows in a row got one, as then it is the address that changed."""
+        nonlocal errors, same
+        aside.add(row_key(row))
+        turned[asked].add(row_key(row))
+        log(f"{what}{ex}; this row is set aside for this run")
+        if len(turned[asked]) >= MAX_ERRORS:
+            raise Stop(f"{len(turned[asked])} different rows in a row got a 4xx to their {asked}, the last {ex}:"
+                       f" the address has changed")
+        errors, same = 0, None  # the archive answered
+
     def failed(ex, row, url, day, doc):
         """The archive did not give `doc`: counted, waited out or taken for its limit, and the row tried again (None);
         or its PDF, when a probe of the limit got it."""
         nonlocal errors, same, pending
         settle_kept()  # they came before this error: the streak starts after them
+        if row_refused(ex):
+            set_aside(ex, row, "download", f"{day} {doc}: ")
+            return None
         count_error(ex, f"{day} {doc}: ")
         status = getattr(ex, "code", None)
         five = isinstance(status, int) and 500 <= status < 600
@@ -1726,9 +1752,14 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 got |= mine | parked(broken, pacer.clock())
             else:
                 got = got_of() | parked(broken, pacer.clock())
-                todo = plan_of(got)[:REPLAN]
+                todo = plan_of(got)
+            todo = [r for r in todo if row_key(r) not in aside]
+            if not planner:
+                todo = todo[:REPLAN]
             again.clear()
             if not todo:
+                if planner and aside and getattr(planner, "rows", None):  # a batch of rows set aside, with more behind it
+                    continue
                 if lookups_only:
                     return n, "no stale miss left"
                 settle_all()
@@ -1771,6 +1802,9 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                             log(f"{day}: Gale answers 5xx for this day alone; set aside")
                             continue
                         settle_kept()
+                        if row_refused(ex):
+                            set_aside(ex, row, "lookup", f"{day}: lookup ")
+                            continue
                         again.append(row)
                         rest = todo
                         if outage_of(ex):
@@ -1788,6 +1822,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         wait_error(ex, "a lookup's ")
                         break
                     outages = 0
+                    turned["lookup"].clear()
                     if lookups_only:
                         n, errors = n + 1, 0
                         log(f"{prod} {day}: {e.get('why') or 'found ' + e['doc'] + ' ' + repr(e.get('title'))} [{n}]")

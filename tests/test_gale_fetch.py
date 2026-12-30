@@ -290,11 +290,11 @@ for looked in (False, True):
     assert 1.75 * 3600 <= starts[-1] - starts[0] <= 2.25 * 3600, starts
     assert min(b - a for a, b in zip(starts, starts[1:])) >= gf.BACKOFF, starts
 
-# An HTTP error among them, whichever place it has: the stop after MAX_ERRORS, with no long wait.
+# An HTTP 403 among them, whichever place it has: the stop after MAX_ERRORS, with no long wait.
 for place in range(gf.MAX_ERRORS):
     for looked in (False, True):
         mixed = [Curl(28)] * gf.MAX_ERRORS
-        mixed[place] = urllib.error.HTTPError("u", 404, "HTTP 404", None, None)
+        mixed[place] = urllib.error.HTTPError("u", 403, "HTTP 403", None, None)
         clock, starts, stored, kw = harness(n_rows=3, bodies=lambda i: mixed[i])
         if looked:
             starts = by_lookup(kw, lambda i: mixed[i])
@@ -349,6 +349,58 @@ try:
     raise AssertionError("ran on past 500s on different documents")
 except gf.Stop as e:
     assert f"{gf.MAX_ERRORS} errors in a row" in str(e), e
+
+# 3d. A 4xx for one row, at its lookup or its download, is that row's: set aside for the run, asked once, and the next
+#     goes on. MAX_ERRORS different rows in a row is the address: it stops. A row that works between them starts the
+#     count again. (401, 403, 429: 3a and 6b.)
+def four(refuses, looked, n_rows=8):
+    clock, starts, stored, kw = harness(n_rows=n_rows)
+    asked, said = [], []
+
+    def answer(i):
+        asked.append(i)
+        if i in refuses:
+            raise urllib.error.HTTPError("u", 404, "HTTP 404", None, None)
+
+    if looked:
+        def look(prod, day):
+            i = next(i for i, (d, _) in enumerate(rows(n_rows)) if d == day)
+            answer(i)
+            return dict(rows(n_rows)[i][1])
+
+        kw.update(plan_of=lambda g: [("TTDA", d, None) for d, e in rows(n_rows) if e["doc"] not in g], lookup_of=look)
+    else:
+        inner = kw["fetch"]
+
+        def fetch(url):
+            answer(next(i for i, (_, e) in enumerate(rows(n_rows)) if e["doc"] in url))
+            return inner(url)
+
+        kw["fetch"] = fetch
+    kw["log"] = said.append
+    return clock, stored, asked, said, kw
+
+
+def docs_of(*which):
+    return [f"GALE_{rows(8)[i][1]['doc']}.pdf" for i in which]
+
+
+for looked in (False, True):
+    clock, stored, asked, said, kw = four({1}, looked)
+    n, _ = gf.run(limit=4, **kw)
+    assert stored == docs_of(0, 2, 3, 4) and asked.count(1) == 1, (looked, stored, asked)
+    assert sum("set aside for this run" in line for line in said) == 1, said
+    assert not [s for s in clock.slept if s in (*SHORT, *gf.OFFLINE_WAITS)], clock.slept
+    clock, stored, asked, said, kw = four({1, 2, 4, 5}, looked)
+    n, _ = gf.run(limit=4, **kw)
+    assert stored == docs_of(0, 3, 6, 7), (looked, stored)
+    clock, stored, asked, said, kw = four(set(range(1, 8)), looked)
+    try:
+        gf.run(limit=8, **kw)
+        raise AssertionError("ran on past a 4xx on row after row")
+    except gf.Stop as e:
+        assert "different rows in a row" in str(e), e
+    assert asked == list(range(1 + gf.MAX_ERRORS)) and stored == docs_of(0), (looked, asked, stored)
 
 # 3c. A skip is provisional. (a) One document 5xx x3, then the next downloads:
 #     it stays in broken. (b) A 5xx x3 and then B 5xx x3 with no download between
@@ -435,7 +487,7 @@ assert len(starts) == 2, "a row with no crossword costs no download"
 
 # 6b. A lookup answered HTTP 5xx is a Gale outage: waited out (5, 10, 20 min, ...),
 #     not counted among the MAX_ERRORS; only one outlasting OUTAGE_WAITS stops
-#     it. A 4xx still stops after MAX_ERRORS.
+#     it. A 4xx on MAX_ERRORS different rows in a row stops it too (3d).
 def lookups(code, fail):
     clock, starts, stored, kw = harness(n_rows=3)
     seen = []
@@ -464,12 +516,13 @@ try:
 except gf.Stop as e:
     assert "Gale answered 5xx" in str(e), e
 assert [x for x in oclock.slept if x in gf.OUTAGE_WAITS] == list(gf.OUTAGE_WAITS)
-oclock, ostored, okw = lookups(404, 99)
-try:
-    gf.run(limit=2, **okw)
-    raise AssertionError("ran on past repeated 4xx")
-except gf.Stop as e:
-    assert f"{gf.MAX_ERRORS} errors in a row" in str(e), e
+for code, said in ((404, "different rows"), (401, "errors in a row"), (403, "errors in a row"), (429, "errors in a row")):
+    oclock, ostored, okw = lookups(code, 99)
+    try:
+        gf.run(limit=2, **okw)
+        raise AssertionError(f"ran on past repeated {code}")
+    except gf.Stop as e:
+        assert said in str(e), e
 
 # 6c. A 5xx on one day while the control lookup answers is that day's alone:
 #     set aside (kept as a "why" entry), no wait, and the next row goes on.
