@@ -1586,11 +1586,13 @@ def unlike_ours(ours, rows, at):
     return printed, None
 
 
-def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset()):
+def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset(), sourced=False):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
     it fits their clues (typed_fit, with the squares `boxed` in on the page), and every number our reader read off a grid
-    of its size starts that light."""
+    of its size starts that light. `sourced`: the grid is a --grids line's, whose evidence was run (settled_grid.checked);
+    where our reader read no number on the page at all (the diagram of an early Listener is on another page), that
+    evidence stands for them."""
     import reconstruct_grid as rg
     if not typed:
         return ours, None
@@ -1602,7 +1604,10 @@ def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset()):
     if why := typed_fit(fgl, rows, clues, boxed=boxed):
         return None, f"gate: the typed grid: {why}"
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
-    printed, why = unlike_ours(ours, rows, at)
+    if sourced and not any(g["fit"].get("printed") for g in ours):
+        printed, why = [[*cell, n] for cell, n in at.items()], None
+    else:
+        printed, why = unlike_ours(ours, rows, at)
     if why:
         return None, why
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
@@ -8688,7 +8693,7 @@ def main(argv=None):
             else:
                 squares = {**{k: proven[k] for k in misprints.get(pid, ())}, **fuller}
                 fitted = {k: (text, str(squares[k]) if k in squares else count) for k, (text, count) in clues.items()}
-                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid))
+                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid), sourced=pid in grid_told)
             if why:
                 return None, {}, why
             rows_lit = rows_told or (numbered and numbered[0])
