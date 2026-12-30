@@ -1283,13 +1283,9 @@ def part_labels(puzzle):
 
 
 def parts_faults(puzzle):
-    """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none, and
-    with the clue lines named by those (grid_parts)."""
-    if "numberedParts" not in puzzle:
-        return []
-    lights = light_cells(grid_of(puzzle))
-    out = grid_parts.faults(puzzle, lights)
-    return out if out or "openGrid" in puzzle else grid_parts.line_faults(puzzle, lights, groups.line_lights(puzzle))
+    """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none
+    (grid_parts). The clue lines named by those are loose_faults'."""
+    return grid_parts.faults(puzzle, light_cells(grid_of(puzzle))) if "numberedParts" in puzzle else []
 
 
 def note_faults(puzzle):
@@ -1963,6 +1959,8 @@ def loose_faults(puzzle):
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
     out += open_grid.faults(puzzle)
+    if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
+        out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}
     out += [f"clue line {k}: printed after {item['after']}, which has no clue of its own"
             for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]

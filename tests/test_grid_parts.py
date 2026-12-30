@@ -164,7 +164,7 @@ def test_three_diagrams_the_last_with_its_bars_left_out():
     assert faults(p) == []
     assert [i["label"] for i in p["offGrid"]] == [n for n in "ABCabc" for _ in range(3)]
     assert {"A one", "a one", "C two", "three: row 1", "three: column 3"} <= set(by_label(p))
-    lines, rows = {}, ["ABC#DEF#1JK", "GHI#JKL#2MN", "OPQ#RST#3UV"]
+    lines, rows = {}, ["ABC#DEF#XJK", "GHI#JKL#YMN", "OPQ#RST#ZUV"]
     for k, name in enumerate("ABCabc"):
         lines.update({f"{name} one": 3 * k + 1, f"{name} two": 3 * k + 2})
     fill = filled(p, rows, lines)
@@ -174,7 +174,7 @@ def test_three_diagrams_the_last_with_its_bars_left_out():
         e["solution"] = given["answer"]
         if "line" in given:
             e["clue"] = {"lines": [given["line"]]}
-    down = {"a": "123", "b": "JMU", "c": "KNV"}
+    down = {"a": "XYZ", "b": "JMU", "c": "KNV"}
     across = {"A": "JK", "B": "MN", "C": "UV"}           # a bar after the first square of each row
     for k, item in enumerate(solved["offGrid"], 1):
         held = [e["solution"] for e in solved["entries"] if e["clue"]["lines"] == [k]]
@@ -182,7 +182,7 @@ def test_three_diagrams_the_last_with_its_bars_left_out():
     assert faults(solved) == [], faults(solved)
     solved["offGrid"][2]["solution"] = "KJ"
     assert any("no light names this line" in why for why in faults(solved))
-    solved["offGrid"][2]["solution"] = "123"                # reads down, and A is an across clue
+    solved["offGrid"][2]["solution"] = "XYZ"                # reads down, and A is an across clue
     assert any("no light names this line" in why for why in faults(solved))
     assert "whole rows and columns" in "\n".join(solve_packet.line_lines(p))
 
