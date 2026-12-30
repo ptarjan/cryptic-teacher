@@ -466,6 +466,16 @@ for name, got, says in [
     check(f"letters struck out {name} are refused", True, any(says in w for w in got) or [])
 check("the clues hinted so far must fit the message in order", False, spare_said(pairs(spared, later, other)))
 check("... and are refused when they do not", True, spare_said(pairs(spared, later, other, messages=[{**RIID[0], "text": "IDLE RIOT"}])))
+INITIAL = {"text": "RI", "kind": "spare", "order": "clues", "initial": True}
+FIRSTS = "Each clue contains either a single letter or a group of consecutive letters that must be removed before solving, assistance being given by reading the first letter removed from each clue."
+for what, wrong, message, words in (("a preamble that has only the first letter of each run read takes the message of those", False, INITIAL, FIRSTS),
+                                    ("... which must be what they spell", True, {**INITIAL, "text": "RO"}, FIRSTS),
+                                    ("... and is not the whole runs", True, RIID[0], FIRSTS),
+                                    ("a preamble that has the whole runs read takes no first letters alone", True, INITIAL, None)):
+    firsts = pairs(spared, other, messages=[message], **({"preamble": words} if words else {}))
+    if words:
+        firsts["preambleGrants"] = [{"grants": ["spareLetters"], "count": 2, "words": "a group of consecutive letters that must be removed before solving"}]
+    check(what, wrong, spare_said(firsts) + hm.message_problems(firsts))
 check("a whole puzzle's letters must spell it", True, hm.message_problems(pairs(spared, other, messages=[{**RIID[0], "text": "RIIDS"}])))
 check("struck letters excuse no bare letters in the wordplay", 1, v.bare_in_charade(
     {"op": "charade", "parts": [{"gives": "X"}, {"words": "ox", "gives": "OX"}]}, spared["annotation"]))

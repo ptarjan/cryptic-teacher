@@ -127,6 +127,15 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     for lights whose number has no clue, and `idle 14` for how many runs of three squares or more the page gives neither a number nor a clue; or `solid net` and
     `edges match` (`edges and bars match`). Layers may be a `looseClues` page (Listeners 1012, 1081: twelve numbered clues, and a list of the rest with no numbers): each
     light with no clue of its own has `"lines": []`, under the number the page prints. The through clues are lines `T 2 the clue (5)` of `<id>.txt`, last, in the page's order, under `# THROUGH`. A closer look (`--looks`) names one by our number, `D 47 the clue (5)`.
+- `inserts`: `true` on an Alphabetical Inserts page (Listeners 1172, 1232, 1330, 1525): each across light holds one `printed` letter of the alphabet, and the lists clue only the
+  words of three and four letters between those letters, without saying where each goes. `tools/inserts.py` works the lights out of the letters, the `marked` squares, the bars and the
+  preamble, and `puzzle_integrity` holds the puzzle to them: the across lights are `unclued`, A to Z; the short words are `unnumbered` entries; the lists are `offGrid`, under their titles.
+  Readers type the down clues in `<id>.txt`, with a clue number that prints more than a number before the words, `D 42 (42U) the clue (6)`, and the lists in `<id>.loose`,
+  `- [13 (R)] the clue`. The letters go in `tools/data/listener_shape_eye.tsv` as `printed`, the marks in `tools/data/listener_marks_eye.tsv`.
+- `numberedLists`: `[{"name": "England 1st innings", "way": "back", "lines": [12, 1]}, ...]`, on a page that numbers each list of its clues from 1 (Listeners 3140, 3216): a
+  list's lights run its `way` (`across`, `back` for right to left, `down`, `up`) in its rows or columns, counted from 1 and in the order the numbers go; a line in a list each way
+  has two lights, one from each end. Each entry's `label` is its number and list, `3 England 1st innings`, `squareLabels` holds every number printed, `2 5` for two in a square, and
+  `clueGroups` has the lists in turn. `tools/numbered_lists.py` works all of it out of the lists and bars, and `puzzle_integrity` holds the puzzle to it. Its head says what a reader types.
 - entry `uncrossed`: `true` on a light whose squares are barred off, or shut in by black squares, from every other light: one with no printed clue, its letters got from elsewhere (Listener 3874, an anagram of ten corrected misprints), or one clued as any other, whose clue alone gives it. `apply_solution.check_geometry` refuses a light that crosses nothing and is not marked, and the mark on one that is crossed. It is never typed: the filer sets it on a clued light from the typed grid (`file_typed_pages.wall_off`).
 - entry `unnumbered`: `true` on a light the page prints no numbered clue for, where its loose answers go where they fit (Listeners 4245, 3848). It needs `squareLabels`, and its clue is `lines`: one of the `looseClues` lines, or none. Its `number` is ours, even where a clued light starts in the same square: after the last printed one, the across lights in reading order and then the down ones. These lights, with any whose number is printed but has no clue (Listener 3732), are as many, and as long, as the clue lines and the unclued lights the preamble counts (`unclued_counts.loose_misfit`, asked by `puzzle_integrity.no_number_faults`). On a `board` there are only never more of them than clue lines, as its rings have lines too.
   A page that names its lights by letters (`tools/lettered.py`) may print neither a letter nor a number for a light of three squares or more: it is `unnumbered`, its `number` ours after the last lettered one, across first, and it has no clue, `{"missing": true}`, or `{"lines": []}` where the page prints none at all (`noClueList`) or loose lines (Listeners 1321, 1707). The settled line names it, `"unnumbered": [[3, 1, "across"]]`, beside its letters, `"numbers": [["A", 0, 0], ["a", 0, 0], ["b", 0, 1]]`; any other such light is refused. One that crosses nothing is `uncrossed` as well. A page with no clue has an empty `<id>.txt`.
@@ -1395,7 +1404,8 @@ tree.
   letters", Listener 3218: "I ride and run" is read "I de and run"). The hint quotes the clue as printed, a leaf that holds the
   run gives its letters without it (`ride` gives DE), and the validator judges the definition and wordplay on the text left
   (`hidden_messages.leftover`). It needs a preamble that says so and a message of kind `spare`, which the runs of the
-  clues hinted so far must fit in order. An extra letter is in the blocks and not the
+  clues hinted so far must fit in order; where the preamble has only "the first letter removed from each clue" read (Listener 4189), the
+  message has `initial: true` and takes the first letter of each run. An extra letter is in the blocks and not the
   answer; an omitted one is in the answer and not the blocks, or supplied by a
   block with no `clueFragment`. The puzzle's `messages` lists each phrase the
   letters spell: `{"text": "SUM TO FINAL", "kind": "omitted", "direction":
@@ -1638,7 +1648,7 @@ tree.
       bar goes on over a step of the solid, where its two cells share no side.
     - `shield`: `straight` rows of squares, an odd number to a row, over columns that bend to the middle line. `tips` is how many rows below
       the squares each line between two columns meets it, the edge first: `[11, 9, 8, 6, 4, 3, 1]` for 13 columns. The cell on the
-      middle line stands in the middle column, and a column that has bent into it goes on there. `split` is how many of the first
+      middle line stands in the middle column, and a column that has bent into it goes on there; a light up the middle line goes from point to point of its cells. `split` is how many of the first
       rows under the squares have that cell cut in two by the middle line, a half to the column on either side (Listener 1690).
     - `dome`: half a circle over a grid of squares: `layers` rings, of as many radii as `sectors` has names, printed at their outer ends from the left;
       then a row of `spaces` in the middle, each at its first column and numbered 1, 2, 3 ...; then the squares, the dome over their middle. `radius` is the dome's

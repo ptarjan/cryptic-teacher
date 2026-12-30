@@ -309,6 +309,10 @@
       "description": "Alteration only: the phrase reads the letters answers entered with a misprint should have (`from`'s), not the ones entered.",
       "const": true
      },
+     "initial": {
+      "description": "Spare only: the phrase reads the first letter alone of each run struck out of a clue (Listener 4189). The preamble has to say that those are read.",
+      "const": true
+     },
      "both": {
       "description": "Alteration only: each answer entered with one letter changed gives the phrase two letters, the right one and the one entered, whichever comes first (Listener 3681). The preamble has to say that the pairs are read.",
       "const": true
@@ -543,6 +547,25 @@
    "properties": {
     "page": {"type": "string", "minLength": 1},
     "text": {"type": "string", "minLength": 1}
+   }
+  },
+  "inserts": {
+   "description": "An Alphabetical Inserts page: each across light holds one `printed` letter of the alphabet and the lists clue only the letters to its left and right (tools/inserts.py).",
+   "const": true
+  },
+  "numberedLists": {
+   "description": "The page numbers each list of its clues from 1: every list by its printed name, the way its lights run and its first and last line, 1-based, in the order it is counted (tools/numbered_lists.py).",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["name", "way", "lines"],
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type": "string", "minLength": 1},
+     "way": {"enum": ["across", "back", "down", "up"]},
+     "lines": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+    }
    }
   },
   "squareLabels": {

@@ -123,6 +123,7 @@ LETTER = re.compile(r"[A-Z]")
 #: A clue line under a number with a half and no brackets; and the label of a linked clue that names one, "(3½, 7D)".
 HALF_LINE = re.compile(r"^([AD]) (\d{1,2}½)\s+(\S.*)$")
 HALF_LABEL = re.compile(r"^\((?=[^()]*½)\s*\d{1,2}½?[AD]?(?:\s*(?:,|&|and\b)\s*\d{1,2}½?[AD]?)+\s*\)")
+IN_LIST = re.compile(r"\d{1,2} [^\W\d].*")
 BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
@@ -248,13 +249,14 @@ def unblocked(line):
     return [f"{m[1]} {n} {said} ({count})" for n, said, count in zip(numbers, lines, counts, strict=True)], None
 
 
-def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None):
+def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None, in_lists=False):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
     page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints;
     `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570);
     `linked` (light, its two lines' words): whether two clues at one light are two linked answers the caller keeps apart (Listener 2136's
-    "16-29" and "16R-57"); any other two hold the page."""
+    "16-29" and "16R-57"); any other two hold the page. `in_lists`: each clue's name is its number in
+    a list of its own, "[3 England 1st innings]" (tools/numbered_lists.py)."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     at_light = collections.defaultdict(list)
     raws = []
@@ -309,7 +311,7 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             if apart:
                 line = f"{way} {number} {said}"
                 found[apart[0], f"{int(number)}-{WAYS[way]}"] = apart[1]
-            elif number and (puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
+            elif number and (in_lists and IN_LIST.fullmatch(name) or puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
                              or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name
@@ -690,7 +692,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
             lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
-            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved, linked)
+            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved, linked,
+                                           ".lists" in files)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)

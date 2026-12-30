@@ -329,6 +329,12 @@ def altered_square(entry):
     return groups.cells(entry)[diff[0]], b[diff[0]]
 
 
+#: "assistance being given by reading the first letter removed from each clue" (Listener 4189): of each run struck out, the message
+#: takes one letter (`initial`).
+FIRST_STRUCK = re.compile(r"\b(?:reading|read|spelt (?:out )?by|spelled (?:out )?by|spell(?:ing)?|taking|take) the (?:first|initial) letters? "
+                          r"(?:removed|struck out|deleted) (?:from|in) each clue\b", re.I)
+
+
 def message_kinds(msg):
     """The kinds of letter a message reads: `kind` is one, or a list when its clues' devices differ (listener-4180)."""
     kind = msg.get("kind")
@@ -387,7 +393,8 @@ def message_letters(puzzle, msg):
             pair = (hl.get("printed") or "") + (hl.get("letter") or "")
             got.append((pair, pair[::-1]))
         else:
-            got.append(hl.get("printed") if msg.get("printed") else hl.get("letter"))
+            given = hl.get("printed") if msg.get("printed") else hl.get("letter")
+            got.append((given or "")[:1] if msg.get("initial") else given)
     if again and sum(len(x or "") for x in got) != len(letters(msg.get("text"))):
         got = [x for k, x in enumerate(got) if k not in again]
     return [x or "" for x in got], complete
@@ -482,6 +489,10 @@ def message_problems(puzzle):
         if msg.get("both") and (msg.get("kind") != ALTERATION or msg.get("correct")):
             out.append(f"message {msg['text']!r}: `both` reads the two letters of each altered answer, so it goes with "
                        f"`kind` alteration and without `correct`")
+            continue
+        if (msg.get("kind") == SPARE and bool(FIRST_STRUCK.search(preamble_grants.stated(puzzle)))) != bool(msg.get("initial")):
+            out.append(f"message {msg['text']!r}: `initial` reads the first letter of each run struck out (`kind` spare), and goes "
+                       f"with a preamble that says so and with no other")
             continue
         if msg.get("both") and not READS_BOTH.search(preamble_grants.stated(puzzle)):
             out.append(f"message {msg['text']!r}: `both`, but the preamble does not say that the two letters involved in each "

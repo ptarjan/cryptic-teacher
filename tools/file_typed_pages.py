@@ -144,9 +144,11 @@ import drawn_art
 import enumeration
 import file_held_copies as held_copies
 import head_letters
+import inserts
 import json_merge
 import lettered
 import lettered_pages
+import numbered_lists
 import paper_notes
 import parted_pages
 import renamed_ids
@@ -2851,13 +2853,14 @@ def later_note(notes, pid, preamble):
     return note, None
 
 
-def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False, bare=()):
+def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=(), by_letter=False, bare=(), letters=None):
     """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
     other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
     clue lines, `ours`: our reader's grids off the scan. A form takes two readers who type the grid and the numbers alike
     and both type the words that say it. Loose clues are such a form where the page's numbers are not the grid's own and
     the lights it leaves unnumbered are not just those its preamble counts unclued (loose_numbering). `by_letter`: the page
-    names its lights by the letters printed in their squares (lettered_pages.lettered_puzzle), and the settled line those that have none (`bare`)."""
+    names its lights by the letters printed in their squares (lettered_pages.lettered_puzzle), and the settled line those that have none (`bare`).
+    `letters`: the (`printed`, `marked`) squares seen on a page whose alphabet stands in its grid (inserts)."""
     import reconstruct_grid as rg
     if by_letter:
         return lettered_pages.form(fgl, laid, loose, [*typed.values()], carried, preamble, bare, seen_rows().get(pid))
@@ -2868,9 +2871,10 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
     counted = loose and typed and carried and loose_numbering([*typed.values()][0], carried, laid["clues"], preamble)[1]
     opposite = OPPOSITE.search(preamble or "")
+    alphabet = letters and inserts.SAYS.search(preamble or "")
     lone = not (parted or counted or note or opposite or loose) and len(typed) > 1 and len(carried) > 1 \
         and lone_clues([*typed.values()][0], carried[0], laid["clues"])
-    if not (parted or counted or note or opposite or lone):
+    if not (parted or counted or note or opposite or lone or alphabet):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
             or any(g != [*typed.values()][0] for g in typed.values()):
@@ -2885,8 +2889,11 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         puzzle, why = one_square_puzzle(fgl, {**laid, "preamble": preamble}, rows, carried[0], pid)
         own = {k: k for k in laid["clues"]}
     elif len(whole) < 2 or not all(p.search(t) for t in whole
-                                   for p in ((TWO_CLUES, HALVES) if parted else (OPPOSITE,) if opposite else ())):
+                                   for p in ((inserts.SAYS,) if alphabet else (TWO_CLUES, HALVES) if parted else (OPPOSITE,) if opposite else ())):
         return None, {}, "held: two readers' preambles do not both say how the page's clues are laid out"
+    elif alphabet:
+        puzzle, why = inserts.puzzle_of(fgl.build({**laid, "clues": {}}, rows), laid["clues"], rows, loose, carried[0], preamble, *letters)
+        own = {k: k for k in laid["clues"]}
     elif opposite:  # its lights have lines, not clues of their own
         puzzle, why = ((None, "loose clues") if loose
                        else opposite_puzzle(fgl, laid, rows, carried[0], preamble, seen_rows().get(pid, {})))
@@ -4722,6 +4729,7 @@ def blank_line(puzzle):
     for axis, way, what, n in (("y", "down", "row", size["rows"]), ("x", "across", "column", size["cols"])):
         lit = {e["position"][axis] + i for e in puzzle["entries"]
                for i in range(e["length"] if e["direction"] == way else 1)}
+        lit |= {c[axis] for light in puzzle.get("unclued") or () for c in light["cells"]}
         # the paper between or beside the diagrams of a grid in parts (numberedParts) is no part of any
         off = set(range(n)) if "numberedParts" in puzzle else annex.beyond(puzzle, axis)
         for p in puzzle.get("numberedParts") or ():
@@ -8192,9 +8200,14 @@ def main(argv=None):
             return settled_grid.witnesses(grid_told[pid])
         return {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
 
+    def in_lists(pid):
+        return any(numbered_lists.typed(d, stem_of[pid]) for d in pages[pid].values())
+
     def numbers_in(pid):
         if pid in grid_told:
             return [{**grid_told[pid]["numbers"], **grid_told[pid]["beyond"]} or None] * 2
+        if in_lists(pid):  # each list's own, which name no light alone
+            return [None] * len(pages[pid])
         return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]
 
     def two_or_settled(pid):
@@ -8842,7 +8855,7 @@ def main(argv=None):
             row["result"] = "held: no saved page is on record for the number: nothing to check the typed grid against"
             return
         by_letter = lettered_pages.is_lettered(pages[pid].values(), stem_of[pid], forms_of.get(pid))
-        if by_letter:  # our reader knows a clue by its number alone
+        if by_letter or in_lists(pid):  # our reader knows a clue by its number alone
             reading = {**reading, "clues": {}}
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
@@ -9003,6 +9016,19 @@ def main(argv=None):
             # on a cube's layers the clues are typed under the entries' own numbers
             gale_page(pid, fgl.TOOL, puzzle, *((own, by) if puzzle.get("solid") == "layers" else ({}, {})))
             return
+        if in_lists(pid):
+            listed, why = numbered_lists.layout([d / stem_of[pid] for d in pages[pid].values()])
+            if not why and (second or told or loose or joined):
+                why = "held: lists numbered apart: a second clue at a light, a loose or linked one, or a fault told of the page, would be lost"
+            if not why:
+                puzzle, why = numbered_lists.puzzle_of(fgl, laid, listed, typed_forms.names_typed(forms_of.get(pid)))
+                why = f"held: lists numbered apart: {why}" if why else mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) \
+                    or unwhole(fgl.fa, puzzle, {})
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, {}, {})
+            return
         if loose and carried and not by_letter and all(map(label_lights, loose)):
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
@@ -9028,8 +9054,12 @@ def main(argv=None):
                 return
             gale_page(pid, fgl.TOOL, puzzle, own, by)
             return
-        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
-                                  [g for gs in grids for g in gs if g["fit"]], by_letter, grid_told.get(pid, {}).get("unnumbered", ())):
+        letters = (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("printed")
+        if letters:
+            size = next(iter(typed.values()), [""])
+            letters = letters, marked_squares(marks_of(pid), len(size[0]), len(size))[0] if marks_of(pid) else []
+        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, [g for gs in grids for g in gs if g["fit"]],
+                                  by_letter, grid_told.get(pid, {}).get("unnumbered", ()), letters):
             puzzle, under, why = formed
             why = why or by_letter and lettered_pages.signs_held(puzzle, typings, laid["clues"])
             if not why and second:

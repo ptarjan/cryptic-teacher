@@ -220,6 +220,7 @@ import cube  # solid
 import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
+import inserts  # an alphabet in the grid
 import groups  # linked answers
 import heading_code
 import listed_routes
@@ -229,6 +230,7 @@ import kept_letters  # an open grid whose lines enter some of their letters
 import letter_sums  # clues that are sums
 import leading_quote
 import lettered  # squareLabels with letters
+import numbered_lists  # numberedLists
 import ocr_clues
 import paper_notes
 import preamble_grants
@@ -1584,7 +1586,9 @@ def check_paths(puzzle, flags):
 
     way = puzzle.get("lightPaths")
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
-                *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle)):
+                *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle),
+                *inserts.faults(puzzle, "inserts" in puzzle and grid_of(puzzle)),
+                *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")

@@ -273,6 +273,8 @@ KEY_TAGS = {
         "unclued": "unclued",
         "uncluedPaths": NO_TAG + "where a solve found the unclued entries the preamble counts, which the page does not place",
         "annex": NO_TAG + "its rows are unclued lights, which have a tag",
+        "inserts": NO_TAG + "its alphabet is letters given and its lists are loose clues, which have tags",
+        "numberedLists": NO_TAG + "only how the page numbers its lights",
         "board": "shaped-grid",
         "printed": "letters-given",
         "numeric": "numerical",
