@@ -26,7 +26,10 @@ for key, value in (("GIT_CONFIG_NOSYSTEM", "1"), ("GIT_CONFIG_GLOBAL", os.devnul
 
 
 def git(d, *args):
-    return subprocess.run(["git", "-C", str(d), *args], check=True, capture_output=True, text=True).stdout.strip()
+    done = subprocess.run(["git", "-C", str(d), *args], check=False, capture_output=True, text=True)
+    if done.returncode:   # a `worktree add` failed once in CI (run 52792663562), and what git said was lost
+        raise SystemExit(f"git {' '.join(args)}: exit {done.returncode}: {done.stderr.strip()}")
+    return done.stdout.strip()
 
 
 def tool(d, *args):
