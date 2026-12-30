@@ -152,9 +152,13 @@ check("a listed word the crossings rule out does not fire", not listed(
     "PERY", {(i, 0): {"a": 1, "b": 1} for i in range(4)}))
 rivals = listed("PERY")[0].split('"notListed": "')[1].split('"')[0]
 check("notListed as the refusal gives it lets the answer stand", not listed("PERY", rejects={"15-across": rivals}))
-for kept, fires in ((None, True), ({"notListed": {"15-across": rivals}}, False)):
-    check(f"a solve's checks ask it, notListed given: {not fires}", fires == ("no word list here has PERY" in "".join(
-        apply_solution.fill_problems(perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2])))
+# A solve of this light alone has no crossing, so its refusal names more words than the grid above allows.
+solved = lambda kept=None: [p for p in apply_solution.fill_problems(
+    perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2] if "no word list here has PERY" in p]
+check("a solve's checks ask it", len(solved()) == 1)
+rivals = solved()[0].split('"notListed": "')[1].split('"')[0]
+check("and take notListed as they gave it", not solved({"notListed": {"15-across": rivals}}))
+check("but not one that leaves a word out", solved({"notListed": {"15-across": rivals.split(",", 1)[1]}}))
 # genius-163 GREY, answered GRAY: GREASY less a chemical symbol. E and S stand apart in it; As does not.
 cut_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 else {"a": 1} for i in range(4)}
 cut = lambda ans, whole="GREASY", cells=cut_cells, **kw: apply_solution.check_cut(
