@@ -26,6 +26,8 @@ main(async () => {
   S.cur = { x: 1, y: 0, dir: "across" };
   buildModel();
   renderClues();
+  const rows = (dir) => element("clues-" + dir).children.map((li) => li.id).join();
+  check(rows("across") === "clue-1-across" && rows("down") === "clue-2-down", "only the head lights are listed: " + rows("across") + " " + rows("down"));
   const lit = () => namedSquares(S.byId["2-offgrid"]).map((c) => c.x + "," + c.y).join(" ");
   const said = (x, y, dir) => {
     Object.assign(S.cur, { x, y, dir });

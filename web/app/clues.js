@@ -84,7 +84,8 @@ import { refreshAll } from "./open.js";
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
         : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])
         // A light whose only clue is a line that names it is listed there, as on the page.
-        : S.entries.filter((e) => e.direction === dir && !((e.clue.lines || []).length && linesNaming(e, S.P).length));
+        // Those of a page headed by letters (`headLetters`) have neither number nor clue: the grid alone shows them.
+        : S.entries.filter((e) => e.direction === dir && !(S.P.headLetters && e.unnumbered) && !((e.clue.lines || []).length && linesNaming(e, S.P).length));
       // A column of both ways says which light it means where a number starts one of each.
       const mixed = column && list.some((e) => e.direction !== list[0].direction);
       const twoWay = (e) => mixed && S.byId[e.number + "-across"] && S.byId[e.number + "-down"];
