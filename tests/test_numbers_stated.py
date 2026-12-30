@@ -27,7 +27,11 @@ YES = ["Every number entered in the grid is a prime number below 500. Clues lead
        "No grid entry starts with a zero.",
        "Each clue is of a row. No light commences with zero.",
        "All grid entries are different; none starts with a zero.",
-       "These statements about the numbers 1 to 30 are also true of their respective lights."]
+       "These statements about the numbers 1 to 30 are also true of their respective lights.",
+       "Clue answers are to be encoded before entry using a permutation of the digits 0 to 9. No clue answer or grid entry starts with "
+       "a zero. A clue that names another means the encoded version of its answer.",
+       "Recurring decimals must be converted to integers before use, and no grid entry begins with a zero.",
+       "Primes are allocated to letters. The clues are dates (except 10 across which is a figure of another kind), and no light may start with a zero."]
 NO = {"only mentions numbers": "Numbers in brackets give the length of each entry. Every clue has a misprint.",
       "a length, not a number": "Each entry is a number of letters shorter than its answer.",
       "a few digits": "Two squares hold digits, which the title explains.",
@@ -36,6 +40,8 @@ NO = {"only mentions numbers": "Numbers in brackets give the length of each entr
       "all but one": "Every entry is a number except 1 across.",
       "not every": "Not every entry is a number.",
       "words coded into digits": "Each letter of an answer is to be encoded as a single digit before entry. No light begins with a zero.",
+      "words coded, beside a permutation": "Letters are encoded as digits. A permutation of the digits is the key. No entry begins with a zero.",
+      "answers converted": "Answers must be converted to integers by their letters. No entry begins with a zero.",
       "a letter's alphabet number": "Each letter is entered as its number, A=1 to Z=26. No entry begins with zero.",
       "numbers in letters": "All entries are numbers, in hexadecimal.",
       "numbers spelt": "Every entry is a number spelt out in French.",

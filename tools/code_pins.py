@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # NUMBERS_STATED reads three more wordings (source_rows), which the preambles of Listeners 3447, 3593 and 4295 alone
+    # have, and those are filed with the flag it asks for. So no read or join changes. The keys named are those the
+    # results stand under.
+    "928175f1887a9034": "d7e222659bfc9ece",  # the readKey: laptop_ocr.read_key, warm_first
+    "4fc73f9bb11ed980": "5877cdebb88af13d",  # file_gale_listener's join_key
     # One method of entry for every square (entry_method, through puzzle_integrity.check_alterations, preamble_grants and
     # apply_solution): asked only of a puzzle whose preamble says so, for its solved entries or a fresh reading. So no read
     # or join changes. The keys named are those the results stand under.

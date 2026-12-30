@@ -277,11 +277,11 @@ def number_clues(puzzle):
 
 
 _ENTRY = r"(?:(?:grid|diagram)\s+)?(?:entr(?:y|ies)|lights?)"
-_ZERO = r"(?:begins?|starts?|commences?)\s+with\s+(?:an?\s+)?(?:zero|nought|0)\b"
+_ZERO = r"(?:(?:may|can)\s+)?(?:begins?|starts?|commences?)\s+with\s+(?:an?\s+)?(?:zero|nought|0)\b"
 
 #: A preamble that says of every entry that it is a number ("Every number entered in the grid is a prime number",
 #: Listener 2987; "Each grid entry consists of two numbers", 4164), or what only numbers can be asked ("No entry begins
-#: with a zero", 4281; "statements about the numbers 1 to 45 are also true of their respective lights", 3407).
+#: with a zero", 4281; "no clue answer or grid entry starts with a zero", 4295; "statements about the numbers 1 to 45 are also true of their respective lights", 3407).
 NUMBERS_STATED = re.compile(
     r"(?i)(?<!not )\b(?:every|each|all(?:\s+the)?)\s+(?:numbers?\s+entered|" + _ENTRY + r")"
     r"(?:\s+in(?:to)?\s+the\s+(?:grid|diagram))?\s+(?:is|are|consists?\s+of)\s+"
@@ -289,7 +289,7 @@ NUMBERS_STATED = re.compile(
     r"(?:(?:perfect\s+)(?:squares?|cubes?|powers?)\b"
     r"|(?:(?:prime|square|cube|triangular|palindromic|perfect|\w+-(?:digit|figure))\s+)?(?:numbers?|integers?|primes?)\b"
     r"(?!\s+(?:of|in|from|or)\b))"
-    r"|\bno\s+" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
+    r"|\bno\s+(?:(?:clue\s+)?answer\s+or\s+)?" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
     r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*(?:[;,]|\band\b|[;,]\s*and\b)\s*none\s+(?:of\s+them\s+)?" + _ZERO +
     r"|\bstatements\s+about\s+the\s+numbers\b[^.]{0,30}?\btrue\s+of\s+(?:the|their)\s+(?:respective\s+)?" + _ENTRY)
 
@@ -306,6 +306,16 @@ NUMBERS_DOUBTED = re.compile(
     r"|\bspel[lt]|\bin\s+(?:words|full)\b|\bRoman\b")
 
 
+#: Words of NUMBERS_DOUBTED that turn a number into another number, so leave no doubt: answers coded digit for digit
+#: ("encoded ... using a permutation of the digits 0 to 9", Listener 4295, whose later "encoded" are of the same code),
+#: decimals made whole ("recurring decimals must be converted to integers", 3593), and a light set apart that is a number too
+#: ("except 10 across which is a figure associated with a date", 3447).
+DIGITS_RECODED = re.compile(r"(?i)\bencoded\b[^.;]{0,60}?\busing\s+a\s+permutation\s+of\s+the\s+(?:ten\s+)?digits\b")
+STILL_NUMBERS = re.compile(
+    r"(?i)\bdecimals\s+(?:must\s+be|are(?:\s+to\s+be)?)\s+converted\s+(?:in)?to\s+(?:integers|whole\s+numbers)\b"
+    r"|\bexcept\s+\d+\s+(?:across|down),?\s+which\s+is\s+(?:an?\s+)?(?:figure|number|integer)\b")
+
+
 def numbers_stated(puzzle):
     """Whether the preamble plainly says that every entry in the grid is a number (NUMBERS_STATED), with nothing in it to
     doubt that (NUMBERS_DOUBTED), no flag that puts letters in a square and no filed answer with a letter. The clues may
@@ -315,7 +325,10 @@ def numbers_stated(puzzle):
     if any(p.get(key) for key in ("digits", "symbols", "alphabet", "lettersAsNumbers", "figuresAsLetters", "respelt")) \
             or any(re.search(r"[^\W\d_]", e.get("solution") or "") for e in p.get("entries") or []):
         return False
-    return bool(NUMBERS_STATED.search(said)) and not NUMBERS_DOUBTED.search(said)
+    left = STILL_NUMBERS.sub("", said)
+    if DIGITS_RECODED.search(said):
+        left = re.sub(r"(?i)\bencoded\b", "", left)
+    return bool(NUMBERS_STATED.search(said)) and not NUMBERS_DOUBTED.search(left)
 
 
 #: A preamble whose clues lead to words "of the indicated length", in a puzzle that enters numbers: each printed count
