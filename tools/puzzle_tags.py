@@ -552,7 +552,7 @@ def tags(puzzle):
         "altered": any("alteration" in e for e in puzzle["entries"]),
         "letter-tricks": bool(puzzle.get("messages")) or any(
             preamble_grants.LETTER_STEP in g["grants"] for g in puzzle.get("preambleGrants") or []),
-        "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "lettersAsNumbers")),
+        "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "figuresAsLetters", "lettersAsNumbers")),
         "off-grid": has_off_grid(puzzle),
     }
     for tag in (jigsaw_tag(puzzle), label_tag(puzzle)):
