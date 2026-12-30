@@ -1,3 +1,7 @@
+#!/usr/bin/env python3
+# tools/typed_forms.py unkept(): a puzzle whose preamble needs italics, verse or marks its clues have lost is not filed.
+import _path  # puts tools/ on sys.path
+
 import typed_forms
 
 
