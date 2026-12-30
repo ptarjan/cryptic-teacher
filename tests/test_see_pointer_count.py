@@ -24,7 +24,8 @@ def test_the_pointers_number_stays_on_its_words():
     assert enumeration.unsplit({"text": "See (2)."}, {2})
 
 
-CITES = "Describes practiser of (38)."
+#: No filed clue's words: one filed is seen printed already (Listener 296's "Describes practiser of (38).").
+CITES = "Describes a made-up maker of (38)."
 
 
 def test_a_light_cited_after_the_last_word_is_the_clues_own_where_it_was_seen_printed():
@@ -40,14 +41,19 @@ def test_a_light_cited_after_the_last_word_is_the_clues_own_where_it_was_seen_pr
         source_rows._seen_texts.cache_clear()
 
 
-def test_a_count_after_a_noun_is_no_citation_though_seen_printed():
-    said = "A long walk (41)."
+def test_a_number_after_a_noun_is_a_count_until_it_is_seen_printed():
+    said, two = "A long made-up walk (41).", "A long made-up walk (7.8)."
     assert enumeration.citing_end(said) is None and enumeration.citing_end("What we long for (4)") == 4
-    source_rows.see_print("test-1", "1-across", said, "test")
+    assert enumeration.disagrees({"text": said}, {5}) == "41"
+    for text in (said, two):
+        source_rows.see_print("test-1", text, text, "test")
     try:
-        assert enumeration.disagrees({"text": said}, {5}) == "41"
+        assert enumeration.disagrees({"text": said}, {5}) is None, "the print's own brackets: \"=(21).\", Listener 274"
+        assert not enumeration.bracketed_pointer(said, {41}), "one that fills the light is its count"
+        assert not enumeration.bracketed_pointer(two, {5}), "nor is a count of two words a light"
     finally:
-        del source_rows.PRINTED_LETTERS["test-1", "1-across"]
+        for text in (said, two):
+            del source_rows.PRINTED_LETTERS["test-1", text]
         source_rows._seen_texts.cache_clear()
 
 
