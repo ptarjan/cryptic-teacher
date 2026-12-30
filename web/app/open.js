@@ -22,7 +22,7 @@ import { checkHalfFilled, sealArrivedProgress } from "./check.js";
 import { forgetPanel } from "./help.js";
 import { renderHintPanel } from "./panel.js";
 import { renderScore } from "./score.js";
-import { headingParts, hintsBadge, sourceBadge, tagBadges, unverifiedNote } from "./badges.js";
+import { answersOnly, headingParts, hintsBadge, sourceBadge, tagBadges, unverifiedNote } from "./badges.js";
 import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
 
   // ---------- puzzle lifecycle ----------
@@ -254,6 +254,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     S.meta = row;
     rowFlags();
     drawHeading(row.id);
+    nuxDraw();
     if (S.jigsaw !== grid[0] || S.gridNumbers !== grid[1]) renderGrid();
   }
 
@@ -264,6 +265,11 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     return slug ? `<a href="${esc(at(`setters/${slug}/`))}">${esc(name)}</a>` : esc(name);
   }
 
+  // The blog the open puzzle's hints are read off, if any clue has one of them.
+  function openBlog() { return S.P.blog && S.entries.some((e) => e.blog) && S.P.blog.name; }
+  // Whether the open puzzle's heading says "answers only".
+  export function openAnswersOnly() { return !!S.meta && answersOnly(S.meta.annotated, openBlog()); }
+
   // Everything on screen that reads S.meta: the title line and its badges, the notes and the reprint line.
   function drawHeading(id) {
     const when = puzzleDate(S.meta);
@@ -273,7 +279,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       esc(heading.name) +
       (setter ? ` — set by <em>${setterLink(setter)}</em>` : "") +
       (when.words ? ` <span class="muted">· ${heading.date}</span>` : "") +
-      (S.meta.annotated ? "" : " " + hintsBadge(false, S.P.blog && S.entries.some((e) => e.blog) && S.P.blog.name)) +
+      (S.meta.annotated ? "" : " " + hintsBadge(false, openBlog())) +
       // Some answers are this site's own solve (tools/apply_solution.py), and the checker marks letters against
       // them, so the solver is told, in the picker badge's words.
       (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +

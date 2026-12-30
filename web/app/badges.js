@@ -64,9 +64,10 @@ import { INDEX } from "./ids.js";
   //
   // `blog` names the blog whose write-up some clues' hints are read off (has_blog_hints in tools/shims.py, the
   // index's `blog`). With no blog either, the puzzle is "answers only".
+  export function answersOnly(annotated, blog) { return !annotated && !blog; }
   export function hintsBadge(annotated, blog) {
     if (annotated) return "";
-    if (blog) return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
+    if (!answersOnly(annotated, blog)) return `<span class="badge auto blog" title="We haven't written our own hints for this puzzle yet. Its hints come from the ${esc(blog)} write-up: the definitions, clue types and pieces it marked, with some of what it left out worked out from the letters. Each clue links to the full explanation there, and a clue it marked nothing on has no hints yet.">hints via ${esc(blog)}</span>`;
     return `<span class="badge auto" title="No hints for this puzzle yet: you can check your letters and reveal answers, but nothing is explained">answers only</span>`;
   }
 

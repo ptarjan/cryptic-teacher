@@ -67,6 +67,17 @@ for (const f of d2.docListeners["keydown"] || []) {
 check(hidden(r2, "tap-hint"), "typing a letter hides the line");
 check(hidden(r2, "welcome"), "and the dialog stays shut");
 
+// The line promises hints only where there are some: a puzzle whose badge says "answers only" says so instead.
+const da = boot({ query: "?p=" + ID, expose: ["S", "nuxDraw"] });
+const stuck = () => da.registry["tap-stuck"].textContent;
+check(stuck() === "Stuck? Every clue has hints.", "a hinted puzzle promises hints: " + stuck());
+const { S, nuxDraw } = da.app;
+S.meta = { ...S.meta, annotated: false };
+S.P = { ...S.P, blog: null };
+nuxDraw();
+check(stuck() === "This one has no hints yet, but most here do.", "a puzzle with none says so: " + stuck());
+da.stop();
+
 // The way to an easier puzzle: the picker, with Difficulty already set.
 const d3 = boot({ query: "?p=" + ID });
 const r3 = d3.registry;
