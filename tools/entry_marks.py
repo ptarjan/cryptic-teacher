@@ -5,7 +5,10 @@ number with B (back) or U (up), "(14B)", for one entered from its far end, and "
 A clue may mark the lights that go on from it as well: "(48-53B*, 31U)" at 48 says that 53 across loses a letter and goes in
 backwards, and that 31 down goes up. The marks settle what is entered letter for letter, so a fill whose answer (`from`) does not
 come to that by them is refused, and one that is both cut and turned needs no word between. Only a page whose preamble
-explains its stars is read so."""
+explains its stars is read so.
+
+A light's own `label` may say the way it runs too, with no word of it in the preamble: "9 UP" on a down light (Listener 2017), "33B"
+on an across. Such a light, filed as a plain run, takes its answer as the preamble alters it and then turned (labelled_back)."""
 import re
 
 import groups
@@ -17,6 +20,32 @@ LEGEND = re.compile(r"(?<!\*)(\*{1,4})\s*last\s+(?:(two|three|four)\s+)?letters?
 HEAD = re.compile(r"\s*(?:\((?P<lights>[^)]*)\))?\s*(?P<stars>\*{0,4})\s*(?P<back>rev\.)?", re.I)
 LIGHT = re.compile(r"\s*(\d+)\s*([BU]?)\s*(\*{0,4})\s*")
 MIDDLE = re.compile(r"\s*\(middle letter (?:missing|omitted)\)", re.I)
+
+
+#: A label's own number and the way its light runs. A letter alone is close to its number: "11 B" may be a list's. An R is read only
+#: with its key, "R=reversed" (Listener 2136), and no letter where the page's labels sort its clues by others (1288's "12U" among "1M", "6M").
+LABELLED = re.compile(r"\W*(\d+)(?:\.?(?P<letter>[BUR])\b|\s*\(?(?P<word>UP|BACK)\b)", re.I)
+
+
+KEYED_R = re.compile(r"\bR\s*=\s*revers", re.I)
+SORTED = re.compile(r"\W*\d+\.?[C-QS-TV-Z]\b")
+
+
+def labelled_back(puzzle, eid):
+    """Whether the page's label on the light `eid` says it is entered from its far end, and the file has it as a plain run: one with
+    `cells` is laid that way already. "Up" is of a down light and "back" of an across; a letter that a square prints beside that
+    number names the square (Listener 1054's "11B, 12B")."""
+    e = next((e for e in puzzle.get("entries") or [] if groups.entry_id(e) == eid), None)
+    m = e and "cells" not in e and LABELLED.match(str(e.get("label") or ""))
+    if not m or int(m[1]) != e["number"]:
+        return False
+    at = e.get("position") or {}
+    if m["letter"] and any(q.get("text") == m["letter"].upper() and (q["x"], q["y"]) == (at.get("x"), at.get("y")) for q in puzzle.get("marked") or []):
+        return False
+    if m["letter"] and any(SORTED.match(str(q.get("label") or "").replace("D", "")) for q in puzzle["entries"]):
+        return False
+    said = (m["letter"] or m["word"]).upper()
+    return said in {"across": ("B", "BACK"), "down": ("U", "UP")}[e["direction"]] or said == "R" and bool(KEYED_R.search(preamble_grants.stated(puzzle)))
 
 
 def legend(puzzle):
@@ -83,5 +112,9 @@ def told(puzzle):
     """What the solver's packet says of the marks, [] for a page without them."""
     names = {eid: ["less its last letter" if cut == 1 else f"less its last {cut} letters"] * bool(cut) + ["less its middle letter"] * middle + ["backwards"] * back
              for eid, (cut, middle, back) in of(puzzle).items()}
-    return ["The page marks how these answers go in: " + "; ".join(f"{eid} {' and '.join(how)}" for eid, how in names.items())
+    out = ["The page marks how these answers go in: " + "; ".join(f"{eid} {' and '.join(how)}" for eid, how in names.items())
             + '. Give each "answer" as entered and the whole answer as "from".', ""] if names else []
+    if turned := [i for e in puzzle.get("entries") or [] if (i := groups.entry_id(e)) not in names and not e.get("group") and labelled_back(puzzle, i)]:
+        out += [f"The page's labels say these lights are entered from their far end: {', '.join(turned)}. Give each \"answer\" as its squares "
+                'read across or down, and the whole answer, forwards, as "from".', ""]
+    return out

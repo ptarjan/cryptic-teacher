@@ -1889,6 +1889,19 @@ def overrun(puzzle, eid, frm, entered, letters):
     return [{"op": "deletion", "gives": kept}, {"op": "reversal"}]
 
 
+def cut_and_turned(puzzle, eid, frm, entered, steps_for):
+    """The steps that alter the answer `frm` once and then enter it from the far end of its light, which reads `entered`, or None. The
+    page's label has to say the light runs so ("9 UP", entry_marks.labelled_back) and the preamble the one step before it
+    (Listener 2017: DROSSY, less its DRO, goes up as SSY)."""
+    left = entered[::-1]
+    if left == frm or not entry_marks.labelled_back(puzzle, eid):
+        return None
+    first = steps_for(left)
+    if not first or len(first) != 1 or not step_stated(puzzle, first[0]["op"], frm, left, None):
+        return None
+    return [{**first[0], "gives": left}, {"op": "reversal"}]
+
+
 def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters=None):
     """(the `alteration` that turns the answer `frm` into `entered`, None), or (None, why none does). One step where the
     fill says no more. `via`, the words it passes on the way (RIMU, "via": ["MUIR"], MUDIR), makes a step to each in
@@ -1901,7 +1914,10 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
     marked, off = entry_marks.steps(puzzle, eid, frm, entered)
     if off:
         return None, off
-    back = marked or overrun(puzzle, eid, frm, entered, letters or {})
+    def one_step(word):
+        return genius_puzzles.steps_for(frm, word, allowed, replace=builds or preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, eid),
+                                        whole=puzzle_integrity.replaces_word(puzzle, eid), ops=ops)
+    back = marked or overrun(puzzle, eid, frm, entered, letters or {}) or cut_and_turned(puzzle, eid, frm, entered, one_step)
     if back and via in (None, [back[0]["gives"]]):
         steps = back
     elif via:
@@ -1919,9 +1935,7 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
             before = after
         steps[-1].pop("gives")
     else:
-        steps = moved or genius_puzzles.steps_for(
-            frm, entered, allowed, replace=builds or preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, eid),
-            whole=puzzle_integrity.replaces_word(puzzle, eid), ops=ops) or removed_and_jumbled(puzzle, frm, entered, allowed)
+        steps = moved or one_step(entered) or removed_and_jumbled(puzzle, frm, entered, allowed)
     if not steps:
         return None, (f"{eid}: no alteration turns {frm} into {entered}. If the preamble alters it twice, give the words "
                       f'between in order, "via": ["..."]')

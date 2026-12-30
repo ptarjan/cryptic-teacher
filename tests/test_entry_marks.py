@@ -54,6 +54,34 @@ check("a definition before a note of the missing letter is at the end", True, ap
 told = " ".join(solve_packet.preamble_lines(P))
 check("the solver is told each", (True, True), ("3-across less its last 2 letters and backwards" in told, "8-down" not in told))
 
+# A light's own label says it runs from its far end, and the preamble what is taken out first (Listener 2017).
+UP = {"id": "made-2", "preamble": "Three consecutive letters are to be deleted from the answers to the Down clues.", "entries": [
+    light("1-down", "Useless.", 3, label="1 UP"), light("2-down", "Plain.", 3), light("3-across", "Lit.", 3, label="3B"),
+    light("4-down", "Laid.", 3, label="4 UP", cells=[{"x": 0, "y": 6}, {"x": 0, "y": 5}, {"x": 0, "y": 4}]),
+    light("5-across", "Not its way.", 3, label="5 UP"), light("6-across", "The square's letter.", 3, label="6B, 7B"),
+    light("8-down", "Another's number.", 3, label="1U")], "marked": [{"x": 0, "y": 6, "text": "B"}]}
+check("the lights a label turns", ["1-down", "3-across"], [i for e in UP["entries"] if entry_marks.labelled_back(UP, i := f"{e['number']}-{e['direction']}")])
+
+
+check("an R is read with its key only", (False, True), tuple(entry_marks.labelled_back(
+    {"preamble": said, "entries": [light("1-across", "Lit.", 3, label="1.R")]}, "1-across") for said in ("R is rare.", "R=reversed, U=up.")))
+check("a U among letters that sort the clues is one of them", False, entry_marks.labelled_back(
+    {"entries": [light("1-down", "Lit.", 3, label="1U"), light("2-down", "Lit.", 3, label="2M")]}, "1-down"))
+
+
+def up(eid, answer, word, **top):
+    out, why = apply_solution.fill_alterations({**UP, **top}, {}, {eid: word}, {eid: answer})
+    return why or [(s["op"], s.get("gives")) for s in out[eid]["steps"]]
+
+
+check("three letters out, then up the light", [("deletion", "SSY"), ("reversal", None)], up("1-down", "DROSSY", "YSS"))
+check("only turned", [("reversal", None)], up("3-across", "TIL", "LIT"))
+refused("a light with no such label", up("2-down", "DROSSY", "YSS"), "no alteration turns")
+refused("one the file lays that way already", up("4-down", "DROSSY", "YSS"), "no alteration turns")
+refused("other letters", up("1-down", "DROSSY", "YES"), "no alteration turns")
+refused("a cut the preamble does not state", up("1-down", "DROSSY", "YSS", preamble="All is plain."), "no alteration turns")
+check("the solver is told which", True, "from their far end: 1-down, 3-across. " in " ".join(solve_packet.preamble_lines(UP)))
+
 if fails:
     raise SystemExit(len(fails))
 print("all entry-mark checks passed")
