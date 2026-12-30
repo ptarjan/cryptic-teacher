@@ -112,9 +112,10 @@ def definition_elsewhere(puzzle):
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:
 #: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
 #: leaf, indicator or link, so an annotation files it as `removedWord`. Or in two sentences: "one word ...
-#: When this is deleted" (Listener 3243).
+#: When this is deleted" (Listener 3243); or "an extraneous word ..., the deletion of which leaves a normal clue" (3432).
 REMOVED_WORD = re.compile(
-    r"(?is)\b(?:redundant|superfluous|surplus|extra|unwanted)\s+words?\b"
+    r"(?is)\b(?:redundant|superfluous|surplus|extra|extraneous|unwanted)\s+words?\b"
+    r"|\bwords?\b[^.]{0,60}?\bthe\s+(?:deletion|removal|omission)\s+of\s+which\s+leaves\b"
     r"|\b(?:one|a)\s+word\b[^.]{0,90}\.\s+When\s+(?:this|it)\s+is\s+(?:deleted|removed)\b"
     r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b")
 
@@ -129,17 +130,28 @@ def removed_word_device(puzzle, eid):
 
 def removed_word_span(ann, clue):
     """(at, text) of the clue word an annotation's `removedWord` names: its first whole-word occurrence
-    (any case) outside the definitions; None when it names none or the clue lacks it."""
+    (any case) outside the definitions, else the first that a definition runs across ("With one drawing room", less
+    "drawing"); None when it names none or the clue lacks it, or has it only at an end of a definition, which should
+    leave it out."""
     word = (ann or {}).get("removedWord")
     if not isinstance(word, str) or not word.strip() or not clue:
         return None
     word = word.strip()
     taken = [(d["at"], d["at"] + len(d["text"])) for d in (ann.get("definitions") or [])
              if isinstance(d, dict) and isinstance(d.get("at"), int) and d.get("text")]
+    across = None
     for m in re.finditer(r"(?<!\w)" + re.escape(word) + r"(?!\w)", clue, re.I):
-        if not any(a < m.end() and m.start() < b for a, b in taken):
+        over = [span for span in taken if span[0] < m.end() and m.start() < span[1]]
+        if not over:
             return m.start(), m.group(0)
-    return None
+        if across is None and all(_runs_across(clue, *span, m.start(), m.end()) for span in over):
+            across = m.start(), m.group(0)
+    return across
+
+
+def _runs_across(clue, a, b, start, end):
+    """Whether the quote clue[a:b] has words of its own on both sides of clue[start:end]."""
+    return bool(re.search(r"\w", clue[a:max(a, start)]) and re.search(r"\w", clue[min(b, end):b]))
 
 
 def extra_word_span(ann, clue):

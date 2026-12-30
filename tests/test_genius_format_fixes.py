@@ -109,9 +109,18 @@ same("nor may any without the grant", definitions.definition_anywhere({**two, "p
 
 for text, want in [("In each clue, one word is an indication of the word to be entered. When this is deleted, there remains "
                     "a normal clue.", True),  # listener-3243
+                   ("Each clue contains an extraneous word (of two or more syllables), the deletion of which leaves a normal clue "
+                    "to the light.", True),  # listener-3432
+                   ("Each clue has one word the deletion of which leaves a normal clue.", True),
+                   ("Each answer loses a letter, the deletion of which leaves a word.", False),
                    ("One word in the grid is unclued. When this is solved, the theme will be clear.", False),
                    ("Each clue leads to one word. Solvers must enter it. When this is deleted, nothing remains.", False)]:
     same(f"a word to be removed: {text!r}", definitions.removed_word_device({"preamble": text}, "1-across"), want)
+# listener-3432: the word may stand inside the definition, which is then quoted across it, but not at an end of it.
+room = "With one drawing room undecorated at first"
+for quote, want in [("With one drawing room", (9, "drawing")), ("With one drawing", None), ("With one", (9, "drawing"))]:
+    same(f"the removed word, the definition being {quote!r}",
+         definitions.removed_word_span({"removedWord": "drawing", "definitions": [{"text": quote, "at": 0}]}, room), want)
 lost = {"preamble": "I did write a preamble but somehow it got misplaced.",   # listener-3366
         "preambleGrants": [{"grants": ["removedWord"], "clues": ["across"], "words": "somehow it got misplaced"}]}
 same("a person's removedWord grant, for the clues it covers",
