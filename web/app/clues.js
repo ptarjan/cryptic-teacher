@@ -4,6 +4,7 @@ import { esc, squareChars } from "./text.js";
 import { entryId, entryKey, holderOf, nameless, oneWay } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
+import { codedHTML, listenTo } from "./figures.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -78,21 +79,27 @@ import { refreshAll } from "./open.js";
       // A column of both ways says which light it means where a number starts one of each.
       const mixed = column && list.some((e) => e.direction !== list[0].direction);
       const twoWay = (e) => mixed && S.byId[e.number + "-across"] && S.byId[e.number + "-down"];
+      // The line printed under a group's last clue (`foot`) goes in once the next group starts, or the list ends.
+      const line = (cls, html) => {
+        const li = document.createElement("li");
+        li.className = cls;
+        li.innerHTML = html;
+        ol.appendChild(li);
+      };
+      const foot = (g) => { if (g && g.foot) line("line-only foot", `<span class="clue-text">${esc(g.foot)}</span>`); };
       list.forEach((e) => {
         const group = column && column.findIndex((g) => g.lights[0] === entryId(e));
         if (group > 0) {  // the first group's heading is the column's own
-          const head = document.createElement("li");
-          head.className = "line-heading";
-          head.innerHTML = esc(column[group].heading);
-          ol.appendChild(head);
+          foot(column[group - 1]);
+          line("line-heading", esc(column[group].heading));
         }
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
         const name = nameless(e) || e.shares ? "" : e.offGrid ? (e.vid ? "" : e.label)
-          : e.label || e.number + (twoWay(e) ? e.direction[0] : "");
+          : e.label || (e.vid ? 0 : e.printedNumber) || e.number + (twoWay(e) ? e.direction[0] : "");
         // A light's further printed clue, or a line's further answer, stands under the first with no number of its own.
         if (e.shares || (e.offGrid && e.vid)) li.classList.add("beneath");
-        li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
+        li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
         if (e.offGrid && e.length) li.appendChild(offGridBox(e));
@@ -104,8 +111,10 @@ import { refreshAll } from "./open.js";
           lastClueTap = Date.now();
           selectEntry(e, true);
         });
+        if (e.clue.coded) listenTo(li);
         if (!putAfter(e, li)) ol.appendChild(li);
       });
+      if (column && list.length) foot(column[column.length - 1]);
     });
     if (S.P.looseClues) layLines($("clues-offgrid"));
     if (S.P.looseClues && !$("clues-offgrid").children.length) $("offgrid-section").classList.add("hidden");
@@ -257,6 +266,10 @@ import { refreshAll } from "./open.js";
     return `<span class="muted">Part of ${esc([...new Set(heads)].join(" and of "))} (nothing is printed here)</span>`;
   };
 
+  // What a clue printed under a wrong number says of the light it is for.
+  const misnumberedHTML = (e) => (e.printedNumber && !e.vid
+    ? ` <span class="muted misnumbered">(a misprint: this clue is for ${e.number} ${e.direction})</span>` : "");
+
   export function refreshClues() {
     const curE = currentEntry();
     S.entries.forEach((e) => {
@@ -268,7 +281,7 @@ import { refreshAll } from "./open.js";
       li.classList.toggle("bare", lines === "");
       li.querySelector(".clue-text").innerHTML = (e.offGrid && e.vid ? `<span class="muted">Answer ${e.nth} to the same clue</span>`
         : lines || (holder === e ? clueHTML(e) : silentPartner(e) || plainClueHTML(e)))
-        + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "")
+        + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "") + misnumberedHTML(e)
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.
       li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);

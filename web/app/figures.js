@@ -1,18 +1,30 @@
 // What the page prints beside its grid (`figures`): code squares, whose empty squares the solver may fill in, jigsaw
-// pieces, drawn as printed, and the one undivided box under the grid, joined to it, with room to write in.
+// pieces, drawn as printed, boxes of lines to write on, and the one undivided box under the grid, joined to it, with room
+// to write in. The blanks a page prints before a clue (`clue.coded`) are kept here too.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
+import { entryId } from "./entry.js";
 import { esc } from "./text.js";
 import { saveState } from "./progress.js";
 
   // A code's empty square is saved among the puzzle's letters. Its key ends as an off-grid answer's does: every copy of
   // the app, an older one too, takes such a key for no square of the grid (fitsGrid in entry.js).
   const squareId = (f, x, y) => `figure${f + 1}.${x}.${y}-offgrid`;
+  const codedId = (e) => `coded${entryId(e)}-offgrid`;
   export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind === "piece" ? []
-    : fig.rows.flatMap((row, y) => row.map((text, x) => (text ? "" : squareId(f, x, y))).filter(Boolean))));
+    : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
+    .concat(((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
   const SQUARE_MAX = 3;  // I/J share a Playfair square; no code holds more
-  const tidy = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, SQUARE_MAX);
+  const LINE_MAX = 60;
+  const tidy = (s, max) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, max);
+  // A line takes words, with their spaces and marks but "!", which a save reads as a revealed letter's.
+  const tidyLine = (s) => String(s || "").toUpperCase().replace(/!/g, "").slice(0, LINE_MAX);
+
+  // The blanks printed before a clue's number and the letters in code they equal: what the solver works out goes on them.
+  export const codedHTML = (e) => (e.clue && e.clue.coded && !e.vid ? `<label class="coded"><input data-square="${codedId(e)}" ` +
+    `maxlength="${e.clue.coded.length}" size="${e.clue.coded.length}" autocomplete="off" autocapitalize="characters" spellcheck="false" ` +
+    `aria-label="The letters that ${esc(e.clue.coded)} stands for">=${esc(e.clue.coded)}</label>` : "");
 
   function squareHTML(fig, f, text, x, y) {
     if (text === "-") return "<span></span>";
@@ -21,7 +33,13 @@ import { saveState } from "./progress.js";
       `autocapitalize="characters" spellcheck="false" aria-label="Row ${y + 1}, column ${x + 1}">`;
   }
 
+  const linesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
+    + fig.rows.map(([text], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
+      + `maxlength="${LINE_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" `
+      + `aria-label="${esc([fig.name, text || `line ${y + 1}`].filter(Boolean).join(", "))}"></label>`).join("") + `</figure>`;
+
   function figureHTML(fig, f) {
+    if (fig.kind === "lines") return linesHTML(fig, f);
     const { top, right, bottom, left } = fig.edges || {};
     const edge = (text) => `<span class="fig-edge">${esc(text || "")}</span>`;
     const across = (labels) => (labels ? (left ? edge("") : "") + labels.map(edge).join("") + (right ? edge("") : "") : "");
@@ -46,7 +64,21 @@ import { saveState } from "./progress.js";
           ? `After the printed ${esc(row[x - 1])}` : `Before the printed ${esc(row[1])}`}"${x ? "" : before}>`)).join("") + `</div>`;
   }
 
-  const boxes = () => ["grid", "figures"].filter($).flatMap((id) => [...$(id).querySelectorAll("input[data-square]")]);
+  const boxesIn = (el) => [...el.querySelectorAll("input[data-square]")];
+  // The clue rows with blanks of their own, by the entries that have them.
+  const codedRows = () => S.entries.filter((e) => e.clue && e.clue.coded && !e.vid).map((e) => $("clue-" + entryId(e))).filter(Boolean);
+  const boxes = () => ["grid", "figures"].filter($).flatMap((id) => boxesIn($(id))).concat(codedRows().flatMap(boxesIn));
+  // Save what is typed in each of `el`'s boxes.
+  export const listenTo = (el) => boxesIn(el).forEach((box) => {
+    // A tap on the box, or its label, writes there and picks no clue.
+    (box.closest("label") || box).addEventListener("click", (ev) => ev.stopPropagation());
+    box.addEventListener("input", () => {
+      const v = box.classList.contains("box-room") ? tidyBox(box.value) : box.getAttribute("data-line") ? tidyLine(box.value) : tidy(box.value, Number(box.getAttribute("maxlength")) || SQUARE_MAX);
+      if (box.value !== v) box.value = v;
+      S.figureLetters[box.getAttribute("data-square")] = v;
+      saveState();
+    });
+  });
 
   export function renderFigures() {
     const section = $("figures-section"), figures = S.P.figures || [];
@@ -62,17 +94,11 @@ import { saveState } from "./progress.js";
       section.classList.toggle("hidden", !beside);
       $("figures").innerHTML = beside;
     }
-    boxes().forEach((box) => box.addEventListener("input", () => {
-      const v = (box.classList.contains("box-room") ? tidyBox : tidy)(box.value);
-      if (box.value !== v) box.value = v;
-      S.figureLetters[box.getAttribute("data-square")] = v;
-      saveState();
-    }));
+    ["grid", "figures"].filter($).forEach((id) => listenTo($(id)));
     refreshFigures();
   }
 
   export function refreshFigures() {
-    if (!S.P.figures) return;
     boxes().forEach((box) => {
       const v = S.figureLetters[box.getAttribute("data-square")] || "";
       if (box.value !== v) box.value = v;

@@ -11,6 +11,9 @@ alike. In <id>.txt:
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
     # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
                                printed under it, and there may be none
+    #> Coded word QRST         a line printed under the last clue of a heading's group, typed after that clue's line
+    A 1 [. . = MN] the clue (5)      letters printed in code before the clue's number, after blanks and an equals sign
+    A 14 [printed 13] the clue (5)   a number the page misprints: the light the clue fills, then the number printed
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
     the _Times_ (5)            words in italics
@@ -30,6 +33,8 @@ square, "-" none, anything else what is printed in it.
     # piece 4                  a jigsaw piece, as it lies on the page, and the number or letter by it, if any
     . .
     - 7
+    # lines KEY WORDS          a box of lines to write on: what is printed at the start of each ("." for nothing), then "."
+    A .
 
 A table the page prints inside its preamble is `preambleTable`, two rows of data/listener_shape_eye.tsv. <id>.note.txt may
 have its cells run on as words, or not at all: they come off here (untabled), so that the preambles are the same.
@@ -46,6 +51,11 @@ SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
 #: A heading printed across both clue columns.
 ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
+#: A line printed under a group's last clue.
+FOOT = re.compile(r"^#>\s*(\S.*?)\s*$")
+#: What a reader types for a name where a page prints letters in code before a clue's number, or misprints the number.
+CODED = re.compile(r"^(?:\.\s*)+=\s*([A-Z]{1,6})$")
+PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
 #: A clue line with the name the page gives its light, after our number for it or in its place.
 NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
@@ -57,7 +67,7 @@ ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
 AT = re.compile(r"^at:\s*(\d{1,2}(?:\.\d{1,2})?)$", re.IGNORECASE)
-FIGURE = re.compile(r"^#\s*(code|piece|box)\b\s*(.*?)\s*$", re.IGNORECASE)
+FIGURE = re.compile(r"^#\s*(code|piece|box|lines)\b\s*(.*?)\s*$", re.IGNORECASE)
 SIDE = re.compile(r"^(top|right|bottom|left):\s*(\S.*)$", re.IGNORECASE)
 
 
@@ -98,11 +108,16 @@ def starts_at(rows, square, way):
 def read_clues(text, rows=None, edges=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares."""
-    found, plain, order, groups, setting, words = {}, [], [], [[None, []]], None, {}
+    found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     for raw in text.splitlines():
         line = raw.strip()
         if m := SETTING.match(line):
             found["setting"] = setting = m[1].lower()
+            continue
+        if m := FOOT.match(line):
+            if not groups[-1][1] or len(groups) - 1 in feet:
+                return None, None, f"a line under no clue, or a second under one group: {line[:60]!r}"
+            feet[len(groups) - 1] = m[1]
             continue
         if m := HEADING.match(line):
             if wide := ACROSS_BOTH.match(m[1]):
@@ -115,7 +130,12 @@ def read_clues(text, rows=None, edges=None):
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
             if number and re.fullmatch(r"\(\d{1,2}\)", name):
                 name = f"{name} {number}"  # the pair number printed before the clue's own
-            if number and puzzle_integrity.number_label(int(number), name):
+            apart = number and next(((what, m[1]) for what, form in (("coded", CODED), ("printed", PRINTED))
+                                     if (m := form.match(name))), None)
+            if apart:
+                line = f"{way} {number} {said}"
+                found[apart[0], f"{int(number)}-{WAYS[way]}"] = apart[1]
+            elif number and puzzle_integrity.number_label(int(number), name):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name
             elif not number:
@@ -143,10 +163,12 @@ def read_clues(text, rows=None, edges=None):
     twice = [light for light, many in collections.Counter(order).items() if many > 1]
     if twice and (len(groups) > 1 or found):
         return None, None, f"two clues at {twice[0]} on a page typed with names, headings or a setting, which hold one each"
-    if order and (setting or len(groups) > 1):
+    if order and (setting or len(groups) > 1 or feet):
         bare = not groups[0][1]     # no clue stands before the first heading
         if "wide" in found:
             found["wide"] -= bare
+        if feet:
+            found["feet"] = {k - bare: text for k, text in feet.items()}
         found["groups"] = groups[bare:]
     return plain, found, words
 
@@ -176,7 +198,7 @@ def read_figures(text):
         if m := FIGURE.match(line):
             out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
         elif not out:
-            return None, f"a line under no \"# code\", \"# piece\" or \"# box\": {line[:60]!r}"
+            return None, f"a line under no \"# code\", \"# piece\", \"# box\" or \"# lines\": {line[:60]!r}"
         elif m := AT.match(line):
             out[-1]["at"] = float(m[1])
         elif m := SIDE.match(line):
@@ -331,6 +353,12 @@ def lay(puzzle, forms):
         if what == "name":
             item["label"] = value
             continue
+        if what == "printed":
+            item["printedNumber"] = int(value)
+            continue
+        if what == "coded":
+            item["clue"]["coded"] = value
+            continue
         text = item["clue"].get("text") or ""
         typed = forms["words"].get(where, ())
         if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(squashed(text)):
@@ -345,7 +373,7 @@ def lay(puzzle, forms):
     if "figures" in forms:
         puzzle["figures"] = forms["figures"]
     return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()],
-                      forms.get("wide"))
+                      forms.get("wide"), forms.get("feet"))
 
 
 def stray_refs(puzzle):
@@ -398,11 +426,12 @@ def unkept(puzzle, page=""):
     return "held: print is lost: " + "; ".join(lost) if lost else None
 
 
-def lay_groups(puzzle, groups, wide=None):
+def lay_groups(puzzle, groups, wide=None, feet=None):
     """Put the clues' headings and order, `groups` [(heading or None, [light id])], on `puzzle` as `clueGroups`, unless they
     are the plain Across and Down by number. A light the page prints no clue line for stands after the light it is linked to,
     or last. The group at `wide` is a label across both columns: a page plain but for it still has its clues under it as it
-    says, and a page typed with no other heading its Across and Down. Why the page is held, or None."""
+    says, and a page typed with no other heading its Across and Down. `feet`: {a group's place: the line printed under it}.
+    Why the page is held, or None."""
     if not groups:
         return None
     if any(light is None for _, lights in groups for light in lights):
@@ -418,6 +447,8 @@ def lay_groups(puzzle, groups, wide=None):
             else:
                 under.insert(under.index(heads[light]) + 1, light)
     by_number = [(way, sorted((k for k in lights if k.endswith(way)), key=lambda k: int(k.split("-")[0]))) for way in WAYS.values()]
+    if wide is not None and feet:
+        return "held: a label across both columns on a page with lines under its groups"
     if wide is not None:
         label, rest = groups[wide], [g for k, g in enumerate(groups) if k != wide]
         if len(rest) == 1 and not rest[0][0]:
@@ -427,11 +458,12 @@ def lay_groups(puzzle, groups, wide=None):
             return "held: a label across both columns stands above all the other clues or below them"
         groups = [label, *rest] if wide == 0 else [*rest, label]
         wide = 0 if wide == 0 else len(rest)
-    elif [under for _, under in groups] == [ids for _, ids in by_number if ids] \
+    elif not feet and [under for _, under in groups] == [ids for _, ids in by_number if ids] \
             and [(h or "").strip(" .:").lower() for h, _ in groups] == [way for way, ids in by_number if ids] \
-            or [tuple(g) for g in groups] == [(None, [k for _, ids in by_number for k in ids])]:
+            or not feet and [tuple(g) for g in groups] == [(None, [k for _, ids in by_number for k in ids])]:
         return None
-    laid = [{**({"heading": heading} if heading else {}), **({"across": True} if k == wide else {}), **({"lights": under} if under else {})}
+    laid = [{**({"heading": heading} if heading else {}), **({"across": True} if k == wide else {}), **({"lights": under} if under else {}),
+             **({"foot": feet[k]} if k in (feet or {}) else {})}
             for k, (heading, under) in enumerate(groups)]
     if puzzle.get("clueGroups", laid) != laid:
         return "held: the headings typed are not those of data/listener_headings_eye.tsv"

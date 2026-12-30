@@ -81,6 +81,23 @@ main(async () => {
   check(/^Every d\u25AFg</.test(mended) && /restored as o, not printed \(from the &lt;proverb&gt;\)/.test(mended),
     "a restored letter is told beside the clue, with where it is from: " + mended);
 
+  // A line under a group, letters in code before a clue, a misprinted number, and a box to write in.
+  element("clues-both").children = [];
+  const [a1, a3, d1] = PUZZLE.entries;
+  open({ ...PUZZLE, runningClues: undefined, clueGroups: [{ ...heads[0], foot: "Coded <word> QR" }, { ...heads[1], foot: "Coded word ST" }],
+    entries: [{ ...a1, clue: { ...a1.clue, coded: "MN" } }, { ...a3, printedNumber: 1 }, d1],
+    figures: [{ kind: "lines", name: "KEY WORDS", rows: [["A", ""], ["", ""]] }] });
+  refreshClues();
+  check(rows().length === 3 && /line-only/.test(rows()[2].className) && /Coded &lt;word&gt; QR/.test(rows()[2].innerHTML)
+    && /ST/.test(element("clues-down").children[1].innerHTML), "each group's line stands under its last clue");
+  check(/^<label class="coded"><input[^>]*maxlength="2"[^>]*>=MN<\/label><span class="clue-num">1</.test(rows()[0].innerHTML),
+    "letters in code stand before the number, with a box for the plain ones: " + rows()[0].innerHTML);
+  check(/clue-num">1</.test(rows()[1].innerHTML) && /this clue is for 3 across/.test(said("3-across")) && !/misprint/.test(said("1-across")),
+    "a misprinted number is shown as printed, and says whose clue it is");
+  check(figureKeys().join() === "figure1.1.0-offgrid,figure1.1.1-offgrid,coded1-across-offgrid", "what is written in them is kept: " + figureKeys());
+  check(/<b>A<\/b><input/.test(element("figures").innerHTML), "a box has its lines, with what is printed at their starts");
+  open(PUZZLE);
+
   const drawn = element("figures").innerHTML;
   check(!element("figures-section").classList.contains("hidden") && /CODE/.test(drawn), "the figures are shown with their names");
   check((drawn.match(/<input/g) || []).length === 2 && /<span class="fig-square">P</.test(drawn),

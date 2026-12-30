@@ -587,7 +587,7 @@
    }
   },
   "clueGroups": {
-   "description": "The headings a page prints over its clues where they are not a plain Across and Down (\"THEMATIC ACROSS\", \"ROTATION 1\"), in the page's order: each with the lights whose clues stand under it, in order. Clues the page prints before any heading are a first group with no `heading`; that group alone is a page with no headings whose clues stand in another order than by number. Every light of the puzzle is in one group, once (tools/puzzle_integrity.py check_clue_groups). A group with `across` is a label printed across both clue columns, above them (the first group) or below (the last): its `lights` are the clues printed under it, absent where there are none. The app and its print view list the clues this way.",
+   "description": "The headings a page prints over its clues where they are not a plain Across and Down (\"THEMATIC ACROSS\", \"ROTATION 1\"), in the page's order: each with the lights whose clues stand under it, in order. Clues the page prints before any heading are a first group with no `heading`; that group alone is a page with no headings whose clues stand in another order than by number. Every light of the puzzle is in one group, once (tools/puzzle_integrity.py check_clue_groups). A group with `across` is a label printed across both clue columns, above them (the first group) or below (the last): its `lights` are the clues printed under it, absent where there are none. `foot` is a line the page prints under the group's last clue (Listener 3206's \"Coded words (2) ...\", for the solver to decode). The app and its print view list the clues this way.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -596,6 +596,10 @@
     "minProperties": 1,
     "properties": {
      "heading": {
+      "type": "string",
+      "minLength": 1
+     },
+     "foot": {
       "type": "string",
       "minLength": 1
      },
@@ -691,7 +695,7 @@
    }
   },
   "edgeLabels": {
-   "description": "What the paper prints along the grid's edges: for each side it prints anything on, `labels`, one for each column (top, bottom) or row (left, right), \"\" for none, and `caption`, the side's own name, printed outside them. Decoration only: clues that name squares by them hold their own `cells` (tools/puzzle_integrity.py edge_faults).",
+   "description": "What the paper prints along the grid's edges: for each side it prints anything on, `labels`, one for each column (top, bottom) or row (left, right), \"\" for none, and `caption`, the side's own name, printed outside them, or `captions`, the names of the equal parts it is divided in (\"Section C\" over the left half, \"Section D\" over the right). Decoration only: clues that name squares by them hold their own `cells` (tools/puzzle_integrity.py edge_faults).",
    "type": "object",
    "minProperties": 1,
    "additionalProperties": false,
@@ -702,7 +706,8 @@
      "additionalProperties": false,
      "properties": {
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
-      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
+      "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
      }
     },
     "right": {
@@ -711,7 +716,8 @@
      "additionalProperties": false,
      "properties": {
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
-      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
+      "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
      }
     },
     "bottom": {
@@ -720,7 +726,8 @@
      "additionalProperties": false,
      "properties": {
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
-      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
+      "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
      }
     },
     "left": {
@@ -729,13 +736,14 @@
      "additionalProperties": false,
      "properties": {
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
-      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+      "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"},
+      "captions": {"type": "array", "minItems": 2, "items": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}}
      }
     }
    }
   },
   "figures": {
-   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table) a jigsaw `piece`, or a `box`, the one undivided box printed under the grid and as wide as it. `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares and a box's room, which nothing checks (tools/puzzle_integrity.py figure_faults).",
+   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table), a jigsaw `piece`, a `box`, the one undivided box printed under the grid and as wide as it, or `lines`, a box of its own with lines to write on (Listener 3206's \"Complete key-words\"). `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, a box's room and on the lines, which nothing checks (tools/puzzle_integrity.py figure_faults). `lines` has a row a line, what is printed at its start (\"\" for nothing) and then \"\", the line itself, of no set length.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -1192,6 +1200,11 @@
       "open"
      ]
     },
+    "printedNumber": {
+     "description": "The number the page prints at this clue, where it is a misprint: `number` is the light it fills (Listener 3091 prints a second 13 at the clue of 14 across). Shown at the clue with a note of the light; the squares show the grid's own (tools/puzzle_integrity.py misnumbered_faults).",
+     "type": "integer",
+     "minimum": 1
+    },
     "unnumbered": {
      "description": "The page prints no numbered clue for this light (Listener 4245): it answers one of the `looseClues` lines or is unclued, and `number` is ours, after the last one printed (tools/puzzle_integrity.py no_number_faults).",
      "const": true
@@ -1571,6 +1584,11 @@
      "description": "The mark the page prints at the clue's number to say what type of clue it is, one of those its `preamble` names: \"DLM\" for a definition and letter mixture (Azed 2064). Every clue of the puzzle that has words has one, or none has (puzzle_integrity.type_mark_faults).",
      "type": "string",
      "pattern": "^[A-Z]{1,4}$"
+    },
+    "coded": {
+     "description": "The letters the page prints before the clue's number, after as many blanks and an equals sign: a cipher of the letters the answer loses, which the solver writes on the blanks (Listener 3206's \". . = MN\"). The app gives the blanks a box, which nothing checks. Only where the preamble speaks of a code (tools/puzzle_integrity.py coded_faults).",
+     "type": "string",
+     "pattern": "^[A-Z]{1,6}$"
     },
     "reconstructed": {
      "description": "`text` is not the print's: the source lost words of this clue, no other print of the puzzle was found, and the words were rebuilt from the answer's wordplay (a tools/data/source_clue_wrong.json row whose evidence opens fetch_puzzle.RECONSTRUCTED, which says why). The app marks the clue as reconstructed.",

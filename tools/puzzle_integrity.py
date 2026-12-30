@@ -1010,9 +1010,40 @@ def type_mark_faults(puzzle):
             + [f"{name}: no typeMark, though {marked[0][0]} has one" for name in bare])
 
 
+#: A preamble that speaks of a code: "the coded pair given", "a Playfair code-square", "a cipher".
+SAYS_CODED = re.compile(r"\b(?:en|de)?cod(?:e|es|ed|ing)\b|\bcipher|\bcypher", re.IGNORECASE)
+
+
+def coded_faults(puzzle):
+    """What is wrong with the coded letters printed before the clues (`clue.coded`): a preamble that speaks of no code, or
+    letters on a clue with no words."""
+    marked = [entry_id(e) for e in puzzle.get("entries") or [] if "coded" in (e.get("clue") or {})]
+    if not marked:
+        return []
+    said = SAYS_CODED.search(puzzle.get("preamble") or "")
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    return ([] if said else [f"coded letters at {marked[0]}, and the preamble speaks of no code"]) + [
+        f"{eid}: coded letters at a clue with no words" for eid in marked if not by_id[eid]["clue"].get("text")]
+
+
+def misnumbered_faults(puzzle):
+    """What is wrong with the misprinted clue numbers (`printedNumber`): one that is the light's own number, one beside a
+    `label`, which is what the page prints, or on a clue with no words, and two clues of one list misprinted alike."""
+    out, entries = [], puzzle.get("entries") or []
+    wrong = [e for e in entries if "printedNumber" in e]
+    for e in wrong:
+        if e["printedNumber"] == e["number"]:
+            out.append(f"{entry_id(e)}: printedNumber {e['number']} is its own number: drop it")
+        if "label" in e or not (e.get("clue") or {}).get("text"):
+            out.append(f"{entry_id(e)}: printedNumber stands on a clue with words and no label")
+    twice = Counter((e["direction"], e["printedNumber"]) for e in wrong)
+    return out + [f"{n} {way} clues are printed as {number}" for (way, number), n in twice.items() if n > 1]
+
+
 def check_type_marks(puzzle, flags):
     flags.extend(("SHAPE", puzzle.get("id"), why) for why in (
-        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle)))
+        *type_mark_faults(puzzle), *break_faults(puzzle), *damaged_print.faults(puzzle), *coded_faults(puzzle),
+        *misnumbered_faults(puzzle)))
 
 
 def check_apostrophes(puzzle, flags):
@@ -1980,7 +2011,8 @@ def figure_faults(puzzle):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
     pieces of one name, or a `box` that is not one undivided box under the grid: one row, no room beside room, at most one
-    thing printed in it, and `at` the place of that inside the grid's width."""
+    thing printed in it, and `at` the place of that inside the grid's width; or `lines` whose rows are not a name
+    and a line."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
     for k, figure in enumerate(puzzle["figures"], 1):
         rows, name = figure["rows"], f"figure {k}"
@@ -2000,6 +2032,10 @@ def figure_faults(puzzle):
                 out.append(f"{name}: `at` is where the box's print stands, in squares from its left end")
             continue
         squares = {(x, y) for y, row in enumerate(rows) for x, text in enumerate(row) if text != "-"}
+        if figure["kind"] == "lines":
+            if any(len(row) != 2 or row[1] for row in rows) or "edges" in figure:
+                out.append(f"{name}: each of its lines is what is printed at its start and then \"\"")
+            continue
         if figure["kind"] == "code":
             if len(squares) != len(rows) * len(rows[0]):
                 out.append(f"{name}: a code square with a square missing")
@@ -2035,6 +2071,8 @@ def edge_faults(puzzle):
             out.append(f"`edgeLabels` has {side!r}, which is no side of a grid")
             continue
         labels, many = printed.get("labels"), puzzle["dimensions"][size[side]]
+        if "captions" in printed and ("caption" in printed or many % len(printed["captions"])):
+            out.append(f"the {side} edge has captions for {len(printed['captions'])} equal parts of {many} squares, and no other caption")
         if labels is not None and (len(labels) != many or not any(labels)):
             out.append(f"the {side} edge has {len([x for x in labels if x])} labels in a list of {len(labels)} for {many} squares")
     return out

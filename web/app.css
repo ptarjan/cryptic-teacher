@@ -356,6 +356,15 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .fig-square { box-sizing: border-box; width: calc(100% + 1px); height: calc(100% + 1px); margin: 0 -1px -1px 0; padding: 0; border: 1px solid var(--fg); border-radius: 0;
   background: var(--card); color: var(--fg); font: 700 calc(var(--fig-square, 22px) * .5)/1 -apple-system, Helvetica, Arial, sans-serif; text-align: center; text-transform: uppercase; }
 .fig-edge { color: var(--muted); font-weight: 600; }
+.fig.lines { box-sizing: border-box; flex: 1 1 100%; max-width: 440px; padding: 6px 10px 10px; border: 1px solid var(--fg); }
+.fig.lines label { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.fig.lines input { flex: 1; min-width: 0; padding: 2px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: none; color: var(--fg); font: inherit; font-size: 1rem; text-transform: uppercase; }
+/* The blanks printed before a clue and the letters in code they equal (`clue.coded`). */
+.coded { flex: none; align-self: flex-start; white-space: nowrap; font-weight: 600; }
+.coded input { box-sizing: content-box; width: 2ch; height: 1.1em; margin-right: 2px; padding: 0 3px; border: 0; border-bottom: 2px dotted var(--fg); border-radius: 0;
+  background: none; color: var(--fg); font: inherit; font-family: monospace; text-align: center; text-transform: uppercase; }
+.clue-list li.foot { font-weight: 600; overflow-wrap: anywhere; }
 /* Checking letters (checkerDots in clues.js): one dot per crossing square, filled when you have that letter.
    Right-aligned so the dots form a strip you can scan down, and pinned to the clue's first line when it wraps. */
 .checkers { margin-left: auto; align-self: flex-start; padding-top: .55em; }
@@ -419,6 +428,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 .edge span { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; }
 .edge.caption { justify-content: center; letter-spacing: .1em; white-space: nowrap; }
+.edge.captions span { white-space: nowrap; }
+.edge.captions:is(.edge-left, .edge-right) span { writing-mode: vertical-rl; }
+.edge.captions.edge-left span { transform: rotate(180deg); }
 .edge:is(.edge-top, .edge-bottom) { left: 0; right: 0; height: 14px; }
 .edge:is(.edge-left, .edge-right) { top: 0; bottom: 0; width: 14px; flex-direction: column; }
 .edge.caption:is(.edge-left, .edge-right) { flex-direction: row; writing-mode: vertical-rl; }

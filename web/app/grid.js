@@ -8,12 +8,14 @@ import { esc } from "./text.js";
 
   // ---------- grid rendering ----------
   const SIDES = ["top", "right", "bottom", "left"];
-  // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption.
+  // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
+  // or a caption for each of the equal parts it is divided in (`captions`).
   function edgeHtml(edges) {
     return SIDES.filter((side) => edges[side]).map((side) => {
-      const { labels, caption } = edges[side];
+      const { labels, caption, captions } = edges[side];
+      const named = (text, cls) => (text ? `<div class="edge edge-${side} ${cls}${labels ? " outer" : ""}">${text}</div>` : "");
       return (labels ? `<div class="edge edge-${side}">${labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : "") +
-        (caption ? `<div class="edge edge-${side} caption${labels ? " outer" : ""}">${esc(caption)}</div>` : "");
+        named(esc(caption || ""), "caption") + named((captions || []).map((c) => `<span>${esc(c)}</span>`).join(""), "captions");
     }).join("");
   }
 

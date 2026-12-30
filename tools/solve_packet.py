@@ -59,7 +59,8 @@ def label(entry):
 FIGURES = {"code": 'Beside the grid it prints this code square ("." is an empty square)',
            "piece": 'Beside the grid it prints this jigsaw piece ("." is a square, "-" none)',
            "box": 'Under the grid it prints one undivided box for the solver to write in ("." is room for any number of characters; '
-                  "the page does not say which character of the answer a printed one is)"}
+                  "the page does not say which character of the answer a printed one is)",
+           "lines": 'Beside the grid it prints a box of lines for the solver to write on ("." is a line, after what is printed at its start)'}
 
 
 def preamble_lines(puzzle):
@@ -184,6 +185,16 @@ def number_lines(puzzle):
             *(f"{y:>4}:" + "".join(name.rjust(width) for name in row) for y, row in enumerate(rows)), ""]
 
 
+def group_lines(puzzle):
+    """The page's groups of clues (`clueGroups`) where it prints a line under one (`foot`), with that line."""
+    listed = puzzle.get("clueGroups") or []
+    if not any("foot" in g for g in listed):
+        return []
+    return ["THE PAGE'S GROUPS OF CLUES, and the line it prints under each:"] + [
+        f"  {g.get('heading') or '(no heading)'}: {', '.join(g.get('lights') or ())}" + (f" -- under them: {g['foot']}" if "foot" in g else "")
+        for g in listed] + [""]
+
+
 def unclued_lines(puzzle):
     """The unclued lights, with the name a fill answers each by."""
     lights, cross_of = groups.unclued(puzzle), {}
@@ -236,7 +247,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + number_lines(puzzle) + bar_lines(puzzle) + line_lines(puzzle) + \
+    lines += preamble_lines(puzzle) + number_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
         unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
@@ -281,6 +292,10 @@ def packet(puzzle):
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
         printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
         lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
+        if coded := e["clue"].get("coded"):
+            lines.append(f"    printed before it: {'. ' * len(coded)}= {coded} (the letters in code, blanks for the plain ones)")
+        if "printedNumber" in e:
+            lines.append(f"    the page misprints its number as {e['printedNumber']}")
         for clue in e.get("alsoClued") or []:
             count = f" ({clue['enumeration']})" if clue.get("enumeration") else ""
             lines.append(f"    a further clue to this same light, whose answer goes in with the first's as the preamble says: "

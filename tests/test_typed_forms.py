@@ -133,6 +133,18 @@ check("and a clue there runs the way typed", not why and next(e for e in sloped[
     "number": 6, "direction": "across", "label": "6SE", "position": {"x": 1, "y": 1}, "length": 2,
     "cells": [{"x": 1, "y": 1}, {"x": 2, "y": 2}], "clue": {"text": "Ship", "enumeration": "2"}, "solution": None})
 
+# --- a line under a group, letters in code, a misprinted number ---
+across, down = list(TEXT)[:3], list(TEXT)[3:]
+p, why = laid("# ACROSS\n" + "\n".join(map(line, across)) + "\n#> Coded word  QRST\n# DOWN\n" + "\n".join(map(line, down)))
+check("a line under a group is its foot, on a page plain but for it", not why and p["clueGroups"] == [
+    {"heading": "ACROSS", "lights": across, "foot": "Coded word QRST"}, {"heading": "DOWN", "lights": down}], (p, why))
+check("one before any clue, a second under one group, and one beside a label across both columns hold the page", all(
+    say in str(laid(text)[1]) for say, text in (("under no clue", "#> Code\n" + PLAIN), ("a second", PLAIN + "\n#> One\n#> Two"),
+                                                ("lines under its groups", PLAIN + "\n#> One\n# Anag. 21 [both columns]"))))
+p, why = laid(PLAIN.replace("A 1 ", "A 1 [. . = MN] ").replace("D 2 ", "D 2 [printed 1] "))
+check("letters in code go on the clue, a misprinted number on its light, and neither is a label", not why
+      and clue(p, "1-across")["clue"]["coded"] == "MN" and clue(p, "2-down")["printedNumber"] == 1 and not any("label" in e for e in p["entries"]))
+
 # --- running text, verse, italics ---
 p, why = laid("## running text\n" + PLAIN)
 check("running text in number order needs no groups", not why and p["runningClues"] and "clueGroups" not in p)
@@ -175,6 +187,9 @@ with tempfile.TemporaryDirectory() as tmp:
         (d / "listener-0.note.txt").read_text() for d in bare.values()} == {"title: Peal\npreamble: So rings: and on.\n"})
     check("and the reader's other files stay", all((d / "listener-0.txt").read_text() == PLAIN for d in bare.values()))
     check("a page with no table is left alone", typed_forms.untabled(typed, "listener-0", Path(tmp, "out"), None) == typed)
+_, forms, why = page(*[{".txt": PLAIN, ".figures": "# lines KEY WORDS\nA .\n. .\n"}] * 2)
+check("a box of lines is lines to write on", not why and forms["figures"] == [{"kind": "lines", "name": "KEY WORDS", "rows": [["A", ""], ["", ""]]}])
+check("one with more on a line is none", "each of its lines" in str(page(*[{".txt": PLAIN, ".figures": "# lines\nA . .\n"}] * 2)[2]))
 check("one reader alone, or two that differ, hold the page", all(why for why in (
     page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN})[2],
     page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN, ".figures": FIGURES.replace("7", "8")})[2])))

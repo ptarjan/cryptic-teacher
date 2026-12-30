@@ -619,6 +619,23 @@ NESW = {"top": {"labels": ["1", "2", "", "4"], "caption": "NORTH"}, "left": {"ca
 check("edge labels, one a square, and captions pass", shape_faults(edgeLabels=NESW) == ([], []))
 check("an edge with too few labels, or none that says anything, is flagged", all(
     "the right edge" in str(shape_faults(edgeLabels={"right": {"labels": labels}})[0]) for labels in (["1"], [""] * 4)))
+HALVES = {"left": {"captions": ["Section A", "Section B"]}}
+check("a side may name its two halves, and nothing else then", shape_faults(edgeLabels=HALVES) == ([], []) and all(
+    "equal parts" in str(shape_faults(edgeLabels={"left": bad})[0]) for bad in (
+        {"captions": ["A", "B", "C"]}, {"captions": ["A", "B"], "caption": "WEST"})))
+
+
+def clue_faults(preamble="Each pair is in code.", **keys):
+    first = {"number": 1, "direction": "across", "clue": {"text": "One", **({"coded": keys.pop("coded")} if "coded" in keys else {})}, **keys}
+    page = {"preamble": preamble, "entries": [first, {"number": 3, "direction": "across", "printedNumber": 2, "clue": {"text": "Two"}}]}
+    return pi.coded_faults(page) + pi.misnumbered_faults(page)
+
+
+check("letters in code before a clue pass where the preamble speaks of a code", clue_faults(coded="MN") == []
+      and "no code" in str(clue_faults("Solve the clues.", coded="MN")))
+check("a misprinted number is not the light's own, stands beside no label, and is one clue's", clue_faults() == []
+      and "its own number" in str(clue_faults(printedNumber=1)) and "no label" in str(clue_faults(printedNumber=5, label="1B"))
+      and "2 across clues" in str(clue_faults(printedNumber=2)))
 check("a side the grid has not, and a side with nothing on it, are refused by the schema",
       all(shape_faults(edgeLabels=bad)[1] for bad in ({"north": {"caption": "N"}}, {"top": {}}, {})))
 check("edge labels on a round grid are flagged",

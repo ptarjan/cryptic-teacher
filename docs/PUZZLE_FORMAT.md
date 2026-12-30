@@ -1079,7 +1079,8 @@ tree.
   last where it stands below: `{"heading": "Anag. 21", "across": true}`, with `lights` for any clues printed under it. A label that
   belongs to one clue, and so stands by its number ("Anag. 21" for the clue of light 21), is that entry's `label` instead.
   A footnote to the clues ("** Two words. *** Three words.") ends the `preamble`, and the stars it explains are in the clues' labels
-  (`"21.**"`, `"**21"`). A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
+  (`"21.**"`, `"**21"`). `foot` is a line the page prints under a group's last clue, for that group ("Coded words (2) TATH...", Listener
+  3206). A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
   whose clues stand in another order than by number, or in one numbered list with no Across or Down (Listener 3816). The filer writes it from two agreeing rows of
   `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
   1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
@@ -1131,6 +1132,13 @@ tree.
   for each column or row and `""` for none, and its `caption`, printed outside them:
   `{"top": {"labels": ["1", "2", ...], "caption": "NORTH"}, "left": {"labels": ["A", ...]}}`.
   A clue that names squares by them keeps the name as its entry's `label` (`edge_faults`).
+  A side the page divides in equal parts, each with its name ("Section A" beside the upper rows, "Section B" beside the lower), has
+  `captions`, top to bottom or left to right, in place of `caption`; the ticks between the parts are `drawn`.
+- `clue.coded` is letters the page prints before the clue's number after as many blanks and an equals sign, ". . = MN 1.": the
+  code of the letters its answer loses. The app puts a box on the blanks (saved with the grid; nothing checks it). Only where the
+  preamble speaks of a code (`puzzle_integrity.coded_faults`).
+- entry `printedNumber` is the number the page misprints at a clue, `number` being the light it is for (Listener 3091 prints 13 twice,
+  the second for 14 across). The clue list shows it with a note of the light. A `clue_number_wrong` row says how that is known.
 - `figures` is what the paper prints beside its grid, in its order. `{"kind": "code", "name": "CODE SQUARE", "rows":
   [["P", "L", ""], ...], "edges": {"top": ["1", "2", "3"]}}` is a code or Playfair square: `""` is an empty square, which
   the solver may write in (saved with the grid; nothing checks it), any other string what is printed there, and `edges`
@@ -1141,12 +1149,16 @@ tree.
   solver to write any number of characters in, the other string what the page prints there. A page that prints no divisions has no
   count and no letter places, and none is stored; `at` is only where the middle of the print stands on the paper, in squares of
   the grid from the box's left end, so that the app draws it there. A frame of separate squares is a `code`.
+  `{"kind": "lines", "name": "Complete key-words", "rows": [["A", ""], ["B", ""]]}` is a box of its own with lines to write on, a row a
+  line: what is printed at its start (`""` for nothing), then `""`, the line, of no set length (Listener 3206).
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
-  after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
+  after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `#> Coded word QRST` after a group's last clue for the line printed under it;
+  `A 1 [. . = MN] the clue (5)` for letters in code before the number; `A 14 [printed 13] the clue (5)` for a misprinted number, after the
+  light's own; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
   verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
   and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
-  of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE` or `# piece 4`, then its rows, squares
+  of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE`, `# piece 4` or `# lines KEY WORDS` (a line `A .` for each of its), then its rows, squares
   apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`. An `<id>.figures` alone, with `--replace`,
   puts its figures on a puzzle already filed.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
