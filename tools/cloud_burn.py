@@ -512,13 +512,18 @@ def file_posts(queue):
             whose.save()
 
 
+def _cut(pid):
+    """One cut, in a process of cut_pictures' own."""
+    import cloud_pictures
+    return cloud_pictures.pictures(pid)
+
+
 def cut_pictures(queue):
     """Cut the page pictures of what `queue` holds to be lent with them, in its order, ahead of the pick that takes it.
     Returns how many were cut."""
     import multiprocessing
     from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 
-    import cloud_pictures
     whose, end, n = Whose(), time.monotonic() + CUT_S, 0
     todo = [pid for pid in dict.fromkeys(queue) if whose.known(pid) == NOT_CUT]
     if not todo:
@@ -530,7 +535,7 @@ def cut_pictures(queue):
         while True:
             while todo and len(out) < CUT_WIDTH and time.monotonic() < end:
                 if not leased(pid := todo.pop()):
-                    out[pool.submit(cloud_pictures.pictures, pid)] = pid
+                    out[pool.submit(_cut, pid)] = pid
             if not out:
                 break
             for done in wait(out, return_when=FIRST_COMPLETED).done:
