@@ -16,7 +16,7 @@ import re
 
 import enumeration
 import unclued_counts
-from reconstruct_grid import alone, light_cells
+from grid_lights import alone, light_cells
 
 #: The words that say the alphabet stands in the grid.
 SAYS = re.compile(r"\balphabet\s+has\s+already\s+been\s+inserted\b|\bletters\s+of\s+the\s+alphabet,\s+already\s+inserted\b", re.IGNORECASE)
@@ -45,7 +45,7 @@ def backwards(preamble):
 
 
 def runs(rows):
-    """The across runs of the grid `rows` (reconstruct_grid.light_cells' form) between bars, blocks and edges, one square alone too."""
+    """The across runs of the grid `rows` (grid_lights.light_cells' form) between bars, blocks and edges, one square alone too."""
     found = [cells for (_, way), cells in light_cells(rows).items() if way == "across"]
     found += [[(y, x)] for y, row in enumerate(rows) for x in range(len(row)) if alone(rows, y, x, "across")]
     return sorted(found)

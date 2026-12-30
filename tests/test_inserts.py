@@ -1,5 +1,6 @@
 """An Alphabetical Inserts page (`inserts`, tools/inserts.py): a made-up page on the shape of one, filed from two readers' typing and
 held to the lights its letters, marks, bars and preamble make."""
+import _calls
 import _listener_page  # before any tool: it sets the media folder
 
 import copy
@@ -76,3 +77,7 @@ def test_a_column_only_unclued_lights_cross_is_no_empty_one(tmp_path, monkeypatc
 def test_a_clue_for_two_lights_is_as_long_as_both():
     assert inserts.NAMED.match("(57-56) Kit")[1] == "57-56" and inserts.NAMED.match("(54 (R)) No")[1] == "54 (R)"
     assert not inserts.NAMED.match("(Donne) said") and not inserts.NAMED.match("(1984) said")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

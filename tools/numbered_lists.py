@@ -19,8 +19,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import groups
-import parted_pages
-from reconstruct_grid import light_cells
+from grid_lights import light_cells, read_grid
 
 LINE = re.compile(r"([^|\d][^|]*?)\s*\|\s*(across|back|down|up)\s*\|\s*(\d{1,2})-(\d{1,2})")
 #: Each way, by the direction of an entry that runs so, and whether it is read from the far end.
@@ -45,7 +44,7 @@ def layout(stems):
     for stem in stems:
         lists, numbers = Path(f"{stem}.lists"), Path(f"{stem}.numbers")
         lists = read_lists(lists.read_text(encoding="utf-8")) if lists.exists() else None
-        rows, held = parted_pages.read_grid(Path(f"{stem}.grid")), defaultdict(list)
+        rows, held = read_grid(Path(f"{stem}.grid")), defaultdict(list)
         lines = [line.split() for line in numbers.read_text(encoding="utf-8").splitlines() if line.strip()] if numbers.exists() else []
         if not lists or not rows or not lines or any(len(line) != 3 or not all(w.isdigit() for w in line) for line in lines):
             return None, "held: lists numbered apart want the .lists, .grid and .numbers of every reader, whole"

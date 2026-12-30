@@ -50,6 +50,7 @@ import cube
 import enumeration
 import grid_parts
 import groups
+from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
 CLUES = ("shared", "split", "each", "listed", "in order", "loose", "not entered")
@@ -91,15 +92,6 @@ def read_parts(path):
     if (out["shut"] or out["idle"]) and out["keys"].get("solid") != "layers":
         return None, "a thick side (\"shut\") or idle runs, and no \"solid layers\""
     return (out, None) if out["parts"] else (None, "a .parts file with no part")
-
-
-def read_grid(path):
-    """The rows of a typed .grid with every margin typed, or None (file_typed_pages.barred_rows drops a black one)."""
-    rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
-    if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#") \
-            or any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+"):
-        return None
-    return rows
 
 
 def read_names(path):

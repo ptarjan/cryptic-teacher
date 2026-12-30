@@ -121,6 +121,7 @@ from pathlib import Path
 import annex
 import groups
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
+from grid_lights import alone, light_cells  # noqa: F401 (alone is for this module's callers)
 
 WHITE, BLACK = True, False
 
@@ -858,49 +859,6 @@ class _Solver:
         return out
 
 
-def light_cells(grid):
-    """The forward function: which cells does each light of this grid cover?
-
-    Row-major scan; a cell takes the next number when it starts an across
-    light (two or more cells, a block, a bar or the edge to its left) or a
-    down one. Everything in this module exists to invert exactly this, so the
-    numbering is written once, here, and lights_from_grid is a view of it.
-
-    A grid is a string per row, a character per cell: "#" a block, any other
-    an open cell, and a barred grid's bars on the cell they follow ("r" a bar
-    on its right, "b" one below it, "+" both, "." neither).
-
-    Returns {(number, direction): [(y, x), ...]} in printed order.
-    """
-    rows, cols = len(grid), len(grid[0])
-    # Does (y, x) run on into its right / lower neighbour?
-    right = [[x + 1 < cols and row[x] not in "#r+" and row[x + 1] != "#"
-              for x in range(cols)] for row in grid]
-    below = [[y + 1 < rows and grid[y][x] not in "#b+" and grid[y + 1][x] != "#"
-              for x in range(cols)] for y in range(rows)]
-    cells, number = {}, 0
-    for y in range(rows):
-        for x in range(cols):
-            if grid[y][x] == "#":
-                continue
-            across = right[y][x] and (x == 0 or not right[y][x - 1])
-            down = below[y][x] and (y == 0 or not below[y - 1][x])
-            if not (across or down):
-                continue
-            number += 1
-            if across:
-                run = [(y, x)]
-                while right[y][run[-1][1]]:
-                    run.append((y, run[-1][1] + 1))
-                cells[(number, "across")] = run
-            if down:
-                run = [(y, x)]
-                while below[run[-1][0]][x]:
-                    run.append((run[-1][0] + 1, x))
-                cells[(number, "down")] = run
-    return cells
-
-
 def lights_from_grid(grid):
     """What clue list would this grid print? (number, direction, length)."""
     return [(n, d, len(cells)) for (n, d), cells in light_cells(grid).items()]
@@ -1259,12 +1217,6 @@ def in_order(numbers, bare=()):
             return False
         last, before = n, cell
     return True
-
-
-def alone(rows, y, x, way):
-    """Whether the square is a part of one square by itself that `way`, a bar, a block or the edge on both sides of it."""
-    line, at, bar = (rows[y], x, "r+") if way == "across" else ([row[x] for row in rows], y, "b+")
-    return line[at] != "#" and (at == 0 or line[at - 1] in "#" + bar) and (at == len(line) - 1 or line[at] in bar or line[at + 1] == "#")
 
 
 def shut(rows, runs):

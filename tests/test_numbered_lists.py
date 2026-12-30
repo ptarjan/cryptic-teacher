@@ -1,5 +1,6 @@
 """A page that numbers each list of its clues from 1 (`numberedLists`, tools/numbered_lists.py): a made-up one, filed from two readers'
 typing and held to the lights and numbers its lists and bars make."""
+import _calls
 import _listener_page  # before any tool: it sets the media folder
 
 import copy
@@ -81,3 +82,7 @@ def test_what_the_readers_do_not_say_holds_it(tmp_path, monkeypatch):
                                ("is in 0 lists", {**good, "lists": LISTS.replace("1-7", "1-6")}, None)):
         result, _ = _listener_page.filed(tmp_path, monkeypatch, files, second)
         assert why in result, (why, result)
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
