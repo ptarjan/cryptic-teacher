@@ -52,7 +52,7 @@ assert(bareName === openPuz.name || openTitle.includes('class="muted"'),
   // "hints via <blog>" is the same exception said the other way round: we
   // have not annotated it, and a blog's write-up is what the hints come from.
   const title = registry["puzzle-title"].innerHTML;
-  const badged = title.includes("answers only") || title.includes("hints via ");
+  const badged = /answers only|no answers yet|hints via /.test(title);
   assert(idx && badged === !idx.annotated,
     "title badge disagrees with the index for " + openId + ": badged=" + badged);
 }

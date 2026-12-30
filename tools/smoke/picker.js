@@ -323,7 +323,7 @@ onPages("archive", () => {
   // degraded_open.js reads) and once in tools/build_seo_pages.py. The app's
   // badge is matched against what the archive page actually rendered, so
   // changing either surface alone fails here, naming both.
-  const appCoverageWords = stripTags(hintsBadge(false), "");
+  const appCoverageWords = stripTags(hintsBadge("answers"), "");
   const archiveCoverageWords = [...new Set(
     [...archiveRowHTML.join("").matchAll(/<span class="badge auto"[^>]*>([^<]+)</g)]
       .map((m) => m[1]).filter((w) => !/unverified/i.test(w)))];
@@ -446,7 +446,7 @@ onPages("archive", () => {
   assert(listedNums.length && !strays.length,
     "un-annotated puzzles are listed by default: " + strays.join(", "));
   // The badge is the visible half of the same rule.
-  assert(!html.includes("answers only"),
+  assert(!/answers only|no answers yet/.test(html),
     "un-annotated puzzles are listed by default: " + pickerRows().length + " rows");
   assert(pickerRows().length < allPuzzles.length,
     "something is hidden, so the footer count means something");
@@ -504,7 +504,7 @@ onPages("archive", () => {
     "a filter that matches nothing says so rather than showing everything");
   // Taught puzzles lead a filtered list, the way they are the only thing in an
   // unfiltered one. The badge is the readable proxy for it: an unannotated row
-  // carries "answers only" and an annotated row carries nothing, so the list is
+  // carries "answers only" (or "no answers yet") and an annotated row carries nothing, so the list is
   // right exactly when no badged row precedes an unbadged one.
   //
   // Driven through a series with no day dates, because a day-dated one passes
@@ -515,7 +515,7 @@ onPages("archive", () => {
   const undated = allPuzzles.find((p) => p.date === undefined && p.annotated);
   if (undated) {
     typeInPicker(String(undated.series));
-    const badged = drainPicker().map((li) => /answers only|hints via /.test(li.children[0].innerHTML));
+    const badged = drainPicker().map((li) => /answers only|no answers yet|hints via /.test(li.children[0].innerHTML));
     assert(badged.indexOf(false) === -1 || badged.lastIndexOf(false) < badged.indexOf(true)
       || badged.indexOf(true) === -1,
       "a filtered list puts the puzzles we have hints for first: " + undated.series

@@ -9,6 +9,7 @@ import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight, rightIn } from "./model.js";
 import { clueMarks, linesHTML } from "./clues.js";
+import { hintsBadge } from "./badges.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
 import { canCheck, isEntrySolved, noHintsSolve } from "./check.js";
@@ -97,7 +98,8 @@ import { panelView, settleAsk } from "./panelview.js";
           ? esc(e.clue.missingNote)
           : "Nothing was left to solve with, so there is no wordplay to explain."}
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
-        : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet, so it has no hints.
+        : `<div class="hint-step"><p class="muted">This clue hasn’t been explained yet
+        (${hintsBadge(canCheck() ? "answers" : "none")}), so it has no hints.
         ${canCheck() ? "You can still check your letters and reveal the answer below."
           : `We don’t have ${S.entries.some((x) => x.solution) ? "all of " : ""}this puzzle’s answers yet, so there is nothing to check your letters against.`}</p></div>`;
   }
