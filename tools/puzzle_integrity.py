@@ -1777,9 +1777,9 @@ def check_extra_cells(puzzle, flags):
     covered = set(letters)
     for n, light in enumerate(puzzle.get("unclued") or [], 1):
         cells = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
-        sol = light.get("solution") or ""
+        sol = full_squares.parts(light)
         if "solution" in light and len(sol) != len(cells):
-            flags.append(("CELLS", pid, f"unclued light {n}: solution {sol!r} has "
+            flags.append(("CELLS", pid, f"unclued light {n}: solution {light['solution']!r} has "
                           f"{len(sol)} letters for {len(cells)} squares"))
         if len(set(cells)) != len(cells):
             flags.append(("CELLS", pid, f"unclued light {n}: lists a square twice"))

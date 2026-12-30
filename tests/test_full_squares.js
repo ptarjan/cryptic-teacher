@@ -86,6 +86,23 @@ check(app.pickerStatus({ id: ID }).done, "the picker calls the grid solved, what
 open(MEANT, "REXUN", { ...full, [AT]: "R" });
 check(!app.pickerStatus({ id: ID }).done, "and not with one letter of the two");
 
+// --- a square the setter leaves empty, which both lights jump
+const EMPTY = [{ x: 4, y: 2, empty: true }];
+const jump = (puz) => { for (const [n, way] of [[9, "across"], [2, "down"]]) {
+  const e = puz.entries.find((q) => q.number === n && q.direction === way);
+  const parts = [...e.solution]; parts[way === "across" ? 4 - e.position.x : 2 - e.position.y] = "";
+  e.split = parts.join("/"); e.solution = parts.join("");
+} };
+const whole = JSON.stringify(plain);
+jump(plain);
+const kept = down(plain).solution;
+open(EMPTY, kept, { ...full, [AT]: "" });
+check(solved("9-across") && solved("2-down"), "an empty square left empty solves both lights");
+check(app.pickerStatus({ id: ID }).done, "and the picker calls the grid solved");
+open(EMPTY, kept, { ...full, [AT]: "R" });
+check(!solved("9-across") && !solved("2-down"), "a letter in it does not");
+Object.assign(plain, JSON.parse(whole));
+
 // --- the paper slipped
 for (const [letter, right] of [["R", true], ["X", true], ["Q", false]]) {
   open(SLIP, "REXUN", { ...full, [AT]: letter });

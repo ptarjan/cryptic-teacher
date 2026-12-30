@@ -47,13 +47,13 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     // Squares only an unclued light covers are in the grid too. Printed ones are given and never saved.
     (puz.unclued || []).forEach((u) => u.cells.forEach(({ x, y }, i) => {
       const k = x + "," + y;
-      if (!want[k]) want[k] = u.solution ? u.solution[i] : null;
+      if (!want[k]) want[k] = u.solution ? partOf(u, i) : null;
     }));
     (puz.printed || []).forEach(({ x, y }) => { delete want[x + "," + y]; });
     const squares = Object.keys(want);
     // letters[k] is "A" or "A!": a revealed letter still counts as done.
     const done = squares.length > 0 && !onPaper(id)
-      && squares.every((k) => want[k] && letters[k] && (want[k] === ANY || fits(savedSquare(letters[k]).l, want[k], fullAt(puz, k))))
+      && squares.every((k) => want[k] === "" ? !letters[k] : want[k] && letters[k] && (want[k] === ANY || fits(savedSquare(letters[k]).l, want[k], fullAt(puz, k))))
       // An off-grid clue's whole answer is one value, under its entry id.
       && offGridEntries(puz).every((e) => e.solution && (letters[entryId(e)] || "").replace("!", "") === e.solution);
     return { filled, total: squares.length, done };

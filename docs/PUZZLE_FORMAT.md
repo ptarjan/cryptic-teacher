@@ -117,7 +117,9 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
-  `length` counts the squares.
+  `length` counts the squares. An `unclued` light is cut the same way.
+- A square the setter leaves empty is listed as `{"x": 6, "y": 6, "empty": true}`, and an answer that jumps it has an empty part there
+  (`"ANAEST//HETIST"`). The player is right when nothing is typed in it.
 
 `tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A complete
 fill also files the squares the setter meant, when `preambleGrants` has the item and the fill proves them

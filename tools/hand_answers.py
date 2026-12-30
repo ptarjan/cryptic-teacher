@@ -128,8 +128,8 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     laid, word = squared(word), word.replace("/", "")
     if len(laid) != light["length"]:
         return f"{number} {direction} is {light['length']} long, {word} is {len(laid)}"
-    if len(laid) != len(word) and full_squares.KEY not in puzzle:
-        return f"{word} puts several letters in a square, and {puzzle['id']} lists no such squares (--squares)"
+    if any(len(p) != 1 for p in laid) and full_squares.KEY not in puzzle:
+        return f"{word} puts several letters or none in a square, and {puzzle['id']} lists no such squares (--squares)"
     altered = unaltered_answer(light, word)
     if altered:
         return altered
@@ -146,7 +146,7 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         return f"{number} {direction} already holds {was} (--replace to take {word})"
     lid = entry_id(light)
     light.pop("split", None)
-    if len(laid) != len(word):
+    if any(len(p) != 1 for p in laid):
         light["split"] = "/".join(laid)
     if was != word:
         light["solution"] = word

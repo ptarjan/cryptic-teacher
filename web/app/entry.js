@@ -176,16 +176,17 @@ import { wholeWord } from "./blocks.js";
     return e.cells.map(({ x, y }) => ({ x, y })).sort((a, b) => place(a) - place(b));
   };
   // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------
-  // The item for the square under save key k: { x, y, holds, slip? }; undefined for any other square.
+  // The item for the square under save key k: { x, y, holds, slip? } or { x, y, empty }; undefined for any other square.
   export const fullAt = (puz, k) => (puz.fullSquares || []).find((f) => f.x + "," + f.y === k);
-  // What an entry's answer puts in its square i: several letters where the answer is cut (`split`).
+  // What an entry's answer puts in its square i: several letters, or none, where the answer is cut
+  // (`split`). An unclued light is cut the same way.
   export const partOf = (e, i) => (e.split ? e.split.split("/")[i] : e.solution[i]);
   // Whether the letters typed in a square are right. A square the setter filled needs all of its letters, in any
   // order; one where the paper slipped takes either.
   export function fits(typed, want, full) {
     if (!full) return typed === want;
     if (full.slip) return !!typed && [...typed].every((l) => full.holds.includes(l));
-    return [...typed].sort().join("") === [...full.holds].sort().join("");
+    return [...typed].sort().join("") === [...(full.holds || "")].sort().join("");
   }
   // A square as a save holds it: "A", "A!" revealed, { l: "AJ", r: revealed } for several letters.
   export const savedSquare = (v) => (v && typeof v === "object" ? v : { l: v ? v[0] : "", r: !!v && v.length > 1 });

@@ -46,7 +46,7 @@ import { refreshAll } from "./open.js";
       const c = S.cells[y][x];
       if (c.light === undefined) c.light = n;
       c.unclued = true;
-      c.sol = c.sol || (u.solution ? u.solution[i] : null);
+      c.sol = c.sol || (u.solution ? partOf(u, i) : null);
       return c;
     }));
     // Squares in no entry (boxed in on all sides) are printed white: only `marked` shades them.
@@ -66,7 +66,7 @@ import { refreshAll } from "./open.js";
     (S.P.fullSquares || []).forEach((f) => {
       const c = S.cells[f.y][f.x];
       c.full = f;
-      if (!f.slip) c.sol = f.holds;
+      if (!f.slip) c.sol = f.holds || "";
     });
     applyPrinted();
   }

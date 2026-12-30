@@ -5,7 +5,8 @@
 The setter meant it (the preamble says so: `preambleGrants` grants `fullSquares`), or the paper slipped and its own
 two answers disagree there (`slip`: the source's words and the page they are on). `[]` is a preamble that says some
 squares are full, on a puzzle not solved yet. `split` ("DO/U/B/LE") cuts an answer that puts several letters in one
-square, a part a square.
+square, a part a square. A square the setter leaves empty is `{"x": 6, "y": 6, "empty": true}` (Listener 4091, "Mind the Gap"), and an answer
+that jumps it has an empty part there ("ANAEST//HETIST"). An unclued light is cut the same way.
 
 Crossings are compared in apply_solution.check_fill, which asks faults() here; the rest of the rules are problems(),
 asked of every write (puzzle_integrity.check_puzzle). A puzzle without the key gets nothing from this module.
@@ -63,9 +64,9 @@ def faults(puzzle, laid_in):
             if cell not in full:
                 if len(part) != 1:
                     out.append(f"cell {cell}: {light} puts {part or 'nothing'} there, and {KEY} does not list the square")
-            elif not part or Counter(part) - Counter(full[cell]["holds"]):
+            elif bool(part) != bool(full[cell].get("holds", "")) or Counter(part) - Counter(full[cell].get("holds", "")):
                 out.append(f"cell {cell}: {light} puts {part or 'nothing'} there, and {KEY} says it holds "
-                           f"{full[cell]['holds']}")
+                           f"{full[cell].get('holds') or 'nothing'}")
     return out
 
 
@@ -77,8 +78,9 @@ def _lights(puzzle):
         for i, c in enumerate(cells(e)):
             out.setdefault(c, {})[entry_id(e)] = got[i] if i < len(got) else None
     for n, light in enumerate(puzzle.get("unclued") or [], 1):
+        got = parts(light)
         for i, c in enumerate(light.get("cells") or []):
-            out.setdefault((c["x"], c["y"]), {})[f"unclued light {n}"] = (light.get("solution") or "")[i:i + 1] or None
+            out.setdefault((c["x"], c["y"]), {})[f"unclued light {n}"] = got[i] if i < len(got) else None
     return out
 
 
@@ -121,15 +123,16 @@ def problems(puzzle):
     """What is wrong with the puzzle's `fullSquares` and `split`s, but for a letter a square does not hold (faults)."""
     entries = puzzle.get("entries") or []
     out = []
-    for e in entries:
+    for name, e, length in [(entry_id(e), e, e["length"]) for e in entries] + [
+            (f"unclued light {n}", u, len(u["cells"])) for n, u in enumerate(puzzle.get("unclued") or [], 1)]:
         if "split" not in e:
             continue
         got = e["split"].split("/")
         if KEY not in puzzle:
-            out.append(f"{entry_id(e)}: split, but the puzzle has no {KEY}")
-        if "".join(got) != e.get("solution") or len(got) != e["length"] or not all(got) or max(map(len, got)) < 2:
-            out.append(f"{entry_id(e)}: split {e['split']!r} is not {e.get('solution')} cut into its {e['length']} squares, "
-                       f"one or more with several letters")
+            out.append(f"{name}: split, but the puzzle has no {KEY}")
+        if "".join(got) != e.get("solution") or len(got) != length or all(len(p) == 1 for p in got):
+            out.append(f"{name}: split {e['split']!r} is not {e.get('solution')} cut into its {length} squares, "
+                       f"one or more with several letters or none")
     if KEY not in puzzle:
         return out
     squares = puzzle[KEY]
@@ -149,7 +152,9 @@ def problems(puzzle):
     for cell, square in listed(puzzle).items():
         lights = held.get(cell)
         why = None
-        if not lights:
+        if ("holds" in square) == ("empty" in square) or {"empty", "slip"} <= set(square):
+            why = "a square `holds` letters or is `empty`, and a slip holds them"
+        elif not lights:
             why = "no light covers it"
         elif "slip" in square:
             why = _slip_fault(puzzle, square, lights)
@@ -157,11 +162,12 @@ def problems(puzzle):
             given = sum((Counter(p) for p in lights.values()), Counter())
             if len(set(lights.values())) == 1 and len(next(iter(lights.values()))) == 1:
                 why = "nothing clashes or is split there"
-            elif spare := Counter(square["holds"]) - given:
+            elif spare := Counter(square.get("holds", "")) - given:
                 why = f"no light uses its {''.join(sorted(spare))}"
         if why:
-            out.append(f"{KEY}: ({cell[0]}, {cell[1]}) {square['holds']}: {why}")
-    return out + faults(puzzle, {c: {k: p for k, p in v.items() if p and k.startswith("unclued")} for c, v in held.items()})
+            out.append(f"{KEY}: ({cell[0]}, {cell[1]}) {square.get('holds') or 'empty'}: {why}")
+    return out + faults(puzzle, {c: {k: p for k, p in v.items() if p is not None and k.startswith("unclued")}
+                                 for c, v in held.items()})
 
 
 def granted(puzzle):

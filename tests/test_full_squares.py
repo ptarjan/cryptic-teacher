@@ -125,6 +125,18 @@ passes("a printed letter of a full square is one it holds",
        puzzle(**meant, fullSquares=[CLASH], printed=[{"x": 0, "y": 1, "letter": "O"}]))
 refused("... and no other", puzzle(**meant, fullSquares=[CLASH], printed=[{"x": 0, "y": 1, "letter": "E"}]), "printed E")
 
+# --- a square the setter leaves empty, and an unclued light cut the same way
+gap = {"x": 1, "y": 1, "empty": True}
+jumped = {**agree, "4-across": "A//E", "2-down": "A//E"}
+passes("a square both answers jump passes", puzzle(jumped, **meant, fullSquares=[gap]))
+refused("... and fails where one of them writes in it", puzzle({**jumped, "2-down": "AXE"}, **meant, fullSquares=[gap]),
+        "puts X there")
+refused("a jump over a square not listed fails", puzzle(jumped, **meant, fullSquares=[CLASH]), "does not list the square")
+ring = {"cells": [{"x": x, "y": 1} for x in range(3)], "solution": "AE", "split": "A//E"}
+passes("an unclued light is cut", puzzle(jumped, **meant, fullSquares=[gap], unclued=[ring]))
+refused("... into its own number of squares", puzzle(jumped, **meant, fullSquares=[gap], unclued=[{**ring, "split": "A/E"}]),
+        "cut into its 3 squares")
+
 # --- [] on a puzzle not solved yet
 first = {"1-across": "CAT"}
 passes("[] passes on a puzzle not solved", puzzle(first, **meant, fullSquares=[]))

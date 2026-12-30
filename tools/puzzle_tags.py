@@ -340,11 +340,12 @@ def grid_letters(puzzle):
         if not e.get("solution"):
             return None
         for c, part in zip(groups.cells(e), full_squares.parts(e)):
-            grid[c] = full.get(c, {}).get("holds", part)
+            grid[c] = full[c].get("holds", "") if c in full else part
     for light in puzzle.get("unclued", []):
         if "solution" not in light:
             return None
-        grid.update(zip(((c["x"], c["y"]) for c in light["cells"]), light["solution"]))
+        grid.update((c, part) for c, part in zip(((c["x"], c["y"]) for c in light["cells"]), full_squares.parts(light))
+                    if c not in full or c not in grid)
     return grid
 
 
