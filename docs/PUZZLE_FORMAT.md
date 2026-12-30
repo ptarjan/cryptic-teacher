@@ -408,11 +408,13 @@ on from the line before; a solved line reads inwards under the arrow, past the s
 is a page whose clues each name a row or a column, with one line or several to each: a line's `label`, under a heading of Across, Rows, Down
 or Columns where a name could be either, is the one `edgeLabels` has at its end (Listener 4252), or what its first square prints
 (`squareLabels`, whence it runs to the next bar: Listeners 2604, 4177), or, on a page that prints neither, its count (Listener 3852).
-Two clues of one name are two lines of the same `label`; a clue to several answers is one line, whose `solution` is their letters as
+A row or column the preamble calls unclued ("except column 20, which is unclued") needs no clue. Two clues of one name are two lines of the same `label`; a clue to several answers is one line, whose `solution` is their letters as
 the grid has them. `order` is always there: `printed` where the answers stand in the order of their clues, `any` where the page does
 not say, `first` where only the first clue is of the row it names and each other one of a row the solver finds. `"wraps": true` is
 lines that go on over the edge, `"runsOn": true` a page whose clues stand under the row or column their answers begin in, one that does
-not fit going on at the start of the next (Listener 4175; with `wraps`, from the last to the first too), and `"across": [0, 0, 9, 9]`, `"down": [10, 0, 9, 9]` the part of the grid (first column and row, columns,
+not fit going on at the start of the next (Listener 4175; with `wraps`, from the last to the first too), `"plain": "across"` a page
+whose across list names no row, each answer reading along any of them, beside a down list that names its columns (Listener 3738),
+`"whole": true` one whose names, printed in the first squares, are of whole rows or columns, past any printed bar, and `"across": [0, 0, 9, 9]`, `"down": [10, 0, 9, 9]` the part of the grid (first column and row, columns,
 rows) each list is read in, for a page of two diagrams (Listener 3045), filed as one grid with black squares between them. In a
 solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`); the app lights the whole line.
 `{"way": "sum"}` (Listener 1371) is a pack of cards, a suit a row (`edgeLabels` `left` names them) and a card a square, "10" too: a
@@ -432,7 +434,7 @@ line reads past them. `{"way": "value"}` is a page that enters each line's answe
 the line's `solution` is the answer of eight letters and then the one of four, which the box in the list says, and a solved
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
-the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`, `edge printed runs-on`,
+the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`, `edge printed runs-on`, `edge any plain=across whole`,
 `edge any across=0,0,9,9 down=10,0,9,9`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
 `cardinal stops unprinted`, `heading unprinted`, `plain wraps` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its

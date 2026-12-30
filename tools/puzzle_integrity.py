@@ -2439,9 +2439,10 @@ _BARS, _ADDED = r"\b(?:bars?|(?:heavy|thick)\s+lines?)\b", r"\b(?:add|insert|omi
 ADDS_BARS = re.compile(rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
                        rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b", re.IGNORECASE)
 #: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
-#: symmetrically", "add the missing blocks".
+#: symmetrically", "add the missing blocks", "complete the columns using bars and black squares".
 ADDS_BLOCKS = re.compile(rf"\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
-                         rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b", re.IGNORECASE)
+                         rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b|"
+                         rf"(?:{_ADDED})|\bcomplet|\bus(?=e|ing))\w*\b[^.;]{{0,90}}\bblack\s+squares?\b", re.IGNORECASE)
 
 
 def unruled_faults(puzzle, white):

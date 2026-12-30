@@ -325,7 +325,7 @@ import { refreshAll } from "./open.js";
       lines.forEach((squares, i) => new Set(sides.map((names) => names[(across ? y : x) + i])).forEach((name) => name && out.push([name, squares])));
       lines.forEach((squares) => squares.forEach(([u, v], i) => {
         if (!printed[v][u]) return;
-        const end = squares.findIndex(([p, q], j) => j >= i && bars && (across ? "r+" : "b+").includes(bars[q][p]));
+        const end = S.P.openGrid.whole ? -1 : squares.findIndex(([p, q], j) => j >= i && bars && (across ? "r+" : "b+").includes(bars[q][p]));
         out.push([printed[v][u], squares.slice(i, end < 0 ? undefined : end + 1)]);
       }));
       return sides.length || printed.some((row) => row.some(Boolean)) ? out : lines.map((squares, i) => [String(i + 1), squares]);
@@ -338,7 +338,7 @@ import { refreshAll } from "./open.js";
         list = said.size === 1 ? [...said][0] : null;
       }
       const found = (list ? [list] : ["across", "down"]).flatMap((way) =>
-        ways[way].filter(([name]) => name === o.label).map(([, at]) => ({ key: way + at.join(" "), at })));
+        ways[way].filter(([name]) => name === o.label && way !== S.P.openGrid.plain).map(([, at]) => ({ key: way + at.join(" "), at })));
       squares = found.length === 1 ? found[0].at : [];
       own = found.length === 1 && (S.P.openGrid.order !== "first" || !seen.has(found[0].key));
       if (found.length === 1) seen.add(found[0].key);

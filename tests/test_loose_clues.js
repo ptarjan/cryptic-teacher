@@ -177,6 +177,9 @@ main(async () => {
   check(typeOver(on, 2, 1, "across") === "2,1 2,1", "but the last in none");
   check(typeOver({ ...on, wraps: true }, 2, 1, "across") === "0,0 2,1", "unless the page says it goes on to the first");
   check(typeOver({ way: "plain" }, 2, 1, "across") === "2,1 2,1", "but not on a page that does not say so");
+  const planner = flat(2, 3, { openGrid: { way: "edge", order: "any", plain: "across", whole: true }, bars: ["..", "bb", ".."],
+    squareLabels: [["7", "8"], ["", ""], ["", ""]] }, [["", "Across"], ["7"], ["8", "Down"], ["8"]]);
+  check(planner.join("|") === "||1,0 1,1 1,2|1,0 1,1 1,2", "a name over a whole column, past a bar, and a list that names no row: " + planner.join("|"));
   const parted = flat(5, 1, { openGrid: { way: "edge", order: "any", across: [0, 0, 2, 1], down: [3, 0, 2, 1] } }, [["1", "Across"], ["2", "Down"]]);
   check(parted.join("|") === "0,0 1,0|4,0", "each list in its own diagram: " + parted.join("|"));
   const cited = flat(3, 2, { openGrid: { way: "sum" }, edgeLabels: { left: { labels: ["S", "H"] } } }, [["2S-H"], ["H1-2"], ["Q"]]);

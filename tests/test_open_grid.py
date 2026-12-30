@@ -340,6 +340,29 @@ def test_the_rows_of_a_torus_are_counted_and_a_second_clue_is_of_another_row():
     assert "2. [1] Clue 1-across-2 (2) -- a row other than 0,0 to 4,0" in said and "goes on over the edge" in said
 
 
+def test_one_list_names_its_columns_and_the_other_no_row():
+    loose = [{"heading": "ACROSS", "clue": {"text": "One"}}, {"clue": {"text": "Two"}},
+             *({**({"heading": "DOWN"} if k == 0 else {}), "label": n, "clue": {"text": f"Clue {k}", "enumeration": "2"}}
+               for k, n in enumerate(("8", "8", "9", "9")))]
+    clues = {f"unnumbered-{k}": (item["clue"]["text"], item["clue"].get("enumeration")) for k, item in enumerate(loose, 1)}
+    preamble = "Two clues to a column, except column 7, which is unclued. Complete the grid using bars and black squares."
+    body, why = typed.open_puzzle(["...", "...", ".b.", "..."], {(0, 0): 7, (0, 1): 8, (0, 2): 9}, clues, preamble,
+                                  ("Two clues to a column", "edge any plain=across whole"), [loose, loose])
+    assert why is None, why
+    p = {"dimensions": {"cols": 3, "rows": 4}, **body, "preamble": preamble, "blocksToAdd": True}
+    assert p["openGrid"] == {"way": "edge", "order": "any", "plain": "across", "whole": True} and "marked" not in p
+    assert open_grid.faults(p) == [] and puzzle_integrity.added_blocks_faults(p) == []
+    assert open_grid.edge_lines(p)[2][2] == [(1, 0), (1, 1), (1, 2), (1, 3)]
+    rows = [["C", "A", "T"], ["A", "N", "O"], ["R", "I", ""], ["S", "T", "O"]]
+    assert open_grid.faults(filled(p, rows, ["CAT", "AN", "NI", "A", "TO", "O"])) == []
+    assert "TAC does not read across" in open_grid.faults(filled(p, rows, ["TAC", "AN", "NI", "A", "TO", "O"]))[0]
+    assert "8 down: IT A do not read" in open_grid.faults(filled(p, rows, ["CAT", "AN", "IT", "A", "TO", "O"]))[0]     # over the printed bar
+    assert "9 down: TOO" in open_grid.faults(filled(p, rows, ["CAT", "AN", "NI", "A", "TOO", "O"]))[0]     # over a black square
+    assert open_grid.faults({**p, "preamble": "Two clues to a column."}) == ["openGrid edge: 7 down has no clue"]
+    assert "each answer reads across somewhere" in solve_packet.edge_said(p)
+    assert "no other list" in open_grid.faults({**p, "offGrid": p["offGrid"][:2]})[0]
+
+
 RAN_ON = {**{f"{n}-across{more}": None for n, more in ((1, ""), (1, "-2"), (3, ""))}, **{f"{n}-down": None for n in (1, 2, 3, 4)}}
 
 

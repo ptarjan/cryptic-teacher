@@ -373,6 +373,14 @@
        "description": "An `edge`, `plain` or `either` page whose rows and columns run on over the edge to their other end.",
        "const": true
       },
+      "plain": {
+       "description": "An `edge` page one of whose lists names no row or column, its answers for the solver to place along any of them (Listener 3738's across clues, in alphabetical order).",
+       "enum": ["across", "down"]
+      },
+      "whole": {
+       "description": "An `edge` page where a name printed in a line's first square is of the whole row or column, past any bar the page prints.",
+       "const": true
+      },
       "runsOn": {
        "description": "An `edge` page whose clues stand under the row or column their answers begin in: one that does not fit goes on at the start of the next row or column (Listener 4175), with `wraps` from the last to the first too.",
        "const": true
