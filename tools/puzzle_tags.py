@@ -23,6 +23,7 @@ from pathlib import Path
 
 import full_squares
 import groups
+import open_grid
 import preamble_grants
 from groups import entry_id
 
@@ -75,6 +76,12 @@ TAGS = {
         "label": "jigsaw clue list",
         "blurb": "The grid is numbered, but some clues are printed apart from the "
                  "numbers: solve them, then work out which answer each one gives.",
+        "implies": "jigsaw",
+    },
+    "blank-grid": {
+        "label": "blank grid (carte blanche)",
+        "blurb": "The grid is printed empty, with no bars, black squares or numbers: "
+                 "solve the clues, then find where each answer goes.",
         "implies": "jigsaw",
     },
     "several-answers": {
@@ -449,6 +456,7 @@ def has_off_grid(puzzle):
 def tags(puzzle):
     """The puzzle's tags, in TAGS order, all but big-grid: that one compares a
     puzzle with the rest of its series, so reindex() adds it (big_grids)."""
+    blank = open_grid.way_of(puzzle) == "plain"
     found = {
         "special-rules": bool(RULE_PHRASES.search(puzzle.get("preamble", ""))),
         "hidden-message": has_message(puzzle),
@@ -458,11 +466,13 @@ def tags(puzzle):
         "asymmetric": is_asymmetric(puzzle),
         "letters-given": "printed" in puzzle,
         "numerical": puzzle.get("numeric") is True,
-        "loose-clues": bool(puzzle.get("looseClues")),
+        "loose-clues": bool(puzzle.get("looseClues")) and not blank,
+        "blank-grid": blank,
         "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
-        # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open.
-        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle,
+        # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
+        # but for a `plain` one, whose answers run across and down.
+        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank,
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
         "altered": any("alteration" in e for e in puzzle["entries"]),

@@ -1,12 +1,13 @@
 """The `openGrid` puzzles (docs/PUZZLE_FORMAT.md): the page prints where an answer starts, or less, and leaves the way it
 runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
 clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
-the square its label is printed in, and a solved line is held to it."""
+the square its label is printed in, and a solved line is held to it. A `plain` one (an Azed "Carte Blanche") prints an empty
+diagram, no bar, block or number, for answers that run across or down as their list's heading says."""
 from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "touching")
+WAYS = ("straight", "touching", "plain")
 
 
 def way_of(puzzle):
@@ -68,6 +69,35 @@ def along(letters, answer):
         all(letters[(at + by * i) % n] == ch for i, ch in enumerate(answer)) for by in (1, 2, -1, -2) for at in range(n))
 
 
+def headings(puzzle):
+    """[(line, "across", "down" or None)]: each line of `offGrid` with the list it is printed in."""
+    out, at = [], None
+    for item in puzzle.get("offGrid") or []:
+        at = item.get("heading") or at
+        out.append((item, at.lower() if at and at.lower() in ("across", "down") else None))
+    return out
+
+
+def plain_faults(puzzle):
+    """What is wrong with an `openGrid` whose way is `plain`: the page prints nothing in the grid, each line is in the
+    Across or the Down list, and in a solved puzzle it reads along a row or down a column."""
+    out = []
+    if "bars" in puzzle or any(map(any, puzzle["squareLabels"])):
+        out.append("openGrid plain: the page prints an empty grid, so no bars and no squareLabels")
+    lines, entries = headings(puzzle), puzzle["entries"]
+    if lost := [k for k, (_, at) in enumerate(lines, 1) if not at]:
+        out.append(f"openGrid plain: lines in neither an Across nor a Down list: {lost[:5]}")
+    if out or not all(e.get("solution") for e in entries):
+        return out
+    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), e["solution"])}
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    runs = {"across": ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
+            "down": ["".join(letters.get((x, y), " ") for y in range(rows)) for x in range(cols)]}
+    return [f"openGrid: line {k}: {item['solution']} does not read {at} in the grid"
+            for k, (item, at) in enumerate(lines, 1)
+            if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
+
+
 def faults(puzzle):
     """What is wrong with an `openGrid` puzzle: its entries are the runs of its rows and name no line, its numbered lines
     are printed in the grid, and a solved line reads from its number the `way` the page says."""
@@ -85,6 +115,8 @@ def faults(puzzle):
     if [e["number"] for e in entries] != list(range(1, len(entries) + 1)) or list(runs) != sorted(runs) \
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
+    if way_of(puzzle) == "plain":
+        return out + plain_faults(puzzle)
     at = {}
     for y, row in enumerate(names):
         for x, name in enumerate(row):

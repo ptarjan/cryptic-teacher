@@ -47,6 +47,25 @@ def test_a_line_reads_from_its_number_the_way_the_page_says():
     assert open_grid.faults(p) == []
 
 
+def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its_list():
+    p = {"dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "openGrid": {"way": "plain"}, "looseClues": True,
+         "squareLabels": [[""] * 4 for _ in range(4)], "entries": open_grid.row_entries(["...."] * 4),
+         "offGrid": [{"heading": "Across", "clue": {"text": "Fish"}}, {"heading": "Down", "clue": {"text": "Trinkets"}},
+                     {"clue": {"text": "Points"}}]}
+    assert open_grid.faults(p) == []
+    for e, row in zip(p["entries"], ("GARS", "EXXE", "MIXW", "SXXN")):
+        e["solution"] = row
+    for item, answer in zip(p["offGrid"], ("GARS", "GEMS", "SEWN")):
+        item["solution"] = answer
+    assert open_grid.faults(p) == []
+    p["offGrid"][2]["solution"] = "GARS"     # an across answer in the Down list
+    assert open_grid.faults(p) == ["openGrid: line 3: GARS does not read down in the grid"]
+    p["squareLabels"][0][0] = "1"
+    assert "empty grid" in open_grid.faults(p)[0]
+    p["squareLabels"][0][0], p["offGrid"][0]["heading"] = "", "Clues"
+    assert "neither an Across nor a Down" in open_grid.faults(p)[0]
+
+
 def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():
     p = page()
     p["entries"][0]["clue"] = {"text": "Not a row's"}

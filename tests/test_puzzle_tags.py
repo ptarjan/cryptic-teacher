@@ -177,6 +177,9 @@ check("a round board's light paths are the grid's shape, not winding answers",
       round_board == ["shaped-grid"], round_board)
 check("a clash the paper slipped into is not a form",
       "full-squares" not in tagged({**bare, "fullSquares": [{"x": 0, "y": 0, "holds": "AB", "slip": {}}]}))
+blank = tagged({**formed("puzzle", "looseClues"), "lightPaths": "line", "openGrid": {"way": "plain"}})
+check("a Carte Blanche is a blank grid, found under jigsaw, and nothing in it winds",
+      "blank-grid" in blank and pt.has_tag(blank, "jigsaw") and not {"winding", "loose-clues"} & set(blank), blank)
 loose = tagged(formed("puzzle", "looseClues"))
 check("a loose clue list is found under jigsaw, and keeps its grid numbers",
       pt.has_tag(loose, "jigsaw") and "jigsaw" not in loose, loose)
