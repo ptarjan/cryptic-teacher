@@ -450,4 +450,8 @@ STANDS = {
     # So no read or join changes. The keys named are those the results stand under.
     "c8a3cdfdd96bdeb5": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
     "2bf77824361d92d0": "f6f79eb42c00968b",  # file_gale_listener's join_key
+    # Grids in parts beside master's later edits: asked only of a puzzle with `numberedParts`, an openGrid of way `block` or a
+    # `notEntered` line. So no read or join changes. The keys named are those the results stand under.
+    # Grids in parts beside master's later edits: asked only of a puzzle with `numberedParts`, an openGrid of way `block` or a
+    # `notEntered` line. So no read or join changes. The keys named are those the results stand under.
 }

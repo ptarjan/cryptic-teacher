@@ -225,6 +225,11 @@ def test_a_name_one_light_has_keeps_its_clue_and_the_rest_are_told_unclued():
     assert not why and "offGrid" not in p and "looseClues" not in p and faults(p) == [], (why, p and faults(p))
     assert by_label(p)["A 1"]["clue"]["text"] == "= D + 1" and by_label(p)["f 2"]["clue"] == {"missing": True}
     assert "no light" in page(APART, numbers, parts + "B 1, Q 1", loose="- [A] = D + 1\n- [D] = 2A\n")[1]
+    with tempfile.TemporaryDirectory() as tmp:            # its lines are filed, though none stands in `offGrid`
+        Path(tmp, "x.loose").write_text("- [A] = D + 1\n- [D] = 2A\n", encoding="utf-8")
+        assert typed.unfiled_lines(p, {"one": Path(tmp)}, "x") is None
+        Path(tmp, "x.loose").write_text("- [A] = D + 1\n- [D] = 2A\n- [E] = A\n", encoding="utf-8")
+        assert "3 loose clues typed, 2 filed" in typed.unfiled_lines(p, {"one": Path(tmp)}, "x")
 
 
 def test_rows_and_columns_named_on_the_paper_beside_a_diagram():

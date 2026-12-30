@@ -4886,6 +4886,8 @@ def unfiled_lines(puzzle, folders, stem):
         words = squashed(held_copies.COUNT.sub("", LINE_LABEL.sub("", line)))
         return words and not any(words in text for text in everywhere)
     lost, filed = [], len(puzzle.get("offGrid") or ())
+    if "numberedParts" in puzzle:  # a line whose name one light alone has is that light's own clue (parted_pages.lay)
+        filed += sum(bool(e["clue"].get("text")) for e in puzzle["entries"])
     for name, folder in folders.items():
         lines = [line for line in typed_lines(folder / f"{stem}.txt")
                  if not (held_copies.TYPED.match(line) or FIGURES_ONLY.match(line) or LIST_HEAD.match(line)
