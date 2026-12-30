@@ -980,6 +980,51 @@ def test_stated_paths_stand_when_they_follow_one_method_and_cross():
     assert "does not start" in open_grid.faults(back)[0]
 
 
+def with_unclued(word="PERPENDICULAR"):
+    """A page of 13 x 3 whose clue lines are its columns, up and down, and whose top row is one unclued entry."""
+    p = traced(None, [([(x, y) for y in ys], "") for x in range(13) for ys in (range(3), range(2, -1, -1))], (word, "ABCDEFGHIJKLM", "NOPQRSTUVWXYZ"))
+    return {**p, "id": "listener-1", "preamble": "One long unclued entry must be found.",
+            "uncluedPaths": [{"solution": word, "path": " ".join(f"{x},0" for x in range(13))}]}
+
+
+def test_an_unclued_entry_crosses_the_lines_and_pays_for_its_word():
+    p = with_unclued()
+    assert open_grid.unclued_said(p) == 1 and open_grid.faults(p) == []
+    assert "The 1 unclued entries are in no list" in "\n".join(solve_packet.line_lines(p))
+    invented = open_grid.faults(with_unclued("XQZJKWVBXQJZK"))          # letters of the grid, and no word
+    assert len(invented) == 1 and "unclued 1 XQZJKWVBXQJZK crosses other lines at 13 of its squares, too few" in invented[0]
+    assert open_grid.guess_bits("PERPENDICULAR") < 20 < 13 * open_grid.AGREE < open_grid.guess_bits("XQZJKWVBXQJZK")
+    assert open_grid.guess_bits("XQZ") > 3 * open_grid.AGREE
+    assert "0 unclued entries with their paths, and the preamble counts 1" in open_grid.faults({k: v for k, v in p.items() if k != "uncluedPaths"})[0]
+    assert "`uncluedPaths` are of a page" in open_grid.faults({**p, "preamble": "Lights bend."})[0]
+    moved = with_unclued()
+    moved["uncluedPaths"][0]["path"] = " ".join(f"{x},1" for x in range(13))
+    assert "unclued 1 PERPENDICULAR: does not read" in open_grid.faults(moved)[0]
+
+
+def test_a_fill_gives_an_unclued_entry_with_its_path():
+    p = with_unclued()
+    fill = {"1-unclued": {"answer": "PERPENDICULAR", "path": p.pop("uncluedPaths")[0]["path"]},
+            **{f"{e['number']}-across": {"answer": e.pop("solution")} for e in p["entries"]},
+            **{f"{k}-offgrid": {"answer": item.pop("solution"), "definition": "A clue", "path": item.pop("path")} for k, item in enumerate(p["offGrid"], 1)}}
+    bare = {**copy.deepcopy(fill), "1-unclued": {"answer": "PERPENDICULAR"}}
+    assert 'gives its "answer" and its "path"' in apply_solution.loose_fill(copy.deepcopy(p), bare)[1][0]
+    _, why = apply_solution.loose_fill(p, fill)
+    assert why == [] and "1-unclued" not in fill and p["uncluedPaths"] == with_unclued()["uncluedPaths"]
+
+
+def test_lines_that_all_keep_one_rule_cost_only_what_it_leaves_open():
+    size = (6, 6)
+
+    def right(x, y, n, shift):
+        return [((x + k) % 6, (y + shift * ((x + k) // 6)) % 6) for k in range(n)]
+    lines = [(right(x, y, 4, 2), "ABCD", None) for x in (0, 4) for y in range(6)] + [([(x, y) for y in range(4)], "ABCD", None) for x in range(6)]
+    total, own = open_grid.one_rule(lines, size)
+    assert own == [3.0] * 18 and 3 * 18 < total < 3 * 18 + 12           # one of two ways, and four letters to a line
+    assert open_grid.one_rule([*lines, (right(4, 0, 4, 3), "ABCD", None)], size) is None        # comes in at another row
+    assert open_grid.one_rule([*lines, ([(0, 0), (1, 0), (1, 1), (2, 1)], "ABCD", None)], size) is None      # bends
+
+
 def test_paths_bent_to_suit_the_fill_prove_nothing():
     rng = random.Random(4)
 

@@ -278,6 +278,9 @@ GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the col
              'from 0 at the top left, in the order of its letters: "1-offgrid": {"answer": "CAT", "definition": "Pet", "path": '
              '"0,0 1,1 2,2"}. Write the fill as JSON. The check passes only paths that follow one method and cross often enough '
              "to prove it: bends made to fit an answer are refused.")
+#: Of a page that has unclued entries beside its lines (open_grid.unclued_said).
+UNCLUED_PATHS = ("The {many} unclued entries are in no list: give each as well, \"1-unclued\": {{\"answer\": ..., \"path\": ...}}. They are "
+                 "real words or phrases and run by the same method as the rest; the squares that only they use hold their letters.")
 #: Of a page some of whose answers run off its edge (open_grid.runs_out).
 RUNS_OUT = ("An answer too long for the grid goes straight to the edge and past it: give the whole of it, with the \"path\" of only the "
             "squares it has in the grid.")
@@ -408,6 +411,7 @@ def line_lines(puzzle):
               if (puzzle.get("board") or {}).get("shape") == "octagon" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
+           + (f" {UNCLUED_PATHS.format(many=many)}" if (many := open_grid.unclued_said(puzzle)) else "")
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."

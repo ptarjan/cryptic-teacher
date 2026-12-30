@@ -271,6 +271,7 @@ KEY_TAGS = {
         "throughBars": "barred",
         "fullSquares": "full-squares",
         "unclued": "unclued",
+        "uncluedPaths": NO_TAG + "where a solve found the unclued entries the preamble counts, which the page does not place",
         "annex": NO_TAG + "its rows are unclued lights, which have a tag",
         "board": "shaped-grid",
         "printed": "letters-given",
@@ -328,6 +329,7 @@ KEY_TAGS = {
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
         "path": NO_TAG + "where a solve found the line; its puzzle is `winding` by its openGrid",
+        "out": NO_TAG + "the letters of a solved line that fall outside the grid, beside its `path`",
     },
 }
 

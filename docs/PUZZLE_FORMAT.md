@@ -509,7 +509,11 @@ the lines crossing as much as once each, which `apply_solution.py` then writes (
 wherever the solve's own letters suit it), or from a solve that gives each line's `path` ("0,0 1,1 2,2": column and row, from
 0, of the square of each letter), which stays on the line in the file. Where the preamble says a word may be too long ("the ball is out (the word is too long)", Listener
 3520), a line's `path` may have fewer squares than its answer has letters: the letters past the edge are filed as the line's `out`, which
-the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). `{"way": "path"}` is the same where the page says a line
+the apply reads off the two, and the line has to go straight to the edge it leaves by (`open_grid.out_faults`). Where the preamble counts
+unclued entries on such a page ("Four long unclued entries", Listener 3398), a solve gives each with its path ("1-unclued") and they are filed as
+`uncluedPaths`, apart from `unclued`, which the page places and the app shows. They cross the lines as any line does, but as no clue proves
+their words, each costs the proof the choice of its letters (`open_grid.guess_bits`): one of the word list for a listed word in it, one of 26 for
+any other letter, so that only real words earn anything. `{"way": "path"}` is the same where the page says a line
 starts at its number, and `{"way": "points"}` (Listener 1992) where the answer's own N, E, S and W are its directions and
 are not entered, and the clue counts the squares its line occupies: one it comes back to counts once there, and twice in the page's
 "used at least twice". `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and

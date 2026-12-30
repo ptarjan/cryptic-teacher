@@ -24,6 +24,7 @@ import barred_lights
 import grid_parts
 import kept_letters
 import preamble_grants
+import unclued_counts
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -1130,10 +1131,41 @@ def price(line, seen, method, size):
     return bits
 
 
+def one_rule(lines, size):
+    """path_choices of `lines` that all go straight, each in one of a few directions, and that all go on in one way where a direction
+    meets its edge: from the opposite edge, so many rows or columns along, the same for every line (Listener 3398, whose lines leave at the right to
+    come in at the left seven rows down). None where they do not. The rule costs its directions and its shifts, once; a line, then,
+    only its direction and which of its letters is at its number."""
+    ways, shifts = set(), {}
+    for run, _, _ in lines:
+        fits = []
+        for by in STEPS:
+            mine = {}
+            for a, b in zip(run, run[1:]):
+                on = moved(a, by)
+                if inside(on, size):
+                    if b != on:
+                        break
+                    continue
+                axis = 0 if by[0] else 1        # the way it runs, across or down
+                if by[0] and by[1] or b[axis] != on[axis] % size[axis] or \
+                        mine.setdefault(by, shift := (b[1 - axis] - a[1 - axis]) % size[1 - axis]) != shift:
+                    break
+            else:
+                fits.append((by, mine))
+        if len(fits) != 1 or any(shifts.setdefault(by, shift) != shift for by, shift in fits[0][1].items()):
+            return None
+        ways.add(fits[0][0])
+    # one bit says that this rule is meant and not one of METHODS
+    rule = 1 + log2(len(STEPS)) + log2(comb(len(STEPS), len(ways))) + sum(log2(size[1] if by[0] else size[0]) for by in shifts)
+    own = [log2(len(ways)) + log2(len(run)) for run, _, _ in lines]
+    return rule + sum(own), own
+
+
 def path_choices(lines, size):
     """(the bits all the stated paths of `lines` cost, what each line's own bends cost), by the method that tells them
     shortest. All: one after another, each told what those before did. Each line's own: told what every other does, less
-    its first step, which each line has to choose."""
+    its first step, which each line has to choose. Where all keep to one_rule and that tells them shorter, by it."""
     def told(method):
         seen = Counter()
         return sum(sum(price(line, seen, method, size)) for line in lines), seen, method
@@ -1144,7 +1176,8 @@ def path_choices(lines, size):
         price(line, mine, method, size)
         first, *rest = price(line, seen - mine, method, size)
         own.append(first + sum(rest[1:]))
-    return total, own
+    ruled = one_rule(lines, size)
+    return ruled if ruled and ruled[0] < total else (total, own)
 
 
 def unproved(names, laid, total, own, beside=()):
@@ -1164,6 +1197,30 @@ def unproved(names, laid, total, own, beside=()):
         out.append(f"openGrid: the lines agree at {agreed} crossings, worth {AGREE * agreed:.0f} bits, too few to prove a fill "
                    f"whose paths took {total:.0f} bits of choice: a wrong answer, or paths that follow no one method")
     return out
+
+
+#: The unclued entries of a page whose lines state their paths, beside its clue lines (`uncluedPaths`): "Four long unclued entries"
+#: (Listener 3398).
+UNCLUED = re.compile(rf"\b{unclued_counts.COUNT}\s+(?:[a-z]+\s+){{0,2}}un-?clued\s+{unclued_counts.LIGHTS}\b", re.I)
+
+
+def unclued_said(puzzle):
+    """How many unclued entries the preamble counts on a page whose lines state their paths, whose places a solve then gives; 0: none."""
+    found = {unclued_counts.number(m[1]) for m in UNCLUED.finditer(preamble_grants.stated(puzzle))} \
+        if "openGrid" in puzzle and way_of(puzzle) in (None, "path") else ()
+    return found.pop() if len(found) == 1 else 0
+
+
+def guess_bits(word):
+    """The bits it takes to name `word`, which no clue proves: a listed word of four letters or more is one choice of the whole list,
+    and any letter outside such words one of 26. So letters put together out of the grid cost more than their crossings are worth,
+    and only a long real word earns something."""
+    import wordplay     # its list is large, and few pages have an unclued line
+    listed = wordplay._lexicon_words()
+    best = [0.0]
+    for end in range(1, len(word) + 1):
+        best.append(min([best[-1] + log2(26)] + [best[at] + log2(len(listed)) for at in range(end - 3) if word[at:end] in listed]))
+    return best[-1]
 
 
 def turned(squares):
@@ -1479,6 +1536,13 @@ def crossed_faults(puzzle, letters):
     out, laid, told, own, run_through = marked_faults(puzzle, lines, names, letters) if stated else [], [], [], [], set()
     if stated and (kept := [not marked(puzzle, item) for item in lines]) and not all(kept):
         lines, start, names = ([one for one, keep in zip(some, kept) if keep] for some in (lines, start, names))
+    # the unclued entries: lines too, of no number, whose words are the solver's choice (guess_bits)
+    bare, many = puzzle.get("uncluedPaths") or [], unclued_said(puzzle)
+    if len(bare) != many:
+        return [*out, f"openGrid: {len(bare)} unclued entries with their paths, and the preamble counts {many}"]
+    lines, start = [*lines, *bare], [*start, *([] for _ in bare)]
+    names += [f"unclued {k} {item['solution']}" for k, item in enumerate(bare, 1)]
+    guessed = [0.0] * (len(lines) - len(bare)) + [guess_bits(item["solution"]) for item in bare]
     mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
     for name, item, squares in zip(names, lines, start):
         at = next(iter(squares), None)
@@ -1529,6 +1593,7 @@ def crossed_faults(puzzle, letters):
     free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
     total, own = total + start_bits(puzzle, start, len(letters)) + where, [bits + more for bits, more in zip(own, free)]
+    total, own = total + sum(guessed), [bits + more for bits, more in zip(own, guessed)]
     return out + unproved(names, laid, total, own)
 
 
@@ -1691,6 +1756,8 @@ def faults(puzzle):
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
     loose = free_lines(puzzle)
+    if puzzle.get("uncluedPaths") and not unclued_said(puzzle):
+        out.append("openGrid: `uncluedPaths` are of a page whose lines state their paths, and whose preamble counts its unclued entries")
     if any("out" in item and "path" not in item for _, item in off_grid(puzzle)):
         out.append("openGrid: only a line that states its `path` has letters `out` of the grid")
     if way not in STATED and any("path" in item for _, item in off_grid(puzzle) if not any(item is one for one in loose)):

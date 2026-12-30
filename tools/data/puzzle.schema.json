@@ -646,6 +646,20 @@
    },
    "description": "Who wrote the hints, in the order the runs happened: exact model ids, or tools/provenance.py ANNOTATORS. Present exactly when an entry has an annotation."
   },
+  "uncluedPaths": {
+   "description": "`openGrid` only, in a solved puzzle whose lines state their paths and whose preamble counts its unclued entries (Listener 3398's four long ones): each one's letters and the squares they are in, as the solve found them (tools/open_grid.py unclued_said). They are no `unclued` lights, which the page itself places and the app shows.",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": ["solution", "path"],
+    "additionalProperties": false,
+    "properties": {
+     "solution": {"type": "string", "pattern": "^[A-Z]+$"},
+     "path": {"description": "The column and row, from 0, of the square of each letter.", "type": "string", "pattern": "^[0-9]+,[0-9]+( [0-9]+,[0-9]+)*$"}
+    }
+   }
+  },
   "unclued": {
    "description": "Lights the setter fills with no clue, such as a shaded quotation round a ring of squares. Their squares are white even where no entry covers them, and the player fills them like any light. A square shared with an entry holds the same letter in both (tools/puzzle_integrity.py check_extra_cells). A light with no solution is unsolved: no source printed its letters, and the backfill derives them.",
    "type": "array",

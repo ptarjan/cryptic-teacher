@@ -2097,7 +2097,8 @@ def loose_fill(puzzle, fill):
                          **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
         given = fill.get(cid)
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
-    if "openGrid" in puzzle and not open_grid.way_of(puzzle) and (way := open_grid.proved_way(filled)):
+    # A page that counts unclued entries keeps its paths, as nothing else says where those are.
+    if "openGrid" in puzzle and not open_grid.way_of(puzzle) and not open_grid.unclued_said(puzzle) and (way := open_grid.proved_way(filled)):
         puzzle["openGrid"], filled["openGrid"] = {"way": way}, {"way": way}
     # On a page whose lines read from their numbers, those that have none state their squares (open_grid.free_lines).
     stated = "openGrid" in puzzle and (open_grid.way_of(puzzle) in open_grid.STATED or bool(open_grid.free_lines(puzzle)))
@@ -2108,6 +2109,13 @@ def loose_fill(puzzle, fill):
                 item.pop("out", None)
                 if past := open_grid.left_out(puzzle, {**item, "solution": as_held(puzzle, given.get("answer") or "")}):
                     item["out"] = past
+    # The unclued entries of such a page (open_grid.unclued_said) are no light and no line of the list.
+    if open_grid.unclued_said(puzzle) and (bare := sorted((k for k in fill if re.fullmatch(r"\d+-unclued", k)), key=lambda k: int(k.split("-")[0]))):
+        given = [fill.pop(k) for k in bare]
+        if odd := [k for k, v in zip(bare, given) if not (isinstance(v, dict) and v.get("answer") and v.get("path"))]:
+            return puzzle, [f"{', '.join(odd)}: an unclued entry gives its \"answer\" and its \"path\""]
+        puzzle["uncluedPaths"] = [{"solution": as_held(puzzle, v["answer"]), "path": v["path"]} for v in given]
+        filled["uncluedPaths"] = copy.deepcopy(puzzle["uncluedPaths"])
     if stated and not any("path" in item for _, item in groups.off_grid(filled)):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
         printed = provenance.printed_answers(puzzle)
