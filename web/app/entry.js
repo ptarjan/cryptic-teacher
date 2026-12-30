@@ -154,6 +154,11 @@ import { wholeWord } from "./blocks.js";
   }
   // An off-grid clue has no grid reference, so no tag.
   export const tag = (e) => (e.offGrid ? null : e.label || e.number + (e.direction === "across" ? "A" : "D"));
+  // A puzzle of listed paths whose lights are all filed one way: the page numbers them with no A or D. `tag` still
+  // says which, as it is the clue's address.
+  export function oneWay() {
+    return !!S.P.lightPaths && new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction)).size < 2;
+  }
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
   // an `unnumbered` light's number is ours, printed nowhere on the page.
   export const nameless = (e) => S.jigsaw || !!e.unnumbered || (!!S.P.openGrid && !e.offGrid);

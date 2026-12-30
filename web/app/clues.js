@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
-import { entryId, entryKey, holderOf, nameless } from "./entry.js";
+import { entryId, entryKey, holderOf, nameless, oneWay } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { saveState } from "./progress.js";
@@ -48,8 +48,7 @@ import { refreshAll } from "./open.js";
     const groups = S.P.clueGroups || (running && runningGroup());
     const headed = groups && headedColumns(groups);
     // Listed paths all filed one way are one list, as the page prints them.
-    const ways = new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction));
-    const oneList = headed ? !headed.down.length : S.jigsaw || (!!S.P.lightPaths && ways.size < 2);
+    const oneList = headed ? !headed.down.length : S.jigsaw || oneWay();
     $("clues-across-section").classList.toggle("running", running);
     $("offgrid-section").classList.toggle("running", !!S.P.runningClues);
     $("clues-across-h").textContent = headed ? headed.across[0].heading || "Clues"

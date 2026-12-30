@@ -2,7 +2,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
-import { annOf, entryKey, holderOf, nameless, tag } from "./entry.js";
+import { annOf, entryKey, holderOf, nameless, oneWay, tag } from "./entry.js";
 import { clueText } from "./marks.js";
 import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
@@ -63,13 +63,15 @@ import { panelView, settleAsk } from "./panelview.js";
   function clueHeadHTML(e, holder) {
     // A standing mark, not a timed one: the tint on the grid is easily missed by a solver reading the clue. The
     // same glyph and the same two tiers as the clue list: a star for a solve with no hints, a check for the rest.
-    let clueLine = nameless(e) ? "" : `<span class="entry-tag">${e.offGrid ? (S.P.looseClues ? esc(e.label || "Clue") : "Off the grid") : tag(e)}</span>`;
+    // The light as the page names it, for reading only.
+    const shown = (l) => (oneWay() ? l.label || l.number : tag(l));
+    let clueLine = nameless(e) ? "" : `<span class="entry-tag">${e.offGrid ? (S.P.looseClues ? esc(e.label || "Clue") : "Off the grid") : shown(e)}</span>`;
     if (isEntrySolved(e)) {
       const clean = noHintsSolve(e);
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
         clean ? "Solved with no hints at all" : "Solved"}">${clean ? "★" : "✓"}</span>`;
     }
-    if (holder !== e && !nameless(e)) clueLine += `<span class="muted">(one answer whose letters are divided between ${tag(e)} and ${tag(holder)}; its clue is printed at ${tag(holder)} and shown here) </span>`;
+    if (holder !== e && !nameless(e)) clueLine += `<span class="muted">(one answer whose letters are divided between ${shown(e)} and ${shown(holder)}; its clue is printed at ${shown(holder)} and shown here) </span>`;
     return clueLine;
   }
 

@@ -78,6 +78,18 @@ nuxDraw();
 check(stuck() === "This one has no hints yet, but most here do.", "a puzzle with none says so: " + stuck());
 da.stop();
 
+// Listed paths all filed one way carry the number alone on the clue card, as printed; the address keeps the A.
+const dn = boot({ query: "?p=" + ID, expose: ["S", "renderHintPanel", "tag"] });
+const card = () => (/class="entry-tag">([^<]*)</.exec(dn.registry["hint-clue"].innerHTML) || [])[1];
+const two = dn.app.S;
+check(card() === "1A", "a puzzle of both ways says which: " + card());
+two.P = { ...two.P, lightPaths: "line" };
+two.entries = two.entries.filter((e) => e.direction === "across");
+dn.app.renderHintPanel();
+check(card() === "1", "lights all one way are numbered as printed: " + card());
+check(dn.app.tag(two.entries[0]) === "1A", "the address is unchanged: " + dn.app.tag(two.entries[0]));
+dn.stop();
+
 // The way to an easier puzzle: the picker, with Difficulty already set.
 const d3 = boot({ query: "?p=" + ID });
 const r3 = d3.registry;
