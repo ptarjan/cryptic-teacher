@@ -287,7 +287,7 @@
    ]
   },
   "openGrid": {
-   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `straight`, on at the opposite edge, or from square to `touching` square; `plain` is an empty printed grid, no bar, block or number, whose answers run across or down as their list's heading says (an Azed Carte Blanche) (tools/open_grid.py). Only with `lightPaths` line and `looseClues`.",
+   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `straight`, on at the opposite edge, or from square to `touching` square; `plain` is an empty printed grid, no bar, block or number, whose answers run across or down as their list's heading says (an Azed Carte Blanche), and `either` one whose list does not say which way (tools/open_grid.py). Only with `lightPaths` line and `looseClues`.",
    "anyOf": [
     {
      "const": true
@@ -298,7 +298,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["straight", "touching", "plain"]
+       "enum": ["straight", "touching", "plain", "either"]
       }
      }
     }

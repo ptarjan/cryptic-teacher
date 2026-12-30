@@ -4,7 +4,9 @@ made-up 4x4 page files, and one change breaks each check."""
 import copy
 
 import _path  # puts tools/ on sys.path
+import apply_solution
 import file_typed_pages as typed
+import full_squares
 import open_grid
 import puzzle_integrity
 
@@ -64,6 +66,39 @@ def test_a_plain_page_prints_nothing_in_its_grid_and_a_line_reads_the_way_of_its
     assert "empty grid" in open_grid.faults(p)[0]
     p["squareLabels"][0][0], p["offGrid"][0]["heading"] = "", "Clues"
     assert "neither an Across nor a Down" in open_grid.faults(p)[0]
+
+
+def blank(way, *words):
+    return {"dimensions": {"cols": 4, "rows": 2}, "lightPaths": "line", "openGrid": {"way": way}, "looseClues": True,
+            "squareLabels": [[""] * 4 for _ in range(2)], "entries": open_grid.row_entries(["...."] * 2),
+            "offGrid": [{"clue": {"text": "A clue"}, "solution": word} for word in words]}
+
+
+def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
+    p = blank("either", "GARS", "AX")
+    assert open_grid.faults({**blank("either", None), "offGrid": [{"clue": {"text": "Fish"}}]}) == []
+    for e, row in zip(p["entries"], ("GARS", "EXXE")):
+        e["solution"] = row
+    assert open_grid.faults(p) == []
+    p["offGrid"][1]["solution"] = "XA"
+    assert open_grid.faults(p) == ["openGrid: line 2: XA does not read across or down in the grid"]
+    p["offGrid"][0]["heading"] = "Across"
+    assert "says which way" in open_grid.faults(p)[0]
+    assert "neither an Across nor a Down" in open_grid.faults(blank("plain", "GARS"))[0]
+
+
+def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
+    p = {**blank("either", "GAS", "SE"), "fullSquares": [], "preamble": "Leave some squares empty",
+         "preambleGrants": [{"grants": ["fullSquares"], "words": "Leave some squares empty"}]}
+    rows = {"1-across": "G/A//S", "2-across": "EXXE"}
+    squares, why = apply_solution.find_squares(p, rows, {})
+    assert squares == [{"x": 2, "y": 0, "empty": True}] and not why
+    assert "does not read" in str(open_grid.faults({**p, "offGrid": [{"clue": {}, "solution": "GAXS"}], "entries": [
+        apply_solution.with_split(p, e, rows[f"{e['number']}-across"]) for e in p["entries"]]}))
+    p["fullSquares"] = squares
+    p["entries"] = [apply_solution.with_split(p, e, rows[f"{e['number']}-across"]) for e in p["entries"]]
+    assert open_grid.faults(p) == [] == full_squares.problems(p)
+    assert apply_solution.find_squares({**p, "fullSquares": []}, {**rows, "2-across": "E/XX/X/E"}, {})[1]
 
 
 def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():

@@ -1725,6 +1725,8 @@ def loose_fill(puzzle, fill):
             entry["clue"] = {"lines": list(named) if isinstance(named, list) else [named]}
             held["clue"] = dict(entry["clue"])
         held["solution"] = as_held(puzzle, given.get("answer") or "") or None
+        if held["solution"] and "openGrid" in puzzle and full_squares.KEY in puzzle:
+            held.update(with_split(puzzle, held, given["answer"]))      # a row with squares left empty
         if given.get("from"):
             held["alteration"] = {"from": given["from"]}
     if odd := [entry_id(e) for e in puzzle["entries"] if any(type(k) is not int for k in e["clue"].get("lines") or [])]:

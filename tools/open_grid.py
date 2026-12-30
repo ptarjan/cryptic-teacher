@@ -3,14 +3,17 @@ runs to the solver, so no light can be filed. The entries are the rows of square
 clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
-or down as their list's heading says."""
+or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482)."""
 import re
 
+from full_squares import parts
 from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "touching", "plain")
+WAYS = ("straight", "touching", "plain", "either")
+#: The ways of a page whose diagram is empty.
+EMPTY = ("plain", "either")
 
 
 def way_of(puzzle):
@@ -82,21 +85,26 @@ def headings(puzzle):
 
 
 def plain_faults(puzzle):
-    """What is wrong with an `openGrid` whose way is `plain`: the page prints nothing in the grid, each line is in the
-    Across or the Down list, and in a solved puzzle it reads along a row or down a column."""
-    out = []
+    """What is wrong with an `openGrid` whose way is `plain` or `either`: the page prints nothing in the grid, each line is
+    in the Across or the Down list (`plain`) or under neither heading, and in a solved puzzle it reads along a row or down a
+    column, past any square the setter leaves empty (`fullSquares`)."""
+    out, way = [], way_of(puzzle)
     if "bars" in puzzle or any(map(any, puzzle["squareLabels"])):
-        out.append("openGrid plain: the page prints an empty grid, so no bars and no squareLabels")
+        out.append(f"openGrid {way}: the page prints an empty grid, so no bars and no squareLabels")
     lines, entries = headings(puzzle), puzzle["entries"]
-    if lost := [k for k, (_, at) in enumerate(lines, 1) if not at]:
+    if way == "either":
+        if any(at for _, at in lines):
+            out.append("openGrid either: a list headed Across or Down says which way its answers run")
+    elif lost := [k for k, (_, at) in enumerate(lines, 1) if not at]:
         out.append(f"openGrid plain: lines in neither an Across nor a Down list: {lost[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
-    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), e["solution"])}
+    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))}
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     runs = {"across": ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
             "down": ["".join(letters.get((x, y), " ") for y in range(rows)) for x in range(cols)]}
-    return [f"openGrid: line {k}: {item['solution']} does not read {at} in the grid"
+    runs[None] = runs["across"] + runs["down"]
+    return [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
             if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
 
@@ -118,7 +126,7 @@ def faults(puzzle):
     if [e["number"] for e in entries] != list(range(1, len(entries) + 1)) or list(runs) != sorted(runs) \
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
-    if way_of(puzzle) == "plain":
+    if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     at = {}
     for y, row in enumerate(names):

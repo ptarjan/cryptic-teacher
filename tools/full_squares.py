@@ -228,6 +228,18 @@ def _unproved(counts, held, squares):
     return None
 
 
+def _left_empty(puzzle, laid_in):
+    """worked_out for an `openGrid`, whose entries are its rows and cross nothing: the squares the fill leaves empty
+    (Listener 3500). They are the setter's where every clue line reads in the grid past them, which open_grid.faults asks
+    of every solved one; no square takes several letters, as no crossing would show it."""
+    laid = [(c, part) for e in puzzle["entries"] for c, part in zip(cells(e), laid_in.get(entry_id(e)) or [])]
+    if len(laid) != sum(e["length"] for e in puzzle["entries"]) or not any(part for _, part in laid):
+        return [], None     # not complete: that is said of the row itself
+    if full := sorted(c for c, part in laid if len(part) > 1):
+        return [], f"cell {full[0]} takes several letters, and no light crosses a row of this page to show it"
+    return [{"x": x, "y": y, "empty": True} for (x, y), part in sorted(laid, key=lambda at: at[0][::-1]) if not part], None
+
+
 def worked_out(puzzle, laid_in, defined=None, wholes=None):
     """(the `fullSquares` a complete fill proves, why it proves none). ([], None) when the preamble grants none, the
     puzzle lists its squares already, or nothing clashes. `laid_in`: entry id -> what its answer puts in each square
@@ -251,6 +263,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
         it only as a puzzle has `halves` on its grant, filed by a person, and may give no count (_halved).
 
+    A page whose bars the solver finds (`openGrid`) lists instead the squares its fill leaves empty (_left_empty).
+
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
     the setter's clash, and a person files the squares. So too where the two answers put different runs in a square
     (Listener 4291, LACK across B): the fill cuts an answer where it likes, and a wrong one that is too long
@@ -259,6 +273,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     if not grants or puzzle.get(KEY):
         return [], None
     entries = puzzle["entries"]
+    if "openGrid" in puzzle:
+        return _left_empty(puzzle, laid_in)
     held = {}
     for e in entries:
         got = laid_in.get(entry_id(e)) or []
