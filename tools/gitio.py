@@ -40,6 +40,17 @@ def thin(repo=None):
     return ["--depth=1", "--filter=blob:none"] if shallow else []
 
 
+def clear_ref_locks(repo, folder=""):
+    """Remove the ref locks dead gits left in `repo`'s clone, or in `folder`, a git folder of refs over its objects, by
+    the one rule for them (tools/index_lock.sh). Whether there were any."""
+    try:
+        done = subprocess.run(["bash", "-c", '. "$0" && clear_ref_locks "$1"', str(ROOT / "tools" / "index_lock.sh"), str(folder)],
+                              cwd=repo, stdout=subprocess.DEVNULL, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return done.returncode == 0
+
+
 def loose_packs(objects):
     """The packs of the folder `objects` (a clone's .git/objects) that its multi-pack-index does not cover, so that
     git looks in each of them for every object."""

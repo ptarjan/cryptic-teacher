@@ -1833,6 +1833,9 @@ def _poll(now, read):
         got |= bring({ref: listed[ref] for ref in [*(r for r in others if r not in got), *(f"refs/heads/{BRANCH}{b}" for b in burnt)]}, burnt)
     except (OSError, subprocess.SubprocessError) as e:
         cloud_landings.unsaid("what is new could not be fetched in one go, so each is asked for", e)
+        # A poll killed in a fetch leaves its ref locks, which fail every fetch after it.
+        for folder in ("", root() / "refs.git"):
+            gitio.clear_ref_locks(REPO, folder)
     here = tips()
     if runners:
         try:

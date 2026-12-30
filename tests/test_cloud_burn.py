@@ -1410,6 +1410,23 @@ class Reads(Files):
             cb.poll()
         self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-1"])
 
+    def test_the_locks_a_killed_poll_left_do_not_stop_the_next(self):
+        self.lend("batch-a", "times-1")
+        self.push("batch-a", {"times-1": result(base=self.base)})
+        cb.poll()
+        cb.settle("landed", ["times-1"])
+        self.lend("batch-b", "times-2")
+        self.push("batch-b", {"times-2": result(base=self.base)})
+        for lock in (self.repo / ".git" / cb.REF / "batch-b.lock", cb.root() / "refs.git" / "refs" / "heads" / cb.BRANCH / "x.lock",
+                     cb.root() / "refs.git" / "refs" / "heads" / "master.lock"):
+            lock.parent.mkdir(parents=True, exist_ok=True)
+            lock.touch()
+            os.utime(lock, (time.time() - 60, time.time() - 60))
+        with contextlib.redirect_stderr(io.StringIO()):
+            cb.poll()
+        self.assertEqual([p.name for p in (cb.root() / "in").glob("[a-z]*")], ["times-2"])
+        self.assertEqual([*(self.repo / ".git" / "refs").rglob("*.lock"), *(cb.root() / "refs.git").rglob("*.lock")], [])
+
     def test_what_this_head_lacks_is_asked_of_it_once(self):
         self.file("times-1")
         self.file("times-2")
