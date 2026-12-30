@@ -1496,6 +1496,14 @@ tree.
       `{"at": [x, y], "corners": [0, 1, 4, 3], "repeat": [{"times": 5, "at": [2, 0], "by": [1.5, 0]}, ...]}`: its place, its corners clockwise by
       their place in `points` from 0, and, for a cell that recurs, how often in all, with the step along the rows and columns
       and on the page from each to the next, in one direction or two.
+      In place of `by`, `"turn": 30, "about": [0, 0]` turns each so many degrees clockwise from the last about a place.
+    - `curves` in place of `points` is a page whose cells are the pieces that circles and straight lines cut it in where they cross (Listener 1376's
+      twelve overlapping ring-bands, 2439's circles that make lenses; `tools/curves.py`): each a `{"circle": [x, y, radius]}` or a line
+      `{"points": [[x, y], ...]}` of two points or more, with a `repeat` of its own. A cell is `{"at": [x, y], "in": [u, v]}`, any point well inside it. Type the lines
+      as the page draws them, whole circles where it draws whole ones, in squares: a cell is about one across. A line ends on another, to
+      0.02 of a square. Only the cells typed are drawn, so a circle may stand where the page has none to close the lens of its neighbour, and what no cell has for a side
+      (a ring outside them all, a dot) is `drawn`. A cell where two bands cross is one cell, in the `cells` of both lights, whichever row and column it has.
+      The rows and columns of such cells need not say which is beside which: a light that goes round (`startHidden`, `squares` `"light"`) is ordered by where its cells lie.
     - Two agreeing rows of `listener_boards_eye.tsv` hold the `board` as it is here; its lights are typed as those of a grid of squares.
       A page on one of the last five nets, or whose row has `headings`, `numbers` or `lights`, is filed from `--boards` in place of that
       (`tools/tiled_pages.py`): `<reader>/listener-<n>.json` has the `clues` and the `preamble`, a second and third list's names ending in `-2` and `-3`, and the row has beside

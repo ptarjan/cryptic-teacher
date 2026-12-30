@@ -9,6 +9,7 @@ import math
 import re
 from collections import Counter, defaultdict
 
+import curves
 import groups
 from groups import entry_id
 
@@ -19,19 +20,39 @@ SIX = [(0, -1), (1, -1), (1, 0), (0, 1), (-1, 1), (-1, 0)]
 SIX_SIDED = {"hex", "triangle"}
 
 
+#: The key a rule has beside the file's own on a board of `curves`: {cell: where its middle lies on the page}, as the rows and
+#: columns of such cells say nothing of which is beside which.
+LAID = "laid"
+
+
 def rule_of(puzzle):
     """What `startHidden` says beyond the plain ring of eight: {} for `true`."""
     said = puzzle.get("startHidden")
-    return said if isinstance(said, dict) else {}
+    rule = said if isinstance(said, dict) else {}
+    board = puzzle.get("board") or {}
+    return {**rule, LAID: {at: curves.middle(points) for at, points in curves.cells(board).items()}} if said and "curves" in board else rule
 
 
-def clockwise(squares):
+def _spots(squares, rule):
+    """Where each of `squares` lies: its column and row, or on a board of `curves` its middle on the page."""
+    laid = (rule or {}).get(LAID) or {}
+    return [laid[at] for at in squares] if laid and all(at in laid for at in squares) else squares
+
+
+def _middle(squares, rule):
+    """(the middle of `squares`, how near it one of them is the one inside the others)."""
+    spots = _spots(squares, rule)
+    return [sum(axis) / len(spots) for axis in zip(*spots)], 0 if spots is squares else 0.1
+
+
+def clockwise(squares, rule=None):
     """`squares` clockwise about their middle from the top left, a square in the middle last."""
-    u, v = (sum(axis) / len(squares) for axis in zip(*squares))
+    (u, v), near = _middle(squares, rule)
+    spots = dict(zip(squares, _spots(squares, rule)))
 
     def place(at):
-        x, y = at[0] - u, at[1] - v
-        return (x, y) == (0, 0), (math.atan2(y, x) + 0.75 * math.pi) % (2 * math.pi)
+        x, y = spots[at][0] - u, spots[at][1] - v
+        return math.hypot(x, y) <= near, (math.atan2(y, x) + 0.75 * math.pi) % (2 * math.pi)
     return sorted(squares, key=place)
 
 
@@ -47,23 +68,26 @@ def held(board, cols, x, y):
     return (x - (x - turned) % wide) % cols
 
 
-def bends(squares):
-    """Whether a light's squares stand in more than one row and more than one column."""
+def bends(squares, rule=None):
+    """Whether a light's squares stand in more than one row and more than one column; on a board of `curves` three may."""
+    if LAID in (rule or {}):
+        return len(squares) > 2
     return len({x for x, _ in squares}) > 1 and len({y for _, y in squares}) > 1
 
 
-def centred(squares):
+def centred(squares, rule=None):
     """Whether one of a light's squares is in the middle of the others."""
-    u, v = (sum(axis) / len(squares) for axis in zip(*squares))
-    return (u, v) in squares
+    middle, near = _middle(squares, rule)
+    return any(math.dist(at, middle) <= near for at in _spots(squares, rule))
 
 
 def round_it(puzzle, squares):
-    """The squares of a light that goes round to where it began, clockwise, without one inside them; None for a light of a page
-    whose `startHidden` does not say that of its lights (`squares` "light"), or one in a single row or column of the grid."""
-    if rule_of(puzzle).get("squares") != "light" or not bends(squares):
+    """The squares of a light that goes round to where it began, clockwise, without one inside them; None for one of a page with no
+    `startHidden`, and where its lights have squares of their own (`squares` "light") one in a single row or column of the grid."""
+    rule = rule_of(puzzle)
+    if "startHidden" not in puzzle or rule.get("way") == "steps" or rule.get("squares") == "light" and not bends(squares, rule):
         return None
-    return clockwise(squares)[:-1] if centred(squares) else clockwise(squares)
+    return clockwise(squares, rule)[:-1] if centred(squares, rule) else clockwise(squares, rule)
 
 
 def ring(x, y, rule=None, steps_round=ROUND):
@@ -75,7 +99,7 @@ def ring(x, y, rule=None, steps_round=ROUND):
 
 def printed_ring(at, rule, steps_round=ROUND):
     """The squares, clockwise, of the light whose number is printed in the squares `at`."""
-    return clockwise(at) if rule.get("squares") == "printed" else ring(*at[0], rule, steps_round)
+    return clockwise(at, rule) if rule.get("squares") == "printed" else ring(*at[0], rule, steps_round)
 
 
 def steps(squares):
@@ -92,11 +116,11 @@ def ways(squares, rule=None):
     `clockwise`, anticlockwise, the number's own square first, at either end or anywhere (`centre`); or by any path of `steps`."""
     rule = rule or {}
     if rule.get("squares") == "light":
-        if not bends(squares):
+        if not bends(squares, rule):
             return [squares]   # its start is told
-        if not centred(squares):
+        if not centred(squares, rule):
             rule = {k: v for k, v in rule.items() if k != "centre"}
-    squares = clockwise(squares)
+    squares = clockwise(squares, rule)
     if rule.get("way") == "steps":
         return steps(squares)
     middle, round_it = (squares[-1:], squares[:-1]) if "centre" in rule else ([], squares)
@@ -114,13 +138,13 @@ def light_faults(puzzle, e, name):
         squares = groups.cells(e)
         if at and not e.get("label") and not set(at) & set(squares):
             return [f"{name!r} is printed in none of its squares"]
-        if not bends(squares):
+        if not bends(squares, rule):
             return []
-        if centred(squares) and "centre" not in rule:
+        if centred(squares, rule) and "centre" not in rule:
             return ["it has a square in the middle of the others, and startHidden has no `centre`"]
         if e.get("solution"):
             return [] if squares in ways(squares, rule) else ["its cells do not go once round"]
-        return [] if squares == clockwise(squares) else ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
+        return [] if squares == clockwise(squares, rule) else ["an unsolved light's cells go clockwise from the top left: nobody has found where it starts"]
     if not at or len(at) > 1 and rule.get("squares") != "printed":
         return [f"{name!r} is printed in {len(at)} squares, not one"]
     whole, squares = printed_ring(at, rule, about(puzzle)), groups.cells(e)
@@ -135,11 +159,12 @@ def light_faults(puzzle, e, name):
 
 def unlaid(puzzle, e):
     """The squares of light `e` as an unsolved puzzle lists them, which says nothing of where its answer starts."""
-    if rule_of(puzzle).get("squares") == "light":
-        return clockwise(groups.cells(e)) if bends(groups.cells(e)) else groups.cells(e)
+    rule = rule_of(puzzle)
+    if rule.get("squares") == "light":
+        return clockwise(groups.cells(e), rule) if bends(groups.cells(e), rule) else groups.cells(e)
     name = e.get("label") or str(e["number"])
     at = [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, n in enumerate(row) if n == name]
-    return printed_ring(at, rule_of(puzzle), about(puzzle))
+    return printed_ring(at, rule, about(puzzle))
 
 
 def set_cells(e, squares):

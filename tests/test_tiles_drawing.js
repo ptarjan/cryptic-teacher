@@ -36,6 +36,15 @@ const BOARDS = {
   circles: filled(12, 5, tiles({ net: "circles", sides: 3, corners: ["A", "B", "C"] }), (x, y) => x < Math.max(1, 3 * y), { bare: true }),
   wedges: filled(24, 4, { shape: "round", rings: [24, 12, 6, 3], centre: { deep: 0 } }, (x, y) => x % [1, 2, 4, 8][y] === 0 && !(x === 23 && y === 0)),
 };
+// Cells between curves: pin-wheels of seven by seven circles, and twelve ring-bands about a clock, whose crossings are cells of both.
+const steps = (cols, rows, on) => [[cols, [2, 0]], [rows, [0, 2]]].map(([times, by]) => ({ times, by, ...(on ? { at: by } : {}) }));
+BOARDS.wheels = filled(15, 15, tiles({ curves: [{ circle: [-1, -1, 1.4142], repeat: steps(9, 9) }],
+  cells: [[1, 1, 7, 7], [0, 1, 8, 7], [1, 0, 7, 8]].map(([x, y, cols, rows]) => ({ at: [x, y], in: [x, y], repeat: steps(cols, rows, true) })) }), (x, y) => x % 2 || y % 2);
+const spokes = { times: 12, turn: 30, about: [0, 0] };
+BOARDS.clock = filled(9, 12, tiles({ curves: [{ circle: [0, -6.318, 3.03] }, { circle: [0, -6.318, 2.03] }, { points: [[0, -9.348], [0, -8.348]] },
+  { points: [[1.9608, -5.7926], [2.9268, -5.5338]] }, { points: [[-1.9608, -5.7926], [-2.9268, -5.5338]] }].map((c) => ({ ...c, repeat: [spokes] })),
+cells: [[0.8653, -8.6954], [2.0918, -7.8069], [2.4893, -6.7132], [2.2927, -5.2489], [1.1814, -4.4093], [0, -3.788], [-2.2927, -5.2489], [-2.4893, -6.7132], [-0.8653, -8.6954]]
+  .map((at, x) => ({ at: [x, 0], in: at, repeat: [{ ...spokes, at: [0, 1] }] })) }), () => true, { bare: true });
 const row = (y, length) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length, solution: null, clue: { text: "A clue" } });
 const SQUARES = {
   floor: { id: "test-2", dimensions: { cols: 4, rows: 2 }, unruled: ["r.b.", "...."], entries: [row(0, 4), row(1, 4)] },

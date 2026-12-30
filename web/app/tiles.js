@@ -1,3 +1,4 @@
+import { areaMiddle, curvedNet, depthIn, repeated } from "./curves.js";
 import { FIGURES } from "./nets.js";
 
   // ---------- a grid whose cells are any polygon (`board` of the shape `tiles`) ----------
@@ -106,17 +107,12 @@ import { FIGURES } from "./nets.js";
     return { put };
   }
 
-  // Cells typed corner by corner, one of them repeated by a step along the lattice (`at`) and on the page (`by`).
-  function typedNet(size, { points, cells }) {
+  // Cells typed corner by corner, or by the `curves` they lie between; each again by a step along the lattice (`at`) and on the page.
+  function typedNet(size, board) {
+    if (board.curves) return curvedNet(size, board);
     const put = {};
-    for (const { at: [x, y], corners, repeat = [] } of cells) {
-      const [one, two] = [0, 1].map((k) => repeat[k] || { times: 1, at: [0, 0], by: [0, 0] });
-      for (let i = 0; i < one.times; i++) {
-        for (let j = 0; j < two.times; j++) {
-          const along = (key, k) => i * one[key][k] + j * two[key][k];
-          put[tileKey(x + along("at", 0), y + along("at", 1))] = corners.map((n) => [points[n][0] + along("by", 0), points[n][1] + along("by", 1)]);
-        }
-      }
+    for (const cell of board.cells) {
+      for (const { at, lay } of repeated(cell)) put[tileKey(cell.at[0] + at[0], cell.at[1] + at[1])] = cell.corners.map((n) => lay(board.points[n]));
     }
     return { put };
   }
@@ -154,18 +150,6 @@ import { FIGURES } from "./nets.js";
     return runs.sort((a, b) => lineLong(b) - lineLong(a))[0] || null;
   }
   const lineLong = (points) => points.reduce((sum, q, i) => sum + (i ? Math.hypot(q[0] - points[i - 1][0], q[1] - points[i - 1][1]) : 0), 0);
-
-  // How far (px, py) lies inside a polygon: the way to its nearest side, below 0 outside.
-  function depthIn(points, px, py) {
-    let inside = false, near = Infinity;
-    points.forEach(([ax, ay], i) => {
-      const [bx, by] = points[(i + 1) % points.length], [dx, dy] = [bx - ax, by - ay];
-      if ((ay > py) !== (by > py) && px < ax + (py - ay) / dy * dx) inside = !inside;
-      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
-      near = Math.min(near, Math.hypot(ax + t * dx - px, ay + t * dy - py));
-    });
-    return inside ? near : -near;
-  }
 
   // The middle of the largest circle inside a polygon and its radius. Where the circle can slide, it stands midway.
   export function widestCircle(points) {
@@ -279,6 +263,8 @@ import { FIGURES } from "./nets.js";
     };
     return {
       tiled: true,
+      // Where a cell's middle lies, on a board whose rows and columns do not say it (ring order, entry.js).
+      middle: board.curves && ((x, y) => areaMiddle(corners.get(tileKey(x, y)))),
       place: (x, y) => move([x, y]),   // a point of the net's own units (`drawn`)
       width,
       height: foot - top + 2 * EDGE,

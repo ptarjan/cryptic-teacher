@@ -1,6 +1,7 @@
 // The entries of a puzzle: their ids, linked groups, annotations and squares.
 import { S } from "./state.js";
 import { wholeWord } from "./blocks.js";
+import { boardOf } from "./board.js";
 import { cubeNote } from "./cube.js";
 
   // An entry's id, "<number>-<direction>": what `group` lists. Derived; the puzzle file stores none.
@@ -247,19 +248,28 @@ import { cubeNote } from "./cube.js";
   // the middle of the others last. On a page whose lights go round squares of their own (`squares` "light") one in a single
   // row or column of the grid does not: its start is told.
   export const goesRound = (e) => !!S.P.startHidden && !!e.cells
-    && (S.P.startHidden.squares !== "light" || (e.cells.some((c) => c.x !== e.cells[0].x) && e.cells.some((c) => c.y !== e.cells[0].y)));
+    && (S.P.startHidden.squares !== "light" || (spotsOf(e).near ? e.cells.length > 2
+      : e.cells.some((c) => c.x !== e.cells[0].x) && e.cells.some((c) => c.y !== e.cells[0].y)));
+  // Where the squares of a light lie, { x, y, u, v }: their columns and rows, or, on a board of `curves`, whose rows and columns
+  // say nothing of which is beside which, their middles on the page. `mid` is the middle of them all, and one so `near` it is inside the others.
+  function spotsOf(e) {
+    const { middle } = boardOf(S.P) || {}, cells = e.cells.map(({ x, y }) => { const [u, v] = middle ? middle(x, y) : [x, y]; return { x, y, u, v }; });
+    return { cells, mid: ["u", "v"].map((k) => cells.reduce((sum, c) => sum + c[k], 0) / cells.length), near: middle ? 0.1 : 0 };
+  }
   // How many of its squares go round: a square in the middle is on no side of the others.
-  export const squaresRound = (e) => e.length - (S.P.startHidden.centre && (S.P.startHidden.squares !== "light" || e.cells.some((c) =>
-    ["x", "y"].every((k) => c[k] * e.cells.length === e.cells.reduce((sum, o) => sum + o[k], 0)))) ? 1 : 0);
+  export const squaresRound = (e) => {
+    const { cells, mid: [u, v], near } = spotsOf(e);
+    return e.length - (S.P.startHidden.centre && (S.P.startHidden.squares !== "light" || cells.some((c) => Math.hypot(c.u - u, c.v - v) <= near)) ? 1 : 0);
+  };
   export const walkOf = (e) => {
     if (!goesRound(e)) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
-    const n = e.cells.length, u = e.cells.reduce((s, c) => s + c.x, 0) / n, v = e.cells.reduce((s, c) => s + c.y, 0) / n;
+    const { cells, mid: [mu, mv], near } = spotsOf(e);
     // The top left is at -0.75 pi exactly, so it comes to 0; a whole turn added before the remainder would round it to the end.
-    const place = ({ x, y }) => {
-      const angle = Math.atan2(y - v, x - u) + 0.75 * Math.PI;
-      return x === u && y === v ? 9 : angle < 0 ? angle + 2 * Math.PI : angle;
+    const place = ({ u, v }) => {
+      const angle = Math.atan2(v - mv, u - mu) + 0.75 * Math.PI;
+      return Math.hypot(u - mu, v - mv) <= near ? 9 : angle < 0 ? angle + 2 * Math.PI : angle;
     };
-    return e.cells.map(({ x, y }) => ({ x, y })).sort((a, b) => place(a) - place(b));
+    return cells.sort((a, b) => place(a) - place(b)).map(({ x, y }) => ({ x, y }));
   };
   // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------
   // The item for the square under save key k: { x, y, holds, slip? } or { x, y, empty }; undefined for any other square.
