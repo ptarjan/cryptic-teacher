@@ -6,6 +6,13 @@
  "date": "2010-07-10",
  "preamble": "Each of six unclued entries is part of a word or phrase defined by an extra word in one of six clues. The added parts (not in the grid) are words that make up the members of a group. Three other unclued entries are two-word synonyms for subjects of the group's work. Solvers must highlight the remaining two unclued entries (themselves synonyms) which are a rearrangement of the group's identity. Seven clues have a misprint of one letter in the definition; the correct letters can be rearranged and linked with a normally clued answer to give a location relevant to one group member. One unclued entry is deprived of its article in The Chambers Dictionary (2008), which is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "COTTAGE",
+   "kind": "misprint",
+   "order": "unordered"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -34,8 +41,29 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "38 entries, 62 crossings, 0 conflicts",
+  "reopened": {
+   "3-down": "TIE"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "DOVE",
+    "sure": 88,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TIE",
+    "sure": 45,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -354,6 +382,53 @@
    "clue": {
     "text": "Felt I should avoid exercise",
     "enumeration": "6"
+   },
+   "solution": "PLATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Felt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "should avoid",
+       "at": 7,
+       "note": "to avoid something is to keep clear of it, so a letter is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "exercise",
+       "at": 20,
+       "gives": "PILATES",
+       "note": "Pilates is a system of stretching and strengthening exercise"
+      },
+      {
+       "words": "I",
+       "at": 5,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone senses that physical effort would be unwise.",
+     "walkthrough": "The definition is misprinted: 'Felt' should read 'Feet'. Rhyming slang turns 'plates of meat' into feet.",
+     "definitionFit": "In Cockney rhyming slang, plates of meat are feet, shortened to the first word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Felt"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "L",
+     "at": 2
+    }
    }
   },
   {
@@ -367,6 +442,56 @@
    "clue": {
     "text": "Air quite clean but not at first",
     "enumeration": "6"
+   },
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quite",
+       "at": 4,
+       "gives": "ALL",
+       "note": "quite can mean wholly, as in 'all alone'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not at first",
+         "at": 16,
+         "note": "not at first tells you to do without the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clean",
+         "at": 10,
+         "gives": "PURE",
+         "note": "something pure is clean and untainted"
+        },
+        {
+         "gives": "P"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The atmosphere has become fairly unpolluted after a bad start.",
+     "walkthrough": "'Air' is not what you breathe here but a person's manner or bearing.",
+     "definitionFit": "A person's air, their bearing or manner, can be their attraction or charm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Air"
+    }
    }
   },
   {
@@ -380,6 +505,87 @@
    "clue": {
     "text": "You mean to say Cowell's losing money on creation of star?",
     "enumeration": "6"
+   },
+   "solution": "ULOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "creation of star",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ULO",
+       "indicators": [
+        {
+         "text": "to say",
+         "at": 9,
+         "note": "words to say are taken as they sound, not as they are spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "You mean",
+         "at": 0,
+         "gives": "YOULOW",
+         "note": "mean can be low, in the sense of base or shabby"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing",
+         "at": 25,
+         "note": "what is lost has to be taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cowell's",
+         "at": 16,
+         "gives": "SIMONS",
+         "note": "Simon Cowell is the talent-show judge and music boss, here in the possessive"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "money",
+           "at": 32,
+           "gives": "M"
+          },
+          {
+           "words": "on",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Surprise that a talent-show boss is out of pocket after launching a pop sensation.",
+     "walkthrough": "The definition is misprinted: 'star' should read 'scar'. Cowell's first name is needed, not his surname.",
+     "definitionFit": "This is the medical term for the formation of a scar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "C",
+     "printed": "T",
+     "at": 54
+    }
    }
   },
   {
@@ -393,6 +599,70 @@
    "clue": {
     "text": "Monkey expert down under grabbing tail of macaque on beam",
     "enumeration": "6"
+   },
+   "solution": "GUENON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Monkey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grabbing",
+         "at": 25,
+         "note": "grabbing something means closing round it, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "expert down under",
+         "at": 7,
+         "gives": "GUN",
+         "note": "a gun is an Australian word for an expert, as in a gun shearer"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "tail of",
+           "at": 34,
+           "note": "the tail is the hindmost part, so take the final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "macaque",
+           "at": 42
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 50,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian primate specialist seizes a macaque by the tail up on a beam.",
+     "walkthrough": "'Beam' is this clue's extra word and plays no part in the wordplay.",
+     "definitionFit": "It is a long-tailed African tree-dweller, a kind of monkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "down"
+    },
+    "removedWord": "beam"
    }
   },
   {
@@ -406,6 +676,31 @@
    "clue": {
     "text": "Be half asleep from Dr Finlay's tablet",
     "enumeration": "4"
+   },
+   "solution": "DOVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be half asleep from Dr Finlay",
+      "at": 0,
+      "meaning": "Dr Finlay is a fictional Scottish doctor, so this wants a Scots verb for dozing"
+     },
+     {
+      "text": "tablet",
+      "at": 32,
+      "meaning": "a slang name for an ecstasy pill, from the bird stamped on it"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient is drowsy after taking the medicine a doctor prescribed.",
+     "walkthrough": "Dr Finlay, of the Scottish novels and TV series, is there only to show that the verb is Scots.",
+     "definitionFit": "In Scots it is a verb meaning to doze, and in drug slang it is an ecstasy pill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tablet"
+    }
    }
   },
   {
@@ -419,6 +714,55 @@
    "clue": {
     "text": "Following letter, gold braid permitted to become uniform decoration",
     "enumeration": "7"
+   },
+   "solution": "EPAULET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uniform decoration",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Following",
+       "at": 0,
+       "note": "following shows that the pieces come one behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "letter",
+       "at": 10,
+       "gives": "EP",
+       "note": "Ep. is an abbreviation for epistle, a letter"
+      },
+      {
+       "words": "gold",
+       "at": 18,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "permitted",
+       "at": 29,
+       "gives": "LET",
+       "note": "let can be a past tense, meaning allowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After written approval, gold trimming may be used to adorn a military outfit.",
+     "walkthrough": "'Braid' is this clue's extra word; the surface makes it blend with the gold.",
+     "definitionFit": "It is the ornamental shoulder piece on a military or naval uniform."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    },
+    "removedWord": "braid"
    }
   },
   {
@@ -432,6 +776,49 @@
    "clue": {
     "text": "Galleon is made from wood? On the contrary",
     "enumeration": "9"
+   },
+   "solution": "LIGNALOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 11,
+       "note": "made from tells you that something is constructed out of the given letters"
+      },
+      {
+       "text": "On the contrary",
+       "at": 27,
+       "note": "on the contrary turns the statement about, so the material and the product change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Galleon",
+       "at": 0
+      },
+      {
+       "words": "is",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A question about whether a big old sailing ship is timber-built gets a firm denial.",
+     "walkthrough": "Read the statement the other way about: the wood is made from the ship and 'is'.",
+     "definitionFit": "This is aloes wood, the fragrant timber also called eaglewood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contrary"
+    }
    }
   },
   {
@@ -445,6 +832,48 @@
    "clue": {
     "text": "Previously adjudged a rubbish song for Lulu?",
     "enumeration": "5"
+   },
+   "solution": "AREDD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Previously adjudged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for Lulu",
+       "at": 35,
+       "note": "Lulu is a singer from Glasgow, so a Scots word is to be put here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "rubbish",
+       "at": 22,
+       "gives": "REDD",
+       "note": "redd is a Scots word for rubbish or refuse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Critics once ruled that a pop singer had been given a terrible number.",
+     "walkthrough": "'Song' is this clue's extra word. 'Previously' marks the definition as archaic.",
+     "definitionFit": "It is the past tense of an archaic verb meaning to declare or judge, hence 'previously'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lulu"
+    },
+    "removedWord": "song"
    }
   },
   {
@@ -458,6 +887,53 @@
    "clue": {
     "text": "Enclose round, gold boxes",
     "enumeration": "4"
+   },
+   "solution": "INRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boxes",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Enclose",
+       "at": 0,
+       "gives": "IN",
+       "note": "in can be a verb, meaning to enclose or take in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 8,
+         "note": "round can mean turned about, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gold",
+         "at": 15,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put a wrapping about some golden containers.",
+     "walkthrough": "The plural here is the same as the singular.",
+     "definitionFit": "These are small Japanese lacquer containers, once hung from a kimono sash; the plural needs no S."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boxes"
+    }
    }
   },
   {
@@ -471,6 +947,41 @@
    "clue": {
     "text": "Peace settlement a sign something's wrong",
     "enumeration": "3"
+   },
+   "solution": "PAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "settlement",
+       "at": 6,
+       "gives": "PA",
+       "note": "a pa is a Maori fort or village"
+      },
+      {
+       "words": "a sign something's wrong",
+       "at": 17,
+       "gives": "X",
+       "note": "a teacher marks an incorrect answer with a cross, X"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treaty ending a war hints that all is not well.",
+     "walkthrough": "'Peace settlement' looks like a single phrase, a treaty; split it and the settlement is a village.",
+     "definitionFit": "It is the Latin word for peace, also used of the kiss of peace at Mass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settlement"
+    }
    }
   },
   {
@@ -484,6 +995,83 @@
    "clue": {
     "text": "Make a border in new garden — had to leave in a bit of lawn",
     "enumeration": "7"
+   },
+   "solution": "ENGRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a border in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 17,
+         "note": "new suggests a fresh version, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "to leave",
+           "at": 34,
+           "note": "to leave is to go away, so something is taken out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "garden",
+           "at": 21
+          },
+          {
+           "words": "had",
+           "at": 30,
+           "gives": "D",
+           "note": "had shortens to 'd, as in 'they'd gone'"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 46,
+         "note": "a bit of something is a small part, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 43
+        },
+        {
+         "words": "lawn",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener edging a freshly planted plot has to keep some of the grass.",
+     "walkthrough": "'Had' is wanted in its contracted form, as in 'she'd'.",
+     "definitionFit": "To do this is to give something an edging, properly of small curved indents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "had"
+    }
    }
   },
   {
@@ -497,6 +1085,60 @@
    "clue": {
     "text": "Without parking, begin reversing vehicles",
     "enumeration": "4"
+   },
+   "solution": "UTES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vehicles",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversing",
+       "at": 23,
+       "note": "reversing is going backwards, so the letters are read that way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Without",
+         "at": 0,
+         "note": "without means lacking, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "begin",
+         "at": 17,
+         "gives": "SETUP",
+         "note": "to set up a business is to begin it"
+        },
+        {
+         "words": "parking",
+         "at": 8,
+         "gives": "P",
+         "note": "P is the road-sign abbreviation for parking"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With nowhere to stop, drivers start backing their cars.",
+     "walkthrough": "'Reversing vehicles' reads as a driving manoeuvre, but the two words do separate jobs.",
+     "definitionFit": "Utes are utility vehicles, the Australian name for pick-up trucks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reversing"
+    }
    }
   },
   {
@@ -510,6 +1152,58 @@
    "clue": {
     "text": "Got more inclined to have European author in place of Shakespeare",
     "enumeration": "9"
+   },
+   "solution": "STEEPENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got more inclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in shows that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of Shakespeare",
+       "at": 45,
+       "gives": "STEED",
+       "note": "steed is an old spelling of stead, a place, found in writers of Shakespeare's time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "European",
+         "at": 26,
+         "gives": "E"
+        },
+        {
+         "words": "author",
+         "at": 35,
+         "gives": "PEN",
+         "note": "to author something is to pen it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone grew keener to replace the Bard with a continental writer.",
+     "walkthrough": "'In place of' looks like 'instead of'; separate 'in', and the place is one in old spelling. 'Inclined' is physical, not a preference.",
+     "definitionFit": "A slope that became sharper got more inclined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inclined"
+    }
    }
   },
   {
@@ -523,6 +1217,48 @@
    "clue": {
     "text": "Juts out of drain (section at end)",
     "enumeration": "5"
+   },
+   "solution": "EWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Juts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "section at end",
+       "at": 19,
+       "note": "a section at the end tells you to shift part of the word to the finish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drain",
+       "at": 12,
+       "gives": "SEWER",
+       "note": "a sewer is an underground drain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last part of a pipe sticks out.",
+     "walkthrough": "The definition is misprinted: 'Juts' should read 'Jugs'.",
+     "definitionFit": "They are large wide-mouthed water jugs, once used with a washbasin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Juts"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "G",
+     "printed": "T",
+     "at": 2
+    }
    }
   },
   {
@@ -535,6 +1271,69 @@
    "length": 8,
    "clue": {
     "text": "Setter has to break rule ignoring the last step in places (8, two words)"
+   },
+   "solution": "GIVEOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "step in places",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to break",
+       "at": 11,
+       "note": "to break something is to split it, so one part cuts into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ignoring the last",
+         "at": 25,
+         "note": "ignoring the last means leaving off the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule",
+         "at": 20,
+         "gives": "GOVERN",
+         "note": "to govern is to rule"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "words": "Setter has",
+       "at": 0,
+       "gives": "IVE",
+       "note": "the setter speaks in the first person, so this is 'I have', contracted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The puzzle's compiler must bend a regulation and skip the final stage here and there.",
+     "walkthrough": "The definition is misprinted: 'step' should read 'stop'. 'In places' says that the usage is dialect.",
+     "definitionFit": "It is a regional way of telling someone to stop or desist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "step"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "E",
+     "at": 45
+    }
    }
   },
   {
@@ -548,6 +1347,56 @@
    "clue": {
     "text": "Mostly settled on boy of legitimate descent",
     "enumeration": "6"
+   },
+   "solution": "LINEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of legitimate descent",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Mostly",
+         "at": 0,
+         "note": "mostly means not entirely, so the word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "settled",
+         "at": 7,
+         "gives": "LIT",
+         "note": "lit is a past tense of light, to settle or land on"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "boy",
+       "at": 18,
+       "gives": "NEAL",
+       "note": "Neal is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The family largely agreed on a son who was a rightful heir.",
+     "walkthrough": "'Settled on' reads as 'chose', but it is what a bird did on a branch.",
+     "definitionFit": "It describes someone descended in a direct and legitimate line from an ancestor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settled"
+    }
    }
   },
   {
@@ -561,6 +1410,51 @@
    "clue": {
     "text": "Old Uncle Reg forced to come out",
     "enumeration": "6"
+   },
+   "solution": "EMERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "come out",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old Uncle",
+       "at": 0,
+       "gives": "EME",
+       "note": "eme is an obsolete word for an uncle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "forced",
+         "at": 14,
+         "note": "forced suggests something wrenched out of its natural shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Reg",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly relative is made to leave the house, or to reveal a secret.",
+     "walkthrough": "'Old' describes the word, not the man: it is an obsolete term for an uncle.",
+     "definitionFit": "To come out into view is to appear or surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -574,6 +1468,48 @@
    "clue": {
     "text": "Extremely slow locally to check up on the French",
     "enumeration": "6"
+   },
+   "solution": "LATEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extremely slow locally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 35,
+       "note": "in an across clue, a piece that is on another is placed after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 38,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "words": "check up",
+       "at": 26,
+       "gives": "TEST",
+       "note": "to test something is to check it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local people take ages to investigate their neighbours across the Channel.",
+     "walkthrough": "'Locally' marks the sense as dialect, and 'extremely' asks for a superlative.",
+     "definitionFit": "Late can mean slow in dialect, so the superlative means extremely slow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locally"
+    }
    }
   },
   {
@@ -587,6 +1523,41 @@
    "clue": {
     "text": "Pellow seen regularly in this group wanting independence",
     "enumeration": "3"
+   },
+   "solution": "PLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this group wanting independence",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "seen regularly in",
+       "at": 7,
+       "note": "seen regularly tells you to take letters at even intervals"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pellow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Singer Marti Pellow is a fixture in a band that longs to go its own way.",
+     "walkthrough": "Marti Pellow sang with the Scottish band Wet Wet Wet, so 'this group' looks like a pop group; it is a political one.",
+     "definitionFit": "The Palestine Liberation Organization is a group seeking an independent state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "group"
+    }
    }
   },
   {
@@ -600,6 +1571,66 @@
    "clue": {
     "text": "Lawyer up in box making plans",
     "enumeration": "6"
+   },
+   "solution": "LOVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plans",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "box",
+       "at": 13,
+       "gives": "LOGE",
+       "note": "a loge is a box at the theatre or opera"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down clue, up means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lawyer",
+         "at": 0,
+         "gives": "AV",
+         "note": "av. is short for avocat, a French lawyer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barrister standing in court prepares a strategy.",
+     "walkthrough": "The definition is misprinted: 'plans' should read 'plant'. The box is at the theatre.",
+     "definitionFit": "It is a herb of the parsley family, a plant used in salads and to flavour food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "box"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "S",
+     "at": 28
+    }
    }
   },
   {
@@ -626,6 +1657,41 @@
    "clue": {
     "text": "Figure in party once before",
     "enumeration": "6"
+   },
+   "solution": "SECTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "party",
+       "at": 10,
+       "gives": "SECT",
+       "note": "a sect is a party or faction of followers"
+      },
+      {
+       "words": "once before",
+       "at": 16,
+       "gives": "OR",
+       "note": "or is an archaic word for before, and 'once' marks it as old"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known person has been to this do on one earlier occasion.",
+     "walkthrough": "'Once before' is not about an earlier occasion: 'once' says the word for 'before' is archaic.",
+     "definitionFit": "In geometry it is a plane figure, bounded by two radii and an arc of a circle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -639,6 +1705,66 @@
    "clue": {
     "text": "Chief — one getting pass out of Thailand",
     "enumeration": "4"
+   },
+   "solution": "AGHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "getting",
+       "at": 12,
+       "note": "getting means acquiring, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out of",
+         "at": 25,
+         "note": "out of shows that something is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pass",
+         "at": 20,
+         "gives": "GHAT",
+         "note": "a ghat is a mountain pass in India"
+        },
+        {
+         "words": "Thailand",
+         "at": 32,
+         "gives": "T",
+         "note": "T is the international vehicle registration code for Thailand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A top man obtains the papers he needs to leave Bangkok.",
+     "walkthrough": "'Pass' is a route through mountains, not a travel document.",
+     "definitionFit": "It is a title of a Turkish commander or chief officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -652,6 +1778,57 @@
    "clue": {
     "text": "Stop trying to silence government about beast coming over",
     "enumeration": "5"
+   },
+   "solution": "UNGAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop trying to silence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming over",
+       "at": 46,
+       "note": "coming over suggests turning, so what it covers is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "government",
+         "at": 23,
+         "gives": "G"
+        },
+        {
+         "words": "about",
+         "at": 34,
+         "gives": "A"
+        },
+        {
+         "words": "beast",
+         "at": 40,
+         "gives": "GNU",
+         "note": "a gnu is a large African antelope"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners are told to let ministers speak about a foreign animal's arrival.",
+     "walkthrough": "The definition runs further than 'Stop': it is the whole idea of no longer silencing somebody.",
+     "definitionFit": "Lifting a restriction on free speech is ceasing to silence someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -665,6 +1842,77 @@
    "clue": {
     "text": "Bitter protest over supporting uniform-wearing nationalist",
     "enumeration": "9"
+   },
+   "solution": "ENVENOMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bitter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supporting",
+       "at": 20,
+       "note": "in a down clue, what supports another part stands beneath or holds it up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "wearing",
+         "at": 39,
+         "note": "someone wearing a thing is inside it, so one part goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uniform",
+         "at": 31,
+         "gives": "EVEN",
+         "note": "something even is uniform, without variation"
+        },
+        {
+         "words": "nationalist",
+         "at": 47,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 15,
+         "note": "over can mean turned upside down, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "protest",
+         "at": 7,
+         "gives": "DEMO",
+         "note": "a demo is a public protest"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is an angry demonstration about backing a patriot in military dress.",
+     "walkthrough": "'Uniform' is an adjective here, not military clothing.",
+     "definitionFit": "Speech filled with spite or poison is bitter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform"
+    }
    }
   },
   {
@@ -678,6 +1926,48 @@
    "clue": {
     "text": "Goop on fish and fruit",
     "enumeration": "5"
+   },
+   "solution": "ASSAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 5,
+       "note": "in a down clue, a piece that is on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Goop",
+       "at": 0,
+       "gives": "ASS",
+       "note": "a goop is a fool, and so is an ass"
+      },
+      {
+       "words": "fish",
+       "at": 8,
+       "gives": "AI",
+       "note": "ai is another name for the ayu, a small edible Japanese fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sticky has been spilt over the food.",
+     "walkthrough": "'Goop' suggests sticky stuff, but it is also a word for a stupid person.",
+     "definitionFit": "It is the berry of a South American palm, now sold as a health food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Goop"
+    }
    }
   },
   {
@@ -691,6 +1981,53 @@
    "clue": {
     "text": "One unworthy subordinate gets further involved",
     "enumeration": "10"
+   },
+   "solution": "UNDESERVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One unworthy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 25,
+       "note": "getting something means taking it in, so one part receives another"
+      },
+      {
+       "text": "involved",
+       "at": 38,
+       "note": "involved means wrapped up inside, so one part is enclosed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "subordinate",
+       "at": 13,
+       "gives": "UNDER",
+       "note": "under can be an adjective meaning subordinate"
+      },
+      {
+       "words": "further",
+       "at": 30,
+       "gives": "SERVE",
+       "note": "to further a cause is to serve it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior employee of poor character becomes more deeply embroiled.",
+     "walkthrough": "'Further' is a verb, to promote or assist, not an adverb with 'involved'.",
+     "definitionFit": "Someone who has not merited a reward is unworthy of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "further"
+    }
    }
   },
   {
@@ -704,6 +2041,51 @@
    "clue": {
     "text": "At end of case, dash off legal document",
     "enumeration": "6"
+   },
+   "solution": "ELEGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legal document",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "At end of",
+         "at": 0,
+         "note": "at the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "case",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "dash off",
+       "at": 16,
+       "gives": "LEGIT",
+       "note": "to leg it is to run away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer hurriedly writes a paper once the trial is over.",
+     "walkthrough": "'Dash off' suggests hasty writing, but it means to run away.",
+     "definitionFit": "It is an old writ, giving a creditor a debtor's goods and land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dash"
+    }
    }
   },
   {
@@ -717,6 +2099,45 @@
    "clue": {
     "text": "Start off operating illegally — that's mad!",
     "enumeration": "5"
+   },
+   "solution": "IRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mad",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Start off",
+       "at": 0,
+       "note": "with the start off, the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "operating illegally",
+       "at": 10,
+       "gives": "PIRATE",
+       "note": "a pirate radio station is one operating without a licence"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beginning a venture by breaking the law is crazy.",
+     "walkthrough": "'Start off' looks like a verb, to begin; it says what happens to the start. 'Mad' is angry, not crazy.",
+     "definitionFit": "Someone mad, in the sense of furious, is very angry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
    }
   },
   {
@@ -730,6 +2151,48 @@
    "clue": {
     "text": "Wing houses famous work of art",
     "enumeration": "6"
+   },
+   "solution": "ENAMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work of art",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "houses",
+       "at": 5,
+       "note": "to house something is to contain it, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wing",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a variant of ell, an extension or wing of a building"
+      },
+      {
+       "words": "famous",
+       "at": 12,
+       "gives": "NAME",
+       "note": "name can be an adjective meaning well known, as in a name brand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a gallery holds a celebrated painting.",
+     "walkthrough": "'Famous' reads with 'work of art', but it belongs to the wordplay.",
+     "definitionFit": "A piece decorated by fusing coloured glass to metal is a work of art known by its material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "houses"
+    }
    }
   },
   {
@@ -743,6 +2206,42 @@
    "clue": {
     "text": "Plan forgotten to breed pig",
     "enumeration": "5"
+   },
+   "solution": "TRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "forgotten to",
+       "at": 5,
+       "gives": "T",
+       "note": "t' is an obsolete shortened form of 'to', and 'forgotten' marks it as old"
+      },
+      {
+       "words": "breed",
+       "at": 18,
+       "gives": "RACE",
+       "note": "a race is a breed or stock"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer had a scheme for raising swine but it slipped the mind.",
+     "walkthrough": "'Pig' is this clue's extra word. 'Forgotten' says that the word for 'to' is no longer used.",
+     "definitionFit": "To sketch out a scheme or map its lines is to plan it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forgotten"
+    },
+    "removedWord": "pig"
    }
   },
   {
@@ -756,6 +2255,45 @@
    "clue": {
     "text": "Benevolent creature — one who provided shelter endlessly",
     "enumeration": "5"
+   },
+   "solution": "NISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benevolent creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 47,
+       "note": "endlessly means without an end, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who provided shelter",
+       "at": 22,
+       "gives": "NISSEN",
+       "note": "Peter Nissen designed the Nissen hut, a tunnel-shaped shelter of corrugated steel"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly animal never stopped offering others a home.",
+     "walkthrough": "The surface suggests Noah, but the shelter is a military hut named after its designer.",
+     "definitionFit": "In Scandinavian folklore it is a friendly goblin or brownie that helps a household."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shelter"
+    }
    }
   },
   {
@@ -769,6 +2307,60 @@
    "clue": {
     "text": "Somerset town historian turned up to cover game",
     "enumeration": "6"
+   },
+   "solution": "YEOVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somerset town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to cover",
+       "at": 34,
+       "note": "to cover something is to surround it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 24,
+         "note": "in a down clue, turned up means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "historian",
+         "at": 14,
+         "gives": "LIVY",
+         "note": "Livy wrote a history of ancient Rome"
+        }
+       ]
+      },
+      {
+       "words": "game",
+       "at": 43,
+       "gives": "EO",
+       "note": "EO is an old gambling game, named from the evens and odds on its wheel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic arrived in the West Country to report on a match.",
+     "walkthrough": "'Turned up' looks like 'arrived' and 'cover' like a reporter's job. Somerset is a county in south-west England.",
+     "definitionFit": "It is a town in the south of Somerset, known for making gloves and helicopters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -782,6 +2374,45 @@
    "clue": {
     "text": "Performs timeless content of two Shakespeare plays",
     "enumeration": "6"
+   },
+   "solution": "ENACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Performs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "timeless",
+       "at": 9,
+       "note": "timeless is read as without time, and T is the abbreviation for time"
+      }
+     ],
+     "parts": [
+      {
+       "words": "content of two Shakespeare plays",
+       "at": 18,
+       "gives": "TENACTS",
+       "note": "each Shakespeare play is divided into five parts, so two of them hold twice that number"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor presents material from a pair of immortal dramas.",
+     "walkthrough": "'Content' is not letters to be taken from the plays' titles: count the divisions that a pair of them holds.",
+     "definitionFit": "To perform a scene or role is to act it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "timeless"
+    }
    }
   },
   {
@@ -795,6 +2426,55 @@
    "clue": {
     "text": "Nurse in Row E's holding fish",
     "enumeration": "5"
+   },
+   "solution": "SEINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 17,
+         "note": "holding shows that the word is contained in the letters of its neighbours"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nurse in",
+         "at": 0,
+         "gives": "SEIN",
+         "note": "read the letters straight on across the gap between the two words"
+        }
+       ]
+      },
+      {
+       "words": "E's",
+       "at": 13,
+       "gives": "E",
+       "note": "this comes next once the extra word is dropped, so the run carries on into it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medic in the theatre stalls has a haddock in hand.",
+     "walkthrough": "'Row' is this clue's extra word. Once it is dropped, 'Nurse in E's' can be read as one unbroken run of letters.",
+     "definitionFit": "As a verb it means to catch fish with a large vertical net."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fish"
+    },
+    "removedWord": "Row"
    }
   },
   {
@@ -808,6 +2488,40 @@
    "clue": {
     "text": "Rent free for bird",
     "enumeration": "4"
+   },
+   "solution": "TERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "free",
+       "at": 5,
+       "note": "free means loose or unrestrained, so the letters can move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rent",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A winged creature is given somewhere to live at no charge.",
+     "walkthrough": "'Rent free' reads as one phrase about housing; the two words have separate jobs.",
+     "definitionFit": "It is a slender seabird, related to the gulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -821,6 +2535,48 @@
    "clue": {
     "text": "Banker with rise which is upsetting",
     "enumeration": "3"
+   },
+   "solution": "ROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "which is upsetting",
+       "at": 17,
+       "note": "upsetting is read as setting upwards, so in a down clue the letters go from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rise",
+       "at": 12,
+       "gives": "TOR",
+       "note": "a tor is a hill, a rise in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financier's pay increase annoys everybody.",
+     "walkthrough": "The definition is misprinted: 'Banker' should read 'Banter'. 'Upsetting' is about direction, not distress.",
+     "definitionFit": "As a verb it is dated slang meaning to tease or banter with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "K",
+     "at": 3
+    }
    }
   },
   {
@@ -834,6 +2590,52 @@
    "clue": {
     "text": "Male songwriter, theatrical at first glance, fancying the other sex",
     "enumeration": "3"
+   },
+   "solution": "HET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fancying the other sex",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Male",
+       "at": 0,
+       "gives": "HE",
+       "note": "a he is a male"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first glance",
+         "at": 28,
+         "note": "a first glance takes in only the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "theatrical",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flamboyant composer of show tunes seems, on brief inspection, to like women.",
+     "walkthrough": "'Songwriter' is this clue's extra word. The definition is slang.",
+     "definitionFit": "It is slang for straight, attracted to people of the opposite sex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "theatrical"
+    },
+    "removedWord": "songwriter"
    }
   }
  ]
