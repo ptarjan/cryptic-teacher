@@ -17,7 +17,7 @@ import typed_dry_run
 
 GRID = "..r...\n....b.\n......\n.b....\n......\n..r...\n"
 WORDS = "river stone cloud paper light table music bread glass horse train plant world night heart dream".split()
-LIGHTS = [light for light in reconstruct_grid.lights_from_grid(GRID.split()) if light[2] > 2]
+LIGHTS = reconstruct_grid.lights_from_grid(GRID.split())  # each has its clue, the two of two squares as well: the grid numbers them
 CLUES = "".join(f"{way[0].upper()} {n} The {word} by the old road ({size})\n"
                 for (n, way, size), word in sorted(zip(LIGHTS, WORDS), key=lambda k: (k[0][1], k[0][0])))
 NOTE = "title: Made up\npreamble: The six annex words are for the solver to find.\n"
