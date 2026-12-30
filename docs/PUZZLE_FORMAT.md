@@ -1103,7 +1103,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `blank`, `drawn`, `edgeLabels`, `noNumbers` and `preambleTable` are filed from two agreeing rows of
+- `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are three that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`), `italicClues` (`["5-across"]`, each clue's `italics`
   over its whole text) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).

@@ -3163,14 +3163,14 @@ STARRED_CLAIM = re.compile(
 
 
 def check_new_stars(old, new, flags):
-    """SHAPE: a preamble that says clues are starred, with no "*" on any clue: a
+    """SHAPE: a preamble that says clues are starred, with no "*" on any clue or its `label` ("*30"): a
     reader or parser dropped the print's stars (tools/andlit_azed.py stripped the
     one before a clue's number), and the solver cannot tell which clues are
     meant. Only for a new puzzle, a changed preamble or a lost star, so a held
     file whose source is not to hand stays writable."""
     def starred(puzzle):
         puzzle = puzzle or {}
-        return any("*" in ((e.get("clue") or {}).get("text") or "")
+        return any("*" in ((e.get("clue") or {}).get("text") or "") + (e.get("label") or "")
                    for e in (puzzle.get("entries") or []) + (puzzle.get("offGrid") or []))
     preamble = new.get("preamble") or ""
     if not STARRED_CLAIM.search(preamble) or starred(new):

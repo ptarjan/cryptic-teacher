@@ -44,6 +44,7 @@ def found(old, new):
 bare, starred = puzzle("Bird"), puzzle("* Bird")
 assert found(None, bare) == ["SHAPE"]
 assert found(None, starred) == []
+assert found(None, {**bare, "entries": [{**bare["entries"][0], "label": "*30"}]}) == []  # the star its number has
 assert found(starred, bare) == ["SHAPE"]
 assert found(puzzle("Bird", ""), bare) == ["SHAPE"]
 assert found(bare, bare) == []

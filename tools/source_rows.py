@@ -379,13 +379,14 @@ COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_alt
 
 def _altered_rule(text):
     """The set of rules a COUNTS_ALTERED cell gives: "-1", "+2", "0" (squares more or less than the count), "*2/3" (that
-    share of it, which must come out whole), "middle" (the middle one of three counts printed), "fewer" (letters are left
-    out, how many not given: one square up to the count), "any" (no size given)."""
+    share of it, which must come out whole), "middle" (the middle one of three counts printed), "lesser" (the smaller of
+    two: "(7;5)" is an answer of seven letters in a light of five), "fewer" (letters are left out, how many not given: one
+    square up to the count), "any" (no size given)."""
     out = set()
     for rule in text.split(","):
         if re.fullmatch(r"[+-]?\d+", rule):
             out.add(int(rule))
-        elif rule in ("any", "fewer", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
+        elif rule in ("any", "fewer", "lesser", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
             out.add(rule)
         else:
             raise ValueError(f"no rule for an altered count: {rule!r}")
@@ -423,6 +424,8 @@ def altered_lengths(rules, counts):
             out.add(said + rule)
         elif rule == "middle":
             out |= {counts[1]} if len(counts) == 3 else set()
+        elif rule == "lesser":
+            out |= {min(counts)} if len(counts) == 2 else set()
         elif rule == "fewer":
             out |= set(range(1, said + 1))
         else:

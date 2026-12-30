@@ -37,3 +37,6 @@ tools/annotation_backlog.json merge=json-keys filter=json-keys
 # puzzle-json by tools/nightly_worktree.sh.
 puzzles/**/*.json merge=puzzle-json
 tools/data/typed_pages.tsv merge=union
+# What people saw on pages, one row a sight, that several trees append to at once.
+tools/data/listener_*_eye.tsv merge=union
+tools/data/listener_counts_altered.tsv merge=union

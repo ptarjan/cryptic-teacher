@@ -1091,7 +1091,9 @@ def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
     to_usual, blank, why = typed.printed_lights(rows, numbers, ["4-across", "2-down"], says, [says, says])
     assert why is None and sorted(blank) == ["1-across", "1-down", "3-down", "5-across"], (blank, why)
     runs = "An apt perimeter quotation runs from cell 3 to cell 1."  # No 3899's words
-    assert sorted(typed.printed_lights(rows, numbers, ["4-across", "2-down"], runs, [runs, runs])[1]) == sorted(blank)
+    round_it = "The code-square forms the next ten words (in perimeter reading clockwise from square 1) of a quotation."
+    for text in (runs, round_it):
+        assert sorted(typed.printed_lights(rows, numbers, ["4-across", "2-down"], text, [text, text])[1]) == sorted(blank)
     for preamble, keys in (("The perimeter is shaded.", ["4-across", "2-down"]),
                            ("Highlight the perimeter quotation.", ["4-across", "2-down"]),
                            (says, ["1-across", "4-across", "2-down"])):  # a perimeter light is clued: not all are unsaid
@@ -3138,6 +3140,13 @@ def test_a_count_a_preamble_says_differs_from_its_light():
     assert rows.misaltered(row, {"1-across": (5, 4), "1-down": (6, 5)})  # an across light may not differ
     assert rows.misaltered(row, {"1-down": (6, 4), "2-down": (4, 3)})  # by one square, not two
     assert rows.misaltered(row, {"1-down": (6, 5), "2-down": (4, 4)})  # and two lights, not one
+
+
+def test_a_count_giving_an_answer_and_its_light_is_the_lesser_of_the_two():
+    """Listener 3357's "(7;5)": two letters of the answer stand before the clue, and the light holds the other five."""
+    lengths = typed.source_rows.altered_lengths
+    assert lengths({"lesser"}, [7, 5]) == lengths({"lesser"}, [5, 7]) == {5}
+    assert lengths({"lesser"}, [6]) == lengths({"lesser"}, [7, 5, 2]) == set()
 
 
 def test_a_filed_page_that_alters_its_answers_still_refuses_a_count_its_rule_does_not_explain():

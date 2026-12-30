@@ -1416,6 +1416,7 @@ PERIMETER_WRITTEN = re.compile(
     r"|\bperimeter,?\s+when\s+read\s+clockwise\b[^.]{0,120}?\bprovides\b"
     r"|\bperimeter,?\s+read\s+(?:anti-?)?clockwise,?\s+gives\b"
     r"|\bperimeter,?\s+reading\s+(?:anti-?)?clockwise\b[^.]{0,60}?\bgives\b"
+    r"|\bwords\s+\(in\s+perimeter,?\s+reading\s+(?:anti-?)?clockwise\b[^)]{0,40}\)\s+of\s+a\s+quotation\b"
     r"|\bperipheral\s+(?:mis)?quotation\b[^.]{0,90}?\bgives\b"
     r"|\bperimeter\s+(?:quotation|message|phrase)\s+runs\b"
     r"|\bcomplete\s+the\s+perimeter\b", re.I)
@@ -5102,7 +5103,8 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers, and a table inside its preamble.
+#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers, a table inside its preamble, and
+#: the letters it prints in the grid's squares (`printed`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
 #: must agree. Three are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues) and `alsoClued` (add_clues).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
@@ -5114,7 +5116,7 @@ def seen_shapes(path=SHAPES_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
         if attribute not in ("alsoClued", "blank", "clueLabels", "drawn", "edgeLabels", "italicClues", "noNumbers",
-                             "preambleTable"):
+                             "preambleTable", "printed"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
