@@ -275,7 +275,7 @@ def anagram_synonyms(tree, ann=None, clue=None):
                                     and (not ans or ans.startswith(wordplay.letters(q["gives"]))
                                          or ans.endswith(wordplay.letters(q["gives"])))
                                     and (p is not node or _stand_in(q)))
-        n += bool(clue) and _lone_stand_in(node) and bool(_loose_words(ann, clue))
+        n += bool(clue) and _lone_stand_in(node) and bool(_loose_words(ann, clue) - _split_words(node))
     return n
 
 
@@ -400,6 +400,16 @@ def _loose_words(ann, clue):
     `ann` claims, less connectives and link-word vocabulary."""
     ann = ann or {}
     return _clue_words(clue) - _accounted_words(ann) - CONNECTIVE_WORDS - link_vocabulary()
+
+
+def _split_words(node):
+    """The printed words a lone anagram reads in two, as its indicator and its fodder
+    (listener-1517 "madhead": mad / head), either way round. Both halves are claimed,
+    so the word they make is not left over."""
+    fodder = wordplay.letters(node["parts"][0].get("words")).lower()
+    marks = [wordplay.letters(i.get("text") if isinstance(i, dict) else i).lower()
+             for i in node.get("indicators") or []]
+    return {w for m in marks if m for w in (m + fodder, fodder + m)}
 
 
 def _stand_in(leaf, min_len=2):

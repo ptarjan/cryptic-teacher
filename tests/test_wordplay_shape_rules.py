@@ -211,6 +211,9 @@ check("a lone synonym scrambled with a clue word left over is counted (DIEHARD)"
     heard, {"wordplay": heard, "definitions": [{"text": "Reactionary"}]}, "Reactionary detective caught dropping heroin"))
 check("a lone synonym scrambled with every word claimed is not", 0, v.anagram_synonyms(
     heard, {"wordplay": heard, "definitions": [{"text": "Reactionary"}]}, "Reactionary detective caught"))
+madhead = {"op": "anagram", "indicators": [{"text": "mad"}], "parts": [{"words": "head", "gives": "PATE"}]}
+check("a printed word read as indicator and fodder is claimed (madhead)", 0, v.anagram_synonyms(
+    madhead, {"wordplay": madhead, "definitions": [{"text": "Get the measure of"}]}, "Get the measure of a madhead."))
 mean = {"op": "charade", "parts": [{"words": "Everyman", "gives": "ME"}, {"op": "regular", "indicators": [{"text": "not until the fourth"}],
         "parts": [{"words": "a", "gives": "A"}]}, {"words": "round", "gives": "N"}]}
 check("a selection with an indicator over a one-letter word is counted (MEAN)", 1, v.wrong_role_indicators(mean))
