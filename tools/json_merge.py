@@ -33,7 +33,7 @@ daily update and the pre-reset burn both annotate: when they annotate the same
 puzzle in the same night, the two commits rewrite every entry's lines and a line
 merge cannot place them. Here the merge is the same three-way walk, except that
 `entries` merge entry by entry (both sides must hold the same lights in the same
-order), an entry's `annotation` is one value (two annotations are never spliced
+order), a puzzle's `offGrid` lines (the clues of no light) the same way by place, an entry's `annotation` is one value (two annotations are never spliced
 together; when both sides wrote one, %A's is kept, which in a rebase and in
 push_puzzle_commit.sh's merge-tree is the one already on origin and so already
 on the site) and survives only beside the clue words it was written for, an entry's
@@ -220,6 +220,39 @@ def entry_key(e):
     return (e.get("number"), e.get("direction")) if isinstance(e, dict) else e
 
 
+#: The lists of a puzzle that hold clues to annotate: `entries`, and `offGrid`, the clues of no light, whose rows
+#: have no number and are named by their place in print order ("29-offgrid", as tools/data/ names them).
+LIGHT_LISTS = ("entries", "offGrid")
+
+
+def rows_by_light(rows, field):
+    """{light key: row} of a puzzle's `field` list (LIGHT_LISTS)."""
+    if field == "offGrid":
+        return {(i, "offgrid"): e for i, e in enumerate(rows or [], 1)}
+    return {entry_key(e): e for e in rows or []}
+
+
+def lights(puzzle):
+    """{light key: row} of every clue of `puzzle`."""
+    return {k: e for field in LIGHT_LISTS for k, e in rows_by_light((puzzle or {}).get(field), field).items()
+            if isinstance(e, dict)}
+
+
+def with_lights(puzzle, change):
+    """`puzzle` with each clue's row as `change` (light key, row) gives it."""
+    out = dict(puzzle)
+    for field in LIGHT_LISTS:
+        if isinstance(puzzle.get(field), list):
+            out[field] = [change((i, "offgrid") if field == "offGrid" else entry_key(e), e) if isinstance(e, dict) else e
+                          for i, e in enumerate(puzzle[field], 1)]
+    return out
+
+
+def same_line(x, y):
+    """Whether two offGrid rows are one printed clue: they pair by place, which a line added or dropped shifts."""
+    return isinstance(x, dict) and isinstance(y, dict) and clue_text(x) == clue_text(y)
+
+
 def merge_puzzle(o, a, b, path=""):
     if a == b:
         return a
@@ -247,6 +280,10 @@ def merge_puzzle(o, a, b, path=""):
                 [entry_key(e) for e in b]:
             return [annotated_for_clue(merge_puzzle(x, y, z, f"{path}/{entry_key(y)}"), y, z)
                     for x, y, z in zip(o, a, b)]
+        if key == "offGrid" and isinstance(o, list) and len(o) == len(a) == len(b) and \
+                all(x in (y, z) or same_line(y, z) for x, y, z in zip(o, a, b)):
+            return [annotated_for_clue(merge_puzzle(x, y, z, f"{path}/{i}-offgrid"), y, z)
+                    for i, (x, y, z) in enumerate(zip(o, a, b), 1)]
     raise Conflict(path or "/")
 
 
@@ -265,7 +302,7 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
     if not path:
         # the lights as `b` wrote them: annotated_for_clue asks them for the
         # answer each annotation was written for
-        wrote = {entry_key(e): e for e in b.get("entries") or []} if isinstance(b, dict) else {}
+        wrote = lights(b) if isinstance(b, dict) else {}
         b = _under_origin_solutions(o, a, b, fixes)
     if key == "solutions":
         # one record (origin, model, date, check go together): both sides
@@ -290,15 +327,18 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
     if isinstance(a, list) and isinstance(b, list):
         if key == "annotatedBy":
             return merge_lists(o, a, b)
-        if key == "entries":
-            olds = {entry_key(e): e for e in (o if isinstance(o, list) else [])}
-            news = {entry_key(e): e for e in b}
-            return [annotated_for_clue(
-                        reapply_puzzle(olds.get(entry_key(e), MISSING), e,
-                                       news.get(entry_key(e), MISSING), notes,
-                                       f"{path}/{entry_key(e)}", wrote), e,
-                        (wrote or news).get(entry_key(e), MISSING))
-                    for e in a]
+        if key in LIGHT_LISTS:
+            olds, news = rows_by_light(o if isinstance(o, list) else [], key), rows_by_light(b, key)
+            out = []
+            for i, e in enumerate(a, 1):
+                k = (i, "offgrid") if key == "offGrid" else entry_key(e)
+                if key == "offGrid" and not same_line(e, news.get(k)):
+                    out.append(e)
+                    continue
+                out.append(annotated_for_clue(
+                    reapply_puzzle(olds.get(k, MISSING), e, news.get(k, MISSING), notes, f"{path}/{k}", wrote),
+                    e, (wrote or news).get(k, MISSING)))
+            return out
     if a is not MISSING:
         notes.append(f"{path or '/'}: kept origin's value")
         return a
@@ -320,27 +360,28 @@ def _under_origin_solutions(o, a, b, fixes=None):
     import puzzle_schema
     if (a.get("solutions") or {}).get("model") == puzzle_schema.CLUE_SOLVER:
         fixes = None
-    mine = {entry_key(e): e for e in a.get("entries") or [] if isinstance(e, dict)}
-    out = []
-    for e in b.get("entries") or []:
-        if not isinstance(e, dict) or entry_key(e) not in mine:
-            out.append(e)
-            continue
-        lid = "-".join(map(str, entry_key(e)))
-        held = mine[entry_key(e)].get("solution")
-        if list((fixes or {}).get(lid) or ())[:2] == [held, e.get("solution")] and held:
-            out.append(e)
-            continue
+    mine = lights(a)
+
+    def under(key, e):
+        if key not in mine:
+            return e
+        held = mine[key].get("solution")
+        if list((fixes or {}).get(light_id(key)) or ())[:2] == [held, e.get("solution")] and held:
+            return e
         e = {k: v for k, v in e.items() if k != "solution"}
-        if "solution" in mine[entry_key(e)]:
-            e["solution"] = mine[entry_key(e)]["solution"]
-        out.append(e)
-    return {**b, "entries": out}
+        if "solution" in mine[key]:
+            e["solution"] = mine[key]["solution"]
+        return e
+    return with_lights(b, under)
+
+
+def light_id(key):
+    """A light key as tools/data/ names it: "5-across", "29-offgrid"."""
+    return f"{key[0]}-{key[1]}"
 
 
 def _answers_by_id(puzzle):
-    return {f"{e.get('number')}-{e.get('direction')}": e.get("solution")
-            for e in puzzle.get("entries") or [] if isinstance(e, dict)}
+    return {light_id(k): e.get("solution") for k, e in lights(puzzle).items()}
 
 
 def solve_over_fill(o, a, b, fixes):
@@ -361,32 +402,30 @@ def solve_over_fill(o, a, b, fixes):
         return None
     mine, held = _answers_by_id(b), _answers_by_id(a)
     printed = theirs.get("printed") or {}
-    if (set(mine) != set(held) or not all(mine.values()) or set(printed) != set(ours.get("printed") or {})
+    if (set(mine) != set(held) or not all(v for k, v in mine.items() if not k.endswith("-offgrid")) or set(printed) != set(ours.get("printed") or {})
             or theirs.get("hand") != ours.get("hand")):
         return None
     for lid, word in printed.items():
         if mine.get(lid) != word and list((fixes or {}).get(lid) or ())[:2] != [word, mine.get(lid)]:
             return None
-    if any(mine[f"{n}-{d}"] != held[f"{n}-{d}"] for n, d in new_annotations(o, a)):
+    if any(mine[light_id(k)] != held[light_id(k)] for k in new_annotations(o, a)):
         return None
-    return {**a, "solutions": ours,
-            "entries": [{**e, "solution": mine[f"{e.get('number')}-{e.get('direction')}"]} for e in a["entries"]]}
+    return {**with_lights(a, lambda k, e: {**e, "solution": mine[light_id(k)]} if mine[light_id(k)] else e),
+            "solutions": ours}
 
 
 def new_annotations(o, b):
     """The lights whose annotation `b` wrote or changed from `o`."""
-    olds = {entry_key(e): (e or {}).get("annotation") for e in (o or {}).get("entries") or []}
-    return {entry_key(e): e["annotation"] for e in (b or {}).get("entries") or []
-            if isinstance(e, dict) and e.get("annotation")
-            and e["annotation"] != olds.get(entry_key(e))}
+    olds = lights(o)
+    return {k: e["annotation"] for k, e in lights(b).items()
+            if e.get("annotation") and e["annotation"] != olds.get(k, {}).get("annotation")}
 
 
 def new_withheld(o, b):
     """The lights whose annotationWithheld `b` wrote or changed from `o`."""
-    olds = {entry_key(e): (e or {}).get("annotationWithheld") for e in (o or {}).get("entries") or []}
-    return {entry_key(e): e["annotationWithheld"] for e in (b or {}).get("entries") or []
-            if isinstance(e, dict) and e.get("annotationWithheld")
-            and e["annotationWithheld"] != olds.get(entry_key(e))}
+    olds = lights(o)
+    return {k: e["annotationWithheld"] for k, e in lights(b).items()
+            if e.get("annotationWithheld") and e["annotationWithheld"] != olds.get(k, {}).get("annotationWithheld")}
 
 
 def reapply(o, a, b, fixes=None):
@@ -416,10 +455,8 @@ def reapply(o, a, b, fixes=None):
               for k in sorted(done)]
     if not wanted and not withheld:
         return puzzle_schema.order(a), notes
-    got ={entry_key(e): e.get("annotation") for e in merged.get("entries") or []
-           if isinstance(e, dict)}
-    held = {entry_key(e) for e in merged.get("entries") or []
-            if isinstance(e, dict) and ("annotation" in e or "annotationWithheld" in e)}
+    got = {k: e.get("annotation") for k, e in lights(merged).items()}
+    held = {k for k, e in lights(merged).items() if "annotation" in e or "annotationWithheld" in e}
     lost = [k for k in wanted if got.get(k) != wanted[k]]
     # a withheld reason is settled once the light holds either record: origin's
     # reason or annotation stands over it (one value per clue)
@@ -437,8 +474,7 @@ def dropped_note(key, merged, b):
     """The note for a light whose replayed annotation was dropped: both answers (the session's, then origin's) and,
     when the clue words differ, both texts. The burn log (tools/burn_log.py) says it in a line of its own, so a
     puzzle that "wrote 30 hints" and shipped 29 is not silent."""
-    ours = {entry_key(e): e for e in b.get("entries") or [] if isinstance(e, dict)}.get(key) or {}
-    theirs = {entry_key(e): e for e in merged.get("entries") or [] if isinstance(e, dict)}.get(key) or {}
+    ours, theirs = lights(b).get(key) or {}, lights(merged).get(key) or {}
     why = f" (session {ours.get('solution') or '-'}, origin {theirs.get('solution') or '-'}"
     if clue_text(ours) != clue_text(theirs):
         why += f"; clue words differ: session '{clue_text(ours)}', origin '{clue_text(theirs)}'"
@@ -453,10 +489,9 @@ def _reread_under_annotation(o, a, merged, b, notes):
     answer origin holds is that puzzle's `solutions` record; a light it gives
     differently is noted, and origin's record stands."""
     mine = new_annotations(o, a)
-    theirs = {entry_key(e): e for e in a.get("entries") or [] if isinstance(e, dict)}
-    out = {**merged, "entries": [theirs[entry_key(e)] if entry_key(e) in mine else e
-                                 for e in merged.get("entries") or []]}
-    read = {entry_key(e): e.get("solution") for e in b.get("entries") or []}
+    theirs = lights(a)
+    out = with_lights(merged, lambda k, e: theirs[k] if k in mine else e)
+    read = {k: e.get("solution") for k, e in lights(b).items()}
     differ = [k for k, e in theirs.items() if read.get(k) != e.get("solution")]
     notes += [f"{k[0]}-{k[1]}: kept origin's {theirs[k].get('solution')}, the re-read has {read.get(k)}"
               for k in differ]
@@ -477,10 +512,9 @@ def superseded(o, a, b):
 def unlike(merged, b):
     """The lights of `merged` whose clue words or answer are not as `b` has them: what `b` filed elsewhere about
     such a light (its rows of tools/data/) describes a light `merged` does not hold."""
-    theirs = {entry_key(e): e for e in b.get("entries") or [] if isinstance(e, dict)}
-    return {entry_key(e) for e in merged.get("entries") or [] if isinstance(e, dict)
-            and (clue_text(e), e.get("solution")) != (clue_text(theirs.get(entry_key(e))),
-                                                      (theirs.get(entry_key(e)) or {}).get("solution"))}
+    theirs = lights(b)
+    return {k for k, e in lights(merged).items()
+            if (clue_text(e), e.get("solution")) != (clue_text(theirs.get(k)), theirs.get(k, {}).get("solution"))}
 
 
 def clue_text(e):

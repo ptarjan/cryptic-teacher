@@ -31,7 +31,7 @@ git init -q --bare -b master origin.git
 git clone -q origin.git seed 2>/dev/null && cd seed && ident || exit 1
 mkdir -p tools/data "$T" "$C"
 cp "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" "$ROOT/tools/gitio.py" \
-  "$ROOT/tools/drop_credit.py" "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/resolve_promotion_conflict.py" \
+  "$ROOT/tools/drop_credit.py" "$ROOT/tools/already_landed.py" "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/resolve_promotion_conflict.py" \
   "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" "$ROOT/tools/yield_cpu.sh" tools/
 cp "$ROOT/tools/data/puzzle.schema.json" tools/data/
 for n in 1 2; do puzzle "$T/times-$n.json" "clue $n"; puzzle "$C/canberra-70010$n.json" "copy $n"; done

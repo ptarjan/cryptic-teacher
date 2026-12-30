@@ -2456,9 +2456,9 @@ reexec_load() {
 # One try at publishing every commit of this tree origin/master lacks, run
 # through push_race_retry. Each goes by tools/push_puzzle_commit.sh, which
 # replays it onto origin in memory, so the working tree is never touched and
-# runs in flight cannot make it fail. A commit that will not replay is skipped
-# when origin/master already holds its puzzle files byte for byte (published by
-# another path: a hand rebuild, a sibling's merge); any other stops the attempt.
+# runs in flight cannot make it fail. A commit that will not replay is set aside,
+# or dropped when origin/master already holds it (push_puzzle_commit.sh --set-aside), and the
+# rest go on; a push that fails any other way stops the attempt.
 # A commit origin changed other fields of the same puzzle under is re-applied
 # onto origin's file by push_puzzle_commit.sh (tools/reapply_annotation.py).
 # Commits parked by a stalled sync (sync_wave) are tried first, every time,
@@ -2478,18 +2478,15 @@ sync_attempt() {
 # oldest first. Stops at the first that will not publish, or with `all` tries
 # the rest and fails at the end.
 #
-# A batch commit ("Annotate N puzzles: ...") holds several puzzle files. It is
-# dropped as already on origin only when EVERY one of its puzzle files matches
-# origin's (git diff --quiet over all its paths); one that still differs keeps
-# the commit, and push_puzzle_commit.sh publishes the others of it regardless
-# of one conflicting (see partial_replay there), so nothing is lost.
+# One that conflicts is no failure: what origin/master lacks of it is kept and said once, by
+# push_puzzle_commit.sh --set-aside, so one commit never holds back those after it or the tree's move.
 #
 # A commit the waiting batch holds already (--sync-target) is passed over: each sync offered all of
 # them again, one fetch from GitHub each, with nothing launching meanwhile, at each
 # of 65 reloads and syncs). The last is still offered, so a batch whose flusher died gets another.
 # A batch origin moved under names no sync target until the first offer has replayed it: asked again then.
 publish_commits() {
-  local c paths failed=0 list last held="" due=""
+  local c rc failed=0 list last held="" due=""
   list=$(git cherry origin/master "$1" | sed -n 's/^+ //p')
   last=$(tail -n 1 <<<"$list")
   for c in $list; do
@@ -2501,18 +2498,9 @@ publish_commits() {
     if [ -n "$held" ] && [ "$c" != "$last" ]; then
       case "$due" in *" $c "*) ;; *) continue ;; esac
     fi
-    tools/push_puzzle_commit.sh "$c" && continue
-    paths=$(git diff-tree --no-commit-id --name-only -r "$c" -- 'puzzles/*.json')
-    if [ -n "$paths" ] && git diff --quiet origin/master "$c" -- $paths; then
-      echo "sync: dropping $(git log -1 --format='%h %s' "$c") — origin/master already has its puzzle" >&2
-      continue
-    fi
-    # A later commit of the same puzzle on <rev> that origin already holds
-    # (a reopen, then the annotation after it, published as one) supersedes it.
-    if [ -n "$paths" ] && git diff --quiet origin/master "$1" -- $paths; then
-      echo "sync: dropping $(git log -1 --format='%h %s' "$c") — origin/master already has its puzzle as $1 leaves it" >&2
-      continue
-    fi
+    rc=0; tools/push_puzzle_commit.sh "$c" || rc=$?
+    [ "$rc" != 0 ] || continue
+    if [ "$rc" = 3 ] && tools/push_puzzle_commit.sh --set-aside "$c" "$1"; then continue; fi
     echo "sync: $(git log -1 --format='%h %s' "$c") would not publish to origin/master (see above)" >&2
     [ "${2:-}" = all ] || return 1
     failed=1

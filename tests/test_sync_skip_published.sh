@@ -1,7 +1,7 @@
 #!/bin/bash
 # The burn's sync (tools/prereset_backfill.sh sync_attempt + sync_tree), with
 # runs in flight: publishing drops a commit whose puzzle origin/master already
-# holds and stops on any other conflict; moving the tree brings origin's code in
+# holds, and sets any other conflict aside and goes on; moving the tree brings origin's code in
 # and keeps a run's uncommitted edit, going around it (code still moves) when
 # origin changed the file that run is writing.
 set -u
@@ -15,6 +15,7 @@ alert() { echo "$*" >>"$t/alerts"; }
 tools/push_puzzle_commit.sh() { bash "$here/push_puzzle_commit.sh" "$@" 2>/dev/null; }
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
 export PRERESET_SHELF="$t/shelf"
+export ALERT_ENV_FILE=/dev/null ALERT_STATE_DIR="$t/alert-state"   # the pusher's own alarms go nowhere
 fail=0; check() { if eval "$2"; then echo "ok - $1"; else echo "FAIL - $1"; fail=1; fi; }
 g() { git -c user.name=t -c user.email=t@t "$@"; }
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
@@ -74,15 +75,17 @@ check "a renamed puzzle's old file does not stay behind" \
   '[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)" ] && grep -q "puzzles/x/1/n.json" "$t/out" && [ -e puzzles/x/1/new.json ] && [ ! -e puzzles/x/1/old.json ]'
 git checkout -q -- puzzles/x/1/n.json; sync_tree
 
-# An unpublished commit that conflicts stops publishing and keeps HEAD.
-echo other > puzzles/x/1/p.json; printf 'mine\n' > tools/t.py; g commit -qam burn2
+# An unpublished commit that conflicts is kept aside: the commit after it is published and the tree moves.
+echo other > puzzles/x/1/p.json; printf 'mine\n' > tools/t.py; g commit -qam burn2; mine=$(git rev-parse HEAD)
+echo after > puzzles/x/1/after.json; g add puzzles/x/1/after.json; g commit -qm burn3
 cd "$t/m"; g pull -q origin master 2>/dev/null; echo theirs > puzzles/x/1/p.json; printf 'theirs\n' > tools/t.py
 g commit -qam m2; g push -q origin HEAD:master
-cd "$t/b"; mine=$(git rev-parse HEAD)
-sync_attempt 2>/dev/null; rc=$?
-check "unpublished conflict fails" '[ "$rc" -ne 0 ]'
-check "unpublished conflict leaves HEAD and origin alone" \
-  '[ "$(git rev-parse HEAD)" = "$mine" ] && [ "$(git show origin/master:tools/t.py)" = theirs ]'
+cd "$t/b"
+sync_attempt 2>/dev/null && sync_tree 2>/dev/null; rc=$?
+check "an unpublished conflict does not stop the sync" '[ "$rc" -eq 0 ] && [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)" ]'
+check "origin keeps its side and gets the commit after it" \
+  '[ "$(git show origin/master:tools/t.py)" = theirs ] && [ "$(git show origin/master:puzzles/x/1/after.json)" = after ]'
+check "the conflicting commit is kept" '[ "$(git rev-parse -q --verify "refs/push-batch/conflicts/$mine")" = "$mine" ]'
 # A run's uncommitted edit to CODE origin also changed (genius-263's
 # tools/hidden_messages.py, 10-13): the worker never commits code, so left in
 # place it refuses every move. It is saved as a patch, put back, and alerted;

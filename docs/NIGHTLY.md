@@ -143,6 +143,14 @@ committed is never filed again. These mechanisms, one shared helper
   with an alert). A commit that deletes a copy folded into an original waits
   while the original's `source.reprintedIn` credit is not going out
   (`tools/drop_credit.py`).
+- **A commit that no longer replays holds nothing back.** `push_puzzle_commit.sh`
+  merges a puzzle clue by clue. What still conflicts is compared with master
+  (`tools/already_landed.py`): a change master holds, or held and has since
+  written over, is dropped without a word. Anything master lacks is kept at
+  `refs/push-batch/conflicts/<commit>` and named once, by puzzle, in an alert,
+  while the commits after it go out and the tree moves to current code. To land
+  a kept one, run `tools/push_puzzle_commit.sh <commit>`; its ref goes when it
+  is published whole.
 - **Two trees filing one puzzle meet at the push.** A Canberra Times reprint
   and its Guardian original filed in two trees never conflict. Both push
   scripts ask `tools/push_fold.py` to compare the puzzles a push files with

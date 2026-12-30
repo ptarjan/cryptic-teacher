@@ -5,6 +5,7 @@
 #     tools/push_puzzle_commit.sh --run          # every commit origin/master lacks
 #     PUSH_NOW=1 tools/push_puzzle_commit.sh     # skip the batch window, push now
 #     tools/push_puzzle_commit.sh --flush        # push the waiting batch once its window opens
+#     tools/push_puzzle_commit.sh --set-aside <commit> [<tip>]   # it conflicts: keep what master lacks of it, and go on
 #     tools/push_puzzle_commit.sh --sync-target  # what a tree should reset onto: the batch or origin/master
 #
 # The commit's own change (its diff from its first parent) is replayed onto
@@ -27,8 +28,12 @@
 # a time) pushes the whole batch in one push when the window opens, so the
 # last commit of a run is never stranded. If origin moved under the batch (a
 # push from elsewhere), the flusher replays each batched commit onto it; one
-# that no longer replays is kept as refs/push-batch/conflicts/<commit> and
-# alerted. Conflicts with the batch itself are found at once, as with origin.
+# that no longer replays is set aside. Conflicts with the batch itself are found at once, as with origin.
+#
+# Set aside (set_aside): a commit that will not replay is kept as refs/push-batch/conflicts/<commit>, the room is
+# told once, by name, and the commits after it go on. A change master already holds, or held and has since
+# written over, is no conflict (tools/already_landed.py): master's side stands and nothing is said. The ref goes when
+# the commit is published after all.
 #
 # Before each push (tools/push_checks.py --hold), a changed puzzle's keys are put in the
 # schema's order, a `seeClue` stamp the batch left stale is cleared, a changed puzzle that would turn CI's validator or schema check red goes back
@@ -170,7 +175,6 @@ onto_for() {
       [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
       prev=$(batch_commit "$p" "$prev" "$m" "$t" "$c") || return 1
     else
-      git update-ref "refs/push-batch/conflicts/$c" "$c"
       # Its puzzles that do not conflict are published, as a lone commit's are (12-07: 30 of 33 puzzles were
       # parked with 3 an annotation had reached first).
       if t=$(parent="$p" commit="$m" partial_replay "$REST_CTREE" "$prev" "${REST_PATHS[@]}") &&
@@ -178,13 +182,39 @@ onto_for() {
         prev=$(batch_commit "$p" "$prev" "$m" "$t" "$c") || return 1
         echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") kept without: ${REST_PATHS[*]}" >&2
       fi
-      echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") no longer replays onto origin/master; kept as refs/push-batch/conflicts/$c" >&2
-      # onto_for runs inside $(...): anything alert prints on stdout would be
-      # taken for the tree (11-06: "could not parse as tree"), so it goes to stderr.
-      ( . "$here/alert.sh" && alert "push_puzzle_commit: batched commit \"$(git log -1 --format=%s "$c")\" conflicts with a push made meanwhile in ${REST_PATHS[*]}, not published; kept as refs/push-batch/conflicts/$c. Replay it by hand: tools/push_puzzle_commit.sh $c" ) >&2 2>/dev/null || true
+      # onto_for runs inside $(...): anything printed on stdout would be taken for the tree.
+      set_aside "$c" "${REST_PATHS[@]}" >&2 || return 1
     fi
   done
   echo "$prev"
+}
+
+# set_aside <commit> <path>...: keep a commit whose change to <path>... does not go onto master, and tell the room,
+# once for a commit and the copies of it a batch replayed (one author date and subject).
+set_aside() {
+  local c="$1" subject told who
+  shift
+  subject=$(git log -1 --format=%s "$c")
+  told=$(git for-each-ref --format='%(authordate:unix) %(subject)' refs/push-batch/conflicts/)
+  git update-ref "refs/push-batch/conflicts/$c" "$c" || return 1
+  echo "push_puzzle_commit: set aside \"$subject\", which conflicts with origin/master in $*; kept as refs/push-batch/conflicts/$c"
+  grep -xF "$(git for-each-ref --format='%(authordate:unix) %(subject)' "refs/push-batch/conflicts/$c")" >/dev/null <<<"$told" && return 0
+  who=$(printf '%s\n' "$@" | sed -n 's#^puzzles/.*/\([^/]*\)\.json$#\1#p' | paste -sd' ' -)
+  ( . "$here/alert.sh" && alert "push_puzzle_commit: ${who:-\"$subject\"} is not all published: \"$subject\" conflicts with origin/master in $*. The rest goes on without it. Kept as refs/push-batch/conflicts/$c; replay it by hand: tools/push_puzzle_commit.sh $c" ) 2>/dev/null || true
+}
+
+# onto_side <conflicted tree> <onto> <path>...: the conflicted tree with each <path> as <onto> has it.
+onto_side() {
+  local ctree="$1" onto="$2" p entry idx
+  shift 2
+  idx="$(mktemp -d)/index"
+  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
+  for p in "$@"; do
+    entry=$(git ls-tree "$onto" -- "$p" | awk '{print $1 "," $3}')
+    if [ -n "$entry" ]; then GIT_INDEX_FILE=$idx git update-index --add --cacheinfo "$entry,$p" || return 1
+    else GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1; fi
+  done
+  GIT_INDEX_FILE=$idx git write-tree
 }
 
 # legacy_queue_resolve <conflicted tree> <onto> <path>...: the conflicted tree
@@ -214,7 +244,7 @@ legacy_queue_resolve() {
 # (12-08 telegraph-06). <onto>'s side for the reason above. Prints the tree, then the settled paths, one per
 # line; fails when there are none.
 queue_shard_resolve() {
-  local ctree="$1" onto="$2" commit="$3" p entry idx hits=()
+  local ctree="$1" onto="$2" commit="$3" p hits=()
   shift 3
   for p in "$@"; do
     case "$p" in tools/data/shape_reannotate/*.json) ;; *) continue ;; esac
@@ -222,14 +252,7 @@ queue_shard_resolve() {
     hits+=("$p")
   done
   [ "${#hits[@]}" -gt 0 ] || return 1
-  idx="$(mktemp -d)/index"
-  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
-  for p in "${hits[@]}"; do
-    entry=$(git ls-tree "$onto" -- "$p" | awk '{print $1 "," $3}')
-    if [ -n "$entry" ]; then GIT_INDEX_FILE=$idx git update-index --add --cacheinfo "$entry,$p" || return 1
-    else GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1; fi
-  done
-  GIT_INDEX_FILE=$idx git write-tree || return 1
+  onto_side "$ctree" "$onto" "${hits[@]}" || return 1
   printf '%s\n' "${hits[@]}"
 }
 
@@ -482,25 +505,14 @@ flush() {
 # has them. Only for a commit of two or more puzzle files whose conflicts are
 # all puzzle files too; fails (nothing printed) otherwise.
 partial_replay() {
-  local ctree="$1" base="$2" p entry mode sha idx
+  local ctree="$1" base="$2" p
   shift 2
   for p in "$@"; do
     case "$p" in puzzles/*.json) ;; *) return 1 ;; esac
   done
   [ "$(git diff-tree --no-commit-id --name-only -r "$parent" "$commit" -- 'puzzles/*.json' | wc -l)" -ge 2 ] || return 1
-  idx="$(mktemp -d)/index"
-  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
-  for p in "$@"; do
-    entry=$(git ls-tree "$base" -- "$p")
-    if [ -n "$entry" ]; then
-      read -r mode _ sha _ <<<"$entry"
-      GIT_INDEX_FILE=$idx git update-index --add --cacheinfo "$mode,$sha,$p" || return 1
-    else
-      GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1
-    fi
-  done
   # The left-out puzzles' rows of tools/data/ are left out with them.
-  ctree=$(GIT_INDEX_FILE=$idx git write-tree) || return 1
+  ctree=$(onto_side "$ctree" "$base" "$@") || return 1
   python3 "$here/reapply_annotation.py" --origin-rows "$parent" "$base" "$commit" "$ctree" "$@"
 }
 
@@ -512,31 +524,20 @@ partial_replay() {
 # same page (11-05: the daily fetch and blog-facts both added telegraph-31388
 # and toughie-3786). Fails (nothing printed) when any path is not a .blog.
 blog_resolve() {
-  local ctree="$1" base="$2" p entry mode sha idx
+  local ctree="$1" base="$2" p
   shift 2
   [ "$#" -gt 0 ] || return 1
   for p in "$@"; do
     case "$p" in puzzles/*.blog) ;; *) return 1 ;; esac
   done
-  idx="$(mktemp -d)/index"
-  GIT_INDEX_FILE=$idx git read-tree "$ctree" || return 1
-  for p in "$@"; do
-    entry=$(git ls-tree "$base" -- "$p")
-    if [ -n "$entry" ]; then
-      read -r mode _ sha _ <<<"$entry"
-      GIT_INDEX_FILE=$idx git update-index --add --cacheinfo "$mode,$sha,$p" || return 1
-    else
-      GIT_INDEX_FILE=$idx git update-index --force-remove -- "$p" || return 1
-    fi
-  done
-  GIT_INDEX_FILE=$idx git write-tree
+  onto_side "$ctree" "$base" "$@"
 }
 
 # settle_conflict <parent> <onto> <commit> <conflicted tree> <path>...: the
 # one list of resolvers for a commit whose replay onto <onto> conflicts, used
 # for a lone commit (main loop) and for each commit of a waiting batch
 # (onto_for), so a batched commit is settled as a lone one is. In order: the
-# legacy queue's removal, a queue shard one side emptied, resolve_promotion_conflict.py, reapply_annotation.py,
+# legacy queue's removal, a queue shard one side emptied, what master already holds (already_landed.py), resolve_promotion_conflict.py, reapply_annotation.py,
 # blog_resolve. Succeeds with the settled tree in SETTLED_TREE; fails with what
 # the legacy step left in REST_CTREE and REST_PATHS (for partial_replay). Not
 # to be run in a subshell, which would lose those.
@@ -571,6 +572,17 @@ settle_conflict() {
     REST_CTREE=$settled
     mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vxF "$(printf '%s\n' "${legacy[@]}")")
   fi
+  # A path whose change master already holds, or held before something newer: master's side.
+  local lacking held=()
+  if [ "${#REST_PATHS[@]}" -gt 0 ] &&
+     lacking=$(python3 "$here/already_landed.py" "$parent" "$onto" "$commit" "" "${REST_PATHS[@]}"); then
+    mapfile -t held < <(comm -23 <(printf '%s\n' "${REST_PATHS[@]}" | LC_ALL=C sort) <(printf '%s\n' "$lacking" | LC_ALL=C sort))
+    if [ "${#held[@]}" -gt 0 ] && settled=$(onto_side "$REST_CTREE" "$onto" "${held[@]}"); then
+      echo "push_puzzle_commit: origin/master already has ${held[*]} of $(git log -1 --format=%s "$commit")" >&2
+      REST_CTREE=$settled
+      mapfile -t REST_PATHS < <(printf '%s' "$lacking")
+    fi
+  fi
   if [ "${#REST_PATHS[@]}" = 0 ]; then
     SETTLED_TREE=$REST_CTREE; return 0
   # A promotion racing a re-read of the same clues-only file (one side
@@ -599,6 +611,17 @@ case "${1:-}" in
     tip=$(git rev-parse -q --verify "$BATCH_REF") && git merge-base --is-ancestor origin/master "$tip" &&
       { echo "$tip"; exit 0; }
     git rev-parse origin/master; exit $? ;;
+  --set-aside)
+    # What of it is not on master, or on the batch that waits; nothing left is nothing to keep. A file as <tip>
+    # leaves it was taken over by a later commit of the same line, which is out.
+    c=$(git rev-parse --verify -q "$2^{commit}") || exit 2
+    onto=$(bash "$here/push_puzzle_commit.sh" --sync-target) || exit 1
+    mapfile -t changed < <(git diff-tree -r --no-renames --no-commit-id --name-only "$c")
+    lacking=$(python3 "$here/already_landed.py" "$c^" "$onto" "$c" "${3:-}" "${changed[@]}") || exit 1
+    [ -n "$lacking" ] || { echo "push_puzzle_commit: origin/master already has $(git log -1 --format=%s "$c")" >&2; exit 0; }
+    mapfile -t changed <<<"$lacking"
+    set_aside "$c" "${changed[@]}" >&2
+    exit $? ;;
   --run)
     # Every commit HEAD has that origin/master lacks, each published as above, oldest first, so one that cannot go
     # never holds back the rest. 0: all are out or batched; 3: something was left out; 1: a push failed.
@@ -684,7 +707,10 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
     sha=$(make_commit "$tree" "$onto" "$commit") || exit 1
   fi
   publish "$sha" "$base" "$(git merge-base "$parent" "$base")"; rc=$?
-  [ $rc = 0 ] && exit "$final"
+  if [ $rc = 0 ]; then
+    [ "$final" != 0 ] || git update-ref -d "refs/push-batch/conflicts/$commit"
+    exit "$final"
+  fi
   [ $rc = 1 ] && exit 1
   echo "push_puzzle_commit: attempt $attempt lost the race" >&2
   sleep "$((RANDOM % 3 + 1))"

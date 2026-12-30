@@ -128,7 +128,7 @@ PY
   git clone -q origin.git a 2>/dev/null && cd a || exit 1
   git config user.email nobody@example.com; git config user.name test
   mkdir -p tools/data
-  cp "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/drop_credit.py" "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" "$ROOT/tools/gitio.py" tools/
+  cp "$ROOT/tools/json_merge.py" "$ROOT/tools/puzzle_schema.py" "$ROOT/tools/push_puzzle_commit.sh" "$ROOT/tools/index_lock.sh" "$ROOT/tools/drop_credit.py" "$ROOT/tools/already_landed.py" "$ROOT/tools/reapply_annotation.py" "$ROOT/tools/same_history.sh" "$ROOT/tools/clobber_guard.py" "$ROOT/tools/gitio.py" tools/
   cp "$ROOT/tools/data/puzzle.schema.json" tools/data/
   cp "$ROOT/.gitattributes" .
   # solve_misses.record, standing in for the daily unit's writer, without the
@@ -533,5 +533,29 @@ o, a, b = p(), p(["across"]), p(["1-across"])
 print(J.merge_puzzle(o, a, b)["preambleGrants"][0]["clues"], J.merge_puzzle(a, a, b)["preambleGrants"][0]["clues"])
 ' "$ROOT"; }
 check "two readings of one preamble keep origin's, and a later reading replaces it" "$(gcheck)" "['across'] ['1-across']"
+
+# A clue of no light (offGrid) merges line by line as an entry does: a note on one line's reading and master's split of
+# another line's answer both stand, and one line changed both ways is the only conflict.
+ocheck() { python3 -c '
+import copy, sys
+sys.path.insert(0, sys.argv[1] + "/tools")
+import json_merge as J
+def line(n):
+    return {"number": n, "direction": "offgrid", "clue": {"text": f"Clue {n}"}, "solution": "GIN AND IT",
+            "annotation": {"definition": "Drink", "wordplay": {"type": "charade", "parts": [{"text": "x"}]}}}
+o = {"id": "x-11", "entries": [], "offGrid": [line(1), line(2)]}
+a, b = copy.deepcopy(o), copy.deepcopy(o)
+a["offGrid"][0]["solution"] = "GINANDIT"
+b["offGrid"][1]["annotation"]["wordplay"]["parts"][0]["note"] = "Italian"
+m = J.merge_puzzle(o, a, b)
+print(m["offGrid"][0]["solution"], m["offGrid"][1]["annotation"]["wordplay"]["parts"][0].get("note"), len(m["offGrid"]))
+b["offGrid"][0]["solution"] = "GIN"
+try:
+    J.merge_puzzle(o, a, b); print("merged")
+except J.Conflict:
+    print("conflict")
+' "$ROOT"; }
+check "two edits to different clues of no light both stand, two to one conflict" "$(ocheck)" "GINANDIT Italian 2
+conflict"
 
 [ "$fails" = 0 ] && echo "json_merge: all checks passed" || { echo "json_merge: $fails FAILED"; exit 1; }
