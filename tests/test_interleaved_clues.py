@@ -128,5 +128,7 @@ rows(*every)
 source_rows.SOURCE_CLUE_WRONG[("x-2", "19-across")] = ("", marked["19-across"], "Scan reads: it")
 check("a row does not clear a stray mark", {"19-across"}, gate(marked))
 rows()
+remark = {"9-across": "Servant (that's an old word) in send", "10-across": "Servant (one of the four words) in send"}
+check("a remark on a clue's own word is no count", {"10-across"}, gate(remark))
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

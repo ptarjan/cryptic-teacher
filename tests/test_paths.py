@@ -344,11 +344,25 @@ check("where only the chain winds, a light keeps its number and way", why is Non
     (e["number"], e["direction"], "label" in e, "cells" in e, e.get("chain")) for e in body["entries"]] == [
         (2, "down", False, False, None), (3, "across", False, False, None), (4, "across", False, True, "open")]
       and body["offGrid"] == [{"label": "A", "clue": {"text": "Round"}}], (body, why))
+PAIR = {**CHAIN, "1,3": [[(0, 0), (0, 1), (0, 2)], [(2, 0), (2, 1), (2, 2)]]}
+body, why = by_name(named(**{"1 3": ("Two", "3,3")}), first=(None, PLACES, PAIR))
+check("one clue under two numbers files its second light with no words of its own", why is None and [
+    (e["number"], e["label"], e.get("group"), e["clue"]["text"]) for e in body["entries"][3:]] == [
+        (4, "1", ["4-across", "5-across"], "Two"), (5, "3", None, "See 1")], (body, why))
+twice = {**PAIR, "3,4": [[(2, 0), (2, 1), (2, 2)], [(2, 2), (1, 2), (0, 2)]]}
+body, why = by_name(named(**{"1 3": ("Two", "3,3"), "3 4": ("More", "3,3")}), first=(None, PLACES, twice))
+check("a number may be one clue's second light and head another", why is None and [
+    f for f in paths({"id": "named-2", **body}) if "one label" in str(f)] == [], (body, why))
+check("its counts are its two lights'", "3 and 3 squares" in by_name(named(**{"1 3": ("Two", "3,4")}), first=(None, PLACES, PAIR))[1])
 with tempfile.TemporaryDirectory() as folder:
     lights = pathlib.Path(folder) / "listener-1.one.lights"
     lights.write_text("- 1,0 UR1\n1-4 0,0 D1 R1 DR1\n", encoding="utf-8")
     check("a .lights file reads as squares", file_typed_pages.layout_of(pathlib.Path(folder), 1, ["one", "two"]) == {
         "one": (None, None, {"-": [[(1, 0), (0, 1)]], "1-4": [[(0, 0), (1, 0), (1, 1), (2, 2)]]})})
+    grid = pathlib.Path(folder) / "listener-1.one.grid"
+    grid.write_text("###\n.r.\n...\n", encoding="utf-8")
+    check("beside a .lights file the grid keeps its black outer rows",
+          file_typed_pages.layout_of(pathlib.Path(folder), 1, ["one"])["one"][0] == ["###", ".r.", "..."])
     lights.write_text("1-4 0,0 RL1\n", encoding="utf-8")
     check("a run no way names does not read", file_typed_pages.light_paths(lights) is None)
 check("pages of number pairs are placed by name, lists of squares are not",
@@ -360,6 +374,13 @@ ending = {"dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "squareLab
           "entries": [{"number": 1, "direction": "across", "label": "1SE-s", "position": {"x": 0, "y": 0}, "length": 3,
                        "cells": [{"x": n, "y": n} for n in range(3)], "clue": {"text": "A clue"}, "solution": None}]}
 check("a direction with an ending names its square", paths(ending) == [], paths(ending))
+# On a board a slanting light may be read back to its number; a light that bends may not.
+back = {**ending, "board": {"shape": "hex"}, "entries": [{**ending["entries"][0], "label": "1R",
+        "position": {"x": 2, "y": 2}, "cells": [{"x": n, "y": n} for n in (2, 1, 0)]}]}
+unprinted = lambda p: [f for f in paths(p) if "not printed at its first square" in str(f)]
+check("a slanting light of a board may end at its number", unprinted(back) == [], paths(back))
+bent = {**back, "entries": [{**back["entries"][0], "cells": [{"x": 2, "y": 1}, {"x": 1, "y": 1}, {"x": 0, "y": 0}]}]}
+check("one that bends may not", len(unprinted(bent)) == 1, paths(bent))
 ending["entries"][0]["label"] = "2SE-s"
 check("but not another number's", any("is not printed at its first square" in str(f) for f in paths(ending)), paths(ending))
 

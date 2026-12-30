@@ -36,8 +36,10 @@ _COUNT_THEN_WORDS = re.compile(r"\((?:\d{1,2}(?:[,\-\s]+\d{1,2})*|(?:one|two|thr
                                r"[A-Za-z]+\s+[A-Za-z]+")
 #: A parenthesis a count never holds (three words or more before its "words"), and a clue number after a
 #: sentence's end ("err. 3 A man who plays"): a neighbouring column's line between the words. The counts of a double
-#: clue's two answers, one of them two words ("(8; 8, two words)", Listener 4322), are a count.
-_COUNT_WITH_WORDS = re.compile(r"\((?!\d{1,2};\s*\d{1,2},\s*two\s+words\))(?:[^()\s]+\s+){3,}words?\)"
+#: clue's two answers, one of them two words ("(8; 8, two words)", Listener 4322), are a count, and what a clue says of
+#: its own word ("(that's an old word)", Listener 2996) is the clue's.
+_COUNT_WITH_WORDS = re.compile(r"\((?!\d{1,2};\s*\d{1,2},\s*two\s+words\))"
+                               r"(?!(?:[^()\s]+\s+)+an?\s+(?:[^()\s]+\s+)?word\))(?:[^()\s]+\s+){3,}words?\)"
                                r"|[.?!]\s+\d{1,2}\s+(?!(?:Across|Down|across|down)\b)[A-Z][a-z]")
 _LEADING_COUNT = re.compile(r"^\(\d{1,2}\)\s+")
 #: A count in words the print sets before its clue ("(two words) Listen to the music"): a note, not a line run in.

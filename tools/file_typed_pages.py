@@ -1363,13 +1363,13 @@ def typed_grid(ours, typed, clues=None):
     return rows, None
 
 
-def barred_rows(path):
+def barred_rows(path, margins=False):
     """The rows of a typed .grid file of a barred grid, or None where it is none: one character a cell, "r" a bar on
-    its right, "b" below it, "+" both, "." neither, "#" a block; the outer border is no bar. Unmargined."""
+    its right, "b" below it, "+" both, "." neither, "#" a block; the outer border is no bar. Unmargined, but for `margins`."""
     rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
     if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#"):
         return None
-    return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else unmargined(rows)
+    return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else rows if margins else unmargined(rows)
 
 
 def outside(rows):
@@ -6575,12 +6575,12 @@ RUNS = {"R": "E", "L": "W", "U": "N", "D": "S", "UR": "NE", "UL": "NW", "DR": "S
 def light_paths(path):
     """{name: [cells, ...]} of a reader's <id>.lights, {} where there is none, or None where a line is not
     "name row,col R6 D3 UL2": the light's name as its clue prints it, its first square (0-based) and its runs in steps.
-    "-" names a word or chain with no clue of its own, and may stand on many lines."""
+    "-" names a word or chain with no clue of its own, and may stand on many lines; "1,6" is one clue's two lights, a line each."""
     out = {}
     for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()) if path.exists() else ():
         m = re.fullmatch(r"\s*(\S+)\s+(\d+),(\d+)((?:\s+[RLUD]{1,2}[1-9]\d*)*)\s*", line)
         runs = re.findall(r"([A-Z]+)(\d+)", m[4]) if m else []
-        if not m or any(way not in RUNS for way, _ in runs) or m[1] in out and m[1] != "-":
+        if not m or any(way not in RUNS for way, _ in runs) or m[1] != "-" and len(out.get(m[1], ())) > m[1].count(","):
             return None
         cells = [(int(m[2]), int(m[3]))]
         for way, steps in runs:
@@ -6680,7 +6680,7 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
     for name, t in sorted(typed.items()):
         labels = t.get("labels") or {}
         for k, clue in t["clues"].items():
-            label = " ".join((labels.get(k) or "").split()).rstrip(".")
+            label = re.sub(r"(?<=\d) (?=\d)", ",", " ".join((labels.get(k) or "").split()).rstrip("."))
             if not label or label.isdigit():
                 # a bare number runs the way of the list its clue is in: "12-back" is 12b
                 label = re.sub(r"^(\d+)-(a|b|d|u)[a-z]+$", r"\1\2", k)
@@ -6715,9 +6715,16 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
         if not set(cells) <= white:
             return None, f"held: light {label} leaves the open squares"
         text, count = clues[light]
-        if count and sum(map(int, re.findall(r"\d+", count))) != len(cells):
-            return None, f"held: light {label} has {len(cells)} squares, its count is ({count})"
-        covered.update(cells)
+        parts = paths[label] if label in paths else [cells]
+        if len(parts) != label.count(",") + 1:
+            return None, f"held: clue {label} names {label.count(',') + 1} lights, and {len(parts)} are typed"
+        filled = [len(part) for part in parts]
+        if count and (list if len(parts) > 1 else sum)(map(int, re.findall(r"\d+", count))) != (filled if len(parts) > 1 else filled[0]):
+            return None, f"held: light {label} has {' and '.join(map(str, filled))} squares, its count is ({count})"
+        for part in parts:
+            if not set(part) <= white:
+                return None, f"held: light {label} leaves the open squares"
+            covered.update(part)
         entry = {"number": i, "direction": "across", "label": label, "position": {"x": cells[0][1], "y": cells[0][0]},
                  "length": len(cells), "cells": [{"x": c, "y": r} for r, c in cells],
                  "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None}
@@ -6727,6 +6734,15 @@ def path_puzzle(typed, layout, solutions=(), edges=None):
         if groups.straight([(c, r) for r, c in cells]) == entry["direction"] and cells[0] == min(cells):
             del entry["cells"]  # the plain run
         entries.append(entry)
+        if len(parts) > 1:  # one clue under two numbers ("1 6", Listener 2789): the second light prints no clue
+            entry["label"] = label.split(",")[0]
+            entry["group"] = [f"{i}-across"]
+            for part, name in zip(parts[1:], label.split(",")[1:]):
+                n = len(keys) + 1 + sum(1 for e in entries if e["number"] > len(keys))
+                entries.append({"number": n, "direction": "across", "label": name, "position": {"x": part[0][1], "y": part[0][0]},
+                                "length": len(part), "cells": [{"x": c, "y": r} for r, c in part],
+                                "clue": {"text": f"See {entry['label']}"}, "solution": None})
+                entry["group"].append(f"{n}-across")
     named = {}
     if lines and unprinted and edges:
         from puzzle_integrity import light_squares
@@ -6804,7 +6820,8 @@ def layout_of(folder, number, readers):
     files = {name: [Path(f"{stem}.{kind}") for kind in ("grid", "numbers", "lights")] for name, stem in stems.items()}
     if not any(p.exists() for those in files.values() for p in those):
         return {}
-    return {name: (barred_rows(grid), numbers_of(numbers), light_paths(lights))
+    # a .lights file counts its squares on the grid as typed, black outer rows and all
+    return {name: (barred_rows(grid, lights.exists()), numbers_of(numbers), light_paths(lights))
             for name, (grid, numbers, lights) in files.items() if grid.exists() or numbers.exists() or lights.exists()}
 
 
@@ -7256,6 +7273,7 @@ def file_lists(args):
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
     opened, naming, unclued, outlined = seen_open(), seen_names(), seen_rows(), seen_shapes()
+    headings = seen_headings()
 
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
@@ -7311,6 +7329,19 @@ def file_lists(args):
         why = why or lay_shapes(puzzle, shapes)
         return (None, why) if why else (puzzle, None)
 
+    def laid(pid, puzzle):
+        """Put on a page of listed or typed lights what its readers saw of its shape, its marks and its clue headings; why
+        it is held, or None. The names at its edges are on it already."""
+        shapes, why = shape_values({k: v for k, v in outlined.get(pid, {}).items() if k != "edgeLabels"})
+        if not why and marks.get(pid) and "marked" not in puzzle:
+            shapes["marked"], why = marked_squares(marks[pid], puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+        if not why and pid in headings:
+            _, why = headed_preamble(puzzle.get("preamble") or "-", headings[pid])
+            if not why:
+                listed, why = headed_groups(headings[pid][0], {held_copies.light_of(e) for e in puzzle["entries"]})
+                shapes.update({"clueGroups": listed} if listed else {})
+        return why or (lay_shapes(puzzle, shapes) if shapes else None)
+
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted(args.boards.glob(f"*/listener-{number}.json"))}
@@ -7340,6 +7371,8 @@ def file_lists(args):
         elif not why:
             frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
             puzzle = {**frame, **body}
+            if args.lists:
+                why = laid(pid, puzzle)
         if not why:
             why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
             if args.show:

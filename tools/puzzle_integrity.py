@@ -1614,7 +1614,11 @@ def check_paths(puzzle, flags):
     apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle)   # its radii are named, the squares under it numbered; a cube's through lights are
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
-    if len({x for x in labels if x}) != len([x for x in labels if x]):
+    # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
+    tails = {k for e in entries for k in e.get("group", [])[1:]}
+    own = [e["label"] for e in entries if e.get("label") and e.get("chain") != "open" and not (
+        entry_id(e) in tails and re.match(r"See \d", (e.get("clue") or {}).get("text") or ""))]
+    if len(set(own)) != len(own):
         bad("two entries have one label")
     for e in entries:
         eid, listed = entry_id(e), e.get("cells")
@@ -1676,7 +1680,10 @@ def check_paths(puzzle, flags):
                 continue
             if outside & set(re.findall(r"\w+", name)):
                 continue   # a light named beside the board, with an arrow or none: a row or a slant of cards
-            ends = [squares[0], squares[-1]] if groups.straight(squares) or board.get("shape") == "tiles" else [squares[0]]
+            # On a board a light that takes one step over and over is a straight run too, whatever step that is.
+            straight = groups.straight(squares) or board.get("shape") == "tiles" or (
+                board and len({(u - x, v - y) for (x, y), (u, v) in zip(squares, squares[1:])}) == 1)
+            ends = [squares[0], squares[-1]] if straight else [squares[0]]
             # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
             if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")
