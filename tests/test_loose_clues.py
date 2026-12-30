@@ -189,6 +189,10 @@ def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
     # one in each section, and a light too long for a section (Listener 4231)
     said = "The grid has two 7x7 sections; in each section one appropriate 7-letter entry is unclued."
     assert loose_misfit(said, lines(5, 5), [5, 5, 7, 7, 14]) is None and loose_misfit(said, lines(5, 5), [5, 5, 7])
+    # a chain clued at every other word, four letters of each entered (Listener 1314); two squares are no word's
+    said = "Clues are given to alternate words only in the chain. The first four letters of each chain-word are to be entered across."
+    assert loose_misfit(said, lines(0, 0), [4, 4, 4, 4, 2, 2]) is None
+    assert loose_misfit(said, lines(0, 0), [4, 4, 4]) and loose_misfit(said, lines(0, 0), [4, 4, 4, 3])
     # the page's own row for counts that are not their light's
     said, row = "The unclued entries are thematic.", {"changed": 0, "most": 1}
     assert loose_misfit(said, lines(5, 5, 4), [5, 5, 7, 9], row) is None

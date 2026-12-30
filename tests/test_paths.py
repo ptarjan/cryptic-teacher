@@ -400,6 +400,18 @@ SQUARE = ["...", ".#.", "..."]
 body, why = gridded(LOOSE, SQUARE)
 check("clues with no place file as loose lines", why is None and body["looseClues"] is True and len(body["offGrid"]) == 4
       and all(e["clue"] == {"lines": []} for e in body["entries"]) and pi.loose_faults(body) == [])
+# A chain of words clued at every other one (Listener 1314): its numbers are no light's, and as many lights go unclued.
+CHAIN_TEXT = "Clues are given to alternate words only in the chain. The first three letters of each are to be entered across."
+chain_lines = [{"heading": "CHAIN WORDS", "label": "701", "clue": {"text": "First"}}]
+CHAIN = {"701": ("First", None), "1-down": ("Down", "3"), "2-down": ("Again", "3")}
+CHAIN_AT = {(0, 0): 1, (0, 2): 2}
+body, why = gridded(CHAIN, SQUARE, CHAIN_AT, CHAIN_TEXT, loose=[chain_lines, chain_lines])
+check("a chain's clues are lines, each for one light and the unclued one after it", why is None and body["offGrid"] == chain_lines
+      and [e["direction"] for e in body["entries"] if e["clue"] == {"lines": []}] == ["across", "across"]
+      and pi.loose_faults(body) == [], why)
+check("a chain with a clue too many holds the page", "make 4" in gridded(
+    {**CHAIN, "703": ("Second", None)}, SQUARE, CHAIN_AT, CHAIN_TEXT,
+    loose=[[*chain_lines, {"label": "703", "clue": {"text": "Second"}}]] * 2)[1])
 check("a line too many for the lights holds the page",
       "clue lines" in gridded({**LOOSE, "unnumbered-5": ("Fifth", "3")}, SQUARE)[1])
 check("a count no light has holds it", "lengths" in gridded({**LOOSE, "unnumbered-4": ("Fourth", "4")}, SQUARE)[1])
@@ -711,6 +723,19 @@ check("a light labelled as entered backwards is turned round, its number where i
     p["squareLabels"][0]))({**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]})
       == (None, "line", {"x": 2, "y": 0}, ["1", "", ""]))
 check("a label for no light holds the page", "9-down" in file_typed_pages.label_clues(BOXED, {"9-down": "9U"}))
+
+
+def run_on(pointer, count="5"):
+    """The group a label "1-2" gives its light, over a light whose clue is `pointer`."""
+    entries = {f"{n}-down": {"number": n, "direction": "down", "length": size, "clue": {"text": text, "enumeration": count}}
+               for n, size, text in ((1, 3, "One clue"), (2, 2, pointer))}
+    file_typed_pages.link_label(entries, "1-down", "1-2")
+    return entries["1-down"].get("group")
+
+
+check("a label that runs on through a light which points back links the two", run_on("See 1 and 3") == ["1-down", "2-down"])
+check("but not one with a clue of its own, one that points elsewhere, or a count of other lights",
+      not (run_on("A clue") or run_on("See 11") or run_on("See 1", "6")))
 sloped = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "As it is", "enumeration": "4"}},
                       {"number": 2, "direction": "down", "clue": {"lines": []}}]}
 check("a clue in italics is marked over its whole text", file_typed_pages.slope_clues(sloped, ["1-across"]) is None

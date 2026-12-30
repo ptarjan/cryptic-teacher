@@ -34,6 +34,10 @@ LAST_OF_THEM = re.compile(r"\b(?:last|first|final)\s+$", re.IGNORECASE)
 #: words are formed", Listener 3409), and the count of the clues beside it ("There are 31 clues").
 SPLIT_ANSWERS = re.compile(r"\bsplits?\s+appears?\b", re.IGNORECASE)
 CLUES_SAID = re.compile(rf"\bthere\s+are\s+{COUNT}\s+clues\b", re.IGNORECASE)
+#: A chain of words of which every other one has a clue, each entered at a light ("Clues are given to alternate words only
+#: in the chain. The first four letters of each chain-word are to be entered across", Listener 1314).
+ALTERNATE = re.compile(rf"\bclues\s+are\s+given\s+(?:only\s+)?to\s+alternate\s+{LIGHTS}\b", re.IGNORECASE)
+FIRST_LETTERS = re.compile(rf"\bfirst\s+{COUNT}\s+letters\s+of\s+each\b", re.IGNORECASE)
 UNCOUNTED = "the preamble speaks of unclued lights and does not count them"
 
 
@@ -135,6 +139,15 @@ def loose_misfit(preamble, lines, sizes, altered=None):
             why = why if unclued <= 0 else None
         if why:
             return why
+    if ALTERNATE.search(text):
+        if unclued:
+            return "a chain clued at alternate words, beside a count of unclued lights"
+        unclued = len(answers)
+        # a run of two squares the page numbers and clues nowhere is no chain word's (eight in Listener 1314)
+        if part := FIRST_LETTERS.search(text):
+            sizes = [size for size in sizes if size != 2 or number(part[1]) == 2]
+            if set(sizes) - {number(part[1])}:
+                return f"a light with no clue is not the {part[1]} letters each word of the chain enters"
     if (said := lines_said(text, [line.get("heading") or "" for line in lines])) and said != {len(answers)}:
         return f"{len(answers)} clue lines, where the preamble counts {sorted(said)}"
     split = {(number(m.group(1)), number(m.group(2))) for m in SPLIT_LINES.finditer(text)}

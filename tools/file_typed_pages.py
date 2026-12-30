@@ -1790,7 +1790,23 @@ def label_clues(puzzle, labels):
         return f"held: a clue label is typed for {stray[0]}, which is no light"
     for light, label in labels.items():
         entries[light]["label"] = label
+        link_label(entries, light, label)
     return turn_lights(puzzle, turned) if turned else None
+
+
+def link_label(entries, light, label):
+    """Give the `light` of `entries` ({id: entry}) whose `label` runs on through further lights ("23-30-22", Listener
+    1398) its `group`, where each of them is one light of its number, prints no clue but a pointer back ("See 1 and 23")
+    and the lights are as long together as the clue's count."""
+    e, numbers = entries[light], re.sub(r"[RBU]\b", "", label).split("-")
+    if e.get("group") or len(numbers) < 2 or not all(map(str.isdigit, numbers)) or int(numbers[0]) != e["number"]:
+        return
+    tails = [[k for k in entries if k.split("-")[0] == n and re.match(r"See\b", entries[k]["clue"].get("text") or "")
+              and numbers[0] in re.findall(r"\d+", entries[k]["clue"]["text"])] for n in numbers[1:]]
+    if all(len(found) == 1 for found in tails):
+        group = [light, *(found[0] for found in tails)]
+        if sum(enumeration.counts(e["clue"].get("enumeration") or "")) == sum(entries[k]["length"] for k in group):
+            e["group"] = group
 
 
 def add_clues(puzzle, further):
@@ -5519,6 +5535,18 @@ def shape_values(readings):
     return {attribute: values[0] for attribute, values in readings.items()}, None
 
 
+def lay_shapes(puzzle, values):
+    """Put the attributes `values` (shape_values) on `puzzle`, those of its clues on their entries; why the page is held,
+    or None."""
+    of_clues = {"clueLabels": (label_clues, {}), "italicClues": (slope_clues, []), "alsoClued": (add_clues, {}),
+                "damagedClues": (damaged_print.lay, {})}
+    for attribute, (lay, none) in of_clues.items():
+        if why := lay(puzzle, values.get(attribute, none)):
+            return why
+    puzzle.update({attribute: value for attribute, value in values.items() if attribute not in of_clues})
+    return None
+
+
 #: The headings a page prints among its clues, typed off the page: a row a reading, two a page. `headings` is each
 #: heading with the clues under it in the page's order ("THEMATIC ACROSS: 11, 13; ACROSS: 1, 9"), filed as `clueGroups`
 #: (headed_groups), or, for headings that name zones of the grid, the text to end the preamble with, in the page's words.
@@ -6193,10 +6221,13 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
             if not why:
                 body.update(looseClues=True, offGrid=items)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
-    lights, why = one_list(rows, keys)
+    # a list of clues no light has the numbers of ("701 ...", the chain words of Listener 1314) names its lines by them
+    apart = {line.get("label") for line in (loose[0] if loose else ())} - {str(n) for n in (numbers or {}).values()}
+    lights, why = one_list(rows, [k for k in keys if k not in apart])
     if why:
         return None, why
     if lights:
+        lights.update({k: k for k in keys if k in apart})
         keys = {lights[k]: light for k, light in keys.items()}
     placed = {k: clues[light] for k, light in keys.items() if re.fullmatch(r"\d+-(?:across|down)", k)}
     rest = [k for k in keys if k not in placed]
@@ -6579,7 +6610,8 @@ def file_lists(args):
                            opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"))
         if not why and (seen_squares := marks.get(f"listener-{number}")):
             shapes["marked"], why = marked_squares(seen_squares, len(layout[min(layout)][0][0]), len(layout[min(layout)][0]))
-        return (None, why) if why else ({**puzzle, **shapes}, None)
+        why = why or lay_shapes(puzzle, shapes)
+        return (None, why) if why else (puzzle, None)
 
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
@@ -7241,12 +7273,8 @@ def main(argv=None):
             values, why = shape_values(shapes)
             if why:
                 return why
-            if why := (label_clues(puzzle, values.pop("clueLabels", {}))
-                       or slope_clues(puzzle, values.pop("italicClues", []))
-                       or add_clues(puzzle, values.pop("alsoClued", {}))
-                       or damaged_print.lay(puzzle, values.pop("damagedClues", {}))):
+            if why := lay_shapes(puzzle, values):
                 return why
-            puzzle.update(values)
         if "marks" not in cache:
             cache["marks"] = seen_marks()
         if not (marks := cache["marks"].get(pid)):

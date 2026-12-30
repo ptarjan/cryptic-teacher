@@ -1168,7 +1168,8 @@ tree.
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
 - `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
-  `clueLabels` (`{"14-across": "14R"}`, the entries' `label`), `italicClues` (`["5-across"]`, each clue's `italics`
+  `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"`, links lights that print only
+  "See 23" in a `group`), `italicClues` (`["5-across"]`, each clue's `italics`
   over its whole text), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
