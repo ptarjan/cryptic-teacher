@@ -202,6 +202,28 @@ for what, name, change, needle in (
         change(t, g)
     why = typed_boards.board_puzzle(typed, rows)[1] or ""
     check(f"holds a page with {what}", needle in why, why)
+
+
+def linked(typed, rows, label="4 & 1R", ends="6-7", count=6):
+    """The shield with one clue for two of its lights, and a light up its middle line named by the numbers at its two ends."""
+    for t, g in zip(typed.values(), rows, strict=True):
+        t["clues"].update({"4-across": clue(count), "1-across": clue(), "6-down": clue(3)})
+        t["labels"] = {"4-across": label, "6-down": ends}
+        g["numbers"] = {**g["numbers"], "6": [1, 4], "7": [1, 2]}
+        g["lights"] = {"6-down": [[1, 4], [1, 3], [1, 2]]}
+    return typed_boards.board_puzzle(typed, rows)
+
+
+body, why = linked(*copy.deepcopy(PAGES["shield"]))
+by = {f"{e['number']}-{e['direction']}": e for e in (body or {}).get("entries", ())}
+check("one clue for two lights joins them, and the R of one turns that one", why is None and by["4-across"].get("group") == ["4-across", "1-across"]
+      and by["1-across"].get("label") == "1R" and by["1-across"]["cells"][0] == {"x": 2, "y": 0} and "label" not in by["4-across"], why)
+check("a light named by the numbers at its two ends goes up the middle line", why is None and by["6-down"].get("label") == "6-7" and faults({**SOURCE, **body}) == [], why)
+for what, asked, needle in (("a linked count that is not of both lights", {"count": 3}, "has 6 cells"), ("a linked light the grid has not", {"label": "4 & 9"}, "no two lights"),
+                            ("a light named by numbers not at its ends", {"ends": "6-5"}, "two ends")):
+    why = linked(*copy.deepcopy(PAGES["shield"]), **asked)[1] or ""
+    check(f"holds a page with {what}", needle in why, why)
+check("a light goes up the middle line and no light down it", nets.steps((1, 4), (1, 3), SHIELD) and nets.steps((1, 3), (1, 4), SHIELD) is None)
 typed, rows = copy.deepcopy(PAGES["shield"])
 rows[1]["tips"] = [3, 2]
 check("holds a page whose two rows differ", "no two readings" in typed_boards.board_puzzle(typed, rows)[1])

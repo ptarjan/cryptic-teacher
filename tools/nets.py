@@ -191,12 +191,15 @@ KEYS = {"diamonds": ((), ()), "isometric": (("heights",), ()), "shield": (("stra
 
 def steps(one, two, board):
     """Whether two cells follow each other in a light by the net's own rule, or None where only a shared side says so. A light
-    on one side of a solid goes on over a step of it, and one among circles goes along the lines."""
+    on one side of a solid goes on over a step of it, one among circles goes along the lines, and one up the middle line of a
+    shield goes from point to point of the cells there: "41-39" (Listener 1690)."""
     if board.get("net") == "isometric":
         a, b = face(*one, board), face(*two, board)
         return bool(a and b) and a[0] == b[0] and abs(a[1] - b[1]) + abs(a[2] - b[2]) == 1
     if board.get("net") == "circles":
         return linked(one, two, board)
+    if board.get("net") == "shield" and one[0] == two[0] == len(board["tips"]) - 1 and one[1] - two[1] == 1 and two[1] >= board["straight"]:
+        return True
     return None
 
 

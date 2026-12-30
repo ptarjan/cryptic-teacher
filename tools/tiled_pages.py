@@ -180,6 +180,10 @@ def runs(grid, cols, rows, least, apart=()):
 
 #: A light's own name, and the R of a page whose key says it is entered backwards.
 NAMED = re.compile(r"(\d+)-(across|down)")
+#: One clue for two lights, either entered backwards: "29R & 22", its count that of both (Listener 1690).
+LINKED = re.compile(r"(\d+)\s*(R?)\.?\s*&\s*(\d+)\s*(R?)\.?")
+#: A light named by the numbers in its first square and its last: "41-39", which `lights` gives the cells of.
+FROM_TO = re.compile(r"\d+-\d+")
 
 
 def barred(clues, preamble, grid, cols, rows, labels):
@@ -204,26 +208,40 @@ def barred(clues, preamble, grid, cols, rows, labels):
         found[name] = [tuple(c) for c in cells]
         stray = [run for run in stray if not set(run) <= set(found[name])]
     bare = [u for u in grid.get("unclued") or () if not isinstance(u, str)]
+    covered = {tuple(c) for u in bare for c in u}
+    # a number may stand in a border of unclued cells, along which no light of its own goes
+    found = {name: cells for name, cells in found.items() if name in clues or not set(cells) <= covered}
     silent = {u for u in grid.get("unclued") or () if isinstance(u, str)}
     if odd := sorted(silent - set(found) | {name for name in set(found) - set(clues) - silent if len(found[name]) > 2}
                      | {name for name in clues if name not in found and name not in own} | silent & set(clues)):
         raise Held(f"these are not one light with a clue, or one typed as unclued: {odd[:6]}")
     if missing := sorted(set(own) - set(clues)):
         raise Held(f"no clue is typed for {missing[:6]}")
-    covered = {tuple(c) for u in bare for c in u}
     if left := [run[0] for run in stray if not set(run) <= covered]:
         raise Held(f"a light starts at {left[0]}, where no number is typed")
-    entries = []
+    entries, tails, turned, at_number = [], {}, set(), {tuple(at): n for n, at in (grid.get("numbers") or {}).items()}
+    for name, said in labels.items():
+        if name in found and (m := LINKED.fullmatch(said)):
+            way = NAMED.fullmatch(name)[2]
+            tails[name] = f"{m[3]}-{way}"
+            turned |= {f"{n}-{way}" for n, back in ((m[1], m[2]), (m[3], m[4])) if back}
+            if name != f"{m[1]}-{way}" or tails[name] not in found:
+                raise Held(f"light {name} is labelled {said!r}, which names no two lights of the grid")
     for name in sorted(set(clues) - set(own), key=lambda n: (NAMED.fullmatch(n)[2], int(NAMED.fullmatch(n)[1])) if NAMED.fullmatch(n) else ("", 0)):
         m = NAMED.fullmatch(name)
         if not m:
             raise Held(f"clue {name!r} names no light")
         cells, count = found[name], clues[name][1]
-        if count and total(count) != len(cells):
-            raise Held(f"light {name} has {len(cells)} cells, its count is ({count})")
-        said = labels.get(name)
-        back = said and re.fullmatch(rf"{m[1]}\s*R\.?", said)
-        entries.append(light(int(m[1]), m[2], cells[::-1] if back else cells, worded(clues[name]), **({"label": said} if back else {})))
+        long = len(cells) + len(found.get(tails.get(name), ()))
+        if count and total(count) != long:
+            raise Held(f"light {name} has {long} cells, its count is ({count})")
+        said = labels.get(name) or ""
+        back = name in turned or re.fullmatch(rf"{m[1]}\s*R\.?", said)
+        if FROM_TO.fullmatch(said) and [at_number.get(cells[0]), at_number.get(cells[-1])] != said.split("-"):
+            raise Held(f"light {name} is labelled {said!r}, and those numbers do not stand at its two ends")
+        label = f"{m[1]}R" if name in turned else said if back or FROM_TO.fullmatch(said) else None
+        entries.append(light(int(m[1]), m[2], cells[::-1] if back else cells, worded(clues[name]), **({"label": label} if label else {}),
+                             **({"group": [name, tails[name]]} if name in tails else {})))
     last = max([e["number"] for e in entries] + [int(n) for n in printed if n.isdigit()], default=0)
     for k, (name, cells) in enumerate(own.items(), last + 1):
         if clues[name][1] and total(clues[name][1]) != len(cells):
