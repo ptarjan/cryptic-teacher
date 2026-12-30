@@ -230,6 +230,7 @@ import redaction
 import style_profile
 import reprints
 import ring_lights  # startHidden
+import shared_signs  # sharedSigns
 import open_grid
 import series as series_meta
 import az_letters
@@ -2694,6 +2695,8 @@ def alteration_ops(puzzle):
     out = {**ALTERATION_OPS, "symbol": _figured(figures_as_letters(puzzle))} if digits_waived(puzzle) else ALTERATION_OPS
     if symbols_waived(puzzle) and ACCIDENTALS_STATED.search(preamble_grants.stated(puzzle)):
         out = {**out, "symbol": _accidental}
+    if (puzzle or {}).get("sharedSigns"):
+        out = {**out, "symbol": shared_signs.shares}
     if mixed_alphabet(puzzle):
         out = {**out, "translation": ALTERATION_OPS["replacement"]}
     if respelt(puzzle):
@@ -3093,9 +3096,13 @@ def lone_symbols(puzzle):
 def check_symbols(puzzle, flags):
     """check_digits for `symbols: true`, the waiver for printed keyboard symbols. Without a preamble to explain
     them, every one stands where two crossing answers both give it (Listener 532)."""
+    pid = puzzle.get("id")
+    if "sharedSigns" in puzzle:
+        flags += [("SHAPE", pid, why) for why in shared_signs.faults(puzzle)]
+        if puzzle.get("symbols") is not True:
+            flags.append(("SHAPE", pid, "sharedSigns goes with symbols: true"))
     if "symbols" not in puzzle:
         return
-    pid = puzzle.get("id")
     if puzzle["symbols"] is not True:
         flags.append(("SHAPE", pid, f"symbols is true or absent, never {puzzle['symbols']!r}"))
     elif puzzle.get("numeric") is True:

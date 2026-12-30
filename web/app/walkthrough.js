@@ -1,5 +1,5 @@
 import { S } from "./state.js";
-import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
+import { esc, escClue, hasDigits, hasFlats, hasSharedSigns, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
   // Every step is listed from the tree: each part's words and what they give, each operation's indicator and what
@@ -228,12 +228,22 @@ import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP, ownLetters } f
   // but for one whose name alone says nothing.
   export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: letterValueWords(),
     respelling: "written as the dictionary says it", translation: "put into another language",
-    symbol: hasFlats() ? "a sharp or flat sign put before one letter, changed to suit it" : hasDigits() && `written as ${hasSymbols() ? "a figure or symbol" : "figures"}` }[op] || op);
+    symbol: hasSharedSigns() ? "a printed sign for part of its own name" : hasFlats() ? "a sharp or flat sign put before one letter, changed to suit it" : hasDigits() && `written as ${hasSymbols() ? "a figure or symbol" : "figures"}` }[op] || op);
   // `lettersAsNumbers`: the numbering the preamble gives every letter.
   function letterValueWords() {
     const numbers = S.P && S.P.lettersAsNumbers;
     if (!numbers) return "each letter written as its digit";
     return `each letter written as its number in the alphabet, in ${numbers.in === "roman" ? "Roman numerals" : `base ${numbers.in}`}`;
+  }
+
+  // `sharedSigns`: which letters of the word the sign in its squares stands for. The rest of the sign's name is in the answer
+  // that crosses there, which is that clue's to give away.
+  function signSays(word, entered) {
+    const at = hasSharedSigns() ? [...entered].findIndex((c) => !/[A-Z0-9]/.test(c)) : -1;
+    if (at < 0) return "";
+    const letters = word.slice(at, word.length - (entered.length - at - 1));
+    return `. The sign <span class="gives">${esc(entered[at])}</span> stands for <span class="gives">${esc(letters)}</span>, part of ` +
+      "the sign’s name; the answer that crosses there has the rest";
   }
 
   // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
@@ -254,5 +264,5 @@ import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP, ownLetters } f
     }
     const chain = [`<span class="gives">${esc(alt.from)}</span>`];
     for (const step of alt.steps || []) chain.push(esc(alterationWords(step.op)), `<span class="gives">${esc(step.gives || ann.entered)}</span>`);
-    return `<p>Entered as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}</p>`;
+    return `<p>Entered as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}${signSays(alt.from, ann.entered)}</p>`;
   }

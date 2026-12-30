@@ -250,6 +250,7 @@ import { wholeWord } from "./blocks.js";
   export function slipNote(puz) {
     return (puz.figuresAsLetters ? ["In this grid 1 is also the letter I, and 0 the letter O; either is accepted."] : [])
       .concat(puz.respelt ? ["A stress mark or a hyphen has a square of its own here: type an apostrophe or a hyphen. Leave out the accent over a letter, and type E for a schwa (ə)."] : [])
+      .concat(puz.sharedSigns ? ["Some squares take a printed sign, such as * or &. The signs few keyboards have are keys under the grid."] : [])
       .concat((puz.alphabet || {}).some ? ["Some squares take a letter that is not in English: its key is under the grid. One that looks like an English letter is typed as that letter."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => a.number - b.number).map((e) => `${e.number} ${e.direction}`);

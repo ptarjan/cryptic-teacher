@@ -275,6 +275,7 @@ KEY_TAGS = {
         "figuresAsLetters": "symbols",
         "lettersAsNumbers": "symbols",
         "symbols": "symbols",
+        "sharedSigns": "symbols",
         "respelt": "symbols",
         "alphabet": "other-alphabet",
         "asymmetric": "asymmetric",

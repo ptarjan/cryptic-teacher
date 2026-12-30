@@ -91,6 +91,7 @@ from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definit
 import provenance
 import open_grid
 import ring_lights
+import shared_signs
 import groups
 import wordplay
 from groups import entry_id
@@ -2108,21 +2109,29 @@ def main():
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     unread = clue_reads.filed(puzzle, fill)
-    judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
-    raw = fill
-    fill, defs = split_fill({eid: v for eid, v in raw.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits. So do crossings that
     # give every such character twice (crossed_characters), whatever the preamble's words.
-    crossed = crossed_characters(puzzle, fill)
+    entered, _ = split_fill({eid: v for eid, v in fill.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
+    crossed = crossed_characters(puzzle, entered)
     if (crossed & set("0123456789")
-            or digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values())):
+            or digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in entered.values())):
         puzzle["digits"] = True
     # The same for printed symbols (`symbols: true`, source_rows.SYMBOLS_STATED).
     if not respelt(puzzle) and (    # whose hyphens and stress marks `respelt` itself allows
             crossed & set(SYMBOL_NAMES)
-            or symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v))):
+            or symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in entered.values() for c in str(v))):
         puzzle["symbols"] = True
+    # A sign whose name is split between the two answers that cross there (tools/shared_signs.py), which the solve proves.
+    unshared = []
+    if signed := shared_signs.tried(puzzle, {eid: normalise(v, digits=True, symbols=True) for eid, v in entered.items() if v},
+                                    {eid: normalise(v) for eid, v in given_froms.items()}):
+        unshared = shared_signs.faults(signed)
+        puzzle["symbols"] = puzzle["sharedSigns"] = True    # a refused fill writes neither
+    judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
+    unlaid = unshared + unlaid
+    raw = fill
+    fill, defs = split_fill({eid: v for eid, v in raw.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
     if puzzle.get("startHidden"):

@@ -113,6 +113,14 @@ answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED),
 symbol stands for. A puzzle with no preamble files it too when every symbol stands in a square two crossing answers both
 give it (Listener 532: ROMEO&JULIET across TOMCOBLEY&ALL); `apply_solution` sets it from the fill.
 
+`sharedSigns: true` beside it says a sign's name is split between the two answers that cross in its square (Listener 3556:
+RASTER as R*R across FRISKY as F*Y, ASTE and RISK). No preamble states that, so it rests on two things (`tools/shared_signs.py`):
+the preamble leaves it to the solver how answers are entered ("Solvers must deduce where and how to enter them"), and the
+solve proves it. Every such square is crossed, its two parts joined are exactly one name of the sign, no sign comes
+twice, there are at least four, and every other letter goes in plainly. `apply_solution` sets it from a fill that gives each such
+answer as entered and its word as `from`. The walkthrough says which letters the sign stands for, and the app has a key for each
+sign no keyboard has.
+
 Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`). Where a preamble tells the change in words of its own, `data/listener_counts_altered.tsv` gives a row of those words, how long a light may be for its count (`-1`, `*2/3`, `middle` of three, `fewer` for one square up to the count, `any`) and how many lights differ, all taken from the preamble (or, on a page without one, from the `solutionNote`, quoted after its page's id in brackets) and never from the differences measured, and filing checks every light against it (`source_rows.misaltered`). On the filed puzzle only a count the row's rule explains may differ from its light (`source_rows.count_waived`); any other is still refused. A count misprinted on such a page takes a `printed_count_wrong` row and one in `data/listener_misprint_solutions.tsv`: the answer, and the entry the printed solution has in the light (`file_typed_pages.rows_solved`). Where the rule leaves a light's length open, or a light it changes has no count, nothing printed shows where the light ends, so two separate readings of the bars must be the same (`file_typed_pages.altered_counts`); without such words a mismatch is a misread and is refused. A square boxed in on all four sides, in no light, is let stand where the preamble speaks of isolated cells or `tools/data/listener_boxed_eye.tsv` lists it as seen on the printed grid; a Listener's must be listed, two that adjoin a row each.
 
 A puzzle whose grid holds digits files `digits: true`: a themed one whose preamble explains them, or one with

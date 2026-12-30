@@ -35,7 +35,7 @@ import { S } from "./state.js";
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true);
-  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\\-";
+  const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\u00b6\u00b8\u2021\u00f7\\-";
   // `respelt`: answers go in as the dictionary says them, so a square may hold the stress mark (an apostrophe) or a hyphen:
   // RESPELT_MARKS in tools/source_rows.py. An accent typed over a letter goes, and a schwa is E.
   export const hasMarks = () => !!(S.P && S.P.respelt);
@@ -58,7 +58,9 @@ import { S } from "./state.js";
   const MIXED = { russian: { letters: "\u0411\u0413\u0414\u0416\u0417\u0418\u0419\u041b\u041f\u0424\u0426\u0427\u0428\u0429\u042a\u042b\u042c\u042d\u042e\u042f",
     latin: ["\u0410\u0412\u0415\u0401\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0423\u0425", "ABEEKMHOPCTYX"] } };
   const mixed = () => MIXED[((S.P && S.P.alphabet) || {}).some];
-  export const alphabetKeys = () => (mixed() ? [...mixed().letters] : []);
+  // `sharedSigns`: the signs of SYMBOL_CLASS that no keyboard has, a key each.
+  export const hasSharedSigns = () => !!(S.P && S.P.sharedSigns);
+  export const alphabetKeys = () => (mixed() ? [...mixed().letters] : hasSharedSigns() ? [..."\u00b6\u00b8\u2021\u00f7"] : []);
   const asPrinted = (s) => [...(s || "").normalize("NFC").toUpperCase()]
     .map((c) => mixed().latin[1][mixed().latin[0].indexOf(c)] || c).join("");
   // The letters of a text written in another alphabet's capitals, "" for any other: a hint's pieces and answer in such a

@@ -24,6 +24,7 @@ import full_squares
 import open_grid
 import paper_notes
 import preamble_grants
+import shared_signs
 import groups
 import known_grids
 import puzzle_paths
@@ -32,6 +33,7 @@ from fetch_puzzle import resolve_puzzle
 from puzzle_io import read_puzzle_view
 import groups
 from groups import entry_id
+import source_rows
 from provenance import model_partial, partial_lights, printed_answers
 
 
@@ -129,6 +131,11 @@ def preamble_lines(puzzle):
         lists = {i.rpartition("-")[2] for i in held}
         which = f" ({lists.pop()} clues)" if len(lists) == 1 and len(held) < len(entries) else ""
         out += [f"What to give for each clue that belongs as a whole to another light{which}: {definitions.misplaced_owed(puzzle)}.", ""]
+    if shared_signs.entering_left(puzzle):
+        out += ["The preamble leaves how answers are entered to you. Where a square turns out to hold a printed sign (one of "
+                f"{' '.join(source_rows.SYMBOL_NAMES)}), give the squares as the answer and the word beside it: "
+                '{"answer": "RE#ED", "from": "REHASHED", "definition": ...}. A sign may stand for its whole name in each answer, '
+                "or have its name split between the two answers that cross there.", ""]
     if isinstance(own := puzzle.get("alphabet"), dict):
         out += [f"Some answers go into the grid translated into {own['some'].capitalize()}, in its own capitals, and their lights are as long as the "
                 "translation. Where such a light crosses an English one the square holds a letter that looks the same in both "

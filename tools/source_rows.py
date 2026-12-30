@@ -326,8 +326,9 @@ SYMBOL_NAMES = {
     "£": ("POUND",), "€": ("EURO",), "$": ("DOLLAR",), ":": ("COLON",), ";": ("SEMICOLON",),
     "@": ("AT",), ",": ("COMMA",), ".": ("DOT", "STOP", "POINT", "PERIOD"), "?": ("QUERY",),
     "~": ("TILDE",), "^": ("CARET",), "&": ("AND", "AMPERSAND"), "-": ("MINUS", "DASH", "HYPHEN"),
-    "+": ("PLUS",), "%": ("PERCENT",), "*": ("STAR", "ASTERISK"), "=": ("EQUALS",),
-    "\u266d": ("FLAT",),
+    "+": ("PLUS",), "%": ("PERCENT",), "*": ("STAR", "ASTERISK"), "=": ("EQUALS", "EQUAL"),
+    "\u266d": ("FLAT",), "\u00b6": ("PARAGRAPH", "PILCROW"), "\u00b8": ("CEDILLA",),
+    "\u2021": ("DIESIS", "DOUBLEDAGGER"), "\u00f7": ("OBELUS",),
 }
 
 #: A preamble that puts a sharp or flat sign, in a square of its own, before one letter of each answer (Listener 2672).

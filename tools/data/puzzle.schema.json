@@ -911,6 +911,10 @@
    "description": "The preamble waiver for printed keyboard symbols: a themed puzzle whose preamble (kept verbatim) says squares hold them, or one with no preamble whose crossing answers both give each symbol (Listener 532). Solutions may then hold the characters of fetch_puzzle.SYMBOL_NAMES beside A-Z; app.js takes them into the squares. Needs a solution with a symbol, and the preamble or those crossings (puzzle_integrity.check_symbols).",
    "const": true
   },
+  "sharedSigns": {
+   "description": "Beside `symbols`: a square's sign stands for part of its name in each of the two answers that cross there (Listener 3556: RASTER as R*R across FRISKY as F*Y). No preamble says so; one that leaves how answers are entered to the solver, and the whole solve, prove it (tools/shared_signs.py). tools/apply_solution.py sets it.",
+   "const": true
+  },
   "alphabet": {
    "description": "The alphabet the answers are written in where it is not A-Z: Listener 508 ('Greek') is solved in Greek capitals, without accents. Solutions then hold that alphabet's letters only (source_rows.ALPHABETS, grid_alphabet), and app.js takes them from a keyboard set to it, or from Latin letters as it maps them. Not beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (puzzle_integrity.check_alphabet). `{\"some\": \"russian\", \"words\": ...}` is a puzzle some of whose answers are entered in translation (Listener 3126), `words` the title's or the preamble's own that say so: squares hold A-Z and the letters of that alphabet that look like none of them (az_letters.MIXED), and each such entry has an `alteration` with the step `translation`.",
    "anyOf": [

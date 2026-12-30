@@ -403,4 +403,8 @@ STANDS = {
     # which only typed pages file. So no read or join changes. The keys named are those the results stand under.
     "35d932c78acb4a21": "2ea2debeb2cb76e5",  # the readKey: laptop_ocr.read_key, warm_first
     "2409fc20a419ad07": "2cdf9c5c816153df",  # file_gale_listener's join_key
+    # Four more signs (SYMBOL_NAMES) and sharedSigns: asked only of a puzzle with symbols true, which a solve's fill files,
+    # never a page's own reading. So no read or join changes. The keys named are those the results stand under.
+    "044cea7759055c0e": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
+    "dfc421c9cf743b24": "ac4681181d1a9888",  # file_gale_listener's join_key
 }
