@@ -21,6 +21,7 @@ import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 # drawn, and only the generator knows which clue that was.
 from make_og_card import alt_text as card_alt
 from source_rows import words_counted
+import cube  # the clues of a Through list
 import groups  # item_entry(): a shared head's further clues
 import lettered  # a light's name where the page prints letters
 from groups import entry_id
@@ -561,6 +562,8 @@ def clue_list(label, entries, puz, blog_note):
     for e in entries:
         if lettered.names(e.get("label")) and "squareLabels" in puz and "numberedParts" not in puz:  # its number is ours, printed nowhere
             e = {**e, "lineName": f"{e['label']} {e['direction']}"}
+        elif cube.THROUGH.fullmatch(e.get("label") or ""):
+            e = {**e, "lineName": e["label"]}
         out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))
         # a light that heads more than one printed clue lists the others straight after it
         out.extend(clue_html(groups.item_entry(e, k), blog_note=blog_note, pid=puz["id"], puz=puz,
@@ -638,7 +641,8 @@ def puzzle_page(puz, meta, prev_p, next_p):
         *source_line(puz),
         *([blog_only_note(puz, entries)] if blog_only else []),
         *clue_list("Across", across, puz, not blog_only),
-        *clue_list("Down", down, puz, not blog_only),
+        *clue_list("Down", [e for e in down if cube.way_of(puz, e) == "down"], puz, not blog_only),
+        *(clue_list("Through", through, puz, not blog_only) if (through := [e for e in down if cube.way_of(puz, e) == "through"]) else []),
         *line_list(puz, not blog_only),
         *([f'<nav class="s-pager">{" ".join(nav)}</nav>'] if nav else []),
         "</main>",

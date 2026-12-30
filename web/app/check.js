@@ -9,6 +9,8 @@ import { nuxAdvance } from "./newcomer.js";
 import { paperHides } from "./paper.js";
 import { currentLight, forEachCell, rightIn } from "./model.js";
 import { cellAt, currentEntry } from "./select.js";
+import { copyOver } from "./cube.js";
+import { cellConfirmed } from "./typing.js";
 import { ANSWER_RUNG, showHint } from "./steps.js";
 import {
   boughtRungs, chargedNow, chargeLetter, clueLetters, fillCosts, giveStep, letterOffered, letterTargets, payPiece,
@@ -162,6 +164,7 @@ import { refreshAll } from "./open.js";
   function revealCell(c, letters) {
     c.letter = c.full && c.full.slip && letters ? letters : c.sol;
     c.wrong = false; c.revealed = true;
+    copyOver(c, cellConfirmed);
   }
 
   // Reveal one letter, at any hint level. It does not advance the ladder, but it counts against the score.

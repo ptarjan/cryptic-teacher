@@ -1,6 +1,7 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
 import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, squareAt } from "./entry.js";
+import { wayOf } from "./cube.js";
 import { refreshAll } from "./open.js";
 
   export function forEachCell(fn) {
@@ -32,10 +33,11 @@ import { refreshAll } from "./open.js";
         const c = S.cells[y][x];
         // A square two answers of one direction share (sharedLights) lists them both; sharedPick in select.js says
         // which it means.
-        if (c[e.direction] && c[e.direction] !== entryId(e)) {
+        const way = wayOf(e);
+        if (c[way] && c[way] !== entryId(e)) {
           c.shares = c.shares || {};
-          (c.shares[e.direction] = c.shares[e.direction] || [c[e.direction]]).push(entryId(e));
-        } else c[e.direction] = entryId(e);
+          (c.shares[way] = c.shares[way] || [c[way]]).push(entryId(e));
+        } else c[way] = entryId(e);
         if (i === 0) c.num = c.num || e.number;
         if (e.solution) c.sol = partOf(e, i);
       }

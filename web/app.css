@@ -595,6 +595,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   stroke: var(--cellfg); stroke-width: 1px;
 }
 .cell.sel .stroke { stroke: #1a1a1a; }
+/* A bar between a square and the one behind it in the next layer of a cube (`throughBars`). */
+.cell .stroke.through-bar { stroke-width: 3px; }
+/* The square that meets the cursor's when a net is folded (`edgesMatch`). */
+.cell.twin { outline: 2px dashed var(--cellfg); outline-offset: -3px; }
 /* Two letters in a square the page prints split in halves, the first in the half on the left or the upper one. */
 .cell .letter[class*="halves-"] { position: absolute; inset: 0; font-size: calc(var(--cellsize) * .36); line-height: 1; }
 .cell .letter[class*="halves-"] b { position: absolute; }
@@ -1464,6 +1468,7 @@ html.ct-nopush #btn-notify { display: none; }
   .cell.own-block.sel { background: var(--blockfill); }
   .box-room:focus { outline: 0; }
   .cell.sel .stroke { stroke: var(--cellfg); }
+  .cell.twin { outline: 0; }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
   .cell.walk-point { outline: 0; box-shadow: none; }
   /* The finished picture prints with its caption while it is on the screen. */

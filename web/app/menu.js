@@ -7,6 +7,7 @@ import { saveState } from "./progress.js";
 import { endPaper, paperHides, togglePaper, verifyPaper } from "./paper.js";
 import { currentLight } from "./model.js";
 import { gridEntry } from "./select.js";
+import { copyOver } from "./cube.js";
 import { addLetter, clearCell, typeLetter } from "./typing.js";
 import { entryCells } from "./check.js";
 import { refreshAll } from "./open.js";
@@ -58,7 +59,7 @@ import { refreshAll } from "./open.js";
       if (light) light.forEach(clearCell);
       if (light) { refreshAll(); saveState(); }
       if (!e) return;
-      entryCells(e).forEach((c) => { if (!c.printed) { c.letter = ""; c.wrong = false; c.revealed = false; } });
+      entryCells(e).forEach((c) => { if (!c.printed) { c.letter = ""; c.wrong = false; c.revealed = false; copyOver(c); } });
       refreshAll(); saveState();
     };
   }

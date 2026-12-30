@@ -215,6 +215,7 @@ import enumeration
 import errata
 import full_squares
 import grid_halfturn
+import cube  # solid
 import grid_parts  # numberedParts
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
@@ -1319,8 +1320,8 @@ def parts_faults(puzzle):
     """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none,
     and with the lists it has for each (grid_parts). The clue lines named by those are loose_faults'."""
     if "numberedParts" not in puzzle:
-        return []
-    return grid_parts.faults(puzzle, light_cells(grid_of(puzzle))) or grid_parts.list_faults(puzzle)
+        return grid_parts.faults(puzzle, {})
+    return grid_parts.faults(puzzle, light_cells(rows := grid_of(puzzle)), rows) or grid_parts.list_faults(puzzle)
 
 
 def note_faults(puzzle):
@@ -1570,7 +1571,7 @@ def check_paths(puzzle, flags):
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
-    apart = apart or (puzzle.get("board") or {}).get("net") == "dome"   # its radii are named, the squares under it numbered
+    apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle)   # its radii are named, the squares under it numbered; a cube's through lights are
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     if len({x for x in labels if x}) != len([x for x in labels if x]):
@@ -1595,14 +1596,14 @@ def check_paths(puzzle, flags):
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
                 ringed = (puzzle.get("board") or {}).get("shape") in ("round", "tiles")  # its steps are board_faults'
                 # a light round its number is judged whole (ring_lights.light_faults)
-                for (x, y), (u, v) in zip(squares, squares[1:]) if not ringed and "startHidden" not in puzzle else ():
+                for (x, y), (u, v) in zip(squares, squares[1:]) if not (ringed or "startHidden" in puzzle or cube.layered(puzzle)) else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
                         continue
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
-            if unprinted or e.get("unnumbered") or "openGrid" in puzzle:
-                continue  # an openGrid's entries are its rows, counted down the page: open_grid.faults has them
+            if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle):
+                continue  # the lights of a cube's layers are cube.layer_faults'; an openGrid's entries are its rows, counted down the page: open_grid.faults has them
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).

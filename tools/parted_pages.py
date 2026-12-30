@@ -27,7 +27,16 @@ Every reader types the page's files alike:
                   "unclued 18A left, F 2": lights the page prints no clue for, by their labels; "unclued 2": that many of
                   those that share a name have none, and the page does not say which (no line then has "answers").
                   "unclued unnumbered": the lights whose first square prints no number have no clue (with "clues listed").
+                  "solid net": the diagrams are the six faces of a cube laid out flat, and "edges match": the preamble has the
+                  squares either side of each edge of the folded cube hold the same. "| some" after a name: a part that prints
+                  a number in a few squares.
+                  "solid layers": the diagrams are the layers of a cube in order, and lights run through them too
+                  (layered_page). No "clues" line then; "shut 2 0" is a thick side between the square in row 2, column 0 of the
+                  .grid (from 0) and the like square of the next layer, a line each; "unclued 9 Down, 2 Through" lights whose
+                  number is printed and has no clue; "idle 14" how many runs of three squares or more the page gives neither a
+                  number nor a clue.
     <id>.txt      the clues at printed numbers, "A 7 the clue (5)", or none
+                  Of a cube's layers, "A 7", "D 7" and, under "# THROUGH", "T 7 the clue (5)", each list in the page's order
     <id>.loose    the others, "- [A] the clue", "- [7] the clue (5)", under "# Across", "# Down", "# GROUP A: Down"
 The layers of a solid (`openGrid` of way "block", a row of listener_open_eye.tsv, filed by --lists) are typed as parts too, as
 listener-<n>.<reader>.parts beside that route's files, with no "clues" line.
@@ -37,10 +46,12 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import cube
 import enumeration
 import grid_parts
+import groups
 
-PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|open bars))*)")
+PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
 CLUES = ("shared", "split", "each", "listed", "in order", "loose", "not entered")
 #: A light's name in the list of its own diagram: its number, "A" or "D" where the list says the way, "R" for reversed.
 LISTED = re.compile(r"(\d+)([AD]?)(R?)")
@@ -50,13 +61,13 @@ BETWEEN = re.compile(r"\s+:\s+")
 
 def read_parts(path):
     """What a reader's <id>.parts says: ({"parts", "white", "clues", "unclued" (a count, or labels), "unnumbered"}, None), or (None, why)."""
-    out = {"parts": [], "white": False, "clues": None, "unclued": [], "unnumbered": False}
+    out = {"parts": [], "white": False, "clues": None, "unclued": [], "unnumbered": False, "keys": {}, "shut": set(), "idle": 0}
     for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
         if m := PART.fullmatch(line):
             x, y, cols, rows = map(int, m.groups()[:4])
             marks = {w.strip() for w in m[6].split("|")} - {""}
             out["parts"].append({"name": m[5], "x": x, "y": y, "cols": cols, "rows": rows,
-                                 **({"prints": "names"} if "names" in marks else {"prints": "nothing"} if "nothing" in marks else {}),
+                                 **next(({"prints": what} for what in ("names", "nothing", "some") if what in marks), {}),
                                  **({"openBars": True} if "open bars" in marks else {})})
         elif line == "paper white":
             out["white"] = True
@@ -64,11 +75,21 @@ def read_parts(path):
             out["clues"] = line[6:]
         elif line == "unclued unnumbered":
             out["unnumbered"] = True
+        elif line in ("solid layers", "solid net") and "solid" not in out["keys"]:
+            out["keys"]["solid"] = line[6:]
+        elif line == "edges match":
+            out["keys"]["edgesMatch"] = True
+        elif m := re.fullmatch(r"shut (\d+) (\d+)", line):
+            out["shut"].add((int(m[1]), int(m[2])))
+        elif (m := re.fullmatch(r"idle (\d+)", line)) and not out["idle"]:
+            out["idle"] = int(m[1])
         elif line.startswith("unclued ") and not out["unclued"]:
             said = line[8:].strip()
             out["unclued"] = int(said) if said.isdigit() else [name.strip() for name in said.split(",")]
         else:
             return None, f"no line of a .parts file: {line[:60]!r}"
+    if (out["shut"] or out["idle"]) and out["keys"].get("solid") != "layers":
+        return None, "a thick side (\"shut\") or idle runs, and no \"solid layers\""
     return (out, None) if out["parts"] else (None, "a .parts file with no part")
 
 
@@ -121,7 +142,11 @@ def frame(rows, names, told):
     if lit := [(y, x) for y in range(high) for x in range(wide) if rows[y][x] != "#" and (y, x) not in held]:
         return None, f"the square {lit[0]} is in no part"
     paper = ["".join("o" if told["white"] and (y, x) not in held else "." for x in range(wide)) for y in range(high)]
-    return {"numberedParts": told["parts"], "squareLabels": [[names.get((y, x), "") for x in range(wide)] for y in range(high)],
+    if off := sorted(at for at in told["shut"] if at not in held):
+        return None, f"a thick side at {off[0]}, which is in no layer"
+    return {"numberedParts": told["parts"], **told["keys"],
+            **({cube.SHUT: ["".join("t" if (y, x) in told["shut"] else "." for x in range(wide)) for y in range(high)]} if told["shut"] else {}),
+            "squareLabels": [[names.get((y, x), "") for x in range(wide)] for y in range(high)],
             **({"blank": paper} if any("o" in row for row in paper) else {})}, None
 
 
@@ -283,10 +308,73 @@ def lay_ordered(lines, told, called, size):
     return [dict(line) for line in lines], None
 
 
-def parted_page(fgl, laid, loose, told, rows, names, preamble):
+def layered_page(fgl, laid, told, rows, names, preamble, called):
+    """(the unsolved puzzle, {the lights told unclued}, None) of a page that is the layers of a cube, or (None, (), why). Its clues
+    name lights by number and list, and each is on the whole run from that number. `called`: {"46-down": "2 Through"}, the through
+    clues as typed_forms.read_clues has them, under numbers of ours after the last printed one. A run of two squares that no
+    clue names is no light, and as many longer ones as "idle" says."""
+    keys, why = frame(rows, names, told)
+    if why:
+        return None, (), why
+    parts = told["parts"]
+    if len({(p["cols"], p["rows"]) for p in parts}) != 1:
+        return None, (), "the layers are not all of one size"
+    lights, numbers = cube.layer_lights(rows, parts, told["shut"]), numbers_in(told, names)
+    said = cube.sequence(parts, numbers)
+    if said != list(range(1, len(said) + 1)):
+        return None, (), "the numbers do not run 1, 2, 3 ... on over the layers"
+    if stray := sorted(numbers[at] for at in set(numbers) - {at for _, at in lights}):
+        return None, (), f"{stray[0]} is printed where no light starts"
+    at = {(numbers[start], way): start for way, start in lights if start in numbers}
+    through = {key: int(m[1]) for key, name in called.items() if (m := cube.THROUGH.fullmatch(name))}
+    clued = {(through[key], "through") if key in through else (int(key.split("-")[0]), key.split("-")[1]): clue
+             for key, clue in laid["clues"].items()}
+    if clue := next((c for c in clued.values() if c.get("group")), None):
+        return None, (), f"linked clues {clue['group']}"
+    bare = set()
+    for name in told["unclued"] if isinstance(told["unclued"], list) else [f"{told['unclued']} lights"]:
+        m = re.fullmatch(r"(\d+) (Across|Down|Through)", name)
+        if not m or (key := (int(m[1]), m[2].lower())) not in at or key in clued:
+            return None, (), f"told unclued, and no light without a clue: {name}"
+        bare.add(key)
+    if odd := sorted(set(clued) - set(at)):
+        return None, (), f"no light {odd[0][1]} starts at {odd[0][0]}"
+    size = {(n, way): len(lights[way, start]) for (n, way), start in at.items()}
+    if wrong := [f"{n} {way} counts {k}, its light has {size[n, way]}" for (n, way), clue in clued.items()
+                 if (k := counted(clue)) and k != size[n, way]]:
+        return None, (), "; ".join(wrong[:3])
+    named = {(way, at[n, way]) for n, way in (*clued, *bare)}
+    idle = [f"{way} from row {start[0]}, column {start[1]}" for (way, start), run in lights.items() if len(run) > 2 and (way, start) not in named]
+    if len(idle) != told["idle"]:
+        return None, (), f"{len(idle)} runs of three squares or more have no clue, and {told['idle']} are told idle: {'; '.join(idle[:3])}"
+    ours = {n: int(key.split("-")[0]) for key, n in through.items()}
+    for n in sorted(n for n, way in bare if way == "through"):
+        ours[n] = max([len(said), *ours.values()]) + 1
+    entries = []
+    for n, way in (*clued, *bare):
+        run, deep, clue = lights[way, at[n, way]], way == "through", clued.get((n, way))
+        squares = [{"x": x, "y": y} for y, x in run]
+        entries.append({"number": ours[n] if deep else n, "direction": "down" if deep else way,
+                        **({"label": f"{n} Through"} if deep else {}), "position": dict(squares[0]), "length": len(run),
+                        **({"cells": squares} if deep else {}),
+                        "clue": {k: v for k, v in clue.items() if k in ("text", "enumeration", "asPrinted") and v} if clue else {"missing": True},
+                        "solution": None})
+    entries.sort(key=lambda e: (e["direction"], e["number"]))
+    built = fgl.build({**laid, "clues": {}}, rows)
+    puzzle = {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **keys, "lightPaths": "line", "entries": entries}
+    if preamble:
+        puzzle["preamble"] = preamble
+    return puzzle, {groups.entry_id(e) for e in entries if "missing" in e["clue"]}, None
+
+
+def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page of several diagrams, or (None, (), why). `laid`: the
-    reading, its "clues" the typed ones by printed light; `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
+    reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
     import reconstruct_grid as rg
+    if told["keys"].get("solid") == "layers":
+        if loose:
+            return None, (), "loose lines on the layers of a cube, whose clues are typed by number"
+        return layered_page(fgl, laid, told, rows, names, preamble, called or {})
     if not told["clues"]:
         return None, (), "the .parts does not say how the clues are shared out (\"clues ...\")"
     if grouped := sorted(k for k, c in laid["clues"].items() if c.get("group")):
@@ -311,7 +399,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble):
     for (_, way), cells in every.items():
         part = (grid_parts.over(shape, cells) or [{}])[0]
         name = grid_parts.own_name(names.get(cells[0], ""), way)
-        if len(cells) == 2 and part.get("prints") != "nothing" and not (
+        if len(cells) == 2 and part.get("prints") not in ("nothing", "some") and not (
                 {(part.get("name"), name, way), (part.get("name"), name, None)} & shorts if listed else (name, way) in clued):
             runs.append((way, cells))
     lights = rg.light_cells(rg.shut(rows, runs))

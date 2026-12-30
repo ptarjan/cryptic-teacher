@@ -352,7 +352,7 @@ NUMBERED_IN = re.compile(
 #: closes ("(2 Hen. IV)").
 PAGE_TEXT = re.compile(r"\bcr\w{4,8}d\W{1,3}(?:page|p)\W{0,2}\d"
                        r"|\bpuzzle\s+no\W{0,2}\s*\d"
-                       r"|\bsolution\s+(?:to|of)\s+(?:\S+\s+){0,4}(?:puzzle|competition)\b"
+                       r"|(?<!used in the )\bsolution\s+(?:to|of)\s+(?:\S+\s+){0,4}(?:puzzle|competition)\b"
                        r"|(?-i:\(\s*\d{1,2}(?:\s?[,.;:\-]\s?\d{1,2})*(?:\)[.,;:]?|\.)?\s+(?:_|[A-Z])(?![^()]*\)))",
                        re.IGNORECASE)
 

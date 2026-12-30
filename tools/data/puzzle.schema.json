@@ -431,7 +431,7 @@
      "y": {"type": "integer", "minimum": 0},
      "cols": {"type": "integer", "minimum": 1},
      "rows": {"type": "integer", "minimum": 1},
-     "prints": {"enum": ["names", "nothing"]},
+     "prints": {"enum": ["names", "nothing", "some"]},
      "openBars": {"const": true},
      "clued": {
       "description": "The page prints a list for the part's rows and one for its columns, whose headings name it (\"I: Across\"): each clues some of them, in the order they stand in, and does not say which have no clue (Listener 3172; tools/grid_parts.py ordered_lists).",
@@ -439,6 +439,20 @@
      }
     }
    }
+  },
+  "solid": {
+   "description": "The diagrams of `numberedParts` are a cube: its `layers` in order, one numbering running on over them and lights running through from a square to the like square of the next, or a `net`, its six faces laid out flat, which folds along the sides where one lies next to another (tools/cube.py).",
+   "enum": ["layers", "net"]
+  },
+  "throughBars": {
+   "description": "On a `solid` of layers, the thick sides that stop a light running through: a string per row, `t` for a square with one between it and the like square of the next layer, `.` for any other.",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "string", "pattern": "^[t.]+$"}
+  },
+  "edgesMatch": {
+   "description": "On a `solid` that is a net, the page has the squares either side of each edge of the folded cube hold the same, as its preamble says. Which squares those are is worked out from how the parts lie (tools/cube.py meetings); black ones are left out.",
+   "const": true
   },
   "oneSquareLights": {
    "description": "Some lights are a single square, shut on both sides, that the page numbers and clues (Listener 1269, whose answers lose their repeated letters). `squareLabels` has every printed number (tools/puzzle_integrity.py lone_faults).",

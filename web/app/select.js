@@ -4,6 +4,7 @@ import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
 import { entryId, goesRound, squareAt, squaresRound, walkOf } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
 import { partSquares } from "./parts.js";
+import { layerOn, nextWay, wayOf, waysAt } from "./cube.js";
 import { syncCursor } from "./grid.js";
 import { cellConfirmed, focusKbd, keepKbd, movePage } from "./typing.js";
 import { entryCells } from "./check.js";
@@ -17,7 +18,7 @@ import { refreshAll } from "./open.js";
   export function gridEntry() {
     const c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
     if (!c) return null;
-    const dir = c[S.cur.dir] ? S.cur.dir : (S.cur.dir === "across" ? "down" : "across");
+    const dir = waysAt(c, S.cur.dir)[0];
     let id = c[dir];
     const all = c.shares && c.shares[dir];
     if (all) id = sharedPick(all, sharedKeep, (i) => !S.P.startHidden && S.byId[i].position.x === c.x && S.byId[i].position.y === c.y);
@@ -197,6 +198,9 @@ import { refreshAll } from "./open.js";
     if (confirmTimer) { clearTimeout(confirmTimer); confirmTimer = null; }
   });
 
+  // The way a second tap on square c, or Enter there, turns to; undefined where its lights run one way.
+  export const otherWay = (c) => (rightOrDown() ? (S.cur.dir === "across" ? "down" : "across") : nextWay(c, S.cur.dir));
+
   // Every tap on the grid brings the clue into view, including one on the entry already selected: 1-across is
   // selected before you touch anything. placeHintPanel does nothing when the panel is already in view.
   export function onCellClick(c) {
@@ -205,8 +209,8 @@ import { refreshAll } from "./open.js";
     if (!S.jigsaw) S.pick = null;
     const from = { ...S.cur };
     if (S.cur.x === c.x && S.cur.y === c.y) {
-      const other = S.cur.dir === "across" ? "down" : "across";
-      if (c[other] || rightOrDown()) S.cur.dir = other;
+      const other = otherWay(c);
+      if (other) S.cur.dir = other;
       // Listed paths of one direction cross each other: a second tap takes the next of those through the square.
       else if (S.P.lightPaths && c.shares && c.shares[S.cur.dir]) {
         const all = c.shares[S.cur.dir];
@@ -214,7 +218,7 @@ import { refreshAll } from "./open.js";
       }
     } else {
       S.cur.x = c.x; S.cur.y = c.y;
-      if (!c[S.cur.dir] && !rightOrDown()) S.cur.dir = c.across ? "across" : "down";
+      if (!c[S.cur.dir] && !rightOrDown()) S.cur.dir = waysAt(c, "across")[0] || "down";
       noteTurn(from);
     }
     // Picking a square picks a clue and does not raise the keyboard, which would cover the question the ladder
@@ -359,7 +363,7 @@ import { refreshAll } from "./open.js";
     S.leadPick = e.vid || null;
     if (!S.jigsaw) S.pick = null;
     sharedKeep = e.vid ? e.base : entryId(e);
-    S.cur.dir = e.direction;
+    S.cur.dir = wayOf(e);
     if (jumpToStart || e.whole || !cellInEntry(S.cur.x, S.cur.y, e)) {
       // jump to first empty cell of the entry, else its start
       standOn(e, Math.max(0, walkCells(e).findIndex((c) => !c.letter)));
@@ -376,7 +380,7 @@ import { refreshAll } from "./open.js";
     (e.direction === "across" && y === e.position.y && x >= e.position.x && x < e.position.x + e.length) ||
     (e.direction === "down" && x === e.position.x && y >= e.position.y && y < e.position.y + e.length));
   // A square two lights cross on. Two listed paths cross in one direction, which `shares` holds.
-  export const crossed = (c) => !!(c.across && c.down) || !!(S.P.lightPaths && c.shares);
+  export const crossed = (c) => waysAt(c).length > 1 || !!(S.P.lightPaths && c.shares);
   // A listed light may come to one square twice, so where the cursor last stood along it is kept.
   let walked = 0;
   function indexIn(e) {
@@ -427,8 +431,15 @@ import { refreshAll } from "./open.js";
     const c = S.cells[y][x];
     const wantDir = dx !== 0 ? "across" : "down";
     if (c[wantDir] || rightOrDown()) S.cur.dir = wantDir;
-    else S.cur.dir = c.across ? "across" : "down";
+    else S.cur.dir = waysAt(c, "across")[0] || "down";
     noteTurn(from);
+  }
+  // The same square of the next layer of a cube, or of the one before, facing through where a light runs that way.
+  export function moveThrough(delta) {
+    const c = layerOn(S.cur.x, S.cur.y, delta);
+    if (!c) return;
+    S.cur.x = c.x; S.cur.y = c.y;
+    if (c.through) S.cur.dir = "through"; else if (!c[S.cur.dir]) S.cur.dir = waysAt(c, "across")[0] || "down";
   }
 
   // After typing, land on the next square that still needs a letter, or step one square if everything ahead is

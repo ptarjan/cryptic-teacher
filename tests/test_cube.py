@@ -1,0 +1,314 @@
+"""A grid in parts that is a cube (`solid`, tools/cube.py): made-up layers with lights through them, filed from two readers' typing,
+checked, solved and told to a solver; and made-up nets of six faces."""
+import _path  # puts tools/ on sys.path
+
+import copy
+import json
+import os
+import tempfile
+
+HOME = tempfile.TemporaryDirectory()  # stands in for the media disk, before downloads reads where it is
+os.environ["CT_DOWNLOADS"] = HOME.name + "/cryptic-setter-data"
+os.environ["CT_DESKTOP_MEDIA_COPY"] = ""
+
+import _calls
+import apply_solution
+import cube
+import file_archive_org_puzzles as fa
+import file_held_copies as held
+import file_typed_pages as typed
+import gale_listener as gl
+import grid_parts
+import grids_apart
+import page_puzzle
+import puzzle_integrity
+import puzzle_schema
+import puzzle_tags
+import reconstruct_grid
+import solve_packet
+import typed_forms
+
+PID = "listener-9001"
+GRID = "...#...#...\n" * 3
+#: Nine squares of the front layer start a through light, so each has a number; the other two layers print five each.
+AT = {(j, i): 3 * j + i + 1 for j in range(3) for i in range(3)} | {
+    (j, 4 * z + i): 5 * z + k for z in (1, 2) for k, (j, i) in enumerate(((0, 0), (0, 1), (0, 2), (1, 0), (2, 0)), 5)}
+LISTS = {"A": (1, 4, 7, 10, 13, 14, 15, 18, 19), "D": (1, 2, 3, 10, 11, 12, 15, 16, 17), "T": tuple(range(1, 10))}
+WORDS = ("river stone cloud paper light table music bread glass horse train plant world night heart dream sugar water field house "
+         "queen earth chair spoon tiger lemon piano").split()
+PARTS = "part 0 0 3 3 Top\npart 4 0 3 3 Middle\npart 8 0 3 3 Bottom\npaper white\nsolid layers\n"
+CLUES = {(way, n): f"The {word} by the old road (3)" for word, (way, n) in zip(WORDS, ((way, n) for way, ns in LISTS.items() for n in ns))}
+
+
+def lines(clues=None, heads=("# ACROSS", "# DOWN", "# THROUGH")):
+    clues = CLUES if clues is None else clues
+    return "".join((f"{head}\n" if head else "") + "".join(f"{w} {n} {text}\n" for (w, n), text in clues.items() if w == way)
+                   for way, head in zip("ADT", heads))
+
+
+def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The squares are the layers of a cube.", look=None):
+    """(the filer's word, the puzzle or None) of a page that two readers type so; `look` the clues a closer look read."""
+    folder = folder / str(len(list(folder.iterdir())))
+    (folder / "store").mkdir(parents=True)
+    patch.setattr(gl, "STORE", folder / "store")
+    reading = {"id": PID, "number": 9001, "series": "listener", "date": "2026-12-24", "name": "Listener crossword No 9,001: Made up", "clues": {},
+               "source": {"publisher": "The Listener", "retrievedFrom": "gale", "file": "", "url": "https://go.gale.com/ps/i.do?id=x"}}
+    (gl.STORE / f"{PID}.json").write_text(json.dumps(reading))
+    (gl.STORE / gl.LEDGER).write_text(json.dumps({"sha": "a", "file": "a.pdf", "number": 9001, "why": None}) + "\n")
+    files = {"txt": lines() if txt is None else txt, "grid": grid, "parts": parts, "note.txt": f"title: Made up\npreamble: {preamble}\n",
+             "numbers": "".join(f"{n} {y} {x}\n" for (y, x), n in at.items())}
+    for reader in ("one", "two"):
+        (folder / "typed" / reader).mkdir(parents=True)
+        for end, text in files.items():
+            (folder / "typed" / reader / f"{PID}.{end}").write_text(text, encoding="utf-8")
+    (folder / "repo" / "puzzles" / "listener").mkdir(parents=True)
+    patch.setattr(fa, "ROOT", folder / "repo")
+    patch.setattr(held, "filed_ids", lambda *a, **k: set())
+    patch.setattr(grids_apart, "page_grids", lambda path, sha: [])
+    (folder / "away.json").write_text(json.dumps({PID: ["the picture"]}))
+    more = []
+    if look:
+        (folder / "looks" / "near").mkdir(parents=True)
+        (folder / "looks" / "near" / f"{PID}.txt").write_text(look)
+        more = ["--looks", str(folder / "looks")]
+    typed.main([*more, "--readings", str(folder / "typed"), "--out", str(folder / "out"), "--away", str(folder / "away.json"), "--show", str(folder / "show")])
+    shown = list((folder / "show").glob("*.json")) if (folder / "show").exists() else []
+    return json.loads((folder / "out").read_text())["result"], json.loads(shown[0].read_text()) if shown else None
+
+
+def named(puzzle):
+    return {e.get("label") or f"{e['number']} {e['direction']}": e for e in puzzle["entries"]}
+
+
+def test_a_page_of_layers_is_filed_with_its_three_lists(tmp_path, monkeypatch):
+    result, p = filed(tmp_path, monkeypatch)
+    assert result.startswith("passes on Actions"), result
+    assert p["solid"] == "layers" and p["lightPaths"] == "line" and puzzle_integrity.parts_faults(p) == []
+    assert [g["heading"] for g in p["clueGroups"]] == ["ACROSS", "DOWN", "THROUGH"] and len(p["entries"]) == 27
+    assert p["clueGroups"][2]["lights"][:2] == ["20-down", "21-down"]
+    through = named(p)["2 Through"]
+    assert through["number"] == 21 and through["cells"] == [{"x": x, "y": 0} for x in (1, 5, 9)] and "cells" not in named(p)["2 down"]
+    assert through["clue"]["text"].startswith("The " + WORDS[19]) and through["clue"]["enumeration"] == "3"
+    # with no headings typed, the lists are the plain three
+    result, plain = filed(tmp_path, monkeypatch, lines(heads=("", "", "")))
+    assert result.startswith("passes") and [g["heading"] for g in plain["clueGroups"]] == ["Across", "Down", "Through"]
+
+
+def test_lights_the_page_does_not_clue_are_told(tmp_path, monkeypatch):
+    clues = {k: v for k, v in CLUES.items() if k not in (("D", 12), ("T", 3))}
+    result, _ = filed(tmp_path, monkeypatch, lines(clues))
+    assert "2 runs of three squares or more have no clue, and 0 are told idle" in result, result
+    result, p = filed(tmp_path, monkeypatch, lines(clues), PARTS + "unclued 12 Down, 3 Through\n")
+    assert result.startswith("passes"), result
+    assert named(p)["12 down"]["clue"] == {"missing": True} == named(p)["3 Through"]["clue"]
+    assert "12-down" in p["clueGroups"][1]["lights"] and p["clueGroups"][2]["lights"][-1] == f"{named(p)['3 Through']['number']}-down"
+    result, p = filed(tmp_path, monkeypatch, lines(clues), PARTS + "idle 2\n")
+    assert result.startswith("passes") and "12 down" not in named(p), result
+    assert "no light without a clue" in filed(tmp_path, monkeypatch, lines(), PARTS + "unclued 12 Down\n")[0]
+
+
+def test_a_thick_side_stops_a_through_light(tmp_path, monkeypatch):
+    assert "no light through starts at 1" in filed(tmp_path, monkeypatch, parts=PARTS + "shut 0 0\n")[0]
+    clues = {k: v for k, v in CLUES.items() if k != ("T", 1)} | {("T", 10): "The short road by the old river (2)"}
+    result, p = filed(tmp_path, monkeypatch, lines(clues), PARTS + "shut 0 0\n")
+    assert result.startswith("passes"), result
+    assert p["throughBars"] == ["t" + "." * 10, "." * 11, "." * 11] and [c["x"] for c in named(p)["10 Through"]["cells"]] == [4, 8]
+    assert "bar behind them (column,row from 0): 0,0" in "\n".join(solve_packet.solid_lines(p))
+    for bars, needle in ((["t" + "." * 10], "is not 3 rows"), (["." * 8 + "t.."] + ["." * 11] * 2, "stand between two open squares"),
+                         (["...t......."] + ["." * 11] * 2, "stand between two open squares")):
+        assert any(needle in why for why in puzzle_integrity.parts_faults({**p, "throughBars": bars})), needle
+
+
+def test_clues_that_are_letters_or_of_the_puzzles_own_digits(tmp_path, monkeypatch):
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    clues = {k: f"{''.join(sorted(letters[(n * (3 + n % 5) + j * 7) % 26] for j in range(9)))}." for n, k in enumerate(CLUES)}
+    result = filed(tmp_path, monkeypatch, lines(clues))[0]
+    assert result.startswith("passes"), result
+    clues = {**CLUES, ("T", 9): "The digits used in the solution of the puzzle"}
+    result = filed(tmp_path, monkeypatch, lines(clues))[0]
+    assert result.startswith("passes"), result
+
+
+def test_a_clue_printed_twice_is_proved_by_a_closer_look(tmp_path, monkeypatch):
+    clues = {**CLUES, ("A", 1): "Prime", ("A", 4): "Prime", ("T", 2): "Square", ("T", 4): "Square"}
+    assert "one clue read onto 2 lights" in filed(tmp_path, monkeypatch, lines(clues))[0]
+    result, p = filed(tmp_path, monkeypatch, lines(clues), look="A 1 Prime\nA 4 Prime\nD 21 Square\nD 23 Square\n")
+    assert result.startswith("passes"), result
+    assert named(p)["4 Through"]["clue"] == {"text": "Square", "printedRepeat": True}
+
+
+def test_what_the_filer_holds(tmp_path, monkeypatch):
+    moved = {**AT, (0, 4): 11, (0, 5): 10}
+    for how, needle in (({"at": moved}, "do not run 1, 2, 3"), ({"txt": lines({**CLUES, ("T", 12): "No such light (3)"})}, "no light through starts at 12"),
+                        ({"txt": lines({**CLUES, ("T", 2): "Too long by far (5)"})}, "2 through counts 5, its light has 3"),
+                        ({"parts": PARTS.replace("8 0 3 3", "8 0 3 2")}, "in no part"),
+                        ({"parts": PARTS.replace("solid layers", "shut 0 0")}, "no \"solid layers\""),
+                        ({"txt": lines() + "T 2 Another clue (3)\n"}, "two clues at 2 Through")):
+        result, _ = filed(tmp_path, monkeypatch, **how)
+        assert needle in result, (needle, result)
+    assert "no .numbers" in typed_forms.read_clues("T 2 the clue (3)")[2]
+
+
+def layers():
+    """A puzzle of three layers of 3x3, unsolved, as the filer makes it."""
+    parts = [{"name": name, "x": 4 * z, "y": 0, "cols": 3, "rows": 3} for z, name in enumerate(("Top", "Middle", "Bottom"))]
+    entries, typed_way = [], {"across": "A", "down": "D", "through": "T"}
+    for (way, start), run in cube.layer_lights(GRID.split(), parts).items():
+        n, deep = AT[start], way == "through"
+        squares = [{"x": x, "y": y} for y, x in run]
+        entries.append({"number": 19 + n if deep else n, "direction": "down" if deep else way, **({"label": f"{n} Through"} if deep else {}),
+                        "position": squares[0], "length": 3, **({"cells": squares} if deep else {}),
+                        "clue": {"text": CLUES[typed_way[way], n][:-4], "enumeration": "3"}})
+    entries.sort(key=lambda e: (e["direction"], e["number"]))
+    return {"id": PID, "dimensions": {"cols": 11, "rows": 3}, "numberedParts": parts, "solid": "layers", "lightPaths": "line",
+            "squareLabels": [[str(AT.get((y, x), "")) for x in range(11)] for y in range(3)], "blank": ["...o...o..."] * 3, "entries": entries}
+
+
+def test_the_checks_of_layers():
+    good, flags = layers(), []
+    puzzle_integrity.check_paths(good, flags)
+    assert flags == [] and apply_solution.check_geometry(good) == []
+    assert not [why for why in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(good))) if "solid" in why or "label" in why]
+    assert "winding" not in puzzle_tags.tags(good)
+
+    def through(p):
+        return next(e for e in p["entries"] if e.get("label") == "2 Through")
+    for mutate, needle in (
+            (lambda p: through(p).update(label="3 Through"), "3 is not printed at its first square"),
+            (lambda p: through(p).pop("label"), "is labelled"),
+            (lambda p: through(p).update(number=2), "numbered after 19"),
+            (lambda p: through(p)["cells"].reverse(), "not a whole light through"),
+            (lambda p: through(p).update(cells=through(p)["cells"][:2], length=2), "not a whole light through"),
+            (lambda p: p["squareLabels"][1].__setitem__(5, "20"), "do not run 1, 2, 3"),
+            (lambda p: p["numberedParts"][2].update(rows=2), "do not hold each square"),
+            (lambda p: p.update(edgesMatch=True), "edgesMatch is for a grid whose `solid` is net"),
+            (lambda p: p.pop("numberedParts"), "solid without numberedParts")):
+        bad = copy.deepcopy(good)
+        mutate(bad)
+        assert any(needle in why for why in puzzle_integrity.parts_faults(bad)), (needle, puzzle_integrity.parts_faults(bad))
+
+
+def fill_of(puzzle, letters):
+    def squares(e):
+        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+        return [(c["x"], c["y"]) for c in e["cells"]] if "cells" in e else [(x + i * across, y + i * (not across)) for i in range(e["length"])]
+    return {f"{e['number']}-{e['direction']}": "".join(letters[at] for at in squares(e)) for e in puzzle["entries"]}
+
+
+def test_layers_are_solved_and_told():
+    p = layers()
+    letters = {(4 * z + i, j): "ABCDEFGHIJKLMNOPQRSTUVWXYZA"[9 * z + 3 * j + i] for z in range(3) for j in range(3) for i in range(3)}
+    fill = fill_of(p, letters)
+    assert fill["21-down"] == "BKT" and apply_solution.check_fill(p, fill)[1:] == (27, [])
+    assert "disagree" in " ".join(apply_solution.check_fill(p, {**fill, "21-down": "BXT"})[2])
+    said = "\n".join(solve_packet.solid_lines(p))
+    assert "THE GRID IS A CUBE" in said and "20-down is 1 Through" in said
+    shown = "".join(page_puzzle.clue_list("Through", [e for e in p["entries"] if "label" in e], p, False))
+    assert "2 Through" in shown and "21 down" not in shown
+
+
+def test_a_lattice_starts_through_lights_where_nothing_else_does():
+    parts = [{"name": n, "x": 4 * z, "y": 0, "cols": 3, "rows": 3} for z, n in enumerate("ABC")]
+    rows = ["...#.#.#...", ".#.#####.#.", "...#.#.#..."]
+    lights = cube.layer_lights(rows, parts)
+    assert lights["through", (0, 0)] == [(0, 0), (0, 4), (0, 8)] and ("through", (0, 1)) not in lights
+    assert sum(way == "through" for way, _ in lights) == 4
+    assert cube.layer_lights(rows, parts, {(0, 0)})["through", (0, 4)] == [(0, 4), (0, 8)]
+
+
+# ------------------------------------------------------------ nets
+
+def net(spots, size=3, gap=1):
+    return [{"name": name, "x": x * (size + gap), "y": y * (size + gap), "cols": size, "rows": size} for name, (x, y) in zip("ABCDEF", spots)]
+
+
+TEE = [(0, 1), (1, 1), (2, 1), (3, 1), (0, 0), (0, 2)]
+CROSS = [(1, 0), (1, 1), (1, 2), (1, 3), (0, 1), (2, 1)]
+
+
+def test_a_net_folds_to_a_cube():
+    for spots in (TEE, CROSS):
+        for gap in (0, 1, 2):
+            pairs = cube.meetings(net(spots, gap=gap))
+            assert len(pairs) == 36 and all(len(pair) == 2 for pair in pairs)       # twelve edges of three squares
+    pairs = {frozenset(pair) for pair in cube.meetings(net(TEE, gap=0))}
+    assert frozenset({(2, 0), (3, 0)}) in pairs and frozenset({(3, 2), (3, 3)}) in pairs     # across a fold
+    assert frozenset({(4, 0), (4, 11)}) in pairs                                              # round the four in a row
+    assert frozenset({(0, 0), (3, 8)}) in pairs and frozenset({(0, 1), (3, 7)}) in pairs     # the lid turns over on to the third face
+    for flat in ([(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1)], [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0)], TEE[:5]):
+        assert cube.folded(net(flat)) is None
+
+
+def netted(said="Adjacent letters along each edge of the cube are the same."):
+    """A net of six 3x3 faces, a black square in the middle of each, that each print the numbers 1, 2 and 3."""
+    parts, wide, high = net(TEE), 15, 11
+    paper = {(y, x) for p in parts for y in range(p["y"], p["y"] + 3) for x in range(p["x"], p["x"] + 3)}
+    middle = {(p["y"] + 1, p["x"] + 1) for p in parts}
+    rows = ["".join("." if (y, x) in paper - middle else "#" for x in range(wide)) for y in range(high)]
+    lights = reconstruct_grid.light_cells(rows)
+    names = [[""] * wide for _ in range(high)]
+    for p in parts:
+        for n, (y, x) in enumerate(sorted({run[0] for run in lights.values() if grid_parts.holds(p, *run[0])}), 1):
+            names[y][x] = str(n)
+    out = {"id": PID, "preamble": said, "dimensions": {"cols": wide, "rows": high}, "numberedParts": parts, "solid": "net", "edgesMatch": True,
+           "squareLabels": names, "blank": ["".join("." if (y, x) in paper else "o" for x in range(wide)) for y in range(high)], "looseClues": True,
+           "entries": [{"number": n, "direction": way, "position": {"x": run[0][1], "y": run[0][0]}, "length": len(run), "clue": {"lines": []}}
+                       for (n, way), run in lights.items()], "offGrid": [{"label": "1", "clue": {"text": "Made up", "enumeration": "3"}}]}
+    return relabelled(out)
+
+
+def relabelled(puzzle):
+    label = grid_parts.labels(puzzle, reconstruct_grid.light_cells(reconstruct_grid.grid_of(puzzle)))
+    for e in puzzle["entries"]:
+        e["label"] = label[e["direction"], (e["position"]["y"], e["position"]["x"])]
+    return puzzle
+
+
+def test_meeting_squares_hold_the_same():
+    p = netted()
+    assert puzzle_integrity.parts_faults(p) == []
+    at = cube.alike(p)
+    assert len(at) == 48 and sorted(map(len, at.values())) == [1] * 24 + [2] * 24          # at a corner of the cube, three squares
+    assert at[4, 0] == {(2, 0), (4, 14)}
+    fill = {f"{e['number']}-{e['direction']}": "AAA" for e in p["entries"]}
+    assert apply_solution.check_fill(p, fill)[2] == []
+    first = next(e for e in p["entries"] if e["label"] == "1A A")
+    odd = apply_solution.check_fill(p, {**fill, f"{first['number']}-across": "ABA"})[2]
+    assert any("meet when the net is folded" in why for why in odd), odd
+    solved = copy.deepcopy(p)
+    for e in solved["entries"]:
+        e["solution"] = "AAA"
+    assert cube.net_faults(solved) == []
+    solved["entries"][0]["solution"] = "ABA"
+    assert cube.net_faults(solved)
+    said = "\n".join(solve_packet.solid_lines(p))
+    assert "hold the same" in said and "0,2 = 0,4 = 14,4" in said, said
+    plain = {k: v for k, v in p.items() if k != "edgesMatch"}
+    assert cube.alike(plain) == {} and "hold the same" not in "\n".join(solve_packet.solid_lines(plain))
+
+
+def test_the_checks_of_a_net():
+    for said, ok in (("Adjacent letters along each edge of the cube are the same.", True), ("Numbers match along meeting edges.", True),
+                     ("Each border square contains the same letter as that of the adjoining face.", True), ("Fold it into a cube.", False)):
+        assert bool(cube.net_faults(netted(said))) != ok, said
+    p = netted()
+    p["numberedParts"][3]["x"] = 0
+    assert cube.net_faults(p) == ["the parts of a net are not six squares of one size that fold to a cube"]
+    assert any("throughBars is for" in why for why in puzzle_integrity.parts_faults({**netted(), "throughBars": ["." * 15] * 11}))
+
+
+def test_a_face_that_prints_one_number():
+    some = netted()
+    for y in range(4, 7):
+        for x in range(3):
+            some["squareLabels"][y][x] = "1" if (y, x) == (4, 0) else ""
+    assert puzzle_integrity.parts_faults(some)
+    some["numberedParts"][0]["prints"] = "some"
+    relabelled(some)
+    assert puzzle_integrity.parts_faults(some) == [] and "A: row 1" in {e["label"] for e in some["entries"]}
+    some["squareLabels"][4][0] = ""
+    assert any("prints a number in some" in why for why in puzzle_integrity.parts_faults(some))
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

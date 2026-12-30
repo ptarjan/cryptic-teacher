@@ -7964,7 +7964,7 @@ def main(argv=None):
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
         if parted:
-            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble)
+            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble, typed_forms.names_typed(forms_of.get(pid)))
             why = why and f"held: a grid in parts: {why}"
             if not why and (second or told):
                 why = "held: a grid in parts: a second clue at a light, or a fault told of the page, would be lost"
@@ -7978,7 +7978,8 @@ def main(argv=None):
             if why:
                 row["result"] = why
                 return
-            gale_page(pid, fgl.TOOL, puzzle, {}, {})
+            # on a cube's layers the clues are typed under the entries' own numbers
+            gale_page(pid, fgl.TOOL, puzzle, *((own, by) if puzzle.get("solid") == "layers" else ({}, {})))
             return
         if loose and carried and not by_letter and all(map(label_lights, loose)):
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}

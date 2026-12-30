@@ -18,6 +18,7 @@ import argparse
 
 import clue_text
 import clues_only
+import cube
 import damaged_print
 import definitions
 import full_squares
@@ -463,6 +464,27 @@ def board_lines(puzzle):
     return [*out, "", *figure_board_lines(puzzle)]
 
 
+def solid_lines(puzzle):
+    """How the diagrams of a cube lie together (`solid`): its layers and the lights through them, or the squares of a net that meet."""
+    names = ", ".join(p["name"] for p in puzzle.get("numberedParts") or ())
+    if cube.layered(puzzle):
+        first = next((e for e in puzzle["entries"] if cube.way_of(puzzle, e) == "through"), None)
+        shut = " ".join(f"{x},{y}" for y, x in sorted(cube.shut_squares(puzzle)))
+        return [f"THE GRID IS A CUBE, its layers side by side in order ({names}): a square of one is in front of the same square of the "
+                "next. A Through light goes from its square to the same square of each next layer"
+                + (f", but not past these squares, which have a bar behind them (column,row from 0): {shut}" if shut else "") + "."
+                + (f" It is listed below as a down light under a number of ours, with its printed name: {entry_id(first)} is {first['label']}. "
+                   "\"Down\" in a clue is never one of those." if first else ""), ""]
+    if puzzle.get("solid") != "net":
+        return []
+    out = [f"THE DIAGRAMS ARE THE FACES OF A CUBE, laid out flat ({names}): it folds along each side where one lies next to another."]
+    if pairs := cube.alike(puzzle):
+        out.append("Each two squares that meet over an edge of the folded cube hold the same, as the preamble says, and the check refuses a fill where "
+                   "they do not. They are (column,row from 0): " + "; ".join(
+                       " = ".join(f"{x},{y}" for y, x in sorted({at, *same})) for at, same in sorted(pairs.items()) if at < min(same)))
+    return [*out, ""]
+
+
 def marked_lines(puzzle):
     """The squares the page marks (`marked`), and of those it prints split in halves how an answer goes in them."""
     said, split = [], []
@@ -577,7 +599,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + board_lines(puzzle) + number_lines(puzzle) + marked_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
+    lines += preamble_lines(puzzle) + board_lines(puzzle) + solid_lines(puzzle) + number_lines(puzzle) + marked_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
         unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}

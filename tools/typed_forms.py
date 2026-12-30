@@ -11,6 +11,7 @@ alike. In <id>.txt:
     A [a] the clue (5)         a page that prints letters in squares in place of numbers (tools/lettered.py): the letter in the
     D [a] the clue (5)         light's first square. <id>.numbers has each letter where it is printed ("a 0 3"; two lines where
                                one square prints two, "A 0 0" and "a 0 0"), and <id>.grid the grid
+    T 2 the clue (5)           a clue of the Through list of a grid that is a cube's layers (cube.py), under "# THROUGH"
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
     # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
                                printed under it, and there may be none
@@ -96,6 +97,8 @@ NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
 #: A line of a closer look's <id>.marks.
 SEEN = re.compile(r"^([AD]) (\d{1,2}) (?:\[([^\[\]]+)\]|_([^_]+)_)$")
+#: A clue of a Through list, which goes under a number of ours after the last the page prints.
+THROUGH = re.compile(r"^T (\d{1,2}) (\S.*)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
 LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
 ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
@@ -193,10 +196,10 @@ def lettered_lights(rows, numbers):
             if (name := lettered.name_of(names, *cells[0], way))}
 
 
-def read_clues(text, rows=None, edges=None, letters=None, lit=None):
+def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
-    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'."""
+    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     for raw in text.splitlines():
         line = raw.strip()
@@ -215,6 +218,18 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None):
                 found["wide"] = len(groups)
             groups.append([wide[1] if wide else m[1], []])
             continue
+        if m := THROUGH.match(line):
+            if not last:
+                return None, None, "a Through clue, and no .numbers typed"
+            last, name = last + 1, f"{int(m[1])} Through"
+            if name in found.values():
+                return None, None, f"two clues at {name}"
+            line, found["name", f"{last}-down"] = f"D {last} {m[2]}", name
+            if len(groups) == 1:    # no heading typed: the page's lists are the plain ones
+                lists = [[way.title(), [k for k in groups[0][1] if k.endswith(way)]] for way in WAYS.values()]
+                groups = [[None, []], *(g for g in lists if g[1])]
+            if "through" not in (groups[-1][0] or "").lower():
+                groups.append(["Through", []])
         if m := NAMED.match(line):
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
             if number and re.fullmatch(r"\(\d{1,2}\)", name):
@@ -555,7 +570,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
         if (path := files.get(".txt")) and (text := path.read_text(encoding="utf-8")).strip() and "CUT" not in text:
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
             lit = lettered_lights(rows, numbers_of(files[".numbers"])) if rows and ".numbers" in files else None
-            lines, found, why = read_clues(text, rows, edges, letters, lit)
+            printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
+            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None))
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)
@@ -614,6 +630,11 @@ def named_apart(forms):
     return {} if "lettered" in (forms or {}) else {k[1]: name for k, name in (forms or {}).items() if isinstance(k, tuple) and k[0] == "name" and isinstance(k[1], str)
             and (LETTER.fullmatch(name) or BETWEEN.fullmatch(name)
                  and any(ASLANT.search(heading or "") and k[1] in lights for heading, lights in forms.get("groups") or ()))}
+
+
+def names_typed(forms):
+    """{light id: the name typed of it}."""
+    return {k[1]: name for k, name in (forms or {}).items() if isinstance(k, tuple) and k[0] == "name" and isinstance(k[1], str)}
 
 
 def letter_at(text, count):
@@ -827,7 +848,12 @@ def lay_groups(puzzle, groups, wide=None, feet=None):
     for light in lights:
         if light not in listed:
             under = next((under for _, under in groups if heads.get(light) in under), None)
-            if under is None:
+            if under is None and puzzle.get("solid") == "layers":     # under the list its name says, by number
+                e = next(e for e in puzzle["entries"] if entry_id(e) == light)
+                way = "through" if "label" in e else e["direction"]
+                under = next((ids for heading, ids in groups if way in (heading or "").lower()), groups[-1][1])
+                under.insert(next((k for k, other in enumerate(under) if int(other.split("-")[0]) > e["number"]), len(under)), light)
+            elif under is None:
                 [g for k, g in enumerate(groups) if k != wide or len(groups) == 1][-1][1].append(light)
             else:
                 under.insert(under.index(heads[light]) + 1, light)

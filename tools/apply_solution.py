@@ -79,6 +79,7 @@ import clue_reads
 import clue_text
 import clues_only
 import corroborate
+import cube
 import puzzle_paths
 import answer_typo
 import enumeration
@@ -361,6 +362,8 @@ def check_fill(puzzle, fill, unsolved=()):
         if cell not in full and len(set(occupants.values())) > 1:
             detail = ", ".join(f"{k}={v}" for k, v in sorted(occupants.items()))
             problems.append(f"cell {cell}: crossing letters disagree — {detail}")
+    if "edgesMatch" in puzzle:
+        problems += cube.unlike(puzzle, {(y, x): next(iter(occupants.values())) for (x, y), occupants in cells.items()})
     return cells, crossings, problems
 
 

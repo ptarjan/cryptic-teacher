@@ -1,0 +1,81 @@
+// A grid in parts that is a cube (`solid`): the layers of one, with lights that run through them, or its six faces laid out flat.
+// tools/cube.py has the rules.
+import { S } from "./state.js";
+
+  const partAt = (x, y) => (S.P.numberedParts || []).findIndex((p) => x >= p.x && x < p.x + p.cols && y >= p.y && y < p.y + p.rows);
+  export const layered = () => S.P.solid === "layers";
+  // The way a light runs, and the slot of a square (S.cells) that names it: "through" for one that goes from layer to layer, whose
+  // `direction` in the file is "down", under a number of ours.
+  export const wayOf = (e) => (layered() && e.cells && / Through$/.test(e.label || "") ? "through" : e.direction);
+  const LIGHT_WAYS = ["across", "down", "through"];
+  // The ways the lights of square c run, `from` first and the rest in turn; the next one a tap goes on to.
+  export const waysAt = (c, from) => {
+    const at = Math.max(0, LIGHT_WAYS.indexOf(from));
+    return [...LIGHT_WAYS.slice(at), ...LIGHT_WAYS.slice(0, at)].filter((way) => c[way]);
+  };
+  export const nextWay = (c, from) => waysAt(c, from).find((way) => way !== from);
+
+  // The square `delta` layers on from (x, y), or null.
+  export function layerOn(x, y, delta) {
+    const parts = S.P.numberedParts, k = layered() ? partAt(x, y) : -1, to = k >= 0 && parts[k + delta];
+    return to ? (S.cells[to.y + y - parts[k].y] || [])[to.x + x - parts[k].x] || null : null;
+  }
+
+  // The face beyond a side of one whose columns, rows and front point `right`, `down` and `out`.
+  const reversed = (v) => v.map((k) => -k);
+  const FOLDS = {
+    right: ([right, down, out]) => [reversed(out), down, right], left: ([right, down, out]) => [out, down, reversed(right)],
+    down: ([right, down, out]) => [right, reversed(out), down], up: ([right, down, out]) => [right, out, reversed(down)],
+  };
+  // [[[x, y], [x, y]], ...]: the squares either side of each edge of the cube that the net `parts` folds to; [] where it is none.
+  function meetings(parts) {
+    const xs = [...new Set(parts.map((p) => p.x))].sort((a, b) => a - b), ys = [...new Set(parts.map((p) => p.y))].sort((a, b) => a - b);
+    const spot = (p) => [xs.indexOf(p.x), ys.indexOf(p.y)], at = Object.fromEntries(parts.map((p, k) => [spot(p), k]));
+    const faces = { 0: [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }, todo = [0];
+    while (todo.length) {
+      const k = todo.pop(), [x, y] = spot(parts[k]);
+      [["right", x + 1, y], ["left", x - 1, y], ["down", x, y + 1], ["up", x, y - 1]].forEach(([side, u, v]) => {
+        const n = at[[u, v]];
+        if (n !== undefined && !faces[n]) { faces[n] = FOLDS[side](faces[k]); todo.push(n); }
+      });
+    }
+    const size = parts[0].cols, sides = {};
+    if (new Set(Object.values(faces).map((f) => String(f[2].map((n) => n + 0)))).size !== 6) return [];
+    parts.forEach((p, k) => {
+      const [right, down, out] = faces[k];
+      for (let i = 0; i < size; i++) {
+        const along = 2 * i + 1 - size;
+        [[i, 0, along, -size], [i, size - 1, along, size], [0, i, -size, along], [size - 1, i, size, along]].forEach(([x, y, u, v]) => {
+          const key = [0, 1, 2].map((n) => out[n] * size + right[n] * u + down[n] * v + 0).join();
+          (sides[key] = sides[key] || []).push([p.x + x, p.y + y]);
+        });
+      }
+    });
+    return Object.values(sides).filter((pair) => pair.length === 2);
+  }
+  // The squares that hold what square c holds, over an edge of the cube (`edgesMatch`): at a corner, two.
+  let lastTwins = [null, null];
+  export function twinsOf(c) {
+    if (!c || !S.P.edgesMatch || S.P.solid !== "net") return [];
+    if (lastTwins[0] !== S.cells) {
+      const beside = new Map(), add = (a, b) => beside.set(a, [...(beside.get(a) || []), b]);
+      meetings(S.P.numberedParts).forEach((pair) => {
+        const [a, b] = pair.map(([x, y]) => S.cells[y] && S.cells[y][x]);
+        if (a && b) { add(a, b); add(b, a); }
+      });
+      lastTwins = [S.cells, beside];
+    }
+    const found = [c];
+    for (const at of found) (lastTwins[1].get(at) || []).forEach((n) => { if (!found.includes(n)) found.push(n); });
+    return found.slice(1);
+  }
+  // Puts what square c now holds in the squares that meet it. `locked(square)`: one that a finished answer keeps.
+  export function copyOver(c, locked = () => false) {
+    twinsOf(c).filter((t) => !locked(t)).forEach((t) => { t.letter = c.letter; t.wrong = false; t.revealed = c.revealed; });
+  }
+  // What the page's reader is told of such a grid, under the preamble.
+  export const cubeNote = (puz) => [
+    puz.solid === "layers" ? "The diagrams are the layers of a cube, one behind another. A Through light starts in the square of its number and goes on in the "
+      + "same square of each next diagram; the Page Down and Page Up keys go that way." : "",
+    puz.throughBars ? "A thick stroke in a square's lower right corner is a bar between it and the next layer." : "",
+    puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded cube too." : ""].filter(Boolean);

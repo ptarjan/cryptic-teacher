@@ -3,7 +3,8 @@ import { $, reduceMotion, softKeyboardPossible } from "./dom.js";
 import { squareChars, squareKey } from "./text.js";
 import { beacon } from "./count.js";
 import { saveState } from "./progress.js";
-import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, rightOrDown, stepEntry } from "./select.js";
+import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, moveThrough, otherWay, stepEntry } from "./select.js";
+import { copyOver, layered } from "./cube.js";
 import { checkSolvedEntries, entryCells, isEntrySolved, pulseCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
@@ -28,6 +29,7 @@ import { refreshAll } from "./open.js";
     beacon("letter");
     const adding = S.adding && overtype;
     c.letter = adding ? c.letter + ch : ch; c.wrong = false; c.revealed = false;
+    copyOver(c, cellConfirmed);
     S.adding = false;
     checkSolvedEntries(true);
     advanceToGap(overtype && !adding);
@@ -50,6 +52,7 @@ import { refreshAll } from "./open.js";
     if (!c) return;
     if (cellConfirmed(c)) { pulseCells([c]); return; }
     c.letter = ""; c.wrong = false;
+    copyOver(c, cellConfirmed);
   }
 
   // Backspace on a locked letter still moves one square back, since a cursor that stays put reads as a dead key.
@@ -57,7 +60,7 @@ import { refreshAll } from "./open.js";
   export function backspace() {
     const c = S.cells[S.cur.y][S.cur.x];
     if (cellConfirmed(c)) { pulseCells([c]); moveInEntry(-1); refreshAll(); return; }
-    if (c && c.letter.length > 1) { c.letter = c.letter.slice(0, -1); c.wrong = false; }
+    if (c && c.letter.length > 1) { c.letter = c.letter.slice(0, -1); c.wrong = false; copyOver(c, cellConfirmed); }
     else if (c && c.letter) clearCell(c);
     else { moveInEntry(-1); clearCell(S.cells[S.cur.y][S.cur.x]); }
     refreshAll(); saveState();
@@ -75,10 +78,12 @@ import { refreshAll } from "./open.js";
     else if (k === "ArrowRight") { moveSpatial(1, 0); refreshAll(); ev.preventDefault(); }
     else if (k === "ArrowUp") { moveSpatial(0, -1); refreshAll(); ev.preventDefault(); }
     else if (k === "ArrowDown") { moveSpatial(0, 1); refreshAll(); ev.preventDefault(); }
+    else if (layered() && (k === "PageDown" || k === "PageUp")) { moveThrough(k === "PageDown" ? 1 : -1); refreshAll(); ev.preventDefault(); }
     else if (k === "Tab") { stepEntry(ev.shiftKey ? -1 : 1); ev.preventDefault(); }
     else if (k === "Enter" || k === " ") {
       const c = S.cells[S.cur.y][S.cur.x];
-      if (c) { const other = S.cur.dir === "across" ? "down" : "across"; if (c[other] || rightOrDown()) { S.cur.dir = other; refreshAll(); } }
+      const other = c && otherWay(c);
+      if (other) { S.cur.dir = other; refreshAll(); }
       ev.preventDefault();
     }
   }

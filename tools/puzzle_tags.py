@@ -248,7 +248,7 @@ KEY_TAGS = {
         **dict.fromkeys(("dimensions", "entries"), _PLAIN),
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
         **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
-                         "unnumberedRuns"), _NUMBERING),
+                         "unnumberedRuns", "solid"), _NUMBERING),
         **dict.fromkeys(("marked", "dotted", "dashedBars", "unruled", "blank", "drawn"), _DECORATION),
         "finish": NO_TAG + "an answer: a tag would tell the solver that the grid ends as a picture",
         "clueGroups": "grouped-clues",
@@ -256,7 +256,7 @@ KEY_TAGS = {
         "edgeLabels": "grid-references",
         "figures": "code-square",
         "preamble": "special-rules",
-        **dict.fromkeys(("preambleTable", "barsToAdd", "blocksToAdd", "noClueList"), _PREAMBLE),
+        **dict.fromkeys(("preambleTable", "barsToAdd", "blocksToAdd", "noClueList", "edgesMatch"), _PREAMBLE),
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
         "cluesUnplaced": "jigsaw",
@@ -268,6 +268,7 @@ KEY_TAGS = {
         "startHidden": "winding",
         "openGrid": "winding",   # or `blank-grid`, where its page prints no number an answer starts at (tags())
         "bars": "barred",
+        "throughBars": "barred",
         "fullSquares": "full-squares",
         "unclued": "unclued",
         "board": "shaped-grid",
@@ -555,7 +556,7 @@ def tags(puzzle):
         "hidden-message": has_message(puzzle),
         "unclued": has_unclued(puzzle),
         "alphabetical": is_alphabetical(puzzle),
-        "barred": "bars" in puzzle,
+        "barred": "bars" in puzzle or "throughBars" in puzzle,
         "asymmetric": is_asymmetric(puzzle),
         "letters-given": "printed" in puzzle,
         "numerical": puzzle.get("numeric") is True,
@@ -571,7 +572,7 @@ def tags(puzzle):
         "shaped-grid": "board" in puzzle,
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
         # but for one whose answers run across and down, its diagram empty or not, and one whose answers are a letter each.
-        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank \
+        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and "solid" not in puzzle and not blank \
             and way not in ("value", "heading"),
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),

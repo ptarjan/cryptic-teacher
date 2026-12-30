@@ -255,7 +255,9 @@ a.badge.diff, a.badge.joy { cursor: pointer; }
 /* On a phone wide art takes only so much from the squares (--out-near, grid.js): the rest is scrolled to, sideways. */
 @media screen and (max-width: 700px) {
   #grid { --out-fit: var(--out-near, var(--out-x, 0)); }
-  #grid-wrap.art-wide { overflow-x: auto; overflow-y: hidden; }
+  #grid-wrap:is(.art-wide, .parts-wide) { overflow-x: auto; overflow-y: hidden; }
+  /* A wide grid of several diagrams keeps squares a finger can hit. */
+  .parts-wide #grid { --cellsize: 21px; max-width: none; }
 }
 /* Browsers without container units: --gridspace would be invalid and collapse the grid, so they get viewport
    maths. tools/smoke/static_checks.js forbids viewport units in any #grid rule outside this branch. */

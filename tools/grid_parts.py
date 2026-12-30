@@ -3,7 +3,9 @@ lights a clue line may be for, and what is wrong with a file that has the key.
 
 A part is a rectangle with a name. Its page prints clue numbers 1, 2, 3 ... in it; or (`prints: "names"`) names in an order
 of their own, letters (a capital an across light's, a small one a down light's) or a number for each row and each column;
-or (`prints: "nothing"`) none, and its lights are called by their row or column, or by the names printed beside those. A
+or (`prints: "nothing"`) none, and its lights are called by their row or column, or by the names printed beside those; or
+(`prints: "some"`) a number in a few squares, and its lights are called as if it printed none. The parts of a `solid` are the
+layers or the faces of a cube (tools/cube.py). A
 part with `openBars` leaves its bars to the solver, so its entries are its whole rows and columns, which hold the letters,
 and a line may be answered along one of them. Squares in no part are black, or white paper (`blank`), where `squareLabels`
 has what the page prints beside its diagrams.
@@ -12,6 +14,8 @@ Each function takes the grid's `lights`, {(number, direction): [(y, x), ...]} (r
 has them."""
 import re
 from collections import Counter, defaultdict
+
+import cube
 
 
 def holds(part, y, x):
@@ -56,7 +60,7 @@ def labels(puzzle, lights):
     for (_, way), cells in sorted(lights.items(), key=lambda kv: kv[1][0]):
         (y, x), within = cells[0], over(puzzle, cells)
         part = within[0] if len(within) == 1 else None
-        if part and part.get("prints") == "nothing":
+        if part and part.get("prints") in ("nothing", "some"):
             line = y - part["y"] if way == "across" else x - part["x"]
             nth[key := (part["name"], way, line)] += 1
             if (names := beside(puzzle, part, way)) and nth[key] == 1:
@@ -100,6 +104,9 @@ def part_faults(puzzle, part, lights):
     if prints == "nothing":
         if any(names[y][x] for y, x in cells):
             out.append(f"the part {name!r} prints nothing in its squares, and some have a name")
+    elif prints == "some":
+        if not any(names[y][x] for y, x in cells) or any(names[y][x] and not names[y][x].isdigit() for y, x in cells):
+            out.append(f"the part {name!r} prints a number in some of its squares, and no other name")
     elif prints == "names":
         own = Counter((own_name(names[y][x], way), way) for (_, way), run in lights.items() for y, x in run[:1] if holds(part, y, x))
         if odd := sorted(f"{n or 'no name'} {way}" for (n, way), k in own.items() if not n or k > 1):
@@ -112,17 +119,24 @@ def part_faults(puzzle, part, lights):
     return out
 
 
-def faults(puzzle, lights):
+def faults(puzzle, lights, rows=()):
     """What is wrong with `numberedParts`: two or more named rectangles of the grid, no square in two, every light in them;
     each prints what it says it does (part_faults); a name in a square of no part is on white paper; and each entry's `label`
     is the one all that gives it (labels). `number` stays the whole grid's sequence (puzzle_integrity.check_numbering). On an
-    `openGrid` of way `block` they are the layers of a solid, all of one size."""
+    `openGrid` of way `block` they are the layers of a solid, all of one size; so they are where `solid` says it, with a numbering
+    that runs on (cube.layer_faults, of the grid's `rows`)."""
     if "numberedParts" not in puzzle:
-        return []
+        return [f"{key} without numberedParts" for key in ("solid", cube.SHUT, "edgesMatch") if key in puzzle]
+    out = [f"{key} is for a grid whose `solid` is {kind}" for key, kind in ((cube.SHUT, "layers"), ("edgesMatch", "net"))
+           if key in puzzle and puzzle.get("solid") != kind]
+    if "solid" in puzzle and "openGrid" in puzzle:
+        out.append("solid is not for an openGrid, whose way says it")
+    if out:
+        return out
     parts, names, size = puzzle["numberedParts"], puzzle.get("squareLabels"), puzzle["dimensions"]
     way = puzzle.get("openGrid")
     block = isinstance(way, dict) and way.get("way") == "block"
-    if not names or puzzle.get("numbersInside") or puzzle.get("lightPaths") and not block:
+    if not names or puzzle.get("numbersInside") or puzzle.get("lightPaths") and not (block or cube.layered(puzzle)):
         return ["numberedParts is for squareLabels without lightPaths or numbersInside"]
     if len(names) != size["rows"] or any(len(row) != size["cols"] for row in names):
         return []   # puzzle_integrity.page_numbers_fault says so
@@ -138,7 +152,10 @@ def faults(puzzle, lights):
         return [f"printed in no part, nor on white paper: {stray[:3]}"]
     if block:
         return [] if len({(p["cols"], p["rows"]) for p in parts}) == 1 else ["the layers of a solid are not all of one size"]
-    out = [why for part in parts for why in part_faults(puzzle, part, lights)]
+    if cube.layered(puzzle):
+        return cube.layer_faults(puzzle, rows)
+    out = cube.net_faults(puzzle) if puzzle.get("solid") == "net" else []
+    out += [why for part in parts for why in part_faults(puzzle, part, lights)]
     want = labels(puzzle, lights)
     if twice := [name for name, k in Counter(want.values()).items() if k > 1]:
         out.append(f"two lights are called {twice[0]!r}")
@@ -220,7 +237,7 @@ def named_lights(puzzle, lights):
     order = {p["name"]: k for k, p in enumerate(puzzle["numberedParts"])}
     for (_, way), cells in sorted(lights.items(), key=lambda kv: (order[(over(puzzle, kv[1]) or puzzle["numberedParts"])[0]["name"]], kv[1][0])):
         part = over(puzzle, cells)
-        if part and part[0].get("prints") != "nothing" and (name := own_name(puzzle["squareLabels"][cells[0][0]][cells[0][1]], way)):
+        if part and part[0].get("prints") not in ("nothing", "some") and (name := own_name(puzzle["squareLabels"][cells[0][0]][cells[0][1]], way)):
             out[name, way].append(cells[0])
     return dict(out)
 

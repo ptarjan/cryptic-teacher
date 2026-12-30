@@ -234,7 +234,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     const v = store.session.get(VIEW_KEY, null);
     if (!v || v.id !== String(id) || !v.cur) return null;
     const c = S.cells[v.cur.y] && S.cells[v.cur.y][v.cur.x];
-    const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? S.byId[c[rightOrDown() ? "across" : v.cur.dir]] : null;
+    const e = c && ["across", "down", "through"].includes(v.cur.dir) ? S.byId[c[rightOrDown() ? "across" : v.cur.dir]] : null;
     if (!e || (asked && taggedAs(asked) !== e)) return null;
     const lead = v.lead && S.byId[v.lead] && leadsThrough(S.byId[v.lead], c[v.cur.dir]) ? v.lead : null;
     return { cur: { x: v.cur.x, y: v.cur.y, dir: v.cur.dir }, lead, y: Math.max(0, Number(v.y) || 0) };

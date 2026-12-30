@@ -5,6 +5,7 @@ import { $, softKeyboardPossible } from "./dom.js";
 import { nuxPointsStrip } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
+import { twinsOf } from "./cube.js";
 import { esc } from "./text.js";
 import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
@@ -13,6 +14,8 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
   const STROKES = { "/": { line: [0, 10, 10, 0], halves: "halves-up" }, "\\": { line: [0, 0, 10, 10], halves: "halves-down" },
     "|": { line: [5, 0, 5, 10], halves: "halves-beside" }, "-": { line: [0, 5, 10, 5], halves: "halves-over" } };
   const SIDES = ["top", "right", "bottom", "left"];
+  // A bar between a square and the like square of the next layer of a cube (`throughBars`).
+  const THROUGH_BAR = `<svg class="stroke through-bar" viewBox="0 0 10 10" aria-hidden="true"><line x1="6.4" y1="9.6" x2="9.6" y2="6.4" vector-effect="non-scaling-stroke"/></svg>`;
   // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
   // or a caption for each of the equal parts it is divided in (`captions`).
   function edgeHtml(edges) {
@@ -44,6 +47,17 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
         `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
   }
 
+  // The most columns of a grid in several diagrams that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
+  const PARTS_FIT = 17;
+  // Brings the cursor's square into the part of a wide grid that shows.
+  function followCursor() {
+    const wrap = $("grid-wrap"), c = S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
+    if (!wrap || !wrap.classList.contains("parts-wide") || !(wrap.scrollWidth > wrap.clientWidth) || !c || !c.el) return;
+    const left = c.el.offsetLeft, size = c.el.offsetWidth;
+    if (left < wrap.scrollLeft + size) wrap.scrollLeft = Math.max(0, left - 2 * size);
+    else if (left + 2 * size > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = left + 3 * size - wrap.clientWidth;
+  }
+
   // The room the grid leaves for what puzzle `p` prints outside it, which it takes from its squares; its art (artOf), or
   // null. The box under the grid (figures.js) is a little deeper than a square.
   export function makeRoom(p) {
@@ -58,6 +72,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     const near = art ? art.near : 0, wrap = $("grid-wrap");
     grid.style.setProperty("--out-near", near);
     if (wrap) wrap.classList.toggle("art-wide", near < out.left + out.right);
+    if (wrap) wrap.classList.toggle("parts-wide", !!p.numberedParts && p.dimensions.cols > PARTS_FIT);
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--out-x", out.left + out.right);
@@ -149,6 +164,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
           const span = document.createElement("span");
           span.className = "letter";
           div.appendChild(span);
+          if (S.P.throughBars && S.P.throughBars[y][x] === "t") div.insertAdjacentHTML("beforeend", THROUGH_BAR);
           div.insertAdjacentHTML("beforeend", signHtml({ text: c.mark, stroke: c.stroke, circle: c.circle && !board }));
           c.el = div;
           const tapped = (at) => {
@@ -261,6 +277,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       const paths = elementPaths();
       [".dot", ".dash"].forEach((cls, i) => { const path = $("grid").querySelector(".elements " + cls); if (path) path.setAttribute("d", paths[i]); });
     }
+    const twins = twinsOf(S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x]);
     const lined = named.length || (S.P.openGrid && S.pick && S.pick.offGrid);
     forEachCell((c) => {
       const el = c.el;
@@ -276,6 +293,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
       // One left empty in the answers is black once it is revealed.
       if (blocks) el.classList.toggle("own-block", blocks.has(`${c.x},${c.y}`) || !!(c.revealed && c.full && c.full.empty));
+      if (S.P.edgesMatch) el.classList.toggle("twin", showCur && twins.includes(c));
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
       const inEntry = lined ? named.includes(c) : e && cellInEntry(c.x, c.y, e);
@@ -284,6 +302,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       // The walkthrough's last instruction is "type it in", so the empty squares wear its pointer.
       el.classList.toggle("walk-point", !!inEntry && !c.letter && typeIt);
     });
+    followCursor();
   }
 
   // Where the puzzle starts on the page, for the wide layout's height sum: CSS cannot know how tall the header
