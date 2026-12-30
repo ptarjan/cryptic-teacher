@@ -5,7 +5,7 @@ import { esc } from "./text.js";
 import { annOf, entryKey, holderOf, nameless, shownName } from "./entry.js";
 import { clueText, plainClueHTML } from "./marks.js";
 import { lineGoes, linesOf } from "./parts.js";
-import { spotlightDraw } from "./newcomer.js";
+import { nuxDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight, rightIn } from "./model.js";
@@ -236,7 +236,7 @@ import { panelView, settleAsk } from "./panelview.js";
           // Repainted in place, as a drag is. Rebuilding the panel would rebind every word under the finger that
           // had just tapped, and on a phone that is slow enough to read as a missed tap.
           paintPicked(a);
-          spotlightDraw();
+          nuxDraw();
         };
         if (el.addEventListener) {
           el.addEventListener("pointerdown", (ev) => {

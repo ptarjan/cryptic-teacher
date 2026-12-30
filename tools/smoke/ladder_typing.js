@@ -47,19 +47,7 @@ while (leadRung() && clicks < 12) {
       ? "Spot the indicator words" : "Where is the definition?";
     const first = registry["hint-body"].innerHTML;
     assert(first.includes(want), `rung 1 leads with "${want}": ` + first);
-    // One rung into this walk is one more hint, so the third and last line is
-    // up: what the score actually charges for. Asserted here rather than after
-    // the loop because the same climb spends it again a click later.
-    // A double definition whose definition rung is the one just taken has no
-    // type step left (app.js ladderFor drops it), so nothing is left to walk
-    // down and the line is already the type-it one.
-    const dropsType = (ann.type || []).includes("double_definition") && (ann.definitions || []).length >= 2
-      && want === "Where is the definition?";
-    // A free question standing after the rung (standingQuestion) says so instead.
-    const standing = registry["hint-body"].innerHTML.includes('class="hint-step guess"');
-    assert(standing ? /Answer this question yourself/.test(nuxLine(registry))
-      : dropsType ? /Type it/.test(nuxLine(registry)) : /That step is open/.test(nuxLine(registry)),
-      "one rung in, the line is " + (dropsType ? "the type-it one" : "still walking them down the ladder") + ": " + nuxLine(registry));
+    assert(!nuxLine(registry).startsWith(T.firstSaid), "one rung in, the walk's first sentence is not back: " + nuxLine(registry));
   }
   // Wherever the family rung lands, it gives the FAMILY only — never the
   // precise (often compound) type, which is the blocks rung's to give.

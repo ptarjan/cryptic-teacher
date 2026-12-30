@@ -2,6 +2,7 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { solvedWith } from "./hints.js";
 import { countedByLine, entryId, entryKey } from "./entry.js";
+import { canTour } from "./newcomer.js";
 import { paperable, paperAsked, paperHides } from "./paper.js";
 import { groupSolved, noHintsSolve } from "./check.js";
 import { chargedNow, hintTotal, legsOf } from "./ledger.js";
@@ -33,8 +34,10 @@ import { drawScoreExtras } from "./stats.js";
     $("paper-reveal").classList.toggle("hidden", !(on && paperAsked()));
     $("paper-toggle").checked = on;
     $("paper-switch").classList.toggle("hidden", !on && !paperable());
+    const tour = canTour();
+    if ($("show-tour")) $("show-tour").classList.toggle("hidden", !tour);  // a page cached from before it has none
     // With every item gone, drop the "…" button too, and shut the box it opens.
-    const empty = ["paper-switch", "print-puzzle", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
+    const empty = !tour && ["paper-switch", "print-puzzle", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
     $("menu-wrap").classList.toggle("hidden", empty);
     if (empty) {
       $("puzzle-menu").classList.add("hidden");

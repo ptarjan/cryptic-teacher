@@ -1,6 +1,7 @@
 // The menu on the title row (paper mode's switch, print, clear word; reset puzzle is reset.js's) and paper mode's two
 // buttons.
 import { S } from "./state.js";
+import { tourAgain } from "./newcomer.js";
 import { $ } from "./dom.js";
 import { saveState } from "./progress.js";
 import { endPaper, paperHides, togglePaper, verifyPaper } from "./paper.js";
@@ -50,6 +51,7 @@ import { refreshAll } from "./open.js";
     // What reaches the paper is the stylesheet's business ("print" in web/app.css), so the browser's own Print
     // command gives the same sheet.
     $("print-puzzle").onclick = () => window.print();
+    if ($("show-tour")) $("show-tour").onclick = tourAgain;
     $("clear-entry").onclick = () => {
       const e = gridEntry();
       const light = !e && currentLight();

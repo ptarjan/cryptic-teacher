@@ -49,7 +49,6 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   const lit = litRung();
   assert(lit && !press.registry["spotlight"].classList.contains("hidden"),
     "starting lights one rung and darkens the rest of the page");
-  const firstLabel = lit.textContent;
   lit.onclick();
   assert(!press.registry["spotlight"].classList.contains("hidden"),
     "a question on the table keeps the scrim — the hole moves to the question");
@@ -58,9 +57,8 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   // And while the question is up it says the answer to it. That pointing at the
   // right words yourself opens a rung for nothing is the one thing a newcomer
   // cannot discover by pressing buttons, so the walk shows it being done.
-  assert(/costs you nothing/.test(nuxLine(press.registry))
-         && /tap what is lit up/.test(nuxLine(press.registry)),
-    "the line says the step is theirs to win: " + nuxLine(press.registry));
+  assert(/^Tap the lit-up words? in the clue\. Working out a step yourself is free\.$/.test(nuxLine(press.registry)),
+    "the line says what to do, and then why: " + nuxLine(press.registry));
   // And it POINTS rather than reading the answer out: naming the words in the
   // sentence would teach this one clue, where pointing at them teaches the
   // gesture that makes a rung free anywhere on the site.
@@ -83,21 +81,15 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
     assert(/Lock in/.test(helpBtn().textContent || "") && /walk-point/.test(helpBtn().className || ""),
       "once the lit words are picked the one help button reads Lock in and takes the pulse: "
       + helpBtn().className + " / " + helpBtn().textContent);
+    assert(/^Now tap the .Lock in. button/.test(nuxLine(press.registry)), "and the line says to tap it: " + nuxLine(press.registry));
   }
-  // And the walk goes on. One press teaches what one button does; the row is
-  // what the line is about, so opening a rung hands the light to the next one
-  // rather than ending the lesson.
+  // The next question is theirs: the sentence is not said again, so nothing is dark and nothing is pointed at.
   press.registry["guess-tell"].onclick();
-  const second = litRung();
-  assert(second && second.textContent !== firstLabel,
-    "the light moves down the ladder instead of going out: "
-    + (second ? second.textContent : "nothing lit"));
-  assert(!press.registry["spotlight"].classList.contains("hidden"),
-    "and the scrim comes back around it");
-  // A free question standing after the rung (standingQuestion) says so instead.
-  assert((press.registry["hint-body"].innerHTML.includes('class="hint-step guess"')
-      ? /Answer this question yourself/ : /That step is open/).test(nuxLine(press.registry)),
-    "the line changes its words once they have taken one: " + nuxLine(press.registry));
+  assert(press.registry["hint-body"].innerHTML.includes('class="hint-step guess"'), "the second question is up");
+  assert(!litRung() && !/walk-point/.test(press.registry["hint-clue"].innerHTML + press.registry["hint-body"].innerHTML),
+    "and nothing in it is pointed at");
+  assert(press.registry["spotlight"].classList.contains("hidden") && nuxLine(press.registry) === "",
+    "with no scrim and no line: " + nuxLine(press.registry));
   // ...and having taught the site, the site shuts up. The ladder line is spent
   // by the last rung rather than the first, and the two after it are spent one
   // hint each, so a second ladder empties the slot for good: a newcomer gets
@@ -141,7 +133,7 @@ const { ROOT, assert, entryId, fs, groupsOf, isAsking, nuxLine, path, stripTags 
   assert(!/walk-point/.test(press.registry["hint-body"].innerHTML || ""),
     "and nothing else in the panel is pointed at: the line has given the answer");
   assert(!press.registry["spotlight"].classList.contains("hidden"),
-    "with the scrim still up around them — the walk lightboxes every step it has");
+    "with the scrim up around them");
   for (let i = 0; i < 12 && Number(press.storage["ct:nux"]) < 2; i += 1) {
     if (!pressTake()) break;
   }

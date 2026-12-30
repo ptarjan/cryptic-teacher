@@ -6,7 +6,7 @@ import { hintsEarned } from "./hints.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceSold } from "./pieces.js";
 import { wordsCounted } from "./marks.js";
-import { nuxPointing, nuxPointsWord, nuxTypeIt } from "./newcomer.js";
+import { nuxDraw, nuxPointing, nuxPointsStrip, nuxPointsWord } from "./newcomer.js";
 import { crossed, currentEntry, walkCells } from "./select.js";
 import { groupSolved } from "./check.js";
 import {
@@ -91,7 +91,7 @@ import { refreshAll } from "./open.js";
       S.drag = null;
       // Only a real drag swallows the click. A plain tap must still toggle.
       S.swallowClick = moved;
-      if (moved) renderHintPanel();
+      if (moved) { renderHintPanel(); nuxDraw(); }
     });
     // Once a drag is under way, a slide off the words must not become a page scroll: the browser would cancel the
     // pointer mid-drag. Before that, pan-y still scrolls the page.
@@ -106,7 +106,7 @@ import { refreshAll } from "./open.js";
       const moved = S.drag.moved;
       S.drag = null;
       S.swallowClick = false;
-      if (S.guessing && moved) renderHintPanel();
+      if (S.guessing && moved) { renderHintPanel(); nuxDraw(); }
     });
   }
 
@@ -343,7 +343,7 @@ import { refreshAll } from "./open.js";
   export function patternHTML(e) {
     const cs = walkCells(e);
     // The walk's last instruction points at this strip, so its empty boxes wear the pulse.
-    const typeIt = nuxTypeIt(e);
+    const typeIt = nuxPointsStrip();
     const breaks = wordsCounted() ? null : enumBreaks(e.clue.enumeration, cs.length);
     let filled = 0, checked = 0;
     const boxes = cs.map((c, idx) => {

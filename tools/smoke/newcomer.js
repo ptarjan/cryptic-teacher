@@ -25,9 +25,10 @@ registry["welcome-go"].onclick();
 assert(registry["welcome"].classList.contains("hidden"), "the dialog goes when you start");
 // A clue whose first step has a question asks it at once, so the line is about that question.
 const asking = registry["hint-body"].innerHTML.includes('class="hint-step guess"');
-const firstLine = asking ? /Answer this question yourself/ : /one step at a time/;
+const firstLine = asking ? /^Tap the lit-up (words? in the clue|choice)\./ : /one step at a time/;
 assert(!registry["nux"].classList.contains("hidden") && firstLine.test(nuxLine(registry)),
   "and hands over to the line about the first step: " + nuxLine(registry));
+const firstSaid = nuxLine(registry).slice(0, 16);
 assert(storage["ct:nux"] === "1", "cursor moved to the ladder line: " + storage["ct:nux"]);
 assert(registry["hint-rungs"].children.filter((c) => /rung-point/.test(c.className || "")).length === 1,
   "exactly one rung is pointed at, and it is the one the line means: "
@@ -207,18 +208,11 @@ const btnNames = () => registry["hint-rungs"].children.map((b) => b.textContent)
 // because the cursor is the only thing keeping exactly one of them on screen.
 // Deliberately after the cold-ladder block rather than before it — everything
 // in there is asserted against a ladder nobody has climbed.
-// The ladder line is the one exception to "a line is spent by the first thing
-// that answers it". It is about a ROW of buttons, and one press has taught what
-// one button does, so it rewords itself and the light moves down the ladder.
-// While the next free question stands (standingQuestion keeps one up after a
-// step), the line is the one that says the question costs nothing; otherwise
-// it is the reworded ladder line.
-assert(!/one step at a time/.test(nuxLine(registry))
-       && (isAsking(registry["hint-body"]) ? /Answer this question yourself/ : /That step is open/).test(nuxLine(registry)),
-  "one rung rewords the ladder line rather than spending it: " + nuxLine(registry));
+// The walk outlives its first rung, but each of its sentences is said once.
+assert(!nuxLine(registry).startsWith(firstSaid), "the first sentence is not said again a rung later: " + nuxLine(registry));
 assert(storage["ct:nux"] === "1",
   "and the cursor stays on it for the rest of the walk: " + storage["ct:nux"]);
 
 registry["reset-puzzle"].onclick();   // back to a clean slate for the in-order walk
 
-Object.assign(T, { ARMED, CLIMBABLE, btnNames, confirmArmed, isAsking, settleOpen, takeRung });
+Object.assign(T, { ARMED, firstSaid, CLIMBABLE, btnNames, confirmArmed, isAsking, settleOpen, takeRung });

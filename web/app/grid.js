@@ -2,7 +2,7 @@ import { S } from "./state.js";
 import { artOf } from "./art.js";
 import { boardFrame, boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
-import { nuxTypeIt } from "./newcomer.js";
+import { nuxPointsStrip } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
@@ -248,7 +248,7 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
   export function refreshGrid() {
     const e = gridEntry();
     const showCur = cursorWasShown = cursorVisible();
-    const typeIt = !S.jigsaw && nuxTypeIt(e);
+    const typeIt = nuxPointsStrip();
     const light = currentLight(), named = S.pick ? namedSquares(S.pick) : downSquares(), own = S.P.barsToAdd && ownBars();
     const blocks = S.P.blocksToAdd && ownBlocks();
     // A line picked off an `openGrid`'s list lights its own squares or, where the page names none, no row of the grid.

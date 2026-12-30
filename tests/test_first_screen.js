@@ -111,17 +111,116 @@ for (const query of ["?p=" + ID, ""]) {
   back.stop();
 }
 
-// The home page's easy puzzle (&walk=1) opens with the walk begun: no box, no dialog, and a Close beside its sentence.
+// The home page's easy puzzle (&walk=1) opens with the walk begun: no box, no dialog, and a Skip tour button beside its sentence.
 const dw = boot({ query: "?p=" + ID + "&walk=1" });
 const rw = dw.registry;
 check(hidden(rw, "tap-hint") && hidden(rw, "welcome"), "from the home page: no box and no dialog");
 check(dw.storage["ct:nux"] === "1", "the walk is on its first line: " + dw.storage["ct:nux"]);
 rw["spot-close"].onclick();
-check(dw.storage["ct:nux"] === "2" && hidden(rw, "spotlight") && hidden(rw, "nux"), "Close ends it for good: " + dw.storage["ct:nux"]);
+check(dw.storage["ct:nux"] === "2" && hidden(rw, "spotlight") && hidden(rw, "nux"), "Skip tour ends it for good: " + dw.storage["ct:nux"]);
 global.flushTimers(3000);
 const steps = (dd) => names(dd).map(String).filter((n) => /^(home|box)-/.test(n)).join(" ");
 check(steps(dw) === "home-seen home-easy home-walk", "counted as the home page's: " + steps(dw));
 dw.stop();
+
+const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+for (const id of ["spot-close", "nux-close"]) {
+  check(new RegExp(`id="${id}"[^>]*>Skip tour</button>`).test(page), `#${id} says Skip tour`);
+}
+
+/* The walk on a page of its own. `said()` is its sentence, "" for none, and every look at it checks that the page is
+   dark exactly when there is a sentence beside the light, with the way out on the screen. */
+const WORDS = /^Tap the lit-up words? in the clue\./;
+function walk(more) {
+  const w = boot({ query: "?p=" + ID + "&walk=1", expose: ["S", "currentEntry", "entryKey", "groupSolved", "shownRungs"], ...more });
+  const r = w.registry;
+  const said = () => {
+    const dark = !hidden(r, "spotlight"), line = r["spot-say"].textContent;
+    check(dark === !!line, `dark (${dark}) only with words: ${line}`);
+    if (dark) {
+      const top = parseFloat(r["spotlight"].style.top) - global.window.pageYOffset + parseFloat(r["spot-card"].style.top);
+      check(top >= 0 && top < global.window.innerHeight, "the way out is on the screen: " + top);
+    }
+    const pulse = /walk-point/.test(r["hint-clue"].innerHTML + r["hint-body"].innerHTML + r["hint-pattern"].innerHTML);
+    check(line || !pulse, "nothing is pointed at without words");
+    return line || r["nux"].textContent;
+  };
+  const pick = () => Object.keys(r).filter((id) => /^gw-\d+$/.test(id) && /walk-point/.test(r[id].className || ""))
+    .concat([...r["hint-clue"].innerHTML.matchAll(/id="(gw-\d+)" class="[^"]*walk-point/g)].map((m) => m[1]))
+    .filter((id, i, all) => all.indexOf(id) === i).forEach((id) => r[id].onclick());
+  const go = (n) => r[`clue-${w.app.entryKey(w.app.S.entries[n])}`].listeners.click[0]();
+  return { ...w, r, said, pick, go, tell: () => r["guess-tell"].onclick() };
+}
+
+// Said once: across the questions and rungs of a clue, and across clues.
+{
+  const w = walk();
+  const heard = [w.said()];
+  check(WORDS.test(heard[0]) && /Working out a step yourself is free\.$/.test(heard[0]), "what to do, then why: " + heard[0]);
+  for (const y of [0, 5000]) { global.window.scrollTo({ top: y }); w.said(); }
+  global.window.scrollTo({ top: 0 });
+  w.pick();
+  heard.push(w.said());
+  check(/^Now tap the .Lock in. button/.test(heard[1]), "every word picked: " + heard[1]);
+  w.tell();
+  check(w.said() === "", "the next question is asked with no words: " + w.said());
+  for (const n of [1, 0, 2]) { w.go(n); heard.push(w.said()); }
+  for (let i = 0; i < 12 && w.storage["ct:nux"] === "1" && w.r["guess-tell"].onclick; i += 1) { w.tell(); heard.push(w.said()); }
+  const starts = heard.filter((s, i) => s && s !== heard[i - 1]).map((s) => s.slice(0, 20));
+  check(new Set(starts).size === starts.length, "no sentence comes back: " + starts.join(" | "));
+  w.stop();
+}
+
+// Leaving in the middle of the first question spends its sentence, also for the way back.
+{
+  const w = walk();
+  w.go(1);
+  check(w.said() === "", "another clue: " + w.said());
+  w.go(0);
+  check(w.said() === "", "and back: " + w.said());
+  w.stop();
+}
+
+// Nothing returns after Skip tour: not at the next step, on the next clue, or on the next visit.
+{
+  const w = walk();
+  w.r["spot-close"].onclick();
+  const quiet = (when) => check(w.said() === "" && hidden(w.r, "nux"), `nothing after Skip tour, ${when}: ` + w.said());
+  quiet("at once");
+  w.tell();
+  quiet("a step on");
+  w.go(1);
+  quiet("on the next clue");
+  const kept = { ...w.storage };
+  w.stop();
+  for (const query of ["?p=" + ID, "?p=" + ID + "&walk=1"]) {
+    const again = walk({ query, storage: { ...kept } });
+    check(again.said() === "" && hidden(again.r, "tap-hint"), "nor after a reload: " + query);
+    again.stop();
+  }
+}
+
+// "show the tour again", in the puzzle's menu: from the first sentence, on an unsolved clue with nothing open, counted
+// as nothing, and over for good at a reload.
+{
+  const w = walk({ query: "?p=" + ID, storage: { "ct:nux": "null", "ct:seen": JSON.stringify({ days: 5, last: "2026-01-01" }) } });
+  check(!hidden(w.r, "show-tour") && w.said() === "", "a regular has the menu item and no walk");
+  w.tell();
+  const first = w.app.entryKey(w.app.currentEntry());
+  for (const round of [1, 2]) {
+    w.r["show-tour"].onclick();
+    check(WORDS.test(w.said()), `round ${round} begins at the first sentence: ` + w.said());
+    const e = w.app.currentEntry();
+    check(w.app.entryKey(e) !== first && !w.app.groupSolved(e) && !w.app.shownRungs(e).length, "on a fresh clue: " + w.app.entryKey(e));
+  }
+  check(w.storage["ct:nux"] === "2", "a reload would not bring it back: " + w.storage["ct:nux"]);
+  w.r["spot-close"].onclick();
+  check(w.said() === "", "and it is skipped like the first");
+  global.flushTimers(3000);
+  const counted = names(w).map(String).filter((n) => /^(nux|home|box)-/.test(n));
+  check(!counted.length, "none of it is counted: " + counted);
+  w.stop();
+}
 
 // Whoever has closed the walk, or was here before it, just gets the puzzle, and is not counted.
 for (const nux of ["2", "null"]) {

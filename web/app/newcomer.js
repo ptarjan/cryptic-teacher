@@ -3,15 +3,19 @@ import { $ } from "./dom.js";
 import { arrived, beacon, SYNC_RESERVED } from "./count.js";
 import { store } from "./store.js";
 import { annOf, entryKey } from "./entry.js";
+import { BY_ID } from "./ids.js";
+import { loadPuzzle } from "./index.js";
+import { savedProgress } from "./progress.js";
+import { paper, paperHides } from "./paper.js";
 import { piecesToSell } from "./pieces.js";
 import { builtLetters } from "./formula.js";
-import { currentEntry } from "./select.js";
+import { currentEntry, selectEntry } from "./select.js";
 import { movePage } from "./typing.js";
-import { isEntrySolved } from "./check.js";
+import { groupSolved, isEntrySolved } from "./check.js";
 import { ANSWER_RUNG, isShown, rungBase, shownRungs } from "./steps.js";
 import { ladderFor } from "./ladder.js";
 import { GUESSABLE, guessAsk } from "./ask.js";
-import { openHas, refreshAll } from "./open.js";
+import { openHas, openPuzzle, refreshAll } from "./open.js";
 
   /* ---------- new or returning visitors ----------
      The tally is kept in this browser and only a bucket leaves it, once a day, so the server cannot join two
@@ -53,22 +57,26 @@ import { openHas, refreshAll } from "./open.js";
     // The first step is a dialog, not a line: on a phone the hint panel the lines live in starts two screens
     // down. Its text is in index.html (#welcome) because it holds markup.
     { id: "welcome", modal: true },
-    { id: "ladder",
-      text: "Stuck? Every clue is explained here, one step at a time. Tap the words a step asks for, or tap Just tell me for a hint.",
-      // Outlives its first press: the light moves down the ladder and `again` replaces the text. Spent by the
-      // last rung or by solving.
-      again: "That step is open. Keep going, and stop as soon as you can see the answer." },
+    // The walk. It outlives its first press, and what it says is `moment`'s; spent by the last rung or by solving.
+    { id: "ladder" },
   ];
   // An integer index into NUX_LINES, or null for a browser that is owed none of them. undefined until the
   // first visit this code has seen, which is the only time the question can be asked.
   let nux = store.get(NUX_KEY, undefined);
-  let nuxDrawn = null;   // the id currently on screen, so a keystroke redraws nothing
+  let nuxDrawn = null;   // the sentence currently on screen, so a keystroke redraws nothing
   // The sentence the walk is saying now, "" for none. It can be said in two places, the line in the panel or the
   // caption beside the spotlight, and the node not saying it must be EMPTY: hiding it in CSS alone would show the
   // instruction twice under a stale stylesheet.
   let nuxSaid = "";
-  // Whether a rung has been taken while the ladder line was up, which picks its wording.
-  let nuxWalked = false;
+  // Each sentence of the walk is said once. It stays up while the walk stands at the place it was said (`here`, with
+  // the sentences said there in `now`), and is in `said` for good once the walk has left that place. Kept for the
+  // tab, so a reload says again only the sentence it interrupted.
+  const SAID_KEY = "ct:nux-said";
+  const said = new Set(store.session.get(SAID_KEY, []));
+  const now = new Set();
+  let here = null;
+  // The tour asked for again from the menu: it is no newcomer's, so nothing of it is counted, and a reload ends it.
+  let replay = false;
   // The first screen is the #tap-hint box above the puzzle, with the dialog behind its button.
   // typedYet hides the line once a letter is typed.
   let introOpen = false, typedYet = false;
@@ -86,20 +94,18 @@ import { openHas, refreshAll } from "./open.js";
   // Spends the current line, whichever it is: taking a hint or solving a clue is what every line asks for.
   export function nuxAdvance() {
     if (typeof nux !== "number" || nux >= NUX_LINES.length) return;
-    nux += 1;
-    store.set(NUX_KEY, nux);
-    nuxDraw();
+    setNux(nux + 1);
+  }
+  function setNux(n) {
+    nux = n;
+    store.set(NUX_KEY, replay ? NUX_LINES.length : n);
   }
 
-
   // What taking a rung does to the cursor. The ladder line is about the whole row, so only its last rung
-  // spends it; any other line is spent at once.
+  // spends it; any other line is spent at once. Nothing is drawn here: the redraw that follows a rung knows the
+  // next question, and a sentence drawn before it would be spent unseen.
   export function nuxRungTaken(e) {
-    if (!nuxPointsAtRung()) { nuxAdvance(); return; }
-    nuxWalked = true;
-    const steps = ladderFor(e);
-    if (steps.every((st) => isShown(e, st.key))) { nuxAdvance(); return; }
-    nuxDraw();
+    if (!nuxPointsAtRung() || ladderFor(e).every((st) => isShown(e, st.key))) nuxAdvance();
   }
 
   // Whether the ladder line is current, so a rung should be pointed at.
@@ -107,18 +113,13 @@ import { openHas, refreshAll } from "./open.js";
     return typeof nux === "number" && NUX_LINES[nux] && NUX_LINES[nux].id === "ladder";
   }
 
-  // Which rung the lesson may light: one that is free, because it asks before it tells or because the clue is
-  // solved. Any other costs score, and the walk must not spend a newcomer's score, so the light goes out and
-  // waits.
-  export function nuxFreeRung(e, key, solved) {
-    if (!nuxPointsAtRung()) return false;
-    if (solved) return true;
-    return !!(GUESSABLE[rungBase(key)] && guessAsk(e, key, 0));
-  }
+  // Which rung the lesson may light: one that asks before it tells, so that opening it can be free. Any other costs
+  // score, and the walk must not spend a newcomer's score, so the light goes out and waits.
+  const asksFirst = (e, key) => !!(GUESSABLE[rungBase(key)] && guessAsk(e, key, 0));
 
   // The last move of the walk: once the pieces are out, typing the answer yourself is the free way to finish,
   // and what is left in the row charges. So the light leaves the ladder.
-  export function nuxTypeIt(e) {
+  function nuxTypeIt(e) {
     if (S.jigsaw || !nuxPointsAtRung() || !e || isEntrySolved(e)) return false;
     const steps = ladderFor(e);
     if (!steps.length) return false;
@@ -127,35 +128,63 @@ import { openHas, refreshAll } from "./open.js";
     // Not before they have taken a hint: a clue with no askable rung would otherwise open the walk by demanding
     // the answer.
     if (!shownRungs(e).some((r) => r !== ANSWER_RUNG)) return false;
-    return steps.every((st) => isShown(e, st.key) || !nuxFreeRung(e, st.key, false));
+    return steps.every((st) => isShown(e, st.key) || !asksFirst(e, st.key));
   }
 
-  // While the walk has a question up, whatever answers it takes the pulse the rung wore. It points and does not
-  // name the words, because the gesture is the lesson.
-  export function nuxPointing() { return nuxPointsAtRung() && !!S.guessing; }
-
-  // The question the walk is pointing inside, or null when there is none or it holds nothing to point at.
-  export function nuxAsk() {
-    if (!nuxPointing()) return null;
-    const e = currentEntry();
-    if (!e || entryKey(e) !== S.guessing.key) return null;
+  // The question the walk is inside, or null when there is none or it holds nothing to point at.
+  function standingAsk(e) {
+    if (!S.guessing || entryKey(e) !== S.guessing.key) return null;
     const ask = guessAsk(e, S.guessing.rung, S.guessing.step);
     if (!ask) return null;
     if (ask.choices) return ask.answer ? ask : null;
     return (ask.target || []).length ? ask : null;
   }
+  const allPicked = (ask) => ask.target.every((i) => (S.guessing.picked || []).indexOf(i) >= 0);
+
+  // What the walk is about now: `key` names its sentence, and `place` changes with the clue, the steps open and the
+  // question. `fresh` is whether that sentence is still to be said here; all the walk shows goes by it (the sentence,
+  // the light and the pulse), so the page is never dark, and no word is pointed at, without words.
+  // It only reads: the panel asks it while it is being drawn, and nuxDraw notes what was said.
+  function moment() {
+    const e = nuxPointsAtRung() ? currentEntry() : null;
+    if (!e || groupSolved(e)) return null;
+    const ask = standingAsk(e), typeIt = !ask && nuxTypeIt(e), open = shownRungs(e).length;
+    const key = ask ? (ask.choices ? "choice" : "words") : typeIt ? "type" : open ? "again" : "start";
+    const place = [entryKey(e), typeIt ? key : open, ...(ask ? [S.guessing.rung, S.guessing.step] : [])].join("|");
+    const spent = place === here ? said : new Set([...said, ...now]);
+    // "start" introduces the hints, so it is only ever the first thing said.
+    return { e, ask, key, place, fresh: !spent.has(key) && !(key === "start" && spent.size) };
+  }
+  const telling = () => { const at = moment(); return at && at.fresh ? at : null; };
+
+  // What answers the question wears the pulse the rung wore. It points and does not name the words, because the
+  // gesture is the lesson. After the first question it goes: lighting the words gives the next answer away.
+  export function nuxAsk() {
+    const at = telling();
+    return at && at.ask;
+  }
+  export const nuxPointing = () => !!nuxAsk();
+  export const nuxPointsRung = (e, key) => !!telling() && asksFirst(e, key);
+  export const nuxPointsStrip = () => (telling() || {}).key === "type";
 
   // Whether word `i` of the clue is what the walk is pointing at. A word already picked stops pulsing.
   export function nuxPointsWord(ask, i, picked) {
-    return !!(ask && nuxPointing() && (ask.target || []).indexOf(i) >= 0
-              && (picked || []).indexOf(i) < 0);
+    return !!(ask && (ask.target || []).indexOf(i) >= 0
+              && (picked || []).indexOf(i) < 0 && nuxPointing());
   }
 
   // Whether the walk has moved on to the button that grades the question: every pointed word is picked.
-  export function nuxPointsCheck(ask) {
-    if (!ask || ask.choices || !nuxPointing()) return false;
-    const picked = S.guessing.picked || [];
-    return picked.length > 0 && (ask.target || []).every((i) => picked.indexOf(i) >= 0);
+  export const nuxPointsCheck = (ask) => !!ask && !ask.choices && allPicked(ask);
+
+  // The words themselves. Why it is worth doing comes after what to do, and once.
+  function wordsFor({ key, ask, e }) {
+    const why = said.has("why") ? "" : " Working out a step yourself is free.";
+    if (key === "words" && allPicked(ask)) return "Now tap the \u201CLock in\u201D button to check your answer.";
+    return key === "words" ? `Tap the lit-up word${ask.target.length > 1 ? "s" : ""} in the clue.` + why
+      : key === "choice" ? "Tap the lit-up choice." + why
+      : key === "type" ? typeItLine(e)
+      : key === "again" ? "That step is open. Keep going, and stop as soon as you can see the answer."
+      : "Stuck? Every clue is explained here, one step at a time. Tap the words a step asks for, or tap Just tell me for a hint.";
   }
 
   // Called from the page's one keydown handler (keys.js), not a second document listener, which would sit ahead
@@ -164,27 +193,62 @@ import { openHas, refreshAll } from "./open.js";
     if (!typedYet && /^[a-zA-Z]$/.test(ev.key)) { typedYet = true; nuxDraw(); }
   }
 
+  // The clue a walk can begin on: unsolved, with no step open and a free question to ask. The one on screen if it
+  // will do. None on paper, where there are no hints.
+  function freshClue() {
+    if (S.jigsaw || paperHides()) return null;
+    return [currentEntry(), ...S.entries].find((e) => e && !e.offGrid && annOf(e) && !groupSolved(e)
+      && !shownRungs(e).length && ladderFor(e).some((st) => asksFirst(e, st.key))) || null;
+  }
+
   // Starting leaves the cursor on the ladder line, the one the dialog just promised.
   function startWalk() {
     introOpen = false;
+    const e = freshClue();
+    if (e && e !== currentEntry()) selectEntry(e, true);
     nuxAdvance();
     // The rung row was built before the walk began, so it carries no mark until it is redrawn.
     refreshAll();
-    beacon("nux-start");
-    arrived("walk");
+    if (!replay) {
+      beacon("nux-start");
+      arrived("walk");
+    }
     // On a phone the panel is below the fold.
     const panel = $("hint-panel");
     if (panel) movePage(panel, { block: "center" });
   }
 
+  // The home page's easy puzzle, for the tour when the open one has no clue for it. Its address is in the home page's
+  // button (tools/page_home.py), which is in this same document. Not one already begun, nor when it would open on
+  // paper.
+  function easyPuzzle() {
+    const link = document.querySelector(".front-start a");
+    const id = link && new URL(link.href, location.href).searchParams.get("p");
+    return id && BY_ID[id] && !paper.on && id !== S.P.id && !savedProgress()[id] ? id : null;
+  }
+  export const canTour = () => !!(easyPuzzle() || freshClue());
+
+  // "show the tour again", in the puzzle's menu.
+  export function tourAgain() {
+    const begin = () => {
+      replay = true;
+      [said, now].forEach((s) => s.clear());
+      here = S.guessing = S.arrivedAt = S.wheelOn = S.helpOn = null;
+      setNux(0);
+      startWalk();
+    };
+    if (freshClue()) { begin(); return; }
+    const id = easyPuzzle();
+    if (id) loadPuzzle(id, () => { if (window.CRYPTIC_PUZZLES[id]) { openPuzzle(id); begin(); } });
+  }
+
   // Closing the dialog or the walk spends every line, so neither comes back.
   function endWalk() {
     introOpen = false;
-    nux = NUX_LINES.length;
-    store.set(NUX_KEY, nux);
+    setNux(NUX_LINES.length);
     // Takes the pulse off the step or word the walk was pointing at, too.
     refreshAll();
-    beacon("nux-skip");
+    if (!replay) beacon("nux-skip");
   }
 
   // The home page's easy puzzle begins the walk by itself, with no dialog. Whoever has begun or closed it before
@@ -244,27 +308,26 @@ import { openHas, refreshAll } from "./open.js";
     const live = !!line && !line.modal
                  && !$("hint-panel").classList.contains("hidden")
                  && $("hint-track").childElementCount > 0;
-    const typeIt = !nuxAsk() && nuxTypeIt(currentEntry());
-    const telling = nuxAsk()
-      ? "Answer this question yourself and the hint costs you nothing \u2014 tap what is lit up."
-      : typeIt
-      ? typeItLine(currentEntry())
-      : "";
-    const text = telling || ((line && line.again && nuxWalked) ? line.again : (line ? line.text : ""));
-    // The id alone does not say what is on screen: the ladder line changes its words while it stays current.
-    const want = live ? line.id + "/" + text : null;
-    // Outside the guard: spotlightDraw puts the words on screen on every redraw.
-    nuxSaid = live ? text : "";
     // The funnel: one name per tour line, the first time it is actually on screen.
-    if (live) beacon("nux-" + line.id);
+    if (live && !replay) beacon("nux-" + line.id);
+    const at = live ? moment() : null;
+    if (at && at.place !== here) {
+      now.forEach((k) => said.add(k));
+      now.clear();
+      here = at.place;
+      store.session.set(SAID_KEY, [...said]);
+    }
+    // Outside the guard: spotlightDraw puts the words on screen on every redraw.
+    nuxSaid = at && at.fresh ? wordsFor(at) : "";
+    if (nuxSaid) now.add(at.key);
+    if (nuxSaid && at.ask) now.add("why");
+    const want = nuxSaid || null;
     if (nuxDrawn !== want) {
       nuxDrawn = want;
-      el.classList.toggle("hidden", !live);
+      el.classList.toggle("hidden", !want);
       // The strip is at the top of the panel, and the last rung press left the eye at the bottom of the row.
-      const strip = live && typeIt ? $("hint-pattern") : null;
-      if (strip) {
-        movePage(strip, { block: "center" });
-      }
+      const strip = want && at.key === "type" ? $("hint-pattern") : null;
+      if (strip) movePage(strip, { block: "center" });
     }
     // Outside the redraw guard: the target can move while the sentence stays the same.
     spotlightDraw();
@@ -301,6 +364,8 @@ import { openHas, refreshAll } from "./open.js";
         .filter((i) => nuxPointsWord(ask, i, (S.guessing && S.guessing.picked) || []))
         .map((i) => $("gw-" + i)).filter((el) => !!el);
       if (lit.length) return lit;
+      const choice = ask && ask.choices && $("gc-" + ask.choices.indexOf(ask.answer));
+      if (choice) return [choice];
       // Then "Lock in", the help button that grades it, found by the class that makes it pulse.
       const check = $("guess-tell");
       if (check && /\bwalk-point\b/.test(check.className || "")) return [check];
@@ -360,7 +425,7 @@ import { openHas, refreshAll } from "./open.js";
     });
   }
 
-  export function spotlightDraw() {
+  function spotlightDraw() {
     const spot = $("spotlight");
     if (!spot) return;
     // nuxDrawn, not nux: the scrim is up only while the sentence explaining it is on screen.
@@ -386,19 +451,25 @@ import { openHas, refreshAll } from "./open.js";
     const bottom = Math.max.apply(null, boxes.map((b) => b.bottom)) + pad;
     spot.style.setProperty("height", Math.round(bottom - top) + "px");
     // The sentence sits beside the hole, not inside it: a hole stretched to reach the panel's line would light
-    // most of a phone screen. Below the hole, unless the window ends too soon. The caption is measured because its
-    // words and the hole's width both change its height.
+    // most of a phone screen. The caption is measured because its words change its height.
     sayIt($("nux"), $("spot-say"), true);
     spot.classList.remove("hidden");
     const card = $("spot-card");
-    const sayH = card ? card.offsetHeight + 8 : 0;
     // It starts at the hole's left edge, moved back as far as it takes to stay in the window.
-    const room = (window.innerWidth || 0) - 12;
+    // The page's width, not innerWidth, which on a phone grows with whatever sticks out.
+    const room = (document.documentElement ? document.documentElement.clientWidth : window.innerWidth || 0) - 12;
     if (card) card.style.setProperty("left", Math.round(Math.min(0, room - (card.offsetWidth || 0) - left)) + "px");
-    spot.classList.toggle("say-above", bottom + sayH > (window.innerHeight || document.documentElement.clientHeight));
+    // Above the hole where there is no room below. Then held inside what the solver can see, whatever the page is
+    // scrolled to and with a keyboard up: it holds the way out, which must be on screen while the page is dark.
+    const seen = window.visualViewport || { offsetTop: 0, height: window.innerHeight };
+    const gap = 8, tall = card ? card.offsetHeight : 0;
+    const first = seen.offsetTop + gap, last = seen.offsetTop + seen.height - tall - gap;
+    const y = bottom + gap <= last ? bottom + gap : top - gap - tall;
+    if (card) card.style.setProperty("top", Math.round(Math.max(first, Math.min(y, last)) - top) + "px");
   }
 
   if (window.addEventListener) {
     window.addEventListener("scroll", spotlightDraw);
     window.addEventListener("resize", spotlightDraw);
+    if (window.visualViewport) ["scroll", "resize"].forEach((t) => window.visualViewport.addEventListener(t, spotlightDraw));
   }

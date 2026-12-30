@@ -443,7 +443,8 @@ device is never handed back by another.
   marks. It names what stays, so a new panel is left off the paper by default.
 - **Paper mode hides every right/wrong signal until "I'm done".** A
   per-device switch, in the puzzle menu (the "…" button at the end of the
-  title row, which also holds Print, Clear word and Reset puzzle; `#menu-btn`,
+  title row, which also holds "show the tour again", Print, Clear word and Reset
+  puzzle; `#menu-btn`,
   `#puzzle-menu`, closed by a second tap, a tap elsewhere, Escape or a choice).
   The only thing left in `.toolbar` is paper mode's own "Is it right?" and
   "Show what's wrong", so off paper the row is empty and takes no space. On paper there is no tick, star or
@@ -561,14 +562,29 @@ device is never handed back by another.
   - The home page loads no puzzle and writes no `ct:last`.
 - **The tour never holds a question back.** A newcomer's clue asks its first free
   question at once, as anyone's does, and the tour lights the words to tap.
+- **The walk says each sentence once** (`moment()` and `wordsFor()` in
+  `web/app/newcomer.js`): tap the lit-up words, tap "Lock in", then nothing at
+  the later questions, and at the end type the answer in. What was said is one
+  set, `said`, for every question, step, clue and puzzle; a sentence stays up
+  while the walk stands where it was said. The dark page, the light and the
+  pulse all go by the sentence, so with nothing left to say the page is as
+  anyone's. The pulse goes too because it would give the next answer away. A
+  reload says again only the sentence it interrupted.
+- **A "Skip tour" button is beside every sentence** and ends the walk for good.
+  `spotlightDraw()` keeps the caption that holds it on the screen however the
+  page is scrolled.
+- **"show the tour again" is in the puzzle menu** (`tourAgain()`). It starts from
+  the first sentence, on an unsolved clue with no step open: the current one if
+  it will do. A puzzle with no such clue opens the home page's easy puzzle
+  instead, and the item is hidden when that is no use either (already begun, or
+  it would open in paper mode). It is not counted, and a reload ends it.
 - **The home page's parts are generated with the site** (`tools/page_home.py`):
   the easy puzzle to start on (`start_puzzle`, the easiest recent ordinary
   Gentle one with full hints) and "Latest puzzles". The hint example is written
   by hand in `index.html`.
 - **Its easy puzzle opens with the walk through the hints begun** (`&walk=1`,
   `nuxFromHome()` in `web/app/newcomer.js`): the same walk the first-visit box's
-  dialog starts, without the dialog. A Close button sits beside its sentence.
-  Whoever has begun or closed the walk before just gets the puzzle.
+  dialog starts, without the dialog. Whoever has begun or closed the walk before just gets the puzzle.
 - **Which first page works better is counted** by `arrived()` in
   `web/app/count.js`: seen, easy puzzles opened, walk begun, first answer in,
   each once per browser, named for whichever a newcomer met first (`home-…` or

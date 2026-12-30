@@ -2,7 +2,7 @@
 import { S } from "./state.js";
 import { annOf, entryKey, holderOf } from "./entry.js";
 import { lastPiece, pieceOut, piecesToSell } from "./pieces.js";
-import { nuxFreeRung } from "./newcomer.js";
+import { nuxPointsRung } from "./newcomer.js";
 import { canCheck, groupSolved, isEntrySolved } from "./check.js";
 import {
   isShown, pickedStep, rulesOpen, rungAvailable, rungBase, selectedStep, stepNumber, typeOnScreen
@@ -156,7 +156,7 @@ import {
         track.push({ rung: s.key, label, tab: true,
           sel: front, cls: "step avail" + tint + (same(s.key, lead) && !left ? " lead" : "")
             + (target && same(target.rung, s.key) ? " cur" + (front ? " sel" : "") : "")
-            + (same(s.key, lead) && !left && nuxFreeRung(e, s.key, finished) ? " rung-point" : ""),
+            + (same(s.key, lead) && !left && nuxPointsRung(e, s.key) ? " rung-point" : ""),
           text: name });
         return;
       }
