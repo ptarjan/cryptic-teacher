@@ -1800,6 +1800,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     where a light starts, and each clue's light (`clued`: the ids typed, by the printed numbers) starts at its number;
     where every preamble has answers start "in the numbered cell" (puzzle_integrity.NUMBERED_CELL), the number may stand
     anywhere in the light instead (lights_holding). Lights an "alternate entries" page leaves out are alternate_lights'.
+    A number may be left out at a run the settled grid names as unnumbered (`page`'s "bare", first squares).
     `page` (unclued_listed's): no reader, nor our reading, may have a line for a light left with no clue, and any count
     of unclued lights the preamble states must be theirs. Its "inside" are the lights another clue says its answer is set
     in (cited_unclued), which need no other word. A number no clue starts at is taken for an unclued light only
@@ -1815,9 +1816,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
-    ordered = [numbers[c] for c in sorted(numbers)]
-    if ordered != list(range(1, len(ordered) + 1)):
-        return None, None, f"the printed numbers do not run 1 to {len(ordered)} in reading order"
+    if not rg.in_order(numbers, (page or {}).get("bare") or ()):
+        return None, None, f"the printed numbers do not run 1 to {len(numbers)} in reading order"
     cell = {n: c for c, n in numbers.items()}
     to_usual, off = {}, []
     for key in clued:
@@ -2737,18 +2737,20 @@ def pointers_to(clues, heads):
     return out
 
 
-def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
+def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
     "unclued" as its cells, but a run of two, which is no light: with one, they are all "unnumberedRuns" too. Where
     `numbers` ({cell: printed number}) puts one in a square that starts no light (marker_numbers), the grid is filed
-    with every number in its square, "squareLabels", and with "numbersInside" where a light's own is past its start."""
+    with every number in its square, "squareLabels", and with "numbersInside" where a light's own is past its start. So is one
+    that leaves a number out, and one with a clue under a number of `beyond` ({cell: number}), which the diagram does not print
+    (settled_grid.past_last): that light is "unnumbered"."""
     import reconstruct_grid as rg
     printed = {usual: int(key.split("-")[0]) for key, usual in to_usual.items()}
     cells = {f"{n}-{d}": c for (n, d), c in rg.light_cells(rows).items()}
     inside = bool(numbers) and any(numbers.get(cells[usual][0]) != n for usual, n in printed.items())
-    if inside or set(numbers or ()) - {c[0] for c in cells.values()}:
-        puzzle["squareLabels"] = [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+    if inside or beyond or set(numbers or ()) - {c[0] for c in cells.values()} or numbers and max(numbers.values()) > len(numbers):
+        puzzle["squareLabels"] = [["" if (y, x) in beyond else str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
     if inside:
         puzzle["numbersInside"] = True
     under = {usual: f"{n}-{usual.split('-')[1]}" for usual, n in printed.items()}
@@ -2763,6 +2765,9 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
                        {lid: under.get(lid, lid) for lid in laid})
     entries = [{**e, "clue": {**e["clue"], "text": back[to_usual[f"{e['number']}-{e['direction']}"]]["text"]}}
                if e["clue"].get("text") else e for e in entries]
+    for e in entries:
+        if (e["position"]["y"], e["position"]["x"]) in beyond:
+            e["unnumbered"] = True
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
     loose = [lid for lid in blank if lid not in printed]
     if any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
@@ -7502,7 +7507,7 @@ def main(argv=None):
 
     def numbers_in(pid):
         if pid in grid_told:
-            return [grid_told[pid]["numbers"] or None] * 2
+            return [{**grid_told[pid]["numbers"], **grid_told[pid]["beyond"]} or None] * 2
         return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]
 
     def two_or_settled(pid):
@@ -8381,8 +8386,10 @@ def main(argv=None):
             rows_print = rows_typed
             noted = sum((d / f"{stem_of[pid]}.note.txt").exists() for d in pages[pid].values())
             none = noted >= 2 and not (preamble or said or looked)  # two readers looked for a preamble and found none
-            if idle := idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none):
-                rows_typed = __import__("reconstruct_grid").shut(rows_typed, idle)
+            named = {(d, tuple(c)) for (_, d), c in __import__("reconstruct_grid").light_cells(rows_typed).items()
+                     if len(c) == 2 and (*c[0], d) in grid_told.get(pid, {}).get("unnumbered", ()) and c[0] not in carried[0]}
+            seen["bare"] = {c[0] for _, c in named}
+            idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none)}
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
@@ -8390,8 +8397,12 @@ def main(argv=None):
             if why:
                 row["result"] = why
                 return
-            to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen,
-                                                  turned)
+            for runs_shut in (idle, *([idle | named] if named - idle else [])):  # what home names is no light where the preamble counts none
+                rows_typed = __import__("reconstruct_grid").shut(rows_print, runs_shut)
+                to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen,
+                                                      turned)
+                if not why:
+                    break
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
             both = self_clued(groups, clues, cells)
@@ -8483,7 +8494,7 @@ def main(argv=None):
                         or {f"{e['number']}-{e['direction']}" for e in puzzle["entries"]} != {*to_usual.values(), *blank}:
                     why = "held: the joined grid or its links are not the typed one's"
                 else:
-                    numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
+                    numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0], grid_told.get(pid, {}).get("beyond", ()))
                     for e in puzzle["entries"]:
                         if n := last.get(held_copies.light_of(e)):
                             e["label"] = f"{e['number']}-{n}"

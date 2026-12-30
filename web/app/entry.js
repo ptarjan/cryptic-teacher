@@ -235,8 +235,8 @@ import { cubeNote } from "./cube.js";
   export const shownName = (e) => (halved(e) ? tag(e) : twoLights(e) ? spokenName(e) : e.label) || (plainNumbers()
     && !S.entries.some((o) => !o.offGrid && o.number === e.number && o.direction !== e.direction) ? String(e.number) : tag(e));
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
-  // an `unnumbered` light's number is ours, printed nowhere on the page.
-  export const nameless = (e) => S.jigsaw || !!e.unnumbered || (!!S.P.openGrid && !e.offGrid);
+  // an `unnumbered` light's number is ours, printed nowhere on the page, but where a clue is printed under it.
+  export const nameless = (e) => S.jigsaw || (!!e.unnumbered && !(e.clue || {}).text) || (!!S.P.openGrid && !e.offGrid);
   // The key a save's `letters` and `letterAt` hold square i of an entry under.
   export const squareOf = (e, i) => { const { x, y } = squareAt(e, i); return x + "," + y; };
   // Where letter i of a light goes: the i-th of its listed `cells` (a lightPaths puzzle), else along its plain run.

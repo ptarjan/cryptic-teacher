@@ -7,7 +7,9 @@ file_typed_pages.py --grids takes JSON lines, one a grid:
      "unnumbered": [[row, col, "across" or "down"]]}
 
 `numbers` only where the page's numbers are not the usual ones. `unnumbered`: every light whose first square the page
-prints no number in, and none that has one, so a number missed or a bar too few is refused; `numbers` with it.
+prints no number in, and none that has one, so a number missed or a bar too few is refused; `numbers` with it. A run of two is
+named there where a number the diagram leaves out would stand at it (reconstruct_grid.in_order), and a light whose clue has a
+number the diagram does not print, one past its last (past_last).
 `checked` runs the evidence again on every filing:
 
     counts     no file: every light of the grid has a clue under its number, and every clue a count that fills it, in each
@@ -116,6 +118,24 @@ def lights_named(rows, numbers, unnumbered=(), clued=()):
     return None if left else out
 
 
+def past_last(lights, numbers, lists):
+    """(`lights`, {first square: number}, None), or (None, None, why). A clue may have a number the diagram does not print, one more
+    than its last (Listener 257's 49): it is that of the one light with no number that runs its way, starts after the last number in
+    reading order and has the squares of its count, which is named by it. {} where no single clue is so."""
+    lost = {k for clues in lists for k in clues} - set(lights)
+    if len(lost) != 1 or not numbers or not all(isinstance(n, int) for n in numbers.values()):
+        return lights, {}, None
+    (key,), last = lost, max(numbers, key=numbers.get)
+    n, way = key.split("-")
+    if int(n) != numbers[last] + 1:
+        return lights, {}, None
+    fit = [k for k, cells in lights.items() if k[0] == "r" and k.endswith(way) and cells[0] > last
+           and all(key in clues and printed_total(clues[key]) == len(cells) for clues in lists)]
+    if len(fit) > 1:
+        return None, None, f"gate: the diagram prints no {n}, and {len(fit)} lights with no number may be the clue's: {fit}"
+    return ({key if k == fit[0] else k: cells for k, cells in lights.items()}, {lights[fit[0]][0]: int(n)}, None) if fit else (lights, {}, None)
+
+
 def goes_on(light, lights):
     """The light that begins on the square after the last of `light`, its way, or None."""
     (y, x), way = lights[light][-1], light.split("-")[1]
@@ -138,7 +158,11 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
                    and printed_total(clues[k]) == len(lights[k]) + len(lights[t])}
         tails = {t for group in took.values() for t in group[1:]}
         bare = sorted(set(lights) - set(took) - tails - set(runs_on.values()))
-        if bare := unsaid(lights, bare, agreed) if unsaid and bare else bare:
+        if unsaid and bare:
+            bare = unsaid(lights, bare, agreed)
+        if bare := [k for k in bare if k[0] != "r" or len(lights[k]) > 2]:     # a run of two named as unnumbered is no light
+            bare = unsaid(lights, bare, agreed) if unsaid else bare
+        if bare:
             return f"no clue is typed for its lights {bare[:6]}"
         counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue)}
         if not agreed and (short := sorted(set(clues) - set(counted) - tails)):
@@ -208,7 +232,7 @@ def by_readings(rows, paths, look):
 
 
 def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
-    """({"rows", "numbers", "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    """({"rows", "numbers", "unnumbered", "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'."""
@@ -228,6 +252,9 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
     lights = lights_named(rows, numbers, unnumbered, {k for clues in lists for k in clues})
     if lights is None or numbers and set(numbers) != {c[0] for k, c in lights.items() if not k.startswith("r")}:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
+    lights, beyond, why = past_last(lights, numbers, lists)
+    if why:
+        return None, why
     if lost := sorted({k for clues in lists for k in clues} - set(lights)):
         return None, f"gate: typed clues on no light of the settled grid: {lost[:6]}"
     two = [line["folder"] / str(p) for p in line.get("files") or ()]
@@ -260,7 +287,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None):
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
-    return {"rows": rows, "numbers": numbers, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
+    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
 
 
 def settled_lines(paths):

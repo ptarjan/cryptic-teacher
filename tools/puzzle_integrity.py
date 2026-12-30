@@ -268,7 +268,7 @@ from integrity_dates import (
     check_dates as check_dates, filed_neighbours as filed_neighbours, order_flags as order_flags,
     refuse_misdated_write as refuse_misdated_write, steady_numbers as steady_numbers)
 from groups import entry_id, square_named
-from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of, run_cells
+from reconstruct_grid import grid_of, in_order, light_cells, lights_from_grid, lights_of, run_cells
 
 
 # The flags, in the order they are reported. One tuple, read by both the
@@ -1228,7 +1228,7 @@ def numbers_inside(puzzle):
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order, and the preamble names each one set where no light starts, or the light it ends has both numbers for its
+    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
     `label`. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
     holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
@@ -1243,7 +1243,8 @@ def page_numbers_fault(puzzle):
     if "numberedParts" in puzzle:
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
-    if [at[c] for c in sorted(at)] != [str(n) for n in range(1, len(at) + 1)]:
+    bare = {(run["y"], run["x"]) for run in puzzle.get("unnumberedRuns") or ()}
+    if not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
         if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
@@ -1284,13 +1285,32 @@ def lone_faults(puzzle):
                   for way, (y, x) in lone if (way, (y, x)) in run]
 
 
+def past_last_fault(puzzle, e):
+    """Why the light `e`, `unnumbered` and with a clue of its own, is not one whose clue has a number the diagram does not print
+    (Listener 257), or None: one more than its last, at the only light after that number the clue may be for."""
+    at = {(y, x): int(n) for y, row in enumerate(puzzle.get("squareLabels") or ()) for x, n in enumerate(row) if n.isdigit()}
+    here = (e["position"]["y"], e["position"]["x"])
+    if not at or e["number"] != max(at.values()) + 1:
+        return "`unnumbered` with a clue is for the number after the last one printed in the squares (squareLabels)"
+    after = max(at, key=at.get)
+    if here in at or here < after:
+        return "`unnumbered` with a clue: its first square is after the last printed number, and prints none"
+    if any(run["direction"] == e["direction"] and run.get("length", 2) == e["length"] and (run["y"], run["x"]) > after
+           for run in puzzle.get("unnumberedRuns") or ()):
+        return "`unnumbered` with a clue, and another run with no number may be the clue's"
+    return None
+
+
 def no_number_faults(puzzle):
     """What is wrong with the `unnumbered` lights: they are exactly the lights with no clue of their own (`clue.lines`),
     with those whose number has no clue as many and as long as the clue lines and the preamble make them
-    (unclued_counts.loose_misfit), and the numbers filed for them are held to their places in the grid."""
+    (unclued_counts.loose_misfit), and the numbers filed for them are held to their places in the grid. One light alone
+    may be `unnumbered` with a clue (past_last_fault)."""
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
+    if len(flagged) == 1 and "numberedParts" not in puzzle and (flagged[0].get("clue") or {}).get("text"):
+        return [f"{entry_id(flagged[0])}: {why}"] if (why := past_last_fault(puzzle, flagged[0])) else []
     if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True and "numberedParts" not in puzzle:
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
     if "numberedParts" in puzzle:   # each part has numbers of its own, which say what lights have none (grid_parts)

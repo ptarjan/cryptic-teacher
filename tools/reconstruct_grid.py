@@ -1249,6 +1249,18 @@ def barred(grid):
     return any(c in "rb+" for row in grid for c in row)
 
 
+def in_order(numbers, bare=()):
+    """Whether the printed `numbers` ({(y, x): number}) run 1, 2, 3 ... in reading order. One may be left out where a run the page
+    prints no number for starts (`bare`: first squares) between the squares of the numbers either side of it (Listener 222)."""
+    last, before = 0, (-1, -1)
+    for cell in sorted(numbers):
+        n = numbers[cell]
+        if not isinstance(n, int) or n <= last or n - last - 1 > len({at for at in bare if before < at < cell} - set(numbers)):
+            return False
+        last, before = n, cell
+    return True
+
+
 def shut(rows, runs):
     """`rows` (light_cells' form) with each of `runs`, (direction, cells), barred into single cells, so light_cells
     numbers none of them."""

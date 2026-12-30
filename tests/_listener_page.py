@@ -20,9 +20,10 @@ import puzzle_paths
 PID = "listener-9001"
 
 
-def filed(folder, patch, files, second=None, shapes=None):
+def filed(folder, patch, files, second=None, shapes=None, settled=None):
     """(the filer's word, the puzzle or None) of the page whose two readers type `files` ({ending: text}); `second` is what the other
-    one types otherwise (None: nothing of that ending), `shapes` the attributes two rows of listener_shape_eye.tsv give of it."""
+    one types otherwise (None: nothing of that ending), `shapes` the attributes two rows of listener_shape_eye.tsv give of it, `settled`
+    its line of --grids, settled by the clue counts unless it says otherwise (tools/settled_grid.py)."""
     folder = folder / str(len(list(folder.iterdir())))
     (folder / "store").mkdir(parents=True)
     patch.setattr(gl, "STORE", folder / "store")
@@ -42,6 +43,7 @@ def filed(folder, patch, files, second=None, shapes=None):
     patch.setattr(held, "filed_ids", lambda *a, **k: set())
     patch.setattr(grids_apart, "page_grids", lambda path, sha: [])
     (folder / "away.json").write_text(json.dumps({PID: ["the picture"]}))
-    typed.main(["--readings", str(folder / "typed"), "--out", str(folder / "out"), "--away", str(folder / "away.json"), "--show", str(folder / "show")])
+    (folder / "grids").write_text(json.dumps({"id": PID, "method": "counts", "by": "a person", "evidence": ["the page"], **settled}) if settled else "")
+    typed.main(["--readings", str(folder / "typed"), "--grids", str(folder / "grids"), "--out", str(folder / "out"), "--away", str(folder / "away.json"), "--show", str(folder / "show")])
     shown = list((folder / "show").glob("*.json")) if (folder / "show").exists() else []
     return json.loads((folder / "out").read_text())["result"], json.loads(shown[0].read_text()) if shown else None
