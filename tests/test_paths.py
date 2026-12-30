@@ -974,6 +974,26 @@ check("a one-square light that is part of a run, or a note from another page, is
     lambda p: p["entries"].pop(1))))
 check("a note stands beside a preamble that does not say it", not spoilt(lone, lambda p: p.update(preamble="Words.")))
 
+# A page whose counts are its lights', one square long or not, wants no note, and a marker's number its preamble's words.
+EXACT = {"1-across": ("a", 1), "1-down": ("b", 2), "2-across": ("c", 2), "2-down": ("d", 2), "3-down": ("e", 2), "4-across": ("f", 3)}
+lone, why = lone_of(EXACT, "listener-7", None)
+check("a light of one square with the count (1) is filed with no note", lone and not why and lone["oneSquareLights"] is True
+      and "solutionNote" not in lone and paths(lone) == [] and numbering(lone) == [], str((why, lone and (paths(lone), numbering(lone)))))
+check("and a count off its light holds it", lone_of(LOST, "listener-7", None)[1])
+MARKED_AT = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (1, 1): 5}
+MARKED_CLUES = {"1-across": ("a", 3), "1-down": ("b", 2), "2-down": ("d", 2), "3-down": ("e", 2), "4-across": ("f", 3)}
+
+
+def marked_of(preamble):
+    return file_typed_pages.one_square_puzzle(Fgl, {**clued(MARKED_CLUES), "id": "listener-7", "preamble": preamble},
+                                              ["...", "..."], MARKED_AT, "listener-7")
+
+
+shown_at, why = marked_of("The diagonal 1-5 spells a name.")
+check("a number the preamble names on a diagonal stands in a square with no clue", shown_at and not why
+      and "oneSquareLights" not in shown_at and shown_at["squareLabels"], str(why))
+check("and one it does not name holds the page", "[5]" in str(marked_of("Every answer is a name.")[1]))
+
 ruled = pi.counts_altered
 pi.counts_altered = lambda pid, said: {"across": {-2}, "down": {-2}} if "ABC DEF" in (said or "") else None
 solved = {"id": "listener-7", "dimensions": {"rows": 2, "cols": 3}, "solutionNote": {"page": "listener-9", "text": "ABC DEF"},

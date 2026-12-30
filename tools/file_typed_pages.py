@@ -2290,16 +2290,34 @@ def opposite_puzzle(fgl, laid, rows, numbers, preamble, seen):
 NOTE_PAGE = re.compile(r"^\[([a-z]+-\d+)\]\s*(\S.*)$")
 
 
-def one_square_puzzle(fgl, laid, rows, numbers, pid, note):
-    """(the unsolved `oneSquareLights` puzzle, None) of a page with no preamble whose answers lose letters, as the paper
-    says with the solution (`note`, "[listener-1271] The apparent mistakes ..."): each clue is on the run from its
-    number, or on that square alone where no run its way holds it; every run has a clue and every number a light, and
-    page `pid`'s counts_altered row says how the counts differ. Else (None, why)."""
+def lone_clues(rows, numbers, clues):
+    """The `clues` ({"16-across": ...}) at a printed number (`numbers`, {(y, x): number}) in a square no run of the grid
+    `rows` their way holds: each a light of that square alone (Listener 2454's 18 down, "(1)")."""
+    import reconstruct_grid as rg
+    inside = {(cell, way) for (_, way), cells in rg.light_cells(rows).items() for cell in cells}
+    at = {n: cell for cell, n in numbers.items()}
+    return [k for k in clues if (m := re.fullmatch(r"(\d+)-(across|down)", k)) and int(m[1]) in at
+            and (at[int(m[1])], m[2]) not in inside]
+
+
+def numbered_apart(rows, numbers, clues):
+    """Whether the page numbers a square no light of the grid `rows` starts at: a light of that square alone
+    (lone_clues), or one its preamble names (marker_numbers)."""
+    import reconstruct_grid as rg
+    return bool(lone_clues(rows, numbers, clues) or set(numbers) - {cells[0] for cells in rg.light_cells(rows).values()})
+
+
+def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
+    """(the unsolved `oneSquareLights` puzzle, None): each clue is on the run from its number, or on that square alone
+    where no run its way holds it (lone_clues); every run has a clue and every number a light, or a name in the
+    preamble (marker_numbers). A page of markers alone is not `oneSquareLights`. Each count is its light's,
+    or page `pid`'s counts_altered row says how they differ, by the words of its preamble or, where it has none, of what
+    the paper says with the solution (`note`, "[listener-1271] The apparent mistakes ..."). Else (None, why)."""
     import reconstruct_grid as rg
     clues, at = laid["clues"], {n: cell for cell, n in numbers.items()}
     if len(at) != len(numbers):
         return None, "a number is printed twice"
-    if not (m := NOTE_PAGE.match(note)):
+    if note and not (m := NOTE_PAGE.match(note)):
         return None, "the solution note does not open with its page"
     if grouped := sorted(k for k, c in clues.items() if c.get("group")):
         return None, f"linked clues {grouped}"
@@ -2317,15 +2335,16 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note):
                         "clue": clue, "solution": None})
     if runs:
         return None, f"lights without a clue: {sorted(runs)}"
-    if stray := sorted(set(at) - {e["number"] for e in entries}):
+    if stray := sorted(set(at) - {e["number"] for e in entries} - marker_numbers(laid.get("preamble"), at)):
         return None, f"printed numbers with no clue: {stray}"
-    laid_out = {"entries": entries, "squareLabels": print_labels(rows, numbers), "oneSquareLights": True,
-                "solutionNote": {"page": m.group(1), "text": m.group(2)}}
-    row = source_rows.counts_altered(pid, source_rows.counts_said(laid_out))
-    if not row:
+    laid_out = {"entries": entries, "squareLabels": print_labels(rows, numbers),
+                **({"oneSquareLights": True} if note or 1 in sizes.values() else {}),
+                **({"solutionNote": {"page": m.group(1), "text": m.group(2)}} if note else {})}
+    counts = {k: (enumeration.counts(clues[k].get("enumeration") or ""), size) for k, size in sizes.items()}
+    row = source_rows.counts_altered(pid, source_rows.counts_said({"preamble": laid.get("preamble"), **laid_out}))
+    if not row and note:
         return None, "no row of listener_counts_altered.tsv quotes the solution note"
-    if why := source_rows.misaltered(row, {k: (enumeration.counts(clues[k].get("enumeration") or ""), size)
-                                           for k, size in sizes.items()}):
+    if why := source_rows.misaltered(row or {"across": {0}, "down": {0}, "changed": None}, counts):
         return None, why
     return lined(fgl.build(laid, rows), laid_out), None
 
@@ -2362,7 +2381,9 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
     counted = loose and typed and carried and loose_numbering([*typed.values()][0], carried, laid["clues"], preamble)[1]
     opposite = OPPOSITE.search(preamble or "")
-    if not (parted or counted or note or opposite):
+    lone = not (parted or counted or note or opposite or loose) and len(typed) > 1 and len(carried) > 1 \
+        and lone_clues([*typed.values()][0], carried[0], laid["clues"])
+    if not (parted or counted or note or opposite or lone):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
             or any(g != [*typed.values()][0] for g in typed.values()):
@@ -2372,6 +2393,9 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
         if preamble or loose or len(note) < 2 or len({squashed(t) for t in note}) > 1 or UNREAD.search(note[0]):
             return None, {}, "held: a solution note wants two readers' typing alike, and a page with no preamble or loose clues"
         puzzle, why = one_square_puzzle(fgl, laid, rows, carried[0], pid, note[0])
+        own = {k: k for k in laid["clues"]}
+    elif lone:
+        puzzle, why = one_square_puzzle(fgl, {**laid, "preamble": preamble}, rows, carried[0], pid)
         own = {k: k for k in laid["clues"]}
     elif len(whole) < 2 or not all(p.search(t) for t in whole
                                    for p in ((TWO_CLUES, HALVES) if parted else (OPPOSITE,) if opposite else ())):
@@ -6524,6 +6548,10 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
             puzzle, _, why = unnumbered_puzzle(fgl, laid, rows, items, numbers, preamble, None, seen)
             why = why and f"held: {why}"
         return (None, why) if why else (puzzle, None)
+    if numbers and not rest and numbered_apart(rows, numbers, placed):
+        laid = {**reading, "clues": {k: {"text": text, "enumeration": count} for k, (text, count) in placed.items()}}
+        puzzle, why = one_square_puzzle(fgl, laid, rows, numbers, reading["id"])
+        return (None, f"held: {why}") if why else (puzzle, None)
     if source_rows.counts_altered(reading["id"], preamble):
         _, why = fit_by_numbers(fgl, reading["id"], rows, placed, {k: k for k in lengths_of(rows)}, preamble)
     elif why := typed_fit(fgl, rows, placed, preamble):
