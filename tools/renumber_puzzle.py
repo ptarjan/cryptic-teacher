@@ -78,7 +78,9 @@ def swap(a, b):
     for path, puzzle, place in zip(paths, (two, one), places):
         puzzle.update(place)
         json_merge.write_atomic(ROOT / path, json_merge.puzzle_text(puzzle_schema.order(puzzle)))
-    changed = swap_rows(a, b, renamed_ids.MAP.parent)
+    # The spare id's own shard is written and emptied on the way: git refuses a path it neither has nor finds.
+    changed = [path for path in swap_rows(a, b, renamed_ids.MAP.parent)
+               if path.exists() or gitio.out("ls-files", "--", str(path), repo=ROOT)]
     gitio.out("add", "--sparse", "--", *paths, *map(str, changed), repo=ROOT)
     return paths
 
