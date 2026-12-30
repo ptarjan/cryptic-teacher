@@ -559,7 +559,7 @@ def clue_list(label, entries, puz, blog_note):
     """The section of one direction's clues."""
     out = [f'<section class="s-list"><h2>{label}</h2>']
     for e in entries:
-        if lettered.names(e.get("label")) and "squareLabels" in puz:  # its number is ours, printed nowhere
+        if lettered.names(e.get("label")) and "squareLabels" in puz and "numberedParts" not in puz:  # its number is ours, printed nowhere
             e = {**e, "lineName": f"{e['label']} {e['direction']}"}
         out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))
         # a light that heads more than one printed clue lists the others straight after it

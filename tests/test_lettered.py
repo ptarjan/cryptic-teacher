@@ -112,6 +112,14 @@ def test_the_checks_refuse_a_wrong_name():
     assert faults(moved)
 
 
+def test_a_grid_in_parts_keeps_its_own_rules():
+    puzzle = {**page(CASED, SUMS)[0], "id": "listener-7", "name": "No 7",
+              "numberedParts": [{"name": "1", "x": 0, "y": 0, "cols": 6, "rows": 6, "prints": "names"}]}
+    puzzle["entries"][0]["label"] = "A 1"
+    assert puzzle_integrity.page_numbers_fault(puzzle) is None
+    assert "LIGHTS NAMED BY LETTERS" not in "\n".join(solve_packet.number_lines(puzzle))
+
+
 def test_sums_tied_to_no_light():
     lines = [{"noAnswer": True, "clue": {"text": f"A + BB + {n}f = {4900 + n}"}} for n in range(9)]
     puzzle, why = page(CASED, {}, lines)

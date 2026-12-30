@@ -462,7 +462,7 @@ def number_lines(puzzle):
             *(["LIGHTS NAMED BY LETTERS: a letter printed in a square names the light that starts there"
                + (", a capital the across light and a small letter the down one" if lettered.cased(names) else "")
                + ". Clues use those names (\"[printed a]\" below); the numbers below are ours, for the fill alone. In a hint call a light by its "
-               "letter, never by our number.", ""] if lettered.printed(names) and "lightPaths" not in puzzle else [])]
+               "letter, never by our number.", ""] if lettered.printed(names) and not {"lightPaths", "numberedParts"} & puzzle.keys() else [])]
 
 
 def group_lines(puzzle):

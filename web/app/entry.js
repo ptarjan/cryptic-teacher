@@ -198,7 +198,7 @@ import { wholeWord } from "./blocks.js";
   }
   // A light named by the letter its first square prints where others print a number (tools/lettered.py): its own number is
   // ours, and is shown nowhere. Where the letter starts a light each way, the direction tells them apart.
-  export const lettered = (e) => !e.offGrid && !!(S.P && S.P.squareLabels) && /^[A-Za-z]{1,2}$/.test(e.label || "");
+  export const lettered = (e) => !e.offGrid && !!(S.P && S.P.squareLabels && !S.P.numberedParts) && /^[A-Za-z]{1,2}$/.test(e.label || "");
   const twoLights = (e) => lettered(e) && S.entries.some((o) => o.label === e.label && !o.offGrid && o.direction !== e.direction);
   // The light's name in a sentence: "12 across", "k down".
   export const spokenName = (e) => `${lettered(e) ? e.label : e.number} ${e.direction}`;
