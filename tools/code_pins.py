@@ -11,6 +11,13 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The paths of bending lines and rows worked out from traced ones (open_grid, through puzzle_integrity and
+    # apply_solution), and squares of 00 to 99 (square_values): asked only of a puzzle with openGrid or squaresHold, which
+    # only typed pages file. A preamble that names a grid's size (boilerplate.OPENING) was dropped as clue scraps and is now
+    # kept: a note lost so waits for the next edit or its typed page. So no read or join changes. The keys named are those
+    # of master before the edits.
+    "cb89eed6fb09c89c": "ba9a41ee19b93273",  # the readKey: laptop_ocr.read_key, warm_first
+    "ac9c77c0392f98c6": "07f8afa3ddd4e743",  # file_gale_listener's join_key
     # Answers laid in halves, by a heading's code, with one group of letters or blanks to a square (full_squares,
     # heading_code, preamble_grants, and puzzle_integrity's step halving), and listed routes put right (listed_routes):
     # asked only of a puzzle whose preamble says so, of its fill, or with lightPaths listed, which only typed pages file.

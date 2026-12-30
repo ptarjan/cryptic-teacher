@@ -269,6 +269,19 @@ OPEN_WAYS = {
                "square touching the next number, or on that number where no clue has it. No path is asked for.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
+#: Of an `own` page whose list does not say which of its two ways a line goes (Listener 1205).
+EITHER_WAY = ("Each answer starts in the square of its number and goes one of two ways, which the list does not say. Up: in one "
+              "straight line, up or up at 45 degrees, not past an edge. Or: from square to touching square, sideways, down or down "
+              "aslant, never upwards, no square twice.")
+#: Of a page that prints where its lines start: nothing is missing from it, and a run is not to give it up as if something were.
+TRACED = ("THE LIGHTS ARE TRACED: the page prints no more of a light than the square it starts in, its number in the plan above{bars}, and "
+          "any count its clue has. You trace it on from there. Nothing is missing from this packet, so that is no reason to withdraw.")
+#: How such a fill may be given (open_grid.rows_traced).
+GIVE_TRACED = ('Instead of the rows you may give every line\'s "path", the column and row of each square, from 0 at the top left, in the '
+               'order of its letters ("1-offgrid": {"answer": "CAT", "definition": "Pet", "path": "0,0 1,0 1,1"}, as JSON), and no row: '
+               "the check works the rows out.")
+#: The same of a page whose lines state their paths anyway.
+ROWS_FROM_PATHS = "With every line's path given you may leave the rows out: the check works them out."
 #: Where the page prints no number and its clues name their squares.
 NAMED_SQUARES = "The square of a line's number is the one its label names, given after its clue as column,row from 0."
 #: What stands on a `board` of octagons.
@@ -356,6 +369,8 @@ def named_squares(puzzle):
 def open_way(puzzle):
     """What the page's way asks of a line's answer, with what it says beside (open_grid.OPTIONS) and of the lines it leaves out."""
     said = OPEN_WAYS[open_grid.way_of(puzzle)]
+    if open_grid.way_of(puzzle) == "own" and not any("way" in item for item in puzzle["offGrid"]):
+        said = EITHER_WAY
     if open_grid.option(puzzle, "stops"):
         said = said.replace(", on at the opposite edge", ", not past an edge")
     if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":
@@ -396,6 +411,14 @@ def part_lines(puzzle):
     return out
 
 
+def from_numbers(puzzle):
+    """Whether each line of an `openGrid` page starts in the one square that prints its number, but for those `free` of it."""
+    loose = open_grid.free_lines(puzzle)
+    return open_grid.way_of(puzzle) not in (None, *open_grid.EMPTY) and any(map(any, puzzle["squareLabels"])) and all(
+        len(at) == 1 for (_, item), at in zip(groups.off_grid(puzzle), open_grid.begins(puzzle))
+        if "starts" not in item and not item.get("noAnswer") and not any(item is one for one in loose))
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
@@ -405,6 +428,7 @@ def line_lines(puzzle):
     out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
+           + (f" {TRACED.format(bars=', the bars drawn there' if puzzle.get('bars') else '')}" if from_numbers(puzzle) else "")
            + f" {open_way(puzzle)}"
            + (edge_said(puzzle) if way == "edge" else "")
            + (f" {NAMED_SQUARES}" if any("starts" in item for item in puzzle["offGrid"]) else "")
@@ -414,6 +438,8 @@ def line_lines(puzzle):
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
            + (f" {UNCLUED_PATHS.format(many=many)}" if (many := open_grid.unclued_said(puzzle)) else "")
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
+           + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
+               way in open_grid.LINED and full_squares.fill_finds(puzzle)) else "")
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)
@@ -569,10 +595,28 @@ def marked_lines(puzzle):
         if split else [])
 
 
+def walled_plan(puzzle):
+    """The grid of an `openGrid` page that prints bars, drawn with them: a list of the squares beside a bar does not show a
+    solver where a line of a maze can go."""
+    names, bars, held = puzzle["squareLabels"], puzzle["bars"], {sq for e in puzzle["entries"] for sq in groups.cells(e)}
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    wide = max(len(str(cols - 1)), *(len(name or "") for row in names for name in row)) + 2
+    out = ["THE GRID AS PRINTED, with its bars: each square by its column (along the top) and row, both from 0, and what is printed in "
+           "it (a dot: nothing; #: in no light). | and --- are the bars and the edge; there is none where a side is left open:",
+           " " * 6 + " ".join(str(x).center(wide) for x in range(cols)).rstrip(), " " * 5 + ("+" + "-" * wide) * cols + "+"]
+    for y in range(rows):
+        out.append(f"{y:>4} |" + "".join((names[y][x] or ("." if (x, y) in held else "#")).center(wide)
+                                        + ("|" if x == cols - 1 or bars[y][x] in "r+" else " ") for x in range(cols)))
+        out.append(" " * 5 + "".join("+" + ("-" if y == rows - 1 or bars[y][x] in "b+" else " ") * wide for x in range(cols)) + "+")
+    return [*out, ""]
+
+
 def number_lines(puzzle):
     """The numbers the page prints in its squares, as a plan of the grid (none where `squareLabels` holds none). Where a line
     starts is nowhere else in the packet of an `openGrid`; elsewhere a number may stand off its light's first square."""
     names = puzzle.get("squareLabels") or []
+    if "openGrid" in puzzle and names and puzzle.get("bars") and "board" not in puzzle and not open_grid.option(puzzle, "wraps"):
+        return walled_plan(puzzle)
     if not any(map(any, names)):
         return []
     held = {sq for e in puzzle["entries"] for sq in groups.cells(e)}
@@ -719,6 +763,9 @@ def packet(puzzle):
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]" if not puzzle.get("noClueList") else "[no clue: see the preamble]"
         if e.get("unnumbered") and e["clue"].get("missing"):
             words = "[no clue, and neither a number nor a letter in its squares: see the preamble]"
+        if "openGrid" in puzzle and named == []:
+            x, y, n = e["position"]["x"], e["position"]["y"], e["length"]
+            words = f"[squares {x},{y} to {x + n - 1},{y}: a row of the grid, no light of its own]" if "cells" not in e else "[a row of the grid, no light of its own]"
         printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
         lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
         if said := shared_link(puzzle, e):
