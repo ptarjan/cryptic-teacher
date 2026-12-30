@@ -544,7 +544,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). One in no light is a square with `text` that bars or the grid's edge shut in on all four sides: nothing is typed in it. With none of `text`, `shaded`, `stroke` and `circle` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like, `circle` a circle printed in it. `black` is a black square with `text` printed in it, and is never shaded and has no stroke or circle. The app and its print view draw them.",
+   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). One in no light is a square with `text` that bars or the grid's edge shut in on all four sides: nothing is typed in it. With none of `text`, `shaded`, `stroke` and `circle` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like, `split` one whose stroke parts it in halves that take a letter each (Listener 2584), `circle` a circle printed in it. `black` is a black square with `text` printed in it, and is never shaded and has no stroke or circle. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -576,6 +576,9 @@
        "\\",
        "/"
       ]
+     },
+     "split": {
+      "const": true
      },
      "circle": {
       "const": true

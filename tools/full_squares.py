@@ -298,6 +298,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
       * or the preamble gives each light its own number of clashes, one for each letter of its clue that no answer uses
         (IGNORED), and every light has just that many. Each light is then a check of its own, clue text against grid.
+      * or the page itself prints which squares are split in halves (`marked`, `split`), and every clash is in one of them.
       * or nothing clashes at all: both answers put the same several letters in the square.
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
@@ -333,9 +334,12 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         held = {c: dict.fromkeys(at, next(iter(at.values()))) if len({"".join(sorted(p)) for p in at.values()}) == 1 else at
                 for c, at in held.items()}
     agreed = all(len(set(at.values())) == 1 for at in held.values())
+    split = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("split")}
     halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
     why = (None if halved else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed
+           else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
+           else _unproved(set(), held, squares, lambda: None) if split
            else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
                           if IGNORED.search(preamble_grants.stated(puzzle)) else None))
     if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):

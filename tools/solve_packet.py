@@ -230,6 +230,23 @@ def bar_lines(puzzle):
     return [*out, ""] if out else []
 
 
+def marked_lines(puzzle):
+    """The squares the page marks (`marked`), and of those it prints split in halves how an answer goes in them."""
+    said, split = [], []
+    for m in puzzle.get("marked") or ():
+        at = f"{m['x']},{m['y']}"
+        if m.get("split"):
+            split.append(f"{at} ({m['stroke']})")
+        what = ([repr(m["text"])] if "text" in m else []) + [k for k in ("black", "shaded", "circle") if m.get(k)] \
+            + ([f"stroke {m['stroke']}"] if "stroke" in m and "split" not in m else [])
+        if what or "split" not in m:
+            said.append(f"{at} {' '.join(what) or 'outlined'}")
+    return ([f"MARKED SQUARES the page prints (column,row from 0): {'; '.join(said)}", ""] if said else []) + (
+        [f"SPLIT SQUARES (column,row from 0), each parted by a printed line from corner to corner: {' '.join(split)}. Each half takes "
+         "a letter: there the across answer and the down answer may differ, and nowhere else. Give each light its own answer whole.", ""]
+        if split else [])
+
+
 def number_lines(puzzle):
     """The numbers the page prints in its squares, as a plan of the grid (none where `squareLabels` holds none). Where a line
     starts is nowhere else in the packet of an `openGrid`; elsewhere a number may stand off its light's first square."""
@@ -308,7 +325,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + number_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
+    lines += preamble_lines(puzzle) + number_lines(puzzle) + marked_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
         unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}

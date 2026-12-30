@@ -55,13 +55,14 @@ import { refreshAll } from "./open.js";
     S.unclued.forEach((l) => {
       if (l.length === white || l.every((c) => !c.across && !c.down)) l.forEach((c) => { c.boxed = true; });
     });
-    (S.P.marked || []).forEach(({ x, y, text, shaded, stroke, circle }) => {
+    (S.P.marked || []).forEach(({ x, y, text, shaded, stroke, split, circle }) => {
       const c = S.cells[y] && S.cells[y][x];
       if (!c) return;
       // A mark with none of these keys is an outline.
       if (text) c.mark = text;
       if (shaded) c.shaded = true;
       if (stroke) c.stroke = stroke;
+      if (split) c.split = true;
       if (circle) c.circle = true;
       if (!text && !shaded && !stroke && !circle) c.marked = true;
     });

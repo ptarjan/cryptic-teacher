@@ -1084,7 +1084,10 @@ tree.
   `stroke` is a line printed across a square from corner to corner, written as the
   character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
   bottom right, `"/"` bottom left to top right. `circle: true` is a circle printed in
-  the square: `{"x": 4, "y": 0, "circle": true}`. A square may have more than one of
+  the square: `{"x": 4, "y": 0, "circle": true}`. `split: true` beside a `stroke` is a square the page prints parted in two halves that
+  take a letter each (Listeners 2584, 2840): the app shows two letters typed there one in each half, the first in the half on the left, and
+  where the `fullSquares` grant is read a complete fill files as `fullSquares` those where its answers differ, and is refused if they differ anywhere else. It is typed
+  `12 stroke / split` in `tools/data/listener_marks_eye.tsv`. Squares the page only speaks of, and prints whole, are `fullSquares` alone. A square may have more than one of
   these keys, and is then not outlined. All of these are white squares. A black
   square with something printed in it (an arrow in a corner) says so with
   `black: true`, always has a `text` and is never `shaded`, stroked or circled:

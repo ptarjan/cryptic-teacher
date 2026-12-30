@@ -256,7 +256,7 @@ for name, start, answers, defs, says in [
 check("a puzzle with no grant is told of no proof", "not proved" not in solve(puzzle({}, **blank))[1])
 
 
-def grid(rows, downs, count=None, cuts=None):
+def grid(rows, downs, count=None, cuts=None, split=()):
     """worked_out of a square grid of whole rows and columns: `cuts` gives an answer's parts, by entry id."""
     lay, entries = {}, []
     for way, lines in (("across", rows), ("down", downs)):
@@ -265,7 +265,8 @@ def grid(rows, downs, count=None, cuts=None):
             entries.append({"number": i + 1, "direction": way, "position": at, "length": len(rows), "solution": line})
             lay[f"{i + 1}-{way}"] = (cuts or {}).get(f"{i + 1}-{way}") or list(line)
     grants = [{**GRANT, **({"count": count} if count else {})}]
-    return full_squares.worked_out({"preambleGrants": grants, "entries": entries}, lay)
+    marked = [{"x": x, "y": y, "stroke": "/", "split": True} for x, y in split]
+    return full_squares.worked_out({"preambleGrants": grants, "entries": entries, "marked": marked}, lay)
 
 
 def down(rows, change):
@@ -285,6 +286,13 @@ got, why = grid(ROWS, down(ROWS, {**near, (3, 0): "Q"}))
 check("... one more by another step is a wrong answer's", not got and "same steps apart" in why, why)
 got, why = grid(ROWS, down(ROWS, dict(list(near.items())[:5])))
 check("... and five prove nothing", not got and "the 5 clashes" in why, why)
+# --- the page prints which squares are split (Listener 2584)
+two = {(1, 1): "R", (3, 2): "D"}
+got, why = grid(ROWS, down(ROWS, two), split=[(1, 1), (3, 2), (4, 4)])
+check("clashes in the squares the page prints split are the setter's", got == [
+    {"x": 1, "y": 1, "holds": "AR"}, {"x": 3, "y": 2, "holds": "ND"}], why)
+got, why = grid(ROWS, down(ROWS, two), split=[(1, 1)])
+check("... and one anywhere else is a wrong answer's", not got and "clash at [(3, 2)]" in why, why)
 SIX = ["SECOND", "ATTAIN", "TIMBER", "RANDOM", "OFFICE", "WINTER"]
 got, why = grid(SIX, down(SIX, stepped(SIX, [(x, 0) for x in range(6)])))
 check("... nor do six that are one answer's", not got and "in several answers" in why, why)

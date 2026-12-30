@@ -2311,6 +2311,8 @@ def check_extra_cells(puzzle, flags):
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
         elif not inside or at not in letters and not ("text" in m and shut_in(puzzle, *at)):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
+        if "split" in m and ("stroke" not in m or at not in letters or "text" in m):
+            flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is split, and has no stroke, no light or a text"))
         if at in seen:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is listed twice"))
         seen.add(at)

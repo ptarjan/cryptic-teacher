@@ -14,7 +14,7 @@ const PUZZLE = { id: "test-1", dimensions: { cols: 3, rows: 2 }, bars: [".r.", "
                  entries: [across(1, 0, "ABC"), across(2, 1, "DE")] };
 
 main(async () => {
-  const { S } = await app("state"), { buildModel } = await app("model"), { renderGrid } = await app("grid");
+  const { S } = await app("state"), { buildModel } = await app("model"), { refreshGrid, renderGrid } = await app("grid");
   function draw(keys) {
     S.P = { ...PUZZLE, ...keys };
     S.cur = { x: 0, y: 0, dir: "across" };
@@ -38,6 +38,16 @@ main(async () => {
   const struck = element("grid").children, wears = (el, cls) => el.className.split(" ").includes(cls);
   check(struck[0].innerHTML.includes('x1="0" y1="0" x2="10" y2="10"') && !wears(struck[0], "marked")
         && !/class="stroke"/.test(struck[1].innerHTML), "a stroke is drawn across its square alone, with no outline");
+  // Two letters in a square the page prints split stand one in each half; one alone, or in another square, as ever.
+  const letters = (stroke, typed) => {
+    draw({ marked: [{ x: 0, y: 0, stroke, split: true }] });
+    S.cells[0][0].letter = typed;
+    refreshGrid();
+    const span = S.cells[0][0].el.querySelector(".letter");
+    return `${span.className}:${span.innerHTML || span.textContent}`;
+  };
+  check(letters("/", "AB") === "letter halves-up:<b>A</b><b>B</b>" && letters("\\", "AB") === "letter halves-down:<b>A</b><b>B</b>"
+    && letters("/", "A") === "letter:A", "a split square has a letter in each half: " + letters("/", "AB") + " " + letters("/", "A"));
   draw({ marked: [{ x: 1, y: 0, circle: true }] });
   const ringed = element("grid").children;
   check(/<circle /.test(ringed[1].innerHTML) && !wears(ringed[1], "marked") && !/<circle /.test(ringed[0].innerHTML),

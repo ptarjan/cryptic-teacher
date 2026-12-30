@@ -214,9 +214,13 @@ import { esc } from "./text.js";
       const el = c.el;
       if (!el) return;
       const span = el.querySelector(".letter");
-      span.textContent = c.letter;
+      // A square the page prints split in halves shows two letters one in each: the first in the half on the left.
+      const halved = c.split && c.letter.length === 2;
+      if (halved) span.innerHTML = [...c.letter].map((l) => `<b>${esc(l)}</b>`).join("");
+      else span.textContent = c.letter;
+      span.className = "letter" + (halved ? (c.stroke === "/" ? " halves-up" : " halves-down") : "");
       // Several letters share the square's width.
-      if (S.P.fullSquares) span.style.fontSize = c.letter.length > 1 ? `calc(var(--cellsize) / ${c.letter.length})` : "";
+      if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
       const inEntry = e && cellInEntry(c.x, c.y, e);

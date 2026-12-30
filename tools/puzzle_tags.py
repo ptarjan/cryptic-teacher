@@ -499,9 +499,10 @@ def is_asymmetric(puzzle):
 def has_full_squares(puzzle):
     """The setter meant some squares to take several letters. A square where the
     paper's own answers clash (`slip`) is its mistake; an empty list is a
-    preamble saying some are full, on a puzzle not solved yet."""
+    preamble saying some are full, on a puzzle not solved yet; and so is a square
+    the page prints split in halves."""
     full = puzzle.get(full_squares.KEY)
-    return full is not None and (not full or any("slip" not in s for s in full))
+    return any(m.get("split") for m in puzzle.get("marked") or ()) or full is not None and (not full or any("slip" not in s for s in full))
 
 
 def has_clue_headings(puzzle):

@@ -527,6 +527,14 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   stroke: var(--cellfg); stroke-width: 1px;
 }
 .cell.sel .stroke { stroke: #1a1a1a; }
+/* Two letters in a square the page prints split in halves, the first in the half on the left. */
+.cell .letter:is(.halves-up, .halves-down) { position: absolute; inset: 0; font-size: calc(var(--cellsize) * .36); line-height: 1; }
+.cell .letter:is(.halves-up, .halves-down) b { position: absolute; }
+.halves-up b:first-child { left: 10%; top: 10%; }
+.num ~ .halves-up b:first-child { left: 24%; top: 24%; font-size: .86em; }
+.halves-up b:last-child { right: 8%; bottom: 5%; }
+.halves-down b:first-child { left: 8%; bottom: 5%; }
+.halves-down b:last-child { right: 8%; top: 7%; }
 /* Fonts that hold every arrow: the page's own lacks some, and the browser then draws each from a different one. */
 .cell.block .mark {
   inset: 0; display: flex; align-items: center; justify-content: center;
