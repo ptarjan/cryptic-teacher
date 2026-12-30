@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 same("part 0 keeps the bucket's name", sharded_table.shard_of("independent-10007/1-down"), "independent-02")
 same("a later part is numbered", sharded_table.shard_of("independent-13336/1-down"), "independent-02-13")
 same("a crowded series is cut finer", sharded_table.shard_of("telegraph-1600/1-down"), "telegraph-00-32")
+same("and so is the Listener", sharded_table.shard_of("listener-3999/1-down"), "listener-00-79")
 same("times buckets are 1000 wide", sharded_table.shard_of("times-18749/3-down"), "times-18-2")
 
 os.chdir(tempfile.mkdtemp())

@@ -56,8 +56,9 @@ BUCKET_DEFAULT = 5000
 #: 8cb4e517150) put 88 emptied files back whole beside the new ones; save(name, load(name)) drops them.
 PART = 250
 #: A series whose rows crowd some numbers is cut finer: at 250 the Nation's archive pages took
-#: nation-00 past the limit, and telegraph-00-6 and sundaytimes-00-4 came near it.
-PART_OF = {"nation": 50, "sundaytimes": 50, "telegraph": 50}
+#: nation-00 past the limit, and telegraph-00-6 and sundaytimes-00-4 came near it. The Listener's clue notes
+#: took listener-00-15 past it, and pushes made side by side kept meeting in its few files.
+PART_OF = {"listener": 50, "nation": 50, "sundaytimes": 50, "telegraph": 50}
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
 
