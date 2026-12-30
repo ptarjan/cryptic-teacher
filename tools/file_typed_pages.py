@@ -136,6 +136,7 @@ import damaged_print
 import drawn_art
 import enumeration
 import file_held_copies as held_copies
+import head_letters
 import json_merge
 import lettered_pages
 import paper_notes
@@ -2422,6 +2423,9 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
             return None, {}, why
         if off := sorted(k for lid, k in bare.items() if lid not in unclued_miscount.unclued_lights(proof, rows)):
             return None, {}, f"the printed solution does not leave {off} unclued"
+    headed = head_letters.told(preamble)
+    if headed:      # each lettered line gives all the lights of the row or column its letter heads
+        lines = [{**{k: v for k, v in line.items() if k != "clue"}, "answers": headed, "clue": line["clue"]} for line in lines]
     if why := unclued_counts.loose_misfit(paper_notes.mended(proof, preamble), lines, [size for *_, size in rest]):
         return None, {}, why
     given.update({lid: {"text": "", "noCluePrinted": True} for lid in bare})
@@ -2436,6 +2440,10 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, see
             e["number"] = int(usual[lid].split("-")[0])
     puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
     puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True, "offGrid": lines})
+    if headed:
+        puzzle["headLetters"] = {"x": 0, "y": 0}
+        if why := head_letters.faults(puzzle):
+            return None, {}, why[0]
     return puzzle, {k: k for k in clues}, None
 
 

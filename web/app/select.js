@@ -3,7 +3,7 @@ import { beside } from "./board.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
 import { entryId, goesRound, squareAt, squaresRound, walkOf } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
-import { partSquares } from "./parts.js";
+import { headedSquares, partSquares } from "./parts.js";
 import { layerOn, nextWay, wayOf, waysAt } from "./cube.js";
 import { syncCursor } from "./grid.js";
 import { cellConfirmed, focusKbd, keepKbd, movePage } from "./typing.js";
@@ -247,6 +247,7 @@ import { refreshAll } from "./open.js";
   // ("B7-F9", `starts` and `ends`), and of a grid in parts the lights of its name.
   export function namedSquares(e) {
     if (S.P.numberedParts && !S.P.openGrid) return partSquares(e);
+    if (S.P.headLetters) return headedSquares(e);
     if (e && e.ends) return e.ends.map(({ x, y }) => S.cells[y][x]);
     const labels = S.P.openGrid && e && e.offGrid && S.P.squareLabels;
     if (labels && ["edge", "sum"].includes(S.P.openGrid.way)) {

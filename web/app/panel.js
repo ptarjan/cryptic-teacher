@@ -4,7 +4,7 @@ import { $ } from "./dom.js";
 import { esc } from "./text.js";
 import { annOf, entryKey, holderOf, lettered, nameless, shownName } from "./entry.js";
 import { clueText, plainClueHTML } from "./marks.js";
-import { lineGoes, linesOf } from "./parts.js";
+import { headLine, headOf, lineGoes, linesOf } from "./parts.js";
 import { nuxDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
@@ -95,6 +95,16 @@ import { panelView, settleAsk } from "./panelview.js";
       }, and finding which is part of the puzzle:${said}`;
   }
 
+  // A light whose clue is lettered as the square at the head of its row or column (`headLetters`): that clue, once the solver has
+  // a letter there.
+  function headedHTML(e) {
+    const line = headLine(e), row = e.direction === "across" ? "row" : "column", letter = esc(headOf(e).letter);
+    return line ? `You have ${letter} at the head of this ${row}, so this light is one of the ${line.answers} answers of its clue, and which one is part of the puzzle:<br><b>${
+      esc(line.label)}</b> ${plainClueHTML(line)}`
+      : letter ? `You have ${letter} at the head of this ${row}, and no clue has that letter.`
+      : `This light’s clue is lettered as the square at the head of its ${row}, which the numbered clues fill.`;
+  }
+
   // A clue with no hints of ours: why.
   function silenceHTML(e, silence) {
     return silence === "redacted"
@@ -112,6 +122,7 @@ import { panelView, settleAsk } from "./panelview.js";
           : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
           : S.P.openGrid && S.P.openGrid.way === "heading"
           ? "A row holds letters of several answers. Each clue’s answer starts at its number and runs right or down; where it stops is for you to find."
+          : S.P.headLetters ? headedHTML(e)
           : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p>${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}</div>`
         : silence === "missing" && lettered(e)

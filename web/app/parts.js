@@ -75,5 +75,16 @@ import { S } from "./state.js";
     if (line.answers > 1 && line.answers >= names.length) return `an answer for each of ${[...names, ...open].join(", ")}`;
     return `for ${namesOr([...names, ...open])}`;
   }
+  // On a page whose first row and column head the others with a letter each (`headLetters`, tools/head_letters.py): the square at
+  // the head of light e's row or column, whose letter names its clue line.
+  export function headOf(e) {
+    const { x, y } = S.P.headLetters, across = e.direction === "across", at = across ? { x, y: e.position.y } : { x: e.position.x, y };
+    return S.cells[at.y][at.x];
+  }
+  // The clue line that light e answers, by the letter the solver has at its head; undefined while there is none.
+  export const headLine = (e) => S.P.offGrid.find((o) => headOf(e).letter && o.label.toUpperCase() === headOf(e).letter);
+  // The squares of the rows and columns that the solver has headed with the letter of clue line e: none before.
+  export const headedSquares = (e) => (e && e.offGrid ? S.entries.filter((g) => !g.offGrid && g.clue.lines && headLine(g) === S.P.offGrid[e.number - 1]) : [])
+    .flatMap((g) => Array.from({ length: g.length }, (_, i) => squareAt(g, i))).map(({ x, y }) => S.cells[y][x]);
   // The clue lines that a light with no clue of its own may answer.
   export const linesOf = (e) => (e && !e.offGrid && S.P.numberedParts ? matchNow().lines(S.P.entries.find((g) => g.number === e.number && g.direction === e.direction)) : []);

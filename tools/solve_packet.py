@@ -397,6 +397,10 @@ def line_lines(puzzle):
         return [*out, ""]
     if "numberedParts" in puzzle:
         out[1:1] = part_lines(puzzle)
+    if "headLetters" in puzzle:
+        out[1:1] = ["  The numbered lights are the first row and the first column, and their letters, all different, head the columns and "
+                    "the rows. A line's letter is the one at the head of its row or column, and its answers are all the lights of that, "
+                    "in an order the page does not say: each of those lights takes its \"line\". Solve the numbered lights first."]
     bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 

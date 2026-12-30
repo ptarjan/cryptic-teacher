@@ -334,6 +334,11 @@ is clue to, each in a light of its own (Nation 3460's to-do list, which prints n
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
 lights. Where it prints one count and each of its lights is that long, the count is each light's (Listener 4198). A Right and Left is two diagrams side by side (`numberedParts`), a line's two lights being those of its `label`
 in each; the file never says which answer goes left until it is solved (`tools/andlit_azed.py`, `right_and_left`).
+Where the page has each row and column headed by a different letter, those of its first row and first column (Listener 2028), and each lettered
+clue gives all the lights of the row or column its letter heads, the puzzle has `"headLetters": {"x": 0, "y": 0}`, the head column and head row:
+their lights have the numbered clues, every other light is `unnumbered`, and the lines are `label` "K" with `answers: 3`
+(`tools/head_letters.py`). Which line of the grid a clue is for is said by no file before it is solved: the app lights it once
+the solver has its letter at the head of one, right or wrong, and says at a light what its head letter's clue is.
 A line whose whole clue leads to each of its answers ("Every clue yields two answers, each given by the whole of its
 length", Listener 3510) has `alsoAnswers` beside `answers`, one object for each answer after the first:
 `{"label": "1", "answers": 2, "clue": {…}, "solution": "COATCOAX", "annotation": {…}, "alsoAnswers": [{"annotation": {…}}]}`,

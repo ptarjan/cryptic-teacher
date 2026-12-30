@@ -217,6 +217,7 @@ import full_squares
 import grid_halfturn
 import cube  # solid
 import grid_parts  # numberedParts
+import head_letters
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
@@ -2011,7 +2012,7 @@ def loose_faults(puzzle):
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
-    out += open_grid.faults(puzzle)
+    out += open_grid.faults(puzzle) + head_letters.faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}

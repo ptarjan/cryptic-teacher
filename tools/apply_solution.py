@@ -90,6 +90,7 @@ import preamble_grants
 import puzzle_schema
 from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases
 import provenance
+import head_letters
 import open_grid
 import nets
 import ring_lights
@@ -286,7 +287,8 @@ def check_geometry(puzzle):
             clue = entry.get("clue") or {}
             if entry["uncrossed"] is not True or crossed or not clue.get("missing") or clue.get("text"):
                 problems.append(f"{entry_id(entry)}: `uncrossed` is true, and for an unclued light nothing crosses")
-        if not crossed and not walled:
+        # The letters of a head light are the names of the rows or columns they head, which checks them (head_letters).
+        if not crossed and not walled and not ("headLetters" in puzzle and head_letters.head_square(puzzle, entry) is None):
             problems.append(f"{entry_id(entry)}: {entry['length']} cells "
                             f"{entry['direction']} from ({x},{y}), crossing nothing")
 
