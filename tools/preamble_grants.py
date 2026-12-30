@@ -107,6 +107,10 @@ SPARE_LETTERS = "spareLetters"
 #: clue prints such letters, in words hidden_messages.device_kinds does not read, as only the first of each group spells anything.
 SPARE_STATED = re.compile(r"\bEach clue contains (?:either )?a single letter or (?:a )?group of consecutive letters (?:that|which) must be removed before solving\b", re.I)
 
+#: "Ten clues have no definitions" (Listener 3298), "Seven clues lack a definition" (4311): so many clues, which it does not say. A
+#: reader left the sentence out of 3298's reading, so code grants it where the reading has no `noDefinition` of its own.
+COUNTED_UNDEFINED = re.compile(rf"\b{COUNT} (?:(?P<way>across|down) )?clues (?:have no|lack an?|are without an?|contain no) definitions?\b(?! of (?!the(?:ir)? answers?\b))", re.I)
+
 #: "The treasure at 55. All of the treasure should be marked with one X" (Listener 3298): on an `openGrid` page whose lines state
 #: their paths, one line's whole answer is one square, which takes a sign and keeps the letter its crossing answers give it. The
 #: `words` name its number, AT_NUMBER, which is all that says which square (open_grid.marked_faults). A person files it.
@@ -315,6 +319,13 @@ def empty_squares(puzzle):
     return {"grants": [FULL_SQUARES], **({"count": count} if count else {}), "words": said[0]} if count or said["some"] else None
 
 
+def counted_undefined(puzzle):
+    """The `noDefinition` grant that the preamble's own words make by COUNTED_UNDEFINED, with the count they give, or None."""
+    said = COUNTED_UNDEFINED.search(stated(puzzle))
+    count = said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS.get(said[1].lower()))
+    return {"grants": [NO_DEFINITION], **({"clues": [said["way"].lower()]} if said["way"] else {}), "count": count, "words": said[0]} if count else None
+
+
 def haves(puzzle):
     """(how many answers have the group of letters that takes one square, how many have not) by the preamble (HAVES), or None."""
     said = HAVES.search(stated(puzzle))
@@ -330,7 +341,8 @@ def bare_clash(grant):
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash).
-    Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED)."""
+    Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
+    clues with none (counted_undefined) and the reader granted that to no clue."""
     import entry_method    # both import this module
     import left_blank
     said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) \
@@ -340,6 +352,8 @@ def with_squares_read(puzzle, grants):
     grants = [g for g in grants if not bare_clash(g)]
     if (spare := SPARE_STATED.search(stated(puzzle))) and not any(SPARE_LETTERS in (g.get("grants") or ()) for g in grants):
         grants.append({"grants": [SPARE_LETTERS], "words": spare[0]})
+    if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
+        grants.append(none)
     if not (said or entry_method.stated(puzzle)):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])

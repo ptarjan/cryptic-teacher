@@ -52,4 +52,13 @@ same("the reader is shown the lines under their titles, and no light with no wor
      ["[Across]", "1-offgrid: Words of clue 1 (3) = CAT", "3-offgrid: Words of clue 3 (3) = CAT", "[Down]",
       "4-offgrid: Words of clue 4 (3) = CAT"])
 
+# "Ten clues have no definitions" (Listener 3298), which a reader passed over.
+for said, want in (("Lights are across or down. Ten clues have no definitions. Their answers include", [{"grants": ["noDefinition"], "count": 10, "words": "Ten clues have no definitions"}]),
+                   ("Seven down clues lack a definition of their answers.", [{"grants": ["noDefinition"], "clues": ["down"], "count": 7, "words": "Seven down clues lack a definition"}]),
+                   ("Ten clues have no definitions of more than two words.", []),
+                   ("Ten clues have misprinted definitions.", []), ("Definitions are normal.", [])):
+    same(f"code reads {said!r}", G.with_squares_read({"preamble": said}, []), want)
+own = [{"grants": ["noDefinition"], "clues": ["1-across"], "words": "Ten clues have no definitions"}]
+same("a reader's own grant stands", G.with_squares_read({"preamble": "Ten clues have no definitions."}, own), own)
+
 raise SystemExit(1 if fails else 0)
