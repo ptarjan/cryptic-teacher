@@ -105,7 +105,10 @@ def test_a_module_with_no_layer_or_one_that_imports_upward(tmp_path, monkeypatch
     for k, (files, want) in enumerate((({"tools/a.py": "def f():\n    import b\n"}, "tools/a.py (low) imports b (high)"),
                                        ({"tools/c.py": ""}, "tools/c.py has no layer"), ({"tools/b.py": "import a\nx = 1\n"}, None))):
         repo = tmp_path / str(k)
-        problems(repo, monkeypatch, base, files)
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        push(repo, base)
+        push(repo, files)
+        monkeypatch.setattr(push_checks, "REPO", repo)
         found = push_checks.layer_problems("HEAD^", sorted(files))
         assert (len(found) == 1 and found[0].startswith(want)) if want else found == [], (files, found)
 
