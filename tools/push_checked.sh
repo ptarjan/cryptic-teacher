@@ -215,8 +215,12 @@ note_master "$out" "$seen"
 # move_tree: HEAD, the index and the files go from $mine to $out. Edits in the tree stay; where they are in files the push
 # changed, nothing moves. As `git reset --keep`, less its read of every folder of the new commit (97 s of cold disk; this
 # reads those that differ).
+# Run whole (tools/gitio.py): a push ended by `timeout` here would leave a puzzle file empty.
 move_tree() {
-  git read-tree -m -u "$mine" "$out" && git update-ref -m "push_checked: replayed on master" HEAD "$out" "$mine"
+  local whole=()
+  [ ! -f "$here/gitio.py" ] || whole=(python3 "$here/gitio.py")
+  "${whole[@]}" sh -c 'git read-tree -m -u "$0" "$1" && git update-ref -m "push_checked: replayed on master" HEAD "$1" "$0"' \
+    "$mine" "$out"
 }
 if [ "$out" != "$mine" ]; then
   echo "push_checked: pushed $(git rev-parse --short "$out"); moving this tree to it" >&2

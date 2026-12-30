@@ -5,6 +5,7 @@
     out(..., check=False) or ""  stdout, "" on a nonzero exit
     run(...)                     the CompletedProcess, however it ended
     SystemExit                   the caller's own, from run()'s result
+    whole([...])                 a command that writes a checkout's files, which its caller's death does not end
 
 A git that cannot be started, and a timeout, raise from all of them.
 """
@@ -15,6 +16,8 @@ import os
 import re
 import struct
 import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -41,6 +44,18 @@ def run(*args, repo=None, **how):
     where = () if repo is None else ("-C", str(repo))
     how = {"stdout": subprocess.PIPE, "stderr": subprocess.PIPE, "text": True, "check": False, **how}
     return subprocess.run(["git", *where, *args], **how)
+
+
+def whole(cmd, cwd=None):
+    """Run `cmd`, one that writes a checkout's files, in a session of its own, so that a signal sent to the caller's
+    process group (`timeout`, a stopped job) does not reach it: git writes each file in place, and one ended mid-write
+    is left empty or cut short. What it says goes to files, not pipes, which would break with the caller."""
+    with tempfile.TemporaryFile("w+") as said, tempfile.TemporaryFile("w+") as err:
+        # Not run(): it kills its child when the caller is interrupted.
+        done = subprocess.Popen(cmd, cwd=cwd, stdout=said, stderr=err, start_new_session=True).wait()
+        said.seek(0)
+        err.seek(0)
+        return subprocess.CompletedProcess(cmd, done, said.read(), err.read())
 
 
 def out(*args, check=True, **how):
@@ -198,3 +213,10 @@ def start_workflow(workflow, cwd, **inputs):
     except (OSError, subprocess.TimeoutExpired) as e:
         return str(e)[-200:]
     return "" if got.returncode == 0 else got.stderr.strip()[-200:] or f"gh exited {got.returncode}"
+
+
+if __name__ == "__main__":  # for a shell script: python3 tools/gitio.py CMD ARG... runs it whole()
+    done = whole(sys.argv[1:])
+    sys.stdout.write(done.stdout)
+    sys.stderr.write(done.stderr)
+    sys.exit(done.returncode)

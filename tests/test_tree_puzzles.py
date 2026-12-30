@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -190,6 +191,27 @@ with tempfile.TemporaryDirectory() as t:
         "tree_sweep: agent-cone is idle, dropped puzzles/times/1998",
         "tree_sweep: not shrinking agent-busy: it has uncommitted work",
         "tree_sweep: pool-1 is idle, dropped puzzles/times/1998"])
+    # A run killed with its whole process group (`timeout`) while git is writing the files leaves each one whole.
+    tree = worktree("agent-killed")
+    started, info = t / "writing", main / ".git" / "info"
+    info.mkdir(exist_ok=True)
+    (info / "attributes").write_text("puzzles/** filter=slow\n")
+    git(main, "config", "filter.slow.smudge", f"touch '{started}'; sleep 1; cat")
+    run = subprocess.Popen([sys.executable, str(TOOLS / "tree_puzzles.py"), "times-1", "azed-2"], cwd=tree,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    wait_until = time.time() + 30
+    while not started.exists() and time.time() < wait_until:
+        time.sleep(0.02)
+    os.killpg(run.pid, signal.SIGTERM)
+    run.wait()
+    written = lambda: [f.read_text() if f.exists() else None for f in
+                       (tree / "puzzles/times/1998/times-1.json", tree / "puzzles/azed/1999/azed-2.json")]
+    want = ["times/1998/times-1\n", "azed/1999/azed-2\n"]
+    while written() != want and time.time() < wait_until:
+        time.sleep(0.1)
+    check("a killed run does not empty a puzzle", (run.returncode, written()), (-signal.SIGTERM, want))
+    git(main, "config", "--unset", "filter.slow.smudge")
+
     check("a narrowing has far longer than one took", tree_sweep.SHRINK_LIMIT_S >= 600, True)
 
 print("TREE PUZZLES PASSED" if not fails else f"{len(fails)} check(s) failed")

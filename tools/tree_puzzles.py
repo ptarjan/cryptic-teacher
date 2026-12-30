@@ -93,7 +93,9 @@ def add(tree, ids, years=()):
         raise Refused(f"{tree} is not a sparse checkout: it holds every puzzle already")
     folders = sorted({*(year_folders(tree, ids) if ids else ()), *(new_folder(tree, y) for y in years)})
     had = {p.strip("/") for p in patterns(tree)}
-    git(tree, "sparse-checkout", "add", *folders)
+    done = gitio.whole(["git", "-C", str(tree), "sparse-checkout", "add", *folders])
+    if done.returncode:
+        raise Refused(f"git sparse-checkout add in {tree}: {done.stderr.strip()[:400]}")
     return [f for f in folders if f not in had]
 
 
