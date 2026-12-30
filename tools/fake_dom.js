@@ -174,6 +174,7 @@ function bootApp(opts) {
     get textContent() { return this._text; }
     appendChild(el) {
       this.children.push(el);
+      el._in = this;
       if (el.tagName === "SCRIPT" && el.onload) {
         // emulate script loading synchronously
         // app.js resolves the URLs it builds against the site root (see at()
@@ -203,7 +204,15 @@ function bootApp(opts) {
       if (was >= 0) this.children.splice(was, 1);
       const at = ref ? this.children.indexOf(ref) : -1;
       if (at >= 0) this.children.splice(at, 0, el); else this.children.push(el);
+      el._in = this;
       return el;
+    }
+    // Out of the node it was put in. A stand-in querySelector handed back is in none: it only says it went (`removed`).
+    remove() {
+      const at = this._in ? this._in.children.indexOf(this) : -1;
+      if (at >= 0) this._in.children.splice(at, 1);
+      this._in = null;
+      this.removed = true;
     }
     addEventListener(type, fn) {
       (this.listeners[type] = this.listeners[type] || []).push(fn);
