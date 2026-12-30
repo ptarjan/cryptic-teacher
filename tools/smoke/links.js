@@ -217,7 +217,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // CRYPT or PLAY (in "playful") would read as a leak that is not there.
       // The track's chip names are not in #hint-body, so they are not listed.
       .sort((a, b) => b.length - a.length);
-    const spellsOut = (html, secrets) => {
+    // `clue`: a word it prints with a secret inside it ("driven" for RIVEN) is the clue's own, not a leak where a rung
+    // quotes it. The secret anywhere else still is.
+    const spellsOut = (html, secrets, clue = "") => {
       // The rung's text, not its markup: tag names are letters too, and
       // The formula's lead ("definition (4) =") is fixed prose too: after a
       // clue ending "together" it read as HERD.
@@ -233,6 +235,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
         .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001")
         .replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
       for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
+      for (const word of clue.toUpperCase().split(/[^A-Z]+/)) {
+        if (secrets.some((s) => word !== s && word.includes(s))) bare = bare.split(word).join("-");
+      }
       return secrets.some((s) => bare.includes(s));
     };
     // "There's no separate wordplay here" says nothing about the answer THERE; a hint's own note that says it does.
@@ -252,6 +257,10 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
     assert(!spellsOut('<p class="muted">Nothing to tap in the clue for this step.</p>', ["CLUE"]) &&
       spellsOut('<p class="muted">Look for a clue.</p>', ["CLUE"]),
       "the app's fixed paragraphs are no leak of CLUE, and a paragraph it did not write is");
+    assert(!spellsOut("<p><mark>to battle driven</mark></p>", ["RIVEN"], "to battle driven") &&
+      spellsOut("<p>to battle driven: riven</p>", ["RIVEN"], "to battle driven") &&
+      spellsOut("<p>driven</p>", ["RIVEN"], "to battle") && spellsOut("<p>riven</p>", ["RIVEN"], "all riven"),
+      "a clue's own word that holds the answer is no leak where a rung quotes the clue, and the answer itself is");
     for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
@@ -271,7 +280,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
         if (!CLIMBABLE(btn)) break;
         if (/walkthrough/i.test(btn.textContent)) break;
         takeRung(btn);
-        assert(!spellsOut(registry["hint-body"].innerHTML, secrets),
+        assert(!spellsOut(registry["hint-body"].innerHTML, secrets, clueText(cd.e)),
           `${where}: a rung before the walkthrough spells the answer out — ` +
           registry["hint-body"].innerHTML);
       }
