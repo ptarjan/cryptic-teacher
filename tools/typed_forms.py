@@ -145,9 +145,10 @@ def starts_at(rows, square, way):
                  if d == way and cells[0] == (square[1], square[0])), None)
 
 
-def read_clues(text, rows=None, edges=None):
+def read_clues(text, rows=None, edges=None, letters=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
-    `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares."""
+    `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
+    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     for raw in text.splitlines():
         line = raw.strip()
@@ -175,7 +176,7 @@ def read_clues(text, rows=None, edges=None):
             if apart:
                 line = f"{way} {number} {said}"
                 found[apart[0], f"{int(number)}-{WAYS[way]}"] = apart[1]
-            elif number and (puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name)
+            elif number and (puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
                              or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name
@@ -411,12 +412,14 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
     `edgeLabels`."""
     sources, plain, clues, loose, figures, words, texts = {}, {}, [], [], [], collections.defaultdict(set), []
+    letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
+               for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
     for name, folder in folders.items():
         files = {p.name[len(stem):]: p for p in folder.glob(f"{stem}.*")}
         sources[name] = files
         if (path := files.get(".txt")) and (text := path.read_text(encoding="utf-8")).strip() and "CUT" not in text:
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
-            lines, found, why = read_clues(text, rows, edges)
+            lines, found, why = read_clues(text, rows, edges, letters)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)
