@@ -580,6 +580,13 @@ def told_unclued(puzzle, name, way):
     return bool(re.search(rf"\b{kind}\s+{re.escape(name)}\b[^.;:)]{{0,40}}\bunclued\b", puzzle.get("preamble") or "", re.IGNORECASE))
 
 
+def told_mentioned(puzzle, name):
+    """Whether the preamble tells an entry clued directly from one only "mentioned in another clue", and some clue does mention
+    `name`, standing alone in its sum ("b - 2a - p": Listener 4177 prints no clue to p)."""
+    return bool(re.search(r"\bclued directly or mentioned in another clue\b", puzzle.get("preamble") or "")) and any(
+        re.search(rf"(?<!\w){re.escape(name)}(?!\w)", item["clue"].get("text") or "") for item, _ in edge_lists(puzzle))
+
+
 def run_on(rows, under, order, ring=False):
     """The first of `rows` (each its letters, read_off), all read end to end, whose answers `under` it do not fit; None where all
     do. An answer begins in its own row, after the end of the one before it, and goes on into the next row where it does not
@@ -639,7 +646,8 @@ def edge_faults(puzzle):
     # where answers run on, one from the row before may fill a row in which none begins
     out += [f"openGrid edge: {name} {way} has no clue" for way in (() if said.get("runsOn") else names) if any(at == way for at, _ in clued)
             for name in dict.fromkeys(names[way]) if (way, name) not in clued
-            and not (name in squared and any(label == name for _, label in clued)) and not told_unclued(puzzle, name, way)]
+            and not (name in squared and any(label == name for _, label in clued)) and not told_unclued(puzzle, name, way)
+            and not (name in squared and told_mentioned(puzzle, name))]
     if out or not all(e.get("solution") for e in puzzle["entries"]):
         return out
     letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}

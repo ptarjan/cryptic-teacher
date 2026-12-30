@@ -324,6 +324,21 @@ def test_lines_are_named_by_what_their_first_square_prints_and_end_at_a_bar():
     assert open_grid.faults(filled(p, ["12", "34", "56"], ["12", "34", "56", "46"])) == ["openGrid: a down: 46 does not read in 24 "]
 
 
+def test_a_square_name_with_no_clue_passes_only_where_the_page_says_so_and_another_clue_mentions_it():
+    loose = [{"heading": "Down", "label": "a", "clue": {"text": "Prime"}}, {"label": "b", "clue": {"text": "2a - p"}}]
+    clues = {f"unnumbered-{k}": (item["clue"]["text"], None) for k, item in enumerate(loose, 1)}
+    body, why = typed.open_puzzle(["...", "..."], {(0, 0): "a", (0, 1): "b", (0, 2): "p"}, clues, "In order.", ("In order", "edge printed"), [loose, loose])
+    p = {"dimensions": {"cols": 3, "rows": 2}, **body}
+    assert why is None
+    missing = ["openGrid edge: p down has no clue"]
+    assert open_grid.faults({**p, "preamble": "In order."}) == missing
+    told = {**p, "preamble": "No entry clued directly or mentioned in another clue begins with zero."}
+    assert open_grid.faults(told) == []
+    # a letter that is part of a word, or that no clue has, is still a clue the page lost
+    p["offGrid"][1]["clue"] = {"text": "2a - up"}
+    assert open_grid.faults(told) == missing
+
+
 def test_the_rows_of_a_torus_are_counted_and_a_second_clue_is_of_another_row():
     keys = {f"{n}-across{more}": "2" for n in (1, 2, 3) for more in ("", "-2")} | {f"{n}-down": "3" for n in range(1, 6)}
     p = named(["....."] * 3, {}, keys, "edge first wraps")
