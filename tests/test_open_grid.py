@@ -193,6 +193,17 @@ def test_a_hint_for_a_line_explains_the_clues_own_word_and_a_withheld_one_keeps_
     assert [cid for cid, _ in puzzle_io.unannotated(p)] == ["1-offgrid"]
 
 
+def test_an_op_the_preamble_signs_is_marked_on_a_line_as_on_a_light():
+    """Listener 1931: a page of lines whose preamble says that clues lead to anagrams, with no word that signals one."""
+    for clues, signed in ((None, True), (["2-offgrid"], True), (["1-offgrid"], False)):
+        p, errors = reversed_line(), []
+        p["offGrid"][1] = {"clue": {"text": "Rat for a sailor"}, "solution": "TAR"}
+        p["preambleGrants"] = [{"grants": ["anagram"], **({"clues": clues} if clues else {})}]
+        hint = {"definitions": [{"text": "sailor", "at": 10}], "wordplay": {"op": "anagram", "parts": [{"words": "Rat", "at": 0}]}}
+        apply_annotations.apply_also(p, {"2-offgrid": hint}, errors)
+        assert errors == [] and p["offGrid"][1]["annotation"]["wordplay"].get("device", False) is signed
+
+
 def test_a_page_that_says_no_way_and_prints_no_number_is_held_to_the_paths_its_lines_state():
     p = {**blank("either", "GARS", "GE"), "openGrid": True}
     assert open_grid.faults({**p, "offGrid": [{"clue": {"text": "Fish"}}]}) == []

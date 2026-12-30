@@ -767,8 +767,9 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
             if cid in withheld:
                 item[WITHHELD] = withheld_note(entry=item if "clue" in item else {"clue": item}, **withheld[cid])
         else:
-            view = groups.as_leader(puzzle, i, k)["entries"]
-            new = landed(annotations[cid], view[i], view, cid, errors, puzzle if groups.shares_light(view[i]) else None)
+            seen = groups.as_leader(puzzle, i, k)
+            view = seen["entries"]
+            new = landed(annotations[cid], view[i], view, cid, errors, puzzle if groups.shares_light(view[i]) else seen)
             if new is not None:
                 item["annotation"] = new
                 item.pop(WITHHELD, None)
@@ -782,8 +783,8 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
             if cid in withheld:
                 item[WITHHELD] = withheld_note(entry=groups.line_entry(puzzle, cid), **withheld[cid])
         else:
-            view = groups.alone(puzzle, cid)["entries"]
-            new = landed(annotations[cid], view[0], view, cid, errors)
+            view = groups.alone(puzzle, cid)       # with the preamble's grants, as the validator reads it
+            new = landed(annotations[cid], view["entries"][0], view["entries"], cid, errors, view)
             if new is not None:
                 item["annotation"] = new
                 item.pop(WITHHELD, None)
@@ -908,7 +909,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
         by_id = {entry_id(e): e for e in puzzle["entries"]}
         kept = [k for k in ids if k in annotations and k not in only and k not in also
                 and current[k] not in (annotations[k], landed(
-                    annotations[k], by_id[k], puzzle["entries"], k, []))]
+                    annotations[k], by_id[k], puzzle["entries"], k, [], puzzle))]
         if kept:
             raise SystemExit(
                 f"apply_annotations: {path.name}: {', '.join(kept)} already "
