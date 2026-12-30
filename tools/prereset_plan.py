@@ -518,7 +518,7 @@ def stands_apart(puzzle, lights=misread_lights):
         return False
     import groups
     linked = {groups.entry_id(e): e.get("group") or () for e in puzzle["entries"]}
-    linked.update({cid: item["group"] for cid, _, _, item in groups.also_clues(puzzle["entries"])})
+    linked.update({cid: item.get("group") or () for cid, _, _, item in groups.also_clues(puzzle["entries"])})
     return not {x for d in due for x in (d, *linked.get(d, ()))} & lights(puzzle)
 
 

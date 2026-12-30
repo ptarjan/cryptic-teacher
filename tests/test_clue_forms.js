@@ -47,9 +47,9 @@ main(async () => {
   const [one, ...others] = PUZZLE.entries;
   open({ ...PUZZLE, entries: [{ ...one, alsoClued: [{ text: "Fish & chips" }] }, ...others] });
   refreshClues();
-  const further = (id) => /<br>Fish &amp; chips$/.test(element("clue-" + id).querySelector(".clue-text").innerHTML);
-  check(further("1-across") && !further("3-across"),
-    "a light's further clue stands under its first, on that light alone");
+  const said = (id) => element("clue-" + id).querySelector(".clue-text").innerHTML;
+  check(/Fish &amp; chips$/.test(said("1-across~2")) && !/Fish/.test(said("1-across") + said("3-across")),
+    "a light's further clue has a row of its own");
   check(preambleHTML({ preamble: "On <4> bells: ring.", preambleTable: { after: "bells:", rows: [["1 2", "3"], ["2 1"]] } })
     === "On &lt;4&gt; bells:<table><tr><td>1 2</td><td>3</td></tr><tr><td>2 1</td></tr></table>ring.",
     "a table stands under its words of the preamble");

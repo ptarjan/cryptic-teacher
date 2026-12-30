@@ -6,12 +6,13 @@ anagrams, reversals). tools/data/puzzle.schema.json says what each key means.
 """
 import re
 import unicodedata
+from collections import Counter
 
 import style_profile
 import az_letters
 import clue_reads
 import wordplay
-from groups import entry_id
+from groups import FURTHER, clues_of, entry_id, shares_light
 
 
 def _parts(node):
@@ -104,11 +105,28 @@ def as_read(entry, puzzle, ann=None):
     (whole_source), a copy holding that entry's printed `clue` and neither source field, so whoever reads the
     clue against the annotation reads an ordinary entry; else `entry` itself. The stored clue stays as printed.
     So too for a clue printed in code or in two places (`clue.reads`, tools/clue_reads.py): the copy's clue is what it
-    reads as. Raises wordplay.WordplayError for a source the puzzle does not hold."""
+    reads as. And a light that holds several clues' answers is read as holding this clue's (own_answer).
+    Raises wordplay.WordplayError for a source the puzzle does not hold."""
     sid = whole_source(entry, ann)
     if not sid:
-        return {**entry, "clue": clue_reads.clue_of(entry)} if reads_otherwise(entry) else entry
-    return _with_clue_of(entry, source_entry({"wordplaySource": sid}, puzzle))
+        entry = {**entry, "clue": clue_reads.clue_of(entry)} if reads_otherwise(entry) else entry
+    else:
+        entry = _with_clue_of(entry, source_entry({"wordplaySource": sid}, puzzle))
+    return own_answer(entry, ann) if shares_light(entry) else entry
+
+
+def own_answer(entry, ann=None):
+    """`entry`, one clue of a light that holds the answers of several (groups.shares_light), with that clue's answer as
+    its solution: what its annotation, `ann` or its own, says it is (`spelling`; `answer` in the model's shape or a
+    view's). `entry` itself while none says. Raises wordplay.WordplayError for an answer the light's letters do not make."""
+    ann = ann if isinstance(ann, dict) else entry.get("annotation") or {}
+    word = _letters(ann.get("spelling") or ann.get("answer"))
+    if not word:
+        return entry
+    if entry.get("solution") and Counter(word) - Counter(_letters(entry["solution"])):
+        raise wordplay.WordplayError(f"answer {word} is not made of the letters {entry['solution']} that the light holds "
+                                     f"for its {1 + len(entry['alsoClued'])} clues")
+    return {**entry, "solution": word, "length": len(word)}
 
 
 def _with_clue_of(entry, source):
@@ -127,6 +145,15 @@ def puzzle_as_read(puzzle):
     ids = {entry_id(e): e for e in entries}
     return {**puzzle, "entries": [_with_clue_of(e, ids[s]) if (s := whole_source(e)) in ids
                                   else {**e, "clue": clue_reads.clue_of(e)} if reads_otherwise(e) else e for e in entries]}
+
+
+def with_own_answers(puzzle):
+    """`puzzle`, stored or viewed, with each hinted light that holds several clues' answers holding its own clue's alone
+    (own_answer), for the checks that set a hint beside its light's letters; itself when there is none. An annotation
+    whose answer the light does not hold has raised already, in view()."""
+    entries = puzzle.get("entries") or []
+    return {**puzzle, "entries": [own_answer(e) if shares_light(e) else e for e in entries]} \
+        if any(map(shares_light, entries)) else puzzle
 
 
 def source_entry(entry, puzzle):
@@ -1119,6 +1146,8 @@ def view(ann, entry, puzzle=None):
     if "seeClue" in ann:
         return see_clue_view(ann, entry, puzzle)
     entry = as_read(entry, puzzle)    # a whole clue printed at another number is read as this entry's own
+    if shares_light(entry):
+        entry = own_answer(entry, ann)
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
     # A wordplay quotes the clue `wordplaySource` names, its definition this entry's own.
     wclue, kept = wordplay_clue(entry, puzzle)
@@ -1407,13 +1436,17 @@ def view_puzzle(puzzle, problems=None):
     entries = []
     for i, e in enumerate(puzzle.get("entries") or []):
         x = dict(holder(e, f"$.entries[{i}].annotation"))
-        if e.get("alsoLeads"):
-            x["alsoLeads"] = [holder(h, f"$.entries[{i}].alsoLeads[{k}].annotation")
-                              for k, h in enumerate(e["alsoLeads"])]
+        for key in FURTHER:
+            if e.get(key):
+                x[key] = [holder(h, f"$.entries[{i}].{key}[{k}].annotation") for k, h in enumerate(e[key])]
         entries.append(x)
     out["entries"] = entries
     if puzzle.get("offGrid"):
         out["offGrid"] = [holder(h, f"$.offGrid[{k}].annotation") for k, h in enumerate(puzzle["offGrid"])]
+        for k, h in enumerate(out["offGrid"]):
+            if h.get("alsoAnswers"):
+                out["offGrid"][k] = {**h, "alsoAnswers": [holder(x, f"$.offGrid[{k}].alsoAnswers[{n}].annotation")
+                                                          for n, x in enumerate(h["alsoAnswers"])]}
     return out
 
 
@@ -1476,10 +1509,10 @@ def nest(m):
 
 def drop_retired_flags(puzzle):
     """`puzzle` with every RETIRED_FLAGS key taken out of each clue's `features` (and each
-    alsoLeads clue's), in place; how many keys went. The one place a write drops them."""
+    further clue's of a light), in place; how many keys went. The one place a write drops them."""
     n = 0
     for e in puzzle.get("entries") or ():
-        for h in [e, *(e.get("alsoLeads") or [])]:
+        for h in clues_of(e):
             a = h.get("annotation") if isinstance(h, dict) else None
             f = a.get("features") if isinstance(a, dict) else None
             if isinstance(f, dict):
@@ -1646,7 +1679,10 @@ def from_model(m, entry, puzzle=None):
     elif "definitionSource" in m:
         raise wordplay.WordplayError("`definitionSource` is the id of the entry whose printed clue holds "
                                      "this clue's definition (\"14-across\"), a string")
-    entry = as_read(entry, puzzle)    # both sources one entry: the whole clue is printed there
+    if shares_light(entry) and not _letters(m.get("answer")):
+        raise wordplay.WordplayError(f"the light holds the answers of {1 + len(entry['alsoClued'])} clues together: give "
+                                     f"this clue's own as `answer`")
+    entry = as_read(entry, puzzle, m)    # both sources one entry: the whole clue is printed there
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
     if entry.get("definitionSource") and entry.get("wordplaySource"):
         raise wordplay.WordplayError("an entry with a `definitionSource` builds its wordplay from its own clue: "
@@ -1729,7 +1765,7 @@ def from_model(m, entry, puzzle=None):
         # Word breaks and hyphens are the enumeration's, never the model's: a
         # model's WAR PAINT against a printed (8) is WARPAINT, and is no spelling.
         said = spaced(m["answer"], entry, puzzle)
-        if display is None or said.casefold() != spaced(display, entry, puzzle).casefold():
+        if shares_light(entry) or display is None or said.casefold() != spaced(display, entry, puzzle).casefold():
             out["spelling"] = said
     if wp:
         want = alteration_from(entry) or out.get("spelling") or display

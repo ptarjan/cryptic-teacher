@@ -3,7 +3,7 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
 import { annOf, entryKey, holderOf, nameless, shownName } from "./entry.js";
-import { alsoCluedHTML, clueText } from "./marks.js";
+import { clueText } from "./marks.js";
 import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
@@ -63,7 +63,8 @@ import { panelView, settleAsk } from "./panelview.js";
   function clueHeadHTML(e, holder) {
     // A standing mark, not a timed one: the tint on the grid is easily missed by a solver reading the clue. The
     // same glyph and the same two tiers as the clue list: a star for a solve with no hints, a check for the rest.
-    let clueLine = nameless(e) ? "" : `<span class="entry-tag">${e.offGrid ? (S.P.looseClues ? esc(e.label || "Clue") : "Off the grid") : shownName(e)}</span>`;
+    const line = (l) => esc(l.label || "Clue") + (l.nth ? ` · answer ${l.nth}` : "");
+    let clueLine = nameless(e) ? "" : `<span class="entry-tag">${e.offGrid ? (S.P.looseClues ? line(e) : "Off the grid") : shownName(e)}</span>`;
     if (isEntrySolved(e)) {
       const clean = noHintsSolve(e);
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
@@ -148,7 +149,7 @@ import { panelView, settleAsk } from "./panelview.js";
     // feed the wheel only while its tab is in front: behind a note they would add letters out of sight.
     const clueLine = clueHeadHTML(e, holder) + (tapping
       ? pickableClueHTML(e, view.ask, S.guessing.picked, S.guessing.rung)
-      : pickableClueHTML(holder, null, [], null, view.wheel && view.pendingFront && holder === e ? (ring.words || {}) : null)) + alsoCluedHTML(holder);
+      : pickableClueHTML(holder, null, [], null, view.wheel && view.pendingFront && holder === e ? (ring.words || {}) : null));
     // The marks fade in only when a mark arrives. Picking words rewrites the clue too, so every <mark> comes back
     // as a new element and would replay the fade, and setHTML's comparison cannot tell the two apart. So the
     // animation is gated on a class decided by the MARKS. Set before the write: that write creates the elements
@@ -306,7 +307,7 @@ import { panelView, settleAsk } from "./panelview.js";
   function renderOnPaper(e, holder) {
     S.guessing = null;
     S.arrivedAt = entryKey(e);
-    setHTML($("hint-clue"), clueHeadHTML(e, holder) + pickableClueHTML(holder, null, [], null) + alsoCluedHTML(holder));
+    setHTML($("hint-clue"), clueHeadHTML(e, holder) + pickableClueHTML(holder, null, [], null));
     ["hint-meter", "hint-body", "hint-escape", "hint-vote"].forEach((id) => setHTML($(id), ""));
     setButtons($("hint-track"), []);
   }

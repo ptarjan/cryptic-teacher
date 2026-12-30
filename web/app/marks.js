@@ -61,9 +61,6 @@ import { blockPieces } from "./pieces.js";
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
   export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e), false, breaksOf(e)) + enumHTML(e);
 
-  // The further clues the paper prints for the same light (`alsoClued`), each on a line of its own.
-  export const alsoCluedHTML = (e) => (e.alsoClued || []).map((clue) => "<br>" + plainClueHTML({ clue })).join("");
-
   // Where a fragment sits in the clue. The first substring match is wrong two ways: it can fall mid-word (the
   // indicator 'in' inside "Concluding"), or on words another fragment already holds. So each fragment takes the
   // best occurrence still going, on word boundaries and not spoken for, and none that occurs is dropped.

@@ -116,7 +116,7 @@ WITHHELD_MOST = 0.5
 
 
 def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=False, reopened=(),
-                                  dropped=(), withheld=()):
+                                  dropped=(), withheld=(), shared=()):
     """Once a puzzle is annotated at all, every clue in it must be annotated.
 
     A blank annotation is the one failure no other check can see: it claims
@@ -164,6 +164,9 @@ def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=F
     only, and the reason stays on the entry until the clue is fixed. Only when
     withheld clues are more than WITHHELD_MOST of the puzzle is it unusable
     as a whole.
+
+    `shared` is groups.shared_answers: the further clues of a light that holds
+    several answers, and a clue line's several answers, each owed a hint too.
     """
     continuations = groups.leader_of(entries)
     blank, held, total = [], [], 0
@@ -202,6 +205,20 @@ def check_every_clue_is_annotated(entries, errors, warnings, misses=(), corpus=F
             warnings.append(f"{tag}: no annotation — queued to be annotated again")
             continue
         blank.append((tag, e.get("solutionConfidence") == "LIKELY"))
+    for cid, e in shared:
+        tag = cid.replace("-across", "A").replace("-down", "D")
+        total += 1
+        if e.get("annotation") or cid in dropped:
+            continue
+        if cid in withheld:
+            held.append(tag)
+            if not corpus:
+                warnings.append(f"{tag}: withheld — {withheld[cid]}. It ships with "
+                                f"answers only, and the reason is kept for whoever fixes the clue")
+        elif corpus:
+            warnings.append(f"{tag}: no annotation — queued to be annotated again")
+        else:
+            blank.append((tag, e.get("solutionConfidence") == "LIKELY"))
     if not corpus and held and len(held) > WITHHELD_MOST * total:
         tag = ",".join(held)
         errors.append(

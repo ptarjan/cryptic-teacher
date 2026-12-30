@@ -35,6 +35,13 @@ they keep their own clue, annotation and group, and are not that answer's
 continuations (holder_of, leader_of and group_of pass them by). A pointer
 light may be named too when it continues another answer: cryptic-25126's
 20-across MINOR, "See 17", ends MAJOR AND MINOR and also ASIA MINOR.
+
+A light may also hold two answers at once, each with a clue printed for it
+(`alsoClued`, Listener 3507), and one clue line may lead to two answers, each by
+the whole of its words (`alsoAnswers`, Listener 3510). Every further clue or
+answer has a hint of its own, on its own item. Which clues a light has is said
+here and nowhere else: clues_of, further, also_clues and item_entry for a light,
+line_clues and line_entry for a clue line.
 """
 
 import itertools
@@ -208,10 +215,39 @@ def unturned(puzzle):
     return {**puzzle, "entries": entries}
 
 
+#: The entry keys that list further clues of one light, each an item with a hint of its own.
+FURTHER = ("alsoLeads", "alsoClued")
+#: What an item holds of its hint. The rest of an `alsoClued` item is the clue itself.
+HINT_KEYS = ("annotation", "annotationWithheld")
+
+
+def further(e):
+    """[the item that carries the hint] of each clue entry e holds beside its own: a linked answer it starts
+    (`alsoLeads`), or a clue printed for another answer in the same squares (`alsoClued`)."""
+    return [item for key in FURTHER for item in e.get(key) or []]
+
+
 def clues_of(e):
-    """The clues entry e holds, each as the dict carrying it: e itself, whose
-    clue may be the light's alone or a linked answer's, then its alsoLeads."""
-    return [e, *(e.get("alsoLeads") or [])]
+    """The clues entry e holds, each as the dict carrying its hint: e itself, whose
+    clue may be the light's alone or a linked answer's, then its further ones."""
+    return [e, *further(e)]
+
+
+def shares_light(e):
+    """Whether entry e (or item_entry's view of one of its clues) is a light that holds the answers of several clues
+    at once (`alsoClued`). Its `solution` is then what the squares hold and no clue's answer: each hint says its own
+    (`spelling`; annotation.own_answer)."""
+    return bool(e.get("alsoClued"))
+
+
+def _seen_as(e, k, dropped):
+    """Entry e with its further clue k in place of its own, less the keys of `dropped`."""
+    item, own = further(e)[k], {key: v for key, v in e.items() if key not in (*FURTHER, *dropped)}
+    if "clue" in item:
+        return {**own, **item}
+    clue = {key: v for key, v in item.items() if key not in HINT_KEYS}
+    beside = [{**e["clue"]}] + [x for x in e["alsoClued"] if x is not item]
+    return {**own, "clue": clue, "alsoClued": beside, **{key: item[key] for key in HINT_KEYS if key in item}}
 
 
 def holders(e):
@@ -227,42 +263,38 @@ def linked(entries):
 
 
 def clue_id(e, k):
-    """The id the annotate run gives entry e's alsoLeads[k]: "22-across/2",
-    the second linked answer 22-across starts (its own clue is the first)."""
+    """The id the annotate run gives entry e's further clue k: "22-across/2",
+    the second clue of 22-across (its own is the first)."""
     return f"{entry_id(e)}/{k + 2}"
 
 
 def also_clues(entries):
-    """[(clue id, entry index, k, item)] for every alsoLeads item."""
-    return [(clue_id(e, k), i, k, item) for i, e in enumerate(entries)
-            for k, item in enumerate(e.get("alsoLeads") or [])]
+    """[(clue id, entry index, k, item)] for every further clue of a light."""
+    return [(clue_id(e, k), i, k, item) for i, e in enumerate(entries) for k, item in enumerate(further(e))]
 
 
 def item_entry(e, k):
-    """Entry e's alsoLeads[k] as an entry of its own: the light's number,
+    """Entry e's further clue k as an entry of its own: the light's number,
     direction, length and solution, with the item's clue, group and
     annotation in place of the light's (the light's withheld note and blog
     facts, which are about the light's own clue, left off). What a reader written for one
     clue per light reads to score or count that clue."""
     # `selfClued` is the light's own group's: an item's group is its own, and only an item's own selfClued applies to it.
-    own = {key: v for key, v in e.items() if key not in ("alsoLeads", "annotation", "annotationWithheld", "blog", "selfClued")}
-    return {**own, **e["alsoLeads"][k]}
+    return _seen_as(e, k, (*HINT_KEYS, "blog", "selfClued"))
 
 
 def clue_entries(entries):
-    """Every printed clue as an entry: each light, then its alsoLeads items
+    """Every printed clue as an entry: each light, then its further ones
     (item_entry) straight after it, as the app lists them."""
-    return [x for e in entries for x in [e, *(item_entry(e, k) for k in range(len(e.get("alsoLeads") or [])))]]
+    return [x for e in entries for x in [e, *(item_entry(e, k) for k in range(len(further(e))))]]
 
 
 def as_leader(puzzle, i, k):
-    """A copy of puzzle in which entries[i]'s alsoLeads[k] is that light's
+    """A copy of puzzle in which entries[i]'s further clue k is that light's
     own clue, group and annotation, and it leads nothing else: what a check
     written for one answer per light reads to check that answer."""
     entries = list(puzzle["entries"])
-    e = {key: v for key, v in entries[i].items() if key not in ("alsoLeads", "annotation", "selfClued")}
-    e.update(entries[i]["alsoLeads"][k])
-    entries[i] = e
+    entries[i] = _seen_as(entries[i], k, ("annotation", "selfClued"))
     return {**puzzle, "entries": entries}
 
 
@@ -302,6 +334,37 @@ def off_grid(puzzle):
     (`noAnswer`) is passed over: nothing answers, checks or explains it."""
     return [(f"{k}-{OFF_GRID}", item) for k, item in enumerate(puzzle.get("offGrid") or [], 1)
             if not item.get("noAnswer")]
+
+
+def line_clues(puzzle):
+    """[(id, the item that carries the hint)] for each answer owed a hint off the grid: off_grid's items, each followed by
+    the further answers its whole clue leads to (`alsoAnswers`), "3-offgrid/2" the second of line 3."""
+    return [x for cid, item in off_grid(puzzle)
+            for x in [(cid, item), *((f"{cid}/{n}", more) for n, more in enumerate(item.get("alsoAnswers") or [], 2))]]
+
+
+def line_entry(puzzle, cid):
+    """The answer `cid` of line_clues seen as an entry, as as_entry shows a line. Of a line with `alsoAnswers` it is that
+    one answer: its hint, and its share of the line's letters, which are the answers end to end, all of one length."""
+    line, _, nth = cid.partition("/")
+    e = as_entry(puzzle, line)
+    if not e.get("alsoAnswers"):
+        return e
+    n, size = int(nth or 1) - 1, e["length"] // (1 + len(e["alsoAnswers"]))
+    out = {k: v for k, v in e.items() if k != "alsoAnswers" and (not n or k not in HINT_KEYS)}
+    out.update(e["alsoAnswers"][n - 1] if n else {}, length=size)
+    if e.get("solution"):
+        out["solution"] = e["solution"][n * size:(n + 1) * size]
+    return out
+
+
+def shared_answers(puzzle):
+    """[(clue id, the answer seen as an entry)] of each clue after the first of a light that holds several clues'
+    answers, and of every answer of a clue line that leads to several: the hints a check of the entries alone misses."""
+    return [(clue_id(e, k), item_entry(e, k)) for e in puzzle.get("entries") or [] if shares_light(e)
+            for k in range(len(further(e)))] + [
+        (cid, line_entry(puzzle, cid)) for cid, _ in line_clues(puzzle)
+        if puzzle["offGrid"][int(cid.split("-")[0]) - 1].get("alsoAnswers")]
 
 
 def unclued(puzzle):
@@ -351,7 +414,8 @@ UNCOUNTED = ("split", "points")
 def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where the
     paper misprints it (source_rows.PRINTED_COUNT_WRONG). A line that says it has several `answers` and prints one count
-    is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198)."""
+    is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198),
+    or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's."""
     import enumeration
     from source_rows import printed_count_wrong
     if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"]["way"] in UNCOUNTED:
@@ -360,7 +424,8 @@ def off_grid_count(puzzle, cid):
     item = puzzle["offGrid"][k - 1]
     said = item["clue"].get("enumeration")
     count = sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
-    if (many := item.get("answers")) and [e.get("length") for e in line_lights(puzzle).get(k) or []] == [count] * many:
+    if (many := item.get("answers")) and (item.get("alsoAnswers") or [
+            e.get("length") for e in line_lights(puzzle).get(k) or []] == [count] * many):
         return count * many
     return count
 
@@ -376,10 +441,10 @@ def as_entry(puzzle, cid):
 
 
 def alone(puzzle, cid):
-    """A copy of puzzle whose one entry is the `offGrid` clue `cid` on a
+    """A copy of puzzle whose one entry is the answer `cid` of line_clues on a
     light of its own (position 0,0 of a grid just its size): what a check
     written for entries reads to check that clue, with no crossings."""
-    e = {**as_entry(puzzle, cid), "direction": "across", "position": {"x": 0, "y": 0}}
+    e = {**line_entry(puzzle, cid), "direction": "across", "position": {"x": 0, "y": 0}}
     return {**{k: v for k, v in puzzle.items() if k != "offGrid"},
             "dimensions": {"cols": max(e["length"], 1), "rows": 1}, "entries": [e]}
 

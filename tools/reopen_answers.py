@@ -130,10 +130,10 @@ def with_runs_answers(puzzle, ran):
 
 def hint_holders(puzzle):
     """[(clue id, the object its annotation sits on)]: each light, each further
-    answer a light leads (alsoLeads), each clue entered off the grid."""
+    clue of one (groups.further), each answer entered off the grid."""
     return ([(entry_id(e), e) for e in puzzle["entries"]]
             + [(cid, item) for cid, _, _, item in groups.also_clues(puzzle["entries"])]
-            + groups.off_grid(puzzle))
+            + groups.line_clues(puzzle))
 
 
 def run_corrected(pid, entry):

@@ -888,6 +888,20 @@
      },
      "annotation": {
       "$ref": "#/$defs/annotation"
+     },
+     "alsoAnswers": {
+      "description": "`looseClues` only: each further answer the line's clue leads to by the whole of its words, where the preamble says every clue gives several (Listener 3510). An item is one answer's hint, `{}` until it has one; `annotation` beside `clue` is the first answer's. The answers are all of the printed count's length and `solution` is them end to end in this order. A clue that is two clues run together has one annotation and no `alsoAnswers`.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "annotation": {
+         "$ref": "#/$defs/annotation"
+        }
+       }
+      }
      }
     }
    }
@@ -1308,11 +1322,38 @@
      "minimum": 1
     },
     "alsoClued": {
-     "description": "Each further clue the paper prints for this light under the light's one number, where the preamble has two answers go into it together (Listener 3507: two answers jumbled in one light). `clue` is the first as printed, these the rest in order. Such a light has no `annotation`: no form explains two answers in one light (tools/puzzle_integrity.py also_clued_faults).",
+     "description": "Each further clue the paper prints for this light under the light's one number, where the preamble has two answers go into it together (Listener 3507: two answers jumbled in one light). `clue` is the first as printed, these the rest in order, each with the hint of its own answer. The entry's `annotation` is the first clue's, and every annotation of such a light says its answer in `spelling`, as `solution` is only what the squares hold (tools/puzzle_integrity.py also_clued_faults).",
      "type": "array",
      "minItems": 1,
      "items": {
-      "$ref": "#/$defs/clue"
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "$ref": "#/$defs/clue/properties/text"
+       },
+       "enumeration": {
+        "$ref": "#/$defs/clue/properties/enumeration"
+       },
+       "separators": {
+        "$ref": "#/$defs/clue/properties/separators"
+       },
+       "italics": {
+        "$ref": "#/$defs/clue/properties/italics"
+       },
+       "asPrinted": {
+        "$ref": "#/$defs/clue/properties/asPrinted"
+       },
+       "annotation": {
+        "$ref": "#/$defs/annotation"
+       },
+       "annotationWithheld": {
+        "$ref": "#/$defs/entry/properties/annotationWithheld"
+       }
+      }
      }
     },
     "alsoLeads": {

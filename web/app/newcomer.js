@@ -218,7 +218,7 @@ import { openAnswersOnly, refreshAll } from "./open.js";
     // The pieces make the word; an altered entry (alteration) is then entered as something else.
     const word = String(builtLetters(ann) || "").trim();
     return (word ? "You have every piece now, and they make " + word
-                     + (ann.entered && ann.entered !== word ? ", entered as " + ann.entered : "") + ". Type it"
+                     + (ann.entered && !ann.shares && ann.entered !== word ? ", entered as " + ann.entered : "") + ". Type it"
                    : "You have every piece now. Put them together and type the answer")
       + " into the highlighted squares — typing it in yourself finishes a clue without using a hint.";
   }

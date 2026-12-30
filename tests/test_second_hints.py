@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""A hint for each clue of a light that holds two answers (`alsoClued`), and for each answer of a clue line whose whole
+words lead to two (`alsoAnswers`): both kept, a missing one named as a blank, and every other puzzle as it was."""
+import copy
+import json
+from pathlib import Path
+
+import _calls
+import _path  # puts tools/ on sys.path
+import annotate_check
+import annotation
+import apply_annotations
+import await_preamble
+import groups
+import page_puzzle
+import puzzle_integrity
+import puzzle_io
+import puzzle_schema
+import puzzle_write
+import reopen_answers
+import shims
+import solve_packet
+import validate_annotations
+
+HELD = json.loads((Path(__file__).parent / "fixtures" / "second-hints.json").read_text())
+validate_annotations.blind_misses = lambda pid: {}
+
+
+def hinted(kind, *cids):
+    """The puzzle `kind` with the hints of `cids` applied as a run's are, and what was refused."""
+    puzzle, errors = copy.deepcopy(HELD[kind]), []
+    hints = {cid: copy.deepcopy(HELD["hints"][cid]) for cid in cids}
+    for e in puzzle["entries"]:
+        eid = groups.entry_id(e)
+        if eid in hints:
+            e["annotation"] = apply_annotations.landed(hints[eid], e, puzzle["entries"], eid, errors, puzzle)
+    apply_annotations.apply_also(puzzle, hints, errors)
+    return puzzle_schema.order(puzzle), errors
+
+
+def errors_of(puzzle):
+    return validate_annotations.validate_puzzle(puzzle)[1]
+
+
+def due(puzzle):
+    """The clues owed a hint, less the lights whose clue is a line."""
+    return [cid for cid, e in puzzle_io.unannotated(puzzle) if "lines" not in e["clue"]]
+
+
+def test_the_puzzles_are_sound_before_any_hint():
+    for kind in ("shared", "line"):
+        assert puzzle_schema.validate(HELD[kind]) == [], puzzle_schema.validate(HELD[kind])
+        assert puzzle_integrity.also_clued_faults(HELD[kind]) + puzzle_integrity.loose_faults(HELD[kind]) == []
+        assert puzzle_schema.prune(HELD[kind]) == HELD[kind]
+
+
+def test_a_light_of_two_clues_keeps_both_hints():
+    assert due(HELD["shared"]) == ["1-across", "1-across/2"]
+    puzzle, refused = hinted("shared", "1-across", "1-across/2")
+    assert refused == [] and errors_of(puzzle) == [], (refused, errors_of(puzzle))
+    assert puzzle_integrity.also_clued_faults(puzzle) == [] and due(puzzle) == []
+    light = puzzle["entries"][0]
+    assert light["solution"] == "TOACCAT", "the squares hold what they held"
+    assert [h["annotation"]["spelling"] for h in groups.clues_of(light)] == ["CAT", "COAT"]
+    shown = shims.browser_puzzle(puzzle)
+    assert shown["annotated"] and [h["annotation"]["answer"] for h in groups.clues_of(shown["entries"][0])] == ["CAT", "COAT"]
+
+
+def test_a_line_of_two_answers_keeps_both_hints():
+    lines = due(HELD["line"])
+    assert lines == ["1-offgrid", "1-offgrid/2"]
+    assert [groups.line_entry(HELD["line"], cid)["solution"] for cid in lines] == ["COAT", "COAX"]
+    puzzle, refused = hinted("line", *lines)
+    assert refused == [] and errors_of(puzzle) == [], (refused, errors_of(puzzle))
+    line = shims.browser_puzzle(puzzle)["offGrid"][0]
+    assert [h["annotation"]["answer"] for h in (line, *line["alsoAnswers"])] == ["COAT", "COAX"]
+
+
+def test_a_missing_hint_is_a_blank():
+    for kind, there, gone, tag in (("shared", "1-across", "1-across/2", "1A/2"), ("shared", "1-across/2", "1-across", "1A"),
+                                   ("line", "1-offgrid", "1-offgrid/2", "1-offgrid/2"),
+                                   ("line", "1-offgrid/2", "1-offgrid", "1-offgrid")):
+        puzzle, _ = hinted(kind, there)
+        blank = errors_of(puzzle)
+        assert len(blank) == 1 and blank[0].startswith(f"{tag}: no annotation."), blank
+        assert await_preamble.BLANK.match(blank[0]) and due(puzzle) == [gone]
+
+
+def test_a_withheld_one_is_no_blank():
+    puzzle, _ = hinted("shared", "1-across")
+    apply_annotations.apply_also(puzzle, {"1-across/2": None}, [], {"1-across/2": {"why": "no word defines it"}})
+    assert puzzle["entries"][0]["alsoClued"][0]["annotationWithheld"]["clue"] == "Farm animal has company with"
+    assert due(puzzle) == [] and not [e for e in errors_of(puzzle_schema.order(puzzle)) if "no annotation" in e]
+
+
+def test_each_hint_says_its_own_answer():
+    for change, why in (({"answer": None}, "this clue's own as `answer`"), ({"answer": "GOAT"}, "not made of the letters")):
+        errors = []
+        apply_annotations.apply_also(copy.deepcopy(HELD["shared"]), {"1-across/2": {**HELD["hints"]["1-across/2"], **change}}, errors)
+        assert len(errors) == 1 and why in errors[0], errors
+    puzzle, _ = hinted("shared", "1-across", "1-across/2")
+    puzzle["entries"][0]["solution"] = "TOACCATS"
+    assert "leave S of" in puzzle_integrity.also_clued_faults(puzzle)[0]
+    del puzzle["entries"][0]["annotation"]["spelling"]
+    assert "says its own answer" in puzzle_integrity.also_clued_faults(puzzle)[0]
+
+
+def test_an_answer_is_no_correction_of_the_light():
+    model = {**copy.deepcopy(HELD["shared"]), "solutions": {"origin": "model"}}
+    assert apply_annotations.model_corrections(model, {"1-across": {"answer": "TACCOAT"}}) == ({}, [])
+
+
+def test_the_run_is_asked_for_both():
+    asked = [annotate_check.view_line(e, {}) for e in groups.clue_entries(HELD["shared"]["entries"])]
+    assert all("2 clues' answers together" in line for line in asked) and "Farm animal" in asked[1]
+    assert "2 answers, each by the whole" in "\n".join(solve_packet.line_lines(HELD["line"]))
+
+
+def test_a_refetch_and_a_reopen_keep_both():
+    for kind, cids in (("shared", ["1-across", "1-across/2"]), ("line", ["1-offgrid", "1-offgrid/2"])):
+        puzzle, _ = hinted(kind, *cids)
+        fetched = copy.deepcopy(HELD[kind])
+        puzzle_write.merge_annotations(fetched, puzzle)
+        for out in (fetched, reopen_answers.with_runs_hints(HELD[kind], puzzle, [])):
+            assert [cid for cid, h in reopen_answers.hint_holders(out) if h.get("annotation")] == cids
+    changed, _ = hinted("shared", "1-across", "1-across/2")
+    changed["entries"][0]["alsoClued"][0]["text"] = "Beast has firm with"
+    kept = puzzle_write.drop_stale_annotations(changed)["entries"][0]
+    assert "annotation" in kept and "annotation" not in kept["alsoClued"][0]
+
+
+def test_the_static_page_has_each():
+    for kind, cids, anchor, answers in (("shared", ("1-across", "1-across/2"), "1-across~2", ("CAT", "COAT")),
+                                        ("line", ("1-offgrid", "1-offgrid/2"), "1~2-offgrid", ("COAT", "COAX"))):
+        puzzle, _ = hinted(kind, *cids)
+        page = page_puzzle.puzzle_page(annotation.view_puzzle(puzzle), None, None, None)
+        assert f'<article id="{anchor}"' in page and all(f"<b>{word}</b>" in page for word in answers)
+
+
+def test_the_line_says_how_many_answers():
+    puzzle = copy.deepcopy(HELD["line"])
+    puzzle["offGrid"][0]["answers"] = 3
+    puzzle["preamble"] = "Solve."
+    faults = puzzle_integrity.loose_faults(puzzle)
+    assert any("`answers` 3" in f for f in faults) and any("does not say" in f for f in faults), faults
+
+
+def test_any_other_light_or_line_is_as_it_was():
+    light = {"number": 1, "direction": "across", "length": 3, "clue": {"text": "Pet"}, "solution": "CAT"}
+    linked = {**light, "alsoLeads": [{"clue": {"text": "Two"}, "group": ["1-across", "2-down"]}]}
+    line = {"clue": {"text": "Two clues", "enumeration": "3,3"}, "answers": 2, "solution": "CATDOG"}
+    puzzle = {"id": "x-1", "entries": [light, linked], "offGrid": [line]}
+    assert annotation.as_read(light, puzzle) is light and annotation.with_own_answers(puzzle) is puzzle
+    assert groups.clues_of(light) == [light] and groups.item_entry(linked, 0)["group"] == ["1-across", "2-down"]
+    assert groups.shared_answers(puzzle) == [] and groups.line_clues(puzzle) == groups.off_grid(puzzle)
+    assert groups.line_entry(puzzle, "1-offgrid") == groups.as_entry(puzzle, "1-offgrid")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

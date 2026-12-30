@@ -3,7 +3,7 @@ import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { entryId, entryKey, holderOf, nameless, oneWay } from "./entry.js";
 import { pieceOut } from "./pieces.js";
-import { alsoCluedHTML, breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
+import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -81,8 +81,10 @@ import { refreshAll } from "./open.js";
         }
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        const name = nameless(e) ? "" : e.offGrid ? e.label
+        const name = nameless(e) || e.shares ? "" : e.offGrid ? (e.vid ? "" : e.label)
           : e.label || e.number + (twoWay(e) ? e.direction[0] : "");
+        // A light's further printed clue, or a line's further answer, stands under the first with no number of its own.
+        if (e.shares || (e.offGrid && e.vid)) li.classList.add("beneath");
         li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
@@ -116,7 +118,7 @@ import { refreshAll } from "./open.js";
     };
     S.P.offGrid.filter((o) => !o.after).forEach((o) => {
       if (o.heading) add("line-heading", esc(o.heading));
-      if (o.noAnswer) add("line-only", clueLineHTML(o)); else rows.shift();
+      if (o.noAnswer) add("line-only", clueLineHTML(o)); else rows.splice(0, 1 + (o.alsoAnswers || []).length);
     });
   }
   // Put a line the page prints under a numbered clue (`after`) there, in that clue's list; false for any other line.
@@ -163,6 +165,9 @@ import { refreshAll } from "./open.js";
       const v = squareChars(box.value).slice(0, box.maxLength);
       box.value = v;
       e.typed = v; e.revealed = false;
+      // The page does not say which of a clue's answers comes first, so one typed in the other's box goes to its own.
+      const own = e.nth && v !== e.solution && S.entries.find((o) => o.nth && o.number === e.number && o.solution === v && o.typed !== v);
+      if (own) { own.typed = v; own.revealed = false; e.typed = ""; }
       checkSolvedEntries(true);
       refreshAll(); saveState();
     });
@@ -254,7 +259,8 @@ import { refreshAll } from "./open.js";
       const solved = isEntrySolved(e);
       const lines = e.clue.lines && linesHTML(e);
       li.classList.toggle("bare", lines === "");
-      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : silentPartner(e) || plainClueHTML(e))) + alsoCluedHTML(e)
+      li.querySelector(".clue-text").innerHTML = (e.offGrid && e.vid ? `<span class="muted">Answer ${e.nth} to the same clue</span>`
+        : lines || (holder === e ? clueHTML(e) : silentPartner(e) || plainClueHTML(e)))
         + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "")
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.

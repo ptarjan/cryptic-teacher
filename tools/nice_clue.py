@@ -44,6 +44,7 @@ The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.
 """
 import re
+import groups
 from az_letters import letters as _letters
 
 TIGHT = 0.5
@@ -174,7 +175,7 @@ def is_definition(ann):
 
 def mostly_definitions(puz):
     """Whether more than half the explained clues of a viewed puzzle are cryptic or double definitions."""
-    anns = [h["annotation"] for e in puz.get("entries") or () for h in [e, *(e.get("alsoLeads") or [])]
+    anns = [h["annotation"] for e in puz.get("entries") or () for h in groups.clues_of(e)
             if isinstance(h.get("annotation"), dict) and not h["annotation"].get("seeClue")]
     return sum(map(is_definition, anns)) > len(anns) / 2
 

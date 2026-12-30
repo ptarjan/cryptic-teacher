@@ -412,6 +412,9 @@ def view_line(e, leaders, model=()):
         solution += " (MODEL)"
     if e.get("solutionConfidence"):
         solution += f" ({e['solutionConfidence']})"
+    if groups.shares_light(e):
+        solution += (f" (the letters of {1 + len(e['alsoClued'])} clues' answers together: hint each clue under its own "
+                     f"key, with that clue's answer as `answer`)")
     if e.get("alteration"):
         solution += f" (alteration from {e['alteration']['from']})"
     if annotation.whole_source(e):
@@ -690,14 +693,17 @@ def write_view(path):
     model = ({entry_id(e) for e in puzzle["entries"] if entry_id(e) not in printed}
              if provenance.solution_origin_from_file(puzzle) == "model" else set())
     view["entries"] = [view_line(e, leaders, model) for e in puzzle["entries"]]
-    # Each further answer a light starts (alsoLeads) is its own line, keyed
+    # Each further clue of a light (groups.further) is its own line, keyed
     # "22-across/2": annotate it under that key.
     for cid, i, k, _ in groups.also_clues(puzzle["entries"]):
         line = view_line(groups.as_leader(puzzle, i, k)["entries"][i], leaders, model)
         view["entries"].insert(view["entries"].index(view_line(puzzle["entries"][i], leaders, model)) + 1 + k,
                                cid + line[len(entry_id(puzzle["entries"][i])):])
-    # Each clue entered off the grid (offGrid) is its own line, "1-offgrid".
-    view["entries"] += [view_line(groups.as_entry(puzzle, cid), leaders) for cid, _ in groups.off_grid(puzzle)]
+    # Each answer entered off the grid (offGrid) is its own line, "1-offgrid", or "1-offgrid/2" where the whole of one
+    # clue leads to two.
+    for cid, _ in groups.line_clues(puzzle):
+        e = groups.line_entry(puzzle, cid)
+        view["entries"].append(cid + view_line(e, leaders)[len(entry_id(e)):])
     # A (MODEL) answer may be corrected only to one its crossings agree with.
     if model:
         grid = grid_rows(puzzle)
@@ -1626,7 +1632,7 @@ def fill_missing(draft):
     only = annotate_only(draft.path)
     ids = [entry_id(e) for e in entries if entry_id(e) not in continuations]
     ids += [cid for cid, _, _, _ in groups.also_clues(entries)]
-    ids += [cid for cid, _ in groups.off_grid(draft.puzzle)]
+    ids += [cid for cid, _ in groups.line_clues(draft.puzzle)]
     missing = [i for i in ids if i not in draft.ann and (only is None or i in only)]
     draft.ann.update(dict.fromkeys(missing))
     return missing

@@ -18,7 +18,7 @@ second part is printed at is worked out (filed).
 import re
 
 import preamble_grants
-from groups import entry_id
+from groups import entry_id, further
 
 KEY, CODE = "reads", "clueCode"
 
@@ -62,7 +62,7 @@ def problems(puzzle):
     ids = {entry_id(e): e for e in puzzle.get("entries") or []}
     held = {i: e["clue"][KEY] for i, e in ids.items() if KEY in (e.get("clue") or {})}
     code, cuts = puzzle.get(CODE), {}
-    others = [h for e in ids.values() for h in e.get("alsoLeads") or []] + (puzzle.get("offGrid") or [])
+    others = [h for e in ids.values() for h in further(e)] + (puzzle.get("offGrid") or [])
     out = [("puzzle", f"`{KEY}` is only for a clue printed at a light's own number")] if any(
         KEY in (h.get("clue") or {}) for h in others) else []
     if code and not any("tailAt" not in r for r in held.values()):

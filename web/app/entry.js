@@ -10,19 +10,27 @@ import { wholeWord } from "./blocks.js";
   // group. It owns no square: the grid's squares belong to the real entry (`base`).
   // On a light with a plain clue of its own (no `group`) the linked clue is its virtual entry's alone, so that entry
   // is the whole answer (wholeRun): the light's letters may be in, through the plain clue, with this one unsolved.
-  export const expandEntries = (list) => (list || []).flatMap((e) => [e, ...(e.alsoLeads || []).map((l, k) => {
+  // A light that holds the answers of several clues at once (`alsoClued`) has each further clue as a virtual entry
+  // too, on the same squares and with no group. Which clues a light has is said here (tools/groups.py further).
+  export const expandEntries = (list) => (list || []).flatMap((e) => [e, ...furtherClues(e).map((l, k) => {
     const vid = entryId(e) + "~" + (k + 2);
     const v = { number: e.number, direction: e.direction, position: e.position, length: e.length, cells: e.cells,
                 label: e.label, route: e.route,
                 solution: e.solution, clue: l.clue, vid, base: entryId(e),
                 group: [vid, ...(l.group || []).slice(1)] };
     if (l.annotation) v.annotation = l.annotation;
+    if (l.shares) { delete v.group; return { ...v, shares: true }; }
     if (l.selfClued) v.selfClued = l.selfClued;
     if (e.group) return v;
     // An answer that comes back to its first light does not make that light, a clue of its own, its continuation.
     v.group = v.group.filter((id) => id !== v.base);
     return { ...v, ...wholeRun(l.group.map((id) => list.find((g) => entryId(g) === id))) };
   })]);
+  const furtherClues = (e) => (e.alsoLeads || []).concat((e.alsoClued || []).map(({ annotation, annotationWithheld, ...clue }) =>
+    ({ clue, annotation, shares: true })));
+  // Whether the squares of `e` hold its clue's answer mixed with another clue's, so that no letter of the light says
+  // which of the two it belongs to.
+  export const sharesLight = (e) => !!(e.alsoClued || e.shares);
   // The squares of an answer's `lights` as one entry's: `cells` in answer order, each naming its light, and the
   // solution they spell, where every light has one.
   const wholeRun = (lights) => {
@@ -41,8 +49,10 @@ import { wholeWord } from "./blocks.js";
   // In a `looseClues` puzzle these are clue lines tied to no light, and `lights` are the ids of those a line answers:
   // for the app to know, and to show only once they are right. A line with no answer of its own (`noAnswer`) is no
   // entry: clues.js draws its words alone.
-  export const offGridEntries = (puz) => (puz.offGrid || []).map((o, k) => {
-    if (o.noAnswer) return null;
+  // A line whose whole clue leads to several answers (`alsoAnswers`) is an entry for each, "<k>~2-offgrid" the second:
+  // the line's solution is the answers end to end, all of one length, and each is a light's.
+  export const offGridEntries = (puz) => (puz.offGrid || []).flatMap((o, k) => {
+    if (o.noAnswer) return [];
     const v = { number: k + 1, direction: "offgrid", offGrid: true, clue: o.clue, typed: "", revealed: false,
                 length: o.solution ? o.solution.length
                   : (String(o.clue.enumeration || "").match(/\d+/g) || []).reduce((n, d) => n + Number(d), 0) };
@@ -51,8 +61,18 @@ import { wholeWord } from "./blocks.js";
     if (o.label) v.label = o.label;
     const lights = puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
     if (lights.length) v.lights = lights;
-    return v;
-  }).filter(Boolean);
+    if (!o.alsoAnswers) return [v];
+    const answers = [o, ...o.alsoAnswers], size = o.solution ? o.solution.length / answers.length : v.length;
+    return answers.map(({ annotation }, n) => {
+      const solution = o.solution && o.solution.slice(n * size, (n + 1) * size);
+      const own = lights.filter((id) => {
+        const e = puz.entries.find((g) => entryId(g) === id);
+        return wholeWord(clueAnswer(e)) === solution;
+      });
+      const one = { ...v, length: size, annotation, solution, lights: own.length ? own : undefined, nth: n + 1 };
+      return n ? { ...one, vid: `${k + 1}~${n + 1}-offgrid` } : one;
+    });
+  });
   // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.
   export const countedByLine = (e, puz) => (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);
   export const buildLeaderOf = (list) => {
@@ -85,6 +105,7 @@ import { wholeWord } from "./blocks.js";
     const h = holderOf(e);
     let ann = h.annotation || blogAnn(h);
     if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
+    if (ann && sharesLight(h)) ann = { ...ann, shares: true, entered: h.solution };
     // A clue printed in code or in two places (`reads`): every word the hints quote is of what it reads as.
     const reads = ann && h.clue && h.clue.reads;
     if (reads) return { ...ann, clueReads: reads, wordplayClue: reads.text, definitionClue: reads.text };

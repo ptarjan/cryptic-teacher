@@ -306,7 +306,7 @@ KEY_TAGS = {
     },
     "offGrid": {
         "after": NO_TAG + "how a loose clue list is laid out",
-        "answers": "several-answers",
+        **dict.fromkeys(("answers", "alsoAnswers"), "several-answers"),
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),

@@ -68,7 +68,7 @@ GRANTS_CHANGED = "preambleGrants changed"
 
 # A clue left blank ("29A: no annotation. ..."), the shape
 # worker_verdict.only_blanks matches.
-BLANK = re.compile(r"[0-9]+[AD](,[0-9]+[AD])*: no annotation\.")
+BLANK = re.compile(r"TAG(,TAG)*: no annotation\.".replace("TAG", "[0-9]+([AD]|-offgrid)(/[0-9]+)?"))
 
 
 def left_to_preamble(puzzle):

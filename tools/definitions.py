@@ -650,13 +650,14 @@ def in_schema_order(definitions):
 
 def held_clues(puzzle):
     """(entry id, holder, clue text) for each clue of `puzzle` that carries an annotation of
-    definitions: an entry, each further answer it starts (alsoLeads), and each
-    clue entered off the grid. The text is the clue the definitions are quoted from
+    definitions: an entry, each further clue of its light (groups.further), and each
+    answer entered off the grid. The text is the clue the definitions are quoted from
     (annotation.definition_clue): the holder's own, or the one its `definitionSource` names.
     Raises ValueError for a `definitionSource` the puzzle does not hold."""
     import annotation
-    held = [(entry_id(e), h) for e in puzzle.get("entries", []) for h in [e] + list(e.get("alsoLeads") or [])]
-    held += groups.off_grid(puzzle)
+    held = [(entry_id(e), h) for e in puzzle.get("entries", []) for h in (
+        groups.clue_entries([e]) if groups.shares_light(e) else groups.clues_of(e))]
+    held += [(cid, item if "clue" in item else groups.line_entry(puzzle, cid)) for cid, item in groups.line_clues(puzzle)]
     for eid, h in held:
         ann = h.get("annotation")
         if not isinstance(ann, dict) or not isinstance(ann.get("definitions"), list):

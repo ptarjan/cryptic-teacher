@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { blocksAt, hintsBought, hintsGiven, hintsMissed, lettersRevealed, piecesPicked, revealsUsed } from "./hints.js";
 import { blockLetters, wholeWord } from "./blocks.js";
-import { annOf, entryId, entryKey, partOf, squareOf } from "./entry.js";
+import { annOf, entryId, entryKey, partOf, sharesLight, squareOf } from "./entry.js";
 import {
   blockPieces, lastPiece, paidPieces, pieceFree, pieceOut, pieceSold, piecesShown, pieceTaken
 } from "./pieces.js";
@@ -150,7 +150,7 @@ import { hintsCharged } from "./score.js";
   // Where piece k sits in the answer, as [from, to), when its letters occur exactly once there; null otherwise and
   // for a piece that is the whole answer.
   function pieceSpan(e, k) {
-    if (e.split) return null;   // its letters are not its squares
+    if (e.split || sharesLight(e)) return null;   // its letters are not its squares
     const b = blockPieces(e)[k], sol = wholeWord(e.solution);
     const g = b ? wholeWord(b.gives) : "";
     if (!g || !sol || g === sol) return null;

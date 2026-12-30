@@ -34,6 +34,8 @@ import sys
 import time
 from pathlib import Path
 
+import groups
+
 TOOLS = Path(__file__).resolve().parent
 SCHEMA_PATH = TOOLS / "data" / "puzzle.schema.json"
 SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -338,8 +340,8 @@ NAME_KEYS = ("prize", "title", "label")
 
 def annotations(puzzle):
     """(path, holder entry, annotation) for every annotation in the puzzle:
-    each entry's, each alsoLeads item's (seen as its light's own clue and
-    group, as groups.as_leader does) and each offGrid clue's."""
+    each entry's, each further clue's of its light (seen as the light's own clue and
+    group, as groups.as_leader does) and each offGrid clue's, with its further answers'."""
     for i, e in enumerate(puzzle.get("entries") or []):
         if not isinstance(e, dict):
             continue
@@ -349,8 +351,18 @@ def annotations(puzzle):
             if isinstance(item, dict) and isinstance(item.get("annotation"), dict):
                 held = {**{x: v for x, v in e.items() if x not in ("alsoLeads", "annotation")}, **item}
                 yield f"$.entries[{i}].alsoLeads[{k}].annotation", held, item["annotation"]
+        at = len(e.get("alsoLeads") or [])
+        for k, item in enumerate(e.get("alsoClued") or []):
+            if isinstance(item, dict) and isinstance(item.get("annotation"), dict):
+                yield f"$.entries[{i}].alsoClued[{k}].annotation", groups.item_entry(e, at + k), item["annotation"]
     for k, item in enumerate(puzzle.get("offGrid") or []):
-        if isinstance(item, dict) and isinstance(item.get("annotation"), dict):
+        if isinstance(item, dict) and item.get("alsoAnswers"):
+            for n, more in enumerate([item, *item["alsoAnswers"]]):
+                if isinstance(more, dict) and isinstance(more.get("annotation"), dict):
+                    yield (f"$.offGrid[{k}]" + (f".alsoAnswers[{n - 1}]" if n else "") + ".annotation",
+                           groups.line_entry(puzzle, f"{k + 1}-{groups.OFF_GRID}" + (f"/{n + 1}" if n else "")),
+                           more["annotation"])
+        elif isinstance(item, dict) and isinstance(item.get("annotation"), dict):
             yield (f"$.offGrid[{k}].annotation", {"number": k + 1, "direction": "offgrid", **item},
                    item["annotation"])
 

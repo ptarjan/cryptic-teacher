@@ -181,7 +181,7 @@ def drop_stale_linked(puzzle, changed):
         except ValueError:      # wordplay.WordplayError is one
             h.pop("annotation")
     for _, i, k, item in groups.also_clues(puzzle["entries"]):
-        if item.get("annotation") and set(changed) & set(item["group"]):
+        if item.get("annotation") and set(changed) & set(item.get("group") or [entry_id(puzzle["entries"][i])]):
             try:
                 annotation.view(item["annotation"], groups.item_entry(puzzle["entries"][i], k), puzzle)
             except ValueError:

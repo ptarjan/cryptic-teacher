@@ -49,6 +49,7 @@ import nice_clue
 import puzzle_schema
 from fetch_puzzle import resolve_puzzle
 from puzzle_io import read_puzzle_file
+import groups
 from groups import entry_id
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,10 +112,10 @@ def key(ann):
 def holders(puzzle):
     """(id, holder) of every annotated clue of `puzzle`, stored or viewed."""
     for e in puzzle["entries"]:
-        for h in [e, *(e.get("alsoLeads") or [])]:
+        for k, h in enumerate(groups.clue_entries([e])):
             a = h.get("annotation")
             if isinstance(a, dict) and isinstance(a.get("features"), dict):
-                yield entry_id(h), h
+                yield groups.clue_id(e, k - 1) if k else entry_id(e), h
 
 
 def changes_mark(ann, mostly):

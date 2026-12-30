@@ -24,6 +24,7 @@ import nice_clue
 import puzzle_tags
 import solver_pick
 import series as series_meta
+import groups
 
 # Top-level features (no `implies`) /showcase/ gives no section, each with why.
 # A tag that implies another shows in that one's section, by its own label.
@@ -80,7 +81,7 @@ def mark_counts(puz):
     mostly = nice_clue.mostly_definitions(puz)
     out = {"clues": 0, "nice": 0, "named_clues": 0, "named_nice": 0, "other_clues": 0, "other_nice": 0}
     for e in puz["entries"]:
-        for h in [e, *(e.get("alsoLeads") or [])]:
+        for h in groups.clues_of(e):
             ann = h.get("annotation")
             if not isinstance(ann, dict) or ann.get("seeClue") or ann.get("withheld"):
                 continue

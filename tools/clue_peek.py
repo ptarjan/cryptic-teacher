@@ -11,15 +11,20 @@ and a re-read of the whole conversation. These two commands do the lookup the wa
 checker does, so there is nothing to get wrong.
 """
 import json
+import re
 
 import annotation
 import groups
+import puzzle_io
 import wordplay
 
 
 def find(puzzle, eid):
-    """The entry whose id is `eid` ("6-down"), or None."""
-    return next((e for e in puzzle.get("entries", []) if annotation.entry_id(e) == eid), None)
+    """The entry whose id is `eid` ("6-down"), or None; a further clue ("6-down/2") seen as its light's own."""
+    found = next((e for e in puzzle.get("entries", []) if annotation.entry_id(e) == eid), None)
+    if found or not re.search(r"/\d+$|offgrid", eid):
+        return found
+    return next((e for cid, e in puzzle_io.clues_by_id(puzzle) if cid == eid), None)
 
 
 def _unknown(puzzle, eid):
@@ -79,6 +84,12 @@ def try_wp(puzzle, eid, wp):
     answer = (annotation.display_answer(e, puzzle) if e.get("solution") else "") or ""
     # the word the wordplay builds, as apply and the validator read it (an altered entry's `from`)
     want = annotation.alteration_from(e) or answer
+    if groups.shares_light(e):    # the light holds two answers' letters: which are this clue's, only its hint says
+        e = annotation.as_read(e, puzzle)
+        answer = want = (e.get("annotation") or {}).get("spelling")
+        if not answer:
+            return (f"{eid}: the light holds the answers of {1 + len(e['alsoClued'])} clues together ({e.get('solution')}), so "
+                    f"only the check of a hint that gives this clue's own `answer` can say whether `wp` builds it")
     try:
         tree = wordplay.translate({"wp": wp, "notes": {}}, clue, want)
     except wordplay.WordplayError as err:

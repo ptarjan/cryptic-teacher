@@ -132,6 +132,8 @@ def line_lines(puzzle):
         name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
         out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
                    + (" -- no answer of its own" if item.get("noAnswer") else "")
+                   + (f" -- leads to {1 + len(item['alsoAnswers'])} answers, each by the whole of its words and of that length, "
+                      f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
                    + (f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))

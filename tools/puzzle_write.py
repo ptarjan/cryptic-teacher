@@ -31,6 +31,7 @@ import style_profile  # its bands, which the views in an index row depend on
 import clue_index as clue_store  # its store by itself, for one rewrite
 from clue_index import THRESHOLD, ClueIndex, StoredClueIndex, clue_keys # which puzzles share clues
 from group_repair import order_groups
+import groups
 from groups import entry_id
 from json_merge import dump_lines, puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
 from puzzle_io import (
@@ -43,6 +44,11 @@ from source_rows import (
     source_clue)
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def quoted_in(clue):
+    """Whether a light's further printed clue (an `alsoClued` item) still has every word its annotation quotes."""
+    return not clue.get("annotation") or all(q in (clue.get("text") or "") for q in quoted(clue["annotation"]))
 
 
 def drop_stale_annotations(puzzle, *written):
@@ -64,6 +70,9 @@ def drop_stale_annotations(puzzle, *written):
         if text != before and ((clue_words(text) != clue_words(before) and not corrected)
                                or not all(q in text for q in quoted(ann))):
             e = {k: v for k, v in e.items() if k != "annotation"}
+        if any(not quoted_in(clue) for clue in e.get("alsoClued") or ()):    # the other clues of a light they share
+            e = {**e, "alsoClued": [clue if quoted_in(clue) else {k: v for k, v in clue.items() if k != "annotation"}
+                                    for clue in e["alsoClued"]]}
         entries.append(e)
     return {**puzzle, "entries": entries}
 
@@ -530,6 +539,7 @@ def merge_annotations(new_puzzle, old_puzzle):
         elif withheld_recorded(held):
             # Or the clue is bought again. An answer that changes ends the note (withheld_recorded).
             e[WITHHELD] = held[WITHHELD]
+    carry_shared_hints(new_puzzle, old_puzzle)
 
     # A waiver a solve filed (`digits`, `symbols`, `figuresAsLetters`, `alphabet`) and the preamble it stands on: no fetch states the flag,
     # and the kept fill is refused without it.
@@ -553,6 +563,28 @@ def merge_annotations(new_puzzle, old_puzzle):
         new_puzzle["solutions"] = old_puzzle["solutions"]
         return None
     return grade_model_fill(new_puzzle, provenance.model_answers(old_puzzle), held=old_puzzle)
+
+
+def carry_shared_hints(new_puzzle, old_puzzle):
+    """Give each further clue of a light that holds several answers (`alsoClued`), and each answer of a clue line that
+    leads to several (`alsoAnswers`), the hint `old_puzzle` has for the same words, in place."""
+    def words(clue):
+        return clue_words(clue.get("text") or "")
+
+    def give(new, held):
+        for key in groups.HINT_KEYS:
+            if key in held and not any(k in new for k in groups.HINT_KEYS):
+                new[key] = held[key]
+    old = {entry_id(e): e for e in old_puzzle.get("entries") or ()}
+    for e in new_puzzle["entries"]:
+        for clue in e.get("alsoClued") or ():
+            for held in (old.get(entry_id(e)) or {}).get("alsoClued") or ():
+                if words(held) == words(clue):
+                    give(clue, held)
+    for line, held in zip(new_puzzle.get("offGrid") or (), old_puzzle.get("offGrid") or ()):
+        if line.get("alsoAnswers") and words(line["clue"]) == words(held["clue"]):
+            for new, was in zip([line, *line["alsoAnswers"]], [held, *(held.get("alsoAnswers") or ())]):
+                give(new, was)
 
 
 def carry_recovered_clues(new_puzzle, old_puzzle):

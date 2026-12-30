@@ -221,6 +221,12 @@ is clue to, each in a light of its own (Nation 3460's to-do list, which prints n
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
 lights. Where it prints one count and each of its lights is that long, the count is each light's (Listener 4198). A Right and Left is two diagrams side by side (`numberedParts`), a line's two lights being those of its `label`
 in each; the file never says which answer goes left until it is solved (`tools/andlit_azed.py`, `right_and_left`).
+A line whose whole clue leads to each of its answers ("Every clue yields two answers, each given by the whole of its
+length", Listener 3510) has `alsoAnswers` beside `answers`, one object for each answer after the first:
+`{"label": "1", "answers": 2, "clue": {…}, "solution": "COATCOAX", "annotation": {…}, "alsoAnswers": [{"annotation": {…}}]}`,
+and `[{}]` before it is hinted. The answers are all of the printed count's length, `solution` is them end to end in the
+order of the hints, and the ids are "1-offgrid" and "1-offgrid/2" (`1~2-offgrid` in the app). A clue that is two clues run
+together keeps one `annotation` for the whole of its `solution`, and no `alsoAnswers`.
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions
@@ -737,9 +743,14 @@ tree.
 - `alsoClued` (entry level) lists the further clues the paper prints for one light under its one number, where the preamble
   has two answers go into it together. Listener 3507 jumbles two answers in one light and prints the second clue indented
   under the first, with no number: `clue` is the first, `"alsoClued": [{"text": "Wives found in Glasgow bars"}]` the rest.
-  The app and the static page show each on a line of its own. The preamble must say so, and such a light takes no
-  `annotation`, `group`, `alsoLeads`, `overlap` or `chain`: no form explains two answers in one light. Two answers that one
-  clue leads to are an `overlap`; two linked answers that start on one light are `alsoLeads`.
+  The preamble must say so, and such a light takes no `group`, `alsoLeads`, `overlap` or `chain`. Each clue has a hint of
+  its own: the light's `annotation` is the first clue's, and an item has its `annotation` (or `annotationWithheld`) beside
+  its `text`. The light's `solution` is what its squares hold, so every one of these annotations says its clue's answer in
+  `spelling` (a run writes it as `answer`); each is made of the light's letters, and together they use them all
+  (`puzzle_integrity.also_clued_faults`). A run keys the second clue "5-across/2", as for `alsoLeads`, and the
+  app and the static page list it as `5-across~2` under the first. Two answers that one clue leads to are an `overlap`, or a
+  clue line's `alsoAnswers`; two linked answers that start on one light are `alsoLeads`. `groups.further` is the one list
+  of a light's clues after its own, and `groups.line_clues` of the answers off the grid.
 - `preamble` (puzzle level) is the paper's note above the clues: a themed
   puzzle's special instructions ("Seven solutions, not defined, are linked"),
   or an erratum. The Guardian fetcher takes it from the page's `instructions`,

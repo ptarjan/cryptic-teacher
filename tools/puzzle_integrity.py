@@ -914,17 +914,27 @@ TWO_IN_ONE = re.compile(r"\b(?:two|both|pairs? of) (?:\w+ )?(?:answers|clues|sol
 
 def also_clued_faults(puzzle):
     """What is wrong with the lights that have further clues of their own (`alsoClued`): each clue has words, the
-    preamble says two answers go into a light, and no key beside it speaks of one answer."""
+    preamble says two answers go into a light, and no key beside it speaks of one answer. Each hint says its own clue's
+    answer (`spelling`), made of the light's letters; with every clue hinted, the answers use them all."""
     out = []
     for e in puzzle.get("entries") or []:
         if "alsoClued" not in e:
             continue
         eid = entry_id(e)
-        out += [f"{eid}: alsoClued beside {key}" for key in ("group", "alsoLeads", "overlap", "chain", "annotation") if key in e]
+        out += [f"{eid}: alsoClued beside {key}" for key in ("group", "alsoLeads", "overlap", "chain") if key in e]
         if not all(clue.get("text") for clue in (e.get("clue") or {}, *e["alsoClued"])):
             out.append(f"{eid}: alsoClued, but one of its clues has no words")
         if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
             out.append(f"{eid}: alsoClued, but the preamble does not say two answers go into a light")
+        said = [az_letters.letters(h["annotation"].get("spelling")) if h.get("annotation") else None for h in groups.clues_of(e)]
+        out += [f"{groups.clue_id(e, k - 1) if k else eid}: a hint on a light of {len(said)} clues says its own answer "
+                f"(`spelling`)" for k, word in enumerate(said) if word == ""]
+        if not (light := az_letters.letters(e.get("solution"))):
+            continue
+        out += [f"{groups.clue_id(e, k - 1) if k else eid}: the answer {word} is not made of the light's letters {light}"
+                for k, word in enumerate(said) if word and Counter(word) - Counter(light)]
+        if all(said) and (left := Counter(light) - Counter("".join(said))):
+            out.append(f"{eid}: its clues' answers ({', '.join(said)}) leave {''.join(sorted(left.elements()))} of {light}")
     return out
 
 
@@ -1696,7 +1706,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers")
+LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b"
@@ -1775,6 +1785,13 @@ def loose_faults(puzzle):
         answer, name = item.get("solution"), groups.line_name(puzzle, k)
         if item.get("notEntered") and (item.get("noAnswer") or "answers" in item):
             out.append(f"{name}: notEntered is one answer that no light holds, so neither noAnswer nor answers")
+        if several := item.get("alsoAnswers"):
+            if item.get("answers") != 1 + len(several):
+                out.append(f"{name}: alsoAnswers with `answers` {item.get('answers')}, not {1 + len(several)}")
+            if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
+                out.append(f"{name}: alsoAnswers, but the preamble does not say a clue gives two answers")
+            if len({e.get("length") for e in lights}) > 1 or len(answer or "") % (1 + len(several)):
+                out.append(f"{name}: alsoAnswers, but its answers are not all of one length")
         if item.get("notEntered") and lights:
             out.append(f"{name}: notEntered, but {by} names it")
         if item.get("noAnswer"):
@@ -2823,7 +2840,8 @@ def annotation_quotes(ann):
 def check_annotation_quotes(puzzle, flags):
     """Every word an annotation quotes is in its clue, so editing a clue's text
     without its annotation is refused on write and at commit (.githooks/pre-commit)."""
-    for e in annotation.puzzle_as_read(puzzle).get("entries") or []:
+    read = annotation.puzzle_as_read(puzzle).get("entries") or []
+    for e in [*read, *(e for _, e in groups.shared_answers(puzzle))]:
         ann = e.get("annotation")
         if not isinstance(ann, dict):
             continue

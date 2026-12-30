@@ -393,14 +393,15 @@ def puzzle_is_solved(puzzle):
 
 def clues_by_id(puzzle):
     """[(clue id, entry)] for every clue a hint is written for: each light that is not a
-    continuation (its leader's hint covers it), then every further clue a shared head
-    starts (alsoLeads, id groups.clue_id, read as its light's own by groups.item_entry; a
-    light read as a continuation still has its own items), then each clue entered off the grid."""
+    continuation (its leader's hint covers it), then every further clue of a light
+    (groups.further, id groups.clue_id, read as its light's own by groups.item_entry; a
+    light read as a continuation still has its own items), then each answer entered off the grid
+    (groups.line_clues)."""
     continuations = groups.leader_of(puzzle["entries"])
     return ([(entry_id(e), e) for e in puzzle["entries"] if not continuations or entry_id(e) not in continuations]
             + [(groups.clue_id(e, k), groups.item_entry(e, k))
-               for e in puzzle["entries"] for k in range(len(e.get("alsoLeads") or []))]
-            + [(cid, groups.as_entry(puzzle, cid)) for cid, _ in groups.off_grid(puzzle)])
+               for e in puzzle["entries"] for k in range(len(groups.further(e)))]
+            + [(cid, groups.line_entry(puzzle, cid)) for cid, _ in groups.line_clues(puzzle)])
 
 
 def unannotated(puzzle, every=False):

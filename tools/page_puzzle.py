@@ -53,7 +53,7 @@ def clue_heading(e, pid, anchor):
     return [f'<article id="{esc(anchor or entry_id(e))}">',
             # A clue the paper printed blank still heads its row with something.
             f'<h3>{clue_html_text(e["clue"]) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}'
-            + "".join(f"<br>{clue_html_text(clue)}" for clue in e.get("alsoClued", ())) + "</h3>",
+            + "</h3>",
             f'<p><span>{esc(num)}</span>'
             + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
             + '</p>']
@@ -168,7 +168,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     honestly labelled rather than padded out.
 
     `anchor` is the article's id when it is not the light's own: a shared
-    head's further clue (alsoLeads) is item_entry()'s entry under "28-across~2",
+    head's further clue (groups.further) is item_entry()'s entry under "28-across~2",
     the id the app gives its virtual lead.
     """
     ann = e.get("annotation") or blog_annotation(e, puz) or {}
@@ -554,7 +554,7 @@ def clue_list(label, entries, puz, blog_note):
         # a light that heads more than one printed clue lists the others straight after it
         out.extend(clue_html(groups.item_entry(e, k), blog_note=blog_note, pid=puz["id"], puz=puz,
                              anchor=f"{entry_id(e)}~{k + 2}")
-                   for k in range(len(e.get("alsoLeads") or [])))
+                   for k in range(len(groups.further(e))))
     out.append("</section>")
     return out
 
@@ -570,7 +570,10 @@ def line_list(puz, blog_note):
             out.append(f"<h3>{esc(item['heading'])}</h3>")
         name = groups.line_name(puz, k)
         if (cid := f"{k}-{groups.OFF_GRID}") in answered:
-            out.append(clue_html({**groups.as_entry(puz, cid), "lineName": name}, blog_note=blog_note, puz=puz))
+            out.append(clue_html({**groups.line_entry(puz, cid), "lineName": name}, blog_note=blog_note, puz=puz))
+            for n in range(2, 2 + len(item.get("alsoAnswers") or [])):    # the ids are the app's (entry.js offGridEntries)
+                out.append(clue_html({**groups.line_entry(puz, f"{cid}/{n}"), "lineName": f"{name}, answer {n}"},
+                                     blog_note=blog_note, puz=puz, anchor=f"{k}~{n}-{groups.OFF_GRID}"))
         else:
             out.append(f'<article id="{cid}"><h3>{clue_html_text(item["clue"])}</h3><p><span>{esc(name)}</span></p></article>')
     out.append("</section>")

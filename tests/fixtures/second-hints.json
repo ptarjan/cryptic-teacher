@@ -1,0 +1,44 @@
+{
+ "shared": {
+  "id": "listener-1",
+  "number": 1,
+  "title": "Two by two",
+  "setter": "Test",
+  "date": "1931-01-07",
+  "preamble": "In one light two answers must be jumbled together.",
+  "dimensions": {"cols": 7, "rows": 1},
+  "source": {"publisher": "Listener", "url": "https://example.org/1", "retrievedFrom": "newspaper", "acquiredBy": "tools/file_gale_listener.py", "acquiredOn": "2026-12-30", "gridOrigin": "published"},
+  "solutions": {"origin": "published"},
+  "entries": [
+   {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 7,
+    "clue": {"text": "Animal in vehicle and at"}, "solution": "TOACCAT",
+    "alsoClued": [{"text": "Farm animal has company with"}]}
+  ]
+ },
+ "line": {
+  "id": "listener-2",
+  "number": 2,
+  "title": "Double lines",
+  "setter": "Test",
+  "date": "1931-01-14",
+  "preamble": "Every clue yields two answers, each given by the whole of its length.",
+  "looseClues": true,
+  "dimensions": {"cols": 4, "rows": 3},
+  "bars": ["bbbb", "bbbb", "...."],
+  "source": {"publisher": "Listener", "url": "https://example.org/2", "retrievedFrom": "newspaper", "acquiredBy": "tools/file_gale_listener.py", "acquiredOn": "2026-12-30", "gridOrigin": "published"},
+  "solutions": {"origin": "published"},
+  "entries": [
+   {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {"lines": [1]}, "solution": "COAT"},
+   {"number": 2, "direction": "across", "position": {"x": 0, "y": 2}, "length": 4, "clue": {"lines": [1]}, "solution": "COAX"}
+  ],
+  "offGrid": [
+   {"label": "1", "answers": 2, "clue": {"text": "Company at old cross", "enumeration": "4"}, "solution": "COATCOAX", "alsoAnswers": [{}]}
+  ]
+ },
+ "hints": {
+  "1-across": {"def": "Animal", "wp": "[vehicle]CA + [at]T", "answer": "CAT", "explanation": {"walkthrough": "The first piece meets the second."}},
+  "1-across/2": {"def": "Farm animal", "wp": "[company]CO + [with]AT", "answer": "COAT", "explanation": {"walkthrough": "One piece stands before the other."}},
+  "1-offgrid": {"def": "old", "wp": "[Company]CO + [at]AT", "explanation": {"walkthrough": "One piece stands before the other."}},
+  "1-offgrid/2": {"def": "at", "wp": "[Company]CO + [old]A + [cross]X", "explanation": {"walkthrough": "Three pieces stand in a row."}}
+ }
+}

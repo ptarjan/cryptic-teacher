@@ -1516,13 +1516,13 @@ ALONE_WHY = "a bag of clues did not answer this light, so it is solved by itself
 def reopened_lights(puzzle):
     """The blank lights of a model's grid that a hint may answer (file_reopened), so that a bag may take the puzzle
     (clue_bag.due_clues): every one was sent back to be solved again (solutions.reopened) and stands alone. [] when
-    any blank light is another kind, is linked or altered, or is marked for a solve of its own (ALONE_WHY)."""
+    any blank light is another kind, is linked, altered or shared by two answers, or is marked for a solve of its own (ALONE_WHY)."""
     if (provenance.solution_origin_from_file(puzzle) != "model" or provenance.model_partial(puzzle)
             or puzzle.get("awaitsPreamble")):
         return []
     sent = provenance.solution_detail(puzzle).get("reopened") or {}
     blank = [e for e in puzzle["entries"] if not e.get("solution")]
-    if any(entry_id(e) not in sent or e.get("alteration") or len(e.get("group") or []) > 1 or withheld_recorded(e)
+    if any(entry_id(e) not in sent or e.get("alteration") or groups.shares_light(e) or len(e.get("group") or []) > 1 or withheld_recorded(e)
            or SEE_CLUE.match(e["clue"].get("text", "")) for e in blank):
         return []
     return [entry_id(e) for e in blank]

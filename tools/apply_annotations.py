@@ -319,7 +319,8 @@ def model_corrections(puzzle, annotations):
     every crossing agreeing, every printed answer and blog answer kept. A
     correction that needs a crossing changed must change that light's answer
     too, in the same file. ({}, []) on any other grid, and for an entry whose
-    answer is altered before entry (its `answer` is not the grid's word)."""
+    answer is altered before entry, or shares its light with another clue's
+    (its `answer` is not the grid's word)."""
     import apply_solution
     if provenance.solution_origin_from_file(puzzle) != "model" or not all(
             e.get("solution") for e in puzzle["entries"]):
@@ -327,7 +328,7 @@ def model_corrections(puzzle, annotations):
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     fixes = {}
     for eid, ann in annotations.items():
-        if not isinstance(ann, dict) or eid not in by_id or ann.get("alteration"):
+        if not isinstance(ann, dict) or eid not in by_id or ann.get("alteration") or groups.shares_light(by_id[eid]):
             continue
         lights = [by_id.get(i) for i in by_id[eid].get("group") or [eid]]
         if not all(lights) or any(l.get("alteration") for l in lights):
@@ -577,7 +578,7 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         # An op the puzzle's preamble itself signs (a "mixture of the letters" puzzle) is marked device, before the
         # repairs too: a bare anagram they take for one missing its indicator gets a spare clue word for it, and
         # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
-        grants = preamble_grants.of_entry(puzzle, eid or entry_id(entry)) if puzzle else []
+        grants = preamble_grants.of_entry(puzzle, (eid or entry_id(entry)).split("/")[0]) if puzzle else []
         new = stamp_device_ops(normalize(ann, entry, entries), grants, puzzle_solutions(puzzle))
         if (isinstance(new, dict) and new.get("wordplay") and puzzle
                 and style_profile.of(puzzle).level("anagram.unsignalled") != "error"):
@@ -718,12 +719,12 @@ def redo_adds_nothing(old, new, reason=None):
 
 
 def apply_also(puzzle, annotations, errors=None, withheld=None):
-    """Write each alsoLeads answer's annotation, keyed by its clue id
+    """Write the annotation of each further clue of a light, keyed by its clue id
     ("22-across/2", groups.clue_id), in place: normalized as its light
-    standing as that answer's leader (groups.as_leader); likewise each offGrid
-    clue's. Others untouched. A clue whose wordplay does not check is left
+    standing as that answer's leader (groups.as_leader); likewise that of each answer
+    off the grid (groups.line_clues). Others untouched. A clue whose wordplay does not check is left
     as it was and named in `errors`. `withheld` (take_withheld's)  is the clues the
-    run will not annotate: an alsoLeads item keeps the reason as its own `annotationWithheld`, as a
+    run will not annotate: a further clue keeps the reason as its own `annotationWithheld`, as a
     light does, so it is not asked for again (ftcryptic-9794 20-across/2: the run withheld it three
     times, 12-10..13, and each time apply dropped the reason, the clue stayed due and was bought again)."""
     errors = [] if errors is None else errors
@@ -734,16 +735,16 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
         if annotations[cid] is None:
             item.pop("annotation", None)
             if cid in withheld:
-                item[WITHHELD] = withheld_note(entry=item, **withheld[cid])
+                item[WITHHELD] = withheld_note(entry=item if "clue" in item else {"clue": item}, **withheld[cid])
         else:
             view = groups.as_leader(puzzle, i, k)["entries"]
-            new = landed(annotations[cid], view[i], view, cid, errors)
+            new = landed(annotations[cid], view[i], view, cid, errors, puzzle if groups.shares_light(view[i]) else None)
             if new is not None:
                 item["annotation"] = new
                 item.pop(WITHHELD, None)
     # A clue entered off the grid (offGrid, "1-offgrid"): normalized on a
     # light of its own (groups.alone).
-    for cid, item in groups.off_grid(puzzle):
+    for cid, item in groups.line_clues(puzzle):
         if cid not in annotations:
             continue
         if annotations[cid] is None:
@@ -861,15 +862,15 @@ def apply(path, annotations, by=None, only=None, partial=False):
             f"the hints, and no annotation sets or changes it. Drop the key")
     continuations = groups.leader_of(puzzle["entries"])
     ids = [entry_id(e) for e in puzzle["entries"] if entry_id(e) not in continuations]
-    # A further answer a light starts (alsoLeads) is a clue of its own.
+    # A further clue of a light (groups.further) is a clue of its own.
     also = [cid for cid, _, _, _ in groups.also_clues(puzzle["entries"])]
-    also += [cid for cid, _ in groups.off_grid(puzzle)]   # and each clue off the grid
+    also += [cid for cid, _ in groups.line_clues(puzzle)]   # and each answer off the grid
     ids += also
     only = annotate_only(path) if only is None else list(only)
     if only is not None:
         current = {entry_id(e): e.get("annotation") for e in puzzle["entries"]}
         current.update({cid: item.get("annotation") for cid, _, _, item in groups.also_clues(puzzle["entries"])})
-        current.update({cid: item.get("annotation") for cid, item in groups.off_grid(puzzle)})
+        current.update({cid: item.get("annotation") for cid, item in groups.line_clues(puzzle)})
         by_id = {entry_id(e): e for e in puzzle["entries"]}
         kept = [k for k in ids if k in annotations and k not in only and k not in also
                 and current[k] not in (annotations[k], landed(
@@ -957,7 +958,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
     def written():
         return [e.get("annotation") for e in puzzle["entries"]] + [
             item.get("annotation") for _, _, _, item in groups.also_clues(puzzle["entries"])] + [
-            item.get("annotation") for _, item in groups.off_grid(puzzle)]
+            item.get("annotation") for _, item in groups.line_clues(puzzle)]
     before = written()
     # A null cannot blank a hint that is committed for the same answer and
     # clue: that hint validated and shipped, and a re-annotation that could not
@@ -1007,7 +1008,7 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 import annotation
                 read = annotation.as_read(entry, puzzle, new)
                 keep_spelling(new, read, was)
-                new, moved, why = cut_letter_gate(new, entry, puzzle["entries"], puzzle, was,
+                new, moved, why = cut_letter_gate(new, read if groups.shares_light(entry) else entry, puzzle["entries"], puzzle, was,
                                                   relisted.get(entry_id(entry)))
                 if moved:
                     mended.setdefault("cutLetters", []).append(f"{entry_id(entry)} ({', '.join(moved)})")

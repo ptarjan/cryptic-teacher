@@ -323,6 +323,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Never shrink: a flex item with a min-width may otherwise be squeezed below its label, which then runs into the
    clue. The min-width only lines up short numbers. */
 .clue-num { font-weight: 700; flex-shrink: 0; min-width: 1.7em; text-align: right; }
+.clue-list li.beneath { padding-left: calc(1.7em + 13px); }
 /* An off-grid clue's answer box (offGridBox in clues.js), sized by its maxlength. */
 .offgrid-answer { flex: none; align-self: flex-start; font: inherit; font-family: monospace;
   text-transform: uppercase; letter-spacing: .1em; padding: 1px 4px; max-width: 45%; }

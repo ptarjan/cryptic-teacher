@@ -8,6 +8,7 @@ import definitions  # where each definition sits in its clue; see tools/definiti
 import nice_clue  # the "Nice clue" mark each annotation may earn; see tools/nice_clue.py
 import provenance  # where each puzzle came from; see tools/provenance.py
 import solver_pick  # the "Solvers' pick" mark: clues two or more commenters named; see tools/solver_pick.py
+import groups
 from groups import entry_id
 from json_merge import write_atomic  # every puzzle file's layout, written whole or not at all
 from puzzle_io import DIRECTIONS, blog_facts_for, puzzle_is_annotated
@@ -221,10 +222,11 @@ def browser_puzzle(puzzle):
             h["annotation"], f"{h.get('number')}-{h.get('direction')}" in picked, mostly)}
                 if isinstance(h.get("annotation"), dict) else h)
     out["entries"] = [
-        {**holder(e), "alsoLeads": [holder(h) for h in e["alsoLeads"]]} if e.get("alsoLeads") else holder(e)
+        {**holder(e), **{key: [holder(h) for h in e[key]] for key in groups.FURTHER if e.get(key)}}
         for e in out["entries"]]
     if out.get("offGrid"):
-        out["offGrid"] = [holder(h) for h in out["offGrid"]]
+        out["offGrid"] = [{**holder(h), **({"alsoAnswers": [holder(x) for x in h["alsoAnswers"]]} if h.get("alsoAnswers") else {})}
+                          for h in out["offGrid"]]
     # Clues listed in tools/data/shape_reannotate/ and still flagged are known-bad walkthroughs
     # awaiting a redo: the app shows "being rewritten" instead of their
     # step-by-step and building blocks. Not every row hides: a clue whose only live finding is one

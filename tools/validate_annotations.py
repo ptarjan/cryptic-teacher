@@ -275,10 +275,10 @@ STALE_OFFSET = "a clue text change left its offset behind"
 
 
 def validate_puzzle(puzzle, corpus=False):
-    """(annotated, errors, warnings). A light leading more than one linked
-    answer (groups.holders) has each alsoLeads answer checked as if it were
+    """(annotated, errors, warnings). A light with more than one clue
+    (groups.further) has each further one checked as if it were
     the light's own clue, group and annotation (groups.as_leader); those
-    findings name it "<tag> alsoLeads[k]".
+    findings name it "<tag> alsoLeads[k]", or "<tag>/2" on a light its clues share.
 
     The file is checked through annotation.view_puzzle(): its trees are
     evaluated (one that does not give the answer is an error), and every
@@ -287,6 +287,7 @@ def validate_puzzle(puzzle, corpus=False):
     treed = {_tag_of(puzzle, where) for where, _, ann in puzzle_schema.annotations(puzzle)
              if ann.get("wordplay")}
     held = {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
+    held |= {cid for cid, e in groups.shared_answers(puzzle) if e.get("annotation")}
     # A whole clue printed at another entry's number (the preamble says clues are wrongly numbered) is held to that
     # rule here, on the file as stored; every check below then reads each entry with the clue it is solved from.
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
@@ -301,23 +302,27 @@ def validate_puzzle(puzzle, corpus=False):
     # `wordplay:` error names the clue; it is not also a blank.
     dropped = {entry_id(e) for e in puzzle["entries"]
                if entry_id(e) in held and not e.get("annotation")}
-    annotated, errors, warnings = _validate_puzzle(puzzle, corpus, schema=False,
+    dropped |= {cid for cid, e in groups.shared_answers(puzzle) if cid in held and not e.get("annotation")}
+    annotated, errors, warnings = _validate_puzzle(annotation.with_own_answers(puzzle), corpus, schema=False,
                                                    dropped=dropped)
     errors[:0] = schema_errors + tree_errors
     warnings[:0] = tree_warnings
     for i, e in enumerate(puzzle["entries"]):
-        for k, item in enumerate(e.get("alsoLeads") or []):
+        for k, item in enumerate(groups.further(e)):
             if not item.get("annotation"):
                 continue
             tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
-            n, errs, warns = _validate_puzzle(groups.as_leader(puzzle, i, k), corpus, schema=False)
+            lead, name = groups.as_leader(puzzle, i, k), f"{tag} alsoLeads[{k}]"
+            if groups.shares_light(e):
+                lead, name = annotation.with_own_answers(lead), f"{tag}/{k + 2}"
+            n, errs, warns = _validate_puzzle(lead, corpus, schema=False)
             mine = (f"{tag}:", f"{entry_id(e)}:")
             annotated += 1
-            errors += [f"{tag} alsoLeads[{k}]:{m.split(':', 1)[1]}" for m in errs if m.startswith(mine)]
-            warnings += [f"{tag} alsoLeads[{k}]:{m.split(':', 1)[1]}" for m in warns if m.startswith(mine)]
+            errors += [f"{name}:{m.split(':', 1)[1]}" for m in errs if m.startswith(mine)]
+            warnings += [f"{name}:{m.split(':', 1)[1]}" for m in warns if m.startswith(mine)]
     # A clue entered off the grid (offGrid) is checked on a light of its own
     # (groups.alone); its findings name it "<k>-offgrid".
-    for cid, item in groups.off_grid(puzzle):
+    for cid, item in groups.line_clues(puzzle):
         if not item.get("annotation"):
             continue
         k = cid.split("-")[0]
@@ -344,13 +349,17 @@ SUPERSEDED_BY_TREE = ("typed anagram but no assembly.anagrams", "no machine-chec
 
 def _tag_of(puzzle, where):
     """The finding tag for an annotation path from puzzle_schema.annotations."""
-    m = re.match(r"\$\.entries\[(\d+)\]\.(?:alsoLeads\[(\d+)\]\.)?annotation$", where)
+    m = re.match(r"\$\.entries\[(\d+)\]\.(?:(alsoLeads|alsoClued)\[(\d+)\]\.)?annotation$", where)
     if m:
         e = puzzle["entries"][int(m.group(1))]
         tag = f"{e['number']}{'A' if e['direction'] == 'across' else 'D'}"
-        return tag + (f" alsoLeads[{m.group(2)}]" if m.group(2) else "")
-    m = re.match(r"\$\.offGrid\[(\d+)\]", where)
-    return f"{int(m.group(1)) + 1}-offgrid" if m else where
+        if m.group(2) == "alsoClued":
+            return f"{tag}/{int(m.group(3)) + 2}"
+        return tag + (f" alsoLeads[{m.group(3)}]" if m.group(2) else "")
+    m = re.match(r"\$\.offGrid\[(\d+)\](?:\.alsoAnswers\[(\d+)\])?", where)
+    if not m:
+        return where
+    return f"{int(m.group(1)) + 1}-offgrid" + (f"/{int(m.group(2)) + 2}" if m.group(2) else "")
 
 
 def _restating(tree):
@@ -392,6 +401,8 @@ def _whole_answer(held, puzzle):
     joined answer (annotation.display_answer), not its first light's letters; the
     unaltered word where the preamble alters the answer after the clue leads to it
     (annotation.alteration_from); None when the entry holds no solution."""
+    if groups.shares_light(held):
+        return held["annotation"].get("spelling")
     if len(held.get("group") or []) < 2 and held.get("solution") and (built := annotation.alteration_from(held)):
         return built
     return annotation.whole_answer(held, puzzle) or None
@@ -1044,11 +1055,15 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     # to answer for: the check says it is too much to ship round.
     withheld = withheld_clues(puzzle)
     check_withheld_undefined(style, withheld, errors, warnings, corpus=corpus)
+    shared = groups.shared_answers(puzzle)
+    if not (annotated or withheld) and any(e.get("annotation") for _, e in shared):    # no light's first clue has a hint
+        check_every_clue_is_annotated([e for e in puzzle["entries"] if "lines" not in e["clue"]], errors, warnings,
+                                      corpus=corpus, dropped=dropped, shared=shared)
     if annotated or withheld:
         check_every_clue_is_annotated(puzzle["entries"], errors, warnings,
                                       blind_misses(puzzle["id"]), corpus=corpus,
                                       reopened=(puzzle.get("solutions") or {}).get("reopened") or {},
-                                      dropped=dropped, withheld=withheld)
+                                      dropped=dropped, withheld=withheld, shared=shared)
         emit(style, "answer.doubted", errors, warnings, check_model_answer_doubted, puzzle, errors, warnings, corpus=corpus)
         emit(style, "puzzle.cdefCap", errors, warnings, check_cryptic_definition_cap, puzzle["entries"], errors, warnings, authored=authored)
         if authored:

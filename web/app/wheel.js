@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
 import { partAnagram } from "./blocks.js";
-import { annOf, entryKey } from "./entry.js";
+import { annOf, entryKey, sharesLight } from "./entry.js";
 import { wpLetters } from "./walkthrough.js";
 import { currentEntry } from "./select.js";
 import { entryCells, isEntrySolved } from "./check.js";
@@ -75,7 +75,7 @@ import { renderHintPanel } from "./panel.js";
     const pins = {};
     const e = currentEntry();
     // An altered entry's letter i is not its answer's letter i, and pins would show where a hidden start is.
-    if (!e || !e.solution || S.jigsaw || e.alteration || e.split || S.P.startHidden) return pins;
+    if (!e || !e.solution || S.jigsaw || e.alteration || sharesLight(e) || e.split || S.P.startHidden) return pins;
     if (key !== entryKey(e)) return pins;
     const sol = String(e.solution).toUpperCase().replace(/[^A-Z]/g, "");
     if (sol.split("").sort().join("") !== letters.slice().sort().join("")) return pins;

@@ -238,6 +238,7 @@ import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP } from "./text.
   // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
   export function enteredHTML(ann) {
     const alt = ann.alteration;
+    if (ann.shares && ann.entered) return `<p>The light holds this answer and its other clue’s together: <span class="gives">${esc(ann.entered)}</span></p>`;
     if (!alt || !ann.entered) return "";
     // The answer goes in, rearranged, at another clue's light (a step's `at`), and this light takes another clue's.
     // Whose is said by its number alone: its answer is that clue's to give away.

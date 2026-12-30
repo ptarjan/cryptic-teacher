@@ -370,7 +370,7 @@ def page_unasked(puzzle):
     import puzzle_io
 
     entries = puzzle.get("entries") or []
-    items = [*entries, *(item for *_, item in groups.also_clues(entries))]
+    items = [*entries, *(groups.item_entry(entries[i], k) for _, i, k, _ in groups.also_clues(entries))]
     whole = not any(e.get("solution") or e.get("annotation") is not None for e in entries)
     return (bool(entries) and len(puzzle_io.clued(entries)) == len(entries) and not provenance.set_aside(puzzle)
             and (whole or not any(map(clue_cutoff.asks_for_page, items)) and not clue_cutoff.suspects(puzzle)))
