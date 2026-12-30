@@ -22,6 +22,7 @@ import file_trove_puzzles as ftp
 import ocr_clues
 import ocr_retry
 import punctuation
+import source_rows
 import vlm_reader as vlm
 from fa_lights import TOOL
 from fa_page import CLUE_COUNT_END, NUMBERED_LINE, _COUNT_END, lost_numbers_inside
@@ -2464,8 +2465,11 @@ COUNT_WORD_MISREAD = re.compile(r"\(\s*(" + _SPELT + r")\s+(?!words?\b)[A-Za-z][
 
 def count_spliced(text, enum=None):
     """The reason (str) when the clue `text` closes on a spelled word count with other words inside its bracket (COUNT_SPLICED),
-    else None. `enum` is the clue's count."""
+    else None. `enum` is the clue's count. A clue seen printed so, letter for letter (source_rows.seen_print: "(two words
+    with old-fashioned spelling of the first)", Listener 157), is not refused."""
     text = text or ""
+    if source_rows.seen_print(text):
+        return None
     if COUNT_WORDS_OPEN.search(text):
         return "words stand inside its spelled word count: a neighbouring column's line"
     m = COUNT_WORD_MISREAD.search(text)

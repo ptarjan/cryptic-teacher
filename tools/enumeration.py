@@ -192,13 +192,13 @@ def citing_end(text):
 
 def bracketed_pointer(text, totals=()):
     """Whether the bracketed number that ends `text` is another clue's, part of the words, and fills none of `totals` (the
-    light's, its group's): the text is only "See" and it, "See (41)." (Listener 279), or it is a citing_end() and the clue
-    was seen printed so, letter for letter (source_rows.seen_print)."""
+    light's, its group's): the text is only "See" and it, "See (41)." (Listener 279), or the clue was seen printed so,
+    letter for letter (source_rows.seen_print)."""
     m = re.fullmatch(r"\s*see\s*\((\d{1,3})\)\W*", text or "", re.IGNORECASE)
     if m:
         return int(m.group(1)) not in set(totals)
-    cited = citing_end(text)
-    if cited is None or cited in set(totals):
+    lone = re.search(r"\((\d{1,3})\)\W*$", text or "")  # "=(21).", "See (17) & (41).": one number, never "(7.8)"
+    if not lone or int(lone.group(1)) in set(totals):
         return False
     import source_rows  # not at the top: source_rows imports this module
     return source_rows.seen_print(text)

@@ -180,6 +180,10 @@ check("the letters a solver corrects are no erratum", errata.find(
     "The misprints and the corrected letters give two ways to complete the title.") == [])
 check("nor are the letters of a list that ends on them (Listener 4084)", errata.find(
     "The extra/omitted/corrected letters spell out a message.") == [])
+# Listener 2487: a setter's rule for his clues, dropped as if the paper owned up to a change
+check("what may have been altered is no erratum", errata.find(
+    "Down clues are of three types, although spacing and punctuation may have been altered.") == [])
+check("what has been is one still", errata.find("Two clues have been altered.") != [])
 # Listener 4111, 4180: every write ran errata.apply, which dropped the setter's sentence.
 misprint = "Each clue contains a misprint that must be corrected before solving."
 kinds = ("Each clue contains a misprint that must be corrected before solving, of one of three types: addition of a "

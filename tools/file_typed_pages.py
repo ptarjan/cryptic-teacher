@@ -1460,15 +1460,15 @@ def unseen_grid(rows):
 def without_strip(rows, printed):
     """[(rows, numbers)] of a grid read off a scan (`rows`, `printed` its [row, column, number]s) less one outermost row or
     column that is empty, holds no number and is barred off all along: a box for a word printed against the grid's edge
-    (Listener 3885), which our reader takes for a line of squares. A box standing alone under the grid may have one
-    square read as dark, and no bar read above that one (Listener 3930)."""
+    (Listener 3885), which our reader takes for a line of squares. A box standing alone under the grid may have
+    squares read as dark, and no bar read above those: the ink in one (Listener 3930), the word printed in it (3767)."""
     def turned(grid):  # the grid on its diagonal: its columns as rows, so its right-hand bars are the lower ones
         return ["".join({"r": "b", "b": "r"}.get(mark, mark) for mark in line) for line in zip(*grid)]
 
     def cut(grid, marks):
         numbered = {y for y, _, _ in marks}
-        if len(grid) > 2 and set(grid[-1]) <= set(".#") and len(grid) - 1 not in numbered \
-                and [under for mark, under in zip(grid[-2], grid[-1], strict=True) if mark not in "b+"] in ([], ["#"]):
+        if len(grid) > 2 and "." in grid[-1] and set(grid[-1]) <= set(".#") and len(grid) - 1 not in numbered \
+                and all(under == "#" for mark, under in zip(grid[-2], grid[-1], strict=True) if mark not in "b+"):
             yield [*grid[:-2], "".join({"b": ".", "+": "r"}.get(mark, mark) for mark in grid[-2])], marks
         if len(grid) > 2 and set(grid[0]) == {"b"} and 0 not in numbered:
             yield grid[1:], [[y - 1, x, n] for y, x, n in marks]
@@ -4856,6 +4856,24 @@ def paired_head(light, filed):
     return head if label and light.split("-")[0] in (str(int(n)) for n in label.group(1, 2)) else ""
 
 
+#: A preamble's key to a way letter after its clue numbers ("R=reversed, U=up").
+WAY_KEY = re.compile(r"(?<![\w.'’])([RUB])\s*(?:=|(?i:means|denotes|indicates|stands\s+for)\b)\s*"
+                     r"(?i:(?:is\s+|to\s+be\s+)?(?:entered\s+|written\s+)?(?:reversed?|up(?:wards?)?|back(?:wards?)?)\b)")
+
+
+def ways_untyped(typings, preamble):
+    """Why the `typings` ({reader: {light: (text, count)}}) dropped the page's way letters, or None: the `preamble` keys a
+    letter (WAY_KEY) that no typed clue has after a number or opens on ("R. Sheep's eye", No 1636). Readers who drop it
+    alike leave no difference to see: No 2136's "R=reversed, U=up" was typed twice with its U's and no "12R" or "16R-57",
+    so its reversed lights would be lost. A pointer ("See 16R") is no carrier: the light it names should have the letter."""
+    texts = [text for typing in typings.values() for text, _ in typing.values()
+             if text and not re.fullmatch(r"\W*see\s+[\dABDRU\s,&().-]+", text, re.IGNORECASE)]
+    bare = sorted(key for key in {m[1] for m in WAY_KEY.finditer(preamble or "")}
+                  if not any(re.search(rf"(?:^\W*|[\d,(]\s*\(?){key}\b(?!['’])", text) for text in texts))
+    return f"held: print is lost: the preamble says what {bare} at a clue means, and no typed clue has it" \
+        if texts and bare else None
+
+
 def lost_print(puzzle, typings, preamble, silent=()):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
@@ -7348,7 +7366,8 @@ def main(argv=None):
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
         if line and not why:
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
-            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()])
+            told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
+            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told)
             if got:
                 grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
         if why:
@@ -8025,6 +8044,9 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
+        if why := ways_untyped(typings, preamble):
+            row["result"] = why
+            return
         # a number both readers typed that no clue starts at, where another clue says what its light is for
         joined, inside = [], []
         if len(carried) > 1 and len(carried) == len(typed) and not by_letter and not SAYS_UNCLUED.search(preamble or ""):

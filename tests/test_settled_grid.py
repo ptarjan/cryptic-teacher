@@ -56,6 +56,19 @@ with tempfile.TemporaryDirectory() as tmp:
     check("it counts as itself and its evidence", list(sg.witnesses(got).values()), [ROWS, ROWS])
     sg.record(got, at / "table.tsv")
     check("the record is kept", (at / "table.tsv").read_text(), "listener-1\tcounts\t1.0000\topus\tthe typed clue lists\tseen\n")
+    first = next(k for k, cells in sg.lights_named(ROWS, {}).items() if len(cells) == 5)
+    worded = {**CLUES, first: ("a clue (5, two words)", "")}
+    check("a count in words holds its light", sg.checked(counts, [worded, worded])[1], None)
+    says("and a wrong one does not", counts, first, lists=[{**CLUES, first: ("a clue (6, two words)", "")}] * 2)
+    # Listener 2487: "Either of two appropriate semantemes must be omitted from the answers to the Across clues"
+    lengths = {k: int(n) for k, (_, n) in CLUES.items()}
+    longer = {k: ("a clue", str(n + 2 * k.endswith("across"))) for k, n in lengths.items()}
+    omits = "Either of two appropriate semantemes must be omitted from the answers to the Across clues."
+    own = {**counts, "id": "listener-2487"}
+    check("counts two over by the preamble's word hold the grid", sg.checked(own, [longer, longer], (), omits)[1], None)
+    check("not without that word", "does not fill" in (sg.checked(own, [longer, longer])[1] or ""), True)
+    one = next(k for k in longer if k.endswith("across"))
+    check("nor with one light off it", one in (sg.checked(own, [{**longer, one: CLUES[one]}], (), omits)[1] or ""), True)
     says("one look with no method is refused", line, "names no method")
     says("nor is a look a method", {**line, "method": "looking"}, "names no method")
     says("nobody named is refused", {**counts, "by": ""}, "who settled it")
@@ -115,6 +128,12 @@ with tempfile.TemporaryDirectory() as tmp:
     os.link(dirs["opus"] / "p.txt", dirs["sonnet"] / "p.txt")
     check("a linked clue file is one typing, settled grid or not",
           "one file" in (sg.one_typing(dirs, "p", settled=True) or ""), True)
+
+GAP = ["...", "..#", "#.."]
+FIRST = {(0, 0): 1, (0, 1): 2}
+check("a run of two at no printed number is no light", sorted(sg.lights_named(GAP, FIRST) or ()),
+      ["1-across", "1-down", "2-down"])
+check("a longer one at no printed number is asked for", sg.lights_named(GAP, {(0, 0): 1}), None)
 
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()

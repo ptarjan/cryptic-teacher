@@ -94,15 +94,29 @@ def lights_named(rows, numbers, unnumbered=()):
     return None if left else out
 
 
-def by_counts(lights, lists):
+def by_counts(lights, lists, off=None):
+    """Why the `lights` are not what the counts of the typed `lists` hold them to, or None. `off`: {way: squares a light
+    has more than its count}, where the page's preamble says so (steady_shift)."""
+    off = off or {}
     for clues in lists:
         if bare := sorted(set(lights) - set(clues)):
             return f"no clue is typed for its lights {bare[:6]}"
         if short := sorted(k for k, clue in clues.items() if not printed_total(clue)):
             return f"{short[:6]} print no count to hold it by"
-        if wrong := sorted(k for k, clue in clues.items() if printed_total(clue) != len(lights[k])):
+        if wrong := sorted(k for k, clue in clues.items() if printed_total(clue) + off.get(k.split("-")[1], 0) != len(lights[k])):
             return f"the count does not fill the light in {wrong[:6]}"
     return None
+
+
+def steady_shift(pid, preamble):
+    """{"across", "down": squares a light has more than its count} of a page whose preamble says that every light of one
+    way differs from its count by one same number (source_rows.counts_altered: Listener 2487), or None. A row that leaves
+    a choice of lengths holds no bar."""
+    import source_rows
+    row = source_rows.counts_altered(pid, preamble)
+    ways = {way: list(row[way]) for way in ("across", "down")} if row else {}
+    return {way: rule[0] for way, rule in ways.items()} if ways and all(
+        len(rule) == 1 and isinstance(rule[0], int) for rule in ways.values()) else None
 
 
 def by_picture(rows, path, lights, lists):
@@ -119,7 +133,7 @@ def by_picture(rows, path, lights, lists):
         return score, "its blocks are not as measured on the picture"
     if score < ALIKE:
         return score, f"only {score:.1%} of its sides are as measured on the picture"
-    full = {k for k, cells in lights.items() if all(k in clues and total(clues[k][1]) == len(cells) for clues in lists)}
+    full = {k for k, cells in lights.items() if all(k in clues and printed_total(clues[k]) == len(cells) for clues in lists)}
     for y, x, way in off:
         other, run = ((y, x + 1), "across") if way == "r" else ((y + 1, x), "down")
         beside = {k for k, cells in lights.items() if k.endswith(run) and {(y, x), other} & set(cells)}
@@ -148,10 +162,10 @@ def by_readings(rows, paths, look):
     return None
 
 
-def checked(line, lists, readers=()):
+def checked(line, lists, readers=(), preamble=""):
     """({"rows", "numbers", "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
-    evidence for a grid said to be settled by something else."""
+    evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts."""
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
     if method not in METHODS:
         return None, f"held: the settled grid names no method of {', '.join(METHODS)}: one look with nothing beside it settles nothing"
@@ -179,7 +193,7 @@ def checked(line, lists, readers=()):
         return None, "held: the settled grid's evidence is a reader's own typing"
     score, why = 1.0, None
     if method == "counts":
-        why = by_counts(lights, lists)
+        why = by_counts(lights, lists, steady_shift(pid, preamble))
     elif method == "picture":
         score, why = by_picture(rows, files[0], lights, lists)
     elif method == "solution":

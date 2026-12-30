@@ -16,5 +16,11 @@ def test_symbol_clues():
         assert not ocr_clues.symbolic(text)
 
 
+def test_an_unknown_in_a_sum_is_a_letter_printed():  # Listener 2989
+    for text in ("Integer x with x²−24 a cube", "Integer x with x³+225 a square"):
+        assert "x" in ocr_clues.lone_printed(text), text
+    assert "x" not in ocr_clues.lone_printed("Man x with 4 on the x-ray")
+
+
 if __name__ == "__main__":
     _calls.run(globals())

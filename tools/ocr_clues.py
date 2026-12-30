@@ -4834,6 +4834,11 @@ EQUATION_SIGNS = frozenset("+=")
 LETTER_PAIR = re.compile(r"\(\s*[A-Za-z]\s*,\s*\d{1,2}\s*\)")
 
 
+#: A power or a sum of one small letter as a clue sets it, "x\u00b2\u221224", "x\u22126", "2n\u00b3": the letter is the clue's unknown.
+#: A hyphen counts only before a figure ("x-6", not "x-ray").
+UNKNOWN = re.compile(r"\(?\d*([a-z])(?:[\u00b2\u00b3\u00b9\u2070-\u2079]+(?:[+\u2212\u2013=/\u00d7-]\d+)?|[+\u2212\u2013=/\u00d7-]\d+)[).,;:?!]*")
+
+
 def symbolic(text):
     """Whether clue `text` is all symbols: a letter-and-number pair ("(j, 2)"), or a sum of figures and letters
     ("2w + 6x + z + 2"): no word longer than a product of three letters, an operator, and a figure or a "+"."""
@@ -4847,7 +4852,8 @@ def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): a small Greek letter, a letter that is the whole clue, every token of a sum (source_rows.is_sum); an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
-    "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"). So too a letter at a place that names
+    "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"), or that another token raises to
+    a power or adds a figure to (UNKNOWN). So too a letter at a place that names
     letters (letter_named). Every token of a clue that is all symbols (symbolic). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
@@ -4870,6 +4876,7 @@ def lone_printed(text):
     def in_equation(i):
         return bool({*raw[max(i - 1, 0):i], *raw[i + 1:i + 2]} & EQUATION_SIGNS)
     out |= {t for t in raw if len(t) == 1 and t.islower() and all(in_equation(i) for i, u in enumerate(raw) if u == t)}
+    out |= {m[1] for t in raw if (m := UNKNOWN.fullmatch(t))}
     if symbolic(text):
         return set(raw)
     named = letter_named(raw)

@@ -82,13 +82,14 @@ LEFTOVER = re.compile(r"(?:Note(?: added| posted)?[,:]?\s*)?(?:" + DATE + r")?\s
                       + REF + r")?\s*[:.,]?", re.I)
 
 # A correction that names no new text. Each reads as the paper owning up to a
-# change made on the page, never as an instruction for solving.
+# change made on the page, never as an instruction for solving: what "may have been altered" (the spacing of a
+# Printer's Devilry clue, Listener 2487) is the solver's to find.
 FIXED = "|".join(_fuzzy(w) for w in ("corrected", "amended", "changed", "edited", "replaced",
                                      "altered", "deleted", "reinstated", "modified", "updated"))
 #: "Some questions have been edited for space purposes" (Cyclops 329): the setter cutting what he quotes, no correction.
 NOT_FOR_SPACE = r"(?!\s+for\s+(?:space|length|brevity)\b)"
 CORRECTED = re.compile(
-    r"\b(?:has|have) been (?:" + FIXED + r")\b" + NOT_FOR_SPACE +
+    r"\b(?:has|(?<!\bmay )(?<!\bmight )have) been (?:" + FIXED + r")\b" + NOT_FOR_SPACE +
     r""
     r"|\bclues? (?:for |to |at )?\d+\s*(?:" + DIRECTION + r")?\s*(?:was |were |has been |have been )?"
     r"(?:" + FIXED + r")\b"
