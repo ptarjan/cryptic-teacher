@@ -491,6 +491,10 @@ def agreed(typings, one_reader):
     return out, None
 
 
+#: The stars a reader types between a link's label and the clue: "A 14 (14, 15)* Presumably seen" (Listener 161).
+LABEL_STARS = re.compile(r"^(\s*[AD] \d+ \([^()]*\d[^()]*\))\s*\*+\s*")
+
+
 def seen_marks(looks, stem):
     """({("name" or "italics", light): what is printed} that every <stem>.marks of `looks` ({name: folder}) holds alike, None);
     (None, None) with fewer than two of them, (None, why) where they differ or a line is no mark."""
@@ -573,6 +577,9 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
     seen, why = seen_marks(looks, stem)
     if why := why or seen and as_seen(clues, texts, seen):
         return folders, None, f"held: {why}"
+    for key, lines in plain.items() if seen else ():  # "(14, 15)* Presumably": the star is the label's, which the looks saw
+        plain[key] = [LABEL_STARS.sub(r"\1 ", x) if key[1] == ".txt" and (m := LINE.match(x.strip()))
+                      and "*" in (seen.get(("name", f"{int(m[2])}-{WAYS[m[1]]}")) or "") else x for x in lines]
     if not any((*clues, *loose, *figures, *art)):
         return folders, {}, None
     forms = {}

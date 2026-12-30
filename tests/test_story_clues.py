@@ -21,6 +21,14 @@ def test_way_letters_turn_the_light():
     assert found["preamble"] == "B = Back : U = Up." and found["story"] == STORY, found
 
 
+def test_two_way_letters_and_a_count_for_each_word():
+    """The Listener No 2586: "Where haven't you 8AR yet?", "8DU, lettuce and egg", "11U (2, 2, 3) please"."""
+    found, why = read(STORY.replace("1A (5)", "1AR (2, 3)").replace("1D (5)", "1DU"))
+    assert why is None, why
+    assert found["turned"] == {"1-across", "1-down", "3-down", "4-across"}, found
+    assert "cites do not fit" in read(STORY.replace("1A (5)", "1A (2, 2)"))[1]
+
+
 def test_a_light_cited_both_ways_goes_forwards():
     assert read(STORY + " And 3D (5) ran home.")[0]["turned"] == {"4-across"}
 
@@ -47,6 +55,15 @@ def test_readers_may_space_the_words_but_not_change_them():
 def test_one_uncited_light_is_told_and_two_are_held():
     assert read(STORY.replace("5 (5)", "it"))[0]["uncited"] == ["5 across"]
     assert "no cite of" in read(STORY.replace("5 (5)", "it").replace("4B (5)", "she"))[1]
+
+
+def test_uncited_lights_the_page_counts_as_unclued_are_no_slip():
+    """The Listener No 2586: "The 23 unclued lights are names of Scottish islands", 21 with no number and two numbered."""
+    text = STORY.replace("5 (5)", "it").replace("4B (5)", "she")
+    found, why = read("The 2 unclued lights are islands. " + text)
+    assert why is None and found["uncited"] == [], (found, why)
+    assert found["preamble"] == "The 2 unclued lights are islands." and found["story"] == text, found
+    assert "no cite of" in read("The 3 unclued lights are islands. " + text)[1]
 
 
 def test_a_page_that_cites_few_lights_is_no_story():

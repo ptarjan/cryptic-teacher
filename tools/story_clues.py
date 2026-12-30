@@ -6,19 +6,22 @@ import re
 
 import reconstruct_grid as rg
 
-WAYS = {"a": "across", "b": "across", "r": "across", "ac": "across", "d": "down", "u": "down", "dn": "down"}
-#: One cite: "48B", "38 ac rev", "1 dns", "61 rev", "22"; a letter may stand before it ("un23"), never a figure.
-ONE = r"\d{1,2}(?!\d)(?:\s?(?:ac|dn)s?\b(?:\s+rev\b)?|\s+rev\b|[ABDRU](?:(?=s\b)|(?![A-Za-z])))?"
-#: Cites read on as one answer, "60A+28D (4)", with the count of them all; and the two numbers a slanting light runs between,
+WAYS = {"a": "across", "b": "across", "r": "across", "ac": "across", "d": "down", "u": "down", "dn": "down",
+        "ar": "across", "du": "down"}
+#: One cite: "48B", "38 ac rev", "1 dns", "61 rev", "8AR", "8DU", "22"; a letter may stand before it ("un23"), never a figure.
+ONE = r"\d{1,2}(?!\d)(?:\s?(?:ac|dn)s?\b(?:\s+rev\b)?|(?:AR|DU)\b|\s+rev\b|[ABDRU](?:(?=s\b)|(?![A-Za-z])))?"
+#: Cites read on as one answer, "60A+28D (4)", with the count of them all, or of each word, "11U (2, 2, 3)"; and the two numbers a slanting light runs between,
 #: "11-59 diag", "'11-67' (3 words diagonal: 1, 4, 8)".
 CITE = re.compile(rf"(?<![\d,.])({ONE}(?:[-\u2013+.&]{ONE})*)(?!\d|[.,]\d)"
-                  r"(?:([\s'\u2019]*(?:\(\d words )?diag(?:onal)?\b(?:\s?: ?([\d, ]+)\))?)|\s?\((\d+)\))?")
+                  r"(?:([\s'\u2019]*(?:\(\d words )?diag(?:onal)?\b(?:\s?: ?([\d, ]+)\))?)|\s?\((\d+(?:, ?\d+)*)\))?")
 #: Answers that are all entered with as many letters left out: their counts are that many more than their squares.
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
 FEW = {"two": 2, "three": 3, "four": 4}
-PART = re.compile(r"(\d{1,2})\s?(ac|dn|[ABDRU])?s?(\s*rev)?")
+PART = re.compile(r"(\d{1,2})\s?(ac|dn|AR|DU|[ABDRU])?s?(\s*rev)?")
 #: The page's own key to its way letters, "B = Back : D = Down : U = Up." The story starts after it.
 KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.;:,]?\s*")
+#: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands."
+UNCLUED = re.compile(r"\b[Tt]he (\d+) unclued lights\b")
 SENTENCE = re.compile(r"[.!?][\u2019\u201d'\")]*\s+(?=[^\sa-z])")
 #: The least share of a page's numbers its text cites before the page is taken for a story.
 SHARE = 0.6
@@ -31,13 +34,13 @@ def words(text):
 
 def cites(text):
     """[([(number, way or None, backwards)], count or None, whether it is a slanting light, where)] of `text`."""
-    return [([(int(n), WAYS.get((way or "").lower()), bool(rev) or way in ("B", "R", "U")) for n, way, rev in PART.findall(m[1])],
-             int(m[4]) if m[4] else sum(map(int, re.findall(r"\d+", m[3] or ""))) or None, bool(m[2]), m.start()) for m in CITE.finditer(text)]
+    return [([(int(n), WAYS.get((way or "").lower()), bool(rev) or way in ("B", "R", "U", "AR", "DU")) for n, way, rev in PART.findall(m[1])],
+             sum(map(int, re.findall(r"\d+", m[4] or m[3] or ""))) or None, bool(m[2]), m.start()) for m in CITE.finditer(text)]
 
 
 def split(text):
-    """(the instructions, the story) of `text`: the story starts at the first sentence after the page's key that cites."""
-    start = max((m.end() for m in KEY.finditer(text)), default=0)
+    """(the instructions, the story) of `text`: the story starts at the first sentence after the page's key, or its count of unclued lights, that cites."""
+    start = max((m.end() for rule in (KEY, UNCLUED) for m in rule.finditer(text)), default=0)
     first = next((at for *_, at in cites(text[start:])), None)
     if first is None:
         return text, ""
@@ -120,6 +123,10 @@ def read(texts, grids, numbers, over=()):
     # The Listener gives no clue "for words of two letters"; a longer light no reader's text cites is the page's own slip, one
     # at most, and told.
     left = sorted(light for light in lights - set(ways) if starts[light[0]][light[1]] > 2)
+    # a page that counts its unclued lights has no slip where the lights without a number and those not cited make that count
+    bare = sum(cells[0] not in at and len(cells) > 2 for cells in rg.light_cells(rows).values())
+    if left and (m := UNCLUED.search(preamble)) and int(m[1]) == bare + len(left):
+        left = []
     if len(left) > 1:
         return None, f"held: clues in running text: no cite of {', '.join(f'{n}-{way}' for n, way in left[:8])}"
     # a light cited both ways is one the text also reads backwards: it is entered forwards

@@ -1702,6 +1702,18 @@ def overlinked(groups, clues, silent=(), own=None):
     return sorted(out)
 
 
+#: One letter the preamble has entered at a number: "solvers should enter at 30 the one letter which has not started a name".
+LETTER_AT = re.compile(r"\benter(?:ed)?\s+(?:at|in)\s+(\d+)\s+(?:the|a)\s+(?:one\s+|single\s+|missing\s+|remaining\s+)*letter\b", re.I)
+
+
+def letter_squares(preamble, printed, lights):
+    """The numbers of `printed` ({number: square}) at which `preamble` has one letter entered (LETTER_AT), each in a square
+    none of `lights` ({light: cells}) holds: a square barred on all sides, numbered with no clue (No 3664's 30)."""
+    held = {c for cells in lights.values() for c in cells}
+    return {n for m in LETTER_AT.finditer(" ".join(str(preamble or "").split()))
+            if (n := int(m[1])) in printed and printed[n] not in held}
+
+
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=()):
     """({printed light id: light_cells' id}, [light_cells' ids of the lights with no clue], None) of the typed grid `rows`
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
@@ -1750,7 +1762,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         to_usual = inside
     unused = set(cell) - {int(k.split("-")[0]) for k in to_usual}
     stray = {n for n in unused if not any((cell[n], d) in at for d in ("across", "down"))}
-    if stray := sorted(stray - marker_numbers(preamble, cell)):
+    if stray := sorted(stray - marker_numbers(preamble, cell) - letter_squares(preamble, cell, lights)):
         return None, None, f"printed numbers no clue starts at: {stray}"
     blank = [lid for lid in at.values() if lid not in set(to_usual.values())]
     if not blank:
@@ -1848,7 +1860,8 @@ R_REVERSED = re.compile(r"\bR\b\W{0,3}(?:=|:|means|for|stands\s+for|indicates|de
 
 def turned_lights(labels, lights, preamble):
     """(the lights `labels` ({"22-across": "22B"}) mark as entered backwards, None), or (None, why the page is held).
-    An "R" is its own clue's light's, else that of the one light of its number among `lights`, a link's other light."""
+    An "R" is its own clue's light's, else that of the one light of its number among `lights`, a link's other light; of two,
+    the one that prints only a pointer back ("65 & 60R", where 60 down is "See 65" and 60 across has a clue, No 1497)."""
     turned = set()
     for light, label in labels.items():
         for m in TURNED.finditer(label):
@@ -1857,6 +1870,9 @@ def turned_lights(labels, lights, preamble):
                 turned.add(f"{n}-{'across' if mark == 'B' else 'down'}")
             elif R_REVERSED.search(preamble or ""):
                 its = [light] if light.split("-")[0] == str(n) else [k for k in lights if k.split("-")[0] == str(n)]
+                if len(its) > 1 and isinstance(lights, dict):
+                    its = [k for k in its if (p := POINTER.fullmatch(((lights[k].get("clue") or {}).get("text") or "").strip()))
+                           and p.group(1) == light.split("-")[0]]
                 if len(its) != 1:
                     return None, f"held: {m[0]} at {light} marks a light as reversed, and its number has {len(its)}"
                 turned.add(its[0])
@@ -5050,11 +5066,18 @@ def label_tails(laid, own, clues, cells):
         each = own_counts(head, text, count)
         unlisted = unlisted_tails(head, clues, cells) if head in cells and (each or not count) else None
         ours = {k: ((own.get(k) or {}).get("text") or "", None) for k in unlisted or ()}
+        # our reading set the head's very clue at the label's further light and none at the head ("43 & 44. A favourite
+        # resort" read at 44 alone: Listener 183): the label it lost, no words of that light's own
+        if not ((own.get(head) or {}).get("text") or "").strip():
+            said = held_copies.words(unlabelled(head, text)[0])
+            ours = {k: ("" if held_copies.words(v[0]) == said else v[0], None) for k, v in ours.items()}
         if unlisted and each:
             unlisted = None if any(ours[k][0].strip() and not points_at(k, head, ours) for k in unlisted) else unlisted
         elif unlisted and (any(t.strip() and not points_at(k, head, ours) for k, (t, _) in ours.items())
                          or not (all(k in own for k in unlisted)
-                                 or tails == unlisted and set((own.get(head) or {}).get("group") or ()) <= {head, *unlisted})):
+                                 or tails == unlisted and set((own.get(head) or {}).get("group") or ()) <= {head, *unlisted}
+                                 # our reading lost the whole line, head and further lights: nothing against the typed label
+                                 or not any(own.get(k) for k in (head, *unlisted)))):
             unlisted = None
         tails = tails or unlisted
         back = bool(tails) and not count and all(points_at(k, head, clues) for k in tails)
@@ -8043,7 +8066,7 @@ def main(argv=None):
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
-            turned, why = turned_lights(marked_by, {*clues, *tails}, said_true)
+            turned, why = turned_lights(marked_by, {k: {"clue": laid["clues"].get(k)} for k in {*clues, *tails}}, said_true)
             if why:
                 row["result"] = why
                 return
