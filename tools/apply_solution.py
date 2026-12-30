@@ -153,6 +153,7 @@ def check_geometry(puzzle):
         they are the same numbered square
       * every light longer than one cell is crossed by a light in the other
         direction; a cryptic has no unchecked word
+        (an unclued light too, bent or straight). An `openGrid` is not asked this or the next: it lists no lights
       * checked cells are at least MIN_CHECKED_RATIO of the grid, the floor
         grid_fill applies to a grid we author ourselves. Imported rather than
         restated: one number, whether the grid arrived from a paper or from us.
@@ -231,13 +232,15 @@ def check_geometry(puzzle):
             problems.append(f"cell {cell}: one square, {len(here)} clue "
                             f"numbers — {detail}")
 
-    # An unclued light listed as a straight run is a light an entry can cross.
+    if "openGrid" in puzzle:
+        return problems  # its entries are its rows (open_grid.faults); which lights cross where is the solver's to find
+
+    # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
     unclued = set()
     for light in puzzle.get("unclued") or []:
         run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
-        for way, i, j in (("across", 0, 1), ("down", 1, 0)):
-            if len(run) > 1 and all(c[j] == run[0][j] and c[i] == run[0][i] + k for k, c in enumerate(run)):
-                unclued.update((c, way) for c in run)
+        for a, b in zip(run, run[1:]):
+            unclued.update((c, way) for c in (a, b) for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
 
     for entry in placed:
         if entry["length"] < 2:

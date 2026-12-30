@@ -4736,8 +4736,54 @@ SERIES = ("ftcryptic", "times", "telegraph", "sundaytimes", "timesjumbo", "indep
 OWN_ROUTES = ("mephisto", "listener", "canberra", "timesjumbo")
 
 #: A list of squares a paper prints for a light, at the head of what follows its letter: "(27-49-47-10)",
-#: "43, 27, 2.", "35, 60, 37; 50, 13:", "22,-32,-4". Group 1 is the list as printed.
-SQUARE_LIST = re.compile(r"^\(?\s*(\d{1,2}(?:\s*(?:,\s*-|[,;.\-\u2013\u2014])\s*\d{1,2})+)(?!\d)\s*\)?\s*[.:]?\s*")
+#: "43, 27, 2.", "35, 60, 37; 50, 13:", "22,-32,-4", "05, 38, 6X". Group 1 is the list as printed.
+_SQUARE = r"(?:\dX|\d{1,3})(?![\dX])"
+_SQUARES = rf"({_SQUARE}(?:\s*(?:,\s*[-\u2013\u2014]|[,;.\-\u2013\u2014])\s*{_SQUARE})+)"
+SQUARE_LIST = re.compile(rf"^\(?\s*{_SQUARES}\s*\)?\s*[.:]?\s*")
+#: The same list in brackets at the clue's end: "Zing changes first romance (29-113-74-185)".
+SQUARES_LAST = re.compile(rf"\s*\(\s*{_SQUARES}\s*\)\s*$")
+#: How a page names its squares where it does not number them all along the rows from 1: a row a page. `grid` is its rows,
+#: "#" for a black square, a "/" between two. `across` and `down` are what names the columns and the rows, "-" for one
+#: with no name, and a square's name is the two together; both empty: the white squares are numbered along the rows.
+#: `unclued` is "rows" where each row is a light with no clue of its own.
+NAMES_SEEN = Path(__file__).resolve().parent / "data" / "listener_names_eye.tsv"
+
+
+def seen_names(path=NAMES_SEEN):
+    """{page: {"names": [[a square's name, "" for none, ...], ...], "axes": (columns, rows) or None, "unclued": bool}} of
+    NAMES_SEEN's rows that say who looked."""
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
+        page, grid, across, down, unclued, who = line.split("\t")
+        if not who.strip():
+            continue
+        rows, cols, lines = grid.split("/"), across.split(), down.split()
+        if cols and ({len(row) for row in rows} != {len(cols)} or len(rows) != len(lines)):
+            raise ValueError(f"{path.name}: {page}: its rows and columns are not as many as their names")
+        count = iter(range(1, sum(map(len, rows)) + 1))
+        out[page] = {"names": [["" if ch == "#" or cols and "-" in (cols[x], lines[y])
+                                else cols[x] + lines[y] if cols else str(next(count)) for x, ch in enumerate(row)]
+                               for y, row in enumerate(rows)],
+                     "axes": (cols, lines) if cols else None, "unclued": unclued == "rows"}
+    return out
+
+
+def axis_list(label, head, axes):
+    """(the names of the squares, the head) of a light a page places by a row or a column and the squares along it: "a 10,
+    1, 3", "4 a-c", and "f-h" after it, which is on the same row, `head`; ([], head) where `label` is no such list."""
+    m = re.fullmatch(r"\s*(?:(\w+)\s+)?(\w+(?:\s*[,\-\u2013\u2014]\s*\w+)+)\s*[.:]?\s*", label or "")
+    head = m[1] or head if m else head
+    cols, rows = axes
+    along = rows if head in cols else cols if head in rows else None
+    if not m or along is None:
+        return [], head
+    out = []
+    for part in re.split(r"\s*,\s*", m[2]):
+        ends = re.split(r"\s*[-\u2013\u2014]\s*", part)
+        if len(ends) > 2 or any(end not in along for end in ends) or along.index(ends[0]) > along.index(ends[-1]):
+            return [], head
+        out += along[along.index(ends[0]):along.index(ends[-1]) + 1]
+    return [head + n if along is rows else n + head for n in out], head
 #: What a person saw on the whole page where the readers' answers cannot say a light's squares: a row a light.
 LISTS_SEEN = Path(__file__).resolve().parent / "data" / "listener_lists_eye.tsv"
 
@@ -4755,12 +4801,13 @@ def seen_lists(path=LISTS_SEEN):
 
 def listed_light(clue, label):
     """(the list of squares as printed or None, the clue's words, the count or None) of one typed clue of a page that
-    lists each light's squares: the list stands in the reader's label for it ("B. 17, 42") or heads the clue."""
+    lists each light's squares: the list stands in the reader's label for it ("B. 17, 42"), or heads or ends the clue."""
     text = clue.get("clue") or ""
     named = SQUARE_LIST.match(re.sub(r"^\s*\(?[A-Za-z](?![A-Za-z])\)?\.?\s*", "", label or ""))
     headed = SQUARE_LIST.match(text)
-    said = named or headed
-    return said and said[1], text[headed.end():] if headed else text, clue.get("enum")
+    last = None if named or headed else SQUARES_LAST.search(text)
+    said = named or headed or last
+    return said and said[1], text[headed.end():] if headed else text[:last.start()] if last else text, clue.get("enum")
 
 
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
@@ -4923,7 +4970,7 @@ def seen_marks(path=MARKS_SEEN):
     return dict(out)
 
 
-def listed_puzzle(typed, solutions, seen=None, marks=()):
+def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
     """(the puzzle's dimensions, squareLabels, entries and preamble, or None; why it is held) of a page that lists
     each light's squares (`lightPaths` "listed"), from the whole answers of its readers ({name: {"clues", "labels",
     "preamble", "diagram"}}) and the solution grids typed for it ([[row, ...], ...]; none: it files unsolved). The
@@ -4931,7 +4978,8 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
     settled(), the same words, and the lists cover the grid. `seen` (seen_lists): a light's squares, and its words and
     count where given, as a person read them off the page, in place of what the readers typed for that light.
     `marks` (seen_marks): the readings of the squares the page marks. Two that agree file them; a preamble that speaks
-    of marked squares is held without."""
+    of marked squares is held without. `named` (seen_names): how the page names its squares, where it is not that count."""
+    from puzzle_integrity import route_names
     seen = seen or {}
     if len(typed) < 2:
         return None, "held: one reader alone typed the page"
@@ -4939,13 +4987,25 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
     if len(sizes) != 1:
         return None, f"held: the readers differ on the diagram: {sorted(sizes, key=str)}"
     rows, cols, highest = sizes.pop()
-    if highest != rows * cols:
+    if named:
+        square_names = named["names"]
+        rows, cols = len(square_names), len(square_names[0])
+    elif highest != rows * cols:
         return None, f"held: {highest} is not the number of squares of a {cols}x{rows} grid numbered in every square"
+    else:
+        square_names = [[str(y * cols + x + 1) for x in range(cols)] for y in range(rows)]
+    where = {name: (x, y) for y, row in enumerate(square_names) for x, name in enumerate(row) if name}
+    # a column named by a letter is printed apart from its rows ("a 10, 1, 3"); two figures are printed as one ("6X")
+    axes = bool(named and named["axes"] and any(name.isalpha() for name in named["axes"][0]))
     read, lists, names, at = {}, {}, {}, {}
     for name, t in sorted(typed.items()):
-        labels = {k.lower(): v for k, v in (t.get("labels") or {}).items()}
+        labels, head = {k.lower(): v for k, v in (t.get("labels") or {}).items()}, None
         for k, clue in t["clues"].items():
-            squares, words, count = listed_light(clue, labels.get(k.lower()))
+            if axes:
+                squares, head = axis_list(labels.get(k.lower()), head, named["axes"])
+                squares, words, count = "-".join(squares), clue.get("clue") or "", clue.get("enum")
+            else:
+                squares, words, count = listed_light(clue, labels.get(k.lower()))
             if eye := seen.get(k.lower()):
                 # a row that gives the clue gives its count too, none where the page prints none
                 squares = eye[0]
@@ -4964,7 +5024,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
     if stray := sorted(set(seen) - set(lists)):
         return None, f"held: a row of what was seen names light {stray[0]}, which no reader typed"
     for k, said in lists.items():
-        if len(said) != len(typed) or len({tuple(re.findall(r"\d+", v)) for v in said.values()}) != 1:
+        if len(said) != len(typed) or len({tuple(route_names(v)) for v in said.values()}) != 1:
             return None, f"held: the readers differ on the squares of light {names[k]}"
     clues, _, _, lines = settled(read)
     if lines:
@@ -4972,21 +5032,22 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
     entries, covered = [], set()
     for i, k in enumerate(lists, 1):
         printed = lists[k][min(lists[k])]
-        squares = [int(n) for n in re.findall(r"\d+", printed)]
-        if not all(1 <= n <= highest for n in squares):
+        squares = route_names(printed)
+        if not all(n in where for n in squares):
             return None, f"held: light {names[k]} lists a square the grid has not: {printed}"
         covered.update(squares)
-        cells = [{"x": (n - 1) % cols, "y": (n - 1) // cols} for n in squares]
+        cells = [{"x": where[n][0], "y": where[n][1]} for n in squares]
         text, count = clues[at[k]]
-        entries.append({"number": i, "direction": "across", "label": names[k], "route": printed, "position": cells[0],
-                        "length": len(cells), "cells": cells,
+        entries.append({"number": i, "direction": "across", **({} if axes else {"label": names[k]}), "route": printed,
+                        "position": cells[0], "length": len(cells), "cells": cells,
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
-    if missed := sorted(set(range(1, highest + 1)) - covered):
-        return None, f"held: the lists do not cover squares {missed}"
+    if missed := [n for n in where if n not in covered]:
+        return None, f"held: the lists do not cover squares {', '.join(missed)}"
     if solutions:
         grids = {tuple(g) for g in solutions}
         grid = "".join(next(iter(grids)))
-        if len(grids) != 1 or len(grid) != highest or not grid.isalpha():
+        if len(grids) != 1 or len(grid) != rows * cols or not all(
+                grid[y * cols + x].isalpha() for x, y in where.values()):
             return None, "held: the typed solution grid is not one full grid of letters"
         for e in entries:
             e["solution"] = "".join(grid[c["y"] * cols + c["x"]] for c in e["cells"]).upper()
@@ -5000,8 +5061,9 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
         if why:
             return None, why
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
-            "squareLabels": [[str(y * cols + x + 1) for x in range(cols)] for y in range(rows)],
-            "entries": entries, **({"preamble": preamble} if preamble else {})}, None
+            "squareLabels": square_names, "entries": entries,
+            **({"unclued": [{"cells": [{"x": x, "y": y} for x in range(cols)]} for y in range(rows)]}
+               if named and named["unclued"] else {}), **({"preamble": preamble} if preamble else {})}, None
 
 
 #: A light named by the two printed numbers it runs between ("37-5"), and one by its number and the way it runs ("6SW",
@@ -5319,6 +5381,9 @@ def open_lines(rest):
     for k, (text, count) in rest.items():
         m = re.fullmatch(r"(\d+|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
         name, heading = (m[1], m[2]) if m else (k, None)
+        count = re.sub(r"(?<=\d),\s+(?=\d)", ",", count or "")
+        if re.fullmatch(r"\d+, *[a-z][a-z ]*", count):  # a count in words stays on the text (worded_misfit)
+            text, count = f"{text} ({count})", None
         out.append({**({"heading": heading.capitalize()} if heading and heading != under else {}),
                     **({} if name == "unnumbered" else {"label": name}),
                     "clue": {"text": text, **({"enumeration": count} if count else {})}})
@@ -5713,7 +5778,7 @@ def file_lists(args):
     where.update({p.name: p for p in gl.page_files(gl.SAVED)})
     dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
     out, seen, marks, boards = [], seen_lists(), seen_marks(), seen_boards()
-    opened = seen_open()
+    opened, naming = seen_open(), seen_names()
 
     def answers(n):
         return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json")) if (a := typed_answers(p))}
@@ -5725,7 +5790,7 @@ def file_lists(args):
             # no layout file at all: the page numbers every square of an open grid, or path_puzzle holds it
             return path_puzzle(typed, layout or dict.fromkeys(typed, (None, None, {})), solutions)
         pid = f"listener-{number}"
-        return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()))
+        return listed_puzzle(typed, solutions, seen.get(pid), marks.get(pid, ()), naming.get(pid))
 
     def gridded(number, typed, layout, reading):
         read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]

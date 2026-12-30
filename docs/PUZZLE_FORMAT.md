@@ -66,7 +66,9 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - `oneSquareLights`: `true` where the page numbers and clues lights of a single square (Listener 1269). `squareLabels` has every printed number, and each such light is shut on both sides along its direction (`puzzle_integrity.lone_faults`).
 - `solutionNote`: `{page, text}`, what the paper printed of the puzzle's counts with its solution on a later page (`page`, that puzzle's id), where its own preamble, if it has one, does not say it. Where the paper printed the solved grid and no word, `text` is that grid's rows of letters, which must have the puzzle's shape and its answers. Filed only where a `listener_counts_altered.tsv` row quotes it, and never shown to a solver.
 - entry `label`: the light's name as printed by the clue, on every entry or on none; for `lightPaths` and `numberedParts` puzzles. In any other puzzle, only on the entries whose clue prints more than its number, and it begins with that number ("22B", "6U", "36B, 51B"). It says nothing of the way the answer is entered. A `clueLabels` row of `tools/data/listener_shape_eye.tsv`, `{"22-across": "22B"}`, files them. A label of two numbers ("37-5") on a `line` light names the squares it starts and ends at.
-- entry `route`: `listed` only, the paper's list of squares as printed.
+- entry `route`: `listed` only, the paper's list of squares as printed. Where the paper places a light by a row or
+  a column and the squares along it ("a 10, 1, 3", "2 j-l"), `route` names each square in full, `a10-a1-a3`, and the entry has
+  no `label`. How such a page names its squares is a row of `tools/data/listener_names_eye.tsv`.
 
 A `line` light may pass over the central column where the preamble says it is ignored (`COLUMN_IGNORED`).
 `tools/file_typed_pages.py` files `line` puzzles from two readers' typed bars and numbers (`line_puzzle`) in three cases.

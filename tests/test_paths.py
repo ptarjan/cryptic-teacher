@@ -194,6 +194,34 @@ check("lists short of the grid hold it", "do not cover" in filed(short, short)[1
 check("a light with no list holds it", "no list" in filed(reader(), reader(b="Pronoun"))[1])
 check("readers' differing words hold it", "differ on clues" in filed(reader(), reader(b="(3, 1) Proverb"))[1])
 
+last = reader(a="Vessel (1-2-4)")
+body, why = filed(last, last)
+check("a list in brackets at the clue's end is the light's", why is None and body["entries"][0]["route"] == "1-2-4"
+      and body["entries"][0]["clue"]["text"] == "Vessel")
+
+
+def named_page(names, axes, labels, unclued=False):
+    """What a page of three lights files as whose squares have `names`, its lists standing in the readers' labels."""
+    page = {"clues": {k: {"clue": k * 3} for k in "abc"}, "labels": dict(zip("abc", labels)),
+            "diagram": {"rows": 2, "columns": 3, "highest_number": None}}
+    return file_typed_pages.listed_puzzle({"one": page, "two": page}, [],
+                                          named={"names": names, "axes": axes, "unclued": unclued})
+
+
+LETTERED = [["a1", "b1", "c1"], ["a2", "b2", "c2"]], (["a", "b", "c"], ["1", "2"])
+body, why = named_page(*LETTERED, ["2 b-c", "a-b", "a 2, 1"])
+check("a list with no head is on the row before it", why == "held: the lists do not cover squares b1, c1")
+body, why = named_page(*LETTERED, ["1 a-c", "a 2, 1", "2 b-c"], unclued=True)
+check("lists by row and column file",
+      why is None and [e["route"] for e in body["entries"]] == ["a1-b1-c1", "a2-a1", "b2-c2"]
+      and len(body["unclued"]) == 2 and paths({"id": "named-1", **body}) == [])
+check("a list off the axes holds", "no list" in named_page(*LETTERED, ["1 a-d", "a 2, 1", "2 b-c"])[1])
+check("a list with no head before it holds", "no list" in named_page(*LETTERED, ["a-c", "a 2, 1", "2 b-c"])[1])
+CODED = [["0X", "1X", "2X"], ["00", "10", "20"]], (["0", "1", "2"], ["X", "0"])
+body, why = named_page(*CODED, ["A 0X, 1X, 2X", "B 20, 10", "C 00, 0X"])
+check("squares named by two figures file",
+      why is None and body["entries"][1]["cells"] == [{"x": 2, "y": 1}, {"x": 1, "y": 1}])
+
 # A light's squares as a person read them off the page stand in for what the readers typed for it.
 inside = reader(a="Vessel in 1, 2 and 4")
 body, why = file_typed_pages.listed_puzzle({"one": inside, "two": inside}, [],
