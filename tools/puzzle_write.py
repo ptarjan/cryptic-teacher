@@ -15,6 +15,7 @@ import definitions  # where each definition sits in its clue; see tools/definiti
 import deleted_paths  # the commit that last deleted a path; see tools/deleted_paths.py
 import errata  # a paper's corrections in the preamble; see tools/errata.py
 import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
+import listed_routes  # squares exchanged between two lists; see tools/listed_routes.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
 import paper_notes  # our note of what the paper got wrong; see tools/paper_notes.py
 import full_squares  # squares that take several letters; see tools/full_squares.py
@@ -225,6 +226,7 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)
     errata.apply(puzzle)
+    listed_routes.mend(puzzle)
     # A Listener whose clues are sums, or whose preamble says every entry is a number, is a numerical: flagged here, once
     # its preamble is on it, whichever reader filed it, and no hint run gets it.
     if series_meta.of(puzzle) == "listener" and (number_clues(puzzle) or numbers_stated(puzzle)):

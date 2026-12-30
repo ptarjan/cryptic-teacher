@@ -145,7 +145,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   (Listener 2823): `["1-across", "5-across"]` on the first. Each light has its own `clue`, line and count; the app shows the lines together and the counts
   as one, "(3,8)". Typed `A 1/5 first line // second line (3,8)`, three lights as `A 1/5/9`: as many numbers, lines and parts of the count, each part its
   light's squares (`typed_forms.unblocked`, `puzzle_integrity.block_faults`). A light whose answer is two words, with two parts of its own, is refused.
-- entry `route`: `listed` only, the paper's list of squares as printed. Where the paper places a light by a row or
+- entry `route`: `listed` only, the paper's list of squares as printed (or, where a solve shows that two lists have a square of each exchanged, as
+  `tools/data/listed_route_wrong.json` puts them right, held by `tools/listed_routes.py` to what the preamble says the finished diagram reads: Listener 2688). Where the paper places a light by a row or
   a column and the squares along it ("a 10, 1, 3", "2 j-l"), `route` names each square in full, `a10-a1-a3`, as it does names printed with nothing between ("FeAdMj": `Fe-Ad-Mj`), and the entry has
   no `label`. How such a page names its squares is a row of `tools/data/listener_names_eye.tsv`.
 

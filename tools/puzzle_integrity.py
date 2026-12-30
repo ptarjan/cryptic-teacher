@@ -222,6 +222,7 @@ import grid_parts  # numberedParts
 import head_letters
 import groups  # linked answers
 import heading_code
+import listed_routes
 import hidden_messages  # a message a grant quotes
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import kept_letters  # an open grid whose lines enter some of their letters
@@ -1580,7 +1581,7 @@ def check_paths(puzzle, flags):
 
     way = puzzle.get("lightPaths")
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
-                *paper_note_faults(puzzle), *board_faults(puzzle)):
+                *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle)):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")

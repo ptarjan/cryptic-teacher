@@ -102,6 +102,7 @@ import shared_signs
 import square_values
 import groups
 import heading_code
+import listed_routes
 import entry_marks
 import entry_method
 import wordplay
@@ -2382,6 +2383,8 @@ def main():
             print(f"  {p}")
         if len(problems) > 40:
             print(f"  ... and {len(problems) - 40} more")
+        for told in listed_routes.advice(puzzle, {at: held for at, held in cells.items() if len(set(held.values())) > 1}):
+            print(told)
         if preamble_grants.stated(puzzle) and any("crossing letters disagree" in p for p in problems):
             print(FULL_SQUARES_HOW)
         print(PATCH_HOW)
