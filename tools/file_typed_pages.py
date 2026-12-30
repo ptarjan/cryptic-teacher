@@ -614,6 +614,44 @@ def relisted(readings, looks):
     return out
 
 
+#: The models a closer look's folder may be named for ("sonnet-15"): two folders of one model are one reader.
+MODELS = ("opus", "sonnet", "haiku", "fable", "gpt", "gemini", "codex")
+
+
+def marked_by_two(text, count, looks):
+    """`text`, typed by every reader with no star or italic, with the marks ("*") that closer looks by two different models
+    set in one same way round these very words; as it is where fewer did, or where another look at the clue sets them
+    otherwise. `looks`: {folder's name: (text, count)}. A mark a reader typed is never taken away or moved."""
+    import quotes
+    if "*" in text:
+        return text
+    plain = lambda words: re.sub("[\u2012-\u2015-]", "-", quotes.straight(words))
+    letters = [c for c in plain(text) if not c.isspace()]
+    placed = {}
+    for name, (words, n) in looks.items():
+        words = re.sub(r"^\s*\*\s+", "*", plain(words))  # "38.* It shows": the clue's own star, set off by a space
+        if n != count or [c for c in words if c != "*" and not c.isspace()] != letters:
+            continue
+        at, marks = 0, []
+        for k, c in enumerate(words):
+            if c == "*":
+                marks.append((at, k == 0 or words[k - 1].isspace() or words[k - 1] in "([\"'"))
+            at += c != "*" and not c.isspace()
+        placed[name] = tuple(marks)
+    models = {m for name in placed for m in MODELS if name.lower().startswith(m)}
+    if len(models) < 2 or len(set(placed.values())) != 1:
+        return text
+    out, at, marks = "", 0, next(iter(placed.values()))
+    for c in text:
+        if not c.isspace():
+            out += "*" * sum(m == (at, True) for m in marks)
+        out += c
+        if not c.isspace():
+            at += 1
+            out += "*" * sum(m == (at, False) for m in marks)
+    return out
+
+
 def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False, witness=None):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -714,7 +752,7 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         if not misprinted:
             text = clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound, lambda a, b: any(
                 re.search(rf"(?<![\w-]){a}{b}(?![\w-])", o) for o in others))
-        clues[light] = quotes.straight(text), count
+        clues[light] = marked_by_two(quotes.straight(text), count, seen), count
         aside = {n: v for n, v in seen.items() if n not in picked and v[1] == count
                  and said_of(v[0]) == said_of(clues[light][0])}
         by[light] = [*picked, *aside]
@@ -1436,7 +1474,8 @@ def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     lengths = lengths_of(rows)
     if extra := sorted(set(clues) - set(lengths), key=fgl.order):
         return f"typed clues on no light of the typed grid: {extra}"
-    if wrong := sorted((k for k, (_, count) in clues.items() if count and sum(map(int, re.findall(r"\d+", count))) != lengths[k]),
+    if wrong := sorted((k for k, (text, count) in clues.items() if count and sum(map(int, re.findall(r"\d+", count))) != lengths[k]
+                        and not settled_grid.points_on(k, (text, count), lengths)),
                        key=fgl.order):
         return f"the count does not fit the typed grid's light in {wrong}"
     pairs = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items() if set(cells) <= set(boxed)}
@@ -1876,7 +1915,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     bare = {k for k in printed if int(k.split("-")[0]) in unused}
     page = page or {}
     typed = set().union(*(lines for lines, _ in page.get("readers", {}).values()))
-    if heard := sorted(printed.keys() & (typed | set(page.get("own", ())))):
+    own = () if page.get("twice") else page.get("own", ())  # two whole looks at the page outrank our one reading of it
+    if heard := sorted(printed.keys() & (typed | set(own))):
         return None, None, f"a reader or our reading has a clue the settled list does not, for {heard}"
     seen = page.get("seen") or {}
     if seen and (set(seen) != set(printed) or any(listed_between(typed, k) != (seen[k], False) for k in seen)):
@@ -2867,6 +2907,23 @@ def loose_quotes(line):
     return detached + abs(opening - closing)
 
 
+def clues_elsewhere(dirs, looks, stem, unsaid, lights, bare, agreed):
+    """`unsaid`(lights, bare, agreed) of the lights a settled grid has no clue for, less those whose clue the page prints
+    away from its number, on a grid two readers drew alike (`agreed`): every one where two readers typed loose clues
+    (.loose), as many at least as those lights, or the one unnumbered light the page prints a "Theme: (7,6)" of the same count for (Listener 4228)."""
+    loose = [sum(bool((m := LOOSE.match(line)) and m.group(1) != "#") for line in typed_lines(d / f"{stem}.loose"))
+             for d in dirs.values() if (d / f"{stem}.loose").exists()]
+    if agreed and len(loose) >= 2 and len(bare) <= min(loose):
+        return []
+    if agreed and len(nameless := [k for k in bare if k[0] == "r" and len(lights[k]) > 2]) == 1:
+        for d in (*dirs.values(), *looks.values()):
+            m = re.search(r"\bTheme:?\s*\(([\d,\s-]+)\)", note_of(d / f"{stem}.note.txt").get("preamble") or "")
+            if m and sum(map(int, re.findall(r"\d+", m[1]))) == len(lights[nameless[0]]):
+                bare = [k for k in bare if k not in nameless]
+                break
+    return unsaid(lights, bare, agreed) if bare else []
+
+
 def loose_lines(folders, looks, stem, one_reader=False):
     """(page `stem`'s clue lines, None), or (None, why): each line as two of the readers' files (`folders`, {name: folder};
     `looks`, a closer look's) hold it, letter for letter, or with `one_reader` as the only one does. (None, None) where no
@@ -2882,10 +2939,21 @@ def loose_lines(folders, looks, stem, one_reader=False):
         return None, None
     if len(said) < 2 and not one_reader:
         return None, "held: one reader typed the loose clues"
+    # a closer look at a line or two of the list has its say on those lines alone
+    bare = lambda line: re.sub(r"[^\w]+", " ", line["clue"]["text"]).split()
+    votes, most = collections.defaultdict(list), max(map(len, said.values()))
+    for name in [n for n in said if n.startswith("look ") and len(said[n]) < most]:
+        whole = [lines for n, lines in said.items() if not n.startswith("look ")]
+        for line in said.pop(name):
+            at = {tuple(k for k, other in enumerate(lines, 1) if bare(other) == bare(line)) for lines in whole}
+            if len(at) != 1 or len(places := next(iter(at))) != 1:
+                return None, f"held: {name}: no one line of the loose clues has its words: {line['clue']['text'][:60]!r}"
+            votes[places[0]].append(line)
     if len({len(lines) for lines in said.values()}) > 1:
         return None, f"held: the readers typed {({n: len(lines) for n, lines in said.items()})} loose clues"
     out, differ = [], []
     for k, typed in enumerate(zip(*said.values(), strict=True), 1):
+        typed = [*typed, *votes[k]]
         # line ends are compared apart from the words: a reading that typed none says nothing of them
         ends = {tuple(typed_forms.left(line["clue"]["text"][at:]) for at in line["clue"]["breaks"])
                 for line in typed if "breaks" in line["clue"]}
@@ -3237,6 +3305,18 @@ def silent_partners(groups, silent, typed):
     if lost := sorted(twice - set(silent) - set(typed)):
         return f"in two told groups with no line typed: \"silent\" must say the page prints none for {lost}"
     return None
+
+
+def silent_labels_off(clues, groups, silent):
+    """`clues` ({light: (text, count)}) with the label of a told group whose every further light is `silent` taken off its
+    clue, "(16, 35) On Bodmin Down" (Listener 151): the group holds it, and no other line of the page does."""
+    out = dict(clues)
+    for head, *tails in groups:
+        if head in out and tails and set(tails) <= set(silent):
+            numbers = r"\s*[,&]\s*".join(k.split("-")[0] for k in (head, *tails))
+            text, *rest = out[head]
+            out[head] = (re.sub(rf"^\({numbers}\)\s+(?=\S)", "", text), *rest)
+    return out
 
 
 def lay_told_groups(clues, groups, silent=()):
@@ -5787,6 +5867,18 @@ def own_lights(pid, own, path=UNCLUED_SEEN):
     return {k for k, (text, _) in own.items() if text.strip() and held_copies.words(text) != other.get(k)}
 
 
+def misnumbered(own, typings):
+    """The lights of our reading (`own`, {light: (text, count)}) whose words every one of two readers or more (`typings`) has at
+    one same other light and none has at this one: our reader lost a digit of the number (Listener 4141's 11 down as 1)."""
+    words = lambda clue: held_copies.words(re.sub(r"\s*\([^()]*\)\s*$", "", (clue or ("",))[0] or ""))
+    out = set()
+    for light, clue in own.items():
+        at = [{k for k, c in t.items() if words(c) == words(clue)} for t in typings.values()]
+        if len(at) > 1 and words(clue) and not any(light in t for t in typings.values()) and len(at[0]) == 1 and all(a == at[0] for a in at):
+            out.add(light)
+    return out
+
+
 def blanks_of(path):
     """What a reader's <id>.blank says it looked for: True for "whole" (it typed the whole page, so it saw no clue for
     any light it typed no line for), else the lights ("5A" a word) it was asked about and saw none for; None unsaid."""
@@ -7552,6 +7644,8 @@ def main(argv=None):
             if not misprinted:  # under a misprinting preamble every mark stands as typed
                 clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
                                    for k, (t, n) in clues.items()}
+            if clues and (told := told_of.get(pid) or {}).get("silent"):
+                clues = silent_labels_off(clues, told.get("groups") or (), told["silent"])
             if why:
                 row.setdefault("readers", {})[name] = why
             elif clues:  # an empty file is a reader who typed the grid alone: its grid counts, its clues are no reading
@@ -7612,8 +7706,11 @@ def main(argv=None):
         if line and not why:
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
             told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
-            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told,
-                                            further_lights, functools.partial(unsaid, told), seen_of(pid, "blank"))
+            seen_bare = set(seen_rows().get(pid) or ()) if pid in looked_twice() else set()  # two saw the page print no clue for it
+            unnamed = functools.partial(clues_elsewhere, dirs, looks_of.get(stem) or {}, stem, functools.partial(unsaid, told))
+            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
+                                            lambda lights, bare, agreed: unnamed(lights, [k for k in bare if k not in seen_bare], agreed),
+                                            seen_of(pid, "blank"))
             if got:
                 grid_told[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
         if why:
@@ -7817,7 +7914,7 @@ def main(argv=None):
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
-            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]))
+            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), told_lines(told_of.get(pid) or {}))
         if not why and "lettered" in forms_of[pid] and stem_of[pid] in looks_of:
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
@@ -8165,8 +8262,8 @@ def main(argv=None):
                 row["result"] = saved_scans.unreached(unreached)
                 return
             where = {**{n: p for n, p in where.items() if n not in unreached}, **here}
-        unread = not path.exists()
-        if unread:
+        unscanned = not path.exists()
+        if unscanned:
             if "listener index" not in cache:
                 cache["listener index"] = gl.index(fetch=False, times=True)
             reading = unread_reading(gl, number, cache["listener index"], ledger, where)
@@ -8293,7 +8390,7 @@ def main(argv=None):
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
         preamble = footnoted(pid, preamble)
         if not preamble and (said or looked or reading.get("preamble")):  # a puzzle without its instructions
-            row["result"] = ("held: the typed preambles do not agree, and we have no reading of one" if unread and said
+            row["result"] = ("held: the typed preambles do not agree, and we have no reading of one" if unscanned and said
                              else "held: the page prints a preamble and none is filed whole")
             json_merge.write_atomic(differ / f"{pid}.preamble.txt",
                                     "\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n")
@@ -8452,7 +8549,7 @@ def main(argv=None):
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
-        seen = {"own": own_lights(pid, own), "preamble": preamble, "preambles": list(said.values()),
+        seen = {"own": own_lights(pid, own) - misnumbered(own, typings), "preamble": preamble, "preambles": list(said.values()),
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))

@@ -11,6 +11,8 @@ file_typed_pages.py --grids takes JSON lines, one a grid:
 prints no number in, and none that has one, so a number missed or a bar too few is refused; `numbers` with it. A run of two is
 named there where a number the diagram leaves out would stand at it (reconstruct_grid.in_order), and a light whose clue has a
 number the diagram does not print, one past its last (past_last).
+`lone`: the numbers in `numbers` the page prints in a square where no light starts, for its preamble to name (Listener 2071's
+"3-58"). One with a clue is refused: a bar was missed there.
 `checked` runs the evidence again on every filing:
 
     counts     no file: every light of the grid has a clue under its number, and every clue a count that fills it, in each
@@ -162,10 +164,36 @@ def goes_on(light, lights):
     return next((k for k, at in lights.items() if k.endswith(way) and at[0] == after), None)
 
 
+SEE = re.compile(r"\s*see\W*", re.IGNORECASE)
+
+
+def points_on(light, clue, lights):
+    """`lights`: {light: its cells, or how many}. Whether the bracket that ends `clue` (text, count) names another light and is no count: "See (12)" alone, 12 a number the
+    diagram prints and not the squares of this light (Listener 209's 11 down, of three)."""
+    text, n = clue[0] or "", printed_total(clue)
+    said = SEE.fullmatch(re.sub(r"\(\d+\)\W*$", "", text))
+    size = lights[light] if isinstance(lights[light], int) else len(lights[light])
+    return bool(said and n and n != size and any(k.split("-")[0] == str(n) and k != light for k in lights))
+
+
+def crossed(light, lights, clued):
+    """Whether each square of `light` stands in one of the `clued` lights the other way."""
+    way = light.split("-")[1]
+    return set(lights[light]) <= {at for k in clued if k in lights and k.split("-")[1] != way for at in lights[k]}
+
+
+def drawn_clueless(light, lights, clued):
+    """Whether a light that two blind readings of the diagram drew alike may stand with no clue: a clue was not lost from the
+    lists for it, as no number is printed in its first square or it is of two squares, and the page still gives each of its
+    letters, in a clued light the other way (Listener 23's three squares under 11 down; 96's 36 across)."""
+    return (light[0] == "r" or len(lights[light]) == 2) and crossed(light, lights, clued)
+
+
 def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=None):
     """Why the `lights` are not what the counts of the typed `lists` hold them to, or None. `off`: {way: squares a light
     has more than its count}, where the page's preamble says so (steady_shift). `misprinted`: a dict, given where two
-    readers drew the grid alike, for {light: the count its squares want} of the few counts, typed alike, that are off.
+    readers drew the grid alike, for {light: the count its squares want} of the few counts, typed alike, that are off. Such a
+    grid is proved by the two readings: drawn_clueless and points_on then say what its lists need not hold.
     The filer's word on the page: `tails_of(head, clues, cells)`, the further lights a clue's label names ("(17D, 19U)"),
     and `unsaid(lights, bare, agreed)`, those of the lights with no clue that its preamble does not account for."""
     off, agreed = off or {}, misprinted is not None
@@ -181,9 +209,12 @@ def by_counts(lights, lists, off=None, misprinted=None, tails_of=None, unsaid=No
             bare = unsaid(lights, bare, agreed)
         if bare := [k for k in bare if k[0] != "r" or len(lights[k]) > 2]:     # a run of two named as unnumbered is no light
             bare = unsaid(lights, bare, agreed) if unsaid else bare
+        if agreed:
+            bare = [k for k in bare if not drawn_clueless(k, lights, {t for group in took.values() for t in group})]
         if bare:
             return f"no clue is typed for its lights {bare[:6]}"
-        counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue)}
+        counted = {k: printed_total(clue) for k, clue in clues.items() if printed_total(clue)
+                   and not (agreed and k in lights and points_on(k, clue, lights))}
         if not agreed and (short := sorted(set(clues) - set(counted) - tails)):
             return f"{short[:6]} print no count to hold it by"
         want = {k: sum(len(lights[t]) - off.get(t.split("-")[1], 0) for t in took[k]) for k in counted}
@@ -282,7 +313,10 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         return None, "held: the settled grid has no typed clues to be tried by"
     unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
     lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})
-    if lights is None or numbers and not letters and set(numbers) != {c[0] for k, c in lights.items() if not k.startswith("r")}:
+    lone = {at for at, n in numbers.items() if n in (line.get("lone") or ())}
+    if len(lone) != len(line.get("lone") or ()) or any(k.split("-")[0] in map(str, line["lone"]) for k in {k for c in lists for k in c} if lone):
+        return None, "gate: a number the settled grid calls lone is not in it, or has a clue"
+    if lights is None or numbers and not letters and set(numbers) - lone != {c[0] for k, c in lights.items() if not k.startswith("r")}:
         return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
     lights, beyond, why = past_last(lights, numbers, lists)
     if why:

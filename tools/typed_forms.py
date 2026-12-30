@@ -233,10 +233,11 @@ def printed_halves(puzzle):
     return None
 
 
-def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
+def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
-    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints."""
+    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints;
+    `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570)."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     for raw in text.splitlines():
         line = raw.strip()
@@ -300,6 +301,9 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
                 found["unnumbered"] = True
         if m := LINE.match(line):
             light = f"{int(m[2])}-{WAYS[m[1]]}"
+            if own := (moved or {}).get((light, held_copies.words(uncounted(m[3]).replace("*", "")))):
+                light, line = own, f"{own.split('-')[1][0].upper()} {own.split('-')[0]} {m[3]}"
+                m = LINE.match(line)
             said, ends, italics = notation(m[3], setting == "verse")
             if (plain_said := our_halves(said, lit))[1]:
                 return None, None, f"{light} names {plain_said[1]}, which no square of the typed .numbers prints"
@@ -616,11 +620,11 @@ def as_seen(clues, texts, seen):
     return None
 
 
-def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
+def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=None):
     """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
     `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
-    `edgeLabels`."""
+    `edgeLabels`; `moved`: read_clues'."""
     sources, plain, clues, loose, figures, words, texts, art = {}, {}, [], [], [], collections.defaultdict(set), [], []
     letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
                for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
@@ -631,7 +635,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
             lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
-            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None))
+            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)

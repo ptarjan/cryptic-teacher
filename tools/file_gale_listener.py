@@ -101,6 +101,7 @@ import media_manifest
 import listener_grid as lg
 import ocr_clues
 import reconstruct_grid as rg
+import settled_grid
 import scan_queue
 import series as series_meta
 import trove_solution_ocr as ts
@@ -230,7 +231,8 @@ def misfits(rows, clues):
     # lost and 21 Down's "(3)" left on it).
     long = sorted((lid for lid, c in clues.items() if lid in have and c.get("enumeration")
                    and (c.get("text") or "").strip()
-                   and gl.al.ftp.count(c["enumeration"]) != cells(lid, c)), key=order)
+                   and gl.al.ftp.count(c["enumeration"]) != cells(lid, c)
+                   and not settled_grid.points_on(lid, (c["text"], c["enumeration"]), have)), key=order)
     return spare, unclued, long
 
 
