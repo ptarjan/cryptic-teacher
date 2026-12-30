@@ -30,8 +30,8 @@
 # that no longer replays is kept as refs/push-batch/conflicts/<commit> and
 # alerted. Conflicts with the batch itself are found at once, as with origin.
 #
-# Before each push (tools/push_checks.py --hold), a `seeClue` stamp the batch left
-# stale is cleared, a changed puzzle that would turn CI's validator or schema check red goes back
+# Before each push (tools/push_checks.py --hold), a changed puzzle's keys are put in the
+# schema's order, a `seeClue` stamp the batch left stale is cleared, a changed puzzle that would turn CI's validator or schema check red goes back
 # to origin/master's copy, and a source correction row it adds or edits that its
 # puzzle file does not show is taken out: each by a commit on top, so the commits
 # pushed stay patch-identical to the callers' own, and the rest goes out. The
@@ -285,21 +285,37 @@ ask() {
 # checked (tools/push_checks.py --hold) before it is pushed.
 # Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
 # going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
-# A push that lost the race comes back with the same change on a newer master. Asked and nothing held, it is not asked
-# again, even where a check ran out of time, so that only a fetch and a replay stand between it and its next push: the
+# A push that lost the race comes back with the same change on a newer master. It is not asked again, even where a
+# check ran out of time: what the checks put on top of it (a mend, a hold) is replayed onto the new commit and their
+# report kept, so that only a fetch and a replay stand between it and its next push. The
 # checks take longer than master stays still (12-29: 8 races lost in a row, then a push that went round for 40 minutes
 # holding the lock). Only a change that files something is asked again, and only when master filed something meanwhile,
 # which may be a copy of it (tools/push_fold.py) or its neighbour by date.
-CLEAN_CHANGE="" CLEAN_BASE=""
+ASKED_CHANGE="" ASKED_BASE="" ASKED_SHA="" ASKED_PUSH="" ASKED_REPORT=""
 check_rows() {
   local change
   PUSH_SHA="$1" ROW_REPORT=""
   change=$(git diff-tree -r --no-renames "$2" "$1") || return 0
-  if [ -n "$CLEAN_BASE" ] && [ "$change" = "$CLEAN_CHANGE" ] &&
-     { ! files_puzzles "$2" "$1" || ! files_puzzles "$CLEAN_BASE" "$2"; }; then return 0; fi
+  if [ -n "$ASKED_BASE" ] && [ "$change" = "$ASKED_CHANGE" ] &&
+     { ! files_puzzles "$2" "$1" || ! files_puzzles "$ASKED_BASE" "$2"; } && answer_again "$1"; then return 0; fi
   [ ! -f "$here/push_fold.py" ] || git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data || ask push_fold.py "$2" "$1" "${3:-$2}"
   [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
-  if [ "$PUSH_SHA" = "$1" ] && [ -z "$ROW_REPORT" ]; then CLEAN_CHANGE=$change CLEAN_BASE=$2; fi
+  ASKED_CHANGE=$change ASKED_BASE=$2 ASKED_SHA=$1 ASKED_PUSH=$PUSH_SHA ASKED_REPORT=$ROW_REPORT
+}
+
+# answer_again <sha>: the checks' last answer, put on <sha>: the commits they added, replayed, and their report.
+# Fails, so that they are asked, when one does not replay.
+answer_again() {
+  local added commits tree sha="$1"
+  commits=$(git rev-list --reverse "$ASKED_SHA..$ASKED_PUSH") || return 1
+  # A check that rewrote the commits (a banned picture taken out of one) is asked again: replaying would not take it out.
+  [ "$ASKED_PUSH" = "$ASKED_SHA" ] ||
+    { [ -n "$commits" ] && [ "$(git rev-parse "${commits%%$'\n'*}^")" = "$ASKED_SHA" ]; } || return 1
+  for added in $commits; do
+    tree=$(git merge-tree --write-tree -X no-renames --merge-base "$added^" "$sha" "$added") || return 1
+    sha=$(git log -1 --format=%B "$added" | git commit-tree "$tree" -p "$sha") || return 1
+  done
+  PUSH_SHA=$sha ROW_REPORT=$ASKED_REPORT
 }
 
 # files_puzzles <from> <to>: whether <to> has a puzzle file <from> lacks.

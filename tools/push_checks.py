@@ -578,22 +578,31 @@ def commit_files(tip, files, message):
     return git("commit-tree", tree, "-p", tip, "-m", message, text=True).strip()
 
 
-def restamped(tip, changed):
-    """{path: bytes} of the changed puzzles holding a `seeClue` stamp at `tip` that a later edit (a new group,
-    a reread clue) left stale, with it cleared (see_clue.drop_stale)."""
+def mended(tip, changed):
+    """{path: bytes} of the changed puzzles at `tip` that a push rewrites and takes out: keys out of the schema's order
+    (a writer that started before the schema gained a key), put in puzzle_schema.order(); and a `seeClue` stamp that a
+    later edit (a new group, a reread clue) left stale, cleared (see_clue.drop_stale)."""
+    import json_merge
+    import puzzle_schema
+
     out = {}
     puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
     for path, source in blobs(tip, puzzles).items():
-        if b'"seeClue"' not in source:
-            continue
-        import see_clue
-
         puzzle = json.loads(source)
-        if ids := see_clue.drop_stale(puzzle):
-            import json_merge
+        if not isinstance(puzzle, dict) or "entries" not in puzzle:
+            continue
+        ids = []
+        if b'"seeClue"' in source:
+            import see_clue
 
-            print(f"push_checks: {path}: stale seeClue cleared on {', '.join(ids)}", file=sys.stderr)
-            out[path] = json_merge.puzzle_text(puzzle).encode("utf-8")
+            if ids := see_clue.drop_stale(puzzle):
+                print(f"push_checks: {path}: stale seeClue cleared on {', '.join(ids)}", file=sys.stderr)
+        ordered = puzzle_schema.order(puzzle)
+        # Compared as text: two dicts in different key order are equal.
+        if reordered := json.dumps(ordered) != json.dumps(puzzle):
+            print(f"push_checks: {path}: keys put in the schema's order", file=sys.stderr)
+        if ids or reordered:
+            out[path] = json_merge.puzzle_text(ordered).encode("utf-8")
     return out
 
 
@@ -606,11 +615,11 @@ def as_base_has(base, changed, pids):
 
 
 def hold_puzzles(base, tip, changed):
-    """(the commit to push for `tip`, what was held out of it): stale stamps cleared, and each puzzle that
-    would still turn CI red (schema, validator, date order, clues-only copy left) put back as `base` has it (or left off, when new)."""
+    """(the commit to push for `tip`, what was held out of it): keys reordered and stale stamps cleared (mended), and
+    each puzzle that would still turn CI red (schema, validator, date order, clues-only copy left) put back as `base` has it (or left off, when new)."""
     push = tip
-    if stamps := restamped(tip, changed):
-        push = commit_files(push, stamps, "Clear stale seeClue stamps")
+    if fixes := mended(tip, changed):
+        push = commit_files(push, fixes, "Put puzzle keys in the schema's order, clear stale seeClue stamps")
     lines = (schema_problems(base, changed, push) + annotation_problems(base, changed, push)
              + date_problems(base, changed, push) + twin_problems(base, changed, push))
     if lines:

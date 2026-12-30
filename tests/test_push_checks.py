@@ -250,10 +250,12 @@ def test_keys_out_of_the_schemas_order_are_refused(tmp_path, monkeypatch):
     assert refused(tmp_path / "before", with_group_first(), with_group_first() + "\n") == []
 
 
-def test_keys_out_of_the_schemas_order_do_not_go_out(tmp_path, monkeypatch):
-    puzzle, lines = held(tmp_path, monkeypatch, linked(True), with_group_first())
-    assert any("keys in the order" in line for line in lines), lines
-    assert list(puzzle["entries"][0])[-1] == "group"
+def test_keys_out_of_the_schemas_order_are_reordered_at_push(tmp_path, monkeypatch):
+    puzzle, lines = held(tmp_path, monkeypatch, linked(False), with_group_first())
+    assert lines == []
+    assert puzzle["entries"][0]["group"] == ["13-down", "14-down"], "the change still goes out"
+    keys = list(puzzle["entries"][0])
+    assert keys.index("group") < keys.index("solution")
 
 
 def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch):
