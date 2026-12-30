@@ -214,7 +214,8 @@
    "8-down": "SOBER",
    "10-down": "FOSS",
    "16-down": "TOE",
-   "19-down": "EGG"
+   "19-down": "EGG",
+   "6-across": "ARES"
   },
   "looked": {
    "1-across": {
@@ -255,12 +256,14 @@
    "36-across": {
     "answer": "ANT",
     "sure": 50,
-    "flag": true
+    "flag": true,
+    "now": "ANO"
    },
    "37-across": {
     "answer": "SHAMMEL",
     "sure": 62,
-    "flag": true
+    "flag": true,
+    "now": "SHAMMEL"
    },
    "2-down": {
     "answer": "PATINE",
@@ -280,7 +283,8 @@
    "8-down": {
     "answer": "SOBER",
     "sure": 55,
-    "flag": true
+    "flag": true,
+    "now": "SOBER"
    },
    "9-down": {
     "answer": "SOFA",
@@ -290,7 +294,8 @@
    "10-down": {
     "answer": "MOSS",
     "sure": 45,
-    "flag": true
+    "flag": true,
+    "now": "MOSS"
    },
    "15-down": {
     "answer": "COCAIGNE",
@@ -300,17 +305,24 @@
    "16-down": {
     "answer": "TOE",
     "sure": 68,
-    "flag": true
+    "flag": true,
+    "now": "TOE"
    },
    "19-down": {
     "answer": "EGG",
     "sure": 70,
-    "flag": true
+    "flag": true,
+    "now": "EGG"
    },
    "26-down": {
     "answer": "DREAM",
     "sure": 85,
     "flag": false
+   },
+   "6-across": {
+    "answer": "ARES",
+    "sure": 58,
+    "flag": true
    }
   }
  },
@@ -369,7 +381,6 @@
    "clue": {
     "text": "Though I'm up at night with one more letter, you might say I get up with a different one."
    },
-   "solution": "ARIS",
    "annotationWithheld": {
     "why": "Though I'm up at night with one more letter, you might say I get up with a different one. : ARIS gives ARIES or ARISE when an E is added, but no word of the clue defines the entry",
     "clue": "Though I'm up at night with one more letter, you might say I get up with a different one.",
@@ -611,11 +622,49 @@
    "clue": {
     "text": "You won't be short of food if I can help it."
    },
-   "solution": "MEM",
-   "annotationWithheld": {
-    "why": "You won't be short of food if I can help it. : MEM fits the crossings, but its first letter is unchecked and no sound reading of the clue proves it",
-    "clue": "You won't be short of food if I can help it.",
-    "answer": "MEM"
+   "solution": "PEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't be short of food if I can help it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "help it",
+       "at": 36,
+       "note": "to help something is to add what it lacks, so what is supplied is missing here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You won't be short of food",
+       "at": 0,
+       "gives": "PEMICAN",
+       "note": "pemican, also spelt with a double M, is a dried-meat ration carried by explorers"
+      },
+      {
+       "words": "I can",
+       "at": 30,
+       "gives": "ICAN",
+       "note": "these words are taken as they stand, run together"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A generous host promises that nobody will go hungry.",
+     "walkthrough": "The answer is only a fragment: it turns into explorers' rations when 'I can' comes to its help.",
+     "definitionFit": "It is a bare fragment that needs 'I can' beside it before it becomes the dried meat of polar explorers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -806,6 +855,10 @@
    "length": 3,
    "clue": {
     "text": "See 5 dn."
+   },
+   "solution": "ANO",
+   "annotation": {
+    "seeClue": "5-down"
    }
   },
   {
@@ -818,6 +871,35 @@
    "length": 7,
    "clue": {
     "text": "The platform is sound, though it is sometimes made to go awkwardly."
+   },
+   "solution": "SHAMMEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The platform is sound, though it is sometimes made to go awkwardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The platform is sound, though it is sometimes made to go awkwardly",
+       "at": 0,
+       "note": "the platform is a stage in a mine for lifting ore; its name has another spelling, which is also a verb for walking clumsily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage is solid enough, although now and then it is made to move clumsily.",
+     "walkthrough": "The mining word is also written 'shamble', and that spelling is the verb for walking with an ungainly, dragging step.",
+     "definitionFit": "It is a miners' word for a stage on to which ore is shovelled on its way to the surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -1069,6 +1151,12 @@
    "length": 5,
    "clue": {
     "text": "Epithet of eyelids when 'let down' at night."
+   },
+   "solution": "SOBER",
+   "annotationWithheld": {
+    "why": "Epithet of eyelids when 'let down' at night: the quoted words point to a literary passage that cannot be identified here, so nothing shows why this epithet belongs to the eyelids",
+    "clue": "Epithet of eyelids when 'let down' at night.",
+    "answer": "SOBER"
    }
   },
   {
@@ -1120,6 +1208,12 @@
    "length": 4,
    "clue": {
     "text": "Dangerous place at night. The neighbours ought to enclose it."
+   },
+   "solution": "MOSS",
+   "annotationWithheld": {
+    "why": "Dangerous place at night. The neighbours ought to enclose it: MOSS (a bog) and FOSS (a ditch) both fit the crossings and the clue, and no wordplay decides between them",
+    "clue": "Dangerous place at night. The neighbours ought to enclose it.",
+    "answer": "MOSS"
    }
   },
   {
@@ -1185,6 +1279,35 @@
    "length": 3,
    "clue": {
     "text": "Applied by saint to his elderly namesake one night."
+   },
+   "solution": "TOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Applied by saint to his elderly namesake one night",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Applied by saint to his elderly namesake one night",
+       "at": 0,
+       "note": "the saint is Nicholas and the elderly namesake is Old Nick, the Devil; think of how one might be sent packing with a kick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saint puts something on an old man who shares the saint's name.",
+     "walkthrough": "'Applied' sounds like soothing ointment, but this is a kick. 'Old Nick' is a nickname for the Devil, and Nick is short for Nicholas.",
+     "definitionFit": "It is the part of the foot with which Saint Nicholas would kick the Devil out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Applied"
+    }
    }
   },
   {
@@ -1197,6 +1320,12 @@
    "length": 3,
    "clue": {
     "text": "Means for determining possible extent of plague."
+   },
+   "solution": "EGG",
+   "annotationWithheld": {
+    "why": "Means for determining possible extent of plague: the answer fits the crossings, but no wordplay or sure reading of the clue shows how it measures a plague",
+    "clue": "Means for determining possible extent of plague.",
+    "answer": "EGG"
    }
   },
   {
