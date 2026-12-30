@@ -77,7 +77,8 @@ def test_one_change_breaks_each_check():
     for change, want in (
             (lambda p: p.pop("looseClues"), "no looseClues"),
             (lambda p: p.pop("offGrid"), "no clue line"),
-            (own_clues, "drop the flag"),
+            (lambda p: (own_clues(p), p["offGrid"][0].pop("heading")), "drop the flag"),
+            (lambda p: (own_clues(p), p["entries"][0].update(clue=dict(p["offGrid"][0]["clue"]))), "repeats one: drop the flag"),
             (light(OPERA, {"text": "Words", "lines": [1]}), "stands alone"),
             (light(OPERA, {"lines": [1, 9]}), "clue line 9, but there are 5"),
             (light(ALERT, {"lines": []}), "no light names this line"),
@@ -88,6 +89,13 @@ def test_one_change_breaks_each_check():
             (put(5, clue={"text": "Goes home", "enumeration": "4"}), "noAnswer, but it prints a count"),
             (lambda p: p["entries"][ALERT].update(number=7), "numbering does not match the grid")):
         assert want in refusal(change), (want, refusal(change))
+
+
+def test_a_titled_list_beside_a_clue_for_every_light_files():
+    """Listener 2636 prints code-words under a title of their own, which no light holds."""
+    assert HELD["offGrid"][0]["heading"]
+    assert refusal(own_clues) == "", refusal(own_clues)
+    assert refusal(lambda p: (blank(p), own_clues(p))) == ""
 
 
 def runs_on(p):

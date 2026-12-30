@@ -154,7 +154,9 @@ and `noAnswer: true` (a sum, a line of verse: no answer of its own, so no `solut
 line with no enumeration), and it may print no enumeration. A line's `solution` is the letters of the lights that name
 it, an altered light's being its `alteration.from`; the file does not say which of two lights comes first. In a solved
 puzzle a light names every line that has an answer. `puzzle_integrity.check_loose` holds the file to this, refuses the
-keys without the flag, and refuses the flag where every light has its own clue; the grid is checked as any other's. The
+keys without the flag, and refuses the flag where every light has its own clue, unless the lines are a list the page
+prints under a title (the first line's `heading`) and repeat none of those clues (Listener 2636's code-words, which no
+light names); the grid is checked as any other's. The
 page shows a light's line only once the light is right. Sums are not worked out, so a numerical's answers come only from
 a printed solution. A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a

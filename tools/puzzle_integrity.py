@@ -1652,8 +1652,13 @@ def loose_faults(puzzle):
                    for k, item in enumerate(items, 1) for key in LINE_KEYS if key in item])
     if not items:
         return ["looseClues, but no clue line (offGrid)"]
-    if not lit:
+    if not lit and not items[0].get("heading"):
         return ["looseClues, but every light has a clue of its own: drop the flag"]
+    # Listener 2636's code-words: a list the page prints under a title of its own beside a clue for every light. It is
+    # no second copy of those clues.
+    own = {(e.get("clue") or {}).get("text") for e in puzzle.get("entries") or []} - {None, ""} if not lit else set()
+    if twice := [k for k, item in enumerate(items, 1) if item["clue"].get("text") in own]:
+        return [f"looseClues, but every light has a clue of its own and clue line {twice[0]} repeats one: drop the flag"]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named)
@@ -1680,7 +1685,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and not lights and not item.get("notEntered"):
+        if solved and lit and not lights and not item.get("notEntered"):
             out.append(f"{name}: the puzzle is solved and no light names this line")
         if solved and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
