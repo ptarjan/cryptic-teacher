@@ -176,8 +176,8 @@ import { wholeWord } from "./blocks.js";
   }
   // The light as the page names it, for reading only (`tag` is its address). A number that starts a light each way
   // still says which.
-  export const shownName = (e) => e.label || (plainNumbers() && !(S.byId[e.number + "-across"] && S.byId[e.number + "-down"])
-    ? String(e.number) : tag(e));
+  export const shownName = (e) => e.label || (plainNumbers()
+    && !S.entries.some((o) => !o.offGrid && o.number === e.number && o.direction !== e.direction) ? String(e.number) : tag(e));
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
   // an `unnumbered` light's number is ours, printed nowhere on the page.
   export const nameless = (e) => S.jigsaw || !!e.unnumbered || (!!S.P.openGrid && !e.offGrid);
