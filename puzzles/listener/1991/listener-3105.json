@@ -36,6 +36,12 @@
    "words": "One square must contain two letters"
   }
  ],
+ "wordplaySwap": {
+  "within": "any"
+ },
+ "definitionSwap": {
+  "within": "any"
+ },
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -54,7 +60,13 @@
   "r...brr.b...",
   ".....r......"
  ],
- "fullSquares": [],
+ "fullSquares": [
+  {
+   "x": 5,
+   "y": 1,
+   "holds": "CR"
+  }
+ ],
  "source": {
   "publisher": "Listener",
   "url": "https://go.gale.com/ps/retrieve.do?docId=GALE%7CIF0501863038&prodId=TTDA&userGroupName=alberta_portal",
@@ -64,8 +76,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "46 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "ZAMBIA",
+    "sure": 96,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "KELVIN",
+    "sure": 97,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "ANTE",
+    "sure": 80,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "ZENITH",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ACE",
+    "sure": 56,
+    "flag": true
+   },
+   "6-down": {
+    "answer": "KAMPUCHEA",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "MASCULINE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "GRAND",
+    "sure": 48,
+    "flag": true
+   },
+   "34-down": {
+    "answer": "NOON",
+    "sure": 98,
+    "flag": false
+   },
+   "36-down": {
+    "answer": "CHI",
+    "sure": 72,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -78,6 +148,27 @@
    "clue": {
     "text": "Theme 1, variation C",
     "enumeration": "6"
+   },
+   "solution": "ZAMBIA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 1, variation C",
+       "at": 0,
+       "note": "the preamble's title points to a four-letter first theme; this variation wants something that its last letter abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first theme is AZED, read as 'A, Zed'. Variation C takes its second half, the letter Z, and asks for something Z stands for.",
+     "definitionFit": "Z is the international vehicle registration code for this African country, and variation C of AZED wants a word that the letter Z abbreviates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -91,6 +182,27 @@
    "clue": {
     "text": "Theme 2, variation C",
     "enumeration": "6"
+   },
+   "solution": "KELVIN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation C",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants something that one of its letter symbols abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation C writes it as K, and asks for something K stands for.",
+     "definitionFit": "K is the symbol for this unit of temperature, and variation C of 1000 wants a word that the letter K abbreviates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -104,6 +216,55 @@
    "clue": {
     "text": "One can programme innovative computer",
     "enumeration": "5"
+   },
+   "solution": "ENIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "innovative computer",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so an E is entered that the wordplay ignores"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "programme",
+         "at": 8,
+         "note": "to programme is to arrange things in a planned order, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "can",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anybody is able to write code for a cutting-edge machine.",
+     "walkthrough": "'Can programme' reads as a verb phrase, but 'can' is there for its letters and 'programme' acts on them.",
+     "definitionFit": "It was a pioneering American electronic machine of the 1940s, whose initials stand for Electronic Numerical Integrator and Computer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -117,6 +278,50 @@
    "clue": {
     "text": "Accepted drink once more",
     "enumeration": "5"
+   },
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "once more",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Accepted",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "drink",
+         "at": 9,
+         "gives": "GIN",
+         "note": "gin is a juniper-flavoured spirit"
+        },
+        {
+         "gives": "A",
+         "note": "the preamble has a repeated letter ignored in the wordplay, so this second A has no clue word"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has said yes to another round at the bar.",
+     "walkthrough": "'Drink once more' sounds like a second round; the last two words are only the definition.",
+     "definitionFit": "Both phrases say that something is repeated, done a further time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Accepted"
+    }
    }
   },
   {
@@ -130,6 +335,36 @@
    "clue": {
     "text": "Theme 1, variation A",
     "enumeration": "4"
+   },
+   "solution": "ADZE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variation A",
+       "at": 9,
+       "note": "a variation is a changed version, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Theme 1",
+       "at": 0,
+       "gives": "AZED",
+       "note": "the first theme is Azed, the crossword setter of The Observer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert programme lists a tune and the first of the versions a composer made from it.",
+     "walkthrough": "The first theme is AZED, the crossword setter of The Observer. Variation A simply rearranges those four letters.",
+     "definitionFit": "This carpenter's tool, a kind of axe with its blade set crosswise, is an anagram of AZED, which is what variation A calls for."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -143,6 +378,71 @@
    "clue": {
     "text": "Inverted heraldic device, long dead type",
     "enumeration": "7"
+   },
+   "solution": "EMERALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so each E is entered but ignored by the wordplay"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "Inverted",
+           "at": 0,
+           "note": "inverted means turned upside down, so what it points at is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "heraldic device",
+           "at": 9,
+           "gives": "ARM",
+           "note": "an arm, as in a coat of arms, is a heraldic device"
+          }
+         ]
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "long",
+       "at": 26,
+       "gives": "L"
+      },
+      {
+       "words": "dead",
+       "at": 31,
+       "gives": "D",
+       "note": "D is an abbreviation for dead, as in dates of death"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upside-down coat of arms belongs to a kind that died out ages ago.",
+     "walkthrough": "'Long dead' looks like one description of the type; each word is abbreviated separately. The type here is a printer's.",
+     "definitionFit": "Old printers gave their type sizes names, and this one is about 6½ points, between nonpareil and minion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -156,6 +456,41 @@
    "clue": {
     "text": "Ivory inserts maybe replace edges of unsound teeth",
     "enumeration": "5"
+   },
+   "solution": "CORM",
+   "wordplaySource": "42-across",
+   "definitionSource": "20-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It develops underground",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means a part only, so just a portion of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plastic or metal",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dentist may cap the damaged margins of bad teeth with ivory.",
+     "walkthrough": "A zigzag clue: the definition is printed at 20 across and the wordplay at 42 across.",
+     "definitionFit": "This is the swollen underground stem of plants such as the crocus, which grows beneath the soil."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -169,6 +504,42 @@
    "clue": {
     "text": "Many penitents revere icon",
     "enumeration": "5"
+   },
+   "solution": "PENNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "icon",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Many penitents revere",
+         "at": 0,
+         "gives": "NYPEN",
+         "note": "NYPEN runs across the join of the first two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A crowd of repentant sinners worships a holy image.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'icon' has to be rearranged before it defines anything.",
+     "definitionFit": "Rearranged as the preamble directs, 'icon' becomes COIN, and this is a small British one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "icon"
+    }
    }
   },
   {
@@ -182,6 +553,57 @@
    "clue": {
     "text": "It develops underground track close to Knightsbridge",
     "enumeration": "4"
+   },
+   "solution": "THUD",
+   "wordplaySource": "15-across",
+   "definitionSource": "32-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "replace",
+       "at": 20,
+       "note": "to replace is to place anew, so the letters are put in new positions"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "edges of",
+         "at": 28,
+         "note": "the edges of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unsound",
+         "at": 37
+        },
+        {
+         "words": "teeth",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tube line has its shut-down point near a smart London district.",
+     "walkthrough": "A zigzag clue: the definition is printed at 32 down and the wordplay at 15 across, where 'edges of' applies to both words after it.",
+     "definitionFit": "To strike something with a dull, heavy sound is to beat it, as a heart may do in the chest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -195,6 +617,42 @@
    "clue": {
     "text": "Recipes by lady researcher",
     "enumeration": "3"
+   },
+   "solution": "DRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Recipes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "by lady researcher",
+         "at": 8,
+         "gives": "DYR",
+         "note": "DYR runs across the join of the last two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A woman who investigates cookery has published her dishes.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Recipes' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Recipes' becomes PRECISE, an old dictionary sense: stiffly formal and exact in manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Recipes"
+    }
    }
   },
   {
@@ -208,6 +666,106 @@
    "clue": {
     "text": "A bachelor, he's caught returning in excited state with fabulous bird. It demands explanation",
     "enumeration": "12"
+   },
+   "solution": "HABEASCORPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It demands explanation",
+      "at": 71
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "caught",
+         "at": 17,
+         "note": "what is caught is held inside something else, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "he",
+         "at": 12,
+         "gives": "HE",
+         "note": "he is taken as its own letters"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 0
+          },
+          {
+           "words": "bachelor",
+           "at": 2,
+           "gives": "B",
+           "note": "B is the abbreviation for bachelor, as in BA"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second A has no clue word"
+      },
+      {
+       "words": "'s",
+       "at": 14,
+       "gives": "S",
+       "note": "the S of he's, taken as a plain letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 24,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "in excited state",
+           "at": 34,
+           "gives": "UP",
+           "note": "up can mean excited or elated"
+          },
+          {
+           "words": "fabulous bird",
+           "at": 56,
+           "gives": "ROC",
+           "note": "the roc is the gigantic bird of Arabian legend"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "S",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second S has no clue word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single man is found coming home overexcited with a mythical creature, and has some explaining to do.",
+     "walkthrough": "'Returning' turns both pieces after it as one run.",
+     "definitionFit": "This writ requires a jailer to bring a prisoner to court and justify the detention."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "bachelor"
+    }
    }
   },
   {
@@ -221,6 +779,67 @@
    "clue": {
     "text": "Shielded switch to side of door",
     "enumeration": "12"
+   },
+   "solution": "ESCUTCHEONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shielded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so each E is entered but ignored by the wordplay"
+      },
+      {
+       "words": "switch",
+       "at": 9,
+       "gives": "SCUTCH",
+       "note": "to scutch is to beat or switch, as flax is beaten"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "words": "to",
+       "at": 16,
+       "gives": "ON",
+       "note": "on can mean to, as in 'turn your back on'"
+      },
+      {
+       "gives": "E"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "side of",
+         "at": 19,
+         "note": "the side of a word is one of its outer letters, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "door",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light control beside the entrance has been given a cover.",
+     "walkthrough": "'Switch' looks like a light switch by the door, but it is the verb, to strike with a rod.",
+     "definitionFit": "An escutcheon is a shield bearing a coat of arms, so the adjective describes something furnished with one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "switch"
+    }
    }
   },
   {
@@ -234,6 +853,42 @@
    "clue": {
     "text": "Home guard face onset",
     "enumeration": "3"
+   },
+   "solution": "GEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "onset",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Home guard face",
+         "at": 0,
+         "gives": "MEG",
+         "note": "MEG runs across the join of the first two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Britain's wartime volunteer defenders confront an attack.",
+     "walkthrough": "The Home Guard was Britain's volunteer defence force of the Second World War. By the preamble, 'onset' must be rearranged before it defines anything.",
+     "definitionFit": "Rearranged as the preamble directs, 'onset' becomes STONE, and this is a precious one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "onset"
+    }
    }
   },
   {
@@ -247,6 +902,42 @@
    "clue": {
     "text": "Ruse baffles fall guy",
     "enumeration": "4"
+   },
+   "solution": "SAFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "baffles fall guy",
+         "at": 5,
+         "gives": "ESFA",
+         "note": "ESFA runs across the join of the first two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A scapegoat cannot work out the trick being played on them.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Ruse' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Ruse' becomes SURE, as in a certain, reliable bet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruse"
+    }
    }
   },
   {
@@ -260,6 +951,40 @@
    "clue": {
     "text": "Intricate business transaction",
     "enumeration": "5"
+   },
+   "solution": "DEDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intricate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "business transaction",
+       "at": 10,
+       "gives": "DEAL",
+       "note": "a deal is an agreement in business"
+      },
+      {
+       "gives": "D",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second D has no clue word"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A complicated piece of commerce is being arranged.",
+     "walkthrough": "'Intricate' seems to describe the transaction, but it is the whole definition.",
+     "definitionFit": "The word recalls Daedalus, maker of the Cretan labyrinth, and describes work that is cunningly complex."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Intricate"
+    }
    }
   },
   {
@@ -273,6 +998,27 @@
    "clue": {
     "text": "Theme 1, variation B",
     "enumeration": "4"
+   },
+   "solution": "ANTE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 1, variation B",
+       "at": 0,
+       "note": "the first theme is a setter's four-letter name; this variation wants something that its first letter abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first theme is AZED, read as 'A, Zed'. Variation B takes its first half, the letter A, and asks for something A stands for.",
+     "definitionFit": "In dates and Latin tags the letter A can stand for this word, meaning before, and variation B of AZED wants an expansion of A."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -286,6 +1032,48 @@
    "clue": {
     "text": "A fellow in charge of high priest",
     "enumeration": "7"
+   },
+   "solution": "AARONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of high priest",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "gives": "A",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second A has no clue word"
+      },
+      {
+       "words": "fellow",
+       "at": 2,
+       "gives": "RON",
+       "note": "Ron is a man's name, so a fellow"
+      },
+      {
+       "words": "in charge",
+       "at": 9,
+       "gives": "IC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chap is the boss of a senior clergyman.",
+     "walkthrough": "'In charge of' looks like one phrase; cut it before 'of', which opens the definition.",
+     "definitionFit": "Aaron, the brother of Moses, was the first Jewish high priest, and this adjective relates to him."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
    }
   },
   {
@@ -299,6 +1087,42 @@
    "clue": {
     "text": "Tea-set used a lot",
     "enumeration": "4"
+   },
+   "solution": "ODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tea-set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "used a lot",
+         "at": 8,
+         "gives": "DALO",
+         "note": "DALO runs across all three words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The best china comes out very often.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Tea-set' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Tea-set' becomes ESTATE; in Orkney and Shetland this is land held without a feudal superior."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tea-set"
+    }
    }
   },
   {
@@ -312,6 +1136,46 @@
    "clue": {
     "text": "Some food cooked, is any left?",
     "enumeration": "5"
+   },
+   "solution": "ZIGAN",
+   "wordplaySource": "8-down",
+   "definitionSource": "16-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "traveller",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Final pair drop out of",
+       "at": 0,
+       "note": "when a final pair drops out, the last two letters are lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Russian dance",
+       "at": 23,
+       "gives": "ZIGANKA",
+       "note": "the ziganka is a Russian country dance"
+      },
+      {
+       "gives": "KA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner asks if there is any cooked dish remaining.",
+     "walkthrough": "A zigzag clue: the definition is printed at 16 down and the wordplay at 8 down.",
+     "definitionFit": "This is a spelling of tzigane, a Hungarian gypsy, one of a travelling people."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -325,6 +1189,72 @@
    "clue": {
     "text": "Old lady, not one that goes out casually",
     "enumeration": "5"
+   },
+   "solution": "ODDLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "casually",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old",
+       "at": 0,
+       "gives": "O"
+      },
+      {
+       "gives": "D",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second D has no clue word"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that goes out",
+         "at": 18,
+         "note": "to go out can mean to go wrong or out of order, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not",
+           "at": 10,
+           "note": "not says that something is absent, so a letter is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lady",
+           "at": 4
+          },
+          {
+           "words": "one",
+           "at": 14,
+           "gives": "A",
+           "note": "one is a, as in 'a hundred'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly woman is not the sort for informal evenings on the town.",
+     "walkthrough": "'Old lady' looks like one person, but the adjective is abbreviated and only the noun loses a letter.",
+     "definitionFit": "Casual or odd jobs are occasional ones, so both adverbs mean in an occasional, irregular way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "casually"
+    }
    }
   },
   {
@@ -338,6 +1268,69 @@
    "clue": {
     "text": "Get rid of lecturer in data transmission",
     "enumeration": "6"
+   },
+   "solution": "DELETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get rid of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "data transmission",
+         "at": 23,
+         "gives": "DT",
+         "note": "DT is an abbreviation for data transmission"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "gives": "E",
+           "note": "this clue is in the preamble's Eccentric English, so each E is entered but ignored by the wordplay"
+          },
+          {
+           "words": "lecturer",
+           "at": 11,
+           "gives": "L"
+          },
+          {
+           "gives": "E",
+           "note": "a second E that the preamble's Eccentric English leaves out of the wordplay"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "E",
+       "note": "a third E that the preamble's Eccentric English leaves out of the wordplay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sack a university teacher who works on sending information.",
+     "walkthrough": "'Get rid of' looks like an instruction to remove the lecturer, whose letter in fact stays.",
+     "definitionFit": "To strike out a word or erase a file is to remove it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lecturer"
+    }
    }
   },
   {
@@ -351,6 +1344,46 @@
    "clue": {
     "text": "Some plastic or metal may provide decorative cover",
     "enumeration": "6"
+   },
+   "solution": "INLAYS",
+   "wordplaySource": "39-across",
+   "definitionSource": "15-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ivory inserts maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 10,
+       "note": "cooking changes what goes into the pot, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is any",
+       "at": 18
+      },
+      {
+       "words": "left",
+       "at": 25,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain synthetic or metallic materials can make an ornamental lid.",
+     "walkthrough": "A zigzag clue: the definition is printed at 15 across and the wordplay at 39 across.",
+     "definitionFit": "These are pieces of ivory, wood or metal set into a surface as decoration."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -364,6 +1397,27 @@
    "clue": {
     "text": "Theme 1, variation C",
     "enumeration": "6"
+   },
+   "solution": "ZENITH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 1, variation C",
+       "at": 0,
+       "note": "the first theme is a setter's four-letter name; this variation wants something that its last-named letter abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first theme is AZED, read as 'A, Zed'. Variation C takes its second half, the letter Z, and asks for something Z stands for.",
+     "definitionFit": "Z is an abbreviation for this point of the sky directly overhead, and variation C of AZED wants a word that the letter Z abbreviates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -377,6 +1431,56 @@
    "clue": {
     "text": "One revolting pasha's females ready to reproduce",
     "enumeration": "8"
+   },
+   "solution": "ANAPHASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "females ready to reproduce",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article, so one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolting",
+         "at": 4,
+         "note": "revolting means rising up in disorder, so the letters are thrown into confusion"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pasha",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so an E is entered that the wordplay ignores"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The harem of a repulsive Turkish governor is prepared to have children.",
+     "walkthrough": "The 'females' are daughter chromosomes, not a harem. 'Revolting' means rebelling, not disgusting.",
+     "definitionFit": "In this stage of cell division the daughter chromosomes move apart, so that the cell can become two."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "females"
+    }
    }
   },
   {
@@ -390,6 +1494,42 @@
    "clue": {
     "text": "Tested imported mango",
     "enumeration": "3"
+   },
+   "solution": "MID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mango",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Tested imported",
+         "at": 0,
+         "gives": "DIM",
+         "note": "DIM runs across the join of the two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A tropical fruit from overseas has been checked.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'mango' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'mango' becomes AMONG, which this preposition means as a short form of amid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mango"
+    }
    }
   },
   {
@@ -403,6 +1543,41 @@
    "clue": {
     "text": "Audibly blame magistrate abroad",
     "enumeration": "4"
+   },
+   "solution": "ICER",
+   "wordplaySource": "32-down",
+   "definitionSource": "42-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may provide decorative cover",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "pudding",
+       "at": 10,
+       "note": "a pudding is a mixture, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rice",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone openly criticises a foreign judge.",
+     "walkthrough": "A zigzag clue: the definition is printed at 42 across and the wordplay at 32 down.",
+     "definitionFit": "A person who puts sugar coating on cakes gives them an ornamental topping."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -416,6 +1591,28 @@
    "clue": {
     "text": "Theme 1, variation B",
     "enumeration": "3"
+   },
+   "solution": "ACRE",
+   "split": "A/CR/E",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 1, variation B",
+       "at": 0,
+       "note": "the first theme is a setter's four-letter name; this variation wants something that its first letter abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first theme is AZED, read as 'A, Zed', and variation B expands its A. The square holding C and R is the preamble's double one: C alone gives ACE, R alone ARE.",
+     "definitionFit": "The letter A abbreviates this unit of land, as well as an ace in cards and an are, the metric unit, so all three readings suit variation B."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -429,6 +1626,27 @@
    "clue": {
     "text": "Theme 2, variation C",
     "enumeration": "9"
+   },
+   "solution": "KAMPUCHEA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation C",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants something that one of its letter symbols abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation C writes it as K, and asks for something K stands for.",
+     "definitionFit": "K is the international vehicle registration code for Cambodia, known by this name from the 1970s, and variation C of 1000 wants an expansion of K."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -442,6 +1660,42 @@
    "clue": {
     "text": "Born a liar and cheat",
     "enumeration": "4"
+   },
+   "solution": "LARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheat",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Born a liar",
+         "at": 0,
+         "gives": "RNAL",
+         "note": "RNAL runs across all three words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Somebody has been dishonest since the day of their birth.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'cheat' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'cheat' becomes TEACH, as in the dialect threat 'that'll larn you'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheat"
+    }
    }
   },
   {
@@ -455,6 +1709,47 @@
    "clue": {
     "text": "Final pair drop out of Russian dance contest in this old theatre",
     "enumeration": "5"
+   },
+   "solution": "VIAND",
+   "wordplaySource": "16-down",
+   "definitionSource": "39-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 18,
+       "note": "to be converted is to be changed into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I had little",
+       "at": 0,
+       "gives": "ID",
+       "note": "'I had' in its little, shortened form is I'd"
+      },
+      {
+       "words": "van",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last couple leave a Slavonic dancing competition held in an ancient playhouse.",
+     "walkthrough": "A zigzag clue: the definition is printed at 39 across and the wordplay at 16 down, where 'little' shortens the words before it, not the van.",
+     "definitionFit": "This is an article of food, more often met in the plural for provisions."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -468,6 +1763,42 @@
    "clue": {
     "text": "Darwin showed scholarly insight",
     "enumeration": "4"
+   },
+   "solution": "INLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Darwin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "showed scholarly insight",
+         "at": 7,
+         "gives": "LYIN",
+         "note": "LYIN runs across the join of the last two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The author of On the Origin of Species displayed academic understanding.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Darwin' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Darwin' becomes INWARD, which as an adverb means internally, in the heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Darwin"
+    }
    }
   },
   {
@@ -481,6 +1812,55 @@
    "clue": {
     "text": "Hooligan leader of youths is a fool",
     "enumeration": "5"
+   },
+   "solution": "NEDDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fool",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hooligan",
+       "at": 0,
+       "gives": "NED",
+       "note": "a ned is Scots slang for a young hooligan"
+      },
+      {
+       "gives": "D",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second D has no clue word"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader of",
+         "at": 9,
+         "note": "the leader of a word is the letter at its front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "youths",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The thug at the head of a teenage gang is an idiot.",
+     "walkthrough": "'Leader of youths' looks like a description of the hooligan, but it only supplies a letter.",
+     "definitionFit": "The word is a pet name for a donkey, and so, like 'ass', is used of a silly person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -494,6 +1874,44 @@
    "clue": {
     "text": "I had little van, converted traveller",
     "enumeration": "5"
+   },
+   "solution": "ODEUM",
+   "wordplaySource": "4-down",
+   "definitionSource": "8-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contest in this old theatre",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ODEUM",
+     "indicators": [
+      {
+       "text": "Audibly",
+       "at": 0,
+       "note": "audibly means so as to be heard, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blame",
+       "at": 8,
+       "gives": "ODIUM",
+       "note": "odium is blame or general dislike attached to someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who used to own a small vehicle swapped it to go touring.",
+     "walkthrough": "A zigzag clue: the definition is printed at 8 down and the wordplay at 4 down.",
+     "definitionFit": "In ancient Greece and Rome this was a building where musicians and poets competed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -508,6 +1926,27 @@
     "text": "Theme 2, variation B",
     "enumeration": "9",
     "printedTwice": true
+   },
+   "solution": "MASCULINE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation B",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants something that its Roman numeral abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation B writes it as M, the Roman numeral, and asks for something M stands for.",
+     "definitionFit": "M is the abbreviation for this grammatical gender, and variation B of 1000 wants a word that the letter M abbreviates."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -521,6 +1960,55 @@
    "clue": {
     "text": "See ordinary seaman and what drunken crew produces",
     "enumeration": "5"
+   },
+   "solution": "EVOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what drunken crew produces",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so each E is entered but ignored by the wordplay"
+      },
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the abbreviation for vide, the Latin instruction meaning see"
+      },
+      {
+       "op": "container",
+       "parts": [
+        {
+         "words": "ordinary seaman",
+         "at": 4,
+         "gives": "OS",
+         "note": "OS is the abbreviation for ordinary seaman, a naval rank"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Look at the sailor and the mess his inebriated shipmates make.",
+     "walkthrough": "The 'drunken crew' are not sailors but the followers of Bacchus, the god of wine.",
+     "definitionFit": "These are the cries of Bacchanals, the drunken revellers who followed the wine god."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crew"
+    }
    }
   },
   {
@@ -534,6 +2022,63 @@
    "clue": {
     "text": "One doesn't rise during baking noon time in Arizona",
     "enumeration": "5"
+   },
+   "solution": "MATZA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doesn't rise during baking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "noon",
+       "at": 31,
+       "gives": "M",
+       "note": "M is an abbreviation for noon, from the Latin meridies, as in a.m."
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 41,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arizona",
+         "at": 44,
+         "gives": "AZ",
+         "note": "AZ is the postal abbreviation for Arizona"
+        },
+        {
+         "words": "time",
+         "at": 36,
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "gives": "A",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second A has no clue word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody gets out of bed in the scorching midday heat of an American desert state.",
+     "walkthrough": "'Baking' looks like desert heat, but the definition ends there and it means work in an oven.",
+     "definitionFit": "This is unleavened Passover bread, made without yeast, so it stays flat in the oven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "baking"
+    }
    }
   },
   {
@@ -547,6 +2092,42 @@
    "clue": {
     "text": "Emir in court of sultan",
     "enumeration": "5"
+   },
+   "solution": "FROST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Emir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "in court of sultan",
+         "at": 5,
+         "gives": "RTOFS",
+         "note": "RTOFS runs across the last three words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An Arab chieftain attends a Muslim ruler at the palace.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Emir' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Emir' becomes RIME, the white icy coating on a cold morning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Emir"
+    }
    }
   },
   {
@@ -560,6 +2141,71 @@
    "clue": {
     "text": "With sorrow you'll get rid of old fur that's tatty",
     "enumeration": "8"
+   },
+   "solution": "RUEFULLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With sorrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "that's tatty",
+         "at": 38,
+         "note": "something tatty is in an untidy state, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "get rid of",
+           "at": 19,
+           "note": "to get rid of something is to throw it out, so a letter is removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "you'll",
+           "at": 12,
+           "gives": "YOULL",
+           "note": "you'll is taken as its five letters, without the apostrophe"
+          },
+          {
+           "gives": "O"
+          }
+         ]
+        },
+        {
+         "words": "fur",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "gives": "E",
+       "note": "this clue is in the preamble's Eccentric English, so an E is entered that the wordplay ignores"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "You will be sad to throw out a shabby mink coat.",
+     "walkthrough": "'Old fur' looks like one garment, but only the first word of it is thrown out.",
+     "definitionFit": "To rue something is to regret it, so the adverb means in a regretful way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -573,6 +2219,67 @@
    "clue": {
     "text": "Old ruins show hint of collapse in gaps between mullions",
     "enumeration": "6"
+   },
+   "solution": "DECAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old ruins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gaps between mullions",
+       "at": 35,
+       "gives": "DAYS",
+       "note": "a day is an architect's word for one of the openings between the mullions of a window"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "gives": "E",
+         "note": "this clue is in the preamble's Eccentric English, so an E is entered that the wordplay ignores"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "show hint of",
+           "at": 10,
+           "note": "a hint of a word is just a trace of it, here its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "collapse",
+           "at": 23
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The windows of an ancient abbey are beginning to give way.",
+     "walkthrough": "Mullions are the upright bars dividing a window, and the openings they leave have a name of their own.",
+     "definitionFit": "As a plural noun the word is an obsolete term for ruins, which is why the clue adds 'old'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Old"
+    }
    }
   },
   {
@@ -587,6 +2294,27 @@
     "text": "Theme 2, variation A",
     "enumeration": "5",
     "printedTwice": true
+   },
+   "solution": "GRAND",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation A",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants another way of expressing it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation A gives other ways of expressing that number.",
+     "definitionFit": "In slang this is a thousand pounds or dollars, so it is one way of expressing the theme number, 1000."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -600,6 +2328,42 @@
    "clue": {
     "text": "Trounce former lightweight",
     "enumeration": "5"
+   },
+   "solution": "MERIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trounce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "former lightweight",
+         "at": 8,
+         "gives": "MERLI",
+         "note": "MERLI runs across the join of the two words; the preamble says such clues hide a mixture of the answer's letters"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Somebody gives a retired boxer a sound beating.",
+     "walkthrough": "An 'anagrams and assorted letters' clue: the preamble says the definition is itself scrambled, and 'Trounce' has to be rearranged first.",
+     "definitionFit": "Rearranged as the preamble directs, 'Trounce' becomes COUNTER, a piece used in the old board game of merels, or nine men's morris."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trounce"
+    }
    }
   },
   {
@@ -613,6 +2377,36 @@
    "clue": {
     "text": "Theme 1, variation A",
     "enumeration": "4"
+   },
+   "solution": "DAZE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variation A",
+       "at": 9,
+       "note": "a variation is a changed version, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Theme 1",
+       "at": 0,
+       "gives": "AZED",
+       "note": "the first theme is Azed, the crossword setter of The Observer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A concert programme lists a tune and the first of the versions a composer made from it.",
+     "walkthrough": "The first theme is AZED, the crossword setter of The Observer. Variation A simply rearranges those four letters.",
+     "definitionFit": "This word, meaning to stun or bewilder, is an anagram of AZED, which is what variation A calls for."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -626,6 +2420,52 @@
    "clue": {
     "text": "Beat rice pudding",
     "enumeration": "4"
+   },
+   "solution": "DOGE",
+   "wordplaySource": "20-across",
+   "definitionSource": "4-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magistrate abroad",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "track",
+       "at": 24,
+       "gives": "DOG",
+       "note": "to dog someone is to track or follow them closely"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "close to",
+         "at": 30,
+         "note": "the close of a word is its end, so its final letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Knightsbridge",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody whisks up a milky dessert.",
+     "walkthrough": "A zigzag clue: the definition is printed at 4 down and the wordplay at 20 across, where 'track' is a verb and nothing to do with railways.",
+     "definitionFit": "This was the title of the chief magistrate of the old republics of Venice and Genoa."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -640,6 +2480,27 @@
     "text": "Theme 2, variation B",
     "enumeration": "4",
     "printedTwice": true
+   },
+   "solution": "NOON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation B",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants something that its Roman numeral abbreviates"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation B writes it as M, the Roman numeral, and asks for something M stands for.",
+     "definitionFit": "M can stand for this time of day, from the Latin meridies, and variation B of 1000 wants an expansion of the letter M."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -654,6 +2515,27 @@
     "text": "Theme 2, variation A",
     "enumeration": "3",
     "printedTwice": true
+   },
+   "solution": "CHI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theme 2, variation A",
+       "at": 0,
+       "note": "the second theme is a number; this variation wants another way of expressing it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The second theme is the number 1000. Variation A gives other ways of expressing that number.",
+     "definitionFit": "In the Attic numerals of ancient Greece this letter, the first of the Greek word for a thousand, stood for the theme number, 1000."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -667,6 +2549,38 @@
    "clue": {
     "text": "It might control diverse operations, air defence",
     "enumeration": "3"
+   },
+   "solution": "ADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might control diverse operations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "air defence",
+       "at": 37,
+       "gives": "AD"
+      },
+      {
+       "gives": "A",
+       "note": "the preamble has a repeated letter ignored in the wordplay, so this second A has no clue word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military headquarters could direct various missions, including protection from bombers.",
+     "walkthrough": "The 'operations' look military but are a computer's.",
+     "definitionFit": "This is a programming language, named after Lady Lovelace and used in systems that control many processes at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operations"
+    }
    }
   }
  ]
