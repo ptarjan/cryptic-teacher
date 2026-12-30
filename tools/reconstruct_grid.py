@@ -121,7 +121,7 @@ from pathlib import Path
 import annex
 import groups
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
-from grid_lights import alone, light_cells  # noqa: F401 (alone is for this module's callers)
+from grid_lights import light_cells
 
 WHITE, BLACK = True, False
 

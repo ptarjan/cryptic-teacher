@@ -114,7 +114,7 @@ def lights_named(rows, numbers, unnumbered=(), clued=()):
     An undeclared run of two squares with no printed number is no light (Listener 113) and has no line here. `clued`: the ids
     the typed clues are under. Where they are all of one way, the runs of the other are named by no number and are no
     lights here (the rows of Listener 1065, clued by its columns alone); whether the page says so is asked of its
-    preamble (file_typed_pages.silent_way). A clue's number may stand in a part of one square (reconstruct_grid.alone): an answer in two
+    preamble (file_typed_pages.silent_way). A clue's number may stand in a part of one square (grid_lights.alone): an answer in two
     parts, the first of one letter (Listener 2123)."""
     import reconstruct_grid as rg
     out, left = {}, set(unnumbered)

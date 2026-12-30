@@ -85,6 +85,7 @@ import dashes
 import drawn_art
 import enumeration
 import file_held_copies as held_copies
+import grid_lights
 import lettered
 import preamble_grants
 import puzzle_integrity
@@ -170,8 +171,7 @@ def notation(text, verse):
 
 def starts_at(rows, square, way):
     """The number the grid `rows` gives the light that runs `way` from `square` (x, y), or None."""
-    import reconstruct_grid
-    return next((n for (n, d), cells in reconstruct_grid.light_cells(rows).items()
+    return next((n for (n, d), cells in grid_lights.light_cells(rows).items()
                  if d == way and cells[0] == (square[1], square[0])), None)
 
 
@@ -200,13 +200,12 @@ def lettered_lights(rows, numbers, lone=False):
     """{(the letter that names it, way): (our number for it, its length)} of the lights of a typed grid whose squares print
     letters; {} for a page with none. `lone`: with each lettered square shut on both sides of a way, which a clue may make a
     light of that square alone."""
-    import reconstruct_grid
     if not rows or not any(isinstance(n, str) for n in (numbers or {}).values()):
         return {}
     names = lettered.print_labels(rows, numbers)
     at = lettered.numbers(names)
-    runs = [(way, cells) for (_, way), cells in reconstruct_grid.light_cells(rows).items()]
-    runs += [(way, [cell]) for cell in numbers for way in WAYS.values() if lone and reconstruct_grid.alone(rows, *cell, way)]
+    runs = [(way, cells) for (_, way), cells in grid_lights.light_cells(rows).items()]
+    runs += [(way, [cell]) for cell in numbers for way in WAYS.values() if lone and grid_lights.alone(rows, *cell, way)]
     return {(name, way): (at[cells[0]], len(cells)) for way, cells in runs if (name := lettered.name_of(names, *cells[0], way))}
 
 
