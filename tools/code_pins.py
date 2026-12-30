@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The count of a wrongly numbered clue (preamble_grants.clue_fits, lengths_wrong): asked only of a puzzle with a
+    # `clueElsewhere` grant, for its sources or a fill. So no read or join changes. The keys named are those the results stand
+    # under.
+    "144ffc7e316f621d": "3250fde53228822d",  # the readKey: laptop_ocr.read_key, warm_first
+    "347722637169bc3f": "45bce3c28d55f458",  # file_gale_listener's join_key
     # Messages a grant quotes on an open grid (hidden_messages.quoted_line_problems, through puzzle_integrity.check_loose): asked
     # only of a puzzle with `openGrid`, which only typed pages file. So no read or join changes. The keys named are those the
     # results stand under.

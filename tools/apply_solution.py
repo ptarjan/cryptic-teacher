@@ -1141,6 +1141,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
     # of their numbers, with its letter count, and no two answers take the same clue.
     moved, homes = preamble_grants.misnumbered(puzzle), {}
+    wrong_lengths = bool(moved) and preamble_grants.lengths_wrong(puzzle)
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # A person read in the preamble that the clues' definitions are swapped in pairs (Listener 3886): none is in its own clue.
     traded, printed_in = preamble_grants.swapped(puzzle), {}
@@ -1165,7 +1166,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             continue
         if eid in moved:
             printed = {i: _fold(LINKED_PREFIX.sub("", x["clue"].get("text", ""))) for i, x in moved.items()
-                       if preamble_grants.clue_fits(entry, x, froms.get(eid))}
+                       if preamble_grants.clue_fits(entry, x, froms.get(eid), wrong_lengths)}
             held = {i: [m.start() for m in re.finditer(re.escape(d), t)] for i, t in printed.items() if d in t}
             homes[eid] = {i for i, spots in held.items()
                           if definition_anywhere(puzzle, eid)
@@ -1174,7 +1175,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 del homes[eid]
                 problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
                                 + (f"at an end of the clue it is in ({', '.join(sorted(held))}): state all of it, or reparse"
-                                   if held else "words of any clue of its letter count that the preamble says is "
+                                   if held else f"words of any clue of {'another' if wrong_lengths else 'its'} letter count that the preamble says is "
                                    "wrongly numbered; give them verbatim"))
             continue
         if eid in traded:

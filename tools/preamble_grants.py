@@ -377,11 +377,25 @@ def misnumbered(puzzle):
     return {entry_id(e): e for e in (puzzle or {}).get("entries") or [] if allows(puzzle, CLUE_ELSEWHERE, entry_id(e))}
 
 
-def clue_fits(entry, source, whole=None):
+#: "In group B, clues appear at the wrong number, and with the wrong entry length" (Listener 4078): a wrongly numbered clue prints the
+#: count of the light it stands at, not of its answer's.
+WRONG_LENGTH = re.compile(r"\bclues?\b[^.;]*\bwrong\s+(?:entry\s+|answer\s+|word\s+)?(?:lengths?|enumerations?|letter[- ]counts?)\b", re.I)
+
+
+def lengths_wrong(puzzle):
+    """Whether the preamble says that the clues printed at the wrong number print the wrong length too (WRONG_LENGTH)."""
+    return bool(WRONG_LENGTH.search(stated(puzzle or {})))
+
+
+def clue_fits(entry, source, whole=None, wrong=False):
     """Whether the letter count printed with `source`'s clue can be `entry`'s: a clue printed at the wrong number keeps
     its own count. True where none is printed, or the entry is linked or altered (its count is not its light's). `whole`:
-    the answer a fill says the entry was altered from, before the file holds the alteration: the count is then its own."""
+    the answer a fill says the entry was altered from, before the file holds the alteration: the count is then its own.
+    `wrong` (lengths_wrong): the count is said to be wrong, so it fits only an answer of another length."""
     count = sum(int(n) for n in re.findall(r"\d+", str((source.get("clue") or {}).get("enumeration") or "")))
+    if wrong:
+        own = len(whole or (entry.get("alteration") or {}).get("from") or "") or entry.get("length")
+        return not count or bool(entry.get("group")) or count != own
     if whole:
         return not count or bool(entry.get("group")) or count == len(whole)
     return not count or bool(entry.get("group") or entry.get("alteration")) or count == entry.get("length", count)
@@ -390,12 +404,12 @@ def clue_fits(entry, source, whole=None):
 def clue_source_problems(puzzle):
     """[(entry id, what is wrong)] for the entries whose whole clue is filed as printed at another number
     (annotation.whole_source): only where the preamble grants clueElsewhere, from one clue it covers to another,
-    with that clue's own letter count, and each printed clue solved to one answer only (an annotated entry with no
+    with that clue's own letter count (or another, where the preamble says the lengths are wrong too), and each printed clue solved to one answer only (an annotated entry with no
     source uses its own)."""
     import annotation
     ids = {entry_id(e): e for e in puzzle.get("entries") or []}
     sources = {i: s for i, e in ids.items() if (s := annotation.whole_source(e))}
-    out, covered = [], misnumbered(puzzle) if sources else {}
+    out, covered, wrong = [], misnumbered(puzzle) if sources else {}, lengths_wrong(puzzle)
     used = {i: i for i, e in ids.items() if sources and e.get("annotation") and not e.get("wordplaySource")}
     for i, src in sources.items():
         says = "wordplaySource and definitionSource both name " + repr(src)
@@ -410,8 +424,10 @@ def clue_source_problems(puzzle):
             out.append((i, f"{says}, whose clue the preamble does not say is wrongly numbered"))
         elif not (ids[src].get("clue") or {}).get("text"):
             out.append((i, f"{says}, which has no clue words"))
-        elif not clue_fits(ids[i], ids[src]):
-            out.append((i, f"{says}, whose clue is for ({ids[src]['clue']['enumeration']}), not {ids[i].get('length')} letters"))
+        elif not clue_fits(ids[i], ids[src], wrong=wrong):
+            out.append((i, f"{says}, whose clue is for ({ids[src]['clue']['enumeration']}), " + (
+                "this entry's own length, and the preamble says such a clue prints the wrong one" if wrong else
+                f"not {ids[i].get('length')} letters")))
         elif src in used:
             out.append((i, f"{says}, whose clue is also {used[src]}'s: each printed clue is one answer's"))
         used.setdefault(src, i)
