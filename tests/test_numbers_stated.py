@@ -83,6 +83,9 @@ try:
             p = {**copy.deepcopy(fixture), "id": pid, "number": int(pid.split("-")[1]), "preamble": preamble}
             p["entries"] = [{k: v for k, v in e.items() if k not in ("solution", "annotation")} for e in p["entries"]]
             p["solutions"] = {"origin": "unsolved"}
+            if pid.startswith("listener"):
+                p["source"] = {"publisher": "Listener", "url": "https://go.gale.com/ps/retrieve.do", "retrievedFrom": "newspaper",
+                               "acquiredBy": "tools/file_gale_listener.py", "acquiredOn": "2026-12-29", "gridOrigin": "published"}
             return puzzle_write.prepared(Path(tmp) / f"{pid}.json", p)
 
         check("the writer files the flag from the preamble", written(YES[0]).get("numeric") is True)
