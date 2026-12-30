@@ -319,6 +319,21 @@ def line_lights(puzzle):
     return out
 
 
+def joined_lines(puzzle, word_of):
+    """The clue lines that each hold a part of one light: a light names two or more lines no other light
+    names, and their solutions, joined in `clue.lines` order, are its word (`word_of(entry)`, before any
+    alteration). A chain's lines are chain_faults'."""
+    items, named, out = puzzle.get("offGrid") or [], line_lights(puzzle), set()
+    for e in puzzle.get("entries") or []:
+        lines = (e.get("clue") or {}).get("lines") or []
+        if "chain" in e or len(lines) < 2 or any(not 1 <= k <= len(items) or len(named[k]) > 1 for k in lines):
+            continue
+        parts = [items[k - 1].get("solution") for k in lines]
+        if all(parts) and "".join(parts) == word_of(e):
+            out.update(lines)
+    return out
+
+
 def line_name(puzzle, k):
     """What the paper calls clue line k: its `label`, else its place in the list."""
     item = puzzle["offGrid"][k - 1]

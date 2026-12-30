@@ -209,6 +209,9 @@ Where the page prints some clues with no number among its numbered ones, each un
 numbered clues stay on their lights and each unnumbered one is an item whose `after: "4-across"` is the clue it stands
 under: the app lists it there. A reader types it `- <4-across> the clue (5)` in the page's `.loose` file.
 
+A light whose `clue.lines` name two or more lines that no other light names may hold their answers joined in that
+order, before any alteration (Listener 3509): each line's `solution` is its own part.
+
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
 is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many

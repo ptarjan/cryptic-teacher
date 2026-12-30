@@ -1756,6 +1756,8 @@ def loose_faults(puzzle):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
     if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or ""):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
+    joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
+                                 or e.get("solution"))
     for k in sorted(set(named) | set(range(1, len(items) + 1))):
         lights = named.get(k, [])
         by = ", ".join(entry_id(e) for e in lights)
@@ -1782,7 +1784,7 @@ def loose_faults(puzzle):
         if solved and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
-        if not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')
+        if k in joined or not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')
             continue
         # The file does not say which of two lights comes first.
         orders = permutations(words) if len(words) < 7 else [words]

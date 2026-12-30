@@ -1737,7 +1737,11 @@ def loose_fill(puzzle, fill):
     if odd := [entry_id(e) for e in puzzle["entries"] if any(type(k) is not int for k in e["clue"].get("lines") or [])]:
         return puzzle, [f"{', '.join(odd)}: \"line\" is a clue line's place in the list, a number, or a list of them"]
     lights = groups.line_lights(filled)
+    joined = groups.joined_lines(filled, lambda e: as_held(puzzle, (e.get("alteration") or {}).get("from")
+                                                          or e.get("solution") or ""))
     for cid, item in groups.off_grid(filled):
+        if cid not in fill and int(cid.split("-")[0]) in joined:
+            continue  # its part of a light, already filed
         # a chain does not say where one of its words ends, so its lines' answers come from the fill
         mine = [e for e in lights.get(int(cid.split("-")[0])) or [] if "chain" not in e]
         words = [as_held(puzzle, (e.get("alteration") or {}).get("from") or e.get("solution") or "") for e in mine]
