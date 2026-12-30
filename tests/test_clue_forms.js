@@ -120,6 +120,9 @@ main(async () => {
     && figureKeys().join() === "figure1.0.1-offgrid", "a diagram to fill stands beside the grid and takes letters: " + beside);
   check(/class="fig-square thick-r"><small>1<\/small>C</.test(beside) && /<i><\/i>A</.test(beside) && /fig-square black"><\/span>/.test(beside),
     "with its number, bar, circle and black square");
+  open({ ...PUZZLE, figures: [{ kind: "diagram", rows: [["-", ""], ["", ""]], bars: ["+.", ".."] }] });
+  check(/class="fig-gap thick-r thick-b"><\/span>/.test(element("figures").innerHTML), "a thick line on the outline is drawn where there is no square");
+  open({ ...PUZZLE, preamble: "As here: or thus: go", figures: [{ ...small, name: "SECOND", fill: true }, { ...small, after: "here:" }, sketch] });
   const within = preambleHTML(S.P, preambleFigures());
   check(/^As here:<div class="fig-row"><figure class="fig diagram">.*<\/figure><\/div>or thus:<div class="fig-row"><figure class="fig sketch">.*<\/figure><\/div>go$/.test(within) && !/<input/.test(within),
     "examples stand after their words of the preamble, with nothing to fill: " + within);

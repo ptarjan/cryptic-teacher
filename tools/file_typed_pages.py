@@ -6522,13 +6522,26 @@ def unlike_typed(typed, lines):
     return sorted((a - b) + (b - a))
 
 
+def own_numbers(lines):
+    """Whether the .loose `lines` fall into more than one titled group, each numbered from 1 up in order: the numbers are
+    then the list's own, as none of them can stand for one square of the grid."""
+    groups = []
+    for item in lines:
+        if "heading" in item or not groups:
+            groups.append([])
+        groups[-1].append(item.get("label"))
+    return len(groups) > 1 and all("heading" in item for item in lines[:1]) and all(
+        labels == [str(n) for n in range(1, len(labels) + 1)] for labels in groups)
+
+
 def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
     printed once in the grid, and each number has a clue; or the page prints no number, or two that are no clue's (a
     `string`), and names no clue. `loose`, the readers' .loose lines, stand for `clues` on a page that prints titles over
     parts of its list. Of those, and with no way said, a list may have no number beside one that has (the "Three-letter
-    words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902)."""
+    words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902). So may
+    each of the titled groups of a list that takes a line either way (the four of 1768, each numbered 1 to 16)."""
     import open_grid
     words, way = told
     if " ".join(words.split()) not in " ".join((preamble or "").split()):
@@ -6556,6 +6569,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
             named -= {None}
         elif None in named:
             named = {None}
+    if way == "either" and not printed and own_numbers(lines):
+        named = {None}
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
     # its discs, typed as rows: open_grid.faults holds them to it
     bare = way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)

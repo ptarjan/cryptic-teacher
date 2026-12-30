@@ -336,7 +336,8 @@ whose diagram prints no number, and whose answers run across or down for the sol
 and a solved line reads along a row or down a column. Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. `{"way": "either"}` is the
 same diagram with a list that has neither heading (Listener 3482), each line reading along a row or down a column; where its
-clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order.
+clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order. Where the list is in
+titled groups, each numbered from 1 up (Listener 1768), those numbers are the list's own and the diagram prints none.
 `{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042): a line
 reads anywhere along either string, and `squareLabels` holds the numbers printed at the string's two ends, which are no
 clue's. `{"way": "cyclic"}` (Listener 1774, 1931, 2069): each row and each column is a ring of three words, clued under the letter
@@ -1225,7 +1226,7 @@ tree.
   4267), each with the sharp (`#`), flat (`b`) or natural (`n`) printed before it and its octave (middle C is `C4`).
   `{"kind": "diagram", "name": "EXAMPLE", "rows": [["C", "A", "#"], ["", "", "-"]], "numbers": [["1", "", ""], ["", "", ""]], "bars":
   [".r.", "..."], "circled": [[1, 0]], "shaded": [[0, 1]]}` is a small grid the page prints: `"#"` a black square, `"-"` none, `numbers` the
-  small ones in the corners, `bars` as the grid's, `circled` and `shaded` squares by column and row from 0, and `edges` as a code's. With
+  small ones in the corners, `bars` as the grid's (one on the shape's outline may be the absent square's beside it), `circled` and `shaded` squares by column and row from 0, and `edges` as a code's. With
   `fill: true` its empty squares are the solver's to write in (Listener 2999's second diagram); without, it is an example (Listener 1615).
   A second diagram that the page's own numbered clues fill is no figure: both are one grid of `numberedParts`.
   `{"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": true, "arrow": true}], "circles": [[2, 1.5, 0.5]],

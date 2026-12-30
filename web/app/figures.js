@@ -95,10 +95,12 @@ import { refreshGrid } from "./grid.js";
 
   // A square of a `diagram`: its number, its bars, a circle, and what is printed in it or room to write.
   function diagramSquare(fig, f, text, x, y) {
-    if (text === "-") return "<span></span>";
     const has = (list) => (list || []).some(([a, b]) => a === x && b === y), bar = (fig.bars && fig.bars[y][x]) || ".";
+    const thick = [/[r+]/.test(bar) && "thick-r", /[b+]/.test(bar) && "thick-b"];
+    // Where there is no square there may still be a thick line, on the outline of the one next to it.
+    if (text === "-") return `<span class="${["fig-gap", ...thick].filter(Boolean).join(" ")}"></span>`;
     const number = fig.numbers && fig.numbers[y][x];
-    const cls = ["fig-square", text === "#" && "black", has(fig.shaded) && "shaded", /[r+]/.test(bar) && "thick-r", /[b+]/.test(bar) && "thick-b"].filter(Boolean);
+    const cls = ["fig-square", text === "#" && "black", has(fig.shaded) && "shaded", ...thick].filter(Boolean);
     return `<span class="${cls.join(" ")}">` + (number ? `<small>${esc(number)}</small>` : "") + (has(fig.circled) ? "<i></i>" : "")
       + (text === "#" ? "" : text || !fig.fill ? esc(text) : `<input data-square="${squareId(f, x, y)}" maxlength="${SQUARE_MAX}" autocomplete="off" `
         + `autocapitalize="characters" spellcheck="false" aria-label="${esc([fig.name, number, `row ${y + 1}, column ${x + 1}`].filter(Boolean).join(", "))}">`)

@@ -180,6 +180,19 @@ def test_a_page_with_no_number_names_no_clue_and_may_leave_the_way_open():
         ["..", ".."], {(0, 0): 1}, {"unnumbered-1": ("One", "2")}, "Solvers must deduce the rule.", told)[1]
 
 
+def test_each_titled_group_of_a_list_may_have_numbers_of_its_own_where_the_grid_prints_none():
+    def filed(*labels):
+        lines = [{**({"heading": f"Group {i}"} if i % 2 else {}), "label": n, "clue": {"text": f"Clue {i}"}}
+                 for i, n in enumerate(labels, 1)]
+        clues = {f"unnumbered-{i}": (f"Clue {i}", None) for i in range(1, len(labels) + 1)}
+        return lines, typed.open_puzzle(["...", "..."], {}, clues, "Shapes must be found.", ("must be found", "either"), [lines, lines])
+
+    lines, (body, why) = filed("1", "2", "1", "2")
+    assert why is None and body["offGrid"] == lines and open_grid.faults({"dimensions": {"cols": 3, "rows": 2}, **body}) == []
+    for labels in (("1", "2"), ("1", "2", "3", "4"), ("1", "2", "1", "3")):  # one group, numbers that run on, one left out
+        assert "not one printed number" in filed(*labels)[1][1], labels
+
+
 def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column():
     body, why = typed.open_puzzle(["...", "..."], {(0, 0): 1, (1, 2): 2}, {"unnumbered-1": ("A", None), "unnumbered-2": (
         "B", None)}, "Each row is joined to the next.", ("joined to the next", "string"))
