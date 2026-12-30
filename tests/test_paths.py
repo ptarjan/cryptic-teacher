@@ -254,6 +254,21 @@ check("lists by row and column file",
       and len(body["unclued"]) == 2 and paths({"id": "named-1", **body}) == [])
 check("a list off the axes holds", "no list" in named_page(*LETTERED, ["1 a-d", "a 2, 1", "2 b-c"])[1])
 check("a list with no head before it holds", "no list" in named_page(*LETTERED, ["a-c", "a 2, 1", "2 b-c"])[1])
+PAIRED = [["Aa", "Ba", "Ca"], ["Ab", "Bb", ""]], (["A", "B", "C"], ["a", "b"])
+
+
+def paired_page(*texts, labels=("1", "*2")):
+    page = {"clues": {str(i): {"clue": t} for i, t in enumerate(texts, 1)}, "labels": {str(i): v for i, v in enumerate(labels, 1)},
+            "diagram": {"rows": 2, "columns": 3, "highest_number": None}}
+    return file_typed_pages.listed_puzzle({"one": page, "two": page}, [],
+                                          named={"names": PAIRED[0], "axes": PAIRED[1], "unclued": False})
+
+
+body, why = paired_page("CaAaBb Trifle", "BaAb Box with a lid")
+check("squares named with nothing between them open the clue, and a star by its number stays", why is None
+      and [(e["route"], e["clue"]["text"]) for e in body["entries"]] == [("Ca-Aa-Bb", "Trifle"), ("Ba-Ab", "* Box with a lid")]
+      and paths({"id": "named-2", **body}) == [], str(why))
+check("a name the grid has not holds the page", "no list" in paired_page("CbAaBb Trifle", "BaAb Box")[1])
 CODED = [["0X", "1X", "2X"], ["00", "10", "20"]], (["0", "1", "2"], ["X", "0"])
 body, why = named_page(*CODED, ["A 0X, 1X, 2X", "B 20, 10", "C 00, 0X"])
 check("squares named by two figures file",

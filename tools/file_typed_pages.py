@@ -5642,6 +5642,16 @@ def seen_names(path=NAMES_SEEN):
     return out
 
 
+def run_together(text, where):
+    """("Fe-Ad-Mj", the clue's words) of a clue that opens with its squares' names and nothing between them ("FeAdMj Trifle
+    foolishly"), `where` holding every name of the grid; ("", `text`) where it does not."""
+    opened = re.match(r"\s*(\S+)\s+(?=\S)", text or "")
+    names = re.findall("|".join(sorted(map(re.escape, where), key=len, reverse=True)), opened[1]) if opened else []
+    if len(names) < 2 or "".join(names) != opened[1]:
+        return "", text
+    return "-".join(names), text[opened.end():]
+
+
 def axis_list(label, head, axes):
     """(the names of the squares, the head) of a light a page places by a row or a column and the squares along it: "a 10,
     1, 3", "4 a-c", and "f-h" after it, which is on the same row, `head`; ([], head) where `label` is no such list."""
@@ -5894,12 +5904,16 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
             if axes:
                 squares, head = axis_list(labels.get(k.lower()), head, named["axes"])
                 squares, words, count = "-".join(squares), clue.get("clue") or "", clue.get("enum")
+                if not squares:
+                    squares, words = run_together(words, where)
             else:
                 squares, words, count = listed_light(clue, labels.get(k.lower()))
             if eye := seen.get(k.lower()):
                 # a row that gives the clue gives its count too, none where the page prints none
                 squares = eye[0]
                 words, count = (eye[1], eye[2]) if eye[1] else (words, eye[2] or count)
+            if starred := re.match(r"\s*([*†‡§¶])", labels.get(k.lower()) or ""):  # by the number, for the preamble's "asterisked"
+                words = f"{starred[1]} {words}"
             # the letter in the case the page prints it, where a reader's label carries it
             if m := re.match(r"\s*\(?([A-Za-z])(?![A-Za-z])", labels.get(k.lower()) or ""):
                 names[k.lower()] = m[1]
