@@ -34,6 +34,8 @@ What is refused (see `verdict`):
   - a walk of the media disk (the local config's media_root): find, bfs, fd, du,
     tree, ls -R, grep -r, rg over a folder, or a shell glob with a wildcard in a
     folder part (see `media_verdict`). `media_manifest.py where` answers instead.
+  - on the same machine, the same walks (and `git grep`) over the whole puzzle corpus: a checkout's root,
+    puzzles/, clues_only/ or a whole paper (see `corpus_verdict`).
 A command is split where the shell would split it (`_parse`): quoted text is
 data to the programs in DATA_PROGRAMS, and is split as if bare for any other,
 since it may run it. A command that will not parse is split at every operator.
@@ -61,6 +63,12 @@ MEDIA_REASON = ("%s walks the media disk, a spinning drive that is never searche
                 "edition's folder: `python3 tools/media_manifest.py where 'listener_1959-09-17*'` (a glob on the item, "
                 "the edition dir or item/dir), then ls that one folder or Read one named file. Nothing in this command "
                 "ran. Blocked by tools/local_guard.py.")
+
+CORPUS_REASON = ("%s walks the whole puzzle corpus (hundreds of thousands of files), which runs for minutes and "
+                 "starves the disk. Search named paths instead: `git grep PATTERN -- tools web tests docs`. A puzzle's "
+                 "file is puzzles/<paper>/<year>/<id>.json: `python3 tools/puzzle_paths.py <id>` prints it, and in a "
+                 "tree without it `python3 tools/tree_puzzles.py <id>` adds it. Nothing in this command ran. Blocked "
+                 "by tools/local_guard.py.")
 
 # Scripts that are heavy however they are called (--help is always fine).
 HEAVY = {
@@ -252,57 +260,92 @@ TO_MASK, UNMASK = str.maketrans(WILD, MASK), str.maketrans(MASK, WILD)
 FILE_NAME = re.compile(r"\.[A-Za-z][A-Za-z0-9]{0,5}$")
 
 
-def _media_walk(argv, cwd, root):
-    """Why the simple command `argv` (quoted wildcards masked), run in `cwd`, walks the disk at `root`, or None."""
-    def full(word):
-        return os.path.normpath(os.path.join(cwd, os.path.expanduser(word)))
+#: Per walking program: the short letters and long options whose next word is a value, not a path.
+VALUED = {
+    "grep": ("efmABCdD", {"--regexp", "--file", "--max-count", "--include", "--exclude", "--exclude-dir",
+                          "--after-context", "--before-context", "--context"}),
+    "rg": ("efgtTmMABCdEjr", {"--regexp", "--file", "--glob", "--iglob", "--type", "--type-not", "--max-count",
+                              "--max-depth", "--maxdepth", "--after-context", "--before-context", "--context",
+                              "--max-columns", "--max-filesize", "--threads", "--sort", "--sortr", "--color"}),
+    "fd": ("etdEcjoS", {"--extension", "--type", "--max-depth", "--exclude", "--search-path", "--base-directory"}),
+    "du": ("dtB", {"--max-depth", "--threshold", "--block-size", "--exclude"}),
+    "tree": ("LIPo", set()),
+    "ls": ("IwT", set()),
+}
+VALUED.update(egrep=VALUED["grep"], fgrep=VALUED["grep"], fdfind=VALUED["fd"])
+#: Per walking program, the options that bound how deep it goes (du's --max-depth bounds only what it prints).
+DEPTH_OPTS = {"find": ("-maxdepth",), "bfs": ("-maxdepth",), "rg": ("-d", "--max-depth", "--maxdepth"),
+              "fd": ("-d", "--max-depth"), "fdfind": ("-d", "--max-depth"), "tree": ("-L",)}
+REDIRECT = re.compile(r"^(\d*|&)(<<<|<<|>>|[<>])&?")
 
-    def on_disk(path):
-        return path == root or path.startswith(root + os.sep)
 
-    def reaches(path):  # a walk from here goes over the disk
-        return on_disk(path) or root.startswith(path.rstrip(os.sep) + os.sep)
-
-    for word in argv:
-        path = full(word)
-        if on_disk(path) and any(c in part for part in path.split(os.sep)[:-1] for c in WILD):
-            return f"the glob `{word.translate(UNMASK)}`"
-    prog, rest = os.path.basename(argv[0]), [a.translate(UNMASK) for a in argv[1:]]
-    named = [a for a in rest if not a.startswith("-") and not re.match(r"^\d*[<>]", a)]
+def _walk(argv, fed=False):
+    """(program, arguments, folders it walks, depth bound or None) of the simple command `argv` (quoted
+    wildcards masked, and left masked in the folders), or None if it walks nothing. `fed`: stdin is a pipe."""
+    words, i = [], 1
+    while i < len(argv):
+        m = REDIRECT.match(argv[i])
+        if m:
+            fed = fed or "<" in m.group()
+            i += 1 if argv[i][m.end():] else 2
+        else:
+            words.append(argv[i])
+            i += 1
+    prog, rest = os.path.basename(argv[0]), [a.translate(UNMASK) for a in words]
+    letters, longs = VALUED.get(prog, ("", set()))
+    named, value = [], False
+    for word, a in zip(words, rest):
+        if value:
+            value = False
+        elif a.startswith("-") and len(a) > 1:
+            value = a in longs or a[1] != "-" and next(
+                (n == len(a) - 2 for n, c in enumerate(a[1:]) if c in letters), False)
+        else:
+            named.append(word)
     short = "".join(a[1:] for a in rest if re.match(r"^-[A-Za-z]+$", a))
+    depth = None
+    for n, a in enumerate(rest):
+        for opt in DEPTH_OPTS.get(prog, ()):
+            got = rest[n + 1:n + 2] if a == opt else [a[len(opt):].lstrip("=")] if a.startswith(opt) else []
+            if got and got[0].isdigit():
+                depth = int(got[0])
     if prog in ("find", "bfs"):
-        args = [a for a in rest if a not in ("-H", "-L", "-P")]
-        end = next((i for i, a in enumerate(args) if a[:1] in ("-", "(", "!")), len(args))
+        args = [w for w in words if w not in ("-H", "-L", "-P")]
+        end = next((n for n, w in enumerate(args) if w[:1] in ("-", "(", "!")), len(args))
         paths = args[:end] or ["."]
     elif prog in ("du", "tree") or prog == "ls" and ("R" in short or "--recursive" in rest):
         paths = named or ["."]
     elif prog in ("fd", "fdfind"):
-        paths = named[1:] or ["."]
-        paths += [a.split("=", 1)[1] for a in rest if a.startswith(("--search-path=", "--base-directory="))]
+        paths = named[1:] + [a.split("=", 1)[1] for a in rest if a.startswith(("--search-path=", "--base-directory="))]
+        paths += [rest[n + 1] for n, a in enumerate(rest[:-1]) if a in ("--search-path", "--base-directory")]
+        paths = paths or ["."]
     elif prog == "rg" or prog in ("grep", "egrep", "fgrep") and (
             re.search("[rR]", short) or {"--recursive", "--dereference-recursive", "--directories=recurse"} & set(rest)):
-        given = any(a in ("-e", "-f", "--files") or a.startswith(("--regexp", "--file=")) for a in rest)
-        paths = (named if given else named[1:]) or ["."]
+        if {"--help", "--version", "--type-list"} & set(rest):
+            return None
+        given = any(a == "--files" or a.startswith(("--regexp", "--file=")) or re.match(r"^-[A-Za-z]*[ef]", a)
+                    for a in rest)
+        paths = named if given else named[1:]
+        if not paths and not (prog == "rg" and fed and "--files" not in rest):
+            paths = ["."]
         if prog == "rg":
-            paths = [p for p in paths if not FILE_NAME.search(os.path.basename(full(p)))]
+            paths = [p for p in paths if not FILE_NAME.search(os.path.basename(p.translate(UNMASK)))]
     else:
         return None
-    if any(reaches(full(p)) for p in paths):
-        return f"`{' '.join([prog, *rest])[:200]}`"
-    return None
+    return prog, rest, paths, depth
 
 
-def media_verdict(command, cwd, depth=0):
-    """Why `command`, run in `cwd`, would walk the media disk, or None. No disk is touched to judge it."""
-    root = local_config.get("media_root").rstrip("/")
-    if root in ("", local_config.DEFAULTS["media_root"]) or depth > 4:
-        return None  # no media disk set on this machine
-    root = os.path.normpath(os.path.expanduser(root))
+def _walked(command, cwd, judge, depth=0):
+    """The first answer `judge(argv, cwd, fed)` gives for a simple command of `command`, run in `cwd`: argv with
+    quoted wildcards masked, the folder it is in after any `cd`, and whether a pipe feeds it."""
+    if depth > 4:
+        return None
     try:
-        parts = [(s.text, s.subs, s.bodies) for s in _parse(command)[0]]
+        parts = [(s.text, s.subs, s.bodies, s.piped) for s in _parse(command)[0]]
     except (ValueError, RecursionError):
-        parts = [(s, [], []) for s in SPLIT.split(command)]
-    for text, subs, bodies in parts:
+        parts = [(s, [], [], False) for s in SPLIT.split(command)]
+    fed = False
+    for text, subs, bodies, piped in parts:
         masked = QUOTED.sub(lambda m: m.group().translate(TO_MASK), text)
         argv = _tokens(masked.strip().lstrip("({ "))
         while argv and argv[0] in LEADS:
@@ -320,13 +363,150 @@ def media_verdict(command, cwd, depth=0):
         elif prog == "ssh":  # the far command: one quoted word, or the words after the host
             inner += [a for a in argv[1:] if " " in a] + [" ".join(argv[2:])]
         for body in inner:
-            if why := media_verdict(body.translate(UNMASK), cwd, depth + 1):
+            if why := _walked(body.translate(UNMASK), cwd, judge, depth + 1):
                 return why
         if prog == "cd" and argv[1:]:
             cwd = os.path.join(cwd, os.path.expanduser(argv[-1].translate(UNMASK)))
-        elif argv and (why := _media_walk(argv, cwd, root)):
+        elif argv and (why := judge(argv, cwd, fed)):
             return why
+        fed = piped
     return None
+
+
+def _media_disk():
+    """The media disk's mount, or None. Only the home server's local config sets one (not CI, not a cloud
+    session), so it also says whether the walks below are refused here."""
+    root = local_config.get("media_root").rstrip("/")
+    if root in ("", local_config.DEFAULTS["media_root"]):
+        return None
+    return os.path.normpath(os.path.expanduser(root))
+
+
+def _full(word, cwd):
+    return os.path.normpath(os.path.join(cwd, os.path.expanduser(word)))
+
+
+def _shown(prog, rest):
+    return f"`{' '.join([prog, *rest])[:200]}`"
+
+
+def _media_walk(argv, cwd, fed, root):
+    """Why the simple command `argv`, run in `cwd`, walks the disk at `root`, or None."""
+    def on_disk(path):
+        return path == root or path.startswith(root + os.sep)
+
+    def reaches(path):  # a walk from here goes over the disk
+        return on_disk(path) or root.startswith(path.rstrip(os.sep) + os.sep)
+
+    for word in argv:
+        path = _full(word, cwd)
+        if on_disk(path) and any(c in part for part in path.split(os.sep)[:-1] for c in WILD):
+            return f"the glob `{word.translate(UNMASK)}`"
+    walk = _walk(argv, fed)
+    if walk and any(reaches(_full(p.translate(UNMASK), cwd)) for p in walk[2]):
+        return _shown(*walk[:2])
+    return None
+
+
+def media_verdict(command, cwd):
+    """Why `command`, run in `cwd`, would walk the media disk, or None. No disk is touched to judge it."""
+    root = _media_disk()
+    return root and _walked(command, cwd, lambda *a: _media_walk(*a, root))
+
+
+#: This checkout, or the main one it is a worktree of: a walk from above it goes through every tree.
+CHECKOUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).split(os.sep + ".claude" + os.sep)[0]
+
+
+def _holds_corpus(path, levels=None):
+    """Whether a walk from `path`, `levels` deep at most, goes over the puzzle files: from a checkout's root or
+    above it, its .git, puzzles/, clues_only/ or a whole paper. A year's folder and tools/ are small."""
+    tree = path
+    while not os.path.isfile(os.path.join(tree, "tools", "local_guard.py")) and tree != os.path.dirname(tree):
+        tree = os.path.dirname(tree)
+    if tree != os.path.dirname(tree):
+        rel = [p for p in os.path.relpath(path, tree).split(os.sep) if p != "."]
+        heavy = (not rel or rel in ([".claude"], [".claude", "worktrees"])
+                 or rel[0] in (".git", "puzzles", "clues_only") and len(rel) <= 2)
+        at = len(rel)
+    else:
+        above = path.rstrip(os.sep) + os.sep
+        heavy = (CHECKOUT + os.sep).startswith(above)
+        at = -len([p for p in CHECKOUT[len(above):].split(os.sep) if p])
+    # A puzzle file is four levels down (puzzles/paper/year/id.json): listing three deep stops at the years.
+    return heavy and (levels is None or at + levels > 3)
+
+
+def _walk_start(word, cwd):
+    """(folder a walk of the shell word really starts from, levels of wildcard below it), or None for a glob
+    that matches only files by their extension."""
+    parts = _full(word, cwd).split(os.sep)
+    first = next((n for n, p in enumerate(parts) if any(c in p for c in WILD)), None)
+    if first is None:
+        return os.sep.join(parts).translate(UNMASK) or os.sep, 0
+    if first == len(parts) - 1 and FILE_NAME.search(parts[-1]):
+        return None
+    return os.sep.join(parts[:first]).translate(UNMASK) or os.sep, len(parts) - first
+
+
+def _git_grep_walk(argv, cwd):
+    """Why this `git grep` reads the whole corpus, or None. With no path it reads every file under its folder."""
+    rest, i = [a.translate(UNMASK) for a in argv[1:]], 0
+    while i < len(rest) and rest[i].startswith("-"):
+        if rest[i] == "-C" and i + 1 < len(rest):
+            cwd = _full(rest[i + 1], cwd)
+        i += 2 if rest[i] in ("-C", "-c", "--git-dir", "--work-tree") else 1
+    if rest[i:i + 1] != ["grep"]:
+        return None
+    args = rest[i + 1:]
+    cut = args.index("--") if "--" in args else len(args)
+    named, given, value = [], False, False
+    for a in args[:cut]:
+        if value:
+            value = False
+        elif a.startswith("-") and len(a) > 1:
+            given = given or bool(re.match(r"^-[A-Za-z]*[ef]", a))
+            value = bool(re.match(r"^-[A-Za-z]*[efABCm]$", a)) or a in ("--max-depth", "--threads")
+        else:
+            named.append(a)
+    paths = named if given else named[1:]
+    if "--" in args:
+        paths = args[cut + 1:]
+    else:  # a word that is no file here is a revision
+        paths = [p for p in paths if p.startswith(":") or any(c in p for c in WILD) or os.path.exists(_full(p, cwd))]
+    excluded = [p for p in paths if re.match(r"^:(!|\^|\(exclude\))", p)]
+    paths = [p for p in paths if p not in excluded]
+    for p in paths or ["."]:
+        parts = re.sub(r"^:(/|\([a-z,]*\))", "", p).split("/")
+        first = next((n for n, x in enumerate(parts) if any(c in x for c in WILD)), len(parts))
+        # git's wildcards cross folders, and the puzzles are all .json.
+        if first < len(parts) and FILE_NAME.search(parts[-1]) and not parts[-1].endswith(".json"):
+            continue
+        start = _full("/".join(parts[:first]) or ".", cwd)
+        if _holds_corpus(start) and not (os.path.basename(start) != "puzzles"
+                                         and any(x.rstrip("/").endswith("puzzles") for x in excluded)):
+            return _shown("git", rest)
+    return None
+
+
+def _corpus_walk(argv, cwd, fed):
+    """Why the simple command `argv`, run in `cwd`, walks the whole puzzle corpus, or None."""
+    if os.path.basename(argv[0]) == "git":
+        return _git_grep_walk(argv, cwd)
+    walk = _walk(argv, fed)
+    if not walk:
+        return None
+    prog, rest, paths, depth = walk
+    for start in filter(None, (_walk_start(p, cwd) for p in paths)):
+        folder, below = start
+        if _holds_corpus(folder, None if depth is None else depth + below):
+            return _shown(prog, rest)
+    return None
+
+
+def corpus_verdict(command, cwd):
+    """Why `command`, run in `cwd`, would walk the whole puzzle corpus on the home server, or None."""
+    return _media_disk() and _walked(command, cwd, _corpus_walk)
 
 
 def _script_hits(base, path):
@@ -732,6 +912,9 @@ def main():
     walk = not why and (media_verdict(command, cwd) or (plain and media_verdict(plain, cwd)))
     if walk:
         why = MEDIA_REASON % walk
+    elif not why:
+        walk = corpus_verdict(command, cwd) or (plain and corpus_verdict(plain, cwd))
+        why = walk and CORPUS_REASON % walk
     if why:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",

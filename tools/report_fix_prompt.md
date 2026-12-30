@@ -18,6 +18,9 @@ its answer and annotation, then decide whether the site is wrong.
 
 For every report, state which of these you concluded and why.
 
+A puzzle's file is `puzzles/<paper>/<year>/<id>.json` (`python3 tools/puzzle_paths.py <id>`
+prints it). Do not search the tree for an id.
+
 ## A clue that reads wrong may be the scan's, and the scan can be read
 
 A clue that is cut short, garbled, mixed with a neighbour's words ("Motorists' club?

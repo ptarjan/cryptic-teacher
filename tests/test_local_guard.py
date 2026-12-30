@@ -103,7 +103,44 @@ NO_WALK = [
 ]
 
 
+# Walks of the whole corpus, from this checkout's root.
+CORPUS = [
+    "grep -rl times-6803 --include=* . | grep -v ./.git/ | head -20", "grep -r foo", "grep -rn foo puzzles/",
+    "grep -rn foo puzzles/times", "grep -r foo clues_only", "grep -r foo *", "grep -r foo puzzles/*/2020",
+    "rg foo", "rg -t py foo", "rg foo > /tmp/out.txt", "rg --files | grep x", "rg foo puzzles",
+    "find . -name times-6803.json", "find puzzles -maxdepth 3", "find .. -name x", "find / -name x",
+    "find . -maxdepth 4", "fd times-6803", "fd -e json times", "du -sh .", "du -sh puzzles", "du -d 1",
+    "ls -R puzzles", "ls -lR", "cd puzzles && grep -r foo .", "cd tools && grep -r foo ..",
+    "timeout 600 grep -rn foo .", "echo $(grep -rl foo .)", "bash -c 'find . -name x'", f"find {ROOT} -name x",
+    "git grep foo", "git grep -n 'a b' -- .", "git grep foo -- puzzles/", "git grep foo -- '*.json'",
+    "git grep -e foo", "git grep foo HEAD", "git -C . grep foo", "git log -1 && git grep foo | head",
+]
+NO_CORPUS = [
+    "grep -rn foo tools web tests docs", "grep -rne foo tools", "grep -r -m 5 foo tools", "grep foo README.md",
+    "grep -rn foo puzzles/times/2020", "grep foo puzzles/*/*/times-1.json", "rg foo tools", "rg -t py foo web",
+    "rg foo puzzles/times/2020/times-1.json", "git status | rg foo", "rg foo < README.md",
+    "git log -1 | grep -v x", "find tools -name x", "find . -maxdepth 1 -name '*.md'", "find puzzles -maxdepth 2",
+    "tree -L 2", "du -sh tools", "ls", "ls -lr", "ls -R docs", "fd x tools", "git grep foo -- tools web",
+    "git grep foo tools", "git grep -n foo -- '*.py'", "git grep foo -- . ':!puzzles'", "cd tools && git grep foo",
+    "git grep foo -- puzzles/times/2020", "cd /tmp && grep -r foo .", "python3 tools/tree_puzzles.py times-6803",
+    "git commit -m 'never grep -r foo . again'",
+]
+
+
 class Guard(unittest.TestCase):
+    def test_corpus_walks(self):
+        with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": "/mnt/disk"}):
+            for c in CORPUS:
+                self.assertTrue(local_guard.corpus_verdict(c, ROOT), c)
+            for c in NO_CORPUS:
+                self.assertIsNone(local_guard.corpus_verdict(c, ROOT), c)
+            out = self.run_hook(json.dumps({"tool_name": "Bash", "cwd": ROOT,
+                                            "tool_input": {"command": "grep -r x ."}}))
+        self.assertIn("tools/puzzle_paths.py", out)
+        # CI and cloud sessions have no media disk in their local config.
+        with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": ""}):
+            self.assertIsNone(local_guard.corpus_verdict("grep -r x .", ROOT))
+
     def test_media_walks(self):
         with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": "/mnt/disk"}):
             for c in WALK:
