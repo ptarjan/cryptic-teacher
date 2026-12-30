@@ -364,6 +364,24 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .fig.stave .end { stroke-width: 3; }
 .fig.stave text { fill: var(--fg); stroke: none; font: 16px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; text-anchor: middle; }
 .fig-edge { color: var(--muted); font-weight: 600; }
+/* A small grid the page prints (`diagram`): one as wide as a phone has smaller squares. */
+.fig.diagram .fig-squares { --fig-square: min(28px, calc((100vw - 48px) / var(--wide))); }
+.fig.diagram .fig-square { position: relative; }
+.fig-square.black { background: var(--fg); }
+.fig-square.shaded { background: color-mix(in srgb, var(--card) 78%, var(--fg)); }
+.fig-square.thick-r { border-right-width: 3px; }
+.fig-square.thick-b { border-bottom-width: 3px; }
+.fig-square small { position: absolute; top: 1px; left: 2px; font-size: max(7px, calc(var(--fig-square) * .3)); font-weight: 400; }
+.fig-square i { position: absolute; inset: 1px; border: 1px solid currentColor; border-radius: 50%; pointer-events: none; }
+.fig-square input { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit;
+  text-align: center; text-transform: uppercase; }
+.fig.sketch { width: 180px; max-width: 100%; }
+.fig.sketch svg { display: block; width: 100%; max-height: 240px; fill: none; stroke: var(--fg); stroke-width: 1.3px; }
+.fig.sketch :is(path, circle) { vector-effect: non-scaling-stroke; }
+.fig.sketch .dashed { stroke-dasharray: 4 3; }
+.fig.sketch text { fill: var(--fg); stroke: none; font-family: -apple-system, Helvetica, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+/* One printed inside the preamble. */
+.preamble .fig-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; margin: 8px 0; font-style: normal; color: var(--fg); }
 .fig.lines { box-sizing: border-box; min-width: 0; flex: 1 1 100%; max-width: 440px; padding: 6px 10px 10px; border: 1px solid var(--fg); }
 .fig.lines label { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
 .fig.lines input { flex: 1; min-width: 0; padding: 2px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;

@@ -10,6 +10,7 @@ import definitions
 import enumeration
 import puzzle_integrity as pi
 import puzzle_schema
+import solve_packet
 
 
 def verse(breaks, text="The cat sat"):
@@ -64,6 +65,35 @@ for name, bad in (("a box cut in squares", {**BOX, "rows": [["", "", "Q"]]}), ("
 check("two boxes are refused", "two boxes" in str(figure_faults(BOX, BOX)))
 for what in ({"dimensions": {"cols": 1, "rows": 3}}, {"edgeLabels": {"bottom": {"caption": "S"}}}):
     check(f"a box beside {list(what)[0]} that leave it no place is refused", pi.figure_faults({"figures": [BOX], **what}) != [])
+# --- a small grid or drawing, beside the grid or inside the preamble ---
+DIAGRAM = {"kind": "diagram", "name": "EXAMPLE", "rows": [["C", "A", "#"], ["", "", "-"]], "numbers": [["1", "", ""], ["", "", ""]],
+           "bars": [".r.", "b.."], "circled": [[1, 0]], "shaded": [[0, 1]]}
+SKETCH = {"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": True, "arrow": True}],
+          "circles": [[2, 1.5, 1]], "words": [{"at": [2, 1.5], "text": "FOLD"}]}
+check("a diagram, one to fill and a sketch pass", figure_faults(DIAGRAM, {**DIAGRAM, "fill": True}, SKETCH) == [])
+for name, bad in (("a circle in a black square", {**DIAGRAM, "circled": [[2, 0]]}), ("a square shaded twice", {**DIAGRAM, "shaded": [[0, 0], [0, 0]]}),
+                  ("bars of another shape", {**DIAGRAM, "bars": [".r."]}), ("bars that are none", {**DIAGRAM, "bars": ["...", "..."]}),
+                  ("numbers of another shape", {**DIAGRAM, "numbers": [["1"]]}), ("a number in a black square", {**DIAGRAM, "numbers": [["", "", "1"], [""] * 3]}),
+                  ("nothing to fill", {"kind": "diagram", "fill": True, "rows": [["A"]]}), ("a code with circles", {**CODE, "circled": [[0, 0]]}),
+                  ("a sketch with rows", {**SKETCH, "rows": [["A"]]}), ("a sketch of no size", {k: v for k, v in SKETCH.items() if k != "size"}),
+                  ("a circle out of the sketch", {**SKETCH, "circles": [[0, 0, 1]]}), ("a word out of it", {**SKETCH, "words": [{"at": [5, 0], "text": "A"}]})):
+    check(f"{name} is refused", figure_faults(bad) != [])
+
+
+def inside(figure, preamble="Fold as here: then solve.", **more):
+    return pi.figure_faults({"preamble": preamble, "figures": [{**figure, "after": "as here:"}], **more})
+
+
+check("a figure stands inside the preamble after words found there once", inside(DIAGRAM) == [] == inside(SKETCH)
+      and "0 times" in str(inside(DIAGRAM, "Solve.")) and "2 times" in str(inside(DIAGRAM, "as here: as here:")))
+check("but not one the solver writes in, nor where a report stands for the preamble", all(
+    inside(f) for f in ({**DIAGRAM, "fill": True}, CODE)) and inside(DIAGRAM, preambleReport={"from": "answers", "text": "A"}) != [])
+told = "\n".join(solve_packet.preamble_lines({"preamble": "Fold as here: go.", "figures": [
+    {**DIAGRAM, "after": "as here:"}, {**DIAGRAM, "fill": True}, SKETCH, STAVE]}))
+for want in ("In the preamble, after 'as here:', it prints this diagram", "1:C | (A) | #", "bars right of the squares (column, row, from 0) 1,0",
+             "its empty squares are for the solver to fill", "a dashed arrow 0,0 to 4,3", "'FOLD' at 2,1.5", "A3 G#4 Eb4 Gn4"):
+    check(f"the packet tells {want!r}", want in told)
+check("an example is not said to be the solver's", told.count("for the solver to fill") == 1)
 check("two pieces of one name are refused", "named 4" in str(figure_faults(PIECE, PIECE)))
 
 sys.exit(1 if fails else 0)

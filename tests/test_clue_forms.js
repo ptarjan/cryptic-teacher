@@ -15,7 +15,7 @@ const PUZZLE = { id: "test-1", dimensions: { rows: 3, cols: 3 }, runningClues: t
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
   const { preambleHTML } = await app("text");
-  const { markUp, plainClueHTML } = await app("marks"), { figureKeys, renderFigures } = await app("figures");
+  const { markUp, plainClueHTML } = await app("marks"), { figureKeys, preambleFigures, renderFigures } = await app("figures");
   const open = (puz) => {
     S.P = JSON.parse(JSON.stringify(puz));
     S.meta = { id: puz.id };
@@ -110,6 +110,21 @@ main(async () => {
   check((music.match(/<ellipse/g) || []).length === 3 && /treble clef: A, G sharp, E flat"/.test(music) && !figureKeys().length,
     "a stave shows its notes, says them, and takes no letters");
   check(/cy="64"/.test(music) && /cy="40"/.test(music) && /cy="48"/.test(music), "each note stands at its own height");
+  // Small grids and drawings, beside the grid or inside the preamble.
+  const small = { kind: "diagram", rows: [["C", "A"], ["", "#"]], numbers: [["1", ""], ["", ""]], circled: [[1, 0]], bars: ["r.", ".."] };
+  const sketch = { kind: "sketch", after: "thus:", size: [4, 3], lines: [{ points: [[0, 0], [4, 3]], dashed: true, arrow: true }],
+    circles: [[2, 1, 1]], words: [{ at: [2, 1], text: "<FOLD>" }] };
+  open({ ...PUZZLE, preamble: "As here: or thus: go", figures: [{ ...small, name: "SECOND", fill: true }, { ...small, after: "here:" }, sketch] });
+  const beside = element("figures").innerHTML;
+  check((beside.match(/<figure/g) || []).length === 1 && (beside.match(/<input/g) || []).length === 1
+    && figureKeys().join() === "figure1.0.1-offgrid", "a diagram to fill stands beside the grid and takes letters: " + beside);
+  check(/class="fig-square thick-r"><small>1<\/small>C</.test(beside) && /<i><\/i>A</.test(beside) && /fig-square black"><\/span>/.test(beside),
+    "with its number, bar, circle and black square");
+  const within = preambleHTML(S.P, preambleFigures());
+  check(/^As here:<div class="fig-row"><figure class="fig diagram">.*<\/figure><\/div>or thus:<div class="fig-row"><figure class="fig sketch">.*<\/figure><\/div>go$/.test(within) && !/<input/.test(within),
+    "examples stand after their words of the preamble, with nothing to fill: " + within);
+  check(/class="dashed"/.test(within) && /<circle cx="2"/.test(within) && /&lt;FOLD&gt;/.test(within), "a sketch has its lines, circles and words");
+  check(!/<figure/.test(preambleHTML({ preamble: "As here: or thus: go" })), "and a preamble alone none");
   element("grid").innerHTML = "";
   open({ ...PUZZLE, figures: [{ kind: "box", rows: [["", "Q", ""]], at: 1.5 }] });
   const box = element("grid").innerHTML;

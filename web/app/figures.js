@@ -1,6 +1,6 @@
 // What the page prints beside its grid (`figures`): code squares, whose empty squares the solver may fill in, jigsaw
-// pieces, drawn as printed, staves of music, boxes of lines to write on, and the one undivided box under the grid, joined to it, with room
-// to write in. The blanks a page prints before a clue (`clue.coded`) are kept here too.
+// pieces, small diagrams and sketches, drawn as printed, staves of music, boxes of lines to write on, and the one undivided box under the grid, joined to it, with room
+// to write in. One printed inside the preamble (`after`) goes there (preambleHTML in text.js). The blanks a page prints before a clue (`clue.coded`) are kept here too.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { entryId } from "./entry.js";
@@ -11,7 +11,8 @@ import { saveState } from "./progress.js";
   // the app, an older one too, takes such a key for no square of the grid (fitsGrid in entry.js).
   const squareId = (f, x, y) => `figure${f + 1}.${x}.${y}-offgrid`;
   const codedId = (e) => `coded${entryId(e)}-offgrid`;
-  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind === "piece" || fig.kind === "stave" ? []
+  const writable = (fig) => !!fig.fill || ["code", "box", "lines"].includes(fig.kind);
+  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (!writable(fig) ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
     .concat(((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
@@ -54,6 +55,37 @@ import { saveState } from "./progress.js";
       + `<path class="end" d="M${end + 4} 16V48"/>` + notes.join("") + `</svg></figure>`;
   }
 
+  const label = (fig, what) => ` role="img" aria-label="${esc(fig.name || what)}"`;
+  const caption = (fig) => (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "");
+
+  // A small drawing: lines, circles and words in a box of its own units. Its letters are a twelfth of its longer side.
+  function sketchHTML(fig) {
+    const [wide, high] = fig.size, em = Math.max(wide, high) / 12;
+    const path = (points) => `M${points.map(([x, y]) => `${+x.toFixed(3)} ${+y.toFixed(3)}`).join("L")}`;
+    const head = (points) => {
+      const [[x0, y0], [x, y]] = points.slice(-2), back = Math.atan2(y0 - y, x0 - x);
+      const barb = (a) => [x + 0.7 * em * Math.cos(a), y + 0.7 * em * Math.sin(a)];
+      return `<path d="${path([barb(back - 0.5), [x, y], barb(back + 0.5)])}"/>`;
+    };
+    return `<figure class="fig sketch"><svg viewBox="${-em / 2} ${-em / 2} ${wide + em} ${high + em}"${label(fig, "A small drawing")}>`
+      + (fig.lines || []).map((l) => `<path${l.dashed ? ' class="dashed"' : ""} d="${path(l.points)}"/>` + (l.arrow ? head(l.points) : "")).join("")
+      + (fig.circles || []).map(([x, y, r]) => `<circle cx="${+x}" cy="${+y}" r="${+r}"/>`).join("")
+      + (fig.words || []).map((w) => `<text x="${+w.at[0]}" y="${+w.at[1]}" font-size="${+em.toFixed(3)}">${esc(w.text)}</text>`).join("")
+      + `</svg>${caption(fig)}</figure>`;
+  }
+
+  // A square of a `diagram`: its number, its bars, a circle, and what is printed in it or room to write.
+  function diagramSquare(fig, f, text, x, y) {
+    if (text === "-") return "<span></span>";
+    const has = (list) => (list || []).some(([a, b]) => a === x && b === y), bar = (fig.bars && fig.bars[y][x]) || ".";
+    const number = fig.numbers && fig.numbers[y][x];
+    const cls = ["fig-square", text === "#" && "black", has(fig.shaded) && "shaded", /[r+]/.test(bar) && "thick-r", /[b+]/.test(bar) && "thick-b"].filter(Boolean);
+    return `<span class="${cls.join(" ")}">` + (number ? `<small>${esc(number)}</small>` : "") + (has(fig.circled) ? "<i></i>" : "")
+      + (text === "#" ? "" : text || !fig.fill ? esc(text) : `<input data-square="${squareId(f, x, y)}" maxlength="${SQUARE_MAX}" autocomplete="off" `
+        + `autocapitalize="characters" spellcheck="false" aria-label="${esc([fig.name, number, `row ${y + 1}, column ${x + 1}`].filter(Boolean).join(", "))}">`)
+      + "</span>";
+  }
+
   const writingLinesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
     + fig.rows.map(([text], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
       + `maxlength="${LINE_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" `
@@ -62,11 +94,13 @@ import { saveState } from "./progress.js";
   function figureHTML(fig, f) {
     if (fig.kind === "stave") return staveHTML(fig);
     if (fig.kind === "lines") return writingLinesHTML(fig, f);
+    if (fig.kind === "sketch") return sketchHTML(fig);
+    const square = fig.kind === "diagram" ? diagramSquare : squareHTML;
     const { top, right, bottom, left } = fig.edges || {};
     const edge = (text) => `<span class="fig-edge">${esc(text || "")}</span>`;
     const across = (labels) => (labels ? (left ? edge("") : "") + labels.map(edge).join("") + (right ? edge("") : "") : "");
     const rows = fig.rows.map((row, y) => (left ? edge(left[y]) : "")
-      + row.map((text, x) => squareHTML(fig, f, text, x, y)).join("") + (right ? edge(right[y]) : ""));
+      + row.map((text, x) => square(fig, f, text, x, y)).join("") + (right ? edge(right[y]) : ""));
     const wide = fig.rows[0].length + (left ? 1 : 0) + (right ? 1 : 0);
     return `<figure class="fig ${fig.kind}"><div class="fig-squares" style="--wide:${wide}">` +
       across(top) + rows.join("") + across(bottom) + `</div>` +
@@ -84,6 +118,13 @@ import { saveState } from "./progress.js";
       : `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" maxlength="${BOX_MAX}" autocomplete="off" ` +
         `autocapitalize="characters" spellcheck="false" aria-label="${row.length < 2 ? "Your answer" : x
           ? `After the printed ${esc(row[x - 1])}` : `Before the printed ${esc(row[1])}`}"${x ? "" : before}>`)).join("") + `</div>`;
+  }
+
+  // The figures the page prints inside its preamble, those after the same words in one row: [{ after, html }].
+  export function preambleFigures() {
+    const rows = new Map();
+    (S.P.figures || []).forEach((fig, f) => { if (fig.after) rows.set(fig.after, (rows.get(fig.after) || "") + figureHTML(fig, f)); });
+    return [...rows].map(([after, html]) => ({ after, html: `<div class="fig-row">${html}</div>` }));
   }
 
   const boxesIn = (el) => [...el.querySelectorAll("input[data-square]")];
@@ -104,7 +145,7 @@ import { saveState } from "./progress.js";
 
   export function renderFigures() {
     const section = $("figures-section"), figures = S.P.figures || [];
-    const drawn = (under) => figures.map((fig, f) => ((fig.kind === "box") !== under ? "" : under ? boxHTML(fig, f) : figureHTML(fig, f))).join("");
+    const drawn = (under) => figures.map((fig, f) => (fig.after || (fig.kind === "box") !== under ? "" : under ? boxHTML(fig, f) : figureHTML(fig, f))).join("");
     const under = drawn(true);
     if (under) {
       $("grid").insertAdjacentHTML("beforeend", under);

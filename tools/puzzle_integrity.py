@@ -2063,15 +2063,79 @@ def joined_up(squares):
     return reached == squares
 
 
+#: The keys of a `figures` item that are one kind's alone.
+FIGURE_KEYS = {"diagram": {"fill", "numbers", "bars", "circled", "shaded"}, "sketch": {"size", "lines", "circles", "words"}}
+
+
+def diagram_faults(figure):
+    """What is wrong with a `diagram`, a small grid the page prints: numbers or bars of another shape than its rows, bars that
+    are none, a circle or shading on no square of it, `fill` with no empty square, or one that is all empty with nothing to
+    fill."""
+    rows, out = figure["rows"], []
+    high, wide = len(rows), len(rows[0])
+    for key in ("numbers", "bars"):
+        if key in figure and (len(figure[key]) != high or any(len(row) != wide for row in figure[key])):
+            out.append(f"its {key} are not {high} rows of {wide}")
+    if "bars" in figure and not any(set(row) - {"."} for row in figure["bars"]) or "numbers" in figure and not any(map(any, figure["numbers"])):
+        out.append("numbers or bars that are none")
+    for key in ("circled", "shaded"):
+        at = [tuple(square) for square in figure.get(key) or ()]
+        if len(set(at)) < len(at) or any(x >= wide or y >= high or rows[y][x] in ("-", "#") for x, y in at):
+            out.append(f"{key} squares that are none of its white ones, or one twice")
+    if "numbers" in figure and any(n and x < wide and y < high and rows[y][x] in ("-", "#")
+                                   for y, row in enumerate(figure["numbers"]) for x, n in enumerate(row)):
+        out.append("a number in a square that is not white")
+    if not any(text not in ("-", "#") for row in rows for text in row):
+        out.append("no white square")
+    if "fill" in figure and not any("" in row for row in rows):
+        out.append("`fill`, and no empty square to write in")
+    return out
+
+
+def sketch_faults(figure):
+    """What is wrong with a `sketch`: no size, nothing drawn, or a point, circle or word outside its size."""
+    if "size" not in figure or not {"lines", "circles", "words"} & set(figure):
+        return ["a sketch is a size and the lines, circles or words drawn in it"]
+    wide, high = figure["size"]
+    places = [p for line in figure.get("lines") or () for p in line["points"]] + [w["at"] for w in figure.get("words") or ()]
+    out = [f"{x:g},{y:g} is outside its size" for x, y in places if x > wide or y > high]
+    return out + [f"the circle at {x:g},{y:g} runs outside its size, or has no radius" for x, y, r in figure.get("circles") or ()
+                  if not r or x - r < 0 or y - r < 0 or x + r > wide or y + r > high]
+
+
+def placed_faults(puzzle, figure):
+    """What is wrong with `after`, the words of the preamble a figure is printed after: found there other than once, a figure
+    the solver writes in, or a preamble the page does not show."""
+    if "after" not in figure:
+        return []
+    out, found = [], (puzzle.get("preamble") or "").count(figure["after"])
+    if found != 1:
+        out.append(f"stands after words found {found} times in the preamble: {figure['after']!r}")
+    if figure["kind"] not in ("diagram", "sketch", "piece", "stave") or "fill" in figure:
+        out.append("a figure the solver writes in stands beside the grid, not inside the preamble")
+    if "preambleReport" in puzzle:
+        out.append("inside the preamble, where a preambleReport is shown in its place")
+    return out
+
+
 def figure_faults(puzzle):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
     pieces of one name, or a `box` that is not one undivided box under the grid: one row, no room beside room, at most one
     thing printed in it, and `at` the place of that inside the grid's width; or `lines` whose rows are not a name
-    and a line; or a `stave` that is not a clef and notes, or another figure that has them."""
+    and a line; or a `stave` that is not a clef and notes, or another figure that has them; a `diagram` (diagram_faults) or
+    `sketch` (sketch_faults) that is none, or a figure whose place in the preamble is not there (placed_faults)."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
     for k, figure in enumerate(puzzle["figures"], 1):
         name = f"figure {k}"
+        out += [f"{name}: {why}" for why in placed_faults(puzzle, figure)]
+        out += [f"{name}: only a {kind} has {', '.join(sorted(odd))}" for kind, own in FIGURE_KEYS.items()
+                if figure["kind"] != kind and (odd := own & set(figure))]
+        if figure["kind"] == "sketch":
+            out += [f"{name}: {why}" for why in sketch_faults(figure)]
+            if {"rows", "edges", "at", "clef", "notes"} & set(figure):
+                out.append(f"{name}: a sketch has no squares, notes or edges")
+            continue
         if figure["kind"] == "stave" or not figure.get("rows"):
             if not figure.get("notes") or "clef" not in figure or {"rows", "edges", "at"} & set(figure) or figure["kind"] != "stave":
                 out.append(f"{name}: a stave is a clef and notes, any other figure rows of squares")
@@ -2099,8 +2163,10 @@ def figure_faults(puzzle):
             if any(len(row) != 2 or row[1] for row in rows) or "edges" in figure:
                 out.append(f"{name}: each of its lines is what is printed at its start and then \"\"")
             continue
-        if figure["kind"] == "code":
-            if len(squares) != len(rows) * len(rows[0]):
+        if figure["kind"] == "diagram":
+            out += [f"{name}: {why}" for why in diagram_faults(figure)]
+        if figure["kind"] in ("code", "diagram"):
+            if figure["kind"] == "code" and len(squares) != len(rows) * len(rows[0]):
                 out.append(f"{name}: a code square with a square missing")
             out += [f"{name}: {len(labels)} names along its {side}" for side, labels in (figure.get("edges") or {}).items()
                     if len(labels) != (len(rows[0]) if side in ("top", "bottom") else len(rows)) or not any(labels)]

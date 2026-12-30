@@ -9,12 +9,15 @@ import { S } from "./state.js";
     ? `<b>Special instructions as <a href="${esc(r.url)}" target="_blank" rel="noopener">a solver's blog</a> describes them</b>`
     : "<b>Special instructions as we worked them out from the answers</b>") +
     ` (not the printed wording): ${esc(r.text)}`;
-  // `preamble` as the page shows it, with the table the paper prints inside it (`preambleTable`) under the words it
-  // stands after.
-  export function preambleHTML({ preamble = "", preambleTable: table }) {
-    const end = table ? preamble.indexOf(table.after) + table.after.length : preamble.length;
-    return esc(preamble.slice(0, end)) + (table ? `<table${table.boxed ? ' class="boxed"' : ""}>` + table.rows.map((row) =>
-      `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") + "</table>" : "") + esc(preamble.slice(end).trimStart());
+  // `preamble` as the page shows it, with what the paper prints inside it, the table (`preambleTable`) and any small
+  // `figures` ([{ after, html }], figures.js), each after the words it stands under.
+  export function preambleHTML({ preamble = "", preambleTable: table }, figures = []) {
+    const inside = (table ? [{ after: table.after, html: `<table${table.boxed ? ' class="boxed"' : ""}>` + table.rows.map((row) =>
+      `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") + "</table>" }] : []).concat(figures)
+      .map(({ after, html }) => ({ end: preamble.indexOf(after) + after.length, html })).sort((a, b) => a.end - b.end);
+    let from = 0;
+    const text = (to) => { const s = preamble.slice(from, to); return esc(from ? s.trimStart() : s); };
+    return inside.map(({ end, html }) => { const said = text(end) + html; from = end; return said; }).join("") + text();
   }
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.
   export const paperErrorNoteHTML = (note) => `<b>Our note on a mistake in the paper</b> (not the paper's words): ${esc(note)}`;

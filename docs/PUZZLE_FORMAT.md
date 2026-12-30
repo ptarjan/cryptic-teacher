@@ -1170,6 +1170,16 @@ tree.
   line: what is printed at its start (`""` for nothing), then `""`, the line, of no set length (Listener 3206).
   `{"kind": "stave", "clef": "treble", "notes": ["A3", "G#4", "Eb4"]}` is a line of music in notes of one length (Listener
   4267), each with the sharp (`#`), flat (`b`) or natural (`n`) printed before it and its octave (middle C is `C4`).
+  `{"kind": "diagram", "name": "EXAMPLE", "rows": [["C", "A", "#"], ["", "", "-"]], "numbers": [["1", "", ""], ["", "", ""]], "bars":
+  [".r.", "..."], "circled": [[1, 0]], "shaded": [[0, 1]]}` is a small grid the page prints: `"#"` a black square, `"-"` none, `numbers` the
+  small ones in the corners, `bars` as the grid's, `circled` and `shaded` squares by column and row from 0, and `edges` as a code's. With
+  `fill: true` its empty squares are the solver's to write in (Listener 2999's second diagram); without, it is an example (Listener 1615).
+  A second diagram that the page's own numbered clues fill is no figure: both are one grid of `numberedParts`.
+  `{"kind": "sketch", "size": [4, 3], "lines": [{"points": [[0, 0], [4, 3]], "dashed": true, "arrow": true}], "circles": [[2, 1.5, 0.5]],
+  "words": [{"at": [2, 1.5], "text": "A"}]}` is a small drawing that is no grid of squares, its places `[x, y]` from the top left in the units
+  of `size`, a circle's last figure its radius.
+  A figure printed inside the preamble (Listeners 1635, 2899) has `after`, the words of the preamble it stands after, found there once: a
+  `diagram`, `sketch`, `piece` or `stave` that takes no writing (`placed_faults`). A table of words there is `preambleTable`.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
   after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `#> Coded word QRST` after a group's last clue for the line printed under it;
@@ -1178,7 +1188,10 @@ tree.
   verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
   and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
   of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE`, `# piece 4` or `# lines KEY WORDS` (a line `A .` for each of its), then its rows, squares
-  apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`; or `# stave treble`, then its notes. An `<id>.figures` alone, with `--replace`,
+  apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`; or `# stave treble`, then its notes;
+  or `# diagram NAME` (`# diagram [to fill] NAME`), rows as a code's with `4:R` for a number and `(R)` for a circle, then `bars: .r.` a row and
+  `shaded: 0,1`; or `# sketch NAME`, then `size: 4 3`, `line: 0,0 4,3 dashed arrow`, `circle: 2,1.5 0.5` and `word: 2,1.5 A`; and `after: as shown here:`
+  under any of them that is printed inside the preamble. An `<id>.figures` alone, with `--replace`,
   puts its figures on a puzzle already filed.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never

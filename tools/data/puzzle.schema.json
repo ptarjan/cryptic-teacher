@@ -747,7 +747,7 @@
    }
   },
   "figures": {
-   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table), a jigsaw `piece`, a `stave` of music, a `box`, the one undivided box printed under the grid and as wide as it, or `lines`, a box of its own with lines to write on (Listener 3206's \"Complete key-words\"). `rows` is the squares of every kind but a stave: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, a box's room and on the lines, which nothing checks (tools/puzzle_integrity.py figure_faults). `lines` has a row a line, what is printed at its start (\"\" for nothing) and then \"\", the line itself, of no set length.",
+   "description": "What the page prints beside its grid, or inside its preamble (`after`), in its order: a `code` square (a Playfair square, a cipher table), a jigsaw `piece`, a `stave` of music, a `diagram`, a small grid with its numbers, bars, black squares (\"#\") and circles, a `sketch`, a small drawing of lines, circles and words, a `box`, the one undivided box printed under the grid and as wide as it, or `lines`, a box of its own with lines to write on (Listener 3206's \"Complete key-words\"). `rows` is the squares of every kind but a stave: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, a box's room and on the lines, which nothing checks (tools/puzzle_integrity.py figure_faults). `lines` has a row a line, what is printed at its start (\"\" for nothing) and then \"\", the line itself, of no set length.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -755,7 +755,44 @@
     "additionalProperties": false,
     "required": ["kind"],
     "properties": {
-     "kind": {"enum": ["code", "piece", "box", "lines", "stave"]},
+     "kind": {"enum": ["code", "piece", "box", "lines", "stave", "diagram", "sketch"]},
+     "after": {"description": "The words of the preamble the figure is printed after, found there once: it is then drawn inside the preamble, not beside the grid. Only a figure with nothing to write in.", "type": "string", "minLength": 1},
+     "fill": {"description": "`diagram` only: its empty squares are the solver's to write in (Listener 2999's second diagram). An example has none.", "const": true},
+     "numbers": {
+      "description": "`diagram` only: the small number printed in each square's corner, \"\" for none, in rows as `rows` has them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^([0-9]{1,3})?$"}}
+     },
+     "bars": {"description": "`diagram` only: its thick lines, as the grid's own `bars` are written.", "type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[rb+.]+$"}},
+     "circled": {"description": "`diagram` only: the squares [column, row], from 0, with a circle printed in them (Listener 1615).", "type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}},
+     "shaded": {"description": "`diagram` only: the squares [column, row], from 0, printed shaded.", "type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}},
+     "size": {"description": "`sketch` only: its width and height, in any unit; every place in it is [x, y] from its top left corner.", "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0.1}},
+     "lines": {
+      "description": "`sketch` only: its lines, each through two points or more, as `drawn` lines are.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": ["points"],
+       "additionalProperties": false,
+       "properties": {
+        "points": {"type": "array", "minItems": 2, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}}},
+        "dashed": {"const": true},
+        "arrow": {"const": true}
+       }
+      }
+     },
+     "circles": {"description": "`sketch` only: its circles, each [x, y, radius].", "type": "array", "minItems": 1, "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0}}},
+     "words": {
+      "description": "`sketch` only: what is printed in it, each with the place of its middle.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "object", "required": ["at", "text"], "additionalProperties": false, "properties": {
+       "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+       "text": {"type": "string", "pattern": "^\\S(.{0,28}\\S)?$"}
+      }}
+     },
      "at": {"description": "`box` only: how far from its left end the middle of what is printed in it stands, in squares of the grid, as measured on the page. It is a place on the paper, and says nothing of which letter of the answer it is.", "type": "number", "minimum": 0.5},
      "clef": {"description": "`stave` only.", "enum": ["treble"]},
      "notes": {
@@ -766,7 +803,7 @@
      },
      "name": {"description": "The title or number printed by it.", "type": "string", "pattern": "^\\S(.{0,58}\\S)?$"},
      "edges": {
-      "description": "`code` only: what is printed along its sides, a string a column (top, bottom) or a row (left, right).",
+      "description": "`code` and `diagram` only: what is printed along its sides, a string a column (top, bottom) or a row (left, right).",
       "type": "object",
       "minProperties": 1,
       "additionalProperties": false,

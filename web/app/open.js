@@ -15,7 +15,7 @@ import { paper, paperable, setOnPaper } from "./paper.js";
 import { buildModel } from "./model.js";
 import { refreshGrid, renderGrid } from "./grid.js";
 import { refreshClues, renderClues } from "./clues.js";
-import { refreshFigures, renderFigures } from "./figures.js";
+import { preambleFigures, refreshFigures, renderFigures } from "./figures.js";
 import { currentEntry, leadsThrough } from "./select.js";
 import { movePage } from "./typing.js";
 import { checkHalfFilled, sealArrivedProgress } from "./check.js";
@@ -285,7 +285,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
       (S.meta.solutionsUnofficial ? " " + sourceBadge(S.meta) : "") +
       (S.meta.tags ? " " + tagBadges(S.meta) : "");
     // A themed puzzle's special instructions: some answers are defined by nothing else.
-    $("puzzle-preamble").innerHTML = S.P.preambleReport ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P);
+    $("puzzle-preamble").innerHTML = S.P.preambleReport ? preambleReportHTML(S.P.preambleReport) : preambleHTML(S.P, preambleFigures());
     $("puzzle-preamble").classList.toggle("hidden", !(S.P.preamble || S.P.preambleReport));
     $("puzzle-paper-error").innerHTML = S.P.paperErrorNote ? paperErrorNoteHTML(S.P.paperErrorNote) : "";
     $("puzzle-paper-error").classList.toggle("hidden", !S.P.paperErrorNote);

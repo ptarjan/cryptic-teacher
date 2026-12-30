@@ -219,6 +219,38 @@ with tempfile.TemporaryDirectory() as tmp:
     check("a page with no table is left alone", typed_forms.untabled(typed, "listener-0", Path(tmp, "out"), None) == typed)
 _, forms, why = page(*[{".txt": PLAIN, ".figures": "# lines KEY WORDS\nA .\n. .\n"}] * 2)
 check("a box of lines is lines to write on", not why and forms["figures"] == [{"kind": "lines", "name": "KEY WORDS", "rows": [["A", ""], ["", ""]]}])
+# a second diagram to fill, an example inside the preamble with circles, a small drawing
+DRAWN = """# diagram [to fill] SECOND DIAGRAM
+1:. . #
+. 4:. .
+bars: .r.
+bars: ...
+# diagram
+after: thus:
+(C) A
+(4:T) .
+# sketch
+after: folded so:
+size: 4 2.5
+line: 0,0 4,0 4,2.5 dashed arrow
+circle: 2,1 0.5
+word: 2,1 FOLD A
+"""
+_, forms, why = page(*[{".txt": PLAIN, ".figures": DRAWN}] * 2)
+check("diagrams and sketches are read as typed", not why and forms["figures"] == [
+    {"kind": "diagram", "name": "SECOND DIAGRAM", "fill": True, "rows": [["", "", "#"], ["", "", ""]],
+     "numbers": [["1", "", ""], ["", "4", ""]], "bars": [".r.", "..."]},
+    {"kind": "diagram", "after": "thus:", "rows": [["C", "A"], ["T", ""]], "numbers": [["", ""], ["4", ""]], "circled": [[0, 0], [0, 1]]},
+    {"kind": "sketch", "after": "folded so:", "size": [4, 2.5], "lines": [{"points": [[0, 0], [4, 0], [4, 2.5]], "dashed": True, "arrow": True}],
+     "circles": [[2, 1, 0.5]], "words": [{"at": [2, 1], "text": "FOLD A"}]}], (forms, why))
+p = puzzle(preamble="Enter ‘T’ thus: or folded so: here.")
+check("and laid where the preamble has their words", typed_forms.lay(p, forms) is None and [f.get("after") for f in p["figures"]] == [None, "thus:", "folded so:"])
+check("a figure whose words the preamble has not holds the page", "0 times" in str(typed_forms.lay(puzzle(preamble="Solve."), forms)))
+check("its quote marks may be the preamble's own", typed_forms.as_printed({"after": "a 'T':"}, "Put a ‘T’: go")["after"] == "a ‘T’:")
+for want, bad in (("not a row", "# diagram\nA (B\n"), ("bars are not", "# diagram\nA B\nbars: r\n"), ("not a line of a code", "# code\nA B\nbars: r.\n"),
+                  ("is a size", "# sketch\nline: 0,0 1,1\n"), ("outside its size", "# sketch\nsize: 2 2\nline: 0,0 3,1\n"),
+                  ("not a line of a sketch", "# sketch\nsize: 2 2\n. .\n"), ("second place", "# diagram\nA B\nafter: a\nafter: b\n")):
+    check(f"a figure typed wrong is held: {want}", want in str(typed_forms.read_figures(bad)[1]))
 check("one with more on a line is none", "each of its lines" in str(page(*[{".txt": PLAIN, ".figures": "# lines\nA . .\n"}] * 2)[2]))
 check("one reader alone, or two that differ, hold the page", all(why for why in (
     page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN})[2],

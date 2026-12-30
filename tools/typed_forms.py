@@ -35,6 +35,19 @@ square, "-" none, anything else what is printed in it.
     - 7
     # lines KEY WORDS          a box of lines to write on: what is printed at the start of each ("." for nothing), then "."
     A .
+    # diagram EXAMPLE A        a small grid, as printed: "." an empty square, "#" a black one, "-" none, "4:R" an R in the square
+    after: as shown here:      numbered 4 ("4:." the number alone), and round brackets where a circle is printed in the square,
+    (1:C) A 2:T                "(R)", "(.)", "(4:R)". "# diagram [to fill] NAME" is one whose empty squares are the solver's to
+    # . .                      write in. "bars:" lines, one a row, are its thick lines, as <id>.grid writes the grid's; "shaded:
+    bars: .r.                  0,0 2,1" its shaded squares, column and row from 0; "top: 1 2 3" the names along a side, as a
+    bars: ...                  code's. "after:" is for any figure printed inside the preamble, a piece or a stave too: the last
+                               words before it, as many as it takes for them to stand there once. One without it is beside the grid.
+    # sketch                   a small drawing that is no grid of squares: its width and height in any unit, then what is drawn,
+    after: folded thus:        each place x,y from its top left corner. A line runs through its points; "dashed" and "arrow" (at
+    size: 4 3                  its last point) come after them
+    line: 0,0 4,0 4,3 dashed arrow
+    circle: 2,1.5 0.5          its middle and its radius
+    word: 2,1.5 A              the middle of what is printed there
     # stave treble             a line of music and its clef, then its notes: letter, any sharp (#), flat (b) or natural (n)
     A3 G#4 Eb4                 printed before it, and octave (middle C is C4)
 
@@ -49,11 +62,14 @@ A table the page prints inside its preamble is `preambleTable`, two rows of data
 have its cells run on as words, or not at all: they come off here (untabled), so that the preambles are the same.
 """
 import collections
+import itertools
 import re
 
+import dashes
 import enumeration
 import file_held_copies as held_copies
 import puzzle_integrity
+import quotes
 from groups import entry_id
 
 SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
@@ -82,7 +98,13 @@ BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
 AT = re.compile(r"^at:\s*(\d{1,2}(?:\.\d{1,2})?)$", re.IGNORECASE)
-FIGURE = re.compile(r"^#\s*(code|piece|box|lines|stave)\b\s*(.*?)\s*$", re.IGNORECASE)
+FIGURE = re.compile(r"^#\s*(code|piece|box|lines|stave|diagram|sketch)\b\s*(.*?)\s*$", re.IGNORECASE)
+#: A diagram whose empty squares are the solver's; one of its squares; and the lines under a figure that are no row of it.
+TO_FILL = re.compile(r"^\[to fill\]\s*", re.IGNORECASE)
+SQUARE = re.compile(r"(\()?(?:(\d{1,3}):)?([^\s()]{1,3})(?(1)\))")
+AFTER = re.compile(r"^after:\s*(\S.*)$", re.IGNORECASE)
+KEYED = re.compile(r"^(bars|shaded|size|line|circle|word):\s*(\S.*)$", re.IGNORECASE)
+PLACE = re.compile(r"\d+(?:\.\d+)?,\d+(?:\.\d+)?")
 SIDE = re.compile(r"^(top|right|bottom|left):\s*(\S.*)$", re.IGNORECASE)
 
 
@@ -210,30 +232,98 @@ def read_loose(text):
     return plain, found
 
 
+def plain_number(text):
+    """`text` as a number, a whole one with no fraction."""
+    value = float(text)
+    return int(value) if value == int(value) else value
+
+
+def keyed_line(figure, key, said):
+    """Put a diagram's or sketch's line `key: said` on `figure`; False where it is not of that form."""
+    words = said.split()
+    places = list(itertools.takewhile(PLACE.fullmatch, words))
+    points, rest = [[plain_number(v) for v in p.split(",")] for p in places], words[len(places):]
+    if figure["kind"] == "diagram":
+        if key == "bars" and re.fullmatch(r"[rb+.]+", said):
+            figure.setdefault("bars", []).append(said)
+        elif key == "shaded" and points and not rest and all(isinstance(v, int) for p in points for v in p):
+            figure.setdefault("shaded", []).extend(points)
+        else:
+            return False
+        return True
+    if figure["kind"] != "sketch":
+        return False
+    if key == "size" and len(words) == 2 and "size" not in figure and all(re.fullmatch(r"\d+(?:\.\d+)?", w) for w in words):
+        figure["size"] = [plain_number(w) for w in words]
+    elif key == "line" and len(points) > 1 and len(set(rest)) == len(rest) and set(rest) <= {"dashed", "arrow"}:
+        figure.setdefault("lines", []).append({"points": points, **{k: True for k in ("dashed", "arrow") if k in rest}})
+    elif key == "circle" and len(points) == 1 and len(rest) == 1 and re.fullmatch(r"\d+(?:\.\d+)?", rest[0]):
+        figure.setdefault("circles", []).append([*points[0], plain_number(rest[0])])
+    elif key == "word" and len(points) == 1 and rest:
+        figure.setdefault("words", []).append({"at": points[0], "text": " ".join(rest)})
+    else:
+        return False
+    return True
+
+
+def diagram_row(figure, line):
+    """Put a row of squares on a `diagram`; False where one is no square."""
+    squares = [SQUARE.fullmatch(s) for s in line.split()]
+    if not all(squares):
+        return False
+    y = len(figure["rows"])
+    figure["rows"].append(["" if m[3] == "." else m[3] for m in squares])
+    figure["numbers"].append([m[2] or "" for m in squares])
+    figure["circled"] += [[x, y] for x, m in enumerate(squares) if m[1]]
+    return True
+
+
 def read_figures(text):
     """(the `figures` of a reader's file, None), or (None, why)."""
     out = []
     for line in filter(None, map(str.strip, text.splitlines())):
         if (m := FIGURE.match(line)) and m[1].lower() == "stave":
             out.append({"kind": "stave", "clef": m[2].lower(), "notes": []})
+        elif m and m[1].lower() == "sketch":
+            out.append({"kind": "sketch", **({"name": m[2]} if m[2] else {})})
+        elif m and m[1].lower() == "diagram":
+            name = TO_FILL.sub("", m[2])
+            out.append({"kind": "diagram", **({"name": name} if name else {}), **({"fill": True} if name != m[2] else {}),
+                        "rows": [], "numbers": [], "circled": []})
         elif m:
             out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
         elif not out:
-            return None, f"a line under no \"# code\", \"# piece\", \"# box\", \"# lines\" or \"# stave\": {line[:60]!r}"
+            return None, f"a line under no \"# code\", \"# piece\", \"# box\", \"# lines\", \"# diagram\", \"# sketch\" or \"# stave\": {line[:60]!r}"
+        elif m := AFTER.match(line):
+            if "after" in out[-1]:
+                return None, f"a second place for one figure: {line[:60]!r}"
+            out[-1]["after"] = dashes.normal(quotes.straight(" ".join(m[1].split())))
+        elif m := KEYED.match(line):
+            if not keyed_line(out[-1], m[1].lower(), m[2].strip()):
+                return None, f"not a line of a {out[-1]['kind']}: {line[:60]!r}"
+        elif out[-1]["kind"] == "sketch":
+            return None, f"not a line of a sketch: {line[:60]!r}"
         elif out[-1]["kind"] == "stave":
             out[-1]["notes"] += line.split()
         elif m := AT.match(line):
             out[-1]["at"] = float(m[1])
         elif m := SIDE.match(line):
             out[-1].setdefault("edges", {})[m[1].lower()] = m[2].split()
+        elif out[-1]["kind"] == "diagram":
+            if not diagram_row(out[-1], line):
+                return None, f"not a row of a diagram: {line[:60]!r}"
         else:
             out[-1]["rows"].append(["" if s == "." else s for s in line.split()])
-    if not all(f.get("rows") or f.get("notes") for f in out):
+    if not all(f.get("rows") or f.get("notes") or f["kind"] == "sketch" for f in out):
         return None, "a figure with no squares"
     for figure in out:
+        for key in ("numbers", "circled"):  # a diagram with none has no such key
+            if key in figure and not any(map(any, figure[key]) if key == "numbers" else figure[key]):
+                del figure[key]
         if "edges" in figure:
             figure["edges"] = {side: figure["edges"][side] for side in SIDES if side in figure["edges"]}
-    why = puzzle_integrity.figure_faults({"figures": out})
+    # the preamble a figure stands in is judged with the puzzle's
+    why = puzzle_integrity.figure_faults({"figures": [{k: v for k, v in f.items() if k != "after"} for f in out]})
     return (None, why[0]) if why else (out, None)
 
 
@@ -452,9 +542,22 @@ def lay(puzzle, forms):
     if "unnumbered" in forms:
         puzzle["noNumbers"] = True
     if "figures" in forms:
-        puzzle["figures"] = forms["figures"]
+        puzzle["figures"] = [as_printed(f, puzzle.get("preamble") or "") for f in forms["figures"]]
+        if lost := [why for f in puzzle["figures"] for why in puzzle_integrity.placed_faults(puzzle, f)]:
+            return f"held: a figure in the preamble {lost[0]}"
     return lay_groups(puzzle, [(heading, list(map(entry_of, lights))) for heading, lights in forms.get("groups") or ()],
                       forms.get("wide"), forms.get("feet"))
+
+
+def as_printed(figure, preamble):
+    """`figure` with its `after` in the quote marks and dashes the filed `preamble` has, which a reader's may differ from."""
+    def plain(text):
+        return dashes.normal(quotes.straight(text))
+    said = plain(preamble)
+    if "after" not in figure or figure["after"] in preamble or len(said) != len(preamble) or said.count(figure["after"]) != 1:
+        return figure
+    at = said.index(figure["after"])
+    return {**figure, "after": preamble[at:at + len(figure["after"])]}
 
 
 def stray_refs(puzzle):

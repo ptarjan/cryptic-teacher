@@ -56,11 +56,54 @@ def label(entry):
 
 
 #: How a packet tells each kind of `figures`.
-FIGURES = {"code": 'Beside the grid it prints this code square ("." is an empty square)',
-           "piece": 'Beside the grid it prints this jigsaw piece ("." is a square, "-" none)',
-           "box": 'Under the grid it prints one undivided box for the solver to write in ("." is room for any number of characters; '
+FIGURES = {"code": 'this code square ("." is an empty square)',
+           "piece": 'this jigsaw piece ("." is a square, "-" none)',
+           "stave": "these notes of music",
+           "diagram": 'this diagram ("." is an empty square, "#" a black one, "-" none, "4:A" an A in the square numbered 4, brackets a '
+                      "circle printed in the square)",
+           "sketch": "this small drawing (places are x,y from its top left corner)",
+           "box": 'one undivided box for the solver to write in ("." is room for any number of characters; '
                   "the page does not say which character of the answer a printed one is)",
-           "lines": 'Beside the grid it prints a box of lines for the solver to write on ("." is a line, after what is printed at its start)'}
+           "lines": 'a box of lines for the solver to write on ("." is a line, after what is printed at its start)'}
+
+
+def diagram_rows(figure):
+    """The rows of a `diagram` as the packet writes them, then its bars, shading and whether the solver fills it."""
+    circled = {tuple(at) for at in figure.get("circled") or ()}
+
+    def square(x, y, text):
+        number = figure["numbers"][y][x] if "numbers" in figure else ""
+        said = f"{number}:{text or '.'}" if number else text or "."
+        return f"({said})" if (x, y) in circled else said
+    out = [" | ".join(square(x, y, text) for x, text in enumerate(row)) for y, row in enumerate(figure["rows"])]
+    for side, mark in (("right of", "r"), ("below", "b")):
+        if at := [f"{x},{y}" for y, row in enumerate(figure.get("bars") or ()) for x, ch in enumerate(row) if ch in (mark, "+")]:
+            out.append(f"bars {side} the squares (column, row, from 0) {' '.join(at)}")
+    if "shaded" in figure:
+        out.append(f"shaded squares (column, row, from 0): {' '.join(f'{x},{y}' for x, y in figure['shaded'])}")
+    return out + ["its empty squares are for the solver to fill"] * ("fill" in figure)
+
+
+def sketch_rows(figure):
+    """A `sketch` told in words, a line for each thing drawn."""
+    def at(place):
+        return ",".join(f"{v:g}" for v in place)
+    return [f"{at(figure['size']).replace(',', ' wide, ')} high"] + [
+        f"a {'dashed ' if 'dashed' in line else ''}{'arrow' if 'arrow' in line else 'line'} {' to '.join(map(at, line['points']))}"
+        for line in figure.get("lines") or ()] + [
+        f"a circle round {at((x, y))}, radius {r:g}" for x, y, r in figure.get("circles") or ()] + [
+        f"{word['text']!r} at {at(word['at'])}" for word in figure.get("words") or ()]
+
+
+def figure_lines(figure):
+    """What the page prints beside its grid, or inside its preamble, as packet lines."""
+    kind = figure["kind"]
+    where = f"In the preamble, after {figure['after']!r}," if "after" in figure else "Under the grid" if kind == "box" else "Beside the grid"
+    rows = diagram_rows(figure) if kind == "diagram" else sketch_rows(figure) if kind == "sketch" \
+        else [" ".join(figure["notes"])] if kind == "stave" else [" | ".join(text or "." for text in row) for row in figure["rows"]]
+    return [f"{where} it prints {FIGURES[kind]}{': ' + figure['name'] if 'name' in figure else ''}",
+            *(f"  its {side} side is named {' | '.join(labels)}" for side, labels in (figure.get("edges") or {}).items()),
+            *("  " + row for row in rows), ""]
 
 
 def preamble_lines(puzzle):
@@ -73,9 +116,7 @@ def preamble_lines(puzzle):
     if table := puzzle.get("preambleTable"):
         out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(row) for row in table["rows"]), ""]
     for figure in puzzle.get("figures") or ():
-        out += [f"{FIGURES[figure['kind']]}{': ' + figure['name'] if 'name' in figure else ''}",
-                *(f"  its {side} side is named {' | '.join(labels)}" for side, labels in (figure.get("edges") or {}).items()),
-                *("  " + " | ".join(text or "." for text in row) for row in figure["rows"]), ""]
+        out += figure_lines(figure)
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):
         out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
                 'put right, which its definition then quotes; for a code, also "clueCode" beside the entries: "WORD", the code word '
