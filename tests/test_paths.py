@@ -960,8 +960,9 @@ def against(grid, printed=SPOTS, at=STARTS):
 check("an empty strip barred off at any edge of our reader's grid is no part of it", all(against(*boxed) == (SPOTS, None) for boxed in (
     ([*BARS[:2], "bbb", "..."],), (["bbb", *BARS], [[y + 1, x, n] for y, x, n in SPOTS]),
     ([".rr.", "b.r.", "..r."],), (["r.r.", "rb..", "r..."], [[y, x + 1, n] for y, x, n in SPOTS]))))
-check("a strip's one dark square needs no bar above it, and only that one", against([*BARS[:2], "bb.", "..#"]) == (SPOTS, None)
-      and all(against(wrong)[1] for wrong in ([*BARS[:2], "bb.", "#.."], [*BARS[:2], "b..", ".##"])))
+check("a strip's dark squares need no bar above them, and only those", all(
+    against(grid) == (SPOTS, None) for grid in ([*BARS[:2], "bb.", "..#"], [*BARS[:2], "b..", ".##"]))
+      and all(against(wrong)[1] for wrong in ([*BARS[:2], "bb.", "#.."], [*BARS[:2], "b..", "..#"], [*BARS[:2], "...", "###"])))
 check("a number that differs above the strip still holds the page",
       "does not number the cells" in (against([*BARS[:2], "bbb", "..."], [*SPOTS[:2], [1, 1, 4]])[1] or ""))
 check("another size, or a strip with a bar, a number or another grid beside it, is refused with both sizes", all(

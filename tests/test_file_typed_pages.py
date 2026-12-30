@@ -2416,10 +2416,10 @@ def test_a_light_two_linked_answers_share_points_at_both():
         "7-across": ["7-across", "11-across"], "8-across": ["8-across", "11-across", "18-down"],
         "23-across": ["23-across", "18-down"]}
     assert laid["11-across"] == ("See 7 and 8", None)
-    # A shared light the list prints no line for is pointed at by the first answer that names it
+    # A shared light the list prints no line for points at each answer that takes it, too
     bare = {k: v for k, v in clues.items() if k != "18-down"}
     laid, grouped = held.label_links(copy_, bare)
-    assert laid["18-down"] == ("See 8", None) and "selfClued" not in grouped["entries"][4]
+    assert laid["18-down"] == ("See 8 and 23", None) and "selfClued" not in grouped["entries"][4]
     assert [e["group"] for e in grouped["entries"] if e["number"] == 23] == [["23-across", "18-down"]]
     assert held.points_at("See 11 and 16", 16, "down") and not held.points_at("See 11 and 16", 1, "down")
     assert not held.points_at("See 1 down", 1, "across") and not held.points_at("See 7 and 8 words", 7, "across")
