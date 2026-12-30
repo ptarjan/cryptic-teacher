@@ -19,7 +19,7 @@ def entry(n, text, solution):
 
 
 # Printed at 1 is HERON's clue, at 2 CAT's, at 3 MULE's, each with the count of the light it stands at; 4 is at home.
-ENTRIES = [entry(1, "Bird: HER with ON", "CAT"), entry(2, "Pet; C and AT", "MULE"), entry(3, "Beast; MU plus LE", "HERON"),
+ENTRIES = [entry(1, "Bird: HER with ON", "CAT"), entry(2, "Pet found by the fire; C and AT, one after the other", "MULE"), entry(3, "Beast; MU plus LE", "HERON"),
            entry(4, "Hound; D plus OG", "DOG")]
 SOURCES = {"1-across": "2-across", "2-across": "3-across", "3-across": "1-across"}
 DEFS = {"1-across": "Pet", "2-across": "Beast", "3-across": "Bird", "4-across": "Hound"}
