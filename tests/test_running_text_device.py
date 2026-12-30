@@ -15,9 +15,12 @@ REVIEW = ("Each 'mini-review' contains both a definition (one word or more) and 
           "indicated by the clue numbers (in the correct order). Definitions and letter mixtures never overlap.")
 COUPLET = ("Each vaguely amatory couplet contains both a definition (one word or more) and a mixture of the "
            "letters (beginning at the beginning or ending at the end of a word in the clue) of the two answers.")
+CRACKER = ("Each numbered clue contains both a definition (one or two words) and the jumbled letters of the answer. "
+           "Definitions and jumbles never overlap.")
 ORDINARY = "Each clue contains a definition and an anagram of the answer; a word is hidden in the grid."
 same("a mini-review preamble", definitions.running_text_device({"preamble": REVIEW}), True)
 same("a couplet preamble", definitions.running_text_device({"preamble": COUPLET}), True)
+same("a cracker-joke preamble", definitions.running_text_device({"preamble": CRACKER}), True)
 same("an ordinary preamble", definitions.running_text_device({"preamble": ORDINARY}), False)
 same("no preamble", definitions.running_text_device({}), False)
 

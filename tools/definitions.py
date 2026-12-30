@@ -42,10 +42,13 @@ DEFINING_PHRASE = re.compile(r"(?i)\bwords?\s+or\s+phrases?\s+(?:which|that)\s+d
 #: answers named by the clue numbers, a definition and a mixture of letters, with every other word filler
 #: (Azed's mini-reviews and couplets): "Each 'mini-review' contains both a definition (one word or more) and
 #: a mixture or reversal of the letters ... of the three answers indicated by the clue numbers". The
-#: words between those indications are no link, so linkVocab has nothing to judge there.
+#: words between those indications are no link, so linkVocab has nothing to judge there. Or a joke or verse that
+#: does so for its own answer alone (Listener 2273's crackers): "Each numbered clue contains both a definition (one
+#: or two words) and the jumbled letters of the answer".
 RUNNING_TEXT_DEVICE = re.compile(
-    r"(?is)\bcontains?\s+both\s+a\s+definition\b.{0,200}?\b(?:mixtures?|reversals?|anagrams?|jumbles?)\b"
-    r".{0,160}?\bof\s+(?:the\s+)?(?:two|three|four|five|six|\d+)\s+answers\b")
+    r"(?is)\bcontains?\s+both\s+a\s+definition\b(?:.{0,200}?\b(?:mixtures?|reversals?|anagrams?|jumbles?)\b"
+    r".{0,160}?\bof\s+(?:the\s+)?(?:two|three|four|five|six|\d+)\s+answers\b"
+    r"|[^.]{0,60}?\band\s+the\s+jumbled\s+letters\s+of\s+the\s+answer\b)")
 
 
 def running_text_device(puzzle):
