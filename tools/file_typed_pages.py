@@ -1378,14 +1378,16 @@ def unseen_grid(rows):
 def without_strip(rows, printed):
     """[(rows, numbers)] of a grid read off a scan (`rows`, `printed` its [row, column, number]s) less one outermost row or
     column that is empty, holds no number and is barred off all along: a box for a word printed against the grid's edge
-    (Listener 3885), which our reader takes for a line of squares."""
+    (Listener 3885), which our reader takes for a line of squares. A box standing alone under the grid may leave the bar
+    above it unread at one square, and its own square dark (Listener 3930)."""
     def turned(grid):  # the grid on its diagonal: its columns as rows, so its right-hand bars are the lower ones
         return ["".join({"r": "b", "b": "r"}.get(mark, mark) for mark in line) for line in zip(*grid)]
 
     def cut(grid, marks):
         numbered = {y for y, _, _ in marks}
-        if len(grid) > 2 and set(grid[-1]) == {"."} and set(grid[-2]) <= set("b+") and len(grid) - 1 not in numbered:
-            yield [*grid[:-2], "".join({"b": ".", "+": "r"}[mark] for mark in grid[-2])], marks
+        if len(grid) > 2 and set(grid[-1]) <= set(".#") and len(grid) - 1 not in numbered \
+                and sum(mark not in "b+" for mark in grid[-2]) <= 1:
+            yield [*grid[:-2], "".join({"b": ".", "+": "r"}.get(mark, mark) for mark in grid[-2])], marks
         if len(grid) > 2 and set(grid[0]) == {"b"} and 0 not in numbered:
             yield grid[1:], [[y - 1, x, n] for y, x, n in marks]
 
