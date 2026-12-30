@@ -13,6 +13,13 @@
    "words": "Wordplay always suggests the grid entry"
   }
  ],
+ "messages": [
+  {
+   "text": "TIMES LISTENER CROSSWORD",
+   "kind": "added",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 14,
   "rows": 12
@@ -40,8 +47,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "44 entries, 106 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +67,39 @@
    "clue": {
     "text": "A disciplinarian at sea",
     "enumeration": "6"
+   },
+   "solution": "MARINE",
+   "alteration": {
+    "from": "MARTINET",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A disciplinarian",
+      "at": 0,
+      "meaning": "a strict enforcer of rules, especially in the army"
+     },
+     {
+      "text": "at sea",
+      "at": 17,
+      "meaning": "found or happening in the ocean, used as an adjective"
+     }
+    ],
+    "explanation": {
+     "surface": "A stern ship's officer keeps the crew in order.",
+     "walkthrough": "The two halves lead to different words: a strict drill officer, and an adjective that is left when every T drops out of that officer.",
+     "definitionFit": "A strict drill officer is named after a French army inspector; the second half describes what belongs to the ocean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
    }
   },
   {
@@ -67,6 +113,66 @@
    "clue": {
     "text": "You need a ferry system, otherwise end goes west",
     "enumeration": "5"
+   },
+   "solution": "TRORO",
+   "alteration": {
+    "from": "RORO",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You need a ferry system",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes west",
+       "at": 39,
+       "note": "west is leftwards on a map, so the letters run from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "otherwise",
+         "at": 25,
+         "gives": "OR",
+         "note": "or means otherwise, if not"
+        },
+        {
+         "words": "end",
+         "at": 35,
+         "gives": "ORT",
+         "note": "an ort is a leftover scrap or fragment, the tail end of a meal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Without boats to cross the water, the journey finishes somewhere to the west.",
+     "walkthrough": "'Goes west' sounds like dying or travelling, but it is a direction of reading. The entry has one T more than the word defined.",
+     "definitionFit": "Vehicles roll on at one port and roll off at the next on this kind of crossing service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "west"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "T"
+    }
    }
   },
   {
@@ -80,6 +186,51 @@
    "clue": {
     "text": "Stick back a pioneer computer",
     "enumeration": "4"
+   },
+   "solution": "ENAC",
+   "alteration": {
+    "from": "ENIAC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pioneer computer",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 6,
+       "note": "going back means the letters are read from the far end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stick",
+       "at": 0,
+       "gives": "CANE",
+       "note": "a cane is a walking stick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reattaches an early computer that has come loose.",
+     "walkthrough": "'Stick back' reads as gluing something on again, but the stick is a noun. The machine defined loses its I before entry.",
+     "definitionFit": "This giant electronic calculating machine was completed in Pennsylvania in 1945."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stick"
+    }
    }
   },
   {
@@ -93,6 +244,75 @@
    "clue": {
     "text": "Devastated area — it includes one province of Roman empire",
     "enumeration": "7"
+   },
+   "solution": "RIAETIA",
+   "alteration": {
+    "from": "RAETIA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "province of Roman empire",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 21,
+       "note": "to include is to hold something within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Devastated",
+         "at": 0,
+         "note": "something devastated is wrecked, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "area",
+         "at": 11
+        },
+        {
+         "words": "it",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruined region takes in a whole province ruled from Rome.",
+     "walkthrough": "The entry has one I more than the province defined.",
+     "definitionFit": "This Roman territory covered parts of modern Switzerland, Tyrol and Bavaria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Devastated"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "I"
+    }
    }
   },
   {
@@ -106,6 +326,79 @@
    "clue": {
     "text": "It enables one to forecast beginnings of clashes marking insurrection in vicinity",
     "enumeration": "11"
+   },
+   "solution": "PRESCMIENCE",
+   "alteration": {
+    "from": "PRESCIENCE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It enables one to forecast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 70,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vicinity",
+       "at": 73,
+       "gives": "PRESENCE",
+       "note": "to be in someone's vicinity is to be in their company or nearness"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginnings of",
+         "at": 27,
+         "note": "the beginning of a word is its opening letter, taken here from each word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clashes",
+         "at": 41
+        },
+        {
+         "words": "marking",
+         "at": 49
+        },
+        {
+         "words": "insurrection",
+         "at": 57
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool predicts the first skirmishes of a local uprising.",
+     "walkthrough": "'Beginnings of clashes' looks like part of what is being forecast. The entry has one M more than the word defined.",
+     "definitionFit": "Knowing things before they happen is the gift that lets a person predict the future."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginnings"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "M"
+    }
    }
   },
   {
@@ -119,6 +412,64 @@
    "clue": {
     "text": "American sea-poet damaged a marmalade-tree",
     "enumeration": "9"
+   },
+   "solution": "AEESAPOTA",
+   "alteration": {
+    "from": "MAMMEESAPOTA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marmalade-tree",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 18,
+         "note": "something damaged is knocked out of shape, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea-poet",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A US writer of ocean verse vandalised a fruit tree.",
+     "walkthrough": "The tree is printed as two words in dictionaries, and every M drops out of it before entry.",
+     "definitionFit": "This is another name for the Central American tree whose fruit is made into a preserve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "damaged"
+    }
    }
   },
   {
@@ -132,6 +483,76 @@
    "clue": {
     "text": "Bits of leaf to clip back, a basis for salad",
     "enumeration": "5"
+   },
+   "solution": "LTTUC",
+   "alteration": {
+    "from": "LETTUCE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a basis for salad",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Bits of",
+         "at": 0,
+         "note": "a bit of a word is a small part of it, here the opening letter of each word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leaf",
+         "at": 8
+        },
+        {
+         "words": "to",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 21,
+         "note": "back means the letters run from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clip",
+         "at": 16,
+         "gives": "CUT",
+         "note": "to clip is to cut, as with hair or a hedge"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trim the leaves and you have the makings of a salad.",
+     "walkthrough": "'Clip back' reads as one gardening act, but the two words do separate jobs. The word defined loses every E before entry.",
+     "definitionFit": "These green leaves are what most salads are built on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clip"
+    }
    }
   },
   {
@@ -145,6 +566,69 @@
    "clue": {
     "text": "Start of \"Shoot a Piglet\" season",
     "enumeration": "5"
+   },
+   "solution": "SAELT",
+   "alteration": {
+    "from": "SALT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "season",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Start of",
+         "at": 0,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shoot",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "Piglet",
+       "at": 18,
+       "gives": "ELT",
+       "note": "an elt is a dialect word for a young sow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hunting calendar opens on Winnie-the-Pooh's small friend.",
+     "walkthrough": "'Season' looks like a time of year, but it is the kitchen verb. The entry has one E more than the word defined.",
+     "definitionFit": "To add this mineral to food is to flavour it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "season"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
    }
   },
   {
@@ -158,6 +642,53 @@
    "clue": {
     "text": "Shooting star set Rome shaking",
     "enumeration": "7"
+   },
+   "solution": "MESTEOR",
+   "alteration": {
+    "from": "METEOR",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shooting star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shaking",
+       "at": 23,
+       "note": "shaking something jumbles its contents, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "set Rome",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A streak across the sky makes the Italian capital tremble.",
+     "walkthrough": "The entry has one S more than the word defined.",
+     "definitionFit": "It is a lump of space rock that glows as it burns up in the atmosphere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "S"
+    }
    }
   },
   {
@@ -171,6 +702,88 @@
    "clue": {
     "text": "Element of original melody to enter in reverse, with all notes given full value",
     "enumeration": "7"
+   },
+   "solution": "OTENUTO",
+   "alteration": {
+    "from": "SOSTENUTO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with all notes given full value",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Element of",
+         "at": 0,
+         "note": "an element is a basic part, here a single opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "original",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enter",
+         "at": 30,
+         "note": "to enter is to go inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 27
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "in reverse",
+           "at": 36,
+           "note": "in reverse means the letters are read from last to first"
+          }
+         ],
+         "parts": [
+          {
+           "words": "melody",
+           "at": 20,
+           "gives": "TUNE",
+           "note": "a tune is a melody"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a composition comes in backwards, every note held for its whole length.",
+     "walkthrough": "The definition is an Italian musical direction, which loses every S before entry.",
+     "definitionFit": "In a score this Italian instruction tells players to sustain each note for its whole length."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enter"
+    }
    }
   },
   {
@@ -184,6 +797,68 @@
    "clue": {
     "text": "Edentate Australian set to embrace maiden",
     "enumeration": "7"
+   },
+   "solution": "ARMADIO",
+   "alteration": {
+    "from": "ARMADILLO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edentate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Australian",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to embrace",
+         "at": 24,
+         "note": "to embrace is to wrap round, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 20,
+         "gives": "RADIO",
+         "note": "a set can be a wireless set"
+        },
+        {
+         "words": "maiden",
+         "at": 35,
+         "gives": "M",
+         "note": "M is the cricket abbreviation for a maiden over"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toothless man from Down Under is about to hug a young woman.",
+     "walkthrough": "'Edentate' looks like an adjective, toothless, but it is a noun for a group of mammals. The animal loses every L before entry.",
+     "definitionFit": "This plated burrowing mammal belongs to the order named for having few or no teeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Edentate"
+    }
    }
   },
   {
@@ -197,6 +872,71 @@
    "clue": {
     "text": "Bleak fly round centre of print-room",
     "enumeration": "7"
+   },
+   "solution": "WINTRLY",
+   "alteration": {
+    "from": "WINTRY",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bleak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 10,
+       "note": "round means surrounding, so one piece goes on the outside of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fly",
+       "at": 6,
+       "gives": "WILY",
+       "note": "fly is an informal word for cunning or knowing"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 16,
+         "note": "the centre of a word is its middle letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "print-room",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dismal insect buzzes about the middle of a gallery.",
+     "walkthrough": "'Fly' is an adjective here, not an insect. The entry has one L more than the word defined.",
+     "definitionFit": "Both describe cold, cheerless weather or an unfriendly manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fly"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "L"
+    }
    }
   },
   {
@@ -210,6 +950,64 @@
    "clue": {
     "text": "Patel's hire vehicle starts in gear — he's arrived!",
     "enumeration": "5"
+   },
+   "solution": "GHARR",
+   "alteration": {
+    "from": "GHARRI",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patel's hire vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts in",
+         "at": 21,
+         "note": "the start of a word is its opening letter, taken from each of the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gear",
+         "at": 31
+        },
+        {
+         "words": "he's",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "arrived",
+       "at": 43,
+       "gives": "ARR",
+       "note": "arr is the timetable abbreviation for arrived"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Patel's rented car pulls away in gear and gets him there.",
+     "walkthrough": "'Patel' is there to signal India. The vehicle loses its I before entry.",
+     "definitionFit": "In India this is a horse-drawn carriage that plies for passengers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -223,6 +1021,69 @@
    "clue": {
     "text": "Jolt for locals — women leave to demonstrate judo attire",
     "enumeration": "5"
+   },
+   "solution": "SHOGI",
+   "alteration": {
+    "from": "SHOG",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jolt for locals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 24,
+         "note": "to leave is to go away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "demonstrate",
+         "at": 33,
+         "gives": "SHOW",
+         "note": "to demonstrate is to show how a thing is done"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "judo attire",
+       "at": 45,
+       "gives": "GI",
+       "note": "a gi is the loose suit worn for judo"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The neighbours are shocked when the ladies walk out to model martial arts kit.",
+     "walkthrough": "'For locals' tells you the word defined is dialect. The entry has one I more than that word.",
+     "definitionFit": "This is a dialect word for a shake or jog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "locals"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "I"
+    }
    }
   },
   {
@@ -236,6 +1097,73 @@
    "clue": {
     "text": "Song-bird flock is almost complete",
     "enumeration": "9"
+   },
+   "solution": "TROOPISAL",
+   "alteration": {
+    "from": "TROOPIAL",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song-bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "flock",
+       "at": 10,
+       "gives": "TROOP",
+       "note": "a troop is a company or herd, as a flock is"
+      },
+      {
+       "words": "is",
+       "at": 16
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 19,
+         "note": "almost means not quite the whole, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "complete",
+         "at": 26,
+         "gives": "ALL",
+         "note": "all means the whole or complete amount"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly every member of a group of warblers has turned up.",
+     "walkthrough": "The entry has one S more than the bird defined.",
+     "definitionFit": "This bright orange and black bird is Venezuela's national bird, known for its call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flock"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "S"
+    }
    }
   },
   {
@@ -249,6 +1177,68 @@
    "clue": {
     "text": "Reformer reformed most of tropic region",
     "enumeration": "11"
+   },
+   "solution": "PROGREIONIT",
+   "alteration": {
+    "from": "PROGRESSIONIST",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reformer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 9,
+       "note": "reformed means formed again in another way, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 18,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tropic",
+         "at": 26
+        },
+        {
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "words": "region",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A campaigner has changed nearly all of a hot part of the world.",
+     "walkthrough": "The word defined loses every S before entry, three of them.",
+     "definitionFit": "Someone who believes society should advance and improve would push for change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reformer"
+    }
    }
   },
   {
@@ -262,6 +1252,75 @@
    "clue": {
     "text": "Frame elements of essential dialogue in pamphlet",
     "enumeration": "7"
+   },
+   "solution": "TREDACT",
+   "alteration": {
+    "from": "REDACT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pamphlet",
+       "at": 40,
+       "gives": "TRACT",
+       "note": "a tract is a pamphlet, often a religious one"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "elements of",
+         "at": 6,
+         "note": "an element is a basic part, here the opening letter of each word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "essential",
+         "at": 18
+        },
+        {
+         "words": "dialogue",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leaflet sets out the key parts of a conversation.",
+     "walkthrough": "'Frame' is a verb here, to put into words. The entry has one T more than the word defined.",
+     "definitionFit": "To frame a document is to put it into written form, an older sense of this editing verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frame"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "T"
+    }
    }
   },
   {
@@ -275,6 +1334,50 @@
    "clue": {
     "text": "Twice that is a very small amount in Glasgow",
     "enumeration": "4"
+   },
+   "solution": "BIIE",
+   "alteration": {
+    "from": "BITTIE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a very small amount in Glasgow",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Twice",
+       "at": 0,
+       "gives": "BI",
+       "note": "bi- is a prefix meaning twice, as in biannual"
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "i.e. stands for the Latin id est, that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even double the quantity counts as next to nothing in Scotland.",
+     "walkthrough": "'That is' looks like the subject and verb of the sentence, but it is an abbreviation. The Scots word loses every T before entry.",
+     "definitionFit": "Scots add an affectionate ending to 'bit' to mean a little piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "that"
+    }
    }
   },
   {
@@ -288,6 +1391,61 @@
    "clue": {
     "text": "A drop of Scotch for Pierre in American saloons",
     "enumeration": "5"
+   },
+   "solution": "SDANS",
+   "alteration": {
+    "from": "SEDANS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American saloons",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "A drop of",
+         "at": 0,
+         "note": "a drop is a tiny quantity, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scotch",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "for Pierre in",
+       "at": 17,
+       "gives": "DANS",
+       "note": "Pierre is a Frenchman, and dans is the French word for in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman is served a small whisky in bars across the States.",
+     "walkthrough": "The saloons are vehicles, not bars: Americans use another word for what the British call a saloon car. It loses its E before entry.",
+     "definitionFit": "Four-door cars with a separate boot go by this name in the United States."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "saloons"
+    }
    }
   },
   {
@@ -301,6 +1459,53 @@
    "clue": {
     "text": "Sea monsters, a score, playing about",
     "enumeration": "6"
+   },
+   "solution": "OERCAS",
+   "alteration": {
+    "from": "ORCAS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sea monsters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "playing about",
+       "at": 23,
+       "note": "playing about suggests restless movement, so the letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a score",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty great beasts frolic in the waves.",
+     "walkthrough": "The entry has one E more than the word defined.",
+     "definitionFit": "Killer whales go by this name, which once covered any huge marine beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
    }
   },
   {
@@ -314,6 +1519,57 @@
    "clue": {
     "text": "Scoff about one that's lowly",
     "enumeration": "5"
+   },
+   "solution": "MEIAL",
+   "alteration": {
+    "from": "MENIAL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lowly",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scoff",
+       "at": 0,
+       "gives": "MEAL",
+       "note": "scoff is slang for food, so a meal"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneers at a person of humble rank.",
+     "walkthrough": "'Scoff' is a noun here, slang for food. The word defined loses its N before entry.",
+     "definitionFit": "Work of this kind is humble and servile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scoff"
+    }
    }
   },
   {
@@ -327,6 +1583,68 @@
    "clue": {
     "text": "Eternal, endless, strangely wrought mountain ridge",
     "enumeration": "6"
+   },
+   "solution": "ANRETE",
+   "alteration": {
+    "from": "ARETE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mountain ridge",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely wrought",
+       "at": 18,
+       "note": "wrought means worked or shaped, so the letters are worked into an odd new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 9,
+         "note": "endless means lacking the end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eternal",
+         "at": 0
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An everlasting, oddly shaped crest runs along the peaks.",
+     "walkthrough": "The entry has one N more than the word defined.",
+     "definitionFit": "Climbers use this French word for a sharp crest between two valleys."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "N"
+    }
    }
   },
   {
@@ -340,6 +1658,81 @@
    "clue": {
     "text": "After getting wrecked, the last of rebellious crew is one whose craft is all deck",
     "enumeration": "9"
+   },
+   "solution": "RAFETSMAN",
+   "alteration": {
+    "from": "RAFTSMAN",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one whose craft is all deck",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "getting wrecked",
+         "at": 6,
+         "note": "a wreck is a thing broken up, so the letters are broken up and reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "After",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last of",
+         "at": 23,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rebellious",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "crew",
+       "at": 46,
+       "gives": "MAN",
+       "note": "to crew a vessel is to man it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sole surviving mutineer is left afloat on a flat piece of ship.",
+     "walkthrough": "The entry has one E more than the word defined.",
+     "definitionFit": "This person's vessel is a flat platform of logs, with no hull below it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "craft"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
    }
   },
   {
@@ -353,6 +1746,49 @@
    "clue": {
     "text": "Put elegance into some of the restrung rackets",
     "enumeration": "5"
+   },
+   "solution": "NGRAC",
+   "alteration": {
+    "from": "ENGRACE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put elegance into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 18,
+       "note": "some of a phrase is a part of it, so a run of its letters is taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the restrung rackets",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tennis player adds style to newly repaired equipment.",
+     "walkthrough": "The word defined loses every E before entry, one at each end.",
+     "definitionFit": "This rare verb means to endow with charm and beauty of form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rackets"
+    }
    }
   },
   {
@@ -366,6 +1802,69 @@
    "clue": {
     "text": "… but with no kiss, nothing … I get the message",
     "enumeration": "6"
+   },
+   "solution": "ECEPTO",
+   "alteration": {
+    "from": "RECEPTOR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I get the message",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 6,
+         "note": "with no means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 2,
+         "gives": "EXCEPT",
+         "note": "but can mean except, as in 'all but one'"
+        },
+        {
+         "words": "kiss",
+         "at": 14,
+         "gives": "X",
+         "note": "X is the sign for a kiss at the end of a letter"
+        }
+       ]
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A love letter ends coldly, and the reader realises the affair is over.",
+     "walkthrough": "'I get the message' sounds like 'I understand', but the speaker is a body part that takes in signals. It loses every R before entry.",
+     "definitionFit": "In the body this is a cell or nerve ending that takes in signals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "message"
+    }
    }
   },
   {
@@ -379,6 +1878,87 @@
    "clue": {
     "text": "Nero's art put a touch of nostalgia in before burning",
     "enumeration": "6"
+   },
+   "solution": "ARSONR",
+   "alteration": {
+    "from": "ARSON",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burning",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nero's art",
+       "at": 0,
+       "gives": "ARS",
+       "note": "Nero spoke Latin, and ars is the Latin word for art"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "put",
+         "at": 11,
+         "note": "put works with the later 'in' to say that something is placed inside"
+        },
+        {
+         "text": "in",
+         "at": 36,
+         "note": "in completes the instruction to place something inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "before",
+         "at": 39,
+         "gives": "OR",
+         "note": "or is an old word for before, as in 'or ever'"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a touch of",
+           "at": 15,
+           "note": "a touch is a tiny amount, here just the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "nostalgia",
+           "at": 26
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The emperor's music brings a wistful mood before Rome goes up in flames.",
+     "walkthrough": "Legend has Nero fiddling while Rome burned, but he is here for his Latin. The entry has one R more than the word defined.",
+     "definitionFit": "In law, deliberately setting fire to property is this crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "R"
+    }
    }
   },
   {
@@ -392,6 +1972,53 @@
    "clue": {
     "text": "Repeat once saying \"turn over\"",
     "enumeration": "6"
+   },
+   "solution": "DICTTO",
+   "alteration": {
+    "from": "DITTO",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "once saying",
+       "at": 7,
+       "gives": "DICT",
+       "note": "dict is an obsolete word, so 'once', for a saying"
+      },
+      {
+       "words": "turn over",
+       "at": 20,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say again that the page should be turned.",
+     "walkthrough": "'Once' marks a word no longer used. The entry has one C more than the word defined.",
+     "definitionFit": "Written as two small marks, it saves writing out the same thing again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "C"
+    }
    }
   },
   {
@@ -405,6 +2032,51 @@
    "clue": {
     "text": "Beat busy body for shouting",
     "enumeration": "6"
+   },
+   "solution": "LAMANT",
+   "alteration": {
+    "from": "CLAMANT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shouting",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beat",
+       "at": 0,
+       "gives": "LAM",
+       "note": "to lam is to thrash or beat"
+      },
+      {
+       "words": "busy body",
+       "at": 5,
+       "gives": "ANT",
+       "note": "an ant is a proverbially busy creature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nosy neighbour gets a thrashing for making a noise.",
+     "walkthrough": "'Busy body' is printed as two words, so it is a hard-working creature, not a meddler. The word defined loses every C before entry.",
+     "definitionFit": "This adjective describes someone crying out loudly and insistently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -418,6 +2090,49 @@
    "clue": {
     "text": "See it changing rent-rolls",
     "enumeration": "5"
+   },
+   "solution": "TEIES",
+   "alteration": {
+    "from": "TERRIERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rent-rolls",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changing",
+       "at": 7,
+       "note": "changing means becoming different, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch as the landlord's accounts are altered.",
+     "walkthrough": "This definition is historical. The word defined loses every R before entry.",
+     "definitionFit": "In history these were registers of landed property and its tenants, spelt like the small dogs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rolls"
+    }
    }
   },
   {
@@ -431,6 +2146,81 @@
    "clue": {
     "text": "Carry on about limits for the new lessee",
     "enumeration": "7"
+   },
+   "solution": "RTENANT",
+   "alteration": {
+    "from": "TENANT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lessee",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carry on",
+       "at": 0,
+       "gives": "RANT",
+       "note": "to rant is to carry on, to talk wildly"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "limits for",
+           "at": 15,
+           "note": "the limits of a word are its first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "words": "new",
+         "at": 30,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep discussing the rules the incoming occupier must live by.",
+     "walkthrough": "The 'new' belongs to the wordplay, not to the lessee. The entry has one R more than the word defined.",
+     "definitionFit": "Someone who holds a property on a lease pays rent to live there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carry"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "R"
+    }
    }
   },
   {
@@ -444,6 +2234,67 @@
    "clue": {
     "text": "With no end of assistance, get as far as a \"goosefoot\"",
     "enumeration": "4"
+   },
+   "solution": "RACH",
+   "alteration": {
+    "from": "ORACH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "goosefoot",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With no",
+       "at": 0,
+       "note": "with no means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "get as far as",
+       "at": 27,
+       "gives": "REACH",
+       "note": "to reach a place is to get as far as it"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 8,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assistance",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walking unaided, someone travels only a very short distance.",
+     "walkthrough": "'Goosefoot' looks like a measure of distance, but it is a family of plants. The plant loses its O before entry.",
+     "definitionFit": "This edible plant, also called mountain spinach, belongs to the goosefoot family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goosefoot"
+    }
    }
   },
   {
@@ -457,6 +2308,48 @@
    "clue": {
     "text": "Now you will hear from public",
     "enumeration": "6"
+   },
+   "solution": "OVERTO",
+   "alteration": {
+    "from": "OVERT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "public",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER TO",
+     "parts": [
+      {
+       "words": "Now you will hear from",
+       "at": 0,
+       "note": "a broadcaster says these two words when handing the programme on to somebody else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An announcer invites members of the audience to speak.",
+     "walkthrough": "Think of a presenter in the studio passing you to a reporter. The entry has one O more than the word defined.",
+     "definitionFit": "Something done openly, for all to see, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hear"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "O"
+    }
    }
   },
   {
@@ -470,6 +2363,53 @@
    "clue": {
     "text": "Unfortunately it's no cure for the obsessive",
     "enumeration": "9"
+   },
+   "solution": "NEUROSTIC",
+   "alteration": {
+    "from": "NEUROTIC",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the obsessive",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unfortunately",
+       "at": 0,
+       "note": "unfortunately means badly or wrongly, so the letters have gone wrong and need reordering"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it's no cure",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sadly the treatment does nothing for a person with a fixation.",
+     "walkthrough": "The entry has one S more than the word defined.",
+     "definitionFit": "Used as a noun, this is a person ruled by anxieties and compulsions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unfortunately"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "S"
+    }
    }
   },
   {
@@ -483,6 +2423,57 @@
    "clue": {
     "text": "Herb, old style, a long time in pool",
     "enumeration": "7"
+   },
+   "solution": "TARAGEN",
+   "alteration": {
+    "from": "STARAGEN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb, old style",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pool",
+       "at": 32,
+       "gives": "TARN",
+       "note": "a tarn is a small mountain lake"
+      },
+      {
+       "words": "a long time",
+       "at": 17,
+       "gives": "AGE",
+       "note": "an age is a very long time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned plant has stood in the water for years.",
+     "walkthrough": "'Old style' marks an obsolete name for a familiar kitchen herb. That name loses its S before entry.",
+     "definitionFit": "This is an obsolete name for tarragon, the plant used in Béarnaise sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
    }
   },
   {
@@ -496,6 +2487,53 @@
    "clue": {
     "text": "Festival of love — American yawns",
     "enumeration": "6"
+   },
+   "solution": "AGAPES",
+   "alteration": {
+    "from": "AGAPE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Festival of love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American",
+       "at": 19,
+       "gives": "A"
+      },
+      {
+       "words": "yawns",
+       "at": 28,
+       "gives": "GAPES",
+       "note": "to gape is to yawn or open the mouth wide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist from the States is bored by a hippie gathering.",
+     "walkthrough": "The love is Christian charity, not romance. The entry has one S more than the word defined.",
+     "definitionFit": "Early Christians held this shared meal, named from the Greek for brotherly love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "S"
+    }
    }
   },
   {
@@ -509,6 +2547,49 @@
    "clue": {
     "text": "Vice? Detain suspect",
     "enumeration": "6"
+   },
+   "solution": "INTEAD",
+   "alteration": {
+    "from": "INSTEAD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suspect",
+       "at": 13,
+       "note": "suspect means dubious or not to be trusted, so the order of the letters is not right"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Detain",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police squad is told to arrest someone.",
+     "walkthrough": "'Vice' is not wickedness or a police squad but the Latin preposition, said as two syllables. The word defined loses its S before entry.",
+     "definitionFit": "Borrowed from Latin, vice means in place of, as when one official stands in for another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vice"
+    }
    }
   },
   {
@@ -522,6 +2603,65 @@
    "clue": {
     "text": "Nick yellow and rebound halfway",
     "enumeration": "6"
+   },
+   "solution": "ORRICO",
+   "alteration": {
+    "from": "WORRICOW",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yellow",
+       "at": 5,
+       "gives": "OR",
+       "note": "or is the heraldic word for gold or yellow"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "halfway",
+         "at": 24,
+         "note": "halfway means stopping at the midpoint, so only the first half is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rebound",
+         "at": 16,
+         "gives": "RICOCHET",
+         "note": "to ricochet is to rebound, as a bullet does"
+        },
+        {
+         "gives": "CHET"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Steal a ball that is on its way back.",
+     "walkthrough": "'Nick' is Old Nick, the devil, not a theft or a cut. The Scots word defined loses its W at each end before entry.",
+     "definitionFit": "Old Nick is the devil, and Scots use this word for him or for any hobgoblin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nick"
+    }
    }
   },
   {
@@ -535,6 +2675,53 @@
    "clue": {
     "text": "Slow to get recycled sacks",
     "enumeration": "6"
+   },
+   "solution": "WLOOTS",
+   "alteration": {
+    "from": "LOOTS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacks",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "recycled",
+       "at": 12,
+       "note": "recycled means used again in a new form, so the letters are reused in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slow to",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It takes ages to obtain bags made from old material.",
+     "walkthrough": "'Sacks' is a verb here, not bags. The entry has one W more than the word defined.",
+     "definitionFit": "Invading armies plunder a captured city in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sacks"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "W"
+    }
    }
   },
   {
@@ -548,6 +2735,73 @@
    "clue": {
     "text": "One marsupial encircles both poles, flattens things out",
     "enumeration": "6"
+   },
+   "solution": "IRONSO",
+   "alteration": {
+    "from": "IRONS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flattens things out",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "encircles",
+         "at": 14,
+         "note": "to encircle is to go round, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "marsupial",
+         "at": 4,
+         "gives": "ROO",
+         "note": "a roo is a kangaroo, a pouched mammal"
+        },
+        {
+         "words": "both poles",
+         "at": 24,
+         "gives": "NS",
+         "note": "N and S are the north and south poles"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone kangaroo travels right round the globe, squashing all in its path.",
+     "walkthrough": "The entry has one O more than the word defined.",
+     "definitionFit": "Pressing clothes with a hot appliance takes out the creases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "flattens"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "O"
+    }
    }
   },
   {
@@ -561,6 +2815,59 @@
    "clue": {
     "text": "Left reorganised again — it flourishes in Oz",
     "enumeration": "6"
+   },
+   "solution": "LGANIA",
+   "alteration": {
+    "from": "LOGANIA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it flourishes in Oz",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "reorganised",
+         "at": 5,
+         "note": "reorganised means put into a new arrangement, so the letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "again",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A socialist party regroups once more and thrives in Australia.",
+     "walkthrough": "'Left' looks like a political party. The plant defined loses its O before entry.",
+     "definitionFit": "This is a genus of mainly Australian shrubs and herbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -574,6 +2881,69 @@
    "clue": {
     "text": "Revolutionaries take weaklings after losing leader",
     "enumeration": "5"
+   },
+   "solution": "RERDS",
+   "alteration": {
+    "from": "REDS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revolutionaries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "take",
+       "at": 16,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, take, on a prescription"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after losing leader",
+         "at": 31,
+         "note": "the leader of a word is its opening letter, which is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weaklings",
+         "at": 21,
+         "gives": "NERDS",
+         "note": "nerds are feeble, socially awkward people"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rebels pick off the feeble once their chief has gone.",
+     "walkthrough": "'Take' looks like the verb of the sentence, but it is a doctor's abbreviation. The entry has one R more than the word defined.",
+     "definitionFit": "Communists are known by the colour of their flag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "R"
+    }
    }
   },
   {
@@ -587,6 +2957,72 @@
    "clue": {
     "text": "Goblin beginning to parade round place? Just the opposite",
     "enumeration": "5"
+   },
+   "solution": "SPITE",
+   "alteration": {
+    "from": "SPRITE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goblin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 27,
+       "note": "round means surrounding, so one piece goes outside the other"
+      },
+      {
+       "text": "Just the opposite",
+       "at": 40,
+       "note": "the opposite of what was said is meant, so what was outside is now inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place",
+       "at": 33,
+       "gives": "SITE",
+       "note": "a site is a place"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 7,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parade",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An imp sets off marching about a square, or perhaps does the reverse.",
+     "walkthrough": "Read straight, the clue would put the place in the middle; the last three words swap the roles. The word defined loses its R before entry.",
+     "definitionFit": "Both are small mischievous beings of folklore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parade"
+    }
    }
   },
   {
@@ -600,6 +3036,56 @@
    "clue": {
     "text": "In France they will house Old English cissies",
     "enumeration": "5"
+   },
+   "solution": "ILOES",
+   "alteration": {
+    "from": "DILDOES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cissies",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will house",
+       "at": 15,
+       "note": "to house is to give room to, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "In France they",
+       "at": 0,
+       "gives": "ILS",
+       "note": "ils is the French word for they"
+      },
+      {
+       "words": "Old English",
+       "at": 26,
+       "gives": "OE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French will give lodgings to timid elderly Englishmen.",
+     "walkthrough": "The definition is dated, insulting slang. The word defined loses every D before entry.",
+     "definitionFit": "In old slang this was an insult for men thought weak or effeminate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -613,6 +3099,75 @@
    "clue": {
     "text": "Reichenbach's force containing elements of royal troops, and a bit over",
     "enumeration": "4"
+   },
+   "solution": "ORTD",
+   "alteration": {
+    "from": "ORT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit over",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 20,
+       "note": "containing means holding inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reichenbach's force",
+       "at": 0,
+       "gives": "OD",
+       "note": "od is the natural force that Baron Reichenbach believed ran through all things"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "elements of",
+         "at": 31,
+         "note": "an element is a basic part, here the opening letter of each word that follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "royal",
+         "at": 43
+        },
+        {
+         "words": "troops",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A commander's army has royal soldiers and a few more besides.",
+     "walkthrough": "Reichenbach was a 19th-century German scientist, not a general. The entry has one D more than the word defined.",
+     "definitionFit": "It is a scrap left over from a meal, usually met in the plural."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "force"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "D"
+    }
    }
   }
  ]
