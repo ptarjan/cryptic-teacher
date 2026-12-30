@@ -8,6 +8,7 @@ import _path  # puts tools/ on sys.path
 import apply_solution
 import file_typed_pages as typed
 import full_squares
+import groups
 import open_grid
 import puzzle_integrity
 import puzzle_tags
@@ -784,6 +785,183 @@ def test_a_ricocheting_fill_proves_itself_and_a_wrong_one_does_not():
     assert open_grid.faults(p) == ["openGrid: 2 BIX: does not read from its number in the grid as the page lays it"]
     p = traced("quadrangle", lines[:4])
     assert any("too few" in why for why in open_grid.faults(p))
+
+
+EDGES = {"top": {"labels": list("ABCDE")}, "left": {"labels": list("12345")}}
+
+
+def by_name(way, lines, rows=SQUARE):
+    """traced(), the squares with no number and each line named by its first square's names at the edges of the grid."""
+    p = traced(way, lines, rows)
+    p["squareLabels"] = [[""] * len(rows[0]) for _ in rows]
+    p["edgeLabels"] = {side: {"labels": said["labels"][:len(rows[0] if side == "top" else rows)]} for side, said in EDGES.items()}
+    for item, (run, _) in zip(p["offGrid"], lines):
+        (x, y), text = run[0], item.pop("clue")
+        item.update(label=f"{'ABCDE'[x]}{y + 1}", starts={"x": x, "y": y}, clue=text)
+    return p
+
+
+def test_a_clue_names_the_first_and_last_squares_of_its_walk_by_the_edges_of_the_grid():
+    rows = ["....", "....", "...."]
+    edges = {"bottom": {"labels": list("ABCD")}, "left": {"labels": ["3", "2", "1"]}}
+    clues = {"A3-B1": ("Points", "4"), "B2": ("Fish", "3"), "B2 #2": ("Pet", "3")}
+    told = ("a walk from square to square", "touching")
+    p, why = typed.open_puzzle(rows, {}, clues, "Each is a walk from square to square.", told, edges=edges)
+    assert why is None and [item["label"] for item in p["offGrid"]] == ["A3-B1", "B2", "B2"]
+    assert p["offGrid"][0]["starts"] == {"x": 0, "y": 0} and p["offGrid"][0]["ends"] == {"x": 1, "y": 2}
+    assert "ends" not in p["offGrid"][1] and p["offGrid"][2]["starts"] == {"x": 1, "y": 1}
+    p = {"dimensions": {"cols": 4, "rows": 3}, "edgeLabels": edges, **p}
+    assert open_grid.faults(p) == []
+    said = solve_packet.packet({**p, "id": "made-1", "name": "Made up"})
+    assert "[A3-B1] Points (4) -- starts at 0,0, ends at 1,2" in said and solve_packet.NAMED_SQUARES in said
+    for e, row in zip(p["entries"], ("SEXD", "RATO", "XSCG")):
+        e["solution"] = row
+    for item, answer in zip(p["offGrid"], ("SEAS", "ACT", "ATO")):
+        item["solution"] = answer
+    assert open_grid.faults(p) == []
+    p["offGrid"][0]["solution"] = "SEAT"                    # a walk, but not to B1
+    assert open_grid.faults(p) == ["openGrid: A3-B1: SEAT does not read from its number in the grid to 1,2"]
+    p["offGrid"][0]["starts"] = {"x": 1, "y": 0}
+    assert "do not make it" in open_grid.faults(p)[0]
+    assert "held: a clue's name is no square" in typed.open_puzzle(
+        rows, {}, {"A9": ("Points", "4")}, "Each is a walk from square to square.", told, edges=edges)[1]
+    q = {**p, "openGrid": {"way": "either"}}
+    assert "has a first square by name" in open_grid.faults(q)[0]
+
+
+def test_a_named_path_starts_and_ends_at_its_squares():
+    p = by_name("path", lattice())
+    assert open_grid.faults(p) == []
+    p["offGrid"][0].update(label="A1-E1", ends={"x": 4, "y": 0})
+    assert open_grid.faults(p) == []
+    p["offGrid"][0].update(label="A1-D1", ends={"x": 3, "y": 0})
+    assert "does not end at the square its clue names, 3,0" in open_grid.faults(p)[0]
+
+
+def minefield(*more):
+    """SQUARE with a mine in the middle: each other row and column both ways, and four voyages that turn at the mine."""
+    runs = [run for run, _ in lattice((0, 1, 3, 4))]
+    runs += [[(0, 2), (1, 2), (1, 3), (1, 4)], [(4, 2), (3, 2), (3, 1), (3, 0)], [(2, 0), (2, 1), (1, 1), (0, 1)],
+             [(2, 4), (2, 3), (3, 3), (4, 3)], *more]
+    p = by_name("mines", [(run, "") for run in runs])
+    p["entries"][2].update(solution="LMPQ", split="L/M//P/Q")
+    return p
+
+
+def test_a_voyage_turns_only_before_a_hidden_mine():
+    assert open_grid.faults(minefield()) == []
+    assert open_grid.mined([(0, 2), (1, 2), (1, 3)], {(2, 2)}, (5, 5))[0].startswith("it ends at 1,3")
+    assert open_grid.mined([(0, 0), (1, 0), (1, 1), (1, 2)], {(2, 2)}, (5, 5))[0].startswith("it turns at 1,0")
+    assert open_grid.mined([(0, 0), (2, 0)], {(2, 2)}, (5, 5))[0].startswith("no king's move")
+    assert open_grid.mined([(0, 0), (1, 1)], {(2, 2)}, (5, 5)) == (None, [(2, 2)], 0)     # ends with the mine ahead
+    assert "it turns at 1,0" in open_grid.faults(minefield([(0, 0), (1, 0), (1, 1), (0, 1)]))[0]
+    p = minefield()
+    p["offGrid"] = p["offGrid"][:-4]
+    assert any("come up against each empty square at least twice" in why for why in open_grid.faults(p))
+
+
+def eight_ways(more=()):
+    """SQUARE as octagons and small squares: every row and column, its direction after its first letter."""
+    p = traced("compass", [*lattice(), *more])
+    p["board"] = {"shape": "octagon"}
+    for item, way in zip(p["offGrid"], "EWSN" * 5):
+        word = item["solution"]
+        item.update(solution=word[0] + way + word[1:])
+        item["clue"]["enumeration"] = "6"
+    return p
+
+
+def test_the_points_of_the_compass_in_an_answer_are_the_way_to_the_letters_after_them():
+    assert open_grid.compass_ways("SCANTED") == ("CATD", [[], [(0, -1)], [(1, 0)]])
+    assert open_grid.compass_ways("ANET") == ("AT", [[(1, 0), (1, -1)]])                  # east, or north-east
+    p = eight_ways()
+    assert open_grid.faults(p) == [] == puzzle_integrity.board_faults(p)
+    assert groups.off_grid_count(p, "1-offgrid") == 6                                       # the whole answer is counted
+    p["offGrid"][0]["solution"] = "ASBCDF"
+    assert "its directions do not lead from 0,0 to 1,0" in " ".join(open_grid.faults(p))
+    slant = [(k, k) for k in range(5)]
+    p = eight_ways([(slant, "")])
+    p["offGrid"][-1]["solution"] = "ASEHOVC"
+    assert open_grid.faults(p) == []
+    p["board"]["squareFirst"] = True                                                        # now small squares, which do not touch
+    assert "do not touch: 0,0 to 1,1" in open_grid.faults(p)[0]
+
+
+def test_a_line_that_gives_no_direction_goes_straight_on_from_its_first_step():
+    assert open_grid.off_compass("CART", [(0, 0), (1, 1), (2, 2), (3, 3)]) is None
+    assert "going straight on" in open_grid.off_compass("CART", [(0, 0), (1, 1), (2, 2), (3, 2)])
+    assert open_grid.off_compass("CANT", [(0, 1), (1, 1), (1, 0)]) is None
+
+
+def falling():
+    """Four rows named 4 to 1 from the top, over a bar, two squares of one line side by side, and a bar on top of them."""
+    rows, way = ("ABCD", "FGHI", "JKLM", "OPQR"), "across"
+    page = {"dimensions": {"cols": 4, "rows": 4}}
+    clues = {f"{n}-{way}": (f"Row {n}", None) for n in range(1, 5)} | {f"unnumbered-{n}": (f"Shape {n}", None) for n in range(1, 4)}
+    body, why = typed.open_puzzle(["...."] * 4, {(y, 0): 4 - y for y in range(4)}, clues, "Shapes drop from the top.",
+                                  ("drop from the top", "pieces"))
+    assert why is None
+    p = {**page, **body, "figures": [{"kind": "piece", "name": "I", "rows": [[""]] * 4}, {"kind": "piece", "name": "O", "rows": [["", ""]] * 2},
+                                     {"kind": "piece", "name": "T", "rows": [["", "", ""], ["-", "", "-"]]}]}
+    return p, rows
+
+
+def test_shapes_fall_in_the_order_of_their_clues_and_fill_the_grid():
+    p, rows = falling()
+    assert open_grid.faults(p) == []
+    assert "The shapes fall from the top" in (said := solve_packet.packet({**p, "id": "made-1", "name": "Made up"})) and "jigsaw piece" in said
+    for e, row in zip(p["entries"], rows):
+        e["solution"] = row
+    for item, answer in zip(p["offGrid"], rows[::-1]):
+        item["solution"] = answer
+    paths = ("3,3 2,3 1,3 0,3", "0,1 1,1 1,2 0,2 3,1 2,1 2,2 3,2", "0,0 1,0 2,0 3,0")
+    for item, path in zip(p["offGrid"][4:], paths):
+        item.update(path=path, solution="".join(rows[int(sq[2])][int(sq[0])] for sq in path.split()))
+    assert open_grid.faults(p) == [] == puzzle_integrity.loose_faults({**p, "solutions": {"origin": "solve"}})
+    early = copy.deepcopy(p)
+    early["offGrid"][4:] = [p["offGrid"][k] for k in (6, 5, 4)]
+    assert "cannot fall there in the order of the clues" in open_grid.faults(early)[0]
+    bent = copy.deepcopy(p)
+    bent["offGrid"][4].update(path="3,3 2,3 1,3 1,2", solution="RQPK")
+    assert "goes into no shape the page prints" in open_grid.faults(bent)[0]
+    wrong = copy.deepcopy(p)
+    wrong["offGrid"][0]["solution"] = "OPQS"
+    assert "does not read along its row" in open_grid.faults(wrong)[0]
+    assert "figures" in open_grid.faults({**p, "figures": p["figures"][:0]})[0]
+
+
+def test_the_stem_of_a_shape_no_walk_goes_through_is_its_first_letter_or_its_last():
+    bar, stem = ((0, 0), (1, 0), (2, 0)), (1, 1)
+    assert sorted(open_grid.orders((*bar, stem))) == sorted([(*bar, stem), (*bar[::-1], stem), (stem, *bar), (stem, *bar[::-1])])
+    assert len(open_grid.orders(((0, 0), (1, 0), (0, 1), (1, 1)))) == 8                     # round a square from any of its four
+
+
+def test_each_line_of_a_page_with_two_ways_keeps_its_own():
+    loose = [[{"heading": "Shoots", "label": "1", "clue": {"text": "Pet"}}, {"heading": "Roots", "label": "2", "clue": {"text": "Points"}}]] * 2
+    clues = {"1": ("Pet", None), "2": ("Points", None)}
+    told = ("two kinds of line", "up=SHOOTS; down=ROOTS")
+    p, why = typed.open_puzzle(["...."] * 3, {(2, 0): 1, (0, 3): 2}, clues, "There are two kinds of line.", told, loose)
+    assert why is None and p["openGrid"] == {"way": "own"} and [item["way"] for item in p["offGrid"]] == ["up", "down"]
+    p = {"dimensions": {"cols": 4, "rows": 3}, **p}
+    assert open_grid.faults(p) == []
+    said = solve_packet.packet({**p, "id": "made-1", "name": "Made up"})
+    assert "[1] Pet -- goes up" in said and "[2] Points -- goes down" in said
+    for e, row in zip(p["entries"], ("XETS", "XAAE", "CTSX")):
+        e["solution"] = row
+    p["offGrid"][0]["solution"], p["offGrid"][1]["solution"] = "CAT", "SEAS"
+    assert open_grid.faults(p) == []
+    p["offGrid"][1]["solution"], p["offGrid"][0]["solution"] = "SET", "CTS"     # a T above the E, and a level line
+    assert len(open_grid.faults(p)) == 2
+    del p["offGrid"][0]["way"]
+    assert "a `way` of its own" in open_grid.faults(p)[0]
+    titled = [[{**item, "heading": "Leaves"} for item in loose[0]]] * 2
+    assert "neither of the headings" in typed.open_puzzle(["...."] * 3, {(2, 0): 1, (0, 3): 2}, clues, "There are two kinds of line.", told, titled)[1]
+
+
+def test_a_maze_files_from_its_walls_and_its_numbers():
+    p, why = typed.open_puzzle(["r...", "..b.", "...."], {(0, 0): 1, (2, 3): 2}, {"1": ("Pet", "3"), "2": ("Fish", "3")},
+                               "Answers go through no wall.", ("go through no wall", "touching"))
+    assert why is None and p["bars"] == ["r...", "..b.", "...."] and open_grid.faults({"dimensions": {"cols": 4, "rows": 3}, **p}) == []
 
 
 def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():

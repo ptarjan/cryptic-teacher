@@ -201,8 +201,29 @@ OPEN_WAYS = {
     "chess": "A line's label gives the squares of its answer's first and last letters. From one letter to the next it goes to "
              "another numbered square by a king's move (K: one square, any direction) or a rook's (R: along the row or column, "
              "over any number of squares). Every numbered square is used twice, and only twice.",
+    "compass": "A line's answer is given whole, and its clue counts all its letters. Its N, E, S and W are not entered: they are the "
+               "points of the compass, one letter or two together (N, NE, E, SE, S, SW, W, NW), each the way to the letters after it, "
+               "which go straight on until the next. The first letter entered goes in the square of the line's number, and those "
+               "before any point of the compass go on from there in any one direction.",
+    "mines": "Each answer starts in the square its clue names and goes straight on, in any of the eight directions. Some squares, "
+             "which the page does not show, hold mines and no letter: before one of those, and nowhere else, a line turns, to any "
+             "other direction. It ends at the grid's edge or before a mine. Every other square is used at least twice, and lines "
+             "come up against each mine at least twice.",
+    "pieces": "A line with a number reads along its row from there. Each other answer goes into the shapes the page prints beside its "
+              "grid, turned but not turned over: as many letters to a shape as it has squares, one shape after another, the two "
+              "sharing a side. In a shape the letters go from square to square over their sides, either way; in one with a stem (a "
+              "T) the stem is the first letter or the last, and the rest go along the straight line. The shapes fall from the top in "
+              "the order of their clues, on to the floor or the shapes there, and fill the grid.",
+    "own": "Each answer starts in the square of its number, and each line says which of two ways it goes. Up: in one straight line, "
+           "up or up at 45 degrees, not past an edge. Down: from square to touching square, sideways, down or down aslant, never "
+           "upwards, no square twice.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
+#: Where the page prints no number and its clues name their squares.
+NAMED_SQUARES = "The square of a line's number is the one its label names, given after its clue as column,row from 0."
+#: What stands on a `board` of octagons.
+OCTAGONS = ("The grid is octagons and small squares by turns, {first} first at the top left. An octagon touches the eight squares "
+            "about it; a small square touches only the four octagons at its sides, so no line leaves it aslant.")
 #: What the fill of an `openGrid` whose lines state their own squares (open_grid.STATED) gives with each.
 GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the column and row of each square it enters a letter in, '
              'from 0 at the top left, in the order of its letters: "1-offgrid": {"answer": "CAT", "definition": "Pet", "path": '
@@ -214,6 +235,9 @@ FREE_LINES = ("The lines {names} start at no number the grid prints and go a way
 #: Of a page that prints only some of the numbers its list has (open_grid.in_order).
 UNPRINTED = ("The grid prints only some of the numbers. The others are the list's alone, and go along the rows in turn: each number's "
              "square comes after that of the number before it.")
+GIVE_SHAPES = ('Beside the "answer" and "definition" of each line with no number give "path", the column and row of the square of each '
+               'of its letters, from 0 at the top left, in their order: "20-offgrid": {"answer": "LAMB", "definition": "Meat", "path": '
+               '"0,0 0,1 0,2 1,2"}. Write the fill as JSON.')
 #: And of one whose lines must prove where they lie (open_grid.CROSSED).
 PROVE_PATHS = ("Every line must cross another, and every letter of a row must be on a line. A square no line runs through is "
                "nothing between two strokes, a letter a square: \"A/B//C\".")
@@ -277,8 +301,12 @@ def line_lines(puzzle):
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
            + f" {open_way(puzzle)}"
            + (edge_said(puzzle) if way == "edge" else "")
+           + (f" {NAMED_SQUARES}" if any("starts" in item for item in puzzle["offGrid"]) else "")
+           + (f" {OCTAGONS.format(first='a small square' if puzzle['board'].get('squareFirst') else 'an octagon')}"
+              if (puzzle.get("board") or {}).get("shape") == "octagon" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
-           + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
+           + (f" {GIVE_SHAPES if way == 'pieces' else GIVE_PATH}" if way in open_grid.STATED else "")
+           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way != "pieces" else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
@@ -298,6 +326,9 @@ def line_lines(puzzle):
         name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
         out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
                    + (f" -- {where[k]}" if k in where else "")
+                   + (f" -- goes {item['way']}" if "way" in item else "")
+                   + (f" -- starts at {item['starts']['x']},{item['starts']['y']}" if "starts" in item else "")
+                   + (f", ends at {item['ends']['x']},{item['ends']['y']}" if "ends" in item else "")
                    + (" -- no answer of its own" if item.get("noAnswer") else "")
                    + (f" -- leads to {1 + len(item['alsoAnswers'])} answers, each by the whole of its words and of that length, "
                       f"each in a light of its own" if item.get("alsoAnswers") else "")

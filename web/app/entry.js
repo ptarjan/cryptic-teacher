@@ -59,6 +59,8 @@ import { wholeWord } from "./blocks.js";
     if (o.solution) v.solution = o.solution;
     if (o.annotation) v.annotation = o.annotation;
     if (o.label) v.label = o.label;
+    // The squares its label names by the names along the grid's edges, the first and the last.
+    if (o.starts) v.ends = [o.starts, o.ends].filter(Boolean);
     // `named`: the line's printed label says which lights they are (`lights`), so nothing is kept back.
     const lights = o.lights ? o.lights.flat()
       : puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];

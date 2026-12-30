@@ -311,6 +311,8 @@ KEY_TAGS = {
     },
     "offGrid": {
         **dict.fromkeys(("after", "lights", "among"), NO_TAG + "how a loose clue list is laid out"),
+        "way": NO_TAG + "how one line runs where a page has two ways; its puzzle is `winding` by its openGrid",
+        **dict.fromkeys(("starts", "ends"), NO_TAG + "a square a line's label names; its puzzle is `winding` by its openGrid"),
         **dict.fromkeys(("answers", "alsoAnswers"), "several-answers"),
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",

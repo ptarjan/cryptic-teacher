@@ -1385,7 +1385,8 @@ def board_faults(puzzle):
     """What is wrong with the puzzle's `board`, the shape of a grid that is no rectangle (docs/PUZZLE_FORMAT.md). On a
     `round` one the squares that lights, rings and marks use are the ones it has, a down light goes straight in (or out)
     and an across one round its ring; on a `diamond` the numbers run line by line down the page, one to each square
-    where a light starts; on a `hex` or `triangle` one see six_sided_faults."""
+    where a light starts; an `octagon` one has no bars, and lines that state their squares; on a `hex` or `triangle` one
+    see six_sided_faults."""
     board, size = puzzle.get("board"), puzzle["dimensions"]
     if board is None:
         return []
@@ -1393,11 +1394,16 @@ def board_faults(puzzle):
     if puzzle.get("lightPaths") != "line" or not names:
         return ["board goes with lightPaths line and squareLabels"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow"}}.get(board["shape"], {"columns", "bars"})
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars"})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
         return six_sided_faults(puzzle, lights)
+    if board["shape"] == "octagon":
+        way = open_grid.way_of(puzzle)
+        return (["a board of octagons and small squares draws its bars nowhere"] if puzzle.get("bars") else []) + (
+            [f"openGrid {way} on an octagon board: its lines state no path, so nothing keeps them off the slant between small squares"]
+            if "openGrid" in puzzle and way not in open_grid.STATED else [])
     if board["shape"] == "diamond":
         starts = {cells[0][::-1] for _, cells in lights}
         order = sorted(starts, key=lambda at: (at[0] + at[1], at[1] - at[0]))
@@ -1848,7 +1854,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers")
+LINE_KEYS = ("after", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"

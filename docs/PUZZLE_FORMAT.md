@@ -401,6 +401,26 @@ the preamble's words for it. The row's `way` is the word above, and for `edge` t
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
 list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
 
+A page that prints no number may name a line's first square, and its last, by the names along its edges ("B7", "B7-F9",
+Listeners 3693, 3700): the line's `label` is that name, `edgeLabels` has the edges' names, and `starts` and `ends` are the
+squares, `{"x": 1, "y": 3}`, which the app lights when the clue is chosen (`open_grid.named_faults`). A solved line begins and
+ends there, on the ways of `open_grid.NAMED`. Two lines may start at one square. Typed with `"labels": {"unnumbered-1":
+"B7-F9"}` in each reader's `listener-<n>.<reader>.json`, or as `- [B7-F9] the clue (4)` in its `.loose`; a `.grid` of dots; two
+`edgeLabels` rows of `tools/data/listener_shape_eye.tsv`; and a row of `listener_open_eye.tsv`. The filer works the squares out.
+
+Four more ways. `{"way": "mines"}` (Listener 3700): each line goes straight on by king's moves and turns only before a square
+the solve leaves empty, a mine; it ends at the grid's edge or before a mine; every other square is used twice or more, and
+each mine is met twice or more. Each solved line states its `path`. `{"way": "compass"}` (4217): the points of the compass
+in an answer (N, NE, E ... NW) are not entered, each being the way to the letters after it, straight on until the next; from
+its number an answer that gives no point yet goes any way; the clue counts the whole answer (under `points` it counts the squares).
+Each states its `path`, the squares of the letters that are entered. `{"way": "pieces"}` (4297): a line with a number reads along
+its row from there, and every other line goes into the shapes the page prints (`figures` of kind `piece`, typed in
+`listener-<n>.<reader>.figures`), turned but not turned over, a word of twice the letters into two that share a side. They
+fall in the order of the clues and fill the grid (`open_grid.piece_faults`); each of these lines states its `path`.
+`{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
+degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
+`up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings.
+
 `tools/place_lines.py` tells a solver which ways the lines can still run, from the printed numbers, the counts and the answers
 so far, on a page whose way has a finite list of layings (`open_grid.LAID`). Its packet names the tool.
 
@@ -1246,7 +1266,11 @@ tree.
   - `{"shape": "triangle"}`: the same net, `columns` too, for a grid of triangles (Listener 2295). A square with (x-y)
     divisible by 3 is a corner where six triangles meet: a circle where it has a number, else `blank`. Every other
     square is the triangle between the three corners beside it.
-  - `"bars": [[x, y, u, v], ...]` on either is the thick lines, each the side two squares share.
+  - `{"shape": "octagon"}`: octagons and small squares by turns along each row and column (Listener 4217), the top left one an
+    octagon, or with `"squareFirst": true` a small square. An octagon touches the eight about it, a small square only the four
+    octagons at its sides, so no line leaves it aslant. No bars. Filed with `--lists` from two `board` rows of
+    `tools/data/listener_shape_eye.tsv`, `.grid` and `.numbers` typed as for squares.
+  - `"bars": [[x, y, u, v], ...]` on a `hex` or `triangle` one is the thick lines, each the side two squares share.
 - `drawn` is lines the paper prints over the grid or beside it, decoration only:
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
   corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`
@@ -1319,7 +1343,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"`, links lights that print only
   "See 23" in a `group`), `italicClues` (`["5-across"]`, each clue's `italics`

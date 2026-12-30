@@ -495,6 +495,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .board .cell[data-round] { z-index: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--blockfill); }
 /* Its number and its letter share the circle, one over the other. */
 .board .cell[data-round] .letter { font-size: calc(var(--unit) * .42); transform: translateY(calc(var(--unit) * .18)); }
+/* So do those of a small square among octagons. */
+.board .cell[data-small] .num { font-size: max(7px, calc(var(--unit) * .2)); }
+.board .cell[data-small] .num + .letter { font-size: calc(var(--unit) * .34); transform: translateY(calc(var(--unit) * .1)); }
 /* A number stands inside the outline of a square the paper outlines, not under it. Above the .board rules, which win. */
 .cell.marked .num { top: 4px; left: 5px; }
 .board .cell .num, .board .cell .mark { right: auto; transform: translate(-50%, -50%); line-height: 1; }

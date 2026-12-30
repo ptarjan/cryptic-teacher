@@ -113,6 +113,21 @@ main(async () => {
   check(net.square(1, 0).sides.t.some((q) => Math.hypot(q[0] - net.square(1, 1).at[0], q[1] - net.square(1, 1).at[1]) < 1e-9),
         "and they meet in it");
 
+  // Octagons and small squares by turns: the octagons touch aslant, the small squares only at their sides.
+  const tiles = (board) => { S.P = { id: "octagon-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", board,
+    squareLabels: [["1", "2", ""], ["", "", ""], ["", "", ""]], entries: [0, 1, 2].map((y) => light(y + 1, "across", at(0, y), 3)) };
+    buildModel(); return boardOf(S.P); };
+  const eight = tiles({ shape: "octagon" });
+  const spots = (x, y) => new Set(Object.values(eight.square(x, y).sides).flat().map((q) => q.map((n) => n.toFixed(6)).join()));
+  const shared = (a, b) => [...spots(...a)].filter((q) => spots(...b).has(q)).length;
+  check(spots(0, 0).size === 8 && spots(1, 0).size === 4, "an octagon has eight corners and a small square four");
+  check(shared([1, 1], [1, 0]) === 2 && shared([1, 1], [2, 2]) === 2 && shared([1, 0], [2, 1]) === 0,
+        "an octagon shares a side with the squares beside it and the octagons aslant, two small squares share none");
+  check(walk(0, 0, RIGHT, RIGHT, IN, LEFT) === "1,0 2,0 2,1 1,1", "the arrow keys go along the rows and columns");
+  const outline = eight.square(1, 1).sides, all = [...outline.t, ...outline.r, ...outline.b, ...outline.l];
+  check(all[0].join() === all[all.length - 1].join(), "its outline is closed");
+  check(eight.square(1, 0).small && !tiles({ shape: "octagon", squareFirst: true }).square(1, 0).small, "the page says which comes first");
+
   S.P = { id: "plain-1", dimensions: { rows: 2, cols: 2 }, entries: [light(1, "across", at(0, 0), 2)] };
   check(boardOf(S.P) === null && walk(0, 0, LEFT, RIGHT, RIGHT) === "edge 1,0 edge", "an ordinary grid ends at its edges");
 });

@@ -16,7 +16,7 @@ that two lines share against the choices made."""
 import re
 from collections import Counter
 from itertools import permutations
-from math import log2
+from math import comb, log2
 
 from full_squares import parts
 from groups import cells, off_grid
@@ -26,10 +26,14 @@ import ring_lights
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own")
+#: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
+#: square, none twice and never upwards.
+LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
-#: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
-STATED = (None, "path", "points", "chess")
+#: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
+#: with a number has none (piece_faults).
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -57,6 +61,8 @@ ORDERS = ("printed", "any", "first")
 CARDS = {"A": 20, "K": 18, "Q": 16, "J": 14, **{str(n): n for n in range(2, 11)}}
 #: The squares a line of a `sum` page names: column 8 from row S to row C, "8S-C"; row S from column 1 to 5, "S1-5".
 CITED = re.compile(r"(\d{1,2})([A-Z])-([A-Z])|([A-Z])(\d{1,2})-(\d{1,2})")
+#: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
+NAMED = (None, "path", "compass", "mines", "points", "touching", "own", *RUNS)
 
 
 def way_of(puzzle):
@@ -175,19 +181,24 @@ def walled(at, to, bars):
     return bool(dx and dy) or bars[y][x] in ("r+" if dx else "b+")
 
 
-def reads(letters, size, start, answer, way, bars=None):
+def reads(letters, size, start, answer, way, bars=None, end=None):
     """Whether `answer` reads from the square `start` of `letters` {(x, y): letter} along one of its `runs`, or, `touching`,
-    from square to touching square, none used twice and none `walled` off by the page's `bars`."""
+    from square to touching square, none used twice and none `walled` off by the page's `bars`; to the square `end`, if any.
+    `up` and `down` are LINE_WAYS."""
     if letters.get(start) != answer[0]:
         return False
-    if way != "touching":
+    if way == "up":
+        lines = [[(start[0] + k * dx, start[1] - k) for k in range(len(answer))] for dx in (-1, 0, 1)]
+        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) and end in (None, run[-1])
+                   and not (bars and any(walled(a, b, bars) for a, b in zip(run, run[1:]))) for run in lines)
+    if way not in ("touching", "down"):
         ways = strips(start, len(answer)) if way == "strips" else runs(way, start, len(answer), size)
-        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) for run in ways)
+        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) and end in (None, run[-1]) for run in ways)
 
     def go(at, i, used):
-        return i == len(answer) or any(
+        return end in (None, at) if i == len(answer) else any(
             letters.get(to) == answer[i] and to not in used and not (bars and walled(at, to, bars)) and go(to, i + 1, used | {to})
-            for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS))
+            for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS if way == "touching" or dy >= 0))
     return go(start, 1, {start})
 
 
@@ -559,6 +570,42 @@ def starts(puzzle):
             for _, item in off_grid(puzzle)}
 
 
+def square_of(item, key):
+    """The square (x, y) that the line `item` holds as `key` (`starts` or `ends`), or None."""
+    return (item[key]["x"], item[key]["y"]) if key in item else None
+
+
+def begins(puzzle):
+    """[the squares that say where it starts] of each line of `offGrid`: its own `starts`, or where its number is printed."""
+    at = starts(puzzle)
+    return [[square_of(item, "starts")] if "starts" in item else at[item.get("label")] for _, item in off_grid(puzzle)]
+
+
+def named_ends(edges, label):
+    """(first, last) of the squares that a line's `label` names by the page's `edgeLabels`, last None where it names one:
+    "B7", "B7-F9". None where it names no one square, or more than two."""
+    from puzzle_integrity import square_named    # it imports this module
+    at = [square_named(edges, name) for name in re.split(r"\s*[-\u2013\u2014]\s*", (label or "").strip())]
+    return None if len(at) > 2 or None in at else (*at, None)[:2]
+
+
+def named_faults(puzzle):
+    """What is wrong with the lines' `starts` and `ends`: squares of the grid that the line's `label` names by the names
+    along its edges, on a way that goes on from a first square (NAMED)."""
+    out, way, white = [], way_of(puzzle), {sq for e in puzzle["entries"] for sq in cells(e)}
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        if not {"starts", "ends"} & set(item):
+            continue
+        name, ends = item.get("label") or f"line {k}", (square_of(item, "starts"), square_of(item, "ends"))
+        if way not in NAMED:
+            out.append(f"openGrid {way}: {name}: no line of such a page has a first square by name")
+        elif named_ends(puzzle.get("edgeLabels") or {}, item.get("label")) != ends:
+            out.append(f"openGrid: {name}: the names at the grid's edges do not make it the squares {ends[0]} and {ends[1]}")
+        elif off := [sq for sq in ends if sq and sq not in white]:
+            out.append(f"openGrid: {name}: ({off[0][0]}, {off[0][1]}) is no square of the grid")
+    return out
+
+
 def moved(at, by):
     return at[0] + by[0], at[1] + by[1]
 
@@ -662,19 +709,28 @@ def chess_moves(puzzle, piece, at):
 def stated_path(puzzle, item, at):
     """(the squares of the line `item` as its `path` states them, the letters it enters there, None), or why they do not
     stand. `points` (Listener 1992): the answer's own N, E, S and W are its directions and are not entered, and the clue
-    counts the squares."""
+    counts the squares. `compass` (4217): the same letters, each point of the compass the way to the letters after it
+    (compass_ways). `mines` (3700) has its steps judged by mined()."""
     way, size, word = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), item["solution"]
     run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
     if way == "points":
         word = re.sub("[NESW]", "", word)
         if len(word) != int(item["clue"]["enumeration"]):
             return run, word, f"enters {len(word)} letters, its clue counts {item['clue']['enumeration']} squares"
+    if way == "compass":
+        word, _ = compass_ways(word)
     if len(run) != len(word) or not all(inside(sq, size) for sq in run):
         return run, word, f"its path has {len(run)} squares of the grid for the {len(word)} letters it enters"
     if at and at not in (run if way is None else run[:1]):
         return run, word, f"its path does not {'pass' if way is None else 'start at'} its number, {at[0]},{at[1]}"
+    if (end := square_of(item, "ends")) and run[-1:] != [end]:
+        return run, word, f"its path does not end at the square its clue names, {end[0]},{end[1]}"
     if not agrees(run, word):
         return run, word, "its path puts two letters in one square"
+    if off := [(a, b) for a, b in zip(run, run[1:]) if parted(puzzle, a, b)]:
+        return run, word, "the small square and the square aslant of it do not touch: {},{} to {},{}".format(*off[0][0], *off[0][1])
+    if way == "compass" and (why := off_compass(item["solution"], run)):
+        return run, word, why
     if way == "chess":
         piece, _, end = CHESS.fullmatch(item["label"]).groups()
         if puzzle["squareLabels"][run[-1][1]][run[-1][0]] != end:
@@ -684,6 +740,72 @@ def stated_path(puzzle, item, at):
     if way == "points" and (off := [b for a, b in zip(run, run[1:]) if step(a, b, size) not in pointed(item["solution"])]):
         return run, word, f"no direction in it leads to {off[0][0]},{off[0][1]}"
     return run, word, None
+
+
+def small(puzzle, at):
+    """Whether `at` is one of the small squares of an `octagon` board, which take turns with the octagons."""
+    board = puzzle.get("board") or {}
+    return board.get("shape") == "octagon" and (at[0] + at[1]) % 2 != bool(board.get("squareFirst"))
+
+
+def parted(puzzle, a, b):
+    """Whether squares `a` and `b` lie aslant of each other on an `octagon` board and are small ones, which touch only the
+    four octagons at their sides."""
+    return a[0] != b[0] and a[1] != b[1] and small(puzzle, a)
+
+
+#: The step each of the eight points of the compass makes.
+POINTS = {(" SN"[y] + " EW"[x]).strip(): (x, y) for x, y in STEPS}
+
+
+def compass_ways(answer):
+    """(the letters of a `compass` answer that are entered, [the steps that may lead on to each after the first]). The points
+    of the compass before a letter are the way to it: the last of them, alone or with the one before it (N, E: east, or
+    north-east). [] is straight on. What stands before the first letter gives no step of its own: from there an answer
+    goes any way."""
+    runs = re.findall(r"([NESW]*)([^NESW])", answer)
+    return "".join(ch for _, ch in runs), [[POINTS[p] for p in dict.fromkeys((told[-1:], told[-2:])) if p in POINTS]
+                                           for told, _ in runs[1:]]
+
+
+def off_compass(answer, run):
+    """Why the squares `run` are not where a `compass` answer leads, or None."""
+    was = None
+    for told, a, b in zip(compass_ways(answer)[1], run, run[1:]):
+        by = (b[0] - a[0], b[1] - a[1])
+        if by not in (told or ([was] if was else STEPS)):
+            return f"{'its directions do' if told else 'going straight on does'} not lead from {a[0]},{a[1]} to {b[0]},{b[1]}"
+        was = by
+    return None
+
+
+def compass_bits(answer):
+    """The bits of choice a `compass` answer leaves: its first step, if it gives none, and each point read alone or as two."""
+    told = compass_ways(answer)[1]
+    return sum(log2(len(ways)) for ways in told if ways) + (log2(len(STEPS)) if told and not told[0] else 0)
+
+
+def mined(run, mines, size):
+    """(why the squares `run` are no voyage of a `mines` page (Listener 3700) or None, [each mine it comes up against], its
+    turns): it goes straight on by king's moves, turns only where the next square ahead is one of the `mines`, and ends at
+    the grid's edge or with a mine ahead."""
+    met, turns, was = [], 0, None
+    for a, b in zip(run, run[1:]):
+        by = (b[0] - a[0], b[1] - a[1])
+        if by not in STEPS:
+            return f"no king's move leads from {a[0]},{a[1]} to {b[0]},{b[1]}", [], 0
+        if was and by != was:
+            if (ahead := moved(a, was)) not in mines:
+                return f"it turns at {a[0]},{a[1]}, with no empty square ahead of it", [], 0
+            met.append(ahead)
+            turns += 1
+        was = by
+    x, y = run[-1]
+    if was and (ahead := moved(run[-1], was)) in mines:
+        met.append(ahead)
+    elif was and 0 < x < size[0] - 1 and 0 < y < size[1] - 1:
+        return f"it ends at {x},{y}, neither at the grid's edge nor before an empty square", [], 0
+    return None, met, turns
 
 
 def pointed(answer):
@@ -765,27 +887,133 @@ def unproved(names, laid, total, own, beside=()):
     return out
 
 
+def turned(squares):
+    """`squares` turned a quarter round, moved to the top left corner."""
+    out = {(-y, x) for x, y in squares}
+    left, top = min(x for x, _ in out), min(y for _, y in out)
+    return frozenset((x - left, y - top) for x, y in out)
+
+
+def printed_shapes(puzzle):
+    """The shapes the page prints beside its grid (`figures` of kind `piece`), each a set of the ways it lies as it is
+    turned, never turned over."""
+    out = []
+    for figure in puzzle.get("figures") or ():
+        if figure["kind"] == "piece":
+            ways = [{(x, y) for y, row in enumerate(figure["rows"]) for x, text in enumerate(row) if text != "-"}]
+            for _ in range(4):
+                ways.append(turned(ways[-1]))
+            out.append(set(ways[1:]))
+    return out
+
+
+def side_by_side(run):
+    """Whether each square of `run` shares a side with the one before it."""
+    return all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(run, run[1:]))
+
+
+def orders(squares):
+    """The orders in which a word may go into the shape `squares`: from end to end of it, or round it from any square,
+    either way; where no walk takes in the whole shape (a T), along its straight line, its stem first or last."""
+    walks = [run for run in permutations(squares) if side_by_side(run)]
+    return walks or [run for run in permutations(squares) if any(
+        side_by_side(bar) and any(len({sq[i] for sq in bar}) == 1 for i in (0, 1)) for bar in (run[1:], run[:-1]))]
+
+
+def piece_faults(puzzle, lines, letters):
+    """What is wrong with the solved lines of a `pieces` page (Listener 4297). A line with a number reads along its row from
+    there. Each other one goes, letter by letter, into one or more of the shapes printed beside the grid, one after
+    another, which share a side; the shapes fall in the order of their clues, each past no square already full on to the
+    floor or a full square, and fill the grid, each square once."""
+    shapes, (cols, rows), at = printed_shapes(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), begins(puzzle)
+    size, full, out, used, agreed = len(next(iter(shapes[0]))), set(), [], 0, 0
+
+    def falls(piece, full):
+        return not any((x, v) in full for x, y in piece for v in range(y + 1)) and any(
+            y == rows - 1 or (x, y + 1) in full for x, y in piece)
+
+    def lands(pieces):
+        """Whether the shapes of one line can fall, in one order or another."""
+        return any(all(falls(piece, full.union(*order[:i])) for i, piece in enumerate(order)) for order in permutations(pieces))
+    for k, (item, squares) in enumerate(zip(lines, at), 1):
+        name, word = f"openGrid: {item.get('label') or f'line {k}'} {item['solution']}", item["solution"]
+        if squares:
+            x, y = squares[0]
+            if any(letters.get((x + i, y)) != ch for i, ch in enumerate(word)):
+                out.append(f"{name}: does not read along its row from its number")
+            agreed += len(word)
+            continue
+        run, _, why = stated_path(puzzle, item, None)
+        if why or len(run) % size:
+            out.append(f"{name}: {why or f'its letters fill no whole number of shapes of {size} squares'}")
+            continue
+        pieces = [tuple(run[i:i + size]) for i in range(0, len(run), size)]
+        if off := [piece for piece in pieces if not any(turned(piece) in ways for ways in shapes) or piece not in orders(piece)]:
+            out.append(f"{name}: goes into no shape the page prints at {' '.join(f'{x},{y}' for x, y in off[0])}")
+        elif not all(any(side_by_side((a, b)) for a in one for b in two) for one, two in zip(pieces, pieces[1:])):
+            out.append(f"{name}: its shapes do not share a side")
+        elif len(set(run)) != len(run) or full & set(run):
+            out.append(f"{name}: a square is in two shapes")
+        elif not lands(pieces):
+            out.append(f"{name}: its shapes cannot fall there in the order of the clues")
+        elif wrong := [sq for sq, ch in zip(run, word) if letters.get(sq) != ch]:
+            out.append(f"{name}: does not read in the grid at {wrong[0][0]},{wrong[0][1]}")
+        full.update(run)
+        used += len(pieces)
+    if not out and (bare := sorted(set(letters) - full)):
+        out.append(f"openGrid: the shapes do not fill the grid: {bare[:5]}")
+    if out:
+        return out
+    # Each shape in turn falls in some column, turned some way, its word in some order: that settles where it lands.
+    falling = log2(sum((cols - max(x for x, _ in way)) * len(orders(way)) for ways in shapes for way in ways))
+    if AGREE * agreed < used * falling + SURE:
+        out.append(f"openGrid: the rows check {agreed} letters, worth {AGREE * agreed:.0f} bits, too few to prove a fill whose "
+                   f"shapes took {used * falling:.0f} bits of choice")
+    return out
+
+
+def shape_faults(puzzle):
+    """What is wrong with a `pieces` page before it is solved: it prints its shapes, all of as many squares, and has lines
+    with a number and lines with none."""
+    sizes = {len(way) for ways in printed_shapes(puzzle) for way in ways}
+    if len(sizes) != 1:
+        return ["openGrid pieces: the shapes the page prints are `figures` of kind `piece`, each of as many squares"]
+    return [] if {bool(squares) for squares in begins(puzzle)} == {True, False} else [
+        "openGrid pieces: some lines read along a row from their number, and the rest go into the shapes"]
+
+
 def crossed_faults(puzzle, letters):
     """What is wrong with the solved lines of a CROSSED page over the grid's `letters` {square: what it holds, "" empty}."""
-    lines, start = [item for _, item in off_grid(puzzle)], starts(puzzle)
+    lines, start = [item for _, item in off_grid(puzzle)], begins(puzzle)
     if not all(item.get("solution") for item in lines):
         return []       # said of the lines (puzzle_integrity.loose_faults)
     way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
     stated, holes = way in STATED, pockets(puzzle)
     if stated and not any("path" in item for item in lines):
         return []       # the paper's own solution: apply_solution.loose_fill takes no other without paths
-    numbered = any(start.values())
+    if way == "pieces":
+        return piece_faults(puzzle, lines, letters)
+    numbered = any(start)
     names = [f"{item['label'] if numbered and 'label' in item else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
     out, laid, told, own, run_through = [], [], [], [], set()
-    for name, item in zip(names, lines):
-        at = next(iter(start[item.get("label")]), None)
+    mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
+    for name, item, squares in zip(names, lines, start):
+        at = next(iter(squares), None)
         if stated:
             run, word, why = stated_path(puzzle, item, at)
+            if way == "mines":
+                off, bumps, turns = (why, [], 0) if why else mined(run, mines, size)
+                why = off
+                met.update(bumps)
             fits = [] if why else [dict(zip(run, word))]
             told.append((run, word, at or next(iter(run), None)))
             if way == "chess":  # both its ends are given
                 piece = CHESS.fullmatch(item["label"])[1]
                 own.append(sum(log2(max(len(chess_moves(puzzle, piece, sq)), 1)) for sq in run[:-2]))
+            elif way == "compass":
+                own.append(compass_bits(item["solution"]))
+            elif way == "mines":  # its first step is any of eight, and each turn any of the seven others
+                own.append(log2(8) * (len(run) > 1) + log2(7) * turns)
             else:
                 own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
         else:
@@ -803,16 +1031,19 @@ def crossed_faults(puzzle, letters):
     uses = Counter(sq for one in laid for sq in one)
     if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through):
         out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
-    if way == "points" and (thin := sorted(sq for sq in letters if uses[sq] < 2)):
+    if way in ("points", "mines") and (thin := sorted(sq for sq, ch in letters.items() if uses[sq] < 2 and (ch or way == "points"))):
         out.append(f"openGrid: the page uses every square at least twice, and the lines do not use these so: {thin[:5]}")
     passed = Counter(sq for run, _, _ in told for sq in run)  # a line may come back to a square
     if way == "chess" and (odd := sorted(sq for sq in letters if passed[sq] != 2)):
         out.append(f"openGrid: the page uses every square twice and only twice, and the lines do not use these so: {odd[:5]}")
+    if way == "mines" and (once := sorted(sq for sq in mines if met[sq] < 2)):
+        out.append(f"openGrid: lines come up against each empty square at least twice, and not so these: {once[:5]}")
     if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
         out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
-    free = [log2(len(letters)) * (not start[item.get("label")]) for item in lines]  # a start no number gives: any square
-    total, own = total + sum(free), [bits + more for bits, more in zip(own, free)]
+    free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
+    where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
+    total, own = total + sum(free) + where, [bits + more for bits, more in zip(own, free)]
     return out + unproved(names, laid, total, own)
 
 
@@ -966,6 +1197,7 @@ def faults(puzzle):
     if [e["number"] for e in entries] != list(range(1, len(entries) + 1)) or list(runs) != sorted(runs) \
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
+    out += named_faults(puzzle)
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
@@ -985,13 +1217,20 @@ def faults(puzzle):
         if not out and not any(len(squares) != 1 for squares in start.values()) and (why := in_order(puzzle)[1]):
             out.append(why)
     # A page that says no way and prints no number leaves the start of each line to the solver too.
-    bare = way is None and not any(name for row in names for name in row)
+    bare, first = way is None and not any(name for row in names for name in row), begins(puzzle)
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
-    if not bare and (lost := [label for label, squares in start.items() if len(squares) != 1 and not (way is None and label is None)]):
+    if not bare and (lost := list(dict.fromkeys(
+            item.get("label") for (_, item), squares in zip(off_grid(puzzle), first)
+            if len(squares) != 1 and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
+            and (squares or item.get("label") in start)))):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if way == "chess" and (lost := [name for name in start if start[name] and not any(
             CHESS.fullmatch(name)[3] in row for row in names)]):
         out.append(f"openGrid: lines that end at a number not printed: {lost[:5]}")
+    if way == "pieces":
+        out += shape_faults(puzzle)
+    if odd := [item.get("label") for _, item in off_grid(puzzle) if (item.get("way") in LINE_WAYS) != (way == "own")]:
+        out.append(f"openGrid: each line has a `way` of its own on a page of the way `own`, and there alone: {odd[:5]}")
     if out or not all(e.get("solution") for e in entries):
         return out
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
@@ -1006,5 +1245,6 @@ def faults(puzzle):
                 if item.get("solution") and value_letter(item["solution"]) != letters.get(start[item["label"]][0])]
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
-            for _, item in off_grid(puzzle)
-            if item.get("solution") and not reads(letters, size, start[item["label"]][0], item["solution"], way, puzzle.get("bars"))]
+            + (f" to {end[0]},{end[1]}" if (end := square_of(item, "ends")) else "")
+            for (_, item), squares in zip(off_grid(puzzle), first)
+            if item.get("solution") and not reads(letters, size, squares[0], item["solution"], item.get("way", way), puzzle.get("bars"), square_of(item, "ends"))]

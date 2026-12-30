@@ -99,6 +99,12 @@ main(async () => {
   check(lit === `${spot(last26)} ${spot(first1)}` && spot(S.cur) === spot(last26),
     "a line names its squares and the cursor goes to the first: " + lit);
   check(!namedSquares(S.byId["2-offgrid"]).length, "a line with no number names none");
+  // A line that names its first and last squares by the grid's edges lights those two.
+  open({ ...FIXTURE, openGrid: { way: "touching" }, entries: blankLights, squareLabels: labels.map((r) => r.map(() => "")),
+         offGrid: FIXTURE.offGrid.map((o, i) => (i ? o : { ...o, label: "B7-F9", starts: last26, ends: first1 })) });
+  pickLine(S.byId["1-offgrid"], true);
+  check(namedSquares(S.pick).map(spot).join(" ") === `${spot(last26)} ${spot(first1)}` && spot(S.cur) === spot(last26),
+    "a line lights the squares its name gives by the edges");
   // Lines that run right or down from their numbers (openGrid `heading`): the squares a count gives are lit, and typing goes
   // down for a line of the Down list.
   const { onCellClick, moveSpatial, downSquares } = await app("select"), { typeLetter, backspace } = await app("typing");

@@ -53,7 +53,8 @@ class Page:
         self.lines = [(cid, item) for cid, item in groups.off_grid(puzzle) if not any(item is one for one in loose)]
         said = open_grid.headings(puzzle)
         self.to = {f"{k}-{groups.OFF_GRID}": said[k - 1][1] for k in range(1, len(items) + 1)}
-        self.at = {cid: (open_grid.starts(puzzle)[item.get("label")] or [None])[0] for cid, item in self.lines}
+        first = {cid: at for (cid, _), at in zip(groups.off_grid(puzzle), open_grid.begins(puzzle))}
+        self.at = {cid: (first[cid] or [None])[0] for cid, _ in self.lines}
         self.count = {cid: groups.off_grid_count(puzzle, cid) for cid, _ in self.lines}
         self.holes, self.inferred = open_grid.pockets(puzzle), None
 
@@ -80,8 +81,9 @@ class Page:
             if not word and self.way in open_grid.RUNS else open_grid.layings(self.puzzle, {**item, "solution": word or ANY * n},
                                                                               self.at[cid], self.to[cid])
         out = []
+        end = open_grid.square_of(item, "ends")
         for one in laid:
-            if set(one) <= self.squares:
+            if set(one) <= self.squares and end in (None, list(one)[-1]):
                 run = list(one)
                 by = ARROWS[open_grid.step(run[0], run[1], self.size)] if self.way in STRAIGHT and len(run) > 1 else ""
                 # Two layings may start out alike and part at an edge, or, for `split`, cross at one square.

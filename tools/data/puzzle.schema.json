@@ -333,7 +333,7 @@
    ]
   },
   "openGrid": {
-   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `cardinal` (left, right, up or down) or `straight` (any of eight directions), on at the opposite edge, `stairs`, right one square and down one in turn, not past an edge, `diagonal`, as a bishop moves, not past an edge, or from square to `touching` square; `plain` is a grid with no number printed, whose answers run across or down as their list's heading says (an Azed Carte Blanche), `either` one whose list does not say which way, and `string` one whose rows join on to one another, and its columns (Listener 3042); on a `value` page a line's answers, the one of eight letters before the one of four, are entered as the one letter their numbers work out to, in the square of the line's number. On an `edge` page each line is named by a row or a column, one line or several to each (tools/open_grid.py edge_faults), and on a `sum` one by the squares whose cards add up to its word (sum_faults). `quadrangle`, `reflect`, `snooker` and `split` are the rules of one page each (tools/open_grid.py layings); on a `points` or `path` page, and one with no way (`true`), each solved line states its `path`. `heading` is a page of ordinary lights whose bars it does not print: a line runs right or down from its number, as its list is headed (or whichever of the two the solve finds, under no heading), past no edge and no printed bar, and a line named by no number states its `path`. Only with `lightPaths` line and `looseClues`.",
+   "description": "The page leaves the way each answer runs to the solver (from its number in any direction, bouncing, bending), so no light is filed: the entries are the runs of open squares along the rows, with no clue, and each clue is an `offGrid` line that no entry names. `way` is how the page says an answer goes on from its number, which a solved line is held to: `cardinal` (left, right, up or down) or `straight` (any of eight directions), on at the opposite edge, `stairs`, right one square and down one in turn, not past an edge, `diagonal`, as a bishop moves, not past an edge, or from square to `touching` square; `plain` is a grid with no number printed, whose answers run across or down as their list's heading says (an Azed Carte Blanche), `either` one whose list does not say which way, and `string` one whose rows join on to one another, and its columns (Listener 3042); on a `value` page a line's answers, the one of eight letters before the one of four, are entered as the one letter their numbers work out to, in the square of the line's number. On an `edge` page each line is named by a row or a column, one line or several to each (tools/open_grid.py edge_faults), and on a `sum` one by the squares whose cards add up to its word (sum_faults). `quadrangle`, `reflect`, `snooker` and `split` are the rules of one page each (tools/open_grid.py layings); on a `points`, `path`, `compass`, `mines` or `pieces` page, and one with no way (`true`), each solved line states its `path`. `compass`: the points of the compass in an answer are the way to the letters after them; `mines`: a line goes straight on by king's moves and turns only before an empty square; `pieces`: lines with a number read along their row, and the others fill the shapes printed beside the grid (`figures` of kind `piece`), which fall in the order of their clues. `heading` is a page of ordinary lights whose bars it does not print: a line runs right or down from its number, as its list is headed (or whichever of the two the solve finds, under no heading), past no edge and no printed bar, and a line named by no number states its `path`. Only with `lightPaths` line and `looseClues`.",
    "anyOf": [
     {
      "const": true
@@ -344,7 +344,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own"]
       },
       "order": {
        "description": "Only on an `edge` page, and always there: how the answers of the clues that share a row's or a column's name stand in it. `printed`: in the order of the clues; `any`: the page does not say; `first`: the first clue is of the row it names, and each other one of a row the solver finds (Listener 3852).",
@@ -671,12 +671,16 @@
    }
   },
   "board": {
-   "description": "A grid that is no rectangle of squares: how its rows and columns are drawn (web/app/board.js) and which square is beside which. `diamond`: the grid stood on its first corner, across running down to the right and down running down to the left. `round`: row 0 is the outer ring and column 0 the first segment clockwise from the top, so a down light is a radius. `hex`: six-sided squares, row y half a square further right than the one above, so that (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). `triangle`: the same net, in which every square with (x-y) divisible by 3 is a corner where six triangles meet (a circle where it has a number, else `blank`) and each other square is a triangle. On both, squares that are not on the paper are `blank`, and other squares with no cell are black. Only with `lightPaths` (tools/puzzle_integrity.py board_faults).",
+   "description": "A grid that is no rectangle of squares: how its rows and columns are drawn (web/app/board.js) and which square is beside which. `diamond`: the grid stood on its first corner, across running down to the right and down running down to the left. `round`: row 0 is the outer ring and column 0 the first segment clockwise from the top, so a down light is a radius. `hex`: six-sided squares, row y half a square further right than the one above, so that (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). `triangle`: the same net, in which every square with (x-y) divisible by 3 is a corner where six triangles meet (a circle where it has a number, else `blank`) and each other square is a triangle. `octagon`: octagons and small squares by turns along each row and column, an octagon first (`squareFirst`: a small square), so that an octagon touches eight others and a small square the four octagons at its sides. On `hex` and `triangle`, squares that are not on the paper are `blank`, and other squares with no cell are black. Only with `lightPaths` (tools/puzzle_integrity.py board_faults).",
    "type": "object",
    "additionalProperties": false,
    "required": ["shape"],
    "properties": {
-    "shape": {"enum": ["round", "diamond", "hex", "triangle"]},
+    "shape": {"enum": ["round", "diamond", "hex", "triangle", "octagon"]},
+    "squareFirst": {
+     "description": "`octagon` only: the square in the top left corner is a small one.",
+     "const": true
+    },
     "columns": {
      "description": "`hex` and `triangle` only: the squares stand in upright columns, (x, y+1) straight below (x, y) and (x+1, y) half a square lower to the right.",
      "const": true
@@ -994,6 +998,24 @@
       "description": "`looseClues` only: the line's name as printed (\"1\", \"b\").",
       "type": "string",
       "minLength": 1
+     },
+     "way": {
+      "description": "`openGrid` way `own` only, a page with two kinds of line: `up` runs straight up or up at 45 degrees, `down` from square to touching square in any direction but upwards.",
+      "enum": ["up", "down"]
+     },
+     "starts": {
+      "description": "`openGrid` only, where the page prints no number and the line's `label` names its first square by the names along the grid's edges (\"B7\", `edgeLabels`): that square.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
+     },
+     "ends": {
+      "description": "Beside `starts`, where the `label` names the line's last square too (\"B7-F9\"): that square.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
      },
      "noAnswer": {
       "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",

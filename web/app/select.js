@@ -238,8 +238,10 @@ import { refreshAll } from "./open.js";
     scrollToHintPanel();
   }
   // A line of an `openGrid` names squares by the numbers printed in them ("57", "K. 1-26"), the first where it starts:
-  // those are what the grid lights, and the cursor goes to the first.
+  // those are what the grid lights, and the cursor goes to the first. So with the squares it names by the grid's edges
+  // ("B7-F9", `starts` and `ends`).
   export function namedSquares(e) {
+    if (e && e.ends) return e.ends.map(({ x, y }) => S.cells[y][x]);
     const labels = S.P.openGrid && e && e.offGrid && S.P.squareLabels;
     if (labels && ["edge", "sum"].includes(S.P.openGrid.way)) {
       return lineSquares(e.number - 1).map(([x, y]) => (S.cells[y] || [])[x]).filter(Boolean);

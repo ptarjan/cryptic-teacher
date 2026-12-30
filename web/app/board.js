@@ -149,7 +149,37 @@ import { esc } from "./text.js";
   }
   const CIRCLE = 0.42;
 
-  const SHAPES = { round, diamond, hex, triangle: (size, board, p) => hex(size, board, p, true) };
+  // Octagons and small squares by turns, their middles one unit apart along a row and a column: an octagon shares a side with
+  // the four small squares beside it and the four octagons aslant of it. The top left one is an octagon, or with
+  // `squareFirst` a small square.
+  function octagon({ cols, rows }, { squareFirst }, { blank }) {
+    const cut = 1 - Math.SQRT1_2, wide = Math.SQRT1_2;     // half a small square's side, and half an octagon's width
+    const small = (x, y) => ((x + y) % 2 === 1) !== !!squareFirst;
+    const edge = wide + EDGE;
+    return {
+      width: cols - 1 + 2 * edge,
+      height: rows - 1 + 2 * edge,
+      has: (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && !(blank && blank[y][x] === "o"),
+      square(x, y) {
+        const at = [x + edge, y + edge], out = small(x, y) ? cut : wide;
+        const p = (dx, dy) => [at[0] + dx, at[1] + dy];
+        return {
+          // Clockwise from the top; in a small square each slanting side is a point.
+          sides: { t: [p(-cut, -out), p(cut, -out)], r: [p(out, -cut), p(out, cut)],
+                   b: [p(cut, out), p(-cut, out)], l: [p(-out, cut), p(-out, -cut), p(-cut, -out)] },
+          at,
+          small: small(x, y),
+          size: small(x, y) ? 2 * cut : 1,
+          num: small(x, y) ? p(-0.12, -0.18) : p(-0.2, -0.52),
+          mark: small(x, y) ? p(0.17, -0.18) : p(0.2, -0.52),
+        };
+      },
+      step: (x, y, dx, dy) => [x + dx, y + dy],
+      names: [],
+    };
+  }
+
+  const SHAPES = { round, diamond, hex, octagon, triangle: (size, board, p) => hex(size, board, p, true) };
   export const boardOf = (p) => (p.board ? SHAPES[p.board.shape](p.dimensions, p.board, p) : null);
 
   // The square beside (x, y), or null at an edge.
@@ -162,7 +192,7 @@ import { esc } from "./text.js";
   const pct = (n, of) => (100 * n / of).toFixed(3) + "%";
   // One square's element, put in its place and cut to its outline. The cut also decides which square a tap lands on.
   export function placeSquare(board, el, x, y) {
-    const { sides, at, size, num, mark, round } = board.square(x, y), high = board.height || board.width;
+    const { sides, at, size, num, mark, round, small } = board.square(x, y), high = board.height || board.width;
     const points = [...sides.t, ...sides.r, ...sides.b, ...sides.l];
     const w = 2 * Math.max(...points.map(([px]) => Math.abs(px - at[0])));
     const h = 2 * Math.max(...points.map(([, py]) => Math.abs(py - at[1])));
@@ -174,6 +204,7 @@ import { esc } from "./text.js";
     // A circle where lines meet stands over them.
     if (round) el.setAttribute("data-round", "");
     else el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
+    if (small) el.setAttribute("data-small", "");
     el.style.setProperty("--cellsize", `calc(var(--unit) * ${size.toFixed(3)})`);
     [["num", num], ["mark", mark]].forEach(([kind, q]) => {
       const [left, top] = inside(q);
