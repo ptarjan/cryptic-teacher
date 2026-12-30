@@ -16,6 +16,8 @@ change only when the tree then gives the answer.
 import re
 from collections import Counter
 
+import az_letters
+
 
 def _bare_words(part):
     return ("op" not in part and part.get("words") and not part.get("gives")
@@ -35,7 +37,7 @@ def _candidates(parts):
 
 
 def _letters(s):
-    return "".join(sorted(re.sub(r"[^A-Z]", "", s.upper())))
+    return "".join(sorted(az_letters.letters(s)))
 
 
 def drop_surplus_fodder_word(tree, answer):

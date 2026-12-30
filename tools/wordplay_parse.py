@@ -132,16 +132,16 @@ class _Parser:
             # DAHLIA'S): they are no letters, so the leaf gives the bare run.
             m = _LEAF_LETTERS.match(self.s, self.i)
             if m:
-                leaf["gives"] = re.sub(r"[^A-Z]", "", m.group())
+                leaf["gives"] = _NOT_CAPITAL.sub("", m.group())
                 self.i = m.end()
                 # A redacted word's abbreviation or initial: [$$$$$$]KNIGHT=N (the word the run
                 # hides, then what the wordplay takes of it)
                 m = _LEAF_LETTERS.match(self.s, self.i + 1) if self.s[self.i:self.i + 1] == "=" else None
                 if m and re.fullmatch(r"\$+", words):
-                    leaf["redacted"], leaf["gives"] = leaf["gives"], re.sub(r"[^A-Z]", "", m.group())
+                    leaf["redacted"], leaf["gives"] = leaf["gives"], _NOT_CAPITAL.sub("", m.group())
                     self.i = m.end()
             return leaf
-        m = re.compile(r"[A-Za-z]+").match(self.s, self.i)
+        m = re.compile(rf"[a-z{az_letters.CAPITALS}]+").match(self.s, self.i)
         if not m:
             c = self.s[self.i:self.i + 1]
             if c == "<":
@@ -358,7 +358,7 @@ def mend_charade_indicator(text):
 
 _CALL = re.compile(r"\b(ana|hid)\b\s*(?:<[^<>]*>\s*)*\(")
 _JOIN_IND = re.compile(r"\+\s*<[^<>]*>(?:\s*<[^<>]*>)*")
-_SPACED_LETTERS = re.compile(r"\]\s+(?=[A-Z]+(?:[ '’]+[A-Z]+)*['’]?\s*(?:[+,)]|$))")
+_SPACED_LETTERS = re.compile(rf"\]\s+(?=[{az_letters.CAPITALS}]+(?:[ '’]+[{az_letters.CAPITALS}]+)*['’]?\s*(?:[+,)]|$))")
 _DANGLING_JOIN = re.compile(r"\s*\+\s*(?:<[^<>]*>\s*)+(?:\[\s*\]\s*)?(?=[,)]|$)")
 _BARE_LEAF = re.compile(r"\[([^\[\]]+)\]$")
 
@@ -491,7 +491,8 @@ def find_at(clue, text, nth=1, taken=()):
     return pool[nth - 1] if len(pool) >= nth else None
 
 
-_LEAF_LETTERS = re.compile(r"[A-Z]+(?:[ '’]+[A-Z]+)*['’]?")
+_LEAF_LETTERS = re.compile(rf"[{az_letters.CAPITALS}]+(?:[ '’]+[{az_letters.CAPITALS}]+)*['’]?")
+_NOT_CAPITAL = re.compile(f"[^{az_letters.CAPITALS}]")
 _MARKS = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-",
                         "‑": "-", "‐": "-", "−": "-"})
 

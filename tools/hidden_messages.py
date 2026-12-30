@@ -27,6 +27,7 @@ import re
 import sys
 from pathlib import Path
 
+import az_letters
 from groups import entry_id
 
 TOOLS = Path(__file__).resolve().parent
@@ -49,7 +50,7 @@ LEXICON = TOOLS / "data" / "lexicon.tsv"
 
 
 def letters(text):
-    return re.sub(r"[^A-Z]", "", str(text or "").upper())
+    return re.sub(r"[^A-Z]", "", str(text or "").upper()) or az_letters.letters(text)
 
 
 def base_letters(ann, entry):

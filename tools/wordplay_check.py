@@ -11,6 +11,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+import az_letters
 from wordplay_parse import ARITY, NAMES, SELECT, WordplayError, fodder_pool, letters, parts_of, render
 from wordplay_values import _NeedTarget, _bag, _scatters, _spoon_sound, leaf_letters, lengths, lettered, match, values
 
@@ -636,7 +637,7 @@ def _check_phrase(tree, want):
             raise WordplayError(f"{render(node)}: a phrase reading takes two or more clue words, "
                                 f"as they are printed: phrase([Only females], \"NO MEN\")")
         pieces = reading.split()
-        if len(pieces) < 2 or any(not re.fullmatch(r"[A-Z]+", x) for x in pieces):
+        if len(pieces) < 2 or any(not re.fullmatch(f"[{az_letters.CAPITALS}]+", x) for x in pieces):
             raise WordplayError(f"{render(node)}: the reading is the answer cut into its words in "
                                 f"capitals, two or more, spaces between: \"NO MEN\"")
         if letters(reading) != want:

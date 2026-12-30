@@ -1,5 +1,5 @@
 import { S } from "./state.js";
-import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP } from "./text.js";
+import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
   // Every step is listed from the tree: each part's words and what they give, each operation's indicator and what
@@ -12,7 +12,7 @@ import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP } from "./text.
   const WP_PICK = { first: "the first letter of", last: "the last letter of", middle: "the middle of",
     outer: "the outer letters of", alternate: "alternate letters of", regular: "regularly spaced letters of",
     nth: "regularly spaced letters of" };
-  export const wpLetters = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase();
+  export const wpLetters = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase() || ownLetters(s);
   const wpSorted = (s) => s.split("").sort().join("");
   // What a pick takes, with its count when it is a first or last pick: a lone letter "the first letter of", one from
   // each word (or from some of them, in order) "the first letters of", half the letters "the first half of" (an odd

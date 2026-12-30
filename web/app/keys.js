@@ -53,7 +53,7 @@ import { refreshAll } from "./open.js";
     // redraw.
     $("ana-kbd").addEventListener("keydown", (ev) => {
       const k = ev.key;
-      if (/^[a-zA-Z]$/.test(k)) { addRingLetter(k.toUpperCase()); ev.preventDefault(); }
+      if (k.length === 1 && letterOf(k).length === 1) { addRingLetter(letterOf(k)); ev.preventDefault(); }
       else if (k === "Backspace") { ringBackspace(); ev.preventDefault(); }
       // Tab, Escape and the arrows keep what they do in any input.
     });

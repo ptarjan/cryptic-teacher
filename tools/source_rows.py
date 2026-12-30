@@ -21,6 +21,7 @@ import provenance  # where each puzzle came from; see tools/provenance.py
 import quotes
 import series as series_meta  # what each series IS; see tools/series.py
 import sharded_table
+from az_letters import ALPHABETS  # the letters of a puzzle answered in another alphabet
 from groups import entry_id
 from puzzle_io import CLUE_KEYS, clue_words, has_words, is_continuation, quoted, read_puzzle_file, separators
 from puzzle_paths import puzzle_files, puzzle_path
@@ -457,11 +458,6 @@ def symbols_stated(puzzle):
     p = puzzle or {}
     return (not symbols_waived(p) and p.get("numeric") is not True
             and bool(SYMBOLS_STATED.search(p.get("preamble") or "")))
-
-
-# The alphabets other than English a puzzle's answers may be written in (`alphabet`): each one's capitals, as a regex
-# class. web/app/text.js ALPHABETS is the app's copy (tests/test_alphabet.py holds the two together).
-ALPHABETS = {"greek": "\u0391-\u03a1\u03a3-\u03a9"}
 
 
 def own_alphabet(puzzle):

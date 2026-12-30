@@ -13,11 +13,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 import _path  # puts tools/ on sys.path
 os.chdir(REPO)
+import annotate_check
+import annotation
 import apply_solution
+import az_letters
+import find_answer_leaks
 import puzzle_integrity
 import puzzle_schema
 import reopen_answers
 import source_rows
+import validate_annotations
+import wordplay
 from _check import got_want_below as same, fails
 
 GREEK = {"id": "x", "alphabet": "greek"}
@@ -71,6 +77,73 @@ same("a plain puzzle types as before", app["plain"], ["A", "Z", "", "", "", ""])
 same("pasted text", app["pasted"], "ΚΑΠΠΑΔΟΚΗΝ")
 same("a typed key goes in as its letter", bool(re.search(r"typeLetter\(squareChars\(k\)\)",
                                                          Path("web/app/typing.js").read_text(encoding="utf-8"))), True)
+
+# Hints: a piece's letters are read in the alphabet they are written in, and an English clue's as before.
+same("letters of an answer or a piece, by its capitals", [az_letters.letters(t) for t in ("ΠΟΛΙΟΣ", "Ἀπό", "3π", "ω", "Rosé", "")],
+     ["ΠΟΛΙΟΣ", "ΑΠΟ", "", "", "ROSE", ""])
+
+
+def clue(number, direction, text, answer):
+    return {"number": number, "direction": direction, "position": {"x": 0, "y": 0}, "length": len(answer),
+            "clue": {"text": text}, "solution": answer}
+
+
+def hint(entry, notes, **said):
+    """(the view of the hint `said` on `entry`, the validator's errors that quote a note) in a Greek puzzle."""
+    told = {"notes": notes, "explanation": {"surface": "A scene.", "walkthrough": "How it goes.", "definitionFit": "Why it fits."},
+            "features": {"joke": "none", "aptDefinition": False}, **said}
+    held = {"id": "listener-508", "alphabet": "greek", "dimensions": {"cols": 13, "rows": 12}, "entries": [entry]}
+    entry = {**entry, "annotation": annotation.from_model(told, entry, held)}
+    held["entries"] = [entry]
+    return (annotation.view(entry["annotation"], entry, held),
+            [e for e in validate_annotations.validate_puzzle(held)[1] if "names the answer" in e or "wordplay:" in e])
+
+
+# Three clues of Listener 508: a container, two definitions, an anagram.
+WARDEN = clue(3, "down", "Not found in grizzled warden.", "ΠΟΛΙΟΥΧΟΣ")
+view, wrong = hint(WARDEN, {"grizzled": "the Greek for grey", "Not": "the Greek for not", "found in": "it stands inside"},
+                   **{"def": "warden", "wp": "ins<found in>([grizzled]ΠΟΛΙΟΣ, [Not]ΟΥΧ)"})
+same("a container of two Greek words", (view["type"], view["assembly"]["pieces"], wrong), (["container"], ["ΠΟΛΙ", "ΟΥΧ", "ΟΣ"], []))
+for wp in ("ins<found in>([grizzled]ΠΟΛΙΟΣ, [Not]ΟΥ)", "ins<found in>([grizzled]POLIOS, [Not]OUX)"):
+    try:
+        hint(WARDEN, {}, **{"def": "warden", "wp": wp})
+        same(f"{wp} does not give the answer", "taken", "refused")
+    except wordplay.WordplayError as why:
+        same(f"{wp} does not give the answer", "does not give ΠΟΛΙΟΥΧΟΣ" in str(why), True)
+MUSHROOM = clue(23, "across", "Passable mushroom.", "ΙΤΟΝ")
+two = {"def": ["Passable", "mushroom"]}
+view, wrong = hint(MUSHROOM, {"Passable": "that can be gone through", "mushroom": "a Thracian name for one"}, **two)
+same("two definitions", (view["type"], view["answer"], wrong), (["double_definition"], "ΙΤΟΝ", []))
+wrong = hint(MUSHROOM, {"Passable": "ἰτόν is what can be gone through", "mushroom": "a Thracian name for one"}, **two)[1]
+same("a note may not name the answer, small letters and accents or not", len(wrong), 1)
+view, wrong = hint(clue(55, "across", "Accumulation of 53 and Hebrew measure.", "ΝΗΣΙΣ"),
+                   {"53": "the answer there", "Hebrew measure": "a hin", "of": "made out of these"},
+                   **{"def": "Accumulation", "wp": "ana<of>([53]ΣΗΣ + [Hebrew measure]ΙΝ)"})
+same("an anagram", (view["assembly"]["anagrams"][0]["fodder"], wrong), ("ΣΗΣΙΝ", []))
+same("a word that only holds the answer's letters is no leak", [find_answer_leaks.says(t, "ΙΤΟΝ") for t in ("ἰτόν", "ἵν", "Iton")],
+     [True, False, False])
+same("the run is told the alphabet", 'view["alphabet"] = ' in Path(annotate_check.__file__).read_text(encoding="utf-8"), True)
+
+# The app: the same rule for a hint's pieces, and the wheel's keys.
+HINT = """
+import { S } from "./web/app/state.js";
+import { letterOf, ownLetters } from "./web/app/text.js";
+import { blockLetters, letterCount, wholeWord } from "./web/app/blocks.js";
+import { wpLetters } from "./web/app/walkthrough.js";
+const out = { own: ["ΠΟΛΙΟΣ", "Ἀπό", "3π", "Rosé"].map(ownLetters), whole: wholeWord("ΠΟΛΙΟΣ"), steps: wpLetters("ΟΥΧ"),
+  counts: ["ΠΟΛΙΟΣ", "MAÑANA", "3π"].map(letterCount), plain: [wholeWord("Goat's"), wpLetters("Rosé")],
+  hidden: blockLetters({ type: ["hidden"], answer: "ΙΤΟΝ" }, { gives: "ΙΤΟΝ", clueFragment: "x" }),
+  part: blockLetters({ type: ["container"], answer: "ΙΤΟΝ" }, { gives: "ΙΤ", clueFragment: "x" }) };
+S.P = {}; out.keys = ["a", "é", "π"].map(letterOf);
+S.P = { alphabet: "greek" }; out.greek = ["a", "π", "1"].map(letterOf);
+console.log(JSON.stringify(out));
+"""
+app = json.loads(subprocess.run(["node", "--input-type=module", "-e", HINT], capture_output=True, check=True, text=True).stdout)
+same("the app reads a piece as the checks do", (app["own"], app["whole"], app["steps"], app["counts"]),
+     (["ΠΟΛΙΟΣ", "ΑΠΟ", "", ""], "ΠΟΛΙΟΣ", "ΟΥΧ", [6, 6, 0]))
+same("... an English one as ever", app["plain"], ["GOATS", "ROSE"])
+same("a block that gives the whole answer keeps it back, and a part shows", (app["hidden"], app["part"]), ("", "ΙΤ"))
+same("the wheel takes the puzzle's letters", (app["keys"], app["greek"]), (["A", "", ""], ["Α", "Π", ""]))
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

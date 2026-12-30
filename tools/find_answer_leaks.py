@@ -27,6 +27,7 @@ import json
 import re
 import sys
 
+import az_letters
 import clue_types
 from puzzle_paths import puzzle_files, resolve_puzzle  # one glob, one reader, one id resolver
 from puzzle_io import read_puzzle_view  # one glob, one reader, one id resolver
@@ -40,20 +41,23 @@ INFLECTIONS = ("", "s", "es", "ed", "d", "ing", "n", "r", "rs", "ers")
 _NOT_LETTER = re.compile(r"[^a-z]")
 _WORD = re.compile(r"[A-Za-z]+(?:['\u2019][A-Za-z]+)*")
 _PLAIN_WORD = re.compile(r"[A-Za-z]+")
+#: A word in another alphabet, accents and all: Greek (az_letters.ALPHABETS).
+_OWN_WORD = re.compile("[\u0300-\u036f\u0370-\u03ff\u1f00-\u1fff]+")
 
 
 @functools.lru_cache(maxsize=1 << 16)
 def letters(s):
-    return _NOT_LETTER.sub("", (s or "").lower())
+    """The letters of `s`, small; of an answer in another alphabet (Listener 508), or a word of one, its own capitals."""
+    return _NOT_LETTER.sub("", (s or "").lower()) or az_letters.own_letters(s)
 
 
 ARTICLES = {"a", "an", "the"}
 
 
-def _words_at(text):
-    """[(start, end, letters)] of each word of `text`; an apostrophe joins."""
+def _words_at(text, own=False):
+    """[(start, end, letters)] of each word of `text`; an apostrophe joins. `own`: of its words in another alphabet."""
     return [(m.start(), m.end(), letters(m.group()))
-            for m in _WORD.finditer(text or "")]
+            for m in (_OWN_WORD if own else _WORD).finditer(text or "")]
 
 
 def _spans(text, answer):
@@ -80,7 +84,7 @@ def _spans_uncached(text, answer):
     if len(target) < 3:
         return
     one_word = len(_PLAIN_WORD.findall(answer or "")) == 1
-    words = _words_at(text)
+    words = _words_at(text, own=not target.isascii())
     raw = [text[a:b] for a, b, _ in words]
     for i in range(len(words)):
         if (one_word and words[i][2] in ARTICLES and i + 1 < len(raw)

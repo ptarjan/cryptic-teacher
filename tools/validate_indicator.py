@@ -252,7 +252,7 @@ def check_no_answer_in_early_rungs(tag, ann, clue, errors, warnings):
     """No field shown before the building blocks may spell out the answer,
     unless the field quotes clue words that already do: a given entry (Listener
     29 24A, clue "MEAE") prints its answer as its clue."""
-    ans = re.sub(r"[^a-z]", "", str(ann.get("answer") or "").lower())
+    ans = re.sub(r"[^a-z]", "", str(ann.get("answer") or "").lower()) or letters(ann.get("answer"))
     if len(ans) < 4:
         return  # too short to distinguish a leak from a coincidence
     on_screen = says(clue or "", ans)

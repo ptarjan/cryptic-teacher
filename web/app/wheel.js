@@ -65,7 +65,7 @@ import { renderHintPanel } from "./panel.js";
   // The answer's words. The ring reads clockwise from the top as position 1 of the answer onwards, so a pinned
   // letter only says something if you can see where each word ends (see wordCuts).
   const ringWords = (ann) =>
-    String((ann || {}).answer || "").toUpperCase().split(/[^A-Z]+/).filter(Boolean);
+    String((ann || {}).answer || "").toUpperCase().split(/[^A-Z\u0391-\u03a9]+/).filter(Boolean);
 
   // A letter already in the grid has a POSITION, so it pins its tile to the matching spot (the top tile is letter
   // 1 of the answer, then clockwise), and every deal works round the pins. Returns { position: letter index }.
@@ -77,7 +77,7 @@ import { renderHintPanel } from "./panel.js";
     // An altered entry's letter i is not its answer's letter i, and pins would show where a hidden start is.
     if (!e || !e.solution || S.jigsaw || e.alteration || sharesLight(e) || e.split || S.P.startHidden) return pins;
     if (key !== entryKey(e)) return pins;
-    const sol = String(e.solution).toUpperCase().replace(/[^A-Z]/g, "");
+    const sol = wpLetters(e.solution);
     if (sol.split("").sort().join("") !== letters.slice().sort().join("")) return pins;
     const taken = {};
     entryCells(e).forEach((c, i) => {

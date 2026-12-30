@@ -1,5 +1,6 @@
 // What one building block of a clue says, read off its annotation.
 import { S } from "./state.js";
+import { ownLetters } from "./text.js";
 
   // The anagram family's blurb for a clue whose anagram is only part of the answer (typeStep in ladder.js). It does
   // not say how the rest is made: that is the blocks rung's to tell.
@@ -11,7 +12,7 @@ import { S } from "./state.js";
     "end to end in the order the clue reads: the clue also turns something round or puts one piece inside another.";
   export const movedCharade = (ann) => ["container", "reversal"].includes((ann.wordplay || {}).op);
   // Accented letters count: MAÑANA is six, not five (NFD splits Ñ into N and its tilde).
-  export const letterCount = (s) => String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "").length;
+  export const letterCount = (s) => (String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "") || ownLetters(s)).length;
   export function partAnagram(ann) {
     const made = ((ann.assembly || {}).anagrams || []).map((a) => letterCount(a.gives));
     return made.length > 0 && Math.max(...made) < letterCount(ann.answer);
@@ -37,7 +38,7 @@ import { S } from "./state.js";
   // the annotation, which keeps recording what the block gives. The fragment, the sounded form and the note stay.
   //
   // One function for what the rung renders and what the pacing counts, so the two agree about what a piece is.
-  export function wholeWord(s) { return String(s || "").toUpperCase().replace(/[^A-Z]/g, ""); }
+  export function wholeWord(s) { return String(s || "").toUpperCase().replace(/[^A-Z]/g, "") || ownLetters(s); }
   export function blockLetters(ann, b) {
     if (!b.gives) return "";
     if ((ann.type || []).includes("cryptic_definition")) return "";

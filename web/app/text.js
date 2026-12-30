@@ -22,7 +22,8 @@ import { S } from "./state.js";
   // one a letter (tools/genius_puzzles.py REDACTION), drawn as the black block.
   export const escClue = (s) => esc(CTQuotes.curl(s)).replace(/\$+/g,
     (run) => `<span class="redacted" role="img" aria-label="redacted word, ${run.length} letters">${run}</span>`);
-  export const letterOf = (s) => (s || "").toUpperCase().replace(/[^A-Z]/g, "");
+  // The letters typed on the anagram wheel: the open puzzle's own, as in its squares, where it has an `alphabet`.
+  export const letterOf = (s) => (ownAlphabet() ? squareChars(s) : (s || "").toUpperCase().replace(/[^A-Z]/g, ""));
   // What a square of the open puzzle takes: A-Z; only 0-9 in a numerical puzzle (`numeric: true`); both where the
   // puzzle files `digits: true`. Anything else is refused, so a stray key is never a wrong
   // square.
@@ -43,6 +44,13 @@ import { S } from "./state.js";
         F: "\u03a6", X: "\u03a7", C: "\u03a8", V: "\u03a9" } },
   };
   const ownAlphabet = () => ALPHABETS[S.P && S.P.alphabet];
+  // The letters of a text written in another alphabet's capitals, "" for any other: a hint's pieces and answer in such a
+  // puzzle. tools/az_letters.py letters() has the same rule, so a symbol in an English clue ("3\u03c0") is no letter.
+  export function ownLetters(s) {
+    const t = String(s || "").normalize("NFD");
+    const own = Object.values(ALPHABETS).find((a) => new RegExp(`[${a.letters}]`).test(t));
+    return own ? t.toUpperCase().replace(new RegExp(`[^${own.letters}]`, "g"), "") : "";
+  }
   // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
   // and a Latin letter becomes its key's.
   const inAlphabet = (s) => (!ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()

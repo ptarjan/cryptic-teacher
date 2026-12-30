@@ -52,6 +52,7 @@ session there is no model to read, so say who it was:
 import yield_cpu  # a nice-19 burn's session yields too
 import regex_cache  # before the heavy imports: their patterns come compiled
 import annotate_rows
+import az_letters
 import copy
 import json
 import os
@@ -306,7 +307,7 @@ def move_alteration(entry):
 
 
 def letters(text):
-    return re.sub(r"[^A-Z]", "", str(text or "").upper())
+    return re.sub(r"[^A-Z]", "", str(text or "").upper()) or az_letters.letters(text)
 
 
 def model_corrections(puzzle, annotations):
