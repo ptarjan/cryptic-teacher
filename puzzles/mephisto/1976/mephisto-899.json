@@ -29,8 +29,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "36 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CONGEE",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "BRIDGE",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "TALENT",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "FIFERS",
+    "sure": 97,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "PITCH",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +76,30 @@
    "clue": {
     "text": "Given this you can leave boiled rice water!",
     "enumeration": "6"
+   },
+   "solution": "CONGEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given this you can leave",
+      "at": 0,
+      "meaning": "a formal dismissal or permission to depart, the old spelling of a French-derived word for leave-taking"
+     },
+     {
+      "text": "boiled rice water",
+      "at": 25,
+      "meaning": "the thin liquid in which rice has been cooked, given to invalids in Asia"
+     }
+    ],
+    "explanation": {
+     "surface": "A meal of watery boiled rice is offered to a guest as the price of being let go.",
+     "walkthrough": "The clue reads as one odd bargain about food; cut it after 'leave'. The leave-taking sense is more often spelt without the final E, but dictionaries allow both.",
+     "definitionFit": "One sense is a formal farewell or dismissal; the other is the Asian dish of thin rice gruel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -56,6 +113,44 @@
    "clue": {
     "text": "Sounds like one with respiratory trouble in chest.",
     "enumeration": "6"
+   },
+   "solution": "COFFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chest",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COFFER",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one with respiratory trouble",
+       "at": 12,
+       "gives": "COUGHER",
+       "note": "someone with a bad throat or lungs coughs, and so is a cougher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's noisy breathing points to a problem in the lungs.",
+     "walkthrough": "With 'respiratory trouble' beside it, 'chest' looks like part of the body; it is a box.",
+     "definitionFit": "It is a strong box for keeping money and valuables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "chest"
+    }
    }
   },
   {
@@ -69,6 +164,60 @@
    "clue": {
     "text": "Peculiar lace of gold or silver — gold on a mounted gentleman.",
     "enumeration": "5"
+   },
+   "solution": "ORRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peculiar lace of gold or silver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 39,
+       "note": "on places one piece against the other, which in a down clue means above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gold",
+       "at": 34,
+       "gives": "OR",
+       "note": "or is the word for gold in heraldry"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounted",
+         "at": 44,
+         "note": "in a down clue mounted means going up, so what it points at is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gentleman",
+         "at": 52,
+         "gives": "SIR",
+         "note": "sir is a polite form of address for a gentleman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider on horseback is dressed in unusual, glittering trimmings.",
+     "walkthrough": "The gentleman is not on a horse; 'mounted' gives a direction that works only because this is a down clue.",
+     "definitionFit": "It is a name for lace or embroidery worked in precious metals in special patterns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
    }
   },
   {
@@ -82,6 +231,53 @@
    "clue": {
     "text": "A small Spanish horse, for example, will go round with difficulty.",
     "enumeration": "5"
+   },
+   "solution": "GENET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A small Spanish horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "will go round",
+         "at": 36,
+         "note": "going round means turning about, so what it points at is read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "for example",
+         "at": 23,
+         "gives": "EG",
+         "note": "EG is the abbreviation of the Latin 'exempli gratia', for example"
+        }
+       ]
+      },
+      {
+       "words": "difficulty",
+       "at": 55,
+       "gives": "NET",
+       "note": "a net is a snare, and so figuratively a difficulty one is caught in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little pony from Spain struggles to complete the circuit.",
+     "walkthrough": "'Go round' does not put one piece about another here; it turns the abbreviation.",
+     "definitionFit": "This is a variant spelling of jennet, a little riding horse from Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -95,6 +291,40 @@
    "clue": {
     "text": "It's unusual in large border with little semi-circular indents.",
     "enumeration": "7"
+   },
+   "solution": "ENGRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "border with little semi-circular indents",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's unusual",
+       "at": 0,
+       "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in large",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is rare to find small scalloped notches on a big edging.",
+     "walkthrough": "'Large border' reads as one phrase, but the clue divides between the two words. The definition is a verb.",
+     "definitionFit": "In heraldry the verb means to edge something with a series of small concave curves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -108,6 +338,48 @@
    "clue": {
     "text": "In the olden days an obstruction behind mouth of drinking cup.",
     "enumeration": "6"
+   },
+   "solution": "GOBLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drinking cup",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 33,
+       "note": "behind tells you that one piece stands at the back of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mouth",
+       "at": 40,
+       "gives": "GOB",
+       "note": "gob is British slang for the mouth"
+      },
+      {
+       "words": "In the olden days an obstruction",
+       "at": 0,
+       "gives": "LET",
+       "note": "let is an old noun for a hindrance, surviving in the legal phrase 'without let or hindrance'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long ago, something was blocking the inside of a cup just past its rim.",
+     "walkthrough": "'Mouth of drinking cup' looks like the rim of the vessel, but the phrase splits after 'mouth'.",
+     "definitionFit": "It is a vessel for wine, with a stem and foot and no handles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mouth"
+    }
    }
   },
   {
@@ -121,6 +393,54 @@
    "clue": {
     "text": "A lover who is a novice hasn't to pursue a girl.",
     "enumeration": "7"
+   },
+   "solution": "GALLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to pursue",
+       "at": 31,
+       "note": "to pursue is to come after, which settles the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 41,
+       "gives": "GAL",
+       "note": "gal is an informal word for a girl"
+      },
+      {
+       "words": "a novice",
+       "at": 15,
+       "gives": "L",
+       "note": "L is the letter on the plates of a learner driver in Britain"
+      },
+      {
+       "words": "hasn't",
+       "at": 24,
+       "gives": "ANT",
+       "note": "an't is an old contraction that could stand for 'has not', like 'ain't'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inexperienced romantic is spared the trouble of chasing a young woman.",
+     "walkthrough": "'Hasn't to pursue' reads as 'need not chase', but the two parts do separate work.",
+     "definitionFit": "As a noun it can mean a suitor or a man attentive to women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pursue"
+    }
    }
   },
   {
@@ -134,6 +454,31 @@
    "clue": {
     "text": "You have to find a place for the skipper in a game!",
     "enumeration": "6"
+   },
+   "solution": "BRIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You have to find a place for the skipper",
+      "at": 0,
+      "meaning": "the raised platform from which a ship's captain gives orders"
+     },
+     {
+      "text": "a game",
+      "at": 44,
+      "meaning": "a card contest for four players in two partnerships"
+     }
+    ],
+    "explanation": {
+     "surface": "A team is being picked, and its captain must be fitted in somewhere.",
+     "walkthrough": "'Skipper' beside 'game' suggests the captain of a sports team; this one commands a ship.",
+     "definitionFit": "One sense is the platform on a ship where the captain stands; the other is a card pastime for two pairs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "skipper"
+    }
    }
   },
   {
@@ -147,6 +492,61 @@
    "clue": {
     "text": "To import gold permit note has to be attached to make it convertible.",
     "enumeration": "11"
+   },
+   "solution": "LANDAULETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convertible",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has to be attached",
+       "at": 27,
+       "note": "attached means joined on, so one more piece is added to the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To import",
+       "at": 0,
+       "gives": "LAND",
+       "note": "to land goods is to bring them ashore"
+      },
+      {
+       "words": "gold",
+       "at": 10,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      },
+      {
+       "words": "permit",
+       "at": 15,
+       "gives": "LET",
+       "note": "to let is to allow"
+      },
+      {
+       "words": "note",
+       "at": 22,
+       "gives": "TE",
+       "note": "te is a note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bringing in bullion needs a licence if you want to exchange it for cash.",
+     "walkthrough": "'Convertible' suggests gold exchanged for currency; here it is a type of car. 'Permit' is a verb, not a document.",
+     "definitionFit": "It is a car whose folding top opens over the rear seats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "convertible"
+    }
    }
   },
   {
@@ -160,6 +560,30 @@
    "clue": {
     "text": "… In antiquity an amount of gold would make a gift.",
     "enumeration": "6"
+   },
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In antiquity an amount of gold",
+      "at": 2,
+      "meaning": "an ancient unit of weight, and so of money, used by the Greeks and others"
+     },
+     {
+      "text": "a gift",
+      "at": 44,
+      "meaning": "a natural ability that someone is born with"
+     }
+    ],
+    "explanation": {
+     "surface": "In ancient times a quantity of precious metal was a handsome present.",
+     "walkthrough": "The present is not one you unwrap: it is an ability. The opening dots only carry on from the clue before.",
+     "definitionFit": "One sense is an ancient weight of precious metal used as money; the other is a natural aptitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gift"
+    }
    }
   },
   {
@@ -173,6 +597,40 @@
    "clue": {
     "text": "Japanese verse composed in anger.",
     "enumeration": "5"
+   },
+   "solution": "RENGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed in",
+       "at": 15,
+       "note": "something composed has been put together, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anger",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A furious poet in Japan writes some lines.",
+     "walkthrough": "'Composed' seems to describe writing the poem.",
+     "definitionFit": "It is a form of linked poetry from Japan, written by several poets taking turns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -186,6 +644,41 @@
    "clue": {
     "text": "A change of form in act, i.e. — this.",
     "enumeration": "11"
+   },
+   "solution": "RIFACIMENTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A change of form in act, i.e. — this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A change of",
+       "at": 0,
+       "note": "a change means that the letters do not stay in their present order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "form in act, i.e.",
+       "at": 12
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is altering its shape while you watch.",
+     "walkthrough": "The whole clue is both definition and wordplay: the word means a recasting, and its letters are themselves recast. It comes from Italian.",
+     "definitionFit": "It is a recasting or adaptation of a literary or musical work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -199,6 +692,46 @@
    "clue": {
     "text": "Chick-pea is found next to a prairie grass.",
     "enumeration": "5"
+   },
+   "solution": "GRAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prairie grass",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is found next to",
+       "at": 10,
+       "note": "found next to means the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chick-pea",
+       "at": 0,
+       "gives": "GRAM",
+       "note": "gram is a name for the chick-pea, especially in Indian cookery"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pulse plant is growing beside some grass on the American plains.",
+     "definitionFit": "It is a low pasture plant of the western and south-western United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -212,6 +745,76 @@
    "clue": {
     "text": "Variety of fir on which — in some places — ivy is covered in a number of small birds.",
     "enumeration": "11"
+   },
+   "solution": "FRINGILLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of small birds",
+      "at": 70
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on which",
+       "at": 15,
+       "note": "on which says that the rest of the wordplay is attached to what has come before"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Variety of",
+         "at": 0,
+         "note": "a variety is a different form of something, so the letters take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fir",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is covered in",
+         "at": 47,
+         "note": "something covered in another thing has that thing on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a number",
+         "at": 61,
+         "gives": "NINE",
+         "note": "nine is a number"
+        },
+        {
+         "words": "in some places — ivy",
+         "at": 26,
+         "gives": "GILL",
+         "note": "gill is a dialect name for ground ivy, which is why the clue says 'in some places'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conifer somewhere is smothered in climbing plants and little birds.",
+     "walkthrough": "'A number of small birds' looks like a flock, but the phrase breaks after 'number', and what remains is an adjective.",
+     "definitionFit": "This zoological adjective describes finches, and so relates to a family of little songbirds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -225,6 +828,53 @@
    "clue": {
     "text": "English hat cocked, with flower.",
     "enumeration": "5"
+   },
+   "solution": "ELITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "cocked",
+       "at": 12,
+       "note": "cocked means turned up, so in a down clue what it points at is read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "English",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "words": "hat",
+         "at": 8,
+         "gives": "TILE",
+         "note": "tile is old slang for a hat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jaunty piece of British headgear has a bloom stuck in it.",
+     "walkthrough": "The 'flower' is not in the hat's brim: it is the flower of society, in the sense of the pick of the bunch.",
+     "definitionFit": "The flower of a group is its best or choicest part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -238,6 +888,30 @@
    "clue": {
     "text": "Scots musicians.",
     "enumeration": "6"
+   },
+   "solution": "FIFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots",
+      "at": 0,
+      "meaning": "people from a county and peninsula north of Edinburgh"
+     },
+     {
+      "text": "musicians",
+      "at": 6,
+      "meaning": "players of a small, shrill flute heard in military bands"
+     }
+    ],
+    "explanation": {
+     "surface": "A band from north of the border.",
+     "walkthrough": "The Scottish county lies between the Firths of Forth and Tay.",
+     "definitionFit": "One sense is natives of Fife, a Scottish county; the other is players of the small flute called a fife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
    }
   },
   {
@@ -251,6 +925,59 @@
    "clue": {
     "text": "Old age to deserted one in retirement can be empty.",
     "enumeration": "5"
+   },
+   "solution": "ADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retirement",
+       "at": 24,
+       "note": "retiring is withdrawing or going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old age",
+         "at": 0,
+         "gives": "ELD",
+         "note": "eld is an archaic word for old age"
+        },
+        {
+         "words": "deserted",
+         "at": 11,
+         "gives": "D",
+         "note": "D is a dictionary abbreviation for deserted, used in military records"
+        },
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "A",
+         "note": "one can be the article 'a'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growing old, once retired and abandoned, can feel hollow.",
+     "walkthrough": "'Deserted' is not an instruction to remove anything; it is a plain abbreviation.",
+     "definitionFit": "In its old sense the adjective meant putrid, barren or unfruitful, and so vain, as in an egg that yields nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
    }
   },
   {
@@ -264,6 +991,41 @@
    "clue": {
     "text": "A contract may be an impediment to profit.",
     "enumeration": "7"
+   },
+   "solution": "BARGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an impediment",
+       "at": 18,
+       "gives": "BAR",
+       "note": "a bar is an obstacle or hindrance"
+      },
+      {
+       "words": "to profit",
+       "at": 32,
+       "gives": "GAIN",
+       "note": "to gain is to benefit or make a profit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Signing a business deal could stop you making money.",
+     "walkthrough": "The wry idea is that the two halves of a word for a good deal say it stops you making money.",
+     "definitionFit": "It is an agreement between two parties settling what each gives and takes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -277,6 +1039,64 @@
    "clue": {
     "text": "A fabulous bird with no glamour kept back will cause a disturbance.",
     "enumeration": "7"
+   },
+   "solution": "RUCTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a disturbance",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A fabulous bird",
+       "at": 0,
+       "gives": "RUC",
+       "note": "ruc is an old spelling of roc, the giant bird of the Arabian Nights"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "kept back",
+         "at": 32,
+         "note": "back tells you that what it points at is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "no",
+           "at": 21,
+           "gives": "NO",
+           "note": "the word is used as it stands"
+          },
+          {
+           "words": "glamour",
+           "at": 24,
+           "gives": "IT",
+           "note": "'it' is old slang for sex appeal, as in the 1920s 'It girl'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dowdy mythical bird, held captive, is going to make trouble.",
+     "walkthrough": "The bird is usually spelt 'roc'; this clue needs one of its dictionary variants.",
+     "definitionFit": "It is an informal word for a noisy row or commotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glamour"
+    }
    }
   },
   {
@@ -290,6 +1110,74 @@
    "clue": {
     "text": "Mohammedan legal expounders of the upper class will have law rescinded without them.",
     "enumeration": "5"
+   },
+   "solution": "ULEMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mohammedan legal expounders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the upper class",
+       "at": 31,
+       "gives": "U",
+       "note": "U means upper-class, from the 1950s division of speech into U and non-U"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 71,
+         "note": "without can mean outside, the opposite of within"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "rescinded",
+           "at": 61,
+           "note": "to rescind is to cut off or cut away, so the word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "law",
+           "at": 57,
+           "gives": "LAW",
+           "note": "the word is used as it stands before anything happens to it"
+          },
+          {
+           "gives": "W"
+          }
+         ]
+        },
+        {
+         "words": "them",
+         "at": 79,
+         "gives": "EM",
+         "note": "'em is a colloquial short form of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aristocratic scholars of Islam will find a statute repealed in their absence.",
+     "walkthrough": "'Without them' looks like 'in their absence', but 'without' is a matter of position.",
+     "definitionFit": "They are the body of scholars trained in Muslim religion and jurisprudence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -303,6 +1191,52 @@
    "clue": {
     "text": "Extraordinarily large slice hacked from a little bone.",
     "enumeration": "7"
+   },
+   "solution": "OSSICLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little bone",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Extraordinarily large",
+       "at": 0,
+       "gives": "OS",
+       "note": "OS is the abbreviation for outsize, used for very big clothes"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hacked",
+         "at": 28,
+         "note": "hacked means roughly chopped about, so the letters end up in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slice",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has carved a huge piece of meat off a tiny joint.",
+     "walkthrough": "The butchery seems to run through the whole clue, but 'from' merely joins the wordplay to the definition.",
+     "definitionFit": "It is a small part of the skeleton, such as those in the middle ear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hacked"
+    }
    }
   },
   {
@@ -316,6 +1250,41 @@
    "clue": {
     "text": "Extinct language, a success immediately a long time ago.",
     "enumeration": "7"
+   },
+   "solution": "HITTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extinct language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a success",
+       "at": 18,
+       "gives": "HIT",
+       "note": "a hit is something that succeeds, such as a popular song"
+      },
+      {
+       "words": "immediately a long time ago",
+       "at": 28,
+       "gives": "TITE",
+       "note": "tite is an obsolete word for promptly or at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tongue nobody now speaks was popular straight away in the distant past.",
+     "walkthrough": "'A long time ago' does not describe the language: it marks 'immediately' as needing an obsolete word.",
+     "definitionFit": "It was spoken in ancient Anatolia and is known from cuneiform tablets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "immediately"
+    }
    }
   },
   {
@@ -329,6 +1298,48 @@
    "clue": {
     "text": "It's right to stay inside military station's confines.",
     "enumeration": "6"
+   },
+   "solution": "CRAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confines",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to stay inside",
+       "at": 11,
+       "note": "staying inside means one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "military station's",
+       "at": 26,
+       "gives": "CAMPS",
+       "note": "a camp is a place where troops are stationed, and here the 's' is kept"
+      },
+      {
+       "words": "It's right",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are properly expected not to leave their base.",
+     "walkthrough": "'Confines' looks like a noun, the limits of the base, but it is a verb.",
+     "definitionFit": "The verb means to restrict or hem in, as in the phrase about someone's style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confines"
+    }
    }
   },
   {
@@ -342,6 +1353,51 @@
    "clue": {
     "text": "With one ray a second can't spread.",
     "enumeration": "6"
+   },
+   "solution": "MONACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With one ray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a second",
+       "at": 13,
+       "gives": "MO",
+       "note": "a mo is a moment, a very short time"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "spread",
+         "at": 28,
+         "note": "spread means scattered about, so the letters land in different places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can't",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single beam of light cannot widen for even a moment.",
+     "walkthrough": "'Ray' suggests light, but this is a term from zoology, used of the tiny spikes in sponges.",
+     "definitionFit": "The word describes a sponge's spicule that has just a single spike or arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ray"
+    }
    }
   },
   {
@@ -355,6 +1411,53 @@
    "clue": {
     "text": "In a relapse convulsions played a principal part in being made to struggle for breath.",
     "enumeration": "7"
+   },
+   "solution": "STIFLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being made to struggle for breath",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "In a relapse",
+         "at": 0,
+         "note": "a relapse is a falling back, so what it points at runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "convulsions",
+         "at": 13,
+         "gives": "FITS",
+         "note": "fits are convulsions"
+        }
+       ]
+      },
+      {
+       "words": "played a principal part",
+       "at": 25,
+       "gives": "LED",
+       "note": "to have led is to have taken the chief role"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When the illness returned, the patient's seizures were largely what left them gasping.",
+     "walkthrough": "The whole clue reads as a medical report, but 'relapse' is a direction and 'played a principal part' belongs to the theatre.",
+     "definitionFit": "Someone smothered or suffocated is deprived of air and has to fight for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relapse"
+    }
    }
   },
   {
@@ -368,6 +1471,75 @@
    "clue": {
     "text": "Society providing the poor with clothes will be short of money after turnover of staff.",
     "enumeration": "6"
+   },
+   "solution": "DORCAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Society providing the poor with clothes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 63,
+       "note": "after tells you that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turnover of",
+         "at": 69,
+         "note": "a turnover is an overturning, so in a down clue what it points at is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "staff",
+         "at": 81,
+         "gives": "ROD",
+         "note": "a rod is a staff or stick"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "will be short of",
+         "at": 40,
+         "note": "short means not reaching full length, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 57,
+         "gives": "CASH",
+         "note": "cash is money"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charity will have financial problems once its employees have left and been replaced.",
+     "walkthrough": "The staff are not employees but a single stick. The charity is named after a woman in the Acts of the Apostles who made garments for widows.",
+     "definitionFit": "Church groups of this name, after a biblical maker of garments, sewed for the needy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -381,6 +1553,41 @@
    "clue": {
     "text": "A regiment's code rested in compassionate feeling in days gone by.",
     "enumeration": "7"
+   },
+   "solution": "REMORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compassionate feeling in days gone by",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A regiment's",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "code",
+       "at": 13,
+       "gives": "MORSE",
+       "note": "Morse is the signalling code of dots and dashes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ethics of a body of soldiers were once founded on pity.",
+     "walkthrough": "The 'code' is for signalling, not a set of moral rules. 'In days gone by' warns that the sense defined is obsolete.",
+     "definitionFit": "Today it means regret for wrongdoing, but in Shakespeare's time it could mean pity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "code"
+    }
    }
   },
   {
@@ -394,6 +1601,47 @@
    "clue": {
     "text": "Head once given a Turkish title.",
     "enumeration": "5"
+   },
+   "solution": "PASHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkish title",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 10,
+       "note": "given means that a further piece is handed to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Head once",
+       "at": 0,
+       "gives": "PASH",
+       "note": "pash is an old word for the head, used by Shakespeare"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader was formerly honoured by the Ottomans.",
+     "walkthrough": "'Head' looks like a chief or ruler, but here it is the part of the body.",
+     "definitionFit": "It was the honorific borne by high officers and governors of the Ottoman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -407,6 +1655,48 @@
    "clue": {
     "text": "It's nothing to be dressed in worthless semi-transparent material.",
     "enumeration": "5"
+   },
+   "solution": "VOILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "semi-transparent material",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be dressed in",
+       "at": 13,
+       "note": "someone dressed in clothes has them all round, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worthless",
+       "at": 30,
+       "gives": "VILE",
+       "note": "vile has an old sense of worthless or of little value"
+      },
+      {
+       "words": "It's nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "the letter O looks like a zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing cheap see-through clothes is no big deal.",
+     "walkthrough": "'It's nothing' sounds like a shrug, but it supplies a letter.",
+     "definitionFit": "It is a thin, sheer fabric used for curtains and veils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -420,6 +1710,42 @@
    "clue": {
     "text": "One mixed up is no longer in circulation, being mentally defective.",
     "enumeration": "5"
+   },
+   "solution": "AMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being mentally defective",
+      "at": 42,
+      "note": "'being' is a noun here, a person, so the phrase names someone"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one can be the article 'a'"
+      },
+      {
+       "words": "mixed up is no longer in circulation",
+       "at": 4,
+       "gives": "MENT",
+       "note": "ment is an obsolete past participle of 'meng', to mix; 'no longer in circulation' says that the word has died out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confused has been withdrawn from society because of a disability.",
+     "walkthrough": "'Mixed up' looks like an anagram signal, but it is the meaning of a dead word. The definition uses the outdated and now offensive language of old medical dictionaries.",
+     "definitionFit": "It is an obsolete medical noun for a person with a severe intellectual disability from birth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circulation"
+    }
    }
   },
   {
@@ -433,6 +1759,53 @@
    "clue": {
     "text": "A stationary part in which a part rotates — i.e., a small stone turning round.",
     "enumeration": "6"
+   },
+   "solution": "STATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A stationary part in which a part rotates",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a small stone",
+       "at": 50,
+       "gives": "ST",
+       "note": "ST is the abbreviation for stone, the British unit of weight; 'small' signals the short form"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 64,
+         "note": "turning tells you that what it points at is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "round",
+         "at": 72,
+         "gives": "ROTA",
+         "note": "a rota is a round of duties taken by people one after another"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some machine, a pebble spins inside a fixed housing.",
+     "walkthrough": "'Turning round' seems to be one phrase describing motion, but the two words have separate jobs.",
+     "definitionFit": "In an electric motor or generator, this is the fixed part within which the rotor spins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -446,6 +1819,74 @@
    "clue": {
     "text": "An extravagantly rich society in the grip of fantastic figure supporting lawlessness.",
     "enumeration": "11"
+   },
+   "solution": "ANARCHISTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supporting lawlessness",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the grip of",
+       "at": 30,
+       "note": "something in a grip is held on both sides by whatever grips it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fantastic figure",
+       "at": 45,
+       "gives": "ANTIC",
+       "note": "an antic is an old word for a grotesque figure or a buffoon"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "An",
+         "at": 0,
+         "gives": "A",
+         "note": "'an' is the indefinite article, which can equally be 'a'"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "extravagantly",
+           "at": 3,
+           "note": "extravagantly means wildly, beyond the usual bounds, so the letters break out of their order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rich",
+           "at": 17
+          }
+         ]
+        },
+        {
+         "words": "society",
+         "at": 22,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wealthy high society has fallen under the spell of a weird character who preaches disorder.",
+     "walkthrough": "'Extravagantly rich' seems to describe the society's wealth, but the adverb is an instruction about the adjective.",
+     "definitionFit": "It describes those who favour having no government or rule at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extravagantly"
+    }
    }
   },
   {
@@ -459,6 +1900,30 @@
    "clue": {
     "text": "A distilled residue that is alight.",
     "enumeration": "5"
+   },
+   "solution": "PITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A distilled residue",
+      "at": 0,
+      "meaning": "the black sticky substance left when tar is boiled down"
+     },
+     {
+      "text": "alight",
+      "at": 28,
+      "meaning": "to settle or come down on something, a verb here and not 'on fire'"
+     }
+    ],
+    "explanation": {
+     "surface": "Something left over in the still has caught fire.",
+     "walkthrough": "'Alight' looks like 'burning', which the inflammable residue encourages; it is the verb used of a bird settling.",
+     "definitionFit": "One sense is the dark substance left after distilling tar; the other is an old verb meaning to settle or land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "alight"
+    }
    }
   },
   {
@@ -472,6 +1937,45 @@
    "clue": {
     "text": "Part of Kent in an endless state of agitation.",
     "enumeration": "5"
+   },
+   "solution": "LATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of Kent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endless",
+       "at": 19,
+       "note": "endless means without its end, so the final letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state of agitation",
+       "at": 27,
+       "gives": "LATHER",
+       "note": "to be in a lather is to be flustered or agitated"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One corner of south-east England is permanently in turmoil.",
+     "walkthrough": "Kent is a county in south-east England, once divided into five administrative districts with their own special name.",
+     "definitionFit": "It was one of the old administrative divisions of that county, such as Aylesford or Scray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -485,6 +1989,48 @@
    "clue": {
     "text": "In due course round article will become flatter.",
     "enumeration": "6"
+   },
+   "solution": "SOOTHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flatter",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In due course",
+       "at": 0,
+       "gives": "SO",
+       "note": "so can mean 'then' or 'accordingly', introducing what follows in its turn"
+      },
+      {
+       "words": "round",
+       "at": 14,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      },
+      {
+       "words": "article",
+       "at": 20,
+       "gives": "THE",
+       "note": "'the' is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spherical object will eventually lose some of its curve.",
+     "walkthrough": "'Become flatter' looks like a comparison of shapes; here 'flatter' is the verb, to please with praise.",
+     "definitionFit": "An old sense of the verb is to humour or cajole someone with agreeable words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flatter"
+    }
    }
   },
   {
@@ -498,6 +2044,40 @@
    "clue": {
     "text": "Scales with long projections.",
     "enumeration": "6"
+   },
+   "solution": "LEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "long",
+       "at": 12,
+       "gives": "L"
+      },
+      {
+       "words": "projections",
+       "at": 17,
+       "gives": "EAVES",
+       "note": "eaves are the edges of a roof that stick out beyond the wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some weighing machines have parts sticking a long way out.",
+     "walkthrough": "'Scales' suggests weighing or fish; the sense is botanical.",
+     "definitionFit": "In botany a scale is a small, thin, reduced form of foliage, as on a bud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scales"
+    }
    }
   }
  ]
