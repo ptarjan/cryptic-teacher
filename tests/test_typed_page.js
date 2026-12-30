@@ -48,6 +48,11 @@ const PUZZLES = {
     entries: [light(1, "across", 0, 0, 4, { text: "First line", enumeration: "4" }, { block: ["1-across", "6-across"] }), light(5, "across", 0, 1, 4, { text: "Five", enumeration: "4" }),
       light(6, "across", 0, 2, 4, { text: "Second line", enumeration: "4" }), light(7, "across", 0, 3, 4, { text: "Seven", enumeration: "4" }), light(1, "down", 0, 0, 4, { text: "One" }),
       light(2, "down", 1, 0, 4, { text: "Two" }), light(3, "down", 2, 0, 4, { lines: [] }), light(4, "down", 3, 0, 4, { lines: [] })] },
+  // A grid with every bar and no number, whose rows and columns go on over an edge that has none.
+  joined: { id: "test-9", dimensions: { rows: 5, cols: 5 }, lightPaths: "line", openGrid: { way: "either", wraps: true, barred: true }, looseClues: true, runningClues: true,
+    bars: ["b.+..", "rb.bb", "b+r.b", "r...r", "r.+b."], squareLabels: Array.from({ length: 5 }, () => Array(5).fill("")), offGrid: [{ noAnswer: true, clue: { text: "In 1 (4) I met 2A (4)." } }],
+    entries: [[0, 0, 3], [3, 0, 2], [0, 1, 1], [1, 1, 4], [0, 2, 2], [2, 2, 1], [3, 2, 2], [0, 3, 1], [1, 3, 4], [0, 4, 1], [1, 4, 2], [3, 4, 2]]
+      .map(([x, y, n], i) => light(i + 1, "across", x, y, n, { lines: [] })) },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -97,6 +102,21 @@ const LOOKS = {
       down: [...document.querySelectorAll("#clues-down li")].map((li) => li.id.slice(5)).join(" "), joint: document.querySelector("#clue-1-offgrid .clue-num").innerText })`);
     assert(got.across === "1 First line|6 Second line (4,4)|5 Five (4)|7 Seven (4)", says("a block is a line for each number and one count: " + got.across));
     assert(got.down === "1-down 2-down 1-offgrid 3-down 4-down" && got.joint === "3/4", says("two clues run together stand once under both numbers: " + JSON.stringify(got)));
+  },
+  async joined(ev, says) {
+    const got = await ev(`(async () => {
+      const [m, g] = await Promise.all(["select", "grid"].map((f) => import("/web/app/" + f + ".js"))), spot = (c) => c.x + "," + c.y;
+      const go = (x, y, dir, step) => { S.pick = null; Object.assign(S.cur, { x, y, dir }); g.refreshGrid(); step(); return spot(S.cur); };
+      const lit = (x, y, dir) => { go(x, y, dir, () => 0); return S.cells.flat().filter((c) => c.el.matches(".hl, .sel")).map(spot).join(" "); };
+      const edge = (x, y) => { const s = getComputedStyle(at(x, y)); return [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(parseFloat).join(" "); };
+      return { down: lit(1, 4, "down"), across: lit(3, 1, "across"), next: go(1, 4, "down", () => m.moveInEntry(1)), back: go(1, 0, "down", () => m.moveInEntry(-1)), stop: go(1, 1, "down", () => m.moveInEntry(1)),
+        gap: go(4, 1, "across", () => m.advanceToGap(false)), arrow: go(4, 1, "across", () => m.moveSpatial(1, 0)), row: edge(0, 3) + "|" + edge(4, 3), column: edge(3, 0) + "|" + edge(3, 4), plain: edge(4, 1),
+        outline: parseFloat(getComputedStyle(document.getElementById("grid")).borderTopWidth), nums: document.querySelectorAll("#grid .num").length, note: S.P.preamble || "" };
+    })()`);
+    assert(got.down === "1,0 1,1 1,3 1,4" && got.across === "0,1 1,1 2,1 3,1 4,1", says("a light is lit over the edge: " + JSON.stringify(got)));
+    assert(got.next === "1,0" && got.back === "1,4" && got.stop === "1,1" && got.gap === "0,1" && got.arrow === "0,1", says("typing and the arrow keys go on over it, to the bar: " + JSON.stringify(got)));
+    assert(got.row === "0 3 0 3|0 3 0 0" && got.column === "3 0 0 0|0 0 3 0" && got.plain.split(" ")[1] === "0" && got.outline <= 1, says("a bar on the edge stands at both its ends, and an edge without one is thin: " + JSON.stringify(got)));
+    assert(got.nums === 0, says("no number shows"));
   },
   async shared(ev, says) {
     const lit = await ev(`(async () => {

@@ -20,6 +20,7 @@ from itertools import permutations
 from math import comb, factorial, log2
 from operator import add, mul
 
+import barred_lights
 import grid_parts
 import kept_letters
 import preamble_grants
@@ -56,9 +57,10 @@ RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
 #: the page's jigsaw pieces are to be turned over; and `morse`, it prints a cross at every corner of the squares, and clues the lines
 #: of crosses beside the lights (morse_faults).
 LINED = ("cardinal", "straight", "heading", "armorial")
+#: `barred`: the page prints every bar, so each run between them is a light (tools/barred_lights.py).
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
-           "morse": ("plain",), "wraps": ("plain", "either")}
+           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either")}
 #: Morse code, the letters alone.
 MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))
@@ -350,8 +352,10 @@ def plain_faults(puzzle):
         return edge_faults(puzzle)
     if way == "sum":
         return sum_faults(puzzle)
-    if option(puzzle, "wraps") and way not in OPTIONS["wraps"]:
-        return [f"openGrid {way}: takes no `wraps`"]
+    if odd := [name for name in ("wraps", "barred") if option(puzzle, name) and way not in OPTIONS[name]]:
+        return [f"openGrid {way}: takes no `{odd[0]}`"]
+    if "spareTwos" in puzzle["openGrid"] and not option(puzzle, "barred"):
+        out.append("openGrid: `spareTwos` is of a page whose bars mark every light (`barred`)")
     names = [name for row in puzzle["squareLabels"] for name in row]
     # The clues of an `either` page may call the squares by number: then each has its own, in reading order. A `string`'s
     # numbers are its two ends.
@@ -374,9 +378,12 @@ def plain_faults(puzzle):
         return cyclic_faults(puzzle)
     if way == "dial":
         return dial_faults(puzzle)
-    if not all(e.get("solution") for e in entries):
+    full = all(e.get("solution") for e in entries)
+    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))} if full else None
+    if option(puzzle, "barred"):
+        out += barred_lights.faults(puzzle, letters, lines)
+    if not full:
         return out
-    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))}
     runs = lines_of(puzzle, letters)
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
             bare := pairs_unread(puzzle, letters, [item["solution"] for item, _ in lines])):
@@ -481,9 +488,11 @@ def typed_way(text):
         return True
     way, *more = text.split()
     if way != "edge":
-        if way not in WAYS or any(way not in OPTIONS.get(word, ()) for word in more):
+        spare = "spare-twos" in more    # the row's words are then the preamble's, for `spareTwos` (file_typed_pages.open_puzzle)
+        more = [word for word in more if word != "spare-twos"]
+        if way not in WAYS or any(way not in OPTIONS.get(word, ()) for word in more) or spare and "barred" not in more:
             raise ValueError(f"no way an open grid is read: {text!r}")
-        return {"way": way, **dict.fromkeys(more, True)}
+        return {"way": way, **dict.fromkeys(more, True), **({"spareTwos": True} if spare else {})}
     out = {"way": way}
     for word in more:
         if word in ORDERS and "order" not in out:

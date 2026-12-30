@@ -344,6 +344,14 @@ def open_way(puzzle):
         said = said.replace(", on at the opposite edge", ", not past an edge")
     if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":
         said += " One that goes over the right or the bottom edge goes on at the start of the same row or column."
+    if open_grid.option(puzzle, "barred"):
+        said += " The bars are all printed: each run of two squares or more between them is one light"
+        said += (", going on over any edge with no bar." if open_grid.option(puzzle, "wraps") else ".")
+        if "spareTwos" in puzzle["openGrid"]:
+            said += " There are more runs of two squares than clues of two letters: any of them may have no clue."
+        if puzzle.get("runningClues"):
+            said += (" The clues are in the text, each cited by its light's number and length; \"(=57)\" is the answer of light 57 again. "
+                     "The numbers go in reading order from a square that is yours to find, on past the last square to the first.")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
     if open_grid.option(puzzle, "morse"):

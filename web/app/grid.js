@@ -89,6 +89,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     grid.innerHTML = "";
     const board = boardOf(S.P);
     grid.classList.toggle("board", !!board);
+    grid.classList.toggle("joined", !!(S.P.openGrid || {}).barred && !!S.P.openGrid.wraps);
     // How many squares wide and high the drawing is.
     const wide = board ? boardFrame(S.P).width.toFixed(3) : S.P.dimensions.cols;
     const high = board ? boardFrame(S.P).height.toFixed(3) : S.P.dimensions.rows;
@@ -238,6 +239,10 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
         if (!el) return;
         if (ch === "r" || ch === "+") el.classList.add(kind + "-r");
         if (ch === "b" || ch === "+") el.classList.add(kind + "-b");
+        // Where a row or column runs on over the edge (openGrid `wraps`), a bar on the edge is printed at both its ends.
+        if (kind !== "bar" || !(S.P.openGrid || {}).wraps) return;
+        if (x === row.length - 1 && "r+".includes(ch) && S.cells[y][0]) S.cells[y][0].el.classList.add("bar-l");
+        if (y === rows.length - 1 && "b+".includes(ch) && S.cells[0][x]) S.cells[0][x].el.classList.add("bar-t");
       });
     }));
     // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.

@@ -136,6 +136,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import annex
+import barred_lights
 import byline
 import cube
 import damaged_print
@@ -7009,14 +7010,17 @@ def placed_by_name(typed, layout):
         for t in typed.values() for label in map(str.strip, (t.get("labels") or {}).values()) if label)
 
 
-def layout_of(folder, number, readers):
-    """path_puzzle's `layout` for one Listener number: of each reader of `readers`, or none where no file is typed."""
+def layout_of(folder, number, readers, way=""):
+    """path_puzzle's `layout` for one Listener number: of each reader of `readers`, or none where no file is typed. `way`: its
+    OPEN_SEEN row's; the grid of a `barred` page that `wraps` is typed with its top and left edges (barred_lights.framed)."""
     stems = {name: folder / f"listener-{number}.{name}" for name in readers}
     files = {name: [Path(f"{stem}.{kind}") for kind in ("grid", "numbers", "lights")] for name, stem in stems.items()}
     if not any(p.exists() for those in files.values() for p in those):
         return {}
     # a .lights file counts its squares on the grid as typed, black outer rows and all
-    return {name: (barred_rows(grid, lights.exists()), numbers_of(numbers), light_paths(lights))
+    edged = {"barred", "wraps"} <= set(way.split())
+    return {name: (barred_lights.framed(grid.read_text(encoding="utf-8").split()) if edged and grid.exists() else barred_rows(grid, lights.exists()),
+                   numbers_of(numbers), light_paths(lights))
             for name, (grid, numbers, lights) in files.items() if grid.exists() or numbers.exists() or lights.exists()}
 
 
@@ -7135,7 +7139,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     with no number are those of the shapes."""
     import open_grid
     words, way = told
-    if " ".join(words.split()) not in " ".join((preamble or "").split()):
+    if " ".join(words.split()) not in " ".join((preamble or "").split()):    # none, where the bars alone tell it (`barred`)
         return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
     try:
         two = OWN_WAYS.fullmatch(way)
@@ -7143,10 +7147,14 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     except ValueError as err:
         return None, f"held: {err}"
     way = "" if said is True else said["way"]
+    if "spareTwos" in (said if way else ()):
+        said["spareTwos"] = " ".join(words.split())
     lines = open_lines(clues)
+    # one running text that cites its lights, whose paragraphs are the whole list (tools/barred_lights.py)
+    story = not clues and bool(loose) and all(line.get("noAnswer") for line in loose[0])
     if loose:
         typed, (lines, why) = lines, clue_lines(loose, preamble, {})
-        if not why and (off := unlike_typed(typed, lines)):
+        if not why and not story and (off := unlike_typed(typed, lines)):
             why = f"held: the .loose lines are not the clues as typed: {off[:3]}"
         if why:
             return None, why
@@ -7205,7 +7213,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         strays = [{"x": c, "y": r, "text": str(n)} for (r, c), n in sorted(numbers.items())]
         numbers = {}
     bars = [row.replace("#", ".") for row in rows]
-    return {"lightPaths": "line", "openGrid": said, "looseClues": True,
+    return {"lightPaths": "line", "openGrid": said, "looseClues": True, **({"runningClues": True} if story else {}),
             **({"marked": strays} if strays else {}), **({"digits": True, "fullSquares": []} if way == "sum" else {}),
             **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
@@ -7547,7 +7555,7 @@ def file_lists(args):
         try:
             if args.lists:
                 typed = answers(number)
-                layout = layout_of(args.lists, number, typed)
+                layout = layout_of(args.lists, number, typed, opened.get(pid, ("", ""))[1])
                 # its lights are those of the typed grid, unless its clues name or list where they run
                 by_grid = any(rows for rows, _, _ in layout.values()) and (
                     pid in opened or not placed_by_name(typed, layout))

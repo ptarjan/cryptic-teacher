@@ -5,19 +5,11 @@ import collections
 import re
 
 import reconstruct_grid as rg
+from light_cites import cites
 
-WAYS = {"a": "across", "b": "across", "r": "across", "ac": "across", "d": "down", "u": "down", "dn": "down",
-        "ar": "across", "du": "down"}
-#: One cite: "48B", "38 ac rev", "1 dns", "61 rev", "8AR", "8DU", "22"; a letter may stand before it ("un23"), never a figure.
-ONE = r"\d{1,2}(?!\d)(?:\s?(?:ac|dn)s?\b(?:\s+rev\b)?|(?:AR|DU)\b|\s+rev\b|[ABDRU](?:(?=s\b)|(?![A-Za-z])))?"
-#: Cites read on as one answer, "60A+28D (4)", with the count of them all, or of each word, "11U (2, 2, 3)"; and the two numbers a slanting light runs between,
-#: "11-59 diag", "'11-67' (3 words diagonal: 1, 4, 8)".
-CITE = re.compile(rf"(?<![\d,.])({ONE}(?:[-\u2013+.&]{ONE})*)(?!\d|[.,]\d)"
-                  r"(?:([\s'\u2019]*(?:\(\d words )?diag(?:onal)?\b(?:\s?: ?([\d, ]+)\))?)|\s?\((\d+(?:, ?\d+)*)\))?")
 #: Answers that are all entered with as many letters left out: their counts are that many more than their squares.
 LACK = re.compile(r"\banswers\b[^.;]{0,40}\ball lack (two|three|four) (?:consecutive )?letters\b")
 FEW = {"two": 2, "three": 3, "four": 4}
-PART = re.compile(r"(\d{1,2})\s?(ac|dn|AR|DU|[ABDRU])?s?(\s*rev)?")
 #: The page's own key to its way letters, "B = Back : D = Down : U = Up." The story starts after it.
 KEY = re.compile(r"(?<![\w.])[ABDRU]\s*=\s*(?:Across|Back|Down|Up|Revers\w*)\b[.;:,]?\s*")
 #: The page's own count of the lights it gives no clue to, "The 23 unclued lights are names of Scottish islands."
@@ -30,12 +22,6 @@ SHARE = 0.6
 def words(text):
     """The letters and figures of `text`: what two typists of one text must share."""
     return re.sub(r"[\W_]+", "", text or "").lower()
-
-
-def cites(text):
-    """[([(number, way or None, backwards)], count or None, whether it is a slanting light, where)] of `text`."""
-    return [([(int(n), WAYS.get((way or "").lower()), bool(rev) or way in ("B", "R", "U", "AR", "DU")) for n, way, rev in PART.findall(m[1])],
-             sum(map(int, re.findall(r"\d+", m[4] or m[3] or ""))) or None, bool(m[2]), m.start()) for m in CITE.finditer(text)]
 
 
 def split(text):

@@ -405,6 +405,14 @@
        "description": "An `edge`, `plain` or `either` page whose rows and columns run on over the edge to their other end.",
        "const": true
       },
+      "barred": {
+       "description": "A `plain` or `either` page that prints every bar and no number: each run of two squares or more between them is a light (tools/barred_lights.py; Listeners 773, 1334).",
+       "const": true
+      },
+      "spareTwos": {
+       "description": "Beside `barred`: the preamble's words that not every run of two squares has a clue (Listener 773).",
+       "type": "string", "minLength": 1
+      },
       "plain": {
        "description": "An `edge` page one of whose lists names no row or column, its answers for the solver to place along any of them (Listener 3738's across clues, in alphabetical order).",
        "enum": ["across", "down"]

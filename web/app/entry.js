@@ -303,8 +303,12 @@ import { valueNote } from "./values.js";
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => placeOf(a) - placeOf(b)).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
-    })).concat(cubeNote(puz)).concat(valueNote()).join(" ");
+    })).concat(cubeNote(puz)).concat(barredNote(puz)).concat(valueNote()).join(" ");
   }
+  // What is said of a grid that prints its bars and no number (openGrid `barred`), of what the page leaves the solver to find.
+  const barredNote = ({ openGrid: open }) => (!open || !open.barred ? [] : ["The page prints no numbers in this grid.",
+    open.wraps ? "A light goes on over an edge that has no thick bar, to the other end of its row or column; so does typing here." : "",
+    open.spareTwos ? "A light of two squares may or may not have a clue." : ""].filter(Boolean));
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {
     const sq = {};

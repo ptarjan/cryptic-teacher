@@ -513,7 +513,20 @@ and a solved line reads along a row or down a column; with `"wraps": true` one t
 the start of the same row or column (Listener 4131, a torus; `either` takes it too), and typing goes on there. Any bars and black squares the page does print are filed as in any
 grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
 on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
-(Listener 4003). `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else
+(Listener 4003). `"barred": true`, on a `plain` or `either` page, says that the page prints every bar, so that each run of two squares or
+more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
+the runs' lengths, each list for its own way. Where the preamble says that only some lights of two letters are clued (Listener 773),
+`spareTwos` is those words of it, a list may have fewer clues of two letters than the grid has runs, and app and packet say that any such
+light may have no clue. Which runs those are is not marked, unsolved or solved: they are the ones no line reads in. With `wraps` as well
+(Listener 1334) a light goes on over an edge unless a bar stands there, `r` in the last column of `bars` or `b` in the last row; the app
+draws that bar at both ends of the row or column, and an edge with none as thin as any line. A row or column with no bar at all has no
+first square and is refused. The clues of such a page may be one running text (`runningClues`, all its lines `noAnswer`) that cites the lights by
+numbers the diagram does not print: "23 (4)", "18A (2)", or "68A (=57)" for a light with the answer of 57. The numbers go in reading
+order from a square the solver finds, on past the last to the first; the cites have to fit from one square and no other, no light of three
+squares or more may go uncited, and as the public file is what a reader's browser gets, neither the numbers nor that square is in it.
+Rows of `listener_open_eye.tsv`: `plain barred spare-twos`, the preamble's words beside it, or `either wraps barred`, with no words where the preamble does
+not speak of it. The `.grid` of a page that is `barred` and `wraps` has a line more above it and a column more before it, for the bars on
+its top edge (`b`, else `.`) and its left (`r`, else `.`): both ends of every row and column have to agree. `"morse": true` beside `plain` is a page whose diagram is a cross at each corner of its squares and nothing else
 (`unruled: "crosses"`), and whose list opens with a clue for each line of crosses, under neither heading and named by a letter
 (Listener 1569): the upright lines left to right, the edges too, and then the level ones. Such a line's `solution` is a word that goes in
 no square: in Morse, with no gap, it is one dot or dash for each space between two crosses, and a dash is a bar. The bars are not filed,

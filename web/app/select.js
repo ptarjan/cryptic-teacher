@@ -265,13 +265,16 @@ import { refreshAll } from "./open.js";
     const said = (S.P.offGrid || []).slice(0, e.number).map((o) => o.heading).filter(Boolean).pop() || "";
     return /^(across|down)$/i.test(said) ? said.toLowerCase() : "";
   }
+  // Whether an answer goes on over any edge that has no bar, on a page whose bars mark every light (openGrid `barred`, `wraps`).
+  const joined = () => !!(S.P.openGrid || {}).barred && !!S.P.openGrid.wraps;
   // The open squares from c on along the row or down the column, to the next printed bar or block.
   function squaresFrom(c, down, delta = 1) {
     const out = [c], bars = S.P.bars || [], wall = down ? "b+" : "r+";
     for (;;) {
-      const at = out[out.length - 1], x = at.x + (down ? 0 : delta), y = at.y + (down ? delta : 0);
-      const next = S.cells[y] && S.cells[y][x], first = delta > 0 ? at : next;
-      if (!next || wall.includes((bars[first.y] || "")[first.x] || ".")) return out;
+      const { cols, rows } = S.P.dimensions, round = joined(), at = out[out.length - 1];
+      const x = at.x + (down ? 0 : delta), y = at.y + (down ? delta : 0);
+      const next = round ? S.cells[(y + rows) % rows][(x + cols) % cols] : S.cells[y] && S.cells[y][x], first = delta > 0 ? at : next;
+      if (!next || next === c || wall.includes((bars[first.y] || "")[first.x] || ".")) return out;
       out.push(next);
     }
   }
@@ -283,22 +286,22 @@ import { refreshAll } from "./open.js";
     const run = way ? squaresFrom(start, way === "down") : [];
     return n && run.length >= n ? run.slice(0, n) : [start];
   }
-  // The column the cursor is typing down, on such a page; [] while it goes along a row.
+  // The column the cursor is typing down, on such a page; [] while it goes along a row, but for one that goes on over an edge.
   export function downSquares() {
-    const c = rightOrDown() && S.cur.dir === "down" && S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
-    return c ? [...squaresFrom(c, true, -1).reverse(), ...squaresFrom(c, true).slice(1)] : [];
+    const down = S.cur.dir === "down", c = rightOrDown() && (down || joined()) && S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
+    return c ? [...squaresFrom(c, down, -1).reverse(), ...squaresFrom(c, down).slice(1)] : [];
   }
   // Moves the cursor `delta` squares along that column, no further than its end.
   function stepDown(delta) {
     if (stepOver(delta)) return;
-    const run = downSquares(), i = run.findIndex((c) => c.y === S.cur.y);
-    S.cur.y = run[Math.min(run.length - 1, Math.max(0, i + delta))].y;
+    const run = downSquares(), i = run.indexOf(S.cells[S.cur.y][S.cur.x]);
+    ({ x: S.cur.x, y: S.cur.y } = run[Math.min(run.length - 1, Math.max(0, i + delta))]);
   }
   // On a page whose answers go on over the edge, moves the cursor from the last square of its row or column to the first
   // (openGrid `wraps`), or to that of the next one (`runsOn`), or back; false where it does not stand at such an edge.
   function stepOver(delta) {
     const { wraps, runsOn } = S.P.openGrid || {};
-    if (!rightOrDown() || !(wraps || runsOn) || Math.abs(delta) !== 1) return false;
+    if (!rightOrDown() || !(wraps || runsOn) || joined() || Math.abs(delta) !== 1) return false;
     const down = S.cur.dir === "down", { cols, rows } = S.P.dimensions, n = down ? rows : cols, at = down ? S.cur.y : S.cur.x;
     if (at !== (delta > 0 ? n - 1 : 0)) return false;
     const lines = down ? cols : rows, was = down ? S.cur.x : S.cur.y;
@@ -424,7 +427,8 @@ import { refreshAll } from "./open.js";
     const from = { x, y };
     let left = S.cells.length * S.cells[0].length;   // among cells of any shape no run of steps may go round for ever
     do {
-      const next = left-- && beside(x, y, dx, dy);
+      const { cols, rows } = S.P.dimensions;
+      const next = left-- && (beside(x, y, dx, dy) || (joined() && [(x + dx + cols) % cols, (y + dy + rows) % rows]));
       if (!next) return;
       [x, y] = next;
     } while (!S.cells[y][x]);   // round a ring this comes back to the square it left at the latest
@@ -449,8 +453,8 @@ import { refreshAll } from "./open.js";
   export function advanceToGap(overtype) {
     const column = downSquares();
     if (column.length) {
-      const next = column.find((c) => c.y > S.cur.y && (overtype ? !cellConfirmed(c) : !c.letter));
-      if (next) S.cur.y = next.y; else stepDown(1);
+      const next = column.slice(column.indexOf(S.cells[S.cur.y][S.cur.x]) + 1).find((c) => (overtype ? !cellConfirmed(c) : !c.letter));
+      if (next) ({ x: S.cur.x, y: S.cur.y } = next); else stepDown(1);
       return;
     }
     const e = gridEntry();
