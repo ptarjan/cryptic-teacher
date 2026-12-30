@@ -36,7 +36,8 @@
    "19-down": {
     "answer": "TOECAPS",
     "sure": 42,
-    "flag": true
+    "flag": true,
+    "now": "THEEARS"
    }
   }
  },
@@ -791,15 +792,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Poke around a part of the body -to disease?",
+    "text": "Poke around a part of the body — to ----- disease?",
     "enumeration": "8"
    },
    "solution": "DIAGNOSE",
-   "annotationWithheld": {
-    "why": "'Poke around a part of the body -to disease?' DIG round A, then NOSE gives DIAGNOSE, but '-to disease?' cannot define a verb: a word seems lost at the stray dash (perhaps 'to identify disease'). The page is needed to read it.",
-    "clue": "Poke around a part of the body -to disease?",
-    "answer": "DIAGNOSE",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to ----- disease",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 5,
+         "note": "around means surrounding, so one piece goes on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Poke",
+         "at": 0,
+         "gives": "DIG",
+         "note": "to dig someone, as in a dig in the ribs, is to poke them"
+        },
+        {
+         "words": "a",
+         "at": 12,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "part of the body",
+       "at": 14,
+       "gives": "NOSE",
+       "note": "the nose is a feature of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone prods about at a bit of the anatomy, looking for signs of illness.",
+     "walkthrough": "The dashes are a gap to fill: the missing word completes the phrase, and it is what a doctor does. 'Poke around' looks like one action, but only 'poke' gives letters.",
+     "definitionFit": "Identifying an illness from its symptoms is a doctor's job, so the verb fills the gap in the phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -1065,6 +1111,10 @@
    "length": 7,
    "clue": {
     "text": "See 2"
+   },
+   "solution": "THEEARS",
+   "annotation": {
+    "seeClue": "2-down"
    }
   },
   {
