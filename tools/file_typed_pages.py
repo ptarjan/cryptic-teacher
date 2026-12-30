@@ -4367,11 +4367,11 @@ def label_tails(laid, own, clues, cells):
         # number is the one light it can be, or our join holds it as a light with no words (cited, printed with no clue) and
         # a bare number is the light of the head's direction, as label_groups() reads it. A join whose reader lost the
         # head clue cites nothing, so it holds no such light: the label both typings set still says it. Not where our reading
-        # links the head to other lights: the two disagree
+        # links the head to other lights: the two disagree. A link of ours holding only some of them lost the rest
         unlisted = unlisted_tails(head, clues, cells) if head in cells and not count else None
         if unlisted and (any(((own.get(k) or {}).get("text") or "").strip() for k in unlisted)
                          or not (all(k in own for k in unlisted)
-                                 or tails == unlisted and (own.get(head) or {}).get("group") in (None, [head, *unlisted]))):
+                                 or tails == unlisted and set((own.get(head) or {}).get("group") or ()) <= {head, *unlisted})):
             unlisted = None
         tails = tails or unlisted
         back = bool(tails) and not count and all((m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
