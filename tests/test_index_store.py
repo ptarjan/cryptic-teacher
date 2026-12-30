@@ -37,13 +37,13 @@ class IndexStore(unittest.TestCase):
         self.index = self.dir / "puzzles" / "index.json"
         self.index.parent.mkdir()
         self.parsed = []
-        real = index_store.parse
+        real = index_store._rows
 
         def parse(path):
             self.parsed.append(path)
             return real(path)
         for patch in (mock.patch.object(index_store, "STORE_DIR", self.dir / "store"),
-                      mock.patch.object(index_store, "parse", parse)):
+                      mock.patch.object(index_store, "_rows", parse)):
             patch.start()
             self.addCleanup(patch.stop)
 
@@ -64,6 +64,24 @@ class IndexStore(unittest.TestCase):
         self.write([row(1, annotated=True)])
         self.assertEqual(index_store.rows_of(self.index, ids), {"quiptic-1": row(1, annotated=True)})
         self.assertEqual(len(self.parsed), 2)
+
+    def test_the_rows_are_read_a_part_at_a_time(self):
+        """Whole, 130,000 of them were most of a plan's 780 MB."""
+        import io
+        idx = {"clueTypes": {"n": [1, 2.5]}, "puzzles": [row(1, name='é"\\\\]}', difficulty={"score": 1.25e3}), row(22)], "words": [],
+               "unlisted": [row(3, year=1900)], "z": 120}
+        want = [(True, r) for r in idx["puzzles"]] + [(False, r) for r in idx["unlisted"]]
+        for size in (1, 2, 3, 7, 50, 1 << 20):
+            for text in (json.dumps(idx), json.dumps(idx, indent=1, ensure_ascii=False) + "\n"):
+                class Parts(io.StringIO):
+                    def read(self, n=-1, size=size):
+                        return super().read(size)
+                with mock.patch.object(index_store, "open", lambda *a, text=text, **k: Parts(text), create=True):
+                    self.assertEqual(list(index_store._rows(self.index)), want)
+        for bad in ("", "[]", '{"puzzles":[{"id":"a-1"}', '{"puzzles":[{"id":"a-1"} 2]}'):
+            self.index.write_text(bad)
+            with self.assertRaises(ValueError):
+                list(index_store._rows(self.index))
 
     def test_a_picker_gets_every_listed_row_less_the_bulk(self):
         with self.assertRaises(FileNotFoundError):

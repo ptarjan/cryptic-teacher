@@ -145,7 +145,7 @@ def pickable_ids(rows=None):
     import shape_queue
     if rows is None:
         import prereset_plan
-        rows = {r["id"]: r for r in prereset_plan.index_rows()}
+        rows = prereset_plan.index_rows_of(shape_queue.puzzle_ids())
     held = ledger_skipped()
     return {pid for pid in shape_queue.puzzle_ids()
             if pid not in held and not (rows.get(pid) or {}).get("awaitsPreamble")
@@ -414,7 +414,8 @@ def main(argv):
         return 0
     import prereset_plan
     if any_listed:
-        rows = {r["id"]: r for r in prereset_plan.index_rows()}
+        import shape_queue
+        rows = prereset_plan.index_rows_of([argv[1], *queue, *shape_queue.puzzle_ids()])
         queue = with_listed(queue, pickable_ids(rows), held_in_bags(argv[0]))
     else:
         rows = rows_now([argv[1], *queue[:SCAN]])
