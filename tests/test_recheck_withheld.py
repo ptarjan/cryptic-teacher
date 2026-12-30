@@ -105,6 +105,13 @@ check("a hinted clue is refused", res["3-across"] == "it has a hint")
 check("an already marked clue is refused and keeps its reason", "already marked" in res["4-down"]
       and by_id(plain)["4-down"][puzzle_io.WITHHELD][puzzle_io.RECHECK] == "earlier")
 check("a lapsed note is refused", "no longer stands" in res["5-across"])
+lines = {"id": "x-2", "entries": [light(1)], "offGrid": [{"clue": {"text": t}, "solution": "SNAILS"} for t in ("Molluscs", "More")]}
+lines["offGrid"][1][puzzle_io.WITHHELD] = puzzle_io.withheld_note(WHY, lines["offGrid"][1])
+off = R.mark(lines, ["1-offgrid", "2-offgrid", "3-offgrid"], REASON)
+check("a withheld off-grid clue is marked in the file's own list, and is due (listener-1124)",
+      off["2-offgrid"] is None and lines["offGrid"][1][puzzle_io.WITHHELD][puzzle_io.RECHECK] == REASON
+      and "2-offgrid" in {c for c, _ in puzzle_io.unannotated(lines)} and "2-offgrid" in AC.recheck_view(lines, None))
+check("one with no note, and one the list has not, are refused", off["1-offgrid"] == "no withheld note" and off["3-offgrid"])
 check("a missing light and a bad id are refused", res["9-down"] == "no such light" and "not a light" in res["x"])
 
 # --- a preamble filed or changed marks the withheld clues, once per change

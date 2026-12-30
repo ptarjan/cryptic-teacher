@@ -4,7 +4,7 @@
     python3 tools/recheck_withheld.py [--write] [--reason TEXT] (--ids-file FILE | ID ...)
 
 An ID is "<puzzle id>#<clue>", the clue as a light's "5a" / "5d" (tools/withheld_scan_list.py's ids) or
-"5-across" / "5-down". --ids-file holds one per line (blank lines and "#" comment lines skipped; text after
+"5-across" / "5-down", or an off-grid clue's own id ("12-offgrid", its place in `offGrid`). --ids-file holds one per line (blank lines and "#" comment lines skipped; text after
 a tab is ignored, so a list with a reason column works). Each clue must carry an annotationWithheld that
 still stands (puzzle_io.withheld_stands: no annotation, the note's clue text and answer are the
 entry's now) and no `recheck` yet; any other clue is refused and named, and nothing is written for it.
@@ -13,7 +13,7 @@ False, so the clue is due in the normal burn (annotate_check.unhinted / to_write
 told to open the scan first (annotate_check.recheck_view). A run that withholds it again writes a fresh
 record without the key (puzzle_io.withheld_note), so a clue is bought once.
 
-Without --write it only reports. An alsoLeads item or an off-grid clue is refused (not a light).
+Without --write it only reports. An alsoLeads item is refused.
 
     python3 tools/recheck_withheld.py --pointers [--write] ID ...
 
@@ -77,10 +77,12 @@ def refusal(entry, puzzle):
 def mark(puzzle, lights, reason):
     """{light id: refusal or None}; the entries of `puzzle` named in `lights` that can be marked are."""
     import puzzle_io
-    by_id = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}
+    import groups
+    by_id = {**{f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}, **dict(groups.line_clues(puzzle))}
     out = {}
     for lid in lights:
-        why = refusal(by_id.get(lid), puzzle) if light_id(lid) == lid else "not a light's id (an alsoLeads or off-grid clue is not handled)"
+        why = (refusal(by_id.get(lid), puzzle) if lid in by_id or light_id(lid) == lid
+               else "not a light or an off-grid clue (an alsoLeads clue is not handled)")
         out[lid] = why
         if why is None:
             by_id[lid][puzzle_io.WITHHELD][puzzle_io.RECHECK] = reason
