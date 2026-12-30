@@ -133,6 +133,11 @@ def preamble_lines(puzzle):
         lists = {i.rpartition("-")[2] for i in held}
         which = f" ({lists.pop()} clues)" if len(lists) == 1 and len(held) < len(entries) else ""
         out += [f"What to give for each clue that belongs as a whole to another light{which}: {definitions.misplaced_owed(puzzle)}.", ""]
+    if over := preamble_grants.by_counts(puzzle):
+        out += ["The counts are of whole words; a light with fewer squares holds several letters in some of them: "
+                + ", ".join(f"{light} ({count})" for light, count in over.items())
+                + '. Give such an answer cut at its squares, "DO/U/B/LE": an answer that crosses a full square has the same letters '
+                "there, and no other way to cut the answers may agree everywhere with as few full squares.", ""]
     if shared_signs.entering_left(puzzle):
         out += ["The preamble leaves how answers are entered to you. Where a square turns out to hold a printed sign (one of "
                 f"{' '.join(source_rows.SYMBOL_NAMES)}), give the squares as the answer and the word beside it: "

@@ -129,7 +129,8 @@
    "type": "array",
    "items": {
     "type": "object",
-    "required": ["grants", "words"],
+    "required": ["grants"],
+    "anyOf": [{"required": ["words"]}, {"required": ["why", "lights"]}],
     "additionalProperties": false,
     "properties": {
      "grants": {
@@ -160,6 +161,20 @@
      },
      "halves": {
       "description": "`fullSquares` only: every answer is entered with its second half laid over its first, two unlike letters sharing a square in either order (Listener 3354: HIGGLEDY-PIGGLEDY as HP, I, G ...). A person files it where the preamble leaves that to the solver; the full squares then follow from the whole answers.",
+      "const": true
+     },
+     "why": {
+      "description": "`fullSquares` only, in place of `words`: no words of the page say that squares take several letters, and its printed counts do. They are its words' lengths, over the squares of the `lights` and short of none (Listener 1678).",
+      "const": "counts"
+     },
+     "lights": {
+      "description": "Beside `why`: each light whose printed count is over its squares, with that count (tools/preamble_grants.py counted_problems).",
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {"type": "integer", "minimum": 2}
+     },
+     "preambleUnread": {
+      "description": "Beside `why`: the puzzle prints instructions that nobody has read for grants yet. tools/read_preamble.py drops it.",
       "const": true
      },
      "words": {

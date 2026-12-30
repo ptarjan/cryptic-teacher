@@ -14,6 +14,7 @@ asked of every write (puzzle_integrity.check_puzzle). A puzzle without the key g
 A person files the list (tools/hand_answers.py --squares), or a complete fill proves it (worked_out).
 """
 import functools
+import itertools
 import re
 from collections import Counter
 from pathlib import Path
@@ -330,6 +331,60 @@ def _too_long_unproved(puzzle, laid_in, held, wholes):
     return None
 
 
+#: How many ways of cutting its answers _counted_unproved tries before it gives a page up as not proved.
+MOST_TRIED = 200_000
+
+
+def _cut_all(answer, n):
+    """Every way to put the letters of `answer` in `n` squares in order, one or more in each."""
+    for ends in itertools.combinations(range(1, len(answer)), n - 1):
+        yield [answer[a:b] for a, b in itertools.pairwise((0, *ends, len(answer)))]
+
+
+def _counted_unproved(puzzle, laid_in, held, wholes):
+    """Why the squares of a page whose counts alone say that some take several letters (preamble_grants.BY_COUNTS) may be
+    another cut's, or None. Each such light's answer has the letters its count says and every other light a letter a
+    square, every crossing agrees, and no other way to cut the answers has them all agree with as few full squares: a
+    letter too many in two answers is one square both share, before it is two squares that nothing crosses."""
+    want, cut = preamble_grants.by_counts(puzzle), {}
+    for e in puzzle["entries"]:
+        eid, got = entry_id(e), laid_in[entry_id(e)]
+        whole = (wholes or {}).get(eid) or "".join(got)
+        if eid in want and len(whole) != want[eid]:
+            return f"{eid} has {len(whole)} letters, and its clue counts {want[eid]}"
+        if eid not in want and any(len(p) > 1 for p in got):
+            return f"{eid} is cut, and its count is not over its squares"
+        if eid in want:
+            cut[eid] = e
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}, which no count explains"
+    mine = {c: next(iter(at.values())) for c, at in held.items()}
+    fixed = {c: part for c, at in held.items() for eid, part in at.items() if eid not in cut}
+    most, other, tried = sum(len(p) > 1 for p in mine.values()), None, 0
+
+    def lay(left, filled):
+        nonlocal other, tried
+        if not left:
+            other = filled if filled != mine else other
+            return
+        eid = max(left, key=lambda i: (sum(c in filled for c in cells(cut[i])), i))
+        for way in _cut_all("".join(laid_in[eid]), cut[eid]["length"]):
+            tried += 1
+            if other or tried > MOST_TRIED:
+                return
+            laid_ = dict(zip(cells(cut[eid]), way))
+            if any(filled.get(c, p) != p for c, p in laid_.items()):
+                continue
+            now = {**filled, **laid_}
+            if sum(len(p) > 1 for p in now.values()) <= most:
+                lay(left - {eid}, now)
+    lay(frozenset(cut), fixed)
+    if other:
+        return (f"the answers can be cut another way with every crossing agreeing and no more than your {most} full squares, at cells "
+                f"{sorted(c for c in held if mine[c] != other[c])}")
+    return f"more than {MOST_TRIED} ways to cut the answers were tried" if tried > MOST_TRIED else None
+
+
 @functools.cache
 def _words():
     """The words of tools/data/lexicon.tsv."""
@@ -442,6 +497,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
 
       * or the preamble says some answers are one letter too long for their lights (TOO_LONG): the clue counts say which,
         and no other way to cut them has every crossing agree (_too_long_unproved).
+      * or no words say so and the page's printed counts do, over some lights' squares (preamble_grants.BY_COUNTS): the same
+        proof, for any number of letters too many (_counted_unproved).
       * or it has one square that gives a solution with either of its letters and with both (THREE_WAYS), and the light there
         does (_three_ways_unproved). Such a light may print no definition: its three words are asked instead.
 
@@ -480,6 +537,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     says = preamble_grants.stated(puzzle)
     three_ways = bool(THREE_WAYS.search(says))
     why = (None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+           else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
            else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed

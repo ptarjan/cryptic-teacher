@@ -58,11 +58,12 @@ def diagonal(rows, at, ends):
     return None if any(rows[r][c] == "#" for r, c in cells) else cells
 
 
-def read(texts, grids, numbers):
+def read(texts, grids, numbers, over=()):
     """What a page is whose typed preambles are `texts`, its typed grids `grids` and their printed `numbers` ({(y, x): n}), a
     list each by reader: None where it is no story, else ({"preamble", "story", "turned": the lights entered backwards,
     "cited": the numbers the page names, "aslant": {"11-59": the squares of the light between those numbers},
-    "uncited": the lights of three squares or more it does not cite}, None) or (None, why it is held)."""
+    "uncited": the lights of three squares or more it does not cite}, None) or (None, why it is held). `over`: the lights that two
+    readers say have squares of several letters, whose counts are over them (file_typed_pages.lay_counted holds them to it)."""
     if len(texts) < 2 or len(grids) < 2 or len(numbers) < 2:
         return None
     preamble, story = split(texts[0])
@@ -97,7 +98,7 @@ def read(texts, grids, numbers):
             continue
         if not bare_too and count is None and not any(way for _, way, _ in chain):
             continue
-        size = 0
+        size, have = 0, [None]
         for n, way, back in chain:
             if not way and n in at.values() and n not in starts:  # a number no light starts at is a light of its one square
                 lone.add(n)
@@ -110,7 +111,7 @@ def read(texts, grids, numbers):
             ways[n, have[0]].add(back)
             size += starts[n][have[0]] + short
         else:
-            if count and count != size:
+            if count and count != size and not (len(chain) == 1 and count > size and f"{chain[0][0]}-{have[0]}" in over):
                 bad.append(f"{said!r} ({size} squares)")
     if bad:
         return None, f"held: clues in running text: {len(bad)} cites do not fit the grid: {'; '.join(bad[:6])}"

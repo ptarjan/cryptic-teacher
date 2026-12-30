@@ -1956,6 +1956,56 @@ def label_clues(puzzle, labels):
     return turn_lights(puzzle, turned) if turned else None
 
 
+def counted_lights(value):
+    """The lights of a shape row's `fullSquares`, {"why": "counts", "lights": ["22-down", ...]}; () for none."""
+    return tuple(value["lights"]) if value else ()
+
+
+def lay_counted(puzzle, value):
+    """File that some squares take several letters by the page's own counts, as two readers say who name the lights whose
+    counts are over their squares (`value`, a shape row's `fullSquares`): a `fullSquares` grant with those counts in place
+    of the preamble's words (preamble_grants.BY_COUNTS). Why the page is held, or None: those lights, no others, are over,
+    no light is short of its count, and there are more than one misprint makes."""
+    import preamble_grants
+    import story_clues
+    if not value:
+        return None
+    if set(value) != {"why", "lights"} or value["why"] != preamble_grants.BY_COUNTS:
+        return "held: `fullSquares` is typed as {\"why\": \"counts\", \"lights\": [...]}"
+    length = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
+    said = {held_copies.light_of(e): {n} for e in puzzle["entries"]
+            if not e.get("group") and (n := sum(enumeration.counts(e["clue"].get("enumeration"))))}
+    text = " ".join(str(line["clue"].get("text") or "") for line in puzzle.get("offGrid") or [])
+    for chain, count, aslant, _ in story_clues.cites(text) if puzzle.get("runningClues") else ():
+        ways = [k for way in ([chain[0][1]] if chain[0][1] else ["across", "down"]) if (k := f"{chain[0][0]}-{way}") in length]
+        if count and not aslant and len(chain) == 1 and len(ways) == 1:
+            said.setdefault(ways[0], set()).add(count)
+    if twice := sorted(k for k, counts in said.items() if len(counts) > 1):
+        return f"held: the page counts {twice[0]} as {sorted(said[twice[0]])}"
+    count = {k: counts.pop() for k, counts in said.items()}
+    if short := sorted(k for k, n in count.items() if n < length[k]):
+        return f"held: the counts are not all of whole words: {short[0]} counts {count[short[0]]} over {length[short[0]]} squares"
+    over = {k: n for k, n in count.items() if n > length[k]}
+    if set(over) != set(value["lights"]):
+        return (f"held: the lights typed as over their squares are {sorted(value['lights'], key=light_order)}, and the page's counts "
+                f"say {sorted(over, key=light_order)}")
+    if len(over) <= preamble_grants.MOST_MISPRINTS:
+        return "held: one count over its light may be a misprint, and does not show that squares take several letters"
+    old = [g for g in puzzle.get("preambleGrants") or [] if g.get("why") != preamble_grants.BY_COUNTS]
+    unread = preamble_grants.stated(puzzle) and "preambleGrants" not in puzzle
+    puzzle["preambleGrants"] = [{"grants": [preamble_grants.FULL_SQUARES], "why": preamble_grants.BY_COUNTS,
+                                 "lights": {k: over[k] for k in sorted(over, key=light_order)},
+                                 **({"preambleUnread": True} if unread else {})}, *old]
+    puzzle.setdefault("fullSquares", [])
+    return None
+
+
+def light_order(light):
+    """Sorts light ids across first, then by number."""
+    number, way = light.split("-")
+    return way, int(number)
+
+
 def read_both_ways(puzzle, turned):
     """The lights of `turned` that a clue also reads forward: a plain clue whose name does not mark it, or a linked one whose
     printed name leaves it unmarked (Listener 2129's 21, 28, 50 and 51). They are stored forward, and read_back() names them
@@ -6025,7 +6075,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "finish", "italicClues", "noNumbers",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers",
                              "preambleTable", "printed", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -6060,7 +6110,7 @@ def shape_values(readings):
 def lay_shapes(puzzle, values):
     """Put the attributes `values` (shape_values) on `puzzle`, those of its clues on their entries; why the page is held,
     or None."""
-    of_clues = {"clueLabels": (label_clues, {}), "italicClues": (slope_clues, []), "alsoClued": (add_clues, {}),
+    of_clues = {"fullSquares": (lay_counted, None), "clueLabels": (label_clues, {}), "italicClues": (slope_clues, []), "alsoClued": (add_clues, {}),
                 "damagedClues": (damaged_print.lay, {})}
     for attribute, (lay, none) in of_clues.items():
         if why := lay(puzzle, values.get(attribute, none)):
@@ -7647,7 +7697,10 @@ def main(argv=None):
             if why:
                 return why
             puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
-        if why := typed_forms.lay(puzzle, forms_of.get(pid)):
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        if why := lay_counted(puzzle, (shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares")) \
+                or typed_forms.lay(puzzle, forms_of.get(pid)):
             return why
         if (turned := marked_back(puzzle)) and (why := turn_lights(puzzle, turned)):
             return why
@@ -7683,7 +7736,10 @@ def main(argv=None):
         texts = [t for d in dirs if (t := note_of(d / f"{stem}.note.txt").get("preamble"))]
         grids = [g for d in dirs if (g := barred_rows(d / f"{stem}.grid"))]
         numbers = [v for d in dirs if (v := numbers_of(d / f"{stem}.numbers"))]
-        if not (found := story_clues.read(texts, grids, numbers)) or found[1]:
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        over = counted_lights((shape_values(cache["shapes"].get(pid) or {})[0] or {}).get("fullSquares"))
+        if not (found := story_clues.read(texts, grids, numbers, over)) or found[1]:
             return found
         if told_of.get(pid):
             return None, "held: a fault is told of a page whose clues are running text"
@@ -7805,6 +7861,8 @@ def main(argv=None):
         lay_told_groups(laid["clues"], told.get("groups") or (), told.get("silent") or ())
         given = "rows" in told or "add" in told
         carried = [v for d in pages[pid].values() if (v := numbers_of(d / f"{stem_of[pid]}.numbers"))]
+        # counts of whole words over lights whose squares take several letters: lay_counted holds the filed puzzle to them
+        fuller = {k: cells[k] for k in counted_lights((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("fullSquares")) if k in cells}
         proven, by_row = {}, []
         if told.get("misprint"):
             proven, why = misprint_proven(told, laid["clues"])
@@ -8068,7 +8126,7 @@ def main(argv=None):
             if numbered:
                 rows_typed, to_usual, blank = numbered
                 filled = lengths_of(rows_typed)
-                altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, fgl.boxed_seen(pid))
+                altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, {**proven, **fuller}, fgl.boxed_seen(pid))
                 if not why and (off := sorted(k for k, n in solved.items() if filled.get(to_usual[k]) != n)):
                     why = f"held: the printed solution's entry does not fill the light of {off}"
                 by_rule = solved
@@ -8084,7 +8142,8 @@ def main(argv=None):
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:
-                found_grids, why = typed_listener_grids(fgl, page, typed, clues, fgl.boxed_seen(pid))
+                fitted = {k: (text, str(fuller[k]) if k in fuller else count) for k, (text, count) in clues.items()}
+                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid))
             if why:
                 return None, {}, why
             rows_lit = rows_told or (numbered and numbered[0])
@@ -8095,7 +8154,7 @@ def main(argv=None):
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **by_rule})
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **by_rule})
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}

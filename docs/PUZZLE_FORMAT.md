@@ -1422,6 +1422,13 @@ tree.
   "See 23" in a `group`, and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
   lights in the same order; a clue whose number is printed plain needs no row, `file_typed_pages.without_copy`), `italicClues` (`["5-across"]`, each clue's `italics`
   over its whole text), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
+  One more, `fullSquares` (`{"why": "counts", "lights": ["22-down", "42-across"]}`), says that the page's counts are of whole words
+  and names every light whose count is over its squares, where no words of the page say that squares take several letters (Listener
+  1678). `file_typed_pages.lay_counted` holds the page unless its counts say just those lights, two or more, and none falls short,
+  and files `"preambleGrants": [{"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}]`, which rests on the counts in
+  place of `words` (`preamble_grants.counted_problems`). `preambleUnread` on it says the preamble is still to be read. A complete fill,
+  its long answers cut at their squares, files the squares where every crossing agrees and no other cut does with as few
+  (`full_squares._counted_unproved`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

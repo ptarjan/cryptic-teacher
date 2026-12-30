@@ -1999,6 +1999,11 @@ def _at(commit, rel):
     return json.loads(git("show", f"{commit}:{rel}"))
 
 
+def _preamble_waits(puzzle):
+    """Whether the file `puzzle` holds no reading of its preamble: no `preambleGrants`, or one its counts alone gave it."""
+    return "preambleGrants" not in puzzle or any("preambleUnread" in g for g in puzzle["preambleGrants"])
+
+
 def keep_readings(folder, base, pids):
     """In the cloud: write the `preambleGrants` that a reading committed there since `base` gave each of `pids` to
     `folder`/<id>.json. Taken before the hint run starts, and from the commit, so nothing that run does is in it."""
@@ -2008,7 +2013,7 @@ def keep_readings(folder, base, pids):
             was, now = _at(base, rel), _at("HEAD", rel)
         except UNREAD:   # held as its clues alone: there is nothing to read yet
             continue
-        if "preambleGrants" in now and "preambleGrants" not in was:
+        if _preamble_waits(was) and not _preamble_waits(now):
             _replace(Path(folder) / f"{pid}.json", json.dumps(now["preambleGrants"], ensure_ascii=False) + "\n")
 
 
@@ -2076,7 +2081,9 @@ def _read_alone(was, now):
         return False
     if now.get("fullSquares") == [] and "fullSquares" not in was:   # what a reading that grants it leaves (full_squares.carry)
         del now["fullSquares"]
-    return "preambleGrants" not in was and now.pop("preambleGrants", None) is not None and was == now
+    if not _preamble_waits(was) or _preamble_waits(now):
+        return False
+    return {k: v for k, v in was.items() if k != "preambleGrants"} == {k: v for k, v in now.items() if k != "preambleGrants"}
 
 
 # --- hints on held answers, put on the committed puzzle ---------------------------

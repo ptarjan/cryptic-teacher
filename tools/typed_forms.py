@@ -68,6 +68,7 @@ import re
 import dashes
 import enumeration
 import file_held_copies as held_copies
+import preamble_grants
 import puzzle_integrity
 import quotes
 from groups import entry_id
@@ -643,7 +644,9 @@ def cited(text):
 def stray_refs(puzzle):
     """The lights cited in running text that no entry answers, or answers at another length: those joined by hyphens are
     one answer, whose count is of them all. A number with no letter is the light of one square there, or its only one."""
-    lengths, alone = {}, {}
+    lengths, alone, over = {}, {}, {}
+    for light, letters in preamble_grants.by_counts(puzzle).items():
+        over.setdefault(int(light.split("-")[0]), set()).add(letters)
     for e in puzzle["entries"]:
         lengths[e["number"], e["direction"][0]] = e["length"]
         alone.setdefault(e["number"], []).append(e["length"])
@@ -653,7 +656,9 @@ def stray_refs(puzzle):
     for lights, count in cited(text):
         have = [lengths.get((n, "d" if way in "DU" else "a")) if way
                 else alone[n][0] if len(alone.get(n, ())) == 1 else None for n, way in lights]
-        if None in have or count and count != sum(have):
+        # squares that take several letters, by the page's own counts (preamble_grants.by_counts)
+        full = len(lights) == 1 and have[0] and count and count > have[0] and count in over.get(lights[0][0], ())
+        if None in have or count and count != sum(have) and not full:
             bad.append("-".join(f"{n}{way}" for n, way in lights) + (f" ({count})" if count else ""))
     return bad
 

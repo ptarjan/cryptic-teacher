@@ -65,6 +65,13 @@ STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS,
 #: The preamble may leave it to the message the clues spell ("Fourteen squares must be filled ...", Listener 3404): this
 #: grant alone may quote the text of one of the puzzle's `messages` instead, which each clue's own letter bears out.
 FULL_SQUARES = "fullSquares"
+#: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
+#: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
+#: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
+#: (file_typed_pages.lay_counted). `preambleUnread` beside it: the puzzle prints instructions nobody has read for grants yet.
+BY_COUNTS = "counts"
+#: One light over its count alone may be a misprint.
+MOST_MISPRINTS = 1
 
 #: "Surprises are in store" (Listener 4268): a covered clue prints letters to be struck out before it is read, a
 #: `hiddenLetter` of kind `spare`. A person files it where the preamble leaves that to the solver; one that says so in words
@@ -216,7 +223,49 @@ def without_misplaced(puzzle):
 
 def unread(puzzle):
     """Whether the puzzle holds special instructions nobody has read for grants."""
-    return bool(stated(puzzle)) and "preambleGrants" not in puzzle
+    return bool(stated(puzzle)) and ("preambleGrants" not in puzzle or any("preambleUnread" in g for g in puzzle["preambleGrants"]))
+
+
+def by_counts(puzzle):
+    """{light: its printed count} of the lights a `fullSquares` grant takes from the page's counts (BY_COUNTS)."""
+    return {light: count for g in (puzzle or {}).get("preambleGrants") or [] if g.get("why") == BY_COUNTS
+            for light, count in g["lights"].items()}
+
+
+def with_counted(puzzle, grants):
+    """The reading `grants` of the puzzle's preamble beside the grant its counts gave it, now that the preamble is read."""
+    kept = [{k: v for k, v in g.items() if k != "preambleUnread"} for g in puzzle.get("preambleGrants") or [] if g.get("why") == BY_COUNTS]
+    return kept + grants if isinstance(grants, list) else grants
+
+
+def counted_problems(puzzle, grant):
+    """What is wrong with a `fullSquares` grant that rests on the page's counts: more lights than a misprint accounts for, each
+    with fewer squares than the count the page prints for it, at its clue or where the running text cites it, and every other
+    counted light of its own just as many. A solved light has its count's letters."""
+    import enumeration
+    by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
+    text = " ".join(str((line.get("clue") or {}).get("text") or "") for line in puzzle.get("offGrid") or [])
+    out, lights = [], grant["lights"]
+    if grant["grants"] != [FULL_SQUARES] or {"words", "clues", "count", "halves"} & set(grant):
+        out.append(f"a grant by `why` is `{FULL_SQUARES}` alone, with its `lights` and nothing else")
+    if len(lights) <= MOST_MISPRINTS:
+        out.append("one light over its squares may be a misprinted count: two or more are needed")
+    for light, count in lights.items():
+        e = by_id.get(light)
+        said = sum(enumeration.counts(((e or {}).get("clue") or {}).get("enumeration")))
+        if e is None:
+            out.append(f"{light} is no light of this puzzle")
+        elif said != count and (said or not re.search(rf"(?<!\d){e['number']}(?!\d)[^()\d]{{0,12}}\({count}\)", text)):
+            out.append(f"the page prints no count of {count} for {light}")
+        elif count <= e["length"]:
+            out.append(f"{light} has {e['length']} squares for its count of {count}")
+        elif e.get("solution") and len((e.get("alteration") or {}).get("from") or e["solution"]) != count:
+            out.append(f"{light} is solved with other than the {count} letters it counts")
+    for light, e in by_id.items():
+        said = 0 if e.get("group") else sum(enumeration.counts((e.get("clue") or {}).get("enumeration")))
+        if said and light not in lights and said != e.get("length"):
+            out.append(f"{light} counts {said} over {e.get('length')} squares and is not among the lights")
+    return [f"preambleGrants: {FULL_SQUARES} by the page's counts: {why}" for why in out]
 
 
 def quoted_message(puzzle, grant):
@@ -453,6 +502,11 @@ def problems(puzzle):
     grants = puzzle.get("preambleGrants")
     if grants is None:
         return []
+    counted = [g for g in grants if g.get("why") == BY_COUNTS]
+    if counted:
+        rest = [g for g in grants if g not in counted]
+        return [why for g in counted for why in counted_problems(puzzle, g)] \
+            + (problems({**puzzle, "preambleGrants": rest}) if rest else [])
     preamble = stated(puzzle)
     if not preamble and puzzle.get("themeClue"):
         return theme_problems(puzzle)

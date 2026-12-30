@@ -102,7 +102,7 @@ def ask(puzzle, read, hint=""):
     wrong = []
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
-        new = puzzle_schema.order({**puzzle, "preambleGrants": grants})
+        new = puzzle_schema.order({**puzzle, "preambleGrants": preamble_grants.with_counted(puzzle, grants)})
         wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p]
         if not wrong:
             new, dropped = preamble_grants.without_misplaced(new)

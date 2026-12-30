@@ -2024,7 +2024,8 @@ FULL_SQUARES_HOW = (
     "grant `fullSquares` (preambleGrants; if it does not, withdraw and quote the words), and a complete fill, each answer "
     "with its definition, files the squares itself. It must make as many as the preamble counts; with no count, six or "
     "more clashes must all stand the same steps apart in the alphabet, or the preamble must let any square hold two letters "
-    "(then every answer has just the letters its clue counts). If yours does none of these, look for the wrong answer; "
+    "(then every answer has just the letters its clue counts), or the page's counts must be over the squares of the lights the "
+    "grant names (then those answers have the letters counted, and no other cut agrees with as few full squares). If yours does none of these, look for the wrong answer; "
     "if every clue is sure, withdraw and list the squares: a person files them.")
 
 
