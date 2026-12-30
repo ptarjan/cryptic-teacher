@@ -793,6 +793,10 @@ tree.
 - `preambleTable` (puzzle level) is a table the paper prints inside the `preamble`, which is typed without it and runs on:
   `{"after": "on four and on five bells:", "rows": [["1 2 3 4", "1 2 3 4 5"], ["2 1 4 3", "2 1 4 3 5"]]}`. `after` is the words it
   stands under, found once in the preamble; a row is its cells left to right, and may be shorter or longer than another.
+  `"boxed": true` where the page rules a box round every cell: an example Playfair square, printed filled in (Listener 3622).
+  It is an example, never for the solver to fill; a square he fills is a `code` in `figures`. The preamble does not hold the cells
+  as words too (`puzzle_integrity.table_run`): the filer takes them out of a typed preamble that ran them in, line by line or
+  block by block.
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
   `tools/data/preambles.json` (`tools/file_preambles.py`).
   Where the paper miscounts its own unclued lights, `tools/data/unclued_count_wrong.json`
@@ -850,7 +854,8 @@ tree.
 - `clue.reads` is for a clue that is not solved from the words printed at its number: `{"text": "Measures heat", "tailAt":
   "11-across"}`. The clue's `text` stays as printed, `reads.text` is the clue as it is solved, and the hints quote that. It is
   used in two ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's
-  `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly. In two places (Listener
+  `clueCode` is the code word, and `reads.text` put into the code gives the printed letters exactly; where one rule changes each
+  letter for another (Listener 3622) it is the letter each is printed as, `{"A": "X", "B": "C"}`, and two clues or more read by it. In two places (Listener
   779): the second part is printed at the end of the clue at `tailAt`, in the same list, each part is used once, and nothing
   printed is left over; a cut may fall inside a word ("Medes" and "Roley" are Medley and Roes). Valid only where
   `preambleGrants` gives the clue `clueReads`. The app lists the clue as printed, and each hint that quotes it shows
@@ -1125,14 +1130,18 @@ tree.
   the solver may write in (saved with the grid; nothing checks it), any other string what is printed there, and `edges`
   the names along its sides. `{"kind": "piece", "name": "4", "rows": [["", ""], ["-", "7"]]}` is a jigsaw piece laid out as
   printed: `"-"` is no square, `""` an empty one, `"7"` one with a number in it, and `name` a number or letter printed by the
-  piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`).
+  piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`). `{"kind": "box", "rows": [["", "W", ""]],
+  "at": 2.1}` is the one undivided box printed under the grid, joined to it and as wide (Listener 3930): `""` is room for the
+  solver to write any number of characters in, the other string what the page prints there. A page that prints no divisions has no
+  count and no letter places, and none is stored; `at` is only where the middle of the print stands on the paper, in squares of
+  the grid from the box's left end, so that the app draws it there. A frame of separate squares is a `code`.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
   after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `## running text` or `## verse` at the top, the clues then in the page's order, with ` / ` where a line of
   verse ends and ` //` where an empty line follows; `_words_` in italics. A clue under a heading of diagonals also has its number
   and compass direction, `A 5 (5SE) the clue (6)`. A running text whose clues are not told apart is one `= ` line
   of `<id>.loose` under `## running text`, with an empty `<id>.txt`. In `<id>.figures`: `# code CODE SQUARE` or `# piece 4`, then its rows, squares
-  apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`. An `<id>.figures` alone, with `--replace`,
+  apart by spaces, `.` an empty one and `-` none, a code's side names as `top: 1 2 3`; or `# box`, its line `. W .` and `at: 2.1`. An `<id>.figures` alone, with `--replace`,
   puts its figures on a puzzle already filed.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never

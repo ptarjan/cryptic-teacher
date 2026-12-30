@@ -35,6 +35,23 @@ def test_a_table_stands_after_words_found_once():
     assert "preambleReport" in table("On bells:", preambleReport={"from": "answers", "text": "x"})[0]
 
 
+TABLE = {"after": "rings:", "rows": [["1 2 3", "1 2 3 4"], ["2 1 3", "2 1 4 3"]]}
+
+
+def test_the_table_is_not_in_the_preamble_too():
+    for run in ("1 2 3 1 2 3 4 2 1 3 2 1 4 3", "1 2 3 2 1 3 1 2 3 4 2 1 4 3", "123 1234 / 213 2143"):
+        faults = pi.preamble_table_faults({"preamble": f"So rings: {run} and so on.", "preambleTable": TABLE})
+        assert "run on as words" in faults[0], run
+    assert pi.preamble_table_faults({"preamble": "So rings: and on.", "preambleTable": TABLE}) == []
+    assert pi.table_run("So a b c d", {"rows": [["A", "B"], ["C", "D"]]}) is None
+
+
+def test_the_solver_is_given_what_stands_by_the_grid():
+    lines = solve_packet.preamble_lines({"figures": [{"kind": "box", "rows": [["", "Q", ""]]},
+                                                     {"kind": "code", "name": "KEY", "edges": {"top": ["1", "2"]}, "rows": [["P", ""]]}]})
+    assert "  . | Q | ." in lines and "  P | ." in lines and "  its top side is named 1 | 2" in lines
+
+
 def test_the_solver_is_given_the_table():
     lines = solve_packet.preamble_lines({"preamble": "On bells: ring.", "preambleTable": {"after": "bells:", "rows": [["1 2", "3"], ["2 1"]]}})
     assert "  1 2 | 3" in lines and "  2 1" in lines

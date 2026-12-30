@@ -159,6 +159,22 @@ _, forms, why = page(*[{".txt": PLAIN, ".figures": FIGURES}] * 2)
 check("figures are read as typed", not why and forms["figures"] == [
     {"kind": "code", "name": "CODE SQUARE", "rows": [["P", "L", ""], ["", "I/J", ""]], "edges": {"top": ["1", "2", "3"]}},
     {"kind": "piece", "name": "4", "rows": [["", ""], ["-", "7"]]}])
+_, forms, why = page(*[{".txt": PLAIN, ".figures": "# box\nat: 1.5\n. Q .\n"}] * 2)
+check("the box under the grid is read, with the place of its print", not why and forms["figures"] == [
+    {"kind": "box", "at": 1.5, "rows": [["", "Q", ""]]}])
+RUNG = {"after": "rings:", "rows": [["1 2 3", "1 2 3 4"], ["2 1 3", "2 1 4 3"]]}
+with tempfile.TemporaryDirectory() as tmp:
+    typed = {}
+    for name, run in (("across", " 1 2 3 1 2 3 4 2 1 3 2 1 4 3"), ("blocks", " 1 2 3 2 1 3 1 2 3 4 2 1 4 3"), ("none", "")):
+        typed[name] = Path(tmp, name)
+        typed[name].mkdir()
+        Path(tmp, name, "listener-0.note.txt").write_text(f"title: Peal\npreamble: So rings:{run} and on.\n")
+        Path(tmp, name, "listener-0.txt").write_text(PLAIN)
+    bare = typed_forms.untabled(typed, "listener-0", Path(tmp, "out"), RUNG)
+    check("a table run into a typed preamble comes off, however it was read", {
+        (d / "listener-0.note.txt").read_text() for d in bare.values()} == {"title: Peal\npreamble: So rings: and on.\n"})
+    check("and the reader's other files stay", all((d / "listener-0.txt").read_text() == PLAIN for d in bare.values()))
+    check("a page with no table is left alone", typed_forms.untabled(typed, "listener-0", Path(tmp, "out"), None) == typed)
 check("one reader alone, or two that differ, hold the page", all(why for why in (
     page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN})[2],
     page({".txt": PLAIN, ".figures": FIGURES}, {".txt": PLAIN, ".figures": FIGURES.replace("7", "8")})[2])))

@@ -50,6 +50,15 @@ for name, bad in (("a code with a square missing", {**CODE, "rows": [["P", "-"],
                   ("a piece with names along its sides", {**PIECE, "edges": {"top": ["1", "2"]}}),
                   ("a figure of no kind", {**PIECE, "kind": "drawing"})):
     check(f"{name} is refused", figure_faults(bad) != [])
+BOX = {"kind": "box", "rows": [["", "Q", ""]], "at": 1.5}
+check("a box under the grid passes", figure_faults(BOX) == [] == figure_faults({"kind": "box", "rows": [[""]]}))
+for name, bad in (("a box cut in squares", {**BOX, "rows": [["", "", "Q"]]}), ("a box of two rows", {**BOX, "rows": [["", "Q"], ["", "Z"]]}),
+                  ("a box with no room", {"kind": "box", "rows": [["Q"]]}), ("a place for no print", {"kind": "box", "rows": [[""]], "at": 1.5}),
+                  ("a code with a box's place", {**CODE, "at": 1.5})):
+    check(f"{name} is refused", figure_faults(bad) != [])
+check("two boxes are refused", "two boxes" in str(figure_faults(BOX, BOX)))
+for what in ({"dimensions": {"cols": 1, "rows": 3}}, {"edgeLabels": {"bottom": {"caption": "S"}}}):
+    check(f"a box beside {list(what)[0]} that leave it no place is refused", pi.figure_faults({"figures": [BOX], **what}) != [])
 check("two pieces of one name are refused", "named 4" in str(figure_faults(PIECE, PIECE)))
 
 sys.exit(1 if fails else 0)

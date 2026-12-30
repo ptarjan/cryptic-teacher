@@ -13,7 +13,7 @@ import { S } from "./state.js";
   // stands after.
   export function preambleHTML({ preamble = "", preambleTable: table }) {
     const end = table ? preamble.indexOf(table.after) + table.after.length : preamble.length;
-    return esc(preamble.slice(0, end)) + (table ? "<table>" + table.rows.map((row) =>
+    return esc(preamble.slice(0, end)) + (table ? `<table${table.boxed ? ' class="boxed"' : ""}>` + table.rows.map((row) =>
       `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") + "</table>" : "") + esc(preamble.slice(end).trimStart());
   }
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.

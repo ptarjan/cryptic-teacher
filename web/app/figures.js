@@ -1,5 +1,5 @@
-// What the page prints beside its grid (`figures`): code squares, whose empty squares the solver may fill in, and jigsaw
-// pieces, drawn as printed.
+// What the page prints beside its grid (`figures`): code squares, whose empty squares the solver may fill in, jigsaw
+// pieces, drawn as printed, and the one undivided box under the grid, joined to it, with room to write in.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc } from "./text.js";
@@ -8,7 +8,7 @@ import { saveState } from "./progress.js";
   // A code's empty square is saved among the puzzle's letters. Its key ends as an off-grid answer's does: every copy of
   // the app, an older one too, takes such a key for no square of the grid (fitsGrid in entry.js).
   const squareId = (f, x, y) => `figure${f + 1}.${x}.${y}-offgrid`;
-  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind !== "code" ? []
+  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind === "piece" ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text ? "" : squareId(f, x, y))).filter(Boolean))));
 
   const SQUARE_MAX = 3;  // I/J share a Playfair square; no code holds more
@@ -33,16 +33,37 @@ import { saveState } from "./progress.js";
       (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "") + `</figure>`;
   }
 
-  const boxes = () => [...$("figures").querySelectorAll("input.fig-square")];
+  // The box under the grid. It shows no count of squares, as the page prints none: each empty item is room for any number
+  // of characters, and `at` puts the printed letter where it stands on the paper.
+  const BOX_MAX = 30;
+  const tidyBox = (s) => String(s || "").toUpperCase().replace(/[\s!]/g, "").slice(0, BOX_MAX);
+  function boxHTML(fig, f) {
+    const row = fig.rows[0], before = fig.at && !row[0] ? ` style="flex: 0 0 calc(${100 * fig.at / S.P.dimensions.cols}% - var(--cellsize) * .6)"` : "";
+    return `<div class="grid-box" role="group" aria-label="${esc(fig.name || "Box under the grid")}">` + row.map((text, x) => (text
+      ? `<span class="box-print">${esc(text)}</span>`
+      : `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" maxlength="${BOX_MAX}" autocomplete="off" ` +
+        `autocapitalize="characters" spellcheck="false" aria-label="${row.length < 2 ? "Your answer" : x
+          ? `After the printed ${esc(row[x - 1])}` : `Before the printed ${esc(row[1])}`}"${x ? "" : before}>`)).join("") + `</div>`;
+  }
+
+  const boxes = () => ["grid", "figures"].filter($).flatMap((id) => [...$(id).querySelectorAll("input[data-square]")]);
 
   export function renderFigures() {
-    const section = $("figures-section");
-    if (!section) return;  // a page cached from before there were any
-    const figures = S.P.figures || [];
-    section.classList.toggle("hidden", !figures.length);
-    $("figures").innerHTML = figures.map(figureHTML).join("");
+    const section = $("figures-section"), figures = S.P.figures || [];
+    const drawn = (under) => figures.map((fig, f) => ((fig.kind === "box") !== under ? "" : under ? boxHTML(fig, f) : figureHTML(fig, f))).join("");
+    const under = drawn(true);
+    if (under) {
+      $("grid").insertAdjacentHTML("beforeend", under);
+      // The grid keeps the keyboard on its own squares (keepKbd in keys.js), which would stop this box taking it.
+      $("grid").querySelectorAll(".grid-box").forEach((box) => box.addEventListener("mousedown", (ev) => ev.stopPropagation()));
+    }
+    if (section) {  // a page cached from before there were any has none
+      const beside = drawn(false);
+      section.classList.toggle("hidden", !beside);
+      $("figures").innerHTML = beside;
+    }
     boxes().forEach((box) => box.addEventListener("input", () => {
-      const v = tidy(box.value);
+      const v = (box.classList.contains("box-room") ? tidyBox : tidy)(box.value);
       if (box.value !== v) box.value = v;
       S.figureLetters[box.getAttribute("data-square")] = v;
       saveState();
@@ -51,7 +72,7 @@ import { saveState } from "./progress.js";
   }
 
   export function refreshFigures() {
-    if (!S.P.figures || !$("figures")) return;
+    if (!S.P.figures) return;
     boxes().forEach((box) => {
       const v = S.figureLetters[box.getAttribute("data-square")] || "";
       if (box.value !== v) box.value = v;

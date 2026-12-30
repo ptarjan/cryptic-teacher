@@ -181,6 +181,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .puzzle-head .preamble { flex-basis: 100%; order: 1; margin: 0; font-style: italic; }
 /* A table the paper prints inside its preamble. */
 .preamble table { margin: 6px 0 6px 1.5em; font-style: normal; border-spacing: 0; }
+.preamble table.boxed { border-collapse: collapse; }
+.preamble table.boxed td { box-sizing: border-box; min-width: 1.9em; height: 1.9em; padding: 0 .2em; border: 1px solid var(--fg); color: var(--fg); font-weight: 700; text-align: center; }
 .preamble td { padding: 0 2.5em 0 0; }
 /* Shrinks and wraps its own text, so a long line never pushes the menu button down a row. */
 #scorebar { font-size: .85rem; color: var(--muted); flex: 1 1 0; min-width: 12em; }
@@ -429,6 +431,17 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .edge-bottom.outer { top: calc(100% + 18px); }
 .edge-left.outer { right: calc(100% + 18px); }
 .edge-right.outer { left: calc(100% + 18px); }
+/* The one undivided box the page prints under the grid (`figures`, figures.js): inside #grid so that it prints, in the
+   room its margin leaves (--out-bottom), and as wide as it, its top edge the grid's own bottom edge. */
+.grid-box {
+  position: absolute; top: 100%; left: -2px; right: -2px; height: calc(var(--cellsize) * 1.2 + 2px); box-sizing: border-box;
+  display: flex; align-items: stretch; border: 2px solid var(--blockfill); background: var(--cellbg); cursor: text;
+}
+.box-print, .box-room { color: var(--cellfg); font: 700 calc(var(--cellsize) * .85)/1 -apple-system, Helvetica, Arial, sans-serif; }
+.box-print { flex: 0 0 calc(var(--cellsize) * 1.2); display: flex; align-items: center; justify-content: center; }
+.box-room { flex: 1 1 0; min-width: 0; margin: 0; padding: 0 2px; border: 0; border-radius: 0; background: none; text-transform: uppercase; }
+.box-room.first:not(:last-child) { text-align: right; }
+.box-room:focus { outline: 2px solid var(--sel); outline-offset: -3px; }
 /* A grid that is no rectangle (`board`, board.js): each square is put in its place and cut to its outline, and one
    drawing holds every line. The square's --cellsize is its letter's, --unit the board's. */
 #grid.board {
@@ -1259,6 +1272,7 @@ html.ct-nopush #btn-notify { display: none; }
   #grid.edged { margin: var(--room-top) auto calc(var(--room-bottom) + 10px); }
   .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
   .cell.sel .mark { color: var(--cellfg); }
+  .box-room:focus { outline: 0; }
   .cell.sel .stroke { stroke: var(--cellfg); }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
   .cell.walk-point { outline: 0; box-shadow: none; }

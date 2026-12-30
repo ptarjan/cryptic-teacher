@@ -55,6 +55,13 @@ def label(entry):
     return f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}"
 
 
+#: How a packet tells each kind of `figures`.
+FIGURES = {"code": 'Beside the grid it prints this code square ("." is an empty square)',
+           "piece": 'Beside the grid it prints this jigsaw piece ("." is a square, "-" none)',
+           "box": 'Under the grid it prints one undivided box for the solver to write in ("." is room for any number of characters; '
+                  "the page does not say which character of the answer a printed one is)"}
+
+
 def preamble_lines(puzzle):
     """The paper's preamble, verbatim, as packet lines (none when the puzzle has none): a
     misprint, jumbled or themed puzzle cannot be solved without the rules it prints."""
@@ -64,9 +71,15 @@ def preamble_lines(puzzle):
                 "and answers work):", text, ""]
     if table := puzzle.get("preambleTable"):
         out += [f"It prints this table after {table['after']!r}:", *("  " + " | ".join(row) for row in table["rows"]), ""]
+    for figure in puzzle.get("figures") or ():
+        out += [f"{FIGURES[figure['kind']]}{': ' + figure['name'] if 'name' in figure else ''}",
+                *(f"  its {side} side is named {' | '.join(labels)}" for side, labels in (figure.get("edges") or {}).items()),
+                *("  " + " | ".join(text or "." for text in row) for row in figure["rows"]), ""]
     if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):
         out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
-                'put right, which its definition then quotes; for a code, also "clueCode": "WORD" beside the entries. The '
+                'put right, which its definition then quotes; for a code, also "clueCode" beside the entries: "WORD", the code word '
+                'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
+                'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
     if note := puzzle.get("paperErrorNote"):
         out += [f"NOTE ({paper_notes.IS}):", note, ""]

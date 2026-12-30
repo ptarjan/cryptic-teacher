@@ -191,6 +191,7 @@ belongs in the fetcher or in a re-fetch, not in a repair pass over the files.
 
 import copy
 import hashlib
+import itertools
 import json
 import re
 import sys
@@ -944,14 +945,27 @@ def also_clued_faults(puzzle):
     return out
 
 
+def table_run(preamble, table):
+    """Where `preamble` also holds the cells of `table` (`preambleTable`) run on as words, (start, end), or None: read line by
+    line across, or block by block where its cells stand in columns (Listener 3234's change-ringing). How they are spaced or
+    ruled apart is no matter; a table of under six characters is too little to know in prose."""
+    rows = table["rows"]
+    for cells in (cell for row in rows for cell in row), (row[x] for x in range(max(map(len, rows))) for row in rows if x < len(row)):
+        said = "".join("".join(cells).split())
+        if len(said) >= 6 and (m := re.search(r"(?<!\S)" + r"[\s/|]*".join(map(re.escape, said)) + r"(?!\w)", preamble or "")):
+            return m.span()
+    return None
+
+
 def preamble_table_faults(puzzle):
     """What is wrong with the table printed in the preamble (`preambleTable`): the words it stands under are the
-    preamble's, once, and the page shows that preamble."""
+    preamble's, once, the preamble does not say the table's cells over again, and the page shows that preamble."""
     table = puzzle.get("preambleTable")
     if not table:
         return []
     found = (puzzle.get("preamble") or "").count(table["after"])
     return ([f"preambleTable stands after words found {found} times in the preamble: {table['after']!r}"] if found != 1 else []) \
+        + (["preambleTable, and the preamble still holds its cells run on as words"] if table_run(puzzle.get("preamble"), table) else []) \
         + (["preambleTable beside a preambleReport, which is shown in the preamble's place"] if "preambleReport" in puzzle else [])
 
 
@@ -1964,13 +1978,26 @@ def joined_up(squares):
 
 def figure_faults(puzzle):
     """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
-    missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, or
-    two pieces of one name."""
+    missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
+    pieces of one name, or a `box` that is not one undivided box under the grid: one row, no room beside room, at most one
+    thing printed in it, and `at` the place of that inside the grid's width."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
     for k, figure in enumerate(puzzle["figures"], 1):
         rows, name = figure["rows"], f"figure {k}"
         if len({len(row) for row in rows}) != 1:
             out.append(f"{name}: its rows are not of one length")
+            continue
+        if figure["kind"] != "box" and "at" in figure:
+            out.append(f"{name}: `at` is a box's alone")
+        if figure["kind"] == "box":
+            printed, wide = [text for text in rows[0] if text], (puzzle.get("dimensions") or {}).get("cols")
+            if len(rows) != 1 or "-" in rows[0] or len(printed) > 1 or "" not in rows[0] \
+                    or any(a == b == "" for a, b in itertools.pairwise(rows[0])):
+                out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it")
+            if "edges" in figure:
+                out.append(f"{name}: a box has no edges to name")
+            if "at" in figure and (not printed or wide and figure["at"] >= wide):
+                out.append(f"{name}: `at` is where the box's print stands, in squares from its left end")
             continue
         squares = {(x, y) for y, row in enumerate(rows) for x, text in enumerate(row) if text != "-"}
         if figure["kind"] == "code":
@@ -1986,6 +2013,13 @@ def figure_faults(puzzle):
         elif {min(x for x, _ in squares), min(y for _, y in squares)} != {0} \
                 or max(x for x, _ in squares) != len(rows[0]) - 1 or max(y for _, y in squares) != len(rows) - 1:
             out.append(f"{name}: a piece with an empty row or column at its edge")
+    boxes = sum(f["kind"] == "box" for f in puzzle["figures"])
+    if boxes > 1:
+        out.append("two boxes under one grid")
+    rows = (puzzle.get("dimensions") or {}).get("rows", 0)
+    if boxes and ("board" in puzzle or "bottom" in (puzzle.get("edgeLabels") or {})
+                  or any(y > rows for line in puzzle.get("drawn") or () for _, y in line["points"])):
+        out.append("a box under the grid, where the page prints something else, or whose grid has no straight lower edge")
     return out + [f"two pieces are named {n}" for n, many in names.items() if many > 1]
 
 

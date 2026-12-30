@@ -17,9 +17,10 @@ import { esc } from "./text.js";
     }).join("");
   }
 
-  // How many squares the `drawn` lines run out past each side of the grid: a frame the page prints beside it.
-  function runOut({ drawn, dimensions: { cols, rows } }) {
-    const by = { top: 0, right: 0, bottom: 0, left: 0 };
+  // How many squares the print runs out past each side of the grid: `drawn` lines, a frame the page prints beside it, and
+  // the box under it (figures.js), a little deeper than a square.
+  function runOut({ drawn, figures, dimensions: { cols, rows } }) {
+    const by = { top: 0, right: 0, bottom: (figures || []).some((f) => f.kind === "box") ? 1.25 : 0, left: 0 };
     (drawn || []).forEach((l) => l.points.forEach(([x, y]) => {
       by.top = Math.max(by.top, -y); by.right = Math.max(by.right, x - cols);
       by.bottom = Math.max(by.bottom, y - rows); by.left = Math.max(by.left, -x);

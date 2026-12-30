@@ -111,9 +111,10 @@ TAGS = {
                  "it means.",
     },
     "code-square": {
-        "label": "code square beside the grid",
+        "label": "printed code square",
         "blurb": "A cipher table, such as a Playfair square, is printed beside the "
-                 "grid. Fill it in as you work it out.",
+                 "grid for you to fill in, or in the note above the clues as an "
+                 "example.",
     },
     "jigsaw-pieces": {
         "label": "jigsaw pieces beside the grid",
@@ -549,7 +550,7 @@ def tags(puzzle):
         "running-clues": "runningClues" in puzzle or any(
             "breaks" in item["clue"] for item in (*puzzle["entries"], *(puzzle.get("offGrid") or ())) if "clue" in item),
         "grouped-clues": has_clue_headings(puzzle),
-        "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()),
+        "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()) or "boxed" in (puzzle.get("preambleTable") or {}),
         "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
         "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,

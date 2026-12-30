@@ -232,7 +232,7 @@ def is_blind(puzzle):
 # stuck, and not before. A whitelist, so a new top-level field stays hidden
 # until someone decides the run should see it.
 VIEW_KEYS = ("id", "number", "series", "name", "setter", "dimensions", "preamble",
-             "preambleReport", "paperErrorNote",
+             "preambleTable", "figures", "preambleReport", "paperErrorNote",
              "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "fullSquares", "entries")
 
 

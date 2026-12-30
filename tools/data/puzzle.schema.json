@@ -76,7 +76,7 @@
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum."
   },
   "preambleTable": {
-   "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right.",
+   "description": "A table the paper prints inside its `preamble`, which runs on without it (tools/puzzle_integrity.py preamble_table_faults). `after` is the words of the preamble it stands under, found there once; `rows` are its rows, each a list of its cells as printed, left to right. `boxed` where the page rules a box round every cell (a Playfair square).",
    "type": "object",
    "required": [
     "after",
@@ -87,6 +87,9 @@
     "after": {
      "type": "string",
      "minLength": 1
+    },
+    "boxed": {
+     "const": true
     },
     "rows": {
      "type": "array",
@@ -282,9 +285,11 @@
    "const": true
   },
   "clueCode": {
-   "description": "The code word some clues are printed in (Listener 1503), found by the solver: their letters written in rows under it and the columns read off in the alphabetical order of its letters. Each such clue's `reads` says what it decodes to (tools/clue_reads.py). The app names it only once a hint shows a decoded clue.",
-   "type": "string",
-   "pattern": "^[A-Z]{2,}$"
+   "description": "The code word some clues are printed in (Listener 1503), found by the solver: their letters written in rows under it and the columns read off in the alphabetical order of its letters. Or the code letter each letter is printed as, where a rule changes them one by one (Listener 3622): `{\"A\": \"X\"}`. Each such clue's `reads` says what it decodes to (tools/clue_reads.py). The app names it only once a hint shows a decoded clue.",
+   "anyOf": [
+    {"type": "string", "pattern": "^[A-Z]{2,}$"},
+    {"type": "object", "minProperties": 2, "additionalProperties": {"type": "string", "pattern": "^[A-Z]$"}}
+   ]
   },
   "sharedLights": {
    "description": "Answers run into each other along a light, sharing the cells where they overlap (a jigsaw whose answers have more letters than its lights have cells: Genius No 267, jigsaw_fit.fit_shared). Two entries of one direction may then share cells, neither inside the other, and each entry is numbered at its own first cell.",
@@ -730,7 +735,7 @@
    }
   },
   "figures": {
-   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table) or a jigsaw `piece`. `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, which nothing checks (tools/puzzle_integrity.py figure_faults).",
+   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table) a jigsaw `piece`, or a `box`, the one undivided box printed under the grid and as wide as it. `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares and a box's room, which nothing checks (tools/puzzle_integrity.py figure_faults).",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -738,7 +743,8 @@
     "additionalProperties": false,
     "required": ["kind", "rows"],
     "properties": {
-     "kind": {"enum": ["code", "piece"]},
+     "kind": {"enum": ["code", "piece", "box"]},
+     "at": {"description": "`box` only: how far from its left end the middle of what is printed in it stands, in squares of the grid, as measured on the page. It is a place on the paper, and says nothing of which letter of the answer it is.", "type": "number", "minimum": 0.5},
      "name": {"description": "The title or number printed by it.", "type": "string", "pattern": "^\\S(.{0,58}\\S)?$"},
      "edges": {
       "description": "`code` only: what is printed along its sides, a string a column (top, bottom) or a row (left, right).",

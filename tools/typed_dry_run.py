@@ -84,7 +84,7 @@ FORMS = {
     ".numbers": (_each(re.compile(r"\d{1,3}\s+\d{1,2}\s+\d{1,2}").fullmatch), 20),
     ".blank": (_each(re.compile(r"whole|\d{1,2}[AD](?:\s+\d{1,2}[AD])*").fullmatch), 400),
     ".loose": (_each(re.compile(r"[-=#]\s*\S.*").fullmatch), PREAMBLE_MOST),  # a line may be the clues in one running text
-    ".figures": (_each(re.compile(r"#\s*(?:code|piece)\b.*|(?:top|right|bottom|left):.*|\S{1,3}(?:\s+\S{1,3})*").fullmatch), 80),
+    ".figures": (_each(re.compile(r"#\s*(?:code|piece|box)\b.*|(?:top|right|bottom|left|at):.*|\S{1,3}(?:\s+\S{1,3})*").fullmatch), 80),
     ".txt": (_each(_clue_line), LINE_MOST),
 }
 

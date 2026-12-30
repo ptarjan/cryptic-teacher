@@ -37,6 +37,8 @@ got = body(preamble="On bells: 1 & 2: ring them.", preambleTable={"after": "bell
 check("a table stands under its words of the preamble, which runs on after it",
       '1 &amp; 2:</p>\n<table><tr><td>1 2</td><td>&lt;3</td></tr><tr><td>2 1</td><td>4</td></tr></table>\n'
       '<p class="s-preamble">ring them.</p>' in got, got)
+check("a table ruled in boxes is", '<table class="boxed"><tr><td>P</td>' in body(
+    preamble="Key: go.", preambleTable={"after": "Key:", "boxed": True, "rows": [["P", "Q"], ["R", "S"]]}))
 got = B.puzzle_page({**puz, "entries": [{**puz["entries"][0], "alsoClued": [{"text": "Second <one>"}]}]}, None, None, None)
 check("a light's further clue is on the page after its first", "<h3>Second &lt;one&gt;</h3>" in got.partition("Pet (3)</h3>")[2], got)
 check("nothing without either", "s-preamble" not in body())

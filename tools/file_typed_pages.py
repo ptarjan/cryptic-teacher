@@ -6932,6 +6932,12 @@ def main(argv=None):
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         edges = cache["shapes"].get(pid, {}).get("edgeLabels") or []
+        if tables := cache["shapes"].get(pid, {}).get("preambleTable"):
+            table = (shape_values({"preambleTable": tables})[0] or {}).get("preambleTable")
+            for which, dirs in ("typed", pages), ("looks", looks_of):
+                key = pid if dirs is pages else stem_of[pid]
+                if key in dirs:
+                    dirs[key] = typed_forms.untabled(dirs[key], stem_of[pid], Path(plain_pages.name) / f"{pid}.{which}", table)
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader)

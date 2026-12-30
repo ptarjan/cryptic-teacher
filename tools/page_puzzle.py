@@ -436,6 +436,10 @@ def page_opening(n, puz, row, first_eid):
     ]
 
 
+#: A printed table with a box ruled round each cell.
+BOXED = ' class="boxed"'
+
+
 def special_instructions(puz):
     """The preamble under the heading, chosen and worded as the solver does it (web/app/open.js drawHeading,
     text.js preambleReportHTML): a `preambleReport` is labelled as not the printed wording."""
@@ -451,7 +455,7 @@ def special_instructions(puz):
             return [f'<p class="s-preamble">{esc(puz["preamble"])}</p>']
         head_, after, rest = puz["preamble"].partition(table["after"])
         rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
-        return [f'<p class="s-preamble">{esc(head_ + after)}</p>', f"<table>{rows}</table>",
+        return [f'<p class="s-preamble">{esc(head_ + after)}</p>', f"<table{BOXED if table.get('boxed') else ''}>{rows}</table>",
                 *([f'<p class="s-preamble">{esc(rest.strip())}</p>'] if rest.strip() else [])]
     return []
 

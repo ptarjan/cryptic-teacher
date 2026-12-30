@@ -53,6 +53,8 @@ main(async () => {
   check(preambleHTML({ preamble: "On <4> bells: ring.", preambleTable: { after: "bells:", rows: [["1 2", "3"], ["2 1"]] } })
     === "On &lt;4&gt; bells:<table><tr><td>1 2</td><td>3</td></tr><tr><td>2 1</td></tr></table>ring.",
     "a table stands under its words of the preamble");
+  check(/^Key:<table class="boxed"><tr><td>P</.test(preambleHTML({ preamble: "Key: go", preambleTable: { after: "Key:", boxed: true, rows: [["P"], ["Q"]] } })),
+    "a table the page rules in boxes says so");
   check(preambleHTML({ preamble: "A & B" }) === "A &amp; B" && preambleHTML({}) === "", "a preamble with none is as printed");
   open(PUZZLE);
 
@@ -86,6 +88,13 @@ main(async () => {
   check(/<span class="fig-square">7</.test(drawn) && /<span><\/span>/.test(drawn), "a piece has its number and its shape");
   check(figureKeys().join() === "figure1.1.0-offgrid,figure1.0.1-offgrid",
     "the squares' keys are ones an older app takes for no square: " + figureKeys());
+  element("grid").innerHTML = "";
+  open({ ...PUZZLE, figures: [{ kind: "box", rows: [["", "Q", ""]], at: 1.5 }] });
+  const box = element("grid").innerHTML;
+  check((box.match(/<input/g) || []).length === 2 && /<span class="box-print">Q</.test(box) && /calc\(50% /.test(box),
+    "the box under the grid has its print where the page has it, and room either side: " + box);
+  check(element("figures-section").classList.contains("hidden") && figureKeys().join() === "figure1.0.0-offgrid,figure1.2.0-offgrid",
+    "and nothing stands beside the grid for it");
   open({ ...PUZZLE, figures: undefined });
   check(element("figures-section").classList.contains("hidden") && !figureKeys().length, "a page with none shows nothing");
 });

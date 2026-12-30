@@ -24,9 +24,15 @@ square, "-" none, anything else what is printed in it.
     # code CODE SQUARE         a code or Playfair square and its title, if any
     top: 1 2 3                 what is printed along a side, if anything
     P L .
+    # box                      the one undivided box printed under the grid, as wide as it: one line, "." for room to
+    at: 2.1                    write in and what is printed there, ". W ."; and how far from the box's left end the middle
+    . W .                      of that print stands on the page, in squares of the grid (it says nothing of which letter it is)
     # piece 4                  a jigsaw piece, as it lies on the page, and the number or letter by it, if any
     . .
     - 7
+
+A table the page prints inside its preamble is `preambleTable`, two rows of data/listener_shape_eye.tsv. <id>.note.txt may
+have its cells run on as words, or not at all: they come off here (untabled), so that the preambles are the same.
 """
 import collections
 import re
@@ -50,7 +56,8 @@ ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
 ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
-FIGURE = re.compile(r"^#\s*(code|piece)\b\s*(.*?)\s*$", re.IGNORECASE)
+AT = re.compile(r"^at:\s*(\d{1,2}(?:\.\d{1,2})?)$", re.IGNORECASE)
+FIGURE = re.compile(r"^#\s*(code|piece|box)\b\s*(.*?)\s*$", re.IGNORECASE)
 SIDE = re.compile(r"^(top|right|bottom|left):\s*(\S.*)$", re.IGNORECASE)
 
 
@@ -169,7 +176,9 @@ def read_figures(text):
         if m := FIGURE.match(line):
             out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
         elif not out:
-            return None, f"a line under no \"# code\" or \"# piece\": {line[:60]!r}"
+            return None, f"a line under no \"# code\", \"# piece\" or \"# box\": {line[:60]!r}"
+        elif m := AT.match(line):
+            out[-1]["at"] = float(m[1])
         elif m := SIDE.match(line):
             out[-1].setdefault("edges", {})[m[1].lower()] = m[2].split()
         else:
@@ -181,6 +190,23 @@ def read_figures(text):
             figure["edges"] = {side: figure["edges"][side] for side in SIDES if side in figure["edges"]}
     why = puzzle_integrity.figure_faults({"figures": out})
     return (None, why[0]) if why else (out, None)
+
+
+def untabled(folders, stem, into, table):
+    """`folders` ({reader: folder}) with the cells of `table`, the page's `preambleTable`, taken out of each note that has them
+    run on in its preamble (puzzle_integrity.table_run): such a folder is a copy under `into`."""
+    out = dict(folders)
+    for name, folder in folders.items():
+        note = folder / f"{stem}.note.txt"
+        text = note.read_text(encoding="utf-8") if table and note.exists() else ""
+        if not text or not (run := puzzle_integrity.table_run(text, table)):
+            continue
+        out[name] = into / str(name)
+        out[name].mkdir(parents=True, exist_ok=True)
+        for path in folder.glob(f"{stem}.*"):
+            (out[name] / path.name).write_bytes(path.read_bytes())
+        (out[name] / note.name).write_text(f"{text[:run[0]].rstrip()} {text[run[1]:].lstrip()}".rstrip() + "\n", encoding="utf-8")
+    return out
 
 
 def agreed(typings, one_reader):
