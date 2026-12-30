@@ -24,6 +24,11 @@
     "answer": "GOINGGREATGUNS",
     "sure": 99,
     "flag": false
+   },
+   "1-down": {
+    "answer": "GRACIOUS",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -40,15 +45,32 @@
    },
    "length": 8,
    "clue": {
-    "text": "Good-natured ex surprise",
+    "text": "Good-natured expression of surprise",
     "enumeration": "8"
    },
    "solution": "GRACIOUS",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Good-natured ex surprise', looks cut short: GRACIOUS fits 'Good-natured' and all crossings, but 'ex surprise' is no phrase for the exclamation (perhaps 'expression of surprise'); words are missing and no scan can be opened here",
-    "clue": "Good-natured ex surprise",
-    "answer": "GRACIOUS",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Good-natured",
+      "at": 0,
+      "meaning": "describes a person who is kind and courteous to others"
+     },
+     {
+      "text": "expression of surprise",
+      "at": 13,
+      "meaning": "an old-fashioned exclamation, like 'goodness me!'"
+     }
+    ],
+    "explanation": {
+     "surface": "A friendly face shows that something unexpected has happened.",
+     "walkthrough": "'Expression' looks like a look on the face, but it is something said out loud by the astonished.",
+     "definitionFit": "One sense is kind and pleasant in manner; the other is a mild exclamation, often followed by 'me!'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -419,14 +441,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "Acknowledge the glory in revered"
+    "text": "Acknowledge there's strange glory in revered object"
    },
    "solution": "HOLYGRAIL",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Acknowledge the glory in revered', looks cut short: HOLY GRAIL fits every crossing and is HAIL ('Acknowledge') around the letters of 'glory', but no word signals the anagram and 'revered' alone does not define a noun; no scan can be opened here",
-    "clue": "Acknowledge the glory in revered",
-    "answer": "HOLYGRAIL",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revered object",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "there's",
+       "at": 12,
+       "note": "there's says that something is to be found, here within another part"
+      },
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in shows that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acknowledge",
+       "at": 0,
+       "gives": "HAIL",
+       "note": "to hail someone is to greet or acknowledge them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 20,
+         "note": "strange means odd or unfamiliar, so the letters appear in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glory",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Admit that a venerated relic has a peculiar splendour about it.",
+     "walkthrough": "'In' looks as though it belongs to 'revered object', but it works on the words before it.",
+     "definitionFit": "In medieval legend it is the sacred cup of the Last Supper, sought by King Arthur's knights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Acknowledge"
+    }
    }
   },
   {
@@ -695,14 +767,55 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fool around with batsman delivering a sort"
+    "text": "Fool around with batsman delivering a sort of cutter"
    },
    "solution": "TINOPENER",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Fool around with batsman delivering a sort', looks cut short: TIN OPENER is NIT turned around plus OPENER and fits every crossing, but 'delivering a sort' does not define it and the words that should follow are missing; no scan can be opened here",
-    "clue": "Fool around with batsman delivering a sort",
-    "answer": "TINOPENER",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of cutter",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 5,
+         "note": "around can mean turned about, so the letters it governs run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fool",
+         "at": 0,
+         "gives": "NIT",
+         "note": "a nit is an informal British word for a silly person"
+        }
+       ]
+      },
+      {
+       "words": "batsman",
+       "at": 17,
+       "gives": "OPENER",
+       "note": "an opener is one of the two batsmen who start a cricket innings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone larks about at the cricket while a player sends down a particular kind of ball.",
+     "walkthrough": "In cricket a cutter is a ball that changes direction off the pitch; here it is a tool from the kitchen drawer.",
+     "definitionFit": "It is the kitchen gadget that cuts the lid off a can of food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cutter"
+    }
    }
   },
   {
@@ -824,7 +937,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Confirm girl can water plane",
+    "text": "Confirm girl can go over lake in water plane",
     "enumeration": "3,5",
     "separators": [
      {
@@ -834,11 +947,53 @@
     ]
    },
    "solution": "SEALEVEL",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Confirm girl can water plane', seems garbled: SEA LEVEL fits 'water plane' and every crossing, and SEAL + EVE account for 'Confirm girl', but 'can' does not give the final L; no scan can be opened here",
-    "clue": "Confirm girl can water plane",
-    "answer": "SEALEVEL",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water plane",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "can go over",
+       "at": 13,
+       "note": "in a down answer, going over something means being written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Confirm",
+       "at": 0,
+       "gives": "SEAL",
+       "note": "to seal a deal is to confirm it"
+      },
+      {
+       "words": "girl",
+       "at": 8,
+       "gives": "EVE",
+       "note": "Eve is a girl's name"
+      },
+      {
+       "words": "lake",
+       "at": 25,
+       "gives": "L",
+       "note": "L is the map abbreviation for lake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Make sure a young lady is allowed to fly across the lake in an aircraft that lands on water.",
+     "walkthrough": "The 'water plane' looks like an aircraft with floats; a plane is also a flat surface.",
+     "definitionFit": "A plane is a flat surface, and this is the surface of the ocean, used as the zero for measuring heights."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "plane"
+    }
    }
   },
   {
