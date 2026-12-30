@@ -9,13 +9,17 @@ import os
 import pathlib
 import sys
 import tempfile
+from types import SimpleNamespace
+from unittest import mock
 
 from _check import detailed_below as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
+import file_archive_org_puzzles
 import file_gale_listener
 import file_typed_pages
+import gale_listener
 import groups
 import paper_notes
 import puzzle_integrity as pi
@@ -397,6 +401,65 @@ check("a list whose preamble says it has groups waits for .loose", ".loose" in g
 lined = [{"heading": "Group 1", "clue": {"text": text, "enumeration": "3"}} for text in ("First", "Second", "Third", "Fourth")]
 body, why = gridded(LOOSE, SQUARE, preamble="The clues are in two groups.", loose=[lined, lined])
 check("and files the lines of it", why is None and body["offGrid"] == lined)
+
+# One numbered list with no Across or Down (Listener 3816): a bare number is the light that starts there, and the page's order is kept.
+ONEWAY = ["..#", "#..", "..."]   # each number starts one light: 1a, 2d, 3a, 4d, 5a
+LISTED_AS = {"2": ("Second", "3"), "1": ("First", "2"), "3": ("Third", "2"), "5": ("Fifth", "3"), "4": ("Fourth", "2")}
+body, why = gridded(LISTED_AS, ONEWAY)
+check("one list under bare numbers files on its lights, as one group in the page's order", why is None
+      and body["clueGroups"] == [{"lights": ["2-down", "1-across", "3-across", "5-across", "4-down"]}]
+      and {f"{e['number']}-{e['direction']}": e["clue"]["text"] for e in body["entries"]} == {
+          "1-across": "First", "2-down": "Second", "3-across": "Third", "4-down": "Fourth", "5-across": "Fifth"}, (why, body))
+flags = []
+pi.check_clue_groups({"id": "one-list", **(body or {})}, flags)
+check("and the group holds every light once", flags == [], flags)
+named_ways = {"1-across": ("First", "2"), "2-down": ("Second", "3"), "3-across": ("Third", "2"), "4-down": ("Fourth", "2"), "5-across": ("Fifth", "3")}
+body, why = gridded(named_ways, ONEWAY)
+check("clues typed under Across and Down are no group", why is None and "clueGroups" not in body, why)
+BOTH = {"1-down": ("Down", "3"), "1-across": ("Along", "3"), "3": ("Third", "3"), "2": ("Second", "3")}
+body, why = gridded(BOTH, SQUARE)
+check("a number of two lights is typed under each, among the bare ones", why is None
+      and body["clueGroups"] == [{"lights": ["1-down", "1-across", "3-across", "2-down"]}], why)
+check("and holds the page where it is bare", "any of ['1-across', '1-down']" in str(gridded(
+    {"1": ("Along", "3"), "2": ("Second", "3"), "3": ("Third", "3")}, SQUARE)[1]))
+check("so does a number that starts no light", "clue 9 of one list with no Across or Down is at no light" in str(gridded(
+    {**{k: c for k, c in LISTED_AS.items() if k != "4"}, "9": ("Fourth", "2")}, ONEWAY)[1]))
+
+
+def unprinted_page(*missing):
+    """grid_puzzle of ONEWAY's named clues, whose reader n types 4-down as having no clue where `missing`[n] says so."""
+    typed = {name: {"clues": {k: {"missing": True} if k == "4-down" and gone else {"clue": text, "enum": count}
+                              for k, (text, count) in named_ways.items()}} for name, gone in zip(("one", "two"), missing)}
+    return file_typed_pages.grid_puzzle(file_gale_listener, READING, typed, dict.fromkeys(typed, (ONEWAY, None, {})))
+
+
+body, why = unprinted_page(True, True)
+check("a light the page prints with no clue files as one with none", why is None
+      and {f"{e['number']}-{e['direction']}": e["clue"] for e in body["entries"]}["4-down"] == {"missing": True}, (why, body))
+check("but not on one reader's word", unprinted_page(True, False)[1] is not None)
+
+
+def filed_grid(marks):
+    """(the puzzle file_lists would write, its verdict) of a page two readers typed as ONEWAY, whose marks were read as `marks`."""
+    seen, said = [], {"clues": {k: {"clue": text, "enum": count} for k, (text, count) in LISTED_AS.items()}}
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = pathlib.Path(tmp)
+        for name in ("one", "two"):
+            (folder / f"listener-1.{name}.json").write_text(json.dumps(said), encoding="utf-8")
+            (folder / f"listener-1.{name}.grid").write_text("\n".join(ONEWAY) + "\n", encoding="utf-8")
+        with mock.patch.multiple(gale_listener, index=lambda **kw: [], load_ledger=lambda store: {}, page_files=lambda saved: []), \
+                mock.patch.object(file_archive_org_puzzles, "held_dates", lambda series: {}), \
+                mock.patch.multiple(file_typed_pages, seen_marks=lambda: {"listener-1": marks}, unread_reading=lambda *a: dict(READING),
+                                    write_checked=lambda tool, series, puzzle, *a: (seen.append(puzzle), ("files", puzzle))[1]):
+            file_typed_pages.file_lists(SimpleNamespace(lists=folder, boards=None, listed=[1], file=False, show=None, out=folder / "out"))
+        return (seen or [None])[0], json.loads((folder / "out").read_text(encoding="utf-8"))["result"]
+
+
+body, why = filed_grid([file_typed_pages.read_marks('5 "*", 9 shaded')] * 2)
+check("the squares a typed grid marks are filed with it", why == "files" and body["clueGroups"] and body["marked"] == [
+    {"x": 1, "y": 1, "text": "*"}, {"x": 2, "y": 2, "shaded": True}], (why, body))
+check("one reading of them holds the page", "marks squares" in filed_grid([{5: {}}])[1])
+check("so does a square the grid has not", "the grid has not" in filed_grid([{10: {}}] * 2)[1])
 
 # A reader's page loads whole or as the bare object, and one that does not read is named, not counted as absent.
 with tempfile.TemporaryDirectory() as tmp:
