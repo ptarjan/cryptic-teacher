@@ -2544,11 +2544,11 @@ ALTERATION_OPS = {
     # check_alterations accepts it only in a puzzle whose preamble says so (replaces_word).
     "replacement": lambda before, after: bool(before) and bool(after) and before != after,
     # The answer in another language, whose letters the grid holds beside A-Z (SHED as CAPA\u0419): only in a puzzle whose
-    # `alphabet` says some of its answers are.
-    "translation": lambda before, after: bool(before) and bool(after) and before != after,
+    # `alphabet` says some of its answers are (alteration_ops).
+    "translation": lambda before, after: False,
     # The answer as the dictionary says it (WHEUGH as HU): no letters relate them, so only in a `respelt` puzzle, whose
-    # `length` it is held to (_respelling).
-    "respelling": lambda before, after: bool(before) and bool(after) and before != after,
+    # `length` it is held to (_respelling), and nowhere else.
+    "respelling": lambda before, after: False,
 }
 
 
@@ -2604,6 +2604,8 @@ def alteration_ops(puzzle):
     out = {**ALTERATION_OPS, "symbol": _figured(figures_as_letters(puzzle))} if digits_waived(puzzle) else ALTERATION_OPS
     if symbols_waived(puzzle) and ACCIDENTALS_STATED.search(preamble_grants.stated(puzzle)):
         out = {**out, "symbol": _accidental}
+    if mixed_alphabet(puzzle):
+        out = {**out, "translation": ALTERATION_OPS["replacement"]}
     if respelt(puzzle):
         out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):
