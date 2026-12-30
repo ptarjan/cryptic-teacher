@@ -6,6 +6,7 @@ import json
 
 import _calls
 import file_typed_pages as typed
+import lettered_pages
 import puzzle_integrity
 import reconstruct_grid
 import settled_grid
@@ -110,6 +111,12 @@ def test_a_lettered_light_that_nothing_clues_is_one_a_row_names(tmp_path, monkey
     # the row says between which clues of the printed list its own would stand, and none is typed of it
     assert "no clue is typed for the light q" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE], seen={"q-down": ("o", "r")})[0]
     assert "and one is typed" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [ALONE], seen={"q-down": ("p", "r")})[0]
+
+
+def test_the_list_a_light_would_stand_in_has_its_numbers_too():
+    clued = {(1, "across"): (0, 0), ("x", "across"): (0, 4), (3, "across"): (2, 0), ("a", "down"): (1, 0)}
+    assert lettered_pages.between(clued, "across", (1, 2)) == ("x", 3) and lettered_pages.between(clued, "across", (0, 2)) == (1, "x")
+    assert lettered_pages.between(clued, "down", (0, 0)) == (None, "a") and lettered_pages.between(clued, "down", (2, 0)) == ("a", None)
 
 
 def test_a_row_may_name_its_light_by_a_letter(tmp_path):

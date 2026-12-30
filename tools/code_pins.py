@@ -12,12 +12,12 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: that edit moves no result.
 STANDS = {
     # Lettered pages' lights with no letter or of one square (lettered, puzzle_integrity), a link label in round brackets
-    # (check_paths), wordings of ADDS_BARS and ADDS_BLOCKS, and a cube's net over its bars (cube): asked only of a puzzle with
+    # (check_paths), wordings of ADDS_BARS and ADDS_BLOCKS, a cube's net over its bars (cube) and lights named by letter and length: asked only of a puzzle with
     # letters in squareLabels, `lightPaths`, `barsToAdd`, `blocksToAdd` or `solid`, which only typed pages file. A light that ends
     # two answers whose heads both print the link (puzzle_io.links_printed) was refused and now passes: no join that stood
     # changes, and one refused for it alone waits for the next edit or its typed page. The keys named are those of master before the edits.
-    "42ec4b6bcca749a3": "9952dc123372ffc5",  # the readKey: laptop_ocr.read_key, warm_first
-    "330a6ccd152b5da9": "d3f2f51cd6db58de",  # file_gale_listener's join_key
+    "78c1a9882667afbc": "9952dc123372ffc5",  # the readKey: laptop_ocr.read_key, warm_first
+    "50f47c584e2504c1": "d3f2f51cd6db58de",  # file_gale_listener's join_key
     # Letters that clash give way to numbers (clash_numbers, through puzzle_integrity, apply_solution and full_squares) and one
     # more sign (SYMBOL_NAMES): asked only of a puzzle whose preamble says so, or with `symbols`, which a solve's fill files. So
     # no read or join changes. The keys named are those the results stand under.

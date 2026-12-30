@@ -185,13 +185,11 @@ def cited_names(texts, preamble):
     return halves | said | set(re.findall(r"(?<![\w'])([A-Za-z]{1,2})(?![\w'])", preamble or ""))
 
 
-def between(names, clued, light):
-    """(the name before, the name after) `light`, (name, way), in the printed list of its way: `clued` and it, in the order the
-    letters stand in the grid."""
-    order = {name: k for k, name in enumerate(name for row in names for text in row for name in lettered.names(text))}
-    listed = sorted((name for name, way in clued if way == light[1]), key=order.get)
-    before = [name for name in listed if order[name] < order[light[0]]]
-    return before[-1] if before else None, next((name for name in listed if order[name] > order[light[0]]), None)
+def between(clued, way, start):
+    """(the name before, the name after) the light that runs `way` from the square `start`, in the printed list of its way. `clued`:
+    {(name, way): first square} of the lights with a clue, a printed number an int."""
+    listed = sorted((at, name) for (name, its), at in clued.items() if its == way)
+    return next((name for at, name in reversed(listed) if at < start), None), next((name for at, name in listed if at > start), None)
 
 
 def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=None):
@@ -250,14 +248,15 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
             return None, f"a clue line under the letter {named}, which a square prints: its clue is typed \"A [{named}] ...\" or \"D [{named}] ...\""
         if clues and not all(line.get("notEntered") for line in loose):
             return None, "clue lines with no light, and the preamble does not say their letters are not in the diagram"
-    clued = {(lettered.name_of(names, *cells[0], usual.split("-")[1]), usual.split("-")[1]) for usual, (ours, cells) in lights.items() if ours in clues}
+    clued = {(lettered.name_of(names, *cells[0], way := usual.split("-")[1]) or int(ours.split("-")[0]), way): cells[0]
+             for usual, (ours, cells) in lights.items() if ours in clues}
     if spare := sorted(set(seen or ()) & {f"{name}-{way}" for name, way in clued}):
         return None, f"a row of listener_unclued_eye.tsv says the page prints no clue for {spare}, and one is typed"
     for usual, (ours, cells) in lights.items():
         label[ours] = lettered.name_of(names, *cells[0], usual.split("-")[1])
         if ours in clues:
             given[usual] = clues[ours]
-        elif clues and label[ours] and label[ours] not in cited and between(names, clued, (label[ours], usual.split("-")[1])) != (
+        elif clues and label[ours] and label[ours] not in cited and between(clued, usual.split("-")[1], cells[0]) != (
                 seen or {}).get(f"{label[ours]}-{usual.split('-')[1]}"):
             return None, f"no clue is typed for the light {label[ours] or ours}, and nothing on the page uses its letter"
         else:
