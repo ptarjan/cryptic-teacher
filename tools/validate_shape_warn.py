@@ -646,6 +646,11 @@ def stored_link_words(tree, ann, clue):
         first, last = min(a for a, _ in partner), max(a + len(t) for a, t in partner)
         lo = max([a + len(t) for a, t in spans if a + len(t) <= first] or [0])
         spans.append((lo, clue[lo:last]))
+    if clue and spans and (ann or {}).get("_partnerUnfiled"):
+        # Two clues side by side, the other answer entered nowhere (Listener 4081): it is the longer stretch before or
+        # after this clue's own filed words. The other side's words, and any between, are still links.
+        first, last = min(a for a, _ in spans), max(a + len(t) for a, t in spans)
+        spans.append((0, clue[:first]) if first > len(clue) - last else (last, clue[last:]))
     # Every span must be the clue's own words: an annotation filed for another clue's text (a puzzle whose wordplay is
     # printed at another entry, `wordplaySwap`) places its words where this clue has others, and the runs between
     # them are nothing a link word can be said of.

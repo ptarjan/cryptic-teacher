@@ -779,20 +779,20 @@ def _running_text(pid):
 
 
 def _partner(entry, pid):
-    """The words of this clue that its run-together partner files (preamble_grants.partner_spans), [] unless the
+    """What this clue's run-together partner tells the link-word rule (preamble_grants.partner_marks), {} unless the
     puzzle's preambleGrants grant partnerClue for it."""
     if not pid or not entry:
-        return []
+        return {}
     import json
     import preamble_grants
     import puzzle_paths
     path = puzzle_paths.find_listed(pid)
     if not path:
-        return []
+        return {}
     try:
         mtime = os.stat(path).st_mtime_ns
     except OSError:
-        return []
+        return {}
     hit = _partner_cache.get(pid)
     if hit is None or hit[0] != (str(path), mtime):
         puzzle = json.loads(open(path, encoding="utf-8").read())
@@ -800,13 +800,13 @@ def _partner(entry, pid):
                                                 for g in puzzle.get("preambleGrants") or []) else None)
         _partner_cache[pid] = hit
     puzzle = hit[1]
-    return preamble_grants.partner_spans(puzzle, entry_id(entry)) if puzzle else []
+    return preamble_grants.partner_marks(puzzle, entry_id(entry)) if puzzle else {}
 
 
 _partner_cache = {}
 
 
-def _judged(entry, ann, misplaced, running_text, partner=()):
+def _judged(entry, ann, misplaced, running_text, partner=None):
     """`ann` with what the validator's rules need to know of its clue and puzzle."""
     import annotation
     return {**ann, "_answer": _answer(entry),
@@ -814,10 +814,10 @@ def _judged(entry, ann, misplaced, running_text, partner=()):
             **({"definitions": _defs_for(misplaced, ann), **({} if entry.get("definitionSource") else {"_sourceDefinition": True})}
                if misplaced is not False and misplaced is not None else {}),
             **({"_runningText": True} if running_text else {}),
-            **({"_partnerSpans": list(partner)} if partner else {})}
+            **(partner or {})}
 
 
-def _findings(entry, ann=None, misplaced=False, running_text=False, partner=()):
+def _findings(entry, ann=None, misplaced=False, running_text=False, partner=None):
     """The detectors' findings on every route of the clue (annotation.routes), each once."""
     import annotation
     ann = entry.get("annotation") if ann is None else ann
@@ -829,7 +829,7 @@ def _findings(entry, ann=None, misplaced=False, running_text=False, partner=()):
     return out
 
 
-def _route_findings(entry, ann, misplaced=False, running_text=False, partner=()):
+def _route_findings(entry, ann, misplaced=False, running_text=False, partner=None):
     import clue_shapes as cs
     import shape_suspects as ss
     wp = ann["wordplay"]

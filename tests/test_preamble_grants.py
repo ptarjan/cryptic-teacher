@@ -177,6 +177,29 @@ same("an ordinary clue's stray words are still refused", any("viewer" in w for w
 early = VW.stored_link_words(own["wordplay"], {**own, "_partnerSpans": [(0, "10")]}, plain)
 same("a partner span at the clue's start excuses nothing after it", any("viewer" in w for w in early), True)
 
+# Listener 4081: every clue is two side by side, and no entry files the one that is not for the grid.
+TWO = "Each clue is actually two clues side by side, to words of equal length."
+TWOCLUE = "Hello Sailor! Captain RN in variety entertainment"
+two = {"id": "t-3", "preamble": TWO, "preambleGrants": [{"grants": ["partnerClue"], "words": TWO[:-1]}], "entries": [
+    {"number": 10, "direction": "across", "clue": {"text": TWOCLUE, "enumeration": "4"}}]}
+marks = G.partner_marks(two, "10-across")
+same("a partner no entry files is known by the preamble", marks, {"_partnerUnfiled": True})
+same("run together, but not said to be two clues side by side", G.partner_marks({**two, "preamble": RT}, "10-across"), {})
+same("no grant, no unfiled partner", G.partner_marks({**two, "preambleGrants": []}, "10-across"), {})
+same("a filed partner is its words", G.partner_marks(rt, "12-across"), {"_partnerSpans": spans})
+own = {"definitions": [{"text": "Captain", "at": 14}], "wordplay": {"op": "charade", "parts": [
+    {"words": "Hello", "at": 0, "gives": "AH"}, {"words": "Sailor", "at": 6, "gives": "AB"}]}}
+same("the clue's other half is no link word", VW.stored_link_words(own["wordplay"], {**own, **marks}, TWOCLUE), [])
+same("without the mark it is", bool(VW.stored_link_words(own["wordplay"], own, TWOCLUE)), True)
+gap = "Hello lately Sailor! Captain RN in variety entertainment"
+own = {"definitions": [{"text": "Captain", "at": 21}], "wordplay": {"op": "charade", "parts": [
+    {"words": "Hello", "at": 0, "gives": "AH"}, {"words": "Sailor", "at": 13, "gives": "AB"}]}}
+same("a stray word inside the used half still is one", VW.stored_link_words(own["wordplay"], {**own, **marks}, gap), ["lately"])
+lead = "Perhaps hello Sailor! Captain RN in variety entertainment"
+own = {"definitions": [{"text": "Captain", "at": 22}], "wordplay": {"op": "charade", "parts": [
+    {"words": "hello", "at": 8, "gives": "AH"}, {"words": "Sailor", "at": 14, "gives": "AB"}]}}
+same("only one side is the partner's", VW.stored_link_words(own["wordplay"], {**own, **marks}, lead), ["Perhaps"])
+
 # definitionAnywhere (Listener 1246): a flagged entry's definition may sit in the middle of its clue, no other's.
 ANY = ("Every numbered clue contains a clue to the light itself and clues to each of two different anagrams or "
        "pseudo-anagrams of the light, though not necessarily in this order.")

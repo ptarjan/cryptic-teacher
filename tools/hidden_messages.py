@@ -496,7 +496,9 @@ DEVICE_PATTERNS = {
     "clue": (r"\b(first|initial|last|final)\s+letters?\s+of\s+(the\s+|each\s+|these\s+|all\s+)?"
              r"(clues|extra\s+words|superfluous\s+words|redundant\s+words)\b"
              r"|\bletter\s+has\s+(somehow\s+)?moved\b"),
-    "added": r"\b(?:each|every)\s+clues?\s+requires?\s+the\s+addition\b[^.]{0,40}\bletter\b",
+    "added": (r"\b(?:each|every)\s+clues?\s+requires?\s+the\s+addition\b[^.]{0,40}\bletter\b"
+              # struck out of some clues (`spare`), put back in the others (listener-4081)
+              r"|\brogue\s+letters?\b[^.]{0,20}\b(inserted|removed)\b"),
 }
 #: "read in order", "in clue order"; not the purpose clause of "In order to prevent solvers completing the
 #: puzzle" (listener-2467), unless a verb of reading comes before it ("taken in order to form a phrase").
@@ -517,6 +519,7 @@ READ_TOGETHER = re.compile(
     r"(?!(?<=\b26 letters)\s+of\s+the\s+alphabet\b)"
     r"|\bsuperfluous\s+material\b"
     r"|\bfirst\s+letters\b|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
+    r"|\brogue\s+letters\s+spelling\b"
     r"|" + SPELLS, re.I)
 
 

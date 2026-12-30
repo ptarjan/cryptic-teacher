@@ -422,7 +422,11 @@ for text, kinds in [
          "right, top to bottom, a word.", []),
         ("The missing letters of the unclued lights spell a name.", []),
         ("The wordplay of each clue leads to the answer with missing letters. These letters spell a name.", ["omitted"]),
-        ("Each clue to an unclued word's neighbour has a missing letter. These letters spell a name.", ["omitted"])]:
+        ("Each clue to an unclued word's neighbour has a missing letter. These letters spell a name.", ["omitted"]),
+        # listener-4081
+        ("Each clue is two clues, with a rogue letter either inserted or removed somewhere along its length, the rogue "
+         "letters spelling out a message.", ["added"]),
+        ("One rogue letter is removed from each answer before entry.", [])]:
     check(f"{text[:60]!r} names {kinds}", True, hm.device_kinds(text) == kinds or [])
 
 # listener-4180: one phrase read from letters added, struck out, and both letters of a misprint, either first.

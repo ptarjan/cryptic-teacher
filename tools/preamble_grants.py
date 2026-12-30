@@ -61,7 +61,8 @@ GROUPS = ("across", "down")
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
 #: read again for `partnerClue` by tools/read_preamble.py --again, though an earlier reading granted nothing.
-RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b", re.I)
+TWO_CLUES = re.compile(r"\btwo\s+clues,?\s+side\s+by\s+side\b", re.I)
+RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b|" + TWO_CLUES.pattern, re.I)
 
 
 def stated(puzzle):
@@ -171,6 +172,18 @@ def partner_spans(puzzle, eid):
             if isinstance(at, int) and text and key(clue[at:at + len(str(text))]) == key(text):
                 out.append((at, text))
     return out
+
+
+def partner_marks(puzzle, eid):
+    """What the link-word rule (validate_shape_warn.stored_link_words) is told of clue `eid`'s partner: {"_partnerSpans":
+    partner_spans} where an entry files it, {"_partnerUnfiled": True} where none does and the preamble says each clue is
+    two clues side by side, only one of them for the grid (Listener 4081); {} for any other clue."""
+    if spans := partner_spans(puzzle, eid):
+        return {"_partnerSpans": spans}
+    if allows(puzzle, PARTNER_CLUE, eid) and TWO_CLUES.search(stated(puzzle)) \
+            and not any(e.get("wordplaySource") == eid for e in puzzle.get("entries") or []):
+        return {"_partnerUnfiled": True}
+    return {}
 
 
 def misnumbered(puzzle):

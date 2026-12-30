@@ -449,8 +449,8 @@ def tree_view(puzzle):
             # The definition is another clue's words: this clue holds the wordplay, and the definitions of the
             # entries that took theirs from it (their own offsets, in this clue).
             shape_ann = {**shape_ann, "definitions": [{"text": t, "at": at} for at, t in annotation.held_definitions(held, puzzle)]}
-        if spans := preamble_grants.partner_spans(puzzle, entry_id(held)):
-            shape_ann = {**shape_ann, "_partnerSpans": spans}   # the run-together partner's words are no link words here
+        if marks := preamble_grants.partner_marks(puzzle, entry_id(held)):
+            shape_ann = {**shape_ann, **marks}   # the run-together partner's words are no link words here
         if running_text_device(puzzle):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
         for op in check_device_ops(ann, preamble_grants.of_entry(puzzle, entry_id(held)), puzzle_solutions(puzzle)):
