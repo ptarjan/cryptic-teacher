@@ -143,8 +143,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "45 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "9-across": {
+    "answer": "ASCETIC",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RAOULT",
+    "sure": 98,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "JETTY",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SPAR",
+    "sure": 97,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "HITLER",
+    "sure": 88,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "AIRY",
+    "sure": 96,
+    "flag": false
+   },
+   "38-across": {
+    "answer": "HEEL",
+    "sure": 97,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "ACT",
+    "sure": 85,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "FAT",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "LEAD",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TOBIAS",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "TEC",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -156,7 +224,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FEHLING"
   },
   {
    "number": 5,
@@ -168,7 +237,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FITTIG"
   },
   {
    "number": 9,
@@ -181,6 +251,31 @@
    "clue": {
     "text": "Excessively rigid sulphurous acid, as it were",
     "enumeration": "7"
+   },
+   "solution": "ASCETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excessively rigid",
+      "at": 0,
+      "meaning": "severe in self-discipline, like a hermit"
+     },
+     {
+      "text": "sulphurous acid, as it were",
+      "at": 18,
+      "meaning": "a chemist's pun, flagged by 'as it were': the acid of vinegar, acetic, with S, the symbol for sulphur, put into it"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemist describes a very stiff sort of acid from the laboratory shelf.",
+     "walkthrough": "Sulphurous acid is a real compound, but here it is only a different acid with some sulphur in it.",
+     "definitionFit": "A person of severe self-denial is over-strict, and a chemist could coin the same word for vinegar's acid with sulphur added."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sulphurous"
+    }
    }
   },
   {
@@ -194,6 +289,35 @@
    "clue": {
     "text": "French chemist whose method had a depressing effect on solvents",
     "enumeration": "6"
+   },
+   "solution": "RAOULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French chemist whose method had a depressing effect on solvents",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "French chemist whose method had a depressing effect on solvents",
+       "at": 0,
+       "note": "the depressing is physical: a dissolved substance lowers a liquid's freezing point, and this Frenchman's method uses that drop to find molecular weights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy Frenchman's way of working makes the liquids in his laboratory miserable.",
+     "walkthrough": "'Depressing' sounds like low spirits, but what goes down is the freezing point. The name has to be known from chemistry.",
+     "definitionFit": "François-Marie Raoult (1830-1901) found molecular weights by measuring how far a solute lowers the freezing point."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depressing"
+    }
    }
   },
   {
@@ -206,7 +330,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "CRAFTS"
   },
   {
    "number": 16,
@@ -219,6 +344,53 @@
    "clue": {
     "text": "When I dye I mix a brown pigment",
     "enumeration": "6"
+   },
+   "solution": "IMBRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When I dye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 11,
+       "gives": "I",
+       "note": "I is used as itself"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mix",
+         "at": 13,
+         "note": "to mix things is to stir them together, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a brown pigment",
+         "at": 17,
+         "gives": "UMBER",
+         "note": "umber is a natural brown earth used by painters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone colouring cloth explains how they prepare a brown shade.",
+     "walkthrough": "The definition is a verb: it names what the speaker is doing on these occasions.",
+     "definitionFit": "To imbrue is to stain or soak something, so it is what a dyer does to cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mix"
+    }
    }
   },
   {
@@ -232,6 +404,60 @@
    "clue": {
     "text": "A supernatural being caused a stir about radium's reaction",
     "enumeration": "5"
+   },
+   "solution": "ADARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A supernatural being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a stir",
+       "at": 28,
+       "gives": "ADO",
+       "note": "ado is fuss or commotion"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reaction",
+         "at": 50,
+         "note": "a reaction can be a movement in the opposite direction, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "radium's",
+         "at": 41,
+         "gives": "RA",
+         "note": "Ra is the chemical symbol for radium"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghostly presence makes people talk about the way radium behaves.",
+     "walkthrough": "The answer is a rare word from the folklore of the Solomon Islands in the Pacific.",
+     "definitionFit": "In Solomon Islands belief it is a malevolent sea spirit, one of the ghostly beings of Melanesia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reaction"
+    }
    }
   },
   {
@@ -245,6 +471,30 @@
    "clue": {
     "text": "Projection made of a variety of lignite",
     "enumeration": "5"
+   },
+   "solution": "JETTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Projection",
+      "at": 0,
+      "meaning": "a structure that sticks out, such as a pier running into the sea"
+     },
+     {
+      "text": "made of a variety of lignite",
+      "at": 11,
+      "meaning": "jet is a hard black form of lignite, and adding -ty as an adjective ending describes things made of it or like it"
+     }
+    ],
+    "explanation": {
+     "surface": "A model or map has been constructed out of brown coal.",
+     "walkthrough": "Lignite is a soft coal; its hard black variety is polished for jewellery, notably at Whitby in Yorkshire.",
+     "definitionFit": "A pier projects into the water, and the same spelling is an adjective from the black stone used in mourning jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Projection"
+    }
    }
   },
   {
@@ -258,6 +508,42 @@
    "clue": {
     "text": "Remote form of heavy water",
     "enumeration": "3"
+   },
+   "solution": "ODD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 7,
+       "note": "a form of something is another version of it, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heavy water",
+       "at": 15,
+       "gives": "DDO",
+       "note": "heavy water is D2O, two atoms of deuterium and one of oxygen, written out as D, D, O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distant relation of ordinary water is being described.",
+     "walkthrough": "The formula D2O has to be written out in full, with the 2 giving a second D.",
+     "definitionFit": "In phrases such as 'an odd corner' the word means out of the way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Remote"
+    }
    }
   },
   {
@@ -271,6 +557,49 @@
    "clue": {
     "text": "Star monkey with hydrogen ion concentration",
     "enumeration": "5"
+   },
+   "solution": "SAIPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means accompanied by, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "monkey",
+       "at": 5,
+       "gives": "SAI",
+       "note": "a sai is a capuchin monkey of South America"
+      },
+      {
+       "words": "hydrogen ion concentration",
+       "at": 17,
+       "gives": "PH",
+       "note": "pH is the scale that measures hydrogen ion concentration, or acidity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity ape turns out to have measurable acidity.",
+     "walkthrough": "'Star' looks like an adjective for a famous monkey, but it is a real one in the sky.",
+     "definitionFit": "Saiph is one of the bright stars in the constellation Orion, marking a knee or foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Star"
+    }
    }
   },
   {
@@ -284,6 +613,42 @@
    "clue": {
     "text": "She upset dilute acetic acid",
     "enumeration": "5"
+   },
+   "solution": "ELSIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 4,
+       "note": "to upset something is to knock it over, so the letters fall into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dilute acetic acid",
+       "at": 10,
+       "gives": "EISEL",
+       "note": "eisel is an old word for vinegar, which is weak acetic acid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless woman in the laboratory knocks over a bottle of weak acid.",
+     "walkthrough": "Eisel is the vinegar Hamlet mentions at Ophelia's grave ('Woo't drink up eisel?').",
+     "definitionFit": "It is a woman's given name, so 'she' can stand for its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -297,6 +662,30 @@
    "clue": {
     "text": "Dispute the term for a crystalline mineral",
     "enumeration": "4"
+   },
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispute",
+      "at": 0,
+      "meaning": "to argue or wrangle with someone, as if in a light boxing bout"
+     },
+     {
+      "text": "the term for a crystalline mineral",
+      "at": 8,
+      "meaning": "a general name for crystalline minerals that split easily, as in Iceland or fluor"
+     }
+    ],
+    "explanation": {
+     "surface": "Geologists are asked to argue over what a certain crystal should be called.",
+     "walkthrough": "It reads as one instruction to argue about a name; cut it after the first word and each part defines the answer.",
+     "definitionFit": "To spar is to argue or box lightly, and spar is also any easily split crystalline mineral such as calcite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dispute"
+    }
    }
   },
   {
@@ -309,7 +698,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "GAYLUSSAC"
   },
   {
    "number": 32,
@@ -322,6 +712,49 @@
    "clue": {
     "text": "The red resin distinguishes a clockwise French dramatist",
     "enumeration": "7"
+   },
+   "solution": "DRACINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The red resin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "distinguishes",
+       "at": 14,
+       "note": "to distinguish something is to mark it out, so the label is fixed to the front of the name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clockwise",
+       "at": 30,
+       "gives": "D",
+       "note": "d- (for dextro) marks a chemical that turns polarised light clockwise"
+      },
+      {
+       "words": "French dramatist",
+       "at": 40,
+       "gives": "RACINE",
+       "note": "Jean Racine was a 17th-century French writer of tragedies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coloured gum picks out a playwright who goes round like a clock.",
+     "walkthrough": "Chemists write d- before the name of a substance that rotates light to the right, so a dramatist gets the same label.",
+     "definitionFit": "Dracine is the red colouring matter of the resin called dragon's blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "clockwise"
+    }
    }
   },
   {
@@ -335,6 +768,35 @@
    "clue": {
     "text": "'Sodium; atomic number is 1000', he dictated",
     "enumeration": "6"
+   },
+   "solution": "HITLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'Sodium; atomic number is 1000', he dictated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'Sodium; atomic number is 1000', he dictated",
+       "at": 0,
+       "note": "put the quoted words into symbols, Na for sodium, Z for atomic number and M for 1000 round 'is', and they name the creed of the man who dictated it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemistry lecturer reads out an impossible fact for the class to write down.",
+     "walkthrough": "The quotation in symbols is Na, Z, is, M, which spells Nazism; 'dictated' means ruled as a dictator.",
+     "definitionFit": "Adolf Hitler was the German dictator who imposed Nazism, the word the symbols spell."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dictated"
+    }
    }
   },
   {
@@ -348,6 +810,40 @@
    "clue": {
     "text": "Red dyestuff suitable for a tartan tie",
     "enumeration": "7"
+   },
+   "solution": "ARNATTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red dyestuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tie",
+       "at": 35,
+       "note": "to tie something is to knot it up, so the letters are tangled into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tartan",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A red colouring would be just right for a piece of Highland neckwear.",
+     "walkthrough": "The tie is not neckwear: it is what is done to the two words before it.",
+     "definitionFit": "It is a variant spelling of annatto, the orange-red colouring from a tropical American seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -361,6 +857,30 @@
    "clue": {
     "text": "Like the fame of Achilles in play, his spiral is exhibited by pieces of quartz in a polariscope",
     "enumeration": "4"
+   },
+   "solution": "AIRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the fame of Achilles in play",
+      "at": 0,
+      "meaning": "in Shakespeare's Troilus and Cressida, Ulysses says that Achilles has his ear full of his light, insubstantial fame"
+     },
+     {
+      "text": "his spiral is exhibited by pieces of quartz in a polariscope",
+      "at": 35,
+      "meaning": "the spirals seen when two quartz plates are viewed in polarised light are named after a British Astronomer Royal"
+     }
+    ],
+    "explanation": {
+     "surface": "The hero's glory is compared to the pattern crystals make in an optical instrument.",
+     "walkthrough": "The play is Troilus and Cressida. The spiral belongs to a scientist, not to the Greek hero.",
+     "definitionFit": "Shakespeare's phrase is 'airy fame', and Sir George Airy gave his name to the spirals seen in quartz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    }
    }
   },
   {
@@ -374,6 +894,34 @@
    "clue": {
     "text": "This ball is a composition of wax and lampblack",
     "enumeration": "4"
+   },
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ball is a composition of wax and lampblack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This ball is a composition of wax and lampblack",
+       "at": 0,
+       "note": "a cobbler's black polishing lump has a two-part name, and 'this' stands for the part that goes before 'ball'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a plaything made of odd, sooty ingredients.",
+     "walkthrough": "The ball is no toy: cobblers used it to black the edges of shoes, and it is also used for brass rubbing.",
+     "definitionFit": "Heelball is the waxy black substance shoemakers use for polishing, so the answer completes its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -387,6 +935,48 @@
    "clue": {
     "text": "Dye forming another with a liquid allotrope of sulphur",
     "enumeration": "3"
+   },
+   "solution": "LIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "forming",
+       "at": 4,
+       "note": "forming says what is made once a piece is joined on, so that piece has to be taken off again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another",
+       "at": 12,
+       "gives": "LITMUS",
+       "note": "another dye: litmus, the lichen colouring used to test for acids"
+      },
+      {
+       "words": "a liquid allotrope of sulphur",
+       "at": 25,
+       "gives": "MUS",
+       "note": "mu-sulphur is the thick liquid form of the element: mu, then the symbol S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A colouring agent reacts with molten sulphur to make a second colouring agent.",
+     "walkthrough": "The clue tells you what the answer turns into when the sulphur is added, so work back from the longer dye.",
+     "definitionFit": "Lit is an old Scots and northern word for a colour or stain used on cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "another"
+    }
    }
   },
   {
@@ -399,7 +989,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BOHR"
   },
   {
    "number": 41,
@@ -411,7 +1002,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TWITCHELL"
   },
   {
    "number": 42,
@@ -424,6 +1016,30 @@
    "clue": {
     "text": "Counterfeit a radioactive element",
     "enumeration": "3"
+   },
+   "solution": "ACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counterfeit",
+      "at": 0,
+      "meaning": "to pretend or feign, as a performer does"
+     },
+     {
+      "text": "a radioactive element",
+      "at": 12,
+      "meaning": "an early shorthand for actinium, whose modern symbol is Ac"
+     }
+    ],
+    "explanation": {
+     "surface": "A forger turns out fake samples of something that glows.",
+     "walkthrough": "'Counterfeit' is a verb here. The second half needs the old three-letter shorthand for actinium, not the modern symbol.",
+     "definitionFit": "To act is to feign, and early papers on radioactivity shortened actinium to Act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Counterfeit"
+    }
    }
   },
   {
@@ -437,6 +1053,31 @@
    "clue": {
     "text": "Organic compound descriptive of the Boy Joseph",
     "enumeration": "3"
+   },
+   "solution": "FAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Organic compound",
+      "at": 0,
+      "meaning": "an ester of glycerol, such as those in butter or lard"
+     },
+     {
+      "text": "descriptive of the Boy Joseph",
+      "at": 17,
+      "meaning": "Joe, the sleepy servant lad in Dickens's Pickwick Papers, is known by this adjective and 'boy'"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemical name sums up the young dreamer of the Bible.",
+     "walkthrough": "The Bible's Joseph is a decoy: this one is Joe in The Pickwick Papers, forever eating and falling asleep.",
+     "definitionFit": "Fats are organic compounds, and Dickens's Joe is always called the fat boy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Joseph"
+    }
    }
   },
   {
@@ -450,6 +1091,56 @@
    "clue": {
     "text": "Variety of smalt; Scheele detailed preparation",
     "enumeration": "6"
+   },
+   "solution": "ESCHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Variety of smalt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "preparation",
+       "at": 35,
+       "note": "a preparation is something made up from ingredients, so the letters are worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "detailed",
+         "at": 26,
+         "note": "read as de-tailed, it means the tail, or last letter, has been cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scheele",
+         "at": 18
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Swedish chemist Scheele gave a thorough recipe for a blue pigment.",
+     "walkthrough": "'Detailed' looks like 'thorough'. Smalt is a blue glass ground up as a pigment.",
+     "definitionFit": "Eschel is a trade name for one of the grades of this powdered blue cobalt glass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "detailed"
+    }
    }
   },
   {
@@ -463,6 +1154,35 @@
    "clue": {
     "text": "This metal needs a kindly light",
     "enumeration": "4"
+   },
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This metal needs a kindly light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This metal needs a kindly light",
+       "at": 0,
+       "note": "a famous hymn by Cardinal Newman opens with this word, then 'kindly Light', though there it is a verb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensitive metal must be kept under gentle lamps.",
+     "walkthrough": "The hymn's first word is a request to be guided, spelt the same as the metal but said differently.",
+     "definitionFit": "The metal's name needs 'kindly Light' after it to complete the hymn 'Lead, kindly Light'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -476,6 +1196,51 @@
    "clue": {
     "text": "Explosive powder or metal upthrust",
     "enumeration": "5"
+   },
+   "solution": "NITRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explosive powder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "upthrust",
+       "at": 26,
+       "note": "upthrust means pushed upwards, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "or",
+         "at": 17
+        },
+        {
+         "words": "metal",
+         "at": 20,
+         "gives": "TIN",
+         "note": "tin is a common metal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is hurled into the air, either a blasting charge or a lump of metal.",
+     "walkthrough": "'Or' looks like a link offering a choice, but its two letters are needed.",
+     "definitionFit": "Nitro is short for nitroglycerine and for the smokeless powders made with nitrated compounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -488,7 +1253,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FRIEDEL"
   },
   {
    "number": 6,
@@ -501,6 +1267,42 @@
    "clue": {
     "text": "You can see by my feet that I'm a Science graduate",
     "enumeration": "5"
+   },
+   "solution": "IAMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You can see by my feet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 28,
+       "gives": "IAM",
+       "note": "I'm is written out in full as I am"
+      },
+      {
+       "words": "a Science graduate",
+       "at": 32,
+       "gives": "BS",
+       "note": "BS stands for Bachelor of Science"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's shoes or socks give away that they studied science.",
+     "walkthrough": "The feet are metrical: units of verse with one weak and one strong beat.",
+     "definitionFit": "Iambs are feet in poetry, so a line of verse shows them by its feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -514,6 +1316,31 @@
    "clue": {
     "text": "German chemist, who gave his name to an acid and played with an angel",
     "enumeration": "6"
+   },
+   "solution": "TOBIAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German chemist, who gave his name to an acid",
+      "at": 0,
+      "meaning": "an acid used in making dyes, an amino derivative of naphthalene, carries this man's name"
+     },
+     {
+      "text": "played with an angel",
+      "at": 49,
+      "meaning": "the Apocrypha tells of a young traveller accompanied by the angel Raphael; James Bridie's play of 1930 puts the pair on stage"
+     }
+    ],
+    "explanation": {
+     "surface": "A distinguished scientist spent his spare time in games with a heavenly being.",
+     "walkthrough": "'Played' points to the stage: the angel shares the title of a play by the Scottish dramatist James Bridie.",
+     "definitionFit": "Tobias acid is named after Georg Tobias, and Bridie wrote the play Tobias and the Angel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "played"
+    }
    }
   },
   {
@@ -527,6 +1354,35 @@
    "clue": {
     "text": "The plants contain briefly sulphur, phosphorus and iodine",
     "enumeration": "7"
+   },
+   "solution": "TURNIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The plants",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TURN I P S",
+     "parts": [
+      {
+       "words": "contain briefly sulphur, phosphorus and iodine",
+       "at": 11,
+       "note": "briefly means by chemical symbol, S, P and I; the word ends with those three back to front, and its opening letters are the instruction to go round"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist lists the chemical elements found for a short time in some greenery.",
+     "walkthrough": "The answer reads as an instruction to turn three letters, which gives the symbols in the clue's order.",
+     "definitionFit": "Turnips are root vegetables, so they are plants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -540,6 +1396,12 @@
    "clue": {
     "text": "Gold-silver fabric",
     "enumeration": "5"
+   },
+   "solution": "LUPPA",
+   "annotationWithheld": {
+    "why": "Gold-silver fabric (5): the clue is only a plain definition of LUPPA, a cloth with gold or silver thread; no wordplay and no second meaning found, and its third letter is unchecked",
+    "clue": "Gold-silver fabric",
+    "answer": "LUPPA"
    }
   },
   {
@@ -553,6 +1415,35 @@
    "clue": {
     "text": "Acid man?",
     "enumeration": "3"
+   },
+   "solution": "TEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acid man?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Acid man?",
+       "at": 0,
+       "note": "respace the first word as 'a CID' and he works for the Criminal Investigation Department, the plain-clothes branch of the British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sour fellow, or perhaps one who works with corrosive chemicals.",
+     "walkthrough": "In a puzzle full of chemistry 'acid' looks literal; split it after the first letter.",
+     "definitionFit": "A tec is a detective in old slang, and detectives belong to the CID."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Acid"
+    }
    }
   },
   {
@@ -566,6 +1457,42 @@
    "clue": {
     "text": "Arsenious acid. Bah! Rot!",
     "enumeration": "8"
+   },
+   "solution": "RATSBANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arsenious acid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bah",
+       "at": 16,
+       "gives": "RATS",
+       "note": "both are exclamations of annoyance or contempt"
+      },
+      {
+       "words": "Rot",
+       "at": 21,
+       "gives": "BANE",
+       "note": "bane can mean a destructive disease, and in particular the rot that attacks sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is thoroughly fed up with a chemical and says so.",
+     "walkthrough": "Both outbursts look like exclamations, but the second is a noun, a disease.",
+     "definitionFit": "White arsenic was the traditional rodent poison, and ratsbane was its everyday name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rot"
+    }
    }
   },
   {
@@ -578,7 +1505,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SODDY"
   },
   {
    "number": 17,
@@ -590,7 +1518,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "KJELDAHL"
   },
   {
    "number": 20,
@@ -603,6 +1532,59 @@
    "clue": {
     "text": "Crude borax, when metal meets rising resin",
     "enumeration": "6"
+   },
+   "solution": "TINCAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crude borax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 24,
+       "note": "meets means comes up against, so the two pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "metal",
+       "at": 18,
+       "gives": "TIN",
+       "note": "tin is a common metal"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 30,
+         "note": "rising means going up, so in a down entry the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "resin",
+         "at": 37,
+         "gives": "LAC",
+         "note": "lac is the resin left on trees by an insect, used to make shellac"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist gets a rough mineral when molten metal runs into swelling gum.",
+     "definitionFit": "Tincal is the name for borax in its raw state, as once brought from Tibet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -616,6 +1598,48 @@
    "clue": {
     "text": "Prophetic sign that a fabulous beast has lost its natural mineral",
     "enumeration": "6"
+   },
+   "solution": "MANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prophetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has lost",
+       "at": 37,
+       "note": "to have lost something is to be without it, so a run of letters goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fabulous beast",
+       "at": 20,
+       "gives": "MANTICORE",
+       "note": "the manticore is a legendary monster with a lion's body and a human head"
+      },
+      {
+       "words": "its natural mineral",
+       "at": 46,
+       "gives": "ORE",
+       "note": "ore is mineral as it is found in the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An omen warns that a mythical creature is missing a precious stone.",
+     "walkthrough": "'Prophetic sign' reads as a single phrase, but only the adjective defines the answer.",
+     "definitionFit": "Mantic means relating to divination, from the Greek for a seer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -632,6 +1656,49 @@
     "asPrinted": [
      "para-dihydroxybenzene?"
     ]
+   },
+   "solution": "QUINOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "para-dihydroxybenzene",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "besides",
+       "at": 4,
+       "note": "besides is read as beside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Who",
+       "at": 0,
+       "gives": "QUI",
+       "note": "qui is Latin and French for who"
+      },
+      {
+       "words": "Cromwell",
+       "at": 12,
+       "gives": "NOL",
+       "note": "Nol, short for Oliver, was a nickname of Oliver Cromwell, who ruled England as Lord Protector"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history question asks who else, apart from the Lord Protector, invented a chemical.",
+     "walkthrough": "It reads as a question, but 'who' is to be translated.",
+     "definitionFit": "Quinol, or hydroquinone, is a benzene ring with hydroxyl groups at opposite positions, used in developing photographs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Who"
+    }
    }
   },
   {
@@ -645,6 +1712,42 @@
    "clue": {
     "text": "Decision to uphold one of the four elements",
     "enumeration": "5"
+   },
+   "solution": "ARRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decision",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "uphold",
+       "at": 12,
+       "note": "to hold something up is to raise it, so in a down entry the letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the four elements",
+       "at": 19,
+       "gives": "TERRA",
+       "note": "terra is Latin for earth, which the ancients counted with air, fire and water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A court chooses to support one of the basic substances.",
+     "walkthrough": "The elements are the ancient four, not the chemist's, and this one is in Latin.",
+     "definitionFit": "An arret is a judgment of a French court or sovereign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uphold"
+    }
    }
   },
   {
@@ -657,7 +1760,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "STAHL"
   },
   {
    "number": 30,
@@ -670,6 +1774,12 @@
    "clue": {
     "text": "Elevated from cerium dioxide",
     "enumeration": "5"
+   },
+   "solution": "AERIC",
+   "annotationWithheld": {
+    "why": "Elevated from cerium dioxide (5): AERIC (elevated, airy) has the letters of CERIA (cerium dioxide) rearranged, but the clue prints no word that signals an anagram; 'from' alone is not one, and the fodder is a synonym",
+    "clue": "Elevated from cerium dioxide",
+    "answer": "AERIC"
    }
   },
   {
@@ -686,6 +1796,49 @@
     "asPrinted": [
      "havock"
     ]
+   },
+   "solution": "CRYPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you'd find this underground",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "were",
+       "at": 10,
+       "note": "were sets the two things side by side as equals, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "havock",
+       "at": 3,
+       "gives": "CRY",
+       "note": "'Cry havoc' is Mark Antony's phrase in Shakespeare's Julius Caesar, so the word calls up its verb"
+      },
+      {
+       "words": "platinum",
+       "at": 15,
+       "gives": "PT",
+       "note": "Pt is the chemical symbol for platinum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If destruction were a precious metal, miners would be digging for it.",
+     "walkthrough": "The old spelling 'havock' points to Shakespeare: 'Cry havoc, and let slip the dogs of war.'",
+     "definitionFit": "A crypt is a vault beneath a church, so it is below ground level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -699,6 +1852,41 @@
    "clue": {
     "text": "It's not difficult to consume gas",
     "enumeration": "4"
+   },
+   "solution": "EATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not difficult",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "consume",
+       "at": 22,
+       "gives": "EAT",
+       "note": "to consume food is to eat it"
+      },
+      {
+       "words": "gas",
+       "at": 30,
+       "gives": "H",
+       "note": "H is the chemical symbol for hydrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burning fuel at home is a simple matter.",
+     "walkthrough": "The answer is an old word, kept mainly in Scots and in poets such as Spenser.",
+     "definitionFit": "Eath is an archaic word for easy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consume"
+    }
    }
   },
   {
@@ -712,6 +1900,50 @@
    "clue": {
     "text": "The goddess of a non-non-poisonous juice",
     "enumeration": "4"
+   },
+   "solution": "HEBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "non",
+       "at": 17,
+       "pick": 1,
+       "note": "non means not, so the letters that follow it are not to be there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poisonous juice",
+       "at": 25,
+       "gives": "HEBENON",
+       "note": "in Hamlet the king is murdered with 'juice of cursed hebenon' poured in his ear"
+      },
+      {
+       "words": "non",
+       "at": 21,
+       "gives": "NON",
+       "note": "the second non gives its own three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity presides over a drink that is, by double negative, dangerous.",
+     "walkthrough": "The double negative is not a slip: the first 'non' cancels the second from the end of Shakespeare's poison.",
+     "definitionFit": "Hebe was the Greek goddess of youth and cupbearer to the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "non"
+    }
    }
   },
   {
@@ -725,6 +1957,42 @@
    "clue": {
     "text": "Bimetallic Italian silver",
     "enumeration": "4"
+   },
+   "solution": "LIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian silver",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bimetallic",
+       "at": 0,
+       "gives": "LI",
+       "note": "bimetallic means of two metals: this is the first, Li, the symbol for lithium"
+      },
+      {
+       "words": "Bimetallic",
+       "at": 0,
+       "gives": "RA",
+       "note": "the second metal is radium, whose symbol is Ra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of old Italian tableware is made from two metals.",
+     "walkthrough": "'Bimetallic' asks for two metals by their chemical symbols, and neither of them is silver.",
+     "definitionFit": "Silver here is money: the lira was Italy's currency and once a silver coin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "silver"
+    }
    }
   }
  ]
