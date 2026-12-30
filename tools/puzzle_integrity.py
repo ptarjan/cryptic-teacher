@@ -2397,9 +2397,12 @@ def figure_faults(puzzle):
             out.append(f"{name}: `at` is a box's alone")
         if figure["kind"] == "box":
             printed, wide = [text for text in rows[0] if text], (puzzle.get("dimensions") or {}).get("cols")
-            if len(rows) != 1 or "-" in rows[0] or len(printed) > 1 or "" not in rows[0] \
+            if len(rows) == 1 and 1 < len(printed) <= 3 and "-" not in printed and rows[0] == [part for text in printed for part in (text, "")]:
+                if "at" in figure or "name" in figure:
+                    out.append(f"{name}: the labels of a box divide it equally, with no place or heading of its own")
+            elif len(rows) != 1 or "-" in rows[0] or len(printed) > 1 or "" not in rows[0] \
                     or len(rows[0]) > 1 + len(printed) and not (printed and rows[0] == rows[0][::-1] and len(rows[0]) <= 7):
-                out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it")
+                out.append(f"{name}: a box is one row, room to write in on either side of the one thing printed in it, or after each of two or three labels")
             if "edges" in figure:
                 out.append(f"{name}: a box has no edges to name")
             if "at" in figure and (not printed or wide and figure["at"] >= wide):

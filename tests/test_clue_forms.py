@@ -62,7 +62,10 @@ for name, bad in (("a box cut in squares", {**BOX, "rows": [["", "", "Q"]]}), ("
                   ("a box with no room", {"kind": "box", "rows": [["Q"]]}), ("a place for no print", {"kind": "box", "rows": [[""]], "at": 1.5}),
                   ("a code with a box's place", {**CODE, "at": 1.5})):
     check(f"{name} is refused", figure_faults(bad) != [])
-for row in (["", "ROCK:"], ["", "", "by", "", ""]):
+for name, bad in (("a label with no room", ["Title:", "", "Setter:"]), ("a label after another", ["Title:", "Setter:", "", ""])):
+    check(f"{name} is refused", figure_faults({"kind": "box", "rows": [bad]}) != [])
+check("a place for labels is refused", figure_faults({"kind": "box", "rows": [["Title:", "", "Setter:", ""]], "at": 1}) != [])
+for row in (["", "ROCK:"], ["", "", "by", "", ""], ["Title:", "", "Setter:", ""]):
     check(f"a box that prints {row} passes", figure_faults({"kind": "box", "rows": [row]}) == [])
 check("a word in a code's square is refused", figure_faults({**CODE, "rows": [["ROCK:", *row[1:]] for row in CODE["rows"]]}) != [])
 check("two boxes are refused", "two boxes" in str(figure_faults(BOX, BOX)))

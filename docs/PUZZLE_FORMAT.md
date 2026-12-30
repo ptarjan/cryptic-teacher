@@ -1678,7 +1678,8 @@ tree.
   solver to write any number of characters in, the other string the letter or word the page prints there (`"ROCK:"`). As many lines to
   write on either side of it, three at most, are as many rooms: `["", "", "by", "", ""]`, typed `. . by . .` (Listener 4031). A heading the
   page prints in it, over blank room, is its `name` (`{"kind": "box", "name": "True Title", "rows": [[""]]}`, Listener 3969), typed `# box True Title` with
-  a line `.` under it. A page that prints no divisions has no
+  a line `.` under it. Two or three labels, each with room after it in an equal part of the box, are
+  `["Title:", "", "Setter:", ""]`, typed `Title: . Setter: .` (Listener 4003). A page that prints no divisions has no
   count and no letter places, and none is stored; `at` is only where the middle of the print stands on the paper, in squares of
   the grid from the box's left end, so that the app draws it there. A frame of separate squares is a `code`.
   `{"kind": "lines", "name": "Complete key-words", "rows": [["A", ""], ["B", ""]]}` is a box of its own with lines to write on, a row a

@@ -181,6 +181,10 @@ import { refreshGrid } from "./grid.js";
       (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "") + `</figure>`;
   }
 
+  // Room in box `f`, the `x`th thing of its row; `before` is the style of room that starts it.
+  const boxRoom = (f, x, named, before = "") => `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" ` +
+    `maxlength="${BOX_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="${esc(named)}"${x ? "" : before}>`;
+
   // The box under the grid. It shows no count of squares, as the page prints none: each empty item is room for any number
   // of characters (two side by side are two lines the page prints), and `at` puts the printed letter or word where it
   // stands on the paper.
@@ -188,6 +192,10 @@ import { refreshGrid } from "./grid.js";
   const tidyBox = (s) => String(s || "").toUpperCase().replace(/[\s!]/g, "").slice(0, BOX_MAX);
   function boxHTML(fig, f) {
     const row = fig.rows[0], at = row.findIndex(Boolean);
+    if (row.filter(Boolean).length > 1) {  // labels, each with its room in an equal part of the box
+      return `<div class="grid-box labelled" role="group" aria-label="Box under the grid">` + row.map((text, x) => (text
+        ? `<label class="box-part"><span class="box-label">${esc(text)}</span>` : boxRoom(f, x, row[x - 1].replace(/:$/, "")) + "</label>")).join("") + `</div>`;
+    }
     const wide = Math.max(1.2, 0.6 * (row[at] || "").length + 0.3); // of the print, in squares
     const before = fig.at && at === 1 ? ` style="flex: 0 0 calc(${100 * fig.at / S.P.dimensions.cols}% - var(--cellsize) * ${wide / 2})"` : "";
     const named = (x) => {
@@ -198,8 +206,7 @@ import { refreshGrid } from "./grid.js";
     return `<div class="grid-box${fig.name ? " headed" : ""}" role="group" aria-label="${esc(fig.name || "Box under the grid")}">` +
       (fig.name ? `<span class="box-head">${esc(fig.name)}</span>` : "") + row.map((text, x) => (text
       ? `<span class="box-print"${wide > 1.2 ? ` style="flex-basis: calc(var(--cellsize) * ${wide})"` : ""}>${esc(text)}</span>`
-      : `<input class="box-room${x ? "" : " first"}" data-square="${squareId(f, x, 0)}" maxlength="${BOX_MAX}" autocomplete="off" ` +
-        `autocapitalize="characters" spellcheck="false" aria-label="${esc(named(x))}"${x ? "" : before}>`)).join("") + `</div>`;
+      : boxRoom(f, x, named(x), before))).join("") + `</div>`;
   }
 
   // The figures the page prints inside its preamble, those after the same words in one row: [{ after, html }].

@@ -135,6 +135,11 @@ main(async () => {
     "the box under the grid has its print where the page has it, and room either side: " + box);
   check(element("figures-section").classList.contains("hidden") && figureKeys().join() === "figure1.0.0-offgrid,figure1.2.0-offgrid",
     "and nothing stands beside the grid for it");
+  element("grid").innerHTML = "";
+  open({ ...PUZZLE, figures: [{ kind: "box", rows: [["Title:", "", "Setter:", ""]] }] });
+  const labels = element("grid").innerHTML;
+  check((labels.match(/<label class="box-part"><span class="box-label">(Title|Setter):<\/span><input [^>]*aria-label="\1"[^>]*><\/label>/g) || []).length === 2
+    && figureKeys().join() === "figure1.1.0-offgrid,figure1.3.0-offgrid", "a box of two labels has room after each: " + labels);
   open({ ...PUZZLE, figures: undefined });
   check(element("figures-section").classList.contains("hidden") && !figureKeys().length, "a page with none shows nothing");
 });
