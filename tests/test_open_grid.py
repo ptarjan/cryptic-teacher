@@ -951,6 +951,28 @@ def test_a_points_answer_is_its_own_directions():
     assert any("at least twice" in why for why in open_grid.faults(thin))
 
 
+def test_a_points_line_counts_a_square_it_comes_back_to_once():
+    """Listener 1992: the page counts the squares a light occupies, and DAWDLE's four letters go in three."""
+    rows = ("ABCD", "FGHI", "JKLM", "OPQR")
+    lines = [([(x, y), ((x + dx) % 4, (y + dy) % 4)], more) for x in range(4) for y in range(4)
+             for dx, dy, more in ((1, 0, "E"), (0, 1, "S"))]
+    lines = [line for line in lines if (0, 0) not in line[0]] + [([(0, 0), (1, 0), (0, 0)], "EW")]
+    p = traced("points", lines, rows)
+    back = p["offGrid"][-1]
+    assert back["solution"] == "ABAEW"
+    assert "its path has 2 different squares, its clue counts 3" in open_grid.faults(p)[0]     # a count of letters
+    back["clue"]["enumeration"] = "2"
+    assert open_grid.faults(p) == []                    # its one line uses 0,0 twice
+    back["solution"] = "ABFEW"
+    assert "puts two letters in one square" in open_grid.faults(p)[0]
+    back["solution"] = "ABAE"
+    assert "no direction in it leads to 0,0" in open_grid.faults(p)[0]
+    back.update(solution="ABE", path="0,0 1,0")
+    assert "at least twice, and the lines do not use these so: [(0, 0)]" in open_grid.faults(p)[0]
+    p["offGrid"][0]["clue"]["enumeration"] = "3"        # a line that does not come back is counted as ever
+    assert "its path has 2 different squares, its clue counts 3" in open_grid.faults(p)[0]
+
+
 def laid(way, answer, at, size, label="2", count="0"):
     p = {"openGrid": {"way": way}, "dimensions": {"cols": size[0], "rows": size[1]}}
     return open_grid.layings(p, {"label": label, "solution": answer, "clue": {"enumeration": count}}, at)

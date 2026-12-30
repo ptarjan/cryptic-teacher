@@ -936,18 +936,18 @@ def chess_moves(puzzle, piece, at):
 def stated_path(puzzle, item, at):
     """(the squares of the line `item` as its `path` states them, the letters it enters there, None), or why they do not
     stand. `points` (Listener 1992): the answer's own N, E, S and W are its directions and are not entered, and the clue
-    counts the squares. `compass` (4217): the same letters, each point of the compass the way to the letters after it
+    counts the squares the line occupies, one it comes back to once. `compass` (4217): the same letters, each point of the compass the way to the letters after it
     (compass_ways). `mines` (3700) has its steps judged by mined()."""
     way, size, word = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), item["solution"]
     run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
     if way == "points":
         word = re.sub("[NESW]", "", word)
-        if len(word) != int(item["clue"]["enumeration"]):
-            return run, word, f"enters {len(word)} letters, its clue counts {item['clue']['enumeration']} squares"
     if way == "compass":
         word, _ = compass_ways(word)
     if len(run) != len(word) or not all(inside(sq, size) for sq in run):
         return run, word, f"its path has {len(run)} squares of the grid for the {len(word)} letters it enters"
+    if way == "points" and len(set(run)) != int(item["clue"]["enumeration"]):
+        return run, word, f"its path has {len(set(run))} different squares, its clue counts {item['clue']['enumeration']}"
     if at and at not in (run if way is None else run[:1]):
         return run, word, f"its path does not {'pass' if way is None else 'start at'} its number, {at[0]},{at[1]}"
     if (end := square_of(item, "ends")) and run[-1:] != [end]:
@@ -1462,9 +1462,10 @@ def crossed_faults(puzzle, letters):
     uses = Counter(sq for one in laid for sq in one)
     if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through):
         out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
-    if way in ("points", "mines") and (thin := sorted(sq for sq, ch in letters.items() if uses[sq] < 2 and (ch or way == "points"))):
-        out.append(f"openGrid: the page uses every square at least twice, and the lines do not use these so: {thin[:5]}")
     passed = Counter(sq for run, _, _ in told for sq in run)  # a line may come back to a square
+    if way == "mines" and (thin := sorted(sq for sq, ch in letters.items() if ch and uses[sq] < 2)) or (
+            way == "points" and (thin := sorted(sq for sq in letters if passed[sq] < 2))):
+        out.append(f"openGrid: the page uses every square at least twice, and the lines do not use these so: {thin[:5]}")
     if way == "chess" and (odd := sorted(sq for sq in letters if passed[sq] != 2)):
         out.append(f"openGrid: the page uses every square twice and only twice, and the lines do not use these so: {odd[:5]}")
     if way == "mines" and (once := sorted(sq for sq in mines if met[sq] < 2)):

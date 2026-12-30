@@ -216,7 +216,7 @@ OPEN_WAYS = {
              "square of the line's number.",
     "points": "A line's answer is given whole. Its letters N, E, S and W are not entered: they are the directions it takes from "
               "the square of its number, one or two together (S and E: south, east or south-east). The number its clue prints is "
-              "the squares it uses. Every square of the grid is used at least twice.",
+              "the squares it uses, one it comes back to counted once. Every square of the grid is used at least twice.",
     "path": "Each answer starts in the square of its number; how it goes on is for you to find.",
     "strips": "The board is of triangles, and its rows are the strips between its level lines, top to bottom. Each answer starts in "
               "the triangle of its number and goes from triangle to triangle over their sides, straight along one of the three "
