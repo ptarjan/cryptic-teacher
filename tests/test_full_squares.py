@@ -326,11 +326,11 @@ check("a granted reading leaves [] on an unsolved puzzle", read.get("fullSquares
 untouched = puzzle(agree)
 full_squares.carry(puzzle(agree), untouched)
 check("a puzzle without the key gains nothing", untouched == puzzle(agree))
-real = cloud_burn._at, cloud_burn._rel
+real = cloud_burn.gitio.blobs, cloud_burn._rel
 cloud_burn._rel = lambda pid, commit: pid
-cloud_burn._at = lambda commit, rel: copy.deepcopy(puzzle(first) if commit == "base" else read)
+cloud_burn.gitio.blobs = lambda specs, **_: [json.dumps(puzzle(first) if s.startswith("base:") else read).encode() for s in specs]
 check("a reading that opened the list is only a reading", cloud_burn.read_since("base", "listener-1"))
-cloud_burn._at, cloud_burn._rel = real
+cloud_burn.gitio.blobs, cloud_burn._rel = real
 real, errors = validate_committed.committed_top, []
 validate_committed.committed_top = lambda path: puzzle(**meant)
 validate_committed.check_hand_filed_unchanged(good, None, errors)

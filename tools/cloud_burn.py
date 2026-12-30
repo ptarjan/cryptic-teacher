@@ -1739,8 +1739,9 @@ def release_landed():
     for base in {base for p, base in waits.items() if seen.get(p) != base}:
         with contextlib.suppress(subprocess.CalledProcessError):
             here[base] = {Path(p).stem for p in git("diff-tree", "-r", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
-    # Git is asked before the lock is taken: it is two reads a puzzle, and with 200 waiting a pick stood at the lock for minutes.
-    came = {(p, base) for p, base in waits.items() if p in here.get(base, ()) and not read_since(base, p)}
+    # Git is asked before the lock is taken, and once for them all: with 200 waiting a pick stood at the lock for minutes.
+    moved = [(base, p) for p, base in waits.items() if p in here.get(base, ())]
+    came = {(p, base) for (base, p), read in zip(moved, read_since_many(moved), strict=True) if not read}
     with locked():
         waits = _landed_waits()
         for pid in [p for p, base in waits.items() if (p, base) in came or not holds(p, LANDED)]:
@@ -2048,10 +2049,27 @@ def file_readings(folder, pids):
 def read_since(base, pid):
     """Whether all that changed on `pid`'s file from `base` to HEAD is that its preamble has been read: then what a run
     wrote on it since `base` is still about this puzzle, and is judged by the reading that stands."""
+    return read_since_many([(base, pid)])[0]
+
+
+def read_since_many(pairs):
+    """read_since() of each (base, pid) of `pairs`, their files read by one git."""
+    rels = []
+    for _, pid in pairs:
+        try:
+            rels.append(_rel(pid, "HEAD"))
+        except UNREAD:
+            rels.append(None)
+    data = iter(gitio.blobs([f"{rev}:{rel}" for (base, _), rel in zip(pairs, rels, strict=True) if rel for rev in (base, "HEAD")],
+                            repo=REPO, timeout=300))
+    return [bool(rel) and _read_alone(next(data), next(data)) for rel in rels]
+
+
+def _read_alone(was, now):
+    """Whether a puzzle file's bytes `now` are `was`, None for no file, with nothing more than its preamble read."""
     try:
-        rel = _rel(pid, "HEAD")
-        was, now = _at(base, rel), _at("HEAD", rel)
-    except UNREAD:
+        was, now = json.loads(was), json.loads(now)
+    except (TypeError, ValueError):
         return False
     if now.get("fullSquares") == [] and "fullSquares" not in was:   # what a reading that grants it leaves (full_squares.carry)
         del now["fullSquares"]
