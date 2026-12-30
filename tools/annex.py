@@ -1,7 +1,9 @@
 """A second grid the page prints beside its numbered one, empty, with no number in it and no clue to its rows (`annex`,
 docs/PUZZLE_FORMAT.md), for words the solver works out: Listener 2283's "annex words".
 
-`annex` is its rectangle in the puzzle's grid and the name the page gives it. Its rows, top to bottom, are `unclued` lights, whose
+`annex` is its rectangle in the puzzle's grid and the name the page gives it, or a list of them where the page prints several
+(Listener 2592: a row above the diagram and one beneath), each with a name of its own. Art (`drawn`) may stand on the numbered grid, and
+reaches none of them. Its rows, top to bottom, are `unclued` lights, whose
 answers a fill gives as "1-unclued"; its columns are no lights. The numbered grid is judged as if the annex were not there
 (reconstruct_grid.grid_of has its squares black), so its lights and numbers are those of the same page without one.
 """
@@ -11,7 +13,7 @@ import groups
 
 KEY = "annex"
 #: What a page called "annex" is not: a grid with lights, squares or drawing of another kind, or one told by its parts.
-NOT_WITH = ("board", "openGrid", "numberedParts", "solid", "headLetters", "startHidden", "noClueList", "edgeLabels", "drawn", "finish")
+NOT_WITH = ("board", "openGrid", "numberedParts", "solid", "headLetters", "startHidden", "noClueList", "edgeLabels", "finish")
 #: The keys that hold a string or a list a row, a sign a square, with what stands for nothing in each.
 ROW_KEYS = {"bars": ".", "blank": ".", "dotted": ".", "dashedBars": ".", "unruled": ".", "squareLabels": ""}
 #: The keys that hold squares {x, y}.
@@ -24,16 +26,24 @@ def holds(annex, x, y):
     return annex["x"] <= x < annex["x"] + annex["cols"] and annex["y"] <= y < annex["y"] + annex["rows"]
 
 
+def each(puzzle):
+    """The puzzle's annexes: one, or the list of them."""
+    said = puzzle.get(KEY) or []
+    return said if isinstance(said, list) else [said]
+
+
+def area(a):
+    return {(x, y) for y in range(a["y"], a["y"] + a["rows"]) for x in range(a["x"], a["x"] + a["cols"])}
+
+
 def squares(puzzle):
-    """The squares (x, y) of the rectangle of the puzzle's `annex`, none where it has none."""
-    a = puzzle.get(KEY)
-    return {(x, y) for y in range(a["y"], a["y"] + a["rows"]) for x in range(a["x"], a["x"] + a["cols"])} if a else set()
+    """The squares (x, y) of the rectangles of the puzzle's `annex`, none where it has none."""
+    return set().union(*map(area, each(puzzle)))
 
 
-def lights(puzzle):
-    """[(unclued id, light)] of the annex's rows, top to bottom."""
-    a = puzzle.get(KEY)
-    return [(uid, light) for uid, light in groups.unclued(puzzle) if a and any(holds(a, x, y) for x, y in groups.cells(light))]
+def lights(puzzle, a):
+    """[(unclued id, light)] of the rows of the annex `a`, top to bottom."""
+    return [(uid, light) for uid, light in groups.unclued(puzzle) if any(holds(a, x, y) for x, y in groups.cells(light))]
 
 
 def without(puzzle, rows):
@@ -55,17 +65,28 @@ def beyond(puzzle, axis):
 
 
 def faults(puzzle):
-    """What is wrong with `annex`: a rectangle of the grid apart from the numbered one, with nothing printed in it, whose every row is
-    one `unclued` light, left to right, the rows in order. Any other square of it, and each square about it, is white paper (`blank`)."""
+    """What is wrong with `annex`: each is a rectangle of the grid apart from the numbered one and any other, with nothing printed in it,
+    whose every row is one `unclued` light, left to right, the rows in order. Any other square of it, and each square about it, is white
+    paper (`blank`). Several have a name each, and no art (`drawn`) reaches one."""
     if KEY not in puzzle:
         return []
-    a, size = puzzle[KEY], puzzle["dimensions"]
     if other := [key for key in NOT_WITH if key in puzzle]:
         return [f"annex goes with no {other[0]}"]
-    mine = squares(puzzle)
+    names = [a["name"] for a in each(puzzle)]
+    out = ["annex: two have one name"] if len(set(names)) != len(names) else []
+    for k, a in enumerate(each(puzzle)):
+        if any(area(a) & area(b) for b in each(puzzle)[:k]):
+            return [*out, "annex: two share a square"]
+        out += _faults_of(puzzle, a)
+    return out
+
+
+def _faults_of(puzzle, a):
+    import drawn_art
+    size, mine = puzzle["dimensions"], area(a)
     if any(x >= size["cols"] or y >= size["rows"] for x, y in mine):
         return ["annex is not in the grid"]
-    rows = [groups.cells(light) for _, light in lights(puzzle)]
+    rows = [groups.cells(light) for _, light in lights(puzzle, a)]
     lit, out = {at for row in rows for at in row}, []
     if [row[0][1] for row in rows] != list(range(a["y"], a["y"] + a["rows"])) or any(
             row != [(row[0][0] + k, row[0][1]) for k in range(len(row))] for row in rows) or not lit <= mine:
@@ -82,34 +103,45 @@ def faults(puzzle):
                or (puzzle.get("bars") or ["." * size["cols"]] * size["rows"])[y][x] != "."]
     if printed:
         out.append(f"annex: a number or a bar is printed at {printed[0]}, and its squares are empty")
+    for shape in puzzle.get("drawn") or ():
+        xs, ys = zip(*drawn_art.points_of(shape), strict=True)
+        if min(xs) < a["x"] + a["cols"] and max(xs) > a["x"] and min(ys) < a["y"] + a["rows"] and max(ys) > a["y"]:
+            out.append(f"annex: the art drawn on the page reaches {a['name']!r}")
+            break
     return out
 
 
 # ------------------------------------------------------------ as readers type it
 
-BESIDE = re.compile(r"beside: *(right|left|below) +(\d{1,2})", re.IGNORECASE)
+BESIDE = re.compile(r"beside: *(right|left|below|above) +(\d{1,2})", re.IGNORECASE)
 NAMED = re.compile(r"name: *(\S.*)", re.IGNORECASE)
 ROW = re.compile(r"[.#]{1,40}")
 
 
 def read(text):
-    """({"name", "side", "level", "rows"}, None) of a reader's <id>.annex, or (None, why)."""
-    out = {"name": NAME, "side": None, "level": 0, "rows": []}
+    """([{"name", "side", "level", "rows"}], None) of a reader's <id>.annex, or (None, why). A name or a place after the rows of one
+    grid begins the next."""
+    out = []
     for line in filter(None, map(str.strip, text.splitlines())):
-        if (m := NAMED.fullmatch(line)) and out["name"] == NAME:
-            out["name"] = " ".join(m[1].split())
-        elif (m := BESIDE.fullmatch(line)) and not out["side"]:
-            out["side"], out["level"] = m[1].lower(), int(m[2])
-        elif ROW.fullmatch(line):
-            out["rows"].append(line)
+        row, name, beside = ROW.fullmatch(line), NAMED.fullmatch(line), BESIDE.fullmatch(line)
+        if not out or not row and out[-1]["rows"]:
+            out.append({"name": NAME, "side": None, "level": 0, "rows": []})
+        one = out[-1]
+        if name and one["name"] == NAME:
+            one["name"] = " ".join(name[1].split())
+        elif beside and not one["side"]:
+            one["side"], one["level"] = beside[1].lower(), int(beside[2])
+        elif row:
+            one["rows"].append(line)
         else:
             return None, f"no line of an .annex file: {line[:60]!r}"
-    if not out["side"]:
-        return None, "it does not say where the grid stands (\"beside: right 0\")"
-    if not out["rows"] or len(set(map(len, out["rows"]))) != 1:
-        return None, "its rows are not all of one length"
-    if odd := [k for k, row in enumerate(out["rows"], 1) if not re.fullmatch(r"#*\.+#*", row)]:
-        return None, f"its row {odd[0]} is not one run of squares"
+    for one in out:
+        if not one["side"]:
+            return None, "it does not say where the grid stands (\"beside: right 0\")"
+        if not one["rows"] or len(set(map(len, one["rows"]))) != 1:
+            return None, "its rows are not all of one length"
+        if odd := [k for k, row in enumerate(one["rows"], 1) if not re.fullmatch(r"#*\.+#*", row)]:
+            return None, f"its row {odd[0]} is not one run of squares"
     return out, None
 
 
@@ -127,18 +159,30 @@ def typed(texts):
 
 
 def laid(puzzle, said):
-    """(`puzzle` with the annex the readers `said` (typed) beside its numbered grid, a line of white paper between, None), or (None, why)."""
+    """(`puzzle` with the annexes the readers `said` (typed) about its numbered grid, a line of white paper between, None), or (None, why)."""
     if other := [key for key in NOT_WITH if key in puzzle]:
         return None, f"held: .annex: no such grid is laid beside a page with {other[0]}"
+    out, at, size, placed = puzzle, (0, 0), puzzle["dimensions"], []    # `at`: where the numbered grid's first square now is
+    for one in said:
+        out, right, down, a = _beside(out, one, at, size)
+        at = at[0] + right, at[1] + down
+        placed = [*({**p, "x": p["x"] + right, "y": p["y"] + down} for p in placed), a]
+    out[KEY] = placed if len(placed) > 1 else placed[0]
+    return out, next((f"held: {why}" for why in faults(out)), None)
+
+
+def _beside(puzzle, said, at, main_size):
+    """(`puzzle` with one more empty grid, how far all else moved right and down, the grid's own rectangle)."""
     size, rows, level = puzzle["dimensions"], said["rows"], said["level"]
     high, wide = len(rows), len(rows[0])
-    down, right = (0, wide + 1) if said["side"] == "left" else (0, 0)       # how far the numbered grid moves
-    x, y = {"right": (size["cols"] + 1, level), "left": (0, level), "below": (level, size["rows"] + 1)}[said["side"]]
+    x, y = {"right": (main_size["cols"] + 1, level), "left": (-wide - 1, level), "below": (level, main_size["rows"] + 1), "above": (level, -high - 1)}[said["side"]]
+    right, down = max(0, -x - at[0]), max(0, -y - at[1])
+    x, y = x + at[0] + right, y + at[1] + down
     cols, tall = max(size["cols"] + right, x + wide), max(size["rows"] + down, y + high)
 
     def moved(at):
         return {**at, "x": at["x"] + right, "y": at["y"] + down}
-    out = {**puzzle, "dimensions": {"cols": cols, "rows": tall}, KEY: {"name": said["name"], "x": x, "y": y, "cols": wide, "rows": high}}
+    out = {**puzzle, "dimensions": {"cols": cols, "rows": tall}}
     main = {(u + right, v + down) for u in range(size["cols"]) for v in range(size["rows"])}
     lit = [[(x + u, y + v) for u, ch in enumerate(row) if ch == "."] for v, row in enumerate(rows)]
     for key, nothing in {**ROW_KEYS, "blank": "."}.items():
@@ -147,14 +191,17 @@ def laid(puzzle, said):
         was = puzzle.get(key) or [nothing * size["cols"]] * size["rows"]
         grown = [[was[v - down][u - right] if (u, v) in main else nothing for u in range(cols)] for v in range(tall)]
         if key == "blank":
-            white = main | {at for row in lit for at in row}
+            white = main | {square for row in lit for square in row}
             grown = [[ch if (u, v) in white else "o" for u, ch in enumerate(row)] for v, row in enumerate(grown)]
         out[key] = grown if key == "squareLabels" else ["".join(row) for row in grown]
     for key in SQUARE_KEYS:
         if key in puzzle:
-            out[key] = [moved(at) for at in puzzle[key]]
+            out[key] = [moved(square) for square in puzzle[key]]
+    if "drawn" in puzzle and (right or down):   # its places are in squares from the corner of the whole grid
+        out["drawn"] = [{"shapes": [{k: v for k, v in shape.items() if k != "layer"}], "at": [right, down], **({"layer": shape["layer"]} if "layer" in shape else {})}
+                        for shape in puzzle["drawn"]]
     out["entries"] = [{**e, "position": moved(e["position"]), **({"cells": [moved(c) for c in e["cells"]]} if "cells" in e else {})}
                       for e in puzzle["entries"]]
     out["unclued"] = [{**light, "cells": [moved(c) for c in light["cells"]]} for light in puzzle.get("unclued") or ()] + [
         {"cells": [{"x": u, "y": v} for u, v in row], "note": f"{said['name']}, row {k}"} for k, row in enumerate(lit, 1)]
-    return out, next((f"held: {why}" for why in faults(out)), None)
+    return out, right, down, {"name": said["name"], "x": x, "y": y, "cols": wide, "rows": high}

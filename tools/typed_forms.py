@@ -22,6 +22,7 @@ alike. In <id>.txt:
     A 14 [printed 13] the clue (5)   a number the page misprints: the light the clue fills, then the number printed
     ## running text            the clues are one text on the page, typed a clue a line in the page's order
     ## verse                   the same, set as verse: " / " where a line ends, " //" where an empty line follows
+    A 9 <DLM> the clue (5)     the letters printed between the number and the words that say what kind of clue it is, each named by the preamble
     the _Times_ (5)            words in italics
     = {(d + 1)/2}² (5)         curly brackets the page prints; {?} and {word?} are the reader's own, for what cannot be read
 
@@ -100,6 +101,8 @@ PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
 #: A clue line with the name the page gives its light, after our number for it or in its place.
 NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
+#: The letters a page prints between a clue's number and its words to say what kind of clue it is (`typeMark`).
+MARKED = re.compile(r"^([AD] (?:\d{1,2} )?\s*(?:\[[^\[\]]+\]\s*)?)<([A-Z]{1,4})>\s*(\S.*)$")
 #: A line of a closer look's <id>.marks.
 SEEN = re.compile(r"^([AD]) (\d{1,2}) (?:\[([^\[\]]+)\]|_([^_]+)_)$")
 #: A clue of a Through list, which goes under a number of ours after the last the page prints.
@@ -267,6 +270,9 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 groups = [[None, []], *(g for g in lists if g[1])]
             if "through" not in (groups[-1][0] or "").lower():
                 groups.append(["Through", []])
+        mark = MARKED.match(line)     # the kind of clue it is, before its words
+        if mark:
+            line = f"{mark[1]}{mark[3]}"
         if m := HALF_LINE.match(line):
             line = f"{m[1]} [{m[2]}] {m[3]}"
         if m := NAMED.match(line):
@@ -310,6 +316,8 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 said = plain_said[0]
                 line = f"{m[1]} {m[2]} {said}"
             found.update({(what, light): value for what, value in (("ends", ends), ("italics", italics)) if value})
+            if mark:
+                found["typeMark", light] = mark[2]
             words.setdefault(light, squashed(uncounted(said)))     # the entry's own clue is the first of two
             at_light[light].append(said)
             order.append(light)
@@ -774,8 +782,8 @@ def lay(puzzle, forms):
         if what == "printed":
             item["printedNumber"] = int(value)
             continue
-        if what == "coded":
-            item["clue"]["coded"] = value
+        if what in ("coded", "typeMark"):
+            item["clue"][what] = value
             continue
         text = item["clue"].get("text") or ""
         typed = forms["words"].get(where, ())

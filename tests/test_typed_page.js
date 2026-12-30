@@ -37,6 +37,11 @@ const PUZZLES = {
   tables: { id: "test-6", dimensions: { rows: 1, cols: 3 }, preamble: "Points A to E are told from lights _A_ to _E_ thus: and so on. * Found last.", bars: ["..."],
     preambleTable: [{ after: "_E_ thus:", boxed: true, rows: ["_x_", "_y_"].map((head) => [head, "11/18*", "12/19", "13/20", "14/21", "15/22", "16/23", "17/24"]) },
       { after: "and so on.", rows: [["P", "Q"], ["R", "S"]] }], entries: [light(1, "across", 0, 0, 3, { text: "One" })] },
+  // A row of empty squares above the grid and one beneath, art on the grid's black squares, and the kind of each clue.
+  annexes: { id: "test-7", dimensions: { rows: 7, cols: 5 }, blank: ["...oo", "ooooo", "...oo", "...oo", "...oo", "ooooo", "....."], bars: Array(7).fill("....."),
+    annex: [{ name: "Above", x: 0, y: 0, cols: 3, rows: 1 }, { name: "Beneath", x: 0, y: 6, cols: 5, rows: 1 }], drawn: [{ shapes: [{ circle: [1.5, 1.5, 0.3], fill: "paper" }], at: [0, 2] }],
+    unclued: [{ note: "Above, row 1", cells: [0, 1, 2].map((x) => ({ x, y: 0 })) }, { note: "Beneath, row 1", cells: [0, 1, 2, 3, 4].map((x) => ({ x, y: 6 })) }],
+    entries: [light(1, "across", 0, 2, 3, { text: "One", typeMark: "DLM" }), light(3, "across", 0, 4, 3, { text: "Three", typeMark: "PD" }), light(1, "down", 0, 2, 3, { text: "Down", typeMark: "PD" }), light(2, "down", 2, 2, 3, { text: "Two", typeMark: "PD" })] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -73,6 +78,13 @@ const LOOKS = {
     assert(got.boxes.length === 2 && got.boxes[0][3] <= got.boxes[1][1] && got.boxes.every((b) => b[0] >= 0 && b[2] <= width) && got.page <= width && got.size >= 11,
       says("both tables fit, one after the other: " + JSON.stringify(got)));
     assert(got.text.includes("11/18*") && got.text.trim().endsWith("* Found last.") && !got.text.includes("_"), says("asterisks are kept and no underscore shows: " + got.text));
+  },
+  async annexes(ev, says, width) {
+    const got = await ev(`({ above: box(at(2, 0)), top: box(at(0, 2)), foot: box(at(0, 4)), below: box(at(4, 6)), art: box(document.querySelector("#grid svg.drawn path, #grid svg.drawn-behind path")),
+      black: box(document.querySelectorAll("#grid .cell")[16]), clue: clue("1-across").innerText })`);
+    assert(got.above[3] < got.top[1] && got.below[1] > got.foot[3] && got.below[2] <= width, says("the rows stand clear above and beneath, on the page: " + JSON.stringify(got)));
+    assert(got.art.every((v, i) => (i < 2 ? v >= got.black[i] - 1 : v <= got.black[i] + 1)), says("the art stays on its black square: " + JSON.stringify(got)));
+    assert(/DLM\s+One/.test(got.clue), says("a clue's kind stands before it: " + got.clue));
   },
   async shared(ev, says) {
     const lit = await ev(`(async () => {

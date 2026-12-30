@@ -93,7 +93,9 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - Its rows, top to bottom, are `unclued` lights with a `note`, "Annex words, row 3"; a fill gives them as `"3-unclued"`, and a wrong or missing letter is told as in any unclued light.
     Its columns are no lights. A row may be shorter than the rest. Nothing else is in it, and a line of white paper (`blank`) stands between the two grids.
   - The numbered grid is what it would be with no annex: `reconstruct_grid.grid_of` leaves the annex out, so no number, count, crossing or share of checked squares changes. It goes with
-    none of `annex.NOT_WITH` (a `board`, `openGrid`, `numberedParts`, `edgeLabels`, `drawn` and the like).
+    none of `annex.NOT_WITH` (a `board`, `openGrid`, `numberedParts`, `edgeLabels` and the like), and with `drawn` where no shape reaches it.
+  - A page with several (Listener 2592: a row above the diagram and one beneath) has a list of them, each with its own name, and none shares a square with another.
+    In `<id>.annex` the next one begins at its own `name:` line, after the rows of the one before; `beside: above 1` is one over the grid, from that column.
   - Typed as `<id>.annex`, two readers alike: `name: Annex words` where the page heads it (else it is "Annex"), `beside: right 0` (`right` or `left` of the numbered grid, and the row of that, from 0,
     that its first row is level with; or `below`, and the column), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
     The filer judges the page without it, by whatever route its clues take, and lays it on last.

@@ -457,8 +457,8 @@
    "const": true
   },
   "annex": {
-   "description": "A second grid the page prints beside its numbered one, empty, with no number in it and no clue to its rows (Listener 2283): its rectangle, 0-based, and the name the page gives it. Its rows, top to bottom, are `unclued` lights whose words the solver works out; its columns are no lights. White paper (`blank`) stands between the two (tools/annex.py).",
-   "type": "object",
+   "description": "A second grid the page prints beside its numbered one, empty, with no number in it and no clue to its rows (Listener 2283): its rectangle, 0-based, and the name the page gives it. Its rows, top to bottom, are `unclued` lights whose words the solver works out; its columns are no lights. White paper (`blank`) stands between the two (tools/annex.py). A page with several has a list of them, each with its own name (Listener 2592).",
+   "type": ["object", "array"],
    "required": ["name", "x", "y", "cols", "rows"],
    "additionalProperties": false,
    "properties": {
@@ -467,6 +467,19 @@
     "y": {"type": "integer", "minimum": 0},
     "cols": {"type": "integer", "minimum": 1},
     "rows": {"type": "integer", "minimum": 1}
+   },
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": ["name", "x", "y", "cols", "rows"],
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type": "string", "minLength": 1},
+     "x": {"type": "integer", "minimum": 0},
+     "y": {"type": "integer", "minimum": 0},
+     "cols": {"type": "integer", "minimum": 1},
+     "rows": {"type": "integer", "minimum": 1}
+    }
    }
   },
   "numberedParts": {
