@@ -82,7 +82,8 @@ import {
 
   // What the steps of one clue's ladder share: the clue's facts, and `steps`, the rungs built so far.
   // A later step reads and marks the earlier ones there, so the steps are built in ladderSteps' order.
-  function ladderContext(ann, clue) {
+  function ladderContext(ann, printed) {
+    const clue = ann.clueReads ? ann.clueReads.text : printed;
     const t = ann.type || [];
     const isDD = t.includes("double_definition");
     const isCD = t.includes("cryptic_definition");
@@ -97,11 +98,15 @@ import {
     const wholeAt = ann.wordplaySource && ann.wordplaySource === ann.definitionSource
       ? ann.wordplaySource.replace("-across", "A").replace("-down", "D") : "";
     const wholeNote = (cls) => `<p class="${cls}">The clue for this answer is printed at ${esc(wholeAt)}: “${escClue(ann.wordplayClue || "")}” (one of the clues the preamble says are wrongly numbered).</p>`;
-    const srcNote = wholeAt ? wholeNote("wp-source") : ann.wordplaySource
+    // The clue is solved from other words than are printed (`reads`): say how they come of the print, and what they are.
+    const readsNote = (cls) => `<p class="${cls}">${ann.clueReads.tailAt
+      ? `The second part of this clue is printed at ${esc(ann.clueReads.tailAt.replace("-across", "A").replace("-down", "D"))}. Put together, the clue is`
+      : `This clue is printed in code. With the code word ${esc(S.P.clueCode || "")} it reads`}: “${escClue(ann.clueReads.text)}”</p>`;
+    const srcNote = ann.clueReads ? readsNote("wp-source") : wholeAt ? wholeNote("wp-source") : ann.wordplaySource
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";
     // The mirror: the definition is printed in another entry's clue, and this clue's own words are the wordplay.
-    const defNote = wholeAt ? wholeNote("def-source") : ann.definitionSource
+    const defNote = ann.clueReads ? readsNote("def-source") : wholeAt ? wholeNote("def-source") : ann.definitionSource
       ? `<p class="def-source">The definition for this answer is printed in the clue of ${esc(ann.definitionSource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.definitionClue || "")}” (the preamble puts a definition in another clue).</p>`
       : "";
     return { ann, clue, t, isDD, isCD, isLit, isPic, inds, defs, blocks, wclue, wholeAt, srcNote, defNote,
@@ -139,7 +144,12 @@ import {
   }
 
   // What the definition rung says, or null for a clue that has no such rung.
-  function definitionHTML({ ann, clue, isDD, isCD, isLit, isPic, defs, wholeAt, defNote }) {
+  function definitionHTML(ctx) {
+    if (!ctx.ann.clueReads) return definitionWords(ctx);
+    const html = definitionWords(ctx);
+    return html === null ? null : ctx.defNote + html;
+  }
+  function definitionWords({ ann, clue, isDD, isCD, isLit, isPic, defs, wholeAt, defNote }) {
     // For a double definition the news is where the clue splits, not that there are two: the family rung says that.
     if (ann.definitionSource && defs.length) {
       // The words are another clue's: tell where and which, rather than light this clue.

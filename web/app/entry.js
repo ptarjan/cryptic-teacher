@@ -85,6 +85,9 @@ import { wholeWord } from "./blocks.js";
     const h = holderOf(e);
     let ann = h.annotation || blogAnn(h);
     if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
+    // A clue printed in code or in two places (`reads`): every word the hints quote is of what it reads as.
+    const reads = ann && h.clue && h.clue.reads;
+    if (reads) return { ...ann, clueReads: reads, wordplayClue: reads.text, definitionClue: reads.text };
     // A preamble that swaps wordplay between clues: the wordplay is quoted from another entry's clue.
     const src = ann && h.wordplaySource ? S.byId[h.wordplaySource] : null;
     // Both sources one entry: the whole clue is printed there.

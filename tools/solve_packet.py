@@ -21,6 +21,7 @@ import clues_only
 import full_squares
 import open_grid
 import paper_notes
+import preamble_grants
 import groups
 import known_grids
 import puzzle_paths
@@ -60,6 +61,10 @@ def preamble_lines(puzzle):
     if text := (puzzle.get("preamble") or "").strip():
         out += ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
                 "and answers work):", text, ""]
+    if any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []):
+        out += ['The preamble says clues are not solved as printed. In the fill give each such answer "reads", the whole clue '
+                'put right, which its definition then quotes; for a code, also "clueCode": "WORD" beside the entries. The '
+                "check holds each to what the page prints, letter for letter.", ""]
     if note := puzzle.get("paperErrorNote"):
         out += [f"NOTE ({paper_notes.IS}):", note, ""]
     return out

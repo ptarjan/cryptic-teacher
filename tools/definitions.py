@@ -749,8 +749,8 @@ def set_clue_text(holder, text, label=""):
     placed = None
     carried = []
     try:
-        if whole := bool(isinstance(ann, dict) and annotation.whole_source(holder)):
-            pass    # none of its annotation quotes this text: the whole clue is printed at another number
+        if whole := bool(isinstance(ann, dict) and (annotation.whole_source(holder) or annotation.reads_otherwise(holder))):
+            pass    # none of its annotation quotes this text: it is solved from other words (annotation.as_read)
         elif (isinstance(ann, dict) and isinstance(ann.get("definitions"), list) and not holder.get("definitionSource")
                 and all(isinstance(d, dict) for d in ann["definitions"]) and text.strip()):
             placed = place(ann["definitions"], text)
@@ -877,6 +877,8 @@ def carry_changed_texts(old, puzzle):
         h = was.get(entry_id(e))
         if h is not None and (sid := annotation.whole_source(e)) and sid == annotation.whole_source(h) \
                 and all(sid in held for held in ids):
+            e, h = annotation.as_read(e, puzzle), annotation.as_read(h, old)
+        elif h is not None and annotation.reads_otherwise(e) and annotation.reads_otherwise(h):
             e, h = annotation.as_read(e, puzzle), annotation.as_read(h, old)
         text = (e.get("clue") or {}).get("text")
         if (h is None or not isinstance(e.get("annotation"), dict) or not isinstance(text, str)

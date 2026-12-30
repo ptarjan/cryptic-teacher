@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# A clue that is not solved from the words printed at its number (`clue.reads`): in code (Listener 1503) or with its
+# second part printed at another number (Listener 779). The print proves each reading, only a preamble read as saying so
+# (`clueReads`) lets it stand, and the hints quote what the clue reads as while `text` stays as printed.
+import copy
+
+import _path  # puts tools/ on sys.path
+import annotate_check
+import annotation
+import apply_solution
+import clue_reads
+import definitions
+import preamble_grants
+import puzzle_integrity
+import puzzle_tags
+import solve_packet
+from _check import want_got_args as check, fails
+
+EXAMPLE = "Kate takes a liberty just like her"
+check("the page's own example is what the code makes", "AEESHEATLRTLYIAIJKTSRTEKKBUE", clue_reads.encoded(EXAMPLE, "WARDEN"))
+check("equal letters of the code word are read from the left", "ACBD", clue_reads.encoded("ABCD", "NN"))
+
+
+def entry(n, text, solution, reads=None, tail=None, way="across"):
+    clue = {"text": text, "enumeration": str(len(solution))}
+    if reads:
+        clue["reads"] = {"text": reads, **({"tailAt": tail} if tail else {})}
+    return {"number": n, "direction": way, "position": {"x": 0, "y": n}, "length": len(solution), "clue": clue,
+            "solution": solution}
+
+
+def puzzle(entries, words="The clues are not as printed", **top):
+    return {"id": "listener-1", "preamble": "The clues are not as printed.", "dimensions": {"cols": 9, "rows": 9},
+            "preambleGrants": [{"grants": ["clueReads"], "words": words}], "entries": entries, **top}
+
+
+CODED = puzzle([entry(1, "AEESH EATLR TLYIA IJKTS RTEKK BUE", "SHREWISH", EXAMPLE), entry(2, "Dance", "HULA")], clueCode="WARDEN")
+CUT = puzzle([entry(1, "Old birch", "AAA", "Old man", "2-across"), entry(2, "Blue man", "BBB", "Blue cap", "3-across"),
+              entry(3, "Silver cap", "CCC", "Silver birch", "1-across"), entry(4, "Medes", "OLLA", "Medley", "5-across"),
+              entry(5, "Roley", "OVA", "Roes", "4-across"), entry(6, "Tight party", "TAUT")])
+
+
+def said(held, change=None):
+    p = copy.deepcopy(held)
+    if change:
+        change(p, p["entries"])
+    return "; ".join(f"{i}: {why}" for i, why in clue_reads.problems(p))
+
+
+def reads(n, **to):
+    return lambda p, e: e[n]["clue"]["reads"].update(to)
+
+
+check("a decoded clue stands", "", said(CODED))
+check("halves that make a round stand, a cut inside a word too", "", said(CUT))
+for what, held, change, want in (
+        ("a clue decoded a letter wrong", CODED, reads(0, text=EXAMPLE.replace("Kate", "Cate")), "and the page prints"),
+        ("another code word", CODED, lambda p, e: p.update(clueCode="GARDEN"), "and the page prints"),
+        ("a reading with no code word", CODED, lambda p, e: p.pop("clueCode"), "neither the puzzle's clueCode"),
+        ("a code word nothing is read by", CODED, lambda p, e: e[0]["clue"].pop("reads"), "but no clue `reads` out of it"),
+        ("a preamble that says no such thing", CODED, lambda p, e: p.update(preambleGrants=[]), "as read in preambleGrants"),
+        ("a half that is not at that number", CUT, reads(0, tailAt="3-across"), "is not the start of"),
+        ("a clue's own number", CUT, reads(0, tailAt="1-across"), "is not another clue of its list"),
+        ("a number in the other list", CUT, lambda p, e: e[1].update(direction="down"), "is not another clue of its list"),
+        ("one half used twice", CUT, reads(1, text="Blue man", tailAt="2-across"), "is not another clue"),
+        ("a half taken from a clue that keeps it", CUT, lambda p, e: e[1]["clue"].pop("reads"), "as if it kept it"),
+        ("words of the print left over", CUT, reads(2, text="Silver irch"), "not all that is printed"),
+        ("a line with no light", CUT, lambda p, e: p.update(offGrid=[{"clue": {"text": "a", "reads": {"text": "b"}}}]), "only for")):
+    got = said(held, change)
+    check(f"refused: {what}", True, want in got or got)
+
+flags = []
+puzzle_integrity.check_clue_sources({**CODED, "preambleGrants": []}, flags)
+check("the write gate asks", ["SWAPPED"], [f[0] for f in flags])
+
+# The hints quote what the clue reads as; the file keeps the print.
+one = CODED["entries"][0]
+check("the clue as it is solved", {"text": EXAMPLE, "enumeration": "8"}, annotation.as_read(one, CODED)["clue"])
+check("the whole puzzle read so", [EXAMPLE, "Dance"], [e["clue"]["text"] for e in annotation.puzzle_as_read(CODED)["entries"]])
+check("a clue with none is itself", True, annotation.as_read(CODED["entries"][1], CODED) is CODED["entries"][1])
+hint = annotation.from_model({"def": "just like her", "wp": "cd([just like her])", "notes": {"just like her": "a Kate"}}, one, CODED)
+check("a definition's place is in the reading", [{"text": "just like her", "at": EXAMPLE.index("just")}],
+      [{k: d[k] for k in ("text", "at")} for d in hint["definitions"]])
+held = {**one, "annotation": hint}
+moved = copy.deepcopy(held)
+definitions.set_clue_text(moved, "AEESH EATLR TLYIA IJKTS RTEKK BU")
+check("a mended print leaves the hint alone", hint, moved["annotation"])
+check("the hint draws on the grant", {"clueReads"}, preamble_grants.used(CODED, held))
+check("a hint run is shown the reading", True, annotate_check.view_line(one, {}).endswith(f"| {EXAMPLE} (8)"))
+
+# A fill gives the readings; the number of a second half is worked out.
+blank = copy.deepcopy(CUT)
+for e in blank["entries"]:
+    e["clue"].pop("reads", None)
+fill = {f"{e['number']}-across": {"answer": e["solution"], **({"reads": e["clue"]["reads"]["text"]} if "reads" in e["clue"] else {})}
+        for e in CUT["entries"]}
+check("every half is found", [], clue_reads.filed(blank, fill))
+check("... at its number", CUT["entries"], blank["entries"])
+two = copy.deepcopy(CUT)
+two["entries"][5]["clue"]["text"] = "Tight man"
+two["entries"][0]["clue"].pop("reads")
+check("a half printed twice is asked about", True, "say which" in clue_reads.filed(two, {"1-across": {"reads": "Old man"}})[0])
+coded = copy.deepcopy(CODED)
+del coded["clueCode"], coded["entries"][0]["clue"]["reads"]
+given = {"clueCode": "warden", "1-across": {"answer": "SHREWISH", "reads": EXAMPLE, "definition": "just like her"},
+         "2-across": {"answer": "HULA", "definition": "Dance"}}
+check("a code word is filed", ([], "WARDEN"), (clue_reads.filed(coded, given), coded["clueCode"]))
+check("... and the fill holds entries alone", {"1-across", "2-across"}, set(given))
+answers, defs = apply_solution.split_fill(given)
+check("the definition is words of the reading", [], apply_solution.check_definitions(annotation.puzzle_as_read(coded), defs, answers=answers))
+check("... never of the print", 1, len(apply_solution.check_definitions(coded, defs, answers=answers)))
+
+check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
+check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
+
+if fails:
+    raise SystemExit(len(fails))
+print("all clue reading checks passed")

@@ -202,6 +202,7 @@ from pathlib import Path
 
 import annotation
 import boilerplate
+import clue_reads
 import clue_text
 import count_leak
 import cryptic_epoch
@@ -2324,7 +2325,8 @@ def check_wordplay_sources(puzzle, flags):
 def check_clue_sources(puzzle, flags):
     """Entries whose whole clue is printed at another number (a `wordplaySource` and a `definitionSource` naming one
     entry): preamble_grants.clue_source_problems, the rule the validator holds a hint to as well."""
-    flags += [("SWAPPED", puzzle.get("id"), f"{i}: {why}") for i, why in preamble_grants.clue_source_problems(puzzle)]
+    flags += [("SWAPPED", puzzle.get("id"), f"{i}: {why}")
+              for i, why in preamble_grants.clue_source_problems(puzzle) + clue_reads.problems(puzzle)]
 
 
 def check_definition_sources(puzzle, flags):

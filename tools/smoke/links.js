@@ -684,20 +684,22 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // wordplayQuoted). Here only the definition may be lit: a word of the quoted wordplay that
       // this clue happens to contain ("in" inside "requiring") is not marked. Where the bought
       // indicator is shown is checked when its rung is taken (below).
-      if (e.wordplaySource) {
+      // So with a clue printed in code or in two places (`reads`): its hints quote what it reads as.
+      const elsewhere = (key) => e[key] ? `in ${e[key]}'s clue` : e.clue.reads ? "from what the clue reads as" : "";
+      if (elsewhere("wordplaySource")) {
         for (const cls of ["ind", "link", "blk"])
           assert(!(covered[cls] && covered[cls].size),
-            `${id} ${entryId(e)}: the wordplay is quoted from ${e.wordplaySource}'s clue, but ` +
+            `${id} ${entryId(e)}: the wordplay is quoted ${elsewhere("wordplaySource")}, but ` +
             `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
       }
       // The mirror (definitionSource): the definition's words are another clue's, so none is lit in this one.
-      if (e.definitionSource) {
+      if (elsewhere("definitionSource")) {
         for (const cls of ["def", "def2"])
           assert(!(covered[cls] && covered[cls].size),
-            `${id} ${entryId(e)}: the definition is printed in ${e.definitionSource}'s clue, but ` +
+            `${id} ${entryId(e)}: the definition is quoted ${elsewhere("definitionSource")}, but ` +
             `${cls} marks are lit in this clue: ` + registry["hint-clue"].innerHTML);
       }
-      for (const [k, { text: frag }] of e.wordplaySource ? [] : (ann.indicators || []).entries()) {
+      for (const [k, { text: frag }] of elsewhere("wordplaySource") ? [] : (ann.indicators || []).entries()) {
         if (!clueText(e).includes(frag)) continue;
         // An indicator is short and specific, so shortest-first guarantees it
         // wins any overlap outright: it must appear whole, in its own colour,
@@ -712,7 +714,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // The definition may legitimately be interrupted — an &lit's indicator sits
       // inside it — so what is required of it is that none of it goes unmarked.
       // One printed in another clue (definitionSource) has its `at` there, and nothing of it to light here.
-      const d0 = e.definitionSource ? null : (ann.definitions || [])[0];
+      const d0 = elsewhere("definitionSource") ? null : (ann.definitions || [])[0];
       const def = d0 && d0.text;
       const defAt = d0 ? cpToIdx(clueText(e), d0.at) : -1;
       assert(!d0 || clueText(e).slice(defAt, defAt + def.length) === def,
@@ -903,7 +905,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
             `${s.id} ${entryId(s.e)}: a second tap closes the rule again`);
         }
         // A swapped clue also says where its indicators' words are printed (ladder.js srcNote).
-        const rest = (s.e.wordplaySource ? rung.replace(/<p class="wp-source">[\s\S]*?<\/p>/, "") : rung)
+        const rest = (s.e.wordplaySource || s.e.clue.reads ? rung.replace(/<p class="wp-source">[\s\S]*?<\/p>/, "") : rung)
           .replace(/<span class="step-label">[^<]*<\/span>/, "")
           .replace(/<ul class="ind-notes">[\s\S]*?<\/ul>/, "").trim();
         assert(!rest, `${s.id} ${entryId(s.e)}: every indicator has an operation, so the rung ` +

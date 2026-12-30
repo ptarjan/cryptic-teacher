@@ -72,6 +72,8 @@ from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
+import annotation
+import clue_reads
 import clue_text
 import clues_only
 import corroborate
@@ -1912,6 +1914,7 @@ def main():
     unsounded = {eid: v["notSound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSound")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
+    unread = clue_reads.filed(puzzle, fill)
     judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
@@ -1932,6 +1935,10 @@ def main():
     squares, unproved = find_squares(puzzle, fill, defs, froms)
     if squares:
         puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares
+    # A clue printed in code or in two places is judged by what it reads as, once the print proves the reading.
+    unlaid = unread + [f"{eid}: {why}" for eid, why in clue_reads.problems(puzzle)] + unlaid
+    if judged is puzzle:
+        judged = annotation.puzzle_as_read(puzzle)
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,

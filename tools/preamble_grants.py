@@ -34,6 +34,9 @@ PARTNER_CLUE = "partnerClue"
 #: "All clues to words of six and seven letters are wrongly numbered" (Listener 1470, 1591, 1694): the whole clue of a
 #: covered entry is printed at another covered entry's number, which its annotation names (annotation.whole_source).
 CLUE_ELSEWHERE = "clueElsewhere"
+#: "All Down clues are encoded" (Listener 1503), "taken the tail-pieces out of the galley, and replaced ... in different
+#: positions" (Listener 779): a covered clue is not solved from the words printed at its number (tools/clue_reads.py).
+CLUE_READS = "clueReads"
 #: "Figures must be substituted for any of the following Roman numerals" (Listener 1313): a covered entry may be altered
 #: by a `numeral` step, its Roman numerals written as figures.
 NUMERALS_AS_FIGURES = "numeralsAsFigures"
@@ -261,6 +264,7 @@ def _device_kinds(node, granted_ops):
 
 def used(puzzle, entry):
     """The grants `entry`'s stored hint and alteration draw on."""
+    import clue_reads
     ann = entry.get("annotation") or {}
     ops = {k for g in of_entry(puzzle, entry_id(entry)) for k in g["grants"]}
     out = {k for tree in [ann.get("wordplay"), *(ann.get("alsoWordplay") or [])] for k in _device_kinds(tree, ops)}
@@ -276,7 +280,9 @@ def used(puzzle, entry):
         out.add(CLUE_ELSEWHERE)
     out |= {STEP_GRANTS[step["op"]] for step in (entry.get("alteration") or {}).get("steps") or []
             if step.get("op") in STEP_GRANTS}
-    clue = (entry.get("clue") or {}).get("text") or ""
+    if "reads" in (entry.get("clue") or {}):
+        out.add(CLUE_READS)
+    clue = clue_reads.text_of(entry)
     if any(re.search(r"\w", clue[:d["at"]]) and re.search(r"\w", clue[d["at"] + len(d["text"]):])
            for d in ann.get("definitions") or [] if "at" in d):
         out.add(DEFINITION_ANYWHERE)

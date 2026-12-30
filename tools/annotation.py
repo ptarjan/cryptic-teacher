@@ -9,6 +9,7 @@ import unicodedata
 
 import style_profile
 import az_letters
+import clue_reads
 import wordplay
 from groups import entry_id
 
@@ -93,14 +94,20 @@ def whole_source(entry, ann=None):
     return sid if sid and sid == held.get("definitionSource") else None
 
 
+def reads_otherwise(entry):
+    """Whether `entry`'s clue is solved from other words than its number prints: `clue.reads`."""
+    return clue_reads.KEY in ((entry or {}).get("clue") or {})
+
+
 def as_read(entry, puzzle, ann=None):
     """`entry` with the clue it is solved from: when its whole clue is printed at another entry's number
     (whole_source), a copy holding that entry's printed `clue` and neither source field, so whoever reads the
     clue against the annotation reads an ordinary entry; else `entry` itself. The stored clue stays as printed.
-    Raises wordplay.WordplayError for a source the puzzle does not hold."""
+    So too for a clue printed in code or in two places (`clue.reads`, tools/clue_reads.py): the copy's clue is what it
+    reads as. Raises wordplay.WordplayError for a source the puzzle does not hold."""
     sid = whole_source(entry, ann)
     if not sid:
-        return entry
+        return {**entry, "clue": clue_reads.clue_of(entry)} if reads_otherwise(entry) else entry
     return _with_clue_of(entry, source_entry({"wordplaySource": sid}, puzzle))
 
 
@@ -115,10 +122,11 @@ def puzzle_as_read(puzzle):
     the puzzle does not hold is left, for the check that names it (preamble_grants.clue_source_problems), so nothing
     here raises: the integrity rows' code reaches no wordplay definition through it (tests/test_view_digest.py)."""
     entries = puzzle.get("entries") or []
-    if not any(whole_source(e) for e in entries):
+    if not any(whole_source(e) or reads_otherwise(e) for e in entries):
         return puzzle
     ids = {entry_id(e): e for e in entries}
-    return {**puzzle, "entries": [_with_clue_of(e, ids[s]) if (s := whole_source(e)) in ids else e for e in entries]}
+    return {**puzzle, "entries": [_with_clue_of(e, ids[s]) if (s := whole_source(e)) in ids
+                                  else {**e, "clue": clue_reads.clue_of(e)} if reads_otherwise(e) else e for e in entries]}
 
 
 def source_entry(entry, puzzle):
@@ -140,7 +148,7 @@ def wordplay_clue(entry, puzzle):
     the wordplay leaves alone). The entry's own clue and none, unless it has a
     `wordplaySource`: then the source's printed clue, and the definitions the source's own
     annotation marks in it (that clue's definition belongs to the source's answer)."""
-    own = ((entry or {}).get("clue") or {}).get("text") or ""
+    own = clue_reads.text_of(entry)
     src = source_entry(entry, puzzle)
     if src is None:
         return own, []
@@ -179,7 +187,7 @@ def definition_entry(entry, puzzle):
 def definition_clue(entry, puzzle):
     """The clue text the entry's definition is quoted from: its own, unless it has a `definitionSource`."""
     src = definition_entry(entry, puzzle)
-    return ((src or entry or {}).get("clue") or {}).get("text") or ""
+    return clue_reads.text_of(src or entry)
 
 
 def held_definitions(entry, puzzle):

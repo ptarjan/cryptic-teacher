@@ -641,7 +641,7 @@ def _as_read(entry, pid, puzzle=None):
     read only for such an entry."""
     import annotation
     if not annotation.whole_source(entry):
-        return entry
+        return annotation.as_read(entry, puzzle)
     if puzzle is None:
         import json
         import puzzle_paths

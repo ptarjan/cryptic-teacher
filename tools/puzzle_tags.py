@@ -84,6 +84,11 @@ TAGS = {
                  "solve the clues, then find where each answer goes.",
         "implies": "jigsaw",
     },
+    "coded-clues": {
+        "label": "clues in code or cut in two",
+        "blurb": "Some clues do not make sense as printed: they are in code, or their "
+                 "second half stands at another number. Put them right, then solve them.",
+    },
     "running-clues": {
         "label": "clues in running text or verse",
         "blurb": "The clues are printed one after another as a story, a letter or a "
@@ -247,6 +252,7 @@ KEY_TAGS = {
         "cluesUnplaced": "jigsaw",
         "mirrorFill": NO_TAG + "only ever beside a jigsaw",
         "looseClues": "loose-clues",
+        "clueCode": "coded-clues",
         "sharedLights": "overlapping",
         "lightPaths": "winding",
         "startHidden": "winding",
@@ -258,6 +264,7 @@ KEY_TAGS = {
         "printed": "letters-given",
         "numeric": "numerical",
         "digits": "symbols",
+        "figuresAsLetters": "symbols",
         "lettersAsNumbers": "symbols",
         "symbols": "symbols",
         "asymmetric": "asymmetric",
@@ -283,6 +290,7 @@ KEY_TAGS = {
         **dict.fromkeys(("italics", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
                          "missingNote", "pairedCount", "printedTwice", "printedRepeat",
                          "printedReference", "reconstructed"), _WORDING),
+        "reads": "coded-clues",
         "breaks": "running-clues",
         "lines": "loose-clues",
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
@@ -526,6 +534,7 @@ def tags(puzzle):
         "numerical": puzzle.get("numeric") is True,
         "loose-clues": bool(puzzle.get("looseClues")) and not blank,
         "blank-grid": blank,
+        "coded-clues": any(preamble_grants.CLUE_READS in g["grants"] for g in puzzle.get("preambleGrants") or []),
         "running-clues": "runningClues" in puzzle or any(
             "breaks" in item["clue"] for item in (*puzzle["entries"], *(puzzle.get("offGrid") or ())) if "clue" in item),
         "grouped-clues": has_clue_headings(puzzle),

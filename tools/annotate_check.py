@@ -101,6 +101,7 @@ import downloads
 import puzzle_write
 import source_rows
 import puzzle_io
+import clue_reads
 import clue_types
 import definitions
 import full_squares
@@ -400,7 +401,7 @@ def view_line(e, leaders, model=()):
     answer in `model` is marked (MODEL): a cold solve's, which the run may
     correct (apply_annotations.model_corrections)."""
     clue = e["clue"]
-    words = clue.get("text") or f"[{NO_WORDS}]"
+    words = clue_reads.text_of(e) or f"[{NO_WORDS}]"
     if clue.get("enumeration"):
         words += f" ({clue['enumeration']})"
     eid = entry_id(e)
@@ -417,6 +418,8 @@ def view_line(e, leaders, model=()):
         solution += f" (whole clue printed at {e['wordplaySource']})"
     elif e.get("wordplaySource"):
         solution += f" (wordplay in the clue of {e['wordplaySource']})"
+    if clue_reads.KEY in clue:
+        solution += " (clue as it reads, not as printed)"
     if e.get("definitionSource") and not annotation.whole_source(e):
         solution += f" (definition in the clue of {e['definitionSource']})"
     return f"{eid} | {group} | {solution} | {words}"

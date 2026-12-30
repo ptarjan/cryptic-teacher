@@ -249,6 +249,10 @@ number. Write that entry's id in both, `"wordplaySource": "4-down", "definitionS
 the indicators and `misdirectedWord` are then words of that clue, and nothing is taken from the clue at the entry's own number.
 Never write a `printedClue` to move a clue. Each printed clue belongs to one answer; no `wordplaySwap` or `definitionSwap` is needed.
 
+A clue marked `(clue as it reads, not as printed)` is printed in code, or with its second part at another number, and the page
+tells the solver how. Its line gives the clue put right: quote those words and hint it like any other. Write no source and no
+`printedClue` for it.
+
 Letters the puzzle's preamble supplies are a bare piece with no clue words: `[can]LOO + E`.
 A puzzle's `themeClue` names the clue that states its theme; treat it as a preamble. Its `preambleGrants` name
 the clues with no definition; every other clue needs its `def`.
