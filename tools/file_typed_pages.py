@@ -1964,14 +1964,22 @@ TURNED = re.compile(r"\b(\d+)(?:([BUR])\b|\s?\(([BUR])\))")
 R_REVERSED = re.compile(r"\bR\b\W{0,3}(?:=|:|means|for|stands\s+for|indicates|denotes)?\W{0,3}reversed\b", re.I)
 
 
-def turned_lights(labels, lights, preamble):
+def square_letters(marked, numbers):
+    """{(number, letter)} of the squares that print both, of a page's `marked` squares and its {(row, column): number}."""
+    return {(numbers[m["y"], m["x"]], m["text"]) for m in marked or () if m.get("text") and (m["y"], m["x"]) in numbers}
+
+
+def turned_lights(labels, lights, preamble, squares=()):
     """(the lights `labels` ({"22-across": "22B"}) mark as entered backwards, None), or (None, why the page is held).
+    A letter of `squares` (square_letters) names its number's square, and turns nothing: Listener 1054's "11B, 12B".
     An "R" is its own clue's light's, else that of the one light of its number among `lights`, a link's other light; of two,
     the one that prints only a pointer back ("65 & 60R", where 60 down is "See 65" and 60 across has a clue, No 1497)."""
     turned = set()
     for light, label in labels.items():
         for m in TURNED.finditer(label):
             n, mark = int(m[1]), m[2] or m[3]
+            if (n, mark) in squares:
+                continue
             if mark != "R":
                 turned.add(f"{n}-{'across' if mark == 'B' else 'down'}")
             elif R_REVERSED.search(preamble or ""):
@@ -2000,7 +2008,8 @@ def label_clues(puzzle, labels):
     """Put `labels` ({"22-across": "22B"}, a shape row's `clueLabels`) on the entries they name, as the page prints them
     at their clues, and turn round the lights they mark as entered backwards (TURNED); why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
-    turned, why = turned_lights(labels, entries, puzzle.get("preamble"))
+    numbers = {(e["position"]["y"], e["position"]["x"]): e["number"] for e in entries.values() if e.get("position")}
+    turned, why = turned_lights(labels, entries, puzzle.get("preamble"), square_letters(puzzle.get("marked"), numbers))
     if why:
         return why
     if stray := sorted((set(labels) | turned) - set(entries)):
@@ -7976,6 +7985,12 @@ def main(argv=None):
             gjr.append_row({"file": path.name, "number": number, "date": day.isoformat(), "numberFrom": how,
                             "version": gjr.VERSION, "whole": True, "wrote": True, "typed": True})
 
+    def marks_of(pid):
+        """The readings of the squares the page marks (seen_marks), [] for none."""
+        if "marks" not in cache:
+            cache["marks"] = seen_marks()
+        return cache["marks"].get(pid, [])
+
     def mark_page(pid, puzzle):
         """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN), shapes (SHAPES_SEEN) and clue headings
         (HEADINGS_SEEN), and what its readers typed of its clues' form (typed_forms), on
@@ -8006,19 +8021,17 @@ def main(argv=None):
             puzzle["dotted"] = lines
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
+        if marks := marks_of(pid):  # before the shapes: a clue's label may name a square by the letter it prints
+            marked, why = marked_squares(marks, puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+            if why:
+                return why
+            puzzle["marked"] = marked
         values, why = shape_values(cache["shapes"].get(pid) or {})
         if pid in shaped:
             values = {"blank": shaped[pid], **(values or {})}
         if why := why or lay_shapes(puzzle, values):
             return why
-        if "marks" not in cache:
-            cache["marks"] = seen_marks()
-        if not (marks := cache["marks"].get(pid)):
-            return None
-        marked, why = marked_squares(marks, puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
-        if marked:
-            puzzle["marked"] = marked
-        return why
+        return None
 
     def story_page(pid, reading):
         """(the puzzle, None) of a page whose typed preamble is a story citing its lights (story_clues), or (None, why it is
@@ -8230,7 +8243,8 @@ def main(argv=None):
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
         if parted:
-            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble, typed_forms.names_typed(forms_of.get(pid)))
+            puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble, typed_forms.names_typed(forms_of.get(pid)),
+                                                          fgl.boxed_seen(pid))
             why = why and f"held: a grid in parts: {why}"
             if not why and (second or told):
                 why = "held: a grid in parts: a second clue at a light, or a fault told of the page, would be lost"
@@ -8400,7 +8414,9 @@ def main(argv=None):
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}
-            turned, why = turned_lights(marked_by, {k: {"clue": laid["clues"].get(k)} for k in {*clues, *tails}}, said_true)
+            lettered, _ = marked_squares(marks_of(pid), len(rows_typed[0]), len(rows_typed))
+            turned, why = turned_lights(marked_by, {k: {"clue": laid["clues"].get(k)} for k in {*clues, *tails}}, said_true,
+                                        square_letters(lettered, carried[0]))
             if why:
                 row["result"] = why
                 return

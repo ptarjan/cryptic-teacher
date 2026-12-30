@@ -24,6 +24,16 @@ def test_which_lights_a_label_turns():
     assert turned({"22-across": "22 & 9R"}, EXPLAINED)[1].startswith("held: ")
 
 
+def test_letter_printed_in_the_square_turns_nothing():
+    squares = typed.square_letters([{"x": 0, "y": 1, "text": "B"}, {"x": 2, "y": 1, "shaded": True}], {(1, 0): 5, (0, 0): 4})
+    assert squares == {(5, "B")}
+    lights = {"4-across", "5-across"}
+    assert typed.turned_lights({"5-across": "5B, 4B"}, lights, "", squares) == ({"4-across"}, None)
+    laid = puzzle((4, 5)) | {"marked": [{"x": 0, "y": 1, "text": "B"}]}
+    assert typed.label_clues(laid, {"5-across": "5B"}) is None
+    assert "cells" not in laid["entries"][1] and laid["entries"][1]["label"] == "5B"
+
+
 def test_number_at_the_far_end():
     rows = ["....", "...."]
     downs = {f"{n}-down" for n in range(1, 5)}

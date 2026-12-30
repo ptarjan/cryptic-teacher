@@ -34,7 +34,7 @@ Every reader types the page's files alike:
                   (layered_page). No "clues" line then; "shut 2 0" is a thick side between the square in row 2, column 0 of the
                   .grid (from 0) and the like square of the next layer, a line each; "unclued 9 Down, 2 Through" lights whose
                   number is printed and has no clue; "idle 14" how many runs of three squares or more the page gives neither a
-                  number nor a clue.
+                  number nor a clue. A square shut in on every side, thick sides too, is a row of listener_boxed_eye.tsv.
     <id>.txt      the clues at printed numbers, "A 7 the clue (5)", or none
                   Of a cube's layers, "A 7", "D 7" and, under "# THROUGH", "T 7 the clue (5)", each list in the page's order
     <id>.loose    the others, "- [A] the clue", "- [7] the clue (5)", under "# Across", "# Down", "# GROUP A: Down"
@@ -308,11 +308,12 @@ def lay_ordered(lines, told, called, size):
     return [dict(line) for line in lines], None
 
 
-def layered_page(fgl, laid, told, rows, names, preamble, called):
+def layered_page(fgl, laid, told, rows, names, preamble, called, boxed=frozenset()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page that is the layers of a cube, or (None, (), why). Its clues
     name lights by number and list, and each is on the whole run from that number. `called`: {"46-down": "2 Through"}, the through
     clues as typed_forms.read_clues has them, under numbers of ours after the last printed one. A run of two squares that no
-    clue names is no light, and as many longer ones as "idle" says."""
+    clue names is no light, and as many longer ones as "idle" says. A square shut in on every side, through the layers too, is
+    in no light: an `unclued` one of one square, and one of those `boxed` (fgl.boxed_seen)."""
     keys, why = frame(rows, names, told)
     if why:
         return None, (), why
@@ -320,6 +321,9 @@ def layered_page(fgl, laid, told, rows, names, preamble, called):
     if len({(p["cols"], p["rows"]) for p in parts}) != 1:
         return None, (), "the layers are not all of one size"
     lights, numbers = cube.layer_lights(rows, parts, told["shut"]), numbers_in(told, names)
+    lone = {(y, x) for y, row in enumerate(rows) for x, ch in enumerate(row) if ch != "#"} - {c for run in lights.values() for c in run}
+    if lone != set(boxed):
+        return None, (), f"the squares shut in on every side, {sorted(lone)}, are not those seen boxed in, {sorted(boxed)}"
     said = cube.sequence(parts, numbers)
     if said != list(range(1, len(said) + 1)):
         return None, (), "the numbers do not run 1, 2, 3 ... on over the layers"
@@ -361,20 +365,21 @@ def layered_page(fgl, laid, told, rows, names, preamble, called):
                         "solution": None})
     entries.sort(key=lambda e: (e["direction"], e["number"]))
     built = fgl.build({**laid, "clues": {}}, rows)
-    puzzle = {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **keys, "lightPaths": "line", "entries": entries}
+    puzzle = {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **keys, "lightPaths": "line", "entries": entries,
+              **({"unclued": [{"cells": [{"x": x, "y": y}]} for y, x in sorted(lone)]} if lone else {})}
     if preamble:
         puzzle["preamble"] = preamble
     return puzzle, {groups.entry_id(e) for e in entries if "missing" in e["clue"]}, None
 
 
-def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None):
+def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxed=frozenset()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page of several diagrams, or (None, (), why). `laid`: the
     reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
     import reconstruct_grid as rg
     if told["keys"].get("solid") == "layers":
         if loose:
             return None, (), "loose lines on the layers of a cube, whose clues are typed by number"
-        return layered_page(fgl, laid, told, rows, names, preamble, called or {})
+        return layered_page(fgl, laid, told, rows, names, preamble, called or {}, boxed)
     if not told["clues"]:
         return None, (), "the .parts does not say how the clues are shared out (\"clues ...\")"
     if grouped := sorted(k for k, c in laid["clues"].items() if c.get("group")):

@@ -102,6 +102,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
     numbers nor clues is no entry; a light whose number is printed and has no clue is one, its clue `missing`.
   - `throughBars`: on layers, the thick sides that stop a through light, a string a row: `t` for a square with one between it and the like square
     of the next layer, `.` for any other. The app draws a thick stroke in the square's lower right corner.
+    A square shut in on all its sides, thick ones too, is an `unclued` light of one square (Listener 2713's three middle ones), a row
+    each of `listener_boxed_eye.tsv`.
   - `"net"`: the parts are the cube's six faces laid out flat, which fold along each side where one lies next to another, with or without white paper
     between them (Listeners 1796, 1835, 1892, 2455). Nothing else changes: each face prints its own numbers, and the clue lines say no more of their
     lights than the page does. An answer that a face enters upwards or to the left is its light's, filed as any other, and a solved one has the `alteration` op `reversal`.

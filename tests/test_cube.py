@@ -15,6 +15,7 @@ import _calls
 import apply_solution
 import cube
 import file_archive_org_puzzles as fa
+import file_gale_listener as fgl
 import file_held_copies as held
 import file_typed_pages as typed
 import gale_listener as gl
@@ -123,6 +124,21 @@ def test_a_thick_side_stops_a_through_light(tmp_path, monkeypatch):
     for bars, needle in ((["t" + "." * 10], "is not 3 rows"), (["." * 8 + "t.."] + ["." * 11] * 2, "stand between two open squares"),
                          (["...t......."] + ["." * 11] * 2, "stand between two open squares")):
         assert any(needle in why for why in puzzle_integrity.parts_faults({**p, "throughBars": bars})), needle
+
+
+def test_a_square_shut_in_on_every_side_is_a_light_of_its_own(tmp_path, monkeypatch):
+    # the middle square of the cube: bars about it in its layer, a thick side before it and behind it
+    grid, gone = "...#.b.#...\n...#r+.#...\n...#...#...\n", {("A", 13), ("D", 11), ("T", 5)}
+    new = {old: k for k, old in enumerate(sorted({n for _, n in set(CLUES) - gone}), 1)}
+    at = {spot: new[n] for spot, n in AT.items() if n in new}
+    txt = lines({(way, new[n]): text for (way, n), text in CLUES.items() if (way, n) not in gone})
+    parts = PARTS + "shut 1 1\nshut 1 5\n"
+    result, _ = filed(tmp_path, monkeypatch, txt, parts, grid, at)
+    assert "the squares shut in on every side, [(1, 5)], are not those seen boxed in, []" in result, result
+    monkeypatch.setattr(fgl, "boxed_seen", lambda pid: {(1, 5)})
+    result, p = filed(tmp_path, monkeypatch, txt, parts, grid, at)
+    assert result.startswith("passes"), result
+    assert p["unclued"] == [{"cells": [{"x": 5, "y": 1}]}] and puzzle_integrity.parts_faults(p) == []
 
 
 def test_clues_that_are_letters_or_of_the_puzzles_own_digits(tmp_path, monkeypatch):
