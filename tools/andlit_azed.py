@@ -69,6 +69,7 @@ import clue_text
 import clues_only
 import jigsaw_fit
 import dashes
+import ocr_clues
 import quotes
 import reconstruct_grid as rg
 import series as series_meta
@@ -962,6 +963,9 @@ def clue_list(lines, wanted):
         expect = sorted(n for n, d in wanted if d == way)
         current, orphans = None, []
         for i, line in enumerate(lines.get(way, [])):
+            # The next box's heading, set beside a clue's middle line (2330).
+            if SOLUTION_HEAD.match(line):
+                continue
             # The section's first line, its "1" set as a capital I (2119).
             if not i and expect[:1] == [1] and line.startswith("I "):
                 line = "1" + line[1:]
@@ -1872,6 +1876,7 @@ def right_and_left(number, copy, url, date):
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(sides["left"]))
     if unread := sorted(k for k in sides["left"] if not clues.get(k)):
         return None, "clues-differ", f"unread {unread[:3]}"
+    clues = {key: clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound) for key, text in clues.items()}
     pid, through, lights, entries = series_meta.puzzle_id(SERIES, number), (1, "across"), rg.light_cells(grid), []
     printed_lines = sorted((way, n) for n, way in sides["left"] if (n, way) != through)
     line_of = {(n, way): f"{k}-{OFF_GRID}" for k, (way, n) in enumerate(printed_lines, 1)}

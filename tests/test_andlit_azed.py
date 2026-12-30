@@ -630,6 +630,9 @@ check("and stays as printed", "['6,6']", str([x["clue"]["enumeration"] for x in 
                                               if x["label"] == "4"]))
 check("one with no row is held", "enumeration", str(_two_sided(misprint={(5, "down"): "(9, 9)"})[1]))
 
+check("the solution box's heading is no part of a clue", "{(1, 'across'): 'One two (5)'}", str(andlit_azed.clue_list(
+    {"across": ["1 One", "AZED 2,327 Solution & notes", "two (5)"]}, {(1, "across")})))
+
 if len(fails) == 0:
     print("all passed")
 else:
