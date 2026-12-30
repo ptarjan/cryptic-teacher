@@ -38,6 +38,7 @@ from itertools import combinations
 from pathlib import Path
 
 import lettered
+from grid_lights import alone
 
 WAYS = ("across", "down")
 METHODS = ("counts", "picture", "solution", "readings")
@@ -96,7 +97,7 @@ def named_by_letter(rows, numbers, unnumbered=(), clued=()):
     names, left, out = lettered.print_labels(rows, numbers), set(unnumbered), {}
     ours = lettered.numbers(names)
     runs = {(cells[0], way): cells for (_, way), cells in rg.light_cells(rows).items()}
-    lone = {(at, way): [at] for at in numbers for way in WAYS if f"{ours[at]}-{way}" in clued and rg.alone(rows, *at, way)}
+    lone = {(at, way): [at] for at in numbers for way in WAYS if f"{ours[at]}-{way}" in clued and alone(rows, *at, way)}
     for (at, way), cells in {**runs, **lone}.items():
         if names[at[0]][at[1]].isdigit() or lettered.name_of(names, *at, way):
             out[f"{ours[at]}-{way}"] = [tuple(c) for c in cells]
@@ -121,7 +122,7 @@ def lights_named(rows, numbers, unnumbered=(), clued=()):
     ways = {k.split("-")[1] for k in clued}
     for (y, x), n in numbers.items():
         for way in ways:
-            if f"{n}-{way}" in clued and rg.alone(rows, y, x, way):
+            if f"{n}-{way}" in clued and alone(rows, y, x, way):
                 out[f"{n}-{way}"] = [(y, x)]
     for (n, way), cells in rg.light_cells(rows).items():
         if len(ways) == 1 and numbers and way not in ways and (*cells[0], way) not in left:

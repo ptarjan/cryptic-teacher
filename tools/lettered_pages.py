@@ -10,7 +10,7 @@ import lettered
 import puzzle_integrity
 import source_rows
 import typed_forms
-from reconstruct_grid import light_cells
+from grid_lights import alone, light_cells
 
 #: A label file's clue under the letter printed in its light's first square: "a-across", or "A" on a page whose capitals are
 #: across lights and small letters down ones (tools/lettered.py), or "3½-across".
@@ -221,7 +221,7 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     cited = cited_names([c.get("text") or "" for c in clues.values()] + [line["clue"]["text"] for line in loose or ()], preamble)
     called = {lettered.name_of(names, *cells[0], usual.split("-")[1]) for usual, (_, cells) in lights.items()}
     lone = {}
-    for cell, way in ((cell, way) for cell in sorted(at) for way in ("across", "down") if rg.alone(rows, *cell, way)):
+    for cell, way in ((cell, way) for cell in sorted(at) for way in ("across", "down") if alone(rows, *cell, way)):
         name = lettered.name_of(names, *cell, way)
         if f"{at[cell]}-{way}" in clues or name in cited - called:
             lone[f"{at[cell]}-{way}"] = [cell]
