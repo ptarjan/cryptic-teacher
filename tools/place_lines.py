@@ -360,9 +360,8 @@ def report(puzzle, known, seconds=SECONDS):
     for clash, suspects in zip(sets, aside):
         out.append(f"CONTRADICTION: these cannot all stand: {', '.join(f'{name[c]} {known[c]}' for c in clash)}. "
                    + (f"The other answers speak against {name[suspects[0]]} {known[suspects[0]]}: it is left out below."
-                      if len(suspects) == 1 else f"{', '.join(name[c] for c in suspects)}: one of them is wrong, and the other answers "
-                      "do not tell which, so all are left out below." if len(suspects) < len(clash) or page.way not in open_grid.BENT else
-                      "At least one is wrong, and no single one: all are left out below."))
+                      if len(suspects) == 1 else f"{', '.join(name[c] for c in suspects)}: at least one of them is wrong, and the "
+                      "other answers do not tell which, so all are left out below."))
     if good is None:
         return [*out, "No answers at all fit the printed numbers and counts: a number or a count is misread."]
     board, can = stands(page, good, tiled, until) or (None, None)
