@@ -191,9 +191,6 @@ async function withPhone(body, { files, root = ROOT } = {}) {
           .catch((e) => e.message);
         throw new Error(`goto ${p}: ${failed || `no tab bar in ${ms / 1000}s`}; the page is ${held}`);
       }
-      // A fresh profile gets the first-visit welcome dialog (a fixed, full-screen
-      // modal), which would catch every touch; the people this tests are returning.
-      await ev("(document.getElementById('welcome-skip') || { click() {} }).click()");
       await sleep(500);
     };
     // A plane: the server stops answering and the page reads navigator.onLine
@@ -215,9 +212,11 @@ async function withPhone(body, { files, root = ROOT } = {}) {
     };
     await network(true);   // the phone starts on wifi
     // The people these tests are have solved here before, so `/` is the solver and not the home page (#ct-front in
-    // index.html). The save is of no real puzzle: nothing is fetched for it or counted.
+    // index.html). The save is of no real puzzle: nothing is fetched for it or counted. Nor do they get the first
+    // visit's welcome (ct:nux), a full-screen dialog that would catch every touch: closed by a click on each load, it
+    // threw where the machine was slow, since no puzzle was drawn yet and no visitor sees it before one is.
     await send("Page.addScriptToEvaluateOnNewDocument", { source:
-      'try { localStorage.setItem("ct:cryptic-0", JSON.stringify({ letters: {} })); } catch (e) { /* no page yet */ }' });
+      'try { localStorage.setItem("ct:cryptic-0", JSON.stringify({ letters: {} })); localStorage.setItem("ct:nux", "9"); } catch (e) { /* no page yet */ }' });
     await body({ goto, ev, until, swipe, lift, sleep, send, site, network, story, uncaught });
     return true;
   } finally {

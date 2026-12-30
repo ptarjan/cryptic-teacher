@@ -16,6 +16,7 @@
     leadPick: null,        // a virtual lead's id picked off the list (expandEntries)
     jigsaw: false,
     gridNumbers: true,     // false where the paper printed the grid unnumbered
+    figureLetters: {},     // what the solver wrote in the page's code squares, by figureKeys (figures.js)
     pick: null,            // the clue chosen off a jigsaw's list, or an off-grid clue
     linkedClueSpent: false,
     adding: false,         // the next letter joins the one in its square (addLetter in typing.js)

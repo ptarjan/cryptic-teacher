@@ -162,7 +162,7 @@ check "origin's diagnosed_misses.json is one line per key" \
 # Every keyed table more than one job writes is on the driver: the per-puzzle
 # tables (tools/puzzle_rows.py TABLES) and the book reads every acquire_book run
 # records. A new table added to puzzle_rows without a .gitattributes line fails here.
-for t in $(cd "$ROOT/tools" && python3 -c 'import puzzle_rows; print(*puzzle_rows.TABLES)') book_reads; do
+for t in $(cd "$ROOT/tools" && python3 -c 'import puzzle_rows; print(*puzzle_rows.TABLES)') book_reads form_parked; do
   # a sharded ledger is a folder of shards (tools/sharded_table.py): check its first shard
   rel=$(cd "$ROOT/tools" && python3 -c 'import sys, sharded_table as S; print(S.rel_paths(sys.argv[1]))' "$t")
   rel=$(cd "$ROOT" && ls $rel | head -1)

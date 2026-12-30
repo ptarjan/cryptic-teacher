@@ -330,6 +330,8 @@ def rewrite_entry(entry, mapper):
         clue["italics"] = [r for r in moved if r["length"] > 0]
         if not clue["italics"]:
             del clue["italics"]
+    if clue.get("breaks"):
+        clue["breaks"] = [to(b) for b in clue["breaks"]]
     if clue.get("asPrinted"):
         tokens = set(new.split())
         printed = [t for p in clue["asPrinted"] for t in mapper(p)[0].split()
@@ -355,6 +357,25 @@ def rewrite_entry(entry, mapper):
     if isinstance(hidden, dict) and isinstance(hidden.get("at"), int):
         hidden["at"] = to(hidden["at"])
     return True
+
+
+def moved_breaks(breaks, old, new):
+    """The line ends `breaks` of the clue text `old` (clue.breaks) as they stand in `new`, a rewording of it: each keeps
+    the words before it, or where those changed the words after it; one with neither goes."""
+    out, said, ends = [], new.split(), [m.end() for m in re.finditer(r"\S+", new)]
+    for b in breaks:
+        before, after = old[:b].split(), old[b:].split()
+        if said[:len(before)] == before:
+            k = len(before)
+        elif after and said[-len(after):] == after:
+            k = len(said) - len(after)
+        elif not after:
+            k = len(said)
+        else:
+            continue
+        if k:
+            out.append(ends[k - 1])
+    return out
 
 
 def collapse_entry_spaces(entry):

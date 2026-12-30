@@ -3,7 +3,7 @@ import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { entryId, entryKey, holderOf, nameless } from "./entry.js";
 import { pieceOut } from "./pieces.js";
-import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
+import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -31,17 +31,28 @@ import { refreshAll } from "./open.js";
     || clueText(a).localeCompare(clueText(b)));
   // The two columns of a puzzle whose page heads its clues its own way (clueGroups), a list of groups each: the groups
   // wholly of down lights at the end of the page's order make the second, and there may be none.
+  // Clues in running text are one column in the page's order, whatever way their lights run.
   function headedColumns(printed) {
+    if (S.P.runningClues) return { across: printed, down: [] };
     const down = (g) => g.lights.every((id) => S.byId[id].direction === "down");
     const at = Math.max(1, printed.findLastIndex((g) => !down(g)) + 1);
     return { across: printed.slice(0, at), down: printed.slice(at) };
   }
+  // The lights of a page that prints its clues as one text with no headings, by number.
+  const runningGroup = () => [{ lights: [...new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.base || entryId(e)))] }];
+  // The line breaks after a clue of running verse, where the next one starts a new line.
+  const lineEnds = (e) => "<br>".repeat(S.P.runningClues ? breaksOf(e).filter((b) => b === clueText(e).length).length : 0);
   export function renderClues() {
-    const headed = S.P.clueGroups && headedColumns(S.P.clueGroups);
+    // Lights whose clue lines stand apart are no text to run on.
+    const running = !!S.P.runningClues && S.P.entries.some((e) => clueText(e));
+    const groups = S.P.clueGroups || (running && runningGroup());
+    const headed = groups && headedColumns(groups);
     // Listed paths all filed one way are one list, as the page prints them.
     const ways = new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction));
     const oneList = headed ? !headed.down.length : S.jigsaw || (!!S.P.lightPaths && ways.size < 2);
-    $("clues-across-h").textContent = headed ? headed.across[0].heading
+    $("clues-across-section").classList.toggle("running", running);
+    $("offgrid-section").classList.toggle("running", !!S.P.runningClues);
+    $("clues-across-h").textContent = headed ? headed.across[0].heading || "Clues"
       : !oneList ? "Across" : S.P.looseClues ? "Lights" : "Clues";  // loose clues have a list of their own
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
@@ -77,6 +88,7 @@ import { refreshAll } from "./open.js";
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
         if (e.offGrid && e.length) li.appendChild(offGridBox(e));
+        li.insertAdjacentHTML("beforeend", lineEnds(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
         // handler on these lists (keys.js) keeps one that is already up.
         li.addEventListener("click", () => {
@@ -109,7 +121,7 @@ import { refreshAll } from "./open.js";
   }
   // A clue line as printed, its name before its words.
   const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")
-    + `<span class="clue-text">${plainClueHTML(o)}</span>`;
+    + `<span class="clue-text">${plainClueHTML(o)}</span>` + lineEnds(o);
   // The lines a light answers, once it is right: until then the page never says which they are.
   export const linesHTML = (e) => (isEntrySolved(e) ? (e.clue.lines || []).map((k) => S.P.offGrid[k - 1])
     .map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ") : "");
@@ -194,7 +206,7 @@ import { refreshAll } from "./open.js";
     return merged;
   }
 
-  const clueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), clueMarks(e), italicsOf(e)) + enumHTML(e);
+  const clueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), clueMarks(e), italicsOf(e), false, breaksOf(e)) + enumHTML(e);
 
   // One dot per checking square (one this entry shares with a crossing entry), in order, filled when the square
   // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.

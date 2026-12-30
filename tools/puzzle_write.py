@@ -32,7 +32,7 @@ import clue_index as clue_store  # its store by itself, for one rewrite
 from clue_index import THRESHOLD, ClueIndex, StoredClueIndex, clue_keys # which puzzles share clues
 from group_repair import order_groups
 from groups import entry_id
-from json_merge import puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
+from json_merge import dump_lines, puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
 from puzzle_io import (
     CLUE_KEYS, RECHECK, RECHECK_PREAMBLE, WITHHELD, clue_words, clued, clues_by_id, has_words, puzzle_is_solved,
     quoted, read_puzzle_file, withheld_recorded, written_against)
@@ -360,7 +360,7 @@ def unpark(pid, path=None):
     parked = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if parked.pop(pid, None) is None:
         return False
-    write_atomic(path, json.dumps(parked, ensure_ascii=False, indent=1) + "\n")
+    write_atomic(path, dump_lines(parked))
     return True
 
 
@@ -586,8 +586,8 @@ def carry_recovered_clues(new_puzzle, old_puzzle):
         if not was or has_words(e["clue"].get("text", "")):
             continue
         clue = {**{k: v for k, v in e["clue"].items()
-                   if k not in ("text", "enumeration", "italics", "missing", "unsourced")},
-                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "italics")}}
+                   if k not in ("text", "enumeration", "italics", "breaks", "missing", "unsourced")},
+                **{k: v for k, v in was["clue"].items() if k in ("text", "enumeration", "italics", "breaks")}}
         e["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
         e.pop("group", None)
         if was.get("group"):
@@ -669,7 +669,6 @@ def record_misses(pid, wrong, marked=None):
             data[pid] = kept
         else:
             data.pop(pid, None)
-        from json_merge import dump_lines
         tmp = path.with_suffix(".tmp")
         tmp.write_text(dump_lines(data), encoding="utf-8")
         tmp.replace(path)

@@ -1,0 +1,55 @@
+// Clues set as one running text or as verse (runningClues, clue.breaks), and what is printed beside the grid (figures).
+"use strict";
+const { app, element } = require("./_app.js");
+const { main, plain: check } = require("./_check.js");
+
+const light = (number, direction, x, y, clue) => ({ number, direction, position: { x, y }, length: 3, clue });
+const PUZZLE = { id: "test-1", dimensions: { rows: 3, cols: 3 }, runningClues: true,
+  clueGroups: [{ lights: ["1-down", "1-across", "3-across"] }],
+  entries: [light(1, "across", 0, 0, { text: "Sat by the lake", enumeration: "3", breaks: [6] }),
+            light(3, "across", 0, 2, { text: "all alone" }),
+            light(1, "down", 0, 0, { text: "The owl", enumeration: "3", breaks: [7, 7] })],
+  figures: [{ kind: "code", name: "CODE", edges: { left: ["A", "B"] }, rows: [["P", ""], ["", "Z"]] },
+            { kind: "piece", rows: [["", "-"], ["", "7"]] }] };
+
+main(async () => {
+  const { S } = await app("state"), { buildModel } = await app("model"), { renderClues } = await app("clues");
+  const { markUp, plainClueHTML } = await app("marks"), { figureKeys, renderFigures } = await app("figures");
+  const open = (puz) => {
+    S.P = JSON.parse(JSON.stringify(puz));
+    S.meta = { id: puz.id };
+    buildModel();
+    ["across", "down", "offgrid"].forEach((d) => { element("clues-" + d).children = []; });
+    renderClues();
+    renderFigures();
+  };
+  const rows = () => element("clues-across").children;
+
+  check(markUp("The cat sat", [], [], false, [3, 7]) === "The<br>cat<br>sat", "a line break stands in place of the space");
+  check(markUp("The cat sat", [{ i: 4, len: 7, cls: "def" }], [], false, [7])
+    === 'The <mark class="def">cat</mark><mark class="def"><br>sat</mark>', "a mark runs on over it");
+  check(/^a<br>b<span.*\(3\)/.test(plainClueHTML({ clue: { text: "a b", enumeration: "3", breaks: [1, 3] } })),
+    "the count stays on the last line");
+
+  open(PUZZLE);
+  check(rows().map((li) => li.id).join() === "clue-1-down,clue-1-across,clue-3-across", "running clues are one list in the page's order");
+  check(element("clues-down-section").classList.contains("hidden") && element("clues-across-section").classList.contains("running"),
+    "with no second column");
+  check(element("clues-across-h").textContent === "Clues", "a page with no heading heads them Clues");
+  check(/<br><br>$/.test(rows()[0].innerHTML) && !/<br>$/.test(rows()[1].innerHTML),
+    "a clue that ends its line breaks after it, twice for an empty line");
+  open({ ...PUZZLE, clueGroups: undefined });
+  check(rows().map((li) => li.id).join() === "clue-1-across,clue-3-across,clue-1-down", "with no order told, by number");
+  open({ ...PUZZLE, runningClues: undefined });
+  check(!element("clues-across-section").classList.contains("running") && !/<br>$/.test(rows()[0].innerHTML), "a plain list is as ever");
+
+  const drawn = element("figures").innerHTML;
+  check(!element("figures-section").classList.contains("hidden") && /CODE/.test(drawn), "the figures are shown with their names");
+  check((drawn.match(/<input/g) || []).length === 2 && /<span class="fig-square">P</.test(drawn),
+    "a code's empty squares take letters, its printed ones do not");
+  check(/<span class="fig-square">7</.test(drawn) && /<span><\/span>/.test(drawn), "a piece has its number and its shape");
+  check(figureKeys().join() === "figure1.1.0-offgrid,figure1.0.1-offgrid",
+    "the squares' keys are ones an older app takes for no square: " + figureKeys());
+  open({ ...PUZZLE, figures: undefined });
+  check(element("figures-section").classList.contains("hidden") && !figureKeys().length, "a page with none shows nothing");
+});

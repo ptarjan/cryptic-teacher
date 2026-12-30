@@ -927,7 +927,7 @@ def type_mark_faults(puzzle):
 
 
 def check_type_marks(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in type_mark_faults(puzzle))
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*type_mark_faults(puzzle), *break_faults(puzzle)))
 
 
 def check_apostrophes(puzzle, flags):
@@ -1216,6 +1216,8 @@ def check_clue_groups(puzzle, flags):
     faults = [f"{i} is in no group" for i in lights if i not in listed]
     faults += [f"{i} is listed {n} times" for i, n in listed.items() if n > 1]
     faults += [f"{i} is no light of the puzzle" for i in listed if i not in lights]
+    faults += [f"group {k} has no heading: only the first may stand before any"
+               for k, g in enumerate(puzzle["clueGroups"], 1) if k > 1 and not g.get("heading")]
     flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
 
 
@@ -1320,7 +1322,7 @@ def check_paths(puzzle, flags):
             bad(why)
         for e in entries:
             for key in ("cells", "label", "route"):
-                if key in e and not (key == "label" and ("numberedParts" in puzzle or own_label(e))):
+                if key in e and not (key == "label" and ("numberedParts" in puzzle or own_label(puzzle, e))):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
     if "board" not in puzzle and "openGrid" not in puzzle and not any(e.get("cells") for e in entries):
@@ -1770,9 +1772,84 @@ def blank_faults(puzzle, white):
     return out if area else ["`blank` has no cell"]
 
 
-def own_label(e):
-    """Is the entry's `label` its own number with what the clue prints after it: "22B", "36B, 51B", "27 anag."?"""
-    return bool(re.match(rf"{e['number']}(?!\d).*\S$", e["label"])) and e["label"] != str(e["number"])
+def number_label(number, label):
+    """Is `label` the clue's own `number` with what the page prints about it: "22B", "B22", "36B, 51B", "3-7", "12 back"?"""
+    return bool(re.fullmatch(rf"(?:[A-Z]{{1,2}}[ .]?)?{number}(?!\d)(?:.*\S)?", label)) and label != str(number)
+
+
+def square_named(edges, name):
+    """The one square (x, y) that `name` ("B3", "3B", or "B3-B7" by its first) calls by the names along the grid's
+    `edges` (`edgeLabels`), or None."""
+    first = re.split(r"\s*[-\u2013\u2014]\s*", name)[0].replace(" ", "").upper()
+
+    def names(*sides):
+        """The names of each column or row, which either of its two ends may give."""
+        printed = [(edges.get(side) or {}).get("labels") or [] for side in sides]
+        return [{text.upper() for text in ends if text} for ends in zip_longest(*printed)]
+    found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
+             if any(first in (c + r, r + c) for c in cols for r in rows)]
+    return found[0] if len(found) == 1 else None
+
+
+def own_label(puzzle, e):
+    """Does the entry's `label` say its own number (number_label), or its own first square by the page's `edgeLabels`?"""
+    at = e.get("position") or {}
+    return (number_label(e["number"], e["label"])
+            or "edgeLabels" in puzzle and square_named(puzzle["edgeLabels"], e["label"]) == (at.get("x"), at.get("y")))
+
+
+def break_faults(puzzle):
+    """What is wrong with the line ends of clues set as verse (`clue.breaks`): each at a space of the text or at its end,
+    in order, and none more than twice."""
+    out = []
+    named = [(entry_id(e), e) for e in puzzle.get("entries") or []]
+    named += [(f"clue line {k}", item) for k, item in enumerate(puzzle.get("offGrid") or [], 1)]
+    for name, item in named:
+        clue = item.get("clue") or {}
+        breaks, text = clue.get("breaks") or [], clue.get("text") or ""
+        if breaks != sorted(breaks) or any(n > 2 for n in Counter(breaks).values()):
+            out.append(f"{name}: breaks {breaks} are not in order, or more than two stand at one place")
+        out += [f"{name}: the break at {b} is neither at a space of the clue nor at its end"
+                for b in breaks if b != len(text) and text[b:b + 1] != " "]
+    return out
+
+
+def joined_up(squares):
+    """Whether the `squares` {(x, y)} are one piece, each beside another."""
+    reached, ahead = set(), [min(squares)]
+    while ahead:
+        x, y = ahead.pop()
+        if (x, y) in squares and (x, y) not in reached:
+            reached.add((x, y))
+            ahead += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return reached == squares
+
+
+def figure_faults(puzzle):
+    """What is wrong with the `figures` the page prints beside its grid: rows of different lengths, a `code` with a square
+    missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, or
+    two pieces of one name."""
+    out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
+    for k, figure in enumerate(puzzle["figures"], 1):
+        rows, name = figure["rows"], f"figure {k}"
+        if len({len(row) for row in rows}) != 1:
+            out.append(f"{name}: its rows are not of one length")
+            continue
+        squares = {(x, y) for y, row in enumerate(rows) for x, text in enumerate(row) if text != "-"}
+        if figure["kind"] == "code":
+            if len(squares) != len(rows) * len(rows[0]):
+                out.append(f"{name}: a code square with a square missing")
+            out += [f"{name}: {len(labels)} names along its {side}" for side, labels in (figure.get("edges") or {}).items()
+                    if len(labels) != (len(rows[0]) if side in ("top", "bottom") else len(rows)) or not any(labels)]
+            continue
+        if "edges" in figure:
+            out.append(f"{name}: a piece has no edges to name")
+        if not squares or not joined_up(squares):
+            out.append(f"{name}: a piece is squares that join")
+        elif {min(x for x, _ in squares), min(y for _, y in squares)} != {0} \
+                or max(x for x, _ in squares) != len(rows[0]) - 1 or max(y for _, y in squares) != len(rows) - 1:
+            out.append(f"{name}: a piece with an empty row or column at its edge")
+    return out + [f"two pieces are named {n}" for n, many in names.items() if many > 1]
 
 
 def edge_faults(puzzle):
@@ -1893,6 +1970,8 @@ def check_extra_cells(puzzle, flags):
         flags.extend(("CELLS", pid, why) for why in drawn_faults(puzzle))
     if "edgeLabels" in puzzle:
         flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
+    if "figures" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle))
     if "noNumbers" in puzzle and "squareLabels" in puzzle:
         flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))
     for p in puzzle.get("printed") or []:

@@ -65,7 +65,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - `startHidden`: `true` where each number is printed in a square of its own and the answer goes round it, through the squares about it (eight, or six on a `hex` or `triangle` board), clockwise or anticlockwise from a square the solver finds (Azed 2664, "Eightsome Reels"). An unsolved light's `cells` go clockwise from the top left; a solved one's go in its answer's order, which `apply_solution` works out from the whole fill (`ring_lights.turn`). The app shows every light clockwise from the top left, solved or not, so the order never gives the start away. An object in place of `true` says what the page does otherwise (`ring_lights.py`): `squares` `"compass"` for the four squares above, below and beside the number, or `"printed"` for the squares the number itself is printed in (Listener 1223); `centre` where the number's own square takes a letter, the answer's `"first"` (Listener 2244) or `"any"` one; `way` `"clockwise"` where the page rules out the other way, or `"steps"` where the answer goes from square to square across and down through the whole block (Listener 1550). Every light's unsolved `cells` still go clockwise, the number's own square last. With `looseClues` the lights carry no clue and `offGrid` holds the lines.
 - `oneSquareLights`: `true` where the page numbers and clues lights of a single square (Listener 1269). `squareLabels` has every printed number, and each such light is shut on both sides along its direction (`puzzle_integrity.lone_faults`).
 - `solutionNote`: `{page, text}`, what the paper printed of the puzzle's counts with its solution on a later page (`page`, that puzzle's id), where its own preamble, if it has one, does not say it. Where the paper printed the solved grid and no word, `text` is that grid's rows of letters, which must have the puzzle's shape and its answers. Filed only where a `listener_counts_altered.tsv` row quotes it, and never shown to a solver.
-- entry `label`: the light's name as printed by the clue, on every entry or on none; for `lightPaths` and `numberedParts` puzzles. In any other puzzle, only on the entries whose clue prints more than its number, and it begins with that number ("22B", "6U", "36B, 51B"). It says nothing of the way the answer is entered. A `clueLabels` row of `tools/data/listener_shape_eye.tsv`, `{"22-across": "22B"}`, files them. A label of two numbers ("37-5") on a `line` light names the squares it starts and ends at.
+- entry `label`: the light's name as printed by the clue, on every entry or on none; for `lightPaths` and `numberedParts` puzzles. In any other puzzle, only on the entries whose clue prints more than its number, and it says that number ("22B", "B22", "6U", "36B, 51B", "3-7", "12 back"), or, on a grid with `edgeLabels`, it names the light's first square by them ("B3", "B3-B7"): `puzzle_integrity.own_label`. It says nothing of the way the answer is entered. A `clueLabels` row of `tools/data/listener_shape_eye.tsv`, `{"22-across": "22B"}`, files them. A label of two numbers ("37-5") on a `line` light names the squares it starts and ends at.
 - entry `route`: `listed` only, the paper's list of squares as printed. Where the paper places a light by a row or
   a column and the squares along it ("a 10, 1, 3", "2 j-l"), `route` names each square in full, `a10-a1-a3`, and the entry has
   no `label`. How such a page names its squares is a row of `tools/data/listener_names_eye.tsv`.
@@ -844,6 +844,8 @@ tree.
     `","` for a word break or `"-"` for a hyphen, rarely `"'"`, `"."`, `"/"`,
     `":"`, `";"` or `"and"`.
   - `italics`: spans of `text` printed in italics, `{"at", "length"}`.
+  - `breaks`: where the lines of a clue set as verse end, offsets into `text`: `[16, 42]` is one line end at the space at
+    16 and, in a text 42 long, one after the whole clue and its count. The same offset twice is an empty line after it.
   - `printedRepeat: true`: the words this clue shares with another light's are
     printed on both (two readings and a look at the page), so the pair is not
     taken for one clue read onto two lights.
@@ -915,10 +917,15 @@ tree.
   "lights": ["11-across", "13-across"]}, ...]`. Every light is in one group, once
   (`tools/puzzle_integrity.py` `check_clue_groups`). The clue list, the print view and
   Tab follow that order; groups of down lights alone at the end stand in the
-  second column. The filer writes it from two agreeing rows of
+  second column. A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
+  whose clues stand in another order than by number. The filer writes it from two agreeing rows of
   `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
   1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
   ACROSS or DOWN); headings with no clue numbers go in the `preamble`.
+- `runningClues`: `true` where the page prints its clues one after another as one text, a story or a poem, not as a
+  list. Each clue is its light's own, as ever; their order is `clueGroups`', or by number where there is none. A text
+  that does not say where one clue ends and the next begins is a `looseClues` puzzle with one `noAnswer` line, the whole
+  text, and every light `"lines": []`. The app sets the clues so, each still a tap of its own.
 - `dotted` is a dotted line the paper prints to divide the grid's areas, in the
   form of `bars` (a string per row; `r`, `b`, `+`, `.`). It is drawn and nothing
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
@@ -957,6 +964,12 @@ tree.
   for each column or row and `""` for none, and its `caption`, printed outside them:
   `{"top": {"labels": ["1", "2", ...], "caption": "NORTH"}, "left": {"labels": ["A", ...]}}`.
   A clue that names squares by them keeps the name as its entry's `label` (`edge_faults`).
+- `figures` is what the paper prints beside its grid, in its order. `{"kind": "code", "name": "CODE SQUARE", "rows":
+  [["P", "L", ""], ...], "edges": {"top": ["1", "2", "3"]}}` is a code or Playfair square: `""` is an empty square, which
+  the solver may write in (saved with the grid; nothing checks it), any other string what is printed there, and `edges`
+  the names along its sides. `{"kind": "piece", "name": "4", "rows": [["", ""], ["-", "7"]]}` is a jigsaw piece laid out as
+  printed: `"-"` is no square, `""` an empty one, `"7"` one with a number in it, and `name` a number or letter printed by the
+  piece. The app draws them beside the grid (`tools/puzzle_integrity.py` `figure_faults`).
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed.

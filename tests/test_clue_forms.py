@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# How a page prints its clues, and what it prints beside its grid: the line ends of verse (`clue.breaks`), which move with
+# the words, and the code squares and jigsaw pieces of `figures`.
+import sys
+
+import _path  # puts tools/ on sys.path
+from _check import plain as check, fails
+
+import definitions
+import enumeration
+import puzzle_integrity as pi
+import puzzle_schema
+
+
+def verse(breaks, text="The cat sat"):
+    return {"number": 1, "direction": "across", "clue": {"text": text, "breaks": breaks}}
+
+
+check("a line ends at a space or at the clue's end, and one place twice is an empty line",
+      pi.break_faults({"entries": [verse([3, 7, 11, 11])]}) == [])
+check("inside a word, out of order, past the end or three at one place is refused",
+      all(pi.break_faults({"entries": [verse(bad)]}) for bad in ([4], [7, 3], [12], [3, 3, 3])))
+check("a loose line is held to the same", pi.break_faults({"offGrid": [{"clue": {"text": "The cat", "breaks": [2]}}]}) != [])
+
+moved = enumeration.moved_breaks
+check("a break keeps its place among the words", moved([3, 7, 11], "The cat sat", "The dogs sat") == [3, 8, 12])
+check("one whose words on both sides were changed goes", moved([7], "The cat sat on", "A dog sits by") == [])
+entry = verse([3, 11])
+definitions.set_clue_text(entry, "The cat sits")
+check("set_clue_text moves them", entry["clue"]["breaks"] == [3, 12])
+entry = verse([8, 12], "The  cat sat")
+enumeration.collapse_entry_spaces(entry)
+check("and so does a rewrite of the spaces", entry["clue"] == {"text": "The cat sat", "breaks": [7, 11]})
+
+CODE = {"kind": "code", "name": "CODE", "edges": {"top": ["1", "2"], "left": ["A", "B"]}, "rows": [["P", "I/J"], ["", ""]]}
+PIECE = {"kind": "piece", "name": "4", "rows": [["", "-"], ["", "7"]]}
+
+
+def figure_faults(*figures):
+    puzzle = {"id": "listener-0", "figures": list(figures)}
+    return pi.figure_faults(puzzle) + [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "figures" in why]
+
+
+check("a code square and a piece pass", figure_faults(CODE, PIECE) == [])
+for name, bad in (("a code with a square missing", {**CODE, "rows": [["P", "-"], ["", ""]]}),
+                  ("a side with a name too many", {**CODE, "edges": {"top": ["1", "2", "3"]}}),
+                  ("rows of two lengths", {**CODE, "rows": [["P"], ["", ""]]}),
+                  ("a piece in two parts", {**PIECE, "rows": [["", "-"], ["-", ""]]}),
+                  ("a piece with an empty column at its side", {**PIECE, "rows": [["-", ""], ["-", ""]]}),
+                  ("a piece with names along its sides", {**PIECE, "edges": {"top": ["1", "2"]}}),
+                  ("a figure of no kind", {**PIECE, "kind": "drawing"})):
+    check(f"{name} is refused", figure_faults(bad) != [])
+check("two pieces of one name are refused", "named 4" in str(figure_faults(PIECE, PIECE)))
+
+sys.exit(1 if fails else 0)

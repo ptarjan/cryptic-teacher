@@ -282,4 +282,9 @@ STANDS = {
     # `unnumbered` lights, which only typed pages file. The keys named are those of master before the edit.
     "199071bfeaf6f1e3": "3ee31afbb34075da",  # the readKey: laptop_ocr.read_key, warm_first
     "202c58ed3530226e": "f7512dc956ba30eb",  # file_gale_listener's join_key
+    # Clues in running text or verse (`runningClues`, `clue.breaks`), `figures` beside the grid, a `clueGroups` group with no
+    # heading and a label by the grid's edges: the checks and the code that moves `breaks` with a clue's words act only on a
+    # puzzle with those keys, which only typed pages file. The keys named are those of master before the edit.
+    "d5e426185f0c93d6": "1ba5cc90bc367062",  # the readKey: laptop_ocr.read_key, warm_first
+    "cdc54580bee88288": "c914f5844ea3d54c",  # file_gale_listener's join_key
 }

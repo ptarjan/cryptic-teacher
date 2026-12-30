@@ -29,8 +29,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "40 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CHARMS",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FORM",
+    "sure": 88,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CAIRN",
+    "sure": 90,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "STEW",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +71,45 @@
    "clue": {
     "text": "Prison warder's head is knocked off by gang…",
     "enumeration": "4"
+   },
+   "solution": "CREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gang",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "head is knocked off",
+       "at": 16,
+       "note": "knocking the head off something removes whatever comes at its front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Prison warder's",
+       "at": 0,
+       "gives": "SCREW",
+       "note": "screw is prison slang for a warder"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gang attacks a prison officer and decapitates them.",
+     "walkthrough": "'Gang' seems to be the culprit in the attack, but it only defines the answer.",
+     "definitionFit": "A ship's or film's working team is a gang of people acting together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gang"
+    }
    }
   },
   {
@@ -56,6 +123,30 @@
    "clue": {
     "text": "They will attract flocks of goldfinches.",
     "enumeration": "6"
+   },
+   "solution": "CHARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They will attract",
+      "at": 0,
+      "meaning": "a person's appealing qualities draw others to them"
+     },
+     {
+      "text": "flocks of goldfinches",
+      "at": 18,
+      "meaning": "this is the traditional collective noun for the bird, in the plural"
+     }
+    ],
+    "explanation": {
+     "surface": "Some bait or birdseed is going to bring in lots of small birds.",
+     "walkthrough": "It reads as one sentence about bird food; stop after 'attract' and each part means the same word.",
+     "definitionFit": "Appealing qualities attract people, and the same word is the collective noun for goldfinches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attract"
+    }
    }
   },
   {
@@ -69,6 +160,50 @@
    "clue": {
     "text": "After oil gets out of control, not one American will be encouraging an increase in currency.",
     "enumeration": "12"
+   },
+   "solution": "REFLATIONARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "encouraging an increase in currency",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets out of control",
+         "at": 10,
+         "note": "something out of control is in disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "After oil",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "not one American",
+       "at": 31,
+       "gives": "NARY",
+       "note": "nary, as in 'nary a one', is a chiefly American word for not one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When fuel prices run wild, nobody in the United States will want more money printed.",
+     "definitionFit": "Such a policy boosts an economy by putting more money into circulation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "American"
+    }
    }
   },
   {
@@ -82,6 +217,41 @@
    "clue": {
     "text": "It may be taken from a tree.",
     "enumeration": "5"
+   },
+   "solution": "EATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be taken from a tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be taken from",
+       "at": 3,
+       "note": "the letters needed may be got from the words given, put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 21
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "You could pick something growing in the orchard.",
+     "walkthrough": "The whole clue is also the definition: this is an apple for eating raw, as opposed to a cooker.",
+     "definitionFit": "An apple suitable for eating uncooked is picked from a tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -95,6 +265,51 @@
    "clue": {
     "text": "What makes pet inconstant? Playing haphazardly first.",
     "enumeration": "5"
+   },
+   "solution": "STRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playing haphazardly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "What makes",
+       "at": 0,
+       "note": "this asks for the letters which, joined to those given, would make a longer word"
+      },
+      {
+       "text": "first",
+       "at": 47,
+       "note": "first says that the missing letters stand ahead of the ones supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inconstant",
+       "at": 15,
+       "gives": "STRUMPET",
+       "note": "strumpet can be an adjective meaning inconstant or unfaithful"
+      },
+      {
+       "words": "pet",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner wonders why an animal is so fickle, and suspects its random games.",
+     "walkthrough": "The question asks what must be put in front of 'pet' to give a word for 'inconstant'.",
+     "definitionFit": "It is a noun for careless, unskilled playing of a guitar or similar instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pet"
+    }
    }
   },
   {
@@ -106,7 +321,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spirit in food brought up up cushion-like swellings."
+    "text": "Spirit in food brought up cushion-like swellings."
+   },
+   "solution": "STRUMAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cushion-like swellings",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought up",
+         "at": 15,
+         "note": "in a down clue, something brought up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "food",
+         "at": 10,
+         "gives": "EATS",
+         "note": "eats is an informal word for food"
+        }
+       ]
+      },
+      {
+       "words": "Spirit",
+       "at": 0,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alcohol in a meal that was vomited has left puffy lumps.",
+     "definitionFit": "In botany and medicine these are soft, padded bulges, such as a goitre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spirit"
+    }
    }
   },
   {
@@ -120,6 +388,60 @@
    "clue": {
     "text": "… grabbing one in a tie looped round in uproar.",
     "enumeration": "6"
+   },
+   "solution": "FRACAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "uproar",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looped round",
+       "at": 24,
+       "note": "something looped round turns back on itself, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "grabbing",
+         "at": 2,
+         "note": "to grab a thing is to hold it, so one piece closes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tie",
+         "at": 18,
+         "gives": "SCARF",
+         "note": "a scarf is a strip of cloth tied at the neck"
+        },
+        {
+         "words": "one",
+         "at": 11,
+         "gives": "A",
+         "note": "the article 'a' means one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is seized by the necktie in the middle of a riot.",
+     "walkthrough": "The opening dots only carry on the story of the gang from the previous clue.",
+     "definitionFit": "An uproar is a noisy brawl or disturbance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tie"
+    }
    }
   },
   {
@@ -133,6 +455,30 @@
    "clue": {
     "text": "Class system in government.",
     "enumeration": "4"
+   },
+   "solution": "FORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class",
+      "at": 0,
+      "meaning": "British schools use this word for a class or year group"
+     },
+     {
+      "text": "system in government",
+      "at": 6,
+      "meaning": "a constitution lays down the shape a government takes, such as a monarchy or republic"
+     }
+    ],
+    "explanation": {
+     "surface": "Social rank determines how a country is ruled.",
+     "walkthrough": "'Class system' reads as one phrase; divide it and each part gives the same word.",
+     "definitionFit": "It is a class in a British school, and democracy is one system, or kind, of government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Class"
+    }
    }
   },
   {
@@ -146,6 +492,60 @@
    "clue": {
     "text": "Arthropod's eye-rod in distorted orb had the first stage in myopia.",
     "enumeration": "7"
+   },
+   "solution": "RHABDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arthropod's eye-rod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distorted",
+         "at": 23,
+         "note": "distorted means twisted out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "orb had",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first stage in",
+         "at": 41,
+         "note": "the first stage of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "myopia",
+         "at": 60
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a crustacean's misshapen eyeball showed early signs of short sight.",
+     "definitionFit": "It is the light-sensitive rod in each unit of the compound eye of insects and crustaceans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stage"
+    }
    }
   },
   {
@@ -159,6 +559,30 @@
    "clue": {
     "text": "A man's dog.",
     "enumeration": "5"
+   },
+   "solution": "CAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man",
+      "at": 0,
+      "meaning": "man is also a northern English word for a pile of stones on a hilltop, as in the Old Man of Coniston"
+     },
+     {
+      "text": "dog",
+      "at": 8,
+      "meaning": "this is a small, shaggy Scottish terrier"
+     }
+    ],
+    "explanation": {
+     "surface": "Some fellow owns a pet.",
+     "walkthrough": "'Man' has a rare dictionary sense: a heap of stones, or the hill it stands on.",
+     "definitionFit": "A man can be a pile of stones marking a summit, and the terrier is named after such piles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -172,6 +596,76 @@
    "clue": {
     "text": "Chief confusion after Channel Islands storm comes up, typical of that area?",
     "enumeration": "12"
+   },
+   "solution": "ARCHIPELAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "typical of that area",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chief",
+       "at": 0,
+       "gives": "ARCH",
+       "note": "arch means chief, as in arch-enemy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "comes up",
+         "at": 44,
+         "note": "in a down clue, something that comes up is read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "after",
+           "at": 16,
+           "note": "after says that this piece follows the others before anything is turned round"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Channel Islands",
+           "at": 22,
+           "gives": "CI"
+          },
+          {
+           "words": "storm",
+           "at": 38,
+           "gives": "GALE",
+           "note": "a gale is a storm"
+          },
+          {
+           "words": "confusion",
+           "at": 6,
+           "gives": "PI",
+           "note": "pi, or pie, is a printers' word for type jumbled in confusion"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Widespread disorder follows bad weather around Jersey and Guernsey, as so often there.",
+     "walkthrough": "'That area' points back to the Channel Islands, a group in the sea between England and France.",
+     "definitionFit": "The adjective describes a group of islands, which is what the Channel Islands are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chief"
+    }
    }
   },
   {
@@ -185,6 +679,29 @@
    "clue": {
     "text": "Fish-tank in an overheated state.",
     "enumeration": "4"
+   },
+   "solution": "STEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish-tank",
+      "at": 0,
+      "meaning": "an old word for a pond or tank where fish were kept alive for the table"
+     },
+     {
+      "text": "an overheated state",
+      "at": 13,
+      "meaning": "a condition of agitation, or of being uncomfortably hot"
+     }
+    ],
+    "explanation": {
+     "surface": "The water in an aquarium has become far too warm.",
+     "definitionFit": "It is an old name for a tank of live fish, and also a hot and bothered condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overheated"
+    }
    }
   },
   {
@@ -198,6 +715,72 @@
    "clue": {
     "text": "Listen to male in girl's embrace — it's candid and intimate.",
     "enumeration": "12"
+   },
+   "solution": "HEARTTOHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "candid and intimate",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Listen",
+       "at": 0,
+       "gives": "HEAR",
+       "note": "to listen is to hear"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in says that one piece sits within another"
+        },
+        {
+         "text": "embrace",
+         "at": 25,
+         "note": "an embrace wraps round what it holds, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl's",
+         "at": 18,
+         "gives": "TART",
+         "note": "tart is dated, disrespectful slang for a girl"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "to",
+           "at": 7
+          },
+          {
+           "words": "male",
+           "at": 10,
+           "gives": "HE",
+           "note": "he is the pronoun for a male"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You eavesdrop on the tender words of a man in his girlfriend's arms.",
+     "definitionFit": "A talk of this kind is frank and personal, with nothing held back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embrace"
+    }
    }
   },
   {
@@ -211,6 +794,57 @@
    "clue": {
     "text": "I'm behind a small fort, about to retreat.",
     "enumeration": "5"
+   },
+   "solution": "AFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm behind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "small fort",
+       "at": 13,
+       "gives": "FT",
+       "note": "Ft is the short form of Fort, as in Ft Worth"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to retreat",
+         "at": 31,
+         "note": "to retreat is to go back, so the piece is read from its other end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 25,
+         "gives": "RE",
+         "note": "re means about or concerning, as in the heading of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier sheltering at the rear of a little stronghold is on the point of withdrawing.",
+     "walkthrough": "'About to' looks like 'on the point of', but the two words do separate jobs.",
+     "definitionFit": "Something that comes behind follows later or further back; the answer speaks as 'I'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -224,6 +858,47 @@
    "clue": {
     "text": "Furred hood, one on small animals.",
     "enumeration": "5"
+   },
+   "solution": "AMICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Furred hood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "on places one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "A",
+       "note": "the article 'a' means one"
+      },
+      {
+       "words": "small animals",
+       "at": 20,
+       "gives": "MICE",
+       "note": "mice are little rodents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fur-trimmed hood is worn by one of several little creatures.",
+     "definitionFit": "This is a strip of fur, or a hood lined with it, once worn by the clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -237,6 +912,39 @@
    "clue": {
     "text": "It must be felled when rotten.",
     "enumeration": "4"
+   },
+   "solution": "HEWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It must be felled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rotten",
+       "at": 23,
+       "note": "something rotten has broken down, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decayed tree has to be cut down.",
+     "definitionFit": "A tree that has been felled has been cut down with an axe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "when"
+    }
    }
   },
   {
@@ -250,6 +958,45 @@
    "clue": {
     "text": "A big plane has no starter knob.",
     "enumeration": "4"
+   },
+   "solution": "UMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knob",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has no starter",
+       "at": 12,
+       "note": "a starter is what comes first, so having none means losing the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A big plane",
+       "at": 0,
+       "gives": "JUMBO",
+       "note": "a jumbo is a very large airliner, the Boeing 747"
+      },
+      {
+       "gives": "J"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large aircraft is missing the control that fires up its engines.",
+     "walkthrough": "'Starter knob' reads as one cockpit control; cut it between the two words.",
+     "definitionFit": "It is the boss, or raised central stud, of a shield."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {
@@ -263,6 +1010,52 @@
    "clue": {
     "text": "Horse gets only very short distance on a marsh beside the sea.",
     "enumeration": "7"
+   },
+   "solution": "MAREMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marsh beside the sea",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 36,
+       "note": "on places one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horse",
+       "at": 0,
+       "gives": "MARE",
+       "note": "a mare is a female horse"
+      },
+      {
+       "words": "only very short distance",
+       "at": 11,
+       "gives": "MM",
+       "note": "mm is the abbreviation for millimetre, a tiny length"
+      },
+      {
+       "words": "a",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse can hardly move across boggy coastal ground.",
+     "walkthrough": "'A' belongs to the wordplay, not to the marsh.",
+     "definitionFit": "Originally Italian, the word names low, swampy land on the coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -276,6 +1069,58 @@
    "clue": {
     "text": "Electric current going round inside one — cure for dizziness required!",
     "enumeration": "5"
+   },
+   "solution": "DINIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cure for dizziness required",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 17,
+       "note": "going round means circling, so one piece encloses the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Electric current",
+       "at": 0,
+       "gives": "DC",
+       "note": "DC is the abbreviation for direct current"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "inside",
+         "at": 29,
+         "gives": "IN",
+         "note": "in is a shorter word for inside"
+        },
+        {
+         "words": "one",
+         "at": 36,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with electricity whirling through their body needs a remedy for giddiness.",
+     "definitionFit": "It is a medical term for a remedy against vertigo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -289,6 +1134,12 @@
    "clue": {
     "text": "School lodge.",
     "enumeration": "4"
+   },
+   "solution": "STOW",
+   "annotationWithheld": {
+    "why": "School lodge. (4): 'lodge' defines STOW, which the crossings fit (S, T and W are checked), but 'School' gives neither STOW nor any piece of it; the school is spelt STOWE and no word signals dropping its last letter",
+    "clue": "School lodge.",
+    "answer": "STOW"
    }
   },
   {
@@ -302,6 +1153,55 @@
    "clue": {
     "text": "A chimney-pot hat can be ruined by a thorn.",
     "enumeration": "7"
+   },
+   "solution": "ACANTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a thorn",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "chimney-pot",
+       "at": 2,
+       "gives": "CAN",
+       "note": "a can is a chimney-pot, a sense found in larger dictionaries"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "can be ruined",
+         "at": 18,
+         "note": "ruining something wrecks its order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hat",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall silk hat might be torn on a prickly bush.",
+     "walkthrough": "A chimney-pot hat is a real kind of tall hat, but here its parts are treated separately.",
+     "definitionFit": "It is the botanical term for a prickle or spine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chimney-pot"
+    }
    }
   },
   {
@@ -315,6 +1215,43 @@
    "clue": {
     "text": "A post office has to contend with the omission of word endings.",
     "enumeration": "7"
+   },
+   "solution": "APOCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the omission of word endings",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "post office",
+       "at": 2,
+       "gives": "PO"
+      },
+      {
+       "words": "to contend with",
+       "at": 18,
+       "gives": "COPE",
+       "note": "to cope is to contend with difficulties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Postal staff struggle with letters whose words have been cut short.",
+     "definitionFit": "It is the linguistic term for cutting off the end of a word, as in 'th' for 'the'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contend"
+    }
    }
   },
   {
@@ -328,6 +1265,41 @@
    "clue": {
     "text": "A philosopher assigned to part of a company.",
     "enumeration": "7"
+   },
+   "solution": "PLATOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of a company",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A philosopher",
+       "at": 0,
+       "gives": "PLATO",
+       "note": "Plato was a philosopher of ancient Greece"
+      },
+      {
+       "words": "assigned to",
+       "at": 14,
+       "gives": "ON",
+       "note": "a detective who is on a case has been assigned to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great thinker is given a job in one department of a firm.",
+     "walkthrough": "The company is a military one, not a business.",
+     "definitionFit": "An army company is divided into several of these units, each led by a junior officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -341,6 +1313,41 @@
    "clue": {
     "text": "What you say when leaving spy agency's ring.",
     "enumeration": "4"
+   },
+   "solution": "CIAO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What you say when leaving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spy agency's",
+       "at": 26,
+       "gives": "CIA",
+       "note": "the CIA is the American intelligence service"
+      },
+      {
+       "words": "ring",
+       "at": 39,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agent quitting an espionage network has some parting words.",
+     "walkthrough": "'Spy ring' suggests a network of agents, but the ring is only a shape.",
+     "definitionFit": "It is an informal Italian goodbye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -354,6 +1361,66 @@
    "clue": {
     "text": "Charge of an animal just after being covered in vermin — and long afterwards!",
     "enumeration": "7"
+   },
+   "solution": "LIONCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charge of an animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "afterwards",
+       "at": 66,
+       "note": "afterwards says that this piece comes later than the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "being covered in",
+         "at": 31,
+         "note": "being covered in something means having it all round, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vermin",
+         "at": 48,
+         "gives": "LICE",
+         "note": "lice are parasitic vermin"
+        },
+        {
+         "words": "just after",
+         "at": 20,
+         "gives": "ON",
+         "note": "on can mean immediately after, as in 'on arrival'"
+        }
+       ]
+      },
+      {
+       "words": "long",
+       "at": 61,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flea-ridden beast charges, and goes on charging long after the infestation.",
+     "walkthrough": "In heraldry a charge is a device shown on a shield, not a rush or a fee.",
+     "definitionFit": "This young or small lion is an emblem borne on a coat of arms, which heralds call a charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Charge"
+    }
    }
   },
   {
@@ -367,6 +1434,47 @@
    "clue": {
     "text": "Times will have more than one when edited.",
     "enumeration": "4"
+   },
+   "solution": "ITEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times will have more than one when edited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "when edited",
+       "at": 30,
+       "note": "editing rearranges material, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Times",
+       "at": 0
+      },
+      {
+       "words": "more than one",
+       "at": 16,
+       "gives": "S",
+       "note": "a plural is more than one, and is normally marked by an added S"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Once the editors have finished, the newspaper will contain several stories.",
+     "walkthrough": "The whole clue also defines the answer: 'more than one' of it is the plural, whose letters are those of 'Times'.",
+     "definitionFit": "An edited newspaper contains many separate pieces of news, and this is one of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Times"
+    }
    }
   },
   {
@@ -380,6 +1488,47 @@
    "clue": {
     "text": "Fine dress cloth obtainable from Ireland inside a month.",
     "enumeration": "6"
+   },
+   "solution": "MERINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine dress cloth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 41,
+       "note": "inside says that one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 48,
+       "gives": "MO",
+       "note": "mo is an abbreviation for month"
+      },
+      {
+       "words": "Ireland",
+       "at": 33,
+       "gives": "ERIN",
+       "note": "Erin is a poetic name for Ireland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smart fabric can be delivered from Dublin in under four weeks.",
+     "definitionFit": "It is a soft fabric made from the wool of a Spanish breed of sheep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {
@@ -393,6 +1542,72 @@
    "clue": {
     "text": "Lethal striker about to go on wings, before moving round second-rate centre on the inside.",
     "enumeration": "5"
+   },
+   "solution": "COBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lethal striker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to go on wings",
+       "at": 21,
+       "note": "the wings are the two outer sides, so this piece supplies the outside of the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 15,
+       "gives": "CA",
+       "note": "ca is the abbreviation for circa, meaning about"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "moving round",
+         "at": 44,
+         "note": "moving round means circling, so one piece encloses another"
+        },
+        {
+         "text": "centre on the inside",
+         "at": 69,
+         "note": "this says that a piece occupies the middle, with others outside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "before",
+         "at": 37,
+         "gives": "OR",
+         "note": "or is an archaic word for before"
+        },
+        {
+         "words": "second-rate",
+         "at": 57,
+         "gives": "B",
+         "note": "a B movie or B side is second-rate"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deadly footballer prepares to attack down the flanks, then swerves past a poor central defender.",
+     "walkthrough": "The football vocabulary is all disguise: this striker kills with a bite.",
+     "definitionFit": "It is a venomous snake, whose strike can kill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striker"
+    }
    }
   },
   {
@@ -406,6 +1621,52 @@
    "clue": {
     "text": "British instrument for lifting stone.",
     "enumeration": "5"
+   },
+   "solution": "BERYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 0,
+       "gives": "B"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for lifting",
+         "at": 19,
+         "note": "in a down clue, lifting something means reading it from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "instrument",
+         "at": 8,
+         "gives": "LYRE",
+         "note": "a lyre is a small harp of ancient Greece"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool made in the United Kingdom hoists heavy rocks.",
+     "walkthrough": "'Lifting stone' reads as one job for the tool; the stone stands alone.",
+     "definitionFit": "It is a mineral whose gem varieties include emerald and aquamarine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "instrument"
+    }
    }
   },
   {
@@ -419,6 +1680,40 @@
    "clue": {
     "text": "… an international with skill, with practical ability.",
     "enumeration": "7"
+   },
+   "solution": "CAPABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with practical ability",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an international",
+       "at": 2,
+       "gives": "CAP",
+       "note": "a cap is a player picked for a national team, from the cap awarded"
+      },
+      {
+       "words": "with skill",
+       "at": 19,
+       "gives": "ABLE",
+       "note": "able means having skill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A footballer who plays for their country is both gifted and handy.",
+     "definitionFit": "Someone competent has the practical ability to get things done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "international"
+    }
    }
   },
   {
@@ -432,6 +1727,52 @@
    "clue": {
     "text": "It'll be flourishing, but fold up, surprise, surprise!",
     "enumeration": "5"
+   },
+   "solution": "PALMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It'll be flourishing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 31,
+         "note": "in a down clue, up means reading from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fold",
+         "at": 26,
+         "gives": "LAP",
+         "note": "a lap is a fold, or a part that folds over"
+        }
+       ]
+      },
+      {
+       "words": "surprise, surprise",
+       "at": 35,
+       "gives": "MY",
+       "note": "my is an exclamation of surprise, as in 'My, my!'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business looks set to thrive but, astonishingly, goes bust.",
+     "definitionFit": "The adjective describes a prosperous time, as in someone's best days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fold"
+    }
    }
   },
   {
@@ -445,6 +1786,47 @@
    "clue": {
     "text": "Standard money embargo put on a small company.",
     "enumeration": "5"
+   },
+   "solution": "BANCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standard money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 23,
+       "note": "put on sets one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "embargo",
+       "at": 15,
+       "gives": "BAN",
+       "note": "a ban is an embargo"
+      },
+      {
+       "words": "a small company",
+       "at": 30,
+       "gives": "CO",
+       "note": "Co is the short form of Company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little firm is forbidden to trade in ordinary currency.",
+     "definitionFit": "It is a term for bank money of fixed standard value, as distinct from everyday currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standard"
+    }
    }
   },
   {
@@ -458,6 +1840,47 @@
    "clue": {
     "text": "Ones becoming sour without money in America.",
     "enumeration": "4"
+   },
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 19,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "becoming sour",
+       "at": 5,
+       "gives": "ACESCENT",
+       "note": "acescent means turning sour, as milk does"
+      },
+      {
+       "words": "money in America",
+       "at": 27,
+       "gives": "CENT",
+       "note": "a cent is an American coin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in the United States grow bitter when they are broke.",
+     "definitionFit": "In a pack of cards, these are the ones that carry a single pip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ones"
+    }
    }
   },
   {
@@ -471,6 +1894,40 @@
    "clue": {
     "text": "I'm taking some lessons terribly illiterate before.",
     "enumeration": "4"
+   },
+   "solution": "ONST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illiterate before",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "I'm taking some",
+       "at": 0,
+       "note": "taking some of a stretch of text means using only part of it, and 'I' is the answer speaking"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lessons terribly",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil who could not read at all until now is attending badly needed classes.",
+     "walkthrough": "'Illiterate' marks an uneducated form, here of a word meaning 'before'.",
+     "definitionFit": "It is a dialect or uneducated form of 'once', which means formerly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -484,6 +1941,54 @@
    "clue": {
     "text": "In Scotland a native joining right in would, if uninvited.",
     "enumeration": "4"
+   },
+   "solution": "SORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Scotland a native joining right in would, if uninvited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 21,
+       "note": "joining says that a piece is added to another"
+      },
+      {
+       "text": "in",
+       "at": 35,
+       "pick": 2,
+       "note": "in says that the added piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a native",
+       "at": 12,
+       "gives": "SON",
+       "note": "a native is a son of the place, as in 'son of the soil'"
+      },
+      {
+       "words": "right",
+       "at": 29,
+       "gives": "R"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Scottish local joins the party without being asked.",
+     "walkthrough": "The whole clue also defines the answer, a Scots verb for what such a person would do.",
+     "definitionFit": "This Scots verb means to impose oneself on others as an unwanted guest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -497,6 +2002,46 @@
    "clue": {
     "text": "A dray can carry a weight.",
     "enumeration": "5"
+   },
+   "solution": "CARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weight",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "can carry",
+       "at": 7,
+       "note": "carrying something means having it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dray",
+       "at": 0,
+       "gives": "CART",
+       "note": "a dray is a low cart, once used by brewers"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewer's wagon is able to bear a heavy load.",
+     "definitionFit": "Jewellers use this unit of 200 milligrams for weighing gemstones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -510,6 +2055,59 @@
    "clue": {
     "text": "Something vital on Indian's head.",
     "enumeration": "5"
+   },
+   "solution": "LUNGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something vital on Indian's head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on places one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Something vital",
+       "at": 0,
+       "gives": "LUNG",
+       "note": "a lung is a vital organ, needed for life"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 28,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Indian's",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A person in India wears an essential item on their head.",
+     "walkthrough": "The whole clue also serves as the definition, because the cloth can be worn as a turban.",
+     "definitionFit": "It is a length of cloth worn in India as a loincloth, sash or turban."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -523,6 +2121,90 @@
    "clue": {
     "text": "It's the opposite of agreeable having extremities in rigidity as a result of my being injected with antibiotic.",
     "enumeration": "12"
+   },
+   "solution": "ERYTHROMYCIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "antibiotic",
+      "at": 100
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 31,
+       "note": "having can mean holding, so one piece contains others"
+      },
+      {
+       "text": "being injected",
+       "at": 80,
+       "note": "to inject something is to put it into the middle of something else"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "It's the opposite of",
+         "at": 0,
+         "note": "opposite here means the opposite direction, so a piece is read from its far end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "agreeable",
+         "at": 21,
+         "gives": "NICE",
+         "note": "nice means agreeable"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "extremities in",
+           "at": 38,
+           "note": "the extremities of a word are its first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rigidity",
+           "at": 53
+          }
+         ]
+        },
+        {
+         "words": "as a result of",
+         "at": 62,
+         "gives": "THRO",
+         "note": "thro is a short form of through, which can mean 'as a result of'"
+        },
+        {
+         "words": "my",
+         "at": 77
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient complains that a jab has left them unpleasantly stiff in the hands and feet.",
+     "walkthrough": "'Opposite of agreeable' suggests a word for nasty, but it is the order of the letters that is opposite.",
+     "definitionFit": "It is a drug used against bacterial infections, often given to people allergic to penicillin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposite"
+    }
    }
   },
   {
@@ -536,6 +2218,76 @@
    "clue": {
     "text": "Long used in a lot of ships rotating behind square of wood.",
     "enumeration": "6"
+   },
+   "solution": "SYLVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of wood",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "behind",
+       "at": 37,
+       "note": "behind says that the other pieces come later than this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "square",
+       "at": 44,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "used in",
+         "at": 5,
+         "note": "used in says that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rotating",
+           "at": 28,
+           "note": "rotating turns something round, so its letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "a lot of ships",
+           "at": 13,
+           "gives": "NAVY",
+           "note": "a navy is a large fleet of ships"
+          }
+         ]
+        },
+        {
+         "words": "Long",
+         "at": 0,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fleet has made lengthy use of something that spins behind a square plank.",
+     "walkthrough": "'Square of wood' reads as one object; divide it after 'square'.",
+     "definitionFit": "The adjective describes things belonging to woods and forests, not timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -549,6 +2301,47 @@
    "clue": {
     "text": "Milk-vetch Scots love to grab hold of roughly.",
     "enumeration": "4"
+   },
+   "solution": "LOCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milk-vetch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to grab hold of",
+       "at": 22,
+       "note": "grabbing hold of something closes round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots love",
+       "at": 11,
+       "gives": "LOO",
+       "note": "loo is a Scots spelling of love"
+      },
+      {
+       "words": "roughly",
+       "at": 38,
+       "gives": "C",
+       "note": "c is the abbreviation for circa, meaning roughly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in Scotland enjoy seizing a wild plant with rough hands.",
+     "definitionFit": "The name is given to several plants of the pea family, also called crazy weed, that poison cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   }
  ]

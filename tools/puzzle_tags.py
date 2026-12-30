@@ -84,6 +84,37 @@ TAGS = {
                  "solve the clues, then find where each answer goes.",
         "implies": "jigsaw",
     },
+    "running-clues": {
+        "label": "clues in running text or verse",
+        "blurb": "The clues are printed one after another as a story, a letter or a "
+                 "poem, not as a list.",
+    },
+    "grouped-clues": {
+        "label": "clues under headings of their own",
+        "blurb": "The clues are sorted under the setter's own headings, not just "
+                 "Across and Down.",
+    },
+    "grid-references": {
+        "label": "answers named by grid references",
+        "blurb": "Letters and numbers along the edges of the grid name its squares, "
+                 "as on a map, and the clues say by them where their answers go.",
+    },
+    "marked-numbers": {
+        "label": "marks on the clue numbers",
+        "blurb": "Something is printed with a clue's number, such as a letter, a "
+                 "second number or a direction. The note above the clues says what "
+                 "it means.",
+    },
+    "code-square": {
+        "label": "code square beside the grid",
+        "blurb": "A cipher table, such as a Playfair square, is printed beside the "
+                 "grid. Fill it in as you work it out.",
+    },
+    "jigsaw-pieces": {
+        "label": "jigsaw pieces beside the grid",
+        "blurb": "Pieces cut from the finished grid are printed beside it, for you "
+                 "to fit back in.",
+    },
     "several-answers": {
         "label": "several answers to a clue",
         "blurb": "One clue leads to two or more answers, each with its own place in "
@@ -205,7 +236,11 @@ KEY_TAGS = {
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
         **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
                          "unnumberedRuns"), _NUMBERING),
-        **dict.fromkeys(("marked", "clueGroups", "dotted", "blank", "drawn", "edgeLabels"), _DECORATION),
+        **dict.fromkeys(("marked", "dotted", "blank", "drawn"), _DECORATION),
+        "clueGroups": "grouped-clues",
+        "runningClues": "running-clues",
+        "edgeLabels": "grid-references",
+        "figures": "code-square",
         "preamble": "special-rules",
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
@@ -233,7 +268,8 @@ KEY_TAGS = {
                          "group", "annotation"), _PLAIN),
         **dict.fromkeys(("blogAnswer", "solutionConfidence", "annotationWithheld"), _BOOKKEEPING),
         **dict.fromkeys(("wordplaySource", "definitionSource"), _PREAMBLE),
-        **dict.fromkeys(("unnumbered", "label"), _NUMBERING),
+        "unnumbered": _NUMBERING,
+        "label": "marked-numbers",
         **dict.fromkeys(("selfClued", "alsoLeads"), NO_TAG + "a way of linking answers, as many puzzles do"),
         "cells": "winding",
         "chain": "winding",
@@ -247,12 +283,14 @@ KEY_TAGS = {
         **dict.fromkeys(("italics", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
                          "missingNote", "pairedCount", "printedTwice", "printedRepeat",
                          "printedReference", "reconstructed"), _WORDING),
+        "breaks": "running-clues",
         "lines": "loose-clues",
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
     },
     "offGrid": {
         "answers": "several-answers",
-        **dict.fromkeys(("heading", "label"), NO_TAG + "how a loose clue list is laid out"),
+        "heading": "grouped-clues",
+        "label": NO_TAG + "how a loose clue list is laid out",
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
@@ -444,6 +482,25 @@ def has_full_squares(puzzle):
     return full is not None and (not full or any("slip" not in s for s in full))
 
 
+def has_clue_headings(puzzle):
+    """The page heads its clues its own way: any heading but a plain Across, Down or Clues."""
+    said = [g.get("heading") for g in puzzle.get("clueGroups") or ()] + [line.get("heading") for line in puzzle.get("offGrid") or ()]
+    return any(h and not PLAIN_HEADING.fullmatch(h) for h in said)
+
+
+PLAIN_HEADING = re.compile(r"\W*(?:across|down|clues)\W*", re.IGNORECASE)
+
+
+def label_tag(puzzle):
+    """What the names printed at the clues (`label`, `route`) are: "grid-references" where names along the grid's edges
+    call its squares, "marked-numbers" where they stand with the numbers of plain lights, None for any other puzzle."""
+    if not any("label" in e or "route" in e for e in puzzle["entries"]):
+        return None
+    if "edgeLabels" in puzzle:
+        return "grid-references"
+    return None if "lightPaths" in puzzle or "numberedParts" in puzzle else "marked-numbers"
+
+
 def has_off_grid(puzzle):
     """An answer no light takes. A `looseClues` page's lines are tied to lights,
     all but the ones marked `notEntered`."""
@@ -468,6 +525,11 @@ def tags(puzzle):
         "numerical": puzzle.get("numeric") is True,
         "loose-clues": bool(puzzle.get("looseClues")) and not blank,
         "blank-grid": blank,
+        "running-clues": "runningClues" in puzzle or any(
+            "breaks" in item["clue"] for item in (*puzzle["entries"], *(puzzle.get("offGrid") or ())) if "clue" in item),
+        "grouped-clues": has_clue_headings(puzzle),
+        "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()),
+        "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
         "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
@@ -481,9 +543,9 @@ def tags(puzzle):
         "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "lettersAsNumbers")),
         "off-grid": has_off_grid(puzzle),
     }
-    jigsaw = jigsaw_tag(puzzle)
-    if jigsaw:
-        found[jigsaw] = True
+    for tag in (jigsaw_tag(puzzle), label_tag(puzzle)):
+        if tag:
+            found[tag] = True
     pangram = pangram_tag(puzzle)
     if pangram:
         found[pangram] = True

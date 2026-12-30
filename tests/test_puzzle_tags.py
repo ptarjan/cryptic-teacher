@@ -186,6 +186,27 @@ check("a loose clue list is found under jigsaw, and keeps its grid numbers",
 check("every new tag has a /showcase/ section of its own or shows in the one it implies",
       all(pt.TAGS[t].get("implies", t) in showcase.features() for t in NEW_TAGS))
 
+# --- how the page prints its clues, and what it prints beside its grid ---
+def also(clue=None, entry=None, **keys):
+    p = {**copy.deepcopy(bare), **keys}
+    p["entries"][0]["clue"].update(clue or {})
+    p["entries"][0].update(entry or {})
+    return tagged(p)
+
+EDGES = {"top": {"labels": ["A", "B"]}}
+for name, want, got in (
+        ("running text", ["running-clues"], also(runningClues=True)),
+        ("verse", ["running-clues"], also(clue={"breaks": [1]})),
+        ("clues under a heading of their own", ["grouped-clues"], also(clueGroups=[{"heading": "DIAGONALS", "lights": ["1-across"]}])),
+        ("another order under Across", [], also(clueGroups=[{"heading": "ACROSS", "lights": ["1-across"]}])),
+        ("another order under nothing", [], also(clueGroups=[{"lights": ["1-across"]}])),
+        ("a label with the number", ["marked-numbers"], also(entry={"label": "1B"})),
+        ("a label by the edges' names", ["grid-references"], also(entry={"label": "A1"}, edgeLabels=EDGES)),
+        ("names along the edges alone", [], also(edgeLabels=EDGES)),
+        ("a code square", ["code-square"], also(figures=[{"kind": "code", "rows": [[""]]}])),
+        ("a jigsaw piece", ["jigsaw-pieces"], also(figures=[{"kind": "piece", "rows": [[""]]}]))):
+    check(f"{name}: {want or 'no tag'}", got == want, got)
+
 # --- the index carries them ---
 row = index_build.index_row(fp.resolve_puzzle("independent-9740"))
 check("the index row carries the tags", row.get("tags") == ["quintuple-pangram"], row.get("tags"))
