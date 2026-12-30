@@ -132,7 +132,8 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
-  `length` counts the squares. An `unclued` light is cut the same way.
+  `length` counts the squares. An `unclued` light is cut the same way. The clue's count may be of the letters or of the
+  squares ("numbers after clues refer to the length of the diagram entry", Listener 3531's (5) over H/E/CACTUS/O/R).
 - A square the setter leaves empty is listed as `{"x": 6, "y": 6, "empty": true}`, and an answer that jumps it has an empty part there
   (`"ANAEST//HETIST"`). The player is right when nothing is typed in it.
 

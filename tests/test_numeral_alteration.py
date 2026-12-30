@@ -153,6 +153,19 @@ roman = {"lettersAsNumbers": {"in": "roman", "words": "w"}}
 same("a fill is read as that step", steps("ADA", "IIVI", pi.fill_ops(roman, "1-across"), ops=pi.alteration_ops(roman)),
      [{"op": "letterValue"}])
 
+# A count the page misprints is meant for the word clued, not for the figures its light holds (listener-2211: AFRICA).
+AFRICA = {"id": "x-9", "preamble": POSITIONS, "digits": True, "entries": [
+    {"number": 33, "direction": "across", "position": {"x": 0, "y": 0}, "length": 7, "solution": "1618931",
+     "clue": {"text": "Much slogged over", "enumeration": "5"},
+     "alteration": {"from": "AFRICA", "steps": [{"op": "letterValue"}]}}]}
+rows = pi.PRINTED_COUNT_WRONG
+for meant, want in ("6", []), ("4", ["LENGTH"]):
+    pi.PRINTED_COUNT_WRONG = {("x-9", "33-across"): ("5", meant, "a misprint")}
+    found = []
+    pi.check_printed_counts(AFRICA, found)
+    same(f"a misprinted count meant as ({meant}) over an altered light", [f[0] for f in found], want)
+pi.PRINTED_COUNT_WRONG = rows
+
 if fails:
     print(f"{len(fails)} failed")
     sys.exit(1)

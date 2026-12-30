@@ -1004,6 +1004,9 @@ def check_printed_counts(puzzle, flags):
         if not lights and count_altered(puzzle, eid, enumeration.counts(intended), e["length"],
                                         sum(by_id[g]["length"] for g in e.get("group") or [eid] if g in by_id)):
             continue  # the answer's count, on a page that alters each answer: it cuts no light
+        came = held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
+        if not lights and came and sum(enumeration.counts(intended)) == len(came):
+            continue  # the count of the word clued, which goes in altered (listener-2211's AFRICA over seven figures)
         if not lights:
             flags.append(("LENGTH", pid, f"{eid}: PRINTED_COUNT_WRONG's intended "
                           f"({intended}) adds up to neither the light nor its group"))
