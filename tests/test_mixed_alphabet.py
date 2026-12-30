@@ -14,6 +14,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import apply_solution
 import az_letters
+import failed_inputs
 import puzzle_integrity
 import puzzle_schema
 import source_rows
@@ -76,6 +77,9 @@ same("Russian letters in an answer nobody translated", ["no answer entered in tr
 same("the key with no such answer", ["drop the key" in w for w in flags(SOME, light(1, "down", 0, 0, "CAT"))], [True])
 same("the step without the key", ["does not say some" in w for w in flags(PLAIN, light(1, "across", 0, 0, "KOT", "CAT"))], [True])
 same("never beside symbols", ["beside symbols" in w for w in flags({**SOME, "symbols": True}, *grid["entries"])], [True])
+
+hashes = [failed_inputs.input_hash("x", ("puzzle", p)) for p in (PLAIN, {**PLAIN, "alphabet": SOME["alphabet"]}, {**PLAIN, "respelt": {"words": "w"}})]
+same("filing it makes a parked puzzle due again, as `respelt` does", len(set(hashes)), 3)
 
 APP = """
 import { S } from "./web/app/state.js";

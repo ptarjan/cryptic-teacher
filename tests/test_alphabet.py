@@ -34,7 +34,7 @@ same("the capitals and nothing else", "".join(c for c in map(chr, range(0x3000))
 same("a plain puzzle holds none", [source_rows.is_grid_answer(w, {}) for w in ("ΝΑΙ", "YES")], [False, True])
 same("an answer is held in capitals, without accents", apply_solution.as_held(GREEK, "Καππαδόκην ᾄδεις"), "ΚΑΠΠΑΔΟΚΗΝΑΔΕΙΣ")
 same("a plain puzzle's as before", apply_solution.as_held({}, "Popular front"), "POPULARFRONT")
-same("the schema knows the same alphabets", puzzle_schema.SCHEMA["properties"]["alphabet"]["enum"],
+same("the schema knows the same alphabets", puzzle_schema.SCHEMA["properties"]["alphabet"]["anyOf"][0]["enum"],
      sorted(source_rows.ALPHABETS))
 
 
