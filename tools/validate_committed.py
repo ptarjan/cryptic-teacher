@@ -15,6 +15,7 @@ import furniture_words
 import groups
 import heading_words
 import label_words
+import preamble_rows
 import provenance
 import sharded_table
 import web_clue_proof
@@ -348,29 +349,50 @@ def committed_clue_row(pid, eid):
     return None if text is None else json.loads(text).get(f"{pid}/{eid}")
 
 
+#: What is filed apart from the hints, never by an annotator.
+HAND_FILED = ("themeClue", "preambleReport", "preambleGrants", "fullSquares")
+
+
+def filed_value(key, was, puzzle):
+    """(whether `puzzle`'s `key` is as filed, the filed value, None for none), `was` being HEAD's file. HEAD's value
+    is the filed one. Where HEAD has none, a write of a puzzle with no preamble puts on the key from its row of
+    tools/data/preambles.json (puzzle_write.prepared), and that is filed too."""
+    head, now = was.get(key), puzzle.get(key)
+    if now == head:
+        return True, head
+    if key == "fullSquares":
+        return full_squares.filed_by_fill(was, puzzle), head
+    if head is None and not was.get("preamble"):
+        row = preamble_rows.held().get(was.get("id") or puzzle.get("id"), {})
+        if row.get(key) and not (key == "preambleReport" and puzzle.get("preamble")):
+            return now == row[key], row[key]
+    return False, head
+
+
 def check_hand_filed_unchanged(puzzle, path, errors):
     """`themeClue` and `preambleGrants` are filed apart from the hints, never by an annotator:
     they are what lets a run's clue-word-less blocks and definition-less clues stand, so a run that
-    wrote one would be granting itself the exception. A file where either differs from HEAD's
-    (added, changed or dropped) is refused."""
+    wrote one would be granting itself the exception. A file where one of HAND_FILED is not as filed
+    (added, changed or dropped) is refused; tools/put_back_filed.py puts it back first."""
     was = committed_top(path)
     if was is None:
         return
-    if was.get("themeClue") != puzzle.get("themeClue"):
+    changed = {key for key in HAND_FILED if not filed_value(key, was, puzzle)[0]}
+    if "themeClue" in changed:
         errors.append(
             f"themeClue changed from {was.get('themeClue')!r} to "
             f"{puzzle.get('themeClue')!r}. It names the clue that states the theme "
             f"and is filed by hand, not by the annotator: put it back. If a clue "
             f"states the theme and none is filed, withdraw and say which")
-    if was.get("preambleReport") != puzzle.get("preambleReport"):
+    if "preambleReport" in changed:
         errors.append("preambleReport changed. It is filed by hand (tools/data/preambles.json), not by the "
                       "annotator: put it back")
-    if was.get("preambleGrants") != puzzle.get("preambleGrants"):
+    if "preambleGrants" in changed:
         errors.append(
             "preambleGrants changed. It is the reading of the preamble, made and committed before the "
             "hints (tools/read_preamble.py): put it back. If it misreads the preamble, withdraw and quote "
             "the words it misreads")
-    if was.get("fullSquares") != puzzle.get("fullSquares") and not full_squares.filed_by_fill(was, puzzle):
+    if "fullSquares" in changed:
         errors.append("fullSquares changed. The squares that take several letters are filed apart from the hints, "
                       "with the solve that proves them (tools/apply_solution.py) or by hand (tools/hand_answers.py "
                       "--squares): put it back")

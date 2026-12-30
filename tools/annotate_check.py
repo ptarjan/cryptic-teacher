@@ -113,6 +113,7 @@ from mend_common import seen_as
 import paper_notes
 import preamble_grants
 import provenance
+import put_back_filed
 import puzzle_schema
 import shape_queue
 from groups import entry_id
@@ -2540,6 +2541,10 @@ def check(argv):
             return 2
         patched = Path(argv[2]).name
         print(f"merged {patched} into {pending.name} and deleted it\n")
+
+    put_back = put_back_filed.put_back(path)
+    if put_back:
+        print(f"filed apart from the hints and changed in {shown}, put back as filed: {', '.join(put_back)}\n")
 
     run_on = cut_run_on_clues(path)
     if run_on:

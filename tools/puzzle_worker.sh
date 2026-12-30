@@ -1701,6 +1701,7 @@ worker_check_bag() {   # what sidfile log
   [ "$1" != "Backfill features for" ] || return 0
   for m in $(worker_bag_ids "$2"); do worker_withdrawn "$m" "$3" >/dev/null || ids+=("$m"); done
   [ ${#ids[@]} -gt 1 ] || return 0
+  python3 tools/put_back_filed.py "${ids[@]}" || true
   VALIDATE_JOBS=1 python3 tools/validate_annotations.py "${ids[@]}" >/dev/null 2>&1 || return 0
   for m in "${ids[@]}"; do WORKER_BAG_VALID[$m]=1; done
   out=$(python3 tools/check_annotation_loss.py "${ids[@]}" 2>&1) || return 0
@@ -1805,6 +1806,8 @@ worker_look_first() {
   # being asked again (independent-12429 22A, five paid runs). Before the check, so the file is validated.
   [ "$what" != "Backfill features for" ] || [ -n "${WORKER_TURN_LIMIT:-}" ] ||
     python3 tools/empty_features.py "$id" >/dev/null 2>&1 || true
+  # What is filed apart from the hints and the run changed has one right value: it goes back, before the check.
+  python3 tools/put_back_filed.py "$id" || true
   vlog="$(mktemp "${TMPDIR:-/tmp}/cryptic-validate.XXXXXX")"
   # A puzzle that validates goes straight on to the checks below, so they are run in one start (tools/check_chain.py);
   # a bag's member whose bag already passed the two of them it would share has the second look alone left.
