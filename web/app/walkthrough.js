@@ -166,7 +166,7 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
   // {lines: [<li> html], assembly: [<li> html], liberties: [text]}; all empty when the tree has no steps to show.
   export function wordplaySteps(tree, answer, clue, linkWords) {
     const none = { lines: [], assembly: [], liberties: [] };
-    if (!tree || !tree.op || ["cryptic", "rebus", "reverse", "phrase"].includes(tree.op)) return none;
+    if (!tree || !tree.op || ["cryptic", "rebus", "reverse", "phrase", "sum"].includes(tree.op)) return none;
     const results = wpResults(tree, answer);
     const g = (s) => `<span class="gives">${esc(s)}</span>`;
     const piece = (p) => {

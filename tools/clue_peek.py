@@ -94,6 +94,9 @@ def try_wp(puzzle, eid, wp):
         tree = wordplay.translate({"wp": wp, "notes": {}}, clue, want)
     except wordplay.WordplayError as err:
         return f"{eid} {answer}: {err}"
+    import letter_sums
+    if wrong := letter_sums.faults(puzzle, e, {**tree, "parts": [{**tree["parts"][0], "note": wp}]} if tree.get("op") == "sum" else tree):
+        return f"{eid} {answer}: " + "; ".join(wrong)
     said = f"{eid} {answer}: ok, the letters come out\n" + json.dumps(tree, ensure_ascii=False, indent=1)
     import apply_annotations
     _, moved, cut = apply_annotations.cut_letter_gate({"wordplay": tree}, e, puzzle["entries"], puzzle)

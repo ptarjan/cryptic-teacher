@@ -235,6 +235,16 @@ clued answer's `from` (Listener 4248: an unclued 4468 across 4FLUSH, 4BYTWO, 6AI
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, whose clues are sums (`source_rows.number_clues`), or whose preamble plainly says every entry is a number (`source_rows.numbers_stated`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues or the preamble whichever reader files the puzzle. A numerical that neither shows needs it set by hand. Where the clues of a numerical lead to "words of the indicated length" (Listener 2987), its counts are those words' and no light's (`source_rows.words_counted`): the length check passes them over and the site prints "(clued words: 7)".
 
+A puzzle whose clues are sums on answers that are words or squares files `sums`, a person's to set, `words` the preamble's own that say so
+(`tools/letter_sums.py`). `{"in": "letters"}`: a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408: "Twice a
+mediæval weapon"). `{"in": "squares"}`: a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023, "4356"
+for BB922). Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
+"5 * (? + 14) = AQDSP")`: `?` is the answer, `5D` another light's, a word in capitals its number. The check works the equation out exactly. It
+has to be true of this answer and of none within 60 of it; each number and light in it is one the clue names, and each word is printed there or named in the note. In
+`squares` the left side is the light's squares in order and the right the clue, and a `cryptic` hint is refused. Type `sum`; no definition where
+the sum is the whole clue. `search_sums.py ID 8-down "? = 2 * @" --pattern "..R.."` searches the lexicon for such a clue's answers, `@` a word
+and `n` a whole number, and the solver's packet names it. A `numeric` puzzle has no `sums`, as it takes no hints.
+
 A preamble may have every answer encoded by a code "deduced from the puzzle's heading" (Listener 2401: CROSSWORD 2401 SQUARE BY SABRE is 26
 characters, one for each letter from A). `tools/heading_code.py` works it out from the number, the title and the setter, a fill then sets `digits` by itself,
 and each clued answer, given with its `from`, is held to the code letter by letter, in the fill and in the file.

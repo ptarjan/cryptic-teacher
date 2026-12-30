@@ -528,6 +528,11 @@ def evaluate(tree, answer, explain=True):
     `answer`'s letters; raises WordplayError naming the node that breaks. `explain=False` (see gives())
     skips the diagnosis a failed match would build, for a caller that only wants pass or fail."""
     want = letters(answer)
+    if any(node.get("op") == "sum" for node in _walk(tree)):
+        # proved with the whole puzzle to hand (tools/letter_sums.py faults): its answer may be all figures, and it lays no letters
+        if tree.get("op") != "sum" or "words" not in (parts_of(tree) or [{}])[0]:
+            raise WordplayError(f"{render(tree)}: a sum is the whole wordplay, never a piece of it; write sum(...) alone")
+        return {}
     if not want:
         raise WordplayError(f"this entry has no answer filed yet, so no wordplay can be checked against it: "
                             f"set `answer` to the letters {render(tree)} builds if that is the solution")

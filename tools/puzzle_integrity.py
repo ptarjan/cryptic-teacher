@@ -226,6 +226,7 @@ import listed_routes
 import hidden_messages  # a message a grant quotes
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import kept_letters  # an open grid whose lines enter some of their letters
+import letter_sums  # clues that are sums
 import leading_quote
 import lettered  # squareLabels with letters
 import ocr_clues
@@ -3543,7 +3544,7 @@ def check_puzzle(puzzle, today, flags):
     check_apostrophes(puzzle, flags)
     check_cross(puzzle, checkable, flags)
     check_extra_cells(puzzle, flags)
-    flags += [("CELLS", puzzle.get("id"), why) for why in full_squares.problems(puzzle) + square_values.faults(puzzle)]
+    flags += [("CELLS", puzzle.get("id"), why) for why in full_squares.problems(puzzle) + square_values.faults(puzzle) + letter_sums.page_faults(puzzle)]
     check_alterations(puzzle, flags)
     check_wordplay_sources(puzzle, flags)
     check_clue_sources(puzzle, flags)

@@ -35,6 +35,7 @@ import preamble_grants
 import shared_signs
 import groups
 import known_grids
+import letter_sums
 import lettered
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
@@ -172,6 +173,11 @@ def preamble_lines(puzzle):
                 "translation. Where such a light crosses an English one the square holds a letter that looks the same in both "
                 "(\u0412 and B, \u041d and H, \u0420 and P, \u0421 and C, \u0423 and Y, \u0425 and X). Give both words: "
                 '{"answer": "\u0421\u0410\u0420\u0410\u0419", "from": "SHED", "definition": ...}.', ""]
+    if letter_sums.KEY in puzzle:
+        out += [f"THE CLUES ARE SUMS: {letter_sums.told(puzzle)}.", ""] + ([
+            f"python3 tools/search_sums.py {puzzle.get('id', '<id>')} 8-down \"? = 2 * @\" --pattern \"..R..\" prints every answer that makes an equation true, "
+            "@ any word of the lexicon and n any whole number; --with 5D=WORD gives it an answer you have. Search a clue there before you weigh "
+            "its words, and narrow it by the crossings.", ""] if puzzle[letter_sums.KEY]["in"] == "letters" else [])
     if said := puzzle.get("respelt"):
         out += [(f"Each answer of {said['length']} letters" if "length" in said else "An answer the preamble speaks of")
                 + " goes into the grid as the dictionary's pronunciation of it, not as it is spelt, and its light is as long as that. "

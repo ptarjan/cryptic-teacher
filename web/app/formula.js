@@ -59,7 +59,7 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
   const opWord = (node, val) => (["first", "last"].includes(node.op) && (wpPickWords(node.op, node.parts, val(node), val) || "").replace(/^the /, ""))
     || OP_WORDS[node.op] || `${node.op.replace(/_/g, " ")} of`;
   // A whole-clue op has no fodder to name: the chip already labels it, and "cryptic of" is no prose.
-  const WHOLE_CLUE = ["cryptic", "rebus", "reverse", "phrase"];
+  const WHOLE_CLUE = ["cryptic", "rebus", "reverse", "phrase", "sum"];
   const chipless = (p, val) => p && !p.op && !p.words && val(p) != null;
   // A token told only once its pieces are out (formulaHTML): `show` then, `hide` before and on the type rung's
   // blank picture ("" prints nothing). `needs` is the chips it waits on, null until the step above sets it.

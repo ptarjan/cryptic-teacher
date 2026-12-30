@@ -268,7 +268,7 @@ OP_TYPE = {"charade": "charade", "anagram": "anagram", "reversal": "reversal",
            "homophone": "homophone", "spoonerism": "spoonerism",
            "substitution": "substitution", "cycling": "cycling", "move": "move",
            "cryptic": "cryptic_definition", "rebus": "rebus",
-           "composite": "composite_anagram", "reverse": "reverse_clue", "phrase": "reverse_clue",
+           "composite": "composite_anagram", "reverse": "reverse_clue", "phrase": "reverse_clue", "sum": "sum",
            "palindrome": "palindrome", "repeat": "charade", "first": "letter_selection",
            "last": "letter_selection", "middle": "letter_selection",
            "outer": "letter_selection", "alternate": "letter_selection",
@@ -730,6 +730,10 @@ def _node_blocks(node, got):
         # The picture and how it reads; its letters are the whole answer, so none.
         return [_block(clueFragment=parts[0].get("words"),
                        note="; ".join(x for x in (node.get("reading"), parts[0].get("note")) if x))]
+    if op == "sum":
+        # The equation too, but where it has the answer's own squares in it and no "?" (Listener 4023).
+        return [_block(clueFragment=parts[0].get("words"),
+                       note="; ".join(x for x in (node.get("reading") if "?" in (node.get("reading") or "") else None, parts[0].get("note")) if x))]
     if op in ("reverse", "phrase"):
         # The clue words that read as wordplay. The pieces of the answer they
         # would build, or the words it is cut into (`reading`), are the walkthrough's to say, not a block's.
@@ -991,7 +995,7 @@ def _assembly(tree, got, fodder_of=()):
     of the anagram nodes it is fodder for (_FODDER_OF); each anagram lists the
     indexes of its fodder's blocks as `blocks`, so a reader tells which blocks
     feed it from the tree and never from their letters."""
-    if tree.get("op") in ("cryptic", "rebus", "reverse", "phrase"):
+    if tree.get("op") in ("cryptic", "rebus", "reverse", "phrase", "sum"):
         return {}
     out = {}
     pieces = [p for p in _pieces(tree, got) if p]
@@ -1283,7 +1287,7 @@ def stamp_yields(tree, got):
     `gives`, an unchecked step and a whole-clue op are left as filed."""
     for node, parent in _walk(tree):
         if parent is None or "op" not in node or "gives" in node or node.get("unchecked") \
-                or node["op"] in ("cryptic", "rebus", "reverse", "phrase"):
+                or node["op"] in ("cryptic", "rebus", "reverse", "phrase", "sum"):
             continue
         letters = got.get(id(node))
         if isinstance(letters, str) and letters:

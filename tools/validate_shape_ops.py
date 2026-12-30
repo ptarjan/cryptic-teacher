@@ -137,14 +137,14 @@ IND_IN_LEAF = "indicator word also inside a leaf"
 SCRAMBLED_LEAF = "leaf gives its clue words' letters out of order"
 #: Ops that are signalled by an indicator word. A charade, a cryptic definition,
 #: a rebus, a reverse clue and a palindrome of the whole answer are not.
-NEEDS_INDICATOR = frozenset(wordplay.ARITY) - {"cryptic", "rebus", "reverse", "phrase", "palindrome"}
+NEEDS_INDICATOR = frozenset(wordplay.ARITY) - {"cryptic", "rebus", "reverse", "phrase", "sum", "palindrome"}
 
 
 def whole_rebus(ann, clue):
-    """True when a viewed annotation is a rebus of the whole clue (every
+    """True when a viewed annotation is a rebus, or a sum, of the whole clue (every
     letter and figure in it), which leaves no words to define the answer."""
     blocks = ann.get("blocks") or []
-    return (ann.get("type") == ["rebus"] and len(blocks) == 1
+    return (ann.get("type") in (["rebus"], ["sum"]) and len(blocks) == 1
             and wordplay._alnum(blocks[0].get("clueFragment")) == wordplay._alnum(clue))
 
 
@@ -175,7 +175,7 @@ def _stored_arity(op):
     keeps its spelling in `spelt` and a rebus or reverse clue its `reading`, not as a part,
     and an anagram's parts are its pool."""
     lo, hi = wordplay.ARITY.get(op, (2, 99))
-    if op in ("homophone", "spoonerism", "rebus", "reverse", "phrase"):
+    if op in ("homophone", "spoonerism", "rebus", "reverse", "phrase", "sum"):
         lo, hi = lo - 1, hi - 1
     return (lo, 99) if op == "anagram" else (lo, hi)
 
@@ -1546,7 +1546,7 @@ def also_route_errors(ann, clue, built, grants=()):
     defs = [(d["at"], d["at"] + len(d["text"])) for d in ann.get("definitions") or [] if "at" in d]
     spans, leaves = [], []
     for k, (name, t) in enumerate(zip(names, ts)):
-        if not t.get("op") or t.get("op") in ("cryptic", "rebus", "reverse", "phrase"):
+        if not t.get("op") or t.get("op") in ("cryptic", "rebus", "reverse", "phrase", "sum"):
             out.append(f"{name} is {t.get('op') or 'a bare leaf'}, no wordplay to build the answer a second way")
             spans.append([])
             leaves.append([])

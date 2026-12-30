@@ -271,7 +271,7 @@ def values(node):
     op, parts = node["op"], parts_of(node)
     if op == "anagram":
         raise _NeedTarget(node)
-    if op in ("cryptic", "rebus", "reverse", "phrase", "composite"):
+    if op in ("cryptic", "rebus", "reverse", "phrase", "sum", "composite"):
         raise _NeedTarget(node)
     if op == "charade":
         out = {""}
@@ -430,7 +430,7 @@ def lengths(node):
         return lengths(fodder_pool(node))
     if op == "reversal":
         return lengths(parts_of(node)[0])
-    if op in ("cryptic", "rebus", "reverse", "phrase"):
+    if op in ("cryptic", "rebus", "reverse", "phrase", "sum"):
         return None
     if op == "composite":
         try:
@@ -490,7 +490,7 @@ def match(node, want, got=None):
             _fill(p, got)
     elif op is None:
         ok = leaf_letters(node) == want
-    elif op in ("cryptic", "rebus", "reverse", "phrase"):
+    elif op in ("cryptic", "rebus", "reverse", "phrase", "sum"):
         ok = True
         for p in parts_of(node):
             _fill(p, got)

@@ -107,6 +107,7 @@ import damaged_print
 import definitions
 import full_squares
 import groups
+import letter_sums
 import mend_misprinted_clue
 import link_see_pointers
 import mend_run_on_clues
@@ -664,6 +665,8 @@ def write_view(path):
     if puzzle.get("respelt"):
         view["respelt"] = ("some answers are entered as the dictionary's pronunciation of them, a stress mark (') in a square of its "
                            "own: `wp` builds the word itself, the `alteration.from`, never the pronunciation")
+    if letter_sums.KEY in puzzle:
+        view[letter_sums.KEY] = letter_sums.told(puzzle)
     if puzzle.get("sharedSigns"):
         view["sharedSigns"] = ("a square with a printed sign stands for the letters each of its two answers has there, which together "
                                "spell the sign's name (ASTE and RISK, *): `wp` builds the word itself, the `alteration.from`, and the "

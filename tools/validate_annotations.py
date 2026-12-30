@@ -90,6 +90,7 @@ import damaged_print
 import definitions  # where each definition sits; tools/definitions.py
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import groups  # linked answers; tools/groups.py
+import letter_sums
 import hidden_messages
 from redaction import REDACTION_RUN, CURRENCY_AMOUNT, has_redaction  # tools/redaction.py: one "$" test
 import lesson_checks  # findings read off a second annotation run; tools/lesson_checks.py
@@ -488,6 +489,7 @@ def tree_view(puzzle):
                           f"word from the clue")
         for msg in phrase_recut(ann.get("wordplay"), (held.get("clue") or {}).get("enumeration"), ann.get("definitions") or ()):
             errors.append(f"{_tag_of(puzzle, where)}: wordplay: {msg}")
+        errors += [f"{_tag_of(puzzle, where)}: wordplay: {msg}" for msg in letter_sums.faults(puzzle, held, ann.get("wordplay"))]
         warnings += shape_warnings(_tag_of(puzzle, where), shape_ann, shape_clue, whole,
                                    style_profile.of(puzzle).level("anagram.unsignalled") != "error")
         warnings += lesson_warnings(_tag_of(puzzle, where), ann, held)

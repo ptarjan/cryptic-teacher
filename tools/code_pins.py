@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The wordplay op of clues that are sums (letter_sums, through wordplay and puzzle_integrity): asked only of a hint with
+    # a sum or a puzzle with sums, which a person files. So no read or join changes. The keys named are those of master
+    # before the edits.
+    "e1108635d3b73169": "4245f550ebdf6897",  # the readKey: laptop_ocr.read_key, warm_first
+    "0d73498614ad57b3": "07f8afa3ddd4e743",  # file_gale_listener's join_key
     # The alphabet a clue's anagram proves (source_rows.alphabet_clued, through puzzle_write.prepared and
     # puzzle_integrity.check_alphabet): asked only of a Listener with a bare anagram of Greek words, which the writer files
     # with the key the check asks for. So no read or join changes. The keys named are those of master before the edits.

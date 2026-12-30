@@ -1373,6 +1373,16 @@
     "length": {"type": "integer", "minimum": 1}
    }
   },
+  "sums": {
+   "description": "The clues are sums on the answers, as `words` of the preamble say (tools/letter_sums.py). `in` \"letters\": a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408). `in` \"squares\": a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023). The wordplay of such a clue is the op `sum`, an equation that is worked out and has to be true.",
+   "type": "object",
+   "required": ["in", "words"],
+   "additionalProperties": false,
+   "properties": {
+    "in": {"enum": ["letters", "squares"]},
+    "words": {"type": "string", "minLength": 8}
+   }
+  },
   "symbols": {
    "description": "The preamble waiver for printed keyboard symbols: a themed puzzle whose preamble (kept verbatim) says squares hold them, or one with no preamble whose crossing answers both give each symbol (Listener 532). Solutions may then hold the characters of fetch_puzzle.SYMBOL_NAMES beside A-Z; app.js takes them into the squares. Needs a solution with a symbol, and the preamble or those crossings (puzzle_integrity.check_symbols).",
    "const": true
@@ -1609,6 +1619,7 @@
     "substitution",
     "move",
     "palindrome",
+    "sum",
     "letter_selection"
    ]
   },
@@ -2282,7 +2293,7 @@
      ]
     },
     {
-     "description": "A rebus defines nothing: the whole clue is the picture (tools/wordplay.py rebus).",
+     "description": "A rebus or a sum defines nothing: the whole clue is the picture (tools/wordplay.py rebus), or the arithmetic (tools/letter_sums.py).",
      "required": [
       "wordplay"
      ],
@@ -2293,7 +2304,7 @@
        ],
        "properties": {
         "op": {
-         "const": "rebus"
+         "enum": ["rebus", "sum"]
         }
        }
       }
@@ -2697,7 +2708,8 @@
     "reversal",
     "reverse",
     "spoonerism",
-    "substitution"
+    "substitution",
+    "sum"
    ]
   },
   "block": {

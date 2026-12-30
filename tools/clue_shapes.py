@@ -77,6 +77,7 @@ OPS = {
     "rebus": ("rebus", "rebus", "a picture of letters"),
     "composite": ("comp", "composite anagram", "one anagram shared across several fodders"),
     "reverse": ("reverse", "reverse clue", "the wordplay and definition roles are flipped"),
+    "sum": ("sum", "sum", "the whole clue is a sum, whose result is the answer"),
     "palindrome": ("pal", "palindrome", "reads the same both ways"),
     "first": ("first", "first letters", "the first letter(s) of the fodder"),
     "last": ("last", "last letters", "the last letter(s) of the fodder"),
@@ -138,7 +139,7 @@ def analyse(node, parent_op=None):
     body = ("+" if op == "charade" else ",").join(k[0] for k in kids)
     sk = f"({body})" if op == "charade" else f"{name}({body})"
     ncc = ([] if op == "charade" else [op]) + [o for k in kids for o in k[3]]
-    noind = int(op not in ("charade", "cryptic", "rebus", "reverse", "phrase", "palindrome") and not node.get("indicators"))
+    noind = int(op not in ("charade", "cryptic", "rebus", "reverse", "phrase", "sum", "palindrome") and not node.get("indicators"))
     pairs = [(op, c["op"]) for c in wordplay.parts_of(node) if "op" in c] + [p for k in kids for p in k[6]]
     return (sk, 1 + max([k[1] for k in kids] or [0]), 1 + sum(k[2] for k in kids), ncc,
             noind + sum(k[4] for k in kids), int(bool(node.get("unchecked"))) + sum(k[5] for k in kids), pairs)
@@ -163,7 +164,7 @@ def family(node, ndefs, sk, depth, ncc):
         return BYABBR["DD"] if ndefs >= 2 else "no wordplay"
     if "op" not in node:
         return "single leaf"
-    if node["op"] in ("cryptic", "rebus", "reverse", "phrase"):
+    if node["op"] in ("cryptic", "rebus", "reverse", "phrase", "sum"):
         return NAME["reverse" if node["op"] == "phrase" else node["op"]]  # a phrase reading is a reverse clue's family
     if not ncc:
         return f"{NAME['charade']}, nested" if depth > 1 else NAME["charade"]

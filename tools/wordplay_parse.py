@@ -13,7 +13,7 @@ import az_letters
 OPS = {"ana": "anagram", "rev": "reversal", "ins": "container", "del": "deletion",
        "hid": "hidden", "sound": "homophone", "spoon": "spoonerism",
        "sub": "substitution", "cyc": "cycling", "move": "move", "cd": "cryptic", "pal": "palindrome",
-       "rebus": "rebus", "comp": "composite", "reverse": "reverse", "phrase": "phrase",
+       "rebus": "rebus", "comp": "composite", "reverse": "reverse", "phrase": "phrase", "sum": "sum",
        "first": "first", "last": "last", "middle": "middle", "outer": "outer",
        "alt": "alternate", "regular": "regular", "nth": "nth", "rep": "repeat"}
 NAMES = {v: k for k, v in OPS.items()}
@@ -29,7 +29,7 @@ SELECT_MAX = 12
 ARITY = {"anagram": (1, 1), "reversal": (1, 1), "container": (2, 2), "deletion": (2, 9),
          "hidden": (1, 1), "homophone": (2, 2), "spoonerism": (1, 3),
          "substitution": (2, 3), "cycling": (1, 1), "move": (2, 2), "cryptic": (1, 9), "palindrome": (0, 1),
-         "rebus": (2, 2), "composite": (2, 2), "reverse": (2, 2), "phrase": (2, 2), "repeat": (1, 1),
+         "rebus": (2, 2), "composite": (2, 2), "reverse": (2, 2), "phrase": (2, 2), "sum": (2, 2), "repeat": (1, 1),
          **{s: (1, SELECT_MAX) for s in SELECT}}  # a selection over a list: several parts, each giving its pick
 
 
@@ -178,7 +178,7 @@ class _Parser:
         args = [] if op == "palindrome" and self.peek() == ")" else [self.expr()]
         while args and self.peek() == ",":
             self.i += 1
-            args.append(self.quoted() if op in ("rebus", "reverse", "phrase") else self.expr())
+            args.append(self.quoted() if op in ("rebus", "reverse", "phrase", "sum") else self.expr())
         self.take(")")
         inds += self.indicators()
         if inds:
@@ -193,7 +193,8 @@ class _Parser:
                     "rebus": 'rebus([words], "reading")',
                     "composite": "comp(fodder, taken out)",
                     "reverse": 'reverse([words], "PIECE + PIECE")',
-                    "phrase": 'phrase([words], "WORD WORD")'}.get(op, f"{word}(x)")
+                    "phrase": 'phrase([words], "WORD WORD")',
+                    "sum": 'sum([words], "5 * (? + 14) = AQDSP")'}.get(op, f"{word}(x)")
             self.fail(f"{word} takes {want}, got {len(args)} argument(s)"
                       + _ARITY_HINT.get(op, lambda n, w: "")(len(args), word))
         if op in ("homophone", "spoonerism") and len(args) == hi:
@@ -210,6 +211,11 @@ class _Parser:
             if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
                 self.fail('phrase takes phrase([clue words], "WORD WORD"): the clue words '
                           'with no letters, then the answer cut into its words, in double quotes')
+            node["reading"] = args.pop()["reading"]
+        if op == "sum":
+            if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
+                self.fail('sum takes sum([clue words], "5 * (? + 14) = AQDSP"): the clue words '
+                          'with no letters, then the equation in double quotes')
             node["reading"] = args.pop()["reading"]
         if op == "reverse":
             if "reading" not in args[1] or "words" not in args[0] or set(args[0]) - {"words"}:
@@ -856,7 +862,7 @@ def render(node):
     args = [render(p) for p in parts_of(node)]
     if "spelt" in node:
         args.append(node["spelt"])
-    if op in ("rebus", "reverse", "phrase"):
+    if op in ("rebus", "reverse", "phrase", "sum"):
         args.append(f'"{node.get("reading", "")}"')
     head = NAMES[op] + (f"({node['n']})" if op == "nth" else "")
     return f"{head}{inds}({', '.join(args)})"
