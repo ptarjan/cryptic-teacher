@@ -325,7 +325,8 @@ new_record() {
 }
 
 # answered: how many puzzles this push's checks have an answer for.
-answered() { cat "$CT_PUSH_RECORD/known" 2>/dev/null | wc -l | tr -d ' '; }
+# Succeeds before the first answer too, where there is no file yet: ask() loops on it.
+answered() { { cat "$CT_PUSH_RECORD/known" 2>/dev/null || true; } | wc -l | tr -d ' '; }
 
 # run_check <a check of tools/> <its args>: it, for CT_ROWS_TIMEOUT seconds at most. It may outlive this script
 # (yield_cpu.own_share), so it gets none of its locks.
