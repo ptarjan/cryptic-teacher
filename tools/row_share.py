@@ -4,6 +4,7 @@
     row_share.py net MAP    # with the cache credentials: saves this job's share of the map's rows and brings the others'
     row_share.py part       # this job's parts alone, where it waits for another's index (tools/ci_corpus_index.sh)
     row_share.py asked MAP  # its part of a map that only the first of the map's jobs reads, if that one says it is cold
+    row_share.py from SHA   # of the runs on stdin (GitHub's list for tests.yml), the one a deploy of SHA takes parts of
 
 An edit to the code that views a puzzle (tools/wordplay.py) left each of ten jobs to make all ~111,000 digests, 160 s
 of all its cores, and one to the code of an index row each of eight to make all the index's (a push that touched
@@ -22,11 +23,17 @@ The integrity check's rows (95 s of a whole runner, 23 Dec) are read by `generat
 says whether they are cold (the file `said`, a cache of the run too), and the shards of the scripts that build no
 index, which wait for that word beside their work, then make a part each. Without the word, or a part, it makes the rows as it did.
 
-A job not in a map's jobs makes no part and takes them all. The map has no network, so a process begun beside the
+A job not in a map's jobs makes no part and takes them all. So does the deploy (pages.yml, CT_ROWS_JOB `deploy`), from the
+run of tests.yml that CT_ROWS_FROM names: alone on its runner it made all 133,000 rows of three maps in 13 to 16 minutes
+(run 52783992859) that the tests of the same push had made between them in four. A part of other code fits no row, and what
+does not come is made there as before.
+
+The map has no network, so a process begun beside the
 cache restores has (net), and the two speak through files in DIR/MAP: made (this job's share is written, if it has
 one), here-N (part N has come), enough (no more is wanted).
 """
 import contextlib
+import json
 import os
 import pickle
 import sqlite3
@@ -92,6 +99,8 @@ DIR = "~/rows-share"
 TAKE_MIN = 20000
 #: How long the others' shares are asked for, and how long none may come before a map makes one itself.
 POLL_S, GAP_S = 120, 8
+#: The same for the parts of another run, which may have begun some minutes later, and the pause between two rounds of asking.
+FROM_POLL_S, FROM_PAUSE_S = 600, 4
 #: How long a job waits for the word of an `asked` map before it makes no part.
 ASKED_S = 240
 #: Of a late part of such a map the reader makes this many rows at a time, and takes the part should it come meanwhile: its
@@ -274,7 +283,7 @@ def alone():
 
 def cache(mode, m, k):
     """tools/cache_bg.sh's `mode` of part `k` of the map."""
-    run = "-".join(os.environ[v] for v in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+    run = os.environ.get("CT_ROWS_FROM") or "-".join(os.environ[v] for v in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
     done = subprocess.run(["bash", "tools/cache_bg.sh", "run", mode, f"share-{m.name}{k}"], capture_output=True, text=True,
                           env={**os.environ, "CB_KEY": f"rows-share-{run}-{m.name}{k}",
                                "CB_PATH": f"{DIR}/{m.name}/{k}.sqlite", "CB_RESTORE_KEYS": ""})
@@ -299,11 +308,21 @@ def net(name):
             (folder(m) / "sent").touch()
         if m.asked and own:
             return   # none of the others' parts is of use to it
-    while left and time.monotonic() - began < POLL_S and not there(m, "enough"):
+    poll, pause = (FROM_POLL_S, FROM_PAUSE_S) if os.environ.get("CT_ROWS_FROM") else (POLL_S, 0.5)
+    while left and time.monotonic() - began < poll and not there(m, "enough"):
         with ThreadPoolExecutor(3) as pool:   # each ask is a node process: one to a share took two of the cores
             list(pool.map(lambda k: bring(m, k), left))
         left = [k for k in left if not there(m, f"here-{k}")]
-        time.sleep(0.5)
+        time.sleep(pause)
+
+
+def run_to_take(runs, sha):
+    """Of tests.yml's `runs`, newest first, the one whose parts a deploy of the commit `sha` takes, as `cache` names it, or
+    None: that commit's own, else the newest, whose code is mostly the same. One still waiting for its group ("pending") has
+    no jobs and may be replaced; a cancelled one never had any."""
+    begun = [r for r in runs if r["status"] in ("queued", "in_progress") or r["conclusion"] in ("success", "failure")]
+    run = next((r for r in begun if r["head_sha"] == sha), begun[0] if begun else None)
+    return run and f"{run['head_sha']}-{run['id']}-{run['run_attempt']}"
 
 
 if __name__ == "__main__":
@@ -313,6 +332,8 @@ if __name__ == "__main__":
         # row_cache.cached_map asks the module it imports, not this one.
         import row_share
         row_share.alone()
+    elif sys.argv[1:2] == ["from"] and sys.argv[2:]:
+        print(run_to_take(json.load(sys.stdin)["workflow_runs"], sys.argv[2]) or "")
     elif sys.argv[1:2] == ["asked"] and sys.argv[2:]:
         import row_share
         print(f"row share: a part of {sys.argv[2]} made here: {row_share.helped(sys.argv[2])}")

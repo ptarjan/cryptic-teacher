@@ -284,8 +284,19 @@ jobs:
       # Build the puzzle shims and reindex collects it. Then a restored shim the
       # index no longer names is removed, so the site ships what a clean build
       # would.
+      #
+      # On a push that leaves the rows cold it takes them from the test run of the same push, whose jobs make a part each
+      # (tools/row_share.py), and makes here what does not come.
       - name: Start the reindex
-        run: bash tools/bg_job.sh start reindex python3 tools/fetch_puzzle.py --reindex
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?branch=master&per_page=30"
+          from=$(gh api "$runs" | python3 tools/row_share.py from "$GITHUB_SHA") || from=
+          echo "cold rows are taken from: ${from:-no test run}"
+          if [ -n "$from" ]; then
+            export CT_ROWS_JOB=deploy CT_ROWS_FROM="$from"
+            bash tools/bg_job.sh start row-share bash -c 'for m in views index ratings; do { until [ -e ~/rows-share/$m/made ]; do sleep 0.5; done; exec python3 tools/row_share.py net $m; } & done; wait'
+          fi
+          bash tools/bg_job.sh start reindex python3 tools/fetch_puzzle.py --reindex
       # The git store is final once the checkout is (nothing after it adds an
       # object), so it is saved here, beside the reindex and the cards' restore,
       # not as a step of its own after the deploy, where it held the job ~10s
