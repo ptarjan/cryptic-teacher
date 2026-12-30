@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
-import { entryId, entryKey, holderOf, linesNaming, nameless, oneWay, shownName } from "./entry.js";
+import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { codedHTML, listenTo } from "./figures.js";
@@ -103,7 +103,8 @@ import { refreshAll } from "./open.js";
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
-        if (e.named) li.appendChild(lightButtons(e)); else if (e.offGrid && e.length) li.appendChild(offGridBox(e));
+        if (e.named) li.appendChild(lightButtons(e.named.map(([first]) => first))); else if (e.offGrid && e.length) li.appendChild(offGridBox(e));
+        if (e.among) li.appendChild(lightButtons(e.among));
         li.insertAdjacentHTML("beforeend", lineEnds(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
         // handler on these lists (keys.js) keeps one that is already up.
@@ -155,15 +156,18 @@ import { refreshAll } from "./open.js";
     + `<span class="clue-text">${plainClueHTML(o)}</span>` + lineEnds(o);
   // The lines a light answers, once it is right: until then the page never says which they are, but where a line's own
   // label names the light. A light with a clue of its own may be named by a line as well.
-  export const linesHTML = (e) => (isEntrySolved(e) && e.clue.lines ? e.clue.lines.map((k) => S.P.offGrid[k - 1]) : linesNaming(e, S.P))
-    .map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ");
+  const listed = (lines) => lines.map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ");
+  export const linesHTML = (e) => listed(isEntrySolved(e) && e.clue.lines ? e.clue.lines.map((k) => S.P.offGrid[k - 1]) : linesNaming(e, S.P));
+  // The few lines a light answers one of, which the page does say.
+  export const offeredHTML = (e) => listed(linesOffered(e, S.P));
 
   // A line that names its lights has a button for each answer, which goes to its first light: they are typed in the grid.
-  function lightButtons(e) {
+  // So has one whose answer goes in one of a few, for each of them.
+  function lightButtons(ids) {
     const span = document.createElement("span");
     span.className = "to-lights";
-    e.named.forEach(([first]) => {
-      const light = S.byId[first], b = document.createElement("button");
+    ids.forEach((id) => {
+      const light = S.byId[id], b = document.createElement("button");
       b.type = "button";
       b.className = "ghost";
       b.textContent = shownName(light);

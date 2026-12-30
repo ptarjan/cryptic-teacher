@@ -255,7 +255,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     rowFlags();
     drawHeading(row.id);
     nuxDraw();
-    if (S.jigsaw !== grid[0] || S.gridNumbers !== grid[1]) renderGrid();
+    if (S.jigsaw !== grid[0] || S.gridNumbers !== grid[1]) { renderGrid(); renderFigures(); }
   }
 
   // A setter's name, linking to /setters/<slug>/ when the index's `setterPages` (tools/setters.py table(), the

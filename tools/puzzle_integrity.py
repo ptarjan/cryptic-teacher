@@ -1392,7 +1392,7 @@ def board_faults(puzzle):
     if puzzle.get("lightPaths") != "line" or not names:
         return ["board goes with lightPaths line and squareLabels"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
-    own = {"diamond": set(), "round": {"rings", "sectors", "arrow"}}.get(board["shape"], {"columns", "bars"})
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow"}}.get(board["shape"], {"columns", "bars"})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
@@ -1406,10 +1406,20 @@ def board_faults(puzzle):
     rings, sectors = board.get("rings", [cols] * rows), board.get("sectors") or [""]
     if len(rings) != rows or any(cols % n for n in rings) or any(a % b for a, b in zip(rings, rings[1:])):
         return [f"rings {rings} is not a count for each of {rows} rows, each a whole share of the one outside it"]
+    turned = board.get("turned", [0] * rows)
+    if len(turned) != rows or any(not 0 <= t < cols // n for t, n in zip(turned, rings)) or "turned" in board and not any(turned):
+        return [f"turned {turned} is not, for each of {rows} rows, how many columns past the top its first line stands"]
     out = [f"{len(sectors)} sectors do not share {cols} columns"] if cols % len(sectors) else []
+    out += number_ring_faults(puzzle, rings)
+    low = -1 if "numberRing" in board else 0
+    out += [f"a drawn point ({x}, {y}) is off the round board" for line in puzzle.get("drawn") or [] for x, y in line["points"]
+            if not (0 <= x <= cols and low <= y <= rows)]
 
     def held(x, y):
-        return x - x % (cols // rings[y])
+        return ring_lights.held(board, cols, x, y)
+
+    def columns(x, y):
+        return {(x + i) % cols for i in range(cols // rings[y])}
     used = [(entry_id(e), at) for e, cells in lights for at in cells]
     used += [(f"unclued light {n}", (c["x"], c["y"])) for n, u in enumerate(puzzle.get("unclued") or [], 1) for c in u["cells"]]
     used += [("a mark", (m["x"], m["y"])) for m in puzzle.get("marked") or []]
@@ -1424,8 +1434,28 @@ def board_faults(puzzle):
                 continue
             if e["direction"] == "across" and (u, v) != ((held(x, y) + cols // rings[y]) % cols, y):
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) is not the next square of its ring")
-            if e["direction"] == "down" and (v - y != 1 or u != held(x, v)):
+            if e["direction"] == "down" and v - y != 1:
                 out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) does not go straight in")
+        # One column runs through every square of a radius: where the rings are turned, two squares may touch and no more.
+        if e["direction"] == "down" and all(0 <= y < rows for _, y in cells) and not set.intersection(*(columns(x, y) for x, y in cells)):
+            out.append(f"{entry_id(e)}: no radius runs through its squares, so it does not go straight in")
+    return out
+
+
+def number_ring_faults(puzzle, rings):
+    """What is wrong with the `numberRing` of a round board, the ring outside row 0 whose squares take the number of the
+    clue answered under each (Listener 4218): every light is a radius from its own square of row 0, for the solver to
+    find the clue of, and the clue lines are numbered 1, 2, 3 ..., one for each."""
+    if "numberRing" not in puzzle["board"]:
+        return []
+    starts = sorted((e["position"]["x"], e["position"]["y"]) for e in puzzle["entries"])
+    out = []
+    if starts != [(x, 0) for x in range(rings[0])] or any(e["direction"] != "down" or "unnumbered" not in e for e in puzzle["entries"]):
+        out.append("numberRing: the lights are not an `unnumbered` radius from each square of the outer ring")
+    if puzzle["dimensions"]["cols"] != rings[0]:
+        out.append("numberRing: its squares are not those of the outer ring")
+    if [item.get("label") for item in puzzle.get("offGrid") or []] != [str(n) for n in range(1, rings[0] + 1)]:
+        out.append(f"numberRing: the clue lines are not numbered 1 to {rings[0]}")
     return out
 
 
@@ -1817,7 +1847,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers")
+LINE_KEYS = ("after", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"
@@ -1876,6 +1906,25 @@ def named_faults(puzzle, items):
     return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1]
 
 
+def among_faults(puzzle, items):
+    """What is wrong with the lines that say which few lights their answer goes in one of (`among`, Listener 4221's pairs): a
+    light the puzzle has not, or with a clue of its own; not as many such lines as lights; or a light that names another line."""
+    out, by_id = [], {entry_id(e): e for e in puzzle.get("entries") or []}
+    sets = {k: item["among"] for k, item in enumerate(items, 1) if "among" in item}
+    for k, lights in sets.items():
+        name, sharing = groups.line_name(puzzle, k), [n for n, other in sets.items() if set(other) & set(lights)]
+        if gone := [lid for lid in lights if "lines" not in ((by_id.get(lid) or {}).get("clue") or {})]:
+            out.append(f"{name}: `among` names {', '.join(gone)}, no light that lacks a clue of its own")
+        if any(set(sets[n]) != set(lights) for n in sharing) or len(sharing) != len(lights):
+            out.append(f"{name}: {len(sharing)} lines share its lights {', '.join(lights)}, not one for each")
+        if {"lights", "answers", "noAnswer", "notEntered"} & set(items[k - 1]):
+            out.append(f"{name}: a line `among` lights has one answer, in one of them")
+        out += [f"{lid}: names line {n}, and not one of those the page gives it" for lid in lights
+                for n in ((by_id.get(lid) or {}).get("clue") or {}).get("lines") or () if n not in sharing]
+    return out + [f"{lid}: names line {k}, which the page gives to {', '.join(lights)}" for k, lights in sets.items()
+                  for lid, e in by_id.items() if lid not in lights and k in ((e.get("clue") or {}).get("lines") or ())]
+
+
 def loose_faults(puzzle):
     """What is wrong with a `looseClues` puzzle's clue lines and the lights that name them (`clue.lines`), or with
     those keys on a puzzle without the flag. The grid is judged by the checks of any puzzle's."""
@@ -1898,7 +1947,7 @@ def loose_faults(puzzle):
         return [f"looseClues, but every light has a clue of its own and clue line {twice[0]} repeats one: drop the flag"]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
-    out += chain_faults(puzzle, named) + named_faults(puzzle, items)
+    out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
     out += open_grid.faults(puzzle)
     clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}
     out += [f"clue line {k}: printed after {item['after']}, which has no clue of its own"

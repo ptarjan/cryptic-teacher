@@ -8,10 +8,11 @@ import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight, rightIn } from "./model.js";
-import { clueMarks, linesHTML } from "./clues.js";
+import { clueMarks, linesHTML, offeredHTML } from "./clues.js";
 import { hintsBadge } from "./badges.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
+import { enteredHTML } from "./walkthrough.js";
 import { canCheck, isEntrySolved, noHintsSolve } from "./check.js";
 import { formulaHTML } from "./steps.js";
 import { ladderFor } from "./ladder.js";
@@ -87,9 +88,10 @@ import { panelView, settleAsk } from "./panelview.js";
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
         its words, so we have neither the clue nor its answer.${canCheck() ? " You can still check and reveal every other clue." : ""}</p></div>`
         : silence === "loose"
-        ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
+        ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}${isEntrySolved(e) ? enteredHTML({ alteration: e.alteration, entered: e.solution }) : ""}`
           : S.P.openGrid && S.P.openGrid.way === "value"
           ? "Each square takes one letter, worked out from the two answers of the clue with its number."
+          : offeredHTML(e) ? `This light answers one of these clues: ${offeredHTML(e)}. Which one is for you to find.`
           : (S.P.offGrid || []).every((o) => o.notEntered) ? "The page prints no clue for this light: working out what goes in it is part of the puzzle."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p></div>`
         : silence === "missing"

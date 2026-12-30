@@ -3,6 +3,8 @@
 // to write in. One printed inside the preamble (`after`) goes there (preambleHTML in text.js). The blanks a page prints before a clue (`clue.coded`) are kept here too.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
+import { boardOf, placeSquare } from "./board.js";
+import { isEntrySolved } from "./check.js";
 import { entryId } from "./entry.js";
 import { esc } from "./text.js";
 import { saveState } from "./progress.js";
@@ -30,10 +32,32 @@ import { refreshGrid } from "./grid.js";
     refreshGrid();
     saveState();
   }
+  // The ring round the board that takes the numbers of the clues (`numberRing`), a box at each square of row 0.
+  const ringId = (x) => `ring.${x}-offgrid`;
+  const ringColumns = (puz) => (puz && puz.board && puz.board.numberRing ? Array.from({ length: puz.dimensions.cols }, (_, x) => x) : []);
+  function renderNumberRing() {
+    const board = boardOf(S.P);
+    ringColumns(S.P).forEach((x) => {
+      const div = document.createElement("div");
+      div.className = "cell ring-number";
+      placeSquare(board, div, x, -1);
+      div.innerHTML = `<input data-square="${ringId(x)}" maxlength="2" inputmode="numeric" autocomplete="off" ` +
+        `aria-label="Number of the clue answered below, square ${x + 1} of the outer ring">`;
+      // As for the box under the grid (renderFigures).
+      div.addEventListener("mousedown", (ev) => ev.stopPropagation());
+      $("grid").insertBefore(div, $("grid").querySelector(".board-lines"));
+    });
+  }
+  // The number that stands over the light from square x once that light is right: until then the page tells no one.
+  const ringNumber = (x) => {
+    const light = S.entries.find((e) => !e.offGrid && e.position.x === x && e.position.y === 0);
+    const line = light && isEntrySolved(light) && S.P.offGrid[(light.clue.lines || [])[0] - 1];
+    return (line && line.label) || "";
+  };
   const writable = (fig) => !!fig.fill || ["code", "box", "lines"].includes(fig.kind);
   export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (!writable(fig) ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
-    .concat(S.P && S.P.barsToAdd ? [OWN_BARS] : [], ((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
+    .concat(S.P && S.P.barsToAdd ? [OWN_BARS] : [], ringColumns(S.P).map(ringId), ((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
   const SQUARE_MAX = 3;  // I/J share a Playfair square; no code holds more
   const LINE_MAX = 60;
@@ -168,6 +192,7 @@ import { refreshGrid } from "./grid.js";
     const section = $("figures-section"), figures = S.P.figures || [];
     const drawn = (under) => figures.map((fig, f) => (fig.after || (fig.kind === "box") !== under ? "" : under ? boxHTML(fig, f) : figureHTML(fig, f))).join("");
     const under = drawn(true);
+    renderNumberRing();
     if (under) {
       $("grid").insertAdjacentHTML("beforeend", under);
       // The grid keeps the keyboard on its own squares (keepKbd in keys.js), which would stop this box taking it.
@@ -186,5 +211,11 @@ import { refreshGrid } from "./grid.js";
     boxes().forEach((box) => {
       const v = S.figureLetters[box.getAttribute("data-square")] || "";
       if (box.value !== v) box.value = v;
+    });
+    ringColumns(S.P).forEach((x) => {
+      const said = ringNumber(x), box = $("grid").querySelector(`[data-square="${ringId(x)}"]`);
+      if (!box) return;
+      if (said) box.value = said;
+      box.readOnly = !!said;
     });
   }

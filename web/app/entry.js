@@ -63,6 +63,7 @@ import { wholeWord } from "./blocks.js";
     const lights = o.lights ? o.lights.flat()
       : puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
     if (o.lights) v.named = o.lights;
+    if (o.among) v.among = o.among;
     if (lights.length) v.lights = lights;
     if (!o.alsoAnswers) return [v];
     const answers = [o, ...o.alsoAnswers], size = o.solution ? o.solution.length / answers.length : v.length;
@@ -78,6 +79,8 @@ import { wholeWord } from "./blocks.js";
   });
   // The clue lines that name light `e` in their printed label (`lights`): the page's own words for it, or some of them.
   export const linesNaming = (e, puz) => (puz.offGrid || []).filter((o) => (o.lights || []).flat().includes(entryId(e)));
+  // The clue lines the page says light `e` answers one of (`among`): which one is the solver's to find.
+  export const linesOffered = (e, puz) => (puz.offGrid || []).filter((o) => (o.among || []).includes(entryId(e)));
   // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.
   // The rows of an `openGrid` hold letters and have no clue at all.
   export const countedByLine = (e, puz) => (!!puz.openGrid && !e.offGrid) || (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);

@@ -39,6 +39,13 @@ def about(puzzle):
     return SIX if (puzzle.get("board") or {}).get("shape") in SIX_SIDED else ROUND
 
 
+def held(board, cols, x, y):
+    """The column that holds the square of ring `y` which column `x` of a `round` board runs through: its first, where
+    the ring has fewer squares than there are columns (`rings`), counted on from where its lines stand (`turned`)."""
+    wide, turned = cols // board["rings"][y] if "rings" in board else 1, board["turned"][y] if "turned" in board else 0
+    return (x - (x - turned) % wide) % cols
+
+
 def ring(x, y, rule=None, steps_round=ROUND):
     """The squares of the light round a number printed at (x, y), clockwise from the top left, that square last."""
     rule = rule or {}

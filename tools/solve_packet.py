@@ -237,6 +237,7 @@ def line_lines(puzzle):
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
+                   + (f" -- goes in one of {', '.join(item['among'])}" if item.get("among") else "")
                    + (f" -- its {len(item['lights'])} answers go, in this order, at "
                       f"{'; '.join(' then '.join(answer) for answer in item['lights'])} (the page says so: name no \"line\")"
                       if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
@@ -254,6 +255,24 @@ def bar_lines(puzzle):
     if "barsToAdd" in puzzle:
         out.append("The page leaves bars out of its grid for the solver to add, as the preamble says. They are no part of a fill.")
     return [*out, ""] if out else []
+
+
+def board_lines(puzzle):
+    """How the rows and lights of a `round` board lie on the page, which the lights below do not say, and how a fill gives an
+    answer that runs the other way."""
+    board = puzzle.get("board") or {}
+    if board.get("shape") != "round" or "openGrid" in puzzle:
+        return []
+    out = ["THE GRID IS ROUND: a row is a ring, row 0 the outer one, and a column a segment, clockwise from the top. Each light below "
+           "is given one way whatever its answer does: a down light from the outside in, an across one clockwise. Where the "
+           "preamble has an answer entered the other way, give its light the letters as they then stand, and the word clued as "
+           '"from": {"answer": "TAC", "from": "CAT", "definition": "Pet"}.']
+    if "numberRing" in board:
+        out.append("Outside row 0 the page has one more ring, for the numbers of the clues. It is no part of a fill: each light's "
+                   '"line" says which number stands over it.')
+    if dots := [f"{x:g},{y:g}" for line in puzzle.get("drawn") or [] if len(line["points"]) == 1 for x, y in line["points"]]:
+        out.append("DOTS the page prints (segments clockwise from the top, rings in from the outer edge of row 0): " + " ".join(dots))
+    return [*out, ""]
 
 
 def marked_lines(puzzle):
@@ -362,7 +381,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + number_lines(puzzle) + marked_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
+    lines += preamble_lines(puzzle) + board_lines(puzzle) + number_lines(puzzle) + marked_lines(puzzle) + bar_lines(puzzle) + group_lines(puzzle) + line_lines(puzzle) + \
         unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}

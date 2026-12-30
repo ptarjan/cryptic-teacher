@@ -5,27 +5,37 @@ import { esc } from "./text.js";
   // The puzzle keeps its rows and columns, so entries, answers and checking read it as any other. Only where a square
   // is drawn, and what lies beside it, depend on the shape. Lengths are in units of one square's depth.
   //
-  // Each shape gives { width, square(x, y), step(x, y, dx, dy), names }. A square is { sides, at, size, num, mark }:
+  // Each shape gives { width, square(x, y), step(x, y, dx, dy), names }. A square is { sides, at, size, num, mark, oval }:
   // `sides` its outline as four runs of points, clockwise from the top (the order of a printed square's own sides);
-  // `at` its middle; `size` how big a printed square its letter would fit; `num` and `mark` where those stand in it.
+  // `at` its middle; `size` how big a printed square its letter would fit; `num` and `mark` where those stand in it;
+  // `oval` the ring the page may print in it, [middle, half its width, half its height, degrees turned], or none for a circle.
   // A shape that is not as high as it is wide says its `height`, one whose black squares are drawn says which squares
   // it `has`, and one whose bars are pairs of squares gives each `bar` as a line.
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
-  // than the outer one (`rings`) has squares several columns wide, each held at its first column. Under an `arrow`
-  // the first segment stands in the middle at the top.
-  function round({ cols, rows }, { rings, sectors = [], arrow }) {
+  // than the outer one (`rings`) has squares several columns wide, each held at its first column; `turned` is how many
+  // columns past the top each ring's first line stands. Under an `arrow` the first segment stands in the middle at the
+  // top. A `numberRing` is one more ring outside row 0, row -1 here, and no row of the puzzle.
+  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow }) {
     const turn = 2 * Math.PI / cols;
     const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
     // The hole in the middle is as big as the narrowest square needs.
     const hole = Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
-    const mid = hole + rows + (sectors.length || arrow ? NAME_ROOM : EDGE);
+    if (numberRing) wide[-1] = 1;
+    const rim = hole + rows + (numberRing ? 1 : 0);
+    const mid = rim + (sectors.length || arrow ? NAME_ROOM : EDGE);
     const point = (r, a) => [mid + r * Math.sin(a), mid - r * Math.cos(a)];
     const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => point(r, a + (b - a) * i / n));
-    const first = (x, y) => x - x % wide[y];
+    const first = (x, y) => {
+      const past = (turned || [])[y] || 0;
+      return (x - (x - past + cols) % wide[y] + cols) % cols;
+    };
     return {
       width: 2 * mid,
+      outer: numberRing ? -1 : 0,
+      // Where [columns clockwise from the top, rings in from row 0's outer edge] stands (`drawn`).
+      place: (x, y) => point(hole + rows - y, from + x * turn),
       square(x, y) {
         const out = hole + rows - y, a = from + x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
         const across = (out - 0.5) * (b - a);
@@ -34,6 +44,7 @@ import { esc } from "./text.js";
                    b: arc(out - 1, b, a, n), l: [point(out - 1, a), point(out, a)] },
           at: point(out - 0.6, (a + b) / 2),
           size: Math.min(1, across / MIN_WIDTH),
+          oval: [point(out - 0.5, (a + b) / 2), 0.44 * Math.min(across, 2), 0.44, (a + b) * 90 / Math.PI],
           num: point(out - 0.18, a + Math.min((b - a) * 0.3, 0.3 / out)),
           mark: point(out - 0.25, b - Math.min((b - a) * 0.3, 0.3 / out)),
         };
@@ -44,7 +55,7 @@ import { esc } from "./text.js";
       },
       // Each name lies along its sector's edge, turned over below the middle so that it reads left to right.
       names: sectors.map((text, i) => {
-        const a = (i + 0.5) / sectors.length * 360, [x, y] = point(hole + rows + NAME_ROOM / 2, a * Math.PI / 180);
+        const a = (i + 0.5) / sectors.length * 360, [x, y] = point(rim + NAME_ROOM / 2, a * Math.PI / 180);
         return { text, x, y, turned: a > 90 && a < 270 ? a - 180 : a };
       }).concat(arrow ? [{ text: "\u2193", x: mid, y: NAME_ROOM / 2, turned: 0 }] : []),
     };
@@ -175,9 +186,9 @@ import { esc } from "./text.js";
   export function boardLines(board, p, isSquare) {
     const thin = [], thick = [];
     const line = (points) => points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(3)} ${y.toFixed(3)}`).join("");
-    for (let y = 0; y < p.dimensions.rows; y++) {
+    for (let y = board.outer || 0; y < p.dimensions.rows; y++) {
       for (let x = 0; x < p.dimensions.cols; x++) {
-        if (!isSquare(x, y)) continue;
+        if (y >= 0 && !isSquare(x, y)) continue;
         const { sides } = board.square(x, y), bar = (p.bars && p.bars[y][x]) || ".";
         thin.push(line([...sides.t, ...sides.r, ...sides.b, ...sides.l]));
         if ("r+".includes(bar)) thick.push(line(sides.r));
@@ -185,10 +196,16 @@ import { esc } from "./text.js";
       }
     }
     (board.bars || []).forEach((bar) => thick.push(line(bar)));
+    const ovals = (p.marked || []).filter((m) => m.circle).map(({ x, y }) => {
+      const { at, size, oval = [at, size * 0.44, size * 0.44, 0] } = board.square(x, y);
+      const [[cx, cy], rx, ry, turned] = oval;
+      return `<ellipse rx="${rx.toFixed(3)}" ry="${ry.toFixed(3)}" transform="translate(${cx.toFixed(3)} ${cy.toFixed(3)}) ` +
+        `rotate(${turned.toFixed(1)})" vector-effect="non-scaling-stroke"/>`;
+    });
     const w = board.width.toFixed(3), h = (board.height || board.width).toFixed(3);
     return `<svg class="board-lines" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
       `<path d="${thin.join("")}" vector-effect="non-scaling-stroke"/>` +
-      `<path class="thick" d="${thick.join("")}" vector-effect="non-scaling-stroke"/>` +
+      `<path class="thick" d="${thick.join("")}" vector-effect="non-scaling-stroke"/>` + ovals.join("") +
       board.names.map(({ text, x, y, turned }) => `<text transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) ` +
         `rotate(${turned.toFixed(1)})" text-anchor="middle" dy=".35em">${esc(text)}</text>`).join("") + `</svg>`;
   }

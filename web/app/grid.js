@@ -39,6 +39,13 @@ import { ownBars, toggleOwnBar } from "./figures.js";
   // A `drawn` line of one point: a stroke of no length, which its round ends make a dot.
   const dot = ([x, y]) => `<path class="dot" d="M${+x},${+y}h0" vector-effect="non-scaling-stroke"/>`;
 
+  // The page's `drawn` lines, on a sheet `w` by `h`; `at` puts a point where a board has it.
+  const drawnHTML = (drawn, w, h, at = (q) => q, out = () => false) => `<svg class="drawn" viewBox="0 0 ${w} ${h}" ` +
+    `preserveAspectRatio="none" aria-hidden="true">` + drawn.map((l) => {
+      const points = l.points.map(at);
+      return (points.length > 1 ? polyline(points, l.dashed, out(points)) : dot(points[0])) + (l.arrow ? polyline(arrowHead(points)) : "");
+    }).join("") + `</svg>`;
+
   // The two strokes of the arrowhead at the end of a `drawn` line, in squares.
   function arrowHead(points) {
     const [[x0, y0], [x, y]] = points.slice(-2);
@@ -132,10 +139,16 @@ import { ownBars, toggleOwnBar } from "./figures.js";
             div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
               `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>`);
           }
-          if (c.circle) div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
+          if (c.circle && !board) div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
             `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>`);
           c.el = div;
-          const tapped = (at) => (S.barring ? toggleOwnBar(c, at.clientX, at.clientY) : onCellClick(c));
+          const tapped = (at) => {
+            // The squares keep a tap from moving the focus, so a box of the page's (`data-square`, figures.js) lets go here:
+            // what is typed next is for this square.
+            const box = document.activeElement;
+            if (box && box.getAttribute && box.getAttribute("data-square")) box.blur();
+            if (S.barring) toggleOwnBar(c, at.clientX, at.clientY); else onCellClick(c);
+          };
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); tapped(ev); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the
           // selection.
@@ -157,15 +170,15 @@ import { ownBars, toggleOwnBar } from "./figures.js";
     }
     if (board) {
       grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, board.has || ((x, y) => !!S.cells[y][x])));
+      if (S.P.drawn && board.place) grid.insertAdjacentHTML("beforeend", drawnHTML(S.P.drawn, wide, high,
+        ([x, y]) => board.place(x, y).map((v) => v.toFixed(3))));
       refreshGrid();
       return;
     }
     // Lines the page prints over the grid, in squares from its top left. Drawn as SVG so that they print.
     if (S.P.drawn) {
       const { cols, rows } = S.P.dimensions;
-      grid.insertAdjacentHTML("beforeend", `<svg class="drawn" viewBox="0 0 ${cols} ${rows}" ` +
-        `preserveAspectRatio="none" aria-hidden="true">` + S.P.drawn.map((l) =>
-          (l.points.length > 1 ? polyline(l.points, l.dashed, leaves(l.points, S.P.dimensions)) : dot(l.points[0])) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
+      grid.insertAdjacentHTML("beforeend", drawnHTML(S.P.drawn, cols, rows, undefined, (points) => leaves(points, S.P.dimensions)));
     }
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"

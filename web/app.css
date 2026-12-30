@@ -498,8 +498,14 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .board .cell .num, .board .cell .mark { right: auto; transform: translate(-50%, -50%); line-height: 1; }
 .board .cell .num { left: var(--num-x); top: var(--num-y); }
 .board .cell .mark { left: var(--mark-x); top: var(--mark-y); font-size: calc(var(--cellsize) * .5); }
+/* The ring for the clues' numbers (`numberRing`): each square is a box to write in. */
+.board .ring-number input { box-sizing: border-box; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: none;
+  color: inherit; font: 600 calc(var(--cellsize) * .5)/1 -apple-system, Helvetica, Arial, sans-serif; text-align: center; }
+.board .ring-number:focus-within { background: var(--sel); }
+.board .ring-number input:focus { outline: 0; }
 .board-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   fill: none; stroke: var(--gridline); stroke-width: 1px; }
+.board-lines ellipse { stroke: var(--cellfg); }
 .board-lines .thick { stroke: var(--cellfg); stroke-width: 3px; }
 .board-lines text { fill: var(--fg); stroke: none; font: .62px Helvetica, Arial, sans-serif; }
 .cell .num {

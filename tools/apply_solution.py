@@ -292,7 +292,9 @@ def check_geometry(puzzle):
                 lights_at[cell] = lights_at.get(cell, 0) + 1
         checked = sum(1 for n in lights_at.values() if n > 1)
         ratio = checked / len(lights_at)
-        if ratio < MIN_CHECKED_RATIO:
+        # A round page of radii alone is checked by its circles, and it is the page that says how few of them hold words.
+        spokes = (puzzle.get("board") or {}).get("shape") == "round" and all(e["direction"] == "down" for e in placed)
+        if ratio < MIN_CHECKED_RATIO and not spokes:
             problems.append(f"only {ratio:.0%} of the {len(lights_at)} cells are "
                             f"checked, under the {MIN_CHECKED_RATIO:.0%} a grid needs")
     return problems

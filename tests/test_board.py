@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import apply_solution
 import file_typed_pages as typed
 import puzzle_integrity as pi
+import solve_packet
 
 
 def light(number, direction, x, y, length, cells=None, **keys):
@@ -165,5 +166,99 @@ check("its lights run from the one number to the other, an answer over two of th
 check("a thick side stands between two numbers", body["board"]["bars"] == [[2, 1, 3, 1]])
 BENT = {name: {**t, "labels": {**t["labels"], "3": "2-6"}} for name, t in NAMED.items()}
 check("two numbers in no line hold the page", "no straight line" in made(seen=(CROSSED, CROSSED), typed_=BENT)[1])
+
+
+# ---- Rings whose lines do not meet, a ring for the clues' numbers, dots and circles.
+def typed_page(names, count=lambda name: None):
+    return {who: {"clues": {n: {"clue": f"Clue {n}", "enum": count(n)} for n in names}, "labels": {}, "preamble": ""} for who in ("one", "two")}
+
+
+def every(puzzle):
+    """The faults of the checks that read a board, its loose lines and its headings."""
+    flags = []
+    for ask in (pi.check_paths, pi.check_grid, pi.check_loose, pi.check_clue_groups, pi.check_extra_cells):
+        ask(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+TURNED = {"rings": [8, 8, 4, 2], "turned": [0, 0, 1, 1], "numberRing": True, "dots": [[0, 4], [0.5, 0.5]]}
+body, why = made(seen=(TURNED, TURNED), typed_=typed_page(map(str, range(1, 9)), lambda n: "3"))
+RING = {"id": "round-3", **(body or {})}
+check("a page with a ring for the clues' numbers is held for nothing", why is None and every(RING) == [])
+check("the ring is no row, and the dots are counted from the row inside it", RING["dimensions"] == {"cols": 8, "rows": 3}
+      and RING["board"] == {"shape": "round", "rings": [8, 4, 2], "turned": [0, 1, 1], "numberRing": True}
+      and RING["drawn"] == [{"points": [[0, 3]]}, {"points": [[0.5, -0.5]]}])
+check("a radius runs through the turned squares, over the top", [[x for x, _ in apply_solution.groups.cells(e)] for e in RING["entries"][:3]]
+      == [[0, 7, 5], [1, 1, 1], [2, 1, 1]])
+check("which clue is for which radius is not told", all(e["unnumbered"] and e["clue"] == {"lines": []} for e in RING["entries"])
+      and [o["label"] for o in RING["offGrid"]] == [str(n) for n in range(1, 9)] and not any(map(any, RING["squareLabels"])))
+refuses(RING, "a radius that takes the next square of a turned ring", "no radius runs through",
+        lambda p: p["entries"][2].update(cells=[{"x": 2, "y": 0}, {"x": 3, "y": 1}, {"x": 1, "y": 2}]))
+refuses(RING, "a square the turned ring has not", "is inside the square held at",
+        lambda p: p["entries"][0]["cells"].__setitem__(1, {"x": 0, "y": 1}))
+refuses(RING, "a turn as wide as a square", "how many columns past the top", lambda p: p["board"].update(turned=[0, 2, 1]))
+refuses(RING, "a number ring over clues not numbered in turn", "not numbered 1 to 8", lambda p: p["offGrid"][0].update(label="9"))
+refuses(RING, "a dot outside the number ring", "off the round board", lambda p: p["drawn"].append({"points": [[0, -2]]}))
+for what, reading, said in (("a number ring with something in it", {**TURNED, "circled": {"0": [1]}}, "has nothing in it"),
+                            ("a turn that is not one for each ring", {**TURNED, "turned": [0, 0, 1]}, "does not say for each ring")):
+    got = made(seen=(reading, reading), typed_=typed_page(map(str, range(1, 9))))
+    check(f"a page is held for {what}", got[0] is None and said in got[1])
+body, why = made(circled={"1": [2], "2": [1]}, marked={"1": {"2": "x"}})
+check("a circle stands in its square, beside a letter where there is one", why is None and body["marked"]
+      == [{"x": 1, "y": 1, "text": "x", "circle": True}, {"x": 0, "y": 2, "circle": True}])
+
+# ---- Two clues for each two radii, which for which being the solver's to find; an answer may go outwards.
+PAIRED = {"rings": [4] * 6, "unclued": [1], "pairs": True}
+body, why = made(seen=(PAIRED, PAIRED), typed_=typed_page(("1", "1-2", "3", "3-2"), lambda n: "6"))
+PAIRS = {"id": "round-4", "preamble": "Answers go inwards or outwards.", **(body or {})}
+check("a page of pairs is held for nothing, one circle in six being enough to check radii", why is None and every(PAIRS) == [])
+check("each clue says the two radii it may be for", [(o["label"], o["among"]) for o in PAIRS["offGrid"]]
+      == [("1", ["1-down", "2-down"])] * 2 + [("3", ["3-down", "4-down"])] * 2)
+check("a page of pairs is held for a clue short", "not two for each two" in made(
+      seen=(PAIRED, PAIRED), typed_=typed_page(("1", "1-2", "3")))[1])
+
+
+def filled(lines, first=("ABCDEF", None)):
+    """What the fill that gives the four radii the clue `lines` is told, and the puzzle it leaves."""
+    p, words = copy.deepcopy(PAIRS), [first, ("GHIJKL", "LKJIHG"), ("MNOPQR", None), ("STUVWX", None)]
+    fill = {f"{n}-down": {"answer": word, "line": k, **({"from": frm} if frm else {})}
+            for n, (k, (word, frm)) in enumerate(zip(lines, words), 1)}
+    return p, fill, apply_solution.loose_fill(p, fill)[1]
+
+
+p, fill, said = filled([2, 1, 3, 4])
+check("a fill says which clue of the two is for which radius", said == [] and [e["clue"]["lines"] for e in p["entries"]] == [[2], [1], [3], [4]])
+check("a clue's answer is the word clued, not as it is entered outwards", fill["1-offgrid"]["answer"] == "LKJIHG")
+steps, said = apply_solution.fill_alterations(p, fill, {"2-down": "GHIJKL"}, {"2-down": "LKJIHG"})
+check("an answer entered outwards is filed as reversed", not said and steps == {"2-down": {"from": "LKJIHG", "steps": [{"op": "reversal"}]}})
+check("a clue of the next pair is refused", any("not one of those the page gives it" in why for why in filled([3, 1, 2, 4])[2]))
+lost = copy.deepcopy(PAIRS)
+lost["offGrid"][0]["among"] = ["1-down", "3-down"]
+check("lines that share only some of their lights are refused", any("not one for each" in why for why in pi.loose_faults(lost)))
+
+# ---- A barred round grid: its lights are read off its bars.
+BARRED = {"rings": [8] * 4, "bars": {"0": [3, 7], "2": [1]}, "inner": {"0": [1]}, "numbers": {"0": [2, 3, 4, 5, 6, 7, 8], "1": [1], "2": [1]},
+          "headings": ["ARCS", "RADIALS"]}
+NAMES = ["2", "6", "9", *(k for k in ("1", "2-2", "3", "4", "5", "6-2", "7", "8"))]
+body, why = made(seen=(BARRED, BARRED), typed_=typed_page(NAMES))
+check("a barred round page is held for nothing", why is None and every({"id": "round-5", **body}) == [])
+check("its arcs run from bar to bar, one over the top, and its radials to a bar or the hub",
+      [(e["number"], e["direction"], e["length"]) for e in body["entries"]]
+      == [(1, "down", 4), (2, "across", 4), (2, "down", 4), (3, "down", 4), (4, "down", 4), (5, "down", 4), (6, "across", 4),
+          (6, "down", 4), (7, "down", 4), (8, "down", 3), (9, "across", 8)]
+      and [c["x"] for c in body["entries"][6]["cells"]] == [6, 7, 0, 1])
+check("a clue typed 6-2 is the radial's", body["entries"][6]["clue"]["text"] == "Clue 6" and body["entries"][7]["clue"]["text"] == "Clue 6-2")
+check("its two headings are the page's", [(g["heading"], len(g["lights"])) for g in body["clueGroups"]] == [("ARCS", 3), ("RADIALS", 8)])
+for what, reading, said in (("a number missing", {**BARRED, "numbers": {**BARRED["numbers"], "2": []}}, "no number is printed"),
+                            ("a number too many", {**BARRED, "numbers": {**BARRED["numbers"], "1": [1, 2]}}, "no light starts"),
+                            ("a thick line on the hub", {**BARRED, "inner": {"3": [1]}}, "no square with another inside")):
+    got = made(seen=(reading, reading), typed_=typed_page(NAMES))
+    check(f"a barred round page is held for {what}", got[0] is None and said in got[1])
+
+# ---- What a solve is told.
+said = "\n".join(solve_packet.board_lines(RING))
+check("the packet says how a round grid lies, its dots and its outer ring", "THE GRID IS ROUND" in said and '"from": "CAT"' in said
+      and "numbers of the clues" in said and "0,3 0.5,-0.5" in said and solve_packet.board_lines(DIAMOND) == [])
+check("and the lights a clue may be for", "goes in one of 1-down, 2-down" in "\n".join(solve_packet.line_lines(PAIRS)))
 
 sys.exit(1 if fails else 0)

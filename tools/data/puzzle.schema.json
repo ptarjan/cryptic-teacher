@@ -669,6 +669,16 @@
      "minItems": 1,
      "items": {"type": "integer", "minimum": 1}
     },
+    "turned": {
+     "description": "`round` only, where the dividing lines of its rings do not meet: for each ring, how many columns clockwise from the top its first line stands. A square several columns wide is still held at its first column, which may be the last of the row: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, and that at 15 runs over the top.",
+     "type": "array",
+     "minItems": 1,
+     "items": {"type": "integer", "minimum": 0}
+    },
+    "numberRing": {
+     "description": "`round` only: outside row 0 the page prints one more ring, whose squares take the number of the clue answered under each (Listener 4218). It is no row of the grid: the app draws a box to write in at each square, and puts the number there once the light is right (tools/puzzle_integrity.py number_ring_faults).",
+     "const": true
+    },
     "arrow": {
      "description": "`round` only: an arrow outside the rim points down at the first segment, which stands in the middle at the top.",
      "const": true
@@ -682,7 +692,7 @@
    }
   },
   "drawn": {
-   "description": "Lines the paper prints over the grid or beside it, decoration only: each a polyline of [x, y] points in squares from the grid's top left corner (fractions allowed; up to three squares outside the grid for a frame printed there, below 0 to the left or above), dashed or solid, with an arrowhead at its last point where `arrow` says so; one point alone is a dot. Nothing that finds, numbers or marks lights reads it (tools/puzzle_integrity.py drawn_faults).",
+   "description": "Lines the paper prints over the grid or beside it, decoration only: each a polyline of [x, y] points in squares from the grid's top left corner (fractions allowed; up to three squares outside the grid for a frame printed there, below 0 to the left or above), dashed or solid, with an arrowhead at its last point where `arrow` says so; one point alone is a dot. On a `round` board a point is [columns clockwise from the top, rings in from the outer edge of row 0]. Nothing that finds, numbers or marks lights reads it (tools/puzzle_integrity.py drawn_faults).",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -958,6 +968,7 @@
       "const": true
      },
      "lights": {"description": "`looseClues` only: the lights of each of the line's `answers`, in the order printed, where the line's own `label` names them (Listener 1429's \"11 and 70, 43R\": one answer at 11 across, one in two pieces at 70 across and 43 down). The app then shows the line at those lights from the start (tools/puzzle_integrity.py named_faults).", "type": "array", "minItems": 2, "items": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}}},
+     "among": {"description": "`looseClues` only: the few lights the page says the line's answer goes in one of, which one being the solver's to find (Listener 4221's pairs of clues, each pair for two radii side by side). As many lines name them as there are lights (tools/puzzle_integrity.py among_faults).", "type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^[1-9][0-9]*-(across|down)$"}},
      "notEntered": {
       "description": "`looseClues` only: the line has an answer, but the page's preamble says it is not for entry (Listener 1146's bridges between the words of a ladder), so no light names it.",
       "const": true

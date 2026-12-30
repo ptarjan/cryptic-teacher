@@ -274,6 +274,11 @@ each way (`shownName` in `web/app/entry.js`; Listeners 2360, 2978).
 A light whose `clue.lines` name two or more lines that no other light names may hold their answers joined in that
 order, before any alteration (Listener 3509): each line's `solution` is its own part.
 
+Where the page says a line's answer goes in one of a few lights and leaves which to the solver, the item has
+`"among": ["1-down", "2-down"]` (Listener 4221, two clues for each two radii side by side). As many lines name those lights as
+there are of them, and a solved light names one of its own (`puzzle_integrity.among_faults`). The app has a button at the line
+for each light, and at a light shows the clues it may answer, but not which.
+
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
 is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
@@ -1182,6 +1187,17 @@ tree.
     is there where inner rings have fewer: a square several columns wide is held at its first column, and a radial
     light through it lists its `cells`. `sectors` is the names printed round the rim. `"arrow": true` prints an arrow outside
     the rim over the first segment, which then stands in the middle at the top (Listener 1556). A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
+    Where the lines of the rings do not meet, `"turned": [0, 1, 0, 2]` is how many columns past the top each ring's first line
+    stands: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, that at 15 running over the top.
+    `"numberRing": true` is one more ring printed outside row 0, whose squares take the number of the clue answered under each
+    (Listener 4218). It is no row of the grid: every light is an `unnumbered` radius for the solver to find the line of, the
+    lines are labelled 1, 2, 3 ..., and the app has a box at each square of the ring, filled once its light is right
+    (`puzzle_integrity.number_ring_faults`). `drawn` points are [columns clockwise from the top, rings in from row 0's outer
+    edge], so a dot on the hub at the top of six rings is `[0, 6]`; the `numberRing` is from -1 to 0. A page of radii alone needs
+    no share of checked squares: its circles check it.
+    An answer the solver may have to enter outwards or anticlockwise (Listeners 4126, 4188, 4218, 4221) needs no `openGrid`: its
+    light is filed as any other, inwards or clockwise, which says nothing of the answer, and a solved one entered the other way
+    has the `alteration` op `reversal`. A whole ring in `unclued` has its `solution` clockwise, whichever way it reads.
   - `{"shape": "hex"}`: six-sided squares (Listener 2379). Each row stands half a square further right than the one
     above, so (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). Squares of the
     rectangle that are not on the paper are `o` in `blank`; any other square in no light is black, or holds the

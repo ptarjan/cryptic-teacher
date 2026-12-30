@@ -309,7 +309,7 @@ KEY_TAGS = {
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
     },
     "offGrid": {
-        **dict.fromkeys(("after", "lights"), NO_TAG + "how a loose clue list is laid out"),
+        **dict.fromkeys(("after", "lights", "among"), NO_TAG + "how a loose clue list is laid out"),
         **dict.fromkeys(("answers", "alsoAnswers"), "several-answers"),
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",

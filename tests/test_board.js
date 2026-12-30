@@ -50,6 +50,28 @@ main(async () => {
   check(Math.abs(under[0] - lock.width / 2) < 1e-9 && under[1] < lock.width / 2 && lock.names.length === 1
     && lock.names[0].y < under[1], "an arrow stands over the first segment, in the middle at the top");
 
+  // Rings whose lines do not meet, and one more outside them for the numbers of the clues.
+  const turned = { shape: "round", rings: [8, 4, 2], turned: [0, 1, 1], numberRing: true };
+  S.P = { id: "round-2", dimensions: { rows: 3, cols: 8 }, lightPaths: "line", looseClues: true, board: turned,
+    squareLabels: Array.from({ length: 3 }, () => Array(8).fill("")), marked: [{ x: 1, y: 1, circle: true }],
+    offGrid: [{ label: "1", clue: { text: "A" } }],
+    entries: [{ ...light(1, "down", at(0, 0), 3, [at(0, 0), at(7, 1), at(5, 2)]), clue: { lines: [1] }, solution: "TAC", alteration: { from: "CAT" } },
+      light(2, "down", at(1, 0), 3, [at(1, 0), at(1, 1), at(1, 2)])] };
+  buildModel();
+  check(walk(0, 0, IN, IN, RIGHT) === "7,1 5,2 1,2", "a turned ring's square is held at its first column, over the top");
+  const ring = boardOf(S.P), centre = ring.width / 2, top = ring.square(7, 1).at;
+  check(Math.abs(top[0] - centre) < 1e-9 && top[1] < centre, "and stands across the top");
+  const drawn = boardLines(ring, S.P, (x, y) => !!S.cells[y][x]);
+  check((drawn.match(/M/g) || []).length === 8 + 6, "the ring for the numbers is outlined with the squares");
+  check((drawn.match(/<ellipse/g) || []).length === 1, "a circle is drawn whole, in the board's own drawing");
+  check(Math.abs(ring.place(0, 0)[1] - ring.place(0, -1)[1] - 1) < 1e-9, "a dot's place is counted from row 0, the numbers' ring outside it");
+  const { figureKeys } = await app("figures");
+  check(figureKeys().join() === Array.from({ length: 8 }, (_, x) => `ring.${x}-offgrid`).join(), "what is written in that ring is saved");
+  const { linesOffered, offGridEntries } = await app("entry");
+  const pair = { ...S.P, offGrid: [{ label: "1", clue: { text: "A" }, among: ["1-down", "2-down"] }] };
+  check(linesOffered(S.P.entries[1], pair).length === 1 && !linesOffered(S.P.entries[1], S.P).length
+    && offGridEntries(pair)[0].among.length === 2, "a light is told the clues it may answer");
+
   S.P = { id: "diamond-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", board: { shape: "diamond" },
     bars: ["r..", "...", "..."], squareLabels: [["1", "", ""], ["", "", ""], ["", "", ""]],
     entries: [0, 1, 2].map((y) => light(y + 1, "across", at(0, y), 3)) };
