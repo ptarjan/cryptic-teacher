@@ -130,8 +130,9 @@ const PLAIN = "Show the plain grid", PICTURE = "Show the finished picture";
       seen = await shown("board");
       assert(seen.painted === 16 && await ev(`document.querySelectorAll("#grid > .fin-part ellipse").length`) === 1 && await ev(`document.querySelectorAll("#grid > .fin-part polyline").length`) === 1,
         "a round board takes colours, signs and lines: " + JSON.stringify(seen));
-      const edge = await ev(`(() => { const a = document.querySelector("#grid > .board-lines.fin-part path").getBoundingClientRect(), b = cell(5, 0).getBoundingClientRect(); return [a.left - b.left, a.top - b.top, a.right - b.right, a.bottom - b.bottom]; })()`);
-      assert(edge.every((v) => Math.abs(v) < 8), "an outline there follows its square's own shape: " + edge);
+      const edge = await ev(`(() => { const a = document.querySelector("#grid > .board-lines.fin-part path").getBoundingClientRect(), b = cell(5, 0).getBoundingClientRect(); return [a.left - b.left, a.top - b.top, b.right - a.right, b.bottom - a.bottom, a.width / b.width, a.height / b.height]; })()`);
+      // The square's element is as wide either side of its letter, so its shape may end short of it.
+      assert(edge.slice(0, 4).every((v) => v > -2) && edge.slice(4).every((v) => v > 0.7), "an outline there follows its square's own shape: " + edge);
     }, site);
     if (ran === false) return;
   } finally { fs.rmSync(site.root, { recursive: true, force: true }); }
