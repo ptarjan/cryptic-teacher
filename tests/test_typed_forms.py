@@ -169,6 +169,9 @@ check("a light is laid from the letter that names it", not why and p["squareLabe
     (e["label"], e["position"], e["length"]) for e in p["entries"] if "label" in e] == [("B", {"x": 0, "y": 2}, 3)])
 check("a letter no light starts at holds the page", "starts at the letter C" in str(named("MORE", "C", LETTERED)[2]))
 
+check("a misprinted number files its row of the source tables", file_typed_pages.misnumbered_rows({**p, "id": "listener-0"})[
+    "listener-0/2-down"][:2] == ["1 River runs (3)", "2 River runs (3)"])
+
 # --- running text, verse, italics ---
 p, why = laid("## running text\n" + PLAIN)
 check("running text in number order needs no groups", not why and p["runningClues"] and "clueGroups" not in p)

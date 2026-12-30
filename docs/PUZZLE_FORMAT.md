@@ -1155,7 +1155,7 @@ tree.
   code of the letters its answer loses. The app puts a box on the blanks (saved with the grid; nothing checks it). Only where the
   preamble speaks of a code (`puzzle_integrity.coded_faults`).
 - entry `printedNumber` is the number the page misprints at a clue, `number` being the light it is for (Listener 3091 prints 13 twice,
-  the second for 14 across). The clue list shows it with a note of the light. A `clue_number_wrong` row says how that is known.
+  the second for 14 across). The clue list shows it with a note of the light. The filer writes its `clue_number_wrong` row.
 - `figures` is what the paper prints beside its grid, in its order. `{"kind": "code", "name": "CODE SQUARE", "rows":
   [["P", "L", ""], ...], "edges": {"top": ["1", "2", "3"]}}` is a code or Playfair square: `""` is an empty square, which
   the solver may write in (saved with the grid; nothing checks it), any other string what is printed there, and `edges`

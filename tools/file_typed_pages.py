@@ -4209,6 +4209,19 @@ def slip_row(printed, light, clue, proof="two readers typed the grid alike"):
              f"{proof}")]
 
 
+def misnumbered_rows(puzzle):
+    """{key: row} of clue_number_wrong for the clues `puzzle` files under a number the page misprints (`printedNumber`)."""
+    out = {}
+    for e in puzzle["entries"]:
+        if printed := e.get("printedNumber"):
+            line = " ".join(filter(None, (e["clue"]["text"], (n := e["clue"].get("enumeration")) and f"({n})")))
+            light = held_copies.light_of(e)
+            out[f"{puzzle['id']}/{light}"] = [f"{printed} {line}", f"{e['number']} {line}", (
+                f"the page prints this clue as {printed}, and none for {light}, which its grid numbers: the readers of the page "
+                "typed both numbers alike")]
+    return out
+
+
 def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None, path=None,
                     uncounted=(), sourced=None, shortened=False):
     """(puzzle, None) of the page `row` names (its saved file at `path`) with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
@@ -7317,6 +7330,8 @@ def main(argv=None):
             new = typed_record(pid, own, wrote, by)
             sharded_table.update("source_clue_wrong", new)
             row["rows"] = len(new)
+            if misnumbered := misnumbered_rows(wrote):
+                sharded_table.update("clue_number_wrong", misnumbered)
 
     def mephisto_page(pid):
         import gale_listener as gl
