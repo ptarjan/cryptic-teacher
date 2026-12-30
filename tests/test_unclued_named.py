@@ -3,6 +3,7 @@ import _calls
 import _path  # puts tools/ on sys.path
 import file_typed_pages as typed
 
+
 JAGO = ("Something is happening in 42. Starting at 28dn, this part of the 18 22dn of the 41 7 10 35 goes via the "
         "42 22ac and 8, ending in 1ac where the 15dn 23 should be seen. The Chambers Dictionary (2011) is the primary "
         "reference.")
@@ -57,6 +58,27 @@ def test_entered_light_is_not_counted():
     left = ["13-across", "19-across", "26-across", "47-across", "1-down", "12-down"]
     assert typed.miscounted_lights(said, left, "are left unclued") is None
     assert "26-across" in typed.counted_blank(said.replace("five", "six"), left)
+
+
+def test_joined_pair_is_not_among_the_others():
+    said = "They reveal a quotation by 16-17, which should allow the six other unclued entries to be deduced."
+    six = ["18-across", "20-down", "22-down", "47-across", "49-across", "6-across"]
+    assert typed.counted_blank(said, six + ["16-down", "17-across"]) == six
+    assert typed.miscounted_lights(said, six + ["16-down", "17-across"], "have no clue") is None
+    assert "17-across" in typed.counted_blank(said, six + ["17-down", "17-across"])
+    assert "16-down" in typed.counted_blank(said.replace("other ", ""), six + ["16-down", "17-across"])
+    assert not typed.JOINED_PAIR.search("In 1939-45 the bird (16-17) was 3-4 down.")
+
+
+def test_page_with_one_list():
+    puzzle = {"entries": [{"number": 1, "direction": "across", "clue": {}},
+                          {"number": 1, "direction": "down", "clue": {"text": "A line of verse"}}]}
+    said = "The names of the players will be revealed by entering the Down Clues."
+    assert typed.silent_way(puzzle, [said, said], ["1-across"]) is None
+    assert typed.silent_way(puzzle, [said, said])
+    assert typed.silent_way(puzzle, [said], ["1-across"])
+    assert typed.silent_way(puzzle, [said, said + " The Across Clues are normal."], ["1-across"])
+    assert typed.silent_way(puzzle, [said, "The names will be revealed."], ["1-across"])
 
 
 def test_entries_without_clues():

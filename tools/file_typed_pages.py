@@ -1393,9 +1393,11 @@ def unclued_of_walled(rows, copy_, clues):
 
 def misnumbered(rows, clues):
     """How many ways the typed `clues` ({light: (text, count)}) and a grid's lights disagree: a clue on no light, a light
-    with no clue, a count that does not fill its light."""
+    with no clue, a count that does not fill its light, nor, on a linked clue ("(16, 25A) ... (6,4)"), the lights of its
+    label together."""
     cells = lengths_of(rows)
-    wrong = sum(1 for k, (_, n) in clues.items() if n and k in cells and sum(map(int, re.findall(r"\d+", n))) != cells[k])
+    wrong = sum(1 for k, (_, n) in clues.items() if n and k in cells and sum(map(int, re.findall(r"\d+", n))) != cells[k]
+                and not held_copies.counted_label(k, clues, cells))
     return len(set(clues) ^ set(cells)) + wrong
 
 
@@ -4288,6 +4290,61 @@ def dash_counts(clues):
             if not count and (m := DASH_WORDS.search(text)) else (text, count) for light, (text, count) in clues.items()}
 
 
+#: A count whose strokes or pluses part the lights of a linked clue, "(7/6)" of "12/19A" (Independent 7836), "(7+7)" of
+#: "1+5" (Independent 6310).
+SLASHED_COUNT = re.compile(r"\s*\((\d{1,2}(?:[,\-]\d{1,2})*(?:\s*[/+]\s*\d{1,2}(?:[,\-]\d{1,2})*)+)\)$")
+
+
+def slashed_counts(clues, cells):
+    """`clues` ({light: (text, count)}) with a SLASHED_COUNT taken as the clue's count, as printed, where the clue opens on
+    a label ("(12, 19A)") and each part fills, in the label's order, one light of `cells` ({light: length}) the label
+    names. Without such a label the stroke offers two cuttings of one light (enumeration.ALTERNATIVE_COUNT) and stays on
+    the words."""
+    out = dict(clues)
+    for light, (text, count) in clues.items():
+        if count or light not in cells or not (m := SLASHED_COUNT.search(text or "")) or not (label := held_copies.label_of(light, text)):
+            continue
+        sizes = [sum(map(int, re.findall(r"\d+", part))) for part in re.split(r"[/+]", m[1])]
+        if len(sizes) == 1 + len(label[0]) and sizes[0] == cells[light] and all(
+                any(cells.get(f"{int(n)}-{way}") == size for way in ([said] if said else ["across", "down"]))
+                for (n, said), size in zip(label[0], sizes[1:], strict=True)):
+            out[light] = text[:m.start()], re.sub(r"\s", "", m[1])
+    return out
+
+
+def relabelled_links(clues, cells):
+    """`clues` with a linked clue's label the paper misnumbered set to the lights it is for, "(20, 21) Song ... (8,8,2)" to
+    "(21, 22)" (Independent 8166, whose 20 across has a clue of its own and whose 22 across has no line). Only where the
+    label names the clue's own light and else only lights whose own clue and count stand in the list; the lights with no
+    line at all, but for those another label's count takes, are as many as those, and with the clue's own follow one another in its list; and the count fills them all,
+    a word ending where each light does. The label itself is then no link: its lights' cells are not the count."""
+    taken = {k for light in clues if light in cells for k in (held_copies.counted_label(light, clues, cells) or ((), 0))[0]}
+    bare = [k for k in cells if k not in clues and k not in taken]
+    out, found = dict(clues), []
+    for light, (text, count) in clues.items():
+        m = held_copies.BRACKET_LABEL.match(text or "")
+        if not (m and count and bare and light in cells) or held_copies.counted_label(light, clues, cells):
+            continue
+        number, way = light.split("-")
+        named = [int(n) for n in re.findall(r"\d+", m[1])]
+        others = [n for n in named if n != int(number)]
+        listed = sorted((k for k in cells if k.endswith(f"-{way}")), key=lambda k: int(k.split("-")[0]))
+        at = listed.index(light)
+        group = listed[at:at + len(named)]
+        if len(others) != len(named) - 1 or re.search(r"[A-Za-z]", m[1].replace("and", "")) or set(group[1:]) != set(bare) \
+                or len(group) != len(named) or not all(
+                    clues.get(k := f"{n}-{way}", ("", None))[1]
+                    and sum(map(int, re.findall(r"\d+", clues[k][1]))) == cells.get(k) for n in others):
+            continue
+        ends = set(itertools.accumulate(map(int, re.findall(r"\d+", count))))
+        if max(ends) == sum(cells[k] for k in group) and set(itertools.accumulate(cells[k] for k in group)) <= ends:
+            found.append((light, f"({', '.join(k.split('-')[0] for k in group)}) {text[m.end():]}"))
+    if len(found) == 1:  # one clue alone can take the lights with no line
+        light, text = found[0]
+        out[light] = text, clues[light][1]
+    return out
+
+
 def window_lines(fa, edition, number):
     """One list of lines a cached window of our readers over the page."""
     out = []
@@ -6124,13 +6181,22 @@ ENTERED_AT = re.compile(r"\b(?:entered|written)\s+(?:at|in)\s+(\d+)\s*(across|do
 OTHERS = re.compile(rf"\b{COUNT}\s+(?:other|further)\s+(?:\w+\s+)?un-?clued\b", re.IGNORECASE)
 
 
+#: Two lights joined by a hyphen, no direction said ("a quotation by 16-17", Listener 4042).
+JOINED_PAIR = re.compile(r"(?<![\w(.,£/–—-])(\d{1,2})[-–](\d{1,2})(?![\w–—-]|[.,]\d|\s*(?:across|down)\b)", re.IGNORECASE)
+
+
 def counted_blank(preamble, blank):
     """`blank` as `preamble`'s count of unclued lights takes it: where that count is not of all of them, the lights it
     has something else entered at (ENTERED_AT) are left out, and where it is of the "other" ones (OTHERS), those it names
-    by number and direction ("16 down and 17 across", Listener 4042)."""
+    by number and direction ("16 down and 17 across"), or as a joined pair (JOINED_PAIR) each of whose two numbers starts
+    exactly one of `blank`."""
     told = {f"{n}-{way.lower()}" for n, way in ENTERED_AT.findall(preamble)}
     if OTHERS.search(preamble):
         told |= {f"{n}-{way}" for n, way in lights_named(preamble) if way}
+        for pair in JOINED_PAIR.findall(preamble):
+            at = [[k for k in blank if k.split("-")[0] == n] for n in pair]
+            if pair[0] != pair[1] and all(len(k) == 1 for k in at):
+                told |= {k for one in at for k in one}
     differs = any(not WAY_COUNT.match(preamble, m.start())
                   and unclued_counts.number(next(g for g in m.groups() if g)) != len(blank)
                   for m in UNCLUED_COUNT.finditer(preamble))
@@ -6166,10 +6232,24 @@ UNPLACED = re.compile(r"\bwhere(?:ver)?\s+(?:it|they)\s+(?:(?:will|can|may|must|
                       r"(?:fit|go)\b", re.IGNORECASE)
 
 
-def silent_way(puzzle, preambles):
+#: The clues of one direction, as a preamble speaks of them ("entering the Down Clues").
+WAY_CLUES = re.compile(r"\b(across|down)\s+clues\b", re.IGNORECASE)
+
+
+def only_other_list(preambles, way, blank, seen):
+    """Whether the page prints one list of clues, and not that of the direction `way`, whose lights are `blank`: each of
+    two readers' preambles or more speaks of the other direction's clues and of none of `way` (Listener 1065: the players'
+    names "will be revealed by entering the Down Clues"), and `seen` has every one of `blank`: the lights two people looked
+    for on the page and found no clue of (UNCLUED_SEEN, looked_twice), and those the page prints no number on."""
+    other = {"across": "down", "down": "across"}[way]
+    return (len(preambles) >= 2 and set(blank) <= set(seen)
+            and all({m[1].lower() for m in WAY_CLUES.finditer(p)} == {other} for p in preambles))
+
+
+def silent_way(puzzle, preambles, seen=()):
     """Why a direction with no typed clue on any light holds the page, or None: its list was left out of the typing (No
     3456 prints its across clues with no numbers) unless each of two readers' preambles says those lights have none,
-    of the whole direction (WHOLE_WAY) or as accounts_for reads it."""
+    of the whole direction (WHOLE_WAY) or as accounts_for reads it, or the page prints one list alone (only_other_list)."""
     lights = {held_copies.light_of(e) for e in puzzle["entries"]}
     bare = sum(not (e["clue"].get("text") or "").strip() for e in puzzle["entries"])
     if bare and any(UNPLACED.search(p) for p in preambles):
@@ -6178,6 +6258,8 @@ def silent_way(puzzle, preambles):
     for way in ("across", "down"):
         blank = {held_copies.light_of(e) for e in puzzle["entries"] if e["direction"] == way}
         if not blank or any((e["clue"].get("text") or "").strip() for e in puzzle["entries"] if e["direction"] == way):
+            continue
+        if only_other_list(preambles, way, blank, seen):
             continue
         if len(preambles) < 2 or not all(way in (m.group(1).lower() for m in WHOLE_WAY.finditer(p))
                                          or accounts_for(p, blank, lights) for p in preambles):
@@ -6413,13 +6495,13 @@ def as_cells(e):
 
 
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
-                    runs=(), preamble=None, later=None):
+                    runs=(), preamble=None, later=None, sought=()):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
     accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
     by both, would have filed so. `left`: the lights unclued_listed laid with no clue in `reading`, which the join must
-    then bear out (unclued_joined); `refused`: why it laid none."""
+    then bear out (unclued_joined); `refused`: why it laid none. `sought`: the lights silent_way takes as `seen`."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip() and not c.get("ours")}
     puzzle, verdict, _ = fgl.join({**reading, "typed": readers >= 2}, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
@@ -6437,7 +6519,7 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
     if blank := [k for k in blank if k not in unclued or readers < 2
                  or k in own and not reading["clues"].get(k, {}).get("noCluePrinted")]:
         return None, verdict, f"gate: no clue typed for {blank}" + (f"; unclued rule: {refused}" if refused else "")
-    if why := silent_way(puzzle, preambles):
+    if why := silent_way(puzzle, preambles, sought):
         return None, verdict, f"gate: {why}"
     if left:
         if why := unclued_joined(puzzle, verdict, left):
@@ -6566,6 +6648,12 @@ def listed_light(clue, label):
     last = None if named or headed else SQUARES_LAST.search(text)
     said = named or headed or last
     return said and said[1], text[headed.end():] if headed else text[:last.start()] if last else text, clue.get("enum")
+
+
+def italics_alone(forms):
+    """Whether what the readers typed of a page's form (typed_forms.taken) is words in italics within its clues, and no
+    name, heading, setting or figure: all that a page of clues at numbered lights may have and be filed as one."""
+    return all(what == "words" or isinstance(what, tuple) and what[0] == "italics" and isinstance(what[1], str) for what in forms)
 
 
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
@@ -8093,6 +8181,7 @@ def main(argv=None):
                 return
             label = LABEL.match(clues[head][0]).group()
             clues[head] = re.sub(rf"\b{printed_as}(?=\D)", meant_light.split("-")[0], label) + clues[head][0][len(label):], clues[head][1]
+        clues = relabelled_links(slashed_counts(clues, lengths), lengths)
         clues, groups = link_groups(copy_, clues)
         if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
@@ -8134,6 +8223,8 @@ def main(argv=None):
             puzzle["preamble"] = preamble
         why = why or slope_clues(puzzle, seen_of(pid, "italicClues") or ())
         why = why or typed_heading(puzzle, pages[pid], stem_of[pid], looks_of.get(stem_of[pid]))
+        if not why and (forms_of.get(pid) or marks_of(pid)):  # words in italics, and what the page prints in its squares
+            why = mark_page(pid, puzzle)
         if (unprinted or misprinted or uncounted or pdf) and not why:
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out
             # of, or miscounted, goes through the write gates
@@ -8184,7 +8275,8 @@ def main(argv=None):
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
-        if not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener":
+        if (not why and forms_of[pid] and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
+                and not (series_meta.parse_id(pid)[0] not in routes and italics_alone(forms_of[pid]))):
             why = "held: a name, heading, setting or figure is typed of a page whose filer lays none"
         if why:
             rows[pid]["result"] = why
@@ -8959,8 +9051,11 @@ def main(argv=None):
                          for k, c in pointers_to({k: c for k, c in meant.items() if k in to_usual}, to_usual).items()}
                 meant.update({lid: {"text": "", "noCluePrinted": True} for lid in blank})
                 mine_ = set()
+            sought = set(seen["seen"]) if seen.get("twice") else set()
+            if sought and numbered:
+                sought = {to_usual[k] for k in sought if k in to_usual} | set(blank)
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                   list(said.values()), left, refused, seen["runs"], preamble, later)
+                                                   list(said.values()), left, refused, seen["runs"], preamble, later, sought)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \

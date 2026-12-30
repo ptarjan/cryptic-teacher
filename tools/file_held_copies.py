@@ -378,8 +378,28 @@ def omitted_counts(clues, shown=None):
     no count, which `shown(light, text)` says a second reading of the page shows whole with no count too
     (file_typed_pages.shows_uncounted). With no second reading none is; every count the list does print must still fill
     its light (misfit). An unfinished one may have lost its tail, count and all, to the next line's clue."""
-    return {k for k, (text, count) in clues.items()
+    return runs_into_next(clues) | {k for k, (text, count) in clues.items()
             if not count and shown and FINISHED.search(text) and not COUNT_LEFT.search(text) and shown(k, text)}
+
+
+#: The dots a clue ends or opens on where it runs into its neighbour.
+RUNS_ON = re.compile(r"[^\s.\u2026()]\s*(?:\u2026|\.\s?\.\s?\.)$")
+RUNS_IN = re.compile(r"^(?:\u2026|\.\s?\.\s?\.)\s*[^\s.\u2026]")
+
+
+def runs_into_next(clues):
+    """The lights of typed `clues` ({light: (text, count)}) whose clue ends on dots with no count, where the next clue of
+    the same list opens on dots and prints one (Independent 98: "17 Accountant has something in soup-spoon ..." and "19
+    ... he usually has a second helping (7)"). The dots the next clue opens on show the first one's end was typed whole.
+    Not where the pair's one count is the two lights' cells: misfit then holds the second, whose count is not its light's."""
+    out = set()
+    for way in ("across", "down"):
+        listed = sorted((int(k.split("-")[0]), k) for k in clues if k.endswith(f"-{way}"))
+        for (_, k), (_, after) in itertools.pairwise(listed):
+            (text, count), (then, said) = clues[k], clues[after]
+            if not count and said and RUNS_ON.search(text or "") and RUNS_IN.match(then or ""):
+                out.add(k)
+    return out
 
 
 def misfit(lengths, clues, countless=False, pid=None, uncounted=(), omitted=()):
@@ -416,7 +436,8 @@ WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": 
 
 #: A pointer and nothing else as a list prints one: "See 1", "See 1 down", or, on a light two linked answers
 #: share, "See 7 and 8" or "See 25 across, or 14 down" (The Nation, No 729: label_links holds such a one to its heads).
-SEE_ITEM = r"\d{1,2}(?:\s+(?:across|down|ac|dn)\b\.?)?"
+#: The way may stand close, "See 14Dn" (Independent 5646).
+SEE_ITEM = r"\d{1,2}(?:\s*(?:across|down|ac|dn)\b\.?)?"
 SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,\s*or\b|,|&|and\b|or\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
 
 
@@ -424,7 +445,7 @@ def points_at(text, number, direction):
     """Whether `text` is such a pointer naming the clue of light `number`-`direction`."""
     m = SEE_LIST.fullmatch(text)
     return bool(m) and any(int(n) == int(number) and WAYS.get(way.lower(), "") in ("", direction)
-                           for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
+                           for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
 
 
 def points_nowhere(copy_, light, text):
@@ -435,7 +456,7 @@ def points_nowhere(copy_, light, text):
     m = SEE_LIST.fullmatch(text)
     ids = {light_of(e) for e in copy_["entries"]}
     return bool(m) and f"\u201c{text.rstrip('.')}\u201d" in (paper_notes.of(copy_.get("id")) or "") and not any(
-        f"{int(n)}-{d}" in ids for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)
+        f"{int(n)}-{d}" in ids for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)
         for d in ([WAYS[way.lower()]] if way else ["across", "down"]))
 
 
@@ -563,7 +584,7 @@ def label_links(copy_, clues):
         if leader in groups or leader in grouped or not (found := counted_label(leader, clues, cells)):
             continue
         group, start = found
-        named = {n for n, _ in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", " ".join(
+        named = {n for n, _ in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", " ".join(
             clues[k][0] for k in group if k in clues and SEE_LIST.fullmatch(clues[k][0])))}
         if named - {leader.split("-")[0]} - {g[0].split("-")[0] for g in (*groups.values(), *grouped.values()) if set(g) & set(group)} \
                 or any(SEE_LIST.fullmatch(clues[k][0]) and not points_at(clues[k][0], *leader.split("-")) for k in group if k in clues):
@@ -603,7 +624,7 @@ def misprinted_tails(copy_, clues, cells):
 def either_heads(clues):
     """{light: [(number, direction or "")]} of the lines of `clues` that point at one head "or" another."""
     return {k: [(str(int(n)), WAYS.get(way.lower(), "")) for n, way in
-                re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)]
+                re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)]
             for k, (text, _) in clues.items() if (m := SEE_LIST.fullmatch(text or "")) and re.search(r"\bor\b", text, re.IGNORECASE)}
 
 
