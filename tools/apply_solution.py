@@ -1578,7 +1578,7 @@ def promote_clues_only(record, fill):
                              "in the order the file lists them")]
     answers = {d: [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                    for v in fill[d]] for d in clues_only.DIRECTIONS}
-    puzzle, problems = clues_only.promote(record, answers)
+    puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems
     by_id = {}
@@ -1603,6 +1603,11 @@ def promote_clues_only(record, fill):
                     return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
                 e["alteration"] = {"from": frm, "steps": steps,
                                    **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(e)) else {})}
+    # A linked light answers with its own share, however the fill gave it.
+    leading = {entry_id(e) for e in puzzle["entries"] if e.get("group")}
+    for eid, letters in parts.items():
+        said = by_id[eid]
+        by_id[eid] = {**said, "answer": letters} if isinstance(said, dict) and eid in leading else {"answer": letters}
     return puzzle, by_id, []
 
 

@@ -34,13 +34,16 @@ from __future__ import annotations
 
 import clue_text
 import datetime
+import itertools
 import json
+import math
 import re
 import sys
 from pathlib import Path
 import provenance
 import known_grids
 import puzzle_paths
+from groups import pointer_target
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -397,7 +400,10 @@ def derive_grid(record, answers, max_nodes=NODE_BUDGET, max_black_run=None):
         if len(given) != len(lights):
             return None, (f"{len(given)} {direction} answers for "
                           f"{len(lights)} {direction} clues")
-        for light, word in zip(lights, given):
+        for n, (light, word) in enumerate(zip(lights, given), 1):
+            if word and light.get("length") and len(word) != light["length"]:
+                return None, (f"{direction} answer {n}, {word}, is {len(word)} letters; "
+                              f"its light is {light['length']}")
             spec.append((None, direction, light.get("length") or len(word)))
             words.append(word)
     dims = record["dimensions"]
@@ -516,15 +522,167 @@ def entries_from_slots(found, across, down):
     return entries, problems
 
 
+# ------------------------------------------------------------ linked clues
+#
+# A book prints a linked answer's whole count over its leader and "See N" at each other light. A clue list
+# has no numbers, so which light is No N is known only from the grid: every light whose count fits is tried
+# as the leader, and the grid's numbering says which it was.
+
+# The most ways of naming leaders and sharing their answers out that are tried.
+MAX_SHARINGS = 32
+MAX_LEADERS = 5000
+
+
+def _pointed(record):
+    """{N: [(direction, index)]} of the lights whose clue is nothing but "See N"."""
+    out = {}
+    for d in DIRECTIONS:
+        for i, light in enumerate(record["clues"][d]):
+            n = pointer_target((light.get("clue") or {}).get("text"), counted=True)
+            if n is not None:
+                out.setdefault(n, []).append((d, i))
+    return out
+
+
+def _leaders(record, pointed):
+    """[((direction, index), letters its count totals)] of the lights that may lead a linked answer."""
+    import enumeration
+    partners = {key for keys in pointed.values() for key in keys}
+    return [((d, i), total) for d in DIRECTIONS for i, light in enumerate(record["clues"][d])
+            if (d, i) not in partners
+            and (total := sum(enumeration.counts((light.get("clue") or {}).get("enumeration"))))]
+
+
+def _linked_lengths(record):
+    """Each way the lengths of a list with "See N" lights may read when a leader is given its linked total as
+    its length: the leader's light is that total less its partners' printed lengths, or unknown where a
+    partner prints none. [] when no light is given as a linked total; None when there are too many to try."""
+    pointed = _pointed(record)
+    clues = record["clues"]
+    lengths = {d: [light.get("length") for light in clues[d]] for d in DIRECTIONS}
+    options = []
+    for partners in pointed.values():
+        printed = [lengths[d][i] for d, i in partners]
+        ways = []
+        for (d, i), total in _leaders(record, pointed):
+            if lengths[d][i] not in (None, total):
+                continue
+            own = None if None in printed else total - sum(printed)
+            if own is None or own > 0:
+                ways.append(((d, i), own))
+        if ways:
+            options.append(ways)
+    if math.prod(map(len, options)) > MAX_LEADERS:
+        return None
+    out = []
+    for choice in itertools.product(*options) if options else ():
+        if len({key for key, _ in choice}) == len(choice):
+            got = {d: list(lengths[d]) for d in DIRECTIONS}
+            for (d, i), own in choice:
+                got[d][i] = own
+            out.append(got)
+    return out
+
+
+def _cuts(light, total, lengths, words):
+    """Each way to share a linked answer out among its lights, the leader's first: [[letters, ...]].
+    `words` are the answers given for them: either each its own light's share, or the leader's the whole.
+    The printed `lengths` cut it where they fit one light each; else the shares as given; else the word
+    breaks (times_grids.splits, the newspaper filers')."""
+    head, *tail = words
+    shared = len(head) + sum(map(len, tail)) == total
+    if shared:
+        whole = "".join(words)
+    elif len(head) == total and (all(w == head for w in tail) or head.endswith("".join(tail))):
+        whole = head
+    else:
+        return []
+    first, *rest = lengths
+    if None not in rest:
+        for own in (first, total - sum(rest) if first == total else None):
+            if own and own + sum(rest) == total:
+                at = [0, *itertools.accumulate([own, *rest])]
+                return [[whole[a:b] for a, b in itertools.pairwise(at)]]
+    if shared:
+        return [words]
+    from times_grids import splits   # late: it imports the newspaper parsers
+    group = {"answer": whole, "enumeration": light["clue"].get("enumeration"),
+             "lights": [(k, "across") for k in range(len(words))]}
+    return [[letters for _, letters in split] for split in splits(group)
+            if all(n in (None, len(letters)) for n, (_, letters) in zip(rest, split[1:]))]
+
+
+def linked_sharings(record, answers):
+    """[(record, answers, {leader: [partners]})] for each way the "See N" lights of `record` share their
+    leaders' `answers`, every light (a (direction, index)) given its own letters and length. [] when the
+    list has no pointer, or one that no light's count and answers account for."""
+    clues = record["clues"]
+    if any(len(answers.get(d) or []) != len(clues[d]) for d in DIRECTIONS):
+        return []
+    pointed = _pointed(record)
+    options = []
+    for partners in pointed.values():
+        ways = []
+        for (d, i), total in _leaders(record, pointed):
+            for order in itertools.permutations(partners):
+                run = [(d, i), *order]
+                for cut in _cuts(clues[d][i], total, [clues[a][b].get("length") for a, b in run],
+                                 [answers[a][b] for a, b in run]):
+                    ways.append(((d, i), tuple(zip(run, cut))))
+        if not ways:
+            return []
+        options.append(ways)
+    out = []
+    for choice in itertools.product(*options) if options else ():
+        if len({leader for leader, _ in choice}) != len(choice):
+            continue
+        new = {**record, "clues": {d: [dict(light) for light in clues[d]] for d in DIRECTIONS}}
+        given = {d: list(answers[d]) for d in DIRECTIONS}
+        groups = {}
+        for leader, shares in choice:
+            groups[leader] = [key for key, _ in shares[1:]]
+            for (d, i), letters in shares:
+                new["clues"][d][i]["length"] = len(letters)
+                given[d][i] = letters
+        out.append((new, given, groups))
+        if len(out) == MAX_SHARINGS:
+            break
+    return out
+
+
 def _book_build(record, answers, max_nodes=NODE_BUDGET):
     """(puzzle, problems): the blocked grid `answers` cross in, as the grid
-    puzzle, unsolved, through file_penguin_puzzle.build: the same builder a
-    book puzzle whose grid was found at read time goes through."""
+    puzzle, unsolved. A list with "See N" lights is built under each sharing of
+    its linked answers (linked_sharings), and exactly one must be held by a grid
+    that numbers each leader N; puzzle["_parts"] then gives each linked light
+    its letters. As read when there is no such sharing."""
+    built, why = {}, None
+    for new, given, groups in linked_sharings(record, answers):
+        puzzle, parts, problems = _book_grid(new, given, max_nodes, groups)
+        if puzzle is None:
+            why = problems
+            continue
+        puzzle["_parts"] = parts
+        built[json.dumps(puzzle, sort_keys=True)] = puzzle
+    if len(built) == 1:
+        return next(iter(built.values())), []
+    if built:
+        return None, [f"the linked answers share out {len(built)} ways, each in a grid"]
+    puzzle, _, problems = _book_grid(record, answers, max_nodes, {})
+    return puzzle, problems if puzzle is not None else why or problems
+
+
+def _book_grid(record, answers, max_nodes, groups):
+    """(puzzle, {entry id: letters} of the linked lights, problems): `record`'s grid puzzle, through
+    file_penguin_puzzle.build: the same builder a book puzzle whose grid was found at read time goes
+    through, which links each "See N" light to No N. Each of `groups` ({leader: [partners]}, lights as
+    (direction, index)) must come out linked."""
     import series
     from file_penguin_puzzle import build
+    from groups import entry_id
     grid, why = derive_grid(record, answers, max_nodes)
     if grid is None:
-        return None, [f"no single grid holds these answers: {why}"]
+        return None, {}, [f"no single grid holds these answers: {why}"]
     index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
     identifier = next(b["identifier"] for b in series.BOOKS.values()
                       if b["book_index"] == index)
@@ -534,14 +692,27 @@ def _book_build(record, answers, max_nodes=NODE_BUDGET):
                   for light in record["clues"][d]] for d in DIRECTIONS}
     entries, problems = entries_from_grid(grid, lights["across"], lights["down"])
     if problems:
-        return None, problems
-    puzzle = build({"book_number": position, "setter": record.get("setter"),
-                    "puzzle": {"dimensions": {"cols": len(grid[0]), "rows": len(grid)},
-                               "entries": entries}},
-                   identifier, "unsolved", unsolved=True)
+        return None, {}, problems
+    try:
+        puzzle = build({"book_number": position, "setter": record.get("setter"),
+                        "puzzle": {"dimensions": {"cols": len(grid[0]), "rows": len(grid)},
+                                   "entries": entries}},
+                       identifier, "unsolved", unsolved=True)
+    except SystemExit as refusal:
+        return None, {}, [str(refusal)]
+    # The kth light of a direction, in clue order, is its kth by number.
+    ids = {(d, i): entry_id(e) for d in DIRECTIONS
+           for i, e in enumerate(sorted((e for e in puzzle["entries"] if e["direction"] == d),
+                                        key=lambda e: e["number"]))}
+    linked = {e["group"][0]: e["group"] for e in puzzle["entries"] if e.get("group")}
+    parts = {}
+    for leader, partners in groups.items():
+        if set(linked.get(ids[leader], ())) != {ids[key] for key in (leader, *partners)}:
+            return None, {}, [f"{ids[leader]} is not the light its \"See N\" clues point at"]
+        parts.update({ids[d, i]: answers[d][i] for d, i in (leader, *partners)})
     if record.get("preamble"):
         puzzle["preamble"] = record["preamble"]
-    return puzzle, []
+    return puzzle, parts, []
 
 
 # The jigsaw fitter's budget: a real 15x15 proves its one grid in a few hundred
@@ -953,13 +1124,21 @@ def implausible(record):
     canberra grids filed on 10-12 passes. Of the 72 solves the ledger held for
     "no single grid holds these answers" in that run, 23 fail it (an OCR'd clue
     lost or doubled), and 409 untried clues-only puzzles did too. A light of
-    unknown length may be anything, so it only loosens the test.
+    unknown length may be anything, so it only loosens the test, and a "See N"
+    light's leader may be shorter than its count.
     """
     clues = record["clues"]
     if "across" not in clues or "down" not in clues:
         return None   # a jigsaw (cluesUnplaced): no grid to argue from
-    return implausible_lengths([light.get("length") for light in clues["across"]],
-                               [light.get("length") for light in clues["down"]])
+    why = implausible_lengths([light.get("length") for light in clues["across"]],
+                              [light.get("length") for light in clues["down"]])
+    if not why:
+        return None
+    # A linked total given as its leader's length (_linked_lengths) is no light's.
+    ways = _linked_lengths(record)
+    if ways is None or any(implausible_lengths(w["across"], w["down"]) is None for w in ways):
+        return None
+    return why
 
 
 def implausible_lengths(across, down):

@@ -204,6 +204,40 @@ for across, down, bad, what in (
 if clues_only.implausible({"clues": {"unplaced": [{"length": 5}]}, "cluesUnplaced": True}) is not None:
     fails.append("implausible() judged a jigsaw, which has no grid to argue from")
 
+# A linked answer: the book prints the whole count over the leader, "See N" at the other light, and the
+# list may give the leader the total as its length. Linked here: two published lights under the first's number.
+def keyed(puzzle, d):
+    return sorted((e for e in puzzle["entries"] if e["direction"] == d), key=lambda e: e["number"])
+
+
+linked = stripped(source)
+lead, tail = keyed(source, "across")[0], keyed(source, "down")[-1]
+total = lead["length"] + tail["length"]
+linked["clues"]["across"][0] = {"clue": {"text": lead["clue"]["text"],
+                                         "enumeration": f"{lead['length']},{tail['length']}"}, "length": total}
+linked["clues"]["down"][-1] = {"clue": {"text": f"See {lead['number']}"}, "length": tail["length"]}
+if clues_only.implausible(linked):
+    fails.append(f"implausible() refused a leader given its linked total: {clues_only.implausible(linked)}")
+whole = answers(source)
+whole["across"][0]["answer"] = lead["solution"] + tail["solution"]
+for what, fill in (("each light its share", answers(source)), ("the leader the whole answer", whole)):
+    puzzle, by_id, problems = apply_solution.promote_clues_only(linked, fill)
+    if problems:
+        fails.append(f"a linked list answered with {what} was not promoted: {problems}")
+        continue
+    got = {entry_id(e): e for e in puzzle["entries"]}
+    group = [entry_id(lead), entry_id(tail)]
+    if got[group[0]].get("group") != group:
+        fails.append(f"with {what}, the leader's group is {got[group[0]].get('group')}, want {group}")
+    said = [apply_solution.split_fill(by_id)[0][i] for i in group]
+    if [apply_solution.normalise(a) for a in said] != [lead["solution"], tail["solution"]]:
+        fails.append(f"with {what}, the linked lights were answered {said}")
+# An answer that is not its light's length is a refusal, not a crash in the search.
+long = answers(source)
+long["down"][0]["answer"] += "ABSURDLYLONG"
+problems = apply_solution.promote_clues_only(stripped(source), long)[2]
+if not problems or "letters" not in problems[0]:
+    fails.append(f"an answer longer than its light was not refused: {problems}")
 for text, length, count, scrap in (("mortahwn-=", None, None, True), ("won =", None, None, True),
                                    ("m ONAN", None, None, True), ("See 22", None, None, False),
                                    ("Quiet place", None, None, False), ("mortahwn-=", 6, None, False),
