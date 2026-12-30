@@ -116,7 +116,7 @@ const near = (a, b, by) => a.every((v, i) => Math.abs(v - b[i]) <= by);
           const els = [5, 6, 9, 10].map((i) => document.querySelectorAll("#grid .cell")[i]);
           const edge = (el) => { const s = getComputedStyle(el, "::after"); return ["Top", "Right", "Bottom", "Left"].map((k) => parseFloat(s["border" + k + "Width"])).join(); };
           return { edges: els.map(edge), gap: box(els[1])[0] - box(els[0])[2], over: els.map((el) => getComputedStyle(el).boxShadow),
-            white: els.every((el) => getComputedStyle(el).backgroundColor === getComputedStyle(at(1, 0)).backgroundColor), letters: els.map((el) => el.textContent).join("") };
+            white: els.every((el) => getComputedStyle(el).backgroundColor === getComputedStyle(at(0, 1)).backgroundColor), letters: els.map((el) => el.textContent).join("") };
         })()`);
         assert(ruled.edges.join(" ") === "2,0,0,2 2,2,0,0 0,0,2,2 0,2,2,0", says("an area printed as squares is edged all round: " + ruled.edges.join(" ")));
         assert(ruled.white && ruled.gap > 0 && ruled.over.every((s) => s === "none") && ruled.letters === "", says(`with the line between its squares, and nothing in them: ${JSON.stringify(ruled)}`));
