@@ -141,6 +141,22 @@ def unentered(preamble, lines, sizes):
 ONE_MORE = re.compile(rf"\balso\s+appears\s+as\s+an?\s+(\d+)(?:st|nd|rd|th)\s+(?:unnumbered|un-?clued)\s+{LIGHTS}\b", re.IGNORECASE)
 
 
+#: Chains that run through lettered squares of the grid, each by its own route: "Six 'chains' join the top left corner of
+#: the diagram to the bottom right ... the six routes are via the squares ADM, ACLM, ..., and AJM" (Listener 2349). The
+#: chains share lights and turn from one into the next, so a clue line stands for a route and not for a light.
+CHAIN_ROUTES = re.compile(r"\bchains?\b.*\b(\w+)\s+routes\s+are\s+via\s+the\s+squares\s+((?:(?:and\s+)?[A-Z]{2,}\b,?\s*){2,})")
+
+
+def by_routes(text, lines, sizes):
+    """Whether each of the clue `lines` is a chain's, by the routes `text` names (CHAIN_ROUTES): as many lines as routes and
+    as the count it gives of them, and no more lights with no clue (`sizes`) than the routes have legs."""
+    if not (said := CHAIN_ROUTES.search(text)):
+        return False
+    routes = re.findall(r"\b[A-Z]{2,}\b", said[2])
+    legs = {pair for route in routes for pair in zip(route, route[1:])}
+    return len(set(routes)) == len(lines) == number(said[1]) and 0 < len(sizes) <= len(legs)
+
+
 def loose_misfit(preamble, lines, sizes, altered=None):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
@@ -151,6 +167,8 @@ def loose_misfit(preamble, lines, sizes, altered=None):
     if lines and all(line.get("noAnswer") for line in lines):
         return None  # the paragraphs of a running text, which does not say how many clues it holds
     text = " ".join(str(preamble or "").split())
+    if by_routes(text, lines, sizes):
+        return None
     answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
     if not answers and any(line.get("notEntered") for line in lines) and any(line.get("noAnswer") for line in lines):
         # a ladder: its words between are not entered, and a line that is a light's name alone stands for that light

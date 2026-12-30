@@ -701,7 +701,11 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         # readings alike but for their stops: the one ours prints too, else the first reader's
         mine = held_copies.exact((own.get(light) or ("",))[0])
         said_of = lambda words: held_copies.exact(unlabelled(light, words)[0])  # a link's label is no words
-        text, count = next((v for v in texts if held_copies.exact(v[0]) == mine), texts[0])
+        # Two typings differ by a quote mark, and every closer look at the clue sets it as one of them does, to the stop:
+        # that one, before ours ("'Be thou me, impetuous one'?", listener-2349, which one typing opened with no mark)
+        set_so = {" ".join(quotes.straight(v[0]).split()) for v in seen.values() if v[1] == texts[0][1]}
+        near = [v for v in texts if " ".join(quotes.straight(v[0]).split()) in set_so] if len(set_so) == 1 else []
+        text, count = next((v for v in near or texts if held_copies.exact(v[0]) == mine), (near or texts)[0])
         text = greek_marks(text, [v[0] for v in (*picked.values(), *(v for n, v in seen.items() if n not in picked))
                                   if v[1] == count and same_words(v[0], text)])
         # A word one reader left broken at a line's end ("instruc-tion") and another typed whole is that word: the second
@@ -4963,12 +4967,13 @@ WAY_KEY = re.compile(r"(?<![\w.'’])([RUB])\s*(?:=|(?i:means|denotes|indicates|
                      r"(?i:(?:is\s+|to\s+be\s+)?(?:entered\s+|written\s+)?(?:reversed?|up(?:wards?)?|back(?:wards?)?)\b)")
 
 
-def ways_untyped(typings, preamble):
+def ways_untyped(typings, preamble, names=None):
     """Why the `typings` ({reader: {light: (text, count)}}) dropped the page's way letters, or None: the `preamble` keys a
     letter (WAY_KEY) that no typed clue has after a number or opens on ("R. Sheep's eye", No 1636). Readers who drop it
     alike leave no difference to see: No 2136's "R=reversed, U=up" was typed twice with its U's and no "12R" or "16R-57",
-    so its reversed lights would be lost. A pointer ("See 16R") is no carrier: the light it names should have the letter."""
-    texts = [text for typing in typings.values() for text, _ in typing.values()
+    so its reversed lights would be lost. A pointer ("See 16R") is no carrier: the light it names should have the letter.
+    `names` ({light: label}, typed_forms.names_typed) carries it too, "12R." where closer looks saw it (Listener 1606)."""
+    texts = [*(names or {}).values()] + [text for typing in typings.values() for text, _ in typing.values()
              if text and not re.fullmatch(r"\W*see\s+[\dABDRU\s,&().-]+", text, re.IGNORECASE)]
     bare = sorted(key for key in {m[1] for m in WAY_KEY.finditer(preamble or "")}
                   if not any(re.search(rf"(?:^\W*|[\d,(]\s*\(?){key}\b(?!['’])", text) for text in texts))
@@ -8215,7 +8220,7 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: unended(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
-        if why := ways_untyped(typings, preamble):
+        if why := ways_untyped(typings, preamble, typed_forms.names_typed(forms_of.get(pid))):
             row["result"] = why
             return
         # a number both readers typed that no clue starts at, where another clue says what its light is for
