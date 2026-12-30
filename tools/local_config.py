@@ -13,6 +13,8 @@ is tracked. It lives in one untracked JSON file, by default
      "mac_ssh_key": "~/.ssh/id_ed25519",
      "media_root": "/mnt/media",
      "household_dir": "~/github/household",
+     "ledger_root": "",
+     "desktop_ledger_mirror": "",
      "host_disk_file": "",
      "small_footprint": false}
 
@@ -27,6 +29,10 @@ pile_feed is the desktop's folder of its reader's daily event files, "D:/..." (t
 
 desktop_media_copy is the desktop's copy of the media disk, "<container>:<folder>" (tools/saved_scans.py copies a scan
 this machine lacks from it).
+
+ledger_root is a folder on this machine's own disk for the scan ledgers (<it>/archive_org_editions/, downloads.ledger);
+"" keeps them beside the scans. desktop_ledger_mirror is the folder on the desktop, a path in its WSL with no spaces,
+where tools/pc_ledgers.py keeps the desktop's copy of them.
 
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
@@ -56,6 +62,8 @@ DEFAULTS = {
     "host_disk_file": "",
     "pile_feed": "",
     "desktop_media_copy": "",
+    "ledger_root": "",
+    "desktop_ledger_mirror": "",
     "small_footprint": False,
     "small_footprint_unit_trees": 1,
     "small_footprint_burn_width": 4,

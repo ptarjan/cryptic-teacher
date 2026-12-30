@@ -24967,7 +24967,7 @@ def progress(line):
 
 def ledger_of(cache=CACHE, paper=None, ledger=None):
     """The ledger a run of `paper` keeps under `cache` (LEDGER_NAMES), or `ledger`."""
-    return Path(ledger or cache / LEDGER_NAMES.get((paper or TIMES).key, "filed.jsonl"))
+    return Path(ledger) if ledger else downloads.ledger(LEDGER_NAMES.get((paper or TIMES).key, "filed.jsonl"), cache)
 
 
 def _known_row(row):

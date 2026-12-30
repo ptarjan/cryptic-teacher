@@ -3,8 +3,8 @@
 
     python3 tools/merge_pc_rows.py      # one pass; tools/corpus_queue.py tick runs it, hourly
 
-The PC drops <ARCHIVE_ORG>/_from_pc/filed.<time>.jsonl and filed-gale.<time>.jsonl, rows for filed.jsonl and
-filed-gale.jsonl, each with <name>.sha256 beside it (the file's sha256 in hex, alone or as sha256sum prints it),
+The PC's rows come as <the ledgers' folder>/_from_pc/filed.<time>.jsonl and filed-gale.<time>.jsonl, rows for filed.jsonl and
+filed-gale.jsonl (tools/pc_ledgers.py fetches them), each with <name>.sha256 beside it (the file's sha256 in hex, alone or as sha256sum prints it),
 written after the data file. A file is merged once, and only when its sum matches and it ends whole. A line that
 is no ledger row never reaches a ledger: it is set aside in <name>.bad beside the file, reported once, and holds back
 none of the file's other rows. The ledger is only appended to, under its writer lock (scan_queue.append_locked), with the file's own
@@ -28,10 +28,10 @@ import json_merge
 import media_manifest
 import scan_queue
 
-DROP = downloads.ARCHIVE_ORG / "_from_pc"
+DROP = downloads.ledger("_from_pc")
 #: The files taken from DROP: the ledger each adds to, and when it was made.
 NAME = re.compile(r"(filed|filed-gale)\.(\w+)\.jsonl")
-LEDGERS = {"filed": downloads.ARCHIVE_ORG / "filed.jsonl", "filed-gale": downloads.GALE_LEDGER}
+LEDGERS = {"filed": downloads.ledger("filed.jsonl"), "filed-gale": downloads.GALE_LEDGER}
 #: {"merged": {file: what was added}, "pending": {file: the ledger's size before its append began},
 #: "failed": {file: the reason last reported}}, on this machine's disk.
 STATE = media_manifest.DIR / "pc-merged.json"

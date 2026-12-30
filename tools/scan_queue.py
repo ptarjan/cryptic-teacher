@@ -116,9 +116,11 @@ def lock_path(ledger, suffix=".lock"):
     """Where `ledger`'s lock lives (suffix ".locks": its sources' lock dir):
     beside it (<ledger stem>.lock), but on the SSD (media_manifest.DIR,
     "<its folder>-<stem>.lock") for a ledger on the media disk, so a tick
-    that checks or takes a lock spins nothing."""
+    that checks or takes a lock spins nothing. A ledger in downloads.LEDGER_DIR
+    takes the same lock as one on the media disk, so that a writer of either
+    copy holds off the other."""
     ledger = Path(ledger)
-    if media_manifest.on_media(ledger):
+    if media_manifest.on_media(ledger) or ledger.parent == downloads.LEDGER_DIR:
         media_manifest.DIR.mkdir(parents=True, exist_ok=True)
         return media_manifest.DIR / f"{ledger.parent.name}-{ledger.stem}{suffix}"
     return ledger.with_suffix(suffix)
@@ -831,14 +833,14 @@ def parallel(items, fn, workers=1, deadline=None, init=None, initargs=(), failed
 #: Each filer's ledger, the one place a source's last read ("readAt") is kept.
 #: Each scan filer's ledger; "gale" is the archive filer's for the Gale
 #: Times pages (file_archive_org_puzzles.GALE), its rows the archive filer's.
-LEDGERS = {"archive": downloads.ARCHIVE_ORG / "filed.jsonl", "gale": downloads.GALE_LEDGER,
+LEDGERS = {"archive": downloads.ledger("filed.jsonl"), "gale": downloads.GALE_LEDGER,
            "trove": media_manifest.trove_ledger(downloads.TROVE)}
 #: The re-read requests, appended to by annotation runs in any worktree.
 REQUESTS = Path(os.environ.get("SCAN_REREAD_REQUESTS")
                 or os.path.expanduser("~/.cache/scan_reread_requests.jsonl"))
 #: The annotating machine's list, copied beside the archive ledger: its requests never reach another machine's
 #: REQUESTS. None where a run names its own list (SCAN_REREAD_REQUESTS).
-SHARED_REQUESTS = None if os.environ.get("SCAN_REREAD_REQUESTS") else downloads.ARCHIVE_ORG / "scan_reread_requests.jsonl"
+SHARED_REQUESTS = None if os.environ.get("SCAN_REREAD_REQUESTS") else downloads.ledger("scan_reread_requests.jsonl")
 
 
 #: {path: (stat key, bytes consumed, digest of their ends, rows, lines consumed)}:

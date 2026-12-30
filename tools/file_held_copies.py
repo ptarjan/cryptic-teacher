@@ -38,6 +38,7 @@ import argparse
 import collections
 import copy
 import datetime
+import downloads
 import itertools
 import json
 import os
@@ -69,7 +70,7 @@ def ledger_rows(fa, wanted):
     """Each row of the archive ledgers, in order, whose line `wanted` (asked of its text) takes; a torn one is passed over."""
     for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
         try:
-            lines = open(fa.CACHE / name, encoding="utf-8")
+            lines = open(downloads.ledger(name, fa.CACHE), encoding="utf-8")
         except OSError:
             continue
         with lines:
@@ -1163,7 +1164,7 @@ def file_typed(args, fa, commit_of):
     if not pairs:
         differ.mkdir(parents=True, exist_ok=True)
     held, dated, rows, table = {}, {}, {}, {}
-    ledger = fa.CACHE / "filed.jsonl"
+    ledger = downloads.ledger("filed.jsonl", fa.CACHE)
     for pid, path in sorted(pages.items()):
         series = series_meta.parse_id(pid)[0]
         row = {"id": pid, "series": series}
@@ -1279,7 +1280,7 @@ def main(argv=None):
           file=sys.stderr, flush=True)
     held, dated, done = {}, {}, 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    ledger = fa.CACHE / "filed.jsonl"
+    ledger = downloads.ledger("filed.jsonl", fa.CACHE)
     with open(args.out, "a", encoding="utf-8") as out:
         for bad, pid, path in queue:
             if args.minutes and time.monotonic() - start > args.minutes * 60:

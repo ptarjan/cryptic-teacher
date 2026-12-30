@@ -81,7 +81,7 @@ STATE = STATE_DIR / "state.json"
 #: The pass's exit status, written when it ends; a killed pass writes none.
 EXIT = STATE_DIR / "full_pass.exit"
 LOG = STATE_DIR / "full_pass.log"
-LEDGERS = [downloads.ARCHIVE_ORG / "filed.jsonl", downloads.GALE_LEDGER, media_manifest.trove_ledger(downloads.TROVE)]
+LEDGERS = [downloads.ledger("filed.jsonl"), downloads.GALE_LEDGER, media_manifest.trove_ledger(downloads.TROVE)]
 #: What the pass's fetchers move when they fetch, all on the SSD: the
 #: manifests the archive.org fetcher appends an edition to
 #: (archiveorg-editions) and the Trove fetcher an article (trove-titles)
@@ -324,9 +324,9 @@ def wake(text, dry):
 
 
 def merge_pc_rows():
-    """Add the rows the gaming PC's reads left on the share to the ledgers (tools/merge_pc_rows.py), held pass or not."""
-    import merge_pc_rows as pc  # here: the desktop imports this module for ocr_remote's serve path
-    for problem in pc.tick():
+    """Exchange ledger rows with the gaming PC (tools/pc_ledgers.py, which merges its reads), held pass or not."""
+    import pc_ledgers  # here: the desktop imports this module for ocr_remote's serve path
+    for problem in pc_ledgers.tick():
         wake(problem, False)
 
 

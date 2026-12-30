@@ -583,10 +583,23 @@ if os.mkdir is not _guarded_mkdir and not getattr(os.mkdir, "_media_guard", Fals
 # archive.org newspaper scans, <item>/<date>_<issue>/, and the filer's ledger
 # (tools/fetch_archive_org_editions.py, tools/file_archive_org_puzzles.py).
 ARCHIVE_ORG = ROOT / "archive_org_editions"
+#: Where the archive ledgers are kept when not beside the scans: this machine's disk (the local config's ledger_root;
+#: tools/pc_ledgers.py carries their rows to and from the desktop). None: beside the scans.
+LEDGER_DIR = (Path(local_config.path("ledger_root")) / ARCHIVE_ORG.name
+              if local_config.get("ledger_root") and not os.environ.get("CT_DOWNLOADS") else None)
+
+
+def ledger(name, cache=None):
+    """The path of archive ledger (or file kept with them) `name` for a run whose scans are under `cache` (None:
+    ARCHIVE_ORG): in LEDGER_DIR for the real archive, else in `cache`."""
+    cache = ARCHIVE_ORG if cache is None else Path(cache)
+    return (LEDGER_DIR if LEDGER_DIR and cache == ARCHIVE_ORG else cache) / name
+
+
 #: The ledger of the Gale Times pages tools/gale_fetch.py lays out there
 #: (file_archive_org_puzzles.GALE): its own, so reading them never waits on
 #: the full pass's hold on <ARCHIVE_ORG>/filed.jsonl.
-GALE_LEDGER = ARCHIVE_ORG / "filed-gale.jsonl"
+GALE_LEDGER = ledger("filed-gale.jsonl")
 # The archive.org filer's reading of each puzzle, for tools/cross_validate.py.
 ARCHIVE_ORG_SOURCE = JOBS_ROOT / "archiveorg-source"
 # Trove (National Library of Australia) articles, <article id>/, and the

@@ -48,7 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = downloads.ARCHIVE_ORG
 #: The archive.org editions' ledger and the Gale Times pages' (one row an
 #: edition, keyed "<item>/<edition>", no edition in both).
-LEDGERS = [CACHE / "filed.jsonl", downloads.GALE_LEDGER]
+LEDGERS = [downloads.ledger("filed.jsonl", CACHE), downloads.GALE_LEDGER]
 STATE = Path(os.path.expanduser("~/.cache/archive_coverage"))
 
 #: Which days each series printed: the weekdays (0 = Monday), the first day

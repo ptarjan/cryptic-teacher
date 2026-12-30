@@ -140,6 +140,7 @@ import barred_lights
 import byline
 import cube
 import damaged_print
+import downloads
 import drawn_art
 import enumeration
 import file_held_copies as held_copies
@@ -8489,7 +8490,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        row["rows"] = len(held_copies.file_judged(fa, commit_of, fa.CACHE / "filed.jsonl", pid, copy_, puzzle, page, held, dated,
+        row["rows"] = len(held_copies.file_judged(fa, commit_of, downloads.ledger("filed.jsonl", fa.CACHE), pid, copy_, puzzle, page, held, dated,
                                                   rows, args.file, row, True, by))
         numbered_slip()
 

@@ -141,12 +141,18 @@ shows whether it is running, held or idle, and how the last pass ended.
 
 - **`cryptic-corpus-queue`** runs `tools/corpus_queue.sh tick` every hour at
   :35. It wakes the room on a stall and when it holds the pass. Each tick, held
-  or not, first runs `tools/merge_pc_rows.py`: the ledger rows the gaming PC's
-  reads left on the Media drive (`_from_pc`) are appended to `filed.jsonl`
-  and `filed-gale.jsonl`, once per file, after its `.sha256` checks out. A line
+  or not, first runs `tools/pc_ledgers.py`: the ledger rows the gaming PC's
+  reads left in `_from_pc` are appended to `filed.jsonl`
+  and `filed-gale.jsonl` (`tools/merge_pc_rows.py`), once per file, after its
+  `.sha256` checks out. A line
   that is no ledger row is set aside in `<name>.bad` beside the file and the
   rest are merged; a file that is not whole (wrong sum, cut short) is left out.
   Either wakes the room once.
+  Where the local config names a `ledger_root`, the ledgers and the reread
+  requests are on this machine's disk there, not beside the scans, and the PC
+  works from a copy on its own disk (`desktop_ledger_mirror`), written over
+  ssh and compared whole by sha256. The ledgers on the Media drive are drained
+  and fed only until the PC uses the mirror and they have been quiet for a day.
 - **`cryptic-archive-coverage`** runs `tools/coverage_try.sh daily` at 05:50, and again
   at 09:50 and 13:50 for a day whose ledger is not saved yet: the
   coverage ledger (`tools/coverage.py`, see "The coverage ledger" below).

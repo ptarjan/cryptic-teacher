@@ -178,9 +178,9 @@ def _rows_for_id(path, pid):
 
 def verdict(pid, cache):
     """(edition dir, verdict) of the ledger row that filed `pid`."""
-    ledgers = [p for p in (cache / "filed.jsonl", cache / downloads.GALE_LEDGER.name) if p.exists()]
+    ledgers = [p for p in (downloads.ledger("filed.jsonl", cache), downloads.ledger(downloads.GALE_LEDGER.name, cache)) if p.exists()]
     if not ledgers:
-        raise NoCrop(f"no ledger at {cache / 'filed.jsonl'}")
+        raise NoCrop(f"no ledger at {downloads.ledger('filed.jsonl', cache)}")
     ledger = ", ".join(map(str, ledgers))
     found = None
     for row in (r for p in ledgers for r in _rows_for_id(p, pid)):

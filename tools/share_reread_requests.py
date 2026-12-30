@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send this machine's scan re-read requests to the shared drive, where the OCR machine reads them.
+"""Copy this machine's scan re-read requests beside the archive ledgers, for the OCR machine to read.
 
 scan_queue.REQUESTS is kept per machine, so the queue that does the re-reading never saw the ones
 made here. Run from prereset_backfill.sh's checkpoint; does nothing within an hour of the last update.
@@ -40,7 +40,7 @@ def share(local, shared):
 def main(argv):
     import downloads
     import scan_queue
-    shared = downloads.ARCHIVE_ORG / scan_queue.REQUESTS.name
+    shared = downloads.ledger(scan_queue.REQUESTS.name)
     try:
         if "--force" not in argv and time.time() - shared.stat().st_mtime < MIN_INTERVAL_S:
             return 0
