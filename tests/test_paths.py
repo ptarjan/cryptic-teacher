@@ -369,6 +369,8 @@ ending["entries"][0].update(label="1 and 2", group=["1-across", "2-down"])
 check("a linked head names its square", not any("first square" in str(f) for f in paths(ending)), paths(ending))
 ending["entries"][0]["label"] = "1 and 3"
 check("a head its group does not link fails", any("first square" in str(f) for f in paths(ending)), paths(ending))
+ending["entries"][0].update(label="*1")
+check("a mark before the number is no part of its square's name", not any("first square" in str(f) for f in paths(ending)), paths(ending))
 # A mark alone is the whole name of a light the page numbers so (genius-251's chains, from * to &).
 ending["squareLabels"][0][0] = ending["entries"][0]["label"] = "*"
 check("a mark alone names its square", not any("first square" in str(f) for f in paths(ending)), paths(ending))
