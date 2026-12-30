@@ -278,6 +278,10 @@ PROVE_PATHS = ("Every line must cross another, and every letter of a row must be
                "nothing between two strokes, a letter a square: \"A/B//C\".")
 
 
+#: Of a page that marks one whole answer in one square (preamble_grants.MARKED_SQUARE).
+MARKED_SQUARE = ("One answer, the one at {number}, is no line of letters: the whole of it is marked in one square. Its \"path\" is that square "
+                 "alone, whose letter in the rows is its first, as the answers that cross there have it. Number the squares where the lines "
+                 "start, along the rows in turn, and it has to be number {number}.")
 #: Of a page that enters only some of each answer's letters (kept_letters).
 KEPT_LETTERS = ('A line goes in as its letters among {kept} alone, and its clue counts the whole answer: give both, "1-offgrid": {{"answer": '
                 '"<the letters entered>", "from": "<the whole answer>", "definition": ...}}. The lines fill the grid: they cut every row and '
@@ -377,6 +381,7 @@ def line_lines(puzzle):
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "")
            + (f" {KEPT_LETTERS.format(kept=''.join(sorted(kept)))}" if (kept := kept_letters.stated(puzzle)) else "")
+           + (f" {MARKED_SQUARE.format(number=number)}" if (number := preamble_grants.marked_number(puzzle)) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
               if "blocksToAdd" in puzzle else "")
            + (" After each line, its squares (column,row from 0)." if where else "") + " The lines:"] if traced else [

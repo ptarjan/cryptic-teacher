@@ -78,7 +78,19 @@ MOST_MISPRINTS = 1
 #: needs no grant (hidden_messages.device_kinds), and the reader is not asked for it.
 SPARE_LETTERS = "spareLetters"
 
+#: "The treasure at 55. All of the treasure should be marked with one X" (Listener 3298): on an `openGrid` page whose lines state
+#: their paths, one line's whole answer is one square, which takes a sign and keeps the letter its crossing answers give it. The
+#: `words` name its number, AT_NUMBER, which is all that says which square (open_grid.marked_faults). A person files it.
+MARKED_SQUARE = "markedSquare"
+AT_NUMBER = re.compile(r"\bat (\d+)\b")
+
 GROUPS = ("across", "down")
+
+
+def marked_number(puzzle):
+    """The number of the light whose whole answer a `markedSquare` grant puts in one square, or None."""
+    return next((int(m[1]) for g in (puzzle or {}).get("preambleGrants") or [] if MARKED_SQUARE in g["grants"]
+                 and (m := AT_NUMBER.search(g.get("words") or ""))), None)
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
 #: read again for `partnerClue` by tools/read_preamble.py --again, though an earlier reading granted nothing.
@@ -522,6 +534,9 @@ def problems(puzzle):
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]
         if FULL_SQUARES in g["grants"] and (len(g["grants"]) > 1 or "clues" in g):
             out.append(f"preambleGrants: `{FULL_SQUARES}` is about squares, not clues: an item of its own, with no `clues`")
+        if MARKED_SQUARE in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or len(AT_NUMBER.findall(words)) != 1 or "openGrid" not in puzzle):
+            out.append(f"preambleGrants: `{MARKED_SQUARE}` is one line's of an openGrid: an item of its own, with no `clues`, whose words say at "
+                       f"which one number (\"at 55\")")
         if "halves" in g and FULL_SQUARES not in g["grants"]:
             out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:

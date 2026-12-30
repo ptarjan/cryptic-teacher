@@ -22,6 +22,7 @@ from operator import add, mul
 
 import grid_parts
 import kept_letters
+import preamble_grants
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -1263,6 +1264,50 @@ def shape_faults(puzzle):
         "openGrid pieces: some lines read along a row from their number, and the rest go into the shapes"]
 
 
+#: The page lists its clues in the order their lights would be numbered, and prints no number: "Clues are in what would be the
+#: numerical order of lights" (Listener 3298).
+IN_TURN = re.compile(r"\bclues\b[^.]*\bnumerical\s+order\s+of\s+(?:the\s+)?(?:lights|entries)\b", re.I)
+
+
+def in_turn(puzzle, start):
+    """Whether no line's number is printed (`start`, begins()) and the preamble says the list goes by the squares they start in."""
+    return not any(start) and bool(IN_TURN.search(preamble_grants.stated(puzzle)))
+
+
+def start_bits(puzzle, start, many):
+    """The bits it takes to say where the lines with no number start, in a grid of `many` squares: any square each, or, where
+    the list goes along the rows (in_turn, which crossed_faults holds it to), one choice of that many squares in order."""
+    free = sum(not squares for squares in start)
+    return log2(comb(many + free - 1, free)) if in_turn(puzzle, start) else free * log2(many)
+
+
+def numbered_starts(lines):
+    """{square: its number} of the squares where the `lines` start by their `path`, numbered along the rows in turn."""
+    firsts = {tuple(map(int, item["path"].split()[0].split(","))) for item in lines if item.get("path")}
+    return {sq: n for n, sq in enumerate(sorted(firsts, key=lambda sq: sq[::-1]), 1)}
+
+
+def marked(puzzle, item):
+    """Whether the whole answer of the line `item` is one square's, by a `markedSquare` grant (Listener 3298)."""
+    return preamble_grants.marked_number(puzzle) is not None and len(item.get("path", "").split()) == 1 < len(item["solution"])
+
+
+def marked_faults(puzzle, lines, names, letters):
+    """What is wrong with the lines whose answers are `marked` in one square: the preamble has one, it stands at the number the
+    preamble gives, counted over the squares where every line starts, and its first letter is the one the crossing answers put
+    there. The rest of it is entered nowhere, so nothing else checks it."""
+    mine, number, at = [k for k, item in enumerate(lines) if marked(puzzle, item)], preamble_grants.marked_number(puzzle), numbered_starts(lines)
+    if number is None:
+        return []
+    if len(mine) != 1:
+        return [f"openGrid: the preamble marks the answer at {number} in one square, and {len(mine)} lines have a path of one square"]
+    square, = [tuple(map(int, lines[k]["path"].split(","))) for k in mine]
+    if at[square] != number:
+        return [f"openGrid: {names[mine[0]]}: its square is number {at[square]} by where the lines start, and the preamble has it at {number}"]
+    return [] if letters.get(square) == lines[mine[0]]["solution"][0] else [
+        f"openGrid: {names[mine[0]]}: its square holds {letters.get(square) or 'nothing'}, not its first letter"]
+
+
 def about(at):
     """The nine squares of the 3 x 3 block centred on the square `at`."""
     return [(at[0] + dx, at[1] + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
@@ -1354,7 +1399,12 @@ def crossed_faults(puzzle, letters):
         return jigsaw_faults(puzzle, lines, letters)
     numbered = any(start)
     names = [f"{item['label'] if numbered and 'label' in item else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
-    out, laid, told, own, run_through = [], [], [], [], set()
+    listed = [tuple(map(int, item["path"].split()[0].split(",")))[::-1] for item in lines] if stated and all(item.get("path") for item in lines) else []
+    if in_turn(puzzle, start) and (back := next((k for k, (a, b) in enumerate(zip(listed, listed[1:]), 2) if b < a), None)):
+        return [f"openGrid: {names[back - 1]} starts before the line above it, and the preamble lists the clues in the order of their lights"]
+    out, laid, told, own, run_through = marked_faults(puzzle, lines, names, letters) if stated else [], [], [], [], set()
+    if stated and (kept := [not marked(puzzle, item) for item in lines]) and not all(kept):
+        lines, start, names = ([one for one, keep in zip(some, kept) if keep] for some in (lines, start, names))
     mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
     for name, item, squares in zip(names, lines, start):
         at = next(iter(squares), None)
@@ -1402,7 +1452,7 @@ def crossed_faults(puzzle, letters):
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
     free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
-    total, own = total + sum(free) + where, [bits + more for bits, more in zip(own, free)]
+    total, own = total + start_bits(puzzle, start, len(letters)) + where, [bits + more for bits, more in zip(own, free)]
     return out + unproved(names, laid, total, own)
 
 
