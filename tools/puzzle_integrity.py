@@ -258,7 +258,7 @@ from integrity_dates import date_of, newest_today
 from integrity_dates import (
     check_dates as check_dates, filed_neighbours as filed_neighbours, order_flags as order_flags,
     refuse_misdated_write as refuse_misdated_write, steady_numbers as steady_numbers)
-from groups import entry_id
+from groups import entry_id, square_named
 from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of, run_cells
 
 
@@ -2077,24 +2077,6 @@ def headed_link(e):
     linked = [lid.split("-")[0] for lid in e.get("group") or []] or [str(e["number"])]
     said = re.sub(r"\s*(?:anag|rev)\.?$", "", e["label"])
     return (len(linked) > 1 or said != e["label"]) and re.findall(r"\d+", said) == linked
-
-
-def square_named(edges, name):
-    """The one square (x, y) that `name` ("B3", "3B", "Hr", or "B3-B7" by its first) calls by the names along the
-    grid's `edges` (`edgeLabels`), or None. Where one side's letters are capitals and the other's small (Listener 1841),
-    their case tells a column from a row."""
-    first = re.split(r"\s*[-\u2013\u2014]\s*", name)[0].replace(" ", "")
-
-    def names(*sides):
-        """The names of each column or row, which either of its two ends may give."""
-        printed = [(edges.get(side) or {}).get("labels") or [] for side in sides]
-        return [{text for text in ends if text} for ends in zip_longest(*printed)]
-    for fold in (str, str.upper):
-        found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
-                 if any(fold(first) in (fold(c + r), fold(r + c)) for c in cols for r in rows)]
-        if found:
-            break
-    return found[0] if len(found) == 1 else None
 
 
 #: A square's name by a letter and a number, and the run of them a clue ends in.

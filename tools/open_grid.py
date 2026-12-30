@@ -19,7 +19,7 @@ from itertools import permutations
 from math import comb, log2
 
 from full_squares import parts
-from groups import cells, off_grid
+from groups import cells, off_grid, square_named
 import ring_lights
 
 #: The step (x, y) to each touching square.
@@ -584,7 +584,6 @@ def begins(puzzle):
 def named_ends(edges, label):
     """(first, last) of the squares that a line's `label` names by the page's `edgeLabels`, last None where it names one:
     "B7", "B7-F9". None where it names no one square, or more than two."""
-    from puzzle_integrity import square_named    # it imports this module
     at = [square_named(edges, name) for name in re.split(r"\s*[-\u2013\u2014]\s*", (label or "").strip())]
     return None if len(at) > 2 or None in at else (*at, None)[:2]
 

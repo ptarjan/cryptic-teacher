@@ -289,6 +289,24 @@ def unaltered_answer(e, word):
     return None
 
 
+def square_named(edges, name):
+    """The one square (x, y) that `name` ("B3", "3B", "Hr", or "B3-B7" by its first) calls by the names along the
+    grid's `edges` (`edgeLabels`), or None. Where one side's letters are capitals and the other's small (Listener 1841),
+    their case tells a column from a row."""
+    first = re.split(r"\s*[-\u2013\u2014]\s*", name)[0].replace(" ", "")
+
+    def names(*sides):
+        """The names of each column or row, which either of its two ends may give."""
+        printed = [(edges.get(side) or {}).get("labels") or [] for side in sides]
+        return [{text for text in ends if text} for ends in itertools.zip_longest(*printed)]
+    for fold in (str, str.upper):
+        found = [(x, y) for x, cols in enumerate(names("top", "bottom")) for y, rows in enumerate(names("left", "right"))
+                 if any(fold(first) in (fold(c + r), fold(r + c)) for c in cols for r in rows)]
+        if found:
+            break
+    return found[0] if len(found) == 1 else None
+
+
 def cells(e):
     """The (x, y) squares entry e covers, in order: the ones it lists (`cells`, a light of a puzzle with
     `lightPaths`), else its plain run across or down from `position`."""
