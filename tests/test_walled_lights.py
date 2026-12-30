@@ -1,0 +1,62 @@
+"""A clued light that the bars or black squares shut off from every other light (`uncrossed`): the filer marks it from the typed
+grid, and the mark is refused where a light crosses it."""
+import _listener_page  # before any tool: it sets the media folder
+
+import copy
+
+import _calls
+import apply_solution
+import file_gale_listener as fgl
+import file_typed_pages as typed
+import groups
+import reconstruct_grid
+
+BARRED = "......\n......\nbbbbbb\nbbbbbb\n......\n......\n......\n"
+BLOCKED = "......\n......\n......\n######\n......\n######\n......\n......\n......\n"
+WORDS = "river stone cloud paper light table music bread glass horse train plant world night heart dream field house green".split()
+
+
+def clued(grid):
+    lights = reconstruct_grid.lights_from_grid(grid.split())
+    return sorted(zip(lights, WORDS), key=lambda k: (k[0][1], k[0][0]))
+
+
+def filed(folder, patch):
+    clues = "".join(f"{way[0].upper()} {n} The {word} by the old road ({size})\n" for (n, way, size), word in clued(BARRED))
+    return _listener_page.filed(folder, patch, {"txt": clues, "grid": BARRED})
+
+
+def walled(puzzle):
+    return [(e["position"], e["length"], e["direction"], e["uncrossed"]) for e in puzzle["entries"] if "uncrossed" in e]
+
+
+def test_the_filer_marks_the_light_the_grid_shuts_off(tmp_path, monkeypatch):
+    result, p = filed(tmp_path, monkeypatch)
+    assert result.startswith("passes on Actions"), result
+    assert walled(p) == [({"x": 0, "y": 3}, 6, "across", True)] and apply_solution.check_geometry(p) == []
+
+
+def test_black_squares_shut_one_off_as_bars_do():
+    clues = {f"{n}-{way}": {"text": f"The {word}", "enumeration": str(size)} for (n, way, size), word in clued(BLOCKED)}
+    p = fgl.build({"number": 7, "name": "Listener Crossword No 7", "date": "1950-01-05", "source": {"url": "u"}, "clues": clues}, BLOCKED.split())
+    assert ["crossing nothing" in why for why in apply_solution.check_geometry(p)] == [True]
+    typed.wall_off(p)
+    assert walled(p) == [({"x": 0, "y": 4}, 6, "across", True)] and apply_solution.check_geometry(p) == []
+    p["entries"] = [{k: v for k, v in e.items() if k != "uncrossed"} | {"clue": {"missing": True}} for e in p["entries"]]
+    typed.wall_off(p)   # one with no clue is a light only where its number was seen on the page
+    assert walled(p) == []
+
+
+def test_the_mark_is_held_to_the_grid(tmp_path, monkeypatch):
+    p = filed(tmp_path, monkeypatch)[1]
+    bare, crossed = copy.deepcopy(p), copy.deepcopy(p)
+    for e in bare["entries"]:
+        e.pop("uncrossed", None)
+    crossed["entries"][0]["uncrossed"] = True
+    assert ["crossing nothing" in why for why in apply_solution.check_geometry(bare)] == [True]
+    said = apply_solution.check_geometry(crossed)
+    assert len(said) == 1 and said[0].startswith(groups.entry_id(p["entries"][0])) and "nothing crosses" in said[0], said
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

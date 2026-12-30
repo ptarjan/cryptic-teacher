@@ -148,6 +148,21 @@ def off_board(entry, cols, rows):
     return None
 
 
+def crossing_nothing(puzzle, entries):
+    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
+    # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
+    ways = defaultdict(set)
+    for light in puzzle.get("unclued") or []:
+        run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
+        for a, b in zip(run, run[1:]):
+            for at in (a, b):
+                ways[at].update(way for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
+    for entry in entries:
+        for at in groups.cells(entry):
+            ways[at].add(entry["direction"])
+    return {entry_id(e) for e in entries if e["length"] > 1 and all(ways[at] == {e["direction"]} for at in groups.cells(e))}
+
+
 def check_geometry(puzzle):
     """Do the entries describe a COHERENT GRID? Returns a list of problems.
 
@@ -263,31 +278,18 @@ def check_geometry(puzzle):
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
 
-    # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
-    unclued = set()
-    for light in puzzle.get("unclued") or []:
-        run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
-        for a, b in zip(run, run[1:]):
-            unclued.update((c, way) for c in (a, b) for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
-
+    alone = crossing_nothing(puzzle, placed)
     # The radii of a dome are jumbles between a letter and a space, and cross only what the page does not clue (nets.named).
     figure = nets.named(puzzle.get("board") or {}, cols, rows) if (puzzle.get("board") or {}).get("net") == "dome" else {}
     for entry in placed:
         if entry["length"] < 2 or entry.get("label") in figure:
             continue
         x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
-        crossed = any(
-            o["direction"] != entry["direction"]
-            for i in range(entry["length"])
-            for o in cells[(x + i, y) if across else (x, y + i)])
-        crossed = crossed or any(((x + i, y) if across else (x, y + i), "down" if across else "across") in unclued
-                                 for i in range(entry["length"]))
-        # `uncrossed`: the page walls off a light it prints no clue for, whose letters come from other clues (Listener 3874).
+        crossed = entry_id(entry) not in alone
+        # `uncrossed`: the page walls off the light, as the bars or black squares of the grid itself show.
         if walled := "uncrossed" in entry:
-            clue = entry.get("clue") or {}
-            if entry["uncrossed"] is not True or crossed or not clue.get("missing") or clue.get("text"):
-                problems.append(f"{entry_id(entry)}: `uncrossed` is true, and for an unclued light nothing crosses")
+            if entry["uncrossed"] is not True or crossed:
+                problems.append(f"{entry_id(entry)}: `uncrossed` is true, and for a light nothing crosses")
         # The letters of a head light are the names of the rows or columns they head, which checks them (head_letters).
         if not crossed and not walled and not ("headLetters" in puzzle and head_letters.head_square(puzzle, entry) is None):
             problems.append(f"{entry_id(entry)}: {entry['length']} cells "

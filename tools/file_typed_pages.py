@@ -4300,6 +4300,17 @@ def cut_preamble(said, filed):
     return [s for s in re.split(r"(?<=[.!?])\s+", want) if squashed(s) not in squashed(filed)] or [want]
 
 
+def wall_off(puzzle):
+    """Mark `uncrossed` each light of `puzzle` with a clue of its own that the typed grid shuts off from every other light. One
+    with no clue is so only where the page was seen to number it (listener_puzzle)."""
+    from apply_solution import crossing_nothing
+    if not puzzle.get("lightPaths"):
+        alone = crossing_nothing(puzzle, puzzle["entries"])
+        for e in puzzle["entries"]:
+            if e["clue"].get("text") and held_copies.light_of(e) in alone:
+                e["uncrossed"] = True
+
+
 def write_checked(tool, series, puzzle, file, dated, replace=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
@@ -4312,6 +4323,8 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
         return f"date already filed as {series}-{dated[day]}", None
     join_semicolons(puzzle)
+    if series == "listener":
+        wall_off(puzzle)
     if why := worded_misfit(puzzle) or unintroduced(puzzle):
         return f"held: {why}", None
     verdict, seen = {}, []

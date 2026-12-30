@@ -3242,8 +3242,8 @@ def test_printed_numbers_grid():
     assert any("crossing nothing" in f for f in apply_solution.check_geometry({**lone, "unclued": []}))
     walled = {**lone, "unclued": [], "entries": [{**e, "uncrossed": True, "clue": {"missing": True}} for e in lone["entries"]]}
     assert not any("uncrossed" in f or "crossing nothing" in f for f in apply_solution.check_geometry(walled))
-    worded = {**walled, "entries": [{**e, "clue": {"text": "Eastern", "missing": True}} for e in walled["entries"]]}
-    assert any("`uncrossed`" in f for f in apply_solution.check_geometry(worded))
+    crossed = {**puzzle, "entries": [{**e, "uncrossed": True} for e in puzzle["entries"]]}
+    assert any("`uncrossed`" in f for f in apply_solution.check_geometry(crossed))
 
 
 def test_a_light_sharing_a_clued_number_still_needs_a_row_or_a_word():
