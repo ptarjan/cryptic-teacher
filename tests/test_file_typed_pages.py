@@ -3648,6 +3648,16 @@ def test_two_linked_clues_under_one_head_are_split_and_each_counts_its_own_light
     assert seconds[0][0]["clue"] == "Other times less? (4,4)", seconds
 
 
+def test_a_round_grid_with_a_clueless_number_and_a_one_letter_word_leaves_both_lights_right():
+    clues = {str(n): {"clue": "" if n == 2 else f"Clue {n}", "enum": None} for n in range(1, 9)}
+    page = {"clues": clues, "labels": {}, "preamble": None}
+    grid = {"rings": [8, 4], "bars": {"0": [1, 2, 8]}, "unclued": [0]}
+    board, why = typed.board_puzzle({"a": page, "b": copy.deepcopy(page)}, [grid, grid])
+    assert not why, why
+    assert 2 not in [e["number"] for e in board["entries"]] and board["squareLabels"][0][1] == "2", board
+    assert [len(light["cells"]) for light in board["unclued"]] == [2, 6], board["unclued"]
+
+
 def test_a_mephisto_shortened_answer_counts_by_its_squares_and_a_printed_slip_by_its_row():
     lengths = {"1-across": 4, "5-across": 6}
     clues = {"1-across": ("x", "5"), "5-across": ("y", "6")}

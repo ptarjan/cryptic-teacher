@@ -5641,12 +5641,18 @@ def board_words(typed, grid):
     """({clue: (words, count)}, each clue under its number, or under its name where that is BETWEEN two numbers, the preamble or None, None) of a page whose grid was seen as `grid`, or (None, None, why
     it is held)."""
     eye, read, numbers = grid.get("clues") or {}, {}, {}
+    # a number every reader of a round grid typed with no words, and no reading saw any for, is a light left unclued
+    blank = set() if "shape" in grid else {
+        k for k in set().union(*(t["clues"] for t in typed.values()))
+        if not eye.get(k) and all(k in t["clues"] and not t["clues"][k].get("clue") for t in typed.values())}
     for name, t in sorted(typed.items()):
         labels = {k: re.sub(r"\s*[-\u2010-\u2015]\s*", "-", v).strip(" .") for k, v in (t.get("labels") or {}).items() if v}
         names = {k: v for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v)}
         if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k}:
             return None, None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
         for k, clue in t["clues"].items():
+            if k in blank:
+                continue
             k = names.get(k, k)
             light = numbers.setdefault(k, f"{len(numbers) + 1}-down")  # settled() keys a light by number and direction
             words, count = eye.get(k) or clue.get("clue") or "", clue.get("enum")
@@ -5664,7 +5670,7 @@ def board_words(typed, grid):
     preamble, _ = preamble_of(None, said)
     if said and not preamble:
         return None, None, "held: the typed preambles do not agree"
-    return {k: clues[light] for k, light in numbers.items()}, preamble, None
+    return {**{k: clues[light] for k, light in numbers.items()}, **dict.fromkeys(blank)}, preamble, None
 
 
 def six_sided_squares(grid):
@@ -5817,14 +5823,17 @@ def round_puzzle(clues, grid):
     placed |= grid.get("lights") or {}
     if odd := set(clues) ^ set(placed):
         return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
-    entries, labels = [], [[""] * cols for _ in range(rows)]
+    entries, wordless, labels = [], [], [[""] * cols for _ in range(rows)]
     for k in sorted(placed, key=int):
         x, y, way, length = placed[k]
         cells = ([{"x": x - x % wide[y + i], "y": y + i} for i in range(length)] if way == "down"
                  else [{"x": (x + i * wide[y]) % cols, "y": y} for i in range(length)])
         plain = all(c == ({"x": x, "y": y + i} if way == "down" else {"x": x + i, "y": y}) for i, c in enumerate(cells))
-        text, count = clues[k]
         labels[y][x] = k
+        if clues[k] is None:
+            wordless.append({"cells": cells})
+            continue
+        text, count = clues[k]
         entries.append({"number": int(k), "direction": way, "position": {"x": x, "y": y}, "length": length,
                         **({} if plain else {"cells": cells}),
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
@@ -5843,7 +5852,9 @@ def round_puzzle(clues, grid):
             if not 0 <= x < cols or x % wide[int(y)]:
                 return None, f"held: no square of ring {y} begins at segment {number}"
             marked.append({"x": x, "y": int(y), **({"text": text} if text else {})})
-    unclued = [light for y in grid.get("unclued") or () for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()))]
+    # a one-letter word between two bars is no light of its own (a lone square is one the page boxes in)
+    unclued = wordless + [light for y in grid.get("unclued") or ()
+                          for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ())) if len(light["cells"]) > 1]
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
             "board": {"shape": "round", **({"rings": rings} if set(wide) != {1} else {})},
             **({"bars": bars} if grid.get("bars") else {}), "squareLabels": labels, "entries": entries,
