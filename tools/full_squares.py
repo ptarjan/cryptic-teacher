@@ -188,7 +188,8 @@ def problems(puzzle):
         if want != len(meant):
             out.append(f"{KEY}: {len(meant)} squares listed, the preamble says {want}")
     if not squares and entries and all(e.get("solution") for e in entries):
-        out.append(f"{KEY}: [] is for a puzzle not solved yet; list the squares")
+        out.append(f"{KEY}: [] is for a puzzle not solved yet; list the squares, or, if every answer is sure and none clash, the preamble "
+                   f"does not say that squares take several letters: a person takes that grant off preambleGrants")
     if len(listed(puzzle)) != len(squares):
         out.append(f"{KEY}: a square is listed twice")
     held = _lights(puzzle)

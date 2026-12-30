@@ -42,4 +42,13 @@ same("nor the same group in two squares", full_squares._haves_unproved(page(), {
      "2-across has TH in two squares, where another answer has it in one")
 filled = [p for p in full_squares.problems(page(solved=GOOD, squares=THORN)) if "haves" in p or "have not" in p]
 same("the filed puzzle is held to the count", (filled, [p for p in full_squares.problems(page(three, GOOD, THORN)) if "have not" in p] != []), ([], True))
+
+# Listener 4150's clashes are battles: words that say only that there are some grant nothing, whatever the reader takes them for.
+for words, kept in (("two protagonists have been wound up and there are clashes", False), ("There are clashes of letters to resolve", True),
+                    ("In cells where answers clash", True), ("Across and down lights don't always quite agree", True)):
+    read = [{"grants": ["fullSquares"], "words": words}]
+    same(f"a grant on {words!r}", preamble_grants.with_squares_read({"preamble": f"{words}.", "entries": []}, read), read if kept else [])
+same("the other grants of such a reading stay", preamble_grants.with_squares_read({"preamble": "There are clashes."}, [
+    {"grants": ["noDefinition"], "words": "There are clashes"}, {"grants": ["fullSquares"], "words": "There are clashes"}]),
+     [{"grants": ["noDefinition"], "words": "There are clashes"}])
 sys.exit(1 if fails else 0)

@@ -86,6 +86,10 @@ LEFT_EMPTY = re.compile(rf"\b(?:(?P<some>some)|{COUNT}) (?:squares|cells|spaces)
 #: answers that hold a group of letters, TH for "A Thorny Problem", put it in one square. Which group is the solver's to find; the page
 #: counts the answers that have it (full_squares._haves_unproved).
 HAVES = re.compile(r"\b(\d{1,3}) \W?haves\W? and (\d{1,3}) \W?have-nots\b[^.]{0,60}\badjustment to a \W?have\W? before enter(?:ing|ed)\b", re.I)
+#: "Two protagonists have been wound up and there are clashes" (Listener 4150, whose clashes are battles): words that speak of a clash and
+#: not of what clashes are no grant that squares take several letters.
+CLASH = re.compile(r"\bclash", re.I)
+OF_LETTERS = re.compile(r"\b(?:letters?|characters?|squares?|cells?|answers?|entry|entries|lights?|words?|solutions?|across|down|crossing|intersect\w*)\b", re.I)
 #: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
 #: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
 #: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
@@ -313,14 +317,23 @@ def haves(puzzle):
     return said and (int(said[1]), int(said[2]))
 
 
+def bare_clash(grant):
+    """Whether `grant` has squares take several letters on words that say there are clashes and not of what (CLASH, OF_LETTERS)."""
+    words = str(grant.get("words") or "")
+    return grant.get("grants") == [FULL_SQUARES] and bool(CLASH.search(words)) and not OF_LETTERS.search(words)
+
+
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
-    and with none where each square is entered by one method, so as one letter (entry_method)."""
+    and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash)."""
     import entry_method    # both import this module
     import left_blank
     said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) \
         or ((have := HAVES.search(stated(puzzle))) and {"grants": [FULL_SQUARES], "words": have[0]})
-    if not (said or entry_method.stated(puzzle)) or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
+    if not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
+        return grants
+    grants = [g for g in grants if not bare_clash(g)]
+    if not (said or entry_method.stated(puzzle)):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])
 
