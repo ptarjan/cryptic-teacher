@@ -2010,6 +2010,9 @@ def main():
                  and "model" not in provenance.solution_detail(puzzle) else [])
     posted = provenance.solution_detail(puzzle).get("date") if "blog" in provenance.solution_detail(puzzle) else None
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
+    if froms:
+        import puzzle_integrity
+        moved = puzzle_integrity.moved_steps(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items() if word}, froms)
     for entry in puzzle["entries"]:
         if entry_id(entry) in aside:
             if entry_id(entry) not in stored:   # else an earlier fill's hint or note stands
@@ -2050,10 +2053,10 @@ def main():
             import puzzle_integrity
             builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
             part = preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, entry_id(entry))
-            steps = genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)),
-                                             replace=builds or part,
-                                             whole=puzzle_integrity.replaces_word(puzzle, entry_id(entry)),
-                                             ops=puzzle_integrity.alteration_ops(puzzle))
+            steps = moved.get(entry_id(entry)) or genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)),
+                replace=builds or part,
+                whole=puzzle_integrity.replaces_word(puzzle, entry_id(entry)),
+                ops=puzzle_integrity.alteration_ops(puzzle))
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
             entry["alteration"] = {"from": frm, "steps": steps,

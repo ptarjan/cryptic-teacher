@@ -2226,9 +2226,48 @@ def alteration_ops(puzzle):
     return out
 
 
+def moved_to(entry):
+    """The entry id this entry's answer is written at instead (`at` on a step of its alteration), or None."""
+    return next((s["at"] for s in (entry.get("alteration") or {}).get("steps") or [] if "at" in s), None)
+
+
+def moved_faults(puzzle):
+    """[(entry id, what is wrong)] of the answers entered at another clue's light (Listener 3864, "Witness Protection"):
+    each goes in, rearranged, where its step's `at` says, what stands there is that very word, and the lights that give
+    their answers up are the lights that take them, one each."""
+    ids = {entry_id(e): e for e in puzzle.get("entries") or []}
+    homes, out = {i: at for i, e in ids.items() if (at := moved_to(e))}, []
+    for i, at in homes.items():
+        steps = ids[i]["alteration"]["steps"]
+        if ["at" in s for s in steps] != [False] * (len(steps) - 2) + [True, False] or steps[-1].get("op") != "replacement":
+            out.append((i, "`at` is on the last step but one, and a `replacement` follows it"))
+        elif at not in ids or at == i:
+            out.append((i, f"its answer is entered at {at}, which is no other entry of the puzzle"))
+        elif at not in homes:
+            out.append((i, f"its answer is entered at {at}, whose own answer goes nowhere else"))
+        elif steps[-2].get("gives") != ids[at].get("solution"):
+            out.append((i, f"its answer is entered as {steps[-2].get('gives')} at {at}, which holds {ids[at].get('solution')}"))
+        elif twin := next((j for j, other in homes.items() if j != i and other == at), None):
+            out.append((i, f"its answer and {twin}'s are both entered at {at}"))
+    return out
+
+
+def moved_steps(puzzle, fill, froms):
+    """{entry id: its alteration's steps} where a fill enters every answer that a `replacedWord` grant covers, and that is
+    not what its light holds, as an anagram at another of those lights, one each; else {}. `froms`: entry id -> the word
+    the clue gives. One left over, or one that fits two lights, and none is read so."""
+    lights = [i for i, e in ((entry_id(e), e) for e in puzzle.get("entries") or []) if froms.get(i)
+              and froms[i] != fill.get(i) and preamble_grants.allows(puzzle, preamble_grants.REPLACED_WORD, i)]
+    homes = {i: [j for j in lights if j != i and sorted(fill[j]) == sorted(froms[i])] for i in lights}
+    if any(len(at) != 1 for at in homes.values()) or len({at[0] for at in homes.values()}) != len(lights):
+        return {}
+    return {i: [{"op": "anagram", "gives": fill[at], "at": at}, {"op": "replacement"}] for i, (at,) in homes.items()}
+
+
 def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
+    flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = {}   # letter -> the digit the first letterValue step met gives it
     for e in puzzle.get("entries") or []:

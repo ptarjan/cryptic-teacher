@@ -215,7 +215,10 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
     const lead = (entered ? "grid entry" : (ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")
       + ` (${letterCount(built)}) =`;
     // The step from the built answer to the grid entry, said by its length only.
-    const after = ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
+    // An answer that goes in at another clue's light (a step's `at`) leaves this one's entry to that clue: say where it goes.
+    const there = ((ann.alteration || {}).steps || []).find((x) => x.at);
+    const after = there ? `then ${alterationWords(there.op)} \u2192 entered at ${there.at.replace("-across", "A").replace("-down", "D")}`
+      : ann.alteration && !entered && ann.entered && wholeWord(ann.entered) !== wholeWord(built)
       ? `then ${(ann.alteration.steps || []).map((x) => alterationWords(x.op)).join(", ") || "altered"} \u2192 grid entry (${hasSymbols() || hasDigits() ? squareChars(ann.entered).length : letterCount(ann.entered)})` : "";
     const masked = (p) => (typeof p === "string" ? maskAnswer(p, built)
       : typeof p === "object" ? { ...p, show: maskAnswer(p.show, built), hide: maskAnswer(p.hide, built) } : p);

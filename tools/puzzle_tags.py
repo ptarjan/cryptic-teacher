@@ -195,7 +195,8 @@ TAGS = {
     "altered": {
         "label": "answers altered to fit",
         "blurb": "Some answers change before they go into the grid: letters are "
-                 "dropped, added, moved, swapped, jumbled or reversed.",
+                 "dropped, added, moved, swapped, jumbled or reversed, or the "
+                 "answer goes in at another clue's place.",
     },
     "letter-tricks": {
         "label": "extra or wrong letters",

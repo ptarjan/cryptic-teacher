@@ -18,7 +18,7 @@ const { walkthroughNames } = require("../tools/smoke/clue_checks.js");
 
 const { plain: check, fails } = require("./_check.js");
 
-const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "formulaOf", "buildingBlocks", "typeItLine", "alterationWords"];
+const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "formulaOf", "buildingBlocks", "typeItLine", "alterationWords", "enteredHTML"];
 
 function open(id) {
   const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, expose });
@@ -98,6 +98,20 @@ const text = (html) => {
     L.S.P.lettersAsNumbers = numbers;
     check(L.alterationWords("letterValue") === said, `${JSON.stringify(numbers)} is worded: ${L.alterationWords("letterValue")}`);
   });
+}
+
+{
+  // Each answer is entered, rearranged, at another clue's light (listener-3864): the hints say where, name the word that
+  // goes there, and tell whose answer stands here by its number alone.
+  const { L } = open("listener-3864");
+  const e = L.S.byId["1-across"];
+  const ann = { answer: "SHAM", definitions: [{ text: "hoax", at: 0 }], wordplay: { op: "charade", parts: [] },
+    blocks: [], alteration: e.alteration, entered: e.solution };
+  const said = text(L.enteredHTML(ann));
+  check(said.includes("SHAM is MASH, and that goes in at 10D") && said.includes("Here goes CORNUTOS, the answer to 42A rearranged"),
+    `1-across: the answer's new place and what stands here: ${said}`);
+  check(!said.includes("OUTSCORN"), "1-across: 42 across's own answer is not given away");
+  check(L.formulaOf(ann, []).after.endsWith("entered at 10D"), `1-across: the formula ends where the answer goes: ${L.formulaOf(ann, []).after}`);
 }
 
 process.exit(fails.length ? 1 : 0);

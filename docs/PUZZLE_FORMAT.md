@@ -82,6 +82,15 @@ clue's own list (`D 6 (6U) A dimwit ... (5)`), and the light's `cells` run from 
 
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`: known wording, or a `replacedWord` grant). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered or states a 6x6 Playfair square (`source_rows.digits_stated`) and the fill holds a digit.
 
+An answer may be entered, rearranged into another word, at the light of another such clue (Listener 3864, "Witness
+Protection": each answer takes a new identity and a new address). The step that rearranges it has `at`, the entry it goes
+to, and a `replacement` ends the steps, as this light takes another clue's: 1 across is `{"from": "SHAM", "steps": [{"op":
+"anagram", "gives": "MASH", "at": "10-down"}, {"op": "replacement"}]}` over CORNUTOS. The word must be what stands at that
+light, and the lights that give up their answers are the ones that take them, one each (`puzzle_integrity.moved_faults`).
+It needs the `replacedWord` grant. A fill gives only `answer` and `from`, and `tools/apply_solution.py` finds where each
+goes; where one answer fits none of the lights, or two, no `at` is written. The walkthrough tells the solver where the
+answer goes and whose stands here. Its tag is `altered`.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

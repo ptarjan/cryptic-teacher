@@ -239,6 +239,17 @@ import { esc, escClue, hasDigits, hasFlats, hasSymbols, LIST_SEP } from "./text.
   export function enteredHTML(ann) {
     const alt = ann.alteration;
     if (!alt || !ann.entered) return "";
+    // The answer goes in, rearranged, at another clue's light (a step's `at`), and this light takes another clue's.
+    // Whose is said by its number alone: its answer is that clue's to give away.
+    const moved = (a) => (((a || {}).steps || []).find((s) => s.at) || {});
+    const there = moved(alt), name = (id) => esc(id.replace("-across", "A").replace("-down", "D"));
+    if (there.at) {
+      const here = S.P.entries.find((e) => e.alteration === alt), id = here && `${here.number}-${here.direction}`;
+      const from = S.P.entries.find((e) => id && moved(e.alteration).at === id);
+      return `<p>This answer is not entered here. Rearranged, <span class="gives">${esc(alt.from)}</span> is ` +
+        `<span class="gives">${esc(there.gives)}</span>, and that goes in at ${name(there.at)}. Here goes ` +
+        `<span class="gives">${esc(ann.entered)}</span>${from ? `, the answer to ${name(`${from.number}-${from.direction}`)} rearranged` : ""}.</p>`;
+    }
     const chain = [`<span class="gives">${esc(alt.from)}</span>`];
     for (const step of alt.steps || []) chain.push(esc(alterationWords(step.op)), `<span class="gives">${esc(step.gives || ann.entered)}</span>`);
     return `<p>Entered as <span class="gives">${esc(ann.entered)}</span>: ${chain.join(" → ")}</p>`;

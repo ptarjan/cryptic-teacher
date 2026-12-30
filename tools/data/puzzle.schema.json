@@ -1192,6 +1192,11 @@
           "description": "The letters after this step; absent on the last, whose result is `solution`.",
           "type": "string",
           "minLength": 1
+         },
+         "at": {
+          "description": "The entry `gives` is written at, in a puzzle that enters each of some answers at another of their lights (Listener 3864: SHAM is entered as MASH at 10-down). The step after it is a `replacement`, the last: what this light takes instead is another clue's (puzzle_integrity.moved_faults).",
+          "type": "string",
+          "pattern": "^[0-9]+-(across|down)$"
          }
         }
        }
