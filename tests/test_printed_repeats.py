@@ -28,6 +28,9 @@ def repeats(*entries):
 # "18 Cut (7)" and "19 Cut (6)" are two printed clues; one line read twice is not
 same("counts apart", repeats(light(18, "7", 7), light(19, "6", 6)), [])
 pair = [["18-down", "19-down"]]
+# Listener 3802's clues are digits and gaps, and the gaps tell them apart; the same ones on two lights are one line read twice
+same("digits with other gaps", repeats(light(18, None, 4, text="_ 3 _ 8"), light(19, None, 5, text="_ 3 _ 8 _")), [])
+same("digits with the same gaps", repeats(light(18, None, 4, text="_ 3 _ 8"), light(19, None, 4, text="_ 3  _ 8")), pair)
 same("one count on two lights", repeats(light(18, "7", 7), light(19, "7", 6)), pair)
 same("same count and length", repeats(light(18, "7", 7), light(19, "7", 7)), pair)
 same("a count that fills no light", repeats(light(18, "7", 7), light(19, "6", 5)), pair)

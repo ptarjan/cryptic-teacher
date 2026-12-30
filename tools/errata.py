@@ -67,11 +67,11 @@ ASTERISKED = re.compile(r"(?:The following )?clues? " + SHOULD + r" be asteriske
 
 ITALIC_WORD = r"(?:in italics|italicised|italicized)"
 ITALIC = re.compile(r"[^.]*\b" + ITALIC_WORD + r"\b[^.]*(?:\.|$)", re.I)
-#: A sentence naming clues as a set ("the first 12 italicised clues", Genius 219; "clued in italics"
+#: A sentence naming clues as a set ("the first 12 italicised clues", Genius 219; "clued in italics", bracketed too (Listener 2368),
 #: and "the other italicized clues", Azed 2376) is the setter's instruction, no correction to the clue
 #: a number in it names.
 ITALIC_COUNT = re.compile(r"\b(?:italicised|italicized)\s+clues\b|\b\d+\s+clues\s+in\s+italics\b"
-                          r"|\bclued in italics\b", re.I)
+                          r"|\bclued \(?in italics\b", re.I)
 
 # A dated note in front: "Note added 7 November 2018:", "15/9/2021", "April 20 2023".
 DATE = (r"(?:\w+day )?(?:\d{1,2}\s*[A-Z][a-z]+(?: \d{4})?|[A-Z][a-z]+ \d{1,2}(?: \d{4})?"
@@ -122,6 +122,16 @@ CORRECTED = re.compile(
 #: deleted before being put in the diagram"), no correction of the print.
 ENTERED = re.compile(r"\bbefore\s+(?:entry\b|being\s+(?:put|entered)\s+in(?:to)?\s+the\s+(?:diagram|grid)\b)", re.I)
 CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
+#: What the setter did to the clues as a set is the puzzle's rule too: "the definitions in these clues have been modified"
+#: (Listener 3695), digits "replaced by underscores" (3802). A correction names its clue, or the new words.
+SET_RULE = re.compile(r"\bdefinitions in (?:these|those|the|all|most|some) clues have been (?:" + FIXED + r")\b"
+                      r"|\breplaced by (?:underscores|dashes|asterisks|dots|blanks)\b", re.I)
+
+
+def _corrects(sentence):
+    """Whether a sentence is the paper owning up to a correction, not the setter stating a rule."""
+    return bool(CORRECTED.search(sentence)) and not any((
+        CONDITIONAL.match(sentence), ENTERED.search(sentence), SET_RULE.search(sentence)))
 
 # The paper saying its puzzle is wrong without printing a fix.
 CONFESSED = re.compile(
@@ -452,7 +462,7 @@ def find(preamble):
     # An italics note names the clue it fixes (_italic acts on no other): a
     # special's "eight clues in italics must be encoded" is an instruction.
     found += [s for s in _sentences(text)
-              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or CORRECTED.search(s) and not CONDITIONAL.match(s) and not ENTERED.search(s)]
+              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or _corrects(s)]
     return found
 
 
@@ -479,7 +489,7 @@ def apply(puzzle):
         bare = sentence.strip()
         if ITALIC.search(bare) and not ITALIC_COUNT.search(bare) and _italic(puzzle, bare, unresolved):
             continue
-        if CORRECTED.search(bare) and not CONDITIONAL.match(bare):
+        if _corrects(bare):
             before = {entry_id(e): e["clue"].get("text") for e in puzzle.get("entries", [])}
             _confirmed(puzzle, bare, unresolved)
             reworded |= {entry_id(e) for e in puzzle.get("entries", [])

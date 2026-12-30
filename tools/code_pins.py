@@ -345,4 +345,9 @@ STANDS = {
     # checks that moved with it are asked of a hint alone. The keys named are those of master before the edit.
     "5ff34be477aad920": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "6142bb2aa47d5aec": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # errata keeps a setter's sentence on what was done to the clues as a set, and source_rows.duplicated_clues tells clues of
+    # digits and gaps apart by their gaps: only pages printed so move (Listener 2368, 3695, 3802, filed from typed pages);
+    # refused numbers elsewhere are not rejoined. The keys named are those of master before the edit.
+    "6319ada964bc5bf8": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "af59070ce30f57b2": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }

@@ -639,6 +639,10 @@ def counted_apart(entries, ids):
     return len(set(said)) == len(said)
 
 
+#: A clue of digits and gaps alone ("_ 3 _ 8", Listener 3802): where its gaps stand is all that tells it from another.
+GAPPED_DIGITS = re.compile(r"(?=.*_)[\d_\s]+")
+
+
 def duplicated_clues(entries, one_list=False, times=False, counts=True):
     """[[entry id, ...]] of lights served the same clue words, "See N" stubs,
     "See preamble" pointers (preamble_grants.only_points)
@@ -657,7 +661,7 @@ def duplicated_clues(entries, one_list=False, times=False, counts=True):
     seen = {}
     for e in entries:
         text = (e.get("clue") or {}).get("text") or ""
-        words = clue_words(text)
+        words = " ".join(text.split()) if GAPPED_DIGITS.fullmatch(text) else clue_words(text)
         if words and not is_continuation(text) and not preamble_grants.only_points(text):
             seen.setdefault((e.get("direction") if one_list else None, words), []).append(entry_id(e))
     # With `times`, a printed_pair of the Times is no duplicate.

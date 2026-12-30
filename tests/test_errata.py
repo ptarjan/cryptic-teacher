@@ -188,6 +188,17 @@ for said in (misprint, kinds, "Each answer is to be corrected before entry."):
     told = {"preamble": "Some answers must be jumbled. " + said, "entries": []}
     check("an instruction to correct stays: " + said[:40],
           errata.find(told["preamble"]) == [] and errata.apply(told) == set() and said in told["preamble"], told)
+# The setter's rules that Listener 2368, 3695 and 3802 print, beside a real erratum that apply takes out.
+for said in ("Each of the 13 items of food or drink is clued (in italics) simply by the name of the area in which it is normally found.",
+             "With one exception, the definitions in these clues have been modified, and are offered with the setter's complements.",
+             "Some or all of the digits in the clue have been replaced by underscores ( _ ).",
+             "These drinking words have been deleted before being put in the diagram."):
+    told = {"preamble": said + " The clue for 5 down has been corrected.", "entries": []}
+    check("a rule of the setter's stays: " + said[:40], errata.find(said) == [] and errata.apply(told) == set()
+          and told["preamble"] == said, told)
+for note in ("The definitions in clues 3 and 5 have been modified.", "The word 'cat' in 5 down has been replaced by 'dog'.",
+             "The word in italics in 5 down was missing."):
+    check("a correction that names its clue still is one: " + note[:40], errata.find(note) == [note], errata.find(note))
 check("a paper's own correction still is", bool(errata.CORRECTED.search("The clue for 5 down has been corrected.")))
 check("a corrected clue still is", bool(errata.CORRECTED.search("This is the corrected clue.")))
 check("a paper's wrongly numbered slip still is", bool(errata.CORRECTED.search("Clue 5 was wrongly numbered in the paper.")))
