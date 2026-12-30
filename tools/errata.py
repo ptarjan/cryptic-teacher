@@ -126,11 +126,11 @@ CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
 #: What the setter did to the clues as a set is the puzzle's rule too: "the definitions in these clues have been modified"
 #: (Listener 3695), digits "replaced by underscores" (3802). A correction names its clue, or the new words.
 #: So is any sentence naming no number and speaking of "these clues" or "some or all of the" clues, and "Each of the
-#: 13 items of food or drink is clued (in italics) by ..." (2368).
+#: 13 items of food or drink is clued (in italics) by ..." (2368), or of words in the grid "replaced by an x" (3273).
 SET_RULE = re.compile(r"\bdefinitions in (?:these|those|the|all|most|some) clues have been (?:" + FIXED + r")\b"
                       r"|\breplaced by (?:underscores|dashes|asterisks|dots|blanks)\b"
                       r"|\beach of\b[^.]*\bclued\b"
-                      r"|\A(?!\D*\d)[\s\S]*\b(?:these clues|some or all of the)\b", re.I)
+                      r"|\A(?!\D*\d)[\s\S]*\b(?:these clues|some or all of the|words have been replaced by an? [a-z])\b", re.I)
 
 
 def _corrects(sentence):
