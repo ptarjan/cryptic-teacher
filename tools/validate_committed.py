@@ -305,9 +305,10 @@ def text_errors(obj, errors):
 
 
 def committed_entries(path):
-    """{entry id: entry} as HEAD has this puzzle, or None when it is not committed."""
+    """{clue id: entry} as HEAD has this puzzle, or None when it is not committed. A clue line no light holds
+    ("7-offgrid") is there too, the line itself."""
     was = committed_top(path)
-    return None if was is None else {entry_id(e): e for e in was.get("entries", [])}
+    return None if was is None else dict(groups.clue_holders(was))
 
 
 #: {path under ROOT: its text at HEAD, None for one not there} while steady_head() holds, else None.
@@ -572,46 +573,46 @@ def check_clue_unchanged(puzzle, path, errors):
     if committed is None:
         return                  # not committed yet: nothing to compare with
     was = {i: enumeration.printed(e["clue"]) for i, e in committed.items()}
-    for e in puzzle["entries"]:
+    for eid, e in groups.clue_holders(puzzle):
         now = enumeration.printed(e["clue"])
-        if (e.get("annotation") is None or entry_id(e) not in was
-                or clue_words(was[entry_id(e)]) == clue_words(now)):
+        if (e.get("annotation") is None or eid not in was
+                or clue_words(was[eid]) == clue_words(now)):
             continue
         # The linking head a scan's reader left on a leader's clue ("And down ...") comes off on every
         # write (label_words.mended), so the clue a session read with it is the same clue without it.
         # Only that head: every other word must stand.
-        if ((e.get("group") or [None])[0] == entry_id(e) and (cut := label_words.cut(was[entry_id(e)])) is not None
+        if ((e.get("group") or [None])[0] == eid and (cut := label_words.cut(was[eid])) is not None
                 and clue_words(cut) == clue_words(now)):
             continue
         # So does the label that names the lights of its linked answer ("10, 19 down"), whatever ran in ahead of it.
-        if groups.label_cut(committed[entry_id(e)]["clue"].get("text"), e["clue"].get("text"), entry_id(e), puzzle["entries"]):
+        if "direction" in e and groups.label_cut(committed[eid]["clue"].get("text"), e["clue"].get("text"), eid, puzzle["entries"]):
             continue
-        filed = corrected_clue(puzzle.get("id"), entry_id(e))
+        filed = corrected_clue(puzzle.get("id"), eid)
         ocr = (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
         if filed is not None and clue_words(filed) == clue_words(e["clue"].get("text")):
             # Measured on the committed clue's text, as the row's printed words are: its count's digits
             # are no letter the correction changes ("Pnde" for "Pride" under (6,4) is 2, not 4).
-            misread = ocr_misread_edits(committed[entry_id(e)]["clue"].get("text") or was[entry_id(e)], filed)
-            if (not ocr or misread <= OCR_MISREAD_EDITS or scan_read(puzzle.get("id"), entry_id(e))
-                    or web_page_read(*SOURCE_CLUE_WRONG.get((puzzle.get("id"), entry_id(e)), ("", "", "")))):
+            misread = ocr_misread_edits(committed[eid]["clue"].get("text") or was[eid], filed)
+            if (not ocr or misread <= OCR_MISREAD_EDITS or scan_read(puzzle.get("id"), eid)
+                    or web_page_read(*SOURCE_CLUE_WRONG.get((puzzle.get("id"), eid), ("", "", "")))):
                 continue
             errors.append(
-                f"{entry_id(e)}: SOURCE_CLUE_WRONG changes {misread} letters of the "
-                f"OCR's {was[entry_id(e)]!r}; a misread is at most {OCR_MISREAD_EDITS} "
+                f"{eid}: SOURCE_CLUE_WRONG changes {misread} letters of the "
+                f"OCR's {was[eid]!r}; a misread is at most {OCR_MISREAD_EDITS} "
                 f"(judge for fudge). A clue that needs more is not the OCR's to mend: "
                 f"put it back and leave the entry null, unless the puzzle has a scan "
                 f"(tools/scan_crop.py) and the row's evidence opens {SCAN_READ!r}, or a web page holds the clue "
                 f"whole ({WEB_PAGE!r} + its URL in `printedClue`, which code fetches)")
             continue
         errors.append(
-            f"{entry_id(e)}: clue changed from {was[entry_id(e)]!r} to {now!r} "
+            f"{eid}: clue changed from {was[eid]!r} to {now!r} "
             f"under an annotation. The clue text is the source's, not the "
             f"annotator's: put it back, or, when the source serves it wrong, "
             f"give its _ann entry \"printedClue\": [\"<clue as printed, no "
             f"count>\", \"<evidence>\"], which files the change so it and this "
             f"annotation pass together. Nothing needs searching: write that "
             f"printedClue (the clue as it should read, and the evidence) for "
-            f"{entry_id(e)} in a --patch file and run python3 "
+            f"{eid} in a --patch file and run python3 "
             f"tools/annotate_check.py {puzzle.get('id')} --patch <file>; "
             f"the check files the row itself, even when the file already holds "
             f"the corrected words")
@@ -622,12 +623,12 @@ def check_clue_rows_held(puzzle, errors):
     it: a clue still as the source served it, where the row prints it
     otherwise, ships the misprint beside the row that mends it.
     tools/annotate_check.py writes the rows in (apply_annotations.mend_clues)."""
-    for e in puzzle["entries"]:
+    for eid, e in groups.clue_holders(puzzle):
         text = e["clue"].get("text")
-        printed = source_clue(puzzle.get("id"), entry_id(e), text)
+        printed = source_clue(puzzle.get("id"), eid, text)
         if clue_words(printed) != clue_words(text):
             errors.append(
-                f"{entry_id(e)}: tools/data/source_clue_wrong/ prints this clue "
+                f"{eid}: tools/data/source_clue_wrong/ prints this clue "
                 f"as {printed!r}, but the file holds {text!r}. Run python3 "
                 f"tools/annotate_check.py {puzzle.get('id')}, which writes the row in")
 

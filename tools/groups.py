@@ -512,6 +512,12 @@ def off_grid(puzzle):
             if not item.get("noAnswer")]
 
 
+def clue_holders(puzzle):
+    """[(id, the object that holds the clue's words and its hint)] of every clue the paper printed: each entry, then each of
+    off_grid's lines. What corrects a clue's words, or asks whether they were changed, goes over these."""
+    return [(entry_id(e), e) for e in puzzle.get("entries") or []] + off_grid(puzzle)
+
+
 def line_clues(puzzle):
     """[(id, the item that carries the hint)] for each answer owed a hint off the grid: off_grid's items, each followed by
     the further answers its whole clue leads to (`alsoAnswers`), "3-offgrid/2" the second of line 3."""

@@ -47,8 +47,8 @@ check("a none where no answer is asked is a null", annotate_rows.from_row(ROW[:3
 check("a field given twice is refused", "joke is given twice" in refused(ROW + [{"joke": "pun"}]))
 
 ANN = {"3-down": ROW, "4-down": OBJ, "5-down": None, "6-down": {"withheld": "why"},
-       "messages": [{"text": "SUM"}], "1-across/2": ROW}
-OPENED = {**ANN, "3-down": OBJ, "1-across/2": OBJ}
+       "messages": [{"text": "SUM"}], "1-across/2": ROW, "34-offgrid": ROW, "3-offgrid/2": ROW}
+OPENED = {**ANN, "3-down": OBJ, "1-across/2": OBJ, "34-offgrid": OBJ, "3-offgrid/2": OBJ}
 check("only a clue's array is opened, not the messages list", annotate_rows.from_rows(ANN) == (OPENED, []))
 
 pending = pathlib.Path(tempfile.mkdtemp()) / "_ann_t-1.json"

@@ -512,24 +512,24 @@ def mend_clues(puzzle, rewriting=(), path=None):
     blank, so its check passed; the worker's re-application on HEAD's file, which
     holds the old hint, died in this call with a traceback and the hints were dropped."""
     displaced = {}
-    for entry in puzzle["entries"]:
+    for eid, entry in groups.clue_holders(puzzle):
         text = entry["clue"].get("text")
-        printed = source_clue(puzzle["id"], entry_id(entry), text)
+        printed = source_clue(puzzle["id"], eid, text)
         again = printed == text and path is not None
         if again:
-            printed = superseded_clue(puzzle["id"], entry_id(entry), text, path)
+            printed = superseded_clue(puzzle["id"], eid, text, path)
         if printed != text:
             was = copy.deepcopy((entry["clue"], entry.get("annotation")))
             try:
-                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
+                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {eid}")
             except ValueError:
-                if entry_id(entry) not in rewriting or not entry.get("annotation"):
+                if eid not in rewriting or not entry.get("annotation"):
                     if again:
                         continue   # the correction the hint was written for stands
                     raise
                 del entry["annotation"]
-                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {entry_id(entry)}")
-                displaced[entry_id(entry)] = was
+                definitions.set_clue_text(entry, printed, f"{puzzle['id']} {eid}")
+                displaced[eid] = was
             # asPrinted keeps the misprinted spelling of words in the text it
             # was filed against (an OCR's 'ior', a glued run of words); a
             # corrected clue no longer holds those tokens, and the validator
@@ -547,8 +547,8 @@ def mend_clues(puzzle, rewriting=(), path=None):
                 entry["clue"].pop("missingNote", None)
                 entry["clue"].pop("redacted", None)
                 entry["clue"].pop("unsourced", None)
-        if (reconstructed_clue(puzzle["id"], entry_id(entry))
-                and entry["clue"].get("text") == corrected_clue(puzzle["id"], entry_id(entry))):
+        if (reconstructed_clue(puzzle["id"], eid)
+                and entry["clue"].get("text") == corrected_clue(puzzle["id"], eid)):
             entry["clue"]["reconstructed"] = True
     return displaced
 
@@ -1088,6 +1088,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
                     errors.append(f"{entry_id(entry)}: left blank with {', '.join(sorted(set(answered) & set(refused)))}")
         answered = []
     apply_also(puzzle, annotations, errors, withheld)
+    for cid, item in groups.off_grid(puzzle):       # and so for a clue line, whose hint apply_also lands
+        if cid in displaced and isinstance(annotations.get(cid), dict) and not item.get("annotation"):
+            item["clue"], item["annotation"] = displaced[cid]
     log_refusals(puzzle.get("id") or path.stem, errors, annotations)
     if errors:      # a refused parse is no kept hint (shape_queue.kept)
         shape_queue.note_refused(puzzle.get("id") or path.stem, [str(e).partition(": ")[0] for e in errors])

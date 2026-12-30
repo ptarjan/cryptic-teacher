@@ -12,7 +12,7 @@ import provenance
 import validate_annotations as V
 import validate_committed
 from check_source_answer_table import row_problems
-from groups import entry_id, is_pointer, label_cut, pointer_target
+from groups import clue_holders, is_pointer, label_cut, pointer_target
 
 _whole_distance = validate_committed.edit_distance
 
@@ -75,7 +75,7 @@ def answer_problems(pid, rows, puzzle):
 
 def clue_problems(pid, rows, puzzle):
     bad = []
-    entries = {entry_id(e): e for e in puzzle["entries"]} if puzzle else {}
+    entries = dict(clue_holders(puzzle)) if puzzle else {}
     ocr = bool(puzzle) and puzzle["source"].get("retrievedFrom") in provenance.OCR_CHANNELS
     for eid, (served, printed, why) in rows:
         ent = entries.get(eid)

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import fetch_puzzle as fetcher
 import puzzle_io
-from groups import entry_id
+from groups import clue_holders
 import sharded_table
 import validate_committed
 
@@ -30,7 +30,7 @@ DATA = Path(fetcher.__file__).resolve().parent / "data"
 
 
 def shown_texts(pid, staged=None):
-    """{entry id: clue text} as the puzzle file on disk holds them; {} when
+    """{clue id: clue text} as the puzzle file on disk holds them; {} when
     there is no file. With `staged` (a tree root), the file as that tree's
     index holds it, the version a commit would carry."""
     path = fetcher.puzzle_paths.find(pid)
@@ -43,9 +43,8 @@ def shown_texts(pid, staged=None):
         out = subprocess.run(["git", "-C", str(staged), "show", f":{rel}"], capture_output=True, text=True)
         if out.returncode:
             return {}
-        return {entry_id(e): e["clue"].get("text") or "" for e in json.loads(out.stdout)["entries"]}
-    return {entry_id(e): e["clue"].get("text") or ""
-            for e in puzzle_io.read_puzzle_file(path)["entries"]}
+        return {cid: e["clue"].get("text") or "" for cid, e in clue_holders(json.loads(out.stdout))}
+    return {cid: e["clue"].get("text") or "" for cid, e in clue_holders(puzzle_io.read_puzzle_file(path))}
 
 
 def drop_unshown(pid, data_dir=DATA):

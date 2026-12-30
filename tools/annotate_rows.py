@@ -24,7 +24,8 @@ ROW = ("wp", "def", "notes") + annotation.NESTED["explanation"] + annotation.NES
 # (annotation.NONE_KEYS, NO_JOKE).
 NULLED = ("wp", "def", "notes", "surface", "definitionFit")
 TYPES = {"wp": (str, list), "def": (str, list), "notes": dict, "definitionFit": (str, list), "aptDefinition": bool}
-ENTRY_ID = re.compile(r"\d+-(?:across|down)(?:/\d+)?")
+#: A clue's id: a light's, a further clue's of one ("22-across/2"), or a clue line's no light holds ("7-offgrid", "7-offgrid/2").
+ENTRY_ID = re.compile(r"\d+-(?:across|down|offgrid)(?:/\d+)?")
 
 
 WALKTHROUGH = ROW.index("walkthrough")

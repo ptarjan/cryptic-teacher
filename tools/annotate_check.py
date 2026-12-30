@@ -1020,7 +1020,7 @@ FILED = {
 }
 
 
-def clue_as_shown(held, entry, committed):
+def clue_as_shown(held, entry, committed, eid=None):
     """The clue a `printedClue` corrects, as file_rows and drop_noop_printed_clue measure it: the
     filed row's served text when the key is filed, else the puzzle file's clue text. A file whose
     clue already differs from HEAD's with no row filed for it (the row lost, e.g. a tree sync
@@ -1028,11 +1028,11 @@ def clue_as_shown(held, entry, committed):
     23246, 12-10) is measured against HEAD's clue, the source's reading, so the same
     `printedClue` files the row the validator wants ("clue changed ... under an annotation")
     instead of being dropped as correcting nothing. `committed` is validate_annotations.
-    committed_entries(path)."""
+    committed_entries(path). `eid` is the clue's id, where `entry` is a clue line, which holds none."""
     text = entry["clue"].get("text") or ""
     if held:
         return held[0]
-    was = (committed or {}).get(entry_id(entry))
+    was = (committed or {}).get(eid or entry_id(entry))
     if was is not None:
         import enumeration
         if (validate_annotations.clue_words(enumeration.printed(was["clue"]))
@@ -1078,8 +1078,8 @@ class Draft:
 
     @cached_property
     def held(self):
-        """{entry id: the entry as the puzzle file holds it}"""
-        return {entry_id(e): e for e in self.puzzle["entries"]}
+        """{clue id: the entry as the puzzle file holds it, or the clue line no light holds ("7-offgrid")}"""
+        return dict(groups.clue_holders(self.puzzle))
 
     @cached_property
     def clue_rows(self):
@@ -1105,7 +1105,7 @@ class Draft:
 
     def shown(self, eid):
         """The clue a `printedClue` of `eid` corrects (clue_as_shown)."""
-        return clue_as_shown(self.row(eid), self.held[eid], self.committed)
+        return clue_as_shown(self.row(eid), self.held[eid], self.committed, eid)
 
     def clue(self, eid):
         """The corrected clue text of `eid`; "" for a key that names no clue."""
@@ -1167,11 +1167,10 @@ def corrected_puzzle(path, ann, data=DATA):
     refused, and the burn's re-check after restore_puzzle did too, discarding two solves)."""
     puzzle = read_puzzle_file(path)
     clue_rows = sharded_table.of_puzzle("source_clue_wrong", puzzle.get("id"), data)
-    for e in puzzle["entries"]:
+    for eid, e in groups.clue_holders(puzzle):
         clue = e.get("clue")
         if not isinstance(clue, dict):
             continue
-        eid = entry_id(e)
         a = ann.get(eid) if isinstance(ann, dict) else None
         row = a.get("printedClue") if isinstance(a, dict) else None
         if isinstance(row, list) and row and isinstance(row[0], str) and row[0].strip():
@@ -1424,7 +1423,8 @@ def file_printed_rows(draft, page_get=None):
                 and all(isinstance(x, str) and x.strip() for x in v)):
             raise Stopped(f"{eid}: {field} must be {FILED[field][1]}, "
                           f"e.g. {FILED[field][2]}; it is {json.dumps(v, ensure_ascii=False)}")
-    unknown = sorted({eid for _, eid, _ in wants} - set(by_id))
+    # Of a clue line only its words are corrected: the other tables are read by light.
+    unknown = sorted({eid for field, eid, _ in wants if eid not in by_id or field != "printedClue" and "direction" not in by_id[eid]})
     if unknown:
         raise Stopped(f"{', '.join(unknown)}: not an entry of {puzzle['id']}, so nothing to file")
     answer_rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"), draft.data)
@@ -1550,7 +1550,7 @@ def take_into_scope(path, puzzle, ann, corrected):
     only = apply_annotations.annotate_only(path)
     if only is None:
         return
-    hinted = {entry_id(e) for e in puzzle["entries"] if e.get("annotation")}
+    hinted = {cid for cid, e in groups.clue_holders(puzzle) if e.get("annotation")}
     outside = [eid for eid in corrected if eid not in only]
     for eid in outside:
         if ann.get(eid) == {}:
