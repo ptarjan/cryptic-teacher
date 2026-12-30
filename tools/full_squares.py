@@ -138,7 +138,7 @@ def problems(puzzle):
     squares = puzzle[KEY]
     meant = [s for s in squares if "slip" not in s]
     grants = granted(puzzle)
-    if (meant or not squares) and not grants:
+    if (meant or not squares) and not fill_finds(puzzle):
         out.append(f"{KEY}: no words of the preamble say a square takes several letters (preambleGrants), and no slip of "
                    f"the paper's is given")
     for want in {g["count"] for g in grants if "count" in g} if meant else ():
@@ -173,6 +173,13 @@ def problems(puzzle):
 def granted(puzzle):
     """The items of the preamble's reading that say squares take several letters."""
     return [g for g in puzzle.get("preambleGrants") or [] if preamble_grants.FULL_SQUARES in g["grants"]]
+
+
+def fill_finds(puzzle):
+    """Whether a fill may say which squares hold no letter, or several: the preamble grants it, or the page's lines must
+    prove their own paths, and the squares none runs through are then the empty ones (open_grid.crossed_faults)."""
+    import open_grid    # it imports this module
+    return bool(granted(puzzle)) or "openGrid" in puzzle and open_grid.way_of(puzzle) in open_grid.CROSSED
 
 
 def _steps(a, b):
@@ -230,14 +237,17 @@ def _unproved(counts, held, squares):
 
 def _left_empty(puzzle, laid_in):
     """worked_out for an `openGrid`, whose entries are its rows and cross nothing: the squares the fill leaves empty
-    (Listener 3500). They are the setter's where every clue line reads in the grid past them, which open_grid.faults asks
-    of every solved one; no square takes several letters, as no crossing would show it."""
+    (Listener 3500), and the pockets that take two letters. They are the setter's where every clue line reads in the grid
+    past them, which open_grid.faults asks of every solved one; no other square takes several letters, as no crossing
+    would show it."""
+    import open_grid    # it imports this module
     laid = [(c, part) for e in puzzle["entries"] for c, part in zip(cells(e), laid_in.get(entry_id(e)) or [])]
     if len(laid) != sum(e["length"] for e in puzzle["entries"]) or not any(part for _, part in laid):
         return [], None     # not complete: that is said of the row itself
-    if full := sorted(c for c, part in laid if len(part) > 1):
+    if full := sorted(c for c, part in laid if len(part) > (2 if c in open_grid.pockets(puzzle) else 1)):
         return [], f"cell {full[0]} takes several letters, and no light crosses a row of this page to show it"
-    return [{"x": x, "y": y, "empty": True} for (x, y), part in sorted(laid, key=lambda at: at[0][::-1]) if not part], None
+    return [{"x": x, "y": y, **({"holds": part} if part else {"empty": True})}
+            for (x, y), part in sorted(laid, key=lambda at: at[0][::-1]) if len(part) != 1], None
 
 
 def worked_out(puzzle, laid_in, defined=None, wholes=None):
@@ -270,7 +280,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     (Listener 4291, LACK across B): the fill cuts an answer where it likes, and a wrong one that is too long
     can be cut to agree everywhere else."""
     grants = granted(puzzle)
-    if not grants or puzzle.get(KEY):
+    if not fill_finds(puzzle) or puzzle.get(KEY):
         return [], None
     entries = puzzle["entries"]
     if "openGrid" in puzzle:

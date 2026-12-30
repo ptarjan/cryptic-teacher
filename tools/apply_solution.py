@@ -1730,8 +1730,8 @@ def loose_fill(puzzle, fill):
             entry["clue"] = {"lines": list(named) if isinstance(named, list) else [named]}
             held["clue"] = dict(entry["clue"])
         held["solution"] = as_held(puzzle, given.get("answer") or "") or None
-        if held["solution"] and "openGrid" in puzzle and full_squares.KEY in puzzle:
-            held.update(with_split(puzzle, held, given["answer"]))      # a row with squares left empty
+        if held["solution"] and "openGrid" in puzzle and full_squares.fill_finds(puzzle):      # a row with squares left empty
+            held.update(with_split({**puzzle, full_squares.KEY: puzzle.get(full_squares.KEY) or []}, held, given["answer"]))
         if given.get("from"):
             held["alteration"] = {"from": given["from"]}
     if odd := [entry_id(e) for e in puzzle["entries"] if any(type(k) is not int for k in e["clue"].get("lines") or [])]:
@@ -1753,12 +1753,17 @@ def loose_fill(puzzle, fill):
         item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
     if "openGrid" in puzzle and not open_grid.way_of(puzzle) and (way := open_grid.proved_way(filled)):
         puzzle["openGrid"], filled["openGrid"] = {"way": way}, {"way": way}
-    if "openGrid" in puzzle and not open_grid.way_of(puzzle):
+    if "openGrid" in puzzle and open_grid.way_of(puzzle) in open_grid.STATED:
+        for cid, item in (*groups.off_grid(puzzle), *groups.off_grid(filled)):
+            if isinstance(given := fill.get(cid), dict) and given.get("path"):
+                item["path"] = given["path"]
+    if "openGrid" in puzzle and open_grid.way_of(puzzle) in open_grid.STATED \
+            and not any("path" in item for _, item in groups.off_grid(filled)):
         # Nothing holds these lines to the grid's letters, so the letters are the paper's own.
         printed = provenance.printed_answers(puzzle)
         if any(entry_id(e) not in printed for e in puzzle["entries"]):
-            return puzzle, ["openGrid with no `way`: no answer can be checked against the grid, so its letters are "
-                            "filed only from the printed solution"]
+            return puzzle, ['no line has its "path" (the squares it runs through), so no answer can be checked against the '
+                            "grid: give each line's, or file the printed solution"]
     judged = copy.deepcopy(puzzle)
     for e in judged["entries"]:
         lines = e["clue"].get("lines") or []

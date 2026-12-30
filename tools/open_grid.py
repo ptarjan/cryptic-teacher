@@ -4,15 +4,26 @@ clue, and every clue is a line of `offGrid` that no entry names. `way`, where th
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
 or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482). On a `value` one
-an answer goes in as the one letter its numbers work out to (value_letter)."""
+an answer goes in as the one letter its numbers work out to (value_letter).
+
+On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
+fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
+that two lines share against the choices made."""
 import re
+from collections import Counter
+from math import log2
 
 from full_squares import parts
 from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "stairs", "touching", "plain", "either", "value")
+WAYS = ("straight", "stairs", "touching", "plain", "either", "value", "quadrangle", "reflect", "snooker", "split", "points", "path")
+#: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
+#: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
+STATED = (None, "path", "points")
+#: The ways whose fill must prove itself by its crossings (unproved), and leaves empty the squares no line runs through.
+CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs")
@@ -143,6 +154,234 @@ def starts(puzzle):
             for _, item in off_grid(puzzle)}
 
 
+def moved(at, by):
+    return at[0] + by[0], at[1] + by[1]
+
+
+def inside(at, size):
+    return 0 <= at[0] < size[0] and 0 <= at[1] < size[1]
+
+
+def rebounds(at, by, n, size):
+    """The runs of `n` squares from `at` by the step `by`, turning 90 degrees, to whichever side stays in the grid, where
+    an edge stops them. A diagonal one that runs into a corner ends there."""
+    if n == 1:
+        yield [at]
+        return
+    turned = [by] if inside(moved(at, by), size) else [(-by[1], by[0]), (by[1], -by[0])]
+    for on in turned:
+        if inside(moved(at, on), size):
+            yield from ([at, *rest] for rest in rebounds(moved(at, on), on, n - 1, size))
+
+
+def reflected(at, by, n, size):
+    """The `n` squares from `at` by the step `by`, back along the same line from an edge, whose square is used twice."""
+    run = [at]
+    while len(run) < n:
+        if inside(moved(at, by), size):
+            at = moved(at, by)
+        else:
+            by = (-by[0], -by[1])
+        run.append(at)
+    return run
+
+
+def pockets(puzzle):
+    """The six squares of a `snooker` page that hold the last two letters of the shot that ends there: the corners and
+    the middles of the long sides."""
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    return {(x, y) for x in (0, cols - 1) for y in (0, rows // 2, rows - 1)} if way_of(puzzle) == "snooker" else set()
+
+
+def split_layings(at, answer, apart, size):
+    """`answer` cut in two parts of two letters or more, `apart` letters different in length, one across and one down, that
+    share the letter of the square `at`."""
+    for cut in range(2, len(answer) - 1):
+        if abs(len(answer) - 2 * cut) != apart:
+            continue
+        for across, down in ((answer[:cut], answer[cut:]), (answer[cut:], answer[:cut])):
+            for i, j in ((i, j) for i, a in enumerate(across) for j, d in enumerate(down) if a == d):
+                laid = {**{(at[0] + k - i, at[1]): ch for k, ch in enumerate(across)},
+                        **{(at[0], at[1] + k - j): ch for k, ch in enumerate(down)}}
+                if all(inside(sq, size) for sq in laid):
+                    yield laid
+
+
+def layings(puzzle, item, at):
+    """Every way the page's rule lets the line `item` lie from its number's square `at`, each {square: its letters there}.
+    `quadrangle` (Listener 1124): an odd number's letters go in every other square along a row or column, an even one's
+    diagonally, off the walls. `reflect` (3584): a straight line, back over itself from an edge, the later letter staying.
+    `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in a pocket it ends in.
+    `split` (2568): split_layings."""
+    way, answer, size = way_of(puzzle), item["solution"], (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    if way == "split":
+        return unique(split_layings(at, answer, int(item["clue"]["enumeration"]), size))
+    if way == "reflect":
+        runs = [reflected(at, by, len(answer), size) for by in STEPS]
+        return unique(dict(zip(run, answer)) for run in runs if len(set(run)) > 1)
+    if way == "quadrangle" and int(re.match(r"\d+", item["label"])[0]) % 2:
+        runs = [[(at[0] + 2 * k * dx, at[1] + 2 * k * dy) for k in range(len(answer))] for dx, dy in STEPS if not dx * dy]
+        return unique(dict(zip(run, answer)) for run in runs if inside(run[-1], size))
+    steps = [by for by in STEPS if (way == "snooker" or by[0] * by[1]) and inside(moved(at, by), size)]
+    out = [dict(zip(run, answer)) for by in steps for run in rebounds(at, by, len(answer), size) if agrees(run, answer)]
+    if way == "snooker":
+        out += [{**dict(zip(run, answer)), run[-1]: answer[-2:]} for by in steps
+                for run in rebounds(at, by, len(answer) - 1, size) if run[-1] in pockets(puzzle) and agrees(run, answer)]
+    return unique(out)
+
+
+def unique(laid):
+    out = []
+    for one in laid:
+        if one not in out:
+            out.append(one)
+    return out
+
+
+def agrees(run, answer):
+    """Whether a square that `run` passes twice gets one letter."""
+    return len(set(run)) == len(set(zip(run, answer)))
+
+
+def stated_path(puzzle, item, at):
+    """(the squares of the line `item` as its `path` states them, the letters it enters there, None), or why they do not
+    stand. `points` (Listener 1992): the answer's own N, E, S and W are its directions and are not entered, and the clue
+    counts the squares."""
+    way, size, word = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), item["solution"]
+    run = [tuple(map(int, square.split(","))) for square in item.get("path", "").split()]
+    if way == "points":
+        word = re.sub("[NESW]", "", word)
+        if len(word) != int(item["clue"]["enumeration"]):
+            return run, word, f"enters {len(word)} letters, its clue counts {item['clue']['enumeration']} squares"
+    if len(run) != len(word) or not all(inside(sq, size) for sq in run):
+        return run, word, f"its path has {len(run)} squares of the grid for the {len(word)} letters it enters"
+    if at not in (run if way is None else run[:1]):
+        return run, word, f"its path does not {'pass' if way is None else 'start at'} its number, {at[0]},{at[1]}"
+    if not agrees(run, word):
+        return run, word, "its path puts two letters in one square"
+    if way == "points" and (off := [b for a, b in zip(run, run[1:]) if step(a, b, size) not in pointed(item["solution"])]):
+        return run, word, f"no direction in it leads to {off[0][0]},{off[0][1]}"
+    return run, word, None
+
+
+def pointed(answer):
+    """The steps the points of the compass in `answer` make, one or two together (S and E: south, east, south-east)."""
+    return [by for by in STEPS if {" SN"[by[1]], " EW"[by[0]]} - {" "} <= set(answer)]
+
+
+def step(a, b, size):
+    """The step from square `a` to `b`, the shorter way round where that is over an edge."""
+    return tuple((v - u + n // 2) % n - n // 2 for u, v, n in zip(a, b, size))
+
+
+#: Two letters of English answers agree by chance about once in 15 (the sum of the squares of their shares): what a letter
+#: that two lines both put in a square is worth, in bits.
+AGREE = log2(15)
+#: How far a fill's shared letters must outweigh its choices, in bits: a chance of one in a million.
+SURE = 20
+
+#: What a stated path's next step may follow from, in a page's method: the step before it, that and the edges its square is
+#: on, or the letter just entered.
+METHODS = (lambda was, edges, letter: was, lambda was, edges, letter: (was, edges), lambda was, edges, letter: letter)
+
+
+def price(line, seen, method, size):
+    """The bits it takes to tell the path of `line` (run, letters, number's square) to one who knows the steps `seen`, a
+    Counter it adds these to: [where on it the number is, its first step, each further one]. A step the lines before took
+    in the same place costs next to nothing, a new one 4 bits, one to a square that does not touch about 9."""
+    run, word, at = line
+    bits, was = [], None
+
+    def tell(place, said, share):
+        bits.append(-log2((seen[place, said] + share) / (seen[place] + 1)))
+        seen.update([(place, said), place])
+    place = run.index(at)
+    tell("number", "end" if place and place == len(run) - 1 else place, 1 / 18)
+    for a, b, letter in zip(run, run[1:], word):
+        by = step(a, b, size)
+        edges = tuple((v == 0) - (v == n - 1) for v, n in zip(a, size))
+        said = "on" if by == was else by
+        tell("first" if was is None else method(was, edges, letter), said,
+             1 / 18 if said == "on" or by in STEPS else 1 / (2 * size[0] * size[1]))
+        was = by
+    return bits
+
+
+def path_choices(lines, size):
+    """(the bits all the stated paths of `lines` cost, what each line's own bends cost), by the method that tells them
+    shortest. All: one after another, each told what those before did. Each line's own: told what every other does, less
+    its first step, which each line has to choose."""
+    def told(method):
+        seen = Counter()
+        return sum(sum(price(line, seen, method, size)) for line in lines), seen, method
+    total, seen, method = min(map(told, METHODS), key=lambda t: t[0])
+    own = []
+    for line in lines:
+        mine = Counter()
+        price(line, mine, method, size)
+        first, *rest = price(line, seen - mine, method, size)
+        own.append(first + sum(rest[1:]))
+    return total, own
+
+
+def unproved(names, laid, total, own):
+    """Why the lines `names` that lie in the squares `laid` do not prove the fill, []: they do. Each square that a further
+    line runs through is a letter that had to agree, by chance one time in 15. A fill proves itself when those outweigh, by
+    SURE, the bits `total` of choice that laying the lines took, and no line rests on its own choice: each shares more
+    letters than its `own` bits explain, so at least one. A fill that bends its lines to suit itself fails: each bend no
+    other line makes costs 4 bits or more, and a shared letter is worth 3.9, where only some letters are shared."""
+    uses = Counter(sq for squares in laid for sq in squares)
+    out = [f"openGrid: {name} crosses other lines at {shared} of its squares, too few to check where it was laid"
+           for name, squares, bits in zip(names, laid, own)
+           if AGREE * (shared := sum(uses[sq] > 1 for sq in squares)) <= bits]
+    agreed = uses.total() - len(uses)
+    if AGREE * agreed < total + SURE:
+        out.append(f"openGrid: the lines agree at {agreed} crossings, worth {AGREE * agreed:.0f} bits, too few to prove a fill "
+                   f"whose paths took {total:.0f} bits of choice: a wrong answer, or paths that follow no one method")
+    return out
+
+
+def crossed_faults(puzzle, letters):
+    """What is wrong with the solved lines of a CROSSED page over the grid's `letters` {square: what it holds, "" empty}."""
+    lines, start = [item for _, item in off_grid(puzzle)], starts(puzzle)
+    if not all(item.get("solution") for item in lines):
+        return []       # said of the lines (puzzle_integrity.loose_faults)
+    way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    stated, holes = way in STATED, pockets(puzzle)
+    if stated and not any("path" in item for item in lines):
+        return []       # the paper's own solution: apply_solution.loose_fill takes no other without paths
+    names = [f"{item['label']} {item['solution']}" for item in lines]
+    out, laid, told, own, run_through = [], [], [], [], set()
+    for name, item in zip(names, lines):
+        at = start[item["label"]][0]
+        if stated:
+            run, word, why = stated_path(puzzle, item, at)
+            fits = [] if why else [dict(zip(run, word))]
+            told.append((run, word, at))
+            own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
+        else:
+            fits, why = layings(puzzle, item, at), None
+            own.append(log2(max(len(fits), 1)))
+        # The cue ball of a shot may stand in a pocket that another shot ends in: it is one of the two letters there.
+        fits = [one for one in fits if all(letters.get(sq) == ch or sq == at and at in holes and ch in letters.get(sq, "")
+                                           for sq, ch in one.items())]
+        if not fits:
+            out.append(f"openGrid: {name}: {why or 'does not read from its number in the grid as the page lays it'}")
+        laid += fits[:1]
+        run_through |= {sq for one in fits for sq in one}
+    if out:
+        return out
+    uses = Counter(sq for one in laid for sq in one)
+    if bare := sorted(sq for sq, ch in letters.items() if ch and sq not in run_through):
+        out.append(f"openGrid: no line runs through these squares, so leave them empty: {bare[:5]}")
+    if way == "points" and (thin := sorted(sq for sq in letters if uses[sq] < 2)):
+        out.append(f"openGrid: the page uses every square at least twice, and the lines do not use these so: {thin[:5]}")
+    if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
+        out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
+    total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
+    return out + unproved(names, laid, total, own)
+
+
 def proved_way(puzzle):
     """The way of a solved `openGrid` that says none: the one of PROVABLE by which every line reads from its number, where
     the lines cross as much as once each. None where no way fits, both do, a letter or an answer is missing, or the lines
@@ -176,11 +415,15 @@ def faults(puzzle):
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
-    if way and (lost := [label for label, squares in start.items() if len(squares) != 1]):
+    if way not in STATED and any("path" in item for _, item in off_grid(puzzle)):
+        out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
+    if (lost := [label for label, squares in start.items() if len(squares) != 1]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
-    if out or not way or not all(e.get("solution") for e in entries):
+    if out or not all(e.get("solution") for e in entries):
         return out
-    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), e["solution"])}
+    letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
+    if way in CROSSED:
+        return crossed_faults(puzzle, letters)
     if way == "value":
         return [f"openGrid: {item['label']}: {item['solution']} works out to {value_letter(item['solution'])}, and its "
                 f"square holds {letters.get(start[item['label']][0])}" for _, item in off_grid(puzzle)

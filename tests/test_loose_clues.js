@@ -80,6 +80,11 @@ main(async () => {
   const both = boxes(row("3-offgrid"))[0];
   check(/8, then 4/.test(both.placeholder) && both.maxLength === 12, "the box asks for the longer answer first: " + both.placeholder);
 
+  // A line whose number counts no letters (openGrid split: how far its two parts differ in length): the box takes any answer.
+  open({ ...unsolved, openGrid: { way: "split" } });
+  const uncounted = boxes(row("1-offgrid"))[0];
+  check(uncounted.maxLength === 30, "the box has room for more: " + uncounted.maxLength);
+
   // A numerical's sums, tied to no light. open.js sets the phone's digit keypad off the same flag (`numeric`).
   open({ ...FIXTURE, numeric: true, entries: FIXTURE.entries.map((e) => ({ ...e, solution: "12345", clue: { lines: [] } })),
          offGrid: [{ label: "1", noAnswer: true, clue: { text: "(D, M, q')" } }] });

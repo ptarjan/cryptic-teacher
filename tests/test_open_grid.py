@@ -2,6 +2,7 @@
 """A grid whose answers run a way the solver finds (`openGrid`), and a chain whose words' squares the page leaves open: the
 made-up 4x4 page files, and one change breaks each check."""
 import copy
+import random
 
 import _path  # puts tools/ on sys.path
 import apply_solution
@@ -113,7 +114,10 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     assert "-offgrid" in said and "reads across or down" in said and "two strokes" not in said and "No line named" not in said
     empty = {**blank("plain", None), "preambleGrants": [{"grants": ["fullSquares"], "words": "Leave some"}]}
     assert "two strokes" in "\n".join(solve_packet.line_lines(empty))
-    assert set(solve_packet.OPEN_WAYS) == set(open_grid.WAYS)
+    assert set(solve_packet.OPEN_WAYS) == {*open_grid.WAYS, None}
+    for way in (*open_grid.WAYS, None):
+        said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
+        assert ('"path"' in said) == (way in open_grid.STATED) and ("must cross another" in said) == (way in open_grid.CROSSED)
 
 
 def stairs(way, rows=("CATX", "XROE", "XXWS")):
@@ -146,6 +150,140 @@ def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
     assert open_grid.faults(p) == []
     p["entries"][0]["solution"] = "M"
     assert open_grid.faults(p) == ["openGrid: 1: PUSHCARTFIVE works out to L, and its square holds M"]
+
+
+SQUARE = ("ABCDF", "GHIJK", "LMOPQ", "RTUVX", "YZABC")      # five squares each way, hardly a letter twice
+
+
+def traced(way, lines, rows=SQUARE):
+    """A solved page whose squares are numbered in reading order from 1, and a line for each of `lines`, a path of squares
+    and what its answer has after the letters there."""
+    cols = len(rows[0])
+    return {"dimensions": {"cols": cols, "rows": len(rows)}, "lightPaths": "line", "openGrid": {"way": way} if way else True,
+            "looseClues": True, "squareLabels": [[str(y * cols + x + 1) for x in range(cols)] for y in range(len(rows))],
+            "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["." * cols] * len(rows)), rows)],
+            "offGrid": [{"label": str(run[0][1] * cols + run[0][0] + 1), "clue": {"text": "A clue", "enumeration": str(len(run))},
+                         "solution": "".join(rows[y][x] for x, y in run) + more,
+                         **({"path": " ".join(f"{x},{y}" for x, y in run)} if way in open_grid.STATED else {})}
+                        for run, more in lines]}
+
+
+def lattice(at=range(5)):
+    """Each row and column of SQUARE in `at`, read from either end."""
+    runs = [run for k in at for run in ([(x, k) for x in range(5)], [(k, y) for y in range(5)])]
+    return [(run, "") for one in runs for run in (one, one[::-1])]
+
+
+def test_stated_paths_stand_when_they_follow_one_method_and_cross():
+    for way in ("path", None):
+        assert open_grid.faults(traced(way, lattice())) == []
+    p = traced("path", lattice())
+    p["offGrid"][0]["path"] = "0,0 1,0 2,0 3,0 3,1"                    # a wrong path
+    assert open_grid.faults(p) == ["openGrid: 1 ABCDF: does not read from its number in the grid as the page lays it"]
+    p = traced("path", lattice())
+    p["entries"][2]["solution"] = "LMXPQ"                              # a wrong letter, where four lines cross
+    assert len(open_grid.faults(p)) == 4
+    p = traced("path", lattice())
+    p["offGrid"][0]["path"] = "0,1 1,0 2,0 3,0 4,0"
+    assert "does not start at its number, 0,0" in open_grid.faults(p)[0]
+    p["offGrid"][0]["path"] = "0,0 1,0"
+    assert "2 squares of the grid for the 5 letters" in open_grid.faults(p)[0]
+    rows_only = traced("path", [line for line in lattice() if line[0][0][1] == line[0][1][1]][::2])
+    assert "too few" in open_grid.faults(rows_only)[0]                 # nothing crosses
+    back = traced(None, lattice())
+    back["offGrid"][0].update(solution="FDCBA", path="4,0 3,0 2,0 1,0 0,0")     # ends at its number
+    assert open_grid.faults(back) == []
+    back["openGrid"] = {"way": "path"}
+    assert "does not start" in open_grid.faults(back)[0]
+
+
+def test_paths_bent_to_suit_the_fill_prove_nothing():
+    rng = random.Random(4)
+
+    def wander():
+        run = [(rng.randrange(5), rng.randrange(5))]
+        while len(run) < 5:
+            near = [at for by in open_grid.STEPS if open_grid.inside(at := open_grid.moved(run[-1], by), (5, 5))]
+            run.append(rng.choice(near))
+        return run, ""
+    bent = traced("path", [wander() for _ in range(20)])                # as many letters as the lattice, all agreeing
+    assert "follow no one method" in open_grid.faults(bent)[-1]
+    one = traced("path", [*lattice(), ([(0, 0), (1, 1), (1, 0), (2, 1), (1, 2)], "")])
+    assert open_grid.faults(one) == []                                  # every letter of it is on two other lines
+    # Four steps no other line takes, in a line that shares one square: its own choice, not a check.
+    p = traced("path", [*lattice((2, 4)), ([(2, 2), (1, 1), (0, 0), (1, 0), (0, 1)], "")])
+    assert any("13 OHABG crosses other lines at 1 of its squares" in why for why in open_grid.faults(p))
+
+
+def test_squares_no_line_runs_through_are_left_empty():
+    p = traced("path", lattice((0, 2, 4)))
+    assert "leave them empty: [(1, 1), (1, 3), (3, 1), (3, 3)]" in open_grid.faults(p)[0]
+    fill = {f"{k}-offgrid": {"answer": item.pop("solution"), "definition": "A clue", "path": item.pop("path")}
+            for k, item in enumerate(p["offGrid"], 1)}
+    for e, row in zip(p["entries"], ("ABCDF", "G//I//K", "LMOPQ", "R//U//X", "YZABC")):
+        fill[f"{e['number']}-across"] = {"answer": row}
+        del e["solution"]
+    bare = copy.deepcopy(fill)
+    _, why = apply_solution.loose_fill(p, fill)
+    assert why == [] and p["offGrid"][0]["path"] == "0,0 1,0 2,0 3,0 4,0"
+    squares, why = apply_solution.find_squares(p, apply_solution.split_fill(fill)[0], {})
+    assert [(s["x"], s["y"]) for s in squares if s["empty"]] == [(1, 1), (3, 1), (1, 3), (3, 3)] and not why
+    for item in p["offGrid"]:
+        del item["path"]
+    for given in bare.values():
+        given.pop("path", None)
+    assert "give each line's" in apply_solution.loose_fill(p, bare)[1][0]
+
+
+def test_a_points_answer_is_its_own_directions():
+    rows = ("ABCD", "FGHI", "JKLM", "OPQR")
+    lines = [([(x, y), ((x + dx) % 4, (y + dy) % 4)], more) for x in range(4) for y in range(4)
+             for dx, dy, more in ((1, 0, "E"), (0, 1, "S"))]
+    p = traced("points", lines, rows)
+    assert open_grid.faults(p) == [] and p["offGrid"][0]["solution"] == "ABE"
+    assert puzzle_integrity.loose_faults(p) == [] == apply_solution.check_off_grid(
+        p, {f"{k}-offgrid": item["solution"] for k, item in enumerate(p["offGrid"], 1)})
+    p["offGrid"][0]["solution"] = "ABW"
+    assert "no direction in it leads to 1,0" in open_grid.faults(p)[0]
+    thin = traced("points", [line for line in lines if line[1] == "E"][1:], rows)
+    assert any("at least twice" in why for why in open_grid.faults(thin))
+
+
+def laid(way, answer, at, size, label="2", count="0"):
+    p = {"openGrid": {"way": way}, "dimensions": {"cols": size[0], "rows": size[1]}}
+    return open_grid.layings(p, {"label": label, "solution": answer, "clue": {"enumeration": count}}, at)
+
+
+def test_each_page_with_a_rule_is_held_to_it():
+    assert laid("quadrangle", "CAT", (0, 0), (5, 5), "1") == [{(0, 0): "C", (2, 0): "A", (4, 0): "T"},
+                                                             {(0, 0): "C", (0, 2): "A", (0, 4): "T"}]
+    assert laid("quadrangle", "CAT", (3, 0), (5, 5)) == [{(3, 0): "C", (2, 1): "A", (1, 2): "T"},
+                                                        {(3, 0): "C", (4, 1): "A", (3, 2): "T"}]     # off the wall
+    assert {(2, 0): "D", (3, 0): "C", (1, 0): "E"} in laid("reflect", "ABCDE", (2, 0), (4, 1))
+    shots = laid("snooker", "SHOT", (1, 2), (5, 9))
+    assert {(1, 2): "S", (0, 1): "H", (1, 0): "O", (2, 1): "T"} in shots             # two cushions
+    assert {(1, 2): "S", (1, 1): "H", (1, 0): "O", (0, 0): "T"} in shots             # straight at one, and along it
+    assert {(2, 2): "P", (1, 1): "O", (0, 0): "TS"} in laid("snooker", "POTS", (2, 2), (5, 9))
+    assert laid("snooker", "POTS", (2, 3), (5, 9)).count({(2, 3): "P", (3, 2): "O", (4, 1): "TS"}) == 0       # no pocket there
+    assert laid("split", "STOAT", (1, 1), (5, 5), count="1") == [
+        {(0, 1): "S", (1, 1): "T", (2, 1): "O", (1, 0): "A"}, {(0, 1): "A", (1, 1): "T", (1, 0): "S", (1, 2): "O"}]
+    assert laid("split", "STOAT", (1, 1), (5, 5), count="3") == []
+
+
+def test_a_ricocheting_fill_proves_itself_and_a_wrong_one_does_not():
+    def fold(v):
+        return v if v < 5 else 8 - v
+    lines = []
+    for y in range(5):
+        for x in range(5):
+            odd = (y * 5 + x + 1) % 2
+            lines.append(([(x, y), (x + 2 if x < 3 else x - 2, y)] if odd else [(fold(x + k), fold(y + k)) for k in range(3)], ""))
+    p = traced("quadrangle", lines)
+    assert open_grid.faults(p) == []
+    p["offGrid"][1]["solution"] = "BIX"
+    assert open_grid.faults(p) == ["openGrid: 2 BIX: does not read from its number in the grid as the page lays it"]
+    p = traced("quadrangle", lines[:4])
+    assert any("too few" in why for why in open_grid.faults(p))
 
 
 def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():

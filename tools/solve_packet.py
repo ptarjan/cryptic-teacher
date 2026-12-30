@@ -81,7 +81,32 @@ OPEN_WAYS = {
     "either": "Each answer reads across or down.",
     "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
              "square of the line's number.",
+    "quadrangle": "An odd number's answer starts in its square and goes on in every other square, straight left, right, up "
+                  "or down, not past an edge. An even number's goes diagonally from square to square, and off a wall at 90 "
+                  "degrees.",
+    "reflect": "Each answer starts in the square of its number and goes straight in one of the 8 directions; from the edge it "
+               "comes back along the same line, its next letter replacing the one in the edge square, and so on. The rows give "
+               "the letters that stay.",
+    "snooker": "Each answer starts in the square of its number and goes straight or diagonally from square to square, and off "
+               "an edge at 90 degrees. Six end in a pocket (a corner, or the middle of a long side), whose square holds the "
+               "last two letters: give that row with strokes, a square between two: \"TE/A/B/...\".",
+    "split": "A line's answer is given whole. It is cut in two parts of two letters or more, which differ in length by the "
+             "number its clue prints; one part reads across and the other down, and they cross, on a letter both have, in the "
+             "square of the line's number.",
+    "points": "A line's answer is given whole. Its letters N, E, S and W are not entered: they are the directions it takes from "
+              "the square of its number, one or two together (S and E: south, east or south-east). The number its clue prints is "
+              "the squares it uses. Every square of the grid is used at least twice.",
+    "path": "Each answer starts in the square of its number; how it goes on is for you to find.",
+    None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
+#: What the fill of an `openGrid` whose lines state their own squares (open_grid.STATED) gives with each.
+GIVE_PATH = ('Beside each line\'s "answer" and "definition" give "path", the column and row of each square it enters a letter in, '
+             'from 0 at the top left, in the order of its letters: "1-offgrid": {"answer": "CAT", "definition": "Pet", "path": '
+             '"0,0 1,1 2,2"}. Write the fill as JSON. The check passes only paths that follow one method and cross often enough '
+             "to prove it: bends made to fit an answer are refused.")
+#: And of one whose lines must prove where they lie (open_grid.CROSSED).
+PROVE_PATHS = ("Every line must cross another, and every letter of a row must be on a line. A square no line runs through is "
+               "nothing between two strokes, a letter a square: \"A/B//C\".")
 
 
 def line_lines(puzzle):
@@ -92,7 +117,8 @@ def line_lines(puzzle):
     out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
-           + (f" {OPEN_WAYS[way]}" if (way := open_grid.way_of(puzzle)) else "")
+           + f" {OPEN_WAYS[way := open_grid.way_of(puzzle)]}"
+           + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               if full_squares.granted(puzzle) else "") + " The lines:"] if traced else [
            "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "

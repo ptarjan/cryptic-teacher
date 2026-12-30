@@ -144,8 +144,9 @@ import { refreshAll } from "./open.js";
   function offGridBox(e) {
     const box = document.createElement("input");
     box.className = "offgrid-answer";
-    // A clue printed with no count keeps its length to itself.
-    const counted = !S.P.looseClues || !!e.clue.enumeration;
+    // A clue printed with no count keeps its length to itself, as does one whose number counts something else
+    // (tools/groups.py UNCOUNTED).
+    const counted = !S.P.looseClues || !!e.clue.enumeration && !["split", "points"].includes((S.P.openGrid || {}).way);
     box.maxLength = counted ? e.length : UNCOUNTED_MAX;
     box.size = counted ? e.length : 8;
     if (S.P.numeric) box.setAttribute("inputmode", "numeric");

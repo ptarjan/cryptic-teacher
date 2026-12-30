@@ -343,12 +343,19 @@ def line_name(puzzle, k):
     return f"clue under {number} {way.title()}"
 
 
+#: The `openGrid` ways (tools/open_grid.py, which holds the lines to it) whose clues print something other than their
+#: answer's letters: the difference of its two parts, the squares it uses.
+UNCOUNTED = ("split", "points")
+
+
 def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where the
     paper misprints it (source_rows.PRINTED_COUNT_WRONG). A line that says it has several `answers` and prints one count
     is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198)."""
     import enumeration
     from source_rows import printed_count_wrong
+    if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"]["way"] in UNCOUNTED:
+        return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
     said = item["clue"].get("enumeration")
