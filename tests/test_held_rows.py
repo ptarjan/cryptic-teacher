@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import file_archive_org_puzzles as f
 import puzzle_paths
 import row_cache
-from _check import check, fails
+from _check import want_got_expected as check, fails
 
 tmp = Path(tempfile.mkdtemp()).resolve()
 row_cache.STORE = tmp / "rows.sqlite"

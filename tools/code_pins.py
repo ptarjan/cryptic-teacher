@@ -635,6 +635,9 @@ STANDS = {
     # file. So no read or join changes. The keys named are those the results stand under.
     "12401d86bc2c66af": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
     "ca056a63c1ec96f8": "f6f79eb42c00968b",  # file_gale_listener's join_key
+    # held_files keeps a puzzle file's entry by its git blob (file_archive_org_puzzles.held_rows): where it is kept, never
+    # what it is. So no read or join changes. The key named is that of master before the edit.
+    "5a9996e93bdb32e3": "61ec272c1ca80705",  # the readKey: laptop_ocr.read_key, warm_first
 }
 
 

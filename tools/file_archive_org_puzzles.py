@@ -197,7 +197,6 @@ import file_trove_puzzles as ftp
 import clue_preamble
 import answer_waits
 import ocr_clues
-import row_cache
 import provenance
 import puzzle_schema
 import punctuation
@@ -9064,6 +9063,7 @@ def held_entry(path):
 
 def held_stored(paths):
     """[held_entry(p)] off row_cache, parsing only the blobs no checkout has had parsed."""
+    import row_cache  # lazy: a fetch unit imports this file, and must not load code_reach with it
     listed = row_cache.vouched(paths)
     if listed is None:
         return [held_entry(p) for p in paths]
@@ -21724,6 +21724,7 @@ def scan_keys(opaque, texts=None):
     else:
         found = paper_names()
     papers, left = dict(found[0]), tuple(sorted([*dict(found[0]).values(), *found[1]]))
+    left += ("file_archive_org_puzzles.held_stored",)  # where held_entry's answers are kept, never what they are
     shared = code_reach.key(me, SCAN_ROOTS, texts, opaque=opaque + left)
     out = {}
     for name in sorted(papers):
@@ -22659,7 +22660,8 @@ def prize_rescan(paper, key, rel):
                         _WINNERS_NUMBER_FIX["gale"][2], _WINNERS_1996_FIX["gale"][2],
                         _SUNDAY_WEEKLY_FIX["gale"][2], _FT_SMALL_FIX["gale"][2], _SUNTEL_BARE_FIX["gale"][2],
                         _PLANES_FIX["gale"][2], _GRIDS_CLOSE_FIX["gale"][2], _TESS_WIDE_FIX["gale"][2],
-                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2], _SPLIT_FIX["gale"][2])
+                        _GREY_PLANE_FIX["gale"][2], _TESS_BAND_FIX["gale"][2], _SPLIT_FIX["gale"][2],
+                        _HELD_ROWS_FIX["gale"][2])
             and BAND_RESCAN[0] <= day <= BAND_RESCAN[1])
 
 
@@ -22867,6 +22869,31 @@ _SPLIT_FIX = {
     "times1930": ("639b41ee67f5bc6b", "ee87944947cd2c3b", "e76352966001b930"),
 }
 for _paper, _pins in _SPLIT_FIX.items():
+    for _keys in CORPUS_KEYS.values():
+        if _keys.get(_paper) == _pins[0]:
+            _keys[_paper] = _pins[2]
+    CORPUS_KEYS.update({old: {_paper: _pins[2]} for old in _pins[:2]})
+#: {paper key: (scan_key, sized_scan_key, scan_key after)} before held_files took what it keeps of a puzzle file off row_cache
+#: by the file's git blob (held_rows): where an entry is kept, never what it is, so the scans under the old keys stand. The
+#: cache itself (held_stored) is left out of every paper's key from here on (scan_keys).
+_HELD_ROWS_FIX = {
+    "ft": ("49deb38e3d91cf8f", "4a691e03fe6d9a12", "9d2bb9a2402cdec1"),
+    "gale": ("41174f87f35973b7", "90df23122d221090", "d7e8713dcd877488"),
+    "galeft": ("39d73bc2e88c8463", "9bb003914e4607c7", "5cdea6dc315c868f"),
+    "galeindependent": ("c188b59ceec063d5", "0eeedc7c6ae7f790", "a984a5319ca8cfcf"),
+    "galeindyprize": ("261549680d050728", "5867d9787e73d320", "bb91900050a2063f"),
+    "galeindysunday": ("2bea4d75d095f947", "640e5d92f4a71a41", "0b6f569a2167307f"),
+    "galesundaytelegraph": ("21c88b1d970c78f3", "5ae65a5508392496", "db6e529edfd96337"),
+    "galesundaytimes": ("a1513f627daffff4", "f71f0670e606b9bd", "78fd12e21193268d"),
+    "galetelegraph": ("03a8946d1ac9d447", "957ce5b74a50e6ff", "056b9655f2abda02"),
+    "galetls": ("6804fa5939466265", "c7ad9a2659152e5e", "8656fa6cb5803860"),
+    "guardian": ("939723cc78f6dae7", "d1460aab146989d3", "e4f963c942fde2b1"),
+    "nationmag": ("41f5cecf9a9d88cd", "48d331d03f0e5abc", "f5ab457fd2069818"),
+    "telegraph": ("600bb2667d01824c", "bcdb3fb727e7e2a4", "c31a3b94a741fd0b"),
+    "times": ("dba2fc50b4474380", "f4ab9afac27097c3", "7b414a4ea6c7af37"),
+    "times1930": ("e76352966001b930", "1402437c7f3fca7b", "2053e076027cd81f"),
+}
+for _paper, _pins in _HELD_ROWS_FIX.items():
     for _keys in CORPUS_KEYS.values():
         if _keys.get(_paper) == _pins[0]:
             _keys[_paper] = _pins[2]
