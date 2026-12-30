@@ -2289,8 +2289,8 @@ def main():
 
     print(("all entries answered" if not unsolved else f"all entries answered but {', '.join(sorted(unsolved))}, left blank as not solved")
           + ", all lengths right, every crossing agrees"
-          + (f" but the {len(squares)} squares that take several letters, filed with it: "
-             + ", ".join(f"({s['x']}, {s['y']}) {s['holds']}" for s in squares) if squares else ""))
+          + (f" but the {len(squares)} squares that take several letters or none, filed with it: "
+             + ", ".join(f"({s['x']}, {s['y']}) {s.get('holds') or 'empty'}" for s in squares) if squares else ""))
     if new := sorted(set(aside) - set(stored)):
         print(f"{', '.join(new)}: a crossing contradicts the answer read off the scan, but your answerTypo changes "
               f"more letters than it can prove, so neither word is filed: the rest is, that light is left blank "

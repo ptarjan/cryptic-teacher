@@ -385,7 +385,8 @@ def line_lines(puzzle):
            + (f" {GIVE_SHAPES if way in ('pieces', 'jigsaw') else GIVE_PATH}" if way in open_grid.STATED else "")
            + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
-              if full_squares.granted(puzzle) else "")
+              + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)
+              if (grants := full_squares.granted(puzzle)) else "")
            + (f" {KEPT_LETTERS.format(kept=''.join(sorted(kept)))}" if (kept := kept_letters.stated(puzzle)) else "")
            + (f" {MARKED_SQUARE.format(number=number)}" if (number := preamble_grants.marked_number(puzzle)) else "")
            + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
