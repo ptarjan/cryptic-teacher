@@ -128,3 +128,7 @@ defaults). Each region sits between `<!-- NAME-START -->` and
   `build_knobs()` parses the defaults out of the shell scripts (`KNOB_FILES`).
 - To put a number in the prose, add it to the builder in
   `tools/build_readme.py`. A number typed by hand is never checked again.
+
+## A puzzle filed under the wrong number
+
+`python3 tools/renumber_puzzle.py OLD_ID NEW_ID [--date YYYY-MM-DD]` moves it by id with every list keyed by it. Commit each move on its own, the freed number first in a chain.

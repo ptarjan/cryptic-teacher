@@ -10173,7 +10173,7 @@ def twin_claim(n, day, held):
 ONE_DAY_ITEM = re.compile(r"Gale[A-Za-z]+(?:19|20)\d\dUKEnglish$")
 
 
-def issue_day(day, n, numbers, item=""):
+def issue_day(day, n, numbers, item="", anchor=None):
     """The date of No `n` in an edition dated `day` holding `numbers`: an item
     can bind the next days' papers too, so each number above the lowest is one
     issue later (six a week, none on Sunday), but only while `numbers` run
@@ -10182,9 +10182,17 @@ def issue_day(day, n, numbers, item=""):
     the edition's date. A Gale page (ONE_DAY_ITEM) binds one day only, so a
     lower number on it is always a stray: Monday 9 April 2001's page tells
     "The solution to Saturday's Prize Crossword 21,696 will appear next
-    Saturday" beside No 21,697, which had filed as Tuesday's."""
+    Saturday" beside No 21,697, which had filed as Tuesday's.
+
+    `anchor` is the number the filed neighbours say `day` itself has
+    (implied). When the item holds it and every number from it to `n`, `n`
+    counts from it, earlier issues too: the FT item of 17 August 1994 binds
+    No 8,534 of that day and No 8,533 of the 16th, which counting up from the
+    lowest had dated the 17th and 18th."""
     if ONE_DAY_ITEM.match(item or ""):
         return day
+    if anchor in numbers and abs(n - anchor) <= 6 and set(range(min(n, anchor), max(n, anchor) + 1)) <= set(numbers):
+        return issue_step(day, n - anchor)
     low = min(numbers)
     if n - low > 6 or not set(range(low, n + 1)) <= set(numbers):
         return day
@@ -10425,7 +10433,7 @@ def _filed_number(d, found, hit):
     else:
         day = issue_day(edition, n, [n] + [h["number"] for h in found["puzzles"]
                                            if h.get("leaf") != hit["leaf"] and held.get(h["number"], edition) >= edition],
-                        found.get("item"))
+                        found.get("item"), implied(edition, held))
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))

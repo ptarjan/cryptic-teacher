@@ -10712,6 +10712,12 @@ check("a Gale page is one day: Monday's prize notice (No 21,696) does not move N
       mon, f.issue_day(mon, 21697, [21697, 21696], "GaleTimes2001UKEnglish"))
 check("an archive.org item can still bind the next day's paper",
       datetime.date(2001, 4, 10), f.issue_day(mon, 21697, [21697, 21696], "NewsUK2001UKEnglish"))
+wed = datetime.date(1994, 8, 17)
+check("an item binding the day before's paper dates it back from the number its neighbours give its own day",
+      [datetime.date(1994, 8, 16), wed],
+      [f.issue_day(wed, n, [8534, 8533], anchor=f.implied(wed, {8532: datetime.date(1994, 8, 15),
+                                                               8536: datetime.date(1994, 8, 19)}))
+       for n in (8533, 8534)])
 
 check("why= names the lights an ask is for, blank or unsettled, with no space",
       "5d(blank),12a(unsettled)", f.why_lights({"12-across", "5-down"}, {"5-down"}))
