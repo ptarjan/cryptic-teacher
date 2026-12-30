@@ -389,28 +389,41 @@ def with_split(puzzle, entry, raw):
     return {**out, "split": "/".join(laid)} if any(len(p) != 1 for p in laid) else out
 
 
-def crossed_characters(puzzle, fill):
+def crossed_characters(puzzle, fill, froms=None):
     """The digits and symbols the fill's grid holds, when every one stands in a square that two answers both
     give it (check_fill refuses them if they differ): a slip is one answer's, so these are meant. Empty when
     any is given by one answer only, for a numerical, and for a digit without a preamble to explain it: a symbol
     needs none, as an answer is printed with its own ("ROMEO & JULIET" across "TOM COBLEY & ALL", Listener 532).
-    An answer whose letters alone fill its light holds none ("TWO-FOLD")."""
+    An answer whose letters alone fill its light holds none ("TWO-FOLD").
+    An unclued light the fill answers is a second answer too (Listener 4248: the 4468 across 4FLUSH, 4BYTWO, 6AINE and
+    UNDERW8). No clue proves it, so a figure it shares must stand for a number word in the clued answer (`froms`, entry id -> the
+    whole answer: FOURFLUSH)."""
+    import puzzle_integrity
     if puzzle.get("numeric") is True:
         return set()
-    held = {}
-    for entry in puzzle["entries"]:
-        raw = fill.get(entry_id(entry))
-        if raw is not None and len(normalise(raw)) != entry["length"]:
-            held[entry_id(entry)] = raw
+    held, lights = {}, dict(groups.unclued(puzzle))
+    for eid, entry in [*((entry_id(e), e) for e in puzzle["entries"]), *lights.items()]:
+        raw = fill.get(eid)
+        if raw is not None and len(normalise(raw)) != len(groups.cells(entry)):
+            held[eid] = raw
     letters = {eid: held.get(eid, normalise(raw)) for eid, raw in fill.items()}
     cells, _, _ = check_fill({**puzzle, "digits": True, "symbols": True}, letters)
-    special = set("0123456789") | set(SYMBOL_NAMES)
+    for uid, light in lights.items():
+        laid = normalise(held.get(uid) or "", digits=True, symbols=True)
+        for cell, ch in zip(groups.cells(light), laid) if len(laid) == len(groups.cells(light)) else ():
+            cells.setdefault(cell, {})[uid] = ch
+    figures = set("0123456789")
+    special = figures | set(SYMBOL_NAMES)
+    named = {eid for eid in held if puzzle_integrity.figures_named(
+        normalise((froms or {}).get(eid) or ""), normalise(held[eid], digits=True))}
     found = set()
     for eid, raw in held.items():
         if not special & set(str(raw)):
             continue
         mine = [occupants for occupants in cells.values() if eid in occupants and occupants[eid] in special]
         if not mine or any(len(o) < 2 or len(set(o.values())) > 1 for o in mine):
+            return set()
+        if any(o[eid] in figures and len(clued := o.keys() - lights.keys()) < 2 and not clued <= named for o in mine):
             return set()
         found |= {o[eid] for o in mine}
     return found if (puzzle.get("preamble") or "").strip() or found <= set(SYMBOL_NAMES) else set()
@@ -2222,7 +2235,7 @@ def main():
     # (the flag a run may not hand-edit), so the checks below read the grid with digits. So do crossings that
     # give every such character twice (crossed_characters), whatever the preamble's words.
     entered, _ = split_fill({eid: v for eid, v in fill.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
-    crossed = crossed_characters(puzzle, entered)
+    crossed = crossed_characters(puzzle, entered, given_froms)
     if (crossed & set("0123456789")
             or digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in entered.values())):
         puzzle["digits"] = True

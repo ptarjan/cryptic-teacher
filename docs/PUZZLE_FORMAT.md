@@ -220,7 +220,9 @@ A puzzle whose grid holds digits files `digits: true`: a themed one whose preamb
 no preamble whose answers are spelt with figures (127HOURS). Solutions may then hold 0-9 beside A-Z, every
 comparison of an answer or entry keeps them (`source_rows.held_letters`; the wordplay itself stays A-Z), and
 the app takes digit keys. It needs a solution with a digit; a preamble alone never waives the letters-only rule,
-so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A
+so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A fill sets the flag by itself where two
+answers that cross both give each figure, an unclued light being one of the two only where the figure stands for a number word of the
+clued answer's `from` (Listener 4248: an unclued 4468 across 4FLUSH, 4BYTWO, 6AINE and UNDERW8; `apply_solution.crossed_characters`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, whose clues are sums (`source_rows.number_clues`), or whose preamble plainly says every entry is a number (`source_rows.numbers_stated`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues or the preamble whichever reader files the puzzle. A numerical that neither shows needs it set by hand. Where the clues of a numerical lead to "words of the indicated length" (Listener 2987), its counts are those words' and no light's (`source_rows.words_counted`): the length check passes them over and the site prints "(clued words: 7)".
 

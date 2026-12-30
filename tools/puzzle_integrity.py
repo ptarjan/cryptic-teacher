@@ -2743,6 +2743,16 @@ def _number_names(n):
     return (_UNITS[n] if n < 20 else _TENS[n // 10 - 2] + (_UNITS[n % 10] if n % 10 else ""), *_POWERS.get(n, ()))
 
 
+def figures_named(before, after):
+    """Whether `after` is `before` with number words, and nothing else, written in figures (4FLUSH from FOURFLUSH, 6AINE from
+    SIXAINE): `_figured` without the 1 for I and 0 for O, which a misread letter gives as easily."""
+    def words(run):
+        whole = _number_names(int(run)) if len(run) < 3 and str(int(run)) == run else ()
+        return "(?:" + "|".join([*whole, "".join(f"(?:{'|'.join(_number_names(int(d)))})" for d in run)]) + ")"
+    return before.isalpha() and bool(re.search("[0-9]", after)) \
+        and bool(re.fullmatch(re.sub("[0-9]+", lambda m: words(m.group()), re.sub("[^A-Z0-9]", ".", after)), before))
+
+
 def _figured(as_letters):
     """The `symbol` op of a puzzle whose squares hold digits: a figure too stands where the number word it names stood
     (17HUNDER from SEVENTEENHUNDER), a run of figures being one number under 100 or several (1812 from
