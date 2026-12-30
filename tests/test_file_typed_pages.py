@@ -2757,6 +2757,10 @@ def test_a_typed_preamble_is_never_dropped():
     assert "clue lines" in typed.unfiled_preamble(verse, {"a": verse, "b": verse})
     rules = "Five kinds: 1. Sixes. Text. 2. Tour. Text. 3. Heads. Text. 4. Print. Text."
     assert typed.unfiled_preamble(rules, {"a": rules, "b": rules}) is None
+    sums = "The square of 2 less 3 is 61. The square of 0 is 1. The sum is 2. The rest make 13. No entry begins with 0."
+    assert typed.unfiled_preamble(sums, {"a": sums, "b": sums}) is None
+    both = "ACROSS 1. Text. 5. Text. 9. Text. 10. Text. DOWN 1. Text. 2. Text. 3. Text."
+    assert "clue lines" in typed.unfiled_preamble(both, {"a": both, "b": both})
 
 
 def test_lost_print_names_marks_lines_and_linked_partners():

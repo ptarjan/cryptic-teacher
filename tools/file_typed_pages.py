@@ -3673,12 +3673,22 @@ def squashed(text):
     return re.sub(r"[\W_]+", "", (text or "").lower())
 
 
+def longest_rise(numbers):
+    """The longest stretch of `numbers` that rises all the way: [61, 1, 2, 13] -> [1, 2, 13]."""
+    best, run = [], []
+    for n in numbers:
+        run = [*run, n] if run and n > run[-1] else [n]
+        best = max(best, run, key=len)
+    return best
+
+
 def unfiled_preamble(preamble, said, looked=()):
     """Why the typed preambles `said` ({reader: text}) may not be filed as `preamble`, or None. Every one typed is
     carried, or a closer look (`looked`: [text]) reads `preamble` too and so settles the difference."""
     said = without_notice(said)
-    numbered = [[int(n) for n in CLUE_LINE.findall(t)] for t in said.values()]
-    # 1, 2, 3 in turn are numbered instructions; a clue list skips numbers
+    numbered = [longest_rise([int(n) for n in CLUE_LINE.findall(t)]) for t in said.values()]
+    # A clue list's numbers rise and skip some: 1, 2, 3 in turn are numbered instructions, and numbers that end
+    # sentences ("... is 61. The sum is 1. ...") come in any order
     if any(len(found) >= CLUE_LINES and found != list(range(1, len(found) + 1)) for found in numbered):
         return "held: the preamble carries clue lines, which no field holds"
     filed = squashed(preamble)

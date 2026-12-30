@@ -26,7 +26,11 @@ def page_grids(path, sha, cache=None):
     cache = Path(cache or fgl.GRIDS)
     if (got := fgl.cached_grids(sha, cache)) is not None:
         return got
-    subprocess.run([sys.executable, __file__, str(path), sha, str(cache)], check=True, stdout=sys.stderr)
+    # Its words are caught and passed on: a caller's stderr may be no real file, which a child cannot write to.
+    child = subprocess.run([sys.executable, __file__, str(path), sha, str(cache)], stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True)
+    sys.stderr.write(child.stdout)
+    child.check_returncode()
     if (got := fgl.cached_grids(sha, cache)) is None:
         raise RuntimeError(f"{path}: its grids were searched for and are not in {cache}")
     return got
