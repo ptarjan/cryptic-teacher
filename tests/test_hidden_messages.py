@@ -238,6 +238,19 @@ for told in [" The first letters of these clues give two coded messages.",
     check(f"messages are owed where the letters tell:{told!r}", True,
           hm.check_preamble(puzzle(entries(hidden=False), preamble=SQUARE + told)))
 
+# listener-2701, whose misprints are only located: the letters beside a pair in its square are none of theirs.
+check("the letters beside a Playfair pair owe no messages", False, hm.check_preamble(puzzle(entries(hidden=False), preamble=(
+    "Each answer must be entered with one letter misprinted. Where a pair of letters appears in the same row or column, the coded form is "
+    "produced from the letters immediately to the right of or below each respectively."))))
+# listener-4253: the letters of a coin, mixed up in each clue's extra word, are the coin's. What the extra words, or those letters, tell is owed.
+COINS = "Each clue includes an extra word containing a consecutive mixture of the letters of the note or coin to be inserted"
+for owed, text in [(False, COINS + ", whose length is given."),
+                   (False, "Each down clue has the superfluous addition of a consecutive jumble of the letters of one of the across answers."),
+                   (True, COINS + ", and the letters give a name."),
+                   (True, COINS + ". In clue order the initials of the extra words spell a name."),
+                   (True, "Each clue includes an extra word. The letters of the extra words must be found.")]:
+    check(f"messages owed is {owed}: {text[-50:]!r}", owed, hm.check_preamble(puzzle(entries(hidden=False), preamble=text)))
+
 # listener-3820: letters put into the answers and only highlighted there. They are owed as a message once anything says
 # that letters spell, give or tell something, or that clues hold letters of their own.
 INTO = "Fifteen answers have extra letters interpolated (not necessarily consecutively) before entry. "

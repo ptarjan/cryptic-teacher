@@ -620,17 +620,21 @@ SEVERAL_LETTERS = re.compile(
 _ANY_LETTERS = re.compile(r"the\s+(?:\S+\s+)?letters|first\s+letters", re.I)
 #: What makes such a phrase one about the device: its sentence names the device's letters, or says what
 #: they spell, give or tell. "form" only before what is formed: a Playfair's "encoded forms" form nothing.
-_TELLS = re.compile(
-    rf"\b(?:{SURPLUS}|misprint\w*|omi(?:t|ss)\w*|discard\w*|remov\w*|delet\w*|interrupt\w*"
-    r"|spell\w*|spelt|gives?|giving|provides?|reveals?|yields?|identify|indicates?|suggests?|messages?|instructions?"
-    r"|read|arranged)\b|\bforms?\s+(?:a|an|the)\b", re.I)
+_SAYS = (r"spell\w*|spelt|gives?|giving|provides?|reveals?|yields?|identify|indicates?|suggests?|messages?|instructions?"
+         r"|read|arranged)\b|\bforms?\s+(?:a|an|the)\b")
+_TELLS = re.compile(rf"\b(?:{SURPLUS}|misprint\w*|omi(?:t|ss)\w*|discard\w*|remov\w*|delet\w*|interrupt\w*|{_SAYS}", re.I)
+_SPEAKS = re.compile(rf"\b(?:{_SAYS}", re.I)
+#: Before "the letters" of a word mixed up in the clue: "an extra word containing a consecutive mixture of the letters of the note or
+#: coin to be inserted" (Listener 4253). They are that word's, whatever device the sentence names, unless it says what they tell (_SPEAKS).
+_MIXTURE_OF = re.compile(r"\b(?:mixture|jumble|anagram)s?\s+of\s+$", re.I)
 
 
 def reads_letters(preamble):
     """Whether some sentence says the device's letters are read, not only that it has letters in it."""
     for sentence in re.split(r"(?<=\.)\s+", preamble or ""):
         for m in READ_TOGETHER.finditer(sentence):
-            if not _ANY_LETTERS.fullmatch(m.group(0)) or _TELLS.search(sentence):
+            tells = _SPEAKS if _MIXTURE_OF.search(sentence[:m.start()]) else _TELLS
+            if not _ANY_LETTERS.fullmatch(m.group(0)) or tells.search(sentence):
                 return True
     return False
 
