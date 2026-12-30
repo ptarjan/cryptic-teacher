@@ -335,4 +335,8 @@ STANDS = {
     # edit.
     "03c25a38639940e2": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "8fb199488da6b313": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # apply_solution.main takes the withheld note off a light a retry fills only where it has one: asked of a solve's fill,
+    # never of a page's own reading. So no read or join changes. The keys named are those of master before the edit.
+    "7eed532638c12517": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "f25868118e931080": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }
