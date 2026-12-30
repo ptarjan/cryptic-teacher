@@ -70,6 +70,7 @@ CONFLICT=3
 export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-Paul Tarjan}"
 export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-github@paulisageek.com}"
 here="$(cd "$(dirname "$0")" && pwd)"
+. "$here/index_lock.sh"
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
 BATCH_REF=refs/push-batch/tip
 # The oldest master commit a commit of the waiting batch was made on (made_on).
@@ -377,7 +378,8 @@ publish() {
   # against a fresh fetch finds out ("origin/master already has").
   if [ "$rc" -gt 128 ] || cut_off_once "$rc"; then echo "push_puzzle_commit: trying again" >&2; return 2; fi
   if [ -n "${PUSH_WITH:-}" ] && grep "stale info" >/dev/null <<<"$out"; then return 1; fi
-  printf '%s' "$out" | grep -E "rejected|fetch first|non-fast-forward|cannot lock ref" >/dev/null || return 1
+  if ref_refused "$out"; then clear_ref_locks
+  else printf '%s' "$out" | grep -E "rejected|fetch first|non-fast-forward" >/dev/null || return 1; fi
   echo "push_puzzle_commit: origin/master moved under us, rebuilding" >&2
   return 2
 }
@@ -427,7 +429,7 @@ fetch_base() {
   out=$(net_git fetch -q origin master 2>&1); rc=$?
   if [ "$rc" != 0 ]; then
     git_failed "$rc" "$out" "git fetch origin master"
-    printf '%s' "$out" | grep "cannot lock ref" >/dev/null && return 2
+    ref_refused "$out" && { clear_ref_locks; return 2; }
     [ "$rc" -gt 128 ] && return 2
     cut_off_once "$rc" && return 2
     return 1
@@ -600,7 +602,7 @@ case "${1:-}" in
   --run)
     # Every commit HEAD has that origin/master lacks, each published as above, oldest first, so one that cannot go
     # never holds back the rest. 0: all are out or batched; 3: something was left out; 1: a push failed.
-    git fetch -q origin master
+    with_refs git fetch -q origin master
     run_rc=0
     for c in $(git cherry origin/master HEAD | sed -n 's/^+ //p'); do
       bash "$here/push_puzzle_commit.sh" "$c"
