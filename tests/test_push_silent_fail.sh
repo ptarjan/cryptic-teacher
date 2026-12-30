@@ -124,9 +124,10 @@ check "published" "$(published "$sub")" "1"
 check "four pushes" "$(cat "$tmp/calls.push")" "4"
 check "checked once" "$(grep -c push_checks.py "$tmp/calls.checks")" "1"
 
-echo "a newly filed one is checked against each newer master:"
+# One asked again because master filed a puzzle meanwhile: tests/test_push_asks_once.sh.
+echo "so is a newly filed one, while master files nothing:"
 run filed "" "race race"
 check "exit 0" "$rc" "0"
-check "checked each time" "$(grep -c push_checks.py "$tmp/calls.checks")" "3"
+check "checked once" "$(grep -c push_checks.py "$tmp/calls.checks")" "1"
 
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
