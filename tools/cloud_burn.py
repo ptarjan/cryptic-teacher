@@ -144,8 +144,9 @@ BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 POST_GIVES = "its blog post gives answers that are not filed yet"
 #: Of one `posts` could not file though the post gives them: a run here takes it.
 POST_UNFILED = "its blog post gives answers that could not be filed"
-#: Of one that must be read here to be told, while the file here is not the one the runner judged. Not remembered: the
-#: tree catches up.
+#: Of one that needs this tree's file, or a copy git does not hold here, while the file here is not the one the runner
+#: judged (`judged`). Not remembered: the tree catches up at its next push or reload, and no step of the lane's own
+#: hurries it, so whatever can be told from the judged copy is not held up by it.
 BEHIND = "home's copy of its file is not yet the one the runner judged"
 #: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
 #: its answers by, so another would give the same ones again.
@@ -442,18 +443,18 @@ def home_only(pid):
         if said and "post" in said:
             if said["post"]:
                 return BEHIND if behind(pid) else POST_GIVES
-        elif solves(pid) and (filed := puzzle_paths.find(pid)):
-            if behind(pid):
+        elif solves(pid) and puzzle_paths.find(pid):
+            if said and (puzzle := judged(pid)) is None:
                 return BEHIND
             import apply_blog_answers
-            if apply_blog_answers.would_file(read_puzzle_file(filed) if said else puzzle):
-                return POST_GIVES
+            if apply_blog_answers.would_file(puzzle):
+                return BEHIND if behind(pid) else POST_GIVES
     if said:
         if said.get("page_unasked", True) or not said["scan"]:
             return None
-        if behind(pid):
+        puzzle = judged(pid)
+        if puzzle is None:
             return BEHIND
-        puzzle = read_puzzle_file(puzzle_paths.find(pid))
     # The image is looked for on the share: last.
     if not page_unasked(puzzle) and (page_held(pid, puzzle) or not annotate_check.no_page_image(puzzle)):
         return PAGE
@@ -682,6 +683,22 @@ def behind(pid):
     """Whether `pid` has a fact of a file other than the one this tree has."""
     named = (fact(pid) or {}).get("blob")
     return bool(named) and named != blob_here(pid)
+
+
+def judged(pid):
+    """`pid`'s puzzle as its fact judged it: this tree's file, or, while that is another, the copy git holds. None when
+    the tree has no file of it, or git has not that copy."""
+    import puzzle_paths
+    from puzzle_io import read_puzzle_file
+    path = puzzle_paths.find(pid)
+    if path is None:
+        return None
+    if not behind(pid):
+        return read_puzzle_file(path)
+    try:
+        return json.loads(git("cat-file", "blob", fact(pid)["blob"]))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
 
 
 def blob_here(pid):

@@ -443,11 +443,24 @@ class Choice(Case):
                     for gives, want in ((True, cb.POST_GIVES), (False, None)):
                         with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "post": gives, "page_unasked": True, "scan": False}}):
                             self.assertEqual(cb.home_only("times-1"), want)
-                # Nothing is told by an older copy than the one the runner judged, and nothing of it is remembered.
+                # Nothing is told by an older copy than the one the runner judged: git's copy of that one is read, and
+                # without it the puzzle waits for the tree, which is not remembered.
+                for said, gives, want in (({"page_unasked": True, "scan": False}, False, None),
+                                          ({"page_unasked": True, "scan": False}, True, cb.BEHIND),
+                                          ({"post": False, "page_unasked": False, "scan": True}, False, cb.PAGE)):
+                    read = []
+                    with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "blob": "newer", **said}}), \
+                         mock.patch.object(cb, "blob_here", lambda pid: "older"), \
+                         mock.patch.object(cb, "git", lambda *a: json.dumps({"id": "independent-1", "new": a[-1]})), \
+                         mock.patch.object(cb, "page_held", lambda pid, p: read.append(p["new"]) or True), \
+                         mock.patch.object(apply_blog_answers, "would_file", lambda p: read.append(p["new"]) or gives):
+                        self.assertEqual(self.why(filed, no_image=want != cb.PAGE), want, said)
+                    self.assertEqual(read, ["newer"], said)
+                gone = mock.patch.object(cb, "git", side_effect=subprocess.CalledProcessError(128, "git"))
                 for said in ({"post": True, "page_unasked": True, "scan": False}, {"page_unasked": True, "scan": False},
                              {"post": False, "page_unasked": False, "scan": True}):
                     with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "blob": "newer", **said}}), \
-                         mock.patch.object(cb, "blob_here", lambda pid: "older"), \
+                         mock.patch.object(cb, "blob_here", lambda pid: "older"), gone, \
                          mock.patch.object(apply_blog_answers, "would_file", side_effect=AssertionError("an old copy is read")):
                         self.assertEqual(self.why(filed), cb.BEHIND, said)
                 with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "blob": "newer", "post": True}}), \
