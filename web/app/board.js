@@ -159,7 +159,7 @@ import { esc } from "./text.js";
     el.style.width = pct(w, board.width);
     el.style.height = pct(h, high);
     // A circle where lines meet stands over them.
-    if (round) Object.assign(el.style, { borderRadius: "50%", zIndex: 1, boxShadow: "0 0 0 1px var(--blockfill)" });
+    if (round) el.setAttribute("data-round", "");
     else el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
     el.style.setProperty("--cellsize", `calc(var(--unit) * ${size.toFixed(3)})`);
     [["num", num], ["mark", mark]].forEach(([kind, q]) => {
