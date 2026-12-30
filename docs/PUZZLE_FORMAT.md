@@ -634,7 +634,8 @@ their squares in the order of the letters. One of these may have no `path`: its 
 (`open_grid.jigsaw_faults`).
 `{"way": "own"}` is a page with two kinds of line, each under its heading: a line's own `way` is `up`, straight up or up at 45
 degrees, or `down`, from square to touching square but never upwards, none twice. Its row of `listener_open_eye.tsv` has for the way
-`up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings.
+`up=FIRST HEADING; down=SECOND HEADING`, and the clues are typed in `.loose` under those headings. Where the list does not say which
+of the two a line is (Listener 1205, snakes and ladders) the row says `own`, no line has a `way`, and a solved one is held to either.
 `{"way": "centred"}` (3368, "to be inserted in some configuration in the 3 x 3 matrix centred on the letter"): the answer of a line
 named by a letter is the nine letters of the 3 x 3 block centred on the square that prints it, in any order. A numbered line goes from its number, from
 square to touching square, none twice and never over a lettered square, to a square touching the next number, or on to that number where no
@@ -643,7 +644,13 @@ line has it. A fill needs no `path`: a block's letters are held to its squares a
 letters must outweigh, as above. An anagram of a block's answer fits as well as the answer, so only the clue tells the two apart.
 
 `tools/place_lines.py` tells a solver which ways the lines can still run, from the printed numbers, the counts and the answers
-so far, on a page whose way has a finite list of layings (`open_grid.LAID`). Its packet names the tool.
+so far, on a page whose way has a finite list of layings (`open_grid.LAID`), or whose lines bend (`touching`, `own`): it lists such a
+line's paths, through no printed bar, once there are few enough (`open_grid.BENT_MOST`), and finds the grid that holds them all when every
+line is solved. The packet names the tool, draws the printed bars in the grid, and says that a light is traced from its number.
+
+A fill may give such a page as traced paths alone (`open_grid.TRACED`): every line's `path` and no row. `apply_solution.py` holds each path to
+the page's rule and works the rows out (`open_grid.rows_traced`); two paths with different letters in one square, or a square no line runs
+through on a page that leaves none empty, are refused. The puzzle file keeps a `path` only where its way states one, as above.
 
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
