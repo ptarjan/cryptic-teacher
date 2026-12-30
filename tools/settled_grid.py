@@ -73,11 +73,14 @@ def rows_in(path):
 
 
 def lights_named(rows, numbers):
-    """{light id under the printed number: its cells}, or None where a light's first square prints none."""
+    """{light id under the printed number: its cells}, or None where a light's first square prints none. A run of two squares
+    with no printed number is no light (Listener 113) and has no line here."""
     import reconstruct_grid as rg
     out = {}
     for (n, way), cells in rg.light_cells(rows).items():
         shown = numbers.get(tuple(cells[0])) if numbers else n
+        if shown is None and len(cells) == 2:
+            continue
         if shown is None or f"{shown}-{way}" in out:
             return None
         out[f"{shown}-{way}"] = [tuple(c) for c in cells]

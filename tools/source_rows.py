@@ -1017,6 +1017,18 @@ def printed_count_wrong(pid, eid, printed):
     return row[1] if row and row[0] == printed else None
 
 
+def meant_lines(pid, lines):
+    """The loose clue `lines` (`offGrid` items) of puzzle `pid`, each by the count its answer reads by where the paper printed
+    that count wrong (its "<k>-offgrid" row of PRINTED_COUNT_WRONG): what the lights' lengths are held to. The filed lines keep
+    the count as printed."""
+    out = []
+    for k, line in enumerate(lines or [], 1):
+        clue = line.get("clue") or {}
+        meant = printed_count_wrong(pid, f"{k}-offgrid", clue.get("enumeration"))
+        out.append({**line, "clue": {**clue, "enumeration": meant}} if meant else line)
+    return out
+
+
 def count_lights(entries, e, fmt):
     """The lights `fmt`, entry e's count, cuts: e's group when it adds up to
     the group, e alone when it adds up to e, else None."""

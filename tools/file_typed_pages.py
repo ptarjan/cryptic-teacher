@@ -2836,7 +2836,8 @@ def loose_numbering(rows, numbers, clued, preamble):
     ((to_usual, unnumbered), None) where the page leaves its unclued lights unnumbered (to_usual: {printed light id:
     light_cells' id} of the numbered lights; unnumbered: light_cells' ids of the rest); else (None, why). Such a page is
     taken only where two readers type the numbers alike, they run 1, 2, 3 ... on light starts, each light `clued` starts
-    at its printed number, and the preamble counts exactly the unnumbered lights as unclued: a page where a
+    at its printed number, and the preamble counts exactly the unnumbered lights as unclued, or they are all runs of
+    two squares, which are no lights (Listener 113): a page where a
     loose line answers one is unnumbered_puzzle's."""
     import reconstruct_grid as rg
     if not numbers:
@@ -2857,7 +2858,8 @@ def loose_numbering(rows, numbers, clued, preamble):
     unnumbered = [f"{n}-{d}" for (n, d), c in lights.items() if c[0] not in at]
     text = preamble or ""
     counted = any(not WAY_COUNT.match(text, m.start()) for m in UNCLUED_COUNT.finditer(text))
-    if unnumbered and (not counted or miscounted_lights(text, unnumbered, "have no number")):
+    size = {f"{n}-{d}": len(c) for (n, d), c in lights.items()}
+    if any(size[k] > 2 for k in unnumbered) and (not counted or miscounted_lights(text, unnumbered, "have no number")):
         return None, (f"held: printed numbers: {len(unnumbered)} lights have no number, and the preamble does not count "
                       f"as many unclued")
     return (to_usual, unnumbered), None
@@ -3029,7 +3031,7 @@ def loose_uncounted(puzzle):
     bare = [e for e in puzzle["entries"] if "lines" in e["clue"]]
     if len(bare) != len(puzzle["entries"]):
         return None
-    lines, preamble = puzzle["offGrid"], puzzle.get("preamble")
+    lines, preamble = source_rows.meant_lines(puzzle["id"], puzzle["offGrid"]), puzzle.get("preamble")
     altered = source_rows.counts_altered(puzzle["id"], preamble)
     why = unclued_counts.loose_misfit(preamble, lines, [e["length"] for e in bare], altered)
     counts = [sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines]
@@ -6967,7 +6969,12 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
     left = {light: n for light, n in lengths.items() if light not in placed}
     if seen == {k: listed_between(placed, k)[0] for k in left} and unclued_counts.unentered(preamble, items, [*left.values()]):
         items = [{"notEntered": True, **item} for item in items]    # every light left is an unclued one, as the whole page shows
-    if why := unclued_counts.loose_misfit(preamble, ladder_lines(items, preamble), [*left.values()],
+    if not placed and len(items) < len(left):   # lights of two letters the page prints no clue for (loose_uncounted)
+        puzzle = loose_puzzle(fgl, reading, rows, items, numbering)
+        if any(e["length"] == 2 for e in puzzle["entries"]) and not loose_uncounted(puzzle):
+            return puzzle, None
+    meant = source_rows.meant_lines(reading["id"], ladder_lines(items, preamble))
+    if why := unclued_counts.loose_misfit(preamble, meant, [*left.values()],
                                           source_rows.counts_altered(reading["id"], preamble)):
         return None, f"held: {why}"
     return loose_puzzle(fgl, reading, rows, items, numbering), None
@@ -7050,7 +7057,8 @@ def file_lists(args):
         printed, why = figures_beside(args.lists, number, typed)
         if why:
             return None, why
-        if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened:
+        # with a .loose typed, the clues are one list that names no light (Listener 3862), not clues named by their squares
+        if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened and not any(lines for lines, _ in read):
             return edge_puzzle(fgl, reading, typed, layout, shapes)
         if layers:
             told, why = parted_pages.layout([args.lists / f"listener-{number}.{name}" for name in sorted(typed)])
