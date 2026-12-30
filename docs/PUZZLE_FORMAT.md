@@ -300,7 +300,9 @@ wherever the solve's own letters suit it), or from a solve that gives each line'
 starts at its number, and `{"way": "points"}` (Listener 1992) where the answer's own N, E, S and W are its directions and
 are not entered. `{"way": "chess"}` (Listener 1242) is a board of numbered squares whose lines are named by a chess piece and
 the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line goes from numbered square to numbered square by
-that piece's moves, king or rook, and the lines use every square exactly twice. Four pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
+that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "strips"}` (Listener 3341) is a `board` of
+triangles whose lines each run from their number along one of the three strips through it, either way: the entries are the
+level strips, top to bottom, each with its `cells`. Four pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
 (2856, whose pockets hold two letters) and `split` (2568, whose clues print the difference of the two parts). The lines of all
 these must prove their own paths (`open_grid.unproved`): the letters that two lines share, each worth log2 15 bits, outweigh by
 20 bits the choices made in laying the lines, and every line shares one. A square no line runs through is left empty

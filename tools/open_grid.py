@@ -17,12 +17,13 @@ from math import log2
 
 from full_squares import parts
 from groups import cells, off_grid
+import ring_lights
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight.
 WAYS = ("cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points", "chess")
@@ -79,6 +80,22 @@ def runs(way, start, n, size):
             for dx, dy in STEPS if way == "straight" or not dx * dy]
 
 
+def strips(start, n):
+    """The runs of `n` triangles from `start` on a `triangle` board (docs/PUZZLE_FORMAT.md), over its sides: from a triangle
+    three sides lead on, and from the next one two that do not lead back, taken in turn, so six ways along three strips."""
+    def sides(at):
+        return [by for by in ring_lights.SIX if (at[0] + by[0] - at[1] - by[1]) % 3]
+    out = []
+    for by in sides(start):
+        for then in sides(moved(start, by)):
+            if then != (-by[0], -by[1]):
+                run = [start]
+                while len(run) < n:
+                    run.append(moved(run[-1], then if len(run) % 2 == 0 else by))
+                out.append(run)
+    return out
+
+
 def walled(at, to, bars):
     """Whether a page that prints `bars` keeps a `touching` line from stepping between the squares `at` and `to`: a maze
     (Listener 2448), whose lines go through no wall and only from side to side."""
@@ -92,7 +109,8 @@ def reads(letters, size, start, answer, way, bars=None):
     if letters.get(start) != answer[0]:
         return False
     if way != "touching":
-        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) for run in runs(way, start, len(answer), size))
+        ways = strips(start, len(answer)) if way == "strips" else runs(way, start, len(answer), size)
+        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) for run in ways)
 
     def go(at, i, used):
         return i == len(answer) or any(
@@ -532,8 +550,14 @@ def faults(puzzle):
     if puzzle.get("lightPaths") != "line" or puzzle.get("looseClues") is not True or not names:
         return ["openGrid goes with lightPaths line, looseClues and squareLabels"]
     entries, out = puzzle["entries"], []
-    if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or "cells" in e for e in entries):
+    # the strips of a board of triangles zigzag over its net of squares, so each lists its `cells`
+    zigzag = way_of(puzzle) == "strips"
+    if zigzag != ((puzzle.get("board") or {}).get("shape") == "triangle"):
+        out.append("openGrid: strips are of triangles, and lines on a board of triangles run along its strips")
+    if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or ("cells" in e) != zigzag for e in entries):
         out.append("openGrid: an entry is a row of squares, with no clue and no line")
+    if zigzag and not out and (bent := [e["number"] for e in entries if cells(e) not in strips(cells(e)[0], e["length"])]):
+        out.append(f"openGrid: rows that are no strip of triangles: {bent[:5]}")
     runs = {}
     for e in entries:
         runs.setdefault(e["position"]["y"], []).append((e["position"]["x"], e["length"]))

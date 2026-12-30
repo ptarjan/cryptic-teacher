@@ -164,6 +164,9 @@ OPEN_WAYS = {
               "the square of its number, one or two together (S and E: south, east or south-east). The number its clue prints is "
               "the squares it uses. Every square of the grid is used at least twice.",
     "path": "Each answer starts in the square of its number; how it goes on is for you to find.",
+    "strips": "The board is of triangles, and its rows are the strips between its level lines, top to bottom. Each answer starts in "
+              "the triangle of its number and goes from triangle to triangle over their sides, straight along one of the three "
+              "strips through it, one way or the other.",
     "chess": "A line's label gives the squares of its answer's first and last letters. From one letter to the next it goes to "
              "another numbered square by a king's move (K: one square, any direction) or a rook's (R: along the row or column, "
              "over any number of squares). Every numbered square is used twice, and only twice.",

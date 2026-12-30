@@ -468,6 +468,24 @@ def test_a_chess_line_goes_from_its_first_number_to_its_second_by_its_pieces_mov
     assert "a number not printed" in said(q)
 
 
+def test_strips_of_triangles_are_filed_and_read_either_way_along_three_lines():
+    grid = {"shape": "triangle", "columns": True, "strips": [[3, "1 . 2"], [2, ". . . . 3"], [2, ". . . . ."], [3, "4 . ."]],
+            "bars": [[1, 4, 2, 4]]}
+    clues = {n: ("Clue", None) for n in "1234"}
+    p, why = typed.strip_puzzle(clues, "Answers go either way.", grid, ("go either way", "strips"))
+    assert why is None and [e["length"] for e in p["entries"]] == [3, 5, 5, 3] and len(p["board"]["bars"]) == 1
+    assert "held" in typed.strip_puzzle(clues, "Answers go down.", grid, ("go either way", "strips"))[1]
+    assert "['5']" in typed.strip_puzzle({**clues, "5": ("More", None)}, "Answers go either way.", grid, ("go either way", "strips"))[1]
+    for e, row in zip(p["entries"], ("ABC", "DEFGH", "IJKLM", "NOP")):
+        e["solution"] = row
+    # 1 goes down and to the left; 2 and 3 go back along their strips
+    for line, word in zip(p["offGrid"], ("AEDI", "CBA", "HGFED", "NOP")):
+        line["solution"] = word
+    assert open_grid.faults(p) == []
+    p["offGrid"][1]["solution"] = "CBE"
+    assert "2: CBE" in open_grid.faults(p)[0]
+
+
 def test_the_filer_holds_a_page_whose_preamble_or_numbers_do_not_say_it():
     clues = {"1": ("One", None)}
     told = ("may run any way", "")

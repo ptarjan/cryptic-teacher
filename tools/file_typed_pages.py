@@ -6594,7 +6594,8 @@ def typed_answers(path):
 #: with a thick side between them.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc"}
-SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc"}
+SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
+                  "strips", "bars", "figures"}
 
 
 def seen_boards(path=BOARDS_SEEN):
@@ -6784,7 +6785,46 @@ def six_sided_puzzle(clues, grid):
             "entries": entries, **({"unclued": unclued} if unclued else {})}, None
 
 
-def board_puzzle(typed, readings):
+def strip_puzzle(clues, preamble, grid, told):
+    """(the attributes and entries of a board of triangles that prints its numbers in them and leaves the way each light runs
+    to the solver, None), or (None, why it is held). A strip of `grid` is [how far its first triangle's middle stands from
+    the left, in half sides, its triangles left to right], and points up at first where that and its place from 0 add up
+    to an odd number. A bar is [strip, half sides, strip, half sides], the two triangles it stands between."""
+    import open_grid
+    words, way = told or ("", None)
+    if way != "strips" or " ".join(words.split()) not in " ".join((preamble or "").split()):
+        return None, "held: no row says in the preamble's words that lights run along the strips of triangles"
+    tokens = {(i, start + k): token for i, (start, line) in enumerate(grid["strips"]) for k, token in enumerate(line.split())}
+    # half a side is a column of the net; the triangles of strip i stand one or two thirds of its depth down
+    at = {(i, k): (k, (3 * i + 1 + (i + k) % 2 - k - 1) // 2) for i, k in tokens}
+    top, left = min(y for _, y in at.values()), min(x for x, _ in at.values())
+    corner = next((k - (3 * i - k - 1) // 2) % 3 for i, k in tokens if (i + k) % 2)  # the point of one that stands up
+    left -= (left - top - corner) % 3  # keeps the corners where x - y is a multiple of three
+    at = {key: (x - left, y - top) for key, (x, y) in at.items()}
+    cols, rows = (max(sq[i] for sq in at.values()) + 1 for i in (0, 1))
+    names = [[""] * cols for _ in range(rows)]
+    for key, token in tokens.items():
+        names[at[key][1]][at[key][0]] = "" if token == "." else token
+    lines, printed = open_lines(clues), collections.Counter(token for token in tokens.values() if token != ".")
+    if odd := sorted(n for n in {*printed, *(line.get("label") for line in lines)} if printed[n] != 1 or
+                     not any(line.get("label") == n for line in lines)):
+        return None, f"held: these are not one printed number with a clue: {odd[:5]}"
+    entries = []
+    for i in range(len(grid["strips"])):
+        run = [at[key] for key in sorted(tokens) if key[0] == i]
+        entries.append({"number": i + 1, "direction": "across", "position": {"x": run[0][0], "y": run[0][1]}, "length": len(run),
+                        "cells": [{"x": x, "y": y} for x, y in run], "clue": {"lines": []}, "solution": None})
+    bars = sorted(sorted((at[a, b], at[c, d])) for a, b, c, d in grid.get("bars") or ())
+    white = set(at.values())
+    body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "openGrid": {"way": way}, "looseClues": True,
+            "board": {"shape": "triangle", "columns": True, **({"bars": [[*a, *b] for a, b in bars]} if bars else {})},
+            "blank": ["".join("." if (x, y) in white else "o" for x in range(cols)) for y in range(rows)],
+            "squareLabels": names, "entries": entries, "offGrid": lines,
+            **({"figures": grid["figures"]} if "figures" in grid else {})}
+    return (None, f"held: {why[0]}") if (why := open_grid.faults(body)) else (body, None)
+
+
+def board_puzzle(typed, readings, told=None):
     """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
     readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
     if len(readings) < 2 or any(r != readings[0] for r in readings):
@@ -6794,7 +6834,10 @@ def board_puzzle(typed, readings):
         return None, "held: one reader alone typed the page"
     grid = readings[0]
     clues, preamble, why = board_words(typed, grid)
-    body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
+    if not why and "strips" in grid:
+        body, why = strip_puzzle(clues, preamble, grid, told)
+    else:
+        body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
     return (None, why) if why else ({**body, **({"preamble": preamble} if preamble else {})}, None)
 
 
@@ -6903,7 +6946,7 @@ def file_lists(args):
     def boarded(number):
         typed = {p.parent.name: json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted(args.boards.glob(f"*/listener-{number}.json"))}
-        return board_puzzle(typed, boards.get(f"listener-{number}", ()))
+        return board_puzzle(typed, boards.get(f"listener-{number}", ()), opened.get(f"listener-{number}"))
     for number in args.listed:
         pid = f"listener-{number}"
         body, why, by_grid = None, None, False
