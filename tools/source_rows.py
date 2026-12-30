@@ -611,7 +611,7 @@ def alphabet_clued(puzzle):
         return None
     for e in p.get("entries") or []:
         said = _BARE_ANAGRAM.fullmatch(((e.get("clue") or {}).get("text") or "").strip())
-        letters = held_letters({"alphabet": "greek"}, said[1]) if said and not re.search("[A-Za-z]", said[1]) else ""
+        letters = held_letters({"alphabet": "greek"}, said[1], str) if said and not re.search("[A-Za-z]", said[1]) else ""
         if letters and len(letters) == e.get("length") and not e.get("group") and _TWO_OF_OURS.search(letters):
             return "greek"
     return None

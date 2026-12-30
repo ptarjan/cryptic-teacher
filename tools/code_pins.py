@@ -14,6 +14,11 @@ STANDS = {
     # The alphabet a clue's anagram proves (source_rows.alphabet_clued, through puzzle_write.prepared and
     # puzzle_integrity.check_alphabet): asked only of a Listener with a bare anagram of Greek words, which the writer files
     # with the key the check asks for. So no read or join changes. The keys named are those of master before the edits.
+    "d348a7a104df8bac": "ba9a41ee19b93273",  # the readKey: laptop_ocr.read_key, warm_first
+    "66c1a88dda6765d4": "07f8afa3ddd4e743",  # file_gale_listener's join_key
+    # The alphabet a clue's anagram proves (source_rows.alphabet_clued, through puzzle_write.prepared and
+    # puzzle_integrity.check_alphabet): asked only of a Listener with a bare anagram of Greek words, which the writer files
+    # with the key the check asks for. So no read or join changes. The keys named are those of master before the edits.
     "01d82833a1578330": "ba9a41ee19b93273",  # the readKey: laptop_ocr.read_key, warm_first
     "8ce2cda320409b2c": "07f8afa3ddd4e743",  # file_gale_listener's join_key
     # The paths of bending lines and rows worked out from traced ones (open_grid, through puzzle_integrity and
