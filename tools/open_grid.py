@@ -861,8 +861,8 @@ def reflected(at, by, n, size):
 
 
 def pockets(puzzle):
-    """The six squares of a `snooker` page that hold the last two letters of the shot that ends there: the corners and
-    the middles of the long sides."""
+    """The six squares of a `snooker` page that a pocket opens from: the corners and the middles of the long sides. Each holds the
+    last letter that its shot lays on the table, which any line through it shares, and then the two in the pocket."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return {(x, y) for x in (0, cols - 1) for y in (0, rows // 2, rows - 1)} if way_of(puzzle) == "snooker" else set()
 
@@ -906,7 +906,8 @@ def layings(puzzle, item, at, to=None):
     `cardinal`, `straight`, `stairs` and `heading` (whose list says `to`, "across" or "down"): one of its runs.
     `quadrangle` (Listener 1124): an odd number's letters go in every other square along a row or column, an even one's
     diagonally, off the walls. `reflect` (3584): a straight line, back over itself from an edge, the later letter staying.
-    `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in a pocket it ends in.
+    `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in the pocket
+    beside the square it ends in.
     `split` (2568): split_layings. `block` (4168): block_layings."""
     way, answer, size = way_of(puzzle), item["solution"], (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
     if way in RUNS:
@@ -925,8 +926,8 @@ def layings(puzzle, item, at, to=None):
     steps = [by for by in STEPS if (way == "snooker" or by[0] * by[1]) and inside(moved(at, by), size)]
     out = [dict(zip(run, answer)) for by in steps for run in rebounds(at, by, len(answer), size) if agrees(run, answer)]
     if way == "snooker":
-        out += [{**dict(zip(run, answer)), run[-1]: answer[-2:]} for by in steps
-                for run in rebounds(at, by, len(answer) - 1, size) if run[-1] in pockets(puzzle) and agrees(run, answer)]
+        out += [{**dict(zip(run, answer)), run[-1]: answer[-3:]} for by in steps if len(answer) > 3
+                for run in rebounds(at, by, len(answer) - 2, size) if run[-1] in pockets(puzzle) and agrees(run, answer)]
     return unique(out)
 
 
@@ -1467,8 +1468,8 @@ def crossed_faults(puzzle, letters):
         else:
             fits, why = layings(puzzle, item, at), None
             own.append(log2(max(len(fits), 1)))
-        # The cue ball of a shot may stand in a pocket that another shot ends in: it is one of the two letters there.
-        fits = [one for one in fits if all(letters.get(sq) == ch or sq == at and at in holes and ch in letters.get(sq, "")
+        # What a pocket's square holds before the two letters in the pocket is on the table, for every line through it.
+        fits = [one for one in fits if all(letters.get(sq) == ch or sq in holes and letters.get(sq, "")[:1] == ch
                                            for sq, ch in one.items())]
         if not fits:
             out.append(f"openGrid: {name}: {why or 'does not read from its number in the grid as the page lays it'}")
@@ -1487,8 +1488,9 @@ def crossed_faults(puzzle, letters):
         out.append(f"openGrid: the page uses every square twice and only twice, and the lines do not use these so: {odd[:5]}")
     if way == "mines" and (once := sorted(sq for sq in mines if met[sq] < 2)):
         out.append(f"openGrid: lines come up against each empty square at least twice, and not so these: {once[:5]}")
-    if way == "snooker" and (ends := sum(list(one)[-1] in holes for one in laid)) != 6:
-        out.append(f"openGrid: {ends} shots end in a pocket, the page says six")
+    if way == "snooker" and sorted(sq for one in laid for sq, ch in one.items() if len(ch) > 1) != sorted(holes):
+        out.append(f"openGrid: {sum(len(ch) > 1 for one in laid for ch in one.values())} shots end in a pocket, and the page says six, "
+                   "one in each")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
     free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in

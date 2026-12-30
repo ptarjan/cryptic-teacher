@@ -56,7 +56,7 @@ class Page:
         first = {cid: at for (cid, _), at in zip(groups.off_grid(puzzle), open_grid.begins(puzzle))}
         self.at = {cid: (first[cid] or [None])[0] for cid, _ in self.lines}
         self.count = {cid: groups.off_grid_count(puzzle, cid) for cid, _ in self.lines}
-        self.holes, self.inferred = open_grid.pockets(puzzle), None
+        self.inferred = None
 
     def tiled(self, known):
         """Whether each square is in one across and one down line, by the counts. One line with no count takes what is left."""
@@ -105,20 +105,20 @@ class Board:
     def settle(self, can):
         """`can` less the layings that clash with the letters all layings of some other line put down, or that no tiling
         of a row or column has. Raises Clash when a line is left with none."""
-        can, tiles, holes = dict(can), self.tilings, self.page.holes
+        can, tiles = dict(can), self.tilings
         while True:
             letters = {}
             for laid in can.values():
                 if not laid:
                     raise Clash
-                for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])) - holes:
-                    said = {one[sq] for one, _ in laid}
+                for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])):
+                    said = {one[sq][0] for one, _ in laid}      # before a pocket's two, the one every line there shares
                     if ANY not in said:
                         letters[sq] = letters[sq] & said if sq in letters else said
             was = sum(map(len, can.values()))
             for cid, laid in can.items():
                 can[cid] = [(one, by) for one, by in laid
-                            if all(ch == ANY or sq not in letters or ch in letters[sq] for sq, ch in one.items())]
+                            if all(ch[0] == ANY or sq not in letters or ch[0] in letters[sq] for sq, ch in one.items())]
             ways = {cid: {by for _, by in laid} for cid, laid in can.items()}
             kept = []
             for axis, rows in tiles:
@@ -270,9 +270,9 @@ def report(puzzle, known, seconds=SECONDS):
     letters = {}
     for laid in can.values():
         for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])):
-            said = {one[sq] for one, _ in laid} - {ANY}
-            if len(said) == 1 and all(one[sq] != ANY for one, _ in laid):
-                letters[sq] = said.pop()
+            said = {one[sq] for one, _ in laid}
+            if len(said) == 1 and ANY not in (whole := said.pop()) and len(whole) > len(letters.get(sq, "")):
+                letters[sq] = whole
     out.append("")
     out.append("SETTLED LINES (solved, one way left):")
     for cid, laid in can.items():

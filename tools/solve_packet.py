@@ -217,8 +217,9 @@ OPEN_WAYS = {
                "comes back along the same line, its next letter replacing the one in the edge square, and so on. The rows give "
                "the letters that stay.",
     "snooker": "Each answer starts in the square of its number and goes straight or diagonally from square to square, and off "
-               "an edge at 90 degrees. Six end in a pocket (a corner, or the middle of a long side), whose square holds the "
-               "last two letters: give that row with strokes, a square between two: \"TE/A/B/...\".",
+               "an edge at 90 degrees. Six end in the pockets, one in each (the corners and the middles of the long sides): the "
+               "last two letters are in the pocket, and the square beside it holds the letter before them, which other lines "
+               "through the square share. Give that square all three, its row with strokes: \"ATE/A/B/...\".",
     "split": "A line's answer is given whole. It is cut in two parts of two letters or more, which differ in length by the "
              "number its clue prints; one part reads across and the other down, and they cross, on a letter both have, in the "
              "square of the line's number.",

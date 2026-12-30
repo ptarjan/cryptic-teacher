@@ -513,7 +513,7 @@ the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line go
 that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "strips"}` (Listener 3341) is a `board` of
 triangles whose lines each run from their number along one of the three strips through it, either way: the entries are the
 level strips, top to bottom, each with its `cells`. Five pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
-(2856, whose pockets hold two letters), `split` (2568, whose clues print the difference of the two parts) and `block` (4168, a
+(2856: a corner square, or the middle one of a long side, holds the letter its shot lays there and then the two in the pocket), `split` (2568, whose clues print the difference of the two parts) and `block` (4168, a
 solid whose layers are the grid's `numberedParts`, all of one size and in order: an answer goes through the layers as well as along them). The lines of all
 these must prove their own paths (`open_grid.unproved`): the letters that two lines share, each worth log2 15 bits, outweigh by
 20 bits the choices made in laying the lines, and every line shares one. A square no line runs through is left empty

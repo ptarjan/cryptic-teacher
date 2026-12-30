@@ -11,6 +11,7 @@ import file_typed_pages as typed
 import full_squares
 import groups
 import open_grid
+import place_lines
 import puzzle_integrity
 import puzzle_io
 import puzzle_tags
@@ -1027,11 +1028,45 @@ def test_each_page_with_a_rule_is_held_to_it():
     shots = laid("snooker", "SHOT", (1, 2), (5, 9))
     assert {(1, 2): "S", (0, 1): "H", (1, 0): "O", (2, 1): "T"} in shots             # two cushions
     assert {(1, 2): "S", (1, 1): "H", (1, 0): "O", (0, 0): "T"} in shots             # straight at one, and along it
-    assert {(2, 2): "P", (1, 1): "O", (0, 0): "TS"} in laid("snooker", "POTS", (2, 2), (5, 9))
-    assert laid("snooker", "POTS", (2, 3), (5, 9)).count({(2, 3): "P", (3, 2): "O", (4, 1): "TS"}) == 0       # no pocket there
+    # The last two letters are in the pocket, beside the corner square's own.
+    assert {(2, 2): "S", (1, 1): "P", (0, 0): "OTS"} in laid("snooker", "SPOTS", (2, 2), (5, 9))
+    assert {(2, 3): "S", (3, 2): "P", (4, 1): "OTS"} not in laid("snooker", "SPOTS", (2, 3), (5, 9))       # no pocket there
     assert laid("split", "STOAT", (1, 1), (5, 5), count="1") == [
         {(0, 1): "S", (1, 1): "T", (2, 1): "O", (1, 0): "A"}, {(0, 1): "A", (1, 1): "T", (1, 0): "S", (1, 2): "O"}]
     assert laid("split", "STOAT", (1, 1), (5, 5), count="3") == []
+
+
+def table():
+    """A solved snooker page of 5 x 9: each row and column read from either end, and six shots along a row into the six pockets."""
+    rows = ["TABLE", "ROUND", "GIVEN", "SMOKY", "LUNCH", "PIXEL", "FJORD", "WALTZ", "QUICK"]
+    runs = [run for one in [[(x, y) for x in range(5)] for y in range(9)] + [[(x, y) for y in range(9)] for x in range(5)]
+            for run in (one, one[::-1])]
+    into = {(0, 0): "SC", (4, 0): "OR", (0, 4): "NT", (4, 4): "ED", (0, 8): "OU", (4, 8): "AM"}
+    p = traced("snooker", [(run, "") for run in runs] + [([(4 - x if x else k, y) for k in (range(4, -1, -1) if not x else range(5))], more)
+                                                         for (x, y), more in into.items()], rows)
+    for item in p["offGrid"]:
+        item["clue"]["enumeration"] = str(len(item["solution"]))
+    holds = {sq: rows[sq[1]][sq[0]] + more for sq, more in into.items()}
+    for e in p["entries"]:
+        y = e["position"]["y"]
+        whole = [holds.get((x, y), rows[y][x]) for x in range(5)]
+        e.update(solution="".join(whole), **({"split": "/".join(whole)} if y in (0, 4, 8) else {}))
+    return p
+
+
+def test_a_pocket_has_two_letters_beside_the_one_its_square_shares():
+    p, shots = table(), slice(-6, None)
+    assert open_grid.faults(p) == []
+    squares, why = full_squares.worked_out(p, {groups.entry_id(e): full_squares.parts(e) for e in p["entries"]})
+    assert why is None and [at["holds"] for at in squares] == ["TSC", "EOR", "LNT", "HED", "QOU", "KAM"]
+    said = "\n".join(place_lines.report(p, {f"{k}-offgrid": item["solution"] for k, item in enumerate(p["offGrid"], 1)}))
+    assert "CONTRADICTION" not in said and "(TSC)ABL(EOR)" in said
+    for k, item in enumerate(p["offGrid"][shots]):      # the letter the shot lays on the table is the crossing lines' too
+        wrong = table()
+        wrong["offGrid"][shots][k]["solution"] = item["solution"][:4] + "Z" + item["solution"][5:]
+        assert len(why := open_grid.faults(wrong)) == 1 and "does not read from its number" in why[0]
+    p["offGrid"][-1]["solution"] = p["offGrid"][-1]["solution"][:5]     # a shot that stays on the table
+    assert open_grid.faults(p) == ["openGrid: 5 shots end in a pocket, and the page says six, one in each"]
 
 
 def test_a_ricocheting_fill_proves_itself_and_a_wrong_one_does_not():
