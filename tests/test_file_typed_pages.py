@@ -3144,7 +3144,7 @@ def test_printed_numbers_grid():
         path.write_text("1 0 1\n2 0 2\n3 1 0\n4 2 0\n")
         numbers = typed.numbers_of(path)
         assert numbers == {(0, 1): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}
-        for bad in ("1 0\n", "1 0 1\n2 0 1\n", "x 0 1\n"):
+        for bad in ("1 0\n", "1 0 1\n2 0 1\n", "xy 0 1\n"):
             path.write_text(bad)
             assert typed.numbers_of(path) is None, bad
     clued = ["3-across", "4-across", "1-down", "2-down"]
