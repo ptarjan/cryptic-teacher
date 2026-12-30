@@ -48,7 +48,7 @@ def renumber(old, new, date=None):
     (ROOT / target).parent.mkdir(parents=True, exist_ok=True)
     gitio.out("mv", "--sparse", source, target, repo=ROOT)
     puzzle.update(id=new, number=number, date=day)
-    (ROOT / target).write_text(json_merge.puzzle_text(puzzle_schema.order(puzzle)), encoding="utf-8")
+    json_merge.write_atomic(ROOT / target, json_merge.puzzle_text(puzzle_schema.order(puzzle)))
     gitio.out("add", "--sparse", "--", target, repo=ROOT)
     if renamed_ids.main(["--stage"]):
         raise SystemExit("renumber_puzzle: renamed_ids --stage failed")
