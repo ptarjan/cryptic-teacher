@@ -78,7 +78,10 @@ jobs:
           tools/ci_commit.sh
       - name: Parse, rebuild and file
         shell: bash
-        run: python3 tools/ft_puzzles.py --budget-seconds 3000
+        run: |
+          rc=0
+          python3 tools/ft_puzzles.py --budget-seconds 3000 || rc=$?
+          bash tools/ci_unit_rc.sh ft_puzzles.py "$rc"
       - name: Commit
         if: "!cancelled()"
         shell: bash
