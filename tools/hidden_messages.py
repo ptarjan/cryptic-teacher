@@ -261,10 +261,11 @@ def spare_problems(puzzle):
     return out
 
 
-def clue_order(entries, start=None):
-    """Entries as the paper lists their clues: across by number, then down; from the clue `start` ("25-down"), where one
+def clue_order(puzzle, start=None):
+    """The puzzle's entries as the paper lists their clues (groups.page_order); from the clue `start` ("25-down"), where one
     is named, round to the clue before it."""
-    out = sorted(entries, key=lambda e: (e["direction"] != "across", e["number"]))
+    import groups
+    out = groups.page_order(puzzle)
     at = next((i for i, e in enumerate(out) if entry_id(e) == start), 0)
     return out[at:] + out[:at]
 
@@ -338,19 +339,22 @@ def message_letters(puzzle, msg):
     """(the letters `msg` reads in order, one item a clue, whether every clue it reads is annotated).
     In a message of several kinds a misprint gives both its letters, as the two orders they may be read in.
     An altered square an across and a down entry share is one letter of an
-    `alteration` message, read at the first of them."""
+    `alteration` message, read at the first of them ("the misprinted letter does double duty", Listener 2548), or, where only
+    so are there as many letters as the message has, one of each answer ("the answer for each of these must be entered with one
+    letter misprinted", Listener 3816)."""
     import groups
     continuations = groups.leader_of(puzzle["entries"])
-    got, complete, squares = [], True, set()
-    for e in clue_order(puzzle["entries"], msg.get("from")):
+    got, complete, squares, again = [], True, set(), []
+    for e in clue_order(puzzle, msg.get("from")):
         if entry_id(e) in continuations or e["clue"].get("missing"):
             continue
         if msg.get("direction") and e["direction"] != msg["direction"]:
             continue
         if msg.get("kind") == ALTERATION:
             square = altered_square(e)
-            if square not in squares:
-                got.append(alteration_letter(e, bool(msg.get("correct"))))
+            if square in squares:
+                again.append(len(got))
+            got.append(alteration_letter(e, bool(msg.get("correct"))))
             if square:
                 squares.add(square)
             continue
@@ -366,6 +370,8 @@ def message_letters(puzzle, msg):
             got.append((pair, pair[::-1]))
         else:
             got.append(hl.get("printed") if msg.get("printed") else hl.get("letter"))
+    if again and sum(len(x or "") for x in got) != len(letters(msg.get("text"))):
+        got = [x for k, x in enumerate(got) if k not in again]
     return [x or "" for x in got], complete
 
 
@@ -882,7 +888,7 @@ def convert(puzzle):
     readings = []
     for kind in wanted:
         for direction in spelling_directions(puzzle.get("preamble")):
-            scope = [e for e in clue_order(puzzle["entries"])
+            scope = [e for e in clue_order(puzzle)
                      if entry_id(e) not in continuations and not e["clue"].get("missing")
                      and (direction is None or e["direction"] == direction)]
             if any(not e.get("annotation") for e in scope):

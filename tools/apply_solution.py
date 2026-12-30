@@ -90,7 +90,7 @@ import definitions
 import full_squares
 import preamble_grants
 import puzzle_schema
-from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
+from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, fallen, fallen_near, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
 import provenance
 import head_letters
 import open_grid
@@ -1147,6 +1147,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # `definitionSource`, which the hints file); strict everywhere else.
     # Where its wordplay is a third clue's (Listener 3105), any length.
     elsewhere, any_length = definition_elsewhere(puzzle), both_elsewhere(puzzle)
+    # Where it has fallen to the next clue of its set (Listener 3816), it is there and nowhere else.
+    fell = fallen(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
     # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
     # of their numbers, with its letter count, and no two answers take the same clue.
@@ -1200,6 +1202,12 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             continue
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
+        if fell:
+            texts = {i: _fold(LINKED_PREFIX.sub("", by_id[i]["clue"].get("text", ""))) for i in fallen_near(puzzle, eid)}
+            if not any(d in t and _at_an_end(t, d, [m.start() for m in re.finditer(re.escape(d), t)], "") for t in texts.values()):
+                problems.append(f"{eid}: the definition {definitions[eid]!r} is not at an end of a clue it may have fallen to by the preamble "
+                                f"({', '.join(texts)}): quote it from the next clue of the {fell}, or give none")
+            continue
         if not spots and elsewhere and any(
                 x is not entry and (any_length or x.get("length") == entry.get("length"))
                 and d in _fold(LINKED_PREFIX.sub("", x["clue"].get("text", "")))

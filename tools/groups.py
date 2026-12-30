@@ -496,6 +496,14 @@ def join_shared(puzzle, shared):
 OFF_GRID = "offgrid"
 
 
+def page_order(puzzle):
+    """The entries in the order the page lists their clues: that of its own lists (`clueGroups`), any other after them; else across
+    by number, then down."""
+    entries = sorted(puzzle.get("entries") or [], key=lambda e: (e["direction"] != "across", e["number"]))
+    at = {i: k for k, i in enumerate(i for g in puzzle.get("clueGroups") or () for i in g.get("lights") or ())}
+    return sorted(entries, key=lambda e: at.get(entry_id(e), len(at)))
+
+
 def off_grid(puzzle):
     """[(id, item)] for each clue whose answer takes no light (`offGrid`):
     item k (1-based) is "<k>-offgrid", what entry_id gives its as_entry. A line that has no answer of its own

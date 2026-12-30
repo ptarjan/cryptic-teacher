@@ -318,6 +318,15 @@ crossed = [{"number": 1, "direction": d, "position": {"x": x, "y": y}, "length":
            for d, x, y, frm, got in [("across", 0, 0, "CAT", "COT"), ("down", 1, 0, "AAT", "OAT")]]
 check("a shared altered square is one letter", False,
       hm.message_letters({"entries": crossed}, {"kind": "alteration"}) != (["O"], True))
+# ... but one of each answer where only that gives the message its letters (listener-3816, 29 misprints for 29 letters)
+for text, want in (("O", ["O"]), ("OO", ["O", "O"]), ("OOO", ["O"])):
+    check(f"a square misprinted in both its answers, for {text}", False,
+          hm.message_letters({"entries": crossed}, {"kind": "alteration", "order": "clues", "text": text})[0] != want)
+for text in ("OX", "XO", "OO"):
+    check(f"... which then has to be spelt so: {text}", text != "OO",
+          hm.message_problems({"entries": crossed, "messages": [{"kind": "alteration", "order": "clues", "text": text}]}))
+listed = {"clueGroups": [{"lights": [f"{e['number']}-{e['direction']}" for e in crossed[::-1]]}], "entries": crossed}
+check("clues are read in the order of the page's own list", False, hm.clue_order(listed) != crossed[::-1])
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 

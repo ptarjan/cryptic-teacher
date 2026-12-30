@@ -3143,6 +3143,7 @@ def check_definition_sources(puzzle, flags):
     ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
     sourced = {i: e for i, e in ids.items() if e.get("definitionSource") and not annotation.whole_source(e)}
     swap = puzzle.get("definitionSwap")
+    flags += [("SWAPPED", pid, f"{i}: {why}") for i, why in definitions.fallen_faults(puzzle)]
     if not sourced:
         if swap:
             flags.append(("SWAPPED", pid, "definitionSwap, but no entry has a definitionSource"))

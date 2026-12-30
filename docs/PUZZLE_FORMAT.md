@@ -1199,6 +1199,10 @@ tree.
   state a definition printed in another clue of the same length. Where the preamble says a clue's definition and its wordplay
   are both misplaced and relate to two other entries (Listener 3105, `definitions.both_elsewhere`), an entry has both
   `definitionSource` and `wordplaySource`, naming two different clues, of any length.
+  Where each definition has moved on by one ("The definition in 29 of the clues has fallen down to the next clue in that set (with 1
+  following 34)", Listener 3816, `definitions.FALLEN`), the set is the 29, whose answers go in with one letter misprinted: a definition
+  passes over the other clues, and the last goes round to the first. The page's order is `clueGroups`', and `definitions.fallen_faults` holds
+  every `definitionSource` to the next clue of the set, the misprints to the count, and a hint of the set to a source; no `definitionSwap` is needed.
   Where the preamble only hints at it ("The clue number, its associated length, wordplay, and grid entry relate to each other throughout",
   which leaves the definition out: Listener 3886), a person files a `definitionSwapped` grant of its words, and the rule is tighter: every
   clue it covers defines the answer of another of the same length, and that one defines its own, so the clues go in pairs. A fill gives
@@ -1321,7 +1325,8 @@ tree.
   between entries: the one letter each `alteration` drops (once, or wherever it occurs in the answer), gains or substitutes in
   (same length: the letter entered, or with `correct: true` the one it replaced: answers
   entered with a misprint whose correct letters spell the phrase, Listener 2794) against its
-  solution; no clue carries a `hiddenLetter`. The
+  solution, and a square altered in both its answers gives one letter, or one for each answer where only so are there as many as `text` has
+  (Listener 3816); no clue carries a `hiddenLetter`. The
   validator checks every letter against its clue and, once every clue a message
   reads is annotated, that they spell `text`. A preamble that names such a
   device on an annotated puzzle with no `messages` is counted by the ratchet

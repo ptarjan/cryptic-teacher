@@ -254,6 +254,10 @@ hold `definitionSwapped` (then for every clue, in pairs of one length: if 1 acro
 anywhere else, and with `wordplaySource` only as below, or where the preamble says a clue's definition and its
 wordplay "are both misplaced and relate to two other entries": then name the two clues, each in its own field.
 
+A preamble whose definitions have "fallen down to the next clue in that set" (Listener 3816) is one of these: each answer entered with a
+letter misprinted takes its `def` from the next clue whose answer is misprinted, in the page's order and from the last round to the first, and
+names it in `definitionSource`, with no `definitionSwap`. It is never `definedByPreamble`, though `preambleGrants` gives it `noDefinition`: only the clues left over are.
+
 A preamble that says clues are wrongly numbered (Listener 1591: "All clues to words of six and seven letters are wrongly
 numbered"), where the puzzle's `preambleGrants` gives those entries `clueElsewhere`: the entry's whole clue is printed at another
 number. Write that entry's id in both, `"wordplaySource": "4-down", "definitionSource": "4-down"`; the `def`, every `[clue words]`,

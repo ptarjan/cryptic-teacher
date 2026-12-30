@@ -22,6 +22,7 @@ import groups
 import preamble_grants
 import damaged_print
 from groups import entry_id
+from unclued_counts import COUNT, NUMBER_WORDS
 
 
 #: A preamble whose clues each hold a short definition of their own entry but belong, as a
@@ -137,6 +138,53 @@ BOTH_ELSEWHERE = re.compile(
     r"(?is)\bdefinition\b[^.;]{0,80}?\bboth\s+misplaced\b[^.;]{0,40}?\btwo\s+(?:other|different)\s+(?:entries|answers|lights|words|clues)\b")
 
 
+#: A preamble whose definitions have each moved on by one clue: "The definition in 29 of the clues has fallen down to the next clue in
+#: that set (with 1 following 34). The answer for each of these must be entered with one letter misprinted" (Listener 3816). The set is the
+#: 29, so a definition passes over the other clues, which have none, and the last goes round to the first.
+FALLEN = re.compile(rf"\bdefinitions?\s+(?:in|of|from)\s+{COUNT}\s+(?:of\s+the\s+)?clues\b[^.;]{{0,30}}?\b(?:fallen|dropped|slipped|slid|moved)\s+"
+                    r"(?:down\s+|on\s+)?(?:in)?to\s+the\s+(?:next|following)\s+clue\s+in\s+that\s+set\b", re.I)
+#: What tells that set in a solved grid: "The answer for each of these must be entered with one letter misprinted".
+EACH_MISPRINTED = re.compile(r"\b(?:answers?|solutions?)\s+(?:for|to|of|in)\s+(?:each|all)\s+of\s+these\b[^.;]{0,30}?\bentered\s+with\s+(?:one|a)\s+letter\s+misprinted\b", re.I)
+
+
+def fallen(puzzle):
+    """How many clues' definitions the puzzle's preamble says have fallen to the next clue of their set (FALLEN), or None."""
+    said = FALLEN.search(preamble_grants.stated(puzzle or {}))
+    return said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS[said[1].lower()])
+
+
+def fallen_near(puzzle, eid):
+    """The clues that may hold the fallen definition of `eid`, before the set is known: the next in the page's order, round to
+    the first, past as many as the clues that are not of the set."""
+    listed = [entry_id(e) for e in groups.page_order(puzzle)]
+    at = listed.index(eid)
+    return [listed[(at + k) % len(listed)] for k in range(1, len(listed) - fallen(puzzle) + 2) if k % len(listed)]
+
+
+def fallen_faults(puzzle):
+    """[(entry id, what is wrong)] on a solved page of FALLEN: the answers misprinted in one letter are as many as the preamble
+    says, and each one's `definitionSource` is the clue of the next of them, which no other clue's is."""
+    import hidden_messages    # it imports this module's readers
+    count = fallen(puzzle)
+    if not count or not EACH_MISPRINTED.search(preamble_grants.stated(puzzle)) or not all(e.get("solution") for e in puzzle["entries"]):
+        return []
+    listed = groups.page_order(puzzle)
+    fell = [entry_id(e) for e in listed if hidden_messages.altered_square(e)]
+    if len(fell) != count:
+        return [(fell[0] if fell else entry_id(listed[0]), f"{len(fell)} answers are entered with one letter misprinted, and the preamble says {count}")]
+    follow, out = dict(zip(fell, fell[1:] + fell[:1])), []
+    for e in listed:
+        eid, src = entry_id(e), e.get("definitionSource")
+        if src and src != follow.get(eid):
+            out.append((eid, f"definitionSource {src}, but by the preamble " + (
+                f"its definition has fallen to the next clue of the {count}, {follow[eid]}" if eid in follow else
+                "a clue whose answer is not misprinted in one letter has no definition anywhere: it is definedByPreamble")))
+        elif eid in follow and not src and e.get("annotation"):
+            out.append((eid, f"no definitionSource, but by the preamble its definition has fallen to the next clue of the {count}: "
+                             f"quote it from {follow[eid]}'s clue and name that clue"))
+    return out
+
+
 def both_elsewhere(puzzle):
     """Whether the puzzle's preamble says some clues' definition and wordplay belong to two other entries (BOTH_ELSEWHERE)."""
     return bool(BOTH_ELSEWHERE.search((puzzle or {}).get("preamble") or ""))
@@ -144,9 +192,9 @@ def both_elsewhere(puzzle):
 
 def definition_elsewhere(puzzle):
     """Whether the puzzle's preamble says some clue's definition belongs to another entry
-    (DEFINITION_ELSEWHERE, BOTH_ELSEWHERE), or a person read that in it (`definitionSwapped`), so that definition is not words of
+    (DEFINITION_ELSEWHERE, BOTH_ELSEWHERE, FALLEN), or a person read that in it (`definitionSwapped`), so that definition is not words of
     the entry's own clue."""
-    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or "")) or both_elsewhere(puzzle) \
+    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or "")) or both_elsewhere(puzzle) or bool(fallen(puzzle)) \
         or any(preamble_grants.DEFINITION_SWAPPED in g["grants"] for g in (puzzle or {}).get("preambleGrants") or [])
 
 
