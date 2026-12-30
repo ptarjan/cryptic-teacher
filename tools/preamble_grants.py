@@ -67,7 +67,7 @@ STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS,
 #: grant alone may quote the text of one of the puzzle's `messages` instead, which each clue's own letter bears out.
 FULL_SQUARES = "fullSquares"
 #: "20 squares where crossing words clash ... should be left blank in the final grid" (Listener 3569): both answers are entered there, so
-#: the square takes two letters, though neither stays. The words and their count are read by code (with_blank_clashes), as a
+#: the square takes two letters, though neither stays. The words and their count are read by code (with_squares_read), as a
 #: reader took "left blank" for a square that no letter goes in. Not one blank only at first, which ends with one of the two (Listener 4199).
 BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^.;]{{0,60}}?\b(?:clash|clashes|disagree|conflict)\b[^.;]{{0,100}}?"
                            r"\b(?:left|leave them|remain) (?:blank|empty)\b(?! (?:initially|at first|for now|until))", re.I)
@@ -276,12 +276,14 @@ def blank_clashes(puzzle):
     return {"grants": [FULL_SQUARES], "count": count, "words": said[0]} if count else None
 
 
-def with_blank_clashes(puzzle, grants):
-    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, in place of any `fullSquares` of the reader's own."""
+def with_squares_read(puzzle, grants):
+    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, in place of any `fullSquares` of the reader's own;
+    and with none where each square is entered by one method, so as one letter (entry_method)."""
+    import entry_method    # it imports this module
     said = blank_clashes(puzzle)
-    if not said or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
+    if not (said or entry_method.stated(puzzle)) or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
-    return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + [said]
+    return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])
 
 
 def counted_problems(puzzle, grant):
@@ -579,6 +581,7 @@ def problems(puzzle):
         return theme_problems(puzzle)
     if not preamble:
         return ["preambleGrants, but the puzzle has no preamble"]
+    import entry_method    # it imports this module
     ids = {entry_id(e) for e in puzzle.get("entries") or []}
     out = []
     for g in grants:
@@ -589,6 +592,8 @@ def problems(puzzle):
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]
         if FULL_SQUARES in g["grants"] and (len(g["grants"]) > 1 or "clues" in g):
             out.append(f"preambleGrants: `{FULL_SQUARES}` is about squares, not clues: an item of its own, with no `clues`")
+        if FULL_SQUARES in g["grants"] and entry_method.stated(puzzle):
+            out.append(f"preambleGrants: the preamble has one method of entry for every square, so none takes several letters: no `{FULL_SQUARES}`")
         if MARKED_SQUARE in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or len(AT_NUMBER.findall(words)) != 1 or "openGrid" not in puzzle):
             out.append(f"preambleGrants: `{MARKED_SQUARE}` is one line's of an openGrid: an item of its own, with no `clues`, whose words say at "
                        f"which one number (\"at 55\")")

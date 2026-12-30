@@ -102,6 +102,7 @@ import shared_signs
 import square_values
 import groups
 import entry_marks
+import entry_method
 import wordplay
 from groups import entry_id
 
@@ -1612,6 +1613,16 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
+def check_method(froms, rejects=None):
+    """Answers that may be no word, on a page that enters two letters alike (entry_method), as problems: the word lists have not
+    the answer `froms` gives, and have one that goes in just as it does, so no crossing tells them apart. `rejects`: check_listed's."""
+    listed, known = wordplay._lexicon_words(), _known_words()
+    return [f"{eid}: no word list here has {word}, and {', '.join(rivals)} is entered just as it is. Reparse the clue: if {word} is a real "
+            f'word or name that it gives, keep it and add "notListed": "{",".join(rivals)}" to the entry'
+            for eid, word in dict(froms).items() if word not in listed and word not in known
+            and (rivals := entry_method.rivals(word, listed)) and set(rivals) - set(re.split(r"[,/]", str((rejects or {}).get(eid) or "")))]
+
+
 def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None, unsolved=()):
     """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
     light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
@@ -1643,6 +1654,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     if full_squares.KEY in puzzle and not problems:
         rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
                                                              for e in puzzle["entries"]]})
+    if entry_method.stated(puzzle):
+        rest += check_method(froms, (kept or {}).get("notListed"))
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
     # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
@@ -2231,6 +2244,8 @@ def main():
         reason = foreign_reason(puzzle, foreign)
         blank_wrong_grid.blank_puzzle(puzzle)
         print(f"{args.number}: {reason}")
+    # A page with one method of entry for every square, which the solve's plain answers prove (Listener 3623).
+    fill, unmethodical = entry_method.enciphered(puzzle, fill, normalise)
     claims = None if waiting is not None or foreign else fill
     stored = {} if claims is None else set_aside_lights(puzzle)
     aside = dict(stored)
@@ -2267,7 +2282,7 @@ def main():
         unshared = shared_signs.faults(signed)
         puzzle["symbols"] = puzzle["sharedSigns"] = True    # a refused fill writes neither
     judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
-    unlaid = unshared + unlaid
+    unlaid = unshared + unmethodical + unlaid
     raw = fill
     fill, defs = split_fill({eid: v for eid, v in raw.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}

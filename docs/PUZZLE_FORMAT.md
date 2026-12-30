@@ -329,6 +329,11 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   as it ends with one letter. The answer that loses its letter there has an `alteration`, a `substitution`, from the word
   clued to what is left in its light, and the crossings agree. A fill says so with `answer` and `from`; which letters are
   kept has to be known first. Its tag is `altered`.
+- The solver finds one way to enter every square ("a consistent method of entry for each square in the grid, whether or not there is an
+  apparent conflict", Listener 3623): each square ends with one letter, so none is full and the grant is refused. The method is each letter's
+  place in the alphabet squared, less the 26s (BERKELEY goes in as DYLQYNYA), and the letters of G and S, E and U are then one. A solve gives
+  the plain answers; they prove it when six or more crossings clash and each such pair's places add to 26 (`tools/entry_method.py`), and the
+  fill files each entry as it goes in, its answer as `alteration.from`. A file is held to that at every write.
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
   `length` counts the squares. An `unclued` light is cut the same way. The clue's count may be of the letters or of the
   squares ("numbers after clues refer to the length of the diagram entry", Listener 3531's (5) over H/E/CACTUS/O/R).

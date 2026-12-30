@@ -23,6 +23,7 @@ import cube
 import damaged_print
 import definitions
 import entry_marks
+import entry_method
 import full_squares
 import grid_parts
 import kept_letters
@@ -142,6 +143,9 @@ def preamble_lines(puzzle):
         lists = {i.rpartition("-")[2] for i in held}
         which = f" ({lists.pop()} clues)" if len(lists) == 1 and len(held) < len(entries) else ""
         out += [f"What to give for each clue that belongs as a whole to another light{which}: {definitions.misplaced_owed(puzzle)}.", ""]
+    if entry_method.stated(puzzle):
+        out += ["In the fill give each answer plain, as its clue has it, and an answer for every light: the check works out from the crossings that "
+                "clash how the page has its squares entered, and enters the answers so. Two letters may clash only where that one method gives both the same."]
     if traded := preamble_grants.swapped(puzzle):
         out += [f"By the preamble, as a person read it, the definitions are swapped in pairs: each of the {len(traded)} clues with words of its own has the "
                 "wordplay of its own light and, at one end, the definition of another light of the same length, whose clue holds this one's. "

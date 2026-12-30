@@ -211,6 +211,7 @@ import damaged_print
 import dashes
 import definitions
 import drawn_art
+import entry_method
 import enumeration
 import errata
 import full_squares
@@ -3019,6 +3020,7 @@ def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
+    flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = {}   # letter -> the digit the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
