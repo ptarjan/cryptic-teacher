@@ -1647,12 +1647,14 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
-            name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+(?=\d)|(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) or e["label"] if e.get("label") else str(e["number"])
+            # The page may set the whole of it in round brackets, "(16 anag.)" (Listener 352).
+            label = re.sub(r"^\((.*)\)$", r"\1", e.get("label") or "")
+            name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+(?=\d)|(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", label) or label or str(e["number"])
             # What the page adds to the light's own number is no name: "20 rev.", or the lights it is linked to, "27-33",
             # "36 rev. & 8 Dn.". Another number is one of those, or the label is wrong.
             linked = r"(?: .+|-\d+)" if e.get("group") else " .+"
-            if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", e["label"])
-                                   and set(re.findall(r"\d+", e["label"])) <= {str(e["number"]), *(lid.split("-")[0] for lid in e.get("group") or [])}):
+            if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", label)
+                                   and set(re.findall(r"\d+", label)) <= {str(e["number"]), *(lid.split("-")[0] for lid in e.get("group") or [])}):
                 name = str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):

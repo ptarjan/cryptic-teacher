@@ -595,6 +595,14 @@ for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded bla
     except ValueError:
         check(f"a row of marks {bad!r} is refused", True)
 
+# A label may be printed in round brackets, and still says the light's own number.
+def labelled(label):
+    return str(paths({**LINE, "entries": [{**e, "label": label if e["number"] == 1 else "2"} for e in LINE["entries"]]}))
+
+
+check("a label in round brackets says its own number", all("is not printed" not in labelled(said) for said in ("(1 anag.)", "1 anag.", "(1)")))
+check("another light's in brackets does not", all("is not printed" in labelled(said) for said in ("(2 anag.)", "(1 anag. 7)")))
+
 # A small dot in a corner is about the light that runs that way: (0, 0) of DOTTED has one each way, (1, 0) no down light.
 DOTTED = {"id": "x-1", "dimensions": {"cols": 3, "rows": 2}, "bars": [".b.", "..."], "entries": [
     {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "a"}},
