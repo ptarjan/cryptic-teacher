@@ -21,16 +21,22 @@ import { wholeWord } from "./blocks.js";
     if (l.annotation) v.annotation = l.annotation;
     if (l.shares) { delete v.group; return { ...v, shares: true }; }
     if (l.selfClued) v.selfClued = l.selfClued;
+    if (l.backwards) v.backwards = l.backwards;
     if (e.group) return v;
     // An answer that comes back to its first light does not make that light, a clue of its own, its continuation.
     v.group = v.group.filter((id) => id !== v.base);
-    return { ...v, ...wholeRun(l.group.map((id) => list.find((g) => entryId(g) === id))) };
+    return { ...v, ...wholeRun(l.group.map((id) => readIn(l, list.find((g) => entryId(g) === id)))) };
   })]);
   const furtherClues = (e) => (e.alsoLeads || []).concat((e.alsoClued || []).map(({ annotation, annotationWithheld, ...clue }) =>
     ({ clue, annotation, shares: true })));
   // Whether the squares of `e` hold its clue's answer mixed with another clue's, so that no letter of the light says
   // which of the two it belongs to.
   export const sharesLight = (e) => !!(e.alsoClued || e.shares);
+  // A light as the linked answer of `h` reads it: from its far end back where `backwards` names it (tools/groups.py read_in).
+  const readIn = (h, g) => (!(h.backwards || []).includes(entryId(g)) ? g : {
+    ...g, cells: Array.from({ length: g.length }, (_, i) => squareAt(g, g.length - 1 - i)),
+    ...(g.solution ? { solution: [...g.solution].reverse().join("") } : {}),
+    ...(g.split ? { split: g.split.split("/").reverse().join("/") } : {}) });
   // The squares of an answer's `lights` as one entry's: `cells` in answer order, each naming its light, and the
   // solution they spell, where every light has one.
   const wholeRun = (lights) => {
@@ -156,7 +162,7 @@ import { wholeWord } from "./blocks.js";
     if (!b) return null;
     const defs = b.definitions || [];
     // A linked answer is built from all its lights, joined in group order.
-    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : S.byId[id]));
+    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : S.byId[id])).map((l) => (l ? readIn(e, l) : l));
     const answer = lights.length > 1 && lights.every((l) => l && l.solution)
       ? lights.map((l) => (l === e ? clueAnswer(l) : l.solution)).join("") : clueAnswer(e);
     const ann = { fromBlog: true, answer, type: b.type || [], indicators: b.indicators || [],

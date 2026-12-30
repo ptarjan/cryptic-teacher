@@ -4183,6 +4183,68 @@ def test_an_answer_may_run_through_a_light_that_heads_a_link_of_its_own():
     assert typed.overlinked(groups, pointed, (), {}) == ["13-down"]
 
 
+def test_a_light_read_backwards_in_one_link_and_forwards_in_another():
+    """Listeners 439 and 2129: "(1-2)" and "(3-2B)" share light 2, which stands as it is numbered."""
+    import annotation
+    import puzzle_integrity
+    import puzzle_schema
+    import validate_committed
+
+    def light(n, x, y, text, solution, group=None, **keys):
+        return {"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": len(solution), "clue": {"text": text},
+                "solution": solution, **({"group": group} if group else {}), **keys}
+
+    def page(*names):
+        first, second, head = names or ("(1-2) Goes on", "(3-2B) Goes back", "(4B-3) Heads back")
+        return {"id": "listener-1", "preamble": "B: across reversed.", "dimensions": {"cols": 9, "rows": 5}, "entries": [
+            light(1, 0, 0, first, "ABC", ["1-across", "2-across"]), light(2, 4, 0, "See 1 and 3", "TIP"),
+            # 3 heads one answer and ends another
+            light(3, 0, 2, second, "SO", ["3-across", "2-across"]),
+            light(4, 4, 2, head, "NO", ["4-across", "3-across"], selfClued=["3-across"])]}
+
+    def named(puzzle):
+        return [e.get("backwards") for e in puzzle["entries"]]
+    puzzle = page()
+    assert typed.lay_shapes(puzzle, {}) is None and named(puzzle) == [None, None, ["2-across"], ["4-across"]]
+    assert [annotation.display_answer(e, puzzle) for e in puzzle["entries"]] == ["ABC TIP", "TIP", "SO PIT", "ON SO"]
+    errors = []
+    validate_committed.check_groups(puzzle, errors)
+    assert not errors and puzzle_integrity.backwards_faults(puzzle) == [], errors
+    assert not [w for w in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "backwards" in w]
+    # labels from the clue list: a light every clue marks turns round in the grid, one that a clue leaves unmarked does not
+    puzzle = page("Goes on", "Goes back", "Heads back")
+    assert typed.lay_shapes(puzzle, {"clueLabels": {"1-across": "1-2", "3-across": "3-2B", "4-across": "4B-3"}}) is None
+    assert named(puzzle) == [None, None, ["2-across"], None]
+    assert [("cells" in e) for e in puzzle["entries"]] == [False, False, False, True]
+    assert annotation.display_answer(puzzle["entries"][3], puzzle) == "ON SO" and puzzle_integrity.backwards_faults(puzzle) == []
+    # an R is read only where the preamble explains it, and nothing but the print bears the key out
+    puzzle = page("(1-2) Goes on", "(3-2R) Goes back", "(4-3) Heads on")
+    assert typed.lay_shapes(puzzle, {}) is None and named(puzzle) == [None] * 4
+    puzzle = {**page("(1-2) Goes on", "(3-2R) Goes back", "(4-3) Heads on"), "preamble": "R = reversed."}
+    assert typed.lay_shapes(puzzle, {}) is None and named(puzzle) == [None, None, ["2-across"], None]
+    for k, light_named, said in ((0, "2-across", "does not say"), (2, "3-across", "does not say"), (2, "4-across", "no light of its answer")):
+        puzzle = page()
+        puzzle["entries"][k]["backwards"] = [light_named]
+        assert said in " ".join(puzzle_integrity.backwards_faults(puzzle)), (k, light_named)
+
+
+def test_a_second_clue_on_one_number_reads_its_own_light_backwards():
+    import groups
+    lead = {"number": 16, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {"text": "A pair of lights"},
+            "solution": "TIPS", "group": ["16-across", "29-across"],
+            "alsoLeads": [{"label": "16R-57", "clue": {"text": "Back and on"}, "group": ["16-across", "57-across"]}]}
+    puzzle = {"preamble": "R means reversed.", "entries": [lead, *({"number": n, "direction": "across", "position": {"x": 0, "y": n},
+              "length": 2, "clue": {"text": "See 16"}, "solution": "ED"} for n in (29, 57))]}
+    typed.read_back(puzzle)
+    item = puzzle["entries"][0]["alsoLeads"][0]
+    assert item["backwards"] == ["16-across"] and "backwards" not in lead
+    import annotation
+    assert annotation.display_answer(groups.item_entry(lead, 0), puzzle) == "SPIT ED"
+    # the light's own clue's key is not the further clue's
+    bare = {k: v for k, v in item.items() if k != "backwards"}
+    assert "backwards" not in groups.item_entry({**lead, "backwards": ["29-across"], "alsoLeads": [bare]}, 0)
+
+
 def test_two_clues_on_one_number_may_chain_their_labels_and_turn_the_light_round():
     """Listener 2136 prints "16-29" and "16R-57": the second is an alsoLeads item, its label kept for the R."""
     import groups

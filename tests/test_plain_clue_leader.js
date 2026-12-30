@@ -91,6 +91,14 @@ main(async () => {
   open(again);
   check(entryKey(S.byId["1-across"]) === "1-across" && S.byId[LINKED].length === 12, "a repeated first light keeps its clue");
 
+  // An answer may read one of its lights from the far end (`backwards`), the grid and the plain clue as they were.
+  const turned = JSON.parse(JSON.stringify(FIXTURE));
+  turned.entries[0].alsoLeads[0].backwards = ["1-across"];
+  open(turned);
+  check(S.byId[LINKED].solution === "APSTULATE" && squares(S.byId[LINKED]).startsWith("2,0 1,0 0,0 4,0"),
+    "a light read backwards runs from its far end: " + S.byId[LINKED].solution + " " + squares(S.byId[LINKED]));
+  check(S.byId["1-across"].solution === "SPA" && squares(S.byId["1-across"]) === "0,0 1,0 2,0", "and its own clue reads it forward");
+
   // A light whose own clue is linked: as before.
   const shared = JSON.parse(JSON.stringify(FIXTURE));
   shared.entries[0].group = ["1-across", "2-down"];

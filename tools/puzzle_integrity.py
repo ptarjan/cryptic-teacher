@@ -992,8 +992,26 @@ def also_label_faults(puzzle):
     return out
 
 
+def backwards_faults(puzzle):
+    """What is wrong with the lights a linked answer reads against the way they are stored (`backwards`): each is a light of
+    its group, and the clue's printed name bears it out. It marks the light B, U or R and the squares are stored forward,
+    or it leaves unmarked one that is stored from its far end back (groups.marked_in, runs_back)."""
+    by_id, out = {entry_id(e): e for e in puzzle.get("entries") or []}, []
+    for e in puzzle.get("entries") or []:
+        if "backwards" in e and "group" not in e:
+            out.append(f"{entry_id(e)}: backwards beside no group")
+    for lead, h in groups.linked(puzzle.get("entries") or []):
+        marked = groups.marked_in(h)
+        for light in h.get("backwards") or ():
+            if light not in h["group"] or light not in by_id:
+                out.append(f"{entry_id(lead)}: backwards names {light}, no light of its answer")
+            elif marked is None or (light in marked) == groups.runs_back(by_id[light]):
+                out.append(f"{entry_id(lead)}: backwards names {light}, and the clue's printed name does not say the answer reads it so")
+    return out
+
+
 def check_also_printed(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *also_label_faults(puzzle),
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in (*also_clued_faults(puzzle), *also_label_faults(puzzle), *backwards_faults(puzzle),
                                                               *preamble_table_faults(puzzle)))
 
 

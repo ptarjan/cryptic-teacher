@@ -36,6 +36,11 @@ continuations (holder_of, leader_of and group_of pass them by). A pointer
 light may be named too when it continues another answer: cryptic-25126's
 20-across MINOR, "See 17", ends MAJOR AND MINOR and also ASIA MINOR.
 
+A light may be read one way in one answer and the other way in another: Listener
+439's 13-down, SA, starts "(13-37)" and ends "(52-13U)", ULNAS. The holder that
+reads it against the way it is stored names it in `backwards`; read_in gives the
+light as that answer reads it.
+
 A light may also hold two answers at once, each with a clue printed for it
 (`alsoClued`, Listener 3507), and one clue line may lead to two answers, each by
 the whole of its words (`alsoAnswers`, Listener 3510). Every further clue or
@@ -389,7 +394,7 @@ def item_entry(e, k):
     facts, which are about the light's own clue, left off). What a reader written for one
     clue per light reads to score or count that clue."""
     # `selfClued` is the light's own group's: an item's group is its own, and only an item's own selfClued applies to it.
-    return _seen_as(e, k, (*HINT_KEYS, "blog", "selfClued"))
+    return _seen_as(e, k, (*HINT_KEYS, "blog", "selfClued", "backwards"))
 
 
 def clue_entries(entries):
@@ -403,7 +408,7 @@ def as_leader(puzzle, i, k):
     own clue, group and annotation, and it leads nothing else: what a check
     written for one answer per light reads to check that answer."""
     entries = list(puzzle["entries"])
-    entries[i] = _seen_as(entries[i], k, ("annotation", "selfClued"))
+    entries[i] = _seen_as(entries[i], k, ("annotation", "selfClued", "backwards"))
     return {**puzzle, "entries": entries}
 
 
@@ -569,6 +574,42 @@ def leaders(entries):
     """{leader id: its first group} for every leader in the puzzle; linked()
     gives a leader's alsoLeads groups too."""
     return {entry_id(e): e["group"] for e in entries if e.get("group")}
+
+
+def read_in(holder, light):
+    """The entry `light` as holder's answer reads it: turned round, its squares with its letters, where `backwards` names it."""
+    if entry_id(light) not in (holder.get("backwards") or ()):
+        return light
+    out = {**light, "cells": [{"x": x, "y": y} for x, y in reversed(cells(light))]}
+    if out.get("solution"):
+        out["solution"] = out["solution"][::-1]
+    if out.get("split"):
+        out["split"] = "/".join(reversed(out["split"].split("/")))
+    return out
+
+
+#: The numbers of a linked clue's printed name, each with the mark that says its light is read backwards: "52-13U", "21R-50",
+#: "40 and 38U", "10 (R), 12".
+_NAMED = re.compile(r"(\d{1,2})(?:\s?([BUR])(?![A-Za-z])|\s?\(([BUR])\))?")
+#: Such a name in brackets at the head of the clue's words.
+_NAME_AHEAD = re.compile(r"^\(\s*(\d{1,2}(?:\s?[ADBUR](?![A-Za-z])|\s?\([BUR]\))?"
+                         r"(?:\s*(?:,|&|and\b|-)\s*\d{1,2}(?:\s?[ADBUR](?![A-Za-z])|\s?\([BUR]\))?)+)\s*\.?\s*\)")
+
+
+def marked_in(holder, marks="BUR"):
+    """The lights of holder's group that its printed name (its `label`, else a bracket its words open on) marks as read
+    backwards with one of `marks`; None where it prints no name that numbers just those lights in their order."""
+    ahead = _NAME_AHEAD.match((holder.get("clue") or {}).get("text") or "")
+    said = [_NAMED.findall(name) for name in (holder.get("label"), ahead and ahead.group(1)) if name]
+    group = holder.get("group") or []
+    named = next((s for s in said if [int(n) for n, _, _ in s] == [int(i.split("-")[0]) for i in group]), None)
+    return None if named is None else {i for i, (_, bare, ringed) in zip(group, named) if (bare or ringed or "-") in marks}
+
+
+def runs_back(light):
+    """Whether the squares of entry `light` are stored from its far end back to its first in reading order."""
+    at = [(y, x) for x, y in cells(light)]
+    return at[0] > at[-1]
 
 
 def answer_shares(lights, letters, held):

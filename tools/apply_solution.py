@@ -968,10 +968,16 @@ def _letters_checked(node):
 
 
 def clue_lights(puzzle, entry):
-    """The entries the clue on `entry` fills, in order: its group's, else itself; None when one is not there."""
+    """The entries the clue on `entry` fills, in order, each as that answer reads it (groups.read_in): its group's, else
+    itself; None when one is not there."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     lights = [by_id.get(i) for i in entry.get("group") or [entry_id(entry)]]
-    return lights if all(lights) else None
+    return [groups.read_in(entry, x) for x in lights] if all(lights) else None
+
+
+def as_stored(entry, light, share):
+    """The letters `share`, which `entry`'s answer reads in `light`, as the light is stored."""
+    return share[::-1] if entry_id(light) in (entry.get("backwards") or ()) else share
 
 
 def hint_proves(puzzle, eid, answer, definition=None):
@@ -1008,7 +1014,7 @@ def hint_proves(puzzle, eid, answer, definition=None):
            if entry_id(other) not in ids and other.get("solution")
            for cell, ch in full_squares.single(puzzle, other)):
         return False
-    entries = [{**e, "solution": ids[entry_id(e)]} if entry_id(e) in ids else e for e in puzzle["entries"]]
+    entries = [{**e, "solution": as_stored(entry, e, ids[entry_id(e)])} if entry_id(e) in ids else e for e in puzzle["entries"]]
     errors = validate_annotations.validate_puzzle({**puzzle, "entries": entries})[1]
     tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
     return not any(e.startswith(tag) for e in errors)
@@ -1038,7 +1044,8 @@ def file_proven(puzzle):
             lights = clue_lights(puzzle, entry)
             shares = groups.answer_shares(lights, answer, lambda s: as_held(puzzle, s))
             proven.add(eid)
-            for light, share in zip(lights, shares):
+            stored = {entry_id(e): e for e in puzzle["entries"]}
+            for light, share in ((stored[entry_id(x)], as_stored(entry, x, s)) for x, s in zip(lights, shares)):
                 if not light.get("solution"):
                     if "startHidden" in puzzle:
                         laid = ring_lights.settled(puzzle, entry_id(light), share)["entries"]
@@ -1111,6 +1118,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
     # of their numbers, with its letter count, and no two answers take the same clue.
     moved, homes = preamble_grants.misnumbered(puzzle), {}
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
     mid_clue = []
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
@@ -1170,7 +1178,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
             if preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid):
                 mid_clue.append(eid)
-        elif hint_proves(puzzle, eid, "".join((answers or {}).get(i) or "" for i in entry.get("group") or [eid]),
+        elif hint_proves(puzzle, eid, "".join(as_stored(entry, by_id[i], (answers or {}).get(i) or "") if i in by_id else ""
+                                              for i in entry.get("group") or [eid]),
                          definitions[eid]):
             pass
         elif eid in (this or {}) and not (unproved := this_clue.fill_fault(

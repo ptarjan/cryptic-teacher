@@ -871,6 +871,14 @@ tree.
   clue, the second its `alsoLeads` item, with `"label": "16R-57"`: what the page prints at that clue's number, where it
   says more than the clue's lights (here that 16 is read backwards). The app shows it in place of the light's own name. (`alsoClued` is for two answers that go into one light together.)
 
+  A light may head one linked answer and end another: the second leader names it in `selfClued` ("58-22" over a 22 down that heads
+  "22D-53U"), or it may end two ("See 3 and 12", above). Where one answer reads a light the other way than another does (Listener 439's
+  13 down, SA, starts "(13-37)" and ends "(52-13U)", ULNAS), the answer that reads it against the way it is stored has
+  `"backwards": ["13-down"]` beside its `group`, on the entry or the `alsoLeads` item. Every reader of a linked answer's letters
+  takes its lights through `groups.read_in`. It rests on the print: the clue's name, its `label` or the bracket its words open on,
+  marks that light B, U or R (`puzzle_integrity.backwards_faults`). `tools/file_typed_pages.py` sets it from the typed names
+  (`read_back`); a light every clue marks is turned round in the grid instead.
+
   A light may print a plain clue for itself and also start a linked answer (Listener 1418's "25. Site of
   mineral spring (3)" and "25-1-52. Shaped like a spade..."). Its `clue`, `annotation` and `solution` are those
   of any unlinked light, it has no `group`, and the linked clue is an item of its `alsoLeads`, under the rules

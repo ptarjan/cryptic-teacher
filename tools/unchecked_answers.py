@@ -80,7 +80,8 @@ def lights(puz):
     for k, lt in out.items():
         group = [g for g in lt["e"].get("group", [k]) if g in out] or [k]
         head = out[group[0]]["e"]
-        whole = "".join(out[g]["sol"] for g in group)
+        back = lt["e"].get("backwards") or ()
+        whole = "".join(out[g]["sol"][::-1 if g in back else 1] for g in group)
         offset = sum(len(out[g]["sol"]) for g in group[:group.index(k)]) if k in group else 0
         parts = [int(n) for n in re.findall(r"\d+", head["clue"].get("enumeration", ""))]
         if sum(parts) != len(whole):

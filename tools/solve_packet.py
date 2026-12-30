@@ -466,6 +466,10 @@ def shared_link(puzzle, entry):
     """What the packet adds at a linked clue one of whose lights ends another linked answer too (Listener 2852), or None: each
     clue's "See 3 and 12" pointer stands at that light alone, and neither leader says it is shared."""
     group = entry.get("group") or []
+    if back := entry.get("backwards"):
+        return (f"    its answer runs through {' + '.join(group)}, and reads {' and '.join(back)} backwards: give the light as its "
+                "squares are listed, from its number on" if not any("cells" in e for e in puzzle["entries"] if entry_id(e) in back)
+                else f"    its answer runs through {' + '.join(group)}, and reads {' and '.join(back)} from the far end")
     others = {g: entry_id(e) for e in puzzle["entries"] if e is not entry for g in (e.get("group") or [])[1:] if g in group[1:]}
     if not others:
         return None
@@ -542,7 +546,8 @@ def packet(puzzle):
             count = f" ({item['clue']['enumeration']})" if item["clue"].get("enumeration") else ""
             named = f"printed \"{item['label']}\", " if item.get("label") else ""
             lines.append(f"    a second clue starts here, {named}for the answer that runs through {' + '.join(item['group'])} "
-                         f"({cells}): {item['clue'].get('text', '')}{count}")
+                         f"({cells}){', reading ' + ' and '.join(item['backwards']) + ' backwards' if item.get('backwards') else ''}: "
+                         f"{item['clue'].get('text', '')}{count}")
         if said := damaged_print.told(e["clue"]):
             lines.append(f"    {said}")
         if entry_id(e) in suspect:

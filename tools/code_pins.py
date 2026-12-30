@@ -425,4 +425,8 @@ STANDS = {
     # (puzzle_integrity), asked of `barsToAdd` alone. So no read or join changes. The keys named are those of master before the edit.
     "d5dd754049245ed2": "7dc3ee6d3a604f09",  # the readKey: laptop_ocr.read_key, warm_first
     "b12be0935dd7bf9e": "f56e2ba6d9b7f319",  # file_gale_listener's join_key
+    # groups.read_in and marked_in (a light a linked answer reads backwards): asked only where a holder has backwards, which
+    # typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "53acce62ef20bc71": "be976b6fcc571379",  # the readKey: laptop_ocr.read_key, warm_first
+    "aaa5f65d34c93204": "ce6775b677da444a",  # file_gale_listener's join_key
 }

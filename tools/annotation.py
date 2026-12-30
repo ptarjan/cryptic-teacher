@@ -12,6 +12,7 @@ import style_profile
 import az_letters
 import clue_reads
 import wordplay
+import groups
 from groups import FURTHER, clues_of, entry_id, shares_light
 
 
@@ -297,7 +298,7 @@ def _lights(entry, puzzle=None):
         return [entry]  # unlinked: no index of the puzzle's entries to build
     by_id = {entry_id(e): e for e in (puzzle or {}).get("entries") or []}
     by_id[entry_id(entry)] = entry
-    return [by_id[eid] for eid in entry.get("group") or [entry_id(entry)]]
+    return [groups.read_in(entry, by_id[eid]) for eid in entry.get("group") or [entry_id(entry)]]
 
 
 def group_marks(lights):

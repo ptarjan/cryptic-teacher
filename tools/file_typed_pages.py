@@ -1939,7 +1939,39 @@ def label_clues(puzzle, labels):
     for light, label in labels.items():
         entries[light]["label"] = label
         link_label(entries, light, label)
+    turned -= read_both_ways(puzzle, turned)
     return turn_lights(puzzle, turned) if turned else None
+
+
+def read_both_ways(puzzle, turned):
+    """The lights of `turned` that a clue also reads forward: a plain clue whose name does not mark it, or a linked one whose
+    printed name leaves it unmarked (Listener 2129's 21, 28, 50 and 51). They are stored forward, and read_back() names them
+    in the links that turn them."""
+    import groups
+    out = set()
+    for e in puzzle["entries"]:
+        light = held_copies.light_of(e)
+        plain = not e.get("group") and (e["clue"].get("text") or "").strip() and not only_pointer(e["clue"]["text"])
+        if light in turned and plain and not TURNED.search(e.get("label") or ""):
+            out.add(light)
+    for _, h in groups.linked(puzzle["entries"]):
+        if (marked := groups.marked_in(h)) is not None:
+            out |= turned & set(h["group"]) - marked
+    return out
+
+
+def read_back(puzzle):
+    """Name in each linked clue's `backwards` the lights its printed name marks as read backwards (B or U, or R where the
+    preamble says what that means) that are stored forward."""
+    import groups
+    explained = R_REVERSED.search(puzzle.get("preamble") or "") or KEYED_BACK.search(puzzle.get("preamble") or "")
+    by_id = {held_copies.light_of(e): e for e in puzzle["entries"]}
+    for _, h in groups.linked(puzzle["entries"]):
+        marked = groups.marked_in(h, "BUR" if explained else "BU")
+        if marked is None:
+            continue
+        if back := [k for k in dict.fromkeys(h["group"]) if k in by_id and k in marked and not groups.runs_back(by_id[k])]:
+            h["backwards"] = back
 
 
 def link_label(entries, light, label):
@@ -5995,6 +6027,7 @@ def lay_shapes(puzzle, values):
         if why := lay(puzzle, values.get(attribute, none)):
             return why
     puzzle.update({attribute: value for attribute, value in values.items() if attribute not in of_clues})
+    read_back(puzzle)
     return None
 
 
@@ -8105,12 +8138,9 @@ def main(argv=None):
             puzzle["dotted"] = lines
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
-        if shapes := cache["shapes"].get(pid):
-            values, why = shape_values(shapes)
-            if why:
-                return why
-            if why := lay_shapes(puzzle, values):
-                return why
+        values, why = shape_values(cache["shapes"].get(pid) or {})
+        if why := why or lay_shapes(puzzle, values):
+            return why
         if "marks" not in cache:
             cache["marks"] = seen_marks()
         if not (marks := cache["marks"].get(pid)):

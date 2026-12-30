@@ -860,7 +860,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             errors += redacted_span_errors(tag, ann, clue)
 
         # What letters must the wordplay produce?
-        lights = [by_id.get(gid) or {} for gid in e.get("group") or ()] or [e]
+        lights = [groups.read_in(e, by_id[gid]) if gid in by_id else {} for gid in e.get("group") or ()] or [e]
         filled = [held_letters(puzzle, x.get("solution") or "", letters) for x in lights]
         ans_letters = held_letters(puzzle, ann.get("answer"), letters)
         target_letters = "".join(filled)
