@@ -123,6 +123,7 @@ import string
 import tempfile
 import traceback
 import unicodedata
+from itertools import pairwise
 from pathlib import Path
 
 import byline
@@ -1476,6 +1477,11 @@ def marker_numbers(preamble, printed):
         for chain in NUMBER_CHAIN.findall(sentence_of(text, m.start(), m.end())):
             if (named := {int(n) for n in re.findall(r"\d+", chain)}) <= set(printed):
                 out |= named
+    # "7-29-56 Of all its divisors the sum it will be" (No 2038): three or more, each on a diagonal from the last
+    for chain in NUMBER_CHAIN.findall(text) if isinstance(printed, dict) else []:
+        cells = [printed.get(int(n)) for n in re.findall(r"\d+", chain)]
+        if len(cells) > 2 and all(cells) and all(abs(a[0] - b[0]) == abs(a[1] - b[1]) > 0 for a, b in pairwise(cells)):
+            out |= {int(n) for n in re.findall(r"\d+", chain)}
     # "1-84, 14-80 carry a message to the solver" (No 940): two numbers joined are a diagonal where their squares are its ends
     for m in MESSAGE_LINES.finditer(text):
         for a, b in re.findall(r"(\d+)[-–—](\d+)", m.group(1)):
@@ -4561,10 +4567,12 @@ def paired_head(light, filed):
     return head if label and light.split("-")[0] in (str(int(n)) for n in label.group(1, 2)) else ""
 
 
-def lost_print(puzzle, typings, preamble):
+def lost_print(puzzle, typings, preamble, silent=()):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
-    either light of it, unless it prints the way: No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across."""
+    either light of it, unless it prints the way: No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across.
+    A tail told as `silent` (silent_partners) has no line on the page, and is lost only where the head's group lacks it."""
+    groups = {f"{e['number']}-{e['direction']}": set(silent) & set(e.get("group") or ()) for e in puzzle["entries"]}
     filed = {f"{e['number']}-{e['direction']}": e["clue"].get("text") or "" for e in puzzle["entries"]}
     names = {f"{e['number']}-{e['direction']}": e.get("label") or "" for e in puzzle["entries"]}
     everywhere = [squashed(t) for t in (*filed.values(), preamble) if t]
@@ -4575,7 +4583,7 @@ def lost_print(puzzle, typings, preamble):
             named = labelled(light, text)
             lettered = re.findall(r"\d+([ADUBR]?)", LABEL.match(text).group(1)) if named else []
             partners.update(n for k, letter in [*zip(named, lettered)][1:] if (n := int(k.split("-")[0])) in blank
-                            and not (letter in LETTERED and filed.get(k, "").strip()))
+                            and not (letter in LETTERED and filed.get(k, "").strip()) and k not in groups.get(light, ()))
             words = squashed(unlabelled(light, text)[0])
             if light not in filed:
                 if words and not any(words in t for t in everywhere):
@@ -7844,7 +7852,7 @@ def main(argv=None):
             if not why:
                 if preamble:
                     puzzle["preamble"] = preamble
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ())
             if not why:
                 bend_lights(puzzle, bent, carried[0])
                 bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
@@ -7898,7 +7906,7 @@ def main(argv=None):
                 # a page of the altered-counts table has each count judged as its light reads it, as a numbered page does
                 waived = source_rows.counts_altered(pid, preamble) and {held_copies.light_of(e): e["length"]
                                                                         for e in asked["entries"]}
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare, waived)
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ()) or unwhole(fgl.fa, asked, bare, waived)
             if why:
                 row["result"] = why
                 return
@@ -8097,7 +8105,7 @@ def main(argv=None):
                 printed_repeats(puzzle, by, pages[pid])
                 if preamble:
                     puzzle["preamble"] = preamble
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, told.get("silent") or ())
             if not why and not away:
                 import black_cells
                 why = black_cells.why_held(puzzle, black_cells.views_of(puzzle, zip((p for _, p in mine), grids)))

@@ -2911,6 +2911,14 @@ def test_lost_print_names_marks_lines_and_linked_partners():
     for label, lost in (("(1, 5D)", True), ("(1, 5)", True), ("(1, 5A)", False)):
         why = typed.lost_print(puzzle, {"a": {"1-across": (f"{label} Head of it", "4")}}, None)
         assert bool(why and "partners" in why) is lost, label
+    # No 3640's "26,12a,8d": a tail told as having no line of its own is carried by the head's group, and lost without it
+    linked = {"entries": [{"number": 26, "direction": "down", "clue": {"text": "Start to dig"}, "group": ["26-down", "8-down"]},
+                          {"number": 8, "direction": "down", "clue": {"missing": True}}]}
+    said = {"a": {"26-down": ("(26, 8D) Start to dig", "4,8")}}
+    assert "partners" in typed.lost_print(linked, said, None)
+    assert typed.lost_print(linked, said, None, ["8-down"]) is None
+    del linked["entries"][0]["group"]
+    assert "partners" in typed.lost_print(linked, said, None, ["8-down"])
 
 
 def test_a_note_keeps_the_star_that_keys_a_footnote():
