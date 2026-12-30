@@ -544,6 +544,9 @@ def edge_names(puzzle, way):
              if (labels := ((puzzle.get("edgeLabels") or {}).get(side) or {}).get("labels"))]
     out = [(name, line) for k, line in enumerate(lines) for name in dict.fromkeys(e[k] for e in edges) if name]
     printed = [(line[k:], name) for line in lines for k, (i, j) in enumerate(line) if (name := puzzle["squareLabels"][j][i])]
+    # with no bars, and each of the lines named in its first square, the names further along are those of the lines that cross (3748)
+    if not any(set(row) - {"."} for row in bars or []) and all(puzzle["squareLabels"][line[0][1]][line[0][0]] for line in lines):
+        printed = [(line, name) for line, name in printed if len(line) == (cols if across else rows)]
     for line, name in printed:
         stop = next((k for k, (i, j) in enumerate(line, 1) if bars and not said.get("whole") and bars[j][i] in ("r+" if across else "b+")), len(line))
         out.append((name, line[:stop]))
@@ -789,8 +792,8 @@ def starts(puzzle):
     if way_of(puzzle) == "chess":
         return {name: at.get(m[2], []) if (m := CHESS.fullmatch(name or "")) else []
                 for name in (item.get("label") for _, item in off_grid(puzzle))}
-    # "6a" and "6b" are two clues of the one printed 6: a lettered label reads from its number's square.
-    return {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z]$", "", item.get("label") or ""), [])
+    # "6a" and "6b" are two clues of the one printed 6, and "25*" a starred one: such a label reads from its number's square.
+    return {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z*]$", "", item.get("label") or ""), [])
             for _, item in off_grid(puzzle)}
 
 
@@ -807,8 +810,9 @@ def begins(puzzle):
 
 def named_ends(edges, label):
     """(first, last) of the squares that a line's `label` names by the page's `edgeLabels`, last None where it names one:
-    "B7", "B7-F9". None where it names no one square, or more than two."""
-    at = [square_named(edges, name) for name in re.split(r"\s*[-\u2013\u2014]\s*", (label or "").strip())]
+    "B7", "B7-F9", or a row or column and where in it, "A: 3-5" (Listener 2566). None where it names no one square, or more than two."""
+    line, colon, names = (label or "").strip().rpartition(":")
+    at = [square_named(edges, line.strip() + name if colon else name) for name in re.split(r"\s*[-\u2013\u2014]\s*", names.strip())]
     return None if len(at) > 2 or None in at else (*at, None)[:2]
 
 

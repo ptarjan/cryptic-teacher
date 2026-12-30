@@ -743,7 +743,9 @@ check("bars to add stand where the preamble speaks of them", shape_faults(
 check("... and not where it does not, nor on a board", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble="Solve the bar bill.")[0])
       and pi.added_bars_faults({"barsToAdd": True, "preamble": "Add bars.", "board": {}}) == ["`barsToAdd` on a `board`"])
 for said in ("Bars (which show 180-degree symmetry) and numbers need not be included in submissions.", "Bars and numbers are not required.",
-             "The grid pattern, which has 180-degree symmetry, must be shown but cell numbers are optional."):
+             "The grid pattern, which has 180-degree symmetry, must be shown but cell numbers are optional.",
+             "This must include all bars (which exhibit 180-degree symmetry) but only two clue numbers.",
+             "After completing the grid, most bars must be rearranged within their rows."):
     check(f"bars are the solver's: {said}", shape_faults(barsToAdd=True, preamble=said) == ([], []))
 for said in ("Numbers need not be included in submissions.", "The bars are printed. Numbers are not required.", "The grid pattern has 180-degree symmetry.",
              "One letter must be shown in each cell."):

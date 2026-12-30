@@ -327,6 +327,22 @@ def test_the_words_of_an_eye_row_say_the_order_the_wrap_and_the_two_diagrams():
 EDGED = {"edgeLabels": {"bottom": {"labels": ["A", "B", "C"]}, "right": {"labels": ["Z", "Y"]}}}
 
 
+def test_rows_and_columns_are_named_by_their_first_squares_on_a_page_with_no_bars():
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 2}      # 2 heads the second row and the second column
+    clues = {"1-across": "2", "2-across": "2", "1-down": "2", "2-down": "2", "3-down": "2"}
+    p = named(["...", "..."], numbers, clues, "edge printed")
+    assert open_grid.faults(p) == []
+    assert "3 across names no one row or column" in open_grid.faults({**p, "offGrid": [
+        *p["offGrid"][:1], {"label": "3", "clue": {"text": "x"}}, *p["offGrid"][1:]]})[0]
+
+
+def test_a_starred_number_is_a_second_clue_at_its_square():
+    lines = typed.open_lines({"25-across": ("One", "3"), "25*-across-2": ("Two", "3")})
+    assert [(i.get("heading"), i["label"]) for i in lines] == [("Across", "25"), (None, "25*")]
+    p = headed(SMALL, AT, [("Across", "1", "CAT"), (None, "3", "DOG"), (None, "3*", "DO"), *SMALL_LINES[2:]])
+    assert open_grid.starts(p)["3*"] == [(0, 2)] and not any("lines at" in why for why in open_grid.faults(p))
+
+
 def test_lines_are_named_by_the_letter_at_the_edge_and_share_no_square():
     p = named(["...", "..."], {}, {"A": "2", "B": "2", "C": "2", "Y": None, "Z": "1", "Z-2": "2"}, "edge any", **EDGED)
     assert [i["label"] for i in p["offGrid"]] == ["A", "B", "C", "Y", "Z", "Z"] and open_grid.faults(p) == []
@@ -1212,6 +1228,14 @@ def test_a_clue_names_the_first_and_last_squares_of_its_walk_by_the_edges_of_the
         rows, {}, {"A9": ("Points", "4")}, "Each is a walk from square to square.", told, edges=edges)[1]
     q = {**p, "openGrid": {"way": "either"}}
     assert "has a first square by name" in open_grid.faults(q)[0]
+
+
+def test_a_row_or_column_and_where_in_it_name_two_squares():
+    edges = {"top": {"labels": list("1234567")}, "left": {"labels": list("ABCDEFG")}}
+    assert open_grid.named_ends(edges, "A: 3-5") == ((2, 0), (4, 0))
+    assert open_grid.named_ends(edges, "1: C-E") == ((0, 2), (0, 4))
+    assert open_grid.named_ends(edges, "E: 5-3") == ((4, 4), (2, 4))
+    assert open_grid.named_ends(edges, "H: 5-3") is None
 
 
 def test_a_named_path_starts_and_ends_at_its_squares():

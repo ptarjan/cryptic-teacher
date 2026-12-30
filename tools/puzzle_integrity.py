@@ -2546,7 +2546,9 @@ _NOT_ASKED = (r"\b(?:need\s+not\s+be\s+(?:included|shown|submitted|entered|drawn
               r"(?:is|are)\s+optional)\b")
 ADDS_BARS = re.compile(rf"\bbars?\b[^.;]{{0,90}}{_NOT_ASKED}|\bgrid\s+pattern\b[^.;]{{0,90}}\bmust\s+be\s+(?:shown|drawn|entered)\b|"
                        rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
-                       rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b|\badditional\s+delineation\b", re.IGNORECASE)
+                       rf"{_ADDED})\w*\b[^.;]{{0,160}}\bas well as (?:the )?{_BARS}|\bmark\s+out\s+the\s+lines\b|\badditional\s+delineation\b|"
+                       #: "[The grid] must include all bars" (Listener 4137), "most bars must be rearranged" (4235), on pages that print none
+                       rf"\bmust\s+include\s+(?:all\s+)?(?:the\s+)?{_BARS}|{_BARS}\s+must\s+be\s+rearranged\b", re.IGNORECASE)
 #: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
 #: symmetrically", "add the missing blocks", "complete the columns using bars and black squares", "solvers may present blank cells
 #: however they see fit" (Listener 4311).

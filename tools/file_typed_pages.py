@@ -7123,7 +7123,7 @@ def seen_open(path=OPEN_SEEN):
 def open_lines(rest):
     """The `offGrid` lines of {key: (text, count)} as the page heads and names them: "10-diagonal" stands under Diagonal, and on a page
     with such a clue a bare "10" is the light along the row, the lists parted by heading; "4-2" is the second clue printed at 4, "3-down" stands under Down, "unnumbered-5" has no name,
-    "K", "K-2" and "K-across" are K's, and "B7 #2" is the second named by the square B7."""
+    "K", "K-2" and "K-across" are K's, and "B7 #2" is the second named by the square B7, and "25*-across" the one the page stars."""
     out, under = [], None
     if any(re.search(r"\d-diagonal(?:-\d+)?$", k) for k in rest):
         rest = {re.sub(r"^(\d+)$", r"\1-across", k): clue for k, clue in rest.items()}
@@ -7131,7 +7131,7 @@ def open_lines(rest):
         rest = dict(sorted(rest.items(), key=lambda one: next((i for i, way in enumerate(order) if way in one[0].split("-")), len(order))))
     for k, (text, count) in rest.items():
         k = re.sub(r" #\d+$", "", k)
-        m = re.fullmatch(r"(\d+|[A-Za-z]|unnumbered)(?:-(across|down|diagonal))?(?:-\d+)?", k)
+        m = re.fullmatch(r"(\d+\*?|[A-Za-z]|unnumbered)(?:-(across|down|diagonal))?(?:-\d+)?", k)
         name, heading = (m[1], m[2]) if m else (k, None)
         if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
             text, count = m.groups()
@@ -7235,7 +7235,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         size = sum(int(item["clue"].get("enumeration") or 0) for item in lines)
         if size != 2 * len(printed):
             return None, f"held: the clues count {size} letters, and the {len(printed)} numbered squares are used twice"
-    named = {re.sub(r"(?<=\d)[a-z]$", "", item["label"]) if "label" in item else None for item in lines}
+    named = {re.sub(r"(?<=\d)[a-z*]$", "", item["label"]) if "label" in item else None for item in lines}
     if loose and not way:
         if printed:
             named -= {None}
@@ -7257,7 +7257,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     bare = by_edge or unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
     if way == "heading":    # those of its lines that start at a number
         loose_ones = open_grid.free_lines({"openGrid": said, "offGrid": lines})
-        named = {item.get("label") for item in lines if not any(item is one for one in loose_ones)}
+        named = {re.sub(r"(?<=\d)[a-z*]$", "", item.get("label") or "") or None
+                 for item in lines if not any(item is one for one in loose_ones)}
     # the list has the numbers the diagram leaves out, or the diagram those of a clue's further answers
     unprinted = open_grid.option({"openGrid": said}, "unprinted")
     listed = {n for n in named if n and n.isdigit() and n not in printed} if unprinted else set()
@@ -7409,9 +7410,12 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
         return None, "held: the typed preambles do not agree"
     reading = {**reading, "preamble": preamble}
     if told:
-        # a page whose clues have a printed name and no number ("K. 1-26.") names its lines by it
-        names, *other = [{k: (t.get("labels") or {}).get(k, k).strip().rstrip(".") if k.startswith("unnumbered") else k
-                          for k in keys} for t in typed.values()]
+        # a page whose clues have a printed name and no number names its lines by it
+        # ("K. 1-26."), or stars its number ("25*")
+        def named(k, label):
+            starred = (m := re.match(r"\d+", k)) and label.replace(" ", "").rstrip(".") in (f"{m[0]}*", f"*{m[0]}")
+            return label.strip().rstrip(".") if k.startswith("unnumbered") else f"{m[0]}*{k[m.end():]}" if starred else k
+        names, *other = [{k: named(k, (t.get("labels") or {}).get(k, k)) for k in keys} for t in typed.values()]
         alike = all(o == names for o in other)
         if edges and not numbers:   # two clues may start at one square
             said = list(names.values())
