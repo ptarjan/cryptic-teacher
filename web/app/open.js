@@ -292,7 +292,8 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     $("puzzle-slip").textContent = slipNote(S.P);
     $("puzzle-slip").classList.toggle("hidden", !slipNote(S.P));
     $("add-letter").classList.toggle("hidden", !S.P.fullSquares && !(S.P.marked || []).some((m) => m.split));
-    S.barring = false;
+    S.barring = S.blocking = false;
+    if ($("draw-blocks")) $("draw-blocks").classList.toggle("hidden", !S.P.blocksToAdd);
     if ($("draw-bars")) $("draw-bars").classList.toggle("hidden", !S.P.barsToAdd);  // a page cached from before it has none
     ["sharp-key", "flat-key"].forEach((id) => $(id).classList.toggle("hidden", !hasFlats()));
     if ($("alphabet-keys")) {   // a page cached from before it has none
@@ -311,6 +312,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     refreshGrid();
     $("add-letter").setAttribute("aria-pressed", String(S.adding));
     if ($("draw-bars")) $("draw-bars").setAttribute("aria-pressed", String(S.barring));
+    if ($("draw-blocks")) $("draw-blocks").setAttribute("aria-pressed", String(S.blocking));
     refreshClues();
     refreshFigures();
     renderHintPanel();

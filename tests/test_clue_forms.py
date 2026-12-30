@@ -96,6 +96,7 @@ for want in ("In the preamble, after 'as here:', it prints this diagram", "1:C |
 check("an example is not said to be the solver's", told.count("for the solver to fill") == 1)
 check("the packet says bars are left out", "for the solver to add" in "\n".join(solve_packet.bar_lines({"barsToAdd": True}))
       and solve_packet.bar_lines({}) == [])
+check("and that squares are to be blacked out", "black out squares" in "\n".join(solve_packet.bar_lines({"blocksToAdd": True})))
 LINKED = {"entries": [{"number": 3, "direction": "across", "group": ["3-across", "7-down"]}, {"number": 7, "direction": "down"},
                       {"number": 12, "direction": "across", "group": ["12-across", "7-down"]}]}
 check("the packet says where two linked answers share a light", solve_packet.shared_link(LINKED, LINKED["entries"][0])

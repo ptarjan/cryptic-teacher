@@ -2362,8 +2362,14 @@ def dotted_faults(puzzle, white):
 
 
 #: A preamble that leaves bars for the solver to put in: "solvers must add the missing bars", "bars have been omitted".
-ADDS_BARS = re.compile(r"\bbars?\b[^.;]{0,90}\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|plac|fill|left out)|"
-                       r"\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|plac|fill)\w*\b[^.;]{0,90}\bbars?\b", re.IGNORECASE)
+#: Older pages call them heavy lines ("the limits of each light are to be marked by heavy lines", Listener 1186).
+_BARS, _ADDED = r"\b(?:bars?|(?:heavy|thick)\s+lines?)\b", r"\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|discover|mark|plac|fill"
+ADDS_BARS = re.compile(rf"{_BARS}[^.;]{{0,90}}{_ADDED}|left out)|{_ADDED})\w*\b[^.;]{{0,90}}{_BARS}|"
+                       r"\bmark\s+out\s+the\s+lines\b", re.IGNORECASE)
+#: A preamble that speaks of squares for the solver to black out: "the stops are blacked-out squares", "the blocked cells lie
+#: symmetrically", "add the missing blocks".
+ADDS_BLOCKS = re.compile(rf"\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack(?:en|ened)\b|\b(?:blocked|blacked)\s+(?:squares?|cells?)\b|"
+                         rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b", re.IGNORECASE)
 
 
 def added_bars_faults(puzzle):
@@ -2373,6 +2379,14 @@ def added_bars_faults(puzzle):
         return []
     return ([] if ADDS_BARS.search(puzzle.get("preamble") or "") else ["`barsToAdd`, and the preamble speaks of no bars to add"]) \
         + (["`barsToAdd` on a `board`"] if "board" in puzzle else [])
+
+
+def added_blocks_faults(puzzle):
+    """What is wrong with `blocksToAdd`: a preamble that speaks of no squares to black out, or a `board`."""
+    if "blocksToAdd" not in puzzle:
+        return []
+    return ([] if ADDS_BLOCKS.search(puzzle.get("preamble") or "") else ["`blocksToAdd`, and the preamble speaks of no squares to black out"]) \
+        + (["`blocksToAdd` on a `board`"] if "board" in puzzle else [])
 
 
 def check_extra_cells(puzzle, flags):

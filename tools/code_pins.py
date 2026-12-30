@@ -407,4 +407,9 @@ STANDS = {
     # never a page's own reading. So no read or join changes. The keys named are those the results stand under.
     "044cea7759055c0e": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
     "dfc421c9cf743b24": "ac4681181d1a9888",  # file_gale_listener's join_key
+    # openGrid's ways `edge` and `sum`, and `blocksToAdd` (open_grid, full_squares.fill_finds, puzzle_integrity.added_blocks_faults,
+    # and ADDS_BARS, asked of `barsToAdd` alone): only of a puzzle with those keys, which only typed pages file. So no read or join
+    # changes. The keys named are those the results stand under.
+    "bf7c961b5143cfc5": "881ed2873053cae4",  # the readKey: laptop_ocr.read_key, warm_first
+    "33ee632655f3275e": "ac4681181d1a9888",  # file_gale_listener's join_key
 }

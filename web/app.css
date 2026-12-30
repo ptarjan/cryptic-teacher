@@ -569,6 +569,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.own-r { border-right: 3px solid var(--accent); box-shadow: 1px 0 0 var(--accent); }
 .cell.own-b { border-bottom: 3px solid var(--accent); box-shadow: 0 1px 0 var(--accent); }
 .cell.own-r.own-b { box-shadow: 1px 1px 0 var(--accent); }
+/* A square the solver blacked out (`blocksToAdd`): what was typed there shows light. The cursor's square keeps its colour. */
+.cell.own-block:not(.sel) { background: var(--blockfill); }
+.cell.own-block:not(.sel) :is(.letter, .num, .mark) { color: var(--cellbg); }
 /* A dotted line that divides the grid's areas and parts no lights. */
 .cell.dot-r { border-right: 3px dotted var(--blockfill); }
 .cell.dot-b { border-bottom: 3px dotted var(--blockfill); }
@@ -1332,6 +1335,7 @@ html.ct-nopush #btn-notify { display: none; }
   #grid.edged { margin: var(--room-top) auto calc(var(--room-bottom) + 10px); }
   .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
   .cell.sel .mark { color: var(--cellfg); }
+  .cell.own-block.sel { background: var(--blockfill); }
   .box-room:focus { outline: 0; }
   .cell.sel .stroke { stroke: var(--cellfg); }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }

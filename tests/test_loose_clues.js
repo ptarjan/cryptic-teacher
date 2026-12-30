@@ -102,6 +102,29 @@ main(async () => {
   renderScore();
   check(/<strong>0\/4<\/strong>/.test(element("scorebar").innerHTML), "only the lines are counted: " + element("scorebar").innerHTML);
 
+  // A line named by a row or column of the page (openGrid edge) lights all of it, by the name at the grid's edge, the one printed
+  // in its first square, or its count where the page prints none; and one whose row the page leaves to the solver, nothing.
+  const flat = (cols, rows, keys, lines) => {
+    const across = Array.from({ length: rows }, (_, y) => ({ number: y + 1, direction: "across", position: { x: 0, y }, length: cols, clue: { lines: [] } }));
+    open({ ...FIXTURE, dimensions: { cols, rows }, bars: undefined, entries: across, squareLabels: Array.from({ length: rows }, () => Array(cols).fill("")),
+           offGrid: lines.map(([label, heading]) => ({ label, ...(heading ? { heading } : {}), clue: { text: "A clue", enumeration: "2" } })), ...keys });
+    return lines.map((_, i) => namedSquares(S.byId[`${i + 1}-offgrid`]).map(spot).join(" "));
+  };
+  const edges = { bottom: { labels: ["A", "B", "C"] }, right: { labels: ["Z", "Y"] } };
+  const byEdge = flat(3, 2, { openGrid: { way: "edge", order: "any" }, edgeLabels: edges }, [["B"], ["Y"], ["Y"], ["Q"]]);
+  check(byEdge.join("|") === "1,0 1,1|0,1 1,1 2,1|0,1 1,1 2,1|", "a line lights the row or column of its letter: " + byEdge.join("|"));
+  const bySquare = flat(2, 3, { openGrid: { way: "edge", order: "printed" }, bars: ["..", ".b", ".."], edgeLabels: { left: { labels: ["1", "2", "3"] } },
+    squareLabels: [["", "a"], ["", ""], ["", ""]] }, [["2", "Rows"], ["a", "Down (prime)"]]);
+  check(bySquare.join("|") === "0,1 1,1|1,0 1,1", "or from the square that prints its name to the bar: " + bySquare.join("|"));
+  const byCount = flat(3, 2, { openGrid: { way: "edge", order: "first", wraps: true } }, [["1", "Across"], ["1"], ["2"], ["3", "Down"]]);
+  check(byCount.join("|") === "0,0 1,0 2,0||0,1 1,1 2,1|2,0 2,1", "or of its count, a second clue under a name none: " + byCount.join("|"));
+  const parted = flat(5, 1, { openGrid: { way: "edge", order: "any", across: [0, 0, 2, 1], down: [3, 0, 2, 1] } }, [["1", "Across"], ["2", "Down"]]);
+  check(parted.join("|") === "0,0 1,0|4,0", "each list in its own diagram: " + parted.join("|"));
+  const cited = flat(3, 2, { openGrid: { way: "sum" }, edgeLabels: { left: { labels: ["S", "H"] } } }, [["2S-H"], ["H1-2"], ["Q"]]);
+  check(cited.join("|") === "1,0 1,1|0,1 1,1|", "a line lights the squares it cites: " + cited.join("|"));
+  pickLine(S.byId["1-offgrid"], true);
+  check(spot(S.cur) === "1,0" && boxes(row("1-offgrid"))[0].maxLength === 30, "and its word, which goes in no square, has a box");
+
   // The list of lines is given the width only where the lights are names alone (not in Listener 4050).
   const wide = () => element("offgrid-section").classList.contains("loose");
   open({ ...FIXTURE, entries: blankLights });

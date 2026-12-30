@@ -170,6 +170,10 @@ OPEN_WAYS = {
             "A clue's label is the turns made before it, a disc each from the outer one in (2L: two squares anticlockwise; 1R: "
             "one clockwise), on from where the clue above left them; the first clue's discs stand as given. Each answer then "
             "reads inwards under the arrow, past the squares left empty.",
+    "edge": "Each line is named by a row or a column, and its answers read along it.",
+    "sum": "Each row is a suit of a pack of cards, S, H, D and C, a card a square (A K Q J 10 9 ... 2); give it with strokes, a "
+           "square between two: \"A/10/9/...\". A line's label is squares, a column and the rows it runs between or a row and the "
+           "columns, and with A=1 ... Z=26 the letters of its answer add up to their cards: J is 14, Q 16, K 18, A 20, any other its number.",
     "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
              "square of the line's number.",
     "quadrangle": "An odd number's answer starts in its square and goes on in every other square, straight left, right, up "
@@ -213,19 +217,52 @@ PLACE_LINES = ("WHERE THEY RUN: python3 tools/place_lines.py {id} --fill <your f
                "square is fixed, its rows are your fill's.")
 
 
+#: What an `edge` page says of the clues that share a name (open_grid.ORDERS).
+EDGE_ORDERS = {
+    "printed": "Answers that share a row or column stand in it in the order of their clues, and share no square.",
+    "any": "Answers that share a row or column share no square, and the page does not say which comes first.",
+    "first": "The first clue under a name is to the answer that stands whole in that row, not cut by the edge. Each further one is of "
+             "another row, one a row, for you to find.",
+}
+
+
+def edge_said(puzzle):
+    """What the packet of an `edge` page says of its lines past OPEN_WAYS."""
+    said = puzzle["openGrid"]
+    parts = [f"The {'rows' if way == 'across' else 'columns'} clued are those of the {cols} by {rows} squares from column {x}, row {y} (from 0)."
+             for way in ("across", "down") if way in said for x, y, cols, rows in [said[way]]]
+    return " ".join(["", EDGE_ORDERS.get(said.get("order"), ""), *(["A row or column goes on over the edge to its other end."] if said.get("wraps") else []),
+                     *parts, "Where one line has several answers, give them run together as they stand in the grid."])
+
+
+def named_squares(puzzle):
+    """{k: the squares line k of an `edge` page is named by, in words}."""
+    out = {}
+    for k, (_, _, squares, own) in enumerate(open_grid.edge_lines(puzzle), 1):
+        if squares:
+            (x, y), (u, v) = squares[0], squares[-1]
+            out[k] = f"{x},{y} to {u},{v}" if own else f"a row other than {x},{y} to {u},{v}"
+    return out
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
         return []
     lights, traced = groups.line_lights(puzzle), "openGrid" in puzzle
+    where = named_squares(puzzle) if open_grid.way_of(puzzle) == "edge" else {}
     out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
            "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
            "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
            + f" {OPEN_WAYS[way := open_grid.way_of(puzzle)]}"
+           + (edge_said(puzzle) if way == "edge" else "")
            + (" It goes only left, right, up or down, and through no bar." if way == "touching" and puzzle.get("bars") else "")
            + (f" {GIVE_PATH}" if way in open_grid.STATED else "") + (f" {PROVE_PATHS}" if way in open_grid.CROSSED else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
-              if full_squares.granted(puzzle) else "") + " The lines:"] if traced else [
+              if full_squares.granted(puzzle) else "")
+           + (" A square the solver blacks out is nothing between two strokes, a letter a square (\"A/B//C\"), and no answer runs over it."
+              if "blocksToAdd" in puzzle else "")
+           + (" After each line, its squares (column,row from 0)." if where else "") + " The lines:"] if traced else [
            "CLUE LINES (each names the lights its answers go in, and the fill gives those lights' answers as any light's):"
            ] if all("lights" in item for item in puzzle["offGrid"]) else [
            "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
@@ -239,6 +276,7 @@ def line_lines(puzzle):
         clue = item["clue"]
         name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
         out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
+                   + (f" -- {where[k]}" if k in where else "")
                    + (" -- no answer of its own" if item.get("noAnswer") else "")
                    + (f" -- leads to {1 + len(item['alsoAnswers'])} answers, each by the whole of its words and of that length, "
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
@@ -261,6 +299,8 @@ def bar_lines(puzzle):
            if (at := [f"{x},{y}" for y, row in enumerate(bars or []) for x, ch in enumerate(row) if ch in (mark, "+")])]
     if "barsToAdd" in puzzle:
         out.append("The page leaves bars out of its grid for the solver to add, as the preamble says. They are no part of a fill.")
+    if "blocksToAdd" in puzzle and "openGrid" not in puzzle:
+        out.append("The page has the solver black out squares of its grid, as the preamble says. That is no part of a fill.")
     return [*out, ""] if out else []
 
 

@@ -241,8 +241,52 @@ import { refreshAll } from "./open.js";
   // those are what the grid lights, and the cursor goes to the first.
   export function namedSquares(e) {
     const labels = S.P.openGrid && e && e.offGrid && S.P.squareLabels;
+    if (labels && ["edge", "sum"].includes(S.P.openGrid.way)) {
+      return lineSquares(e.number - 1).map(([x, y]) => (S.cells[y] || [])[x]).filter(Boolean);
+    }
     return !labels ? [] : (String(e.label || "").match(/\d+|[a-z]+/gi) || [])
       .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name));
+  }
+  // The squares [x, y] that line k (from 0) of an `edge` page is named by, none where the page leaves its row to the solver
+  // (tools/open_grid.py edge_lines), or that a `sum` page's label cites, "8S-C" or "S1-5" (cited_squares).
+  function lineSquares(k) {
+    const line = S.P.offGrid[k], edges = S.P.edgeLabels || {}, { cols, rows } = S.P.dimensions;
+    if (S.P.openGrid.way === "sum") {
+      const names = (edges.left || {}).labels || [];
+      const m = /^(?:(\d{1,2})([A-Z])-([A-Z])|([A-Z])(\d{1,2})-(\d{1,2}))$/.exec(line.label || "");
+      if (!m) return [];
+      const ends = (m[1] ? [m[2], m[3]].map((n) => names.indexOf(n)) : [m[5] - 1, m[6] - 1]).sort((a, b) => a - b);
+      return Array.from({ length: ends[1] - ends[0] + 1 }, (_, i) => (m[1] ? [m[1] - 1, ends[0] + i] : [ends[0] + i, names.indexOf(m[4])]));
+    }
+    const printed = S.P.squareLabels, bars = S.P.bars;
+    const named = (way) => {
+      const across = way === "across", [x, y, w, h] = S.P.openGrid[way] || [0, 0, cols, rows];
+      const lines = Array.from({ length: across ? h : w }, (_, i) => Array.from({ length: across ? w : h }, (__, j) =>
+        (across ? [x + j, y + i] : [x + i, y + j])));
+      const sides = (across ? ["left", "right"] : ["top", "bottom"]).map((side) => (edges[side] || {}).labels).filter(Boolean);
+      const out = [];
+      lines.forEach((squares, i) => new Set(sides.map((names) => names[(across ? y : x) + i])).forEach((name) => name && out.push([name, squares])));
+      lines.forEach((squares) => squares.forEach(([u, v], i) => {
+        if (!printed[v][u]) return;
+        const end = squares.findIndex(([p, q], j) => j >= i && bars && (across ? "r+" : "b+").includes(bars[q][p]));
+        out.push([printed[v][u], squares.slice(i, end < 0 ? undefined : end + 1)]);
+      }));
+      return sides.length || printed.some((row) => row.some(Boolean)) ? out : lines.map((squares, i) => [String(i + 1), squares]);
+    };
+    const ways = { across: named("across"), down: named("down") }, seen = new Set();
+    let list = null, own = true, squares = [];
+    S.P.offGrid.slice(0, k + 1).forEach((o) => {
+      if (o.heading) {
+        const said = new Set((o.heading.toLowerCase().match(/\b(across|rows?|down|columns?)\b/g) || []).map((w) => (/^[ar]/.test(w) ? "across" : "down")));
+        list = said.size === 1 ? [...said][0] : null;
+      }
+      const found = (list ? [list] : ["across", "down"]).flatMap((way) =>
+        ways[way].filter(([name]) => name === o.label).map(([, at]) => ({ key: way + at.join(" "), at })));
+      squares = found.length === 1 ? found[0].at : [];
+      own = found.length === 1 && (S.P.openGrid.order !== "first" || !seen.has(found[0].key));
+      if (found.length === 1) seen.add(found[0].key);
+    });
+    return own ? squares : [];
   }
   export function pickOffGrid(e) {
     S.hintFocus = null;

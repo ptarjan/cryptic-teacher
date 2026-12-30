@@ -189,8 +189,153 @@ def test_each_titled_group_of_a_list_may_have_numbers_of_its_own_where_the_grid_
 
     lines, (body, why) = filed("1", "2", "1", "2")
     assert why is None and body["offGrid"] == lines and open_grid.faults({"dimensions": {"cols": 3, "rows": 2}, **body}) == []
-    for labels in (("1", "2"), ("1", "2", "3", "4"), ("1", "2", "1", "3")):  # one group, numbers that run on, one left out
-        assert "not one printed number" in filed(*labels)[1][1], labels
+    # any names the list has are its own: the way says that no square prints them
+    lines, (body, why) = filed("1", "2", "3", "K")
+    assert why is None and body["offGrid"] == lines
+
+
+def named(rows, numbers, keys, way, **more):
+    """A page whose clues are `keys`, {name: count}, filed under `way`."""
+    clues = {k: (f"Clue {k}", count) for k, count in keys.items()}
+    body, why = typed.open_puzzle(rows, numbers, clues, "Where they go is for you to find.", ("for you to find", way))
+    assert why is None, why
+    return {"dimensions": {"cols": len(rows[0]), "rows": len(rows)}, **body, **more}
+
+
+def filled(p, rows, answers):
+    """`p` with `rows` in its grid (a list of squares, or a string of them) and `answers` on its lines."""
+    p = copy.deepcopy(p)
+    for e in p["entries"]:
+        x, y = e["position"]["x"], e["position"]["y"]
+        laid = list(rows[y])[x:x + e["length"]]
+        e["solution"] = "".join(laid)
+        if any(len(part) != 1 for part in laid):
+            e["split"] = "/".join(laid)
+    for item, answer in zip(p["offGrid"], answers, strict=True):
+        item["solution"] = answer
+    return p
+
+
+def test_a_clue_keeps_a_name_no_square_prints_and_what_the_squares_print_is_marked():
+    p = named(["...", "..."], {(0, 2): 1, (1, 0): "K"}, {"1-across": "3", "K-across": None, "2-down": "2"}, "plain")
+    assert [(i.get("heading"), i["label"]) for i in p["offGrid"]] == [("Across", "1"), (None, "K"), ("Down", "2")]
+    assert not any(map(any, p["squareLabels"])) and open_grid.faults(p) == []
+    assert p["marked"] == [{"x": 2, "y": 0, "text": "1"}, {"x": 0, "y": 1, "text": "K"}]
+    assert open_grid.faults(filled(p, ["CAT", "ODE"], ["CAT", "ODE", "AD"])) == []
+    # an unnamed list beside stray numbers, and a second look at the marks that agrees or not
+    assert "marked" in named(["..", ".."], {(0, 0): 2}, {"unnumbered-1": "2"}, "either")
+    assert typed.both_marked([{"x": 2, "y": 0, "text": "1"}, {"x": 1, "y": 1, "shaded": True}], p["marked"])[0] == [
+        {"x": 2, "y": 0, "text": "1"}, {"x": 0, "y": 1, "text": "K"}, {"x": 1, "y": 1, "shaded": True}]
+    assert "another text" in typed.both_marked([{"x": 2, "y": 0, "text": "7"}], p["marked"])[1]
+
+
+def test_the_words_of_an_eye_row_say_the_order_the_wrap_and_the_two_diagrams():
+    assert open_grid.typed_way("") is True and open_grid.typed_way("plain") == {"way": "plain"}
+    assert open_grid.typed_way("edge any across=0,0,9,9 down=10,0,9,9") == {
+        "way": "edge", "order": "any", "across": [0, 0, 9, 9], "down": [10, 0, 9, 9]}
+    assert open_grid.typed_way("edge first wraps") == {"way": "edge", "order": "first", "wraps": True}
+    for bad in ("edge", "edge any printed", "edge any round", "sideways", "plain any"):
+        body, why = typed.open_puzzle([".."], {}, {"1": ("x", None)}, "As you find.", ("As you", bad))
+        assert body is None and why.startswith("held: "), bad
+
+
+EDGED = {"edgeLabels": {"bottom": {"labels": ["A", "B", "C"]}, "right": {"labels": ["Z", "Y"]}}}
+
+
+def test_lines_are_named_by_the_letter_at_the_edge_and_share_no_square():
+    p = named(["...", "..."], {}, {"A": "2", "B": "2", "C": "2", "Y": None, "Z": "1", "Z-2": "2"}, "edge any", **EDGED)
+    assert [i["label"] for i in p["offGrid"]] == ["A", "B", "C", "Y", "Z", "Z"] and open_grid.faults(p) == []
+    answers = ["AN", "TO", "ED", "NOD", "E", "AT"]
+    assert open_grid.faults(filled(p, ["ATE", "NOD"], answers)) == []
+    ordered = {**p, "openGrid": {"way": "edge", "order": "printed"}}
+    assert open_grid.faults(filled(ordered, ["ATE", "NOD"], answers)) == ["openGrid: Z across: E AT do not read in ATE"]
+    assert open_grid.faults(filled(p, ["ATE", "NOD"], [*answers[:4], "TE", "AT"])) == ["openGrid: Z across: TE AT do not read in ATE"]
+    assert open_grid.faults({**p, "offGrid": p["offGrid"][1:]}) == ["openGrid edge: A down has no clue"]
+    assert "names no one row or column" in open_grid.faults({**p, "offGrid": [*p["offGrid"], {"label": "Q", "clue": {"text": "x"}}]})[0]
+    assert "`order` is one of" in open_grid.faults({**p, "openGrid": {"way": "edge"}})[0]
+    assert puzzle_tags.has_tag(puzzle_tags.tags({**p, "preamble": ""}), "blank-grid")
+    # a square the page has left empty is read past
+    assert open_grid.faults(filled(p, [["A", "", "T"], "NOD"], ["AN", "O", "TD", "NOD", "A", "T"])) == []
+
+
+def test_lines_are_named_by_what_their_first_square_prints_and_end_at_a_bar():
+    keys = {"1-across": "2,1", "4-across": "3", **{f"{n}-down": "2" for n in (1, 2, 3)}}
+    p = named(["...", "..."], {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4}, keys, "edge printed")
+    assert p["squareLabels"] == [["1", "2", "3"], ["4", "", ""]] and "marked" not in p and open_grid.faults(p) == []
+    assert open_grid.faults(filled(p, ["ATE", "NOD"], ["ATE", "NOD", "AN", "TO", "ED"])) == []
+    assert open_grid.faults(filled(p, ["ATE", "NOD"], ["EAT", "NOD", "AN", "TO", "ED"])) == ["openGrid: 1 across: EAT does not read in ATE"]
+    # rows named at the left, and a line down from the small letter in a square, to the bar under it
+    loose = [{"heading": "Rows", "label": "1", "clue": {"text": "One"}}, {"label": "2", "clue": {"text": "Two"}},
+             {"label": "3", "clue": {"text": "Three"}}, {"heading": "Down (prime)", "label": "a", "clue": {"text": "Four"}}]
+    clues = {f"unnumbered-{k}": (item["clue"]["text"], None) for k, item in enumerate(loose, 1)}
+    body, why = typed.open_puzzle(["..", ".b", ".."], {(0, 1): "a"}, clues, "In order.", ("In order", "edge printed"), [loose, loose])
+    p = {"dimensions": {"cols": 2, "rows": 3}, **body, "edgeLabels": {"left": {"labels": ["1", "2", "3"]}}}
+    assert why is None and open_grid.faults(p) == []
+    assert open_grid.edge_lines(p)[3][2] == [(1, 0), (1, 1)]
+    assert open_grid.faults(filled(p, ["12", "34", "56"], ["12", "34", "56", "24"])) == []
+    assert open_grid.faults(filled(p, ["12", "34", "56"], ["12", "34", "56", "46"])) == ["openGrid: a down: 46 does not read in 24 "]
+
+
+def test_the_rows_of_a_torus_are_counted_and_a_second_clue_is_of_another_row():
+    keys = {f"{n}-across{more}": "2" for n in (1, 2, 3) for more in ("", "-2")} | {f"{n}-down": "3" for n in range(1, 6)}
+    p = named(["....."] * 3, {}, keys, "edge first wraps")
+    assert open_grid.faults(p) == []
+    rows = ["ZABCY", "EFGHI", "KLMNO"]
+    downs = ["KZE", "AFL", "BGM", "CHN", "OYI"]     # two of them go on over the edge
+    assert open_grid.faults(filled(p, rows, ["AB", "IE", "GH", "NO", "LM", "YZ", *downs])) == []
+    # the answer cut by the edge is not the first clue's, and a second one is not of its own row
+    assert open_grid.faults(filled(p, rows, ["YZ", "IE", "GH", "NO", "LM", "AB", *downs])) == ["openGrid: 1 across: YZ does not read in ZABCY"]
+    assert open_grid.faults(filled(p, rows, ["AB", "YZ", "GH", "NO", "LM", "IE", *downs])) == ["openGrid: 1 across: YZ reads in no other row left for it"]
+    flat = {**p, "openGrid": {"way": "edge", "order": "first"}}
+    assert "KZE does not read" in open_grid.faults(filled(flat, rows, ["AB", "IE", "GH", "NO", "LM", "YZ", *downs]))[0]
+    said = "\n".join(solve_packet.line_lines(p))
+    assert "2. [1] Clue 1-across-2 (2) -- a row other than 0,0 to 4,0" in said and "goes on over the edge" in said
+
+
+def test_the_rows_of_one_diagram_and_the_columns_of_the_next_are_clued():
+    keys = {"1-across": None, "1-across-2": None, "2-across": None, "2-across-2": None, "1-down": None, "2-down": None}
+    p = named(["..#..", "..#.."], {}, keys, "edge any across=0,0,2,2 down=3,0,2,2")
+    assert open_grid.faults(p) == [] and [e["length"] for e in p["entries"]] == [2, 2, 2, 2]
+    assert open_grid.faults(filled(p, ["AB#CD", "EF#GH"], ["B", "A", "E", "F", "CG", "DH"])) == []
+    assert open_grid.faults(filled(p, ["AB#CD", "EF#GH"], ["B", "C", "E", "F", "CG", "DH"])) == ["openGrid: 1 across: B C do not read in AB"]
+    p["openGrid"]["down"] = [4, 0, 2, 2]
+    assert "is not in the grid" in open_grid.faults(p)[0]
+    assert "columns clued are those of the 2 by 2" in solve_packet.edge_said(named(["..#.."], {}, {"1-down": None}, "edge any down=3,0,2,2"))
+
+
+def test_a_square_the_solver_blacks_out_stops_an_answer():
+    p = {**named(["..."] * 3, {}, {"1-across": "2", "2-down": "3"}, "plain"), "blocksToAdd": True, "fullSquares": []}
+    fill = {"1-across": "A/T/", "2-across": "S/O/E", "3-across": "/P/"}
+    squares, why = apply_solution.find_squares(p, fill, {})
+    assert not why and squares == [{"x": x, "y": y, "empty": True} for x, y in ((2, 0), (0, 2), (2, 2))]
+    done = {**filled(p, [["A", "T", ""], "SOE", ["", "P", ""]], ["AT", "TOP"]), "fullSquares": squares}
+    assert open_grid.faults(done) == [] == full_squares.problems(done)
+    assert "full-squares" not in puzzle_tags.tags({**done, "preamble": ""})
+    gap = filled(p, [["A", "", "T"], "SOE", ["", "P", ""]], ["AT", "OP"])
+    assert open_grid.faults(gap) == ["openGrid: line 1: AT does not read across in the grid"]
+    del gap["blocksToAdd"]      # an empty square is read past
+    assert open_grid.faults(gap) == []
+    assert "no answer runs over it" in "\n".join(solve_packet.line_lines(p))
+
+
+def test_the_letters_of_a_word_add_up_to_the_cards_its_label_names():
+    lines = [{"label": "2S-D", "clue": {"text": "He"}}, {"label": "H1-2", "clue": {"text": "said"}}]
+    clues = {"unnumbered-1": ("He", None), "unnumbered-2": ("said", None)}
+    body, why = typed.open_puzzle(["." * 13] * 4, {}, clues, "Each word adds up.", ("adds up", "sum"), [lines, lines])
+    p = {"dimensions": {"cols": 13, "rows": 4}, **body, "edgeLabels": {"left": {"labels": ["S", "H", "D", "C"]}}}
+    assert why is None and p["digits"] is True and p["fullSquares"] == [] and open_grid.faults(p) == []
+    assert open_grid.cited_squares(p, "2S-D") == [(1, 0), (1, 1), (1, 2)] and open_grid.cited_squares(p, "S9-14") is None
+    suit = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
+    second = [suit[-1], *suit[:-1]]                         # 2, A, K ...
+    third = ["K", "3", *(c for c in suit if c not in "K3")]
+    rows = [suit, second, third, suit]                      # column 2 holds K, A and 3: 41; row H opens 2, A: 22
+    done = filled(p, rows, ["TU", "V"])
+    done["fullSquares"], why = apply_solution.find_squares(p, {f"{y + 1}-across": "/".join(row) for y, row in enumerate(rows)}, {})
+    assert not why and len(done["fullSquares"]) == 4 and open_grid.faults(done) == [] == full_squares.problems(done)
+    done["offGrid"][1]["solution"] = "W"
+    assert open_grid.faults(done) == ["openGrid: H1-2: W is 23, and its cards are 22"]
+    assert "not the 13 cards" in open_grid.faults(filled(p, [suit, suit, suit, ["A", "A", *suit[2:]]], ["TU", "V"]))[0]
+    assert "names no squares" in open_grid.faults({**p, "offGrid": [{"label": "2S-X", "clue": {"text": "x"}}]})[0]
 
 
 def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column():

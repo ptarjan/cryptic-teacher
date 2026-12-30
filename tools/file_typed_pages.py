@@ -1535,13 +1535,14 @@ def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset()):
 def numbers_of(path):
     """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
     its cells), or None where there is none or a line is not three whole numbers naming a cell once. A capital letter the
-    page prints in a light's first square in place of a number ("A 5 8", Listener 4223) is held as that letter."""
+    page prints in a light's first square in place of a number ("A 5 8", Listener 4223) is held as that letter, and so is a
+    small one ("a 0 3", Listener 4177)."""
     if not path.exists():
         return None
     out = {}
     for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
         words = line.split()
-        if len(words) != 3 or not (words[0].isdigit() or typed_forms.LETTER.fullmatch(words[0])) \
+        if len(words) != 3 or not (words[0].isdigit() or typed_forms.LETTER.fullmatch(words[0].upper())) \
                 or not all(w.isdigit() for w in words[1:]) or (int(words[1]), int(words[2])) in out:
             return None
         out[int(words[1]), int(words[2])] = int(words[0]) if words[0].isdigit() else words[0]
@@ -5943,7 +5944,7 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars to the solver, a table inside its preamble, and
+#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars or black squares to the solver, a table inside its preamble, and
 #: the letters it prints in the grid's squares (`printed`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
 #: must agree. Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
@@ -5956,7 +5957,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
                              "preambleTable", "printed"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -6035,6 +6036,17 @@ def headed_groups(text, lights):
             listed += ids
         out.append({"heading": m.group(1), "lights": listed})
     return out, None
+
+
+def both_marked(seen, strays):
+    """(the `marked` list of a page's typed marks `seen` and the numbers its readers typed in squares that start no clue
+    (`strays`), None), or (None, why it is held): a square both have holds the same text."""
+    at = {(m["x"], m["y"]): dict(m) for m in seen}
+    for m in strays:
+        if at.setdefault((m["x"], m["y"]), {}).get("text", m["text"]) != m["text"]:
+            return None, f"held: the readers type {m['text']} in the square ({m['x']}, {m['y']}), and the page's marks another text"
+        at[m["x"], m["y"]].update(m)
+    return [at[c] for c in sorted(at, key=lambda c: c[::-1])], None
 
 
 def seen_marks(path=MARKS_SEEN):
@@ -6508,6 +6520,7 @@ def clue_lines(loose, preamble, rest):
 
 #: The pages that leave the way a light runs to the solver (`openGrid`): a row a page, with the preamble's own words for
 #: it and the way, if any, that a line reads on from its number, as they say or a solve proved (tools/open_grid.py WAYS).
+#: `plain`, `either`, `edge` and `sum` also say that no square prints where a clue of that name starts, whatever else it prints.
 OPEN_SEEN = Path(__file__).resolve().parent / "data" / "listener_open_eye.tsv"
 
 
@@ -6523,10 +6536,10 @@ def seen_open(path=OPEN_SEEN):
 
 def open_lines(rest):
     """The `offGrid` lines of {key: (text, count)} as the page heads and names them: "4-2" is the second clue printed at
-    4, "3-down" stands under Down, and "unnumbered-5" has no name."""
+    4, "3-down" stands under Down, "unnumbered-5" has no name, and "K", "K-2" and "K-across" are K's."""
     out, under = [], None
     for k, (text, count) in rest.items():
-        m = re.fullmatch(r"(\d+|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
+        m = re.fullmatch(r"(\d+|[A-Za-z]|unnumbered)(?:-(across|down))?(?:-\d+)?", k)
         name, heading = (m[1], m[2]) if m else (k, None)
         if not count and (m := re.fullmatch(r"(.*\S)\s*\((\d+(?:[,-]\s*\d+)*)\)\.", text)):  # the page ends "(5)."
             text, count = m.groups()
@@ -6549,30 +6562,25 @@ def unlike_typed(typed, lines):
     return sorted((a - b) + (b - a))
 
 
-def own_numbers(lines):
-    """Whether the .loose `lines` fall into more than one titled group, each numbered from 1 up in order: the numbers are
-    then the list's own, as none of them can stand for one square of the grid."""
-    groups = []
-    for item in lines:
-        if "heading" in item or not groups:
-            groups.append([])
-        groups[-1].append(item.get("label"))
-    return len(groups) > 1 and all("heading" in item for item in lines[:1]) and all(
-        labels == [str(n) for n in range(1, len(labels) + 1)] for labels in groups)
-
-
 def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
     """(the keys of an `openGrid` puzzle, None) of a page whose preamble leaves the way each light runs to the solver, as
     `told`, its row of OPEN_SEEN, quotes it; or (None, why it is held). Each clue, {key: (text, count)}, starts at a number
     printed once in the grid, and each number has a clue; or the page prints no number, or two that are no clue's (a
     `string`), and names no clue. `loose`, the readers' .loose lines, stand for `clues` on a page that prints titles over
     parts of its list. Of those, and with no way said, a list may have no number beside one that has (the "Three-letter
-    words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902). So may
-    each of the titled groups of a list that takes a line either way (the four of 1768, each numbered 1 to 16)."""
+    words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902).
+    Where the way itself says that no square prints where a clue starts (`plain`, `either`, `edge`, `sum`), a clue keeps the name
+    its list gives it, and what the readers typed as printed in squares is `marked`, but for an `edge` page's, whose first
+    squares may name its lines (open_grid.edge_names)."""
     import open_grid
     words, way = told
     if " ".join(words.split()) not in " ".join((preamble or "").split()):
         return None, f"held: the preamble has not the words that leave the way to the solver: {words[:60]!r}"
+    try:
+        said = open_grid.typed_way(way)
+    except ValueError as err:
+        return None, f"held: {err}"
+    way = "" if said is True else said["way"]
     lines = open_lines(clues)
     if loose:
         typed, (lines, why) = lines, clue_lines(loose, preamble, {})
@@ -6596,19 +6604,24 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
             named -= {None}
         elif None in named:
             named = {None}
-    if way == "either" and not printed and own_numbers(lines):
-        named = {None}
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
     # its discs, typed as rows: open_grid.faults holds them to it
-    bare = way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
+    counted = way == "either" and [n for _, n in sorted(numbers.items())] == list(range(1, len(rows) * len(rows[0]) + 1))
+    unplaced = way in ("plain", "either", "edge", "sum") and not counted
+    bare = unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
     if odd := way != "chess" and sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
     if not bare and (not printed or odd):
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
     if off := [n for (r, c), n in numbers.items() if rows[r][c] == "#"]:
         return None, f"held: the number {off[0]} is printed in a black square"
+    strays = []
+    if unplaced and way != "edge":
+        strays = [{"x": c, "y": r, "text": str(n)} for (r, c), n in sorted(numbers.items())]
+        numbers = {}
     bars = [row.replace("#", ".") for row in rows]
-    return {"lightPaths": "line", "openGrid": {"way": way} if way else True, "looseClues": True,
+    return {"lightPaths": "line", "openGrid": said, "looseClues": True,
+            **({"marked": strays} if strays else {}), **({"digits": True, "fullSquares": []} if way == "sum" else {}),
             **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None
@@ -7310,15 +7323,21 @@ def file_lists(args):
         read = [loose_of(args.lists / f"listener-{number}.{name}.loose") for name in sorted(typed)]
         if bad := next((bad for _, bad in read if bad), None):
             return None, f"held: .loose: {bad}"
+        # numbers_of has none for a file with a line it cannot read, which a page that names its own lines would file without
+        if bad := next((p.name for name in sorted(typed) if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
+                        and p.read_text(encoding="utf-8").strip() and numbers_of(p) is None), None):
+            return None, f"held: {bad}: a line is not a number or a letter, its row and its column"
         shapes, why = shape_values(outlined.get(f"listener-{number}", {}))
         if why:
             return None, why
-        if {"noNumbers", "edgeLabels"} <= set(shapes):
+        if {"noNumbers", "edgeLabels"} <= set(shapes) and f"listener-{number}" not in opened:
             return edge_puzzle(fgl, reading, typed, layout, shapes)
         puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
                            opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"))
         if not why and (seen_squares := marks.get(f"listener-{number}")):
             shapes["marked"], why = marked_squares(seen_squares, len(layout[min(layout)][0][0]), len(layout[min(layout)][0]))
+            if not why:
+                shapes["marked"], why = both_marked(shapes["marked"], puzzle.get("marked") or ())
         why = why or lay_shapes(puzzle, shapes)
         return (None, why) if why else (puzzle, None)
 

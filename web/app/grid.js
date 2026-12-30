@@ -5,7 +5,7 @@ import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
-import { ownBars, toggleOwnBar } from "./figures.js";
+import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
   // ---------- grid rendering ----------
   const SIDES = ["top", "right", "bottom", "left"];
@@ -147,7 +147,7 @@ import { ownBars, toggleOwnBar } from "./figures.js";
             // what is typed next is for this square.
             const box = document.activeElement;
             if (box && box.getAttribute && box.getAttribute("data-square")) box.blur();
-            if (S.barring) toggleOwnBar(c, at.clientX, at.clientY); else onCellClick(c);
+            if (S.barring) toggleOwnBar(c, at.clientX, at.clientY); else if (S.blocking) toggleOwnBlock(c); else onCellClick(c);
           };
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); tapped(ev); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the
@@ -225,6 +225,9 @@ import { ownBars, toggleOwnBar } from "./figures.js";
     const showCur = cursorWasShown = cursorVisible();
     const typeIt = !S.jigsaw && nuxTypeIt(e);
     const light = currentLight(), named = namedSquares(S.pick), own = S.P.barsToAdd && ownBars();
+    const blocks = S.P.blocksToAdd && ownBlocks();
+    // A line picked off an `openGrid`'s list lights its own squares or, where the page names none, no row of the grid.
+    const lined = named.length || (S.P.openGrid && S.pick && S.pick.offGrid);
     forEachCell((c) => {
       const el = c.el;
       if (!el) return;
@@ -237,9 +240,11 @@ import { ownBars, toggleOwnBar } from "./figures.js";
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
+      // One left empty in the answers is black once it is revealed.
+      if (blocks) el.classList.toggle("own-block", blocks.has(`${c.x},${c.y}`) || !!(c.revealed && c.full && c.full.empty));
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
-      const inEntry = named.length ? named.includes(c) : e && cellInEntry(c.x, c.y, e);
+      const inEntry = lined ? named.includes(c) : e && cellInEntry(c.x, c.y, e);
       el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
       el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
       // The walkthrough's last instruction is "type it in", so the empty squares wear its pointer.

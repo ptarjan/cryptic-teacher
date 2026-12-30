@@ -254,7 +254,7 @@ KEY_TAGS = {
         "edgeLabels": "grid-references",
         "figures": "code-square",
         "preamble": "special-rules",
-        **dict.fromkeys(("preambleTable", "barsToAdd"), _PREAMBLE),
+        **dict.fromkeys(("preambleTable", "barsToAdd", "blocksToAdd"), _PREAMBLE),
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
         "cluesUnplaced": "jigsaw",
@@ -502,8 +502,12 @@ def has_full_squares(puzzle):
     """The setter meant some squares to take several letters. A square where the
     paper's own answers clash (`slip`) is its mistake; an empty list is a
     preamble saying some are full, on a puzzle not solved yet; and so is a square
-    the page prints split in halves."""
+    the page prints split in halves. The squares the solver blacks out (`blocksToAdd`) and a card's 10 are no such."""
     full = puzzle.get(full_squares.KEY)
+    if open_grid.way_of(puzzle) == "sum":
+        return False
+    if full and "blocksToAdd" in puzzle:
+        full = [s for s in full if "empty" not in s] or None
     return any(m.get("split") for m in puzzle.get("marked") or ()) or full is not None and (not full or any("slip" not in s for s in full))
 
 

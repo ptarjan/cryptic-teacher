@@ -523,8 +523,8 @@ def line_name(puzzle, k):
 
 
 #: The `openGrid` ways (tools/open_grid.py, which holds the lines to it) whose clues print something other than their
-#: answer's letters: the difference of its two parts, the squares it uses.
-UNCOUNTED = ("split", "points")
+#: answer's letters: the difference of its two parts, the squares it uses, nothing.
+UNCOUNTED = ("split", "points", "sum")
 
 
 def off_grid_count(puzzle, cid):

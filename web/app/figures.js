@@ -18,6 +18,17 @@ import { refreshGrid } from "./grid.js";
   // square) and "x,yb" (below it).
   const OWN_BARS = "bars-offgrid";
   export const ownBars = () => new Set((S.figureLetters[OWN_BARS] || "").split(" ").filter(Boolean));
+  // The squares the solver blacks out on a page that asks it (`blocksToAdd`), "x,y" each.
+  const OWN_BLOCKS = "blocks-offgrid";
+  export const ownBlocks = () => new Set((S.figureLetters[OWN_BLOCKS] || "").split(" ").filter(Boolean));
+  // A tap on square c blacks it out, or makes it white again. A letter typed there stays, for the second tap.
+  export function toggleOwnBlock(c) {
+    const blocks = ownBlocks(), at = `${c.x},${c.y}`;
+    if (!blocks.delete(at)) blocks.add(at);
+    S.figureLetters[OWN_BLOCKS] = [...blocks].sort().join(" ");
+    refreshGrid();
+    saveState();
+  }
   // A tap at (left, top) of the page on square c: the bar on the side nearest to it goes on, or comes off. None goes on the grid's
   // edge, beside a black square or where the page prints one.
   export function toggleOwnBar(c, left, top) {
@@ -57,7 +68,7 @@ import { refreshGrid } from "./grid.js";
   const writable = (fig) => !!fig.fill || ["code", "box", "lines"].includes(fig.kind);
   export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (!writable(fig) ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
-    .concat(S.P && S.P.barsToAdd ? [OWN_BARS] : [], ringColumns(S.P).map(ringId), ((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
+    .concat(S.P && S.P.barsToAdd ? [OWN_BARS] : [], S.P && S.P.blocksToAdd ? [OWN_BLOCKS] : [], ringColumns(S.P).map(ringId), ((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
   const SQUARE_MAX = 3;  // I/J share a Playfair square; no code holds more
   const LINE_MAX = 60;

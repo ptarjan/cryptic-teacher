@@ -102,8 +102,8 @@ import { refreshAll } from "./open.js";
         if (e.shares || (e.offGrid && e.vid)) li.classList.add("beneath");
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
-        // A line with neither an answer nor a count says nothing of what a box would take.
-        if (e.named) li.appendChild(lightButtons(e.named.map(([first]) => first))); else if (e.offGrid && e.length) li.appendChild(offGridBox(e));
+        // A line with neither an answer nor a count says nothing of what a box would take, but for one whose word goes in no square.
+        if (e.named) li.appendChild(lightButtons(e.named.map(([first]) => first))); else if (e.offGrid && (e.length || (S.P.openGrid || {}).way === "sum")) li.appendChild(offGridBox(e));
         if (e.among) li.appendChild(lightButtons(e.among));
         li.insertAdjacentHTML("beforeend", lineEnds(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
@@ -186,7 +186,7 @@ import { refreshAll } from "./open.js";
     box.className = "offgrid-answer";
     // A clue printed with no count keeps its length to itself, as does one whose number counts something else
     // (tools/groups.py UNCOUNTED).
-    const counted = !S.P.looseClues || !!e.clue.enumeration && !["split", "points"].includes((S.P.openGrid || {}).way);
+    const counted = !S.P.looseClues || !!e.clue.enumeration && !["split", "points", "sum"].includes((S.P.openGrid || {}).way);
     box.maxLength = counted ? e.length : UNCOUNTED_MAX;
     box.size = counted ? e.length : 8;
     if (S.P.numeric) box.setAttribute("inputmode", "numeric");

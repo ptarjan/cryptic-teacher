@@ -676,6 +676,14 @@ check("bars to add stand where the preamble speaks of them", shape_faults(
     barsToAdd=True, preamble="Twenty-two bars have been omitted.") == ([], []) == shape_faults(barsToAdd=True, preamble="Solvers must add the bars."))
 check("... and not where it does not, nor on a board", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble="Solve the bar bill.")[0])
       and pi.added_bars_faults({"barsToAdd": True, "preamble": "Add bars.", "board": {}}) == ["`barsToAdd` on a `board`"])
+check("a page may call them heavy lines, to be marked or discovered", all(pi.ADDS_BARS.search(said) for said in (
+    "The ends are to be marked by heavy lines.", "Bars must be marked.", "The bars are to be discovered.")))
+check("blocks to add stand where the preamble speaks of squares to black out", all(
+    shape_faults(blocksToAdd=True, preamble=said) == ([], []) for said in (
+        "The stops are blacked-out squares.", "The blocked cells are symmetrical.", "Solvers must add the blocks.", "Unused cells may be blacked out.")))
+check("... and not where it does not, nor on a board", "no squares to black out" in str(
+    shape_faults(blocksToAdd=True, preamble="Black is to move.")[0]) and pi.added_blocks_faults(
+    {"blocksToAdd": True, "preamble": "Add blocks.", "board": {}}) == ["`blocksToAdd` on a `board`"])
 HALVES = {"left": {"captions": ["Section A", "Section B"]}}
 check("a side may name its two halves, and nothing else then", shape_faults(edgeLabels=HALVES) == ([], []) and all(
     "equal parts" in str(shape_faults(edgeLabels={"left": bad})[0]) for bad in (

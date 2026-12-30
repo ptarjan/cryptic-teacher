@@ -347,7 +347,9 @@ these must prove their own paths (`open_grid.unproved`): the letters that two li
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column. Any bars and black squares the page does print are filed as in any
-grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. `{"way": "either"}` is the
+grid (Listener 3624, which leaves out twenty-two of its bars), and no solved line runs over one. The list's own names, "3" or "K", stay
+on the lines as `label` and say nothing of where they start; a number or letter the diagram prints that is no clue's is `marked` text
+(Listener 4003). `{"way": "either"}` is the
 same diagram with a list that has neither heading (Listener 3482), each line reading along a row or down a column; where its
 clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order. Where the list is in
 titled groups, each numbered from 1 up (Listener 1768), those numbers are the list's own and the diagram prints none.
@@ -357,7 +359,18 @@ clue's. `{"way": "cyclic"}` (Listener 1774, 1931, 2069): each row and each colum
 that `edgeLabels` has at its edge ("B2", or one line "B" for all three, whose `solution` is the words run together), in the
 order of the clues or, where the label says "R", in reverse. `{"way": "dial"}` (Listener 1556): the rows are the discs of a lock on a round
 `board` with an `arrow`, and a line's `label` is the turns that set it, a disc each from the outer one ("2L 2R 1L 2L 1R", R clockwise),
-on from the line before; a solved line reads inwards under the arrow, past the squares left empty. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
+on from the line before; a solved line reads inwards under the arrow, past the squares left empty. `{"way": "edge", "order": "any"}`
+is a page whose clues each name a row or a column, with one line or several to each: a line's `label`, under a heading of Across, Rows, Down
+or Columns where a name could be either, is the one `edgeLabels` has at its end (Listener 4252), or what its first square prints
+(`squareLabels`, whence it runs to the next bar: Listeners 2604, 4177), or, on a page that prints neither, its count (Listener 3852).
+Two clues of one name are two lines of the same `label`; a clue to several answers is one line, whose `solution` is their letters as
+the grid has them. `order` is always there: `printed` where the answers stand in the order of their clues, `any` where the page does
+not say, `first` where only the first clue is of the row it names and each other one of a row the solver finds. `"wraps": true` is
+lines that go on over the edge, and `"across": [0, 0, 9, 9]`, `"down": [10, 0, 9, 9]` the part of the grid (first column and row, columns,
+rows) each list is read in, for a page of two diagrams (Listener 3045), filed as one grid with black squares between them. In a
+solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`); the app lights the whole line.
+`{"way": "sum"}` (Listener 1371) is a pack of cards, a suit a row (`edgeLabels` `left` names them) and a card a square, "10" too: a
+line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902); a line's `path` then starts where the solve says, and that choice counts
@@ -369,7 +382,10 @@ line reads past them. `{"way": "value"}` is a page that enters each line's answe
 the line's `solution` is the answer of eight letters and then the one of four, which the box in the list says, and a solved
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
-the preamble's words for it.
+the preamble's words for it. The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`,
+`edge any across=0,0,9,9 down=10,0,9,9` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
+`.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
+list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.
 
 `tools/place_lines.py` tells a solver which ways the lines can still run, from the printed numbers, the counts and the answers
 so far, on a page whose way has a finite list of layings (`open_grid.LAID`). Its packet names the tool.
@@ -1278,12 +1294,16 @@ tree.
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
   saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too
   (Listener 3624), and one with every light's bars, to which others are added at the end, a plain puzzle.
+- `blocksToAdd`: `true` where the page has the solver black out squares of its grid and its preamble speaks of them (`added_blocks_faults`,
+  Listener 856). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
+  by nothing. In an `openGrid` they are the squares a solve leaves empty (`fullSquares`, which then needs no grant), and no solved
+  line runs over one. A page may have `barsToAdd` too (Listener 4145).
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd` (typed `true`), `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"`, links lights that print only
   "See 23" in a `group`), `italicClues` (`["5-across"]`, each clue's `italics`

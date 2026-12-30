@@ -93,6 +93,23 @@ main(async () => {
     "none on the grid's edge, beside a black square or over a printed bar");
   check(figureKeys().join() === "bars-offgrid", "they are saved");
   clearTimeout(S.saveTimer);  // the save itself is progress.js's
+  // Squares the page has the solver black out: a tap does, a second undoes it, and one left empty in the answers is black once revealed.
+  const { toggleOwnBlock } = await app("figures");
+  const black = () => element("grid").children.map((el, i) => (el.classList.contains("own-block") ? i : -1)).filter((i) => i >= 0).join();
+  draw({ blocksToAdd: true, fullSquares: [{ x: 2, y: 0, empty: true }] });
+  S.figureLetters = {};
+  S.cells[0][0].letter = "A";
+  toggleOwnBlock(S.cells[0][0]);
+  toggleOwnBlock(S.cells[1][1]);
+  check(black() === "0,4" && S.figureLetters["blocks-offgrid"] === "0,0 1,1" && figureKeys().join() === "blocks-offgrid",
+    "a square tapped goes black and is saved: " + black());
+  toggleOwnBlock(S.cells[0][0]);
+  check(black() === "4" && S.cells[0][0].letter === "A", "a second tap makes it white, its letter still there");
+  S.cells[0][2].revealed = true;
+  refreshGrid();
+  check(black() === "2,4", "a square with no letter in the answers is black once revealed: " + black());
+  clearTimeout(S.saveTimer);
+  S.figureLetters = {};
   draw({});
   check(!figureKeys().length, "and a page that leaves none has none");
   S.figureLetters = {};

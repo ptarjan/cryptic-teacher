@@ -5,14 +5,16 @@ the square its label is printed in (a letter after the number only tells its clu
 it. A `plain` one (an Azed "Carte Blanche") prints a diagram with no number, for answers that run across or down as
 their list's heading says; an `either` one's list does not say which way (Listener 3482); a `string` one joins each row on to
 the next, and each column (Listener 3042); a `cyclic` one's rows and columns are rings of words (cyclic_faults), and a `dial`
-one's rows are the discs of a lock (dial_faults). On a `value` one
-an answer goes in as the one letter its numbers work out to (value_letter).
+one's rows are the discs of a lock (dial_faults). An `edge` one's lines are named by the row or column they fill, one or
+several to each (edge_faults), and on a `sum` one a line's label is the squares whose cards add up to its word (sum_faults).
+On a `value` one an answer goes in as the one letter its numbers work out to (value_letter).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
 that two lines share against the choices made."""
 import re
 from collections import Counter
+from itertools import permutations
 from math import log2
 
 from full_squares import parts
@@ -23,7 +25,7 @@ import ring_lights
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic", "dial", "chess", "strips")
+        "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points`, `path` and `chess` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points", "chess")
@@ -41,7 +43,14 @@ RUNS = ("cardinal", "straight", "stairs", "diagonal")
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic", "dial")
+EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum")
+#: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
+#: it does not say; `first`, the first is of the line it names, and each other one of a line the solver finds (Listener 3852).
+ORDERS = ("printed", "any", "first")
+#: What the cards of a `sum` page count (Listener 1371); the rest count their own number.
+CARDS = {"A": 20, "K": 18, "Q": 16, "J": 14, **{str(n): n for n in range(2, 11)}}
+#: The squares a line of a `sum` page names: column 8 from row S to row C, "8S-C"; row S from column 1 to 5, "S1-5".
+CITED = re.compile(r"(\d{1,2})([A-Z])-([A-Z])|([A-Z])(\d{1,2})-(\d{1,2})")
 
 
 def way_of(puzzle):
@@ -150,26 +159,35 @@ def headings(puzzle):
     return out
 
 
+def read_off(puzzle, letters, squares, way):
+    """The string `squares`, a run of a row (`way` across) or a column, holds in `letters`: a space for a block and after a bar
+    the page prints. A square left empty is read past, but where the page has the solver black out squares it is one of those."""
+    bars, bar = puzzle.get("bars"), "r+" if way == "across" else "b+"
+    shut = " " if "blocksToAdd" in puzzle else ""
+    return "".join((letters.get((x, y), " ") or shut) + (" " if bars and bars[y][x] in bar else "") for x, y in squares)
+
+
 def lines_of(puzzle, letters):
     """{"across", "down", None (either): the strings a line of an EMPTY way reads in}: the rows and the columns, cut at the
     bars and the blocks the page prints, or, for `string`, all the rows end to end and all the columns."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    bars = puzzle.get("bars") or ["." * cols] * rows
-
-    def run(squares, bar):
-        return "".join(letters.get((x, y), " ") + (" " if bars[y][x] in (bar, "+") else "") for x, y in squares)
-    out = {"across": [run([(x, y) for x in range(cols)], "r") for y in range(rows)],
-           "down": [run([(x, y) for y in range(rows)], "b") for x in range(cols)]}
+    out = {"across": [read_off(puzzle, letters, [(x, y) for x in range(cols)], "across") for y in range(rows)],
+           "down": [read_off(puzzle, letters, [(x, y) for y in range(rows)], "down") for x in range(cols)]}
     if way_of(puzzle) == "string":
         out = {way: ["".join(runs)] for way, runs in out.items()}
     return {**out, None: out["across"] + out["down"]}
 
 
 def plain_faults(puzzle):
-    """What is wrong with an `openGrid` whose way is one of EMPTY: no line is named by a number the page prints, each line is
+    """What is wrong with an `openGrid` whose way is one of EMPTY: no square prints a line's name (the names the list has are
+    its own, "3" or "K", and say nothing of where a line starts; what else a square prints is `marked`), each line is
     in the Across or the Down list (`plain`) or under neither heading (`either`), and in a solved puzzle it reads along a row
     or down a column, past any square the setter leaves empty (`fullSquares`), and across no bar the page prints."""
     out, way = [], way_of(puzzle)
+    if way == "edge":
+        return edge_faults(puzzle)
+    if way == "sum":
+        return sum_faults(puzzle)
     names = [name for row in puzzle["squareLabels"] for name in row]
     # The clues of an `either` page may call the squares by number: then each has its own, in reading order. A `string`'s
     # numbers are its two ends.
@@ -229,6 +247,197 @@ def cyclic_faults(puzzle):
             orders = [words[::-1]] + [[word[::-1] if back else word for word, (_, _, back) in zip(words, items)]] * (len(items) > 1)
         if not any(len(laid := "".join(order)) == len(ring) and laid in ring * 2 for order in orders):
             out.append(f"openGrid: {items[0][0]['label']} {at}: {' '.join(words)} does not go round {ring}")
+    return out
+
+
+def typed_way(text):
+    """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and after
+    `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
+    list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9". ValueError for
+    anything else."""
+    if not text:
+        return True
+    way, *more = text.split()
+    if way != "edge":
+        if more or way not in WAYS:
+            raise ValueError(f"no way an open grid is read: {text!r}")
+        return {"way": way}
+    out = {"way": way}
+    for word in more:
+        if word in ORDERS and "order" not in out:
+            out["order"] = word
+        elif word == "wraps":
+            out["wraps"] = True
+        elif m := re.fullmatch(r"(across|down)=(\d+),(\d+),(\d+),(\d+)", word):
+            out[m[1]] = [int(n) for n in m.groups()[1:]]
+        else:
+            raise ValueError(f"no word of an edge page: {word!r}")
+    if "order" not in out:
+        raise ValueError(f"an edge page says the order of the clues that share a name, one of {', '.join(ORDERS)}: {text!r}")
+    return out
+
+
+def edge_lists(puzzle):
+    """[(line, "across", "down" or None)] of an `edge` page: the list each line is printed in, as its heading says in any words
+    ("ROWS", "Down (prime)"), or None."""
+    out, at = [], None
+    for item in puzzle.get("offGrid") or []:
+        if item.get("heading"):
+            said = {"across" if word[0] in "ar" else "down" for word in re.findall(
+                r"\b(across|rows?|down|columns?)\b", item["heading"].lower())}
+            at = said.pop() if len(said) == 1 else None
+        out.append((item, at))
+    return out
+
+
+def edge_names(puzzle, way):
+    """[(name, squares)] of the lines of an `edge` page that run `way`, in the part of the grid that list is read in. A line's
+    name is what the page prints at the end of its row or column (`edgeLabels`), or in its first square, whence it runs to the
+    next bar (Listeners 2604, 4177). Where the page prints neither, its lists count the rows and the columns (3852)."""
+    size, said = puzzle["dimensions"], puzzle["openGrid"]
+    x, y, cols, rows = said.get(way) or (0, 0, size["cols"], size["rows"])
+    across, bars = way == "across", puzzle.get("bars")
+    lines = ([[(i, j) for i in range(x, x + cols)] for j in range(y, y + rows)] if across else
+             [[(i, j) for j in range(y, y + rows)] for i in range(x, x + cols)])
+    edges = [labels[y if across else x:] for side in (("left", "right") if across else ("top", "bottom"))
+             if (labels := ((puzzle.get("edgeLabels") or {}).get(side) or {}).get("labels"))]
+    out = [(name, line) for k, line in enumerate(lines) for name in dict.fromkeys(e[k] for e in edges) if name]
+    printed = [(line[k:], name) for line in lines for k, (i, j) in enumerate(line) if (name := puzzle["squareLabels"][j][i])]
+    for line, name in printed:
+        stop = next((k for k, (i, j) in enumerate(line, 1) if bars and bars[j][i] in ("r+" if across else "b+")), len(line))
+        out.append((name, line[:stop]))
+    return out if edges or any(map(any, puzzle["squareLabels"])) else [(str(k), line) for k, line in enumerate(lines, 1)]
+
+
+def edge_lines(puzzle):
+    """[(line, the list it is in, squares or None, whether they are its own)] of an `edge` page: the squares its name has, or
+    None where no line or more than one has it. They are not its own where the page leaves its row to the solver (`first`)."""
+    named, out, seen = {way: edge_names(puzzle, way) for way in ("across", "down")}, [], set()
+    for item, at in edge_lists(puzzle):
+        found = [(way, squares) for way in ((at,) if at else named) for name, squares in named[way] if name == item.get("label")]
+        way, squares = found[0] if len(found) == 1 else (at, None)
+        key = way, tuple(squares or ())
+        out.append((item, way, squares, puzzle["openGrid"].get("order") != "first" or key not in seen))
+        seen.add(key)
+    return out
+
+
+def placed(row, words, order, ring=False):
+    """Whether `words` all read in `row`, its letters in order with " " where none runs on, sharing no square, in the order given
+    (`printed`) or any. On a `ring` the row's end runs on to its start."""
+    n = len(row)
+
+    def go(left, used, first, last):
+        if not left:
+            return True
+        word, rest = left[0], left[1:]
+        for at in range(n if ring else n - len(word) + 1):
+            squares = {(at + i) % n for i in range(len(word))}
+            if len(word) > n or "".join(row[(at + i) % n] for i in range(len(word))) != word or squares & used:
+                continue
+            place = at if first is None or not ring else (at - first) % n
+            if place > last and go(rest, used | squares, at if first is None else first, 0 if ring and first is None else place):
+                return True
+        return False
+    return any(go(list(some), set(), None, -1) for some in ([words] if order == "printed" else permutations(words)))
+
+
+def edge_faults(puzzle):
+    """What is wrong with an `edge` page (ORDERS): each line has the name of one row or column (edge_names), and no name of a list
+    the page clues is left without one. In a solved puzzle the answers of the lines that share a name read in its row or
+    column, no square used twice, in the order the page says; a line holding several answers in one has them as the grid does."""
+    said, size = puzzle["openGrid"], puzzle["dimensions"]
+    if said.get("order") not in ORDERS:
+        return [f"openGrid edge: `order` is one of {', '.join(ORDERS)}"]
+    if off := [way for way in ("across", "down") if way in said and not (
+            0 <= said[way][0] < said[way][0] + said[way][2] <= size["cols"]
+            and 0 <= said[way][1] < said[way][1] + said[way][3] <= size["rows"])]:
+        return [f"openGrid edge: the part {off[0]} is read in is not in the grid"]
+    lines = edge_lines(puzzle)
+    out = [f"openGrid edge: {item.get('label') or f'line {k}'} {at or ''}".rstrip() + " names no one row or column"
+           for k, (item, at, squares, _) in enumerate(lines, 1) if not squares]
+    clued = {(at, item.get("label")) for item, at, _, _ in lines}
+    names = {way: [name for name, _ in edge_names(puzzle, way)] for way in ("across", "down")}
+    # A name printed in a square is of a line across, down or both, as the lists say.
+    squared = {name for row in puzzle["squareLabels"] for name in row}
+    out += [f"openGrid edge: {name} {way} has no clue" for way in names if any(at == way for at, _ in clued)
+            for name in dict.fromkeys(names[way]) if (way, name) not in clued
+            and not (name in squared and any(label == name for _, label in clued))]
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    ring, order = bool(said.get("wraps")), said["order"]
+    under, loose = {}, []
+    for item, way, squares, own in lines:
+        if word := item.get("solution"):
+            if own:
+                under.setdefault((way, tuple(squares)), []).append((item, word))
+            else:
+                loose.append((item, word, way, tuple(squares)))
+    for (way, squares), items in under.items():
+        # the first clue of a row is to the answer that stands whole in it, not cut by the edge
+        row = read_off(puzzle, letters, squares, way)
+        if not placed(row, [word for _, word in items], order, ring and not (order == "first" and way == "across")):
+            out.append(f"openGrid: {items[0][0]['label']} {way}: {' '.join(word for _, word in items)} "
+                       f"{'does' if len(items) == 1 else 'do'} not read in {row}")
+    if out or not loose:
+        return out
+    return stray_faults(loose, under, {(way, tuple(squares)): read_off(puzzle, letters, squares, way)
+                                       for way in names for _, squares in edge_names(puzzle, way)}, ring)
+
+
+def stray_faults(loose, under, rows, ring):
+    """What is wrong with the lines of a `first` page whose rows the solver finds, `loose` [(line, answer, list, the row its name
+    has)]: each stands in a row of its own, not the one it is printed under, beside the answers `under` it."""
+    fits = [[at for at, letters in rows.items() if at[0] == way and at[1] != own
+             and placed(letters, [word, *(w for _, w in under.get(at, ()))], "any", ring)] for _, word, way, own in loose]
+    held = {}
+
+    def settle(k, tried):
+        for at in fits[k]:
+            if at not in tried:
+                tried.add(at)
+                if at not in held or settle(held[at], tried):
+                    held[at] = k
+                    return True
+        return False
+    return [f"openGrid: {item['label']} {way}: {word} reads in no other row left for it" for k, (item, word, way, _) in enumerate(loose)
+            if not settle(k, set())]
+
+
+def cited_squares(puzzle, label):
+    """The squares that the label of a `sum` page's line names (CITED), its rows by the letters at the grid's left edge; None
+    where it names none."""
+    m, names = CITED.fullmatch(label or ""), ((puzzle.get("edgeLabels") or {}).get("left") or {}).get("labels") or []
+    if not m or any(name not in names for name in (m[2], m[3], m[4]) if name):
+        return None
+    if m[1]:
+        x, (top, end) = int(m[1]) - 1, sorted(map(names.index, m.group(2, 3)))
+        squares = [(x, y) for y in range(top, end + 1)]
+    else:
+        y, (left, end) = names.index(m[4]), sorted(int(n) - 1 for n in m.group(5, 6))
+        squares = [(x, y) for x in range(left, end + 1)]
+    return squares if all(inside(sq, (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])) for sq in squares) else None
+
+
+def sum_faults(puzzle):
+    """What is wrong with a `sum` page (Listener 1371): its rows are the suits of a pack, each square a card, and each line's label
+    names the squares whose cards add up to its word, A=1 to Z=26 (CARDS). In a solved puzzle every row is a whole suit."""
+    lines = [item for item, _ in headings(puzzle)]
+    out = [f"openGrid sum: {item.get('label') or f'line {k}'} names no squares by their row and column"
+           for k, item in enumerate(lines, 1) if not cited_squares(puzzle, item.get("label"))]
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    cards = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    out = [f"openGrid sum: row {e['position']['y'] + 1} is not the {len(CARDS)} cards of a suit, once each"
+           for e in puzzle["entries"] if sorted(parts(e)) != sorted(CARDS)]
+    if out:
+        return out
+    for item in lines:
+        if word := item.get("solution"):
+            worth, want = sum(ord(ch) - 64 for ch in word), sum(CARDS[cards[sq]] for sq in cited_squares(puzzle, item["label"]))
+            if worth != want:
+                out.append(f"openGrid: {item['label']}: {word} is {worth}, and its cards are {want}")
     return out
 
 
