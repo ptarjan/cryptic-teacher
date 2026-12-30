@@ -42,7 +42,7 @@ a grid's answers, all or none, only when (typed_answers): at least two readers t
 stands in the printed caption, and fewer readers read another over the same grid; the blocks are the puzzle's own square for
 square; each letter stands on three readings alike, more than any other letter has (a model's solve of the puzzle, made from
 the clues alone, counts as one: two readers both typed ADELE for ABELE, and MY PAIR and POYER for MY FAIR and FOYER, in 2 of
-52 puzzles a model had solved); the page is later than the puzzle, no held answer says otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
+52 puzzles a model had solved; so does an answer --altered gives, where jumbling its letters makes the light: vouched); the page is later than the puzzle, no held answer says otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
 neighbour's grid) and misread_word (a light no word but one letter off one stands only where the file holds the same
 answer, or a person looked). The answers are the paper's, as a scan's own reading files them: origin published, no light
 marked hand; a model's solve is graded by them (puzzle_write.grade_model_fill). An answer the model has otherwise holds
@@ -63,7 +63,7 @@ clues (named_by_letters): a number, a count or bars read otherwise do not hold i
 change an answer before entry (a cipher, a jumble, a misprint) prints its entries there, not its answers. --altered names
 a JSON file with those answers, {"<number>": {"<entry id>": <the entry's `alteration`: {"from": ANSWER, "steps": [...]}>}},
 read off the note under the solution or worked out from the rule it states. Each must turn its answer into the entry
-printed (puzzle_integrity.check_alterations), its clue's count is then the answer's, and an alteration the file holds on
+printed (puzzle_integrity.check_alterations; with no steps, the answer is the entry, and only vouches for its letters), its clue's count is then the answer's, and an alteration the file holds on
 a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
 """
 import argparse
@@ -494,6 +494,28 @@ def named_by_letters(puzzle, readings):
     return typed, {"agreed": agreed, "solved": len(solved), "lights": len(puzzle["entries"])}, None
 
 
+#: The alteration steps that keep every letter of an answer, so that one misread in the grid would break them.
+KEEPS_LETTERS = {"anagram", "reversal", "symbol"}
+
+
+def vouched(puzzle, spelled, altered):
+    """{(x, y): character} of the lights whose answer in `altered`, worked out from the clue, has just the letters typed there
+    (`spelled`, {entry id: characters}): the answer is one more reading of each."""
+    out = {}
+    for e in puzzle["entries"]:
+        lid, flags = entry_id(e), []
+        alt = (altered or {}).get(lid)
+        if not alt or any(s.get("op") not in KEEPS_LETTERS for s in alt.get("steps") or []):
+            continue
+        if not alt.get("steps"):
+            out.update(zip(cells(e), spelled[lid]) if alt["from"] == spelled[lid] else ())
+            continue
+        puzzle_integrity.check_alterations({**puzzle, "entries": [{**e, "solution": spelled[lid], "alteration": alt}]}, flags)
+        if not flags:
+            out.update(zip(cells(e), spelled[lid]))
+    return out
+
+
 def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words."""
@@ -531,13 +553,19 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     if puzzle["solutions"].get("origin") == "model":
         solve = {rc: ch for e in puzzle["entries"] if len(e.get("solution") or "") == e["length"]
                  for rc, ch in zip(cells(e), e["solution"].upper())}
+
+    def spelled(entry, at):
+        return "".join(at(x, y) for x, y in squares(entry))
+    first = next(iter(typed.values()))
+    told = vouched(puzzle, {entry_id(e): spelled(e, lambda x, y: first[y][x]) for e in puzzle["entries"]}, altered)
     letters, open_ = {}, []
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
             if ch == "#" or (x, y) not in lit:
                 continue
             said = [rows[y][x] for rows in typed.values() if rows[y][x] != "?"]
-            votes = collections.Counter(said + [solve[rc] for rc in [(x, y)] if rc in solve]).most_common(2)
+            votes = collections.Counter(said + [solve[rc] for rc in [(x, y)] if rc in solve]
+                                        + [told[rc] for rc in [(x, y)] if rc in told]).most_common(2)
             if not votes or votes[0][1] < 3 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
                 open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
             else:
@@ -545,8 +573,6 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
-    def spelled(entry, at):
-        return "".join(at(x, y) for x, y in squares(entry))
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
     for e in puzzle["entries"]:
         held = (e.get("solution") or "").strip().upper()
@@ -567,14 +593,17 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
 def alter(puzzle, was, altered):
     """Put `altered`'s alterations on the lights just filled, and take off any on a light that no longer holds the entry
     (`was`, {entry id: entry}) it ended on. The hint of a light whose plain answer changes goes; the refusal as a string, else None."""
-    ids = {entry_id(e) for e in puzzle["entries"]}
-    if set(altered) - ids:
-        return f"--altered names no light of the puzzle: {', '.join(sorted(set(altered) - ids))}"
+    ids = {entry_id(e): e for e in puzzle["entries"]}
+    if set(altered) - set(ids):
+        return f"--altered names no light of the puzzle: {', '.join(sorted(set(altered) - set(ids)))}"
+    same = {lid for lid, alt in altered.items() if not alt.get("steps")}    # entered as answered: nothing to file
+    if off := sorted(lid for lid in same if altered[lid]["from"] != ids[lid]["solution"]):
+        return f"--altered has no steps for {', '.join(off)}, which the print enters otherwise"
     for e in puzzle["entries"]:
         lid = entry_id(e)
         if was.get(lid) != e["solution"]:
             e.pop("alteration", None)
-        if lid in altered:
+        if lid in altered and lid not in same:
             if (e.get("alteration") or {}).get("from") != altered[lid]["from"]:
                 e.pop("annotation", None)    # it explained another answer
             e["alteration"] = altered[lid]

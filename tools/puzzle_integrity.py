@@ -2141,7 +2141,8 @@ def _number_names(n):
 def _figured(as_letters):
     """The `symbol` op of a puzzle whose squares hold digits: a figure too stands where the number word it names stood
     (17HUNDER from SEVENTEENHUNDER), a run of figures being one number under 100 or several (1812 from
-    EIGHTEENTWELVE). With `as_letters` (`figuresAsLetters`) an I may be the figure 1 and an O the 0 (PAVI from PAVONE)."""
+    EIGHTEENTWELVE), and a 1 for the letter I and a 0 for the letter O they are drawn as (0X from OX, Listener 3507). With
+    `as_letters` (`figuresAsLetters`) an I may be the figure 1 and an O the 0 (PAVI from PAVONE)."""
     figure = {**{str(n): str(n) for n in range(10)}, **({"I": "1", "O": "0"} if as_letters else {})}
 
     def op(before, after):
@@ -2151,6 +2152,8 @@ def _figured(as_letters):
             words = [w for w in SYMBOL_NAMES.get(after[j], ())]
             if after[j].isalpha():
                 words.append(after[j])
+            elif after[j] in "10":
+                words.append("IO"["10".index(after[j])])
             if any(before.startswith(w, i) and fits(i + len(w), j + 1) for w in words):
                 return True
             for size in (1, 2):
@@ -3466,7 +3469,10 @@ def check_rewrite(old, new, flags):
     # "?????"), which SOURCE_CLUE_WRONG prints as nothing, loses nothing either.
     lost |= {entry_id(e) for e in clued(old.get("entries") or [])
              if not source_clue(old.get("id"), entry_id(e), e["clue"]["text"]).strip()}
-    was ={entry_id(e): e["clue"]["text"] for e in clued(old.get("entries") or []) if entry_id(e) not in lost}
+    # A clue that now stands on a clue line, with no light, is all there (Listener 3510, filed again as two diagrams).
+    lines = {(item.get("clue") or {}).get("text") for item in new.get("offGrid") or []} if new.get("looseClues") else set()
+    was = {entry_id(e): e["clue"]["text"] for e in clued(old.get("entries") or [])
+           if entry_id(e) not in lost and e["clue"]["text"] not in lines}
     for e in new.get("entries") or []:
         if (has_words(was.get(entry_id(e))) and not has_words(e["clue"].get("text", ""))
                 and not e["clue"].get("redacted")):

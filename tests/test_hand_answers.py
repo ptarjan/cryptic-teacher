@@ -373,6 +373,22 @@ check("the file's alteration stands on the entry it ended on", "alteration" in a
 check("and goes from a light the print enters otherwise", "alteration" not in altered({}, was="TAC")[1][0])
 check("another number over it refuses it", lined(own, *[sheet(("CAT", "OXE", "WYA"), "2", "SOLUTION 2")] * 3)[0] is None)
 check("a letter one reader of three has otherwise is not settled", "not settled" in lined(own, *full[:2], sheet(("CAT", "OXE", "WYB")))[2])
+# Two readers are enough where the answers worked out from the clues, jumbled, make the letters they typed.
+def two(altered):
+    return H.typed_answers(barred, dict(zip("ab", full)), "2000-01-02", bars=own, altered=altered)
+
+
+jumbles = {"1-across": {"from": "ACT", "steps": [{"op": "anagram"}]}, "1-down": {"from": "COW"},
+           "2-down": {"from": "ATE", "steps": [{"op": "anagram"}]}}
+check("two readers and the clues' answers settle a grid", (two(jumbles)[0] or {}).get("2-down") == "TEA")
+check("a square no answer vouches for stays open", "not settled" in two({k: v for k, v in jumbles.items() if k != "1-down"})[2])
+check("an answer of other letters vouches for nothing",
+      "not settled" in two({**jumbles, "2-down": {"from": "ATM", "steps": [{"op": "anagram"}]}})[2])
+check("nor does one whose change may put any letter there",
+      "not settled" in two({**jumbles, "2-down": {"from": "TEN", "steps": [{"op": "substitution"}]}})[2])
+check("an answer with no steps files no alteration", altered({"1-down": {"from": "COW"}})[0] is None
+      and "alteration" not in altered({"1-down": {"from": "COW"}})[1][1])
+check("and is refused where the print enters another", "enters otherwise" in altered({"1-down": {"from": "OWC"}})[0])
 counted = copy.deepcopy(barred)
 counted["entries"][0]["clue"] = {"text": "Pet", "enumeration": "4"}
 check("a count that is not the light's holds it", "counts 4 on a light of 3" in lined(own, *full, of=counted)[2])

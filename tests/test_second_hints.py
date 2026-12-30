@@ -170,6 +170,18 @@ def test_the_line_says_how_many_answers():
     assert any("`answers` 3" in f for f in faults) and any("does not say" in f for f in faults), faults
 
 
+def test_a_clue_moved_to_a_line_is_not_lost():
+    # Listener 3510, filed as one diagram first: its lights' clues are the lines of its two diagrams now
+    words = {"text": "Farm animal", "enumeration": "4"}
+    light = {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4}
+    old = {"id": "listener-1", "entries": [{**light, "clue": words}]}
+    new = {"id": "listener-1", "looseClues": True, "entries": [{**light, "clue": {"lines": []}}]}
+    for lines, lost in (([{"clue": words}], 0), ([{"clue": {**words, "text": "Farm"}}], 1)):
+        flags = []
+        puzzle_integrity.check_rewrite(old, {**new, "offGrid": lines}, flags)
+        assert sum("blank one" in why for _, _, why in flags) == lost, flags
+
+
 def test_any_other_light_or_line_is_as_it_was():
     light = {"number": 1, "direction": "across", "length": 3, "clue": {"text": "Pet"}, "solution": "CAT"}
     linked = {**light, "alsoLeads": [{"clue": {"text": "Two"}, "group": ["1-across", "2-down"]}]}

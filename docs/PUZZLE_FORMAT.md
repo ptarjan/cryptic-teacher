@@ -117,7 +117,8 @@ numerical (`numeric: true`, every answer a number) is a different thing: it is n
 
 Where figures stand for the number words in an answer (Listener 2502: SEVENTEENHUNDER as 17HUNDER), the alteration is a
 `symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too (SQUARED and CUBED as 2 and 3),
-and is checked word against figure. Two answers run together with such a word across the join are one `from`, both answers
+and is checked word against figure. A 1 may also stand for the letter I and a 0 for the letter O (Listener 3507: OX as 0X,
+IO as 10). Two answers run together with such a word across the join are one `from`, both answers
 joined (Listener 3727: MARKETSQUAREDEFRAUD as MARKET2EFRAUD). `figuresAsLetters: true` beside it says 1 is also I and 0 is O (PAVONE is entered PAV1, crossing MIEN): each
 answer is filed as its crossings spell it, and the app takes either character there and says so under the preamble. A person
 files it before the fill; a solved puzzle no answer of which needs it is refused (`puzzle_integrity.check_figures_as_letters`).
@@ -1208,7 +1209,8 @@ Other fields:
   it on every write. A whole solution grid that two or more readers typed alike off a later page
   (`tools/hand_answers.py --grids`) carries no such mark: its origin is `published`, as for a scan's own reading.
   A puzzle that alters answers before entry prints its entries there; their plain answers go in with `--altered`, as each
-  light's `alteration`.
+  light's `alteration`. An answer whose jumbled letters make the entry typed is one more reading of it. An entry whose plain
+  answer nobody has worked out is filed with no `alteration` and an `annotationWithheld` that says so (Listener 3507's 23 down).
 - `solutions.namedByLetters` ({agreed, solved, lights}) says the printed solution was known for this puzzle's by its
   letters, the number over it being too blurred to read: `solved` of the puzzle's `lights` had answers made from the
   clues alone, and `agreed` of them read letter for letter the same (`tools/hand_answers.py`, `named_by_letters`).

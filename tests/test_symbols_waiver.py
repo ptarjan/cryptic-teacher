@@ -74,6 +74,12 @@ for before, after in (("PAVONE", "PAVI"), ("RATTENS", "RATIOS"), ("RATTENS", "RA
 for before, after in (("THREEPLY", "2PLY"), ("PAVONE", "PAV"), ("PAVONE", "PAVO"), ("SEVENTEEN", "07TEEN"), ("RAIN", "RAIN")):
     same(f"{before} does not give {after}", alike(before, after), False)
 
+# A 1 drawn for the letter I and a 0 for the letter O, on any grid of figures (Listener 3507), and for no other letter.
+for before, after, right in (("OX", "0X", True), ("IO", "10", True), ("OSOE", "OS0E", True), ("EISTRBSIX", "E1STRB6", True),
+                             ("LO", "10", False), ("IX", "0X", False), ("QX", "0X", False)):
+    same(f"{before} gives {after}: {right}", (figured(before, after), alike(before, after)), (right, right))
+same("no figure is a letter without digits: true", op("OX", "0X"), False)
+
 
 def alike_flags(solution, frm, **top):
     out = []
