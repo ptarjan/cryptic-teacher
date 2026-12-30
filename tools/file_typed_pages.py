@@ -4062,11 +4062,32 @@ def without_notice(texts):
     return out
 
 
+#: What a preamble says of its own puzzle's prize ("The first five to send ... will receive a copy of ...").
+AWARDS = re.compile(r"\b(?:will|shall|is\s+to|are\s+to)\s+(?:each\s+)?(?:receive|be\s+(?:given|awarded|sent|presented))\b", re.IGNORECASE)
+
+
+def loose_notice(text):
+    """Whether `text`, read alike as a preamble, holds the competition's notice, which is none of it. A sentence that says who
+    wins what, after one that instructs the solver, is the preamble's own though it names the Editor or a book token
+    (Listener 20). Any other sentence with the notice's words (its closing date, the corner to mark) is the notice's, and so
+    is an award that stands ahead of the instructions: the reader ran on from the column's head."""
+    import boilerplate
+    import gale_preamble
+    told = False
+    for sentence in boilerplate._sentences(text):
+        own = told and AWARDS.search(sentence) and not re.search(r"closing\s*date|marked", sentence, re.IGNORECASE)
+        if gale_preamble.NOT_PREAMBLE.search(sentence) and not own:
+            return True
+        told = told or bool(PUZZLE_TALK.search(sentence)) and not AWARDS.search(sentence)
+    return False
+
+
 def preamble_of(own, notes, looks=None):
     """(the preamble to file or None, a remark or None): the one of `notes` ({reader: text}) and our reading's `own` two
     readings agree on word for word (gale_preamble.vote), as our own reader files one; else our own. A closer look's
     preamble (`looks`, {reader: text}) is one reading more. A text holding what its reader could not read (UNREAD: a
-    picture cut through the preamble) is no reading and is never filed."""
+    picture cut through the preamble) is no reading and is never filed. One that holds the loose prize notice is not filed
+    (loose_notice); its own prize sentence stays in it here, and the write takes out what boilerplate names."""
     import gale_preamble
     import quotes
     own = None if own and UNREAD.search(own) else own
@@ -4076,7 +4097,7 @@ def preamble_of(own, notes, looks=None):
         return own, None if own or not notes else "the preamble is not filed: no reading of it is whole"
     texts = [*said.values(), *([own] if own else [])]
     got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
-    if got and (gale_preamble.NOT_PREAMBLE.search(got) or len(got.split()) < gale_preamble.MIN_WORDS):
+    if got and (loose_notice(got) or len(got.split()) < gale_preamble.MIN_WORDS):
         got = None
     if got:  # in the quote marks of the reading that has it whole
         return next((t for t in (own, *notes.values()) if t and quotes.straight(t) == quotes.straight(got)), got), None

@@ -16,6 +16,7 @@ import errata
 import file_held_copies as held
 import enumeration
 import file_typed_pages as typed
+import gale_preamble
 import puzzle_io
 import puzzle_write
 import scan_queue
@@ -646,6 +647,22 @@ def test_notes_and_the_preamble_two_readings_agree_on():
         assert got is None and remark
     prize = "Closing date first post Thursday. " + text
     assert typed.preamble_of(None, {"a": prize, "b": prize})[0] is None
+    # Listener 20: the sentence in which a preamble says its own prize is no loose notice, though it has the notice's words
+    for award in ("The solver whose entry the Editor opens first will receive a copy of 'Poems'.",
+                  "The senders of the first six correct solutions will each receive a book token."):
+        whole = f"{text} {award}"
+        assert typed.preamble_of(None, {"a": whole, "b": whole}) == (whole, None), whole
+        assert typed.unfiled_preamble(whole, {"a": whole, "b": whole}) is None
+        assert typed.cut_preamble(whole, boilerplate.strip(whole)) is None
+        # ahead of the instructions, or with none, it is the notice's
+        for loose in (f"{award} {text}", award):
+            if gale_preamble.NOT_PREAMBLE.search(loose):
+                assert typed.preamble_of(None, {"a": loose, "b": loose})[0] is None, loose
+    for notice in ("The Editor's decision is final.", "Envelopes must be marked 'Crossword' in the corner.",
+                   "Three winners will receive book tokens. Closing date Thursday.",
+                   "Closing date Thursday, when a book token will be awarded."):
+        loose = f"{text} {notice}"
+        assert typed.preamble_of(None, {"a": loose, "b": loose})[0] is None, loose
 
 
 def test_a_preamble_cut_through_is_not_filed_and_a_look_is_one_reading_more():
