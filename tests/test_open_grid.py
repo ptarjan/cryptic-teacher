@@ -359,6 +359,27 @@ def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column()
     assert open_grid.faults(p) == ["openGrid: line 1: FA does not read across or down in the grid"]
 
 
+def test_a_string_leaves_out_a_row_and_a_column_cut_off_and_takes_two_letters_that_are_read_both_ways():
+    body, why = typed.open_puzzle(["#bb", "r..", "r.."], {}, {f"unnumbered-{n}": ("A", None) for n in range(1, 4)},
+                                  "Each row is joined to the next.", ("joined to the next", "string"))
+    p = {"dimensions": {"cols": 3, "rows": 3}, "preambleGrants": [{"grants": ["fullSquares"], "words": "joined"}], **body}
+    assert why is None and open_grid.faults(p) == []
+    at = {(e["position"]["x"], e["position"]["y"]): e for e in p["entries"]}
+    for (x, y), word, split in (((1, 0), "XY", None), ((0, 1), "P", None), ((1, 1), "ABC", "AB/C"), ((0, 2), "Q", None),
+                                  ((1, 2), "DE", None)):
+        at[x, y].update({"solution": word, **({"split": split} if split else {})})
+    assert open_grid.strung(p) == {"across": [(1, 1), (2, 1), (1, 2), (2, 2)], "down": [(1, 1), (1, 2), (2, 1), (2, 2)]}
+    for item, answer in zip(p["offGrid"], ("ABC", "DE", "ABDCE")):
+        item["solution"] = answer
+    assert open_grid.faults(p) == []
+    laid = {"1-across": ["X", "Y"], "2-across": ["P"], "3-across": ["AB", "C"], "4-across": ["Q"], "5-across": ["D", "E"]}
+    assert full_squares.worked_out(p, laid) == ([{"x": 1, "y": 1, "holds": "AB"}], None)
+    p["offGrid"][0]["solution"] = "PABC"                    # the P is in the column cut off
+    assert "line 1: PABC does not read" in open_grid.faults(p)[-1]
+    p["offGrid"][0]["solution"] = "BC"                      # half of the pair
+    assert "that no line runs through both across and down: [(1, 1)]" in open_grid.faults(p)[0]
+
+
 def test_the_words_of_a_cyclic_line_go_round_it_from_any_square():
     rows = ("TCA", "GOD")       # rings of three one-letter words down would say nothing: the rows alone are read here
 
@@ -600,7 +621,8 @@ def test_a_solving_run_is_told_to_give_rows_and_lines():
     assert set(solve_packet.OPEN_WAYS) == {*open_grid.WAYS, None}
     for way in (*open_grid.WAYS, None):
         said = "\n".join(solve_packet.line_lines({**blank("either", None), "openGrid": {"way": way} if way else True}))
-        assert ('"path"' in said) == (way in open_grid.STATED) and ("must cross another" in said) == (way in open_grid.CROSSED)
+        assert ('"path"' in said) == (way in open_grid.STATED) and ("must cross another" in said) == (
+            way in open_grid.CROSSED and way != "pieces")       # its lines do not cross one another
 
 
 def stairs(way, rows=("CATX", "XROE", "XXWS")):

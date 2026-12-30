@@ -260,8 +260,38 @@ def lines_of(puzzle, letters):
     out = {"across": [read_off(puzzle, letters, [(x, y) for x in range(cols)], "across") for y in range(rows)],
            "down": [read_off(puzzle, letters, [(x, y) for y in range(rows)], "down") for x in range(cols)]}
     if way_of(puzzle) == "string":
-        out = {way: ["".join(runs)] for way, runs in out.items()}
+        out = {way: ["".join(letters.get(sq) or "" for sq in run)] for way, run in strung(puzzle).items()}
     return {**out, None: out["across"] + out["down"]}
+
+
+def strung(puzzle):
+    """{"across", "down": the squares of a `string` page in the order its rows, or its columns, join}. A top row or a left
+    column that a printed bar cuts off along its whole length is no part of either (Listener 3683)."""
+    cols, rows, bars = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"], puzzle.get("bars")
+    white = {sq for e in puzzle["entries"] for sq in cells(e)}
+
+    def cut_off(line, bar):
+        line = [(x, y) for x, y in line if (x, y) in white]
+        return bool(bars) and bool(line) and all(bars[y][x] in (bar, "+") for x, y in line)
+    left, top = cut_off([(0, y) for y in range(1, rows)], "r"), cut_off([(x, 0) for x in range(1, cols)], "b")
+    rest = [(x, y) for y in range(top, rows) for x in range(left, cols) if (x, y) in white]
+    return {"across": rest, "down": sorted(rest)}
+
+
+def pairs_unread(puzzle, letters, lines):
+    """The squares of a solved `string` page that hold several letters and that no one of the `lines`, answers, runs through
+    whole each way: nothing else shows what is in them."""
+    out = set()
+    for run in strung(puzzle).values():
+        owner = [sq for sq in run for _ in letters.get(sq) or ""]
+        text, seen = "".join(letters.get(sq) or "" for sq in run), set()
+        for word in lines:
+            at = text.find(word)
+            while at >= 0:
+                seen.update(Counter(owner[at:at + len(word)]).items())
+                at = text.find(word, at + 1)
+        out |= {sq for sq in run if len(letters.get(sq) or "") > 1 and (sq, len(letters[sq])) not in seen}
+    return sorted(out)
 
 
 def plain_faults(puzzle):
@@ -294,8 +324,12 @@ def plain_faults(puzzle):
         return dial_faults(puzzle)
     if not all(e.get("solution") for e in entries):
         return out
-    runs = lines_of(puzzle, {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))})
-    return [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
+    letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))}
+    runs = lines_of(puzzle, letters)
+    if way == "string" and all(item.get("solution") for item, _ in lines) and (
+            bare := pairs_unread(puzzle, letters, [item["solution"] for item, _ in lines])):
+        out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
+    return out + [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
             for k, (item, at) in enumerate(lines, 1)
             if item.get("solution") and not any(item["solution"] in run for run in runs[at])]
 

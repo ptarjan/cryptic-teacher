@@ -172,7 +172,8 @@ OPEN_WAYS = {
                "through no printed bar, and stops where the next answer that way begins.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",
-    "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way.",
+    "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way. "
+              "A top row or a left column that a printed bar cuts off along its whole length is no part of these.",
     "cyclic": "Each row and each column is a ring of three words that fill it, the last running on from its end to its start. "
               "The letter of a clue's label is the one at the edge of its row or column. The words stand in the order of their "
               "clues, or in reverse where the label says R. Where one line clues all three, give them run together.",

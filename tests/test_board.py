@@ -46,8 +46,10 @@ TRIANGLE = {"id": "triangle-1", "dimensions": {"cols": 3, "rows": 3}, "lightPath
             "entries": [light(1, "across", 1, 0, 6, [(1, 0), (2, 0), (2, 1), (1, 2), (0, 2), (0, 1)])]}
 
 
-OCTAGON = {"id": "octagon-1", "dimensions": {"cols": 3, "rows": 2}, "lightPaths": "line", "board": {"shape": "octagon"},
-           "squareLabels": [["1", "", ""], ["2", "", ""]], "entries": [light(1, "across", 0, 0, 3), light(2, "across", 0, 1, 3)]}
+OCTAGON = {"id": "octagon-1", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "board": {"shape": "octagon"},
+           "squareLabels": [["1", "2", "3"], ["4", "", ""], ["5", "", ""]],
+           "entries": [light(1, "across", 0, 0, 3), light(4, "across", 0, 1, 3), light(5, "across", 0, 2, 3),
+                       light(1, "down", 0, 0, 3), light(2, "down", 1, 0, 3), light(3, "down", 2, 0, 3)]}
 
 
 def faults(puzzle):
@@ -90,7 +92,7 @@ refuses(TRIANGLE, "a drawn corner with no number", "no number, and is not blank"
 refuses(DIAMOND, "numbers along the rows", "line by line",
         lambda p: p.update(squareLabels=[["1", "2", "3"], ["4", "", ""], ["5", "", ""]]))
 refuses(DIAMOND, "rings on a diamond", "no rings", lambda p: p["board"].update(rings=[3, 3, 3]))
-refuses(OCTAGON, "bars", "draws its bars nowhere", lambda p: p.update(bars=["r..", "..."]))
+refuses(OCTAGON, "bars", "draws its bars nowhere", lambda p: p.update(bars=["r..", "...", "..."]))
 refuses(OCTAGON, "columns", "a octagon board has no columns", lambda p: p["board"].update(columns=True))
 refuses(OCTAGON, "lines that state no squares", "off the slant", lambda p: p.update(openGrid={"way": "straight"}))
 

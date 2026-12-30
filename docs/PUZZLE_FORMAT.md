@@ -371,7 +371,9 @@ on the lines as `label` and say nothing of where they start; a number or letter 
 same diagram with a list that has neither heading (Listener 3482), each line reading along a row or down a column; where its
 clues tell the square an answer starts in by number, `squareLabels` numbers every square in reading order. Where the list is in
 titled groups, each numbered from 1 up (Listener 1768), those numbers are the list's own and the diagram prints none.
-`{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042): a line
+`{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042), but for a
+top row and a left column that `bars` cut off along their whole length (3683), whose squares are typed as the grid's, `#` where
+they would meet; where the preamble grants `fullSquares`, a square may take two letters that lines read both ways: a line
 reads anywhere along either string, and `squareLabels` holds the numbers printed at the string's two ends, which are no
 clue's. `{"way": "cyclic"}` (Listener 1774, 1931, 2069): each row and each column is a ring of three words, clued under the letter
 that `edgeLabels` has at its edge ("B2", or one line "B" for all three, whose `solution` is the words run together), in the
