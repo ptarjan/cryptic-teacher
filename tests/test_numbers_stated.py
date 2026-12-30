@@ -31,8 +31,10 @@ YES = ["Every number entered in the grid is a prime number below 500. Clues lead
        "Clue answers are to be encoded before entry using a permutation of the digits 0 to 9. No clue answer or grid entry starts with "
        "a zero. A clue that names another means the encoded version of its answer.",
        "Recurring decimals must be converted to integers before use, and no grid entry begins with a zero.",
-       "Primes are allocated to letters. The clues are dates (except 10 across which is a figure of another kind), and no light may start with a zero."]
-NO = {"only mentions numbers": "Numbers in brackets give the length of each entry. Every clue has a misprint.",
+       "Primes are allocated to letters. The clues are dates (except 10 across which is a figure of another kind), and no light may start with a zero.",
+       "Note:\u2014Numbers written thus: 7A.12D are to be read as one number. A=Across. D=Down."]
+NO = {"answers named together": "Lights written thus: 7A.12D are to be read as one phrase.",
+      "only mentions numbers": "Numbers in brackets give the length of each entry. Every clue has a misprint.",
       "a length, not a number": "Each entry is a number of letters shorter than its answer.",
       "a few digits": "Two squares hold digits, which the title explains.",
       "some entries": "Some entries are numbers. No entry begins with a zero.",
