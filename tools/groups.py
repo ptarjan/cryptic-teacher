@@ -314,9 +314,12 @@ def line_name(puzzle, k):
 
 
 def off_grid_count(puzzle, cid):
-    """The letters the `offGrid` clue `cid` prints a count for, 0 for none."""
+    """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where the
+    paper misprints it (source_rows.PRINTED_COUNT_WRONG)."""
     import enumeration
-    return sum(enumeration.counts(puzzle["offGrid"][int(cid.split("-")[0]) - 1]["clue"].get("enumeration")))
+    from source_rows import printed_count_wrong
+    said = puzzle["offGrid"][int(cid.split("-")[0]) - 1]["clue"].get("enumeration")
+    return sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
 
 
 def as_entry(puzzle, cid):

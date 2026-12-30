@@ -42,6 +42,16 @@ class SolutionGrid(unittest.TestCase):
         fill = s.fill_of(puzzle, ["CAT", "OXE"])
         self.assertEqual(sorted(fill.values()), ["CAT", "CO"])
 
+    def test_a_right_and_left_clue_is_named_by_the_two_lights_of_its_number(self):
+        lights = [{"number": n, "direction": "down", "label": label, "clue": {"lines": []}}
+                  for n, label in enumerate(("1D left", "2D left", "1D right", "2D right"), 1)]
+        puzzle = {"entries": lights, "offGrid": [{"heading": "Down", "label": "1", "answers": 2, "clue": {}},
+                                                 {"label": "2", "answers": 2, "clue": {}}]}
+        fill = dict(zip(("1-down", "2-down", "3-down", "4-down"), ("AN", "BE", "CO", "DO")))
+        s.name_lines(puzzle, fill)
+        self.assertEqual([e["clue"]["lines"] for e in lights], [[1], [2], [1], [2]])
+        self.assertEqual((fill["1-offgrid"], fill["2-offgrid"]), ("ANCO", "BEDO"))
+
 
 if __name__ == "__main__":
     unittest.main()

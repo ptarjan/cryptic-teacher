@@ -996,12 +996,16 @@ def check_printed_counts(puzzle, flags):
     for (row_pid, eid), (printed, intended, _why) in PRINTED_COUNT_WRONG.items():
         if row_pid != pid:
             continue
-        e = by_id.get(eid)
+        # A clue of no one light (offGrid) has its answer's length alone to meet: check_puzzle_text holds that.
+        line = dict(groups.off_grid(puzzle)).get(eid)
+        e = by_id.get(eid) or line
         if e is None or e["clue"].get("enumeration") != printed:
             held = "no such light" if e is None else f"({e['clue'].get('enumeration')})"
             flags.append(("LENGTH", pid, f"{eid}: PRINTED_COUNT_WRONG says the paper "
                           f"printed ({printed}), but the file holds {held}; delete "
                           f"or mend the row"))
+            continue
+        if line:
             continue
         lights = count_lights(entries, e, intended)
         if not lights and count_altered(puzzle, eid, enumeration.counts(intended), e["length"],
@@ -1633,7 +1637,7 @@ def check_puzzle_text(puzzle, flags):
     # is its length, and its answer must be that long. A line of a looseClues puzzle has lights to count it.
     loose = puzzle.get("looseClues") is True
     for cid, item in groups.off_grid(bare):
-        total = sum(enumeration.counts((item.get("clue") or {}).get("enumeration")))
+        total = groups.off_grid_count(puzzle, cid)
         if loose and (not total or count_waived(puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
                                                 len(item.get("solution") or ""))):
             continue

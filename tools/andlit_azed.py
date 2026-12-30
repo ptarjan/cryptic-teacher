@@ -73,7 +73,7 @@ import quotes
 import reconstruct_grid as rg
 import series as series_meta
 from fetch_puzzle import http_fetch, puzzle_path
-from groups import entry_id
+from groups import OFF_GRID, entry_id
 from normalise_linked_enumerations import resolve_groups
 from puzzle_io import read_puzzle_file
 from puzzle_write import write_puzzle_file
@@ -1845,6 +1845,76 @@ def jigsaw(number, copy, runs, url, date, post):
     return puzzle, None, ""
 
 
+TWO_SIDED = re.compile(r"(?i)\bright (?:and|&) left\b")
+#: "(6, 6)", "(12, 12, one 2 words)": the counts of the two answers a Right and Left clue has, side by side.
+TWO_COUNTS = re.compile(r"\((\d{1,2}),\s*(\d{1,2})(?:,[^()]*)?\)\s*$")
+
+
+def right_and_left(number, copy, url, date):
+    """(puzzle, None, "") or (None, CAUSES key, detail) for a Right and Left: two diagrams side by side, each numbered
+    from 1, 1 across running through both; every other clue is two clues run together, the answers going in the two
+    lights of its number, the solver finding which goes left. Filed unsolved, as `looseClues` over `numberedParts`:
+    each clue a line of two `answers` that no light names yet."""
+    grid = copy["grid"]
+    if not grid:
+        return None, "grid-unread", ""
+    if "lines" not in copy and not copy.get("clues"):
+        return None, "scan-no-clues", ""
+    half = len(grid[0]) // 2
+    halves = (("left", 0), ("right", half))
+    sides = {name: rg.light_cells([row[at:at + half] for row in grid]) for name, at in halves}
+    if {k: len(c) for k, c in sides["left"].items()} != {k: len(c) for k, c in sides["right"].items()}:
+        return None, "bars-differ", "the two halves do not number the same lights"
+    labels = {(cells[0][0], cells[0][1] + at): n for name, at in halves for (n, _way), cells in sides[name].items()}
+    printed = split_numbers({k: str(v) for k, v in copy["printed"].items()}, labels)
+    if printed != labels and (copy["printed"] or "lines" not in copy):
+        return None, "numbers-differ", f"{len(set(printed.items()) ^ set(labels.items()))} cells"
+    clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(sides["left"]))
+    if unread := sorted(k for k in sides["left"] if not clues.get(k)):
+        return None, "clues-differ", f"unread {unread[:3]}"
+    pid, through, lights, entries = series_meta.puzzle_id(SERIES, number), (1, "across"), rg.light_cells(grid), []
+    printed_lines = sorted((way, n) for n, way in sides["left"] if (n, way) != through)
+    line_of = {(n, way): f"{k}-{OFF_GRID}" for k, (way, n) in enumerate(printed_lines, 1)}
+    named = {key: (labels[cells[0]], key[1]) for key, cells in lights.items()}
+    for key, cells in lights.items():
+        entry = entry_of(key, clues[named[key]], {})
+        if key != through:
+            meant = f"{len(cells)},{len(cells)}"
+            counts = TWO_COUNTS.search(clues[named[key]])
+            said = ",".join(counts.groups()) if counts else entry["enumeration"]
+            if said != meant and printed_count_wrong(pid, line_of[named[key]], said) != meant:
+                return None, "enumeration", f"{named[key][0]} {key[1]} (line {line_of[named[key]]})"
+            entry["enumeration"] = said
+        entries.append(entry)
+    if not (pre := instructions(copy)):
+        return None, "clues-differ", "its instruction is not read"
+    rec = {"post_id": f"andlit-{number}", "link": url, "date": None, "series": azed_puzzles.CATEGORY,
+           "number": number, "setter": azed_puzzles.SETTER, "entries": entries}
+    puzzle, why = file_blog_puzzles.build(rec, {"grid": grid, "number": number, "how": "andlit"}, SERIES, date,
+                                          azed_puzzles.SETTER, loose_counts=True)
+    if why:
+        return None, "clues-differ", why
+    lines = {}
+    for e in puzzle["entries"]:
+        key = (e["number"], e["direction"])
+        n, way = named[key]
+        e["label"] = f"{n}{way[0].upper()}"
+        if key != through:
+            e["label"] += " left" if e["position"]["x"] < half else " right"
+            lines[way, n], e["clue"] = e["clue"], {"lines": []}
+    puzzle["offGrid"], heading = [], None
+    for way, n in printed_lines:
+        title = {} if way == heading else {"heading": way.capitalize()}
+        puzzle["offGrid"].append({**title, "label": str(n), "answers": 2, "clue": lines[way, n]})
+        heading = way
+    puzzle["looseClues"] = True
+    puzzle["numberedParts"] = [{"name": name, "x": at, "y": 0, "cols": half, "rows": len(grid)} for name, at in halves]
+    puzzle["squareLabels"] = [[str(labels.get((y, x), "")) for x in range(len(grid[0]))] for y in range(len(grid))]
+    puzzle["preamble"] = pre
+    puzzle["source"] = {"url": url, "gridOrigin": "published"}
+    return puzzle, None, ""
+
+
 def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.monotonic, typed=None):
     """File every cached copy not yet in puzzles/; (filed, Counter of causes).
     A scan not yet read is read (read_scan) only while `scan_seconds` have
@@ -1880,7 +1950,9 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
                 runs = page_text(path)[1][0]
             else:       # a scan, its list read by eye
                 runs, copy["italics"] = typed_list(typed_eye(n))
-        if runs:
+        if isinstance(copy, dict) and TWO_SIDED.search(f"{idx[n][1]} {copy.get('title') or ''}"):
+            puzzle, cause, detail = right_and_left(n, copy, url, idx[n][0])
+        elif runs:
             puzzle, cause, detail = jigsaw(n, copy, runs, url, idx[n][0], posts.get(n))
         else:
             puzzle, cause, detail = assemble(n, copy, url, idx[n][0], posts.get(n), idx[n][1])

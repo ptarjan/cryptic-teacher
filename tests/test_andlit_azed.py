@@ -599,6 +599,37 @@ check("a jigsaw with no bars found keeps its heading", "(None, 'Azed No. 1980 Ji
 check("and is held on its bars", "(None, 'grid-unread', '')",
       str(andlit_azed.jigsaw(1980, _copy, [], "https://example.com/a.pdf", datetime.date(2010, 5, 9), None)))
 
+# A Right and Left: No 2,624's bars, two like diagrams side by side, each clue two run together.
+_bars = """....b.....b. ....br....b. ....br....b. ....br....b. rrr+rrrrr+r. b.bb.+b.bb.b ..b..r..b... r+rrrrr+rrr.
+.b...r.b.... .b...r.b.... .b...r.b.... .....r......""".split()
+_half = andlit_azed.rg.light_cells([row[:6] for row in _bars])
+
+
+def _two_sided(count=lambda n: f"({n}, {n})", misprint=None):
+    lines = {way: [f"{n} First clue here second clue {'(12)' if (n, way) == (1, 'across') else (misprint or {}).get((n, way)) or count(len(_half[n, way]))}"
+                   for n in sorted(n for n, w in _half if w == way)] for way in ("across", "down")}
+    copy = {"title": "Right and Left", "number": 2624, "grid": _bars, "printed": {}, "lines": lines, "italics": {},
+            "preamble": "Apart from 1 Across, which is normal, each clue is really two clues, side by side."}
+    return andlit_azed.right_and_left(2624, copy, "https://example.com/a.pdf", datetime.date(2022, 10, 2))
+
+
+_puzzle, _cause, _ = _two_sided()
+check("a Right and Left files", "None", str(_cause))
+check("a line for every clue but 1 across", str(len(_half) - 1), str(len(_puzzle["offGrid"])))
+check("each clue to two answers", "{2}", str({item["answers"] for item in _puzzle["offGrid"]}))
+check("each number on both sides", "['1D left', '1D right']",
+      str(sorted(e["label"] for e in _puzzle["entries"] if e["label"].startswith("1D"))))
+check("1 across runs through and keeps its clue", "('1A', 12, 'First clue here second clue')",
+      str(next((e["label"], e["length"], e["clue"]["text"]) for e in _puzzle["entries"] if e["number"] == 1
+               and e["direction"] == "across")))
+check("a count of one answer is held", "enumeration", str(_two_sided(lambda n: f"({n})")[1]))
+# No 2,624 prints (6, 6) at 4 down, whose lights hold 5: its printed_count_wrong row lets that count through as printed.
+_puzzle, _cause, _ = _two_sided(misprint={(4, "down"): "(6, 6)"})
+check("a misprinted count with a row files", "None", str(_cause))
+check("and stays as printed", "['6,6']", str([x["clue"]["enumeration"] for x in _puzzle["offGrid"][11:]
+                                              if x["label"] == "4"]))
+check("one with no row is held", "enumeration", str(_two_sided(misprint={(5, "down"): "(9, 9)"})[1]))
+
 if len(fails) == 0:
     print("all passed")
 else:

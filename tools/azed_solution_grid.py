@@ -29,7 +29,7 @@ import provenance
 from fetch_puzzle import puzzle_path
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
-from groups import entry_id
+from groups import OFF_GRID, entry_id, line_lights, off_grid
 
 TOOL = "tools/azed_solution_grid.py"
 PUZZLES = Path(__file__).resolve().parent.parent / "puzzles" / "azed"
@@ -182,6 +182,23 @@ def fill_of(puzzle, letters):
     return fill
 
 
+def name_lines(puzzle, fill):
+    """A Right and Left (andlit_azed.right_and_left) prints each clue once for two lights of one number, so its lights name
+    no line until they are solved: give each light its `clue.lines` by the number and way of its `label`, and `fill` each
+    line's answers run together, in entry order. A puzzle whose lights have clues of their own, or name lines, is left."""
+    way, at = None, {}
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        way = item.get("heading") or way
+        if way and item.get("label") and "answers" in item:
+            at[item["label"] + way[0]] = k
+    for e in puzzle["entries"]:
+        k = at.get((e.get("label") or "").split(" ")[0])
+        if k and e["clue"].get("lines") == []:
+            e["clue"]["lines"] = [k]
+    for k, lights in line_lights(puzzle).items():
+        fill[f"{k}-{OFF_GRID}"] = "".join(fill[entry_id(e)] for e in lights)
+
+
 def answer(number, write=False, log=print):
     """Whether puzzle azed-`number`'s answers were found (and written when `write`); the reason when not
     is the last thing logged, and answer_why(number) names it."""
@@ -227,6 +244,7 @@ def answer_why(number, write=False, log=print):
         return False, why
     link_shared_clues(puzzle)
     fill = fill_of(puzzle, letters)
+    name_lines(puzzle, fill)
     _cells, crossings, bad = apply_solution.check_fill(puzzle, fill)
     bad += apply_solution.check_off_grid(puzzle, fill)
     if bad:
@@ -240,6 +258,8 @@ def answer_why(number, write=False, log=print):
         return True, ""
     for e in puzzle["entries"]:
         e["solution"] = fill[entry_id(e)]
+    for cid, item in off_grid(puzzle):
+        item["solution"] = fill[cid]
     url = aa.urls().get(copy) or aa.ROUTER.format(copy)
     puzzle = provenance.with_solution_detail(puzzle, {
         "url": url,

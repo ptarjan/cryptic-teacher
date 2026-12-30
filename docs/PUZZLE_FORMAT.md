@@ -170,8 +170,10 @@ names it. The key is refused where the printed preamble does not say so. A line 
 answer goes ("404. 3") is a `noAnswer` line its light names: the light has no clue, so none is owed.
 
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
-is clue to, each in a light of its own, where no preamble says so (Nation 3460's to-do list): the lights with no clue
-must then number what the lines add up to, a solved line is named by that many lights, and no line prints an enumeration.
+is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
+Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
+lights. A Right and Left is two diagrams side by side (`numberedParts`), a line's two lights being those of its `label`
+in each; the file never says which answer goes left until it is solved (`tools/andlit_azed.py`, `right_and_left`).
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions

@@ -77,6 +77,11 @@ TAGS = {
                  "numbers: solve them, then work out which answer each one gives.",
         "implies": "jigsaw",
     },
+    "several-answers": {
+        "label": "several answers to a clue",
+        "blurb": "One clue leads to two or more answers, each with its own place in "
+                 "the grid: solve them all, then work out which goes where.",
+    },
     "unclued": {
         "label": "unclued answers",
         "blurb": "Some answers have no clue of their own. The theme, the note "
@@ -239,7 +244,8 @@ KEY_TAGS = {
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
     },
     "offGrid": {
-        **dict.fromkeys(("heading", "label", "answers"), NO_TAG + "how a loose clue list is laid out"),
+        "answers": "several-answers",
+        **dict.fromkeys(("heading", "label"), NO_TAG + "how a loose clue list is laid out"),
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
@@ -453,6 +459,7 @@ def tags(puzzle):
         "letters-given": "printed" in puzzle,
         "numerical": puzzle.get("numeric") is True,
         "loose-clues": bool(puzzle.get("looseClues")),
+        "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
         # A round or diamond board is drawn with light paths whether or not an answer winds.
         "winding": "lightPaths" in puzzle and "board" not in puzzle,
