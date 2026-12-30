@@ -151,7 +151,7 @@ main(async () => {
   const cross = boardOf(S.P);
   check(cross.has(1, 0) && cross.has(1, 1) && !cross.has(0, 0) && cross.fills.length === 12, "numbers' squares, the cells between, and the rim's triangles");
   check(cross.square(1, 2).sides.t.length === 7 && cross.square(1, 1).sides.t.length === 5, "a cell between two numbers has six sides");
-  check(walk(1, 0, DOWN, DOWN, RIGHT, UP) === "1,1 1,2 2,3 1,2", "the arrows go through a number, and over a slanting side");
+  check(walk(1, 0, DOWN, DOWN, RIGHT, UP) === "1,1 1,2 2,1 1,0", "the arrows go through a number, and over a slanting side");
   check(cross.bars.length === 1 && cross.bars[0].length === 2, "a bar is the side two cells share");
   S.P = tiled(4, 4, { net: "bricks", offsets: [0.5, 0, 0.5, 0] });
   check(walk(1, 0, DOWN, DOWN, DOWN, UP, UP, UP) === "1,1 1,2 1,3 1,2 1,1 1,0", "down through bricks stays in its line, and up goes back");

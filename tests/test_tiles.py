@@ -22,12 +22,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def light(number, *cells, direction="across"):
-    return {"number": number, "direction": direction, "position": {"x": cells[0][0], "y": cells[0][1]}, "length": len(cells),
-            "cells": [{"x": x, "y": y} for x, y in cells], "clue": {"text": "A clue"}, "solution": None}
+    """A light through `cells`, which are said where they are not the plain run of its direction."""
+    (x, y), across = cells[0], direction == "across"
+    run = all(at == (x + i * across, y + i * (not across)) for i, at in enumerate(cells))
+    return {"number": number, "direction": direction, "position": {"x": x, "y": y}, "length": len(cells),
+            **({} if run else {"cells": [{"x": u, "y": v} for u, v in cells]}), "clue": {"text": "A clue"}, "solution": None}
 
 
 def board(cols, rows, lights, labels=None, **keys):
-    names = [[(labels or {}).get((x, y), "") for x in range(cols)] for y in range(rows)]
+    labels = {**{(e["position"]["x"], e["position"]["y"]): str(e["number"]) for e in lights}, **(labels or {})}
+    names = [[labels.get((x, y), "") for x in range(cols)] for y in range(rows)]
     return {"id": "tiles-1", "dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "squareLabels": names,
             "board": {"shape": "tiles", **keys}, "entries": lights}
 
@@ -37,7 +41,7 @@ BASKET = {"net": "halves", "cut": ["down", "across"]}
 TYPED = {"points": [[0, 0], [1, 0], [1, 1], [0, 1]], "cells": [
     {"at": [0, 0], "corners": [0, 1, 3], "repeat": [{"times": 2, "at": [2, 0], "by": [1, 0]}]},
     {"at": [1, 0], "corners": [1, 2, 3], "repeat": [{"times": 2, "at": [2, 0], "by": [1, 0]}]}]}
-CROSSED = board(3, 3, [light(1, (1, 0), (2, 1), (1, 2), (0, 1))], {(1, 1): "1"}, net="crossed", bars=[[1, 0, 2, 1]])
+CROSSED = board(3, 3, [light(1, (1, 0), (2, 1), (1, 2), (0, 1))], {(1, 1): "7"}, net="crossed", bars=[[1, 0, 2, 1]])
 BRICKS = board(3, 2, [light(1, (0, 0), (1, 0)), light(2, (0, 1), (1, 1), (2, 1))], net="bricks", offsets=[.5, 0], bars=[[0, 0, 1, 1]])
 RIGHT = {
     "crossed": CROSSED, "bricks": BRICKS,
@@ -110,7 +114,7 @@ refuses("cells over each other", RIGHT["typed"], "lie over each other", cell(0, 
 refuses("cells typed and a net", RIGHT["typed"], "has no cells", keys(net="halves"))
 
 # What a round page has in its middle, and ring lines straight between spokes.
-ROUND = {"id": "round-1", "dimensions": {"cols": 6, "rows": 2}, "lightPaths": "line", "squareLabels": [[""] * 6] * 2,
+ROUND = {"id": "round-1", "dimensions": {"cols": 6, "rows": 2}, "lightPaths": "line", "squareLabels": [["1", *[""] * 5], [""] * 6],
          "board": {"shape": "round", "rings": [6, 3], "sides": 3, "centre": {"deep": 1, "fill": "black"}},
          "entries": [light(1, (0, 0), (0, 1), direction="down")]}
 check("a round board with a centre and sides passes", faults(ROUND) == [] and shape_faults(ROUND) == [])
@@ -121,7 +125,7 @@ check("a centre with no depth said is refused", shape_faults({**ROUND, "board": 
 
 # Lines the paper leaves out of a grid of squares.
 SQUARES = {"id": "plain-1", "dimensions": {"cols": 3, "rows": 2}, "bars": ["..b", "..."], "entries": [
-    {**{k: v for k, v in light(n, *((x, n - 1) for x in range(3))).items() if k != "cells"}} for n in (1, 2)]}
+    light(n, *((x, n - 1) for x in range(3))) for n in (1, 2)]}
 
 
 def unruled(lines, **more):
@@ -189,7 +193,7 @@ with tempfile.TemporaryDirectory() as tmp:
         check("another shape's key is refused", False)
     except ValueError:
         check("another shape's key is refused", True)
-laid = {"dimensions": {"cols": 4, "rows": 1}, "entries": [{k: v for k, v in light(1, (0, 0), (1, 0), (2, 0), (3, 0)).items() if k != "cells"}]}
+laid = {"dimensions": {"cols": 4, "rows": 1}, "entries": [light(1, (0, 0), (1, 0), (2, 0), (3, 0))]}
 check("the board is laid on a grid's lights, which then print their own numbers", typed.lay_shapes(laid, values) is None
       and laid["lightPaths"] == "line" and laid["squareLabels"] == [["1", "", "", ""]] and faults({"id": "tiles-2", **laid}) == [])
 check("a page of tiles typed as a round one is held", "typed as a grid's" in typed.board_puzzle({"a": {}, "b": {}}, [row, row])[1])
