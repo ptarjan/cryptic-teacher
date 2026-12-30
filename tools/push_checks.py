@@ -31,7 +31,9 @@ the week to 2026-12-24, tools/ci_reds.py):
         they import (tools/code_checks.py);
       - imports no POSIX-only module at the top of a module the Windows OCR desktop can reach
         (tests/test_ocr_remote.py);
-      - holds no OCR text fix outside the central modules (tests/test_ocr_text_central.py).
+      - holds no OCR text fix outside the central modules (tests/test_ocr_text_central.py);
+  * a push that adds a module of tools/, or changes what one imports, leaves each with a layer and importing only what
+    that may (tests/_layers.py): eight times master went red on it on 30 Dec 2026.
 
 Only what BASE did not already have wrong is refused.
 
@@ -800,6 +802,29 @@ def arrived(base, tip, asked):
             *(f"{table} {p}" for (table, _), f in sorted(faults.items()) for p in f.problems)]
 
 
+def layer_problems(base, changed):
+    """The modules this push leaves with no layer, or importing against the layers' direction."""
+    import _layers
+
+    def table_and_imports(rev, paths):
+        return {p: t if p == _layers.TABLE else sorted(set(IMPORT.findall(t))) for p, t in texts(rev, paths).items()}
+
+    asked = [p for p in changed if p == _layers.TABLE or re.fullmatch(r"tools/[^/]+\.py", p)]
+    if table_and_imports(HEAD, asked) == table_and_imports(base, asked):
+        return []
+
+    def faults(rev):
+        read = texts(rev, [_layers.TABLE, *git("ls-tree", "--name-only", rev, "tools/", text=True).splitlines()])
+        if _layers.TABLE not in read:
+            return []
+        try:
+            return _layers.problems(json.loads(read[_layers.TABLE]), {Path(p).stem: t for p, t in read.items() if p.endswith(".py")})
+        except SyntaxError:   # script_problems names it
+            return []
+
+    return new_only(found, faults(base)) if (found := faults(HEAD)) else []
+
+
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
@@ -835,6 +860,7 @@ def main(argv):
         bad += schema_problems(base, changed)
         bad += annotation_problems(base, changed)
     bad += script_problems(base, changed)
+    bad += layer_problems(base, changed)
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0

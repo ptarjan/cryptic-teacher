@@ -47,5 +47,7 @@ check(then !== page, "index.html has the section whose id was missing");
 put("index.html", then);
 const bad = gate();
 check(bad.rc === 1, `without that id the site does not go up: exit ${bad.rc}`);
-check(/::error title=[^\n]*cryptic-30066[^\n]*renderClues[^\n]*no clues shown/.test(bad.said), `and the reason is an error on the run:\n${bad.said}`);
+// Said without its markers: a run would take the planted fault for its own, and so would the alarm that quotes a red one.
+check(/::error title=[^\n]*cryptic-30066[^\n]*renderClues[^\n]*no clues shown/.test(bad.said),
+  `and the reason is an error on the run:\n${bad.said.replace(/::error/g, "(planted) error")}`);
 process.exit(fails.length ? 1 : 0);

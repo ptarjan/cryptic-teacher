@@ -98,6 +98,18 @@ def test_what_the_base_already_had_is_not_refused(tmp_path, monkeypatch):
                                                  "tools/job.sh": "# moved down a line\n" + bad["tools/job.sh"]}) == []
 
 
+def test_a_module_with_no_layer_or_one_that_imports_upward(tmp_path, monkeypatch):
+    table = json.dumps({"layers": {"low": {"may_import": [], "modules": ["a"]}, "high": {"may_import": ["low"], "modules": ["b"]}},
+                        "exceptions": []})
+    base = {"tools/data/layers.json": table, "tools/a.py": "", "tools/b.py": "import a\n"}
+    for k, (files, want) in enumerate((({"tools/a.py": "def f():\n    import b\n"}, "tools/a.py (low) imports b (high)"),
+                                       ({"tools/c.py": ""}, "tools/c.py has no layer"), ({"tools/b.py": "import a\nx = 1\n"}, None))):
+        repo = tmp_path / str(k)
+        problems(repo, monkeypatch, base, files)
+        found = push_checks.layer_problems("HEAD^", sorted(files))
+        assert (len(found) == 1 and found[0].startswith(want)) if want else found == [], (files, found)
+
+
 def test_a_web_app_the_site_build_would_refuse(tmp_path, monkeypatch):
     real = sorted((push_checks.ROOT / "web/app").glob("*.js"))
     app = {f"web/app/{f.name}": f.read_text(encoding="utf-8") for f in real}
