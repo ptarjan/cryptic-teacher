@@ -255,7 +255,9 @@
   "reopened": {
    "18-across": "WEED",
    "21-across": "PEN",
-   "23-across": "SINS"
+   "23-across": "SINS",
+   "3-across": "GAG",
+   "14-across": "JOUR"
   },
   "looked": {
    "1-across": {
@@ -276,22 +278,35 @@
    "18-across": {
     "answer": "BATH",
     "sure": 22,
-    "flag": true
+    "flag": true,
+    "now": "STOG"
    },
    "21-across": {
     "answer": "HEN",
     "sure": 82,
-    "flag": true
+    "flag": true,
+    "now": "PEN"
    },
    "23-across": {
     "answer": "SINS",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "SINS"
    },
    "25-across": {
     "answer": "CRIB",
     "sure": 85,
     "flag": false
+   },
+   "3-across": {
+    "answer": "GAG",
+    "sure": 58,
+    "flag": true
+   },
+   "14-across": {
+    "answer": "JOUR",
+    "sure": 62,
+    "flag": true
    }
   }
  },
@@ -1198,7 +1213,6 @@
     "text": "A witticism propounded by Mr. Golightly?",
     "enumeration": "3"
    },
-   "solution": "MOT",
    "annotationWithheld": {
     "why": "A witticism propounded by Mr. Golightly? - MOT fits 'A witticism' and the crossings, but no sound reading of 'propounded by Mr. Golightly' was found",
     "clue": "A witticism propounded by Mr. Golightly?",
@@ -1236,12 +1250,13 @@
     "text": "Knocks up in order to knock down",
     "enumeration": "4"
    },
-   "solution": "SPAR",
+   "solution": "SPAT",
    "annotation": {
     "definitions": [
      {
       "text": "in order to knock down",
-      "at": 10
+      "at": 10,
+      "note": "an old verb sense: to hit someone with the flat of the hand"
      }
     ],
     "wordplay": {
@@ -1250,22 +1265,22 @@
       {
        "text": "up",
        "at": 7,
-       "note": "up suggests sending the letters back the way they came, so the piece is read from its far end"
+       "note": "up means rising, so the letters it points at are read from the bottom to the top"
       }
      ],
      "parts": [
       {
        "words": "Knocks",
        "at": 0,
-       "gives": "RAPS",
-       "note": "raps are knocks, as on a door"
+       "gives": "TAPS",
+       "note": "knocks on a door are taps"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone wakes a sleeper simply to floor them.",
-     "walkthrough": "'Knocks up' is the old British phrase for rousing a sleeper by banging on the door; here it splits into a word and an instruction.",
-     "definitionFit": "To box is to trade blows with an opponent one hopes to floor."
+     "surface": "Somebody is woken by banging on the door, only to be floored.",
+     "walkthrough": "'Knocks up' looks like waking someone by banging on the door, the British sense. The definition is the less familiar verb, a dictionary word for slapping.",
+     "definitionFit": "To strike somebody with a slap is a way of knocking them down, though usually a mild one."
     },
     "features": {
      "aptDefinition": false,
@@ -1534,11 +1549,43 @@
     "text": "Holy Snakes! What a muddle!",
     "enumeration": "4"
    },
-   "solution": "KNOT",
-   "annotationWithheld": {
-    "why": "Holy Snakes! What a muddle! - KNOT fits 'What a muddle' and the crossings, but no sound reading of 'Holy Snakes' was found",
-    "clue": "Holy Snakes! What a muddle!",
-    "answer": "KNOT"
+   "solution": "ANAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Holy Snakes! What a muddle!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What a muddle",
+       "at": 13,
+       "note": "a muddle is a disordered state, so the letters it points at are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Holy Snakes",
+       "at": 0,
+       "gives": "NAGA",
+       "note": "Naga is the name of a sacred race of serpents in Hindu mythology"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone cries out in alarm at the mess in front of them.",
+     "walkthrough": "The whole clue also defines the answer: it is the short label crossword solutions print beside jumbled letters, which is what the muddle has produced.",
+     "definitionFit": "This is the crossword abbreviation for anagram, a muddle of letters, and here the snakes are what got muddled."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Holy"
+    }
    }
   },
   {
@@ -1846,7 +1893,6 @@
     "text": "Le Matin starts it off, and off with it",
     "enumeration": "4"
    },
-   "solution": "DOFF",
    "annotationWithheld": {
     "why": "Le Matin starts it off, and off with it - DOFF fits 'off with it' and the crossings, but no sound reading of 'Le Matin starts it off' gives the D",
     "clue": "Le Matin starts it off, and off with it",
@@ -2100,6 +2146,33 @@
    "clue": {
     "text": "You'll want your very oldest togs to do this",
     "enumeration": "4"
+   },
+   "solution": "STOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'll want your very oldest togs to do this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You'll want your very oldest togs to do this",
+       "at": 0,
+       "note": "... are clothes, and you put on the oldest ones for something that will cover you in mud, so think of a dialect verb for wading through mire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice to dress in your shabbiest clothes for a messy job.",
+     "walkthrough": "The answer is a Scots and dialect verb. Its four letters are also those of 'togs' in another order, though no word of the clue plainly signals that.",
+     "definitionFit": "To plod or stick fast in mire is dirty work, so old clothes are the ones to wear."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -2260,6 +2333,31 @@
    "clue": {
     "text": "Ladybird from Cornwall?",
     "enumeration": "3"
+   },
+   "solution": "PEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ladybird",
+      "at": 0,
+      "meaning": "split it into 'lady bird' and it is a female bird, here a female swan"
+     },
+     {
+      "text": "from Cornwall?",
+      "at": 9,
+      "meaning": "the Cornish word for a head or headland, found at the start of many Cornish surnames and place names"
+     }
+    ],
+    "explanation": {
+     "surface": "A spotted beetle may have come from the far south-west of England.",
+     "walkthrough": "The insect is a decoy: cut the word in two. Cornwall is England's south-western county, and an old rhyme knows Cornishmen by 'Tre, Pol and' this.",
+     "definitionFit": "A female swan is a lady among birds, and the same letters are a typical Cornish name element meaning head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ladybird"
+    }
    }
   },
   {
@@ -2363,6 +2461,34 @@
    "clue": {
     "text": "We are used to solicit grace for them",
     "enumeration": "4"
+   },
+   "solution": "SINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We are used to solicit grace for them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We are used to solicit grace for them",
+       "at": 0,
+       "note": "grace here is divine mercy, not the thanks said before a meal, so ask what people regularly beg heaven to pardon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People habitually ask for a blessing on behalf of some others.",
+     "walkthrough": "'Grace' suggests food on the table, but no meal is involved: it is the forgiveness asked for in prayer.",
+     "definitionFit": "Wrongdoings are what worshippers habitually ask God's mercy for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grace"
+    }
    }
   },
   {
