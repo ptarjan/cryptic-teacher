@@ -326,11 +326,17 @@ def line_name(puzzle, k):
 
 def off_grid_count(puzzle, cid):
     """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where the
-    paper misprints it (source_rows.PRINTED_COUNT_WRONG)."""
+    paper misprints it (source_rows.PRINTED_COUNT_WRONG). A line that says it has several `answers` and prints one count
+    is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198)."""
     import enumeration
     from source_rows import printed_count_wrong
-    said = puzzle["offGrid"][int(cid.split("-")[0]) - 1]["clue"].get("enumeration")
-    return sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
+    k = int(cid.split("-")[0])
+    item = puzzle["offGrid"][k - 1]
+    said = item["clue"].get("enumeration")
+    count = sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
+    if (many := item.get("answers")) and [e.get("length") for e in line_lights(puzzle).get(k) or []] == [count] * many:
+        return count * many
+    return count
 
 
 def as_entry(puzzle, cid):

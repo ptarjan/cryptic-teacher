@@ -530,10 +530,19 @@ _UNCLUED_GAPS = re.compile(r"\bunclued\b[^.]*\b(missing\s+letters?|letters?\s+mi
 _OF_CLUES = re.compile(r"\b(clues?|wordplay|subsidiary)\b", re.I)
 
 
+#: Surplus words that are read as words: "The redundant words, in clue order, form ten definitions" (Listener 3340). No
+#: letter of them is read, so a clue's surplus word there names no hidden letter.
+_WORDS_DEFINE = re.compile(r"\b(?:extra|surplus|redundant|superfluous|spare|additional|unwanted)\s+words\b[^.;]{0,40}?"
+                           r"\b(?:form|make|give|provide|constitute)\s+(?:\w+\s+){0,3}?definitions\b", re.I)
+_SURPLUS_WORD = re.compile(r"\b(?:extra|surplus|redundant|superfluous|spare|additional|unwanted)\s+words?\b", re.I)
+
+
 def device_kinds(preamble):
     """The hidden-letter kinds a preamble names, in KINDS order; [] when it names
     none or never reads the letters together."""
     text = preamble or ""
+    if _WORDS_DEFINE.search(text):
+        text = _SURPLUS_WORD.sub("words", text)
     if not READ_TOGETHER.search(text):
         return []
     clues = ".".join(s for s in text.split(".") if not _UNCLUED_GAPS.search(s) or _OF_CLUES.search(s))

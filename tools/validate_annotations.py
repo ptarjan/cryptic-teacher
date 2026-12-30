@@ -837,7 +837,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
                         and wc[at:at + len(words)] != words):
                     warnings.append(f"{tag}: wordplay {words!r} is not at {at} in {wc!r}: {STALE_OFFSET}")
         if "removedWord" in ann:
-            if not definitions.removed_word_device(puzzle):
+            if not definitions.removed_word_device(puzzle, entry_id(e)):
                 errors.append(f"{tag}: removedWord {ann['removedWord']!r}, but the preamble describes no word "
                               f"to remove from the clue. Drop it: the word is a definition, a leaf, an "
                               f"indicator or a link word")

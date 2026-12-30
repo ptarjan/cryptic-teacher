@@ -10,6 +10,7 @@ import _path  # puts tools/ on sys.path
 import annotation
 import apply_solution
 import file_typed_pages as typed
+import groups
 import page_puzzle
 import puzzle_integrity
 import puzzle_io
@@ -148,6 +149,13 @@ def test_a_line_may_be_clue_to_several_answers():
     assert loose_misfit(unclued, lines, [5] * 5 + [4]) and loose_misfit("", lines, [5] * 5 + [2, 3, 3])
     assert "5 lights with no clue, where the clue lines and preamble make 6" in loose_misfit("", made(lambda p: open_two(p, 3))["offGrid"], [5] * 5)
     lines[0]["clue"]["enumeration"] = "5"
+    # one count for two lights of that length is each one's (Listener 4198); for lights of another it is the line's own
+    pair = {"offGrid": [{"answers": 2, "clue": {"enumeration": "7"}}], "entries": [{"length": 7, "clue": {"lines": [1]}}] * 2}
+    assert groups.off_grid_count(pair, "1-offgrid") == 14
+    del pair["offGrid"][0]["answers"]
+    assert groups.off_grid_count(pair, "1-offgrid") == 7
+    assert groups.off_grid_count({"offGrid": [{"answers": 2, "clue": {"enumeration": "6,6"}}],
+                                  "entries": [{"length": 6, "clue": {"lines": [1]}}] * 2}, "1-offgrid") == 12
     assert "beside a count they print" in loose_misfit("", lines, [5] * 5)
     assert "answers, but the puzzle has no looseClues" in refusal(lambda p: (two(p), own_clues(p), p.pop("looseClues")))
 

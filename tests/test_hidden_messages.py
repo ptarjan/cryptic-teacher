@@ -189,6 +189,9 @@ for owed, text in [(False, "Each clue contains 2 unwanted consecutive letters, t
     check(f"messages owed is {owed}: {text!r}", not owed, hm.names_no_message(puzzle(entries(hidden=False), preamble=text)) or [])
 for text in ["Seven solutions, not defined, are linked.",
              "Answers lose a letter before entry.",
+             # listener-3340: the words are read as words
+             "Each down clue contains one redundant word. The redundant words, in clue order, form ten definitions "
+             "(one of three words, the rest of two).",
              "Erratum: 12 across should read (5).",
              "The first letters of the unclued answers are irrelevant.",
              # cryptic-26974: groups of letters left out of wordplay, read nowhere

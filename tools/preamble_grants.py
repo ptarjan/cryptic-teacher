@@ -50,6 +50,10 @@ REPLACED_PART = "replacedPart"
 #: "Into the diagram should be entered the numerical equivalents of the letters" (Listener 834): a covered entry is
 #: one digit for each letter of its answer, a `letterValue` step.
 LETTERS_AS_DIGITS = "lettersAsDigits"
+#: A covered clue holds a word to take out before it is read (`removedWord`), where the preamble's own words do not say so
+#: (definitions.REMOVED_WORD reads those that do) and a person found it: Listener 3366's "I did write a preamble but
+#: somehow it got misplaced", whose words are the surplus ones, a word of each clue.
+REMOVED_WORD = "removedWord"
 #: {alteration op: the one grant that lets a covered entry take it}.
 STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS, "replacement": REPLACED_WORD}
 
@@ -251,6 +255,8 @@ def used(puzzle, entry):
         out.add(NO_DEFINITION)
     if (entry.get("alteration") or {}).get("builds") == "entered":
         out.add(BUILDS_ENTRY)
+    if ann.get("removedWord"):
+        out.add(REMOVED_WORD)
     if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):
         out.add(CLUE_ELSEWHERE)
     out |= {STEP_GRANTS[step["op"]] for step in (entry.get("alteration") or {}).get("steps") or []

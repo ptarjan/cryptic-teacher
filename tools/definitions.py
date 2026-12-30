@@ -119,10 +119,12 @@ REMOVED_WORD = re.compile(
     r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b")
 
 
-def removed_word_device(puzzle):
-    """Whether the puzzle's preamble says some clues hold a word to be removed before solving
-    (Genius's redundant-word specials). Only then may an annotation file a `removedWord`."""
-    return bool(REMOVED_WORD.search((puzzle or {}).get("preamble") or ""))
+def removed_word_device(puzzle, eid):
+    """Whether the clue `eid` may hold a word to be removed before solving: the puzzle's preamble says some clues do
+    (Genius's redundant-word specials), or `preambleGrants` gives the entry `removedWord`. Only then may an annotation
+    file a `removedWord`."""
+    return bool(REMOVED_WORD.search((puzzle or {}).get("preamble") or "")) \
+        or preamble_grants.allows(puzzle, preamble_grants.REMOVED_WORD, eid)
 
 
 def removed_word_span(ann, clue):

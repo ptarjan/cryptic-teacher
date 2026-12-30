@@ -1928,7 +1928,7 @@ def opposite_puzzle(fgl, laid, rows, numbers, preamble, seen):
             return None, f"{key} names lights that are not opposite: {pair}"
         if [len(at[p]) for p in pair] != [size, size]:
             return None, f"{key} counts {size} for lights of {[len(at[p]) for p in pair]}"
-        lines.append({"label": f"{number}, {other}", "clue": {"text": text, **({"enumeration": count} if count else {})}})
+        lines.append({"label": f"{number}, {other}", "answers": 2, "clue": {"text": text, **({"enumeration": count} if count else {})}})
         named.update(dict.fromkeys(pair, len(lines)))
     unnamed = set(at) - set(named)
     if unnamed != set(seen) or any(listed_between(printed_lines, k) != (seen[k], False) for k in unnamed):

@@ -3495,7 +3495,7 @@ def test_a_line_for_two_opposite_lights_is_both_lights_line():
     laid = lambda text, count="5": {"clues": {"1-across": {"text": text, "enumeration": count}}}
     puzzle, why = typed.opposite_puzzle(fgl, laid("(1, 3) one two"), rows, numbers, preamble, seen)
     assert not why, why
-    assert puzzle["offGrid"] == [{"label": "1, 3", "clue": {"text": "one two", "enumeration": "5"}}]
+    assert puzzle["offGrid"] == [{"label": "1, 3", "answers": 2, "clue": {"text": "one two", "enumeration": "5"}}]
     assert [(e["number"], e["clue"]) for e in puzzle["entries"]] == [(1, {"lines": [1]}), (2, {"lines": []}),
                                                                      (3, {"lines": [1]})]
     grouped = {"clues": {"1-across": {"text": "one two", "enumeration": "5", "group": ["1-across", "3-across"]},

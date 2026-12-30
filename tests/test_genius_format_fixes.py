@@ -111,7 +111,11 @@ for text, want in [("In each clue, one word is an indication of the word to be e
                     "a normal clue.", True),  # listener-3243
                    ("One word in the grid is unclued. When this is solved, the theme will be clear.", False),
                    ("Each clue leads to one word. Solvers must enter it. When this is deleted, nothing remains.", False)]:
-    same(f"a word to be removed: {text!r}", definitions.removed_word_device({"preamble": text}), want)
+    same(f"a word to be removed: {text!r}", definitions.removed_word_device({"preamble": text}, "1-across"), want)
+lost = {"preamble": "I did write a preamble but somehow it got misplaced.",   # listener-3366
+        "preambleGrants": [{"grants": ["removedWord"], "clues": ["across"], "words": "somehow it got misplaced"}]}
+same("a person's removedWord grant, for the clues it covers",
+     [definitions.removed_word_device(lost, eid) for eid in ("1-across", "1-down")], [True, False])
 
 themed = {"id": "x-3", "themeClue": "2-across", "preambleGrants": [
     {"grants": ["noDefinition"], "clues": ["1-down"], "words": "habitual tendency to 24 25 etc."}],
