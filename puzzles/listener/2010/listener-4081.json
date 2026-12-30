@@ -17,8 +17,8 @@
   {
    "text": "YOU MAY NEED TO CONSIDER THE OTHER CLUES INSTEAD",
    "kind": [
-    "spare",
-    "added"
+    "added",
+    "spare"
    ],
    "order": "clues"
   }
@@ -53,7 +53,14 @@
   "origin": "model",
   "model": "claude-opus-5-6",
   "date": "2026-12-29",
-  "check": "40 entries, 88 crossings, 0 conflicts"
+  "check": "40 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "READIES",
+    "sure": 77,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-6"
@@ -71,7 +78,47 @@
     "text": "Yo, Scot after punishment, repeated punishment, strode back virtually decapitated, cut in half",
     "enumeration": "5"
    },
-   "solution": "TOCOS"
+   "solution": "TOCOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "repeated punishment",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "after punishment",
+       "at": 9,
+       "note": "letters that have taken punishment are left battered and out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Yo, Scot",
+       "at": 0,
+       "gives": "OSCOT",
+       "note": "strike out the spare Y and this reads 'O, Scot'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A battered Scot staggers home, half dead and nearly headless.",
+     "walkthrough": "The clue to use stops at the second 'punishment', and the Y of 'Yo' is spare. The second clue starts at 'strode' and leads to another word.",
+     "definitionFit": "Toco is old slang for a thrashing, and 'repeated' asks for more than one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scot"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "Y",
+     "at": 0
+    }
+   }
   },
   {
    "number": 5,
@@ -85,7 +132,66 @@
     "text": "Board's to look after university grandee endlessly suffering external eye defects, also suffering with internal defect",
     "enumeration": "7"
    },
-   "solution": "ENGUARD"
+   "solution": "ENGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board's to look after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "suffering",
+       "at": 51,
+       "pick": 1,
+       "note": "suffering suggests being knocked about, so the letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "university",
+       "at": 22,
+       "gives": "U"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 41,
+         "note": "endlessly means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grandee",
+         "at": 33
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A board must care for a university bigwig who has eye trouble inside and out.",
+     "walkthrough": "Drop the O from 'Board's' and it is the Bard's: a Shakespearean word is wanted. The clue to use stops at the first 'suffering'; the second leads to another word.",
+     "definitionFit": "Shakespeare uses it in King Lear for keeping watch over or protecting someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board's"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 1
+    }
+   }
   },
   {
    "number": 10,
@@ -309,7 +415,69 @@
     "text": "Dyes are red and green — what chippy may need is about 400 in red or green",
     "enumeration": "6"
    },
-   "solution": "RIPSAW"
+   "solution": "RIPSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what chippy may need",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 59,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red or green",
+       "at": 62,
+       "gives": "RAW",
+       "note": "raw can mean red and sore, or green in the sense of inexperienced"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 49,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 46
+        },
+        {
+         "words": "400",
+         "at": 55,
+         "gives": "P",
+         "note": "P is a medieval Roman numeral for 400, listed in Chambers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone running a chip shop needs about four hundred dyes in red or green.",
+     "walkthrough": "'Chippy' is British slang for a chip shop, but also for a carpenter. The clue to use starts at 'what'; the first clue has a spare Y in 'Dyes' and leads to another word.",
+     "definitionFit": "A carpenter uses this tool to cut timber along the grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chippy"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "Y",
+     "at": 1
+    }
+   }
   },
   {
    "number": 15,
@@ -382,7 +550,51 @@
     "text": "Opening presents from Henry — sendals, fizzy wine — ensure tea is brewing",
     "enumeration": "8"
    },
-   "solution": "SAUTERNE"
+   "solution": "SAUTERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is brewing",
+       "at": 63,
+       "note": "brewing is stirring up a mixture, so the letters are stirred together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ensure",
+       "at": 52
+      },
+      {
+       "words": "tea",
+       "at": 59,
+       "gives": "TA",
+       "note": "strike out the spare E and this reads 'ta'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry's gifts of silk and sparkling wine are unwrapped while the kettle boils.",
+     "walkthrough": "The clue to use starts at 'wine', since 'fizzy' belongs to the first clue, which leads to another word. The E of 'tea' is spare.",
+     "definitionFit": "It is a sweet white from the Bordeaux region of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brewing"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 60
+    }
+   }
   },
   {
    "number": 18,
@@ -459,7 +671,53 @@
     "text": "Old farmer protecting very, very heavy style of boots would not once tramp home — after wheedling!",
     "enumeration": "6"
    },
-   "solution": "BOVVER"
+   "solution": "BOVVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "heavy style of boots",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protecting",
+       "at": 11,
+       "note": "protecting means shielding on all sides, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old farmer",
+       "at": 0,
+       "gives": "BOER",
+       "note": "a Boer was a Dutch-descended farmer in South Africa"
+      },
+      {
+       "words": "very, very",
+       "at": 22,
+       "gives": "VV",
+       "note": "V is the abbreviation for very, and it is wanted twice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly farmer in hefty boots refuses to walk home, however much he is coaxed.",
+     "walkthrough": "The clue to use stops at 'boots'. The second clue has a spare D in 'wheedling' and leads to another word.",
+     "definitionFit": "British skinheads wore stout lace-ups of this name for street fighting, the word being slang for trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "farmer"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "D",
+     "at": 92
+    }
+   }
   },
   {
    "number": 23,
@@ -473,7 +731,68 @@
     "text": "St Swithin, viz start of rain by God, trashing indoors? House has almost nothing after flood",
     "enumeration": "6"
    },
-   "solution": "SEANAD"
+   "solution": "SEANAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "House",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 81,
+       "note": "after says this piece follows the other one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flood",
+       "at": 87,
+       "gives": "SEA",
+       "note": "a sea can be a great overwhelming quantity, as a flood can"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 66,
+         "note": "almost means not quite all, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 73,
+         "gives": "NADA",
+         "note": "nada is the Spanish word for nothing, also used in English"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "St Swithin's rain gets indoors, and the flood leaves the house almost bare.",
+     "walkthrough": "The clue to use starts at 'House', which is a parliamentary one. The first clue has a spare T in 'St' and leads to another word.",
+     "definitionFit": "It is the upper chamber of the Irish parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "House"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 1
+    }
+   }
   },
   {
    "number": 25,
@@ -539,7 +858,67 @@
     "text": "Earthy spirit of loco digester — loco needs senna, some might say, as a laxative",
     "enumeration": "8"
    },
-   "solution": "LOOSENER"
+   "solution": "LOOSENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a laxative",
+      "at": 70
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 38,
+       "note": "needs says the first piece must have the next one with it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "loco",
+       "at": 33,
+       "gives": "LOO",
+       "note": "strike out the spare C and this reads 'loo'"
+      },
+      {
+       "op": "homophone",
+       "spelt": "SENER",
+       "indicators": [
+        {
+         "text": "some might say",
+         "at": 51,
+         "note": "this points to how a word is spoken, and only by some speakers"
+        }
+       ],
+       "parts": [
+        {
+         "words": "senna",
+         "at": 44,
+         "gives": "SENNA",
+         "note": "senna is a plant whose dried pods relieve constipation"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mad railway engine that eats earth needs medicine to clear its system.",
+     "walkthrough": "The clue to use starts at the second 'loco', whose first C is spare. 'Some' allows for accents that sound no R. The first clue leads to another word.",
+     "definitionFit": "Such a medicine relaxes the bowels and gets them moving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "loco"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "C",
+     "at": 35
+    }
+   }
   },
   {
    "number": 28,
@@ -674,7 +1053,71 @@
     "text": "Half-hearted assassin finally displaying some energy requires one J, jumping on the spot",
     "enumeration": "6"
    },
-   "solution": "KILERG"
+   "solution": "KILERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some energy",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Half-hearted",
+         "at": 0,
+         "note": "with only half its heart, a word loses one of its two middle letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assassin",
+         "at": 13,
+         "gives": "KILLER",
+         "note": "an assassin is a hired killer"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 22,
+         "note": "finally points to the end of a word, so its last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "displaying",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reluctant hitman at last perks up and starts hopping on the spot.",
+     "walkthrough": "The clue to use stops at 'energy'. The second clue has a spare S at the end of 'requires' and leads to another word.",
+     "definitionFit": "It is a unit of a thousand ergs, the erg being a small measure of work done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Half-hearted"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 60
+    }
+   }
   },
   {
    "number": 33,
@@ -758,7 +1201,47 @@
     "text": "Queen heard about northern beef market",
     "enumeration": "4"
    },
-   "solution": "HERA"
+   "solution": "HERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean here and there, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heard",
+       "at": 6,
+       "gives": "HEAR",
+       "note": "strike out the spare D and this reads 'hear'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News of a cattle market up north reaches Her Majesty.",
+     "walkthrough": "'Heard' suggests a word said aloud, but its D is spare and what is left is only fodder. The clue to use stops at 'about'; the second leads to another word.",
+     "definitionFit": "In Greek myth she is the wife of Zeus and so reigns over the gods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "D",
+     "at": 10
+    }
+   }
   },
   {
    "number": 35,
@@ -823,7 +1306,46 @@
     "text": "Unprofitable ruse once used to be English dogs bred to fight against commando regiment",
     "enumeration": "5"
    },
-   "solution": "TOSAS"
+   "solution": "TOSAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dogs bred to fight",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 61,
+       "gives": "TO",
+       "note": "to can mean against, as in 'face to face' or odds of 'ten to one'"
+      },
+      {
+       "words": "commando regiment",
+       "at": 69,
+       "gives": "SAS",
+       "note": "the SAS is the Special Air Service, a British special forces regiment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "English fighting dogs are set on elite troops in a trick that does not pay.",
+     "walkthrough": "The clue to use starts at 'dogs'; 'English' belongs to the first clue, which has a spare R in 'ruse' and leads to another word.",
+     "definitionFit": "They are large, powerful Japanese animals reared for combat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "against"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "R",
+     "at": 13
+    }
+   }
   },
   {
    "number": 1,
@@ -889,7 +1411,46 @@
     "text": "Cries of emotion as state sheltered, in midst of gale, sheep",
     "enumeration": "4"
    },
-   "solution": "OHIO"
+   "solution": "OHIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "state",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cries of emotion",
+       "at": 0,
+       "gives": "OH",
+       "note": "oh is a cry of surprise, pain or other feeling"
+      },
+      {
+       "words": "Cries of emotion",
+       "at": 0,
+       "gives": "IO",
+       "note": "io is a cry of joy, triumph or grief from ancient Greece and Rome"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People weep in the shelter where the state keeps sheep out of the storm.",
+     "walkthrough": "The clue to use stops at 'state'. The second clue has a spare H in 'sheep' and leads to another word.",
+     "definitionFit": "It is an American one in the Midwest, with Columbus as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "H",
+     "at": 56
+    }
+   }
   },
   {
    "number": 3,
@@ -973,7 +1534,58 @@
     "text": "Sensible nurse when raised pulse held up on Loire",
     "enumeration": "4"
    },
-   "solution": "SANE"
+   "solution": "SANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sensible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "raised",
+       "at": 20,
+       "note": "raised means lifted, so in a down clue the letters are read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nurse",
+         "at": 9,
+         "gives": "EN",
+         "note": "EN stands for enrolled nurse, a former British nursing grade"
+        },
+        {
+         "words": "when",
+         "at": 15,
+         "gives": "AS",
+         "note": "as can mean when, as in 'as I was leaving'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A level-headed nurse copes with a racing pulse beside a French river.",
+     "walkthrough": "The clue to use stops at 'raised', which belongs to the nurse and not the pulse. The second clue has a spare O in 'Loire' and leads to another word.",
+     "definitionFit": "Both describe a person of sound mind and good judgement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 45
+    }
+   }
   },
   {
    "number": 5,
@@ -987,7 +1599,51 @@
     "text": "It turned up in clown's finale, a spider — that clown reacts with ire",
     "enumeration": "6"
    },
-   "solution": "EPEIRA"
+   "solution": "EPEIRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a spider",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reacts with",
+       "at": 54,
+       "note": "chemicals that react recombine into something new, and so do these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that clown",
+       "at": 43,
+       "gives": "APE",
+       "note": "an ape can be a person who plays the fool, as a clown does"
+      },
+      {
+       "words": "ire",
+       "at": 66
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spider appears at the end of a clown's act and he loses his temper.",
+     "walkthrough": "The clue to use starts at 'a spider'. The first clue has a spare T in 'It' and leads to another word.",
+     "definitionFit": "It belongs to the genus that includes the common garden kind, which spins round webs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clown"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 1
+    }
+   }
   },
   {
    "number": 6,
@@ -1109,7 +1765,35 @@
     "text": "Prepares crash, given command: Chindit leader's given name to radical",
     "enumeration": "7"
    },
-   "solution": "READIES"
+   "solution": "READIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepares",
+      "at": 0,
+      "meaning": "makes something or someone fit for action"
+     },
+     {
+      "text": "crash",
+      "at": 9,
+      "meaning": "strike out the spare R and this reads 'cash', money in the hand"
+     }
+    ],
+    "explanation": {
+     "surface": "A wartime commander plots a crash and hands his first name to a rebel.",
+     "walkthrough": "The R of 'crash' is spare. The clue to use stops there, and the second, about the Second World War general Orde Wingate, leads to another word.",
+     "definitionFit": "One sense is a verb, to get something set; the other is slang for banknotes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crash"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "R",
+     "at": 10
+    }
+   }
   },
   {
    "number": 9,
@@ -1123,7 +1807,46 @@
     "text": "Wretch has nearly uncovered crime on (ex) minister",
     "enumeration": "5"
    },
-   "solution": "DEWAN"
+   "solution": "DEWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minister",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "crime",
+       "at": 28,
+       "gives": "DEW",
+       "note": "strike out the spare C and this reads 'rime', which is frozen dew"
+      },
+      {
+       "words": "on (ex)",
+       "at": 34,
+       "gives": "AN",
+       "note": "'ex' marks a former usage: an is an obsolete form of the word on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel comes close to exposing the offence of a former minister.",
+     "walkthrough": "The C of 'crime' is spare, and '(ex)' describes 'on', not the politician. The clue to use starts at 'crime'; the first clue leads to another word.",
+     "definitionFit": "In India it was the title of a state's chief financial or prime officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crime"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "C",
+     "at": 28
+    }
+   }
   },
   {
    "number": 14,
@@ -1194,7 +1917,45 @@
     "text": "To sum up, char's last to join us to get to grips with dustpan, working in earnest",
     "enumeration": "7"
    },
-   "solution": "STANDUP"
+   "solution": "STANDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in earnest",
+      "at": 72
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "working",
+       "at": 64,
+       "note": "working can mean being kneaded or manipulated, so the letters are reshaped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dustpan",
+       "at": 55
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The newest cleaner finally joins the team and gets seriously busy with a dustpan.",
+     "walkthrough": "The clue to use starts at 'dustpan'. The first clue has a spare U in 'us' and leads to another word.",
+     "definitionFit": "A fight of this sort is a serious one, fought openly toe to toe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "working"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "U",
+     "at": 31
+    }
+   }
   },
   {
    "number": 17,
@@ -1268,7 +2029,52 @@
     "text": "Fish: to split up one at beginning of holiday, a ray indeed, is, for Will in the country, de-stressing",
     "enumeration": "7"
    },
-   "solution": "RELACHE"
+   "solution": "RELACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "de-stressing",
+      "at": 90
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a ray",
+       "at": 47,
+       "gives": "RE",
+       "note": "ray and re are two spellings of the second note of the sol-fa scale"
+      },
+      {
+       "words": "indeed",
+       "at": 53,
+       "gives": "LA",
+       "note": "la is an old exclamation meaning indeed or look"
+      },
+      {
+       "words": "is, for Will in the country",
+       "at": 61,
+       "gives": "CHE",
+       "note": "strike out the spare S to leave 'I': che is a rustic form of I, found in Shakespeare's King Lear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Will unwinds in the country by dividing up a ray on the first day of his holiday.",
+     "walkthrough": "'Will' is Shakespeare, whose disguised Edgar talks like a countryman in King Lear. The clue to use starts at 'a ray'; the first clue leads to another word.",
+     "definitionFit": "It is a word from French for relaxation or a period of rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ray"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 62
+    }
+   }
   },
   {
    "number": 21,
@@ -1359,7 +2165,60 @@
    "clue": {
     "text": "Hen, for instance, with head in sand? The reverse! End with tête up, reducing strain (7, two words; 7)"
    },
-   "solution": "RAREGAS"
+   "solution": "RAREGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hen, for instance",
+      "at": 0,
+      "note": "strike out the spare N and this reads 'He', a chemical symbol"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means inside, so one piece sits within another"
+      },
+      {
+       "text": "The reverse",
+       "at": 38,
+       "note": "this swaps the roles just described, so what was to go inside is now the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "head",
+       "at": 24,
+       "gives": "RAS",
+       "note": "a ras is a headland, from Arabic"
+      },
+      {
+       "words": "sand",
+       "at": 32,
+       "gives": "AREG",
+       "note": "areg is a plural of erg, a desert region of shifting dunes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chicken behaves like an ostrich, then lifts its head to ease the strain.",
+     "walkthrough": "The N of 'Hen' is spare, leaving the symbol for helium. The clue to use stops at 'reverse'; the second leads to another word.",
+     "definitionFit": "Helium is one of the group of unreactive elements that includes neon and argon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hen"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "N",
+     "at": 2
+    }
+   }
   },
   {
    "number": 24,
@@ -1493,7 +2352,58 @@
     "text": "Dead calf left after first half of month — female animal finally bore healthy one on NZ farm",
     "enumeration": "4"
    },
-   "solution": "DOER"
+   "solution": "DOER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "healthy one on NZ farm",
+      "at": 70
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "female animal",
+       "at": 43,
+       "gives": "DOE",
+       "note": "a doe is a female deer, rabbit or hare"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 57,
+         "note": "finally points to the end of a word, so its last letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bore",
+         "at": 65,
+         "gives": "BOR",
+         "note": "strike out the spare E and this reads 'bor', an East Anglian word for neighbour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After losing a calf, a New Zealand cow at last gives birth to a thriving one.",
+     "walkthrough": "The E of 'bore' is spare, so its end is not what it seems. The clue to use starts at 'female'; the first clue leads to another word.",
+     "definitionFit": "In New Zealand and Australia it is an animal that thrives and fattens well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bore"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 68
+    }
+   }
   },
   {
    "number": 29,
@@ -1507,7 +2417,45 @@
     "text": "Smear from dramatist into smashing bias among inhumane whites",
     "enumeration": "4"
    },
-   "solution": "OINT"
+   "solution": "OINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smear from dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "smashing",
+       "at": 26,
+       "note": "smashing means breaking to pieces, so the letters are broken up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright's slur exposes the prejudice of some cruel white people.",
+     "walkthrough": "The dramatist is John Dryden, whose old word this is. The clue to use stops at 'smashing'; the second has a spare A in 'bias' and leads to another word.",
+     "definitionFit": "Dryden used this short form of 'anoint', to rub with oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Smear"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "A",
+     "at": 37
+    }
+   }
   },
   {
    "number": 30,

@@ -100,8 +100,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "50 entries, 112 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "ENOW",
+    "sure": 93,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SEL",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "SAM",
+    "sure": 97,
+    "flag": false
+   },
+   "40-across": {
+    "answer": "BABU",
+    "sure": 88,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LUTE",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TERM",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -114,6 +152,41 @@
    "clue": {
     "text": "* To let mice too in dark suburban halls (Shakes: 'Romeo & J.')",
     "enumeration": "5"
+   },
+   "solution": "BLACK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "To let mice too in dark suburban halls",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Romeo and Juliet: rearrange them all to find it"
+        },
+        {
+         "gives": "TOETMIETOOINDRSUURBANHALLS",
+         "note": "these letters make the rest of Juliet's line, 'Thou sober-suited matron, all in ...', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Mice are to be admitted to gloomy corridors in the suburbs.",
+     "walkthrough": "Juliet is calling on night to come, dressed as a matron. The dark halls are the setter's own invention, though 'dark' suits the word wanted.",
+     "definitionFit": "It is the colour night wears in Juliet's speech, the last word of the line quoted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mice"
+    }
    }
   },
   {
@@ -127,6 +200,41 @@
    "clue": {
     "text": "* 'Sal!' groans my gyp, an ample man of war (Shakes: 'Rich. II')",
     "enumeration": "7"
+   },
+   "solution": "ALMSMAN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "'Sal!' groans my gyp, an ample man of war",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Richard II: rearrange them all to find it"
+        },
+        {
+         "gives": "GROSYGYPANAPLEMANOFWAR",
+         "note": "these letters make the rest of Richard's line, 'My gay apparel for an ...'s gown', with its possessive S, which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A burly old warrior of a college servant moans a girl's name.",
+     "walkthrough": "This is one of the two entries that drop an 'apostrophe s'. A gyp is a college servant at Cambridge, but only the letters matter.",
+     "definitionFit": "He is a person living on charity, whose plain gown King Richard would take in exchange for his finery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "groans"
+    }
    }
   },
   {
@@ -140,6 +248,41 @@
    "clue": {
     "text": "Report any odd thing connected with us",
     "enumeration": "6"
+   },
+   "solution": "RUMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "any odd thing",
+       "at": 7,
+       "gives": "RUM",
+       "note": "rum is an old informal word for something strange or odd"
+      },
+      {
+       "words": "connected with us",
+       "at": 21,
+       "gives": "OUR",
+       "note": "our means belonging to or connected with us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff are told to notify the office of anything strange that concerns them.",
+     "walkthrough": "'Report' looks like an order to the reader, but it is a noun here.",
+     "definitionFit": "Both can be a noun for unconfirmed talk that goes about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -153,6 +296,29 @@
    "clue": {
     "text": "Soon enough",
     "enumeration": "4"
+   },
+   "solution": "ENOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soon",
+      "at": 0,
+      "meaning": "a Scots and dialect sense: presently, before long"
+     },
+     {
+      "text": "enough",
+      "at": 5,
+      "meaning": "an archaic and poetic word for sufficient"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The phrase reads as one, but each word separately defines the same short old word.",
+     "definitionFit": "Dictionaries give two old words with this spelling, one meaning presently and one meaning sufficient."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enough"
+    }
    }
   },
   {
@@ -166,6 +332,45 @@
    "clue": {
     "text": "The tone of an unfinished instrument",
     "enumeration": "6"
+   },
+   "solution": "TIMBRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unfinished",
+       "at": 15,
+       "note": "something unfinished stops before its end, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instrument",
+       "at": 26,
+       "gives": "TIMBREL",
+       "note": "a timbrel is an old tambourine"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone plays a note on an instrument its maker has yet to complete.",
+     "walkthrough": "The instrument is one familiar from the Bible, where Miriam plays it.",
+     "definitionFit": "It is the quality of sound that tells one voice or instrument from another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfinished"
+    }
    }
   },
   {
@@ -179,6 +384,51 @@
    "clue": {
     "text": "A winding queue leading to high places",
     "enumeration": "5"
+   },
+   "solution": "ALTAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high places",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "winding",
+         "at": 2,
+         "note": "winding means twisting about, so the letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queue",
+         "at": 10,
+         "gives": "TAIL",
+         "note": "a queue is a tail, as in a pigtail or a line of people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long line of people snakes its way up to the heights.",
+     "walkthrough": "'Queue' suggests people waiting, but the older sense is wanted: the word is French for an animal's rear appendage.",
+     "definitionFit": "It is a mountain range in Central Asia, where Russia, Mongolia, China and Kazakhstan meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "queue"
+    }
    }
   },
   {
@@ -192,6 +442,41 @@
    "clue": {
     "text": "* The vale of mighty petrel I deny (Keats)",
     "enumeration": "6"
+   },
+   "solution": "TEMPLE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "The vale of mighty petrel I deny",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Keats: rearrange them all to find it"
+        },
+        {
+         "gives": "HVAOFIGHTYETRELIDENY",
+         "note": "these letters make the rest of the line, 'Ay, in the very ... of Delight', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone refuses to believe in a valley of powerful seabirds.",
+     "walkthrough": "The line is from the Ode on Melancholy, where Veil'd Melancholy has her sovran shrine.",
+     "definitionFit": "It is a sacred building, the place in Keats's ode where Melancholy has her shrine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "petrel"
+    }
    }
   },
   {
@@ -205,6 +490,40 @@
    "clue": {
     "text": "* Your sundry false-made Isles, safe to the sky (Sir P. Sidney)",
     "enumeration": "6"
+   },
+   "solution": "STELLA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Your sundry false-made Isles, safe to the sky",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Sir Philip Sidney: rearrange them all to find it"
+        },
+        {
+         "gives": "YOURUNDRYFSMADEISESSAFEOTHESKY",
+         "note": "these letters make the rest of the line, 'Hundreds of years you ...'s feet may kiss', with its possessive S, which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Artificial islands of many kinds rise securely towards the heavens.",
+     "walkthrough": "This is one of the two entries that drop an 'apostrophe s'. Sidney is addressing the highway that carries his lady.",
+     "definitionFit": "She is the lady loved by Astrophel in Sidney's sonnet sequence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Isles"
+    }
    }
   },
   {
@@ -218,6 +537,50 @@
    "clue": {
     "text": "I'll be dry without liquid",
     "enumeration": "3"
+   },
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll be dry without liquid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry",
+       "at": 8,
+       "gives": "SEAR",
+       "note": "sear, also spelt sere, means dried up or withered"
+      },
+      {
+       "words": "liquid",
+       "at": 20,
+       "gives": "R",
+       "note": "in phonetics R is called a liquid, as L is"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A thirsty person warns that they need a drink.",
+     "walkthrough": "'Liquid' does two kinds of service: water in the plain reading, a class of consonant in the wordplay.",
+     "definitionFit": "Take away its water and this great expanse would be nothing but dry land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "liquid"
+    }
    }
   },
   {
@@ -231,6 +594,35 @@
    "clue": {
     "text": "Scottish number one?",
     "enumeration": "3"
+   },
+   "solution": "SEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish number one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish number one",
+       "at": 0,
+       "note": "number one is what people call their own person when they look after themselves; give that in Scots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Who or what holds the top place in Scotland?",
+     "walkthrough": "The numeral in Scots, 'ane', is the tempting answer, but the crossings rule it out; 'number one' is the slang for oneself.",
+     "definitionFit": "This is the Scots form of 'self', and looking after number one means looking after oneself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -244,6 +636,42 @@
    "clue": {
     "text": "Return of old song in fit condition",
     "enumeration": "3"
+   },
+   "solution": "TID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit condition",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Return of",
+       "at": 0,
+       "note": "a return is a journey back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old song",
+       "at": 10,
+       "gives": "DIT",
+       "note": "a dit is an archaic word for a song or poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient tune is revived and turns out to be in good shape.",
+     "walkthrough": "'Fit' is itself an old word for part of a song, which makes the division of the clue harder to see.",
+     "definitionFit": "This Scots word means a suitable time or state, especially of soil ready for sowing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Return"
+    }
    }
   },
   {
@@ -257,6 +685,48 @@
    "clue": {
     "text": "University held by Roman and Turkish division",
     "enumeration": "6"
+   },
+   "solution": "EYALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turkish division",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 11,
+       "note": "what is held is gripped on both sides, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman and",
+       "at": 19,
+       "gives": "ET",
+       "note": "et is Latin, the language of a Roman, for and"
+      },
+      {
+       "words": "University",
+       "at": 0,
+       "gives": "YALE",
+       "note": "Yale is the American university at New Haven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient seat of learning is occupied by Roman and Turkish troops.",
+     "walkthrough": "'Roman and Turkish' looks like a pair of adjectives; the 'and' belongs with 'Roman' alone.",
+     "definitionFit": "It was an administrative province of the Ottoman Empire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -270,6 +740,41 @@
    "clue": {
     "text": "* O envy Bacon the ocean seat (Shakes: 'Hamlet')",
     "enumeration": "6"
+   },
+   "solution": "SENECA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "O envy Bacon the ocean seat",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words from Hamlet: rearrange them all to find them"
+        },
+        {
+         "gives": "OVYBONTHOCEANEAT",
+         "note": "these letters make the rest of the words, '... cannot be too heavy', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "We are urged to be jealous of Bacon's place by the sea.",
+     "walkthrough": "Polonius is praising the visiting actors, who can manage both tragedy and the comedy of Plautus.",
+     "definitionFit": "He is the Roman tragic dramatist whom Polonius names as a test of the players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bacon"
+    }
    }
   },
   {
@@ -283,6 +788,41 @@
    "clue": {
     "text": "* Unduly calm, Dad's medal rattled (Shakes: 'Hamlet')",
     "enumeration": "6"
+   },
+   "solution": "RASCAL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Unduly calm, Dad's medal rattled",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words from Hamlet: rearrange them all to find them"
+        },
+        {
+         "gives": "UNDUYLMDDMEDALATTLED",
+         "note": "these letters make the rest of the words, 'A dull and muddy-mettled ...', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Father seemed too composed, but his decoration shook on his chest.",
+     "walkthrough": "Hamlet is abusing himself for his delay, in the soliloquy that begins 'O, what a rogue and peasant slave am I'.",
+     "definitionFit": "It is a term of abuse for a rogue, which Hamlet applies to himself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rattled"
+    }
    }
   },
   {
@@ -296,6 +836,51 @@
    "clue": {
     "text": "Thrash the eldest son with part of a stirrup",
     "enumeration": "6"
+   },
+   "solution": "LARRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the eldest son",
+       "at": 7,
+       "gives": "LAR",
+       "note": "Lar, or Lars, was the Etruscan name given to an eldest son, as in Lars Porsena"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 27,
+         "note": "only a portion of the word that comes next is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stirrup",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The heir is to be beaten with a piece of riding tackle.",
+     "walkthrough": "The violent picture is a decoy only in its detail; the first word means just what it says.",
+     "definitionFit": "This is a dialect and informal verb meaning to flog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stirrup"
+    }
    }
   },
   {
@@ -309,6 +894,42 @@
    "clue": {
     "text": "They are a well-known feature of Kipling's scansion",
     "enumeration": "3"
+   },
+   "solution": "ANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They",
+      "at": 0,
+      "note": "the ways of writing 'and' without its D that fill Kipling's soldier verse"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a well-known feature of",
+       "at": 9,
+       "note": "a feature is a part belonging to something larger, so look for the answer as a part of a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kipling's scansion",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic comments on the metre of Kipling's verse.",
+     "walkthrough": "Kipling's soldiers say an' for 'and', so the whole clue also describes the answer: a familiar mark of his lines.",
+     "definitionFit": "The dropped-D form of 'and', made plural, is a trademark of Kipling's Barrack-Room Ballads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -322,6 +943,45 @@
    "clue": {
     "text": "A thong consists mainly of this obsolete grass",
     "enumeration": "3"
+   },
+   "solution": "RIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obsolete grass",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "consists mainly of",
+       "at": 8,
+       "note": "mainly means for the most part, so all but the last letter is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A thong",
+       "at": 0,
+       "gives": "RIEM",
+       "note": "a riem is a strip of rawhide, a South African word"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strap turns out to be woven from a plant no longer grown.",
+     "walkthrough": "It is the spelling that is obsolete, not the plant, which is still grown for bread and whisky.",
+     "definitionFit": "It is an old spelling of rye, a cereal and so a member of the grass family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thong"
+    }
    }
   },
   {
@@ -335,6 +995,29 @@
    "clue": {
     "text": "Collect together to curdle milk",
     "enumeration": "3"
+   },
+   "solution": "SAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Collect together",
+      "at": 0,
+      "meaning": "a dialect sense: to gather people or things into one place"
+     },
+     {
+      "text": "curdle milk",
+      "at": 20,
+      "meaning": "a northern dialect sense: to make it clot for cheese"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a farmhouse instruction, but the two halves are separate dialect senses of one verb.",
+     "definitionFit": "Dictionaries give this dialect verb both senses, to gather and to coagulate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Collect"
+    }
    }
   },
   {
@@ -348,6 +1031,41 @@
    "clue": {
     "text": "* Snake in the lobe of Yorick's ear (E. A. Poe)",
     "enumeration": "6"
+   },
+   "solution": "NICEAN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Snake in the lobe of Yorick's ear",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Poe: rearrange them all to find it"
+        },
+        {
+         "gives": "SKTHELOBEOFYORIKSEAR",
+         "note": "these letters make the rest of the line, 'Like those ... barks of yore', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A serpent has got into the ear of Hamlet's dead jester.",
+     "walkthrough": "Yorick points to Shakespeare, but the author named is Poe, and the poem is To Helen.",
+     "definitionFit": "It is Poe's adjective for the ships of old, usually taken to mean from Nicaea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Yorick's"
+    }
    }
   },
   {
@@ -361,6 +1079,40 @@
    "clue": {
     "text": "* Invading armies by the land (Lovelace)",
     "enumeration": "6"
+   },
+   "solution": "ALTHEA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Invading armies by the land",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Lovelace: rearrange them all to find it"
+        },
+        {
+         "gives": "INVDINGRMISBYEAND",
+         "note": "these letters make the rest of the line, 'And my divine ... brings', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Hostile troops arrive overland.",
+     "walkthrough": "The poem is the one written from prison, with 'Stone walls do not a prison make'.",
+     "definitionFit": "She is the woman addressed in the title of Lovelace's poem from prison."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "armies"
+    }
    }
   },
   {
@@ -374,6 +1126,40 @@
    "clue": {
     "text": "Hangs awkwardly, then snap!",
     "enumeration": "5"
+   },
+   "solution": "GNASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snap",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awkwardly",
+       "at": 6,
+       "note": "awkwardly means in a clumsy, disordered way, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hangs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something dangles clumsily until it breaks.",
+     "walkthrough": "'Snap' suggests a rope breaking, but teeth are doing it.",
+     "definitionFit": "Both can mean to bring the teeth together sharply in anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snap"
+    }
    }
   },
   {
@@ -387,6 +1173,59 @@
    "clue": {
     "text": "Filly to confound St. Leger form — without a bob!",
     "enumeration": "6"
+   },
+   "solution": "GRETEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to confound",
+       "at": 6,
+       "note": "to confound is to throw into confusion, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 35,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "St. Leger",
+         "at": 18
+        },
+        {
+         "words": "a bob",
+         "at": 43,
+         "gives": "S",
+         "note": "a bob was slang for a shilling, written S in old British money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A penniless young mare upsets everyone's predictions for the big race.",
+     "walkthrough": "The St Leger is a classic English horse race, so 'Filly' looks like a runner; it is a girl.",
+     "definitionFit": "A filly is slang for a lively girl, and this is a girl's name, as in the Grimms' tale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Filly"
+    }
    }
   },
   {
@@ -400,6 +1239,35 @@
    "clue": {
     "text": "Copious user of Indian ink?",
     "enumeration": "4"
+   },
+   "solution": "BABU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copious user of Indian ink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Copious user of Indian ink",
+       "at": 0,
+       "note": "not an artist with a bottle of black drawing ink, but someone in India who writes all day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist gets through a great deal of black drawing ink.",
+     "walkthrough": "'Indian ink' is the black ink used for drawing; here it is simply ink used in India, in an office.",
+     "definitionFit": "It was the term in British India for a native clerk, whose work was endless writing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Indian"
+    }
    }
   },
   {
@@ -413,6 +1281,49 @@
    "clue": {
     "text": "The Lieutenant-Colonel's lady? No, the other way round!",
     "enumeration": "6"
+   },
+   "solution": "NELLIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lady",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the other way round",
+       "at": 35,
+       "note": "the other way round means the order of the two parts is exchanged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Colonel's",
+       "at": 15,
+       "gives": "NEL",
+       "note": "the last three letters of the rank, though the clue has no word to say that only part is used"
+      },
+      {
+       "words": "Lieutenant",
+       "at": 4,
+       "gives": "LIE",
+       "note": "the first three letters of the rank, again with no word to say so"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks after an officer's wife and is corrected about who commands whom.",
+     "walkthrough": "The clue is loose: it takes the two ends of the hyphenated rank without saying so, and only the exchange of order is signalled.",
+     "definitionFit": "It is a woman's name, a pet form of Helen or Eleanor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -426,6 +1337,40 @@
    "clue": {
     "text": "* Take Romulus; bear no eternal hate (Shakes: 'As You Like It')",
     "enumeration": "7"
+   },
+   "solution": "RETREAT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Take Romulus; bear no eternal hate",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words from As You Like It: rearrange them all to find them"
+        },
+        {
+         "gives": "KOMULUSBANOEERNALHATE",
+         "note": "these letters make the rest of the words, 'let us make an honourable ...', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "We are advised to accept Rome's founder and forgive him.",
+     "walkthrough": "Touchstone is speaking to Corin, in prose. He goes on, 'though not with bag and baggage, yet with scrip and scrippage'.",
+     "definitionFit": "It is a withdrawal, which Touchstone proposes to make with honour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Romulus"
+    }
    }
   },
   {
@@ -439,6 +1384,41 @@
    "clue": {
     "text": "* Lo, spins the pate while women set the crown (Tennyson)",
     "enumeration": "5"
+   },
+   "solution": "PETAL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Lo, spins the pate while women set the crown",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Tennyson: rearrange them all to find it"
+        },
+        {
+         "gives": "OSINSHPTEWHILEWOMENSETTHECROWN",
+         "note": "these letters make the rest of the line, 'Now sleeps the crimson ..., now the white', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A monarch's head whirls as ladies lower the crown on to it.",
+     "walkthrough": "The line opens a famous song in The Princess.",
+     "definitionFit": "It is the part of a flower that is crimson or white in Tennyson's song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "pate"
+    }
    }
   },
   {
@@ -452,6 +1432,40 @@
    "clue": {
     "text": "* Oh never let her join thy mob (Wm. Blake)",
     "enumeration": "7"
+   },
+   "solution": "BROTHER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Oh never let her join thy mob",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Blake: rearrange them all to find it"
+        },
+        {
+         "gives": "NVELEHEJOINTHYMO",
+         "note": "these letters make the rest of the line, 'My ... John the evil one', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A gang leader is begged to keep a girl out of the gang.",
+     "walkthrough": "The line comes from verses Blake sent in a letter to Thomas Butts, in which members of his dead family appear to him.",
+     "definitionFit": "It is a male sibling, which John was to Blake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mob"
+    }
    }
   },
   {
@@ -465,6 +1479,35 @@
    "clue": {
     "text": "It produces or excludes the air",
     "enumeration": "4"
+   },
+   "solution": "LUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It produces or excludes the air",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It produces or excludes the air",
+       "at": 0,
+       "note": "air is a tune in one half and what we breathe in the other; one word names both the thing that plays and the thing that seals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some ventilating device can let in a draught or shut it out.",
+     "walkthrough": "One sense is a stringed instrument that plays an air; the other is a clay or cement used to make joints airtight.",
+     "definitionFit": "One such thing is a plucked instrument playing tunes; another is a paste that seals joints against gas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -478,6 +1521,40 @@
    "clue": {
     "text": "* Temple, not comic home (St. Luke)",
     "enumeration": "6"
+   },
+   "solution": "COMPEL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Temple, not comic home",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words from St Luke: rearrange them all to find them"
+        },
+        {
+         "gives": "TENTOMICHOME",
+         "note": "these letters make the rest of the words, '... them to come in', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A place of worship is no house of laughter.",
+     "walkthrough": "The words are from the parable of the great supper, when the invited guests make excuses.",
+     "definitionFit": "It means to force, as the servant is told to do with people in the highways and hedges."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comic"
+    }
    }
   },
   {
@@ -491,6 +1568,41 @@
    "clue": {
     "text": "* And dab in Lux a dun khaki (S. T. Coleridge)",
     "enumeration": "5"
+   },
+   "solution": "KUBLA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "And dab in Lux a dun khaki",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Coleridge: rearrange them all to find it"
+        },
+        {
+         "gives": "NDDAINXADUNHAKI",
+         "note": "these letters make the rest of the line, 'In Xanadu did ... Khan', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A drab army garment is to be gently washed in soap flakes.",
+     "walkthrough": "Lux was a British brand of soap flakes. Its X is a strong clue to the place name in the line.",
+     "definitionFit": "It is the first name of the Mongol ruler who decreed a pleasure-dome in Coleridge's poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Lux"
+    }
    }
   },
   {
@@ -504,6 +1616,40 @@
    "clue": {
     "text": "* 'You are lost, Mrs.' he said (Conan Doyle)",
     "enumeration": "6"
+   },
+   "solution": "ARREST",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "'You are lost, Mrs.' he said",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words of Conan Doyle: rearrange them all to find them"
+        },
+        {
+         "gives": "YOULOMSHESAID",
+         "note": "these letters make the rest of the words, '... you! said Holmes', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A man tells a married woman that she has gone astray.",
+     "walkthrough": "The authority is prose, so there is no metre to help; the great detective's name is the way in.",
+     "definitionFit": "It means to take into custody, a natural word in a Sherlock Holmes story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
    }
   },
   {
@@ -517,6 +1663,54 @@
    "clue": {
     "text": "Confederate General, with only half of the horses, no longer loses",
     "enumeration": "6"
+   },
+   "solution": "LEESES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer loses",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Confederate General",
+       "at": 0,
+       "gives": "LEE",
+       "note": "Robert E. Lee led the Confederate army in the American Civil War"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "only half of",
+         "at": 26,
+         "note": "half the letters are kept, here the second half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the horses",
+         "at": 39,
+         "gives": "HORSES",
+         "note": "the word itself, to be cut in two"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Southern commander with half his cavalry gone at last stops being beaten.",
+     "walkthrough": "'No longer' says that the verb is out of use, not that the losing has stopped.",
+     "definitionFit": "Leese is an obsolete verb meaning to lose, so nobody uses it any longer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "longer"
+    }
    }
   },
   {
@@ -530,6 +1724,40 @@
    "clue": {
     "text": "* Anthems may once be needed, more or less (Shelley)",
     "enumeration": "6"
+   },
+   "solution": "SOLEMN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Anthems may once be needed, more or less",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Shelley: rearrange them all to find it"
+        },
+        {
+         "gives": "ATHMAYNCEBENEEDEDMOREORESS",
+         "note": "these letters make the rest of the line, 'The day becomes more ... and serene', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Church music might be wanted on some occasion.",
+     "walkthrough": "The line begins the last stanza of the Hymn to Intellectual Beauty, and goes on 'When noon is past'.",
+     "definitionFit": "It means grave and calm, as Shelley finds the day once noon is past."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Anthems"
+    }
    }
   },
   {
@@ -543,6 +1771,41 @@
    "clue": {
     "text": "* And any cage a Maori harp (Sir W. Scott)",
     "enumeration": "5"
+   },
+   "solution": "NAIAD",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "And any cage a Maori harp",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Scott: rearrange them all to find it"
+        },
+        {
+         "gives": "NYCAGEAMAORHARP",
+         "note": "these letters make the rest of the line, 'A Nymph, a ..., or a Grace', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Any birdcage can serve as a musical instrument in New Zealand.",
+     "walkthrough": "The line is from The Lady of the Lake, praising Ellen above anything a Grecian chisel ever traced.",
+     "definitionFit": "It is a water spirit of Greek myth, named between two other kinds of lovely female figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cage"
+    }
    }
   },
   {
@@ -556,6 +1819,48 @@
    "clue": {
     "text": "A pulpit without bar, to be precise",
     "enumeration": "3"
+   },
+   "solution": "MIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "precise",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 9,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A pulpit",
+       "at": 0,
+       "gives": "MIMBAR",
+       "note": "a mimbar, or minbar, is the pulpit in a mosque"
+      },
+      {
+       "words": "bar",
+       "at": 17,
+       "gives": "BAR",
+       "note": "the word itself, spelt as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A preacher's stand lacks a rail, if we are being exact.",
+     "walkthrough": "'To be precise' reads as a passing phrase, but its last word is the definition.",
+     "definitionFit": "This is a Scots and dialect word for prim, or affectedly proper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "precise"
+    }
    }
   },
   {
@@ -569,6 +1874,57 @@
    "clue": {
     "text": "Take back 100,000; I cut much cotton cloth here",
     "enumeration": "7"
+   },
+   "solution": "CALICUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "much cotton cloth here",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Take back",
+         "at": 0,
+         "note": "taking something back returns it the way it came, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "100,000",
+         "at": 10,
+         "gives": "LAC",
+         "note": "a lac, or lakh, is a hundred thousand in Indian counting"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 19
+      },
+      {
+       "words": "cut",
+       "at": 21,
+       "gives": "CUT",
+       "note": "the word itself, spelt as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A draper returns a huge order and says how much fabric they trim.",
+     "walkthrough": "The number is an Indian one, which also points towards the part of the world where the cloth was made.",
+     "definitionFit": "This Indian port was so known for its cotton that calico is named after it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -582,6 +1938,45 @@
    "clue": {
     "text": "Violet's colouring is nice with any make-up",
     "enumeration": "7"
+   },
+   "solution": "CYANINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violet's colouring",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make-up",
+       "at": 36,
+       "note": "make-up is the way a thing is put together, so the letters are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice",
+       "at": 22
+      },
+      {
+       "words": "any",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl called Violet looks good whatever cosmetics she wears.",
+     "walkthrough": "The capital makes 'Violet' a girl, but it is only the first word of the clue; the colour is meant.",
+     "definitionFit": "It is a blue-violet dye, so it can give things a violet colour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Violet's"
+    }
    }
   },
   {
@@ -595,6 +1990,46 @@
    "clue": {
     "text": "The first thing you notice in an Englishman is impudence!",
     "enumeration": "4"
+   },
+   "solution": "SASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "impudence",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The first thing you notice in",
+       "at": 0,
+       "note": "what is noticed first is the opening, so only the front of the word is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Englishman",
+       "at": 30,
+       "gives": "SASSENACH",
+       "note": "a Sassenach is what a Scottish Highlander calls an English person"
+      },
+      {
+       "gives": "ENACH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot gives a frank opinion of the neighbours south of the border.",
+     "walkthrough": "'Face' and 'cheek' suggest themselves, being both visible and impudent, but the crossings need the start of a Gaelic nickname.",
+     "definitionFit": "It is an informal word, chiefly American, for cheek or back talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -608,6 +2043,41 @@
    "clue": {
     "text": "* One lyre? No, no! One lady dear (R. Burns)",
     "enumeration": "3"
+   },
+   "solution": "LEA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "One lyre? No, no! One lady dear",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Burns: rearrange them all to find it"
+        },
+        {
+         "gives": "ONYRENONOONELDYDEAR",
+         "note": "these letters make the rest of the line, which says the same three words twice; only the last word is entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Offered a musical instrument, a suitor asks for a sweetheart instead.",
+     "walkthrough": "The line follows 'O wert thou in the cauld blast'.",
+     "definitionFit": "It is an open meadow, where Burns pictures his friend out in the cold wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lyre"
+    }
    }
   },
   {
@@ -621,6 +2091,31 @@
    "clue": {
     "text": "Hilary is the limit",
     "enumeration": "4"
+   },
+   "solution": "TERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hilary",
+      "at": 0,
+      "meaning": "the name for the spring session at Oxford, Trinity College Dublin and the English law courts"
+     },
+     {
+      "text": "the limit",
+      "at": 10,
+      "meaning": "an end or boundary, especially of a period of time"
+     }
+    ],
+    "explanation": {
+     "surface": "A girl called Hilary is quite impossible to put up with.",
+     "walkthrough": "'The limit' is slang for someone unbearable, and 'Hilary' looks like the person; neither is so.",
+     "definitionFit": "Hilary is a session of the legal and academic year, and a limit is a boundary in time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hilary"
+    }
    }
   },
   {
@@ -634,6 +2129,41 @@
    "clue": {
     "text": "* Maggot, you never sin (O. Goldsmith)",
     "enumeration": "3"
+   },
+   "solution": "EAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Maggot, you never sin",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Goldsmith: rearrange them all to find it"
+        },
+        {
+         "gives": "MGGOTYOUNVESIN",
+         "note": "these letters make the rest of the line, 'Give ... unto my song', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A grub is congratulated on its blameless life.",
+     "walkthrough": "The line is from the Elegy on the Death of a Mad Dog, which begins 'Good people all, of every sort'.",
+     "definitionFit": "It is the organ of hearing, and to give it means to listen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Maggot"
+    }
    }
   },
   {
@@ -647,6 +2177,41 @@
    "clue": {
     "text": "* Fie, fate! Our purple vestryman this year (Shakes: 'M. for Measure')",
     "enumeration": "7"
+   },
+   "solution": "APPAREL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Fie, fate! Our purple vestryman this year",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to words from Measure for Measure: rearrange them all to find them"
+        },
+        {
+         "gives": "FIFTEOUUREVESTRYMNTHISYEAR",
+         "note": "these letters make the rest of the words, 'Every true man's ... fits your thief', which are not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A parishioner laments the richly dressed church officer chosen for the year.",
+     "walkthrough": "The hangman Abhorson is explaining why his trade is a mystery, that is, a craft.",
+     "definitionFit": "It means clothing, which the hangman says fits the thief as well as the honest man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "purple"
+    }
    }
   },
   {
@@ -660,6 +2225,40 @@
    "clue": {
     "text": "* See, Herbert here was aimed a double-cross (Fitzgerald)",
     "enumeration": "6"
+   },
+   "solution": "CAESAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "See, Herbert here was aimed a double-cross",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Fitzgerald: rearrange them all to find it"
+        },
+        {
+         "gives": "EHEBERTHEREWSIMEDADOUBLEROSS",
+         "note": "these letters make the rest of the line, 'The Rose as where some buried ... bled', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone shows Herbert how a swindle was meant to work.",
+     "walkthrough": "The line is from the Rubaiyat of Omar Khayyam, following 'I sometimes think that never blows so red'.",
+     "definitionFit": "He is the Roman ruler whose blood is imagined reddening the rose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double-cross"
+    }
    }
   },
   {
@@ -673,6 +2272,44 @@
    "clue": {
     "text": "Form of speech used in Gaul",
     "enumeration": "6"
+   },
+   "solution": "LINGUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Form of speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 15,
+       "note": "used means put to work, so the letters are worked into another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 20
+      },
+      {
+       "words": "Gaul",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A linguist describes the tongue once spoken in ancient France.",
+     "walkthrough": "The French 'langue' fits several crossings and seems to suit Gaul, but it has no wordplay; the answer is Latin.",
+     "definitionFit": "It is Latin for tongue, used in English for a language or manner of talking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -686,6 +2323,41 @@
    "clue": {
     "text": "* Nine palmists' titian daughters athletes ean (Milton)",
     "enumeration": "6"
+   },
+   "solution": "LEARNT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Nine palmists' titian daughters athletes ean",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Milton: rearrange them all to find it"
+        },
+        {
+         "gives": "INPMISSTITIANDAUGHTESATHLETESEAN",
+         "note": "these letters make the rest of the line, 'In them is plainest taught, and easiest ...', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Fortune-tellers' red-haired girls give birth to sporting children.",
+     "walkthrough": "The line is from Paradise Regained, where Jesus prefers the Hebrew prophets to Greek and Roman orators. 'Ean' is an old word for giving birth to lambs.",
+     "definitionFit": "It means acquired by study, the counterpart of taught in Milton's line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "titian"
+    }
    }
   },
   {
@@ -699,6 +2371,40 @@
    "clue": {
     "text": "* Recoiled when Stalin shaped it (Lewis Carroll)",
     "enumeration": "6"
+   },
+   "solution": "RATTLE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Recoiled when Stalin shaped it",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Lewis Carroll: rearrange them all to find it"
+        },
+        {
+         "gives": "COIEDWHENSLINSHAPEDI",
+         "note": "these letters make the rest of the line, 'Had spoiled his nice new ...', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "People shrank from what the Soviet leader had made.",
+     "walkthrough": "The line is from the rhyme in Through the Looking-Glass about Tweedledum and Tweedledee, who agreed to have a battle.",
+     "definitionFit": "It is the toy over which Tweedledum and Tweedledee agreed to fight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stalin"
+    }
    }
   },
   {
@@ -712,6 +2418,40 @@
    "clue": {
     "text": "* The tribal fathers, fearing Caesar's trine (Shakes: 'J. Caesar')",
     "enumeration": "5"
+   },
+   "solution": "ANGER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "The tribal fathers, fearing Caesar's trine",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Julius Caesar: rearrange them all to find it"
+        },
+        {
+         "gives": "THTIBLFATHERSFEARICAESARSTRINE",
+         "note": "these letters make the rest of the line, 'That carries ... as the flint bears fire', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Tribal elders dread what the Roman's stars foretell.",
+     "walkthrough": "Brutus is describing himself as he makes up his quarrel with Cassius. A trine is an aspect of planets in astrology.",
+     "definitionFit": "It is wrath, which Brutus says flares in him briefly like a spark from flint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trine"
+    }
    }
   },
   {
@@ -725,6 +2465,41 @@
    "clue": {
     "text": "* Ho, Pitti-sing, the glen's alee (S. T. Coleridge)",
     "enumeration": "5"
+   },
+   "solution": "SLEEP",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Ho, Pitti-sing, the glen's alee",
+         "at": 2,
+         "note": "the preamble says every letter here belongs to a line of Coleridge: rearrange them all to find it"
+        },
+        {
+         "gives": "HOITTIINGTHGNSALEE",
+         "note": "these letters make the rest of the line, 'Oh ... it is a gentle thing', which is not entered"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A maid from The Mikado is told that the valley is sheltered.",
+     "walkthrough": "Pitti-Sing is one of the three little maids in Gilbert and Sullivan's opera. The line is from The Rime of the Ancient Mariner.",
+     "definitionFit": "It is nightly rest, called gentle and beloved from pole to pole by the Ancient Mariner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "alee"
+    }
    }
   },
   {
@@ -738,6 +2513,45 @@
    "clue": {
     "text": "Infernal goddess found in Hades, of course",
     "enumeration": "3"
+   },
+   "solution": "HEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Infernal goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 17,
+       "note": "what is found in something lies within it, so the letters are part of a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hades, of course",
+       "at": 26,
+       "gives": "HELL",
+       "note": "Hades is hell, the abode of the dead"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The queen of the dead is, naturally, at home in the Greek underworld.",
+     "walkthrough": "Hades suggests Persephone or Hecate, but this goddess is Norse, and she shares her name with her realm.",
+     "definitionFit": "She is the daughter of Loki who rules the dead in Norse myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Infernal"
+    }
    }
   },
   {
@@ -751,6 +2565,53 @@
    "clue": {
     "text": "'I have no ear', he wrote. No tail either — look up the extract!",
     "enumeration": "4"
+   },
+   "solution": "ELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'I have no ear', he wrote",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "look up",
+       "at": 44,
+       "note": "in a down light, looking up means reading from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "the extract",
+         "at": 52,
+         "note": "an extract is a passage taken out of a longer text, so a run of letters is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No tail either",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wrote about an animal lacking both ear and tail, and we are sent to find the passage.",
+     "walkthrough": "Charles Lamb used this pen-name, and his essay A Chapter on Ears opens 'I have no ear', meaning no ear for music.",
+     "definitionFit": "It is the pen-name of the essayist Charles Lamb, whose A Chapter on Ears begins with those words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ear"
+    }
    }
   }
  ]
