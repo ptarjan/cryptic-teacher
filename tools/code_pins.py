@@ -320,4 +320,9 @@ STANDS = {
     # changes. The keys named are those of master before the edit.
     "4382965fdfbf0dd7": "68e01793edf48877",  # the readKey: laptop_ocr.read_key, warm_first
     "d78a1ef3d0095801": "911eed5aa6232433",  # file_gale_listener's join_key
+    # definitions.misplaced_definitions may be asked of one list of clues, and read_preamble refuses a clueElsewhere it
+    # rules out: both are asked of a themed puzzle's preamble when a fill or a reading of it is judged, never of a page's
+    # own reading. So no read or join changes. The keys named are those of master before the edit.
+    "a216f5267df08afb": "ef1c5a8c6bb46607",  # the readKey: laptop_ocr.read_key, warm_first
+    "f9b020793db7a6ad": "3a513b58ac8045f2",  # file_gale_listener's join_key
 }
