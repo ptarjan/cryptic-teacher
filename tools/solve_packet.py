@@ -19,6 +19,7 @@ import argparse
 import clue_text
 import clues_only
 import damaged_print
+import definitions
 import full_squares
 import open_grid
 import paper_notes
@@ -123,6 +124,11 @@ def preamble_lines(puzzle):
                 'their letters are written in rows under, or, where one rule changes each letter for another, the letter each '
                 'is printed as, {"A": "X", ...}. The '
                 "check holds each to what the page prints, letter for letter.", ""]
+    entries = puzzle.get("entries") or []
+    if held := [entry_id(e) for e in entries if definitions.misplaced_definitions(puzzle, entry_id(e))]:
+        lists = {i.rpartition("-")[2] for i in held}
+        which = f" ({lists.pop()} clues)" if len(lists) == 1 and len(held) < len(entries) else ""
+        out += [f"What to give for each clue that belongs as a whole to another light{which}: {definitions.misplaced_owed(puzzle)}.", ""]
     if isinstance(own := puzzle.get("alphabet"), dict):
         out += [f"Some answers go into the grid translated into {own['some'].capitalize()}, in its own capitals, and their lights are as long as the "
                 "translation. Where such a light crosses an English one the square holds a letter that looks the same in both "

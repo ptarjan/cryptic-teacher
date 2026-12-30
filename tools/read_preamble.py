@@ -103,7 +103,13 @@ def ask(puzzle, read, hint=""):
     for _ in range(2):
         grants = read(prompt + ("\nYour last reply was refused:\n" + "\n".join(wrong) if wrong else "")).get("grants")
         new = puzzle_schema.order({**puzzle, "preambleGrants": grants})
-        wrong = refused(new)
+        wrong = [p for p in puzzle_schema.validate(new) if "preambleGrants" in p]
+        if not wrong:
+            new, dropped = preamble_grants.without_misplaced(new)
+            for words in dropped:
+                print(f"read_preamble: {puzzle.get('id')}: dropped the clueElsewhere grant of {words!r}: those clues hold their own "
+                      "lights' definitions, so they are not at the wrong number; the rest of the reading stands", file=sys.stderr)
+            wrong = refused(new)
         if not wrong:
             return new
     raise ValueError("; ".join(wrong))

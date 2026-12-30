@@ -197,6 +197,23 @@ def misplaced_problems(puzzle):
             f"`wordplaySource`, which needs no grant)"] if moved else []
 
 
+def without_misplaced(puzzle):
+    """(`puzzle`, what was dropped): a fresh reading less each `clueElsewhere` that every clue it covers makes a mistake
+    (misplaced_problems), its other grants kept: that one grant is never on offer there, so it is no reason to refuse the
+    rest. One that also covers clues the preamble does not speak so of is left, for misplaced_problems to refuse."""
+    import definitions    # it imports this module
+    ids, kept, dropped = [entry_id(e) for e in puzzle.get("entries") or []], [], []
+    for g in puzzle.get("preambleGrants") or []:
+        reached = [i for i in ids if covers(g, i)] if CLUE_ELSEWHERE in g["grants"] else []
+        if not reached or not all(definitions.misplaced_definitions(puzzle, i) for i in reached):
+            kept.append(g)
+            continue
+        dropped.append(g["words"])
+        if rest := [k for k in g["grants"] if k != CLUE_ELSEWHERE]:
+            kept.append({**g, "grants": rest})
+    return ({**puzzle, "preambleGrants": kept} if dropped else puzzle), dropped
+
+
 def unread(puzzle):
     """Whether the puzzle holds special instructions nobody has read for grants."""
     return bool(stated(puzzle)) and "preambleGrants" not in puzzle

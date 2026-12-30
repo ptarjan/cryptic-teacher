@@ -394,4 +394,9 @@ STANDS = {
     # join changes. The keys named are those the results stand under.
     "edaf19f2ad6c3faa": "8aa3e3263e50baa9",  # the readKey: laptop_ocr.read_key, warm_first
     "8fba539a5b56c130": "d06fc725bd12d049",  # file_gale_listener's join_key
+    # definitions.misplaced_definitions knows one more wording and preamble_grants.without_misplaced is asked of a fresh
+    # reading of a preamble: both of a themed puzzle's fill or reading, never of a page's own. So no read or join changes.
+    # The keys named are those the results stand under.
+    "15c365fc10568240": "2ea2debeb2cb76e5",  # the readKey: laptop_ocr.read_key, warm_first
+    "d91f73dbc49c210f": "2cdf9c5c816153df",  # file_gale_listener's join_key
 }

@@ -245,6 +245,25 @@ innards = {"preamble": l3293, "entries": [
     {"number": 1, "direction": "down", "clue": {"text": "Cobras not swimming horizontally"}}]}
 
 
+# 2729: "a clue, of one or more words"; a puzzle hinted by the other reading of those words (2386) keeps it.
+l2729 = ("The across clues contain a clue, of one or more words, to the light to be entered at that number, but belong as a whole "
+         "to the augmented version (to which the figures in brackets refer) of another across light. Down clues are normal.")
+check("a clue of one or more words to the light is its definition, and may be a phrase",
+      definitions.misplaced_definitions({"preamble": l2729}, "1-across") and not definitions.misplaced_definitions(
+          {"preamble": l2729}, "1-down") and definitions.misplaced_phrases({"preamble": l2729}))
+check("unless the hints take each clue whole from another number", not definitions.misplaced_definitions(
+    {"preamble": l2729, "entries": [{"wordplaySource": "7-across", "definitionSource": "7-across"}]}))
+import solve_packet
+for wants, text in (("the one word in this light's own printed clue that defines the light; the longer word is defined by "
+                     "another across clue", l2998), ("the word or words in this light's own printed clue", l2729)):
+    of = {"preamble": text, "entries": innards["entries"]}
+    check(f"the packet and the refusal say which definition is wanted: {wants[:17]}",
+          wants in "\n".join(solve_packet.preamble_lines(of)) and "(across clues)" in "\n".join(solve_packet.preamble_lines(of))
+          and wants in "".join(apply_solution.check_definitions(of, {"22-across": "went off", "1-down": "Cobras"})))
+check("an ordinary puzzle's packet says nothing of it", "belongs as a whole" not in "\n".join(
+    solve_packet.preamble_lines({"preamble": "Down clues are normal.", "entries": innards["entries"]})))
+
+
 def innards_says(across, down):
     return "".join(apply_solution.check_definitions(innards, {"22-across": across, "1-down": down}))
 

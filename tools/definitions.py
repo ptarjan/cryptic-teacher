@@ -29,15 +29,18 @@ from groups import entry_id
 #: one-word definition of the word required at the number where it stands but belongs as a
 #: whole to a word of the same length elsewhere". The Listener calls the entry a light (1385), and may say
 #: only where the definition's light stands and that the clue's answer goes elsewhere, reversed (2062). Or that "Across clues
-#: contain a one-word clue to the light ..., but belong as a whole to" a longer word (2998).
+#: contain a one-word clue to the light ..., but belong as a whole to" a longer word (2998), or "a clue, of one or more words,
+#: to the light" (2729).
 MISPLACED_DEFINITION = re.compile(
-    r"(?is)\b(?:definition\s+of|one-word\s+clue\s+to)\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
+    r"(?is)\b(?:definition\s+of|one-word\s+clue\s+to|clue,?\s+of\s+one\s+or\s+more\s+words,?\s+to)\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
     r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution|light)\b"
     r"|\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\s+required\s+at\s+the\s+number\s+where\s+it\s+stands\b"
     r".{0,200}?\bin\s+the\s+diagram\s+elsewhere\b")
 
-#: ...whose stray definition may be a phrase: "contains a word or phrase which defines the light required".
-DEFINING_PHRASE = re.compile(r"(?i)\bwords?\s+or\s+phrases?\s+(?:which|that)\s+defines?\b")
+#: ...whose stray definition may be a phrase: "contains a word or phrase which defines the light required", "a clue, of one
+#: or more words, to the light".
+DEFINING_PHRASE = re.compile(r"(?i)\bwords?\s+or\s+phrases?\s+(?:which|that)\s+defines?\b"
+                             r"|\bclue,?\s+of\s+one\s+or\s+more\s+words,?\s+to\b")
 
 
 #: A preamble whose clues are running text (a "mini-review", a "couplet") that holds, for each of several
@@ -69,9 +72,13 @@ def misplaced_definitions(puzzle, eid=None):
     word inside a clue that belongs to another entry. Such a definition is not at an end of
     its clue: the clue's own definition and wordplay build a different answer (the entry's
     `wordplaySource`), and the entry's own definition is the one word the setter put in.
-    With `eid`, whether it says so of that entry's clue: a preamble may say it of the across clues alone."""
+    With `eid`, whether it says so of that entry's clue: a preamble may say it of the across clues alone.
+    A puzzle whose hints are filed by the other reading of such a preamble (Listener 2386: each whole clue taken from the
+    number it is printed at, annotation.whole_source) is judged by that one."""
     preamble = (puzzle or {}).get("preamble") or ""
     if not (m := MISPLACED_DEFINITION.search(preamble)):
+        return False
+    if any(e.get("wordplaySource") and e.get("wordplaySource") == e.get("definitionSource") for e in puzzle.get("entries") or ()):
         return False
     said = ONE_LIST.match(preamble, preamble.rfind(".", 0, m.start()) + 1)
     return eid is None or not said or eid.endswith("-" + said[1].lower())
@@ -80,6 +87,15 @@ def misplaced_definitions(puzzle, eid=None):
 def misplaced_phrases(puzzle):
     """Whether a misplaced_definitions() preamble lets the stray definition be a phrase, not one word."""
     return misplaced_definitions(puzzle) and bool(DEFINING_PHRASE.search(puzzle["preamble"]))
+
+
+def misplaced_owed(puzzle):
+    """What a misplaced_definitions() puzzle's solve owes as a definition, for its packet and its refusals."""
+    phrases = misplaced_phrases(puzzle)
+    grown = re.search(r"(?i)\b(?:longer|augmented)\b", puzzle["preamble"])
+    return (f"definition: the {'word or words' if phrases else 'one word'} in this light's own printed clue that "
+            f"define{'' if phrases else 's'} the light; "
+            + ("the longer word is defined by another across clue" if grown else "the clue as a whole is another light's"))
 
 
 #: A preamble whose clues are running text holding a definition and a jumble of the answer's letters, the two

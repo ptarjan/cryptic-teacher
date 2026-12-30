@@ -207,6 +207,35 @@ same("... of the clues it speaks of", G.misplaced_problems(puzzle(preamble=INNAR
 same("... and one that says clues are wrongly numbered may", G.misplaced_problems(puzzle(
     preamble="All across clues are wrongly numbered.", grants=[{**WHOLE, "words": "All across clues are wrongly numbered"}])), [])
 
+# That one grant goes from a fresh reading and the rest of it stands, with no second ask (Listener 2998, 3122).
+GROWN = "The across lights are formed by removing the second letter from a longer word. "
+CUT = {"grants": ["deletion"], "clues": ["across"], "words": "formed by removing the second letter from a longer word"}
+bare = {k: v for k, v in puzzle(preamble=GROWN + INNARDS).items() if k != "preambleGrants"}
+
+
+def read_once(*grants, of=bare):
+    asks = []
+    with contextlib.redirect_stderr(io.StringIO()) as log, mock.patch.object(puzzle_schema, "validate", return_value=[]):
+        try:
+            got = read_preamble.ask(of, lambda prompt: asks.append(prompt) or {"grants": [dict(g) for g in grants]})["preambleGrants"]
+        except ValueError as e:
+            got = str(e)
+    return got, len(asks), log.getvalue()
+
+
+got, asks, log = read_once(WHOLE, CUT)
+same("the good grant is filed without the bad one", (got, asks), ([CUT], 1))
+same("... and the log says so", "dropped the clueElsewhere grant" in log, True)
+same("a grant of two kinds keeps the other", read_once({**WHOLE, "grants": ["clueElsewhere", "definitionAnywhere"]})[0],
+     [{**WHOLE, "grants": ["definitionAnywhere"]}])
+got, asks, log = read_once({k: v for k, v in WHOLE.items() if k != "clues"}, CUT)
+same("one that reaches normal clues too is still refused", ("wordplaySource" in got, asks, log), (True, 2, ""))
+same("a wrong quote is still refused, whatever stands beside it", "is not words of the preamble" in read_once(
+    WHOLE, {**CUT, "words": "words nobody printed here"})[0], True)
+wrongly = {**bare, "preamble": "All across clues are wrongly numbered."}
+NUMBERED = {**WHOLE, "words": "All across clues are wrongly numbered"}
+same("clues that are wrongly numbered keep the grant", read_once(NUMBERED, of=wrongly)[:2], ([NUMBERED], 1))
+
 # partnerClue: a run-together clue's partner words are no link words; an ordinary clue's stray words still are.
 import validate_shape_warn as VW
 RT = "Clues to the pairs of across answers have been run together."

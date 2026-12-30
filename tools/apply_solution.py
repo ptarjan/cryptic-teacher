@@ -87,7 +87,7 @@ import definitions
 import full_squares
 import preamble_grants
 import puzzle_schema
-from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
+from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases
 import provenance
 import open_grid
 import ring_lights
@@ -1146,7 +1146,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             continue    # the definition is printed in another clue of the same length
         if not spots:
             problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
-                            f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}")
+                            f"words of the clue {clue!r}; give them verbatim{or_none if undefined else ''}"
+                            + (f" ({misplaced_owed(puzzle)})" if misplaced_definitions(puzzle, eid) else ""))
         elif misplaced_definitions(puzzle, eid):
             # a hyphened word is one ("curtain-rods"); a dash between two is not
             if not phrases and len(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.sub(
@@ -1154,7 +1155,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 problems.append(
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
-                    "verbatim from the clue, wherever it sits in it")
+                    f"verbatim from the clue, wherever it sits in it ({misplaced_owed(puzzle)})")
         elif (_at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise))
               or _past_spoken_label(entry["clue"].get("text", ""), d)):
             pass
