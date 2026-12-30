@@ -268,17 +268,19 @@ check("... and nowhere else", full_squares.laid({}, lone, "GOLD", str) == list("
 check("a puzzle with no grant is told of no proof", "not proved" not in solve(puzzle({}, **blank))[1])
 
 
-def grid(rows, downs, count=None, cuts=None, split=()):
-    """worked_out of a square grid of whole rows and columns: `cuts` gives an answer's parts, by entry id."""
+def grid(rows, downs, count=None, cuts=None, split=(), unclued=None, preamble=""):
+    """worked_out of a square grid of whole rows and columns: `cuts` gives an answer's parts, by entry id. `unclued`: the one
+    entry id with no clue text."""
     lay, entries = {}, []
     for way, lines in (("across", rows), ("down", downs)):
         for i, line in enumerate(lines):
             at = {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0}
-            entries.append({"number": i + 1, "direction": way, "position": at, "length": len(rows), "solution": line})
+            entries.append({"number": i + 1, "direction": way, "position": at, "length": len(rows), "solution": line,
+                            "clue": {"missing": True} if f"{i + 1}-{way}" == unclued else {"text": "A clue"}})
             lay[f"{i + 1}-{way}"] = (cuts or {}).get(f"{i + 1}-{way}") or list(line)
     grants = [{**GRANT, **({"count": count} if count else {})}]
     marked = [{"x": x, "y": y, "stroke": "/", "split": True} for x, y in split]
-    return full_squares.worked_out({"preambleGrants": grants, "entries": entries, "marked": marked}, lay)
+    return full_squares.worked_out({"preamble": preamble, "preambleGrants": grants, "entries": entries, "marked": marked}, lay)
 
 
 def down(rows, change):
@@ -312,6 +314,25 @@ got, why = grid(ROWS, down(ROWS, {(0, 0): "X", (1, 0): "Q", (2, 0): "Y"}), count
 check("an answer may clash more often than it agrees", len(got) == 3, why)
 got, why = grid(ROWS, down(ROWS, {(0, 0): "X", (1, 0): "Q", (2, 0): "Y", (3, 0): "Z"}), count=4)
 check("... but not nearly everywhere, whatever the count", not got and "1-across disagrees at 4 of its 5" in why, why)
+# --- the page says no unclued answer has any of its clashes (Listener 3569)
+three = down(ROWS, {(0, 0): "X", (1, 0): "Q", (2, 2): "Y"})
+NEVER = "3 squares where crossing words clash (never involving an unclued answer) should be left blank in the final grid."
+for bare, says, want in ((None, NEVER, None), ("4-down", NEVER, None), ("3-down", NEVER, "no unclued answer clashes, and 3-down does"),
+                         ("3-down", NEVER.replace(" (never involving an unclued answer)", ""), None)):
+    got, why = grid(ROWS, three, count=3, unclued=bare, preamble=says)
+    check(f"clashes left blank, {bare} unclued: {want or 'filed'}", not got and want in why if want else len(got) == 3, why)
+got, why = grid(ROWS, three, count=4, preamble=NEVER)
+check("... and one clash too few is no fill of that page", not got and "the fill makes 3, the preamble says 4" in why, why)
+# --- clashes that are all of one pair of letters check each other (Listener 3569: twenty of R against M)
+PAIRED = ["ROARED", "ARARAT", "ERRORS", "MIRROR", "RAREST", "TERROR"]
+at = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 2), (2, 4), (5, 5)]
+got, why = grid(PAIRED, down(PAIRED, dict.fromkeys(at, "M")), count=7)
+check("clashes of one pair of letters, as many as the page counts, are filed", len(got) == 7 and {s["holds"] for s in got} == {"RM"}, why)
+check("... and each letter there is checked by the other", full_squares.unchecked({"fullSquares": got}) == set())
+check("... as it is not where the pairs differ", full_squares.unchecked({"fullSquares": [*got[1:], {"x": 0, "y": 0, "holds": "RD"}]}) == set(at))
+check("... or where they are few", full_squares.unchecked({"fullSquares": got[:5]}) == {(s["x"], s["y"]) for s in got[:5]})
+got, why = grid(PAIRED, down(PAIRED, {**dict.fromkeys(at, "M"), (5, 5): "D"}), count=7)
+check("... and one of another letter is a wrong answer's, though the count is met", not got and "cell (5, 5) takes R and D" in why, why)
 both = {"1-across": ["S", "TO", "O", "A", "T"], "2-down": ["TO", "A", "R", "O", "L"]}
 got, why = grid(ROWS, down(ROWS, {}), cuts=both)
 check("the same letters put in a square by both answers need no count", got == [{"x": 1, "y": 0, "holds": "TO"}], why)

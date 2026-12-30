@@ -1644,7 +1644,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     if asked is not None:
         known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
     kept = kept or {}
-    full = full_squares.listed(puzzle)      # no crossing agrees there, so none checks a letter
+    full = full_squares.unchecked(puzzle)   # no crossing agrees there, so none checks a letter
     agreed = {cell: at for cell, at in cells.items() if cell not in full}
     rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
     rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)

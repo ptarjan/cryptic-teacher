@@ -129,6 +129,22 @@ try:
 except ValueError:
     same("a second bad quote is no reading", "refused", "refused")
 
+# Squares left blank because answers clash there (Listener 3569) take two letters: read by code, though the reader grants nothing.
+CLASHES = "Unclued entries are linked; 20 squares where crossing words clash (never involving an unclued answer) should be left blank in the final grid."
+BLANKS = {"grants": ["fullSquares"], "count": 20, "words": "20 squares where crossing words clash (never involving an unclued answer) should be left blank"}
+clashing = {k: v for k, v in puzzle(preamble=CLASHES).items() if k != "preambleGrants"}
+for what, said in (("a reader that grants nothing", []), ("one that forgets the count", [{k: v for k, v in BLANKS.items() if k != "count"}])):
+    same(f"clashes left blank are granted with their count, by {what}",
+         read_preamble.ask(clashing, lambda prompt, said=said: {"grants": said})["preambleGrants"], [BLANKS])
+for what, says, count in (("a count in words", "Twenty-two cells in which answers clash must be left empty.", 22),
+                          ("two words of it", "In all, twenty two cells where answers clash remain blank.", 22),
+                          ("cells blank only at first (Listener 4199)", "Across and down entries clash in seven cells, which must be left blank initially.", None),
+                          ("the same in this order", "Seven cells where entries clash must be left blank initially.", None),
+                          ("clashes that are resolved", "Ten cells where answers clash must be resolved. Two others are left blank.", None),
+                          ("no count", "Those squares where answers clash should be left blank.", None),
+                          ("blanks with no clash", "Six squares where no word runs should be left blank.", None)):
+    same(f"clashes left blank: {what}", (G.blank_clashes({"preamble": says}) or {}).get("count"), count)
+
 # Printer's Devilry: a fresh reading that leaves out `deletion` goes back; a committed one is not judged.
 PD = "Each clue, except 2 Down, is a passage from which the printer has removed a hidden answer, closing the gap."
 ONLY = {"grants": ["noDefinition"], "clues": ["across"], "words": "the printer has removed a hidden answer"}

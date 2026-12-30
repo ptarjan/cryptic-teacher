@@ -53,6 +53,10 @@ TOO_LONG = re.compile(r"\bone letter too long for (?:its|their|the)\b", re.I)
 #: obtained whether one, the other or both together are read").
 THREE_WAYS = re.compile(r"\bwhether (?:either )?one,? (?:or )?the other,? or both(?: together)? (?:are|is) (?:read|used|entered)\b", re.I)
 
+#: A page that says which answers have none of its clashes (Listener 3569: "20 squares where crossing words clash (never involving
+#: an unclued answer)").
+NOT_UNCLUED = re.compile(r"\bclash\w*\W{1,3}never involv(?:ing|es?) (?:an )?unclued (?:answers?|entry|entries|lights?)\b", re.I)
+
 #: What a refusal says of squares a fill cannot prove (apply_solution.find_squares).
 BY_HAND = ("If every clue is sure, a person files the squares: write {\"<puzzle id>\": [{\"x\": 4, \"y\": 2, \"holds\": \"AJ\"}, ...]} "
            "(x and y from 0), run python3 tools/hand_answers.py --squares FILE --apply, and apply this same fill again, "
@@ -418,6 +422,23 @@ def _three_ways_unproved(counts, laid_in, held, squares):
     return None
 
 
+def one_pair(pairs):
+    """The two letters that nearly all of `pairs`, the letters that clash in each square, are: SAME_STEP squares or more and three
+    in four of them. None: they are of all sorts. (Listener 3569: twenty squares, each R against M.)"""
+    said = Counter(frozenset(p) for p in pairs)
+    pair, n = said.most_common(1)[0] if said else (None, 0)
+    return pair if len(pair or ()) == 2 and n >= SAME_STEP and 4 * n >= 3 * said.total() else None
+
+
+def unchecked(puzzle):
+    """The listed squares whose clash says nothing of the letters there. Where every square of the list holds the same two letters
+    (one_pair), the one answer's letter does tell the other's."""
+    full = listed(puzzle)
+    holds = [s.get("holds", "") for s in full.values()]
+    pair = one_pair(holds)
+    return set() if pair and all(len(h) == 2 and set(h) == pair for h in holds) else set(full)
+
+
 def _unproved(counts, held, squares, by_light=None):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
     `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
@@ -432,6 +453,10 @@ def _unproved(counts, held, squares, by_light=None):
     if counts:
         if counts != {len(squares)}:
             return f"the fill makes {len(squares)}, the preamble says {' and '.join(map(str, sorted(counts)))}"
+        clash = {c: set(held[c].values()) for c in squares - runs}
+        if (pair := one_pair(clash.values())) and (odd := [c for c in sorted(clash) if clash[c] != pair]):
+            return (f"the other clashes are all {' against '.join(sorted(pair))}, and cell {odd[0]} takes "
+                    f"{' and '.join(held[odd[0]].values())}: that is a wrong answer's mark")
         for eid in sorted({e for c in squares for e in held[c]}):
             mine = [c for c, at in held.items() if eid in at and len(at) > 1]
             clashes = sum(len(set(held[c].values())) > 1 for c in mine)
@@ -482,7 +507,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         the setter's, so the count is passed; it fits only by clashing just as often as the right one, which leaves the
         odds of an ordinary grid but for the setter's own squares, which check nothing. Several wrong answers fit only
         if they hide as many clashes as they make, so none may look wrong by itself: an answer with more than two
-        clashes for each agreement is refused (listener-3725's BLET, right, has two for one).
+        clashes for each agreement is refused (listener-3725's BLET, right, has two for one). So is a clash of other letters
+        where nearly all are of one pair (one_pair).
       * it does not count them, but at least SAME_STEP clashes, not all one answer's, ALL stand the same steps apart
         in the alphabet (Listener 3660: neighbours, "don't always quite agree"). A wrong letter does so 8 times in
         100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
@@ -555,6 +581,9 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
            else _one_or_two_unproved(puzzle, laid_in, held, squares) if not counts and ONE_OR_TWO.search(says)
            else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
                           if IGNORED.search(says) else None))
+    if not why and NOT_UNCLUED.search(says) and (sure := sorted(
+            {entry_id(e) for e in entries if not (e.get("clue") or {}).get("text")} & {eid for c in squares for eid in held[c]})):
+        why = f"the preamble says no unclued answer clashes, and {', '.join(sure)} does"
     if not why and defined is not None and not three_ways and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
         why = f"no definition is given for {', '.join(bare)}"
     if why:

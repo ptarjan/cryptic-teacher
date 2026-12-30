@@ -319,7 +319,9 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   so; a write adds it once the preamble is read. A page that prints an answer in halves (`full_squares.halves`) proves which
   squares they are where every crossing agrees and the count matches. Where the preamble leaves the halving to the solver
   (Listener 3354), a person files `halves: true` on the item: the two letters then stand in either order, and no count is
-  needed. The player must fill the square with all its letters.
+  needed. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
+  blank ("20 squares where crossing words clash ... should be left blank in the final grid", Listener 3569) are the same: both letters
+  are what the solver finds there. Code reads those words and their count (`preamble_grants.blank_clashes`), whatever the reader says.
 - The paper slipped, its own two answers disagreeing: the square has `slip`, a source's sentence (`words`) that names both
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.
@@ -335,7 +337,8 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 
 `tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A complete
 fill also files the squares the setter meant, when `preambleGrants` has the item and the fill proves them
-(`full_squares.worked_out`): it makes exactly the `count` the preamble gives; or, with no count, six or more clashes, in several answers, all
+(`full_squares.worked_out`): it makes exactly the `count` the preamble gives, with none of
+other letters where nearly all are of one pair (3569's M against R); or, with no count, six or more clashes, in several answers, all
 stand the same steps apart in the alphabet; or the preamble gives each light one clash for each letter of its clue that no
 answer uses, and every light has just that many (Listener 3305, which has the solver draw a symbol there: `holds` is the two
 letters it stands for, across then down); or the preamble lets any square hold two letters and does not say how many do

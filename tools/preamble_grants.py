@@ -25,6 +25,7 @@ not in a table of their own, so one new reading remakes that puzzle's cached row
 import re
 
 from groups import entry_id
+from unclued_counts import COUNT, NUMBER_WORDS
 
 #: What can be granted besides a wordplay op (tools/wordplay.py), whose name means "this op needs
 #: no indicator of its own".
@@ -65,6 +66,11 @@ STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS,
 #: The preamble may leave it to the message the clues spell ("Fourteen squares must be filled ...", Listener 3404): this
 #: grant alone may quote the text of one of the puzzle's `messages` instead, which each clue's own letter bears out.
 FULL_SQUARES = "fullSquares"
+#: "20 squares where crossing words clash ... should be left blank in the final grid" (Listener 3569): both answers are entered there, so
+#: the square takes two letters, though neither stays. The words and their count are read by code (with_blank_clashes), as a
+#: reader took "left blank" for a square that no letter goes in. Not one blank only at first, which ends with one of the two (Listener 4199).
+BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^.;]{{0,60}}?\b(?:clash|clashes|disagree|conflict)\b[^.;]{{0,100}}?"
+                           r"\b(?:left|leave them|remain) (?:blank|empty)\b(?! (?:initially|at first|for now|until))", re.I)
 #: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
 #: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
 #: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
@@ -261,6 +267,21 @@ def with_counted(puzzle, grants):
     """The reading `grants` of the puzzle's preamble beside the grant its counts gave it, now that the preamble is read."""
     kept = [{k: v for k, v in g.items() if k != "preambleUnread"} for g in puzzle.get("preambleGrants") or [] if g.get("why") == BY_COUNTS]
     return kept + grants if isinstance(grants, list) else grants
+
+
+def blank_clashes(puzzle):
+    """The `fullSquares` grant the preamble's own words make by BLANK_CLASHES, with the count they give, or None."""
+    said = BLANK_CLASHES.search(stated(puzzle))
+    count = said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS.get(said[1].lower()))
+    return {"grants": [FULL_SQUARES], "count": count, "words": said[0]} if count else None
+
+
+def with_blank_clashes(puzzle, grants):
+    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, in place of any `fullSquares` of the reader's own."""
+    said = blank_clashes(puzzle)
+    if not said or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
+        return grants
+    return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + [said]
 
 
 def counted_problems(puzzle, grant):
