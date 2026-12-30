@@ -23,7 +23,8 @@
       with the tab flag that sends the write-up back into the app; a shared
       number goes to the newest. Mirror: ?p=<full id> opens with no navigation.
    5. numberEndsInApp: the write-up's own <head> script then sends that tab to the app, once: a link followed to
-      the write-up later shows it. */
+      the write-up later shows it.
+   6. anyLabel: a clue labelled "#" keeps its label in the address, with a write-up page or without; "3D" is as it was. */
 "use strict";
 const { execFileSync } = require("child_process");
 const { boot, ROOT } = require("../tools/fake_dom.js");
@@ -194,6 +195,17 @@ const where = (bar) => {
     const f = bootOn(`?p=${unique.id}`);
     check(!f.replaced, `mirror: ?p=${unique.id} opens in place (navigated to ${f.replaced})`);
   }
+}
+
+// 6. A clue's label survives the address, whatever sign it is.
+{
+  const { shareUrl } = boot({ expose: ["shareUrl"] }).app;
+  const id = global.window.CRYPTIC_INDEX.puzzles[0].id;
+  for (const p of [id, "no-such-puzzle"]) for (const ref of ["#", "&", "3D"]) {
+    const url = new URL(shareUrl(p, ref), HOME);
+    check(url.searchParams.get("c") === ref && !url.hash, `${p}'s clue ${ref} is in its address (got ${url})`);
+  }
+  check(shareUrl(id, "3D").endsWith("c=3D"), "a plain label is written plainly");
 }
 
 if (fails.length) { console.log(`${fails.length} failure(s)`); process.exit(1); }

@@ -180,7 +180,7 @@ import { bindKeys } from "./keys.js";
       const c = new URLSearchParams(location.search).get("c");
       store.session.set(`ct:app:${asked}`, 1); // no storage: the write-up shows
       store.session.set(`ct:go:${asked}`, 1);
-      location.replace(shareUrl(asked, c ? encodeURIComponent(c) : null));
+      location.replace(shareUrl(asked, c));
       return;
     }
     const last = store.get("ct:last", null);

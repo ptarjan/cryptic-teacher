@@ -271,7 +271,7 @@ import { offlineHas } from "./offline.js";
       const pool = st.open.filter((o) => o.types.includes(weakest.t));
       const pick = pool.find((o) => o.started) || pool[0];
       practise = pick
-        ? `<p class="stats-line"><a class="practise" href="${at(`?p=${encodeURIComponent(pick.id)}&c=${pick.ref}`)}">`
+        ? `<p class="stats-line"><a class="practise" href="${at(`?p=${encodeURIComponent(pick.id)}&c=${encodeURIComponent(pick.ref)}`)}">`
           + `Practise your weakest: ${esc(TYPES[weakest.t].label.toLowerCase())}</a></p>` : "";
     }
     return `<h3 class="stats-h">By clue type</h3><div class="types">${ranked.concat(few).map(row).join("")}</div>`

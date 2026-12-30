@@ -99,10 +99,12 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
   // shell's, so ?p= is only for a puzzle with no page of its own (hasPage).
   export function shareUrl(id, ref) {
     const p = BY_ID[id];
+    // A clue's label can be any sign the paper prints ("#"), which a bare link would lose.
+    const c = ref ? encodeURIComponent(ref) : "";
     if (hasPage(p)) {
-      return addressUrl(`puzzles/${p.id}/${ref ? `?c=${ref}` : ""}`);
+      return addressUrl(`puzzles/${p.id}/${c ? `?c=${c}` : ""}`);
     }
-    return addressUrl(`?p=${encodeURIComponent(id)}${ref ? `&c=${ref}` : ""}`);
+    return addressUrl(`?p=${encodeURIComponent(id)}${c ? `&c=${c}` : ""}`);
   }
 
   let urlNamesPuzzle = !!new URLSearchParams(location.search).get("p");
