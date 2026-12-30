@@ -33,7 +33,8 @@ for text in ('[see preamble] "In Trump I reside"', "(& 37.) [see preamble] That 
 
 PREAMBLE = "The actions of 48 in 49 the 16 by 52 9 provided the idea."
 FIT = "A prince's lover in a Shakespeare comedy, one of the numbered words the preamble's sentence is made of."
-BARE = {"definedByPreamble": True, "explanation": {"definitionFit": FIT}}
+# As a run's row stores it, its `features` block too (from_row, below).
+BARE = {"definedByPreamble": True, "explanation": {"definitionFit": FIT}, "features": {"aptDefinition": False}}
 
 
 def puzzle(text="See preamble", ann=BARE, **kw):
