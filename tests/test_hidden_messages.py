@@ -226,6 +226,18 @@ for text in ["Each clue contains a misprint; the correct letters spell a quotati
              "these sixteen omissions are added, the logic will become apparent."]:
     check(f"a device:{text[:40]!r}", True, hm.device_kinds(text))
 
+# azed-2064, listener-2701: "the letters" of an answer's mixture and the "first letters" of a Playfair row are
+# no letters the misprints spell; a sentence that says what such letters give still owes the message.
+SQUARE = ("Half the clues contain a misprint of one letter only in each. Each clue holds a mixture of the letters "
+          "of the solution. For the last letters in a row or column the first letters in the same row or column "
+          "become the encoded forms.")
+check("a Playfair square and a letter mixture owe no messages", False, hm.check_preamble(puzzle(entries(hidden=False), preamble=SQUARE)))
+check("... and the preamble still names the misprint", True, hm.device_kinds(SQUARE) == ["misprint"])
+for told in [" The first letters of these clues give two coded messages.",
+             " The letters forming the interruptions can be arranged to identify their nature."]:
+    check(f"messages are owed where the letters tell:{told!r}", True,
+          hm.check_preamble(puzzle(entries(hidden=False), preamble=SQUARE + told)))
+
 # The converter reads the letters off the blocks and writes them back. A run
 # of fewer than four letters is too short to tell from chance, so spell OPEN.
 four = [entry(n, "across", f"Clue {n} word", ans,

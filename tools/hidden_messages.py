@@ -581,14 +581,37 @@ SEVERAL_LETTERS = re.compile(
     rf"{_SEVERAL}(?:{_DEVICE}\s+(?:\w+\s+)?letters?\b|(?:\w+\s+)?letters?\b[^.]{{0,40}}?\b{_DEVICE}\b)", re.I)
 
 
+#: A phrase of READ_TOGETHER that may point at any letters at all: "a mixture of the letters" of an answer,
+#: "the first letters in the same row" of a Playfair square (azed-2064, listener-2701).
+_ANY_LETTERS = re.compile(r"the\s+(?:\S+\s+)?letters|first\s+letters", re.I)
+#: What makes such a phrase one about the device: its sentence names the device's letters, or says what
+#: they spell, give or tell. "form" only before what is formed: a Playfair's "encoded forms" form nothing.
+_TELLS = re.compile(
+    rf"\b(?:{SURPLUS}|misprint\w*|omi(?:t|ss)\w*|discard\w*|remov\w*|delet\w*|interrupt\w*"
+    r"|spell\w*|spelt|gives?|giving|provides?|reveals?|yields?|identify|indicates?|suggests?|messages?|instructions?"
+    r"|read|arranged)\b|\bforms?\s+(?:a|an|the)\b", re.I)
+
+
+def reads_letters(preamble):
+    """Whether some sentence says the device's letters are read, not only that it has letters in it."""
+    for sentence in re.split(r"(?<=\.)\s+", preamble or ""):
+        for m in READ_TOGETHER.finditer(sentence):
+            if not _ANY_LETTERS.fullmatch(m.group(0)) or _TELLS.search(sentence):
+                return True
+    return False
+
+
 def names_no_message(puzzle):
     """Whether the preamble only refers back to its letters and no message is read off them: its
     reading (`preambleGrants`) grants a letter step, or its device gives a clue several letters
     (SEVERAL_LETTERS), and nothing in it says the letters spell or follow
     an order. Such a puzzle is asked for no `messages`: a backfill told to add them for genius-211
-    (ETA, BETA... "BETA MU TAU ETA NU CHI") invented a phrase and withdrew the puzzle."""
+    (ETA, BETA... "BETA MU TAU ETA NU CHI") invented a phrase and withdrew the puzzle. Nor is one
+    whose only such words are about other letters (`reads_letters`)."""
     text = puzzle.get("preamble") or ""
     steps = any("letterStep" in (g.get("grants") or []) for g in puzzle.get("preambleGrants") or [])
+    if not reads_letters(text):
+        return True
     return (steps or bool(SEVERAL_LETTERS.search(text))) and not SAYS_SPELLED.search(text)
 
 

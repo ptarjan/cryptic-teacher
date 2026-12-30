@@ -1540,6 +1540,10 @@ def _block_note_example(warnings):
     return ""
 
 
+#: Findings a backlog error quotes; the rest are counted.
+NAMED_FINDINGS = 4
+
+
 def backlog_errors(stem, warnings, allowed=None, style=None):
     """The ratchet's ERRORs for one puzzle: it may be short exactly as many
     notes as the backlog file records for it, and a puzzle absent from the file
@@ -1552,15 +1556,14 @@ def backlog_errors(stem, warnings, allowed=None, style=None):
         cap = allowed[field].get(stem, 0)
         if n > cap:
             ms = BACKLOG_MARKERS[field]
-            # The whole finding of these two: it quotes the line to write ("O.B.E. dress"), periods and all
-            whole = field in ("wordplay.noIndicator", "wordplay.linkVocab")
-            named = [w if whole else w.split(": ", 1)[1].split(". ", 1)[0]
-                     for w in warnings if any(m in w for m in ms) and ": " in w][:4]
+            # Each finding whole: what reads this error (an alert, a retry) may see none of the warnings
+            found = [w for w in warnings if any(m in w for m in ms)]
+            more = len(found) - NAMED_FINDINGS
             errors.append(
                 f"{n} clue(s) missing {field}, and this puzzle is allowed {cap} — "
                 f"{field} is required on everything annotated since it was added. "
-                f"The warnings above name them and say what to write."
-                + (f" Missing: {'; '.join(named)}." if field == "blocks.note" or whole else "")
+                f"Missing: {' | '.join(w.rstrip('.') for w in found[:NAMED_FINDINGS])}"
+                + (f" | and {more} more" if more > 0 else "") + "."
                 + (_block_note_example(warnings) if field == "blocks.note" else ""))
     return errors
 

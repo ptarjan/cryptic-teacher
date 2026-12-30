@@ -37,4 +37,10 @@ check("and as the removedWord where the preamble allows one", '`"removedWord": "
 errors = V.backlog_errors("x-1", got, {"wordplay.linkVocab": {}})
 check("the error quotes the lines and names the clue", len(errors) == 1 and '"removedWord": "memo"' in errors[0] and "1A" in errors[0])
 
+# Every field's error names what is missing: an alert carries the error and none of the warnings.
+said = [f"{n}A: no explanation.surface. Say how it reads" for n in range(1, 7)]
+errors = V.backlog_errors("x-1", said, {"explanation.surface": {}})
+check("any field's error quotes its findings and counts the rest", len(errors) == 1 and "1A: no explanation.surface. Say how it reads | 2A" in errors[0]
+      and "and 2 more" in errors[0] and "warnings above" not in errors[0])
+
 raise SystemExit(1 if fails else 0)
