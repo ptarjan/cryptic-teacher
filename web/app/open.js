@@ -292,6 +292,8 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     $("puzzle-slip").textContent = slipNote(S.P);
     $("puzzle-slip").classList.toggle("hidden", !slipNote(S.P));
     $("add-letter").classList.toggle("hidden", !S.P.fullSquares && !(S.P.marked || []).some((m) => m.split));
+    S.barring = false;
+    if ($("draw-bars")) $("draw-bars").classList.toggle("hidden", !S.P.barsToAdd);  // a page cached from before it has none
     ["sharp-key", "flat-key"].forEach((id) => $(id).classList.toggle("hidden", !hasFlats()));
     $("puzzle-unverified").textContent = unverifiedNote(S.meta, S.P);
     $("puzzle-unverified").classList.toggle("hidden", !S.meta.solutionsUnofficial);
@@ -304,6 +306,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
   export function refreshAll() {
     refreshGrid();
     $("add-letter").setAttribute("aria-pressed", String(S.adding));
+    if ($("draw-bars")) $("draw-bars").setAttribute("aria-pressed", String(S.barring));
     refreshClues();
     refreshFigures();
     renderHintPanel();

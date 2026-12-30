@@ -5731,7 +5731,7 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers, a table inside its preamble, and
+#: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars to the solver, a table inside its preamble, and
 #: the letters it prints in the grid's squares (`printed`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
 #: must agree. Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
@@ -5744,7 +5744,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "blank", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
                              "preambleTable", "printed"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():

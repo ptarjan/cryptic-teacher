@@ -556,6 +556,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.sep-b { border-bottom: 3px solid var(--blockfill); }
 .cell.bar-r { border-right: 3px solid var(--blockfill); }
 .cell.bar-b { border-bottom: 3px solid var(--blockfill); }
+/* A bar the solver drew (`barsToAdd`), told from the printed ones by its colour. */
+.cell.own-r { border-right: 3px solid var(--accent); box-shadow: 1px 0 0 var(--accent); }
+.cell.own-b { border-bottom: 3px solid var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.cell.own-r.own-b { box-shadow: 1px 1px 0 var(--accent); }
 /* A dotted line that divides the grid's areas and parts no lights. */
 .cell.dot-r { border-right: 3px dotted var(--blockfill); }
 .cell.dot-b { border-bottom: 3px dotted var(--blockfill); }

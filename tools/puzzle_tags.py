@@ -254,7 +254,7 @@ KEY_TAGS = {
         "edgeLabels": "grid-references",
         "figures": "code-square",
         "preamble": "special-rules",
-        "preambleTable": _PREAMBLE,
+        **dict.fromkeys(("preambleTable", "barsToAdd"), _PREAMBLE),
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
         "cluesUnplaced": "jigsaw",

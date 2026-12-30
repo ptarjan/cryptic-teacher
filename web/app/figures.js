@@ -6,15 +6,34 @@ import { $ } from "./dom.js";
 import { entryId } from "./entry.js";
 import { esc } from "./text.js";
 import { saveState } from "./progress.js";
+import { refreshGrid } from "./grid.js";
 
   // A code's empty square is saved among the puzzle's letters. Its key ends as an off-grid answer's does: every copy of
   // the app, an older one too, takes such a key for no square of the grid (fitsGrid in entry.js).
   const squareId = (f, x, y) => `figure${f + 1}.${x}.${y}-offgrid`;
   const codedId = (e) => `coded${entryId(e)}-offgrid`;
+  // The bars the solver draws on a page that leaves some to be added (`barsToAdd`), one string of "x,yr" (right of that
+  // square) and "x,yb" (below it).
+  const OWN_BARS = "bars-offgrid";
+  export const ownBars = () => new Set((S.figureLetters[OWN_BARS] || "").split(" ").filter(Boolean));
+  // A tap at (left, top) of the page on square c: the bar on the side nearest to it goes on, or comes off. None goes on the grid's
+  // edge, beside a black square or where the page prints one.
+  export function toggleOwnBar(c, left, top) {
+    const box = c.el.getBoundingClientRect(), u = (left - box.left) / box.width, v = (top - box.top) / box.height;
+    const [, dx, dy, way] = [[u, 1, 0, "r"], [1 - u, 0, 0, "r"], [v, 0, 1, "b"], [1 - v, 0, 0, "b"]].sort((a, b) => a[0] - b[0])[0];
+    const x = c.x - dx, y = c.y - dy, white = (i, j) => !!(S.cells[j] && S.cells[j][i]);
+    const printed = ((S.P.bars || [])[y] || "")[x];
+    if (!white(x, y) || !white(x + (way === "r"), y + (way === "b")) || printed === way || printed === "+") return;
+    const bars = ownBars(), at = `${x},${y}${way}`;
+    if (!bars.delete(at)) bars.add(at);
+    S.figureLetters[OWN_BARS] = [...bars].sort().join(" ");
+    refreshGrid();
+    saveState();
+  }
   const writable = (fig) => !!fig.fill || ["code", "box", "lines"].includes(fig.kind);
   export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (!writable(fig) ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
-    .concat(((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
+    .concat(S.P && S.P.barsToAdd ? [OWN_BARS] : [], ((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
   const SQUARE_MAX = 3;  // I/J share a Playfair square; no code holds more
   const LINE_MAX = 60;

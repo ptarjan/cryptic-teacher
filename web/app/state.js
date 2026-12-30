@@ -19,6 +19,7 @@
     figureLetters: {},     // what the solver wrote in the page's code squares, by figureKeys (figures.js)
     pick: null,            // the clue chosen off a jigsaw's list, or an off-grid clue
     linkedClueSpent: false,
+    barring: false,        // a tap on the grid draws a bar or takes it off (toggleOwnBar in figures.js)
     adding: false,         // the next letter joins the one in its square (addLetter in typing.js)
     typedAt: null,         // { x, y, cur }: the last square typed in, and where the cursor went from it
     timing: {},            // the solve clock, saved with the progress

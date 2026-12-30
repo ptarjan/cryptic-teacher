@@ -2259,6 +2259,20 @@ def dotted_faults(puzzle, white):
     return out if edges else ["`dotted` has no line"]
 
 
+#: A preamble that leaves bars for the solver to put in: "solvers must add the missing bars", "bars have been omitted".
+ADDS_BARS = re.compile(r"\bbars?\b[^.;]{0,90}\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|plac|fill|left out)|"
+                       r"\b(?:add|insert|omit|missing|draw|enter|suppl|restor|deduc|plac|fill)\w*\b[^.;]{0,90}\bbars?\b", re.IGNORECASE)
+
+
+def added_bars_faults(puzzle):
+    """What is wrong with `barsToAdd`: a preamble that speaks of no bars to add, or a `board`, which has no plain sides to draw
+    them on."""
+    if "barsToAdd" not in puzzle:
+        return []
+    return ([] if ADDS_BARS.search(puzzle.get("preamble") or "") else ["`barsToAdd`, and the preamble speaks of no bars to add"]) \
+        + (["`barsToAdd` on a `board`"] if "board" in puzzle else [])
+
+
 def check_extra_cells(puzzle, flags):
     """The squares that are not entries' own: `unclued` lights and `printed`
     letters; the `marked` squares, each a white one unless it says it is
@@ -2328,6 +2342,7 @@ def check_extra_cells(puzzle, flags):
         flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
     if "figures" in puzzle:
         flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle))
+    flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle))
     if "noNumbers" in puzzle and "squareLabels" in puzzle:
         flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))
     for p in puzzle.get("printed") or []:

@@ -1205,12 +1205,16 @@ tree.
   `shaded: 0,1`; or `# sketch NAME`, then `size: 4 3`, `line: 0,0 4,3 dashed arrow`, `circle: 2,1.5 0.5` and `word: 2,1.5 A`; and `after: as shown here:`
   under any of them that is printed inside the preamble. An `<id>.figures` alone, with `--replace`,
   puts its figures on a puzzle already filed.
+- `barsToAdd`: `true` where the page leaves bars of its grid for the solver to add and its preamble says so (`added_bars_faults`). `bars`
+  holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
+  saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too
+  (Listener 3624), and one with every light's bars, to which others are added at the end, a plain puzzle.
 - `noNumbers`: `true` where the paper prints no entry numbers in the grid. The entries keep
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd` (typed `true`), `blank`, `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"`, links lights that print only
   "See 23" in a `group`), `italicClues` (`["5-across"]`, each clue's `italics`

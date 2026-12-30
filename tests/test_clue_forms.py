@@ -94,6 +94,8 @@ for want in ("In the preamble, after 'as here:', it prints this diagram", "1:C |
              "its empty squares are for the solver to fill", "a dashed arrow 0,0 to 4,3", "'FOLD' at 2,1.5", "A3 G#4 Eb4 Gn4"):
     check(f"the packet tells {want!r}", want in told)
 check("an example is not said to be the solver's", told.count("for the solver to fill") == 1)
+check("the packet says bars are left out", "for the solver to add" in "\n".join(solve_packet.bar_lines({"barsToAdd": True}))
+      and solve_packet.bar_lines({}) == [])
 marks = "\n".join(solve_packet.marked_lines({"marked": [
     {"x": 0, "y": 0, "stroke": "/", "split": True}, {"x": 2, "y": 1, "text": "*", "shaded": True}, {"x": 1, "y": 1}, {"x": 3, "y": 0, "stroke": "\\"}]}))
 check("the packet tells the squares the page marks, and those it splits apart", all(want in marks for want in (

@@ -1,5 +1,6 @@
 // The menu on the title row (paper mode's switch, print, clear word; reset puzzle is reset.js's) and paper mode's two
 // buttons.
+import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { saveState } from "./progress.js";
 import { endPaper, paperHides, togglePaper, verifyPaper } from "./paper.js";
@@ -37,6 +38,7 @@ import { refreshAll } from "./open.js";
       $(id).onmousedown = (ev) => ev.preventDefault();
       $(id).onclick = () => typeLetter(sign);
     }
+    if ($("draw-bars")) $("draw-bars").onclick = () => { S.barring = !S.barring; refreshAll(); };
     $("paper-done").onclick = () => { if (paperHides()) verifyPaper(); };
     $("paper-reveal").onclick = () => { if (paperHides()) endPaper(); };
     $("paper-toggle").onchange = () => togglePaper($("paper-toggle").checked);

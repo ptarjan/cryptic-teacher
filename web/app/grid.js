@@ -5,6 +5,7 @@ import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, gridEntry, keyboardUp, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
+import { ownBars, toggleOwnBar } from "./figures.js";
 
   // ---------- grid rendering ----------
   const SIDES = ["top", "right", "bottom", "left"];
@@ -134,7 +135,8 @@ import { esc } from "./text.js";
           if (c.circle) div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
             `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>`);
           c.el = div;
-          div.addEventListener("mousedown", (ev) => { ev.preventDefault(); onCellClick(c); });
+          const tapped = (at) => (S.barring ? toggleOwnBar(c, at.clientX, at.clientY) : onCellClick(c));
+          div.addEventListener("mousedown", (ev) => { ev.preventDefault(); tapped(ev); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the
           // selection.
           div.addEventListener("touchstart", (ev) => {
@@ -147,7 +149,7 @@ import { esc } from "./text.js";
             // Returning before it would let a finger that had moved reach the mousedown above and select the cell.
             ev.preventDefault();
             if (S.touchAnchor && Math.hypot(t.clientX - S.touchAnchor.x, t.clientY - S.touchAnchor.y) > 10) return;
-            onCellClick(c);
+            tapped(t);
           }, { passive: false });
         }
         grid.appendChild(div);
@@ -209,7 +211,7 @@ import { esc } from "./text.js";
     const e = gridEntry();
     const showCur = cursorWasShown = cursorVisible();
     const typeIt = !S.jigsaw && nuxTypeIt(e);
-    const light = currentLight();
+    const light = currentLight(), own = S.P.barsToAdd && ownBars();
     forEachCell((c) => {
       const el = c.el;
       if (!el) return;
@@ -221,6 +223,7 @@ import { esc } from "./text.js";
       span.className = "letter" + (halved ? (c.stroke === "/" ? " halves-up" : " halves-down") : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
+      if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
       const inEntry = e && cellInEntry(c.x, c.y, e);

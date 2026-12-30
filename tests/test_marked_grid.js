@@ -76,6 +76,27 @@ main(async () => {
   check(/points="0,0.5 1,0.5".*points="0.781,0.62 1,0.5 0.781,0.38"/.test(element("grid").innerHTML),
     "an arrow has its head at the line's last point: " + element("grid").innerHTML);
 
+  // Bars the page leaves to the solver: a tap draws one on the side nearest to it, and a second takes it off.
+  const { figureKeys, toggleOwnBar } = await app("figures");
+  draw({ barsToAdd: true });
+  S.figureLetters = {};
+  const tap = (x, y, left, top) => {
+    S.cells[y][x].el.getBoundingClientRect = () => ({ left: 0, top: 0, width: 10, height: 10 });
+    toggleOwnBar(S.cells[y][x], left, top);
+    return S.figureLetters["bars-offgrid"];
+  };
+  const barred = (cls) => element("grid").children.map((el, i) => (el.classList.contains(cls) ? i : -1)).filter((i) => i >= 0).join();
+  check(tap(0, 0, 9, 5) === "0,0r" && tap(1, 1, 5, 1) === "0,0r 1,0b" && barred("own-r") === "0" && barred("own-b") === "1",
+    "a bar stands on the side tapped, the same one from either square: " + S.figureLetters["bars-offgrid"]);
+  check(tap(1, 0, 1, 5) === "1,0b" && barred("own-r") === "", "and a tap from the other side takes it off");
+  check([tap(0, 0, 5, 1), tap(0, 1, 1, 5), tap(1, 1, 9, 5), tap(1, 0, 9, 5)].every((s) => s === "1,0b"),
+    "none on the grid's edge, beside a black square or over a printed bar");
+  check(figureKeys().join() === "bars-offgrid", "they are saved");
+  clearTimeout(S.saveTimer);  // the save itself is progress.js's
+  draw({});
+  check(!figureKeys().length, "and a page that leaves none has none");
+  S.figureLetters = {};
+
   // The page's own numbers and names.
   const numbered = () => element("grid").children.filter((el) => /class="num"/.test(el.innerHTML)).length;
   draw({});

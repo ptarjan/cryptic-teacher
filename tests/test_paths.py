@@ -644,6 +644,10 @@ NESW = {"top": {"labels": ["1", "2", "", "4"], "caption": "NORTH"}, "left": {"ca
 check("edge labels, one a square, and captions pass", shape_faults(edgeLabels=NESW) == ([], []))
 check("an edge with too few labels, or none that says anything, is flagged", all(
     "the right edge" in str(shape_faults(edgeLabels={"right": {"labels": labels}})[0]) for labels in (["1"], [""] * 4)))
+check("bars to add stand where the preamble speaks of them", shape_faults(
+    barsToAdd=True, preamble="Twenty-two bars have been omitted.") == ([], []) == shape_faults(barsToAdd=True, preamble="Solvers must add the bars."))
+check("... and not where it does not, nor on a board", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble="Solve the bar bill.")[0])
+      and pi.added_bars_faults({"barsToAdd": True, "preamble": "Add bars.", "board": {}}) == ["`barsToAdd` on a `board`"])
 HALVES = {"left": {"captions": ["Section A", "Section B"]}}
 check("a side may name its two halves, and nothing else then", shape_faults(edgeLabels=HALVES) == ([], []) and all(
     "equal parts" in str(shape_faults(edgeLabels={"left": bad})[0]) for bad in (
