@@ -15,8 +15,8 @@ STANDS = {
     # of 00 to 99 (square_values): asked only of a puzzle with `openGrid` or `squaresHold`, which only typed pages file. A preamble
     # that names a grid's size ("a 10 by 10 Double Latin Square", boilerplate.OPENING) was dropped as clue scraps and is now kept: a
     # note lost so waits for the next edit or its typed page. The keys named are those of master before the edits.
-    "fc2ceafb85730a23": "a75d0b86b8ef43b3",  # the readKey: laptop_ocr.read_key, warm_first
-    "f5c4aa36a22f99df": "40451218315b16bb",  # file_gale_listener's join_key
+    "9722945fcd8660dd": "6826a111e96b4150",  # the readKey: laptop_ocr.read_key, warm_first
+    "b103579086de5085": "199b4f89491a0a45",  # file_gale_listener's join_key
     # The alphabet a Listener's title names (source_rows.alphabet_titled, through puzzle_write.prepared and
     # puzzle_integrity.check_alphabet): asked only of a page titled Greek, and the writer sets the key before the check
     # asks for it. So no read or join changes. The keys named are those the results stand under.

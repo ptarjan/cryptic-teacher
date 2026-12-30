@@ -369,11 +369,11 @@ def report(puzzle, known, seconds=SECONDS):
         # Clashes that only a trial of a direction shows: name the answers, setting none aside.
         return [*out, "CONTRADICTION: the answers left clash wherever the lines run, though no small set of them does by itself. "
                 "Drop the ones you are least sure of and run again."]
-    bent, whole = page.way in open_grid.BENT, None
+    bent, held = page.way in open_grid.BENT, None
     if bent and len(good) == len(page.lines) == len(can):
-        whole = grids(board, can, max(until, time.monotonic() + seconds))
-        if whole[0] and len(whole[0]) == 1 and whole[1]:
-            can = {cid: [(one, by) for one, by in laid if all(whole[0][0][sq] == ch for sq, ch in one.items())] for cid, laid in can.items()}
+        held = grids(board, can, max(until, time.monotonic() + seconds))
+        if held[0] and len(held[0]) == 1 and held[1]:
+            can = {cid: [(one, by) for one, by in laid if all(held[0][0][sq] == ch for sq, ch in one.items())] for cid, laid in can.items()}
     letters = {}
     for laid in can.values():
         for sq in set(laid[0][0]).intersection(*(one for one, _ in laid[1:])):
@@ -398,13 +398,13 @@ def report(puzzle, known, seconds=SECONDS):
                            else f"({letters[x, y]})" for x in range(cols)) for y in range(rows)]
     if every := all(sq in letters for sq in page.squares):
         out.append("Every square has its letter: these rows are the fill's.")
-    elif whole and whole[0]:
+    elif held and held[0]:
         out.append("One grid that holds every answer and fills every square" + (
-            ":" if len(whole[0]) == 1 and whole[1] else ". Another differs from it at " + " ".join(
-                f"{x},{y} ({ch} or {whole[0][1][x, y]})" for (x, y), ch in sorted(whole[0][0].items()) if whole[0][1][x, y] != ch)
-            + ", so look at the lines there again:" if len(whole[0]) > 1 else " (the search stopped before it could tell whether there is another):"))
-        out += ["  " + "".join(whole[0][0].get((x, y), "#") for x in range(cols)) for y in range(rows)]
-    elif whole and whole[1]:
+            ":" if len(held[0]) == 1 and held[1] else ". Another differs from it at " + " ".join(
+                f"{x},{y} ({ch} or {held[0][1][x, y]})" for (x, y), ch in sorted(held[0][0].items()) if held[0][1][x, y] != ch)
+            + ", so look at the lines there again:" if len(held[0]) > 1 else " (the search stopped before it could tell whether there is another):"))
+        out += ["  " + "".join(held[0][0].get((x, y), "#") for x in range(cols)) for y in range(rows)]
+    elif held and held[1]:
         out.append("No grid holds every answer and fills every square: an answer is wrong.")
     out.append("UNSOLVED LINES, with the pattern of each way left:" if len(good) < len(page.lines) else "Every line is solved.")
     for cid, item in page.lines:
