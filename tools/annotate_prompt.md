@@ -249,7 +249,8 @@ same length elsewhere in the diagram"): the `wp` is the entry's own clue's, but 
 that definition is printed. Write `"definitionSource": "24-across"` (that entry's id) in the object; the `def` is then
 quoted from that clue, and the words of the entry's own clue that define another answer are left out of the wp and
 the link words. Across the puzzle the sources are a permutation; beside the entry ids, give
-`"definitionSwap": {"within": "length"}` (`initial`, or `any`). Use it only where the preamble says so: the check refuses it
+`"definitionSwap": {"within": "length"}` (`initial`, or `any`). Use it only where the preamble says so, or its `preambleGrants`
+hold `definitionSwapped` (then for every clue, in pairs of one length: if 1 across names 46 across, 46 across names 1 across): the check refuses it
 anywhere else, and with `wordplaySource` only as below, or where the preamble says a clue's definition and its
 wordplay "are both misplaced and relate to two other entries": then name the two clues, each in its own field.
 

@@ -144,8 +144,23 @@ def both_elsewhere(puzzle):
 
 def definition_elsewhere(puzzle):
     """Whether the puzzle's preamble says some clue's definition belongs to another entry
-    (DEFINITION_ELSEWHERE, BOTH_ELSEWHERE), so that definition is not words of the entry's own clue."""
-    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or "")) or both_elsewhere(puzzle)
+    (DEFINITION_ELSEWHERE, BOTH_ELSEWHERE), or a person read that in it (`definitionSwapped`), so that definition is not words of
+    the entry's own clue."""
+    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or "")) or both_elsewhere(puzzle) \
+        or any(preamble_grants.DEFINITION_SWAPPED in g["grants"] for g in (puzzle or {}).get("preambleGrants") or [])
+
+
+def swap_pairs(partners):
+    """{entry id: the one it swaps definitions with}, the clues in pairs so that none is left over, or None where no way of
+    pairing takes them all. `partners`: {entry id: the clues whose definition may be its and whose answer its clue may define}."""
+    if not partners:
+        return {}
+    one = min(partners, key=lambda i: len(partners[i]))
+    for other in partners[one]:
+        rest = swap_pairs({i: at - {one, other} for i, at in partners.items() if i not in (one, other)})
+        if rest is not None:
+            return {one: other, other: one, **rest}
+    return None
 
 
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:

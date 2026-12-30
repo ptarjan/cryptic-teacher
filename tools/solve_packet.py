@@ -137,6 +137,12 @@ def preamble_lines(puzzle):
         lists = {i.rpartition("-")[2] for i in held}
         which = f" ({lists.pop()} clues)" if len(lists) == 1 and len(held) < len(entries) else ""
         out += [f"What to give for each clue that belongs as a whole to another light{which}: {definitions.misplaced_owed(puzzle)}.", ""]
+    if traded := preamble_grants.swapped(puzzle):
+        out += [f"By the preamble, as a person read it, the definitions are swapped in pairs: each of the {len(traded)} clues with words of its own has the "
+                "wordplay of its own light and, at one end, the definition of another light of the same length, whose clue holds this one's. "
+                "In the fill give each light the definition that fits its answer, verbatim from that other clue. A light with no clue "
+                "takes no definition; where the preamble puts its definition among the clues as extra words, those words belong to neither "
+                "the wordplay nor the definition of the clue they stand in.", ""]
     if over := preamble_grants.by_counts(puzzle):
         out += ["The counts are of whole words; a light with fewer squares holds several letters in some of them: "
                 + ", ".join(f"{light} ({count})" for light, count in over.items())

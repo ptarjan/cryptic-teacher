@@ -879,6 +879,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
         # A definition printed in another clue (definitionSource): only where the preamble says so, read against
         # that clue; this clue's own words are the wordplay and the definitions that entries took from it.
         dclue = clue
+        if not e.get("definitionSource") and ann.get("definitions") and entry_id(e) in preamble_grants.swapped(puzzle):
+            errors.append(f"{tag}: no definitionSource, but by the preamble's reading (definitionSwapped) no clue defines its own "
+                          f"answer: name the clue of the same length that does")
         if e.get("definitionSource"):
             if not definition_elsewhere(puzzle):
                 errors.append(f"{tag}: definitionSource, but the puzzle's preamble does not say a definition belongs to "

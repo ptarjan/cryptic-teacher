@@ -3050,6 +3050,7 @@ def check_definition_sources(puzzle, flags):
     elif not definitions.both_elsewhere(puzzle):
         flags += [("SWAPPED", pid, f"{i}: definitionSource {e['definitionSource']} and wordplaySource {e['wordplaySource']}, but "
                    f"the puzzle's preamble does not say both are misplaced") for i, e in sourced.items() if e.get("wordplaySource")]
+    traded = preamble_grants.swapped(puzzle)    # a person's reading: in pairs, each of one length
     used = {}
     for i, e in sourced.items():
         src = e["definitionSource"]
@@ -3069,6 +3070,12 @@ def check_definition_sources(puzzle, flags):
             if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
                 flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is not in the same {within} group "
                               f"(definitionSwap.within)"))
+        if src in traded or i in traded:
+            if not (src in traded and i in traded) or e.get("length") != ids[src].get("length"):
+                flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is not a clue of as many letters that the preamble's reading "
+                              f"(definitionSwapped) covers"))
+            elif (back := ids[src].get("definitionSource")) not in (None, i):
+                flags.append(("SWAPPED", pid, f"{i}: definitionSource {src}, whose own is {back}: the definitions are swapped in pairs"))
     if swap and set(used) != set(sourced):
         flags.append(("SWAPPED", pid, f"the definition sources {sorted(set(used) ^ set(sourced))} do not "
                       f"permute the sourced entries: each is some entry's source exactly once"))

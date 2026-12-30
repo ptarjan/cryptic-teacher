@@ -89,7 +89,7 @@ import definitions
 import full_squares
 import preamble_grants
 import puzzle_schema
-from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases
+from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
 import provenance
 import head_letters
 import open_grid
@@ -1140,6 +1140,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # of their numbers, with its letter count, and no two answers take the same clue.
     moved, homes = preamble_grants.misnumbered(puzzle), {}
     by_id = {entry_id(e): e for e in puzzle["entries"]}
+    # A person read in the preamble that the clues' definitions are swapped in pairs (Listener 3886): none is in its own clue.
+    traded, printed_in = preamble_grants.swapped(puzzle), {}
     mid_clue = []
     left_out, or_none = [], "; if the preamble defines this answer and the clue does not, give none"
     for entry in puzzle["entries"]:
@@ -1172,6 +1174,16 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                                 + (f"at an end of the clue it is in ({', '.join(sorted(held))}): state all of it, or reparse"
                                    if held else "words of any clue of its letter count that the preamble says is "
                                    "wrongly numbered; give them verbatim"))
+            continue
+        if eid in traded:
+            texts = {i: _fold(LINKED_PREFIX.sub("", x["clue"]["text"])) for i, x in traded.items()
+                     if i != eid and x.get("length") == entry.get("length")}
+            printed_in[eid] = {i for i, t in texts.items() if d in t and _at_an_end(
+                t, d, [m.start() for m in re.finditer(re.escape(d), t)], "")}
+            if not printed_in[eid]:
+                problems.append(f"{eid}: the definition {definitions[eid]!r} is not at an end of another clue of {entry['length']} "
+                                "letters. By the preamble's reading (definitionSwapped) no clue defines its own answer: it is defined "
+                                "in the clue whose answer its own clue defines; give those words verbatim")
             continue
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
@@ -1220,6 +1232,11 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                    "waitress is stingy\": NIPPY, taking S, is SNIPPY), give the wordplay from that other word back to the answer: "
                    "\"answerIsThis\": \"del<Taking>([stingy]SNIPPY, [dollar]S)\""
                    if any(this_clue.THIS.search(text[:i]) for i in spots) else ""))
+    if traded and asked is None and len(printed_in) == len(traded) and all(printed_in.values()):
+        partners = {i: {j for j in at if i in printed_in[j]} for i, at in printed_in.items()}
+        problems += [f"{i}: its definition is in the clue of {' or '.join(sorted(printed_in[i]))}, whose own is not in the clue of {i}: "
+                     f"the definitions are swapped in pairs" for i, at in partners.items() if not at] or (
+                         ["the clues do not go in pairs that hold each other's definition, each in one pair"] if swap_pairs(partners) is None else [])
     problems += [f"{eid}: the definition {definitions[eid]!r} is only in a clue another answer's definition takes "
                  f"({', '.join(sorted(homes[eid]))}): each wrongly numbered clue belongs to one answer"
                  for eid in _unplaced(homes)]

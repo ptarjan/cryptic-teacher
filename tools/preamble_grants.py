@@ -84,7 +84,20 @@ SPARE_LETTERS = "spareLetters"
 MARKED_SQUARE = "markedSquare"
 AT_NUMBER = re.compile(r"\bat (\d+)\b")
 
+#: "The clue number, its associated length, wordplay, and grid entry relate to each other throughout" (Listener 3886), which leaves
+#: the definition out: every clue it covers defines another one's answer, of as many letters, and that one defines its own
+#: (swapped). No code reads that in such words, so a person files it, and it is held tighter than a preamble that says it
+#: outright (definitions.DEFINITION_ELSEWHERE): no clue keeps its own definition, and the clues go in pairs.
+DEFINITION_SWAPPED = "definitionSwapped"
+
 GROUPS = ("across", "down")
+
+
+def swapped(puzzle):
+    """{entry id: entry} of the clues whose definitions a `definitionSwapped` grant puts in one another. A clue that only points
+    at the preamble, or that the page prints none for, defines nothing."""
+    return {entry_id(e): e for e in (puzzle or {}).get("entries") or [] if allows(puzzle, DEFINITION_SWAPPED, entry_id(e))
+            and (text := (e.get("clue") or {}).get("text")) and not only_points(text)}
 
 
 def marked_number(puzzle):
@@ -427,6 +440,8 @@ def used(puzzle, entry):
         out.add(BUILDS_ENTRY)
     if ann.get("removedWord"):
         out.add(REMOVED_WORD)
+    if entry.get("definitionSource") and not entry.get("wordplaySource"):
+        out.add(DEFINITION_SWAPPED)
     if (ann.get("hiddenLetter") or {}).get("kind") == "spare":
         out.add(SPARE_LETTERS)
     if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):

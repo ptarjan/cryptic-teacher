@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # Definitions swapped in pairs (preamble_grants' `definitionSwapped`, definitions.definition_elsewhere,
+    # puzzle_integrity.check_definition_sources): asked only of a puzzle a person gave that grant, or with a `definitionSource`.
+    # So no read or join changes. The keys named are those the results stand under.
+    "287af72fe170e553": "e5f906c588880877",  # the readKey: laptop_ocr.read_key, warm_first
+    "ecc0efaabc309748": "868e0065af675a93",  # file_gale_listener's join_key
     # An answer marked in one square and a list in the order of its lights (open_grid.marked_faults, in_turn; preamble_grants'
     # `markedSquare`): asked only of a puzzle with `openGrid`, which only typed pages file. So no read or join changes. The keys
     # named are those the results stand under.
