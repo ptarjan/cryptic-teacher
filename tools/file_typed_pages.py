@@ -1620,15 +1620,25 @@ def without_strip(rows, printed):
     return [*cut(list(rows), printed), *((turned(grid), [[y, x, n] for x, y, n in marks]) for grid, marks in flipped)]
 
 
-def unlike_ours(ours, rows, at):
+def annex_said(typings, stem):
+    """annex.typed over the <stem>.annex of each of the readers' folders `typings`."""
+    return annex.typed([path.read_text(encoding="utf-8") if (path := d / f"{stem}.annex").exists() else None
+                        for d in typings])
+
+
+def unlike_ours(ours, rows, at, beside_right=False):
     """(the numbers our reader read off a grid of the typed `rows`' size, None), or (None, why): it read none, or one that
     is not the number `at` ({cell: number}) has there. A grid of ours one row or column larger is of that size where that
-    line is no part of the grid (without_strip); it must then have the typed one's every bar too."""
+    line is no part of the grid (without_strip); it must then have the typed one's every bar too. With a grid typed to
+    the right of the numbered one (`beside_right`, annex.py), a wider grid of ours holds both: the numbered one is its
+    left columns, and a number it read past them is one the typed grid has not."""
     def size(grid):
         return len(grid), len(grid[0])
 
     seen = [(g["grid"]["rows"], g["fit"]["printed"]) for g in ours if g["fit"].get("printed")]
     read = [printed for grid, printed in seen if size(grid) == size(rows)]
+    if not read and beside_right:
+        read = [printed for grid, printed in seen if len(grid) == len(rows) and len(grid[0]) > len(rows[0])]
     if not read and seen:
         cut = [c for grid, printed in seen for c in without_strip(grid, printed) if size(c[0]) == size(rows)]
         read = [printed for grid, printed in cut if grid == list(rows)]
@@ -1644,13 +1654,13 @@ def unlike_ours(ours, rows, at):
     return printed, None
 
 
-def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset(), sourced=False):
+def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset(), sourced=False, beside_right=False):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
     it fits their clues (typed_fit, with the squares `boxed` in on the page), and every number our reader read off a grid
     of its size starts that light. `sourced`: the grid is a --grids line's, whose evidence was run (settled_grid.checked);
     where our reader read no number on the page at all (the diagram of an early Listener is on another page), that
-    evidence stands for them."""
+    evidence stands for them. `beside_right`: unlike_ours'."""
     import reconstruct_grid as rg
     if not typed:
         return ours, None
@@ -1665,7 +1675,7 @@ def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset(), sourced=Fal
     if sourced and not any(g["fit"].get("printed") for g in ours):
         printed, why = [[*cell, n] for cell, n in at.items()], None
     else:
-        printed, why = unlike_ours(ours, rows, at)
+        printed, why = unlike_ours(ours, rows, at, beside_right)
     if why:
         return None, why
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
@@ -8373,8 +8383,7 @@ def main(argv=None):
         if why := headed(puzzle, pages[pid], looks_of.get(stem, {}), stem):
             row["result"] = why
             return
-        said, why = annex.typed([path.read_text(encoding="utf-8") if (path := d / f"{stem}.annex").exists() else None
-                                 for d in pages[pid].values()])
+        said, why = annex_said(pages[pid].values(), stem)
         if said:    # laid last: the numbered grid is judged alone, as the page's own
             puzzle, why = annex.laid(puzzle, said)
         if why:
@@ -9033,7 +9042,9 @@ def main(argv=None):
             else:
                 squares = {**{k: proven[k] for k in misprints.get(pid, ())}, **fuller}
                 fitted = {k: (text, str(squares[k]) if k in squares else count) for k, (text, count) in clues.items()}
-                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid), sourced=pid in grid_told)
+                beside = annex_said(pages[pid].values(), stem_of[pid])[0] or ()
+                found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid), sourced=pid in grid_told,
+                                                        beside_right=any(a["side"] == "right" for a in beside))
             if why:
                 return None, {}, why
             rows_lit = rows_told or (numbered and numbered[0])

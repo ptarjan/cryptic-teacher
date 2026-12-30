@@ -1021,6 +1021,16 @@ def against(grid, printed=SPOTS, at=STARTS):
 check("an empty strip barred off at any edge of our reader's grid is no part of it", all(against(*boxed) == (SPOTS, None) for boxed in (
     ([*BARS[:2], "bbb", "..."],), (["bbb", *BARS], [[y + 1, x, n] for y, x, n in SPOTS]),
     ([".rr.", "b.r.", "..r."],), (["r.r.", "rb..", "r..."], [[y, x + 1, n] for y, x, n in SPOTS]))))
+# An annex typed to the right: our reader's wider grid holds it beside the numbered one (Listener 2283).
+WIDE = [line + ".." for line in BARS]
+
+
+def beside(printed):
+    return file_typed_pages.unlike_ours([{"grid": {"rows": WIDE}, "fit": {"printed": printed}}], BARS, STARTS, beside_right=True)
+
+
+check("with a grid typed on the right, our reader's left columns are the numbered grid, every number still tried",
+      against(WIDE)[1] and beside(SPOTS) == (SPOTS, None) and all(beside([*SPOTS, odd])[1] for odd in ([2, 1, 4], [0, 4, 4])))
 check("a strip's dark squares need no bar above them, and only those", all(
     against(grid) == (SPOTS, None) for grid in ([*BARS[:2], "bb.", "..#"], [*BARS[:2], "b..", ".##"]))
       and all(against(wrong)[1] for wrong in ([*BARS[:2], "bb.", "#.."], [*BARS[:2], "b..", "..#"], [*BARS[:2], "...", "###"])))
