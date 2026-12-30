@@ -1,5 +1,5 @@
 """Squares that hold a value of several characters (`squaresHold`, docs/PUZZLE_FORMAT.md): a playing card, its rank and its suit
-("10H"), or a number of two digits ("37").
+("10H"), or a number of two digits ("37"); `00 to 99` is a page whose numbers of one digit are entered with a 0 before them ("07").
 
 A light's `solution` is its values run together and its `split` cuts it a square at a time, "AS/10H/KC", as in a grid whose squares take
 several letters (tools/full_squares.py); here every square does, so none is listed and two lights that cross have to give the
@@ -10,7 +10,7 @@ import groups
 
 KEY = "squaresHold"
 #: What a square holds, by the name of its kind.
-VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]"}
+VALUES = {"card": r"(?:A|[2-9]|10|J|Q|K)[CDHS]", "two digits": r"[1-9][0-9]", "00 to 99": r"[0-9][0-9]"}
 #: Attributes that say something else of what a square takes.
 NOT_WITH = ("fullSquares", "digits", "symbols", "alphabet", "lettersAsNumbers", "respelt", "printed", "openGrid")
 _SUITS = str.maketrans("\u2663\u2667\u2666\u2662\u2665\u2661\u2660\u2664", "CCDDHHSS")
