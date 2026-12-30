@@ -12,13 +12,19 @@ import { asCard, CARD_CLASS, holdsCards } from "./values.js";
     ` (not the printed wording): ${esc(r.text)}`;
   // `preamble` as the page shows it, with what the paper prints inside it, the table (`preambleTable`) and any small
   // `figures` ([{ after, html }], figures.js), each after the words it stands under.
-  export function preambleHTML({ preamble = "", preambleTable: table }, figures = []) {
-    const inside = (table ? [{ after: table.after, html: `<table${table.boxed ? ' class="boxed"' : ""}>` + table.rows.map((row) =>
-      `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("") + "</table>" }] : []).concat(figures)
+  // Words in italics are kept as typed, "_A_" (tools/groups.py PREAMBLE_ITALIC).
+  const italic = (s) => esc(s).replace(/(^|\W)_(?=[^\s_])([^_]*[^\s_])_(?!\w)/g, "$1<i>$2</i>");
+  const tableClass = ({ boxed, rows }) => {
+    const said = [boxed && "boxed", Math.max(...rows.map((row) => row.length)) > 6 && "wide"].filter(Boolean).join(" ");
+    return said && ` class="${said}"`;
+  };
+  export function preambleHTML({ preamble = "", preambleTable: tables = [] }, figures = []) {
+    const inside = [].concat(tables).map((table) => ({ after: table.after, html: `<table${tableClass(table)}>` + table.rows.map((row) =>
+      `<tr>${row.map((cell) => `<td>${italic(cell)}</td>`).join("")}</tr>`).join("") + "</table>" })).concat(figures)
       .map(({ after, html }) => ({ end: preamble.indexOf(after) + after.length, html })).sort((a, b) => a.end - b.end);
     let from = 0;
     // A \u25af is a word the print has lost (tools/damaged_print.py), said so and never guessed.
-    const text = (to) => { const s = preamble.slice(from, to); return esc(from ? s.trimStart() : s).replace(/\u25af/g, '<span class="clue-damaged">[a word unreadable in print]</span>'); };
+    const text = (to) => { const s = preamble.slice(from, to); return italic(from ? s.trimStart() : s).replace(/\u25af/g, '<span class="clue-damaged">[a word unreadable in print]</span>'); };
     return inside.map(({ end, html }) => { const said = text(end) + html; from = end; return said; }).join("") + text();
   }
   // `paperErrorNote` as the page shows it: our words for what the paper got wrong, never read as the paper's.

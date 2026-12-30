@@ -33,6 +33,10 @@ const PUZZLES = {
       light(5, "across", 0, 2, 3, { text: "Five" }), light(1, "down", 0, 0, 3, { text: "Down" }), light(2, "down", 1, 0, 3, { text: "Two" }), light(3, "down", 2, 0, 3, { text: "See 1." })] },
   // A preamble with a word the print has lost.
   lost: { id: "test-5", dimensions: { rows: 1, cols: 3 }, preamble: "Three men, a \u25af baker and a smith, go in.", bars: ["..."], entries: [light(1, "across", 0, 0, 3, { text: "One" })] },
+  // A preamble with words in italics, a boxed table of eight columns, and a second table.
+  tables: { id: "test-6", dimensions: { rows: 1, cols: 3 }, preamble: "Points A to E are told from lights _A_ to _E_ thus: and so on. * Found last.", bars: ["..."],
+    preambleTable: [{ after: "_E_ thus:", boxed: true, rows: ["_x_", "_y_"].map((head) => [head, "11/18*", "12/19", "13/20", "14/21", "15/22", "16/23", "17/24"]) },
+      { after: "and so on.", rows: [["P", "Q"], ["R", "S"]] }], entries: [light(1, "across", 0, 0, 3, { text: "One" })] },
 };
 
 // What each puzzle has to show: (ev, says, width) on a page that is open on it.
@@ -60,6 +64,15 @@ const LOOKS = {
     const got = await ev(`({ said: document.getElementById("puzzle-preamble").innerText, box: box(document.querySelector("#puzzle-preamble .clue-damaged")) })`);
     assert(got.said === "Three men, a [a word unreadable in print] baker and a smith, go in.", says("a lost word is said to be unreadable: " + got.said));
     assert(got.box[3] > got.box[1] && got.box[0] >= 0 && got.box[2] <= width, says("on the page: " + got.box));
+  },
+  async tables(ev, says, width) {
+    const got = await ev(`(() => { const all = (s) => [...document.querySelectorAll("#puzzle-preamble" + s)], style = (e) => getComputedStyle(e).fontStyle;
+      return { boxes: all(" table").map(box), italics: all(" i").map((e) => e.innerText + " " + style(e)).join(), base: style(all("")[0]), page: document.documentElement.scrollWidth,
+        size: parseFloat(getComputedStyle(all(" td")[1]).fontSize), text: all("")[0].innerText }; })()`);
+    assert(got.italics === "A italic,E italic,x italic,y italic" && got.base === "normal", says("words in italics stand out from the rest: " + JSON.stringify(got)));
+    assert(got.boxes.length === 2 && got.boxes[0][3] <= got.boxes[1][1] && got.boxes.every((b) => b[0] >= 0 && b[2] <= width) && got.page <= width && got.size >= 11,
+      says("both tables fit, one after the other: " + JSON.stringify(got)));
+    assert(got.text.includes("11/18*") && got.text.trim().endsWith("* Found last.") && !got.text.includes("_"), says("asterisks are kept and no underscore shows: " + got.text));
   },
   async shared(ev, says) {
     const lit = await ev(`(async () => {

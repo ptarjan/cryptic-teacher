@@ -68,7 +68,8 @@ stand for every reader, one who typed none among them.
     A 14 [14.**]
     A 25 _Variations:_
 
-A table the page prints inside its preamble is `preambleTable`, two rows of data/listener_shape_eye.tsv. <id>.note.txt may
+Words in italics in <id>.note.txt's preamble, and in a cell of its table, are typed _so_ and kept so.
+A table the page prints inside its preamble is `preambleTable`, two rows of data/listener_shape_eye.tsv; two tables are a list of them, "[{...}, {...}]". <id>.note.txt may
 have its cells run on as words, or not at all: they come off here (untabled), so that the preambles are the same.
 """
 import collections
@@ -85,7 +86,7 @@ import lettered
 import preamble_grants
 import puzzle_integrity
 import quotes
-from groups import entry_id, is_pointer
+from groups import entry_id, is_pointer, preamble_tables
 
 SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
@@ -471,19 +472,22 @@ def undamaged(folders, stem, into):
 
 
 def untabled(folders, stem, into, table):
-    """`folders` ({reader: folder}) with the cells of `table`, the page's `preambleTable`, taken out of each note that has them
+    """`folders` ({reader: folder}) with the cells of `table`, the page's `preambleTable` (one or a list), taken out of each note that has them
     run on in its preamble (puzzle_integrity.table_run): such a folder is a copy under `into`."""
     out = dict(folders)
     for name, folder in folders.items():
         note = folder / f"{stem}.note.txt"
-        text = note.read_text(encoding="utf-8") if table and note.exists() else ""
-        if not text or not (run := puzzle_integrity.table_run(text, table)):
+        text = was = note.read_text(encoding="utf-8") if table and note.exists() else ""
+        for one in preamble_tables(table):
+            if run := puzzle_integrity.table_run(text, one):
+                text = f"{text[:run[0]].rstrip()} {text[run[1]:].lstrip()}".rstrip() + "\n"
+        if text == was:
             continue
         out[name] = into / str(name)
         out[name].mkdir(parents=True, exist_ok=True)
         for path in folder.glob(f"{stem}.*"):
             (out[name] / path.name).write_bytes(path.read_bytes())
-        (out[name] / note.name).write_text(f"{text[:run[0]].rstrip()} {text[run[1]:].lstrip()}".rstrip() + "\n", encoding="utf-8")
+        (out[name] / note.name).write_text(text, encoding="utf-8")
     return out
 
 

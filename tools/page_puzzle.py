@@ -448,9 +448,9 @@ def page_opening(n, puz, row, first_eid):
 BOXED = ' class="boxed"'
 
 
-def lost_words(text):
-    """The escaped preamble `text`, a word the print lost named as unreadable."""
-    return text.replace(damaged_print.MARK, f"<em>{damaged_print.WORD_LOST}</em>")
+def as_printed(text):
+    """Words of the preamble as HTML: those in italics so, and a word the print lost named as unreadable."""
+    return groups.PREAMBLE_ITALIC.sub(r"<i>\1</i>", esc(text)).replace(damaged_print.MARK, f"<em>{damaged_print.WORD_LOST}</em>")
 
 
 def special_instructions(puz):
@@ -463,13 +463,16 @@ def special_instructions(puz):
         return [f'<p class="s-preamble"><b>Special instructions {by}</b> (not the printed wording): '
                 f'{esc(report["text"])}</p>']
     if puz.get("preamble"):
-        table = puz.get("preambleTable")
-        if not table:
-            return [f'<p class="s-preamble">{lost_words(esc(puz["preamble"]))}</p>']
-        head_, after, rest = puz["preamble"].partition(table["after"])
-        rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
-        return [f'<p class="s-preamble">{lost_words(esc(head_ + after))}</p>', f"<table{BOXED if table.get('boxed') else ''}>{rows}</table>",
-                *([f'<p class="s-preamble">{lost_words(esc(rest.strip()))}</p>'] if rest.strip() else [])]
+        out, left = [], puz["preamble"]
+        for table in groups.preamble_tables(puz.get("preambleTable")):
+            head_, after, rest = left.partition(table["after"])
+            if not after:   # a second table under the same words
+                head_, rest = "", left
+            rows = "".join("<tr>" + "".join(f"<td>{as_printed(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
+            out += [*([f'<p class="s-preamble">{as_printed((head_ + after).strip())}</p>'] if head_ + after else []),
+                    f"<table{BOXED if table.get('boxed') else ''}>{rows}</table>"]
+            left = rest
+        return out + ([f'<p class="s-preamble">{as_printed(left.strip())}</p>'] if left.strip() else [])
     return []
 
 

@@ -7,9 +7,11 @@ import json
 import _calls
 import file_typed_pages as typed
 import lettered_pages
+import page_puzzle
 import puzzle_integrity
 import reconstruct_grid
 import settled_grid
+import solve_packet
 from test_lettered import CASED, ROWS, SAID, SUMS
 
 NOTE = f"preamble: {SAID} Every entry is a whole number and none of them begins with a zero.\n"
@@ -111,6 +113,40 @@ def test_a_lettered_light_that_nothing_clues_is_one_a_row_names(tmp_path, monkey
     # the row says between which clues of the printed list its own would stand, and none is typed of it
     assert "no clue is typed for the light q" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, clues, [ALONE], seen={"q-down": ("o", "r")})[0]
     assert "and one is typed" in of_grid(tmp_path, monkeypatch, WALLED, LETTERS, {**CLUES, **LONE}, [ALONE], seen={"q-down": ("p", "r")})[0]
+
+
+TABLES = [{"after": "stand in this way:", "boxed": True, "rows": [["_x_", "1/2*", "3/4"], ["_y_", "5/6", "7/8*"]]},
+          {"after": "_E_ in this:", "rows": [["P", "Q"], ["R", "S"]]}]
+TOLD = f"preamble: {SAID} The points A to E stand in this way: and the lights _A_ to _E_ in this: and no entry begins with a zero.\n\n* These two are found last.\n"
+
+
+def test_two_tables_and_italics_in_the_preamble(tmp_path, monkeypatch):
+    result, p = _listener_page.filed(tmp_path, monkeypatch, {**FILES, "note.txt": TOLD}, shapes={"preambleTable": TABLES})
+    assert passes(result) and p["preambleTable"] == TABLES and p["preamble"].endswith("zero. * These two are found last."), (result, p)
+    page = "".join(page_puzzle.special_instructions(p))
+    assert "in this way:</p><table class=\"boxed\"><tr><td><i>x</i></td><td>1/2*</td>" in page and "<i>A</i> to <i>E</i> in this:</p><table><tr><td>P" in page
+    assert sum("prints this table" in line for line in solve_packet.preamble_lines(p)) == 2
+    under_one = {**p, "preambleTable": [TABLES[0], {**TABLES[1], "after": TABLES[0]["after"]}]}
+    assert puzzle_integrity.preamble_table_faults(under_one) == [] and "</table><table>" in "".join(page_puzzle.special_instructions(under_one))
+    for change, needle in ((lambda b: b["preambleTable"].reverse(), "not in the order"), (lambda b: b["preambleTable"][1].update(after="no such"), "0 times"),
+                           (lambda b: b.update(preamble=b["preamble"].replace("_A_", "_A")), "no pair round italics"),
+                           (lambda b: b["preambleTable"][0]["rows"][0].__setitem__(0, "x_"), "no pair round italics")):
+        bad = copy.deepcopy(p)
+        change(bad)
+        flags = []
+        puzzle_integrity.check_puzzle(bad, puzzle_integrity.newest_today(), flags)
+        assert any(needle in why for *_, why in flags), (needle, flags)
+    assert puzzle_integrity.preamble_italic_faults({"preamble": "Blanks are shown by underscores ( _ )."}) == []
+
+
+def test_a_lettered_page_with_its_corners_missing(tmp_path, monkeypatch):
+    rows, white = ["#....#", *["......"] * 4, "#....#"], ["o....o", *["......"] * 4, "o....o"]
+    lights = reconstruct_grid.light_cells(rows).items()
+    printed = dict(zip(sorted({cells[0] for _, cells in lights}), "abcdefghijklmnop"))
+    clues = {(printed[cells[0]], way): f"Not much of clue {k} ({len(cells)})" for k, ((_, way), cells) in enumerate(lights, 1)}
+    result, p = _listener_page.filed(tmp_path, monkeypatch, {"grid": "\n".join(rows) + "\n", "numbers": number_lines(printed), "txt": clue_lines(clues),
+                                                             "note.txt": "title: Made up\n"}, shapes={"blank": white})
+    assert passes(result) and p["blank"] == white and faults(p) == [], (result, p and faults(p))
 
 
 def test_the_list_a_light_would_stand_in_has_its_numbers_too():

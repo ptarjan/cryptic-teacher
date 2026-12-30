@@ -180,10 +180,15 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .puzzle-head h2 { margin: 0; font-size: 1.15rem; }
 .puzzle-head .preamble { flex-basis: 100%; order: 1; margin: 0; font-style: italic; }
 /* A table the paper prints inside its preamble. */
+/* Set upright where some of its own words are in italics, which would else not be told from the rest. */
+.puzzle-head .preamble:has(i) { font-style: normal; }
 .preamble table { margin: 6px 0 6px 1.5em; font-style: normal; border-spacing: 0; }
 .preamble table.boxed { border-collapse: collapse; }
 .preamble table.boxed td { box-sizing: border-box; min-width: 1.9em; height: 1.9em; padding: 0 .2em; border: 1px solid var(--fg); color: var(--fg); font-weight: 700; text-align: center; }
 .preamble td { padding: 0 2.5em 0 0; }
+/* More columns than a phone has room for at the full size. */
+.preamble table.wide { margin-left: 0; font-size: .78em; }
+.preamble table.wide td, .preamble table.wide.boxed td { padding: 0 .25em; }
 /* Shrinks and wraps its own text, so a long line never pushes the menu button down a row. */
 #scorebar { font-size: .85rem; color: var(--muted); flex: 1 1 0; min-width: 12em; }
 #scorebar strong { color: var(--fg); }

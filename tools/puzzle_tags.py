@@ -569,7 +569,7 @@ def tags(puzzle):
         "running-clues": "runningClues" in puzzle or any(
             "breaks" in item["clue"] for item in (*puzzle["entries"], *(puzzle.get("offGrid") or ())) if "clue" in item),
         "grouped-clues": has_clue_headings(puzzle),
-        "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()) or "boxed" in (puzzle.get("preambleTable") or {}),
+        "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()) or any("boxed" in table for table in groups.preamble_tables(puzzle.get("preambleTable"))),
         "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
         "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,

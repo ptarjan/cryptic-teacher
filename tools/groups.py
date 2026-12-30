@@ -320,6 +320,15 @@ def cells(e):
     return [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
 
 
+#: Words a preamble or a cell of its table prints in italics, "_A_", kept as typed.
+PREAMBLE_ITALIC = re.compile(r"(?<!\w)_(?=[^\s_])([^_]*[^\s_])_(?!\w)")
+
+
+def preamble_tables(table):
+    """The tables of a `preambleTable`, in the order they stand: a page prints one, `{"after", "rows"}`, or a list of them."""
+    return table if isinstance(table, list) else [table] if table else []
+
+
 def has_paths(puzzle):
     """Whether any light of the puzzle may follow its own squares."""
     return bool(puzzle.get("lightPaths"))

@@ -1116,6 +1116,10 @@ tree.
   It is an example, never for the solver to fill; a square he fills is a `code` in `figures`. The preamble does not hold the cells
   as words too (`puzzle_integrity.table_run`): the filer takes them out of a typed preamble that ran them in, line by line or
   block by block.
+  A page with more than one (Listener 1926) has a list of such objects in the order they stand; two under the same words stand one
+  below the other. Typed as the JSON of one table is, `[{...}, {...}]`, in both rows of `listener_shape_eye.tsv`.
+  Words the preamble or a cell prints in italics are kept as typed, `_A_`, and shown so (`groups.PREAMBLE_ITALIC`, Listener 1940); an
+  underscore against a word that is no pair is refused (`preamble_italic_faults`).
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
   `tools/data/preambles.json` (`tools/file_preambles.py`). A row's `preambleGrants` are the least its file may hold: a later
   reading adds to the file alone (`preamble_rows.read_further`), and to take a grant back the file is edited too.

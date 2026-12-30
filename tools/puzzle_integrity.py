@@ -991,15 +991,27 @@ def table_run(preamble, table):
 
 
 def preamble_table_faults(puzzle):
-    """What is wrong with the table printed in the preamble (`preambleTable`): the words it stands under are the
-    preamble's, once, the preamble does not say the table's cells over again, and the page shows that preamble."""
-    table = puzzle.get("preambleTable")
-    if not table:
+    """What is wrong with the tables printed in the preamble (`preambleTable`): the words each stands under are the
+    preamble's, once, the preamble does not say a table's cells over again, a list of them is in the order they stand, and the page
+    shows that preamble."""
+    said, tables = puzzle.get("preamble") or "", groups.preamble_tables(puzzle.get("preambleTable"))
+    if not tables:
         return []
-    found = (puzzle.get("preamble") or "").count(table["after"])
-    return ([f"preambleTable stands after words found {found} times in the preamble: {table['after']!r}"] if found != 1 else []) \
-        + (["preambleTable, and the preamble still holds its cells run on as words"] if table_run(puzzle.get("preamble"), table) else []) \
+    out, ends = [], [said.find(table["after"]) + len(table["after"]) for table in tables]
+    for table in tables:
+        if (found := said.count(table["after"])) != 1:
+            out.append(f"preambleTable stands after words found {found} times in the preamble: {table['after']!r}")
+        if table_run(said, table):
+            out.append("preambleTable, and the preamble still holds its cells run on as words")
+    return out + (["preambleTable's tables are not in the order they stand in the preamble"] if ends != sorted(ends) else []) \
         + (["preambleTable beside a preambleReport, which is shown in the preamble's place"] if "preambleReport" in puzzle else [])
+
+
+def preamble_italic_faults(puzzle):
+    """An underscore against a word of the preamble, or of a cell of its tables, that is no pair round words in italics."""
+    said = [puzzle.get("preamble") or "", *(cell for table in groups.preamble_tables(puzzle.get("preambleTable")) for row in table["rows"] for cell in row)]
+    return [f"preamble: an underscore that is no pair round italics: {m[0]!r}" for text in said
+            for m in re.finditer(r"\S*(?:[^\W_]_|_[^\W_])\S*", groups.PREAMBLE_ITALIC.sub(r"\1", text))]
 
 
 def also_label_faults(puzzle):
@@ -3226,7 +3238,7 @@ def check_preamble(puzzle, flags):
     elif puzzle.get("awaitsPreamble") is True and style_profile.of(puzzle).allows_flag("wordplayOnly"):
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble in a paper and year that printed clues with no "
                       "definition: they are wordplayOnly, no preamble is missing (await_preamble.py ID --release)"))
-    flags += [("SHAPE", puzzle.get("id"), p) for p in (*preamble_grants.problems(puzzle), *damaged_print.preamble_faults(puzzle.get("preamble")))]
+    flags += [("SHAPE", puzzle.get("id"), p) for p in (*preamble_grants.problems(puzzle), *damaged_print.preamble_faults(puzzle.get("preamble")), *preamble_italic_faults(puzzle))]
     for found in errata.find(puzzle.get("preamble")):
         flags.append(("SHAPE", puzzle.get("id"), f"preamble holds an erratum, not "
                       f"instructions: {found[:120]!r} (tools/errata.py applies it)"))
