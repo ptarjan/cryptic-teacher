@@ -120,5 +120,18 @@ def test_a_recorded_misprinted_count_fills_its_light():
     assert not file_held_copies.count_fits("sundaytimes-3928", "1-across", "4", 6)
 
 
+def test_an_unprinted_number_is_the_one_the_filed_neighbours_leave_the_day():
+    import datetime
+    from types import SimpleNamespace
+
+    import file_archive_org_puzzles
+    fa = SimpleNamespace(implied=file_archive_org_puzzles.implied)
+    held = {10: datetime.date(1990, 1, 1), 11: datetime.date(1990, 1, 2), 13: datetime.date(1990, 1, 4), 14: datetime.date(1990, 1, 6)}
+    assert ftyped.day_gap(fa, "x", "1990-01-03", held) == 12
+    # a special beside a filed puzzle, a day off, a run that is broken, and one with no neighbour after it
+    for day in ("1990-01-02", "1990-01-07", "1990-01-05", "1990-01-09"):
+        assert ftyped.day_gap(fa, "x", day, held) is None, day
+
+
 if __name__ == "__main__":
     _calls.run(globals())

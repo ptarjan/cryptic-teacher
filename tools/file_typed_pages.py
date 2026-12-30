@@ -923,12 +923,22 @@ def tsv(path):
     return [dict(zip(head.split("\t"), line.split("\t"))) for line in lines if line.strip()]
 
 
+def day_gap(fa, series, day, held=None):
+    """The number of the one puzzle `series` lacks between its filed neighbours either side of `day`, which run unbroken one
+    an issue (file_archive_org_puzzles.implied), or None: a page of its own beside the day's puzzle (a Christmas special),
+    or on a day the paper does not come out, falls on a number already filed."""
+    held = fa.held_dates(series) if held is None else held
+    number = fa.implied(datetime.date.fromisoformat(day), held)
+    return None if number in held or day in {str(on)[:10] for on in held.values()} else number
+
+
 def identified(stems, printed, told, titled, days=None):
     """({puzzle id: (file stem, day or "")}, {file stem: why it is held}) of the typed pages' `stems`. A stem naming its
     puzzle takes the day `days` ({stem: day}) tells for its page: without one, the ledger page that reads the number would
     be taken, and a ledger that read a page's solution heading for its title gives the next issue's. A stem naming its day
     takes the number `printed` ({stem: text}) off the page, or the one `told` ({stem or (series, day): text}), which must not
-    differ; with neither, the one `titled(series, day)` our ledger reads. A number two pages take holds both."""
+    differ; with neither, the one `titled(series, day)` says: our ledger's, or the one its filed neighbours leave the day
+    (day_gap). A number two pages take holds both."""
     ids, held, taken = {}, {}, collections.defaultdict(list)
     for stem in sorted(stems):
         if m := NUMBER_DAY_ID.fullmatch(stem):
@@ -947,7 +957,7 @@ def identified(stems, printed, told, titled, days=None):
         elif number := next(iter(said), None) or titled(series, day):
             taken[f"{series}-{number}"].append((stem, day))
         else:
-            held[stem] = "held: no printed number, and our ledger reads none on the day's page"
+            held[stem] = "held: no printed number, our ledger reads none on the day's page, and its filed neighbours leave it none"
     for pid, pages in taken.items():
         if len(pages) == 1:
             ids[pid] = pages[0]
@@ -7271,7 +7281,7 @@ def main(argv=None):
     def titled(series, day):
         said = {p.get("number") for e in day_editions(fa, of_day, series, day)
                 for p in (of_day[e].get("scan") or {}).get("puzzles") or ()} - {None}
-        return said.pop() if len(said) == 1 else None
+        return said.pop() if len(said) == 1 else None if said or series in OWN_ROUTES else day_gap(fa, series, day)
     ids, unknown = identified(typed, printed, told, titled, days)
     pages = {pid: typed[stem] for pid, (stem, _) in ids.items()}
     stem_of = {pid: stem for pid, (stem, _) in ids.items()}
