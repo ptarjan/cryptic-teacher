@@ -47,7 +47,7 @@ got = fill(NUMBER)
 check("refused: the same where the preamble does not say the lengths are wrong", 3, len(got))
 refused("and why", got, "is not words of any clue of its letter count")
 refused("a definition no covered clue prints", fill(BOTH, _1="Hound"), "is not words of any clue of another letter count")
-refused("a definition in the middle of the clue it is in", fill(BOTH, _1="and"), "1-across: the definition 'and' is not at an end")
+refused("a definition in the middle of the clue it is in", fill(BOTH, _2="MU"), "2-across: the definition 'MU' is not at an end")
 
 check("the file's sources likewise", [], preamble_grants.clue_source_problems(page(BOTH, SOURCES)))
 refused("those sources with no word of the lengths", [why for _, why in preamble_grants.clue_source_problems(page(NUMBER, SOURCES))], "whose clue is for (4), not 3 letters")
