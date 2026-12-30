@@ -41,7 +41,8 @@
    "5-down": {
     "answer": "USED",
     "sure": 40,
-    "flag": true
+    "flag": true,
+    "now": "USED"
    },
    "8-down": {
     "answer": "SUMMERSOLSTICE",
@@ -96,6 +97,11 @@
    "28-across": {
     "answer": "SPRINGMATTRESS",
     "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "PLAUTUS",
+    "sure": 99,
     "flag": false
    }
   }
@@ -310,6 +316,10 @@
    "length": 4,
    "clue": {
     "text": "See 10"
+   },
+   "solution": "USED",
+   "annotation": {
+    "seeClue": "10-across"
    }
   },
   {
@@ -877,15 +887,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not so dusty He gave Shakespeare the plot of \"The Comedy of Errors.\"",
+    "text": "He gave Shakespeare the plot of \"The Comedy of Errors.\"",
     "enumeration": "7"
    },
    "solution": "PLAUTUS",
-   "annotationWithheld": {
-    "why": "The clue as held opens with the stray words 'Not so dusty', which are the clue to 19 down run into this one; the rest, 'He gave Shakespeare the plot of \"The Comedy of Errors.\"', fits PLAUTUS, but the page is needed to confirm the printed clue.",
-    "clue": "He gave Shakespeare the plot of \"The Comedy of Errors.\"",
-    "answer": "PLAUTUS",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gave Shakespeare the plot of \"The Comedy of Errors.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He gave Shakespeare the plot of \"The Comedy of Errors.\"",
+       "at": 0,
+       "note": "'gave' does not mean a personal gift: this is an ancient Roman playwright whose comedy about long-lost twins was borrowed centuries later"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend hands Shakespeare the storyline for one of his plays.",
+     "walkthrough": "This is mostly literary knowledge: the source play is 'Menaechmi', a Latin comedy about twin brothers mistaken for each other.",
+     "definitionFit": "Shakespeare based the play on 'Menaechmi', a farce about separated twins by this Roman dramatist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gave"
+    }
    }
   },
   {
