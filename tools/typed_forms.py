@@ -229,12 +229,15 @@ def printed_halves(puzzle):
     return None
 
 
-def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None):
+def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, moved=None, linked=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
     page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'; `last` the last number the page prints;
-    `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570)."""
+    `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570);
+    `linked` (light, its two lines' words): whether two clues at one light are two linked answers the caller keeps apart (Listener 2136's
+    "16-29" and "16R-57"); any other two hold the page."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
+    at_light = collections.defaultdict(list)
     for raw in text.splitlines():
         line = raw.strip()
         if m := SETTING.match(line):
@@ -307,13 +310,17 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 said = plain_said[0]
                 line = f"{m[1]} {m[2]} {said}"
             found.update({(what, light): value for what, value in (("ends", ends), ("italics", italics)) if value})
-            words[light] = squashed(uncounted(said))
+            words.setdefault(light, squashed(uncounted(said)))     # the entry's own clue is the first of two
+            at_light[light].append(said)
             order.append(light)
-            groups[-1][1].append(light)
+            if light not in groups[-1][1]:
+                groups[-1][1].append(light)
         plain.append(line)
     if not all(lights or found.get("wide") == k for k, (_, lights) in enumerate(groups) if k):
         return None, None, "a heading over no clue line"
-    twice = [light for light, many in collections.Counter(order).items() if many > 1]
+    marked = {k[1] for k in found if isinstance(k, tuple)}     # a form is kept by its light, which could not say whose of the two it is
+    twice = [light for light, many in collections.Counter(order).items() if many > 1 and not (
+        many == 2 and linked and linked(light, at_light[light]) and light not in marked and sum(light in lights for _, lights in groups) == 1)]
     if twice and (len(groups) > 1 or found):
         return None, None, f"two clues at {twice[0]} on a page typed with names, headings or a setting, which hold one each"
     if order and (setting or len(groups) > 1 or feet):
@@ -619,11 +626,11 @@ def as_seen(clues, texts, seen):
     return None
 
 
-def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=None):
+def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=None, linked=None):
     """({reader: folder}, the forms two readers type alike on page `stem`, None), or (`folders`, None, why it is held).
     `looks`: {name: folder} of the page's closer looks, whose marks (seen_marks) stand over the readers'.
     Where any reader types one, the folders are copies under `into` whose files are plain. `edges`: the page's
-    `edgeLabels`; `moved`: read_clues'."""
+    `edgeLabels`; `moved`, `linked`: read_clues'."""
     sources, plain, clues, loose, figures, words, texts, art = {}, {}, [], [], [], collections.defaultdict(set), [], []
     letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
                for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
@@ -634,7 +641,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
             lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
-            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved)
+            lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved, linked)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)

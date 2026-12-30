@@ -5646,8 +5646,9 @@ def pointed_tails(laid, clues, cells, groups):
     return {head: tail for head, tail in out.items() if named[tail] == 1}
 
 
-#: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6", "See (1) across" (Listener 348).
-POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+\(?(\d{1,2})\)?\s*(across|down|ac|dn|a|d|u|b)?\W*", re.IGNORECASE)
+#: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6", "See (1) across" (Listener 348),
+#: "See 16R", the turned one of two clues at 16 (Listener 2136).
+POINTER = re.compile(r"\W*(?:\(?\s*R\s*\)?\W*)?see\s+\(?(\d{1,2})\)?\s*(across|down|ac|dn|a|d|u|b|r)?\W*", re.IGNORECASE)
 
 
 def pointed(clues, heads):
@@ -6125,6 +6126,25 @@ def head_label(light, text):
     return {f"{int(re.match(r'[0-9]+', n)[0])}-{LETTERED.get(n[-1], way)}" for n in named}, m
 
 
+def second_of(light, texts):
+    """Which of the two clue `texts` typed at `light` split_shared() takes out, 0 or 1, or None where they are no two answers
+    that share it: the second of two linked to other lights, the linked one beside a plain one."""
+    labels = [head_label(light, t) for t in texts]
+    named = [lights for lights, _ in labels]
+    if len({held_copies.words(t[m.end():] if m else t) for t, (_, m) in zip(texts, labels)}) == 1:
+        return None
+    if all(named):
+        return 1 if named[0] != named[1] else None
+    if any(named) and not any(p.match(texts[0 if named[1] else 1]) for p in (LABEL, CHAINED)):
+        return 0 if named[0] else 1
+    return None
+
+
+def two_links(light, texts):
+    """Whether the two clue `texts` typed at `light` each open on a link of their own, which split_shared() tells apart."""
+    return len(texts) == 2 and all(head_label(light, t)[0] for t in texts) and second_of(light, texts) is not None
+
+
 def split_shared(folders, stem, into):
     """(folders, {reader: {light: (text, count)}}) for a list that prints two clues at one light: two linked ones ("38,39."
     and "38,41.", or "16-29" and "16R-57") or a plain one and a linked one ("25." and "25-1-52."). Each reader's file is
@@ -6153,16 +6173,7 @@ def split_shared(folders, stem, into):
                 read.append((held_copies.typed_clues([one])[0] or {}).get(light))
             if len(read) != 2 or not all(read):
                 return folders, {}
-            (a, b), labels = read, [head_label(light, v[0]) for v in read]
-            named = [lights for lights, _ in labels]
-            if len({held_copies.words(v[0][m.end():] if m else v[0]) for v, (_, m) in zip(read, labels)}) == 1:
-                return folders, {}
-            if all(named) and named[0] != named[1]:
-                out_ = 1
-            elif any(named) and not all(named) and not any(
-                    p.match(read[0 if named[1] else 1][0]) for p in (LABEL, CHAINED)):
-                out_ = 0 if named[0] else 1
-            else:
+            if (out_ := second_of(light, [v[0] for v in read])) is None:
                 return folders, {}
             taken[n][light] = read[out_]
             out.add(where[out_])
@@ -7942,7 +7953,7 @@ def main(argv=None):
         pages[pid], forms_of[pid], why = typed_forms.taken(
             pages[pid], stem_of[pid], Path(plain_pages.name) / pid,
             edges[0] if len(edges) > 1 and all(e == edges[0] for e in edges) else None, args.one_reader,
-            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), told_lines(told_of.get(pid) or {}))
+            looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]), told_lines(told_of.get(pid) or {}), two_links)
         if not why and "lettered" in forms_of[pid] and stem_of[pid] in looks_of:
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
@@ -8436,7 +8447,8 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: unended(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
-        if why := ways_untyped(typings, preamble, typed_forms.names_typed(forms_of.get(pid))):
+        # the clues split_page() took out are typed ones too: No 2136's one "R" after a number is on its second at 16
+        if why := ways_untyped({**typings, "second": second}, preamble, typed_forms.names_typed(forms_of.get(pid))):
             row["result"] = why
             return
         # a number both readers typed that no clue starts at, where another clue says what its light is for
