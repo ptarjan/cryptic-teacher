@@ -12,6 +12,7 @@ import annotation
 import apply_annotations
 import await_preamble
 import groups
+import json_merge
 import page_puzzle
 import puzzle_integrity
 import puzzle_io
@@ -137,6 +138,20 @@ def test_a_refetch_and_a_reopen_keep_both():
     changed["entries"][0]["alsoClued"][0]["text"] = "Beast has firm with"
     kept = puzzle_write.drop_stale_annotations(changed)["entries"][0]
     assert "annotation" in kept and "annotation" not in kept["alsoClued"][0]
+
+
+def test_a_merge_keeps_the_hint_each_side_wrote():
+    for kind, one, two in (("shared", "1-across", "1-across/2"), ("line", "1-offgrid", "1-offgrid/2")):
+        base, first, second = HELD[kind], hinted(kind, one)[0], hinted(kind, two)[0]
+        for merged in (json_merge.merge_puzzle(base, first, second), json_merge.reapply(base, first, second)[0],
+                       json_merge.reapply(base, second, first)[0]):
+            assert due(merged) == [], (kind, due(merged))
+    # A second hint alone is a hint the replayed side wrote, and one written for another answer goes.
+    first, second = hinted("shared", "1-across")[0], hinted("shared", "1-across/2")[0]
+    assert list(json_merge.new_annotations(HELD["shared"], second)) == [(1, "across/2")]
+    solved = {**first, "entries": [{**first["entries"][0], "solution": "TOACCAR"}]}
+    assert json_merge.annotated_for_clue({**solved["entries"][0], "alsoClued": second["entries"][0]["alsoClued"]},
+                                         solved["entries"][0], second["entries"][0])["alsoClued"] == HELD["shared"]["entries"][0]["alsoClued"]
 
 
 def test_the_static_page_has_each():

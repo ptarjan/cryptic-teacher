@@ -63,7 +63,6 @@ from pathlib import Path
 import drop_credit
 import gitio
 import picture_guard
-import groups
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ("source_clue_wrong", "source_answer_wrong")
@@ -497,6 +496,7 @@ def clue_texts(node):
 
 def linked_shape(puzzle):
     """What a puzzle's hints hang on besides themselves: its clue texts and linked answers."""
+    import groups
     return list(clue_texts(puzzle)), [[h.get("group") for h in groups.clues_of(e)]
                                       for e in puzzle.get("entries") or ()]
 

@@ -238,6 +238,27 @@ def lights(puzzle):
             if isinstance(e, dict)}
 
 
+#: The lists of a clue row whose items each carry a hint of their own: the further clues of a light and the further
+#: answers of a clue line (tools/groups.py further and line_clues, which this module, run by itself, cannot import).
+FURTHER = ("alsoLeads", "alsoClued", "alsoAnswers")
+
+
+def further(row):
+    return [x for key in FURTHER for x in row.get(key) or [] if isinstance(x, dict)] if isinstance(row, dict) else []
+
+
+def hint_rows(puzzle):
+    """lights(), and each further hint of one under (number, "across/2"), its clue id by light_id, with its light's
+    `solution` beside it."""
+    return {key: row for (n, way), e in lights(puzzle).items() for key, row in [
+        ((n, way), e), *(((n, f"{way}/{k}"), {**x, "solution": e.get("solution")}) for k, x in enumerate(further(e), 2))]}
+
+
+def same_items(x, y):
+    """Whether two lists of FURTHER hold the same clues in the same order."""
+    return isinstance(x, list) and isinstance(y, list) and [clue_text(i) for i in x] == [clue_text(i) for i in y]
+
+
 def with_lights(puzzle, change):
     """`puzzle` with each clue's row as `change` (light key, row) gives it."""
     out = dict(puzzle)
@@ -284,6 +305,9 @@ def merge_puzzle(o, a, b, path=""):
                 all(x in (y, z) or same_line(y, z) for x, y, z in zip(o, a, b)):
             return [annotated_for_clue(merge_puzzle(x, y, z, f"{path}/{i}-offgrid"), y, z)
                     for i, (x, y, z) in enumerate(zip(o, a, b), 1)]
+        if key in FURTHER and same_items(a, b):
+            olds = o if same_items(o, a) else [MISSING] * len(a)
+            return [merge_puzzle(x, y, z, f"{path}/{i}") for i, (x, y, z) in enumerate(zip(olds, a, b))]
     raise Conflict(path or "/")
 
 
@@ -339,6 +363,9 @@ def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
                     reapply_puzzle(olds.get(k, MISSING), e, news.get(k, MISSING), notes, f"{path}/{k}", wrote),
                     e, (wrote or news).get(k, MISSING)))
             return out
+        if key in FURTHER and same_items(a, b):
+            olds = o if same_items(o, a) else [MISSING] * len(a)
+            return [reapply_puzzle(x, y, z, notes, f"{path}/{i}", wrote) for i, (x, y, z) in enumerate(zip(olds, a, b))]
     if a is not MISSING:
         notes.append(f"{path or '/'}: kept origin's value")
         return a
@@ -408,23 +435,23 @@ def solve_over_fill(o, a, b, fixes):
     for lid, word in printed.items():
         if mine.get(lid) != word and list((fixes or {}).get(lid) or ())[:2] != [word, mine.get(lid)]:
             return None
-    if any(mine[light_id(k)] != held[light_id(k)] for k in new_annotations(o, a)):
+    if any(mine[lid] != held[lid] for lid in {light_id(k).split("/")[0] for k in new_annotations(o, a)}):
         return None
     return {**with_lights(a, lambda k, e: {**e, "solution": mine[light_id(k)]} if mine[light_id(k)] else e),
             "solutions": ours}
 
 
 def new_annotations(o, b):
-    """The lights whose annotation `b` wrote or changed from `o`."""
-    olds = lights(o)
-    return {k: e["annotation"] for k, e in lights(b).items()
+    """The lights whose annotation `b` wrote or changed from `o`, and their further clues (hint_rows)."""
+    olds = hint_rows(o)
+    return {k: e["annotation"] for k, e in hint_rows(b).items()
             if e.get("annotation") and e["annotation"] != olds.get(k, {}).get("annotation")}
 
 
 def new_withheld(o, b):
     """The lights whose annotationWithheld `b` wrote or changed from `o`."""
-    olds = lights(o)
-    return {k: e["annotationWithheld"] for k, e in lights(b).items()
+    olds = hint_rows(o)
+    return {k: e["annotationWithheld"] for k, e in hint_rows(b).items()
             if e.get("annotationWithheld") and e["annotationWithheld"] != olds.get(k, {}).get("annotationWithheld")}
 
 
@@ -455,8 +482,8 @@ def reapply(o, a, b, fixes=None):
               for k in sorted(done)]
     if not wanted and not withheld:
         return puzzle_schema.order(a), notes
-    got = {k: e.get("annotation") for k, e in lights(merged).items()}
-    held = {k for k, e in lights(merged).items() if "annotation" in e or "annotationWithheld" in e}
+    got = {k: e.get("annotation") for k, e in hint_rows(merged).items()}
+    held = {k for k, e in hint_rows(merged).items() if "annotation" in e or "annotationWithheld" in e}
     lost = [k for k in wanted if got.get(k) != wanted[k]]
     # a withheld reason is settled once the light holds either record: origin's
     # reason or annotation stands over it (one value per clue)
@@ -474,7 +501,7 @@ def dropped_note(key, merged, b):
     """The note for a light whose replayed annotation was dropped: both answers (the session's, then origin's) and,
     when the clue words differ, both texts. The burn log (tools/burn_log.py) says it in a line of its own, so a
     puzzle that "wrote 30 hints" and shipped 29 is not silent."""
-    ours, theirs = lights(b).get(key) or {}, lights(merged).get(key) or {}
+    ours, theirs = hint_rows(b).get(key) or {}, hint_rows(merged).get(key) or {}
     why = f" (session {ours.get('solution') or '-'}, origin {theirs.get('solution') or '-'}"
     if clue_text(ours) != clue_text(theirs):
         why += f"; clue words differ: session '{clue_text(ours)}', origin '{clue_text(theirs)}'"
@@ -488,7 +515,7 @@ def _reread_under_annotation(o, a, merged, b, notes):
     the re-read changed elsewhere is kept. A printed grid agreeing with every
     answer origin holds is that puzzle's `solutions` record; a light it gives
     differently is noted, and origin's record stands."""
-    mine = new_annotations(o, a)
+    mine = {(n, way.split("/")[0]) for n, way in new_annotations(o, a)}
     theirs = lights(a)
     out = with_lights(merged, lambda k, e: theirs[k] if k in mine else e)
     read = {k: e.get("solution") for k, e in lights(b).items()}
@@ -518,10 +545,31 @@ def unlike(merged, b):
 
 
 def clue_text(e):
-    return ((e.get("clue") if isinstance(e, dict) else None) or {}).get("text") or ""
+    """The words of a row's clue; an `alsoClued` item is the clue itself."""
+    if not isinstance(e, dict):
+        return ""
+    return (e.get("clue", e) or {}).get("text") or ""
 
 
 def annotated_for_clue(merged, a, b):
+    """`merged` without each hint, its own or a further clue's (FURTHER), that neither side holds beside the merged clue's
+    words and answer."""
+    merged = _own_for_clue(merged, a, b)
+    if not further(merged):
+        return merged
+    sides = [s for s in (a, b) if isinstance(s, dict) and s.get("solution") == merged.get("solution")]
+
+    def kept(key, n, item):
+        if "annotation" not in item:
+            return item
+        words = clue_text(item) or clue_text(merged)
+        held = any(x.get("annotation") == item["annotation"] and (clue_text(x) or clue_text(s)) == words
+                   for s in sides for x in (s.get(key) or [])[n:n + 1])
+        return {k: v for k, v in item.items() if k != ("annotationWithheld" if held else "annotation")}
+    return {**merged, **{key: [kept(key, n, x) for n, x in enumerate(merged[key])] for key in FURTHER if merged.get(key)}}
+
+
+def _own_for_clue(merged, a, b):
     """`merged` without its annotation unless a side holding that annotation
     holds the merged clue's words and answer (`solution`) too: one side
     re-reading a clue, or settling its answer, and the other annotating the old

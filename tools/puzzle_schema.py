@@ -34,8 +34,6 @@ import sys
 import time
 from pathlib import Path
 
-import groups
-
 TOOLS = Path(__file__).resolve().parent
 SCHEMA_PATH = TOOLS / "data" / "puzzle.schema.json"
 SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -351,12 +349,15 @@ def annotations(puzzle):
             if isinstance(item, dict) and isinstance(item.get("annotation"), dict):
                 held = {**{x: v for x, v in e.items() if x not in ("alsoLeads", "annotation")}, **item}
                 yield f"$.entries[{i}].alsoLeads[{k}].annotation", held, item["annotation"]
+        if e.get("alsoClued"):
+            import groups  # here: the merge driver takes this module by itself (tools/json_merge.py)
         at = len(e.get("alsoLeads") or [])
         for k, item in enumerate(e.get("alsoClued") or []):
             if isinstance(item, dict) and isinstance(item.get("annotation"), dict):
                 yield f"$.entries[{i}].alsoClued[{k}].annotation", groups.item_entry(e, at + k), item["annotation"]
     for k, item in enumerate(puzzle.get("offGrid") or []):
         if isinstance(item, dict) and item.get("alsoAnswers"):
+            import groups
             for n, more in enumerate([item, *item["alsoAnswers"]]):
                 if isinstance(more, dict) and isinstance(more.get("annotation"), dict):
                     yield (f"$.offGrid[{k}]" + (f".alsoAnswers[{n - 1}]" if n else "") + ".annotation",

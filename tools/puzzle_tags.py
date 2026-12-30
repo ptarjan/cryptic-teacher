@@ -551,7 +551,7 @@ def tags(puzzle):
         "grouped-clues": has_clue_headings(puzzle),
         "code-square": any(f["kind"] == "code" for f in puzzle.get("figures") or ()),
         "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
-        "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
+        "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
         # but for one with an empty diagram, whose answers run across and down, and one whose answers are a letter each.
