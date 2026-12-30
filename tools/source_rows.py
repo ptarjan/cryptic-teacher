@@ -596,6 +596,27 @@ def alphabet_titled(puzzle):
     return said[1].lower()
 
 
+#: The letters of a Greek word that ours write with two, and a clue that names the letters of its answer: "\u03c4\u03b5\u03bc\u03b1\u03c7\u03bf-\u03b2\u03bb\u03b1\u03c3\u03c4\u03bf\u03c5 (anagram)."
+_TWO_OF_OURS = re.compile("[\u0398\u03a6\u03a7\u03a8]")
+_BARE_ANAGRAM = re.compile(r"([^()]+)\(anag(?:ram|\.)?\)\W*")
+
+
+def alphabet_clued(puzzle):
+    """The `alphabet` that a clue proves its Listener is answered in, or None (Listener 274, whose title is "Latin"): an anagram
+    of Greek words and nothing else, with as many letters as its light has squares, when in our letters it has more of them
+    (\u03c7 is CH). An answer filed in A-Z, or a flag that says what a square holds, speaks against it as in alphabet_titled."""
+    p = puzzle or {}
+    if IN_OUR_LETTERS.search(p.get("preamble") or "") or any(p.get(key) for key in ("numeric", "digits", "symbols", "lettersAsNumbers", "respelt")) \
+            or any(re.search("[A-Z]", e.get("solution") or "") for e in p.get("entries") or []):
+        return None
+    for e in p.get("entries") or []:
+        said = _BARE_ANAGRAM.fullmatch(((e.get("clue") or {}).get("text") or "").strip())
+        letters = held_letters({"alphabet": "greek"}, said[1]) if said and not re.search("[A-Za-z]", said[1]) else ""
+        if letters and len(letters) == e.get("length") and not e.get("group") and _TWO_OF_OURS.search(letters):
+            return "greek"
+    return None
+
+
 def mixed_alphabet(puzzle):
     """The regex class of the letters `puzzle`'s squares hold beside A-Z where some of its answers are in another alphabet
     (`alphabet`: {"some": "russian", ...}, Listener 3126), or None."""

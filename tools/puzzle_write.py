@@ -42,7 +42,7 @@ from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
     clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
-    alphabet_titled, numbers_stated, source_clue)
+    alphabet_clued, alphabet_titled, numbers_stated, source_clue)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -231,8 +231,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # its preamble is on it, whichever reader filed it, and no hint run gets it.
     if series_meta.of(puzzle) == "listener" and (number_clues(puzzle) or numbers_stated(puzzle)):
         puzzle["numeric"] = True
-    # So with one whose title is the language it is answered in ("Greek").
-    if series_meta.of(puzzle) == "listener" and "alphabet" not in puzzle and (named := alphabet_titled(puzzle)):
+    # So with one whose title is the language it is answered in ("Greek"), or one of whose clues proves it.
+    if series_meta.of(puzzle) == "listener" and "alphabet" not in puzzle and (named := alphabet_titled(puzzle) or alphabet_clued(puzzle)):
         puzzle["alphabet"] = named
     # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
     # changed one is read again (tools/read_preamble.py).

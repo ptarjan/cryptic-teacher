@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The alphabet a clue's anagram proves (source_rows.alphabet_clued, through puzzle_write.prepared and
+    # puzzle_integrity.check_alphabet): asked only of a Listener with a bare anagram of Greek words, which the writer files
+    # with the key the check asks for. So no read or join changes. The keys named are those of master before the edits.
+    "01d82833a1578330": "ba9a41ee19b93273",  # the readKey: laptop_ocr.read_key, warm_first
+    "8ce2cda320409b2c": "07f8afa3ddd4e743",  # file_gale_listener's join_key
     # The paths of bending lines and rows worked out from traced ones (open_grid, through puzzle_integrity and
     # apply_solution), and squares of 00 to 99 (square_values): asked only of a puzzle with openGrid or squaresHold, which
     # only typed pages file. A preamble that names a grid's size (boilerplate.OPENING) was dropped as clue scraps and is now

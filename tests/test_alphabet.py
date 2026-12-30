@@ -60,6 +60,15 @@ for title, preamble, answer, want in (
     same(f"the alphabet of {title}, {preamble or 'no preamble'}, {answer}", source_rows.alphabet_titled(page), want)
     same(f"  and the check asks for it: {title}, {answer}", (flags(**page), flags(**page, **({"alphabet": want} if want else {}))), (int(bool(want)), 0))
 same("a view has the title in its name", source_rows.alphabet_titled({"name": "Listener crossword No 100: Greek"}), "greek")
+# Listener 274, titled "Latin": an anagram of 13 Greek letters for 13 squares, which are 14 in ours.
+ANAGRAM = "\u03c4\u03b5\u03bc\u03b1\u03c7\u03bf-\u03b2\u03bb\u03b1\u03c3\u03c4\u03bf\u03c5 (anagram)."
+for what, clue, length, more, want in (
+        ("an anagram of as many Greek letters", ANAGRAM, 13, {}, "greek"), ("one with as many of ours", ANAGRAM, 14, {}, None),
+        ("letters that are as many in ours", "\u03bd\u03b9\u03ba\u03b1 (anagram)", 4, {}, None), ("words beside it", f"An agent, {ANAGRAM}", 13, {}, None),
+        ("no anagram said", ANAGRAM.partition(" ")[0], 13, {}, None), ("an answer filed in ours", ANAGRAM, 13, {"solution": "ABCDEFGHIJKLM"}, None)):
+    page = {"id": "listener-99999", "title": "Latin", "entries": [{**LIGHT, "length": length, "clue": {"text": clue}, **more}]}
+    same(f"an alphabet a clue proves: {what}", source_rows.alphabet_clued(page), want)
+    same(f"  and the check asks for it: {what}", (flags(**page), flags(**page, **({"alphabet": want} if want else {}))), (int(bool(want)), 0))
 same("another series is not asked", flags(id="azed-9", title="Greek"), 0)
 ran = {**GREEK, "solutions": {"origin": "model", "model": "opus"}, "entries": [{**LIGHT, "solution": "ΝΑΙ"}]}
 same("a run's answers come with their alphabet",
