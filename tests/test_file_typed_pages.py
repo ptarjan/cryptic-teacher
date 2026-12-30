@@ -4113,29 +4113,29 @@ def test_a_message_diagonal_explains_its_end_numbers():
     assert typed.marker_numbers(said.replace("carry a message", "are easy"), at) == set()
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
-
-
-def test_the_one_list_grid_takes_counts_the_preamble_says_are_off(monkeypatch):
+def test_the_one_list_grid_takes_counts_the_preamble_says_are_off():
     import file_gale_listener as fgl
     rows = ["...", ".#.", "..."]
     preamble = "One letter is omitted from every answer before entry."
     clues = {n: {"clue": f"clue {n}", "enum": "4"} for n in ("1", "1b", "2", "3")}
     reader = {"clues": clues, "preamble": preamble}
     reading = {"id": "listener-1", "number": 1, "clues": {}}
-    monkeypatch.setattr(typed, "one_list", lambda rows, keys: (
-        dict(zip(keys, ("1-across", "1-down", "2-down", "3-across"))), None))
-    monkeypatch.setattr(fgl, "build", lambda reading, rows: {"entries": [], "clues": reading["clues"]})
+    lights = ("1-across", "1-down", "2-down", "3-across")
 
     def filed(rule):
         row = rule and {"across": {rule}, "down": {-1}, "changed": None}
-        monkeypatch.setattr(source_rows, "counts_altered", lambda pid, said: row)
-        return typed.grid_puzzle(fgl, dict(reading), {"a": reader, "b": reader}, {"a": (rows, None), "b": (rows, None)})
+        with mock.patch.object(typed, "one_list", lambda rows, keys: (dict(zip(keys, lights)), None)), \
+                mock.patch.object(fgl, "build", lambda reading, rows: {"entries": [], "clues": reading["clues"]}), \
+                mock.patch.object(source_rows, "counts_altered", lambda pid, said: row):
+            return typed.grid_puzzle(fgl, dict(reading), {"a": reader, "b": reader}, {"a": (rows, None), "b": (rows, None)})
     assert "the count does not fit" in filed(None)[1]
     assert "preamble's rule" in filed(-2)[1]
     puzzle, why = filed(-1)
-    assert why is None and puzzle["clueGroups"] == [{"lights": ["1-across", "1-down", "2-down", "3-across"]}]
+    assert why is None and puzzle["clueGroups"] == [{"lights": list(lights)}]
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))
