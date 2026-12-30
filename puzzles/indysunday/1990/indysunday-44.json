@@ -15,8 +15,45 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "reopened": {
+   "10-across": "IDLE",
+   "24-down": "WEST"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "FLANDERS",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "GETOUT",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "EDGE",
+    "sure": 40,
+    "flag": true
+   },
+   "24-down": {
+    "answer": "WEST",
+    "sure": 35,
+    "flag": true
+   },
+   "26-across": {
+    "answer": "DEPOSITS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +66,58 @@
    "clue": {
     "text": "Wind has whirled around about town",
     "enumeration": "8"
+   },
+   "solution": "SANDWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 17,
+       "note": "around says that one part of the wordplay surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "whirled",
+         "at": 9,
+         "note": "things that have whirled have been spun about, so the letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wind has",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "about",
+       "at": 24,
+       "gives": "C",
+       "note": "C is short for circa, a Latin word for about, used with dates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gale has been blowing through the streets of a town.",
+     "walkthrough": "'around about' reads as one phrase meaning roughly; it has to be split, each word doing its own job.",
+     "definitionFit": "This is an old port in Kent, in the south-east corner of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -41,6 +130,12 @@
    "length": 4,
    "clue": {
     "text": "10 across Wrongly lie on bed — one's this?"
+   },
+   "solution": "BONE",
+   "annotationWithheld": {
+    "why": "Clue as held: '10 across Wrongly lie on bed - one's this?' 2 down and 10 across are one linked answer, BONE IDLE (anagram of LIE ON BED), but the puzzle file has no group joining them and the clue still prints its '10 across' label. It needs the two lights linked.",
+    "clue": "10 across Wrongly lie on bed — one's this?",
+    "answer": "BONE"
    }
   },
   {
@@ -54,6 +149,49 @@
    "clue": {
     "text": "Centre with emotional connotations — that gets hot!",
     "enumeration": "6"
+   },
+   "solution": "HEARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Centre with emotional connotations — that gets hot!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that gets",
+       "at": 37,
+       "note": "getting something means acquiring it, so a further piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Centre with emotional connotations",
+       "at": 0,
+       "gives": "HEART",
+       "note": "the heart is the middle of a thing and also the supposed seat of the feelings"
+      },
+      {
+       "words": "hot",
+       "at": 47,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on a tap"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A place full of feeling is warming up.",
+     "walkthrough": "The whole clue does double duty, as the wordplay and as a description of the answer.",
+     "definitionFit": "The fireside is the traditional focus of family life, a spot full of feeling, and it is where the fire burns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Centre"
+    }
    }
   },
   {
@@ -67,6 +205,30 @@
    "clue": {
     "text": "Entertainer in what was an area of heavy fighting",
     "enumeration": "8"
+   },
+   "solution": "FLANDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entertainer",
+      "at": 0,
+      "meaning": "Michael, half of a British comic song duo with Donald Swann, who sang 'The Hippopotamus'"
+     },
+     {
+      "text": "what was an area of heavy fighting",
+      "at": 15,
+      "meaning": "a region of Belgium where many battles of the First World War were fought"
+     }
+    ],
+    "explanation": {
+     "surface": "A performer goes to a former war zone to put on a show.",
+     "walkthrough": "The entertainer is a surname: think of the British duo who sang about a hippopotamus and 'Mud, glorious mud'.",
+     "definitionFit": "Michael was the bearded half of a comic song duo with Donald Swann, and the Belgian region held the Ypres battlefields of the First World War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Entertainer"
+    }
    }
   },
   {
@@ -80,6 +242,39 @@
    "clue": {
     "text": "Northern town where see all the poor in distress",
     "enumeration": "10"
+   },
+   "solution": "HARTLEPOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in distress",
+       "at": 37,
+       "note": "being in distress means being upset, so the letters are disturbed from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "all the poor",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deprived place in the north has its needy people suffering.",
+     "definitionFit": "This is a port in County Durham, on the north-east coast of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -99,6 +294,30 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GETOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrange to return to the pavilion",
+      "at": 0,
+      "meaning": "in cricket, a batter who is dismissed walks back to the pavilion, the players' building"
+     },
+     {
+      "text": "escape from difficulty",
+      "at": 38,
+      "meaning": "a noun here: a way of avoiding an awkward situation"
+     }
+    ],
+    "explanation": {
+     "surface": "A walker plans to go back to a building and avoid trouble.",
+     "walkthrough": "The pavilion is the building at a cricket ground where the players change and wait, and a batter goes back there when the innings is over.",
+     "definitionFit": "To be dismissed at cricket sends a batter back to the pavilion, and as a noun it is a means of dodging an awkward situation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pavilion"
+    }
    }
   },
   {
@@ -112,6 +331,60 @@
    "clue": {
     "text": "Lady Elizabeth holds another woman back",
     "enumeration": "8"
+   },
+   "solution": "BARONESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 15,
+       "note": "holding something means having it in one's grasp, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elizabeth",
+       "at": 5,
+       "gives": "BESS",
+       "note": "Bess is a short form of the name Elizabeth, as in Good Queen Bess"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 35,
+         "note": "back means in the backward direction, so a piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "another woman",
+         "at": 21,
+         "gives": "NORA",
+         "note": "Nora is a woman's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A titled woman restrains another woman.",
+     "walkthrough": "'Lady Elizabeth' looks like one person's title and name, but the two words must be separated.",
+     "definitionFit": "A female peer, or a peer's wife, is addressed by the title Lady."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lady"
+    }
    }
   },
   {
@@ -125,6 +398,57 @@
    "clue": {
     "text": "Boy catching a modern miss must be a very strong chap!",
     "enumeration": "6"
+   },
+   "solution": "SAMSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a very strong chap!",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "catching",
+       "at": 4,
+       "note": "catching something means closing round it, so one piece takes others inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "SON",
+       "note": "a son is a male child"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "words": "modern miss",
+         "at": 15,
+         "gives": "MS",
+         "note": "Ms is the modern title for a woman, used without saying whether she is married"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad who can hold a present-day girl in his arms must be powerful.",
+     "walkthrough": "'Modern miss' is not a young woman herself but the title she might put before her name.",
+     "definitionFit": "In the Bible he is the hero whose great strength lay in his uncut hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miss"
+    }
    }
   },
   {
@@ -138,6 +462,43 @@
    "clue": {
     "text": "What songs sound like with US conductor",
     "enumeration": "6"
+   },
+   "solution": "LEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US conductor",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LEADER",
+     "indicators": [
+      {
+       "text": "sound like",
+       "at": 11,
+       "note": "what something sounds like is how it is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "songs",
+       "at": 5,
+       "gives": "LIEDER",
+       "note": "lieder are German art songs, such as those by Schubert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It asks how singing comes across under an American maestro.",
+     "walkthrough": "The songs are German ones. The 'US' matters, because British usage gives this title to the principal first violin instead.",
+     "definitionFit": "In American usage this is the person who directs an orchestra or band, as well as a word for anyone in charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conductor"
+    }
    }
   },
   {
@@ -163,6 +524,54 @@
    "clue": {
     "text": "One country showing spirit at the outset and thinking things over",
     "enumeration": "10"
+   },
+   "solution": "RUMINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thinking things over",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the outset",
+       "at": 27,
+       "note": "at the outset means at the start, so one piece goes ahead of the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spirit",
+       "at": 20,
+       "gives": "RUM",
+       "note": "rum is a spirit distilled from sugar cane"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "country",
+       "at": 4,
+       "gives": "NATION",
+       "note": "a nation is a country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A state is spirited to begin with, and then reflects.",
+     "walkthrough": "'One country' reads as a single phrase, but each word gives its own piece, and the spirit is a drink rather than a mood.",
+     "definitionFit": "Chewing something over in the mind is a figure of speech taken from cows chewing the cud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -176,6 +585,40 @@
    "clue": {
     "text": "Chris's child produces trashy work",
     "enumeration": "6"
+   },
+   "solution": "KITSCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trashy work",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Chris's",
+       "at": 0,
+       "gives": "KITS",
+       "note": "Kit is, like Chris, a short form of Christopher, and the possessive S comes with it"
+      },
+      {
+       "words": "child",
+       "at": 8,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young artist, the offspring of Chris, turns out rubbish.",
+     "walkthrough": "Chris and Kit are both short for Christopher, so one pet name stands in for the other.",
+     "definitionFit": "This is art or design that is tasteless, sentimental or tacky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "child"
+    }
    }
   },
   {
@@ -195,6 +638,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHOOTAHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make rapid progress",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fire",
+       "at": 0,
+       "gives": "SHOOT",
+       "note": "to fire a gun is to shoot"
+      },
+      {
+       "words": "a",
+       "at": 5
+      },
+      {
+       "words": "prominent teacher",
+       "at": 7,
+       "gives": "HEAD",
+       "note": "a head is the teacher in charge of a school"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known teacher is sacked so that things can move faster.",
+     "walkthrough": "'Fire' suggests giving the teacher the sack, but it is a matter of guns.",
+     "definitionFit": "To surge past the others is to advance very quickly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fire"
+    }
    }
   },
   {
@@ -208,6 +690,68 @@
    "clue": {
     "text": "Work produced by a potter thrown round centre of wheel",
     "enumeration": "8"
+   },
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 33,
+       "note": "round says that one part of the wordplay encircles another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "thrown",
+         "at": 26,
+         "note": "things that are thrown land anywhere, so the letters end up in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a potter",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 39,
+         "note": "the centre of a word is its middle letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wheel",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman shapes clay on a spinning wheel.",
+     "walkthrough": "'Thrown' is the proper word for shaping a pot on a wheel, so the whole clue looks like the scene in a pottery.",
+     "definitionFit": "It is a light musical stage piece, such as those of Gilbert and Sullivan, and a composer's piece is a work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thrown"
+    }
    }
   },
   {
@@ -221,6 +765,13 @@
    "clue": {
     "text": "Ring, gold, found in the 16 grass? Wonderful!",
     "enumeration": "6"
+   },
+   "solution": "HOORAY",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Ring, gold, found in the 16 grass? Wonderful!' O + OR in HAY gives HOORAY, but 'the 16' has no job: 16 down is ADELAIDE, which does not lead to HAY, so '16' may be an OCR misread of another word. It needs reading off the page.",
+    "clue": "Ring, gold, found in the 16 grass? Wonderful!",
+    "answer": "HOORAY",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -234,6 +785,57 @@
    "clue": {
     "text": "City located to have a river going round it",
     "enumeration": "8"
+   },
+   "solution": "ADELAIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "going round it",
+         "at": 29,
+         "note": "going round something means surrounding it, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 23,
+         "gives": "DEE",
+         "note": "the Dee is a river, one in Wales and another in Scotland"
+        },
+        {
+         "words": "located",
+         "at": 5,
+         "gives": "LAID",
+         "note": "laid means placed or put in position"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town has been sited where a river loops about it.",
+     "walkthrough": "The surface describes a place on a river bend, but the river surrounds a word for 'located', not the city itself.",
+     "definitionFit": "It is the capital of South Australia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "located"
+    }
    }
   },
   {
@@ -247,6 +849,39 @@
    "clue": {
     "text": "Armed guard hidden in noble's cortege",
     "enumeration": "6"
+   },
+   "solution": "ESCORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Armed guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden in",
+       "at": 12,
+       "note": "hidden in says the letters are concealed within the words themselves, running across the gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "noble's cortege",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman is concealed in an aristocrat's funeral procession.",
+     "definitionFit": "Such a group travels with a person or a convoy to protect them, often carrying weapons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
    }
   },
   {
@@ -260,6 +895,41 @@
    "clue": {
     "text": "Casual worker rolling up after time? It's the pattern",
     "enumeration": "8"
+   },
+   "solution": "TEMPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the pattern",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Casual worker",
+       "at": 0,
+       "gives": "TEMP",
+       "note": "a temp is someone employed for a short while"
+      },
+      {
+       "words": "rolling up after time",
+       "at": 14,
+       "gives": "LATE",
+       "note": "rolling up is slang for arriving, and to arrive after the set time is to be late"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unreliable temporary employee is never punctual, as usual.",
+     "walkthrough": "'Rolling up' may look like a sign to reverse something, but here it is only slang for turning up.",
+     "definitionFit": "It is a shape or guide used for making copies, as a pattern is in dressmaking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pattern"
+    }
    }
   },
   {
@@ -273,6 +943,36 @@
    "clue": {
     "text": "In a trap? If I manage to lose weight, you'll see pounds!",
     "enumeration": "6"
+   },
+   "solution": "MESHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a trap?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ME SHED",
+     "parts": [
+      {
+       "words": "If I manage to lose weight, you'll see pounds",
+       "at": 11,
+       "note": "a slimmer who succeeds could tell you what you will see happen to the pounds: they are cast off by the speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who feels stuck promises that a diet will show results.",
+     "walkthrough": "The pounds are weight, not money. Finish the sentence 'you'll see ...' from the slimmer's point of view, with pounds as its last word.",
+     "definitionFit": "A creature caught in a net is entangled in it, so it is trapped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pounds"
+    }
    }
   },
   {
@@ -286,6 +986,48 @@
    "clue": {
     "text": "Curtain with little hole needing fastener to hold it together",
     "enumeration": "8"
+   },
+   "solution": "PORTIERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Curtain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 25,
+       "note": "a thing that needs something has a gap to be filled, so one piece takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "little hole",
+       "at": 13,
+       "gives": "PORE",
+       "note": "a pore is a tiny opening, as in the skin"
+      },
+      {
+       "words": "fastener to hold it together",
+       "at": 33,
+       "gives": "TIER",
+       "note": "a tier is a person or thing that ties"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drape with a small tear wants a pin to close it up.",
+     "walkthrough": "The fastener is one that ties, a word spelt just like the one for a row or level.",
+     "definitionFit": "It is a curtain hung over a door or doorway, from the French word for door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fastener"
+    }
    }
   },
   {
@@ -299,6 +1041,61 @@
    "clue": {
     "text": "After work I brewed tea a sort of drug",
     "enumeration": "6"
+   },
+   "solution": "OPIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of drug",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that the pieces which follow come later than the first one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 6,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "I",
+       "at": 11
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "brewed",
+         "at": 13,
+         "note": "something brewed has been stirred and changed, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets home from the job and makes a hot drink with a kick.",
+     "definitionFit": "Drugs such as morphine and codeine, which come from the poppy, are of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brewed"
+    }
    }
   },
   {
@@ -312,6 +1109,56 @@
    "clue": {
     "text": "Only fellow losing heart becomes serious",
     "enumeration": "6"
+   },
+   "solution": "SOLEMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serious",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "sole means only, as in the sole survivor"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing heart",
+         "at": 12,
+         "note": "the heart of a word is its middle, so losing heart takes the middle letter out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fellow",
+         "at": 5,
+         "gives": "MAN",
+         "note": "a man is a fellow"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lonely chap grows despondent and stops smiling.",
+     "walkthrough": "'Only fellow' looks like a description of one lonely man, but each word gives its own piece.",
+     "definitionFit": "A grave, unsmiling person or occasion is described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -325,6 +1172,51 @@
    "clue": {
     "text": "Be economical with waste material (a bit of environmentalism\")",
     "enumeration": "6"
+   },
+   "solution": "SCRAPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be economical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "waste material",
+       "at": 19,
+       "gives": "SCRAP",
+       "note": "scrap is discarded material, such as old metal"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 35,
+         "note": "a bit of a word is a small part of it, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "environmentalism",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Green-minded advice tells people to save on rubbish.",
+     "walkthrough": "'Be economical with' runs on smoothly, but the definition stops before 'with', which only joins it to the wordplay.",
+     "definitionFit": "To be very thrifty is to pinch and save, as in the phrase 'scrimp and ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "economical"
+    }
    }
   },
   {
@@ -338,6 +1230,57 @@
    "clue": {
     "text": "Domestic appliance -one with it, the woman, was enthralled!",
     "enumeration": "10"
+   },
+   "solution": "DISHWASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Domestic appliance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enthralled",
+       "at": 48,
+       "note": "to enthral once meant to hold captive, so one piece is held by the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one with it",
+         "at": 20,
+         "gives": "DISH",
+         "note": "'it' is old slang for sex appeal, and a dish is an attractive person"
+        },
+        {
+         "words": "the woman",
+         "at": 33,
+         "gives": "HER",
+         "note": "her is a pronoun for the woman"
+        }
+       ]
+      },
+      {
+       "words": "was",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A housewife is captivated by a kitchen gadget.",
+     "walkthrough": "'It' is not the appliance: it is the old slang for sex appeal, as in 'It girl'.",
+     "definitionFit": "It is a kitchen machine that cleans plates and cutlery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -350,6 +1293,12 @@
    "length": 4,
    "clue": {
     "text": "24 down The legendary US recipe for stew?"
+   },
+   "solution": "WILD",
+   "annotationWithheld": {
+    "why": "Clue as held: '24 down The legendary US recipe for stew?' 24 across and 24 down are one linked answer, WILD WEST (a recipe for 'stew'), but the puzzle file has no group joining them and the clue still prints its '24 down' label. It needs the two lights linked.",
+    "clue": "24 down The legendary US recipe for stew?",
+    "answer": "WILD"
    }
   },
   {
@@ -375,6 +1324,13 @@
    "clue": {
     "text": "Piece of rope used for ron by sea?",
     "enumeration": "6"
+   },
+   "solution": "STRAND",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Piece of rope used for ron by sea?' STRAND fits as a piece of rope and as a beach, but 'ron' is garbled and may be 'fun' or 'run', which changes the second definition. It needs reading off the page.",
+    "clue": "Piece of rope used for ron by sea?",
+    "answer": "STRAND",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -388,6 +1344,35 @@
    "clue": {
     "text": "Those losing them may not have got cross often enough",
     "enumeration": "8"
+   },
+   "solution": "DEPOSITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those losing them may not have got cross often enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those losing them may not have got cross often enough",
+       "at": 0,
+       "note": "the cross is the mark a voter makes on a ballot paper, and those losing are parliamentary candidates with too few of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who fail to get angry regularly end up missing something.",
+     "walkthrough": "In British elections a candidate pays a sum of money to stand, and forfeits it if too small a share of the voters choose them.",
+     "definitionFit": "Candidates in British elections forfeit this money when too few voters put a cross by their names."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   }
  ]
