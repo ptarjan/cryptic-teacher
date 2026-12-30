@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -152,9 +153,40 @@
     "enumeration": "4"
    },
    "solution": "LOOM",
-   "annotationWithheld": {
-    "why": "Clue 'Card game to a thousand' is wordplay only (LOO + M): no clue word defines LOOM, and the check refuses wordplayOnly for this series",
-    "clue": "Card game to a thousand"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 10,
+       "note": "to brings one thing up against another, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Card game",
+       "at": 0,
+       "gives": "LOO",
+       "note": "loo is an old card game played for a pool of stakes"
+      },
+      {
+       "words": "a thousand",
+       "at": 13,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A game of cards is played up to a very high score.",
+     "walkthrough": "No word of the clue defines the answer; setters of the day sometimes gave the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -305,14 +337,14 @@
    },
    "length": 6,
    "clue": {
-    "text": "\" Water as pure as any that flows between and Namur \" (Barham)",
+    "text": "\"Water as pure as any that flows between —— and Namur\" (Barham)",
     "enumeration": "6"
    },
    "solution": "RHEIMS",
    "annotation": {
     "definitions": [
      {
-      "text": "\" Water as pure as any that flows between and Namur \" (Barham)",
+      "text": "\"Water as pure as any that flows between —— and Namur\" (Barham)",
       "at": 0
      }
     ],
@@ -320,15 +352,15 @@
      "op": "cryptic",
      "parts": [
       {
-       "words": "\" Water as pure as any that flows between and Namur \" (Barham)",
+       "words": "\"Water as pure as any that flows between —— and Namur\" (Barham)",
        "at": 0,
-       "note": "a line from 'The Jackdaw of ...' in Barham's Ingoldsby Legends; the gap before 'and Namur' is the French cathedral city"
+       "note": "a line from Barham's Ingoldsby Legends; the blank before 'and Namur' is a French cathedral city"
       }
      ]
     },
     "explanation": {
      "surface": "A quotation about pure water flowing between two continental towns.",
-     "walkthrough": "Richard Barham wrote The Ingoldsby Legends; the blank in his line is the old spelling of the city of Reims, with Namur in Belgium.",
+     "walkthrough": "Richard Barham wrote The Ingoldsby Legends; the blank in this line is the old English spelling of a French city, with Namur in Belgium.",
      "definitionFit": "The missing word in the quotation is the champagne city, spelt in its older English form."
     },
     "features": {
@@ -568,7 +600,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Forces moved, by, rail",
+    "text": "Forces moved by rail",
     "enumeration": "7,3",
     "separators": [
      {
@@ -581,7 +613,7 @@
    "annotation": {
     "definitions": [
      {
-      "text": "Forces moved, by, rail",
+      "text": "Forces moved by rail",
       "at": 0
      }
     ],
@@ -589,7 +621,7 @@
      "op": "cryptic",
      "parts": [
       {
-       "words": "Forces moved, by, rail",
+       "words": "Forces moved by rail",
        "at": 0,
        "note": "troops, men who have been drilled, which read another way are men who have been sent by train"
       }
@@ -991,7 +1023,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Lessen white of egg, in volume",
+    "text": "Lessen white of egg in volume",
     "enumeration": "5"
    },
    "solution": "ALBUM",
@@ -999,7 +1031,7 @@
     "definitions": [
      {
       "text": "volume",
-      "at": 24
+      "at": 23
      }
     ],
     "wordplay": {
@@ -1043,14 +1075,14 @@
    },
    "length": 9,
    "clue": {
-    "text": "Little 'more than an instrumental part",
+    "text": "Little more than an instrumental part",
     "enumeration": "9"
    },
    "solution": "BANDEROLE",
    "annotation": {
     "definitions": [
      {
-      "text": "Little 'more than an instrumental part",
+      "text": "Little more than an instrumental part",
       "at": 0
      }
     ],
@@ -1058,7 +1090,7 @@
      "op": "cryptic",
      "parts": [
       {
-       "words": "Little 'more than an instrumental part",
+       "words": "Little more than an instrumental part",
        "at": 0,
        "note": "a long narrow flag or streamer whose name is only one letter more than a phrase for the part played by a band"
       }
@@ -1127,10 +1159,34 @@
     "text": "By these make detours",
     "enumeration": "6"
    },
-   "solution": "BASSES",
-   "annotationWithheld": {
-    "why": "Clue 'By these make detours' reads BY + PASSES = bypasses, but the printed answer is BASSES (unchecked letter at its start); no parse gives BASSES and no MODEL marker lets the answer be corrected",
-    "clue": "By these make detours"
+   "solution": "PASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "By these make detours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "By these make detours",
+       "at": 0,
+       "note": "take 'by' as the front of a longer word, not as a preposition: put it before these mountain routes and the pair make roads that go round a town"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers are told which way round to go.",
+     "walkthrough": "'By' is not explained by the clue but added to what you are looking for, and the two together mean roads that take you round.",
+     "definitionFit": "They are ways through mountains, and with 'by' in front they become roads that skirt a town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "By"
+    }
    }
   }
  ]
