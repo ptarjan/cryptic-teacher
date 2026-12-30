@@ -69,7 +69,19 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-29",
-  "check": "50 entries, 115 crossings, 0 conflicts"
+  "check": "50 entries, 115 crossings, 0 conflicts",
+  "looked": {
+   "25-across": {
+    "answer": "WHOLESOME",
+    "sure": 88,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "PUREAND",
+    "sure": 35,
+    "flag": true
+   }
+  }
  },
  "annotatedBy": [
   "claude-opus-5-6"
@@ -968,11 +980,14 @@
     "enumeration": "9"
    },
    "solution": "WHOLESOME",
-   "annotationWithheld": {
-    "why": "The paper prints only \"See preamble\": a pointer, with no definition or wordplay of its own; the answer completes the quotation spelt by the spare letters.",
-    "clue": "See preamble",
-    "answer": "WHOLESOME",
-    "recheck": "a clue that only points at the preamble needs no definition and no wordplay now"
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "The preamble makes this the closing word of the quotation and half of the broad definition of the unclued entries; it means healthy, decent and morally sound."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -2393,11 +2408,14 @@
     "text": "See preamble (7, two words)"
    },
    "solution": "PUREAND",
-   "annotationWithheld": {
-    "why": "The paper prints only \"See preamble\": a pointer, with no definition or wordplay of its own; the answer completes the quotation spelt by the spare letters.",
-    "clue": "See preamble (7, two words)",
-    "answer": "PUREAND",
-    "recheck": "a clue that only points at the preamble needs no definition and no wordplay now"
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "definitionFit": "The preamble uses these two words, an adjective for unmixed or clean plus a conjunction, to continue the quotation and open the broad definition of the unclued entries."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
