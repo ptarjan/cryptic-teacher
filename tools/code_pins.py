@@ -388,6 +388,6 @@ STANDS = {
     # puzzle_integrity.check_numeric), and such a puzzle's counts may be its clued words' (words_counted). The writer sets the
     # flag before the check asks for it, so nothing read or joined is refused or changed; the filed Listeners it holds of have
     # it. The keys named are those of master before the edit.
-    "e96fea379f8e3e04": "ea8ce97bd1d931ab",  # the readKey: laptop_ocr.read_key, warm_first
-    "7b36f755de3601be": "db6cd6847f1536ab",  # file_gale_listener's join_key
+    "d32c59bee59da598": "c0bfad24322faf5e",  # the readKey: laptop_ocr.read_key, warm_first
+    "f9d4c529c790c11e": "15a497beefa1ebac",  # file_gale_listener's join_key
 }
