@@ -361,4 +361,9 @@ STANDS = {
     # by themselves. The keys named are those the results stand under, as in the pins above.
     "dc95941570a84891": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
     "84402f1faf4796fc": "ae84a17fb16d403a",  # file_gale_listener's join_key
+    # Clues with letters the print lost (`clue.damaged`, damaged_print), `drawn` lines beside the grid, a label across both clue
+    # columns and a label that opens with a short word: asked of a puzzle with those keys or that mark, which only typed pages
+    # file. So no read or join changes. The keys named are those of master before the edit.
+    "5258d339098e8bfd": "22ffa50c36ff30d3",  # the readKey: laptop_ocr.read_key, warm_first
+    "843223c69e3de8a2": "3777833bab6014b5",  # file_gale_listener's join_key
 }
