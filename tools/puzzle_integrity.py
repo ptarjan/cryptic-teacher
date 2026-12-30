@@ -1851,6 +1851,8 @@ def named_faults(puzzle, items):
         said = re.findall(r"(?<![\d-])\d+", re.sub(r"[\u2013\u2014]", "-", item.get("label") or ""))
         if said != [str(by_id[lid]["number"]) for lid in lights]:
             out.append(f"{name}: its label does not name its lights {', '.join(lights)}")
+        out += [f"{lid}: names {name}, whose label is of other lights" for lid, e in by_id.items()
+                if k in ((e.get("clue") or {}).get("lines") or ()) and lid not in lights]
         out += [f"{lid}: {name} names it, and it has neither that line nor a clue of its own" for lid in lights
                 if k not in (by_id[lid]["clue"].get("lines") or ()) and not by_id[lid]["clue"].get("text")]
     return out + [f"{lid}: {n} answers of the lines that name their lights" for lid, n in taken.items() if n > 1]

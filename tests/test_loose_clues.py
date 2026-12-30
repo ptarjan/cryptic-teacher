@@ -65,6 +65,8 @@ def test_a_line_names_its_lights():
     for why, keys in (("its label does not name", {"label": "1 and 3"}), ("no light of the puzzle", {"lights": [["9-down"], ["1-across"]]}),
                       ("`answers` is 3", {"answers": 3}), ("2 answers", {"label": "3 and 3", "lights": [["3-across"], ["3-across"]]})):
         assert why in str(faults(**keys)), (why, faults(**keys))
+    stray = made(lambda p: p["offGrid"][0].update(label="1 and 1", lights=[["1-across"], ["1-across"]]), NAMED)
+    assert "3-across: names" in str(puzzle_integrity.named_faults(stray, stray["offGrid"]))
     assert "TENCAT" not in str(puzzle_integrity.loose_faults(NAMED))
     lines = "\n".join(solve_packet.line_lines(NAMED))
     assert "at 3-across; 1-across" in lines and "is part of the solve" not in lines
