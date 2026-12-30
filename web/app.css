@@ -420,6 +420,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 .board .cell { position: absolute; }
 .board .cell[data-round] { z-index: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--blockfill); }
+/* A number stands inside the outline of a square the paper outlines, not under it. Above the .board rules, which win. */
+.cell.marked .num { top: 4px; left: 5px; }
 .board .cell .num, .board .cell .mark { right: auto; transform: translate(-50%, -50%); line-height: 1; }
 .board .cell .num { left: var(--num-x); top: var(--num-y); }
 .board .cell .mark { left: var(--mark-x); top: var(--mark-y); font-size: calc(var(--cellsize) * .5); }
