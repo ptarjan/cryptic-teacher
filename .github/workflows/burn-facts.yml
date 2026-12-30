@@ -3,9 +3,12 @@
 # cloud, and opens no puzzle file for it. Before it judges, it files the answers the cached blog posts give
 # (tools/file_posts.sh), so that no puzzle waits for home to do that.
 #
-# A run goes on for hours, as its checkout and its index are most of the work: each time master has moved it judges
-# again, and every half hour when it has not, as home goes by no old answers (burn_facts.OLD_S). It asks for the next as
-# it ends; the clock is what starts one when none runs.
+# A run goes on for 50 minutes, as its checkout and its index take longer than a judging (some 4 minutes to 40 seconds):
+# each time master has moved it judges again, and every half hour when it has not, as home goes by no old answers
+# (burn_facts.OLD_S). Every judging is published as it is made, so a run that dies loses the one it was at. The job
+# `next` starts the run after it, also when GitHub lost the runner: on 2026-12-30 one went silent after two hours, the
+# step that would have started the next went with it, and nothing was judged for over three hours. A short
+# limit is also the most a run without its runner should hold up the next. The clock is what starts a run when none runs.
 name: Judge the burn's puzzles
 
 on:
@@ -31,7 +34,9 @@ jobs:
   judge:
     name: judge
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 350
+    timeout-minutes: 75
+    outputs:
+      broke: ${{ steps.broke.outputs.broke }}
     steps:
       # The checkout is cloud-landings.yml's.
       - name: Let the disk writes wait
@@ -94,7 +99,7 @@ jobs:
           python3 tools/build_annotate_prompt.py
           self=.github/workflows/burn-facts.yml
           mine=$(git rev-parse "HEAD:$self") last="" made=0 failed=0
-          while [ "$SECONDS" -lt 18000 ]; do
+          while [ "$SECONDS" -lt 3000 ]; do
             if git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master &&
                { [ "$(git rev-parse origin/master)" != "$last" ] || [ $((SECONDS - made)) -ge 1800 ]; }; then
               git reset -q --hard origin/master
@@ -111,9 +116,24 @@ jobs:
             fi
             sleep 60
           done
-      # The clock drops runs (none began from 09:40 to 13:03 UTC on 12-28, and home read the puzzles itself), so a run
-      # that ends well asks for the next, which waits for this one to end. The clock starts it again after a failure.
+      # A lost runner gets to no further step, so it leaves this unsaid.
+      - name: Say that a step failed
+        id: broke
+        if: failure()
+        run: echo "broke=1" >> "$GITHUB_OUTPUT"
+
+  # The clock drops runs (none began from 09:40 to 13:03 UTC on 12-28, and home read the puzzles itself), so each run asks
+  # for the next, which waits for this one to end. Not after a step that failed, which would fail again at once: the clock
+  # starts that one.
+  next:
+    name: next
+    needs: judge
+    if: ${{ !cancelled() && needs.judge.outputs.broke != '1' }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
       - name: Start the next run
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: gh workflow run burn-facts.yml --ref master

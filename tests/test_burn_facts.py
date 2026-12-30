@@ -2,7 +2,8 @@
 # What a GitHub runner answers of the burn's puzzles (tools/burn_facts.py), and a pick that goes by it:
 #   - an old file, or none, is not gone by, and home reads the puzzles as before;
 #   - a puzzle that master has changed since it was judged is not lent on the old answer;
-#   - a pick by the facts opens no puzzle file and leaves what the launch would refuse.
+#   - a pick by the facts opens no puzzle file and leaves what the launch would refuse;
+#   - the runner's workflow goes on after a lost runner, before its last answers are too old.
 #
 #     python3 tests/test_burn_facts.py
 import contextlib
@@ -10,6 +11,7 @@ import gzip
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,8 @@ import time
 import unittest
 from pathlib import Path
 from unittest import mock
+
+import yaml
 
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS))
@@ -191,6 +195,19 @@ class Facts(unittest.TestCase):
         cut = {"times-1": {"found": {"1-across": "cut"}, "spliced": {}, "texts": {"1-across": "x"}, "ocr": False, "channel": None}}
         with mock.patch.object(puzzle_paths, "find_listed", side_effect=AssertionError("a file is looked for")):
             self.assertEqual(clue_cutoff.gate(["times-1", "times-2"], judged=cut), {"times-1": {"1-across": "cut"}})
+
+    def test_a_lost_runner_is_followed_by_the_next(self):
+        jobs = yaml.safe_load((TOOLS.parent / ".github/workflows/burn-facts.yml").read_text(encoding="utf-8"))["jobs"]
+        judge, after = jobs["judge"], jobs["next"]
+        loop = next(int(m.group(1)) for s in judge["steps"] if (m := re.search(r'"\$SECONDS" -lt (\d+)', s.get("run", ""))))
+        self.assertLessEqual(loop + 20 * 60, judge["timeout-minutes"] * 60)
+        self.assertLess((judge["timeout-minutes"] + after["timeout-minutes"]) * 60, burn_facts.OLD_S)
+        self.assertEqual((after["needs"], after["if"]), ("judge", "${{ !cancelled() && needs.judge.outputs.broke != '1' }}"))
+        self.assertIn("gh workflow run burn-facts.yml", after["steps"][-1]["run"])
+
+    @unittest.skipUnless(Path("/proc/meminfo").exists(), "the runner is Linux")
+    def test_the_commit_says_what_the_runner_has_left(self):
+        self.assertRegex(burn_facts.room(), r"^Free on the runner: \d+ MB of memory, \d+ MB of disk$")
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ import functools
 import gzip
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -198,11 +199,17 @@ def make(path):
     return len(facts)
 
 
+def room():
+    """What this machine has left, for the commit's message: GitHub keeps no log of a runner it lost."""
+    free = next(int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines() if line.startswith("MemAvailable:"))
+    return f"Free on the runner: {free // 1024} MB of memory, {shutil.disk_usage(REPO).free // 2**20} MB of disk"
+
+
 def publish(path):
     """Push `path` as the branch's one commit, which has no parent: only the newest is wanted."""
     blob = _git("hash-object", "-w", str(Path(path).resolve())).strip()
     tree = _git("mktree", data=f"100644 blob {blob}\t{FILE}\n").strip()
-    commit = _git("commit-tree", tree, "-m", "What the hint burn asks of each puzzle").strip()
+    commit = _git("commit-tree", tree, "-m", "What the hint burn asks of each puzzle", "-m", room()).strip()
     _git("push", "-q", "--no-verify", "--force", "origin", f"{commit}:refs/heads/{BRANCH}")
 
 

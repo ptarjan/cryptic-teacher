@@ -153,7 +153,7 @@ has: the leases, the failure ledger, the page images and a blog post the runner 
 the puzzles itself; the burn's re-plan and its reader of changed puzzles wait for the runner's next file instead, read at
 home only when the newest is six hours old (`burn_facts.SILENT_S`), and a home reading under way stops, keeping what it
 read, once a file arrives (`prereset_plan.facts_came`). Each re-plan's line in the burn's log says how long it took and
-whose reading it went by. A run of the workflow asks for the next as it ends. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
+whose reading it went by. A run of the workflow judges for 50 minutes and asks for the next as it ends, also when GitHub lost its runner. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
 other pass over the set: the file's first line has the lists made of every puzzle (the oldest of each series, `/showcase/`'s
 picks, the indicators no hint links yet), and each puzzle's line which held puzzles it copies, which clues look cut short
 and whether a reread may change an answer. A puzzle new in it joins the queue at the next plan, a quarter of an hour
