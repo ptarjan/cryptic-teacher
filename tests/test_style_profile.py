@@ -163,9 +163,10 @@ check("emit passes keyword sinks through", S.emit(S.STRICT, "r", [], [], lambda 
 
 # 4. Call-site coverage -------------------------------------------------------------------------
 # check_withheld_undefined reads the profile itself: it runs only where the wordplayOnly flag is allowed.
+# check_withheld_pointers holds in every source: a "See preamble" light has no clue anywhere.
 STRUCTURAL = {"check_no_markup", "check_groups", "check_type", "check_anagram_letters",
               "check_every_clue_is_annotated", "check_preamble", "check_answer_matches_separators",
-              "check_withheld_undefined"}
+              "check_withheld_undefined", "check_withheld_pointers"}
 tree = ast.parse(Path(V.__file__).read_text(encoding="utf-8"))
 fn = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "_validate_puzzle")
 wrapped, bare, bad_ids = set(), set(), []
