@@ -32,10 +32,12 @@ import { wholeWord } from "./blocks.js";
   // Whether the squares of `e` hold its clue's answer mixed with another clue's, so that no letter of the light says
   // which of the two it belongs to.
   export const sharesLight = (e) => !!(e.alsoClued || e.shares);
-  // A light as the linked answer of `h` reads it: from its far end back where `backwards` names it (tools/groups.py read_in).
+  // The letters `s` of light `g` as the linked answer of `h` reads them: from the far end back where `backwards` names it.
+  const turnedIn = (h, g, s) => ((h.backwards || []).includes(entryId(g)) ? [...s].reverse().join("") : s);
+  // The whole light so, squares and all (tools/groups.py read_in).
   const readIn = (h, g) => (!(h.backwards || []).includes(entryId(g)) ? g : {
     ...g, cells: Array.from({ length: g.length }, (_, i) => squareAt(g, g.length - 1 - i)),
-    ...(g.solution ? { solution: [...g.solution].reverse().join("") } : {}),
+    ...(g.solution ? { solution: turnedIn(h, g, g.solution) } : {}),
     ...(g.split ? { split: g.split.split("/").reverse().join("/") } : {}) });
   // The squares of an answer's `lights` as one entry's: `cells` in answer order, each naming its light, and the
   // solution they spell, where every light has one.
@@ -163,9 +165,9 @@ import { wholeWord } from "./blocks.js";
     if (!b) return null;
     const defs = b.definitions || [];
     // A linked answer is built from all its lights, joined in group order.
-    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : S.byId[id])).map((l) => (l ? readIn(e, l) : l));
+    const lights = (e.group || []).map((id) => (id === entryId(e) ? e : S.byId[id]));
     const answer = lights.length > 1 && lights.every((l) => l && l.solution)
-      ? lights.map((l) => (l === e ? clueAnswer(l) : l.solution)).join("") : clueAnswer(e);
+      ? lights.map((l) => turnedIn(e, l, l === e ? clueAnswer(l) : l.solution)).join("") : clueAnswer(e);
     const ann = { fromBlog: true, answer, type: b.type || [], indicators: b.indicators || [],
                   blocks: (b.blocks || []).map((block) => {
                     if (block.soundsLike) return block;

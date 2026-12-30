@@ -2001,7 +2001,8 @@ def _at(commit, rel):
 
 def _preamble_waits(puzzle):
     """Whether the file `puzzle` holds no reading of its preamble: no `preambleGrants`, or one its counts alone gave it."""
-    return "preambleGrants" not in puzzle or any("preambleUnread" in g for g in puzzle["preambleGrants"])
+    return "preambleGrants" not in puzzle or any(isinstance(g, dict) and "preambleUnread" in g
+                                                 for g in puzzle["preambleGrants"])
 
 
 def keep_readings(folder, base, pids):
