@@ -7425,9 +7425,9 @@ def main(argv=None):
             rows_told, by_rule = None, {}
             if numbered:
                 rows_typed, to_usual, blank = numbered
-                cells = lengths_of(rows_typed)
+                filled = lengths_of(rows_typed)
                 altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, fgl.boxed_seen(pid))
-                if not why and (off := sorted(k for k, n in solved.items() if cells.get(to_usual[k]) != n)):
+                if not why and (off := sorted(k for k, n in solved.items() if filled.get(to_usual[k]) != n)):
                     why = f"held: the printed solution's entry does not fill the light of {off}"
                 by_rule = solved
                 if why:
@@ -7448,7 +7448,7 @@ def main(argv=None):
             rows_lit = rows_told or (numbered and numbered[0])
             lit = __import__("reconstruct_grid").light_cells(rows_lit) if rows_lit else {}
             if numbered and altered:
-                waived = {k: cells[lid] for k, lid in to_usual.items()}
+                waived = {k: filled[lid] for k, lid in to_usual.items()}
             else:
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
@@ -7472,7 +7472,8 @@ def main(argv=None):
                 else:
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
             if not why:  # a light an answer takes that has its own clue is an answer of its own too
-                named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues, cells)
+                named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
+                                    filled if numbered else cells)
                 for e in puzzle["entries"]:
                     if held_copies.light_of(e) in named:
                         e["selfClued"] = named[held_copies.light_of(e)]
