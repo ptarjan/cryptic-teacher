@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -69,7 +70,6 @@
      "definitionFit": "If you leave a rival standing, you have surpassed them by a wide margin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Sinister"
     }
@@ -122,7 +122,6 @@
      "definitionFit": "Laconic speech is brief and uses as few words as possible."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "boxing"
@@ -201,7 +200,6 @@
      "definitionFit": "Five is a cardinal number, the integer after four."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "banks"
     }
@@ -254,7 +252,6 @@
      "definitionFit": "A commando is an example of a soldier, hence the question mark."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "compiler"
     }
@@ -307,7 +304,6 @@
      "definitionFit": "A quarrel is a short heavy arrow fired from a crossbow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "quarrels"
@@ -375,7 +371,6 @@
      "definitionFit": "To snow someone is American slang for to deceive or con them, and to dupe is to trick."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Snow"
     }
@@ -444,7 +439,6 @@
      "definitionFit": "Nairobi is the capital city of Kenya."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "over"
     }
@@ -497,7 +491,6 @@
      "definitionFit": "Dumb insolence is disrespect shown without words, through looks or manner, a term from military discipline."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "unsilenced"
@@ -553,7 +546,6 @@
      "definitionFit": "Both are figures set up to be mocked: a target of public ridicule whom everyone jeers at."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Aunt"
@@ -646,7 +638,6 @@
      "definitionFit": "Uncivil means discourteous or rude, the behaviour of someone badly brought up."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "twisted"
     }
@@ -713,7 +704,6 @@
      "definitionFit": "A replica is a copy of something, especially an exact reproduction of a work of art, which suits the art institute."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "detailed"
@@ -763,7 +753,6 @@
      "definitionFit": "A band is a group of musicians, the kind of act that attracts groupies."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "audition"
@@ -811,7 +800,6 @@
      "definitionFit": "To get a load of something is to take a look at it, to view it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "load"
     }
@@ -893,7 +881,6 @@
      "definitionFit": "A tong is a secret association or gang among Chinese communities, especially in America."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "brief"
     }
@@ -964,7 +951,6 @@
      "definitionFit": "A tweak is a small fine-tuning change, hence a minor adjustment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "vulgar"
     }
@@ -1022,7 +1008,6 @@
      "definitionFit": "A henge is a prehistoric circular enclosure, like Stonehenge."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Circular"
     }
@@ -1066,7 +1051,6 @@
      "definitionFit": "'Nice work' is what you say to someone who has done a great job."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bread"
@@ -1097,8 +1081,9 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "vacated",
-       "note": "GARAGE is emptied of its insides, leaving G and E"
+       "text": "earlier on",
+       "at": 26,
+       "note": "earlier on means coming before, so this piece goes ahead of the other"
       }
      ],
      "parts": [
@@ -1106,33 +1091,34 @@
        "op": "outer",
        "indicators": [
         {
-         "text": "earlier on",
-         "note": "earlier on says the emptied garage comes before the car, so its two edge letters lead"
+         "text": "vacated",
+         "at": 11,
+         "note": "something vacated has been emptied, so only the outside letters are left"
         }
        ],
        "parts": [
         {
          "words": "garage",
-         "note": "GARAGE vacated, emptied of its middle letters"
+         "at": 19
         }
        ]
       },
       {
        "words": "car",
+       "at": 7,
        "gives": "MINI",
-       "note": "the Mini, a classic British car"
+       "note": "a Mini is a small British car"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone moved the car out of the garage earlier and put up a sign.",
-     "walkthrough": "'Car vacated garage' reads as the car driving away, but 'vacated' works on 'garage' alone, emptying it of everything but its ends.",
-     "definitionFit": "Gemini is one of the twelve signs of the zodiac."
+     "surface": "There is evidence that a vehicle left its parking place some time ago.",
+     "walkthrough": "'Sign' suggests a clue left behind, but it is one of the twelve in the zodiac.",
+     "definitionFit": "This is the sign of the zodiac called the Twins, covering late May to late June."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "vacated"
+     "misdirectedWord": "sign"
     }
    }
   },
@@ -1193,7 +1179,6 @@
      "definitionFit": "An ordeal is a painful, drawn-out experience, which is a nightmare in the loose sense."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "nightmare"
     }
@@ -1260,7 +1245,6 @@
      "definitionFit": "Dabbing means pressing lightly and repeatedly, a gentle way of touching."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Lothario"
     }
@@ -1307,7 +1291,6 @@
      "definitionFit": "Twig is informal British for understand, so twigging is getting it in the sense of 'I get it'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "tense"
     }
@@ -1360,7 +1343,6 @@
      "definitionFit": "Something well-set is firmly fixed in place, which is what hard and fast means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "service"
     }
@@ -1417,7 +1399,6 @@
      "definitionFit": "An incomer is someone arriving from elsewhere, and an alien visitor arrives from as far away as it gets."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Wage"
     }
@@ -1484,7 +1465,6 @@
      "definitionFit": "Gateau is a rich layered cake, from the French word for cake."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1573,7 +1553,6 @@
      "definitionFit": "The tide ebbs when it recedes, so ebbs is a synonym for draws back."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "probing"
     }
@@ -1621,7 +1600,6 @@
      "definitionFit": "The sable is a weasel-like animal valued for its fine fur."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "partially"
     }
@@ -1659,7 +1637,6 @@
      "definitionFit": "Scat singing is vocal improvisation in jazz, and 'Scat!' is an order to leave."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bike"
     }
@@ -1717,7 +1694,6 @@
      "definitionFit": "Sanction as a verb means to authorise, and okay as a verb means to give the go-ahead."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "sanction"
@@ -1765,7 +1741,6 @@
      "definitionFit": "Firm is a plain synonym for a business company, from the Italian firma, a signature."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "company"
     }
@@ -1823,7 +1798,6 @@
      "definitionFit": "Screw up here means crumple, as with a sheet of paper, and crinkling makes the same creases."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "screw"
     }
@@ -1881,7 +1855,6 @@
      "definitionFit": "Seismic activity is earthquakes, when the ground literally breaks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Crib"
@@ -1935,7 +1908,6 @@
      "definitionFit": "An ugly customer is a person who is nasty to deal with, a dangerous opponent."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }

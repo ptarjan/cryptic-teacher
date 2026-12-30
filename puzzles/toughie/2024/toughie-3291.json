@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,7 +76,6 @@
      "definitionFit": "Gareth Malone is a well-known example of a person who trains and leads singers, hence 'say'."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Paper"
     }
@@ -123,7 +123,6 @@
      "definitionFit": "Havoc means widespread destruction or devastation, which is ruin as a noun."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sandwiches"
     }
@@ -160,7 +159,6 @@
      "definitionFit": "Insight is a clear perception of the truth, and in sight describes something visible and approaching."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Enlightenment"
@@ -202,53 +200,58 @@
      "indicators": [
       {
        "text": "starts",
-       "note": "starts says the word just before it comes at the front of the whole"
+       "at": 12,
+       "note": "what starts comes at the front, so this piece goes ahead of the one named first"
       }
      ],
      "parts": [
       {
        "words": "signal",
+       "at": 5,
        "gives": "MOTION",
-       "note": "a motion is a gesture or signal of the hand"
+       "note": "to signal to someone with the hand is to gesture"
       },
       {
        "words": "Weak",
+       "at": 0,
        "gives": "SICK",
-       "note": "sick means poorly or feeble"
+       "note": "unwell or feeble"
       },
       {
        "op": "homophone",
        "spelt": "NE",
        "indicators": [
         {
-         "text": "hearing",
-         "note": "when hearing, we go by sound, so the next word stands for letters said aloud"
+         "text": "when hearing",
+         "at": 19,
+         "note": "hearing tells you to go by the sound, not by the spelling"
         }
        ],
        "parts": [
         {
          "words": "any",
-         "gives": "ENEE",
-         "note": "the word said aloud sounds like two letter names"
+         "at": 32,
+         "gives": "ANY",
+         "note": "say the names of two letters one after the other and you hear this word"
         }
        ]
       },
       {
        "words": "ship",
+       "at": 36,
        "gives": "SS",
        "note": "SS is the abbreviation for steamship"
       }
      ]
     },
     "explanation": {
-     "surface": "A faint radio signal comes as a ship is heard, becoming a worry for voyagers.",
-     "walkthrough": "'starts' puts the signal first and the weak word after it.",
-     "definitionFit": "Motion sickness is the nausea caused by movement in cars, boats or planes, a common ailment on journeys."
+     "surface": "Vessels with poor radio reception make life difficult for passengers.",
+     "walkthrough": "'Weak signal' reads as one phrase, but the two words are separate pieces and change places. 'Any' is heard as the names of two letters.",
+     "definitionFit": "Many people feel queasy when a car, boat or plane sways about."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
-     "misdirectedWord": "starts"
+     "misdirectedWord": "signal"
     }
    }
   },
@@ -322,7 +325,6 @@
      "definitionFit": "A shopping centre is a complex of shops, so it is one place for spending money; the question mark marks an example."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Pep"
     }
@@ -389,7 +391,6 @@
      "definitionFit": "To net something is to catch it, as with a net, and ensnare means to trap."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "net"
     }
@@ -456,7 +457,6 @@
      "definitionFit": "Sportsmanship is fair, generous conduct in competition, which is what good-mannered rivals display."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Madrid"
     }
@@ -518,7 +518,6 @@
      "definitionFit": "Cashmere is a fine soft wool fabric, so it is a type of material."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Realise"
     }
@@ -570,7 +569,6 @@
      "definitionFit": "A fiery person has a quick temper, easily roused to anger."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Fiery"
     }
@@ -617,7 +615,6 @@
      "definitionFit": "To flag a path is to lay it with flagstones, which is to pave it; both verbs are third person singular."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "up"
     }
@@ -667,7 +664,6 @@
      "definitionFit": "The Taoiseach is the title of the head of government of the Republic of Ireland."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -719,7 +715,6 @@
      "definitionFit": "Boston and Chicago are both American bands that play rock music, so each is an example; the question mark flags that."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Boston"
@@ -774,7 +769,6 @@
      "definitionFit": "To abhor something is to detest it intensely, a strong synonym of the verb."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hard"
     }
@@ -827,7 +821,6 @@
      "definitionFit": "A shanty is a crude makeshift dwelling, a shack or rough hut."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "soldier"
     }
@@ -925,7 +918,6 @@
      "definitionFit": "Alacrity is brisk, cheerful readiness, a willingness to act promptly."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "capital"
     }
@@ -997,7 +989,6 @@
      "definitionFit": "Indecent and obscene both describe something offensive to accepted standards of propriety."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "find"
     }
@@ -1072,7 +1063,6 @@
      "definitionFit": "Anarchic means lawless and rejecting order or authority, which is rebellious behaviour."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "it"
     }
@@ -1145,7 +1135,6 @@
      "definitionFit": "Devious can mean winding and indirect, so something complicated and intricate fits."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cross"
     }
@@ -1202,7 +1191,6 @@
      "definitionFit": "To redeem is to save or rescue, as in delivering someone from sin, so deliver is a synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flower"
     }
@@ -1274,7 +1262,6 @@
      "definitionFit": "The echidna is one of the very few mammals that lay eggs, which makes it an unusual egg-layer."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "layer"
@@ -1344,7 +1331,6 @@
      "definitionFit": "Serum is the clear, pale fluid that separates from blood, or any thin bodily fluid."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Extremely"
     }
@@ -1397,7 +1383,6 @@
      "definitionFit": "To keep house is to run a household, managing a home's domestic affairs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Carry"
@@ -1444,7 +1429,6 @@
      "definitionFit": "To ally is to join together in a common cause, which is to combine or unite."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ally"
     }
@@ -1491,7 +1475,6 @@
      "definitionFit": "Intellect is the faculty of reasoning and comprehension, the power of the mind to grasp ideas."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "supply"
@@ -1564,7 +1547,6 @@
      "definitionFit": "A drive is an innate motivating impulse, such as the sex drive, so urge is a synonym."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true
     }
    }
@@ -1610,7 +1592,6 @@
      "definitionFit": "Exasperated means intensely irritated or annoyed, a close synonym of infuriated."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Liberal"
     }
