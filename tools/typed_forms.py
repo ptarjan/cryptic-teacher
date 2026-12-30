@@ -135,7 +135,7 @@ def read_clues(text, rows=None, edges=None):
         if m := FOOT.match(line):
             if not groups[-1][1] or len(groups) - 1 in feet:
                 return None, None, f"a line under no clue, or a second under one group: {line[:60]!r}"
-            feet[len(groups) - 1] = m[1]
+            feet[len(groups) - 1] = " ".join(m[1].split())
             continue
         if m := HEADING.match(line):
             if wide := ACROSS_BOTH.match(m[1]):

@@ -881,8 +881,8 @@ def test_unclued_lights_are_laid_before_the_join_and_a_lenient_join_is_still_hel
         def join(self, reading, *a, **kw):
             assert reading["clues"]["3-down"] == {"text": "", "noCluePrinted": True}
             puzzle, verdict, x = super().join(reading, *a, **kw)
-            for e in puzzle["entries"]:
-                e["length"] = int(e["clue"].get("enumeration") or 6)
+            for k, e in enumerate(puzzle["entries"]):
+                e["length"], e["position"] = int(e["clue"].get("enumeration") or 6), {"x": 20 * k, "y": 20 * k}
                 if e["clue"].get("noCluePrinted"):
                     e["clue"] = {"missing": True}
             return puzzle, verdict, x
@@ -2719,8 +2719,8 @@ def test_a_listener_light_the_table_names_is_laid_with_no_clue_and_keeps_a_count
     class Sized(Fgl):
         def join(self, reading, *a, **kw):
             puzzle, verdict, x = super().join(reading, *a, **kw)
-            for e in puzzle["entries"]:
-                e["length"] = int(e["clue"].get("enumeration") or 6)
+            for k, e in enumerate(puzzle["entries"]):
+                e["length"], e["position"] = int(e["clue"].get("enumeration") or 6), {"x": 20 * k, "y": 20 * k}
                 if e["clue"].get("noCluePrinted"):
                     e["clue"] = {"missing": True}
             return puzzle, verdict, x
