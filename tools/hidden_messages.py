@@ -629,16 +629,32 @@ def reads_letters(preamble):
     return False
 
 
+#: Letters put into the answers, not left over in the clues: "Fifteen answers have extra letters interpolated (not
+#: necessarily consecutively) before entry" (Listener 3820). Each entry's `alteration` holds them, and no clue shows one.
+_INTO_ANSWERS = re.compile(rf"\b(?:answers?|solutions?|entries)\b(?:(?!\bclue)[^.;]){{0,40}}?(?P<letters>\b(?:{SURPLUS})\s+letters?)\s+"
+                           r"(?:(?:are|is|must\s+be|to\s+be)\s+)?(?:interpolated|inserted|added)\b(?:(?!\bclue)[^.;]){0,60}?"
+                           r"\b(?:before|on|prior\s+to)\s+(?:being\s+entered|entry)\b", re.I)
+
+
+def interpolates_only(text):
+    """Whether the only surplus letters of a preamble are ones the solver puts into answers (_INTO_ANSWERS), and it says
+    nowhere that they, or any letters, spell, give or tell something: at most that they are to be marked."""
+    rest = _INTO_ANSWERS.sub(lambda m: m.group(0).replace(m.group("letters"), "letters"), text)
+    return rest != text and not device_kinds(rest) and not SAYS_SPELLED.search(rest) and not any(
+        re.search(r"\bletters?\b", s, re.I) and _TELLS.search(s) for s in re.split(r"(?<=\.)\s+", rest))
+
+
 def names_no_message(puzzle):
     """Whether the preamble only refers back to its letters and no message is read off them: its
     reading (`preambleGrants`) grants a letter step, or its device gives a clue several letters
     (SEVERAL_LETTERS), and nothing in it says the letters spell or follow
     an order. Such a puzzle is asked for no `messages`: a backfill told to add them for genius-211
     (ETA, BETA... "BETA MU TAU ETA NU CHI") invented a phrase and withdrew the puzzle. Nor is one
-    whose only such words are about other letters (`reads_letters`)."""
+    whose only such words are about other letters (`reads_letters`), nor one whose letters go into the
+    answers and are read nowhere (`interpolates_only`)."""
     text = puzzle.get("preamble") or ""
     steps = any("letterStep" in (g.get("grants") or []) for g in puzzle.get("preambleGrants") or [])
-    if not reads_letters(text):
+    if not reads_letters(text) or interpolates_only(text):
         return True
     return (steps or bool(SEVERAL_LETTERS.search(text))) and not SAYS_SPELLED.search(text)
 

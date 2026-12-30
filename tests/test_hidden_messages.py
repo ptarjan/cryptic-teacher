@@ -238,6 +238,24 @@ for told in [" The first letters of these clues give two coded messages.",
     check(f"messages are owed where the letters tell:{told!r}", True,
           hm.check_preamble(puzzle(entries(hidden=False), preamble=SQUARE + told)))
 
+# listener-3820: letters put into the answers and only highlighted there. They are owed as a message once anything says
+# that letters spell, give or tell something, or that clues hold letters of their own.
+INTO = "Fifteen answers have extra letters interpolated (not necessarily consecutively) before entry. "
+MARKED = "The interpolated letters must be highlighted, to accord with the continuation of the quotation."
+for owed, text in [
+        (False, INTO + MARKED),
+        (False, "Six entries have additional letters inserted before being entered. " + MARKED),
+        (True, INTO + "The interpolated letters spell a name."),
+        (True, INTO + "In clue order the interpolated letters are a name."),
+        (True, INTO + "The interpolated letters give a further line."),
+        (True, INTO.replace(" before entry.", " before entry, which spell a name.")),
+        (True, INTO + "Each clue has an extra letter. The extra letters must be highlighted."),
+        (True, "Fifteen clues have extra letters interpolated before entry. " + MARKED),
+        (True, "Fifteen answers have clues with extra letters added before entry. " + MARKED),
+        (True, "Fifteen answers have extra letters. " + MARKED)]:
+    check(f"messages owed is {owed}: {text[-70:]!r}", owed,
+          hm.check_preamble(puzzle(entries(hidden=False), preamble=text)))
+
 # The converter reads the letters off the blocks and writes them back. A run
 # of fewer than four letters is too short to tell from chance, so spell OPEN.
 four = [entry(n, "across", f"Clue {n} word", ans,

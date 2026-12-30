@@ -1307,7 +1307,8 @@ tree.
   reads is annotated, that they spell `text`. A preamble that names such a
   device on an annotated puzzle with no `messages` is counted by the ratchet
   under `messages`, unless no phrase can be read off its clues (`hidden_messages.names_no_message`: several
-  letters a clue, or a granted letter step, and no word that they spell).
+  letters a clue, or a granted letter step, and no word that they spell; or letters interpolated into answers
+  before entry and only marked in the grid, Listener 3820).
 - `clue` is the clue as printed, in one object:
   - `text`: the printed words, without the enumeration ("Moscow politician
     revolting in style", "See 21"). Offsets into it (`italics`, a definition's
