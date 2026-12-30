@@ -329,7 +329,12 @@ def part_lines(puzzle):
     """What a grid of several diagrams (`numberedParts`) says of its lines: which lights each may be for, by its name."""
     may = grid_parts.choices(puzzle, light_cells(grid_of(puzzle)))
     out = [f"  The grid is {len(puzzle['numberedParts'])} diagrams side by side ({', '.join(p['name'] for p in puzzle['numberedParts'])}), "
-           "and lights of one name stand in several of them. By the lines' names:"] if may else []
+           + ("each with lists of its own. By their headings:" if (ordered := any("clued" in p for p in puzzle["numberedParts"])) else
+              "and lights of one name stand in several of them. By the lines' names:")] if may else []
+    if may and ordered:
+        out.append("    (Each list is of one diagram, across its rows or down its columns, in the order they stand in, so the lines of a list go to "
+                   "lights that follow one another. Which rows and columns have no clue is for you to find: give those the letters they "
+                   "take and no \"line\".)")
     out += [f"    line {k}: " + (f"{item['answers']} answers, one for each of " if (item := puzzle["offGrid"][k - 1]).get("answers") else "for one of ")
             + ", ".join(f"{entry_id(e)} [{e['label']}]" for e in lights) for k, lights in may.items()]
     if left := [p["name"] for p in grid_parts.open_parts(puzzle)]:

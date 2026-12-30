@@ -10,6 +10,27 @@ import { S } from "./state.js";
     return letters.length ? letters.find((w) => w === (dir === "across" ? w.toUpperCase() : w.toLowerCase())) || "" : words[0];
   }
   const NO_MATCH = { lights: () => [], lines: () => [] };
+  // The part that a list's heading names, by a word of its own, and the way it says; null for one that does not name one of each.
+  function listOfPart(puz, heading) {
+    const said = heading.toLowerCase(), ways = new Set(said.match(/\b(across|down)\b/g) || []);
+    const parts = puz.numberedParts.filter((p) => ` ${said.replace(/[^\p{L}\p{N}]+/gu, " ")} `.includes(` ${p.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")} `));
+    return parts.length === 1 && ways.size === 1 && parts[0].clued ? { part: parts[0], way: [...ways][0], lines: [] } : null;
+  }
+  // The lines of each list that clues some of a part's rows or columns in their order (`clued`), each with the lights that leave
+  // enough before and after for the rest.
+  function inOrder(puz) {
+    const lists = [];
+    let now = null;
+    puz.offGrid.forEach((o) => {
+      if (o.heading !== undefined && (now = listOfPart(puz, o.heading))) lists.push(now);
+      if (now && !o.noAnswer && !o.notEntered) now.lines.push(o);
+    });
+    return lists.flatMap(({ part, way, lines }) => {
+      const lit = puz.entries.filter((e) => e.direction === way && partHolds(part, e.position))
+        .sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x);
+      return lines.map((o, n) => [o, lit.slice(n, n + lit.length - lines.length + 1)]);
+    });
+  }
   // {lights(line): [entry], lines(light): [clue line]} of `puz`, the lines and the lights of one printed name. The page says
   // no more than that: which is whose is the solver's to find.
   function matchNames(puz) {
@@ -29,6 +50,10 @@ import { S } from "./state.js";
       const name = o.label || "", letters = /^([A-Z]+|[a-z]+)$/.test(name);
       const lights = named[name + "-" + (letters ? (name === name.toUpperCase() ? "across" : "down") : way)] || [];
       if (o.noAnswer || o.notEntered) return;
+      ofLine.set(o, lights);
+      lights.forEach((e) => ofLight.set(e, [...(ofLight.get(e) || []), o]));
+    });
+    inOrder(puz).forEach(([o, lights]) => {
       ofLine.set(o, lights);
       lights.forEach((e) => ofLight.set(e, [...(ofLight.get(e) || []), o]));
     });

@@ -225,15 +225,57 @@ def named_lights(puzzle, lights):
     return dict(out)
 
 
+def ordered_lists(puzzle):
+    """[(part, way, [k of its clue lines, from 1], [its lights that way, in the diagram's order])] of the parts that say
+    `clued: "in order"`: a list's heading names the part and the way, and its lines are of some of those lights, in their order."""
+    parts, out, now = [p for p in puzzle.get("numberedParts") or () if "clued" in p], [], None
+    for k, item in enumerate(puzzle.get("offGrid") or [], 1):
+        if "heading" in item:
+            part, way = heading_part(item["heading"], puzzle["numberedParts"]), heading_way(item["heading"])
+            now = None
+            if part in parts and way:
+                lit = sorted((e for e in puzzle["entries"] if e["direction"] == way and holds(part, e["position"]["y"], e["position"]["x"])),
+                             key=lambda e: (e["position"]["y"], e["position"]["x"]))
+                now = (part, way, [], lit)
+                out.append(now)
+        if now and not item.get("noAnswer") and not item.get("notEntered"):
+            now[2].append(k)
+    return out
+
+
+def order_faults(puzzle, named):
+    """What is wrong with the lists of the parts that are `clued` in order (ordered_lists): a list with more lines than lights, or
+    two for one way of a part; a part with none; and a line answered at two lights, or lines answered (`named`, groups.line_lights) out of order."""
+    lists, out = ordered_lists(puzzle), []
+    many = Counter((part["name"], way) for part, way, *_ in lists)
+    out += [f"two lists of {name} {way}" for (name, way), n in many.items() if n > 1]
+    out += [f"the part {p['name']!r} is clued in order, and no list names it and its way" for p in puzzle.get("numberedParts") or ()
+            if "clued" in p and not any(name == p["name"] for name, _ in many)]
+    for part, way, lines, lit in lists:
+        if len(lines) > len(lit):
+            out.append(f"{len(lines)} clues for the {len(lit)} lights of {part['name']} {way}")
+            continue
+        out += [f"clue line {k} is answered at {' and '.join(e['label'] for e in named[k])}, and is for one light"
+                for k in lines if len(named.get(k, ())) > 1]
+        place = {(e["number"], e["direction"]): n for n, e in enumerate(lit)}
+        at = [place[key] for k in lines for e in named.get(k, ())[:1] if (key := (e["number"], e["direction"])) in place]
+        if at != sorted(set(at)):
+            out.append(f"the clues of {part['name']} {way} are not in the order of the lights they are answered at")
+    return out
+
+
 def choices(puzzle, lights):
     """{k: [entry]} of each clue line k (`offGrid`, from 1) named as some light is: the lights it may be for, one in each part
-    that has the name. Which, or which of its answers is whose, is the solver's to find."""
+    that has the name. Which, or which of its answers is whose, is the solver's to find. The nth line of an ordered list
+    (ordered_lists) may be for any light that leaves enough before it and after it for the rest."""
     at = {(e["direction"], (e["position"]["y"], e["position"]["x"])): e for e in puzzle.get("entries") or []}
     named = named_lights(puzzle, lights)
     out = {}
     for k, key in enumerate(line_keys(puzzle.get("offGrid") or []), 1):
         if key and (found := [e for start in named.get(key, ()) if (e := at.get((key[1], start)))]):
             out[k] = found
+    for _, _, lines, lit in ordered_lists(puzzle):
+        out.update({k: lit[n:n + len(lit) - len(lines) + 1] for n, k in enumerate(lines)})
     return out
 
 
@@ -250,16 +292,17 @@ def line_faults(puzzle, lights, named):
     [entry]}, groups.line_lights), and the lines of one name give no more answers than there are lights of it, with one more
     for each part whose bars are left out."""
     may, items, out = choices(puzzle, lights), puzzle.get("offGrid") or [], []
-    keys, spare, total = line_keys(items), len(open_parts(puzzle)), Counter()
+    keys, spare, total, listed = line_keys(items), len(open_parts(puzzle)), Counter(), {k for *_, ks, _ in ordered_lists(puzzle) for k in ks}
     for k, item in enumerate(items, 1):
         if k not in may or item.get("noAnswer") or item.get("notEntered"):
             continue
-        total[keys[k - 1]] += item.get("answers", 1)
+        if k not in listed:
+            total[keys[k - 1]] += item.get("answers", 1)
         off = [e["label"] for e in named.get(k, ()) if e not in may[k]]
         if off:
-            out.append(f"clue line {k} [{item['label']}] is answered at {', '.join(off)}, which it does not name")
-    room = {keys[k - 1]: len(found) + spare for k, found in may.items()}
-    return out + [f"the lines [{name}] {way} give {n} answers for {room[name, way]} lights"
+            out.append(f"clue line {k} [{item.get('label', '')}] is answered at {', '.join(off)}, which it does not name")
+    room = {keys[k - 1]: len(found) + spare for k, found in may.items() if k not in listed}
+    return out + order_faults(puzzle, named) + [f"the lines [{name}] {way} give {n} answers for {room[name, way]} lights"
                   for (name, way), n in total.items() if n > room[name, way]]
 
 

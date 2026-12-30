@@ -336,6 +336,56 @@ def test_italics_typed_in_a_list_go_on_the_light_they_are_of():
     assert by_label(p)["2D left"]["clue"]["italics"] == [{"at": 0, "length": 1}] and "italics" in p["offGrid"][0]["clue"]
 
 
+# ------------------------------------------------------------ lists that clue some rows and columns, in order
+
+SOME = ("# I: ACROSS\n- red\n- blue\n# I: DOWN\n- pink\n- grey\n"
+        "# II: ACROSS\n- gold\n# II: DOWN\n- jet\n- tan\n- buff\n")
+SOME_PARTS = "part 0 0 3 3 I | nothing\npart 4 0 3 3 II | nothing\npaper white\nclues in order\n"
+
+
+def some():
+    p, why = page(APART, "", SOME_PARTS, loose=SOME)
+    assert why is None, why
+    return p
+
+
+def test_lists_that_do_not_say_which_rows_and_columns_have_no_clue():
+    p = some()
+    assert faults(p) == [] and all(part["clued"] == "in order" for part in p["numberedParts"])
+    assert all(e["clue"] == {"lines": []} for e in p["entries"]) and not any("label" in i for i in p["offGrid"])
+    may = grid_parts.choices(p, puzzle_integrity.light_cells(puzzle_integrity.grid_of(p)))
+    assert {k: [e["label"] for e in lit] for k, lit in may.items()} == {
+        1: ["I: row 1", "I: row 2"], 2: ["I: row 2", "I: row 3"], 3: ["I: column 1", "I: column 2"], 4: ["I: column 2", "I: column 3"],
+        5: ["II: row 1", "II: row 2", "II: row 3"], 6: ["II: column 1"], 7: ["II: column 2"], 8: ["II: column 3"]}
+    for loose, why in ((SOME.replace("# II: ACROSS", "# III: ACROSS"), "names no diagram"), (SOME + "- more\n", "more clues than"),
+                       (SOME.replace("- red", "- [1] red"), "with a number"), (SOME.replace("- red", "- red (4)"), "counts 4"),
+                       (SOME.split("# II")[0], "no list names the diagram 'II'"), (SOME.replace("# I: DOWN", "# I: ACROSS"), "another list")):
+        said = page(APART, "", SOME_PARTS, loose=loose)[1]
+        assert why in (said or ""), (why, said)
+    assert "told unclued" in page(APART, "", SOME_PARTS + "unclued 2\n", loose=SOME)[1]
+    assert "no list names it" in " ".join(faults({**p, "offGrid": p["offGrid"][:4]}))
+
+
+def test_a_fill_says_which_rows_and_columns_the_clues_are_for():
+    p, rows = some(), ["ABC#DEF", "GHI#JKL", "OPQ#RST"]
+    lines = {"I: row 1": 1, "I: row 3": 2, "I: column 2": 3, "I: column 3": 4, "II: row 2": 5, "II: column 1": 6, "II: column 2": 7,
+             "II: column 3": 8}
+    assert apply_solution.loose_fill(copy.deepcopy(p), filled(p, rows, lines))[1] == []
+    crossed = filled(p, rows, {**lines, "I: row 1": 2, "I: row 3": 1})
+    assert any("does not name" in why for why in apply_solution.loose_fill(copy.deepcopy(p), crossed)[1])
+    turned = filled(p, rows, {**{k: v for k, v in lines.items() if v > 2}, "I: row 2": 1, "I: row 3": 2, "I: column 2": 4, "I: column 1": 3})
+    assert apply_solution.loose_fill(copy.deepcopy(p), turned)[1] == []
+    both = filled(p, rows, {**lines, "I: row 1": 1, "I: row 2": 2, "I: row 3": 2})
+    assert apply_solution.loose_fill(copy.deepcopy(p), both)[1]
+    # lines 1 and 2 each at a light it may be for, but out of order
+    wide = page("....#....\n" * 4, "", "part 0 0 4 4 I | nothing\npart 5 0 4 4 II | nothing\nclues in order\n",
+                loose="# I: ACROSS\n- red\n- blue\n# II: DOWN\n- jet\n")[0]
+    letters = ["ABCD#EFGH", "IJKL#MNOP", "QRST#UVWX", "YZAB#CDEF"]
+    assert any("not in the order" in why for why in apply_solution.loose_fill(copy.deepcopy(wide), filled(
+        wide, letters, {"I: row 3": 1, "I: row 2": 2, "II: column 1": 3}))[1])
+    assert "Which rows and columns have no clue is for you to find" in "\n".join(solve_packet.line_lines(p))
+
+
 # ------------------------------------------------------------ the layers of a solid
 
 def solid(lines, letters):

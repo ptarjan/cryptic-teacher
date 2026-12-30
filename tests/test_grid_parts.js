@@ -49,6 +49,20 @@ main(async () => {
   check(said("1-across") === "Square,Prime" && said("5-across") === "Square,Prime" && said("2-down") === "Cube" && said("20-across") === "",
     "a light knows the lines of its name: " + said("1-across"));
 
+  // lists that clue some of a part's rows and columns in order: a line's place in its list leaves it some of them
+  const rowsOf = (name, x, n) => Array.from({ length: 3 }, (_, i) => [
+    { ...light(n + i, "across", x, i, `${name}: row ${i + 1}`), length: 3 }, { ...light(n + i, "down", x + i, 0, `${name}: column ${i + 1}`), length: 3 }]).flat();
+  const some = { ...PUZZLE, blank: undefined, squareLabels: Array.from({ length: 3 }, () => Array(6).fill("")), dimensions: { cols: 6, rows: 3 },
+    numberedParts: ["I", "II"].map((name, k) => ({ name, x: 3 * k, y: 0, cols: 3, rows: 3, prints: "nothing", clued: "in order" })),
+    entries: [...rowsOf("I", 0, 1), ...rowsOf("II", 3, 4)],
+    offGrid: [["I: ACROSS", "Red"], [, "Blue"], ["II: ACROSS", "Pink"], ["II: DOWN", "Grey"], [, "Gold"], [, "Jet"]]
+      .map(([heading, text]) => ({ ...(heading ? { heading } : {}), clue: { text } })) };
+  open(some);
+  check(lineGoes(line(1)) === "for I: row 1 or I: row 2" && lineGoes(line(2)) === "for I: row 2 or I: row 3", lineGoes(line(1)) + "; " + lineGoes(line(2)));
+  check(lineGoes(line(3)) === "for II: row 1, II: row 2 or II: row 3" && lineGoes(line(5)) === "for II: column 2", lineGoes(line(3)) + "; " + lineGoes(line(5)));
+  check(said("1-across") === "Red" && said("2-across") === "Red,Blue" && said("1-down") === "" && at(partSquares(line(5))) === "4,0 4,1 4,2",
+    "a light knows which lines may be its own: " + said("2-across"));
+
   // a page with a list for each part: the last part's lists are the second column
   const { renderClues } = await app("clues");
   const real = document.getElementById, columns = ["across", "down", "offgrid"];

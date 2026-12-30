@@ -81,9 +81,14 @@ import { panelView, settleAsk } from "./panelview.js";
     return clueLine;
   }
 
-  // The clue lines of a light's name, in a grid of several diagrams that have lights of one name.
+  // The clue lines of a light's name, in a grid of several diagrams that have lights of one name; or of its list, where that
+  // clues some of a diagram's rows in order (`clued`).
   function likeNamed(e, lines) {
-    const said = lines.map((o) => `<br><b>${esc(o.label)}</b> ${plainClueHTML(o)}`).join("");
+    const said = lines.map((o) => `<br>${o.label ? `<b>${esc(o.label)}</b> ` : ""}${plainClueHTML(o)}`).join("");
+    if (!lines[0].label) {
+      return `The page clues some of these ${e.direction === "across" ? "rows" : "columns"}, in order, and does not say which. ${
+        lines.length === 1 ? "This clue may be for this light, or none is" : "One of these clues may be for this light, or none is"}:${said}`;
+    }
     return lines.length === 1 && lines[0].answers > 1
       ? `One clue leads to the answers of ${lines[0].answers} lights of this name, and which goes here is part of the puzzle:${said}`
       : `${lines.length === 1 ? "This clue is for this light or another" : `One of these ${lines.length} clues may be for this light`
