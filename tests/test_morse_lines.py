@@ -25,7 +25,8 @@ SPACES = "each space between two crosses"
 def filed(way="plain morse", drop=""):
     clues = {ch: {"clue": f"Line {ch}"} for ch in "abcdefghi" if ch not in drop}
     clues |= {f"{n}-{to}": {"clue": f"Word {n} {to}"} for to, words in WORDS.items() for n in range(1, len(words) + 1)}
-    reading = {"id": "listener-1", "number": 1, "series": "listener", "date": "1960-01-07", "name": "Listener crossword No 1: Made up",
+    reading = {"id": "listener-1", "number": 1, "series": "listener", "date": "1960-01-07",
+               "name": "Listener crossword No 1: Made up", "clues": {},
                "source": {"publisher": "The Listener", "retrievedFrom": "gale", "file": "", "url": "https://example.com/1"}}
     page = {name: {"clues": copy.deepcopy(clues), "preamble": SAID} for name in ("one", "two")}
     return typed.grid_puzzle(fgl, reading, page, dict.fromkeys(page, (["...."] * 3, None, {})), told=(SPACES, way))
