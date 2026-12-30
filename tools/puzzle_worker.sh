@@ -1982,7 +1982,12 @@ worker_look_rows() {
   # untried whenever the puzzle's inputs change. Its commit then records the failure rather than clearing it.
   case "$what" in "Backfill wordplay."*) op=--mark-tried ;; esac
   [ "$what" = Annotate ] && python3 tools/shape_queue.py --mark-tried "$id" >/dev/null 2>&1
-  if [ "$(python3 tools/shape_queue.py "$op" "$id" 2>/dev/null || echo 0)" -gt 0 ]; then WORKER_FACTS[rows]=1; fi
+  if [ "$(python3 tools/shape_queue.py "$op" "$id" 2>/dev/null || echo 0)" -gt 0 ]; then
+    WORKER_FACTS[rows]=1
+    # Every hint kept and nothing refused is an answer, and the rows carry it (tried, tries): that redo is
+    # finished, not a failure. The ledger holds what no row records.
+    case "$nochange" in *"no refusal was logged"*) nochange="" ;; esac
+  fi
 }
 # That run on record, so that it is not bought again: only once the verdict is in, as without one the puzzle stays due.
 worker_record_no_change() {

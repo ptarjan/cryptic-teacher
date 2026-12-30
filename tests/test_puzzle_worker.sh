@@ -859,8 +859,8 @@ check "an Annotate run that kept every old hint marks its rows tried, so they co
 check "and its rows-only commit records the failure rather than clearing it" \
   "$(got post)" "||the run exited cleanly but wrote no annotation"
 out=$(UNHINTED=0 nochange Annotate)
-check "a redo that kept the old hints of a fully hinted puzzle is not recorded as having written nothing" \
-  "$(got recorded)|$(got post)" "0|||annotate_check.py: the redo kept every old hint, the puzzle has no unhinted clue: no refusal was logged, each clue was given null or the hint it had"
+check "a redo that kept every old hint of a fully hinted puzzle, its rows marked tried, is finished: no failure recorded" \
+  "$(got recorded)|$(got post)" "0|||"
 check "it still marks its rows tried, and the ann file it wrote is salvaged before the clean-up" "$(got marked)|$(got salvaged)" "1|1"
 out=$(nochange Annotate)
 check "a puzzle with an unhinted clue is still recorded as a run that wrote nothing, its ann file salvaged" "$(got recorded)|$(got salvaged)" "1|1"
