@@ -7182,7 +7182,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     if loose and not way:
         if printed:
             named -= {None}
-        elif None in named:
+        else:    # the diagram prints none, so those of the readers' .loose are the list's own
             named = {None}
     if way == "pieces":
         named -= {None}

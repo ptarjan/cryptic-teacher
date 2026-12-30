@@ -83,6 +83,17 @@ def test_one_number_heads_a_row_and_its_diagonals():
     assert "not one printed number with a clue" in why
 
 
+def test_a_list_keeps_numbers_that_the_diagram_does_not_print():
+    lines = [{"label": str(n), "clue": {"text": text, "enumeration": "4"}} for n, text in enumerate(("One", "Two"), 1)]
+    clues, told = {"1": ("One", "4"), "2": ("Two", "4")}, ("fill the shapes", "")
+    rows = [".r.r", "+.br", "..r."]    # the outlines of the shapes
+    body, why = typed.open_puzzle(rows, {}, clues, "Answers fill the shapes.", told, [lines, lines])
+    assert why is None and body["openGrid"] is True and [i["label"] for i in body["offGrid"]] == ["1", "2"] and body["bars"] == rows
+    assert open_grid.faults({"dimensions": {"cols": 4, "rows": 3}, "preamble": "Answers fill the shapes.", **body}) == []
+    # keys alone may be numbers a reader forgot to type in their squares
+    assert "not one printed number with a clue" in typed.open_puzzle(rows, {}, clues, "Answers fill the shapes.", told)[1]
+
+
 def test_a_line_of_a_maze_goes_through_no_wall_and_never_slantwise():
     letters = {(x, y): ch for y, row in enumerate(("CA", "XT")) for x, ch in enumerate(row)}
 

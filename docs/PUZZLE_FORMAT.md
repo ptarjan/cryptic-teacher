@@ -562,7 +562,7 @@ solved puzzle the answers of one name read in their line and share no square (`o
 line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
-does not print (the Athwart clues of 3902); a line's `path` then starts where the solve says, and that choice counts
+does not print (the Athwart clues of 3902, or a whole list beside a diagram with none, Listeners 3515 and 4162: each reader types it as `.loose` lines, `- [1] clue (5)`); a line's `path` then starts where the solve says, and that choice counts
 against the proof. Where that page lists its clues "in what would be the
 numerical order of lights" (Listener 3298), each line has to start no earlier along the rows than the one above it, and the starts count
 as one choice of squares in order (`open_grid.in_turn`). One answer may be marked whole in one square ("the treasure at 55. All of the treasure should
