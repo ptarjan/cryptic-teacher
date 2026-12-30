@@ -1611,7 +1611,7 @@ def check_paths(puzzle, flags):
     capitals = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
     apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
                                   for e in entries)
-    if "board" not in puzzle and "openGrid" not in puzzle and not capitals and not any(e.get("cells") for e in entries):
+    if not {"board", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1689,6 +1689,8 @@ def check_paths(puzzle, flags):
             if e.get("unnumbered") and ring_lights.rule_of(puzzle).get("squares") == "light":
                 for why in ring_lights.light_faults(puzzle, e, None):   # it goes round, though the page names it nowhere
                     bad(f"{eid}: {why}")
+            if "numberedLists" in puzzle:
+                continue  # numbered_lists.faults makes every square's numbers, and each light's label and cells, from the lists
             if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle):
                 continue  # the lights of a cube's layers are cube.layer_faults'; an openGrid's entries are its rows, counted down the page: open_grid.faults has them
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
