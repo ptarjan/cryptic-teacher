@@ -115,6 +115,17 @@ def as_read(entry, puzzle, ann=None):
     return own_answer(entry, ann) if shares_light(entry) else entry
 
 
+FIGURE_WORDS = dict(zip("0123456789", ("NOUGHT", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"), strict=True))
+
+
+def shared_letters(entry):
+    """The letters that the answers of a light's several clues have to use between them: its `alteration.from` where it
+    says what goes in before the alteration, else what its squares hold, each figure as the word whose letters it stands
+    for (36HE, in Listener 3507, is THEIR and HEXES)."""
+    held = (entry.get("alteration") or {}).get("from") or entry.get("solution") or ""
+    return _letters("".join(FIGURE_WORDS.get(ch, ch) for ch in held))
+
+
 def own_answer(entry, ann=None):
     """`entry`, one clue of a light that holds the answers of several (groups.shares_light), with that clue's answer as
     its solution: what its annotation, `ann` or its own, says it is (`spelling`; `answer` in the model's shape or a
@@ -123,10 +134,10 @@ def own_answer(entry, ann=None):
     word = _letters(ann.get("spelling") or ann.get("answer"))
     if not word:
         return entry
-    if entry.get("solution") and Counter(word) - Counter(_letters(entry["solution"])):
-        raise wordplay.WordplayError(f"answer {word} is not made of the letters {entry['solution']} that the light holds "
+    if (held := shared_letters(entry)) and Counter(word) - Counter(held):
+        raise wordplay.WordplayError(f"answer {word} is not made of the letters {held} that the light holds "
                                      f"for its {1 + len(entry['alsoClued'])} clues")
-    return {**entry, "solution": word, "length": len(word)}
+    return {**{k: v for k, v in entry.items() if k != "alteration"}, "solution": word, "length": len(word)}
 
 
 def _with_clue_of(entry, source):

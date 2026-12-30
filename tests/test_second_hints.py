@@ -105,6 +105,16 @@ def test_each_hint_says_its_own_answer():
     assert "says its own answer" in puzzle_integrity.also_clued_faults(puzzle)[0]
 
 
+def test_a_figure_stands_for_its_word():
+    light = {"number": 53, "direction": "across", "solution": "36HE", "length": 4, "clue": {"text": "a"}, "alsoClued": [{"text": "b"}]}
+    for word in ("THEIR", "HEXES"):
+        assert annotation.own_answer(light, {"spelling": word})["solution"] == word
+    altered = {**light, "solution": "XXXX", "alteration": {"from": "THEIR HEXES", "steps": [{"op": "anagram"}]}}
+    assert "alteration" not in annotation.own_answer(altered, {"spelling": "THEIR"})
+    both = {**light, "annotation": {"spelling": "THEIR"}, "alsoClued": [{"text": "b", "annotation": {"spelling": "HEXES"}}]}
+    assert puzzle_integrity.also_clued_faults({"preamble": "Two answers must be jumbled.", "entries": [both]}) == []
+
+
 def test_an_answer_is_no_correction_of_the_light():
     model = {**copy.deepcopy(HELD["shared"]), "solutions": {"origin": "model"}}
     assert apply_annotations.model_corrections(model, {"1-across": {"answer": "TACCOAT"}}) == ({}, [])

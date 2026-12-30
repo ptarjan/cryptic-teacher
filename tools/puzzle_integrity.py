@@ -929,7 +929,7 @@ def also_clued_faults(puzzle):
         said = [az_letters.letters(h["annotation"].get("spelling")) if h.get("annotation") else None for h in groups.clues_of(e)]
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: a hint on a light of {len(said)} clues says its own answer "
                 f"(`spelling`)" for k, word in enumerate(said) if word == ""]
-        if not (light := az_letters.letters(e.get("solution"))):
+        if not (light := annotation.shared_letters(e)):
             continue
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: the answer {word} is not made of the light's letters {light}"
                 for k, word in enumerate(said) if word and Counter(word) - Counter(light)]

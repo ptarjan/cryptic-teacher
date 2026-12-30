@@ -104,7 +104,7 @@ import { wholeWord } from "./blocks.js";
   export const annOf = (e) => {
     const h = holderOf(e);
     let ann = h.annotation || blogAnn(h);
-    if (ann && h.alteration) ann = { ...ann, alteration: h.alteration, entered: h.solution };
+    if (ann && h.alteration && !sharesLight(h)) ann = { ...ann, alteration: h.alteration, entered: h.solution };
     if (ann && sharesLight(h)) ann = { ...ann, shares: true, entered: h.solution };
     // A clue printed in code or in two places (`reads`): every word the hints quote is of what it reads as.
     const reads = ann && h.clue && h.clue.reads;
