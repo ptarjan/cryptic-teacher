@@ -90,6 +90,7 @@ import sys
 import threading
 from pathlib import Path
 from pypdf.errors import PyPdfError
+import black_cells
 import cross_validate as cv
 import enumeration
 import file_archive_org_puzzles as fa
@@ -2081,7 +2082,10 @@ def run(store=gl.STORE, inbox=gl.SAVED, puzzles=None, write=True, out=sys.stdout
                     or "a clue is unfit to file")
             # Only a puzzle whose every clue reads true goes to the corpus;
             # --out takes every puzzle, one short of that too.
-            if puzzles or whole:
+            if (puzzles or whole) and (shut := black_cells.why_held(puzzle, black_cells.views_of(
+                    puzzle, ((where[e["file"]], grids.get(e["file"]) or ()) for _, e in files if e.get("number") == n)))):
+                verdict["lacks"] = shut
+            elif puzzles or whole:
                 path = Path(puzzles) / f"{puzzle['id']}.json" if puzzles else puzzle_path(SERIES, n)
                 held = path.exists() and not fa.improves(puzzle, path, tool=TOOL)
                 if path.exists() and not puzzle.get("preamble"):

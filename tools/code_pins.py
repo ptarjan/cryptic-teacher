@@ -11,6 +11,9 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # 12-29: run() holds a puzzle whose page shows a square the grid has shut wrongly (black_cells.why_held), and the word
+    # gate passes what two readers typed (seen_print, letter_named): refused numbers are not rejoined for it.
+    "2ea3e21534e1919b": "9f09153711ee8736",  # file_gale_listener's join_key
     # ocr_clues.read_words held its upscaled image as planes (upscaled_planes), and file_gale_listener.code_key
     # took these pins: the same image bytes, cache name, reduction and words (tests/test_read_words_planes.py).
     "e4203a9eabd54183": "d585db93f7b3d46e",  # listener_grid's GRID_CODE: ~11,700 Listener pages' grids

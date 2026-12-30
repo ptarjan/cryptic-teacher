@@ -3777,6 +3777,12 @@ def bled(text, printed=()):
     if m and not source_rows.seen_print(text):
         return f"holds a clue number and text: {text[m.start():m.end() + 12].strip()!r}"
     m = PAGE_TEXT.search(text)
+    # A count in brackets before a capital is also how a setter cites another light's answer ("(13) Cat and rabbit"):
+    # the clue's own words where it was seen printed. PAGE_TEXT's other words stay the page's.
+    if m and m.group().startswith("("):
+        import source_rows  # lazy, as above
+        if source_rows.seen_print(text):
+            m = next((n for n in PAGE_TEXT.finditer(text) if not n.group().startswith("(")), None)
     if m:
         return f"holds the page's text: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
     m = HEADING_IN.search(text)
@@ -4821,8 +4827,8 @@ def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
-    "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"). Every token of a clue a crop was seen to print letter for letter
-    (source_rows.seen_print)."""
+    "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"). So too a letter at a place that names
+    letters (letter_named). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
     if source_rows.seen_print(text):
@@ -4843,7 +4849,37 @@ def lone_printed(text):
 
     def in_equation(i):
         return bool({*raw[max(i - 1, 0):i], *raw[i + 1:i + 2]} & EQUATION_SIGNS)
-    return out | {t for t in raw if len(t) == 1 and t.islower() and all(in_equation(i) for i, u in enumerate(raw) if u == t)}
+    out |= {t for t in raw if len(t) == 1 and t.islower() and all(in_equation(i) for i, u in enumerate(raw) if u == t)}
+    named = letter_named(raw)
+    return out | {raw[k] for k in named if all(i in named for i, u in enumerate(raw) if u == raw[k])}
+
+
+#: A small letter as a list of letters sets it, "b," or the last one's "g?".
+LISTED_LETTER = re.compile(r"[a-z][,?]?")
+
+
+def letter_named(raw):
+    """The places in a clue's tokens `raw` where the print names a small letter: one of a list of three or more, two of
+    them with commas ("a, b, c, d, f or g?"); in its own brackets before the clue's end ("(c) Wanting a drink?"); spelt out by its own word
+    ("b for bird", not "t for the"); asked for at the clue's end ("clue for t?"); and an "o" before a word inside a double-quoted line,
+    the vocative ('"—, o shores, and ring, o bells"')."""
+    named, run = set(), []
+    for i, t in enumerate([*raw, ""]):
+        if LISTED_LETTER.fullmatch(t):
+            run.append(i)
+        elif not (run and t in ("or", "and")):
+            if len(run) >= 3 and sum(raw[k].endswith(",") for k in run) >= 2:
+                named.update(run)
+            run = []
+    for i, t in enumerate(raw):
+        before, after = " ".join(raw[:i]), " ".join(raw[i + 1:])
+        quoted = (before.count('"') % 2 and '"' in after) or (before.count("\u201c") > before.count("\u201d") and "\u201d" in after)
+        if (re.fullmatch(r"\([a-z]\)", t) and i < len(raw) - 1  # at the end it stands where the count does
+                or re.fullmatch("[a-z]", t) and raw[i + 1:i + 2] == ["for"] and re.match(rf"(?!(?:the|to|that|this)\b){t}[a-z]", " ".join(raw[i + 2:i + 3]), re.I)
+                or re.fullmatch(r"[a-z]\?", t) and i == len(raw) - 1 and raw[i - 1:i] == ["for"]
+                or t == "o" and quoted and raw[i + 1:i + 2] and raw[i + 1][:1].isalpha()):
+            named.add(i)
+    return named
 
 
 def stray(text):

@@ -365,6 +365,16 @@ def test_a_side_letter_typed_against_its_number_opens_the_clue():
     assert held.apart("A 12 Rum (3)") == "A 12 Rum (3)" and held.apart("A 12Rum (3)") == "A 12Rum (3)"
 
 
+def test_an_earlier_reads_link_goes_where_the_typed_page_clues_its_tail():
+    from types import SimpleNamespace
+    fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
+    copy_ = {"entries": [{"number": 8, "direction": "down", "length": 9, "group": ["8-down", "12-down"]},
+                         {"number": 12, "direction": "down", "length": 4, "clue": {"text": "See 8"}}]}
+    puzzle, why = held.typed_copy(fa, copy_, {"8-down": ("A fresh one to record", "9"),
+                                              "12-down": ("Old Scottish weighing machine", "4")})
+    assert not why and "group" not in puzzle["entries"][0]
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

@@ -313,7 +313,10 @@ COUNTS_STATED = re.compile(
     r"|\bintermediate\s+word\s+having\s+the\s+number\s+of\s+letters\s+shown\b"
     r"|\btwo\s+words\b[^.]{0,40}?\bof\s+the\s+number\s+of\s+letters\s+shown\b"
     r"|\b(?:numbers|figures)\s+in\s+brackets\b[^.]{0,40}?\bgive\s+the\s+alphabetical\s+sum\b"
-    r"|\bletters\b[^.]{0,100}?\bare\s+omitted\s+from\s+(?:each|every)\s+(?:light|answer)\b")
+    r"|\bletters\b[^.]{0,100}?\bare\s+omitted\s+from\s+(?:each|every)\s+(?:light|answer)\b"
+    # or that part of an answer is taken out before it goes in ("These drinking words have been deleted before being
+    # put in the diagram", "a Christmas word taken out before entry in the grid")
+    r"|\b(?:deleted|omitted|removed|taken\s+out)\s+before\s+(?:entry\b|being\s+(?:put|entered)\s+in(?:to)?\s+the\s+(?:diagram|grid)\b)")
 
 
 def counts_waived(puzzle):
@@ -782,7 +785,8 @@ DIAGRAM_NUMBER_WRONG = load_source_table("diagram_number_wrong")
 
 # The bars a diagram prints wrong: {(puzzle id, "r<row>c<column>", from 1): (the cell's bars as printed, as they belong,
 # why)}, each a grid letter: "r" a bar on its right, "b" below, "+" both, "." neither. A bar shapes the lights, so a row
-# needs the paper's own proof (its printed solution grid, or its numbering).
+# needs the paper's own proof (its printed solution grid, or its numbering). A row whose two cells are alike, bar and all,
+# changes nothing: it records a bar seen printed with no half-turn partner (file_typed_pages.half_turn_printed).
 DIAGRAM_BAR_WRONG = load_source_table("diagram_bar_wrong")
 
 # The clue lists a copy numbers wrong or leaves a clue out of, more than andlit_azed.clue_sequence reads by order alone:
@@ -799,7 +803,7 @@ def mended_bars(pid, grid):
         if row_pid != pid:
             continue
         y, x = (int(v) - 1 for v in re.fullmatch(r"r(\d+)c(\d+)", where).groups())
-        if was == belongs or belongs not in tuple(".rb+") or not (0 <= y < len(out) and 0 <= x < len(out[y])) \
+        if was == belongs == "." or belongs not in tuple(".rb+") or not (0 <= y < len(out) and 0 <= x < len(out[y])) \
                 or out[y][x] != was:
             return None
         out[y][x] = belongs
@@ -836,6 +840,13 @@ def _seen_texts():
 def seen_print(text):
     """Whether the clue `text`, letter for letter, was seen printed on a scan (PRINTED_LETTERS)."""
     return quotes.straight(text or "") in _seen_texts()  # a row typed with a curly apostrophe is these words
+
+
+def see_print(pid, light, text, why):
+    """Count clue `text` of `light` as seen printed for the rest of this run: the filer's row for a clue a reader and a
+    closer look typed alike, written to PRINTED_LETTERS once the page files."""
+    PRINTED_LETTERS[pid, light] = (text, text, why)
+    _seen_texts.cache_clear()
 
 
 def jigsaw_misprints(puzzle):

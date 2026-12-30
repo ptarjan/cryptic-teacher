@@ -932,6 +932,28 @@ def cut_copies(pid, keys, index):
     return [m for m in index.garbled_matches(pid, keys, threshold=THRESHOLD) if is_book(pid) != is_book(m[0])]
 
 
+def pointed_reprint(puzzle, other):
+    """Whether tools/data/renamed_ids.json already points held book `other` at
+    newspaper puzzle `puzzle` (a row written by someone who compared the two:
+    the book reprints it) and the two still agree: every light at one place with
+    one length, and no light both answer answered differently. Such a newspaper
+    puzzle is filed beside its book's file, which stays."""
+    import renamed_ids
+    table = puzzle_paths.PUZZLE_DIR.parent / "tools" / "data" / "renamed_ids.json"
+    if is_book(puzzle["id"]) or not is_book(other) or not table.exists():
+        return False
+    path = puzzle_paths.find(other)
+    if path is None or renamed_ids.read(table).get(other) != puzzle["id"]:
+        return False
+    held = json.loads(Path(path).read_text(encoding="utf-8"))
+
+    def lights(p):
+        return {(e["number"], e["direction"], e["length"], e["position"]["x"], e["position"]["y"]):
+                (e.get("solution") or "").strip() for e in p.get("entries") or ()}
+    a, b = lights(puzzle), lights(held)
+    return bool(a) and a.keys() == b.keys() and all(a[k] == b[k] for k in a if a[k] and b[k])
+
+
 def check_not_copy(puzzle, record=True, index=None):
     """Refuse a page whose clues are another held puzzle's, of any series or
     number. /crosswords/cryptic/591 answers 200 as "cryptic 591" dated 1932 with
@@ -946,7 +968,9 @@ def check_not_copy(puzzle, record=True, index=None):
     rows cross-check the book. One exception: a book file with no answer and
     no annotation gives way to a newspaper copy holding every answer
     (unsolved_book_yields). The other: a Canberra Times reprint held before its
-    Guardian original folds into it (held_reprint_folds). Returns [(held id,
+    Guardian original folds into it (held_reprint_folds). A book already
+    pointed at this newspaper id (pointed_reprint) is its reprint, not a copy
+    that blocks it. Returns [(held id,
     held path)] of both, for the writer to retire or fold once the puzzle is
     written. `index`: what to ask, clue_index() by default."""
     import puzzle_integrity  # lazy: it imports this module
@@ -960,6 +984,8 @@ def check_not_copy(puzzle, record=True, index=None):
         # one puzzle printed twice (reprints.same_print), as a REPRINTS row would
         # say: correcting its clues is no copy. A new id is still refused below.
         if puzzle_paths.find(puzzle["id"]) is not None and reprints.held_same_print(puzzle, other):
+            continue
+        if pointed_reprint(puzzle, other):
             continue
         if (path := held_reprint_folds(puzzle, other)) is not None:
             yields.append((other, path))

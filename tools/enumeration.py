@@ -50,6 +50,11 @@ NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7
                 "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8}   # "(7, 2 words)" too
 
 
+#: The same count words first with its total alone, "(Two words 7)". With its pieces listed it is WORDS_FIRST's.
+WORDS_TOTAL = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*[,\-\u2013\u2014]*\s*(\d{1,2})\s*\)\s*\.?\s*$",
+                         re.IGNORECASE)
+
+
 def worded(text):
     """(total, words) for a text ending in a count that withholds its breaks,
     else None. `words` is how many words "(11, two words)" says, "-" for
@@ -57,7 +62,8 @@ def worded(text):
     "(11*)" (more than one word or hyphenated, nothing more said)."""
     m = WORDED.search(text or "")
     if not m:
-        return None
+        m = WORDS_TOTAL.search(text or "")
+        return (int(m.group(2)), NUMBER_WORDS[m.group(1).lower()]) if m else None
     if m.group(2):
         return int(m.group(1)), NUMBER_WORDS[m.group(2).lower()]
     return int(m.group(1)), ("-" if m.group(3) else None)
@@ -86,7 +92,7 @@ WORDS_FIRST = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|[2-8])\s+wo
 def unworded(text):
     """`text` without the closing count worded() reads, or one that names as many words as it counts, words first
     (WORDS_FIRST), for a test of where the clue's words end."""
-    m = WORDED.search(text or "")
+    m = WORDED.search(text or "") or WORDS_TOTAL.search(text or "")
     if not m:
         m = WORDS_FIRST.search(text or "")
         if m and len(m[2].split(",")) != NUMBER_WORDS[m[1].lower()]:

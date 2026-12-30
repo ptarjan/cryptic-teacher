@@ -113,6 +113,16 @@ try:
     check("same clues: a book answering differently", groups([["book-4", "times-6"]]), [["book-4", "times-6"]])
     check("same clues, sparse: a paper not on disk", groups([["book-4", "times-99"]], True), [])
     check("same clues, whole corpus: a paper not held", groups([["book-4", "times-99"]]), [["book-4", "times-99"]])
+    # A book already pointed at the newspaper id in renamed_ids.json lets that puzzle be filed, answered or not.
+    table = scratch / "tools" / "data" / "renamed_ids.json"
+    table.parent.mkdir(parents=True, exist_ok=True)
+    held_book = puzzle("book-7", full)
+    check("no row: an unanswered paper beside its book is refused", refused(puzzle("times-7"), [held_book]), True)
+    table.write_text(json.dumps({"book-7": "times-7"}))
+    check("pointed: the unanswered paper files", refused(puzzle("times-7"), [held_book]), False)
+    check("pointed: another paper is refused", refused(puzzle("times-8"), [held_book]), True)
+    check("pointed: a differing answer is refused", refused(puzzle("times-7", {**full, 4: "OTHER"}), [held_book]), True)
+    check("pointed: another grid is refused", refused(puzzle("times-7", full, n=9), [held_book]), True)
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
     puzzle_write._CLUE_INDEX = None

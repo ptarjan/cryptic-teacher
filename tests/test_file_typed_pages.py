@@ -264,8 +264,8 @@ def mephisto(clues, reads):
 
     def build(name, n, day, rows, laid, printed):
         built.append((n, day.isoformat(), rows, printed))
-        return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}}
-                            for k, (t, _, _) in laid.items()]}
+        return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t, "enumeration": c}}
+                            for k, (t, c, _) in laid.items()]}
     gm = SimpleNamespace(built=build, wanted_of=lambda laid: "typed counts")
     row = {"file": "GALE_X.pdf", "number": 7, "date": "1960-02-07"}
     return typed.mephisto_puzzle(gm, row, clues, set(clues), lambda wanted: reads[wanted]), built
@@ -274,6 +274,22 @@ def mephisto(clues, reads):
 def lights(rows):
     import reconstruct_grid as rg
     return {f"{n}-{d}": len(c) for (n, d), c in rg.light_cells(rows).items()}
+
+
+def test_a_mephisto_count_recorded_as_misprinted_builds_and_files_as_printed():
+    barred = ["....", ".r..", "....", "...."]
+    clues = {k: (f"Clue for {k}", str(n)) for k, n in lights(barred).items()}
+    light, other = list(clues)[:2]
+    odd = {**clues, light: (clues[light][0], "9")}
+    with mock.patch.dict(source_rows.PRINTED_COUNT_WRONG, {("mephisto-7", light): ("9", clues[light][1], "why")}):
+        (puzzle, why), _ = mephisto(odd, {None: (barred, {}, None)})
+        assert not why, why
+        filed = {f"{e['number']}-{e['direction']}": e["clue"]["enumeration"] for e in puzzle["entries"]}
+        assert filed == {k: n for k, (_, n) in odd.items()}
+        # a count with no row is checked as ever
+        (puzzle, why), built = mephisto({**odd, other: (odd[other][0], "9")},
+                                        {None: (barred, {}, None), "typed counts": (None, None, "")})
+        assert puzzle is None and other in why and light not in why and not built
 
 
 def test_a_mephisto_needs_every_light_and_count_and_may_take_its_bars_from_the_counts():
@@ -2413,6 +2429,33 @@ def test_a_typed_light_the_page_prints_no_clue_for_is_laid_blank_only_when_named
     assert why is None and got["3-across"] == ("", None, None)
 
 
+def test_a_misnumbered_clue_frees_its_printed_light_of_our_reading(monkeypatch):
+    monkeypatch.setitem(source_rows.CLUE_NUMBER_WRONG, ("canberra-0", "2-down"), ["1 Old oak (3)", "2 Old oak (3)", ""])
+    own = {"1-down": ("Old oak", "3")}
+    assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3")}, own) == {}
+    assert typed.own_left("canberra-0", {"2-down": ("Old oak", "3"), "1-down": ("Elm", "3")}, own) == own
+
+
+def test_a_linked_lights_own_printed_count_is_taken_for_it():
+    import file_trove_puzzles as ftp
+    typed_ = {"11-across": ("See 8 Across", "6")}
+    puzzle = {"entries": [{"number": 11, "direction": "across", "length": 6, "clue": {"text": "See 8 Across"}}]}
+    assert ftp.counts_changed(ftp.pointer_counts(puzzle, typed_), typed_) is None
+    assert puzzle["entries"][0]["clue"]["enumeration"] == "6"
+    short = {"entries": [{"number": 11, "direction": "across", "length": 7, "clue": {"text": "See 8 Across"}}]}
+    assert ftp.counts_changed(ftp.pointer_counts(short, typed_), typed_)
+
+
+def test_two_linked_answers_over_the_same_lights_each_keep_their_own():
+    import groups
+    import repair_fetched
+    puzzle = {"id": "canberra-0", "entries": [
+        {"number": n, "direction": "across", "length": 4, "group": [f"{n}-across", f"{m}-across"],
+         "clue": {"text": "Old oak", "enumeration": "8"}} for n, m in ((13, 18), (18, 13))]}
+    repair_fetched.self_clue_tails(puzzle)
+    assert [groups.self_clued(e) for e in puzzle["entries"]] == [{"18-across"}, {"13-across"}]
+
+
 def test_one_clue_two_readers_typed_under_two_numbers_is_compared_once():
     puzzle = {"entries": [{"number": 19, "direction": "down", "clue": {"text": "Loose Greek character"}}]}
     words = {"10-down": "Loose Greek character", "19-down": "Loose Greek character"}
@@ -3483,6 +3526,54 @@ def test_a_number_of_words_inside_the_bracket_or_before_it_is_one_clue():
     assert settled({"1-across": ("A phrase of two words", "9")}, {"1-across": ("A phrase of (9, two words)", None)})[3]
 
 
+def test_a_count_words_first_with_its_total_alone_is_a_worded_count():
+    assert enumeration.worded("Gets out by mistake. (Two words 7)") == (7, 2)
+    assert held.worded_total("Gets out by mistake. (Two words 7)") == 7
+    assert enumeration.unworded("Gets out by mistake. (Two words 7)") == "Gets out by mistake."
+
+
+def test_a_light_seen_to_print_its_number_alone_needs_no_words():
+    one, two = {**LIST, "3-across": ("{?}", None)}, {**LIST, "3-across": ("", None)}
+    clues, _, _, lines = settled(one, looks={"look1": {"3-across": two["3-across"]}}, one_reader=True,
+                                 own={**LIST, "3-across": ("Another light's words", "9")}, alone={"3-across"})
+    assert not lines and clues["3-across"] == ("", None)
+
+
+def test_a_line_that_is_its_number_alone_passes_the_number_gate():
+    import file_held_copies as held_copies
+    entries = [{"number": n, "direction": "across", "length": 3, "position": {"x": 0, "y": n},
+                "solution": None, "clue": {}} for n in (1, 2)]
+    _, why = held_copies.typed_copy(None, {"id": "x-1", "entries": entries}, {"1-across": ("", None)},
+                                    unprinted={"1-across"})
+    assert "missing ['2-across'], extra []" in why, why
+
+
+def test_a_total_after_the_number_of_words_is_no_spliced_line():
+    import fa_clues
+    assert not fa_clues.count_spliced("Gets out by mistake. (Two words 7)")
+    assert fa_clues.count_spliced("A blooming fire-iron (two words hood)")
+
+
+def test_a_misprint_seen_printed_is_no_slip_to_mend():
+    import clue_repair
+    text = "Skilled work by a gardener or surgeon\u2014not anknown in the political world"
+    words = lambda t: clue_repair.mend_text(t, None, *clue_repair.lexicon())
+    assert typed.slip_mended(text) and words(text) != text
+    source_rows.see_print("test-1", "1-across", text, "test")
+    try:
+        assert words(text) == text and typed.slip_mended(text) is None
+    finally:
+        del source_rows.PRINTED_LETTERS["test-1", "1-across"]
+        source_rows._seen_texts.cache_clear()
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))
+
+
 def test_a_told_grid_stands_on_a_second_blind_reading_where_our_reader_read_no_number():
     import file_gale_listener as fgl
     rows = ["...", "...", "..."]
@@ -3529,3 +3620,160 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+def test_a_mephisto_shortened_answer_counts_by_its_squares_and_a_printed_slip_by_its_row():
+    lengths = {"1-across": 4, "5-across": 6}
+    clues = {"1-across": ("x", "5"), "5-across": ("y", "6")}
+    got, printed = typed.full_counts(lengths, clues, True)
+    assert got["1-across"] == ("x", "4") and printed == {"1-across": "5"} and got["5-across"] == ("y", "6")
+    assert typed.full_counts(lengths, clues, False) == (clues, {})
+    assert typed.full_counts({"1-across": 6, "5-across": 6}, clues, True) == (clues, {})
+    assert source_rows.counts_waived({"preamble": "These words have been deleted before being put in the diagram."})
+    assert source_rows.counts_waived({"preamble": "A word is taken out before entry in the grid."})
+    assert not source_rows.counts_waived({"preamble": "A word is deleted from each clue before solving."})
+    rows = BARRED
+    on = {k: ("x", str(n)) for k, n in lights(rows).items()}
+    light = next(iter(on))
+    wrong = {**on, light: ("x", "30")}
+    with mock.patch.dict(source_rows.PRINTED_COUNT_WRONG, {("mephisto-1", light): ["30", on[light][1], "seen"]}):
+        assert held.misfit(lights(rows), wrong)
+        assert typed.typed_bars({"a": rows, "b": rows}, wrong, pid="mephisto-1") == (rows, None)
+
+
+def test_a_mephisto_page_takes_the_ledger_row_its_date_and_heading_bear_out():
+    ledger = [{"number": 927, "date": "1977-03-13", "file": "a"}, {"number": 928, "date": "1977-03-20", "file": "b"}]
+    got = typed.mephisto_dated(928, "1977-03-13", ledger[1:], ledger)
+    assert got == [{"number": 928, "date": "1977-03-13", "file": "a", "ledgered": 927}]
+    assert typed.mephisto_dated(928, "1977-03-20", ledger[1:], ledger) == ledger[1:]
+    gm = SimpleNamespace(heading_numbers=lambda day, text: [int(w) for w in text.split()[:1]],
+                         printed_numbers=lambda text: [])
+    assert typed.headed_as(gm, got[0], "928 Mephisto") is None
+    assert "not read as 928" in typed.headed_as(gm, got[0], "927 Mephisto")
+    assert "heads itself" in typed.headed_as(gm, ledger[0], "928 Mephisto")
+
+
+def test_a_number_may_stand_between_a_misprint_and_its_light_only_in_list_order():
+    lengths = {"30-across": 4, "32-across": 5, "33-across": 6}
+    clues = {"30-across": ("a", "4"), "34-across": ("b", "5"), "33-across": ("c", "6")}
+    assert typed.one_number_off(lengths, clues) == ("34-across", "32-across")
+    sorted_ = {k: clues[k] for k in ("30-across", "33-across", "34-across")}
+    assert typed.one_number_off(lengths, sorted_) is None
+    bare = {**clues, "33-across": ("c", "")}
+    assert typed.one_number_off(lengths, bare) is None
+    assert typed.one_number_off(lengths, bare, uncounted={"33-across"}) == ("34-across", "32-across")
+
+
+def test_a_settled_grid_is_taken_from_a_line_that_names_its_source():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "grids.jsonl"
+        path.write_text("".join(json.dumps(r) + "\n" for r in (
+            {"id": "mephisto-1", "rows": BARRED, "settled": True, "evidence": ["seen"]},
+            {"id": "mephisto-2", "rows": BARRED, "settled": False, "evidence": ["seen"]},
+            {"id": "mephisto-3", "rows": BARRED, "settled": True, "evidence": []})), encoding="utf-8")
+        assert typed.settled_grids([path]) == {"mephisto-1": (BARRED, "grids.jsonl: seen")}
+    clues = {k: ("x", str(n)) for k, n in lights(BARRED).items()}
+    assert typed.typed_bars({"sourced": BARRED}, clues)[0] is None
+    assert typed.typed_bars({"sourced": BARRED}, clues, sourced=True) == (BARRED, None)
+
+
+def test_a_bar_recorded_as_printed_needs_no_half_turn_partner():
+    rows = ["r.....", "......", "......", "......", "......", "......"]
+    assert not typed.half_turn_printed("mephisto-1", rows, {})
+    table = {("mephisto-1", "r1c1"): ("r", "r", "seen on the page")}
+    assert typed.half_turn_printed("mephisto-1", rows, table)
+    assert not typed.half_turn_printed("mephisto-2", rows, table)
+    with mock.patch.dict(source_rows.DIAGRAM_BAR_WRONG, table):
+        assert source_rows.mended_bars("mephisto-1", rows) == rows
+
+
+def test_a_mephisto_heading_looked_at_on_the_page_stands():
+    gm = SimpleNamespace(heading_numbers=lambda day, text: [], printed_numbers=lambda text: [])
+    row = {"number": 878, "date": "1976-03-14", "ledgered": None}
+    assert typed.headed_as(gm, row, "MEPHISTO No 87")
+    assert typed.headed_as(gm, row, "MEPHISTO No 87", looked=True) is None
+
+
+def test_a_rule_that_deletes_words_before_entry_is_no_erratum():
+    import errata
+    assert errata.find("These drinking words have been deleted before being put in the diagram.") == []
+def test_a_letter_at_a_place_that_names_letters_passes_where_two_typed_it():
+    import file_held_copies
+    for said in ("b for bird in bed", "Second clue for t?", "a, b, c, d, f or g?",
+                 "(c) Wanting a drink? No saint needs 100 millilitres", '"—, o shores, and ring, o bells" (W. Whitman)'):
+        assert file_held_copies.odd_alike(said) and not [
+            t for t, why in __import__("ocr_clues").suspect(said) if t not in file_held_copies.odd_alike(said)], said
+    for stray in ("Try t get the same backing. OK?", "round t the heart", "Is that t?", "t for the most part",
+                  "Ring, o bells", "Rained off. (o)", "a, b the heart"):
+        assert not set(file_held_copies.odd_alike(stray)) & {"t", "t?", "o", "b"}, stray
+def test_a_reader_and_a_look_alike_to_the_space_vouch_for_what_a_print_can_set():
+    heard = []
+    read = {"1-across": ("g & t for an awful sailor", "4")}
+    clues, *_ = typed.settled({"r": read}, one_reader=True, looks={"c": read},
+                              witness=lambda light, text: heard.append((light, text)))
+    assert heard == [("1-across", "g & t for an awful sailor")] and typed.needs_look(heard[0][1])
+    heard.clear()
+    for looks in ({}, {"c": {"1-across": ("gt for an awful sailor", "4")}}):
+        typed.settled({"r": read}, one_reader=True, looks=looks, witness=lambda *a: heard.append(a))
+    assert not heard
+
+
+def test_a_cited_count_is_the_clues_own_only_where_it_was_seen_printed():
+    import ocr_clues
+    text = "(13) Vessel is draughty"
+    assert "page's text" in ocr_clues.bled(text)
+    with mock.patch.dict(source_rows.PRINTED_LETTERS):
+        source_rows.see_print("x-1", "1-across", text, "test")
+        assert ocr_clues.bled(text) is None
+    source_rows._seen_texts.cache_clear()
+    assert ocr_clues.bled(text)
+
+
+def test_a_reference_opening_a_clue_seen_printed_is_no_neighbouring_line():
+    import interleaved
+    import source_rows
+    texts = {"1-across": "(13) Vessel is draughty"}
+    assert interleaved.interleaved_clues(texts)
+    source_rows.see_print("test-1", "1-across", texts["1-across"], "test")
+    try:
+        assert not interleaved.interleaved_clues(texts)
+    finally:
+        del source_rows.PRINTED_LETTERS["test-1", "1-across"]
+        source_rows._seen_texts.cache_clear()
+
+
+def test_a_typed_semicolon_count_that_fills_its_light_is_a_comma():
+    puzzle = {"entries": [{"number": 4, "direction": "down", "length": 10, "clue": {"enumeration": "5;5"}},
+                          {"number": 5, "direction": "down", "length": 7, "clue": {"enumeration": "7;8"}}]}
+    typed.join_semicolons(puzzle)
+    assert [e["clue"]["enumeration"] for e in puzzle["entries"]] == ["5,5", "7;8"]
+
+
+def test_an_ellipsis_after_the_count_is_the_words_and_the_count_goes_last():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "a.txt")
+        for line in ("A 32 Carried in combat (7) . . . (7)", "A 32 Carried in combat (7) . . .",
+                     "A 32 Carried in combat . . . (7)"):
+            path.write_text(line + "\n", encoding="utf-8")
+            assert held.typed_clues([path]) == ({"32-across": ("Carried in combat …", "7")}, None), line
+        path.write_text("A 32 Carried in combat (7) . . . (5)\n", encoding="utf-8")
+        assert held.typed_clues([path])[0]["32-across"] == ("Carried in combat (7) …", "5")
+
+
+def test_a_gale_page_takes_its_own_address_not_the_editions_first():
+    import file_archive_org_puzzles as fa
+    url = "https://link.gale.com/apps/doc/FQ4201006764/INDA?u=x&sid=bookmark-INDA"
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "pages.json").write_text(json.dumps({"url": url, "crossword_pages": [
+            {"leaf": 0, "file": "GALE_FQ4201006764.pdf"}, {"leaf": 1, "file": "GALE_FQ4201006817.pdf"}, {"leaf": 2}]}))
+        assert typed.page_address(fa, d, "e", 1) == url.replace("FQ4201006764", "FQ4201006817")
+        assert typed.page_address(fa, d, "e", 0) == typed.page_address(fa, d, "e", 2) == url
+
+
+def test_a_typists_remark_on_a_clue_is_no_preamble():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "a.note.txt")
+        path.write_text("preamble:\nD 21 count is small and ragged: reads as (6), but could be (5).\n", encoding="utf-8")
+        assert typed.note_of(path) == {}
+        for text in ("A 12-letter word runs round the edge.", "Each answer to 21 down is entered reversed."):
+            path.write_text(f"preamble:\n{text}\n", encoding="utf-8")
+            assert typed.note_of(path) == {"preamble": text}

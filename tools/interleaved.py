@@ -8,6 +8,7 @@ import re
 import clue_repair
 import dashes
 import quotes
+import source_rows
 
 #: A clue's words: letters of any script ("Schönberg's"), figures, and a word's "'s".
 CLUE_TOKEN = re.compile(r"[^\W_]+(?:'[^\W_]+)?")
@@ -37,6 +38,7 @@ _COUNT_THEN_WORDS = re.compile(r"\((?:\d{1,2}(?:[,\-\s]+\d{1,2})*|(?:one|two|thr
 #: sentence's end ("err. 3 A man who plays"): a neighbouring column's line between the words.
 _COUNT_WITH_WORDS = re.compile(r"\((?:[^()\s]+\s+){3,}words?\)"
                                r"|[.?!]\s+\d{1,2}\s+(?!(?:Across|Down|across|down)\b)[A-Z][a-z]")
+_LEADING_COUNT = re.compile(r"^\(\d{1,2}\)\s+")
 _STRAY_MARK = re.compile(r"[\x00-\x08\x0b-\x1f]|across the columns", re.I)
 
 
@@ -114,9 +116,11 @@ def interleaved_clues(texts, pid=None, repeats=()):
                 out[k] = why
                 break
         else:
-            m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")
+            # a count opening a clue seen printed is a reference the paper set there ("(13) Cat and rabbit")
+            body = _LEADING_COUNT.sub("", text) if text and source_rows.seen_print(text) else text or ""
+            m = _STRAY_MARK.search(body) or _COUNT_THEN_WORDS.search(body) or _COUNT_WITH_WORDS.search(body)
             if m:
-                out[k] = f"holds a column's line past its count or a stray mark: {text[max(0, m.start() - 8):m.end() + 8].strip()!r}"
+                out[k] = f"holds a column's line past its count or a stray mark: {body[max(0, m.start() - 8):m.end() + 8].strip()!r}"
                 continue
             m = _HYPHEN_NUMBER.search(text or "")
             if m:

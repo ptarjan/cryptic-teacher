@@ -114,6 +114,9 @@ CORRECTED = re.compile(
 
 #: A sentence opening on a condition ("When the misprinted letter has been corrected, punctuation may need altering")
 #: is the setter's instruction to the solver, not the paper owning up to a correction.
+#: Words "deleted" or "altered" on their way into the grid are the puzzle's rule ("These drinking words have been
+#: deleted before being put in the diagram"), no correction of the print.
+ENTERED = re.compile(r"\bbefore\s+(?:entry\b|being\s+(?:put|entered)\s+in(?:to)?\s+the\s+(?:diagram|grid)\b)", re.I)
 CONDITIONAL = re.compile(r"\W*(?:when|once|after|before|if|as soon as)\b", re.I)
 
 # The paper saying its puzzle is wrong without printing a fix.
@@ -445,7 +448,7 @@ def find(preamble):
     # An italics note names the clue it fixes (_italic acts on no other): a
     # special's "eight clues in italics must be encoded" is an instruction.
     found += [s for s in _sentences(text)
-              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or CORRECTED.search(s) and not CONDITIONAL.match(s)]
+              if ITALIC.search(s) and re.search(r"\d", s) and not ITALIC_COUNT.search(s) or CORRECTED.search(s) and not CONDITIONAL.match(s) and not ENTERED.search(s)]
     return found
 
 

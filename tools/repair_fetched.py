@@ -475,6 +475,15 @@ def self_clue_tails(puzzle):
     10-down "(6)" LUTHER, over 38-down's own HER)."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     done = []
+    # Two linked answers over the same lights, each light heading one ("13,18 ..." and "18,13 ..."): each is the
+    # other's tail and an answer of its own, whatever their counts cut into.
+    for lead, h in groups.linked(puzzle["entries"]):
+        lead_id = entry_id(lead)
+        for gid in h["group"]:
+            if gid != lead_id and gid not in groups.self_clued(h) \
+                    and any(lead_id in t["group"] for t in groups.holders(by_id.get(gid) or {})):
+                h["selfClued"] = [*(h.get("selfClued") or ()), gid]
+                done.append((lead_id, gid))
     for lead, h in groups.linked(puzzle["entries"]):
         group = h["group"]
         lead_id = entry_id(lead)

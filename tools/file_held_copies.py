@@ -226,6 +226,11 @@ BARE = re.compile(r"^[AD] \d{1,2}$")
 COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
 
 
+#: An ellipsis the page prints after a clue's count, "in combat (7) . . .": it runs on into the next clue, so it is the
+#: words' and the count goes last, as filed clues keep it. Some readers type the count again after the dots.
+RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s?\.|\u2026)(?:\s*\1)?\s*$")
+
+
 #: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", "and 11 Across ".
 LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?\s+|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
 
@@ -255,6 +260,7 @@ def typed_clues(paths, moved=None):
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
                 said = f"({', '.join([m.group(2), *(n + way[:1] for n, way in re.findall(r'([0-9]+) *(Across|Down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
+            said = RUN_ON.sub(r" \2 \1", said)
             text, count = said, COUNT.search(said)
             if count:
                 text, count = text[:count.start()], quotes.straight(re.sub(r"\s", "", count.group(1)))
@@ -574,7 +580,9 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
             if k in lengths and not count} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
     alone = {k: n for k, (text, n) in clues.items() if k in unprinted and n and not text.strip()}
-    clues = {k: ("\u2205" if k in alone else text, n) for k, (text, n) in clues.items()}  # no words to be unread
+    # a line that is its number alone, no words and no count, is no line for the gates
+    clues = {k: ("\u2205" if k in alone else text, n) for k, (text, n) in clues.items()  # no words to be unread
+             if k not in unprinted or k in alone or text.strip() or n}
     lengths = {k: v for k, v in lengths.items() if k not in unprinted or k in alone}
     drawn = {k for k, v in bare.items() if v.get("countFrom") == "grid"}  # a count of ours, no word of the print's
     tails = {**linked_tails(copy_, {k: (t, None if k in drawn else n) for k, (t, n) in clues.items()}, lengths),
@@ -617,6 +625,9 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
             continue
         if light_of(e) in tails:
             e["group"] = tails[light_of(e)]
+        elif any(k in clues and not points_at(clues[k][0], e["number"], e["direction"])
+                 for k in (e.get("group") or ())[1:] if k not in (e.get("selfClued") or ())):
+            e.pop("group")  # an earlier read's link: the typed page gives its tail a clue of its own
         if light_of(e) in kept:
             if light_of(e) in said:  # "See 13" as typed; else the copy's own, the page printing no line for it
                 e["clue"] = {"text": said[light_of(e)]}

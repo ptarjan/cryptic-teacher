@@ -713,6 +713,9 @@ def mend_steps(text, enum=None, is_word=None, uses=None, words=True, lights=None
     """mend_text's rules one at a time: yields (rule name, text after it) for
     each, in the order they run. `skip`: rule names to leave out."""
     import punctuation
+    import source_rows
+    # a clue seen printed letter for letter keeps its words: a misprint there ("anknown") is no slip of the scan
+    words = words and not source_rows.seen_print(text or "")
     if words and is_word is None:
         is_word, uses = lexicon()
     rules = [

@@ -2662,6 +2662,19 @@ def as_printed_counts(puzzle, printed):
     return puzzle
 
 
+def pointer_counts(puzzle, typed):
+    """`puzzle` with each linked light's own count taken: a "See 8 Across (6)" the page counts for its own squares, which
+    the list parser passes over (`typed`, {light: (text, count or None)})."""
+    for e in puzzle["entries"]:
+        lid = f"{e['number']}-{e['direction']}"
+        text, said = typed.get(lid) or ("", None)
+        if said and not e["clue"].get("enumeration") and re.match(r"\s*see\s+\d", text, re.IGNORECASE) \
+                and sum(enumeration.counts(said)) == e["length"]:
+            e["clue"] = enumeration.clue(f"{e['clue']['text']} ({said})",
+                                         separators=separators([lid], {lid: e}, said).get(lid))
+    return puzzle
+
+
 def counts_changed(puzzle, typed):
     """What `puzzle` counts otherwise than the readers typed off the page (`typed`, {light: (text, count or None)}),
     else None. Two readers' count is no OCR slip: the light never rewrites it."""
@@ -2796,6 +2809,7 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
             if f"{e['number']}-{e['direction']}" in typed[1] and (odd := typed_printed(clue.get("text") or "")):
                 clue["asPrinted"] = odd
         as_printed_counts(puzzle, printed)
+        pointer_counts(puzzle, typed[0])
         if off := counts_changed(puzzle, typed[0]):
             wait(verdict, "count-not-as-printed", off)
             return verdict, None, None
