@@ -3426,7 +3426,7 @@ def test_a_numbered_light_with_no_clue_needs_a_row_or_a_preamble_that_counts_it(
     assert lay(seen={"4-across": (1, None)})[2] and lay(seen={"5-across": (1, None)})[2]
     assert lay(seen={"4-across": (1, 5), "5-across": (4, None)})[2]
     assert "counts" in lay(preamble="The two unclued lights are a pair.", seen={"4-across": (1, 5)})[2]
-    puzzle = {"entries": [{"number": 4, "direction": "across", "clue": {"missing": True}, "position": {"x": 0, "y": 1}}]}
+    puzzle = {"entries": [{"number": 4, "direction": "across", "clue": {"missing": True}, "position": {"x": 0, "y": 1}, "length": 3}]}
     typed.numbered_as_printed(puzzle, rows, to_usual, blank)
     assert puzzle["entries"][0]["number"] == 4 and "unclued" not in puzzle, puzzle
 
@@ -3635,14 +3635,17 @@ def test_a_linked_pointer_says_the_grids_number_in_the_join_and_the_printed_one_
     assert laid["4-across"]["group"] == ["4-across", "1-down"] and laid["1-down"]["text"] == "See 4 across"
     # a pointer at another light than its head is the page's own words
     assert typed.pointers_to({**clues, "1-down": {"text": "See 5"}}, to_usual)["1-down"]["text"] == "See 5"
-    puzzle = {"entries": [{"number": 4, "direction": "across", "group": laid["4-across"]["group"], "clue": {"text": "Play"}},
-                          {"number": 1, "direction": "down", "clue": {"text": "See 4 across"}}]}
+    puzzle = {"entries": [{"number": 4, "direction": "across", "group": laid["4-across"]["group"], "clue": {"text": "Play"},
+                           "position": {"x": 0, "y": 1}, "length": 3},
+                          {"number": 1, "direction": "down", "clue": {"text": "See 4 across"},
+                           "position": {"x": 0, "y": 0}, "length": 3}]}
     typed.numbered_as_printed(puzzle, ["...", "...", "..."], to_usual, [])
     assert [(e["number"], e["clue"]["text"]) for e in puzzle["entries"]] == [(3, "Play"), (1, "See 3 across")]
 
 
 def test_a_link_s_tail_and_a_solution_proof_go_by_the_printed_numbers():
-    puzzle = {"entries": [{"number": 1, "direction": "down", "group": ["1-down", "2-across"], "clue": {}}]}
+    puzzle = {"entries": [{"number": 1, "direction": "down", "group": ["1-down", "2-across"], "clue": {},
+                           "position": {"x": 0, "y": 0}, "length": 4}]}
     rows = ["....", ".b..", "....", "...."]
     typed.numbered_as_printed(puzzle, rows, {"5-down": "1-down", "9-across": "2-across"}, [])
     assert puzzle["entries"][0]["group"] == ["5-down", "9-across"]

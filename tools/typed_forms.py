@@ -695,6 +695,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
     sources, plain, clues, loose, figures, words, texts, art = {}, {}, [], [], [], collections.defaultdict(set), [], []
     letters = {line.split()[0] for d in folders.values() for path in d.glob(f"{stem}.numbers")
                for line in path.read_text(encoding="utf-8").splitlines() if LETTER.fullmatch(line[:line.find(" ")].strip())}
+    # a page in lists to one reader is in lists to both, so a reader who leaves the .lists out is held for that (numbered_lists.layout)
+    in_lists = any((folder / f"{stem}.lists").exists() for folder in folders.values())
     for name, folder in folders.items():
         files = {p.name[len(stem):]: p for p in folder.glob(f"{stem}.*")}
         sources[name] = files
@@ -703,7 +705,7 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
             lit = lettered_lights(rows, numbers_of(files[".numbers"]), lone=True) if rows and ".numbers" in files else None
             printed = (numbers_of(files[".numbers"]) or {}).values() if ".numbers" in files else ()
             lines, found, why = read_clues(text, rows, edges, letters, lit, max((n for n in printed if isinstance(n, int)), default=None), moved, linked,
-                                           ".lists" in files)
+                                           in_lists)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)

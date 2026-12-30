@@ -10505,7 +10505,7 @@ def _filed_number(d, found, hit):
                            f"{day} implies: the item's date is wrong")
     # The title as read, and the page's heading of the issue before's solution
     # reading one less: two prints agreeing, which a count of issues may not overrule.
-    vouched = n == hit["number"] and any(s["number"] == n - 1 for s in found["solutions"]
+    vouched = n == hit["number"] and any(s["number"] == n - 1 for s in found.get("solutions") or ()
                                          if s.get("leaf", hit["leaf"]) == hit["leaf"])
     # LOOKED_TITLE: a number someone read off the page's own heading in the picture (hit["looked"], the typed filer's
     # --seen) is vouched likewise: Gale's citation misprints some ("No. 2,098" for the page's 2,093). The count checks stand.

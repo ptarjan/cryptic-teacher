@@ -1832,7 +1832,7 @@ def check_numbering(puzzle, flags):
     stored = sorted(lights_of(puzzle))
     if "squareLabels" in puzzle and puzzle.get("numbersInside"):
         derived = numbers_inside(puzzle)
-    elif "squareLabels" in puzzle and "numberedParts" not in puzzle:
+    elif "squareLabels" in puzzle and not {"numberedParts", "numberedLists"} & set(puzzle):  # theirs stay the grid's
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
         # number printed in its first square, and those whose clue has none (`unnumbered`) the numbers after the last
         # printed one, the across lights in reading order and then the down ones.
