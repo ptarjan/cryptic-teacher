@@ -265,6 +265,15 @@ for what, reading, said in (("a number missing", {**BARRED, "numbers": {**BARRED
     got = made(seen=(reading, reading), typed_=typed_page(NAMES))
     check(f"a barred round page is held for {what}", got[0] is None and said in got[1])
 
+WIDER = {**BARRED, "rings": [8, 8, 8, 4]}
+body, why = made(seen=(WIDER, WIDER), typed_=typed_page(NAMES))
+check("the radials of a barred round grid go two to a wider square on the hub", why is None and every({"id": "round-6", **body}) == []
+      and [e["cells"][-1] for e in body["entries"] if e["number"] in (3, 4) and "cells" in e] == [{"x": 2, "y": 3}]
+      and [e["length"] for e in body["entries"] if e["number"] in (3, 4)] == [4, 4])
+ASTRIDE = {**BARRED, "rings": [8, 8, 4, 4], "turned": [0, 0, 0, 1]}
+got = made(seen=(ASTRIDE, ASTRIDE), typed_=typed_page(NAMES))
+check("a barred round page is held where a square lies over two inside it", got[0] is None and "lies over two" in got[1])
+
 # ---- What a solve is told.
 said = "\n".join(solve_packet.board_lines(RING))
 check("the packet says how a round grid lies, its dots and its outer ring", "THE GRID IS ROUND" in said and '"from": "CAT"' in said

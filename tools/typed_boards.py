@@ -123,7 +123,7 @@ def ring_puzzle(rows, numbers, clues, rule):
 #: from the second ring in (Listener 4218).
 #: An ordinary barred grid that is round has `numbers` {ring from 0: [segments]}, where a number is printed, and `inner`
 #: {ring from 0: [segments]}, the squares with a thick line on their inner side, beside its `bars`. Its lights, of three
-#: squares or more, are read off those: clue 6 is the light that goes round from the square of 6, and the clue typed "6-2"
+#: squares or more, are read off those, an inner ring's wider square being in the light of each it lies under: clue 6 is the light that goes round from the square of 6, and the clue typed "6-2"
 #: the one that goes in from it. `headings` are its two, for the lights round and the lights in: ["ARCS", "RADIALS"].
 #:
 #: A grid of hexagons or triangles says its `shape`, `columns` as in the puzzle file, and `lines`, each [how far in it
@@ -399,23 +399,29 @@ def board_puzzle(typed, readings, told=None):
     return (None, why) if why else ({**body, **({"preamble": preamble} if preamble else {})}, None)
 
 
-def barred_round(grid, bars):
+def barred_round(grid, bars, shape):
     """({clue: its light, [x, y, direction, length]}, {(x, y): printed number}, None) of a barred round grid whose numbers are
-    printed where the reading says, or (None, None, why it is held)."""
+    printed where the reading says, or (None, None, why it is held). A square of an inner ring may lie under several of the
+    ring outside it (`shape`, the puzzle's `board`), and the lights in from each of those all go through it."""
     rings, cols = grid["rings"], grid["rings"][0]
-    if set(rings) != {cols} or {"lights", "black", "pairs", "numberRing"} & set(grid):
-        return None, None, "held: a barred round grid has rings of as many squares each, and its lights are read off its bars"
+    if {"lights", "black", "pairs", "numberRing"} & set(grid):
+        return None, None, "held: a barred round grid has its lights read off its bars"
+    wide, turned = [cols // n for n in rings], shape.get("turned") or [0] * len(rings)
+    starts = [[number_rings.held(shape, cols, x, y) for x in range(cols)] for y in range(len(rings))]
+    if y := next((y for y in range(1, len(rings)) if any(starts[y][x] != starts[y][at] for x, at in enumerate(starts[y - 1]))), None):
+        return None, None, f"held: a square of ring {y - 1} lies over two of ring {y}, so the light in from it is not known"
     at = [(n - 1, int(y)) for y, segments in sorted(grid["numbers"].items(), key=lambda kv: int(kv[0])) for n in sorted(segments)]
     printed = {sq: str(k) for k, sq in enumerate(at, 1)}
     runs = {}
     for y, row in enumerate(bars):
         if set(row) & set("r+"):  # a ring no bar cuts has no first square, so no light
-            runs |= {(light["cells"][0]["x"], y, "across"): len(light["cells"]) for light in ring_lights(row, y, 1, cols)}
+            runs |= {(light["cells"][0]["x"], y, "across"): len(light["cells"])
+                     for light in ring_lights(row, y, wide[y], cols, (), turned[y])}
     for x in range(cols):
         top = 0
         for y, row in enumerate(bars):
-            if row[x] in "b+" or y == len(bars) - 1:
-                runs[x, top, "down"], top = y + 1 - top, y + 1
+            if row[starts[y][x]] in "b+" or y == len(bars) - 1:
+                runs[starts[top][x], top, "down"], top = y + 1 - top, y + 1
     runs = {key: n for key, n in runs.items() if n > 2}
     if odd := sorted({(x, y) for x, y, _ in runs} ^ set(printed)):
         x, y = odd[0]
@@ -506,7 +512,7 @@ def round_puzzle(clues, grid):
             bars[int(y)][number - 1] = "+" if bars[int(y)][number - 1] == "r" else "b"
     bars = ["".join(row) for row in bars]
     if barred:
-        placed, printed, why = barred_round(grid, bars)
+        placed, printed, why = barred_round(grid, bars, shape)
         if why:
             return None, why
         if odd := set(clues) ^ set(placed):
