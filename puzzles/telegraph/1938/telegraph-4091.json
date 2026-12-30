@@ -15,8 +15,144 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "40 entries, 82 crossings, 0 conflicts",
+  "reopened": {
+   "30-down": "IRATE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "STOPGAP",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "GRINDING",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "GETUP",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "DATED",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NOBLE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "BADTASTE",
+    "sure": 95,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "SUICIDAL",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ROPELADDER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "EARTH",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "DUSTER",
+    "sure": 95,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "BOTTOM",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SPIRIT",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RIVET",
+    "sure": 95,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ROSES",
+    "sure": 90,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "HATLESS",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ANNOYED",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "LASTLAP",
+    "sure": 85,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NEAR",
+    "sure": 92,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "IMAGE",
+    "sure": 85,
+    "flag": true
+   },
+   "31-down": {
+    "answer": "IDIOM",
+    "sure": 97,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "IDLER",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "OSTLER",
+    "sure": 98,
+    "flag": false
+   },
+   "34-down": {
+    "answer": "ENOW",
+    "sure": 97,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "ELEVATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "DEEMSTER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +165,57 @@
    "clue": {
     "text": "Animal from 12 down beheaded",
     "enumeration": "4"
+   },
+   "solution": "HART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 7,
+       "note": "from says the result is made out of the material given, with its letters free to move"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 20,
+         "note": "beheaded means the head is cut off, so the opening letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "12 down",
+         "at": 12,
+         "gives": "EARTH",
+         "note": "the solution to the clue numbered 12 down, which has to be solved first"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature has been taken from somewhere and has lost its head.",
+     "walkthrough": "The remaining letters do not spell the animal as they stand; 'from' has to carry the rearrangement, which is a light signal by modern standards.",
+     "definitionFit": "A male deer, especially a red deer stag, is one particular creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -42,6 +229,33 @@
    "clue": {
     "text": "The best one can manage for the time being",
     "enumeration": "7"
+   },
+   "solution": "STOPGAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The best one can manage for the time being",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The best one can manage for the time being",
+       "at": 0,
+       "note": "a makeshift: something that fills a hole until a proper replacement arrives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is doing all they can at present.",
+     "walkthrough": "This is a plain description with no separate wordplay; think of a noun for the temporary measure, not of the person making the effort.",
+     "definitionFit": "A temporary substitute serves until something better can be found."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +269,41 @@
    "clue": {
     "text": "It takes a serpentine tongue to slander",
     "enumeration": "7"
+   },
+   "solution": "ASPERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slander",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "serpentine",
+       "at": 11,
+       "gives": "ASP",
+       "note": "serpentine points to a snake, here the small venomous one linked with Cleopatra"
+      },
+      {
+       "words": "tongue",
+       "at": 22,
+       "gives": "ERSE",
+       "note": "a tongue is a language, here a name for Gaelic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only someone with a snake's forked tongue could spread such malicious lies.",
+     "walkthrough": "The 'tongue' is a language, not the organ, and 'serpentine' stands for the snake itself.",
+     "definitionFit": "Both verbs mean to attack someone's good name with damaging remarks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
    }
   },
   {
@@ -68,6 +317,35 @@
    "clue": {
     "text": "It may make for keenness but shows the outside in",
     "enumeration": "8"
+   },
+   "solution": "GRINDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may make for keenness but shows the outside in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may make for keenness but shows the outside in",
+       "at": 0,
+       "note": "keenness is the sharpness of a blade; and the peel of a fruit, its outside, can be seen in the middle of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign of enthusiasm also turns a thing inside out.",
+     "walkthrough": "The keenness belongs to a knife, not an eager person. The second half is an extra pointer: RIND, an outside, sits within the answer, though its other letters are not clued.",
+     "definitionFit": "Working a blade against a stone sharpens it, which gives it a keen edge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keenness"
+    }
    }
   },
   {
@@ -81,6 +359,35 @@
    "clue": {
     "text": "A rousing costume?",
     "enumeration": "5"
+   },
+   "solution": "GETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rousing costume?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rousing costume?",
+       "at": 0,
+       "note": "an informal word for an outfit is also, split in two, what you say to rouse someone from bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An outfit is so striking that it excites everyone who sees it.",
+     "walkthrough": "'Rousing' suggests stirring or exciting, but here it is the plain business of getting a sleeper out of bed.",
+     "definitionFit": "The informal noun for an outfit doubles as the order given to a sleeper to rise."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rousing"
+    }
    }
   },
   {
@@ -94,6 +401,42 @@
    "clue": {
     "text": "This figured in Stalin's ultimatum",
     "enumeration": "6"
+   },
+   "solution": "INSULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "figured in",
+       "at": 5,
+       "note": "figured in says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stalin's ultimatum",
+       "at": 16,
+       "gives": "INSULT",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something featured in a threatening demand from the Soviet leader.",
+     "walkthrough": "'This' only points at the answer and does not describe it; the surface adds that a dictator's final demand might well contain an affront.",
+     "definitionFit": "'This' stands for the unnamed thing, an affront such as a dictator's threatening demand might contain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figured"
+    }
    }
   },
   {
@@ -107,6 +450,34 @@
    "clue": {
     "text": "What cheques, letters, and unfashionable frocks are",
     "enumeration": "5"
+   },
+   "solution": "DATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What cheques, letters, and unfashionable frocks are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What cheques, letters, and unfashionable frocks are",
+       "at": 0,
+       "note": "one word fits all three: the first two carry the day they were written, the last are behind the times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lists the odd contents of a drawer: payments, correspondence and old dresses.",
+     "walkthrough": "The list mixes two senses of one word: marked with a day, month and year, and out of style.",
+     "definitionFit": "Cheques and letters are marked with the day of writing, while old-fashioned clothes show their age."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -120,6 +491,30 @@
    "clue": {
     "text": "A grand old coin",
     "enumeration": "5"
+   },
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grand",
+      "at": 2,
+      "meaning": "stately, magnificent or of high rank"
+     },
+     {
+      "text": "old coin",
+      "at": 8,
+      "meaning": "an English gold piece first struck in the fourteenth century"
+     }
+    ],
+    "explanation": {
+     "surface": "An impressive piece of antique money is being admired.",
+     "walkthrough": "'Grand' and 'old' look like a pair of adjectives for the coin, but the split comes between them. The coin was worth six shillings and eightpence, a third of a pound.",
+     "definitionFit": "It is an adjective for something stately, and the name of a medieval English gold piece."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grand"
+    }
    }
   },
   {
@@ -139,6 +534,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADTASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would it be this for a hostess to offer a dish that had it?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would it be this for a hostess to offer a dish that had it?",
+       "at": 0,
+       "note": "'this' is a lapse in manners and 'it' is an unpleasant flavour; one phrase covers both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest wonders about the etiquette of serving something doubtful at dinner.",
+     "walkthrough": "'This' and 'it' are the same phrase in two senses: a social lapse, and what is wrong with the food.",
+     "definitionFit": "Serving food with a nasty flavour would be poor manners, and the phrase names both faults."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -152,6 +575,41 @@
    "clue": {
     "text": "Try the underground for a help to chemists",
     "enumeration": "8"
+   },
+   "solution": "TESTTUBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a help to chemists",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Try",
+       "at": 0,
+       "gives": "TEST",
+       "note": "to try something is to put it on trial"
+      },
+      {
+       "words": "the underground",
+       "at": 4,
+       "gives": "TUBE",
+       "note": "the informal name for London's underground railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests travelling by London's railway to reach the pharmacy.",
+     "walkthrough": "'Chemists' are laboratory scientists here, not the high-street pharmacists the journey suggests.",
+     "definitionFit": "This glass vessel is a basic piece of laboratory equipment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "underground"
+    }
    }
   },
   {
@@ -165,6 +623,40 @@
    "clue": {
     "text": "Has only one bend, but is made of pleats",
     "enumeration": "6"
+   },
+   "solution": "STAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has only one bend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is made of",
+       "at": 23,
+       "note": "is made of says the answer is constructed from the material that follows, its letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleats",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment has a single curve even though it is all folds.",
+     "walkthrough": "The definition suits the U-shaped fastener driven into wood to hold wire, a single loop of metal, better than the square-cornered office kind.",
+     "definitionFit": "The U-shaped metal fastener is a piece of wire bent once, with two points."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pleats"
+    }
    }
   },
   {
@@ -178,6 +670,35 @@
    "clue": {
     "text": "A self-effacing epithet",
     "enumeration": "8"
+   },
+   "solution": "SUICIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A self-effacing epithet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A self-effacing epithet",
+       "at": 0,
+       "note": "to efface is to wipe out, so take 'self-effacing' literally and find the adjective"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is described in modest terms.",
+     "walkthrough": "'Self-effacing' normally means modest; here it is read literally, as wiping oneself out. An epithet is a descriptive word, so the answer is an adjective.",
+     "definitionFit": "The adjective describes someone bent on destroying their own life, effacing the self in the literal sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-effacing"
+    }
    }
   },
   {
@@ -197,6 +718,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROPELADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It might be useful for the burglar who wishes to rise in his profession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It might be useful for the burglar who wishes to rise in his profession",
+       "at": 0,
+       "note": "to rise is taken physically: the burglar needs portable climbing equipment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ambitious thief hopes for promotion.",
+     "walkthrough": "'Rise in his profession' suggests a career, but the burglar is literally going up, to an upstairs window.",
+     "definitionFit": "This flexible climbing aid could be rolled up, carried and used to reach an upper window."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -210,6 +760,35 @@
    "clue": {
     "text": "It has an irresistible attraction for all of us",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has an irresistible attraction for all of us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has an irresistible attraction for all of us",
+       "at": 0,
+       "note": "the attraction is the physical force that keeps our feet on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everybody finds something utterly charming.",
+     "walkthrough": "'Attraction' suggests charm or temptation; it is gravity.",
+     "definitionFit": "Our planet pulls everyone towards it by gravity, and nobody can refuse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attraction"
+    }
    }
   },
   {
@@ -223,6 +802,12 @@
    "clue": {
     "text": "A feature of the Camorra era, technically",
     "enumeration": "6"
+   },
+   "solution": "AERATE",
+   "annotationWithheld": {
+    "why": "'A feature of the Camorra era, technically': the answer AERATE is hidden in 'Camorra era, technically', but no word of the clue defines it ('A' is only an article)",
+    "clue": "A feature of the Camorra era, technically",
+    "answer": "AERATE"
    }
   },
   {
@@ -236,6 +821,35 @@
    "clue": {
     "text": "Quite a harmless rag",
     "enumeration": "6"
+   },
+   "solution": "DUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a harmless rag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite a harmless rag",
+       "at": 0,
+       "note": "a rag can be a rowdy student prank, but this one is a piece of cloth used about the house"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some students' prank did no damage at all.",
+     "walkthrough": "In Britain a 'rag' is also a boisterous student prank or a cheap newspaper; the household sense is the one wanted.",
+     "definitionFit": "A cloth for wiping furniture is a rag that does no harm to anything."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rag"
+    }
    }
   },
   {
@@ -249,6 +863,40 @@
    "clue": {
     "text": "No willing follower in the matter of a relative",
     "enumeration": "8"
+   },
+   "solution": "RESISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No willing follower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the matter of",
+       "at": 20,
+       "gives": "RE",
+       "note": "a two-letter word meaning concerning, used in legal and business headings"
+      },
+      {
+       "words": "a relative",
+       "at": 37,
+       "gives": "SISTER",
+       "note": "a female sibling is one member of the family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is reluctant to go along with a family affair.",
+     "definitionFit": "A person who opposes or fights back does not go along willingly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -262,6 +910,12 @@
    "clue": {
     "text": "Fish that is more than a fool",
     "enumeration": "4"
+   },
+   "solution": "BASS",
+   "annotationWithheld": {
+    "why": "'Fish that is more than a fool': fool gives ASS, but no word of the clue gives the B of BASS; 'more than' only says something is added",
+    "clue": "Fish that is more than a fool",
+    "answer": "BASS"
    }
   },
   {
@@ -275,6 +929,33 @@
    "clue": {
     "text": "Character from \" A Midsummer Night's Dream \"",
     "enumeration": "6"
+   },
+   "solution": "BOTTOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Character from \" A Midsummer Night's Dream \"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Character from \" A Midsummer Night's Dream \"",
+       "at": 0,
+       "note": "a figure in Shakespeare's comedy: the weaver who is given an ass's head"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has stepped out of a Shakespeare comedy.",
+     "walkthrough": "This is a general knowledge clue with no wordplay. The play has several six-letter names, including Hermia, Helena, Oberon and Quince, so the crossing letters decide.",
+     "definitionFit": "He is the weaver whom Puck gives an ass's head and with whom Titania falls in love."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -288,6 +969,30 @@
    "clue": {
     "text": "Vivacity that might be frightening",
     "enumeration": "6"
+   },
+   "solution": "SPIRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vivacity",
+      "at": 0,
+      "meaning": "liveliness, energy or animation"
+     },
+     {
+      "text": "that might be frightening",
+      "at": 9,
+      "meaning": "a ghost, the sort of thing that could scare you"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's liveliness is so great that it alarms people.",
+     "walkthrough": "The second half has to be read on its own, as 'something that might be frightening'.",
+     "definitionFit": "It means liveliness, and it is also a ghost, which could scare anyone who met it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "frightening"
+    }
    }
   },
   {
@@ -301,6 +1006,12 @@
    "clue": {
     "text": "Part of 13 down",
     "enumeration": "3"
+   },
+   "solution": "ATE",
+   "annotationWithheld": {
+    "why": "'Part of 13 down': the letters ATE are the end of 13 down's answer AERATE, but every word of the clue is wordplay and none defines ATE",
+    "clue": "Part of 13 down",
+    "answer": "ATE"
    }
   },
   {
@@ -314,6 +1025,12 @@
    "clue": {
     "text": "A kind of cutter, but larger than another vessel",
     "enumeration": "7"
+   },
+   "solution": "CHOPPER",
+   "annotationWithheld": {
+    "why": "'A kind of cutter, but larger than another vessel': HOPPER (a barge) or COPPER can be the other vessel, but no word gives the remaining letter of CHOPPER; 'larger than' only says something is added",
+    "clue": "A kind of cutter, but larger than another vessel",
+    "answer": "CHOPPER"
    }
   },
   {
@@ -327,6 +1044,35 @@
    "clue": {
     "text": "This usually gets beaten when it is hotheaded",
     "enumeration": "5"
+   },
+   "solution": "RIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This usually gets beaten when it is hotheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This usually gets beaten when it is hotheaded",
+       "at": 0,
+       "note": "take it literally: a metal object with a head, heated until it glows and then hammered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered child tends to get a thrashing.",
+     "walkthrough": "'Hotheaded' suggests a rash person; here a real head is hot, and the beating is a hammer's work in a shipyard or boiler shop.",
+     "definitionFit": "This metal fastener is heated and its end hammered flat to hold plates together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hotheaded"
+    }
    }
   },
   {
@@ -340,6 +1086,35 @@
    "clue": {
     "text": "Might be self-watering",
     "enumeration": "5"
+   },
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might be self-watering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might be self-watering",
+       "at": 0,
+       "note": "one word names garden flowers and also the sprinkler heads of watering cans"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener dreams of plants that need no attention.",
+     "walkthrough": "The sprinkling nozzle on a watering can shares its name with a flower, so these flowers might be said to water themselves.",
+     "definitionFit": "The flowers share their name with the perforated nozzles on watering cans, so they could supply their own sprinkling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "self-watering"
+    }
    }
   },
   {
@@ -353,6 +1128,42 @@
    "clue": {
     "text": "This falls in the Whitsuntide Term",
     "enumeration": "5"
+   },
+   "solution": "DETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "falls in",
+       "at": 5,
+       "note": "falls in says the answer lies within the text that follows, as a run of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Whitsuntide Term",
+       "at": 14,
+       "gives": "DETER",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some event takes place during the summer part of the academic year.",
+     "walkthrough": "'This' only points at the answer and does not describe it. Whitsuntide is the season around Whit Sunday, the seventh Sunday after Easter.",
+     "definitionFit": "'This' merely stands for the unnamed word, a verb meaning to discourage; the clue describes it no further."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "falls"
+    }
    }
   },
   {
@@ -366,6 +1177,35 @@
    "clue": {
     "text": "If this a man can only raise a smile when he meets a lady friend",
     "enumeration": "7"
+   },
+   "solution": "HATLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this a man can only raise a smile when he meets a lady friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this a man can only raise a smile when he meets a lady friend",
+       "at": 0,
+       "note": "politeness once required a man to raise something else to a lady; here he does not have it with him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man struggles to look cheerful on meeting a female acquaintance.",
+     "walkthrough": "'Raise a smile' hides the old custom of a man lifting his headgear to a lady. Bareheaded, he has nothing else to raise.",
+     "definitionFit": "A bareheaded man has no headgear to lift in greeting, so a smile must do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -379,6 +1219,34 @@
    "clue": {
     "text": "Put out",
     "enumeration": "7"
+   },
+   "solution": "ANNOYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put out",
+       "at": 0,
+       "note": "of a person rather than a fire or a cat: irritated by something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been extinguished or left outside.",
+     "walkthrough": "This is a straight definition with no separate wordplay; the difficulty is that 'put out' has so many other senses, such as extinguished, published or dislocated.",
+     "definitionFit": "Someone who is put out has been irritated or vexed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -398,6 +1266,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of this will see the end of another race",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of this will see the end of another race",
+       "at": 0,
+       "note": "the race is a sporting one, and 'this' is its closing circuit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A people is doomed to extinction.",
+     "walkthrough": "'The end of another race' hints at a people dying out; it is only runners or drivers reaching the finish.",
+     "definitionFit": "The final circuit of the track finishes at the winning line, where the contest is over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -411,6 +1308,49 @@
    "clue": {
     "text": "What a prisoner needs is just this",
     "enumeration": "3"
+   },
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 22,
+       "note": "is sets up an equation: the longer word equals a shorter one followed by the answer, so take the shorter one away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What a prisoner needs",
+       "at": 0,
+       "gives": "JUSTICE",
+       "note": "a fair hearing and a fair verdict from the court"
+      },
+      {
+       "words": "just",
+       "at": 25,
+       "gives": "JUST",
+       "note": "the word is used as it stands, as the opening part of a longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody in the dock is asking for one simple thing.",
+     "walkthrough": "Read the last two words as a formula: 'just' followed by the answer spells what the prisoner needs. 'This' points at the answer without describing it.",
+     "definitionFit": "'This' only stands for the unnamed word, which means frozen water; the clue describes it no further."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -424,6 +1364,41 @@
    "clue": {
     "text": "Is not able to represent a maiden abed",
     "enumeration": "6"
+   },
+   "solution": "CANNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is not able to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "abed",
+       "at": 34,
+       "gives": "COT",
+       "note": "abed means in COT, a small bed"
+      },
+      {
+       "words": "a maiden",
+       "at": 25,
+       "gives": "ANN",
+       "note": "a girl's name, standing for any young woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist fails to draw a young woman lying in bed.",
+     "walkthrough": "'Abed' is an old word that carries its own 'in', so it both names the bed and puts the girl there.",
+     "definitionFit": "It is the ordinary negative of 'can', saying that something is impossible for someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "represent"
+    }
    }
   },
   {
@@ -437,6 +1412,35 @@
    "clue": {
     "text": "This sight is of no use to a statesman",
     "enumeration": "4"
+   },
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sight is of no use to a statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This sight is of no use to a statesman",
+       "at": 0,
+       "note": "a statesman must look a long way ahead, so the opposite kind of vision will not help"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is unmoved by some spectacle.",
+     "walkthrough": "'Sight' looks like a view or spectacle, but it is eyesight: the answer goes before 'sight', and statesmen are praised for being far-sighted.",
+     "definitionFit": "A statesman needs long vision into the future, so the short-range kind is no help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sight"
+    }
    }
   },
   {
@@ -450,6 +1454,39 @@
    "clue": {
     "text": "I omit Latin for a change, it has a restraining influence",
     "enumeration": "10"
+   },
+   "solution": "LIMITATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it has a restraining influence",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 13,
+       "note": "for a change says something is to be altered, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I omit Latin",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pupil drops a classical language and finds that this holds them back.",
+     "definitionFit": "A restriction keeps something within bounds and so holds it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -476,6 +1513,33 @@
    "clue": {
     "text": "About the last thing one learns in a language",
     "enumeration": "5"
+   },
+   "solution": "IDIOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About the last thing one learns in a language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "About the last thing one learns in a language",
+       "at": 0,
+       "note": "the natural turns of phrase that only a fluent speaker masters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is nearing the end of a course in a foreign tongue.",
+     "walkthrough": "This is a wry description with no separate wordplay. 'About' means 'almost' here.",
+     "definitionFit": "Phrases whose meaning cannot be worked out word by word are hard for foreign learners to master."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -489,6 +1553,35 @@
    "clue": {
     "text": "He is evidently not on the active list",
     "enumeration": "5"
+   },
+   "solution": "IDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is evidently not on the active list",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is evidently not on the active list",
+       "at": 0,
+       "note": "the active list is the roll of officers available for service, but take 'active' in its everyday sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer has retired from the forces.",
+     "walkthrough": "The 'active list' is the roll of officers liable for duty; the clue wants a man who is simply not active.",
+     "definitionFit": "A lazy person who does nothing could never be called active."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "active"
+    }
    }
   },
   {
@@ -502,6 +1595,35 @@
    "clue": {
     "text": "His stable occupation is vanishing",
     "enumeration": "6"
+   },
+   "solution": "OSTLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His stable occupation is vanishing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His stable occupation is vanishing",
+       "at": 0,
+       "note": "'stable' is a building for horses here, and the job was dying out as motor cars took over"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's secure job is disappearing.",
+     "walkthrough": "'Stable' looks like an adjective meaning secure, which would clash with 'vanishing'; it is the place where he works. The clue dates from 1938, when cars had replaced horses.",
+     "definitionFit": "He looked after horses at an inn, work that disappeared when motor transport arrived."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -515,6 +1637,34 @@
    "clue": {
     "text": "Sufficient in verse",
     "enumeration": "4"
+   },
+   "solution": "ENOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sufficient in verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sufficient in verse",
+       "at": 0,
+       "note": "a poetic or archaic form of an everyday word meaning as much as is needed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poem contains just as much as it needs.",
+     "walkthrough": "'In verse' is a label, showing that the word is an old form now met chiefly in poetry; there is no separate wordplay.",
+     "definitionFit": "It is an archaic form of 'enough', now found mainly in poems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "verse"
+    }
    }
   },
   {
@@ -528,6 +1678,39 @@
    "clue": {
     "text": "Not a liar reformed but quite sensible",
     "enumeration": "8"
+   },
+   "solution": "RATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite sensible",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 11,
+       "note": "reformed means formed again, so the letters are put into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not a liar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This person never told lies in the first place, but has good judgment.",
+     "definitionFit": "Someone guided by reason and logic shows good sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
    }
   },
   {
@@ -541,6 +1724,35 @@
    "clue": {
     "text": "It would prove quite useful if one wanted to give a friend a lift",
     "enumeration": "8"
+   },
+   "solution": "ELEVATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would prove quite useful if one wanted to give a friend a lift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It would prove quite useful if one wanted to give a friend a lift",
+       "at": 0,
+       "note": "the lift is not a ride in a car but the machine that goes up and down in a building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would like to drive a companion home.",
+     "walkthrough": "'Give a friend a lift' suggests a ride in a car. A 'lift' in Britain is also the machine that Americans call by the answer.",
+     "definitionFit": "It is the American name for the machine that carries people between floors, which the British call a lift."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -554,6 +1766,34 @@
    "clue": {
     "text": "Island justice",
     "enumeration": "8"
+   },
+   "solution": "DEEMSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island justice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Island justice",
+       "at": 0,
+       "note": "a justice is a judge, and the island is the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The law is administered in some remote place.",
+     "walkthrough": "'Justice' is a person here, not a principle. The Isle of Man, in the Irish Sea between Britain and Ireland, has its own courts and its own title for a judge.",
+     "definitionFit": "This is the title of a judge on the Isle of Man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "justice"
+    }
    }
   }
  ]
