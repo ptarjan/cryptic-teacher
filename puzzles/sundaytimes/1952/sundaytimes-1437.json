@@ -15,8 +15,54 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "28 entries, 56 crossings, 0 conflicts, agrees with the 26 answers the paper printed",
+  "printed": {
+   "1-across": "UNGAINLY",
+   "1-down": "ULSTER",
+   "2-down": "GROUNDLANDLORDS",
+   "3-down": "INSECURE",
+   "4-down": "LEAD",
+   "5-across": "SPADES",
+   "6-down": "PARODY",
+   "7-down": "DEADASADOORNAIL",
+   "8-down": "SUNDERED",
+   "9-down": "DEVASTATE",
+   "11-across": "EUNICE",
+   "12-across": "MANDRAKE",
+   "13-down": "DISASTERS",
+   "14-across": "ALARMISTS",
+   "15-across": "TATE",
+   "16-down": "ATTORNEY",
+   "17-down": "STEEPEST",
+   "18-across": "TONE",
+   "19-across": "PARTITION",
+   "20-down": "ALTHEA",
+   "21-down": "STUDIO",
+   "22-across": "OILCLOTH",
+   "24-down": "VIGO",
+   "25-across": "NORTHERNIRELAND",
+   "26-across": "YESMAN",
+   "27-across": "COSTELLO"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "SAORSTATEIREANN",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "FERRAT",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +76,30 @@
     "text": "Is it unprofitable to be awkward?",
     "enumeration": "8"
    },
-   "solution": "UNGAINLY"
+   "solution": "UNGAINLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unprofitable",
+      "at": 6,
+      "meaning": "a whimsical sense: something that brings in no gain at all, treated as an adjective"
+     },
+     {
+      "text": "awkward",
+      "at": 25,
+      "meaning": "clumsy and lacking grace in movement"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is a coinage, not one in the dictionary: the solver is meant to see 'gain' in the middle of the word.",
+     "definitionFit": "Clumsy people lack grace, and a fanciful reading of the word's middle, 'gain' made negative, suggests no profit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unprofitable"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +113,29 @@
     "text": "25 coat.",
     "enumeration": "6"
    },
-   "solution": "ULSTER"
+   "solution": "ULSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "25",
+      "at": 0,
+      "meaning": "a cross-reference to the answer at 25 across, a place loosely known by the name of an old Irish province"
+     },
+     {
+      "text": "coat",
+      "at": 3,
+      "meaning": "a long, loose, heavy overcoat of rough cloth, often belted"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number is not a quantity or a size: it sends you to 25 across for a place name.",
+     "definitionFit": "It is a heavy overcoat first made in Belfast, and the province whose name is loosely used for the six counties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "25"
+    }
+   }
   },
   {
    "number": 2,
@@ -64,7 +155,34 @@
      }
     ]
    },
-   "solution": "GROUNDLANDLORDS"
+   "solution": "GROUNDLANDLORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One generally puts up with their approval",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One generally puts up with their approval",
+       "at": 0,
+       "note": "puts up is to be taken as erects buildings, and with their approval as having the consent of certain property owners"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Puts up with' wants to be read together as 'tolerates'; break it after 'up' and someone is building with permission.",
+     "definitionFit": "They own the freehold on which others build, so anyone erecting a house on a lease needs their consent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "puts"
+    }
+   }
   },
   {
    "number": 3,
@@ -78,7 +196,62 @@
     "text": "It's not safe to see about a dog after getting in.",
     "enumeration": "8"
    },
-   "solution": "INSECURE"
+   "solution": "INSECURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not safe",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after getting",
+       "at": 33,
+       "note": "what follows is placed later than the piece named here, which comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 47
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "see",
+         "at": 17
+        },
+        {
+         "words": "a dog",
+         "at": 27,
+         "gives": "CUR",
+         "note": "a cur is a mongrel or bad-tempered dog"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once indoors, it would be dangerous to go and deal with a dog.",
+     "walkthrough": "'To see about a dog' recalls the stock excuse for slipping away, 'to see a man about a dog'; here 'about' works on its own.",
+     "definitionFit": "Something unprotected or likely to give way is in danger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 4,
@@ -92,7 +265,34 @@
     "text": "What actors call a heavy part?",
     "enumeration": "4"
    },
-   "solution": "LEAD"
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What actors call a heavy part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What actors call a heavy part",
+       "at": 0,
+       "note": "a part here is a role in a play, and heavy hints at a dense metal spelt the same way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The role and the metal are spelt alike but pronounced differently. 'Heavy' suggests a villain or a tragic role, but it points to the metal.",
+     "definitionFit": "It is the principal role in a play, and also a proverbially weighty metal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heavy"
+    }
+   }
   },
   {
    "number": 5,
@@ -106,7 +306,30 @@
     "text": "These tools are worth more than diamonds.",
     "enumeration": "6"
    },
-   "solution": "SPADES"
+   "solution": "SPADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These tools",
+      "at": 0,
+      "meaning": "garden implements used for digging"
+     },
+     {
+      "text": "worth more than diamonds",
+      "at": 16,
+      "meaning": "in the card game bridge, one suit outranks and scores more than another"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Diamonds look like jewels, which makes the claim about garden tools surprising; they are a suit of cards.",
+     "definitionFit": "Gardeners dig with them, and in bridge they are a major suit, scoring more per trick than the minor suit of diamonds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "diamonds"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +343,34 @@
     "text": "In which something is taken off.",
     "enumeration": "6"
    },
-   "solution": "PARODY"
+   "solution": "PARODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which something is taken off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which something is taken off",
+       "at": 0,
+       "note": "to take off can mean to mimic someone or something for comic effect"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The words suggest undressing, or perhaps a subtraction; 'taken off' here means mimicked.",
+     "definitionFit": "This is a comic imitation, a piece of writing or music that mimics the style of another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taken"
+    }
+   }
   },
   {
    "number": 7,
@@ -148,7 +398,35 @@
      }
     ]
    },
-   "solution": "DEADASADOORNAIL"
+   "solution": "DEADASADOORNAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when extinct",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "O, Ada dreads a lion",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ada is told, rather unnecessarily, that she is afraid of a beast that has died out.",
+     "walkthrough": "No clue word tells you to rearrange anything, as was common in 1952. The length of the first five words, fifteen letters, is the hint.",
+     "definitionFit": "The proverbial phrase describes something utterly lifeless, as a species is once it has died out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "extinct"
+    }
+   }
   },
   {
    "number": 8,
@@ -162,7 +440,33 @@
     "text": "Like 10 and 25.",
     "enumeration": "8"
    },
-   "solution": "SUNDERED"
+   "solution": "SUNDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like 10 and 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Like 10 and 25",
+       "at": 0,
+       "note": "the numbers are the answers at 10 and 25 across, two territories sharing one island, and the clue asks what has been done to them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The figures are cross-references, not quantities. The two places were one country until the border was drawn in 1921.",
+     "definitionFit": "The word means split apart, as the two territories of Ireland have been since 1921."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Like"
+    }
+   }
   },
   {
    "number": 9,
@@ -176,7 +480,58 @@
     "text": "Saved up on 15; that's ruin",
     "enumeration": "9"
    },
-   "solution": "DEVASTATE"
+   "solution": "DEVASTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruin",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 9,
+       "note": "in a down entry, one piece placed on another sits above it, so it is read first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 6,
+         "note": "this is a down entry, so a word sent up the grid is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Saved",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "15",
+       "at": 12,
+       "gives": "TATE",
+       "note": "15 is a cross-reference to the answer at 15 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Putting money by out of just fifteen pounds is the way to go broke.",
+     "walkthrough": "'Saved up' wants to be one phrase about thrift, but its two words do separate jobs. The number is another clue, not a sum of money.",
+     "definitionFit": "As verbs, both mean to lay waste or wreck completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saved"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,6 +550,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SAORSTATEIREANN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eire, formerly, to the Irish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eire, formerly, to the Irish",
+       "at": 0,
+       "note": "what the state was called in its own language before the name Eire came in with the 1937 constitution"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play: the clue asks for a historical name in the Irish language. In English it was the Irish Free State, which lasted from 1922 to 1937.",
+     "definitionFit": "This is the Gaelic name of the Irish Free State, the country that became Eire in 1937."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -209,7 +590,41 @@
     "text": "The girl seems, well, pleasant.",
     "enumeration": "6"
    },
-   "solution": "EUNICE"
+   "solution": "EUNICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "well",
+       "at": 16,
+       "gives": "EU",
+       "note": "eu- is the Greek element meaning well, as in eulogy and euphony"
+      },
+      {
+       "words": "pleasant",
+       "at": 22,
+       "gives": "NICE",
+       "note": "nice means pleasant or agreeable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman strikes the speaker, after a pause for thought, as agreeable.",
+     "walkthrough": "The commas make 'well' a mere hesitation, but it is a real piece of the wordplay, translated into Greek.",
+     "definitionFit": "It is a female first name, borne by the mother of Timothy in the New Testament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 12,
@@ -226,7 +641,42 @@
      "male"
     ]
    },
-   "solution": "MANDRAKE"
+   "solution": "MANDRAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poisonous",
+      "at": 22,
+      "note": "an adjective that describes the plant wanted, which is itself a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The male",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a man is a male person"
+      },
+      {
+       "words": "male bird",
+       "at": 9,
+       "gives": "DRAKE",
+       "note": "a drake is a male duck"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cock bird, oddly described as male twice over, turns out to be toxic.",
+     "walkthrough": "The repeated 'male' looks like a misprint, but each one belongs to a different piece. The definition only describes the plant and does not name it.",
+     "definitionFit": "The plant, a Mediterranean relative of deadly nightshade with a forked root, is toxic to eat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
+   }
   },
   {
    "number": 13,
@@ -240,7 +690,41 @@
     "text": "Naturally they make sister sad.",
     "enumeration": "9"
    },
-   "solution": "DISASTERS"
+   "solution": "DISASTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Naturally they make sister sad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 15,
+       "note": "to make is to build something, here a new word out of the letters supplied"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sister sad",
+       "at": 20
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A girl is understandably upset by whatever has been happening to her.",
+     "walkthrough": "The whole clue serves as both definition and wordplay: 'they' stands for the answer.",
+     "definitionFit": "Great misfortunes such as floods or fires would of course upset anyone's sibling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 14,
@@ -254,7 +738,42 @@
     "text": "Bad visibility on the wing; how frightening!",
     "enumeration": "9"
    },
-   "solution": "ALARMISTS"
+   "solution": "ALARMISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how frightening",
+      "at": 28,
+      "note": "an exclamation about the effect such people have, where the answer is a plural noun"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "on the wing",
+       "at": 15,
+       "gives": "ALAR",
+       "note": "alar is an adjective meaning of or relating to wings"
+      },
+      {
+       "words": "Bad visibility",
+       "at": 0,
+       "gives": "MISTS",
+       "note": "mists cut down how far anyone can see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman peers through fog past the wing tip and is terrified.",
+     "walkthrough": "The definition is loose by modern standards: it gives the effect of these people, while the answer names the people.",
+     "definitionFit": "These are people who spread needless fear, so what they say is scary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
+   }
   },
   {
    "number": 15,
@@ -268,7 +787,42 @@
     "text": "Gallery at the end of 9.",
     "enumeration": "4"
    },
-   "solution": "TATE"
+   "solution": "TATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "at the end of",
+       "at": 8,
+       "note": "the closing stretch of a word is wanted, so read off its final letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 22,
+       "gives": "DEVASTATE",
+       "note": "9 is a cross-reference to the answer at 9 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor finds an art gallery at the far end of number nine.",
+     "walkthrough": "The number is another clue in the grid, not a house or a room. The two clues refer to each other.",
+     "definitionFit": "It is the London art museum on Millbank, founded with the sugar merchant Sir Henry's money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,7 +836,34 @@
     "text": "His power is well-known.",
     "enumeration": "8"
    },
-   "solution": "ATTORNEY"
+   "solution": "ATTORNEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His power is well-known",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His power is well-known",
+       "at": 0,
+       "note": "power here is a legal authority to act for another person, familiar from a set phrase that names its holder"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing is said about strength or fame: a 'power of' phrase used by lawyers is what is well known.",
+     "definitionFit": "Power of this kind is the familiar legal document letting one person act for another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "power"
+    }
+   }
   },
   {
    "number": 17,
@@ -296,7 +877,34 @@
     "text": "Tee pests are most difficult to overcome.",
     "enumeration": "8"
    },
-   "solution": "STEEPEST"
+   "solution": "STEEPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most difficult to overcome",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tee pests",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nuisances who hang around where golfers drive off are the hardest to beat.",
+     "walkthrough": "No clue word tells you to rearrange anything, as was common in 1952. The odd phrase at the start is the hint.",
+     "definitionFit": "Said of a hill or slope, the one with the sharpest gradient is the hardest to climb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pests"
+    }
+   }
   },
   {
    "number": 18,
@@ -310,7 +918,29 @@
     "text": "Sound of Wolfe.",
     "enumeration": "4"
    },
-   "solution": "TONE"
+   "solution": "TONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound",
+      "at": 0,
+      "meaning": "the quality or pitch of a noise, musical or vocal"
+     },
+     {
+      "text": "Wolfe",
+      "at": 9,
+      "meaning": "the middle name by which an Irish rebel leader of 1798 is known, prompting his surname"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The name suggests General Wolfe of Quebec, but this is Theobald Wolfe of the United Irishmen, in keeping with the puzzle's other Irish clues.",
+     "definitionFit": "It means the quality of a musical note, and is the surname of Theobald Wolfe, the Irish revolutionary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wolfe"
+    }
+   }
   },
   {
    "number": 19,
@@ -324,7 +954,34 @@
     "text": "It's between 10 and 25.",
     "enumeration": "9"
    },
-   "solution": "PARTITION"
+   "solution": "PARTITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's between 10 and 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's between 10 and 25",
+       "at": 0,
+       "note": "the numbers are the answers at 10 and 25 across, two territories on one island, and the clue asks what divides them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a sum about numbers from 11 to 24, but both figures are cross-references. The island was divided in 1921.",
+     "definitionFit": "The word means a dividing wall, and is also the usual name for the 1921 political division of Ireland."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "between"
+    }
+   }
   },
   {
    "number": 20,
@@ -338,7 +995,32 @@
     "text": "She was told that iron bars don't make a cage.",
     "enumeration": "6"
    },
-   "solution": "ALTHEA"
+   "solution": "ALTHEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was told that iron bars don't make a cage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She was told that iron bars don't make a cage",
+       "at": 0,
+       "note": "Richard Lovelace's poem of 1642, written from prison to a lady, says 'Stone walls do not a prison make, nor iron bars a cage'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a literary reference, not wordplay: the lady is named in the title of the poem, which ends 'from Prison'.",
+     "definitionFit": "Richard Lovelace addressed his poem from prison to a lady of this name, and it contains the line about iron bars."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -352,7 +1034,34 @@
     "text": "A model workplace.",
     "enumeration": "6"
    },
-   "solution": "STUDIO"
+   "solution": "STUDIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A model workplace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A model workplace",
+       "at": 0,
+       "note": "model is to be taken as a noun, a person who poses for an artist or photographer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Model' looks like an adjective meaning exemplary, as in a model factory; it is a person who poses.",
+     "definitionFit": "An artist's or photographer's room is where someone who poses for a living goes to work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "model"
+    }
+   }
   },
   {
    "number": 22,
@@ -366,7 +1075,41 @@
     "text": "Too chill, perhaps, to go overboard.",
     "enumeration": "8"
    },
-   "solution": "OILCLOTH"
+   "solution": "OILCLOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go overboard",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 11,
+       "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Too chill",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sea is probably too cold for anyone to jump off the ship.",
+     "walkthrough": "'Overboard' has nothing to do with ships: split it into 'over board', where the board is a table.",
+     "definitionFit": "This is a waterproof covering, made to be spread over a board, that is, a table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overboard"
+    }
+   }
   },
   {
    "number": 23,
@@ -379,6 +1122,34 @@
    "clue": {
     "text": "Cap in S. France.",
     "enumeration": "6"
+   },
+   "solution": "FERRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cap in S. France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cap in S. France",
+       "at": 0,
+       "note": "cap is the French word for a cape or headland, and one on the Riviera is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A beret is the first thought, but the cap is a headland, not a hat. It lies between Nice and Monaco.",
+     "definitionFit": "Saint-Jean-Cap is the start of the resort's full name: this is the wealthy Riviera headland near Nice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cap"
+    }
    }
   },
   {
@@ -393,7 +1164,59 @@
     "text": "In this place rating is healthy.",
     "enumeration": "4"
    },
-   "solution": "VIGO"
+   "solution": "VIGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this place",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 21,
+       "note": "the words before this one add up to the word after it, so taking away the known pieces leaves the unknown one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "healthy",
+       "at": 24,
+       "gives": "INVIGORATING",
+       "note": "invigorating means healthy or bracing, like sea air"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "In",
+         "at": 0,
+         "gives": "IN",
+         "note": "in is taken as written, the opening of the longer word"
+        },
+        {
+         "words": "rating",
+         "at": 14,
+         "gives": "RATING",
+         "note": "rating is taken as written, the close of the longer word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor stationed somewhere is in good health.",
+     "walkthrough": "'This place' stands for the answer: put it between 'In' and 'rating' and the whole run spells a word for 'healthy'.",
+     "definitionFit": "It is a port in Galicia, in north-west Spain, the scene of a naval battle in 1702."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rating"
+    }
+   }
   },
   {
    "number": 25,
@@ -413,7 +1236,41 @@
      }
     ]
    },
-   "solution": "NORTHERNIRELAND"
+   "solution": "NORTHERNIRELAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one may find Ann held in terror",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may find",
+       "at": 10,
+       "note": "finding implies a search through the letters, which can turn up a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ann held in terror",
+       "at": 19
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman called Ann is being kept somewhere in fear.",
+     "walkthrough": "The whole clue serves as both definition and wordplay, a grim view of the place from a 1952 puzzle with several clues on divided Ireland.",
+     "definitionFit": "This is the part of the United Kingdom where, the setter suggests, political violence could leave a woman frightened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "find"
+    }
+   }
   },
   {
    "number": 26,
@@ -427,7 +1284,34 @@
     "text": "No female; quite the reverse.",
     "enumeration": "6"
    },
-   "solution": "YESMAN"
+   "solution": "YESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No female; quite the reverse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No female; quite the reverse",
+       "at": 0,
+       "note": "take the opposite of each of the first two words and say the results together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The reverse' looks like a call to read letters backwards, but it is the meanings of 'No' and 'female' that are turned into their opposites.",
+     "definitionFit": "This is a servile fellow who agrees with everything the boss says, so he is male and never refuses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 27,
@@ -441,7 +1325,34 @@
     "text": "But Abbott wasn't associated with him in office in 10.",
     "enumeration": "8"
    },
-   "solution": "COSTELLO"
+   "solution": "COSTELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But Abbott wasn't associated with him in office in 10",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But Abbott wasn't associated with him in office in 10",
+       "at": 0,
+       "note": "10 points to the answer at 10 across, a country; the clue wants a head of its government who shared a surname with Bud Abbott's comedy partner"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Abbott's film partner Lou is the famous bearer of the name. The one in office was John A., Taoiseach (Irish prime minister) from 1948 to 1951.",
+     "definitionFit": "John A. was Irish prime minister from 1948 to 1951, and is no relation of the comedian Lou who partnered Abbott."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Abbott"
+    }
+   }
   }
  ]
 }

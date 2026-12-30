@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "34 entries, 80 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "OBJECTS",
+    "sure": 93,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TUMBLEDOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "OCEANIA",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TRIMMERS",
+    "sure": 92,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "EZRA",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "INCLINES",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ECCLESCAKE",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "BADNAME",
+    "sure": 94,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "RECITAL",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "AEDILES",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "STOPGAP",
+    "sure": 95,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "INTEREST",
+    "sure": 94,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "PUFF",
+    "sure": 95,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "KINEMATIC",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,53 @@
    "clue": {
     "text": "French writer born in criminal surroundings.",
     "enumeration": "7"
+   },
+   "solution": "FENELON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 31,
+       "note": "surroundings are what lies on every side, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "criminal",
+       "at": 22,
+       "gives": "FELON",
+       "note": "a felon is someone guilty of a serious crime"
+      },
+      {
+       "words": "born",
+       "at": 14,
+       "gives": "NE",
+       "note": "né is the French for born, used in English before a man's original name"
+      }
+     ]
+    },
+    "spelling": "FÉNELON",
+    "explanation": {
+     "surface": "A French author came into the world among thieves.",
+     "definitionFit": "François Fénelon was the archbishop who wrote 'Télémaque' in the reign of Louis XIV."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "criminal"
+    }
    }
   },
   {
@@ -42,6 +167,34 @@
    "clue": {
     "text": "In Erin god is taken no notice of.",
     "enumeration": "7"
+   },
+   "solution": "IGNORED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken no notice of",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Erin god",
+       "at": 3,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In Ireland a deity is paid no attention.",
+     "walkthrough": "Erin is a poetic name for Ireland, but here it only lends its letters.",
+     "definitionFit": "Something disregarded has had no attention paid to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Erin"
+    }
    }
   },
   {
@@ -55,6 +208,29 @@
    "clue": {
     "text": "Things the 8 does.",
     "enumeration": "7"
+   },
+   "solution": "OBJECTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Things",
+      "at": 0,
+      "meaning": "material items that can be seen and touched"
+     },
+     {
+      "text": "the 8 does",
+      "at": 7,
+      "meaning": "8 points to the answer at 8 down, a person who stands against something; this is the verb for what such a person does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, a person's activities, but 'Things' stands alone; the stress moves from the first syllable to the second.",
+     "definitionFit": "Physical articles are things, and a person who opposes something protests against it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Things"
+    }
    }
   },
   {
@@ -79,10 +255,38 @@
      }
     ]
    },
+   "solution": "NEXTDOOR",
    "group": [
     "4-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In reference to one's 14 one's nearest, if not one's dearest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In reference to one's 14 one's nearest, if not one's dearest",
+       "at": 0,
+       "note": "14 is a dwelling, so 'nearest' is meant in plain yards and feet: the person living closest, whom one need not love"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The stock phrase 'nearest and dearest' means close family; the clue splits it, keeping only physical closeness.",
+     "definitionFit": "The occupant of the adjoining house lives closest to yours, whatever your feelings about them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nearest"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,6 +299,61 @@
    "clue": {
     "text": "Stuff to give a dude the wind up.",
     "enumeration": "6"
+   },
+   "solution": "NUTRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to give",
+       "at": 6,
+       "note": "to give hands something over, so one piece receives the next beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dude",
+       "at": 14,
+       "gives": "NUT",
+       "note": "a nut, or knut, was old British slang for a showy, fashionable young man, which is what dude once meant"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 30,
+         "note": "in a down clue up means climbing the grid, so the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the wind",
+         "at": 21,
+         "gives": "AIR",
+         "note": "wind is air in motion"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is something to frighten a dandy with.",
+     "walkthrough": "To 'give someone the wind up' is British slang for scaring them; the clue uses 'wind' and 'up' separately.",
+     "definitionFit": "Stuff is material for clothes, here the fur of the coypu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -114,6 +373,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ERRANDBOYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They ran, it seems",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Nora's Derby",
+       "at": 23,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some horses apparently took part in a race belonging to Nora.",
+     "walkthrough": "The Derby is a famous English horse race, so 'ran' suggests horses; these runners were on foot, carrying messages.",
+     "definitionFit": "Lads employed to carry messages and parcels are said to run them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ran"
+    }
    }
   },
   {
@@ -127,6 +415,34 @@
    "clue": {
     "text": "Just like old London bridge.",
     "enumeration": "10"
+   },
+   "solution": "TUMBLEDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just like old London bridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Just like old London bridge",
+       "at": 0,
+       "note": "think of the nursery rhyme, in which the bridge is falling down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The rhyme is 'London Bridge is falling down', so the state of the bridge matters, not its place.",
+     "definitionFit": "It means dilapidated, and the bridge of the nursery rhyme is forever collapsing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -140,6 +456,32 @@
    "clue": {
     "text": "South Sea islands.",
     "enumeration": "7"
+   },
+   "solution": "OCEANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "South Sea islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "South Sea islands",
+       "at": 0,
+       "note": "the South Seas are the southern Pacific, and one name takes in all the island groups there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is hardly any disguise: the clue is a plain description.",
+     "definitionFit": "This is the collective name for the lands of the Pacific, such as Polynesia and Melanesia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -153,6 +495,41 @@
    "clue": {
     "text": "Concerning nurse in opposition.",
     "enumeration": "8"
+   },
+   "solution": "RESISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in opposition",
+      "at": 17,
+      "note": "the phrase describes a person's stance, so it stands for the person who takes it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "nurse",
+       "at": 11,
+       "gives": "SISTER",
+       "note": "a sister is a senior nurse in a British hospital"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is about a nurse who is against something.",
+     "definitionFit": "Someone who fights back against a plan or a power stands opposed to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
    }
   },
   {
@@ -165,7 +542,8 @@
    "length": 9,
    "clue": {
     "text": "See 4A."
-   }
+   },
+   "solution": "NEIGHBOUR"
   },
   {
    "number": 10,
@@ -178,6 +556,34 @@
    "clue": {
     "text": "Wick workers, perhaps.",
     "enumeration": "8"
+   },
+   "solution": "TRIMMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wick workers, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wick workers, perhaps",
+       "at": 0,
+       "note": "a wick here is the cord in an oil lamp or candle, which someone has to keep cut short so that it burns cleanly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Wick is also a town in the far north of Scotland, so these look like its labour force.",
+     "definitionFit": "People who tended oil lamps cut the burnt ends off the wicks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wick"
+    }
    }
   },
   {
@@ -191,6 +597,40 @@
    "clue": {
     "text": "Allow nothing for Apollo's mother.",
     "enumeration": "4"
+   },
+   "solution": "LETO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apollo's mother",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Allow",
+       "at": 0,
+       "gives": "LET",
+       "note": "to allow something is to let it happen"
+      },
+      {
+       "words": "nothing",
+       "at": 6,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Apollo's mother is to be granted no concessions at all.",
+     "definitionFit": "In Greek myth she bore the twins Apollo and Artemis to Zeus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -204,6 +644,33 @@
    "clue": {
     "text": "Ben the rabbi.",
     "enumeration": "4"
+   },
+   "solution": "EZRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ben the rabbi",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ben the rabbi",
+       "at": 0,
+       "note": "Ben is not short for Benjamin: it is the Hebrew 'son of', in the title of Robert Browning's poem about a rabbi"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The poem is the one that opens 'Grow old along with me! The best is yet to be'.",
+     "definitionFit": "Browning's poem 'Rabbi Ben Ezra' supplies the name that follows 'Rabbi Ben'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ben"
+    }
    }
   },
   {
@@ -217,6 +684,33 @@
    "clue": {
     "text": "Has a tendency to rise or fall.",
     "enumeration": "8"
+   },
+   "solution": "INCLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a tendency to rise or fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has a tendency to rise or fall",
+       "at": 0,
+       "note": "one word covers both ideas: being disposed to do something, and sloping ground that goes up or down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue reads as one statement, perhaps about prices, but it leans on a verb of being disposed and a noun for slopes.",
+     "definitionFit": "To be disposed towards something is to lean that way, and slopes lean up or down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tendency"
+    }
    }
   },
   {
@@ -230,6 +724,35 @@
    "clue": {
     "text": "Those made to live in.",
     "enumeration": "9"
+   },
+   "solution": "HOMESTEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to live in",
+      "at": 11,
+      "note": "the words describe the purpose of a place, so they stand for the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Those made",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things, or people, have been made to live in somewhere.",
+     "walkthrough": "'Made' looks like an instruction to build, but its letters are needed in the mixture. The whole clue also hints at houses.",
+     "definitionFit": "It is a house with its outbuildings, a place intended for living in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -249,6 +772,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SISTERANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She was on the look-out",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Seen trains",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman watching at the station is asked whether she has spotted any trains.",
+     "walkthrough": "She belongs to the tale of Bluebeard, whose wife keeps calling up to ask whether anyone is coming.",
+     "definitionFit": "In the Bluebeard story she watches from the tower for the brothers who will rescue his wife."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "trains"
+    }
    }
   },
   {
@@ -268,6 +819,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ECCLESCAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banbury's relative from Lancs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Banbury's relative from Lancs",
+       "at": 0,
+       "note": "Banbury in Oxfordshire gives its name to a currant pastry, and a similar one is named after a town in Lancashire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Banbury sounds like a person with family in the north of England; both are towns known for baking.",
+     "definitionFit": "It is a round currant pastry from a Lancashire town, much like the Banbury one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relative"
+    }
    }
   },
   {
@@ -281,6 +860,12 @@
    "clue": {
     "text": "Find when it's over.",
     "enumeration": "4"
+   },
+   "solution": "DISC",
+   "annotationWithheld": {
+    "why": "'Find when it's over': DISC with OVER added is DISCOVER, to find, which uses every word of the clue; no word defines the answer DISC",
+    "clue": "Find when it's over.",
+    "answer": "DISC"
    }
   },
   {
@@ -300,6 +885,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADNAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause of that hangdog look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cause of that hangdog look",
+       "at": 0,
+       "note": "split 'hangdog' and recall the proverb about what you need only give a dog before you can hang him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The proverb says that once a reputation is ruined, the victim is as good as condemned.",
+     "definitionFit": "The proverb 'give a dog a bad name and hang him' makes a damaged reputation the reason for hanging the dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangdog"
+    }
    }
   },
   {
@@ -313,6 +926,12 @@
    "clue": {
     "text": "Murder the nature god.",
     "enumeration": "8"
+   },
+   "solution": "BRAINPAN",
+   "annotationWithheld": {
+    "why": "'Murder the nature god': BRAIN (murder) + PAN (the nature god) uses every word of the clue; no word defines the answer BRAINPAN",
+    "clue": "Murder the nature god.",
+    "answer": "BRAINPAN"
    }
   },
   {
@@ -326,6 +945,33 @@
    "clue": {
     "text": "Not many give this musical entertainment.",
     "enumeration": "7"
+   },
+   "solution": "RECITAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not many give this musical entertainment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not many give this musical entertainment",
+       "at": 0,
+       "note": "'not many' counts the performers on the platform: this kind of concert needs only a soloist or a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a complaint that the event is rarely staged, but it is the number of players that is small.",
+     "definitionFit": "A concert of this kind is given by one soloist or a very small group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -339,6 +985,33 @@
    "clue": {
     "text": "One who provides tea in the terrace?",
     "enumeration": "7"
+   },
+   "solution": "CATERER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who provides tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "terrace",
+       "at": 28,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is serving afternoon tea outside the house.",
+     "definitionFit": "A person who supplies food and drink for an occasion may well serve tea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terrace"
+    }
    }
   },
   {
@@ -352,6 +1025,41 @@
    "clue": {
     "text": "Goes off course to waver back.",
     "enumeration": "4"
+   },
+   "solution": "YAWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goes off course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 25,
+       "note": "back tells you to go in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "waver",
+       "at": 19,
+       "gives": "SWAY",
+       "note": "to waver is to sway from side to side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strays from the route and then wobbles home again.",
+     "definitionFit": "A ship or aircraft that swerves from its line, turning about its vertical axis, does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -365,6 +1073,34 @@
    "clue": {
     "text": "Games masters of old Rome.",
     "enumeration": "7"
+   },
+   "solution": "AEDILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Games masters of old Rome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Games masters of old Rome",
+       "at": 0,
+       "note": "a games master is a school sports teacher, but these men were officials in charge of the public games"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Games masters' are British schoolteachers who take sport; in Rome the games were shows in the circus and arena.",
+     "definitionFit": "These Roman magistrates looked after public buildings and staged the public games."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "masters"
+    }
    }
   },
   {
@@ -378,6 +1114,34 @@
    "clue": {
     "text": "He's in a bit of a hole.",
     "enumeration": "7"
+   },
+   "solution": "STOPGAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's in a bit of a hole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's in a bit of a hole",
+       "at": 0,
+       "note": "to be in a hole is to be in trouble, but here he is there to fill it until someone permanent arrives"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like someone in difficulties, but he is the temporary remedy for the difficulty.",
+     "definitionFit": "A temporary substitute fills an opening until a proper replacement is found."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -397,6 +1161,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RAGFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "don't wear your best clothes",
+      "at": 33,
+      "note": "the advice hints at a place where shabby old garments were the usual thing"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The disorder",
+       "at": 0,
+       "gives": "RAG",
+       "note": "a rag is a noisy, disorderly student prank or celebration"
+      },
+      {
+       "words": "moderate",
+       "at": 19,
+       "gives": "FAIR",
+       "note": "moderate and fair both mean middling in quality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The riot looks mild, but dress down in case.",
+     "walkthrough": "It was the name of an old-clothes market near the Tower of London.",
+     "definitionFit": "At a London market for second-hand garments, smart dress would be out of place."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "moderate"
+    }
    }
   },
   {
@@ -410,6 +1210,51 @@
    "clue": {
     "text": "Changing Latin to be in Latin seems necessary.",
     "enumeration": "9"
+   },
+   "solution": "ESSENTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "necessary",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be in Latin",
+       "at": 15,
+       "gives": "ESSE",
+       "note": "esse is the Latin verb meaning 'to be'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Changing",
+         "at": 0,
+         "note": "changing means altering, so the letters it governs take up a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Latin",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reforming the language so that it is properly Latin appears to be a must.",
+     "walkthrough": "'Latin' appears twice with different jobs: once as plain letters, once naming the language to translate into.",
+     "definitionFit": "Something you cannot do without is absolutely needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Latin"
+    }
    }
   },
   {
@@ -423,6 +1268,54 @@
    "clue": {
     "text": "See off 26, he's there for a change.",
     "enumeration": "6"
+   },
+   "solution": "STALIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's there",
+      "at": 12,
+      "note": "'he' is the man whose name is to be found"
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 4,
+       "note": "off means removed, so some letters have to be taken away"
+      },
+      {
+       "text": "for a change",
+       "at": 23,
+       "note": "a change means the letters that remain are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "26",
+       "at": 8,
+       "gives": "ESSENTIAL",
+       "note": "26 points to the answer at 26 across, whose letters are the starting material"
+      },
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "SEE",
+       "note": "the word supplies its own three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Say goodbye to number 26; the fellow has gone there for a break.",
+     "walkthrough": "'See off' looks like one phrase, but only 'off' is an instruction; 'See' is what goes.",
+     "definitionFit": "The clue tells you only that it is a man: the Soviet dictator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -436,6 +1329,29 @@
    "clue": {
     "text": "Concern taken from stock.",
     "enumeration": "8"
+   },
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concern",
+      "at": 0,
+      "meaning": "as a noun, a feeling of involvement or curiosity about something; as a verb, to engage someone's attention"
+     },
+     {
+      "text": "taken from stock",
+      "at": 8,
+      "meaning": "stock here is money lent to a government or company, which pays its holder a regular return"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Concern' suggests a business and 'stock' its goods, but the stock is a financial investment.",
+     "definitionFit": "Being concerned with a matter is having a stake in it, and holders of stock draw a regular payment on their money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -449,6 +1365,48 @@
    "clue": {
     "text": "A judge about A.D. 101.",
     "enumeration": "4"
+   },
+   "solution": "CADI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece is placed on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "101",
+       "at": 19,
+       "gives": "CI",
+       "note": "101 in Roman numerals is C (100) followed by I (1)"
+      },
+      {
+       "words": "A.D.",
+       "at": 14,
+       "gives": "AD",
+       "note": "the letters are taken just as printed, without the stops"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magistrate was living at around the start of the second century.",
+     "walkthrough": "'About A.D. 101' reads as a rough date in Roman times; split the date from its era.",
+     "definitionFit": "This is a magistrate in a Muslim country, who decides cases under Islamic law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -462,6 +1420,30 @@
    "clue": {
     "text": "Want a real blow out? Just advertise.",
     "enumeration": "4"
+   },
+   "solution": "PUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Want a real blow out?",
+      "at": 0,
+      "meaning": "a blow out is taken literally here, as a short burst of breath such as puts out a candle"
+     },
+     {
+      "text": "Just advertise",
+      "at": 22,
+      "meaning": "to praise a product extravagantly in print, as publishers do on a book's cover"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'blow out' is British slang for a huge meal, but here it is only breath.",
+     "definitionFit": "A quick breath blows out a candle, and the same word means to promote something with exaggerated praise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -475,6 +1457,40 @@
    "clue": {
     "text": "Paternal, perhaps, though it might be maternal.",
     "enumeration": "8"
+   },
+   "solution": "PARENTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it might be maternal",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests another possibility, so the letters may be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Paternal",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trait may come from the father's side, or else from the mother's.",
+     "walkthrough": "The whole clue also hints at the answer, since the word covers fathers and mothers alike.",
+     "definitionFit": "The word covers either a father or a mother, so a mother's side is one possibility."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paternal"
+    }
    }
   },
   {
@@ -488,6 +1504,30 @@
    "clue": {
     "text": "It's moving, though old-fashioned in entertainment.",
     "enumeration": "9"
+   },
+   "solution": "KINEMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's moving",
+      "at": 0,
+      "meaning": "moving is meant physically: having to do with motion"
+     },
+     {
+      "text": "though old-fashioned in entertainment",
+      "at": 13,
+      "meaning": "an old spelling of cinema began with K, and this would be the adjective made from it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a touching but dated show; 'moving' has nothing to do with the emotions.",
+     "definitionFit": "The adjective describes motion in physics, and it also contains 'kinema', the dated spelling of cinema."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "moving"
+    }
    }
   },
   {
@@ -501,6 +1541,48 @@
    "clue": {
     "text": "Fellows from another direction, and not south-east.",
     "enumeration": "8"
+   },
+   "solution": "NORSEMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from another direction",
+      "at": 8,
+      "note": "it describes people by where they come from, so it stands for the people themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and not",
+       "at": 32,
+       "gives": "NOR",
+       "note": "nor is the single word for 'and not'"
+      },
+      {
+       "words": "south-east",
+       "at": 40,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      },
+      {
+       "words": "Fellows",
+       "at": 0,
+       "gives": "MEN",
+       "note": "fellows are men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some chaps have arrived from somewhere other than the south-east.",
+     "walkthrough": "The whole clue also describes them: they are fellows, and their direction is certainly not south-east.",
+     "definitionFit": "These Scandinavians came out of the north, a different compass point from the one named."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   }
  ]

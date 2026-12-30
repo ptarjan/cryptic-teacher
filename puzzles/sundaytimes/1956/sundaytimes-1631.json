@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 68 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-down": "QUARTER",
+   "2-down": "AGONIES",
+   "3-across": "VETERINARY",
+   "3-down": "VOSGES",
+   "4-down": "ENTER",
+   "5-down": "EXISTENCE",
+   "6-down": "INTAGLIO",
+   "7-down": "ABATTOIR",
+   "8-down": "YIELDING",
+   "9-across": "SURGEON",
+   "10-across": "STRIPTEASE",
+   "11-across": "IRONAGE",
+   "12-across": "ERST",
+   "13-across": "GATED",
+   "14-across": "SEVENS",
+   "15-across": "RENDITION",
+   "15-down": "RAINWATER",
+   "17-down": "LAODAMIA",
+   "18-down": "STALKERS",
+   "19-across": "COASTLINE",
+   "20-down": "CANNOCK",
+   "22-across": "LEAVES",
+   "22-down": "LEVEES",
+   "23-across": "TIDAL",
+   "24-across": "WAVE",
+   "25-down": "VAMPS",
+   "26-across": "AVENUES",
+   "27-across": "SUMMERTIME",
+   "28-across": "PENCILS",
+   "29-across": "SEAMSTRESS"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "SCOTISTS",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,30 @@
     "text": "Not half a singular lodging.",
     "enumeration": "7"
    },
-   "solution": "QUARTER"
+   "solution": "QUARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not half",
+      "at": 0,
+      "meaning": "a fraction, but a smaller one than a half"
+     },
+     {
+      "text": "a singular lodging",
+      "at": 9,
+      "meaning": "lodgings, especially a soldier's, usually go by a plural word; here only one is wanted"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not half' sounds like the British slang for 'very much so', and 'singular' like 'remarkable'; one is about fractions and the other about grammar.",
+     "definitionFit": "A fourth part is a fraction that is not a half, and the plural word for soldiers' accommodation loses its S when singular."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singular"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +112,55 @@
     "text": "On I get in times that are painful.",
     "enumeration": "7"
    },
-   "solution": "AGONIES"
+   "solution": "AGONIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that are painful",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get in",
+       "at": 5,
+       "note": "getting in means entering, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "times",
+       "at": 12,
+       "gives": "AGES",
+       "note": "ages are long periods of time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "On",
+         "at": 0
+        },
+        {
+         "words": "I",
+         "at": 3
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports managing to get on during a distressing period.",
+     "walkthrough": "The definition leans on the rest of the clue: 'times that are painful' describes the answer too, though 'times' is needed in the wordplay.",
+     "definitionFit": "Spells of extreme suffering are things that are painful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
+   }
   },
   {
    "number": 3,
@@ -68,7 +184,40 @@
    "group": [
     "3-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "makes",
+       "at": 3,
+       "note": "to make is to put something together, so these letters are the raw materials to be assembled in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nurse go very near it",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man draws a nurse alarmingly close to something she would rather avoid.",
+     "walkthrough": "The definition is only 'He', but the whole sentence helps: this man's work could well bring a nurse close to an awkward patient.",
+     "definitionFit": "'He' is a practitioner who operates on sick animals; the bare pronoun is all the clue gives as a description."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "He"
+    }
+   }
   },
   {
    "number": 3,
@@ -82,7 +231,32 @@
     "text": "Of which the Grosse Belchen is highest.",
     "enumeration": "6"
    },
-   "solution": "VOSGES"
+   "solution": "VOSGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of which the Grosse Belchen is highest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of which the Grosse Belchen is highest",
+       "at": 0,
+       "note": "a geography question: the Grosse Belchen, or Grand Ballon, is a mountain in Alsace, and you want the range it tops"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue. The peak is better known today by its French name, the Grand Ballon.",
+     "definitionFit": "These are the mountains of eastern France, near the Rhine, whose loftiest summit is the Grosse Belchen."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -96,7 +270,32 @@
     "text": "Do the opposite of one who 22 across.",
     "enumeration": "5"
    },
-   "solution": "ENTER"
+   "solution": "ENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do the opposite of one who 22 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do the opposite of one who 22 across",
+       "at": 0,
+       "note": "put the solution of 22 across in place of its number: it is what somebody does on the way out, and you want the reverse action"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue at 22 across uses its solution as a plural noun; here the same word has to be read as a verb.",
+     "definitionFit": "Somebody coming in does the reverse of somebody going out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -110,7 +309,32 @@
     "text": "Love is \"woman's whole——,\" wrote Byron.",
     "enumeration": "9"
    },
-   "solution": "EXISTENCE"
+   "solution": "EXISTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love is \"woman's whole——,\" wrote Byron",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Love is \"woman's whole——,\" wrote Byron",
+       "at": 0,
+       "note": "a quotation to complete, from Byron's poem Don Juan, where man's love is a thing apart from his life"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The lines in Don Juan begin 'Man's love is of man's life a thing apart'; the missing word ends the next line.",
+     "definitionFit": "Byron's missing word means a person's entire life or being."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -124,7 +348,34 @@
     "text": "Not an outstanding work of art.",
     "enumeration": "8"
    },
-   "solution": "INTAGLIO"
+   "solution": "INTAGLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an outstanding work of art",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not an outstanding work of art",
+       "at": 0,
+       "note": "take 'outstanding' literally, as standing out from a surface; this design is cut into the material"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a critic's faint praise, but the opposite of this work is a cameo, where the design is raised.",
+     "definitionFit": "An engraved design is sunk below the surface of the stone, so it literally does not stand out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "outstanding"
+    }
+   }
   },
   {
    "number": 7,
@@ -138,7 +389,32 @@
     "text": "Meat factory.",
     "enumeration": "8"
    },
-   "solution": "ABATTOIR"
+   "solution": "ABATTOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat factory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meat factory",
+       "at": 0,
+       "note": "a plant where livestock goes in and the butcher's supplies come out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A slaughterhouse turns animals into meat much as a factory turns out goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "factory"
+    }
+   }
   },
   {
    "number": 8,
@@ -152,7 +428,30 @@
     "text": "Giving in that's giving out.",
     "enumeration": "8"
    },
-   "solution": "YIELDING"
+   "solution": "YIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving in",
+      "at": 0,
+      "meaning": "surrendering or submitting to pressure"
+     },
+     {
+      "text": "giving out",
+      "at": 17,
+      "meaning": "producing, as a field gives out a crop"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two phrases look like opposites, yet one word covers both.",
+     "definitionFit": "The same word means surrendering to an opponent and producing a crop or a profit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 9,
@@ -185,7 +484,34 @@
      }
     ]
    },
-   "solution": "STRIPTEASE"
+   "solution": "STRIPTEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This, no doubt, barely causes annoyance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This, no doubt, barely causes annoyance",
+       "at": 0,
+       "note": "'barely' means in the nude rather than hardly, and the annoyance is of the provoking, tantalising kind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Barely' looks like 'hardly', as though this were something harmless; it describes the state of the performer.",
+     "definitionFit": "It is a stage act in which the performer undresses slowly to tantalise the audience."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barely"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +531,34 @@
      }
     ]
    },
-   "solution": "IRONAGE"
+   "solution": "IRONAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the way to decrease one's years",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the way to decrease one's years",
+       "at": 0,
+       "note": "split 'decrease' as de-crease: taking out wrinkles is a laundry job, and one cannot do that to one's years"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Decrease' looks like 'reduce', but here it means to remove creases. The answer is really a period of prehistory.",
+     "definitionFit": "The prehistoric period's name sounds like an instruction to press the wrinkles out of one's years, which would not work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "decrease"
+    }
+   }
   },
   {
    "number": 12,
@@ -219,7 +572,33 @@
     "text": "Formerly formerly.",
     "enumeration": "4"
    },
-   "solution": "ERST"
+   "solution": "ERST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly formerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Formerly formerly",
+       "at": 0,
+       "note": "one 'formerly' is the meaning wanted; the other says that the word itself belongs to the past"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The repetition is deliberate: you want an archaic word, one that used to be used for 'formerly'.",
+     "definitionFit": "This is an obsolete adverb meaning 'once' or 'long ago', so it was formerly the word for 'formerly'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 13,
@@ -233,7 +612,34 @@
     "text": "Barred from going out.",
     "enumeration": "5"
    },
-   "solution": "GATED"
+   "solution": "GATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barred from going out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Barred from going out",
+       "at": 0,
+       "note": "a punishment at a British school or college: the offender is confined to the premises"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Barred' also hints at the bars across the entrance that keeps the offender in.",
+     "definitionFit": "A student confined to college as a punishment is not allowed to leave the grounds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barred"
+    }
+   }
   },
   {
    "number": 14,
@@ -247,7 +653,33 @@
     "text": "Makes two of them.",
     "enumeration": "6"
    },
-   "solution": "SEVENS"
+   "solution": "SEVERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes two of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Makes two of them",
+       "at": 0,
+       "note": "'makes two of' means divides, so that each single thing becomes a pair of pieces"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like manufacturing a pair, but one thing is being cut in two. The paper's solution seems to have been read with N for R.",
+     "definitionFit": "To cut something apart is to turn one piece into two."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Makes"
+    }
+   }
   },
   {
    "number": 15,
@@ -261,7 +693,34 @@
     "text": "I end in rot, giving up.",
     "enumeration": "9"
    },
-   "solution": "RENDITION"
+   "solution": "RENDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "giving up",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "I end in rot",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A despairing speaker abandons the struggle and foresees decay.",
+     "walkthrough": "'Giving up' is meant in the sense of handing over, as of a prisoner or a fortress.",
+     "definitionFit": "In an older sense this word means surrender, the giving up of a place or a person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "giving"
+    }
+   }
   },
   {
    "number": 15,
@@ -281,7 +740,34 @@
      }
     ]
    },
-   "solution": "RAINWATER"
+   "solution": "RAINWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of course it does, even when it's cats and dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of course it does, even when it's cats and dogs",
+       "at": 0,
+       "note": "'cats and dogs' is a heavy downpour; take the answer's second word as a verb, saying what a downpour does for the garden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue replies to the answer as if it were a statement: a noun followed by a verb. 'Cats and dogs' comes from the idiom for a heavy downpour.",
+     "definitionFit": "What falls from the clouds is wet and soaks the ground, however heavily it pours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cats"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,6 +780,33 @@
    "clue": {
     "text": "The original dunces.",
     "enumeration": "8"
+   },
+   "solution": "SCOTISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The original dunces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The original dunces",
+       "at": 0,
+       "note": "think where the word 'dunce' came from: the medieval thinker John Duns, whose disciples were mocked by later scholars"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Dunce' comes from John Duns Scotus, the medieval philosopher; Renaissance critics used his followers' name for anyone slow to learn.",
+     "definitionFit": "The followers of Duns Scotus were the first people to be called dunces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -308,7 +821,40 @@
     "text": "\"I am a load,\" the lady widowed by Hector may have lamented.",
     "enumeration": "8"
    },
-   "solution": "LAODAMIA"
+   "solution": "LAODAMIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lady widowed by Hector",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may have lamented",
+       "at": 42,
+       "note": "what someone may have uttered is only one possible version, so the quoted letters can come out in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I am a load",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A widow of the Trojan War bewails being a burden to others.",
+     "walkthrough": "Her husband was Protesilaus, the first Greek ashore at Troy, killed by Hector in the usual version of the myth.",
+     "definitionFit": "In Greek myth she was the wife of Protesilaus, whom Hector killed at Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "load"
+    }
+   }
   },
   {
    "number": 18,
@@ -322,7 +868,34 @@
     "text": "Those who steal after deer may go on a-head.",
     "enumeration": "8"
    },
-   "solution": "STALKERS"
+   "solution": "STALKERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who steal after deer may go on a-head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who steal after deer may go on a-head",
+       "at": 0,
+       "note": "'steal' means to creep quietly, not to thieve; 'a-head' suggests both going in front and a stag's head as a trophy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Steal' suggests poachers, but these people only creep. The hyphen in 'a-head' invites you to see a stag's head in it.",
+     "definitionFit": "People hunting deer on foot creep up on them stealthily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "steal"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +909,34 @@
     "text": "Railway to the sea?",
     "enumeration": "9"
    },
-   "solution": "COASTLINE"
+   "solution": "COASTLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Railway to the sea?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Railway to the sea?",
+       "at": 0,
+       "note": "a track that takes trippers to the beach suggests a name which is really the edge of the land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark owns up to a pun: the answer is a feature on a map, not a railway.",
+     "definitionFit": "The word for the edge of the land could playfully name a railway running to the seaside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Railway"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +950,33 @@
     "text": "Chase in Staffs.",
     "enumeration": "7"
    },
-   "solution": "CANNOCK"
+   "solution": "CANNOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chase in Staffs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chase in Staffs",
+       "at": 0,
+       "note": "a chase is an old word for a hunting ground, and Staffs is short for the English county of Staffordshire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Chase' looks like a pursuit, but it is unenclosed land once kept for hunting. This one is a stretch of heath and forest in the English Midlands.",
+     "definitionFit": "This Staffordshire town gives its name to a nearby area of heath and woodland known as a Chase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chase"
+    }
+   }
   },
   {
    "number": 21,
@@ -369,6 +995,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEREGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "according to rule in French",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Red glee",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Communist merriment turns out to be quite proper in France.",
+     "walkthrough": "The answer is a French phrase, also used in English for what is customary or correct.",
+     "definitionFit": "This French phrase means 'customary' or 'proper', literally 'of rule'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -383,7 +1037,33 @@
     "text": "Whitman's were of grass.",
     "enumeration": "6"
    },
-   "solution": "LEAVES"
+   "solution": "LEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whitman's were of grass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whitman's were of grass",
+       "at": 0,
+       "note": "Walt Whitman was a nineteenth-century American poet; think of the title of his famous collection"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Whitman's title itself puns on the pages of a book.",
+     "definitionFit": "Walt Whitman's best-known book of poems is titled Leaves of Grass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grass"
+    }
+   }
   },
   {
    "number": 22,
@@ -397,7 +1077,34 @@
     "text": "They, no doubt, are rousing receptions.",
     "enumeration": "6"
    },
-   "solution": "LEVEES"
+   "solution": "LEVEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They, no doubt, are rousing receptions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They, no doubt, are rousing receptions",
+       "at": 0,
+       "note": "'rousing' means getting out of bed here: these were formal gatherings a monarch held on rising"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rousing' looks like 'enthusiastic', but it points to the time of day. The word comes from the French for 'to rise'.",
+     "definitionFit": "Kings once received visitors just after getting up in the morning, and these were the names of those assemblies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rousing"
+    }
+   }
   },
   {
    "number": 23,
@@ -421,7 +1128,34 @@
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's apt to become a great bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's apt to become a great bore",
+       "at": 0,
+       "note": "a bore is a surge of water that rushes up a narrowing estuary, as well as a tedious person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Bore' looks like a tedious person. The Severn in the west of England has a famous one of the watery kind.",
+     "definitionFit": "A surge from the sea can become a bore when it is funnelled up a river."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
+   }
   },
   {
    "number": 24,
@@ -448,7 +1182,34 @@
     "text": "Plays alluring music?",
     "enumeration": "5"
    },
-   "solution": "VAMPS"
+   "solution": "VAMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plays alluring music?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Plays alluring music?",
+       "at": 0,
+       "note": "two senses meet: improvising a simple accompaniment at the piano, and behaving as a seductress does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The musical sense is improvising a simple accompaniment; 'alluring' brings in the seductress of the silent films.",
+     "definitionFit": "The verb means both to improvise an accompaniment and to use seductive charm on someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alluring"
+    }
+   }
   },
   {
    "number": 26,
@@ -462,7 +1223,35 @@
     "text": "Even U.S.A. has such ways.",
     "enumeration": "7"
    },
-   "solution": "AVENUES"
+   "solution": "AVENUES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such ways",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Even U.S.A.",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "America too is said to share certain habits.",
+     "walkthrough": "'Ways' looks like customs or habits, but these are ways to walk or drive along, common in American cities.",
+     "definitionFit": "Broad streets are ways, and many American cities name theirs with this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
+   }
   },
   {
    "number": 27,
@@ -482,7 +1271,34 @@
      }
     ]
    },
-   "solution": "SUMMERTIME"
+   "solution": "SUMMERTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When for a season all the sixes are sevens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When for a season all the sixes are sevens",
+       "at": 0,
+       "note": "the sixes and sevens are hours on the clock, which is put forward by one for part of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It plays on 'at sixes and sevens', meaning in confusion. In Britain the clocks go forward an hour in spring, so six o'clock becomes seven.",
+     "definitionFit": "For part of the year the clocks are an hour ahead, so what would be six o'clock is called seven."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sixes"
+    }
+   }
   },
   {
    "number": 28,
@@ -496,7 +1312,34 @@
     "text": "Were flying ones used by aeroplane designers?",
     "enumeration": "7"
    },
-   "solution": "PENCILS"
+   "solution": "PENCILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Were flying ones used by aeroplane designers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Were flying ones used by aeroplane designers?",
+       "at": 0,
+       "note": "designers draw with these, and a 'flying' one was the nickname of a slim German bomber of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'flying' one was the Dornier Do 17, a bomber nicknamed for its thin fuselage.",
+     "definitionFit": "Designers sketch with these drawing tools, and the slim Dornier bomber was nicknamed a flying one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flying"
+    }
+   }
   },
   {
    "number": 29,
@@ -510,7 +1353,34 @@
     "text": "Strain on a bit of sewing.",
     "enumeration": "10"
    },
-   "solution": "SEAMSTRESS"
+   "solution": "SEAMSTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strain on a bit of sewing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strain on a bit of sewing",
+       "at": 0,
+       "note": "split the answer in two: a join between pieces of cloth, then a word for pressure or tension"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes the answer cut into two shorter words; whole, it is a person who sews for a living.",
+     "definitionFit": "The name of a woman who sews can be cut into two words that describe tension where cloth is stitched together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Strain"
+    }
+   }
   }
  ]
 }

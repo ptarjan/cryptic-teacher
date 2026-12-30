@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 67 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-down": "POUNCE",
+   "2-down": "ASCETIC",
+   "3-down": "INSATIATE",
+   "4-down": "SERMONSINSTONES",
+   "8-across": "NONSENSE",
+   "9-across": "RICHNESS",
+   "10-across": "UNDERARM",
+   "11-across": "OVERALLS",
+   "12-across": "MERIDIAN",
+   "13-down": "ASH",
+   "14-across": "ASS",
+   "15-across": "AILING",
+   "15-down": "ADDRESSEE",
+   "16-down": "HEDONIST",
+   "17-across": "THIRD",
+   "18-down": "ROT",
+   "19-across": "DEGREE",
+   "20-down": "RUTLAND",
+   "21-across": "NOD",
+   "22-down": "ENTRAIN",
+   "23-across": "STRENGTH",
+   "24-down": "TEETHE",
+   "25-across": "PORTRAIT",
+   "26-down": "ALIEN",
+   "27-across": "OBSERVER",
+   "28-across": "DILATION",
+   "29-across": "EYESIGHT",
+   "30-across": "STUDENTS"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "FANMAIL",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "NESTLING",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +78,31 @@
     "text": "To jump as impatient old writers used.",
     "enumeration": "6"
    },
-   "solution": "POUNCE"
+   "solution": "POUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To jump",
+      "at": 0,
+      "meaning": "to spring suddenly, as a cat does on a mouse"
+     },
+     {
+      "text": "as impatient old writers used",
+      "at": 8,
+      "meaning": "a fine powder once shaken over a page to dry the ink or stop it spreading, for those who could not wait"
+     }
+    ],
+    "explanation": {
+     "surface": "Authors of long ago were so restless that they leapt about.",
+     "walkthrough": "The powder was sprinkled from a small box with a pierced lid, before blotting paper came into use, so an 'impatient' penman would want it.",
+     "definitionFit": "One sense is a sudden spring or swoop; the other is the fine powder that penmen shook over wet ink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "impatient"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +116,12 @@
     "text": "Formation of cat's ice.",
     "enumeration": "7"
    },
-   "solution": "ASCETIC"
+   "solution": "ASCETIC",
+   "annotationWithheld": {
+    "why": "Formation of cat's ice. (7): 'Formation of' signals an anagram of CATS ICE, which gives ASCETIC, but every word is then used and no word defines the answer",
+    "clue": "Formation of cat's ice.",
+    "answer": "ASCETIC"
+   }
   },
   {
    "number": 3,
@@ -58,7 +135,55 @@
     "text": "I fed with an unorthodox saint, being altogether greedy.",
     "enumeration": "9"
    },
-   "solution": "INSATIATE"
+   "solution": "INSATIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "altogether greedy",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unorthodox",
+         "at": 14,
+         "note": "unorthodox means departing from the accepted order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "saint",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "fed",
+       "at": 2,
+       "gives": "ATE",
+       "note": "fed here means took food, so ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dines with a maverick holy man and turns out to be a glutton.",
+     "walkthrough": "'I fed with' hides the order: the diner's words come after the holy man's, not before.",
+     "definitionFit": "Someone whose appetite can never be satisfied is greedy through and through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unorthodox"
+    }
+   }
   },
   {
    "number": 4,
@@ -82,10 +207,39 @@
      }
     ]
    },
+   "solution": "STUFFAND",
    "group": [
     "4-across",
     "8-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Q.C. thinks of his junior and his performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Q.C. thinks of his junior and his performance",
+       "at": 0,
+       "note": "a Q.C. is a senior barrister who wears silk, while a junior's gown is made of a humbler woollen cloth; the performance is judged to be rubbish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior barrister gives an opinion on an assistant's showing in court.",
+     "walkthrough": "In England a Q.C. (Queen's Counsel) 'takes silk', but a junior barrister wears a gown of plain cloth, and the name of that cloth was used for the wearer too.",
+     "definitionFit": "The exclamation dismisses something as rubbish, and its first word is also the cloth of a junior barrister's gown."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "junior"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +263,35 @@
      }
     ]
    },
-   "solution": "SERMONSINSTONES"
+   "solution": "SERMONSINSTONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They suggest weighty discourses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They suggest weighty discourses",
+       "at": 0,
+       "note": "weighty is meant physically as well as seriously: the discourses are of the pulpit kind, and they are found in something heavy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people propose long and serious lectures.",
+     "walkthrough": "The phrase is from Shakespeare's As You Like It, where the exiled Duke finds 'tongues in trees, books in the running brooks' and lessons in the rocks.",
+     "definitionFit": "In Shakespeare's phrase the Duke finds moral lessons in rocks, so the talks are heavy in both senses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weighty"
+    }
+   }
   },
   {
    "number": 5,
@@ -122,6 +304,12 @@
    "clue": {
     "text": "After leaving the post office 1 gets a pound in.",
     "enumeration": "5"
+   },
+   "solution": "UNCLE",
+   "annotationWithheld": {
+    "why": "After leaving the post office 1 gets a pound in. (5): 1 down, POUNCE, less PO (post office) is UNCE, and L (pound) put in gives UNCLE, but every word is then used and no word defines the answer",
+    "clue": "After leaving the post office 1 gets a pound in.",
+    "answer": "UNCLE"
    }
   },
   {
@@ -141,6 +329,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FANMAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this correspondence cooling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this correspondence cooling",
+       "at": 0,
+       "note": "correspondence is post, and one word for a device that cools the air also means a devoted admirer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people's letters to each other seem to be losing their warmth.",
+     "walkthrough": "'Cooling' suggests a fading romance, but it points to the breeze-making device whose name also means an enthusiast.",
+     "definitionFit": "Letters from admirers sound as if they ought to come from a device that stirs the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cooling"
+    }
    }
   },
   {
@@ -154,6 +371,29 @@
    "clue": {
     "text": "Very young, but quite cosy.",
     "enumeration": "8"
+   },
+   "solution": "NESTLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very young",
+      "at": 0,
+      "meaning": "a bird too young to have left the place where it hatched"
+     },
+     {
+      "text": "quite cosy",
+      "at": 16,
+      "meaning": "snuggled up comfortably"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is only a tiny child but is perfectly snug.",
+     "walkthrough": "The first half is loose by modern standards, describing a baby bird rather than naming one.",
+     "definitionFit": "A baby bird not yet able to fly is very young; someone snuggling into a warm spot is cosy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -181,7 +421,33 @@
     "text": "A desirable quality in dress, according to Polonius.",
     "enumeration": "8"
    },
-   "solution": "RICHNESS"
+   "solution": "RICHNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A desirable quality in dress, according to Polonius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A desirable quality in dress, according to Polonius",
+       "at": 0,
+       "note": "Polonius in Hamlet tells his son Laertes how his clothes should look, and the quality is taken from that advice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Shakespearean courtier lays down what good clothes should have.",
+     "walkthrough": "Polonius's advice to Laertes in Hamlet is that his clothing should be costly, but 'not express'd in fancy; rich, not gaudy'.",
+     "definitionFit": "Polonius told Laertes that his clothing should be 'rich, not gaudy'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +461,35 @@
     "text": "Even this form of attack is suspended when it's over.",
     "enumeration": "8"
    },
-   "solution": "UNDERARM"
+   "solution": "UNDERARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even this form of attack is suspended when it's over",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Even this form of attack is suspended when it's over",
+       "at": 0,
+       "note": "attack is the cricket word for bowling, and an over is the set of balls after which one bowler has to stop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even this kind of military assault comes to a halt once it has finished.",
+     "walkthrough": "In cricket a bowler delivers six balls, an over, and then gives way to another. 'Over' also hints at the opposite style, with the hand raised high.",
+     "definitionFit": "It is a style of bowling, with the hand kept low, and any bowling stops at the end of an over."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "over"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +503,35 @@
     "text": "But can such a superior garment be plural?",
     "enumeration": "8"
    },
-   "solution": "OVERALLS"
+   "solution": "OVERALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But can such a superior garment be plural",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But can such a superior garment be plural",
+       "at": 0,
+       "note": "superior means on top, so this is worn above the other clothes, and its name looks plural though it is one garment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether so fine a piece of clothing could come in more than one.",
+     "walkthrough": "'Superior' suggests high quality, but it only means worn on top; the garment is really a workman's.",
+     "definitionFit": "The protective suit goes on top of other clothes, and its name is plural in form though it is a single garment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superior"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +545,34 @@
     "text": "A day which is lost going east.",
     "enumeration": "8"
    },
-   "solution": "MERIDIAN"
+   "solution": "MERIDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A day which is lost going east",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A day which is lost going east",
+       "at": 0,
+       "note": "a traveller's calendar jumps by a day at one particular line of longitude, the date line in the Pacific"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller heading for the Orient finds that a whole day has vanished.",
+     "walkthrough": "The change of date happens at the 180-degree line. Strictly, a ship going east repeats a day and one going west drops it, so the clue's direction is loose.",
+     "definitionFit": "The date changes at a line of longitude, the one at 180 degrees, where a traveller's calendar jumps by a day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lost"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +586,12 @@
     "text": "Head of an eastern Venus, whose end is 18 in an upturned hat.",
     "enumeration": "3"
    },
-   "solution": "ASH"
+   "solution": "ASH",
+   "annotationWithheld": {
+    "why": "Head of an eastern Venus, whose end is 18 in an upturned hat. (3): the goddess is ASHTAROTH, whose end TAROTH is ROT (18 down) in HAT reversed, leaving ASH as the head, but every word is then wordplay and no word defines the answer",
+    "clue": "Head of an eastern Venus, whose end is 18 in an upturned hat.",
+    "answer": "ASH"
+   }
   },
   {
    "number": 14,
@@ -255,7 +609,41 @@
    "group": [
     "14-across",
     "15-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in attack",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The animal",
+       "at": 0,
+       "gives": "ASS",
+       "note": "a donkey"
+      },
+      {
+       "words": "pining",
+       "at": 17,
+       "gives": "AILING",
+       "note": "pining is wasting away, being unwell from grief or longing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast appears to be wasting away in the middle of a battle.",
+     "walkthrough": "'In attack' has to be read as 'in the act of attacking' to match the form of the word.",
+     "definitionFit": "Someone in attack is setting upon an opponent, with fists or with words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pining"
+    }
+   }
   },
   {
    "number": 15,
@@ -282,7 +670,35 @@
     "text": "Whatever his qualifications he should get the post.",
     "enumeration": "9"
    },
-   "solution": "ADDRESSEE"
+   "solution": "ADDRESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whatever his qualifications he should get the post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whatever his qualifications he should get the post",
+       "at": 0,
+       "note": "post looks like a job, but here it is the mail, which goes to whoever is named on the envelope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A job candidate deserves to be appointed however good or bad his record.",
+     "walkthrough": "In British usage 'the post' is the mail as well as a job, so no interview is needed.",
+     "definitionFit": "The person named on an envelope ought to receive the letter, with no questions about fitness for a job."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "post"
+    }
+   }
   },
   {
    "number": 16,
@@ -296,7 +712,51 @@
     "text": "A male fellow is it who seeks pleasure.",
     "enumeration": "8"
    },
-   "solution": "HEDONIST"
+   "solution": "HEDONIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who seeks pleasure",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A male",
+       "at": 0,
+       "gives": "HE",
+       "note": "he is used as a noun for a male"
+      },
+      {
+       "words": "fellow",
+       "at": 7,
+       "gives": "DON",
+       "note": "a don is a fellow of a college, at Oxford or Cambridge especially"
+      },
+      {
+       "words": "is",
+       "at": 14
+      },
+      {
+       "words": "it",
+       "at": 17,
+       "gives": "T",
+       "note": "'t is the old shortened form of it, as in 'twas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the pleasure-seeker is a man.",
+     "walkthrough": "'Male fellow' looks like one person described twice; the second word is a university teacher.",
+     "definitionFit": "Such a person holds that enjoyment is the chief aim of life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fellow"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +780,35 @@
    "group": [
     "17-across",
     "19-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems a highly questionable method",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It seems a highly questionable method",
+       "at": 0,
+       "note": "questionable is meant literally: a method full of questions, put to a suspect by the police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that a way of doing things is proper.",
+     "walkthrough": "'Questionable' normally means dubious; here it also means full of questions, as in a harsh police interview.",
+     "definitionFit": "It is a long and brutal interrogation, so the method is all questions, and dubious as well."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "questionable"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +822,33 @@
     "text": "It's 8.",
     "enumeration": "3"
    },
-   "solution": "ROT"
+   "solution": "ROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's 8",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's 8",
+       "at": 0,
+       "note": "the figure is a clue number: the word entered at 8 across has the same meaning as this one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The figure looks like a time or a quantity, but it sends you to another light in the grid.",
+     "definitionFit": "Both are words for rubbish or foolish talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "8"
+    }
+   }
   },
   {
    "number": 19,
@@ -361,7 +875,35 @@
     "text": "If this county is like this you had better 22.",
     "enumeration": "7"
    },
-   "solution": "RUTLAND"
+   "solution": "RUTLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this county is like this you had better 22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If this county is like this you had better 22",
+       "at": 0,
+       "note": "cut in two, the county's name describes ground scored by deep wheel tracks, bad for driving; 22 is a clue number, and its word means go by rail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on what to do if a county turns out to be in a certain state.",
+     "walkthrough": "This was England's smallest county. If its name describes its roads truthfully, the railway at 22 down is the better way to travel.",
+     "definitionFit": "It is a small English county whose name sounds like country full of wheel tracks, best crossed by rail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 21,
@@ -375,7 +917,35 @@
     "text": "The land of yesmen?",
     "enumeration": "3"
    },
-   "solution": "NOD"
+   "solution": "NOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The land of yesmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The land of yesmen",
+       "at": 0,
+       "note": "yesmen agree with everything, and the movement of the head that shows agreement is also the name of a land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country is populated entirely by flatterers who agree with the boss.",
+     "walkthrough": "In Genesis, Cain goes to live in this land, east of Eden; the phrase is also used of sleep.",
+     "definitionFit": "In the Bible it is the land where Cain settled, and moving the head this way is how yesmen agree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "land"
+    }
+   }
   },
   {
    "number": 22,
@@ -389,7 +959,34 @@
     "text": "An inert way to get going.",
     "enumeration": "7"
    },
-   "solution": "ENTRAIN"
+   "solution": "ENTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "way to get going",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "An inert",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sluggish method of making a start.",
+     "walkthrough": "'Inert' and 'get going' pull against each other, which is the point of the surface.",
+     "definitionFit": "To board a railway carriage is one way of setting off on a journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inert"
+    }
+   }
   },
   {
    "number": 23,
@@ -403,7 +1000,34 @@
     "text": "If one goes from this to this one improves.",
     "enumeration": "8"
    },
-   "solution": "STRENGTH"
+   "solution": "STRENGTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If one goes from this to this one improves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If one goes from this to this one improves",
+       "at": 0,
+       "note": "both uses of this stand for the same word, in a common saying about steady progress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journey that starts and ends at the same place somehow does you good.",
+     "walkthrough": "The two uses of 'this' look as if they must be different places, but the idiom repeats one word.",
+     "definitionFit": "The idiom for making steady progress says that one goes from this quality to the same quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goes"
+    }
+   }
   },
   {
    "number": 24,
@@ -417,7 +1041,34 @@
     "text": "Golfers generally —— ball before driving.",
     "enumeration": "6"
    },
-   "solution": "TEETHE"
+   "solution": "TEETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Golfers generally —— ball before driving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Golfers generally —— ball before driving",
+       "at": 0,
+       "note": "the gap takes two words run together: what a golfer does with a peg, then the article that goes before ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentence about golfers has a gap for what they do before the opening stroke.",
+     "walkthrough": "The clue never defines the word as a whole, which is what a baby does; it only fits the gap when cut in two.",
+     "definitionFit": "Split after three letters, it says that players set their ball up on a peg, which completes the sentence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 25,
@@ -431,7 +1082,34 @@
     "text": "James's was of a lady, Joyce's of a young man.",
     "enumeration": "8"
    },
-   "solution": "PORTRAIT"
+   "solution": "PORTRAIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "James's was of a lady, Joyce's of a young man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "James's was of a lady, Joyce's of a young man",
+       "at": 0,
+       "note": "James is Henry James and Joyce is James Joyce, and one word is shared by the titles of two of their novels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "James and Joyce each have something belonging to a lady or a youth.",
+     "walkthrough": "The novels are Henry James's of 1881, about Isabel Archer, and James Joyce's of 1916, about the artist Stephen Dedalus.",
+     "definitionFit": "The word for a painted likeness opens a Henry James title about a lady and is in James Joyce's about a young artist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "James's"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1123,33 @@
     "text": "\"In tears amid the —— corn\" (Keats).",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In tears amid the —— corn\" (Keats)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"In tears amid the —— corn\" (Keats)",
+       "at": 0,
+       "note": "a quotation with one word missing, from the Ode to a Nightingale, about Ruth in a foreign land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line of Keats has a word missing.",
+     "walkthrough": "The line is about the biblical Ruth, 'sick for home', gleaning in the fields of a country not her own.",
+     "definitionFit": "Ruth was a foreigner in the fields where she gleaned, so Keats gives the corn a word for foreign."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -459,7 +1163,30 @@
     "text": "He uses his 29 (or his voice).",
     "enumeration": "8"
    },
-   "solution": "OBSERVER"
+   "solution": "OBSERVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He uses his 29",
+      "at": 0,
+      "meaning": "29 is a clue number, and its word is the power of seeing, so this is someone who watches"
+     },
+     {
+      "text": "or his voice",
+      "at": 16,
+      "meaning": "someone who makes a remark, since the verb can mean to say as well as to watch"
+     }
+    ],
+    "explanation": {
+     "surface": "A man relies on something numbered 29, or else on speaking.",
+     "walkthrough": "The figure 29 is not a quantity but the light at 29 across. The bracket relies on the verb's second sense, as in 'he remarked that it was late'.",
+     "definitionFit": "One who watches uses the eyes; one who passes a remark uses the voice, and the same verb covers both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "29"
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1200,35 @@
     "text": "In which pupils spread themselves.",
     "enumeration": "8"
    },
-   "solution": "DILATION"
+   "solution": "DILATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which pupils spread themselves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which pupils spread themselves",
+       "at": 0,
+       "note": "the pupils are those of the eyes, which widen in dim light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolchildren sprawl about in some place or other.",
+     "walkthrough": "'Pupils' suggests a classroom, and 'spread themselves' children taking up too much room.",
+     "definitionFit": "It is the widening of the opening at the centre of the eye when light is poor."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pupils"
+    }
+   }
   },
   {
    "number": 29,
@@ -487,7 +1242,12 @@
     "text": "Affirmative in the boat crew.",
     "enumeration": "8"
    },
-   "solution": "EYESIGHT"
+   "solution": "EYESIGHT",
+   "annotationWithheld": {
+    "why": "Affirmative in the boat crew. (8): YES (affirmative) in EIGHT (boat crew) gives EYESIGHT, but every word is then used and no word defines the answer",
+    "clue": "Affirmative in the boat crew.",
+    "answer": "EYESIGHT"
+   }
   },
   {
    "number": 30,
@@ -501,7 +1261,40 @@
     "text": "Is dust sent to confuse them?",
     "enumeration": "8"
    },
-   "solution": "STUDENTS"
+   "solution": "STUDENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "them",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to confuse",
+       "at": 13,
+       "note": "to confuse is to throw into disorder, so letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dust sent",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suspects that dust is being sent on purpose to bewilder certain people.",
+     "walkthrough": "The only definition is 'them', the people being confused; it is as vague as it looks, and the anagram has to do the work.",
+     "definitionFit": "The pronoun stands for the people being bewildered, and learners at college often are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dust"
+    }
+   }
   }
  ]
 }
