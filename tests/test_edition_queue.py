@@ -2808,6 +2808,7 @@ eq.mem_gate_reader = lambda: 1 << 40
 eq.desktop_gate_reader = lambda: None
 eq.desktop_mem_reader = lambda: None
 eq.vlm_gate_reader = lambda: True
+eq.fa._held_folders = lambda series: {{}}  # nor this checkout's puzzles: a kept plan asks which are filed (filed_since)
 eq.TICK = {eq.TICK!r}  # the test's pass tick, here too
 eq.QUIET_NAP = {eq.QUIET_NAP!r}
 eq.UNIT_SCRIPT ={str(eq.UNIT_SCRIPT)!r}
