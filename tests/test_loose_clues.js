@@ -134,6 +134,8 @@ main(async () => {
   check(downSquares().map(spot).join(" ") === "2,0 2,1", "and typing stops there");
   open({ ...heads, fullSquares: [] });
   check(lighted("2-offgrid") === "2,0", "as does one whose squares may take two letters");
+  open({ ...heads, blocksToAdd: true });
+  check(lighted("2-offgrid") === "2,0", "or one whose squares the solver may black out");
   open({ ...FIXTURE, openGrid: { way: "chess" }, squareLabels: labels, entries: blankLights,
          offGrid: FIXTURE.offGrid.map((o, i) => ({ ...o, label: i ? undefined : "K. 26-1" })) });
   renderScore();

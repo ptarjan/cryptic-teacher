@@ -88,7 +88,7 @@ def placeable(puzzle):
     """Whether each line has a finite list of places from its printed number (tools/place_lines.py): not where the list alone
     gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
     import full_squares
-    return way_of(puzzle) in LAID and not option(puzzle, "unprinted") and not (way_of(puzzle) in LINED and full_squares.granted(puzzle))
+    return way_of(puzzle) in LAID and not option(puzzle, "unprinted") and not (way_of(puzzle) in LINED and full_squares.fill_finds(puzzle))
 
 
 def row_entries(rows):

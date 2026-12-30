@@ -487,6 +487,7 @@ def test_a_line_reads_a_square_of_two_letters_and_past_one_left_empty_where_the_
     squares, why = apply_solution.find_squares(p, rows, {})
     assert squares == [{"x": 1, "y": 0, "holds": "AR"}, {"x": 2, "y": 1, "empty": True}] and not why
     assert full_squares.problems({**p, "fullSquares": squares}) == []
+    assert not open_grid.placeable({**headed(SMALL, AT, SMALL_LINES), "blocksToAdd": True})     # a count is not of squares there
     p["offGrid"][0]["solution"] = "CAR"     # a line ends with a whole square, not in the middle of one
     assert open_grid.faults(p) == []
     p["offGrid"][0]["solution"] = "CA"

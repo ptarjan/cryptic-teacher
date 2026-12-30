@@ -274,7 +274,7 @@ import { refreshAll } from "./open.js";
   // count is of squares (not where a square may take several letters or none, nor where answers run on, "4;4").
   function countedSquares(e, start) {
     const way = listOf(e), count = (e.clue || {}).enumeration || "";
-    const n = S.P.fullSquares || S.P.numeric || count.includes(";") ? 0 : (count.match(/\d+/g) || []).reduce((sum, d) => sum + Number(d), 0);
+    const n = S.P.fullSquares || S.P.blocksToAdd || S.P.numeric || count.includes(";") ? 0 : (count.match(/\d+/g) || []).reduce((sum, d) => sum + Number(d), 0);
     const run = way ? squaresFrom(start, way === "down") : [];
     return n && run.length >= n ? run.slice(0, n) : [start];
   }
