@@ -20,12 +20,20 @@ ln -s "$REPO"/tools/* "$tmp/tools/"
 rm "$tmp/tools/push_checks.py" "$tmp/tools/push_fold.py"
 # The check says each time it is asked; it answers with the commit it was given, or fails when told to.
 cat >"$tmp/tools/push_checks.py" <<'PY'
-import os, subprocess, sys
+import os, subprocess, sys, time
 open(os.environ["T"] + "/asked", "a").write(sys.argv[1] + "\n")
 if sys.argv[1] == "--arrived":
     sys.exit(1 if os.environ.get("ARRIVED") else 0)
 if os.environ.get("CHECK_FAILS"):
     sys.exit(1)
+# Too slow for its limit: each ask answers for one puzzle more, up to two.
+if sys.argv[1] == "--hold" and (stalls := int(os.environ.get("CHECK_STALLS", 0))):
+    with open(os.environ["CT_PUSH_RECORD"] + "/known", "a+") as known:
+        known.seek(0)
+        if (answered := len(known.readlines())) < 2:
+            known.write("[]\n")
+    if answered < stalls:
+        time.sleep(30)
 sha = sys.argv[3]
 def git(*args, **how):
     return subprocess.run(["git", *args], check=True, capture_output=True, text=True, **how).stdout.strip()
@@ -90,6 +98,19 @@ CHECK_FAILS=1
 export CHECK_FAILS
 asked "a check that cannot answer" 1 notes.txt rival.txt
 unset CHECK_FAILS
+
+# A check cut off by its limit is asked on from the puzzles it answered for; one that answers for no more is asked for the rest.
+if command -v timeout >/dev/null; then
+  export CT_ROWS_TIMEOUT=2 CHECK_STALLS=2
+  asked "a check cut off twice" 3 notes.txt rival.txt
+  want_got "a check cut off twice: each says so, with its own limit" 2 "$(grep -c "push_checks.py timed out after 2s" "$tmp/log")"
+  want_got "a check cut off twice: nothing goes out unchecked" 0 "$(grep -c -e --quick "$tmp/asked")$(grep "pushing it unchecked" "$tmp/log")"
+  export CHECK_STALLS=9
+  asked "a check that stands still" 3 notes.txt rival.txt
+  want_got "a check that stands still: the rest is asked" 1 "$(grep -c -e --quick "$tmp/asked")"
+  want_got "a check that stands still: not unchecked" "" "$(grep "pushing it unchecked" "$tmp/log")"
+  unset CT_ROWS_TIMEOUT CHECK_STALLS
+fi
 
 # Checks slower than master stays still: master is fetched again before the push.
 export PUSH_STALE_SECS=-1

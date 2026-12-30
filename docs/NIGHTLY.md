@@ -136,6 +136,12 @@ committed is never filed again. These mechanisms, one shared helper
   hold, are left off `origin/master` by a commit on top and kept at
   `refs/push-held/<commit>`; a row the push broke by changing its puzzle is
   pushed and named in an alert.
+  The validator's answer on each puzzle is kept for the rest of the push, so a
+  check cut off (`CT_ROWS_TIMEOUT`, 120 s) is asked on from there, and one that
+  stands still is asked for everything but the puzzles left, which it names
+  (`--quick`). A check cut off, or over 10 s, writes a line to stderr with the
+  seconds of each part, and how many of them went on waiting for a CPU
+  (`tools/push_record.py`).
 - **A daily unit that cannot rebase publishes commit by commit.**
   `tools/push_puzzle_commit.sh --run` publishes every commit
   `origin/master` lacks, so a puzzle that cannot be merged is left out alone

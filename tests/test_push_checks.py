@@ -7,9 +7,11 @@ import _path  # puts tools/ on sys.path
 import ast
 import json
 import subprocess
+import sys
 
 import clobber_guard
 import push_checks
+import push_record
 
 OCR_REMOTE = 'CALLS = {"here": print, "read": "reader.read"}\n'
 READER = "def read():\n    import helper\n"
@@ -388,6 +390,37 @@ def test_a_commit_is_read_once(tmp_path, monkeypatch):
     monkeypatch.setattr(push_checks.gitio, "blobs", lambda names, repo: [b"new"] * len(names))
     assert push_checks.blobs(base, [here, now]) == {here: b"1"}, "nor is a file of it read twice"
     assert push_checks.blobs("HEAD", [here]) == {here: b"new"}, "a name that moves is read each time"
+
+
+def recorded(folder, code):
+    """(exit code, stdout, stderr) of a check in a process of its own, with `folder` as the record of its push."""
+    ran = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(push_checks.ROOT / 'tools')!r})\n"
+                          "import os, signal, push_record\n" + code],
+                         capture_output=True, text=True, env={push_record.FOLDER: str(folder)})
+    return ran.returncode, ran.stdout, ran.stderr
+
+
+ASK = "def ask(n):\n    print('asked', n)\n    return ['wrong ' + n]\n"
+
+
+def test_a_check_cut_off_says_where_and_keeps_what_it_found(tmp_path):
+    rc, out, err = recorded(tmp_path, ASK + "def cut(n):\n    os.kill(os.getpid(), signal.SIGTERM)\n"
+                            "push_record.start('check')\npush_record.phase('validator')\n"
+                            "push_record.once('a-1', ask, '1')\npush_record.once('a-2', cut, '2')\nprint('went on')\n")
+    assert (rc, out) == (124, "asked 1\n"), err
+    assert err.startswith("check: cut off after ") and " in validator, at a-2, " in err, err
+    assert (tmp_path / "phase").read_text() == "check: validator\n"
+    again = "print(push_record.once('a-1', ask, '1'), push_record.once('a-2', ask, '2'))\npush_record.finish('x')\n"
+    rc, out, err = recorded(tmp_path, ASK + "push_record.start('check', quick=True)\n" + again)
+    assert (rc, out, err) == (0, "['wrong 1'] []\n", "check: 1 left unasked: a-2\n")
+    rc, out, err = recorded(tmp_path, ASK + "push_record.start('check')\n" + again)
+    assert (rc, out, err) == (0, "asked 2\n['wrong 1'] ['wrong 2']\n", ""), "asked on from there"
+
+
+def test_a_slow_check_says_what_took_the_time(tmp_path):
+    rc, _, err = recorded(tmp_path, "import time\npush_record.SLOW = 0\npush_record.start('check')\n"
+                          "push_record.phase('schema')\ntime.sleep(0.1)\npush_record.finish('3 files')\n")
+    assert rc == 0 and " for 3 files, " in err and "schema 0." in err, err
 
 
 if __name__ == "__main__":

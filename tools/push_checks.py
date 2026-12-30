@@ -38,6 +38,7 @@ the week to 2026-12-24, tools/ci_reds.py):
 Only what BASE did not already have wrong is refused.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
+    python3 tools/push_checks.py --quick BASE TIP    # --hold, but for puzzles the validator has not answered for in this push
     python3 tools/push_checks.py --arrived BASE TIP ASKED    # exit 1: ask --hold again
 
 Refuses nothing whole: the scan filer and the hint burn would stall on a failed push, and drop or set aside the
@@ -51,10 +52,13 @@ themselves are left as they are, so their trees still know them as published, bu
     edited, whose puzzle the push changed from under it, is only named: the puzzle is finished work and the row
     a correction, so neither is taken out.
 
-Prints the commit to push, then a line per thing held or named.
+Prints the commit to push, then a line per thing held or named. The validator is most of the work, and its answer on a
+puzzle hangs on that puzzle alone: each is kept for the push's next ask, and a slow ask says what took the time
+(tools/push_record.py).
 """
 import ast
 import collections
+import functools
 import json
 import os
 import re
@@ -66,6 +70,7 @@ from pathlib import Path
 import drop_credit
 import gitio
 import picture_guard
+import push_record
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ("source_clue_wrong", "source_answer_wrong")
@@ -77,8 +82,8 @@ REPO = ROOT
 Fault = collections.namedtuple("Fault", "problems row was shard")
 #: Python's POSIX-only modules: the OCR desktop is Windows.
 POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
-#: A push of more annotated puzzles than this has only those whose clue text it changed validated: each takes about
-#: 0.15 s, so 400 would hold a push for a minute.
+#: A push of more annotated puzzles than this has only those whose clue text it changed validated: each takes 0.3 to
+#: 1 s, so 400 would hold a push for minutes.
 VALIDATE_ALL_UP_TO = 40
 #: An import statement read off its line: (indent, the `from` module, the `import` list). Scanning the text
 #: is 30 times as fast as parsing the desktop's 230 modules, and finds the same reach.
@@ -519,11 +524,25 @@ def annotation_problems(base, changed, head=None):
             return was is not None and linked_shape(json.loads(source)) != linked_shape(json.loads(was))
 
         now = {p: b for p, b in now.items() if edited(p, b)}
+    return [f"{path}: {finding} -- change clue text with definitions.set_clue_text (tools/definitions.py), "
+            "which carries the offsets"
+            for path, source in sorted(now.items()) for stem in [Path(path).stem]
+            for finding in push_record.once(stem, validator_findings, stem, source, old.get(paths.get(stem)))]
+
+
+@functools.cache
+def validator():
+    """(validate_annotations, its backlog), loaded where a puzzle has to be asked: a second or two of work."""
     import validate_annotations as va
 
-    allowed = va.load_backlog()
+    return va, va.load_backlog()
 
-    def findings(puzzle, stem, allowed):
+
+def validator_findings(stem, source, was):
+    """What the validator finds wrong in the puzzle file `source` and not in `was`, the file it replaces (None: none)."""
+    va, allowed = validator()
+
+    def findings(puzzle, allowed):
         """(errors, {backlog field: clues short of it})"""
         annotated, errors, warnings = va.validate_puzzle(puzzle, corpus=True)
         if annotated:
@@ -534,20 +553,13 @@ def annotation_problems(base, changed, head=None):
             errors = [e.replace(repr(text), "the clue") for e in errors]
         return errors, va.count_backlog(warnings)
 
-    out = []
-    for path, source in sorted(now.items()):
-        stem = Path(path).stem
-        found = findings(json.loads(source), stem, allowed)[0]
-        if not found:
-            continue
-        if was := old.get(paths.get(stem)):
-            had, counts = findings(json.loads(was), stem, allowed)
-            # A puzzle may stay as short of a backlog field as `base` left it, over its allowance or not.
-            raised = {f: {**held, stem: max(held.get(stem, 0), counts.get(f, 0))} for f, held in allowed.items()}
-            found = new_only(findings(json.loads(source), stem, raised)[0], had)
-        out += [f"{path}: {finding} -- change clue text with definitions.set_clue_text (tools/definitions.py), "
-                "which carries the offsets" for finding in found]
-    return out
+    found = findings(json.loads(source), allowed)[0]
+    if not found or not was:
+        return found
+    had, counts = findings(json.loads(was), allowed)
+    # A puzzle may stay as short of a backlog field as `base` left it, over its allowance or not.
+    raised = {f: {**held, stem: max(held.get(stem, 0), counts.get(f, 0))} for f, held in allowed.items()}
+    return new_only(findings(json.loads(source), raised)[0], had)
 
 
 def tree_with(tree, files):
@@ -622,10 +634,15 @@ def hold_puzzles(base, tip, changed):
     """(the commit to push for `tip`, what was held out of it): keys reordered and stale stamps cleared (mended), and
     each puzzle that would still turn CI red (schema, validator, date order, clues-only copy left) put back as `base` has it (or left off, when new)."""
     push = tip
+    push_record.phase("key order")
     if fixes := mended(tip, changed):
         push = commit_files(push, fixes, "Put puzzle keys in the schema's order, clear stale seeClue stamps")
-    lines = (schema_problems(base, changed, push) + annotation_problems(base, changed, push)
-             + date_problems(base, changed, push) + twin_problems(base, changed, push))
+    lines = []
+    for name, problems in (("schema", schema_problems), ("dates", date_problems), ("clues-only copies", twin_problems),
+                           ("validator", annotation_problems)):
+        push_record.phase(name)
+        lines += problems(base, changed, push)
+    push_record.phase("holding back")
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
         back = as_base_has(base, changed, stems)
@@ -750,10 +767,12 @@ def without_pictures(base, tip):
 
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
+    push_record.phase("pictures")
     tip, banned = without_pictures(base, tip)
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
     changed = [p for p in changed if p]
     push, puzzle_lines = hold_puzzles(base, tip, changed)
+    push_record.phase("correction rows")
     push, rekeys = rekeyed(base, push, changed)
     changed = sorted({*changed, *rekeys})
     misfiled, faults = ledger_faults(base, base, changed, push)
@@ -828,15 +847,22 @@ def layer_problems(base, changed):
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
-    if argv[:1] in (["--hold"], ["--arrived"]):
+    if argv[:1] in (["--hold"], ["--quick"], ["--arrived"]):
+        import yield_cpu
+
+        yield_cpu.own_share()
+        push_record.start("push_checks", quick=argv[0] == "--quick")
         REPO = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
                                    check=True).stdout.strip())
         if argv[0] == "--arrived":
+            push_record.phase("what arrived")
             found = arrived(*argv[1:4])
+            push_record.finish("what arrived")
             for line in found:
                 print(f"push_checks: what master gained asks for the checks again: {line}")
             return 1 if found else 0
         push, held, wrong = hold(*argv[1:3])
+        push_record.finish(git("diff", "--shortstat", *argv[1:3], text=True).strip())
         print("\n".join([push, *(f"held: {line}" for line in held), *(f"on master: {line}" for line in wrong)]))
         return 0
     base = argv[0] if argv else "origin/master"

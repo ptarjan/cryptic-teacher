@@ -315,19 +315,54 @@ drop_batch() {
   git update-ref -d "$BATCH_FROM" 2>/dev/null
 }
 
+# new_record: forget what the checks of the push before found (tools/push_record.py). Each change is asked by the code
+# of its own time, and a flusher outlives many.
+export CT_PUSH_RECORD=""   # not the folder of the push this one was started from, which takes it away
+new_record() {
+  GONE_ROUND=""
+  [ -d "$CT_PUSH_RECORD" ] || { CT_PUSH_RECORD=$(mktemp -d) && trap 'rm -rf "$CT_PUSH_RECORD"' EXIT; } || return 0
+  rm -f "$CT_PUSH_RECORD"/{known,phase}
+}
+
+# answered: how many puzzles this push's checks have an answer for.
+answered() { cat "$CT_PUSH_RECORD/known" 2>/dev/null | wc -l | tr -d ' '; }
+
+# run_check <a check of tools/> <its args>: it, for CT_ROWS_TIMEOUT seconds at most. It may outlive this script
+# (yield_cpu.own_share), so it gets none of its locks.
+CHECK_SECS=${CT_ROWS_TIMEOUT:-120}
+run_check() {
+  local cut=()
+  ! command -v timeout >/dev/null 2>&1 || cut=(timeout -k 10 "$CHECK_SECS")
+  GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$GIT_COMMITTER_NAME}" GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$GIT_COMMITTER_EMAIL}" \
+    "${cut[@]}" python3 "$here/$1" "${@:2}" 9>&- 8>&- 7>&-
+}
+
 # ask <a check of tools/> <its args>: PUSH_SHA becomes the commit it answers with, ROW_REPORT gains what it held out.
+# One that is cut off is asked on for as long as each ask answers for another puzzle: the limit is on standing still,
+# not on the size of the push. One that stands still, or fails, is asked for all but the puzzles still unanswered.
 ask() {
-  local out rc run=()
-  command -v timeout >/dev/null 2>&1 && run=(timeout "${CT_ROWS_TIMEOUT:-120}")
-  out=$(GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$GIT_COMMITTER_NAME}" \
-        GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$GIT_COMMITTER_EMAIL}" \
-        "${run[@]}" python3 "$here/$1" "${@:2}"); rc=$?
-  if [ "$rc" != 0 ] || ! git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}" >/dev/null; then
-    echo "push_puzzle_commit: $1 $(how_it_ended "$rc"); pushing it unchecked" >&2
+  local out rc before
+  while before=$(answered); do
+    out=$(run_check "$@"); rc=$?
+    [ "$rc" = 124 ] || [ "$rc" = 137 ] || break
+    echo "push_puzzle_commit: $1 $(how_it_ended "$rc" "$CHECK_SECS") in $(cat "$CT_PUSH_RECORD/phase" 2>/dev/null || echo "its start"), $(answered) puzzle(s) answered" >&2
+    [ "$(answered)" -gt "$before" ] || break
+  done
+  if ! answer_of "$rc" "$out" && [ "$1 $2" = "push_checks.py --hold" ]; then
+    echo "push_puzzle_commit: $1 $(how_it_ended "$rc" "$CHECK_SECS"); asking all of it but the puzzles the validator has not answered for" >&2
+    out=$(run_check push_checks.py --quick "${@:3}"); rc=$?
+  fi
+  if ! answer_of "$rc" "$out"; then
+    echo "push_puzzle_commit: $1 $(how_it_ended "$rc" "$CHECK_SECS"); pushing it unchecked" >&2
     return 0
   fi
   PUSH_SHA=$(head -n 1 <<<"$out")
   ROW_REPORT=$(printf '%s\n%s\n' "$ROW_REPORT" "$(sed 1d <<<"$out")" | sed '/^$/d')
+}
+
+# answer_of <rc> <out>: whether a check that ended so named a commit to push.
+answer_of() {
+  [ "$1" = 0 ] && git rev-parse -q --verify "$(head -n 1 <<<"$2")^{commit}" >/dev/null
 }
 
 # check_rows <sha> <base> [<since>]: the puzzles and correction rows <base>..<sha> answers
@@ -341,7 +376,8 @@ ask() {
 # checks take longer than master stays still (12-29: 8 races lost in a row, then a push that went round for 40 minutes
 # holding the lock). Only a change that files something has more to be asked, and only when master filed something
 # meanwhile, which may be a copy of it (tools/push_fold.py) or its neighbour by date: that is asked of what arrived alone
-# (arrived), and the whole again where it finds anything.
+# (arrived), and the whole again where it finds anything. The whole asked again is short: the validator's answers on
+# the puzzles that are still the same are kept (tools/push_record.py).
 ASKED_CHANGE="" ASKED_BASE="" ASKED_SHA="" ASKED_PUSH="" ASKED_REPORT=""
 check_rows() {
   local change
@@ -364,10 +400,9 @@ check_rows() {
 # arrived <base> <sha> <asked>: whether what master gained from <asked> to <base> leaves the checks' answer on <sha> as it
 # was: no copy of a puzzle in it, no date, clues-only copy or correction row that says otherwise now.
 arrived() {
-  local check run=()
-  command -v timeout >/dev/null 2>&1 && run=(timeout "${CT_ROWS_TIMEOUT:-120}")
+  local check
   for check in push_fold.py push_checks.py; do
-    [ ! -f "$here/$check" ] || "${run[@]}" python3 "$here/$check" --arrived "$@" >&2 || return 1
+    [ ! -f "$here/$check" ] || run_check "$check" --arrived "$@" >&2 || return 1
   done
 }
 
@@ -435,7 +470,9 @@ publish() {
     printf 'push_puzzle_commit: not pushed, puzzles or correction rows that would turn CI red:\n%s\n' "$ROW_REPORT" >&2
     return 1
   fi
-  if [ -n "$ASKED_IN_FULL" ] && [ $((SECONDS - started)) -gt "${PUSH_STALE_SECS:-10}" ]; then
+  # Once: the next ask is as short as it gets, and a try that may lose beats a fetch more.
+  if [ -n "$ASKED_IN_FULL" ] && [ -z "$GONE_ROUND" ] && [ $((SECONDS - started)) -gt "${PUSH_STALE_SECS:-10}" ]; then
+    GONE_ROUND=1
     echo "push_puzzle_commit: $times; checked, and taking master's newest before the push" >&2
     return 2
   fi
@@ -478,10 +515,10 @@ cut_off_once() {
   [ "$CUT_OFF" = 1 ]
 }
 
-# how_it_ended <rc>: "timed out after 120s", "was killed by SIGBUS (exit 135)"
-# or "exited 1", for a message about a git that failed.
+# how_it_ended <rc> [<its limit>]: "timed out after 120s", "was killed by SIGBUS (exit 135)"
+# or "exited 1", for a message about a git (limit CT_NET_TIMEOUT) or a check that failed.
 how_it_ended() {
-  if [ "$1" = 124 ]; then echo "timed out after ${CT_NET_TIMEOUT:-300}s"
+  if [ "$1" = 124 ]; then echo "timed out after ${2:-${CT_NET_TIMEOUT:-300}}s"
   elif [ "$1" -gt 128 ]; then echo "was killed by SIG$(kill -l "$(($1 - 128))" 2>/dev/null || echo "?") (exit $1)"
   else echo "exited $1"; fi
 }
@@ -535,6 +572,7 @@ fetch_base() {
 flush_once() {
   local attempt rc onto sha
   take_lock
+  new_record
   LAST_BASE="" LAST_SHA=""
   for attempt in 1 2 3 4 5 6 7 8 9 10; do
     fetch_base; rc=$?
@@ -717,6 +755,7 @@ esac
 
 open_store || exit 1
 take_lock
+new_record
 
 commit=$(git rev-parse --verify -q "${1:-HEAD}^{commit}") || {
   echo "push_puzzle_commit: no such commit: ${1:-HEAD}" >&2; exit 2; }

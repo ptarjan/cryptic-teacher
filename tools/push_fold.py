@@ -28,6 +28,7 @@ import tempfile
 from pathlib import Path
 
 import gitio
+import push_record
 
 TOOLS = Path(__file__).resolve().parent
 #: What a fold may write, of a scratch folder's files: shims and lock files are not the repo's.
@@ -274,16 +275,23 @@ def main(argv):
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
+    import yield_cpu
+
+    yield_cpu.own_share()
+    push_record.start("push_fold")
+    push_record.phase("copies")
     push_checks().REPO = Path(gitio.out("rev-parse", "--show-toplevel").strip())
     base, tip, since = (gitio.out("rev-parse", "--verify", f"{rev}^{{commit}}").strip() for rev in argv)
     if look:
         found = arrived(base, tip, since)
+        push_record.finish("what arrived")
         for mine, other, shared in found:
             print(f"push_fold: {mine} and {other}, pushed meanwhile, share {shared}")
         return 1 if found else 0
     # Only the answer goes to stdout, whatever the modules a fold runs print.
     with contextlib.redirect_stdout(sys.stderr):
         push, held = fold(base, tip, since)
+        push_record.finish("the push")
     print("\n".join([push, *(f"held: {line}" for line in held)]))
     return 0
 

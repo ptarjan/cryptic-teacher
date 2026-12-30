@@ -13,13 +13,22 @@ raises the autogroup to 19 (lowering priority is always allowed). A group shared
 with pid 1 is the bridge's and is never touched. Where there is no
 /proc/self/autogroup nothing happens.
 
+The other way round, own_share(): a few seconds of work that others wait for (a
+push's checks, asked while the push lock is held) starve at 19 on a full
+machine, up to 160 seconds of waiting for one of work (30 Dec 2026). It gets a
+session of its own at LOCKED, a tenth of the bridge's share, and the last place
+among ordinary disk readers in place of the idle class, whose reads wait out
+everybody else's (tools/low_cpu.sh): 90 ms each where the last place took 11 to 34.
+
     import yield_cpu; yield_cpu.yield_autogroup()   # first import of an entry point
     python3 tools/yield_cpu.py        # from a shell: . tools/yield_cpu.sh
 """
 import os
+import subprocess
 import time
 
 LIMIT = 19
+LOCKED = 10
 
 
 def _read(path):
@@ -42,11 +51,32 @@ def yield_autogroup():
         return False
     if int(own[2]) >= LIMIT:
         return False
+    return _set(LIMIT)
+
+
+def own_share():
+    """Leave a session at a nice above LOCKED for one of this process's own at LOCKED. Its caller's process group no
+    longer takes it along when killed, so it is to be given no lock to hold."""
+    own = _read("/proc/self/autogroup")
+    if not own or len(own) < 3 or int(own[2]) <= LOCKED:
+        return False
+    try:
+        os.setsid()
+    except OSError:   # it leads its process group
+        return False
+    try:
+        subprocess.run(["ionice", "-c2", "-n7", "-p", str(os.getpid())], check=False, stderr=subprocess.DEVNULL)
+    except OSError:   # no ionice here
+        pass
+    return _set(LOCKED)
+
+
+def _set(nice):
     # The kernel refuses a write within 100 ms of any previous one with EAGAIN.
     for _ in range(60):
         try:
             with open("/proc/self/autogroup", "w") as f:
-                f.write(str(LIMIT))
+                f.write(str(nice))
             return True
         except OSError:
             time.sleep(0.05)
