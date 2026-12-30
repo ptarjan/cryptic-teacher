@@ -77,6 +77,7 @@ from pathlib import Path
 import answer_typo
 import file_blog_puzzles
 import full_squares
+import groups
 import provenance
 import puzzle_integrity
 import puzzle_paths
@@ -604,7 +605,8 @@ def alter(puzzle, was, altered):
         if was.get(lid) != e["solution"]:
             e.pop("alteration", None)
         if lid in altered and lid not in same:
-            if (e.get("alteration") or {}).get("from") != altered[lid]["from"]:
+            # A light of several clues: each hint says its own clue's answer, which the write holds to the light's letters
+            if (e.get("alteration") or {}).get("from") != altered[lid]["from"] and not groups.shares_light(e):
                 e.pop("annotation", None)    # it explained another answer
             e["alteration"] = altered[lid]
     flags = []

@@ -389,6 +389,11 @@ check("nor does one whose change may put any letter there",
 check("an answer with no steps files no alteration", altered({"1-down": {"from": "COW"}})[0] is None
       and "alteration" not in altered({"1-down": {"from": "COW"}})[1][1])
 check("and is refused where the print enters another", "enters otherwise" in altered({"1-down": {"from": "OWC"}})[0])
+shared = {**copy.deepcopy(barred["entries"][0]), "solution": "CATDOG", "annotation": {"spelling": "CAT"}}
+for more, kept in (({"alsoClued": [{"text": "Other pet"}]}, True), ({}, False)):
+    light = {**copy.deepcopy(shared), **more}
+    H.alter({**barred, "entries": [light]}, {"1-across": "CATDOG"}, {"1-across": {"from": "TACGOD", "steps": [{"op": "anagram"}]}})
+    check(f"a hint stays where a light has several clues: {kept}", ("annotation" in light) == kept)
 counted = copy.deepcopy(barred)
 counted["entries"][0]["clue"] = {"text": "Pet", "enumeration": "4"}
 check("a count that is not the light's holds it", "counts 4 on a light of 3" in lined(own, *full, of=counted)[2])
