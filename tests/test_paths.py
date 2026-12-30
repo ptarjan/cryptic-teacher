@@ -499,6 +499,16 @@ check("a mark in a square boxed in on all four sides passes", boxed_faults([".b.
 check("one open on any side, or a box marked without a text, is flagged",
       all(boxed_faults(bars) for bars in (["...", "r+.", "..."], [".b.", ".+.", "..."], [".b.", "rb.", "..."], [".b.", "rr.", "..."]))
       and boxed_faults([".b.", "r+.", "..."], marked=[{"x": 1, "y": 1, "shaded": True}]))
+# What a clue prints after its number, on a grid of plain lights.
+def labelled(label):
+    puzzle = {**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]}
+    return file_typed_pages.label_clues(puzzle, {"1-across": label}) or paths(puzzle)
+
+
+check("a label that is the clue's number and its letter passes", labelled("1B") == [] and labelled("1B, 7D") == [])
+check("another number, or the number alone, is flagged",
+      all("label without lightPaths" in str(labelled(label)) for label in ("2B", "12B", "1")))
+check("a label for no light holds the page", "9-down" in file_typed_pages.label_clues(BOXED, {"9-down": "9U"}))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",
       file_typed_pages.shape_values({"blank": two}) == ({"blank": ["o.", ".."]}, None)

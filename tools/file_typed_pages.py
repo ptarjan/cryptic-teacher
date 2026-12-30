@@ -1544,6 +1544,17 @@ def closed_marks(clues):
     return {k: (WAY_LABEL.sub(r"(\1\2) ", text or "") or text, count) for k, (text, count) in clues.items()}
 
 
+def label_clues(puzzle, labels):
+    """Put `labels` ({"22-across": "22B"}, a shape row's `clueLabels`) on the entries they name, as the page prints them
+    at their clues; why the page is held, or None."""
+    entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    if stray := sorted(set(labels) - set(entries)):
+        return f"held: a clue label is typed for {stray[0]}, which is no light"
+    for light, label in labels.items():
+        entries[light]["label"] = label
+    return None
+
+
 def way_labels(typings):
     """({light id: (number, way)}, None) of the WAY_LABELs of `typings` ({reader: {light: (text, count)}}), or (None,
     why) where two readers do not type the same."""
@@ -4834,7 +4845,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("blank", "drawn", "edgeLabels", "noNumbers"):
+        if attribute not in ("blank", "clueLabels", "drawn", "edgeLabels", "noNumbers"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
@@ -6315,6 +6326,8 @@ def main(argv=None):
         if shapes := cache["shapes"].get(pid):
             values, why = shape_values(shapes)
             if why:
+                return why
+            if why := label_clues(puzzle, values.pop("clueLabels", {})):
                 return why
             puzzle.update(values)
         if "marks" not in cache:

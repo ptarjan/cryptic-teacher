@@ -1324,7 +1324,7 @@ def check_paths(puzzle, flags):
             bad(why)
         for e in entries:
             for key in ("cells", "label", "route"):
-                if key in e and not (key == "label" and "numberedParts" in puzzle):
+                if key in e and not (key == "label" and ("numberedParts" in puzzle or own_label(e))):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
     if "board" not in puzzle and "openGrid" not in puzzle and not any(e.get("cells") for e in entries):
@@ -1772,6 +1772,11 @@ def blank_faults(puzzle, white):
     out = [f"the blank cell ({x}, {y}) is a white square" for x, y in sorted(area & set(white))]
     out += [f"the blank cell ({x}, {y}) is marked" for x, y in sorted(area & marked)]
     return out if area else ["`blank` has no cell"]
+
+
+def own_label(e):
+    """Is the entry's `label` its own number with what the clue prints after it: "22B", "36B, 51B", "27 anag."?"""
+    return bool(re.match(rf"{e['number']}(?!\d).*\S$", e["label"])) and e["label"] != str(e["number"])
 
 
 def edge_faults(puzzle):
