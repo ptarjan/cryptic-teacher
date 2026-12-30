@@ -9,6 +9,7 @@
 import atexit
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -533,7 +534,7 @@ assert cov.page_number({"verdicts": [{"number": 12, "refused": "x", "cause": "nu
 # An Independent on Sunday page counts as the Beelzebub's, but not where the puzzle on it is published as the Prize Crossword.
 from types import SimpleNamespace
 GALE_URL = "https://link.gale.com/apps/doc/{}/INDA?u=x"
-sunday = SimpleNamespace(key="galeindysunday", series="indysunday", item=__import__("re").compile("GaleIndependentSunday"))
+sunday = SimpleNamespace(key="galeindysunday", series="indysunday", item=re.compile("GaleIndependentSunday"))
 at_page = {"2009-10-25": "FQ1", "2009-11-01": "FQ2", "2009-12-27": "FQ3"}
 
 
