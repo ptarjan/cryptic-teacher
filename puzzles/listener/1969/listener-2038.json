@@ -231,8 +231,116 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "60 entries, 131 crossings, 0 conflicts",
+  "looked": {
+   "14-across": {
+    "answer": "RAHU",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "KOLN",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "FANTI",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "DERN",
+    "sure": 92,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "JERKS",
+    "sure": 97,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "SCOUG",
+    "sure": 95,
+    "flag": false
+   },
+   "44-across": {
+    "answer": "SOAR",
+    "sure": 88,
+    "flag": false
+   },
+   "46-across": {
+    "answer": "HOSTS",
+    "sure": 98,
+    "flag": false
+   },
+   "47-across": {
+    "answer": "TREMBLY",
+    "sure": 97,
+    "flag": false
+   },
+   "54-across": {
+    "answer": "MUTE",
+    "sure": 98,
+    "flag": false
+   },
+   "55-across": {
+    "answer": "DRUSES",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "FIEF",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "FARAND",
+    "sure": 94,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PROTEROGYNY",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "CALIX",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "CLEAN",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SUN",
+    "sure": 97,
+    "flag": false
+   },
+   "37-down": {
+    "answer": "COMMAS",
+    "sure": 97,
+    "flag": false
+   },
+   "38-down": {
+    "answer": "UNCLES",
+    "sure": 98,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "TASSEL",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -245,6 +353,43 @@
    "clue": {
     "text": "Clown sounds like an old jackdaw",
     "enumeration": "5"
+   },
+   "solution": "CHUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clown",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CHUFF",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 6,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old jackdaw",
+       "at": 18,
+       "gives": "CHOUGH",
+       "note": "chough was once a name for the jackdaw, though it now means its red-legged cousin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A circus performer croaks like an elderly bird.",
+     "walkthrough": "'Clown' here is not the circus performer but the older sense, a rustic or boor.",
+     "definitionFit": "Both are old words for a coarse, ill-mannered country fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clown"
+    }
    }
   },
   {
@@ -258,6 +403,41 @@
    "clue": {
     "text": "Desert carriers come past with some cash",
     "enumeration": "6"
+   },
+   "solution": "CAMELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert carriers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "come past",
+       "at": 16,
+       "gives": "CAME",
+       "note": "the past tense of come is came"
+      },
+      {
+       "words": "some cash",
+       "at": 31,
+       "gives": "LS",
+       "note": "L and S are the pounds and shillings of L.S.D., Britain's money before 1971; without the pence it is only some of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Porters crossing the sands go by carrying money.",
+     "walkthrough": "'Come past' reads as 'go by', but 'past' is the grammatical tense.",
+     "definitionFit": "These humped animals are the traditional beasts of burden in the Sahara and Arabia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
    }
   },
   {
@@ -271,6 +451,52 @@
    "clue": {
     "text": "Saul's uncle takes a month away from his captain",
     "enumeration": "3"
+   },
+   "solution": "NER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saul's uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 13,
+       "note": "to take something is to remove it, so letters are lost here"
+      },
+      {
+       "text": "away from",
+       "at": 27,
+       "note": "away from says that what is removed leaves a longer word behind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his captain",
+       "at": 37,
+       "gives": "ABNER",
+       "note": "Abner was the captain of King Saul's army in the Old Testament"
+      },
+      {
+       "words": "a month",
+       "at": 19,
+       "gives": "AB",
+       "note": "Ab is a month of the Jewish calendar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical relative enjoys a four-week holiday from his commanding officer.",
+     "definitionFit": "In the first book of Samuel he is the father of Abner, and is taken to be the king's father's brother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
    }
   },
   {
@@ -284,6 +510,53 @@
    "clue": {
     "text": "It's time to have the old sewer taken from 23D",
     "enumeration": "3"
+   },
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 10,
+       "note": "to have something taken is to get it removed, so letters go"
+      },
+      {
+       "text": "taken from",
+       "at": 32,
+       "note": "taken from says that one run of letters is removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23D",
+       "at": 43,
+       "gives": "ERASURE",
+       "note": "this points to the answer at 23 down, a word for a deletion"
+      },
+      {
+       "words": "the old sewer",
+       "at": 18,
+       "gives": "SURE",
+       "note": "sure is an old spelling of sewer, as in Shakespeare's 'sweet sink, sweet sure'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ancient drain at some address is due for removal.",
+     "walkthrough": "The reference is to another answer in the grid, so 23 down is best solved first.",
+     "definitionFit": "It is a long stretch of history, a period reckoned from some fixed point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -297,6 +570,34 @@
    "clue": {
     "text": "Demon starts with the sun and swallows it",
     "enumeration": "4"
+   },
+   "solution": "RAHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demon starts with the sun and swallows it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Demon starts with the sun and swallows it",
+       "at": 0,
+       "note": "in Hindu myth this demon causes eclipses by swallowing the sun; the name also opens with Ra, the Egyptian sun god"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiend rises at dawn and gulps down the daylight.",
+     "walkthrough": "'Starts with the sun' suggests an early riser, but it describes how the name begins. The rest is Hindu myth.",
+     "definitionFit": "In Hindu mythology this is the severed head that chases the sun and causes eclipses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -310,6 +611,51 @@
    "clue": {
     "text": "Good boy, I can become colder",
     "enumeration": "5"
+   },
+   "solution": "ICIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "colder",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 10
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "can become",
+         "at": 12,
+         "note": "can become says that the letters may turn into something else, in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Good boy",
+         "at": 0,
+         "gives": "ERIC",
+         "note": "Eric is the schoolboy hero of Dean Farrar's moral Victorian tale 'Eric, or, Little by Little'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-behaved lad says that he is able to turn chilly.",
+     "walkthrough": "The boy comes from a pious Victorian school story, once a byword for improving fiction.",
+     "definitionFit": "Something with more frost on it, or a frostier manner, has a lower temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "become"
+    }
    }
   },
   {
@@ -323,6 +669,34 @@
    "clue": {
     "text": "German name of town associated with a perfumed spirit",
     "enumeration": "4"
+   },
+   "solution": "KOLN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German name of town associated with a perfumed spirit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "German name of town associated with a perfumed spirit",
+       "at": 0,
+       "note": "the perfumed spirit is eau de Cologne, and the clue wants what Germans call the city it is named after"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sweet-smelling ghost is said to haunt a place in Germany.",
+     "walkthrough": "The 'spirit' is alcohol rather than a ghost: scented toilet water first made in the city.",
+     "definitionFit": "It is the native spelling, without its umlaut, of the Rhine city English speakers call Cologne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -336,6 +710,40 @@
    "clue": {
     "text": "Bird trims a hat",
     "enumeration": "4"
+   },
+   "solution": "TAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trims",
+       "at": 5,
+       "note": "to trim is to put in order or arrange, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hat",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feathered creature decorates a piece of millinery.",
+     "walkthrough": "'Trims' suggests cutting something off, but every letter is kept.",
+     "definitionFit": "It is a South African weaver, the male of which has yellow and black plumage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trims"
+    }
    }
   },
   {
@@ -349,6 +757,34 @@
    "clue": {
     "text": "To go this is to adopt the way of natives, Kipling said",
     "enumeration": "5"
+   },
+   "solution": "FANTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To go this is to adopt the way of natives, Kipling said",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To go this is to adopt the way of natives, Kipling said",
+       "at": 0,
+       "note": "Kipling used the name of a people of Ghana after 'go' for a European who takes up local customs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller overseas takes up local customs, in Kipling's words.",
+     "walkthrough": "The phrase is now dated and its attitude colonial; the word is properly the name of a Ghanaian people and their language.",
+     "definitionFit": "The people live on the coast of Ghana, and to 'go' like them was to take up local habits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -362,6 +798,40 @@
    "clue": {
     "text": "Animal's stomach is about, uncooked",
     "enumeration": "4"
+   },
+   "solution": "CRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal's stomach",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 20,
+       "gives": "C",
+       "note": "C stands for circa, Latin for about"
+      },
+      {
+       "words": "uncooked",
+       "at": 27,
+       "gives": "RAW",
+       "note": "raw food has not been cooked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast's belly is more or less in its natural state.",
+     "definitionFit": "The word is used for a bird's crop, and more loosely for the belly of any beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -375,6 +845,39 @@
    "clue": {
     "text": "Slave dimly seen",
     "enumeration": "4"
+   },
+   "solution": "ESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dimly",
+       "at": 6,
+       "note": "dimly means not clearly, so the letters are blurred out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seen",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A captive worker is barely visible in the gloom.",
+     "definitionFit": "In Anglo-Saxon England this was a labourer of the lowest, unfree class."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dimly"
+    }
    }
   },
   {
@@ -388,6 +891,41 @@
    "clue": {
     "text": "Utter former demand",
     "enumeration": "7"
+   },
+   "solution": "EXCLAIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former",
+       "at": 6,
+       "gives": "EX",
+       "note": "ex means former, as in ex-husband"
+      },
+      {
+       "words": "demand",
+       "at": 13,
+       "gives": "CLAIM",
+       "note": "to claim something is to demand it as a right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old request is complete and absolute.",
+     "walkthrough": "'Utter' looks like an adjective meaning complete, but it is a verb.",
+     "definitionFit": "Both verbs mean to say something out loud, here with sudden force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Utter"
+    }
    }
   },
   {
@@ -401,6 +939,42 @@
    "clue": {
     "text": "Poor priest in France gets unbleached linen",
     "enumeration": "4"
+   },
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unbleached linen",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "poor means badly made, so the letters are in a bad order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "priest in France",
+       "at": 5,
+       "gives": "CURE",
+       "note": "a curé is a parish priest in France"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A needy French clergyman is given some plain cloth.",
+     "walkthrough": "The accent on the French word is ignored, as usual in crosswords.",
+     "definitionFit": "The word comes from the French for raw, and names both the undyed cloth and its pale colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poor"
+    }
    }
   },
   {
@@ -414,6 +988,29 @@
    "clue": {
     "text": "Country door-post is hidden",
     "enumeration": "4"
+   },
+   "solution": "DERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country door-post",
+      "at": 0,
+      "meaning": "a dialect word for the upright at the side of an entrance"
+     },
+     {
+      "text": "hidden",
+      "at": 21,
+      "meaning": "an old and dialect adjective meaning secret or concealed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Hidden' looks like an instruction to search the clue's letters, but it is a second meaning.",
+     "definitionFit": "Two dialect senses share one spelling: the upright of a doorway, and secret or concealed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
    }
   },
   {
@@ -427,6 +1024,29 @@
    "clue": {
     "text": "Makes charqui with brisk movements",
     "enumeration": "5"
+   },
+   "solution": "JERKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes charqui",
+      "at": 0,
+      "meaning": "charqui is beef cut in strips and dried in the sun, so this is a verb for curing meat that way"
+     },
+     {
+      "text": "brisk movements",
+      "at": 19,
+      "meaning": "short, sudden pulls or twitches"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Charqui is the South American word from which the English name of dried beef comes.",
+     "definitionFit": "As a verb it means to dry strips of beef, and as a plural noun it means sudden tugs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brisk"
+    }
    }
   },
   {
@@ -440,6 +1060,41 @@
    "clue": {
     "text": "Lorries, perhaps, having enough power can be moved",
     "enumeration": "13"
+   },
+   "solution": "TRANSPORTABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can be moved",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lorries, perhaps",
+       "at": 0,
+       "gives": "TRANSPORT",
+       "note": "lorries (British for trucks) are one example of transport"
+      },
+      {
+       "words": "having enough power",
+       "at": 18,
+       "gives": "ABLE",
+       "note": "able means having enough power to do something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trucks with strong engines are fit to be driven away.",
+     "walkthrough": "The definition is a verb phrase standing for an adjective: 'that can be moved'.",
+     "definitionFit": "Anything fit to be carried from one place to another earns this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "power"
+    }
    }
   },
   {
@@ -453,6 +1108,33 @@
    "clue": {
     "text": "To shelter Scots",
     "enumeration": "5"
+   },
+   "solution": "SCOUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To shelter Scots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To shelter Scots",
+       "at": 0,
+       "note": "a straight definition: a verb used in Scotland for taking cover or giving it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Scots' looks like the people being given cover, but it labels the word as Scottish dialect.",
+     "definitionFit": "Also spelt scug or skug, it is a Scottish verb for taking or giving cover."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
    }
   },
   {
@@ -466,6 +1148,40 @@
    "clue": {
     "text": "Tunny hidden in boot",
     "enumeration": "6"
+   },
+   "solution": "BONITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tunny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 6,
+       "note": "hidden means disguised, so the letters are not in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in boot",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large fish has been stowed inside someone's footwear.",
+     "walkthrough": "'Hidden in' suggests a word concealed in the clue, but 'in' is part of the letters being disguised.",
+     "definitionFit": "It is a smaller relative of the tuna, with a striped back, and belongs to the same mackerel family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
    }
   },
   {
@@ -479,6 +1195,39 @@
    "clue": {
     "text": "Possess something in brown",
     "enumeration": "3"
+   },
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Possess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "something in",
+       "at": 8,
+       "note": "something in a word is a run of letters found inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brown",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have an item of clothing in a dull colour.",
+     "definitionFit": "To have something as your property is what both verbs mean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "something"
+    }
    }
   },
   {
@@ -492,6 +1241,41 @@
    "clue": {
     "text": "Knight returns with hairy beast of burden",
     "enumeration": "3"
+   },
+   "solution": "YAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hairy beast of burden",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 7,
+       "note": "returns means comes back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Knight",
+       "at": 0,
+       "gives": "KAY",
+       "note": "Sir Kay was King Arthur's foster-brother and a knight of the Round Table"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warrior comes home leading a shaggy pack animal.",
+     "definitionFit": "It is the long-haired ox of Tibet, used there for carrying loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -505,6 +1289,29 @@
    "clue": {
     "text": "Once reddish-brown river",
     "enumeration": "4"
+   },
+   "solution": "SOAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once reddish-brown",
+      "at": 0,
+      "meaning": "an obsolete spelling of sore, a word for a reddish-brown colour, as of a young hawk's plumage"
+     },
+     {
+      "text": "river",
+      "at": 19,
+      "meaning": "a river that flows through Leicester in the English Midlands"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Once' marks the first sense as obsolete. The river is a tributary of the Trent that flows through Leicester.",
+     "definitionFit": "It is an obsolete colour word, and also the river on which the English city of Leicester stands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Once"
+    }
    }
   },
   {
@@ -518,6 +1325,47 @@
    "clue": {
     "text": "Sailor joins Scotsman on the runway",
     "enumeration": "6"
+   },
+   "solution": "TARMAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the runway",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 7,
+       "note": "joins says that one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 0,
+       "gives": "TAR",
+       "note": "a tar is an old informal word for a sailor"
+      },
+      {
+       "words": "Scotsman",
+       "at": 13,
+       "gives": "MAC",
+       "note": "Mac is an informal name for a Scotsman, from the start of many Scottish surnames"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman meets a Highlander at the airport.",
+     "definitionFit": "The surface of crushed stone and tar on which aircraft land has given its name to the airfield itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "joins"
+    }
    }
   },
   {
@@ -531,6 +1379,29 @@
    "clue": {
     "text": "Large crowds of innkeepers",
     "enumeration": "5"
+   },
+   "solution": "HOSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large crowds",
+      "at": 0,
+      "meaning": "great numbers of people, or whole armies"
+     },
+     {
+      "text": "innkeepers",
+      "at": 16,
+      "meaning": "people who receive guests, as a landlord does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one gathering of publicans; cut it in two and each half means the same word.",
+     "definitionFit": "The word means great multitudes, and also those who run inns and look after guests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowds"
+    }
    }
   },
   {
@@ -544,6 +1415,31 @@
    "clue": {
     "text": "Quivering",
     "enumeration": "7"
+   },
+   "solution": "TREMBLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quivering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quivering",
+       "at": 0,
+       "note": "a straight definition: an adjective for something that shakes slightly"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Someone shaky with fear or cold could be described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -557,6 +1453,53 @@
    "clue": {
     "text": "Roman coin a goddess returns for this town",
     "enumeration": "6"
+   },
+   "solution": "ASSISI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this town",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Roman coin",
+       "at": 0,
+       "gives": "AS",
+       "note": "an as was a copper coin of ancient Rome"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 21,
+         "note": "returns means goes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a goddess",
+         "at": 11,
+         "gives": "ISIS",
+         "note": "Isis was a goddess of ancient Egypt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deity comes back to a place, bringing an ancient piece of money.",
+     "walkthrough": "'Returns' could seem to turn the coin as well, but only the deity goes back.",
+     "definitionFit": "It is the hill town in Umbria, Italy, where Saint Francis was born."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -570,6 +1513,41 @@
    "clue": {
     "text": "Go back up the river for fish",
     "enumeration": "3"
+   },
+   "solution": "EEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Go back up",
+       "at": 0,
+       "note": "to go back up is to travel the opposite way, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the river",
+       "at": 11,
+       "gives": "LEE",
+       "note": "the Lee is a river that joins the Thames in London, and another runs through Cork"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is told to head upstream again.",
+     "definitionFit": "This one is long, slippery and shaped like a snake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -583,6 +1561,38 @@
    "clue": {
     "text": "Drinks found in Palestine",
     "enumeration": "4"
+   },
+   "solution": "ALES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drinks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 7,
+       "note": "found in means that the letters are there inside the word, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Palestine",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beverages are discovered in the Holy Land.",
+     "definitionFit": "They are beers, brewed from malt and served in pubs."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -596,6 +1606,28 @@
    "clue": {
     "text": "Silent, refusing to plead in court",
     "enumeration": "4"
+   },
+   "solution": "MUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Silent",
+      "at": 0,
+      "meaning": "making no sound, or not speaking"
+     },
+     {
+      "text": "refusing to plead in court",
+      "at": 8,
+      "meaning": "in law, a prisoner is said to stand this way by not answering the charge"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second meaning is a legal one: the accused stands and will answer neither guilty nor not guilty.",
+     "definitionFit": "It means not speaking in general, and in law describes a prisoner who will not answer the charge."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -609,6 +1641,29 @@
    "clue": {
     "text": "Rock cavities found in the mountains of south Syria",
     "enumeration": "6"
+   },
+   "solution": "DRUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock cavities",
+      "at": 0,
+      "meaning": "hollows in stone lined with crystals"
+     },
+     {
+      "text": "found in the mountains of south Syria",
+      "at": 14,
+      "meaning": "members of a religious community who live in the hills there and in Lebanon"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one piece of geology, but the second half describes people, not holes.",
+     "definitionFit": "These are crystal-lined hollows in stone, and also a religious people living in Syria and Lebanon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -625,6 +1680,41 @@
     "asPrinted": [
      "poulet"
     ]
+   },
+   "solution": "TUPELO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in fricassée de",
+       "at": 4,
+       "note": "a fricassée is a stew of cut-up pieces, so the letters are cut up and mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poulet",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds chewing gum in a French chicken stew.",
+     "walkthrough": "'Gum' is a tree, not something to chew.",
+     "definitionFit": "It is a North American tree of the genus Nyssa, also known as the black or sour gum."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Gum"
+    }
    }
   },
   {
@@ -638,6 +1728,39 @@
    "clue": {
     "text": "Can die miserably from stings",
     "enumeration": "6"
+   },
+   "solution": "CNIDAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stings",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "miserably",
+       "at": 8,
+       "note": "miserably means wretchedly, so the letters are in a wretched order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can die",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The victim of a swarm of wasps may perish in agony.",
+     "definitionFit": "They are the tiny stinging cells of jellyfish and sea anemones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miserably"
+    }
    }
   },
   {
@@ -651,6 +1774,57 @@
    "clue": {
     "text": "He gets about with a muscular convulsion, feverish",
     "enumeration": "6"
+   },
+   "solution": "HECTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feverish",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 3,
+       "note": "gets means acquires, so the next piece is added on"
+      },
+      {
+       "text": "with",
+       "at": 14,
+       "note": "with means accompanied by, so one more piece comes alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He",
+       "at": 0
+      },
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "C",
+       "note": "C stands for circa, Latin for about"
+      },
+      {
+       "words": "a muscular convulsion",
+       "at": 19,
+       "gives": "TIC",
+       "note": "a tic is an involuntary twitch of a muscle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a twitch and a high temperature still manages to go out.",
+     "walkthrough": "'Gets about' reads as 'moves around', so the phrase has to be split.",
+     "definitionFit": "Both describe a flushed, excited state, and the word was first used of the fever of consumption."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -664,6 +1838,44 @@
    "clue": {
     "text": "O.T. oracle says, ungrammatically, you're a male object",
     "enumeration": "4"
+   },
+   "solution": "URIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "O.T. oracle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "URIM",
+     "indicators": [
+      {
+       "text": "says, ungrammatically",
+       "at": 12,
+       "note": "says means the words are taken as spoken aloud, and ungrammatically warns that the speech is not correct"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you're a male object",
+       "at": 35,
+       "gives": "YOUREIM",
+       "note": "the object form of he is him, and a careless speaker drops the h: 'you're 'im'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Old Testament prophet insults a man in bad English.",
+     "walkthrough": "'Object' is the grammatical case: a careful speaker would say 'you are he'.",
+     "definitionFit": "With the Thummim, it was carried in the Jewish high priest's breastplate and used to learn God's will."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "object"
+    }
    }
   },
   {
@@ -677,6 +1889,31 @@
    "clue": {
     "text": "Land held on condition of military service",
     "enumeration": "4"
+   },
+   "solution": "FIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Land held on condition of military service",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Land held on condition of military service",
+       "at": 0,
+       "note": "a straight definition: an estate granted by a lord in return for fighting for him"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "In the feudal system a vassal was granted such an estate in return for fighting for his lord."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -690,6 +1927,33 @@
    "clue": {
     "text": "Having a certain appearance in Scotland",
     "enumeration": "6"
+   },
+   "solution": "FARAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having a certain appearance in Scotland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having a certain appearance in Scotland",
+       "at": 0,
+       "note": "a straight definition: a Scottish adjective used after words such as 'well' or 'ill' to say how someone looks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In Scotland' labels the word as Scottish dialect; it does not say where someone was seen.",
+     "definitionFit": "It is a Scots adjective, also spelt farrant, seen in 'auld-farrant', meaning old-fashioned in looks or ways."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -703,6 +1967,40 @@
    "clue": {
     "text": "Hymn-writing bishop goes up to the mountain pass",
     "enumeration": "3"
+   },
+   "solution": "NEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the mountain pass",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "goes up",
+       "at": 20,
+       "note": "goes up means climbs, so in a down answer the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hymn-writing bishop",
+       "at": 0,
+       "gives": "KEN",
+       "note": "Thomas Ken was a 17th-century bishop of Bath and Wells who wrote well-known hymns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical clergyman climbs to a high gap in the hills.",
+     "definitionFit": "This is the South African word, from Afrikaans, for a gap between hills."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -716,6 +2014,31 @@
    "clue": {
     "text": "Ripening of stigmas before stamens",
     "enumeration": "11"
+   },
+   "solution": "PROTEROGYNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ripening of stigmas before stamens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ripening of stigmas before stamens",
+       "at": 0,
+       "note": "a straight definition: the botanical term for a flower whose female parts mature first"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The term is built from Greek words for earlier and woman, as the female parts of the flower mature first."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -729,6 +2052,34 @@
    "clue": {
     "text": "Ali at the heart of a cup-like structure",
     "enumeration": "5"
+   },
+   "solution": "CALIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ali at the heart of a cup-like structure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ali at the heart of a cup-like structure",
+       "at": 0,
+       "note": "the clue asks for a cup-shaped part of the body or a flower, and says which three letters stand in its middle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Ali sits in the middle of a bowl-shaped building.",
+     "walkthrough": "Only the middle three letters are given; the first and last must come from the meaning.",
+     "definitionFit": "It is a variant spelling of calyx, the word for a cup-shaped cavity or the outer cup of a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "structure"
+    }
    }
   },
   {
@@ -742,6 +2093,44 @@
    "clue": {
     "text": "Find Mrs Cibber's brother in Barnes",
     "enumeration": "4"
+   },
+   "solution": "ARNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs Cibber's brother",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Find",
+       "at": 0,
+       "note": "find tells the solver to look for letters that are already there"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means that the letters sit inside the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barnes",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must track down a lady's sibling in a London suburb.",
+     "walkthrough": "Mrs Cibber was the 18th-century singer and actress Susannah Cibber. Barnes is a district of south-west London.",
+     "definitionFit": "Thomas, composer of 'Rule, Britannia!', was the brother of the singer and actress Susannah Cibber."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -755,6 +2144,41 @@
    "clue": {
     "text": "Dull Scot's cap turns up",
     "enumeration": "3"
+   },
+   "solution": "MAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dull",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 16,
+       "note": "turns up means points upwards, so in a down answer the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scot's cap",
+       "at": 5,
+       "gives": "TAM",
+       "note": "a tam, short for tam-o'-shanter, is a round Scottish cap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman's lost and dreary headgear reappears.",
+     "definitionFit": "Paint or a surface without any shine can be described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -768,6 +2192,42 @@
    "clue": {
     "text": "They make notes for playwright's script",
     "enumeration": "6"
+   },
+   "solution": "SHAWMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "playwright's",
+       "at": 20,
+       "gives": "SHAW",
+       "note": "George Bernard Shaw is the playwright"
+      },
+      {
+       "words": "script",
+       "at": 33,
+       "gives": "MS",
+       "note": "MS is the abbreviation for manuscript, a handwritten text"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people jot down remarks on a dramatist's text.",
+     "walkthrough": "The 'notes' are musical ones, not written remarks.",
+     "definitionFit": "They are old woodwind instruments, forerunners of the oboe, so the notes are musical."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -781,6 +2241,48 @@
    "clue": {
     "text": "Take in sea-mist in Ethiopia",
     "enumeration": "5"
+   },
+   "solution": "HARAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Ethiopia",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea-mist",
+       "at": 8,
+       "gives": "HAAR",
+       "note": "a haar is a cold mist from the sea on the east coast of Scotland and England"
+      },
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for recipe, Latin for take, as written on prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enjoy the view of the fog rolling in on an African coast.",
+     "walkthrough": "'Take' is the Latin instruction at the head of a doctor's prescription.",
+     "definitionFit": "The definition only places it: it is an old walled city in the east of the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -794,6 +2296,44 @@
    "clue": {
     "text": "Oblong cloth worn by Arabs sounds fishy",
     "enumeration": "4"
+   },
+   "solution": "HAIK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oblong cloth worn by Arabs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HAIK",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 27,
+       "note": "sounds means that a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fishy",
+       "at": 34,
+       "gives": "HAKE",
+       "note": "a hake is a sea fish related to the cod"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strip of desert clothing seems rather suspicious.",
+     "walkthrough": "'Sounds fishy' looks like 'seems suspicious', but each word is meant literally.",
+     "definitionFit": "It is a large piece of material wrapped round the head and body, worn in North Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
    }
   },
   {
@@ -807,6 +2347,42 @@
    "clue": {
     "text": "Turnip turns the end of a hammer-head",
     "enumeration": "4"
+   },
+   "solution": "NEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turnip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns",
+       "at": 7,
+       "note": "turns means goes the other way, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the end of a hammer-head",
+       "at": 13,
+       "gives": "PEEN",
+       "note": "the peen is the end of a hammer-head opposite the flat striking face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A root vegetable twists part of a carpenter's tool.",
+     "definitionFit": "This is the Scottish and northern name for the root vegetable, eaten with haggis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -820,6 +2396,34 @@
    "clue": {
     "text": "To come this is to confess",
     "enumeration": "5"
+   },
+   "solution": "CLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To come this is to confess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To come this is to confess",
+       "at": 0,
+       "note": "the missing word follows 'come' in an idiom for admitting the truth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arriving here amounts to an admission of guilt.",
+     "walkthrough": "The clue leaves a gap in a familiar phrase, with 'this' standing for the missing word.",
+     "definitionFit": "To come this way about something is an idiom for owning up to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "come"
+    }
    }
   },
   {
@@ -833,6 +2437,40 @@
    "clue": {
     "text": "With time, doubtless there'll be a deletion",
     "enumeration": "7"
+   },
+   "solution": "ERASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a deletion",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "ERA",
+       "note": "an era is a long period of time"
+      },
+      {
+       "words": "doubtless",
+       "at": 11,
+       "gives": "SURE",
+       "note": "sure means having no doubt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sooner or later something is certain to be struck out.",
+     "definitionFit": "Rubbing out a word or wiping a recording removes it completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -846,6 +2484,34 @@
    "clue": {
     "text": "'He rules the sky,' said Yum-yum",
     "enumeration": "3"
+   },
+   "solution": "SUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'He rules the sky,' said Yum-yum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "'He rules the sky,' said Yum-yum",
+       "at": 0,
+       "note": "Yum-Yum is the heroine of Gilbert and Sullivan's 'The Mikado', who compares herself to this ruler of the sky in a song"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl tells her friends about some lord of the heavens.",
+     "walkthrough": "In Gilbert and Sullivan's comic opera 'The Mikado', Yum-Yum sings that she means 'to rule the earth, as he the sky'.",
+     "definitionFit": "Her song in 'The Mikado' opens by naming him and his rays 'all ablaze', and he governs the daytime sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "He"
+    }
    }
   },
   {
@@ -859,6 +2525,60 @@
    "clue": {
     "text": "When misery returns in black, it can be scattered",
     "enumeration": "7"
+   },
+   "solution": "SOWABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it can be scattered",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black",
+       "at": 23,
+       "gives": "SABLE",
+       "note": "sable is the heraldic and poetic word for black"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 12,
+         "note": "returns means comes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "misery",
+         "at": 5,
+         "gives": "WO",
+         "note": "wo is an old spelling of woe, great unhappiness"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gloom that comes back dressed for mourning can be driven away.",
+     "walkthrough": "'Misery' needs its old spelling without the final E.",
+     "definitionFit": "Seed that is fit to be strewn on the ground can be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scattered"
+    }
    }
   },
   {
@@ -872,6 +2592,44 @@
    "clue": {
     "text": "This punishment continues to the 'knock-out'",
     "enumeration": "4"
+   },
+   "solution": "TOKO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "continues",
+       "at": 16,
+       "note": "continues means carries on, so the next piece follows directly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 26
+      },
+      {
+       "words": "the 'knock-out'",
+       "at": 29,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for knock-out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer takes a beating until he is flat on the canvas.",
+     "definitionFit": "It is an old slang word for a thrashing, also spelt toco."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -885,6 +2643,40 @@
    "clue": {
     "text": "Anyhow I bite to find black mica",
     "enumeration": "7"
+   },
+   "solution": "BIOTITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "black mica",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anyhow",
+       "at": 0,
+       "note": "anyhow means in a careless, haphazard way, so the letters fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I bite to",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tests a dark mineral with their teeth.",
+     "definitionFit": "This dark, flaky mineral, common in granite, is named after the French physicist Biot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Anyhow"
+    }
    }
   },
   {
@@ -898,6 +2690,41 @@
    "clue": {
     "text": "Healthy little Edward is equipped",
     "enumeration": "6"
+   },
+   "solution": "FITTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "equipped",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Healthy",
+       "at": 0,
+       "gives": "FIT",
+       "note": "fit means in good health"
+      },
+      {
+       "words": "little Edward",
+       "at": 8,
+       "gives": "TED",
+       "note": "Ted is a short form of the name Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy in good health has everything he needs.",
+     "walkthrough": "'Little' says that the name is shortened, not that the boy is small.",
+     "definitionFit": "A room or a ship supplied with all it needs can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -911,6 +2738,51 @@
    "clue": {
     "text": "Closer, giving ear to 12Ac.",
     "enumeration": "6"
+   },
+   "solution": "NEARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "giving",
+       "at": 8,
+       "note": "giving means handing over, so one piece is passed to another"
+      },
+      {
+       "text": "to",
+       "at": 19,
+       "note": "to shows which piece receives the other and takes it in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12Ac.",
+       "at": 22,
+       "gives": "NER",
+       "note": "this points to the answer at 12 across, Saul's uncle"
+      },
+      {
+       "words": "ear",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leans in to listen to a neighbour.",
+     "walkthrough": "The number refers to another answer in the grid, so 12 across is best solved first.",
+     "definitionFit": "Both are comparatives for something at a smaller distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Closer"
+    }
    }
   },
   {
@@ -924,6 +2796,29 @@
    "clue": {
     "text": "Butterflies seen in Shakespearean phrases",
     "enumeration": "6"
+   },
+   "solution": "COMMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butterflies",
+      "at": 0,
+      "meaning": "insects named after a small white punctuation-like mark on the underside of the wing"
+     },
+     {
+      "text": "seen in Shakespearean phrases",
+      "at": 12,
+      "meaning": "punctuation marks that divide up a sentence; the word itself also occurs in 'Hamlet' and 'Timon of Athens'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The insects have ragged wings with a small white mark underneath, which gives them their name.",
+     "definitionFit": "They are ragged-winged insects, and also the punctuation marks that separate phrases in a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Butterflies"
+    }
    }
   },
   {
@@ -937,6 +2832,29 @@
    "clue": {
     "text": "Relatives are common pawnbrokers",
     "enumeration": "6"
+   },
+   "solution": "UNCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatives",
+      "at": 0,
+      "meaning": "the brothers of a mother or father"
+     },
+     {
+      "text": "common pawnbrokers",
+      "at": 14,
+      "meaning": "in slang, those who lend money on goods left with them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Common' marks the second sense as slang: a pawnbroker is familiarly called by this family name.",
+     "definitionFit": "They are the brothers of your parents, and in slang the people who lend money on pledged goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -950,6 +2868,29 @@
    "clue": {
     "text": "Clasp the male hawk",
     "enumeration": "6"
+   },
+   "solution": "TASSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clasp",
+      "at": 0,
+      "meaning": "an old sense: a fastening for a cloak"
+     },
+     {
+      "text": "the male hawk",
+      "at": 6,
+      "meaning": "a variant of tercel, the falconer's word for the male bird"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an order to grip a bird, but 'clasp' is a noun.",
+     "definitionFit": "It once meant a fastening for a cloak, and it is also a variant of tercel, a falconer's word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clasp"
+    }
    }
   },
   {
@@ -963,6 +2904,54 @@
    "clue": {
     "text": "Before error, love is in the duke's make-up",
     "enumeration": "6"
+   },
+   "solution": "ORSINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the duke's make-up",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 19,
+       "note": "is in says that this piece belongs among the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "OR",
+       "note": "or is an old word for before, as in 'or ever'"
+      },
+      {
+       "words": "error",
+       "at": 7,
+       "gives": "SIN",
+       "note": "a sin is a moral error"
+      },
+      {
+       "words": "love",
+       "at": 14,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, so it gives the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nobleman is affectionate by nature until he makes a mistake.",
+     "walkthrough": "The duke is Shakespeare's, the lovesick ruler of Illyria in 'Twelfth Night'; his 'make-up' is what his name is made of.",
+     "definitionFit": "He is the duke who opens 'Twelfth Night' with 'If music be the food of love, play on'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -976,6 +2965,55 @@
    "clue": {
     "text": "Heather without her alters a little bit",
     "enumeration": "4"
+   },
+   "solution": "HAET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little bit",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alters",
+       "at": 20,
+       "note": "alters means changes, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 8,
+         "note": "without means lacking, so some letters are removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Heather",
+         "at": 0
+        },
+        {
+         "words": "her",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is changed slightly by the loss of her friend.",
+     "definitionFit": "This Scots word means a whit, the smallest amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heather"
+    }
    }
   },
   {
@@ -990,10 +3028,16 @@
     "text": "(49, 53U) Drizzles, grog is sent up in the ship",
     "enumeration": "5"
    },
+   "solution": "SMU",
    "group": [
     "49-down",
     "53-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The clue as held, '(49, 53U) Drizzles, grog is sent up in the ship', gives SMURS (SS holding RUM reversed), and '53U' has its last two letters entered upwards; the puzzle entry lacks 'backwards': ['53-down'], so the check reads the answer as SMUSR and refuses the sound wordplay.",
+    "clue": "(49, 53U) Drizzles, grog is sent up in the ship",
+    "answer": "SMU"
+   }
   },
   {
    "number": 50,
@@ -1006,6 +3050,42 @@
    "clue": {
     "text": "Matter brought up to eat",
     "enumeration": "3"
+   },
+   "solution": "SUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to eat",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "brought up",
+       "at": 7,
+       "note": "brought up means raised, so in a down answer the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Matter",
+       "at": 0,
+       "gives": "PUS",
+       "note": "matter is a medical word for the yellow fluid in an infected wound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A topic is raised over a meal.",
+     "walkthrough": "'Matter' is not a topic but the discharge from a wound.",
+     "definitionFit": "The verb means to take supper, the evening meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Matter"
+    }
    }
   },
   {
@@ -1018,7 +3098,8 @@
    "length": 2,
    "clue": {
     "text": "See 49D."
-   }
+   },
+   "solution": "SR"
   }
  ]
 }
