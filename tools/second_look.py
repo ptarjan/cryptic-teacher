@@ -490,11 +490,20 @@ def log(rec):
     print("second_look: " + json.dumps(rec, ensure_ascii=False), file=sys.stderr)
 
 
+def may_go_back(puzzle, flagged):
+    """Those of the `flagged` lights the reopening accepts (reopen_answers.reopenable), which rules on the file with
+    its looks in it. The rest ship: a fill that proved its grid's shared squares does so only whole."""
+    import reopen_answers
+    allowed = set(reopen_answers.reopenable(puzzle))
+    return [i for i in flagged if i in allowed]
+
+
 def second_look_bag(pids, via="live", ask=call_claude, reps_out=None):
     """Look at the files of puzzles `pids` in place with ONE call: ({id: the
     flagged light ids (leader ids) the caller may reopen}, whether the call
     failed). A published puzzle's are none: its look and flags are recorded and
-    its answers stay (see published()). `reps_out`, a dict, gets each puzzle's
+    its answers stay (see published()); nor is one the reopening would
+    refuse (may_go_back). `reps_out`, a dict, gets each puzzle's
     report (checked, failed, ...) for a caller that must tell a call that failed
     from one with nothing flagged."""
     from fetch_puzzle import resolve_puzzle
@@ -514,6 +523,9 @@ def second_look_bag(pids, via="live", ask=call_claude, reps_out=None):
         rep.update(via=via, changed=changed)
         if rep["flagged"] and published(pid):
             rep.update(published=True, held=rep["flagged"], flagged=[])
+        elif rep["flagged"]:
+            may = may_go_back(out, rep["flagged"])
+            rep.update(held=[i for i in rep["flagged"] if i not in may], flagged=may)
         if out is not puzzle:
             try:
                 write_puzzle_file(path, out)

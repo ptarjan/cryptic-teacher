@@ -297,6 +297,12 @@ flagged_pub = flags(("PARENTAL", 60), ("JUMP", 90))[1]
 check("a published puzzle's flagged light is not listed to be reopened", listed(flagged_pub) == [])
 S.committed_puzzle = lambda pid: unsolved_head
 check("an unpublished one's still is", listed(flagged_pub) == ["12-across"])
+check("and is handed on to be reopened", S.may_go_back(flagged_pub, ["12-across"]) == ["12-across"])
+_by_fill = R.full_squares.filed_by_fill
+R.full_squares.filed_by_fill = lambda before, now: True
+check("not on a grid whose whole fill proved its squares: the reopening would refuse it",
+      S.may_go_back(flagged_pub, ["12-across"]) == [])
+R.full_squares.filed_by_fill = _by_fill
 # HEAD alone says so, whether or not the tree has the file: a grid promoted from a clues-only
 # record has none once its run is discarded, and the light just flagged was refused (book-9058).
 S.committed_puzzle = _committed
