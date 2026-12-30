@@ -95,7 +95,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
     both = {**line, "method": "readings", "files": [grid("a.grid", ROWS), grid("b.grid", OFF)], "look": "look.png"}
     check("two readings that differed are settled by a look", why(both, [BARE]), None)
-    says("two that did not were not", {**both, "files": [grid("c.grid", ROWS), "a.grid"]}, "do not differ", lists=[BARE])
+    check("two that are both the rows settle them with no look and no count",
+          why({**both, "files": [grid("c.grid", ROWS), "a.grid"], "look": None}, [BARE]), None)
+    says("two alike that are not the rows do not", {**both, "files": [grid("d.grid", OFF), "b.grid"]}, "do not differ", lists=[BARE])
     says("one is not two", {**both, "files": ["a.grid", "a.grid"]}, "two readings", lists=[BARE])
     says("a look is a picture", {**both, "look": "a.grid"}, "no picture", lists=[BARE])
     check("what neither reads is refused",

@@ -1352,6 +1352,20 @@ def barred_rows(path):
     return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else unmargined(rows)
 
 
+def outside(rows):
+    """`rows` as a puzzle's `blank`: "o" for each "#" joined to the edge of the rectangle by others, the paper outside a
+    printed outline that is none (a flask, a pitch), "." for every other square."""
+    high, wide = len(rows), len(rows[0])
+    todo = [(y, x) for y in range(high) for x in range(wide) if rows[y][x] == "#" and (y in (0, high - 1) or x in (0, wide - 1))]
+    out = set()
+    while todo:
+        y, x = at = todo.pop()
+        if at not in out and 0 <= y < high and 0 <= x < wide and rows[y][x] == "#":
+            out.add(at)
+            todo += [(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)]
+    return ["".join("o" if (y, x) in out else "." for x in range(wide)) for y in range(high)]
+
+
 def outline_unheld(rows, blank=None):
     """Why a typed barred grid's outline is one a puzzle cannot carry, or None. A puzzle is a rectangle: where most of an
     edge row or column is typed "#", the print's outline is not that rectangle, and the squares outside it would file as
@@ -5567,11 +5581,25 @@ def entry_box(preamble, rows, runs):
     return boxes[0] if len(boxes) == 1 else None
 
 
+#: A preamble's word on what stands in a light it names by number and direction: "1 down is an extract from the verse",
+#: "a phrase from the stanza appears at 1 down". Its answer is given so, and needs no clue.
+_PASSAGE = r"(?:extract|excerpt|phrase|quotation|line|passage|words?)\s+(?:taken\s+)?(?:from|of|in)\s+(?:the|this|that|a|an)\b"
+_LIGHT = r"(\d{1,2})\s*(across|down|ac|dn)\b\.?"
+TOLD_LIGHT = re.compile(rf"\b{_LIGHT},?\s+(?:which\s+)?(?:is|gives|contains|comprises|consists\s+of)\s+(?:\w+\s+){{0,3}}?{_PASSAGE}"
+                        rf"|\b{_PASSAGE}[^.;:]{{0,60}}?\b(?:at|in|is|forms)\s+{_LIGHT}", re.IGNORECASE)
+
+
+def told_of_light(preamble, lights):
+    """The lights of `lights` whose answer `preamble` says is a passage of a text it speaks of (TOLD_LIGHT)."""
+    said = [(m[1] or m[3], (m[2] or m[4])[0].lower()) for m in TOLD_LIGHT.finditer(" ".join(str(preamble or "").split()))]
+    return {k for n, way in said if (k := f"{int(n)}-{'across' if way == 'a' else 'down'}") in lights}
+
+
 def accounts_for(preamble, blank, lights, runs=()):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
     no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
     are" (clued_above); or it speaks of the one unclued light (unclued_counts.the_unclued); or it counts as many unclued
-    lights as are blank (counted_blank) and `runs` together (`runs`: the unclued lights
+    lights as are blank (counted_blank), those whose passage it tells of apart (told_of_light), and `runs` together (`runs`: the unclued lights
     told as unnumbered runs, which have no id to be among `blank`)."""
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
@@ -5592,6 +5620,8 @@ def accounts_for(preamble, blank, lights, runs=()):
         return True
     if (one := unclued_counts.the_unclued(text)) and len(one) == len(blank) and not runs \
             and all(any(way is None or k.endswith(way) for k in blank) for way in one):
+        return True
+    if (told := told_of_light(text, lights) & set(blank)) and (told == set(blank) or accounts_for(text, set(blank) - told, lights, runs)):
         return True
     blank = counted_blank(text, blank)
     counts = {unclued_counts.number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
@@ -7919,6 +7949,8 @@ def main(argv=None):
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         values, why = shape_values(cache["shapes"].get(pid) or {})
+        if pid in shaped:
+            values = {"blank": shaped[pid], **(values or {})}
         if why := why or lay_shapes(puzzle, values):
             return why
         if "marks" not in cache:
@@ -8052,6 +8084,8 @@ def main(argv=None):
             cache["shapes"] = seen_shapes()
         white = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("blank")
         parted, why = parted_pages.layout([d / stem_of[pid] for d in pages[pid].values()])
+        if not white and pid in grid_told and any(map(outline_unheld, typed.values())):
+            white = shaped[pid] = outside(grid_told[pid]["rows"])  # the shape was settled: the page is no rectangle
         if why := why or not parted and next(filter(None, (outline_unheld(g, white) for g in typed.values())), None):
             row["result"] = why
             return
@@ -8063,6 +8097,11 @@ def main(argv=None):
         cells = lettered_pages.lengths(next(iter(typed.values()), None), next(iter(pages[pid].values())) / f"{stem_of[pid]}.numbers") if by_letter \
             else typed_cells([*typed.values()], numbers) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
+        last = {k: n for k, n in both_ends(clues).items() if not {f"{n}-across", f"{n}-down"} & {*cells, *clues}}
+
+        def unended(said):  # a light's two numbers are its squares', which printed_lights holds them to: no words of the clue
+            return {k: (CHAINED.sub("", text, count=1).lstrip() if k in last else text, count) for k, (text, count) in said.items()}
+        clues = unended(clues)
         laid = listener_reading(reading, clues, alike, cells, alone)
         greek_alike(laid["clues"], read_by.get(pid) or {})  # none where every clue is a loose line
         if by_letter:
@@ -8092,7 +8131,14 @@ def main(argv=None):
             row["result"] = "held: a fault of the page is told with no \"solution\" to prove it"
             return
         else:
-            by_row = sorted(meant_counts(pid, laid["clues"])[1])
+            # counts off a grid two readers drew alike (settled_grid.by_counts): the paper's slips, filed as printed
+            for light, meant in (off := grid_told.get(pid, {}).get("off") or {}).items():
+                if (said_ := laid["clues"].get(light, {}).get("enumeration")) and light in cells and not laid["clues"][light].get("group"):
+                    misprints.setdefault(pid, {})[light] = source_rows.PRINTED_COUNT_WRONG[pid, light] = (said_, str(meant), (
+                        f"two readers drew the grid alike and give {light} {cells[light]} squares, two typed the count {said_}, "
+                        f"and all but {len(off)} of the page's counts fill their lights"))
+                    proven[light] = cells[light]
+            by_row = sorted(set(meant_counts(pid, laid["clues"])[1]) - set(proven))
         looked = {n: v for n, d in looks_of.get(stem_of[pid], {}).items()
                   if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
@@ -8115,7 +8161,7 @@ def main(argv=None):
         if why:
             row["result"] = why
             return
-        typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
+        typings = {n: unended(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
         if why := ways_untyped(typings, preamble):
             row["result"] = why
             return
@@ -8260,7 +8306,7 @@ def main(argv=None):
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
-                            for n, d in pages[pid].items()}, "inside": inside, "last": both_ends(clues)}
+                            for n, d in pages[pid].items()}, "inside": inside, "last": last}
         left = refused = None
         # The unclued lights told as unnumbered runs (told_grids): they are no light of the join, but the preamble's
         # count of unclued lights takes them in.
@@ -8361,7 +8407,8 @@ def main(argv=None):
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:
-                fitted = {k: (text, str(fuller[k]) if k in fuller else count) for k, (text, count) in clues.items()}
+                squares = {**{k: proven[k] for k in misprints.get(pid, ())}, **fuller}
+                fitted = {k: (text, str(squares[k]) if k in squares else count) for k, (text, count) in clues.items()}
                 found_grids, why = typed_listener_grids(fgl, page, typed, fitted, fgl.boxed_seen(pid))
             if why:
                 return None, {}, why
@@ -8391,6 +8438,9 @@ def main(argv=None):
                     why = "held: the joined grid or its links are not the typed one's"
                 else:
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
+                    for e in puzzle["entries"]:
+                        if n := last.get(held_copies.light_of(e)):
+                            e["label"] = f"{e['number']}-{n}"
             if not why:  # a light an answer takes that has its own clue is an answer of its own too
                 named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
                                     {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})
@@ -8454,7 +8504,7 @@ def main(argv=None):
             if told.get("solution") and row["result"] == "filed":
                 for table, key, wrong in solution_rows(pid, told, laid["clues"], carried[0] if carried else None):
                     sharded_table.update(table, {key: wrong})
-            elif proven and row["result"] == "filed":
+            elif told.get("misprint") and row["result"] == "filed":
                 light, wrong = misprint_row(told, proven, laid["clues"])
                 sharded_table.update("printed_count_wrong", {f"{pid}/{light}": wrong})
 
@@ -8577,6 +8627,7 @@ def main(argv=None):
 
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
     saved_files = saved_scans.Scans()
+    shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
     witnessed = {}  # {pid: {clue text: why a guard refuses it unseen}}
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
@@ -8595,6 +8646,7 @@ def main(argv=None):
             saved_files.clear()
         if rows[pid].get("result") == "filed" and pid in grid_told:
             settled_grid.record(grid_told[pid])
+            sharded_table.update("printed_count_wrong", {f"{pid}/{light}": list(row) for light, row in misprints.get(pid, {}).items()})
         if rows[pid].get("result") == "filed" and pid in witnessed:  # the recorded look, for every later gate
             sharded_table.update("printed_letters", {
                 f"{pid}/{held_copies.light_of(e)}": [text, text, "a reader and a closer look at the printed clue typed it "

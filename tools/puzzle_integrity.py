@@ -1226,7 +1226,8 @@ def numbers_inside(puzzle):
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order, and the preamble names each one set where no light starts. With `numbersInside` the preamble has answers start
+    order, and the preamble names each one set where no light starts, or the light it ends has both numbers for its
+    `label`. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
     holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
     of them (tools/lettered.py)."""
@@ -1250,6 +1251,11 @@ def page_numbers_fault(puzzle):
         return None
     starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()} | {cell for _, cell in lone_lights(puzzle)}
     said = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
+    # a light named by the numbers at both its ends ("35-36", Listener 1105): the second stands in its last square
+    for e in puzzle["entries"]:
+        y, x, down = e["position"]["y"], e["position"]["x"], e["direction"] == "down"
+        far = at.get((y + (e["length"] - 1) * down, x + (e["length"] - 1) * (not down)))
+        said |= {far} if far and e.get("label") == f"{e['number']}-{far}" else set()
     if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
         return f"squareLabels without lightPaths: numbers on no light's start that the preamble does not name: {lost}"
     return None

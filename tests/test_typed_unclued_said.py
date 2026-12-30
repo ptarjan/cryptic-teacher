@@ -33,6 +33,11 @@ def test_a_light_named_by_the_numbers_at_both_its_ends():
         return typed.printed_lights(["....", "####"], {(0, 0): 1, (0, 3): 2}, {"1-across"}, None, [], {"last": last})
     assert lights({"1-across": 2}) == ({"1-across": "1-across"}, [], None)
     assert lights({})[2] == "printed numbers no clue starts at: [2]"
+    import puzzle_integrity
+    entry = {"number": 1, "direction": "across", "length": 4, "position": {"x": 0, "y": 0}, "label": "1-2"}
+    puzzle = {"squareLabels": [["1", "", "", "2"]], "dimensions": {"rows": 1, "cols": 4}, "bars": ["...."], "entries": [entry]}
+    assert puzzle_integrity.page_numbers_fault(puzzle) is None
+    assert "does not name: ['2']" in puzzle_integrity.page_numbers_fault({**puzzle, "entries": [{**entry, "label": "1-3"}]})
 
 
 def test_two_whole_clues_share_a_phrase_on_a_page_with_unclued_lights():
