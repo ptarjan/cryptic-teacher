@@ -265,6 +265,14 @@ check("pages of number pairs are placed by name, lists of squares are not",
       file_typed_pages.named_paths({"one": {"clues": {"1": {}}, "labels": {"1": "1-28"}}}, {})
       and not file_typed_pages.named_paths({"one": reader()}, {}))
 
+# A direction with an ending the page adds ("9SE-s") still names the square its number is in.
+ending = {"dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "squareLabels": [["1", "", ""], ["2", "", ""], ["", "", ""]],
+          "entries": [{"number": 1, "direction": "across", "label": "1SE-s", "position": {"x": 0, "y": 0}, "length": 3,
+                       "cells": [{"x": n, "y": n} for n in range(3)], "clue": {"text": "A clue"}, "solution": None}]}
+check("a direction with an ending names its square", paths(ending) == [], paths(ending))
+ending["entries"][0]["label"] = "2SE-s"
+check("but not another number's", any("is not printed at its first square" in str(f) for f in paths(ending)), paths(ending))
+
 # A page whose layout is typed as a grid files its answers round their numbers, or its unplaced clues as loose lines.
 READING = {"number": 1, "name": "Listener 1", "date": "2000-01-01", "clues": {}, "source": {"url": "https://example.org"}}
 RING_TEXT = "Each answer has eight letters and is entered around its number, starting anywhere, in either direction."

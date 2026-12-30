@@ -1343,9 +1343,10 @@ def check_paths(puzzle, flags):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
             if e.get("unnumbered"):
                 continue
-            # The light's name (its label less the direction letters after the number) is printed where it starts,
-            # or at the far end of a straight run (read from there backwards).
-            name = re.sub(r"(?<=\d)[A-Za-z]+$", "", e["label"]) if e.get("label") else str(e["number"])
+            # The light's name (its label less the direction letters after the number, and what the page adds to them,
+            # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
+            # backwards).
+            name = re.sub(r"(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) if e.get("label") else str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
                 held = tuple(names[y][x] for x, y in (squares[0], squares[-1]))
