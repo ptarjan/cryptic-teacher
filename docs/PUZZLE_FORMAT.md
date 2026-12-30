@@ -209,6 +209,10 @@ Where the page prints some clues with no number among its numbered ones, each un
 numbered clues stay on their lights and each unnumbered one is an item whose `after: "4-across"` is the clue it stands
 under: the app lists it there. A reader types it `- <4-across> the clue (5)` in the page's `.loose` file.
 
+Where every light's clue is its `lines`, no line stands under a `heading` of Across or Down and none opens with a light's
+name ("1D: ..."), the page names no light across or down, and the clue card says "8", not "8A", unless 8 starts a light
+each way (`shownName` in `web/app/entry.js`; Listeners 2360, 2978).
+
 A light whose `clue.lines` name two or more lines that no other light names may hold their answers joined in that
 order, before any alteration (Listener 3509): each line's `solution` is its own part.
 

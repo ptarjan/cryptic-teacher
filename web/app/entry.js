@@ -162,6 +162,22 @@ import { wholeWord } from "./blocks.js";
   export function oneWay() {
     return !!S.P.lightPaths && new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction)).size < 2;
   }
+  // Whether the page names no light Across or Down, so far as the file shows: its lights all run one way, or its clues
+  // stand under no such heading, as lines tied to no light (`looseClues`, every light's clue its `lines`; Listener 950's
+  // open with the light's name, "1D: ..."), as one text (`runningClues`) or as a single group with no heading (`clueGroups`).
+  function plainNumbers() {
+    if (oneWay()) return true;
+    const groups = S.P.clueGroups;
+    if (groups) return groups.length === 1 && !groups[0].heading;
+    if (S.P.runningClues) return true;
+    return !!S.P.looseClues && S.P.entries.every((e) => !!(e.clue || {}).lines)
+      && !(S.P.offGrid || []).some((o) => /\b(across|down)\b/i.test(o.heading || "")
+        || /^\d+ ?[AD]\b/.test((o.clue || {}).text || ""));
+  }
+  // The light as the page names it, for reading only (`tag` is its address). A number that starts a light each way
+  // still says which.
+  export const shownName = (e) => e.label || (plainNumbers() && !(S.byId[e.number + "-across"] && S.byId[e.number + "-down"])
+    ? String(e.number) : tag(e));
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
   // an `unnumbered` light's number is ours, printed nowhere on the page.
   export const nameless = (e) => S.jigsaw || !!e.unnumbered || (!!S.P.openGrid && !e.offGrid);

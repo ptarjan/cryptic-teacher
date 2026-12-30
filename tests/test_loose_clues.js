@@ -15,7 +15,7 @@ const FIXTURE = require("./fixtures/loose-clues.json");
 main(async () => {
   const { S } = await app("state"), { buildModel } = await app("model"), { renderClues, refreshClues } = await app("clues");
   const { checkSolvedEntries, gridDone, isEntrySolved, noHintsSolve } = await app("check");
-  const { offGridEntries } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
+  const { offGridEntries, shownName } = await app("entry"), { renderScore } = await app("score"), { panelView } = await app("panelview");
   const { squareChars } = await app("text");
   const row = (id) => ["across", "down", "offgrid"].flatMap((d) => element("clues-" + d).children).find((li) => li.id === "clue-" + id);
   // refreshClues finds a row by its id, which this bare page does not know.
@@ -121,6 +121,16 @@ main(async () => {
     "and the others in the list of lines");
   check(boxes(row("1-offgrid")).length === 1, "with its box");
 
+  // The panel names a light as the page does: by its number alone where every clue is a line under no Across or Down.
+  const bare = FIXTURE.entries.map((e) => ({ ...e, clue: { lines: [] } }));
+  const shown = () => FIXTURE.entries.map((e) => shownName(S.byId[e.number + "-" + e.direction])).join();
+  open({ ...FIXTURE, entries: bare });
+  check(shown() === "1A,4,5,1D,2,3", "plain numbers, but for a number that starts a light each way: " + shown());
+  open({ ...FIXTURE, entries: bare, offGrid: FIXTURE.offGrid.map((o, i) => (i ? o : { ...o, heading: "ACROSS" })) });
+  check(shown() === "1A,4A,5A,1D,2D,3D", "a list headed Across keeps the letters: " + shown());
+  open({ ...FIXTURE, entries: bare, offGrid: FIXTURE.offGrid.map((o, i) => (i ? o : { ...o, clue: { text: "4A: Works" } })) });
+  check(shown() === "1A,4A,5A,1D,2D,3D", "and lines that name their lights so: " + shown());
+
   // Without the flag: Genius 280's kind of off-grid clue.
   const plain = { ...FIXTURE, entries: FIXTURE.entries.map((e) => ({ ...e, clue: { text: "Words", enumeration: "5" } })),
                   offGrid: [{ clue: { text: "Below the grid", enumeration: "3" }, solution: "CAT" }] };
@@ -146,4 +156,7 @@ main(async () => {
   open(headed);
   check(lists().join("|") === "1 4 5|1 2 3" && element("clues-across-h").textContent === "Across"
     && element("clues-down-h").textContent === "Down", "without them the lists are as before: " + lists().join("|"));
+  check(shown() === "1A,4A,5A,1D,2D,3D", "and the names too: " + shown());
+  open({ ...headed, clueGroups: [{ lights: ["1-down", "5-across", "2-down", "4-across", "1-across", "3-down"] }] });
+  check(shown() === "1A,4,5,1D,2,3", "one group with no heading: " + shown());
 });
