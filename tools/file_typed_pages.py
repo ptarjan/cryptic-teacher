@@ -132,6 +132,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import byline
+import cube
 import damaged_print
 import drawn_art
 import enumeration
@@ -4241,6 +4242,14 @@ def blank_line(puzzle):
     """Why `puzzle`'s grid has a row or column no light crosses, or None."""
     size = puzzle.get("dimensions")
     if not size or not all(e.get("position") and e.get("length") for e in puzzle["entries"]):
+        return None
+    if cube.layered(puzzle):    # a middle layer of a lattice may have a black row or column: no layer has a white one there
+        import groups
+        parts = puzzle["numberedParts"]
+        lit = {cube.place(parts, (y, x)) for e in puzzle["entries"] for x, y in groups.cells(e)}
+        for k, (what, n) in enumerate((("layer", len(parts)), ("row", parts[0]["rows"]), ("column", parts[0]["cols"]))):
+            if bare := sorted(set(range(n)) - {at[k] for at in lit}):
+                return f"held: no white cell in {what} {bare[0] + 1} of the cube"
         return None
     for axis, way, what, n in (("y", "down", "row", size["rows"]), ("x", "across", "column", size["cols"])):
         lit = {e["position"][axis] + i for e in puzzle["entries"]

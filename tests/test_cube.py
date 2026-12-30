@@ -216,6 +216,13 @@ def test_a_lattice_starts_through_lights_where_nothing_else_does():
     assert lights["through", (0, 0)] == [(0, 0), (0, 4), (0, 8)] and ("through", (0, 1)) not in lights
     assert sum(way == "through" for way, _ in lights) == 4
     assert cube.layer_lights(rows, parts, {(0, 0)})["through", (0, 4)] == [(0, 4), (0, 8)]
+    # its middle layer has squares at the corners alone, so a row and a column of it are black: no fault of a cube
+    lattice = {"dimensions": {"cols": 11, "rows": 3}, "numberedParts": parts, "solid": "layers", "entries": [
+        {"direction": "down" if way == "through" else way, "position": {"x": run[0][1], "y": run[0][0]}, "length": len(run),
+         "cells": [{"x": x, "y": y} for y, x in run]} for (way, _), run in lights.items()]}
+    assert typed.blank_line(lattice) is None and "no white cell" in typed.blank_line({**lattice, "solid": "net"})
+    flat = {**lattice, "entries": [e for e in lattice["entries"] if e["cells"][0]["y"] == e["cells"][-1]["y"] != 1 and len({c["y"] for c in e["cells"]}) == 1]}
+    assert "in row 2 of the cube" in typed.blank_line(flat)
 
 
 # ------------------------------------------------------------ nets
