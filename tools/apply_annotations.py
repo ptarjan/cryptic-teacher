@@ -759,6 +759,13 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
 WITHHELD_KEY = "withheld"
 
 
+def wordless_clues(puzzle):
+    """The ids of the clues held with no words (`missing`: the paper left them blank, or the source lost
+    them). Each takes null in the _ann file, never a hint and never `withheld`, unless `printedClue`
+    gives it the words the page prints (mend_clues then clears `missing`)."""
+    return {entry_id(e) for e in puzzle["entries"] if e["clue"].get("missing")}
+
+
 def take_withheld(path, annotations):
     """{entry id: {"why": its reason, "recheck": why it is due once more, or None}} for each value of
     `annotations` that withholds its clue, each of those set to null in place. A `recheck` beside
@@ -887,8 +894,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
             f"file:\n  {err}\n  The hint on file quotes words a clue correction (printedClue) changes, and "
             f"this run writes no new hint for that clue: give it one, written for the corrected clue, "
             f"or leave the correction out.")
-    # A clue printed with no words has nothing to explain: it takes null.
-    blank = {entry_id(e) for e in puzzle["entries"] if e["clue"].get("missing")}
+    # A clue we hold no words of has nothing to explain: it takes null.
+    blank = wordless_clues(puzzle)
     required = [i for i in (ids if only is None else [i for i in ids if i in only])
                 if i not in blank]
     missing = [i for i in required if i not in annotations]
@@ -915,8 +922,9 @@ def apply(path, annotations, by=None, only=None, partial=False):
                        "leader's annotation covers the whole answer: "
                        + ", ".join(covered))
         if wordless:
-            why.append("the paper printed no words for " + ", ".join(wordless) +
-                       ", so there is no wordplay to explain — give them null")
+            why.append("we hold no clue words for " + ", ".join(wordless) +
+                       ", so there is no wordplay to explain — give them null (or, where the page scan "
+                       "prints the clue, its words as `printedClue`)")
         raise SystemExit(f"apply_annotations: {path.name}: " + "; ".join(why))
     # A light sent back to be solved again takes its hint's own `answer`, first of all: the hints are
     # read against the grid it leaves. One that is refused stays blank, its hint with it.

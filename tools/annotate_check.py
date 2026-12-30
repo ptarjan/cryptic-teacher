@@ -389,12 +389,17 @@ def grid_rows(puzzle):
     return ["".join(r) for r in grid]
 
 
+#: What the run's view shows for a clue we hold no words of. Ours, not the paper's, so it says what to
+#: do and cannot be read as a clue: "(no clue printed)" was annotated as the clue itself (ftcryptic-11342 29-across).
+NO_WORDS = "NO CLUE WORDS HELD: give this clue null, or printedClue if the page scan prints its words"
+
+
 def view_line(e, leaders, model=()):
     """One entry as a line: id | group | SOLUTION | clue (enumeration). An
     answer in `model` is marked (MODEL): a cold solve's, which the run may
     correct (apply_annotations.model_corrections)."""
     clue = e["clue"]
-    words = clue.get("text") or "(no clue printed)"
+    words = clue.get("text") or f"[{NO_WORDS}]"
     if clue.get("enumeration"):
         words += f" ({clue['enumeration']})"
     eid = entry_id(e)
@@ -1242,6 +1247,31 @@ def drop_unread_rewords(draft):
     return done
 
 
+def null_wordless(draft):
+    """["<entry id> <what went>"] for each clue held with no words (apply_annotations.wordless_clues) that the
+    run withheld, or hinted with a `def` quoted from the view's own NO_WORDS: set to null, the one value
+    the apply takes there, so the refusal bought a turn to type it (12-29: ftcryptic-11342 29-across,
+    telegraph-7323 21-across; `withheld` since 12-23). Runs after file_printed_rows, so a clue the run
+    read off the scan has its words by now and keeps its hint. A hint quoting any other words may be a
+    clue the scan prints whose `printedClue` was forgotten: it stays for the apply to refuse."""
+    words = lambda t: f" {' '.join(re.findall(r'[a-z]+', str(t).lower()))} "
+    ours = words(NO_WORDS)
+    done = []
+    for eid in sorted(apply_annotations.wordless_clues(draft.puzzle) & set(draft.ann)):
+        a = draft.ann[eid]
+        if not isinstance(a, dict) or "printedClue" in a or draft.clue(eid).strip():
+            continue
+        if apply_annotations.WITHHELD_KEY in a:
+            done.append(f"{eid} (was withheld: {a[apply_annotations.WITHHELD_KEY]})")
+        else:
+            quotes = a.get("def") if isinstance(a.get("def"), list) else [a.get("def")]
+            if not (quotes and all(len(words(q).split()) > 1 and words(q) in ours for q in quotes)):
+                continue
+            done.append(f"{eid} (its `def` quoted our note, not a clue)")
+        draft.ann[eid] = None
+    return done
+
+
 def file_rows(path, pending, data=DATA, page_get=None):
     """file_printed_rows on the _ann file `pending`: (["<field> <entry id>" filed], what is wrong or None)."""
     draft = Draft(path, pending, data)
@@ -1993,6 +2023,8 @@ STEPS = (
          "and this puzzle has no scan to read it off, so the row is not filed (the clue's text is unchanged, "
          "the rest of the puzzle is checked): {ids}. Do not file them again.", DRAFT, "; "),
     Step("file_rows", file_printed_rows, "filed in tools/data/ and taken off {file}: {ids}", DRAFT),
+    Step("null_wordless", null_wordless,
+         "clues we hold no words of, which take null, set to null in {file}: {ids}", DRAFT, "; "),
     Step("respell_answers", respell_answers, "answers written with commas, now spaced in {file}: {ids}", CLUE),
     Step("drop_derived_keys", drop_derived_keys,
          "keys worked out from `wp` (assembly, type, blocks, ...), dropped from {file}: {ids}"),
@@ -2049,11 +2081,14 @@ def wrote(pending):
 
 def all_written(path, pending):
     """Whether the run's annotations file holds every clue it was asked for: there is one, and no
-    entry in it is null (not done yet) but a linked answer's other lights, which always are. A clean
+    entry in it is null (not done yet) but a linked answer's other lights and the clues held with no
+    words (apply_annotations.wordless_clues), which take null. A clean
     check of a half-written file (a redo, whose other clues keep their old hints) is not the end."""
     try:
         ann = json.loads(pending.read_text(encoding="utf-8"))
-        return bool(ann) and set(ann) - wrote(pending) <= set(groups.leader_of(read_puzzle_file(path)["entries"]))
+        puzzle = read_puzzle_file(path)
+        never = set(groups.leader_of(puzzle["entries"])) | apply_annotations.wordless_clues(puzzle)
+        return bool(ann) and set(ann) - wrote(pending) <= never
     except (ValueError, OSError, TypeError):
         return False
 
