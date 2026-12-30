@@ -704,6 +704,25 @@ def unprinted_table():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def last_variation(pid, clues, table=None):
+    """`clues` ({light: (text, count)}) with the count a line of uncounted_clues.json ends on put back in its words, where
+    the row quotes the whole line ("Theme-word B(6). Variations: 35(6), 50(6)", listener-2423 14-across): the "(6)" is
+    50's, read off the line's end as the light's own. A reader whose words are the line's and who only sets a count
+    elsewhere ("Theme-word B. Variations: 35(6), 50(6) (6)") reads the quoted line too: two looks settled its counts."""
+    def words(line):
+        return re.sub(r"\(\d+\)|\s", "", line)
+    if table is None:
+        path = Path(__file__).parent / "data" / "uncounted_clues.json"
+        table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    out = dict(clues)
+    for light, seen in (table.get(pid) or {}).items():
+        text, count = clues.get(light) or ("", None)
+        line = re.search(r'line reads "(.*\(\d+\))"', seen)
+        if count and line and words(text) == words(line[1]):
+            out[light] = line[1], None
+    return out
+
+
 def uncounted_of(pid, clues, table=None):
     """The lights of `clues` ({light: (text, count)}) whose line the page of `pid` prints with no count, an unclued light's
     "Themeword" or "See across clues" in a paper that counts its other clues: named in tools/data/uncounted_clues.json
@@ -1551,6 +1570,22 @@ def perimeter_lights(rows, lights, blank, preambles):
     return edge if edge <= set(blank) else set()
 
 
+#: A strip of squares under the grid for letters the solver finds, no light of the diagram ("the space provided at the
+#: bottom of the diagram", Listener 1499): a count of the diagram's unclued lights leaves it out.
+STRIP_SAID = re.compile(r"\bspace\s+provided\s+(?:at\s+the\s+bottom\s+of|below|beneath|under(?:neath)?)\s+the\s+"
+                        r"(?:diagram|grid)\b", re.I)
+
+
+def strip_light(rows, lights, blank, preambles):
+    """The one id of `blank` every preamble tells of as a strip under the grid (STRIP_SAID): the last row's only light,
+    all its open squares, none of them another light's; else an empty set."""
+    if len(preambles) < 3 or not all(p and STRIP_SAID.search(p) for p in preambles):
+        return set()
+    last = {(len(rows) - 1, x) for x, c in enumerate(rows[-1]) if c != "#"}
+    on = [(f"{n}-{d}", cells) for (n, d), cells in lights.items() if last & {tuple(c) for c in cells}]
+    return {on[0][0]} & set(blank) if len(on) == 1 and {tuple(c) for c in on[0][1]} == last else set()
+
+
 def alternate_lights(lights, blank, preambles):
     """The ids `blank` where every preamble says only alternate entries are clued (ALTERNATE_CLUED) and they are every
     other light of `lights` (light_cells') across, and every other one down, in reading order; else an empty set."""
@@ -1688,6 +1723,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
                             f"({sorted(printed)}) and their places in the typed lists")
     edge = (perimeter_lights(rows, lights, blank, [preamble, *preambles])
             or alternate_lights(lights, blank, [preamble, *preambles]))
+    edge = edge | strip_light(rows, lights, blank, [preamble, *preambles])
     inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
     edge = edge | {*inside.values()}
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
@@ -6947,6 +6983,8 @@ def main(argv=None):
                 row.setdefault("readers", {})[name] = why
             elif clues:  # an empty file is a reader who typed the grid alone: its grid counts, its clues are no reading
                 into[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
+        for said in (*readings.values(), *looks.values()):
+            said.update(last_variation(pid, said))
         if row["series"] == "nation":
             for said in (*readings.values(), *looks.values()):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})

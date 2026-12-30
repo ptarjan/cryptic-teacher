@@ -26,7 +26,8 @@ DIRECTION = re.compile(r"\b(?:across|down|ac|dn)\.?$", re.IGNORECASE)
 #: A closed count of digits and the marks between them, with the clue's words after it ("hill (3.4). area."):
 #: its stop kept off the rest. Not a bracket holding words ("(5 or 2,3)") and not one a second bracket follows
 #: ("(10) (hyphenated)").
-INSIDE = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)[.,;:]?\s+(?=[^\W\d_])")
+#: Nor one the clue goes on from to its light ("not enough for a sorceress (4) as 16", Listener 831): a first answer's.
+INSIDE = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,.\-]\s*\d{1,2})*)\s*\)[.,;:]?\s+(?=[^\W\d_])(?!as\s+\d{1,2}$)")
 
 
 def opened(words):

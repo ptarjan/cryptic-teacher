@@ -3241,9 +3241,12 @@ def printed_reference(pid, lid, texts, printed=None):
 
 
 def names_lights(text, lights):
-    """Whether `text` holds a number and each names one of `lights` by number and direction ("20D": 20-down)."""
+    """Whether `text` holds a number that names one of `lights` by number and direction ("20D": 20-down), and every other
+    number in it does too, or is the bare number of one ("Introduced 1A taking 4 up", listener-776 1-down). Each caller
+    has the words from the page: a row, or readers who agree and a closer look."""
     marks = re.findall(r"\b(\d{1,2})([AD]?)(?![\dAD])", text)
-    return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in lights for n, d in marks)
+    ways = {"A": ("across",), "D": ("down",), "": ("across", "down")}
+    return any(d for _, d in marks) and all(any(f"{n}-{way}" in lights for way in ways[d]) for n, d in marks)
 
 
 def names_a_light(lid, texts, lights):
