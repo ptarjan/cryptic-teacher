@@ -375,10 +375,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Blocks bleed over the 1px gap, so a run of them reads as one solid mass. */
 .cell.block {
   background: var(--blockfill); cursor: default;
-  box-shadow: 0 0 0 1px var(--blockfill); z-index: 1;
+  box-shadow: 0 0 0 1px var(--blockfill);
 }
+/* A blank square has no layer of its own, so that its edge, below, can lie over the squares beside it. */
+.cell.block:not(.blank) { z-index: 1; }
 /* An area the page leaves blank and white (`blank`): no lines inside it, and its edge drawn. */
-.cell.block.blank { background: var(--cellbg); box-shadow: 0 0 0 1px var(--cellbg); z-index: auto; }
+.cell.block.blank { background: var(--cellbg); box-shadow: 0 0 0 1px var(--cellbg); }
 /* The edge lies over the gap round the square, above the next square's shadow, so that it is one unbroken line. */
 .cell.block.blank::after { content: ""; position: absolute; inset: -1px; z-index: 2; pointer-events: none; border: 0 solid var(--blockfill); }
 /* The number a light goes round, in a square of its own. */
