@@ -530,6 +530,36 @@ assert cov.page_number({"scan": {"puzzles": [{"number": 12}]}}) == 12 and cov.pa
 assert cov.page_number({"verdicts": [{"number": 12, "refused": "x", "cause": "number-date-mismatch"}],
                         "scan": {"puzzles": [{"number": 12}]}}) is None
 
+# An Independent on Sunday page counts as the Beelzebub's, but not where the puzzle on it is published as the Prize Crossword.
+from types import SimpleNamespace
+GALE_URL = "https://link.gale.com/apps/doc/{}/INDA?u=x"
+sunday = SimpleNamespace(key="galeindysunday", series="indysunday", item=__import__("re").compile("GaleIndependentSunday"))
+at_page = {"2009-10-25": "FQ1", "2009-11-01": "FQ2", "2009-12-27": "FQ3"}
+
+
+def facts(d):
+    if d.name not in at_page:
+        raise FileNotFoundError(d)
+    return GALE_URL.format(at_page[d.name]), None
+
+
+stub = SimpleNamespace(FILERS={"galeindysunday": sunday}, ALSO={}, filing_series=lambda paper: "beelzebub", pages_facts=facts,
+                       gale_doc=lambda url: url.split("/")[5] if url else None)
+rows_ = [{"edition": f"GaleIndependentSunday2009UKEnglish/{day}", "verdicts": [{"id": f"{name}-{n}", "number": n, "wrote": True}]}
+         for day, name, n in (("2009-10-25", "indysunday", 1028),    # published from this very page
+                              ("2009-11-01", "indysunday", 1029),    # published from another page: this one holds a Beelzebub
+                              ("2009-12-27", "beelzebub", 1036),     # published nowhere
+                              ("2010-01-17", "indysunday", 1040))]   # its page is not here to ask
+kept_ = ac.ledger, ac.corpus, cov.published_url, cov.prize_docs, gale_fetch.FETCHED
+ac.ledger = lambda: {r["edition"]: r for r in rows_}
+ac.corpus = lambda series: ({}, {"indysunday": {1028: "2009-10-25", 1029: "2009-11-01", 1040: "2010-01-17"}, "beelzebub": {}}[series])
+cov.published_url = lambda series, n: GALE_URL.format({1028: "FQ1", 1029: "FQ9", 1040: "FQ4"}[n])
+cov.prize_docs, gale_fetch.FETCHED = set, tmp / "none-fetched.json"
+assert list(cov.gale_pages(stub)) == [
+    ("indysunday", "2009-10-25", "filed-other-date", 1028), ("beelzebub", "2009-11-01", "read-not-filed", 1029),
+    ("beelzebub", "2009-12-27", "read-not-filed", 1036), ("beelzebub", "2010-01-17", "read-not-filed", 1040)], list(cov.gale_pages(stub))
+ac.ledger, ac.corpus, cov.published_url, cov.prize_docs, gale_fetch.FETCHED = kept_
+
 # A numbered series' missing number whose estimated date is inside a Gale
 # archive's years is Gale's by hand, not "no source"; one near an archive.org
 # periodical issue is archive.org's to fetch; one outside both has no source.

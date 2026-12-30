@@ -711,6 +711,32 @@ def gale_number(series, date, anchors):
     return near[1] + (between if at >= near[0] else -between)
 
 
+def published_url(series, n):
+    """The page the filed `series`-n says it was read from, or None."""
+    import puzzle_paths
+    text = committed_text(series, n)
+    if text is None:
+        path = puzzle_paths.find(f"{series}-{n}")
+        text = Path(path).read_text(encoding="utf-8") if path else "{}"
+    return (json.loads(text).get("source") or {}).get("url")
+
+
+def page_series(filer, paper, row):
+    """The series a Gale ledger row's page is counted in: the one its paper's pages file as, but the paper's own where the
+    puzzle on this very page is published there. The Independent on Sunday's pages file as the Beelzebub, and some hold
+    the Prize Crossword instead (indysunday-1028): such a page stood for a Beelzebub 1028 still to land. The two series
+    share numbers, and in the early years dates too, and an old row's id may name the wrong one, so the Gale document
+    decides: the page's own and the published puzzle's are the same."""
+    series, n = filer.filing_series(paper), page_number(row)
+    if series == paper.series or n in archive_coverage.corpus(series)[1] or n not in archive_coverage.corpus(paper.series)[1]:
+        return series
+    try:
+        doc = filer.gale_doc(filer.pages_facts(archive_coverage.CACHE / row["edition"])[0])
+    except (OSError, ValueError):
+        return series   # its page is not here to ask
+    return paper.series if doc and doc == filer.gale_doc(published_url(paper.series, n)) else series
+
+
 def gale_pages(filer):
     """(series, date, cause, number) of every Gale page downloaded and its
     issue not known filed here: a ledger row of any Gale<Paper><year> item
@@ -727,10 +753,9 @@ def gale_pages(filer):
         paper = next((p for p in papers if p.item.match(item)), None)
         if paper is None:
             continue
-        seen.add((filer.filing_series(paper), day[:10]))
-        yield (filer.filing_series(paper), day[:10],
-               archive_coverage.verdict_class(row, archive_coverage.corpus(filer.filing_series(paper))[1]),
-               page_number(row))
+        series = page_series(filer, paper, row)
+        seen |= {(series, day[:10]), (filer.filing_series(paper), day[:10])}
+        yield series, day[:10], archive_coverage.verdict_class(row, archive_coverage.corpus(series)[1]), page_number(row)
     prize = prize_docs()
     for key, doc in gale_log.rows(gale_fetch.FETCHED).items():
         series = "indysunday" if key.upper() in prize else gale_series(doc.get("prod", "TTDA"), doc["date"])
