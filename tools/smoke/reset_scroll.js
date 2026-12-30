@@ -453,14 +453,14 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
   // covers it. The property is about the tap, not about the change.
   {
     const kids = registry["grid"].children;
-    const n = Math.round(Math.sqrt(kids.length));
     const tappable = (d) => d && d.listeners && d.listeners.mousedown;
-    let i = -1;
-    for (let k = 0; k + 1 < kids.length; k++) {
-      if (tappable(kids[k]) && tappable(kids[k + 1]) &&
-          Math.floor(k / n) === Math.floor((k + 1) / n)) { i = k; break; }
-    }
-    assert(i >= 0, "the grid has two neighbouring squares in one row");
+    // The first two squares of an across light, off the puzzle: two that only stand side by side may have a bar
+    // between them (listener-2365 opens with 1 down barred off from 2 across).
+    const { entries, dimensions: { cols } } = loaded[most];
+    const i = entries.filter((e) => e.direction === "across" && !e.offGrid && !e.cells && e.position && e.length > 1)
+      .map((e) => e.position.y * cols + e.position.x)
+      .find((k) => tappable(kids[k]) && tappable(kids[k + 1]));
+    assert(i !== undefined, `${most}: the grid has an across light of two squares to tap`);
     // Every row of the selected clue: a linked clue lights its continuations'
     // rows too, and those may sit in the other direction's list.
     const activeId = () =>
@@ -476,8 +476,7 @@ const { ROOT, allPuzzles, assert, currentEntry, docListeners, document, entryId,
     vv.height = 1000; vv.offsetTop = 0;
     win.pageYOffset = 2000; win.scrolls.length = 0;
     tapCell(kids[i]);
-    // Two squares side by side in a row are one across light, but only if the
-    // cursor is running across — tapping the same square again flips it. The
+    // The two are one clue only if the cursor is running across — tapping the same square again flips it. The
     // neighbour lit is what says so: a down clue linked to an across one lights
     // an across row while the cursor runs down.
     if (!kids[i + 1].classList.contains("hl")) tapCell(kids[i]);
