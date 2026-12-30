@@ -44,7 +44,7 @@ def test_the_rows_are_the_entries_and_the_clues_keep_their_names():
 
 
 def test_the_packet_shows_where_the_page_prints_its_numbers_and_its_bars():
-    p = {**page(), "name": "Made up"}
+    p = {**page(), "id": "made-1", "name": "Made up"}
     said = solve_packet.packet(p)
     plan = said.split("PRINTED IN THE SQUARES")[1].splitlines()[1:6]
     assert [row.split() for row in plan] == [
