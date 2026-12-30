@@ -943,6 +943,34 @@ def _composite_beside(answer, before, after):
     return False
 
 
+#: "3 down this hurry years": a clue that opens on another light and goes on to "this", which stands where the answer does.
+SENTENCE_OF = re.compile(r"\s*(\d+)\s*(across|down|ac|dn|a|d)\b\.?\s*this\s*", re.IGNORECASE)
+#: How many clues must have used a definition for the answer before it is taken as one here.
+ATTESTED = 3
+
+
+def said_in_place(puzzle, eid, definition, answer):
+    """Whether the clue `eid` puts its answer into a sentence about another light, "this" and the definition where the answer stands
+    ("3 down this hurry years": 3 down is DECADE, and a DECADE HAS TEN years, telegraph-5729), and `answer` is proved to be it. The pun is taken
+    on nobody's word: the light named is solved; the definition is one the held clues have used for `answer` (ATTESTED); the
+    crossings give half the letters or more; and of all the answers that definition was ever used for, only this one fits them."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    entry = by_id.get(eid)
+    text = ((entry or {}).get("clue") or {}).get("text") or ""
+    m, said = SENTENCE_OF.match(text), " ".join(str(definition or "").split())
+    if not m or not said or entry.get("group") or entry.get("alteration"):
+        return False
+    named, rest = by_id.get(f"{m[1]}-{'across' if m[2][0].lower() == 'a' else 'down'}"), text[m.end():]
+    if named is None or named is entry or not named.get("solution") or not re.match(re.escape(said) + r"\s+[A-Za-z]", rest, re.IGNORECASE):
+        return False
+    held = {c: ch for e in puzzle["entries"] if e is not entry and e.get("solution") for c, ch in zip(groups.cells(e), e["solution"])}
+    known = [held.get(c) for c in groups.cells(entry)]
+    fits = [w for w in _held_readings().get(re.sub(r"[^A-Z ]", "", said.upper()), {})
+            if len(w) == len(known) and all(ch in (None, w[i]) for i, ch in enumerate(known))]
+    return fits == [answer] and 2 * sum(ch is not None for ch in known) >= len(known) \
+        and _held_readings()[re.sub(r"[^A-Z ]", "", said.upper())][answer] >= ATTESTED
+
+
 #: The words that say the letters are only the answer's first, or its last.
 OPENS, CLOSES = {"start", "beginning", "opening"}, {"end", "ending", "finish"}
 
@@ -1056,7 +1084,8 @@ def hint_proves(puzzle, eid, answer, definition=None):
     lights = clue_lights(puzzle, entry)
     ann = entry.get("annotation") if isinstance(entry.get("annotation"), dict) else {}
     tree = ann.get("wordplay")
-    if (not isinstance(tree, dict) or not tree.get("op") or not _letters_checked(tree)
+    in_place = any(said_in_place(puzzle, eid, d.get("text"), answer) for d in ann.get("definitions") or [])
+    if (not isinstance(tree, dict) or not tree.get("op") or not (_letters_checked(tree) or in_place)
             or not lights or any(x.get("alteration") for x in lights)):
         return False
     shares = groups.answer_shares(lights, answer, lambda s: as_held(puzzle, s))
@@ -1143,7 +1172,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
     makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside) or names its own kind (_kind_said), or where the hint on file
-    proves the answer and files that definition (hint_proves).
+    proves the answer and files that definition (hint_proves), or "this" and the definition stand where the answer does in a sentence about another
+    light, and the crossings leave no other answer (said_in_place).
 
     `middle`, a list, collects the entry ids refused for a definition in the
     middle of the clue (the one refusal partial_plan may set aside).
@@ -1260,7 +1290,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 mid_clue.append(eid)
         elif hint_proves(puzzle, eid, "".join(as_stored(entry, by_id[i], (answers or {}).get(i) or "") if i in by_id else ""
                                               for i in entry.get("group") or [eid]),
-                         definitions[eid]):
+                         definitions[eid]) or said_in_place(puzzle, eid, definitions[eid], as_held(puzzle, (answers or {}).get(eid) or "")):
             pass
         elif eid in (this or {}) and not (unproved := this_clue.fill_fault(
                 clue, definitions[eid], this[eid], froms.get(eid) or held_letters(puzzle, (answers or {}).get(eid) or "", normalise))):
