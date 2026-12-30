@@ -241,6 +241,25 @@ def test_a_head_clues_printed_label_links_a_tail_the_page_gives_no_line():
         assert held.linked_tails(copy_, off, lengths) == {}, off
 
 
+def test_two_heads_run_on_into_one_light_the_page_prints_no_line_for():
+    cells = {"15-across": 4, "20-across": 7, "21-across": 4}
+    clues = {"15-across": ("20 Out of work, out of the K", "4,1'6"), "21-across": ("20 Masterpiece in the K?", "4,1'6")}
+    clues = {k: (f"{k[:2]}, {text}", count) for k, (text, count) in clues.items()}
+    assert typed.label_groups(clues, cells)[1] == {}
+    laid, groups = typed.label_groups(clues, cells, lineless={"20-across"})
+    assert groups == {k: [k, "20-across"] for k in clues}
+    assert laid["15-across"][0] == "Out of work, out of the K" and "20-across" not in laid
+
+
+def test_two_heads_run_on_into_one_light_the_page_prints_no_line_for():
+    cells = {"15-across": 4, "20-across": 7, "21-across": 4}
+    clues = {"15-across": ("(15, 20) Out of work, out of the K", "4,1'6"), "21-across": ("(21, 20) Masterpiece in the K?", "4,1'6")}
+    assert typed.label_groups(clues, cells)[1] == {}
+    laid, groups = typed.label_groups(clues, cells, lineless={"20-across"})
+    assert groups == {k: [k, "20-across"] for k in clues}
+    assert laid["15-across"][0] == "Out of work, out of the K" and "20-across" not in laid
+
+
 def test_the_days_crashed_or_gridless_verdict_is_checked_afresh():
     crashed = ("e", {"refused": "crashed: Fail", "cause": "crashed"}, "", {"number": 576})
     gridless = ("e", {"refused": "the ink under the title is 8x402, not a grid"}, "", {"number": 2801})

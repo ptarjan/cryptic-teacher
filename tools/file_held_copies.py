@@ -231,8 +231,9 @@ COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:
 RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s?\.|\u2026)(?:\s*\1)?\s*$")
 
 
-#: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ", "and 11 Across ".
-LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?(?:\s+|(?=[,&]))|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
+#: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ",
+#: "and 11 Across ", "and 9 " before the clue's capital (FT 9334's "1 and 9 Sound of clean hair").
+LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?(?:\s+|(?=[,&]))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
 
 
 #: A pointer whose number the page sets in brackets, "See (29)", which is no count.

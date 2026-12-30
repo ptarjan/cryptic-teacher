@@ -367,6 +367,10 @@ def _scanned(puzzle):
 FIGURE = re.compile(r"(?<![\w.])\d{2,3}\.\d{2}(?![\w.])\s?")
 
 
+#: What follows a count the clue carries on from: "... at Cumnor Place (3) as 12", whose light's own count the reader took off.
+AS_LIGHT = re.compile(r"\s*as\s+\d{1,2}\s*[;.]?\s*$")
+
+
 def closed_range(text, enum, cells, count_from=None, others=None):
     """((0, end), shape) of the clue `text` cut where its own count closes it, or None when nothing follows the count.
     The paper prints a clue's count last, so a count that fills the light (`cells`, or the stored `enum`'s total) ends
@@ -410,6 +414,8 @@ def closed_range(text, enum, cells, count_from=None, others=None):
     m = fitting[0][0]
     tail = text[m.end():]
     if AFTER_COPY.match(tail):
+        return None
+    if AS_LIGHT.match(tail):
         return None
     if any(o.start() < m.start() for o, _ in found):
         raise Refused(f"another count stands before the count ({m.group(1)}) that fills the light")

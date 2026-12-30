@@ -355,8 +355,10 @@ def test_a_linked_label_typed_as_printed_reads_as_the_bracketed_one():
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         a, b = Path(tmp) / "a.txt", Path(tmp) / "b.txt"
-        a.write_text("A 1 (1, 6) Fruit in flight (6,3,5)\nD 3 (3, 24) Auntie aches (10,4)\nD 9 (9, 20D) Irrelevant (6,3,4)\n", encoding="utf-8")
-        b.write_text("A 1 , 6 Fruit in flight (6,3,5)\nD 3 & 24 Auntie aches (10,4)\nD 9 and 20 Down Irrelevant (6,3,4)\n", encoding="utf-8")
+        a.write_text("A 1 (1, 6) Fruit in flight (6,3,5)\nD 3 (3, 24) Auntie aches (10,4)\nD 9 (9, 20D) Irrelevant (6,3,4)\n"
+                     "D 4 (4, 12) Sound of hair (6 and 6)\nD 7 and 22 e.g. a degree (4)\n", encoding="utf-8")
+        b.write_text("A 1 , 6 Fruit in flight (6,3,5)\nD 3 & 24 Auntie aches (10,4)\nD 9 and 20 Down Irrelevant (6,3,4)\n"
+                     "D 4 and 12 Sound of hair (6 and 6)\nD 7 and 22 e.g. a degree (4)\n", encoding="utf-8")
         assert held.typed_clues([a]) == held.typed_clues([b])
 
 

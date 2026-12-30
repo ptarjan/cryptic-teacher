@@ -2962,8 +2962,10 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
             e["unnumbered"] = True
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
     loose = [lid for lid in blank if lid not in printed]
+    if not loose:
+        return
     shut = puzzle.get("unnumberedRuns") or []  # the runs of two shut for the join
-    if shut and loose or any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
+    if shut or any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
         named = [{"x": cells[lid][0][1], "y": cells[lid][0][0], "direction": lid.split("-")[1],
                   **({"length": n} if (n := len(cells[lid])) > 2 else {})} for lid in loose]
         puzzle["unnumberedRuns"] = [*shut, *(run for run in named if run not in shut)]
@@ -5790,13 +5792,15 @@ def pointer_labels(clues, cells):
     return out
 
 
-def label_groups(clues, cells, links=None):
+def label_groups(clues, cells, links=None, lineless=()):
     """(`clues` {light: (text, count)} with each linked clue's LABEL off its words, {leader: its group}) of the labels a
     page's list bears out: each number one light of `cells` ({light: length}), the printed count the cells of them all,
     every tail typed no clue or a pointer to the leader, and no tail two labels name. A head may have no count ("(1, 5)
     The sun at dawn"). A tail with no line of its own is
     "See 9A.", the leader's. `links` ({light: group}) is what our reading already holds: a label naming the leader's own
-    group says it twice and comes off, and one that crosses another group is left in the words."""
+    group says it twice and comes off, and one that crosses another group is left in the words. `lineless`: the lights
+    seen to have no line on the page (unprinted_clues.json), which two answers may both run on into ("15, 20" and
+    "21, 20", HORS and CHEF D'OEUVRE: FT 9334) and which are given no pointer."""
     links = links or {}
     clues = pointer_labels(clues, cells)
     found, twice = {}, []
@@ -5819,12 +5823,13 @@ def label_groups(clues, cells, links=None):
     for head in twice:
         laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
     for head, tails in found.items():
-        if any(named[k] > 1 for k in tails):
+        if any(named[k] > 1 and k not in lineless for k in tails):
             continue
         number, way = head.split("-")
         laid[head] = unlabelled(head, clues[head][0])[0], clues[head][1]
         for k in tails:
-            laid.setdefault(k, (f"See {number}{way[0].upper()}.", None))
+            if k not in lineless:
+                laid.setdefault(k, (f"See {number}{way[0].upper()}.", None))
         groups[head] = [head, *tails]
     return laid, groups
 
@@ -5869,18 +5874,21 @@ def misnamed_tail(head, clues, cells):
     return back[0], int(number)
 
 
-def link_groups(copy_, clues):
+def link_groups(copy_, clues, lineless=()):
     """label_groups() of the typed `clues` against the links `copy_` holds, each link it lacks laid on it: the group on the
     leader, "See 9" on its tails."""
     by_id = {held_copies.light_of(e): e for e in copy_["entries"]}
     links = {k: e["group"] for k, e in by_id.items() if e.get("group")}
-    laid, groups = label_groups(clues, {k: e.get("length") for k, e in by_id.items()}, links)
+    laid, groups = label_groups(clues, {k: e.get("length") for k, e in by_id.items()}, links, lineless)
     for head, group in groups.items():
         if links.get(head) == group:
             continue
         number, direction = head.split("-")
         by_id[head]["group"] = group
         for tail in group[1:]:
+            if tail in lineless:
+                by_id[tail]["clue"] = {"missing": True}
+                continue
             way = "" if tail.split("-")[1] == direction else f" {direction}"
             by_id[tail]["clue"] = {"text": f"See {number}{way}"}
     return laid, groups
@@ -8390,7 +8398,7 @@ def main(argv=None):
             clues[head] = re.sub(rf"\b{printed_as}(?=\D)", meant_light.split("-")[0], label) + clues[head][0][len(label):], clues[head][1]
         clues = relabelled_links(slashed_counts(clues, lengths), lengths)
         link_shared_heads(copy_, clues, further)
-        clues, groups = link_groups(copy_, clues)
+        clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
         if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return
