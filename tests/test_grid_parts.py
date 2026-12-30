@@ -56,7 +56,8 @@ def faults(puzzle):
     flags = []
     for check in (puzzle_integrity.check_paths, puzzle_integrity.check_loose, puzzle_integrity.check_numbering,
                   puzzle_integrity.check_grid, puzzle_integrity.check_extra_cells, puzzle_integrity.check_puzzle_text):
-        check(puzzle, flags)
+        if check is not puzzle_integrity.check_numbering or "lightPaths" not in puzzle:     # as check_puzzle asks them
+            check(puzzle, flags)
     return [why for *_, why in flags]
 
 
