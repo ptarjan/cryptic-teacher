@@ -109,6 +109,8 @@ def listener(tmp_path, monkeypatch, numbers=True, ledgered=True, grids=lambda pa
     row = {"sha": SHA, "file": "a.pdf", "number": 9001, "why": None}
     (gl.STORE / gl.LEDGER).write_text(json.dumps(row) + "\n" if ledgered else "")
     sample.lay(PUZZLE, tmp_path / "typed", numbers=numbers)
+    for reader in ("one", "two"):  # each one's own answer: two typings that agree
+        (tmp_path / "typed" / reader / f"{PUZZLE['id']}.answer.json").write_text(json.dumps({"model": reader, "text": "{}"}))
     (tmp_path / "repo" / "puzzles" / "listener").mkdir(parents=True, exist_ok=True)  # the light checkout has no puzzles/
     monkeypatch.setattr(fa, "ROOT", tmp_path / "repo")
     monkeypatch.setattr(held, "filed_ids", lambda *a, **k: set())

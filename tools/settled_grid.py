@@ -1,0 +1,227 @@
+"""A typed page's grid settled another way than by two readers typing it alike, and the check that two readers are two.
+
+file_typed_pages.py --grids takes JSON lines, one a grid:
+
+    {"id": "listener-3752", "rows": [a .grid file's rows], "method": one of METHODS, "by": who settled it,
+     "evidence": [what they saw, in words], "file": the evidence, beside the JSON lines, "numbers": [[number, row, col]]}
+
+`numbers` only where the page's numbers are not the usual ones. `checked` runs the evidence again on every filing:
+
+    counts     no file: every light of the grid has a clue under its number, and every clue a count that fills it, in each
+               reader's own list. A bar moved, lost or added changes a light's length or the numbering.
+    picture    `file`: the bars measured on the scan ([{"lattice", "rows"}]). A side where they differ from `rows` stands
+               only where the lights both sides of it have a count that fills them.
+    solution   `file`: the grid typed off the printed solution, a picture of its own. The rows are the same.
+    readings   `files`: two .grid files that differ, `look`: the enlargement (an image) that settled them. Every side is
+               as one of the two has it.
+
+A person's look with none of these is one reading, and settles nothing. What was checked is filed in
+data/settled_grids.tsv (record).
+"""
+
+import hashlib
+import json
+import re
+from itertools import combinations
+from pathlib import Path
+
+METHODS = ("counts", "picture", "solution", "readings")
+RECORD = Path(__file__).resolve().parent / "data" / "settled_grids.tsv"
+#: The least share of sides a measured picture must have as the rows do: below it the lattice lies on something else.
+ALIKE = 0.95
+HOW = ('say how the grid was settled in a --grids line instead (tools/settled_grid.py: "method", "by", "evidence"), or put each '
+       "reader's own whole answer beside its files as <id>.answer.json")
+
+
+def total(count):
+    return sum(map(int, re.findall(r"\d+", count or "")))
+
+
+def sides(rows):
+    """{(row, col, "r" or "b"): whether a bar is there} of every inner side, and the blocks."""
+    out = {}
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            out[y, x, "#"] = c == "#"
+            if x + 1 < len(row):
+                out[y, x, "r"] = c in "r+"
+            if y + 1 < len(rows):
+                out[y, x, "b"] = c in "b+"
+    return out
+
+
+def sound(rows):
+    return isinstance(rows, list) and rows and all(isinstance(r, str) for r in rows) and len({len(r) for r in rows}) == 1 \
+        and not set("".join(rows)) - set("rb+.#")
+
+
+def rows_in(path):
+    rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return rows if sound(rows) else None
+
+
+def lights_named(rows, numbers):
+    """{light id under the printed number: its cells}, or None where a light's first square prints none."""
+    import reconstruct_grid as rg
+    out = {}
+    for (n, way), cells in rg.light_cells(rows).items():
+        shown = numbers.get(tuple(cells[0])) if numbers else n
+        if shown is None or f"{shown}-{way}" in out:
+            return None
+        out[f"{shown}-{way}"] = [tuple(c) for c in cells]
+    return out
+
+
+def by_counts(lights, lists):
+    for clues in lists:
+        if bare := sorted(set(lights) - set(clues)):
+            return f"no clue is typed for its lights {bare[:6]}"
+        if short := sorted(k for k, (_, count) in clues.items() if not total(count)):
+            return f"{short[:6]} print no count to hold it by"
+        if wrong := sorted(k for k, (_, count) in clues.items() if total(count) != len(lights[k])):
+            return f"the count does not fill the light in {wrong[:6]}"
+    return None
+
+
+def by_picture(rows, path, lights, lists):
+    found = [one["rows"] for one in json.loads(path.read_text(encoding="utf-8"))
+             if one.get("lattice") and sound(one.get("rows"))]
+    found = [f for f in found if (len(f), len(f[0])) == (len(rows), len(rows[0]))]
+    if not found:
+        return None, "the picture has no measured grid of its size"
+    want = sides(rows)
+    score, off = max(((sum(v == got[k] for k, v in want.items() if k[2] != "#") / sum(k[2] != "#" for k in want),
+                       [k for k, v in want.items() if k[2] != "#" and v != got[k]]) for got in map(sides, found)),
+                     key=lambda s: s[0])
+    if any(v != got[k] for got in map(sides, found[:1]) for k, v in want.items() if k[2] == "#"):
+        return score, "its blocks are not as measured on the picture"
+    if score < ALIKE:
+        return score, f"only {score:.1%} of its sides are as measured on the picture"
+    full = {k for k, cells in lights.items() if all(k in clues and total(clues[k][1]) == len(cells) for clues in lists)}
+    for y, x, way in off:
+        other, run = ((y, x + 1), "across") if way == "r" else ((y + 1, x), "down")
+        beside = {k for k, cells in lights.items() if k.endswith(run) and {(y, x), other} & set(cells)}
+        if not beside or beside - full:
+            return score, f"the picture differs at row {y + 1} column {x + 1}, and no printed count settles it"
+    return score, None
+
+
+def picture(path):
+    return path.read_bytes()[:4].startswith((b"\x89PNG", b"\xff\xd8\xff"))
+
+
+def by_readings(rows, paths, look):
+    if len(paths) != 2 or paths[0].samefile(paths[1]):
+        return "it takes two readings"
+    if not picture(look):
+        return "the look is no picture"
+    read = [rows_in(p) for p in paths]
+    if not all(read) or any((len(r), len(r[0])) != (len(rows), len(rows[0])) for r in read):
+        return "the readings are not grids of its size"
+    if read[0] == read[1]:
+        return "the two readings do not differ, so nothing was settled"
+    one, two = map(sides, read)
+    if odd := [k for k, v in sides(rows).items() if v not in (one[k], two[k])]:
+        return f"neither reading has row {odd[0][0] + 1} column {odd[0][1] + 1} so"
+    return None
+
+
+def checked(line, lists, readers=()):
+    """({"rows", "numbers", "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
+    evidence for a grid said to be settled by something else."""
+    pid, method, rows = line["id"], line.get("method"), line.get("rows")
+    if method not in METHODS:
+        return None, f"held: the settled grid names no method of {', '.join(METHODS)}: one look with nothing beside it settles nothing"
+    if not (str(line.get("by") or "").strip() and line.get("evidence")):
+        return None, "held: the settled grid does not say who settled it and what they saw"
+    if not sound(rows):
+        return None, "held: the settled grid is not the rows of a .grid file"
+    lists = [clues for clues in lists if clues]
+    if not lists:
+        return None, "held: the settled grid has no typed clues to be tried by"
+    numbers = {(y, x): n for n, y, x in line.get("numbers") or ()}
+    lights = lights_named(rows, numbers)
+    if lights is None or numbers and set(numbers) != {cells[0] for cells in lights.values()}:
+        return None, "gate: the settled grid's printed numbers do not stand in the first squares of its lights"
+    if lost := sorted({k for clues in lists for k in clues} - set(lights)):
+        return None, f"gate: typed clues on no light of the settled grid: {lost[:6]}"
+    names = {"picture": ["file"], "solution": ["file", "look"], "readings": ["files", "look"]}.get(method, [])
+    told = [line.get(n) or [] for n in names]
+    given = [[line["folder"] / str(p) for p in (v if isinstance(v, list) else [v])] for v in told]
+    files = [p for some in given for p in some]
+    if not all(given) or not all(p.is_file() for p in files):
+        return None, f"held: the settled grid's evidence is not there: {' and '.join(names)}"
+    if method != "readings" and any(p.samefile(r) for p in files for r in readers if r.exists()):
+        return None, "held: the settled grid's evidence is a reader's own typing"
+    score, why = 1.0, None
+    if method == "counts":
+        why = by_counts(lights, lists)
+    elif method == "picture":
+        score, why = by_picture(rows, files[0], lights, lists)
+    elif method == "solution":
+        why = "the look is no picture" if not picture(files[-1]) else \
+            None if rows_in(files[0]) == rows else "it is not the printed solution's"
+    else:
+        why = by_readings(rows, given[0], files[-1])
+    if why:
+        return None, f"gate: the settled grid ({method}): {why}"
+    proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
+    words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
+    row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
+    return {"rows": rows, "numbers": numbers, "row": [" ".join(cell.split()) for cell in row]}, None
+
+
+def settled_lines(paths):
+    """{puzzle id: its line, with the "folder" its files are beside} of --grids files; a later line stands over an earlier.
+    One marked not settled is none. A line barred_settle.py wrote names its method as settled_by "logic": the counts."""
+    out = {}
+    for path in paths:
+        for text in path.read_text(encoding="utf-8").splitlines():
+            line = json.loads(text) if text.strip() else {}
+            if not line.get("rows") or line.get("settled") is False:
+                continue
+            if line.get("settled_by") == "logic" and not line.get("method"):
+                line = {**line, "method": "counts", "by": "barred_settle.py"}
+            out[line["id"]] = {**line, "folder": path.parent}
+    return out
+
+
+def witnesses(got):
+    """{name: rows} of a checked grid as the filer counts typings: the grid, and the evidence that bears it out."""
+    return {f"settled by {got['row'][1]}": got["rows"], f"its evidence, {got['row'][1]}": got["rows"]}
+
+
+def record(got, table=None):
+    with (table or RECORD).open("a", encoding="utf-8") as f:
+        f.write("\t".join(got["row"]) + "\n")
+
+
+def one_typing(folders, stem, settled=False):
+    """Why the `folders` ({reader: folder}) of page `stem` hold one typing and not two, or None. `settled`: its grid and
+    numbers come from a --grids line, so only the clues must be two.
+
+    Two honest readers often agree to the byte: a grid that files at all is typed alike by both, and about one clue list in
+    seven is too, and one converter writes every reader's files within the same instant. So neither equal grids, equal
+    clues nor close write times say anything. What does:
+    - the two names are one file on disk (a symlink or hard link): never two typings;
+    - each reader's own whole answer is there (<id>.answer.json, as the model gave it, with its model, time and cost): the
+      same answer twice is one typing, two answers are two;
+    - with no answers, .grid and .numbers are BOTH the same bytes. The export that carries readers' blind grids over writes
+      no .numbers, so such a pair was put together by hand or script from something else, and is asked where it came from.
+    """
+    for (a, one), (b, two) in combinations(sorted(folders.items()), 2):
+        def pair(ext, one=one, two=two):
+            files = one / f"{stem}.{ext}", two / f"{stem}.{ext}"
+            return files if all(f.exists() for f in files) else None
+        kinds = ("txt",) if settled else ("txt", "grid", "numbers")
+        if linked := [ext for ext in kinds if (p := pair(ext)) and p[0].samefile(p[1])]:
+            return f"held: {a} and {b} are one file, not two typings (.{', .'.join(linked)}): {HOW}"
+        if answers := pair("answer.json"):
+            told = [json.loads(p.read_text(encoding="utf-8")) for p in answers]
+            if told[0] == told[1] or not all(isinstance(t, dict) and t.get("model") and t.get("text") for t in told):
+                return f"held: {a} and {b} do not each have an answer of their own: {HOW}"
+            continue
+        if not settled and all((p := pair(ext)) and p[0].read_bytes() == p[1].read_bytes() for ext in ("grid", "numbers")):
+            return f"held: {a} and {b} have the same grid and numbers files, and nothing shows two people typed them: {HOW}"
+    return None

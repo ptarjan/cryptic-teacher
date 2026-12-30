@@ -3893,14 +3893,7 @@ def test_a_number_may_stand_between_a_misprint_and_its_light_only_in_list_order(
     assert typed.one_number_off(lengths, bare, uncounted={"33-across"}) == ("34-across", "32-across")
 
 
-def test_a_settled_grid_is_taken_from_a_line_that_names_its_source():
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "grids.jsonl"
-        path.write_text("".join(json.dumps(r) + "\n" for r in (
-            {"id": "mephisto-1", "rows": BARRED, "settled": True, "evidence": ["seen"]},
-            {"id": "mephisto-2", "rows": BARRED, "settled": False, "evidence": ["seen"]},
-            {"id": "mephisto-3", "rows": BARRED, "settled": True, "evidence": []})), encoding="utf-8")
-        assert typed.settled_grids([path]) == {"mephisto-1": (BARRED, "grids.jsonl: seen")}
+def test_a_settled_grid_needs_no_second_typing():
     clues = {k: ("x", str(n)) for k, n in lights(BARRED).items()}
     assert typed.typed_bars({"sourced": BARRED}, clues)[0] is None
     assert typed.typed_bars({"sourced": BARRED}, clues, sourced=True) == (BARRED, None)

@@ -470,3 +470,17 @@ STANDS = {
     "95943adb577cf437": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
     "8cc1d43b6cd2a610": "f6f79eb42c00968b",  # file_gale_listener's join_key
 }
+
+
+def main(argv=None):
+    """Print the pins, each key with what it stands as. Read only: a pin changes in this file alone."""
+    import argparse
+    ap = argparse.ArgumentParser(description=main.__doc__)
+    ap.add_argument("--print", action="store_true", required=True, dest="shown", help="a line a pin: key<TAB>stands as")
+    ap.parse_args(argv)
+    for key, stands in STANDS.items():
+        print(f"{key}\t{stands}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""tools/settled_grid.py: a grid settled another way than by two readers is taken only where its evidence, run again,
+holds; and one file under two readers' names is not two typings, while two readers who agree are."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+import code_pins
+import settled_grid as sg
+from _check import got_want_expected_brackets as check, fails
+
+ROWS = ["....b.+..b..", "....b....+r.", "rrrrb....b..", "...bbrrr.b.b", "rrrrb.b..bb.", "..b.++bb.b..",
+        ".bb..+rb....", "b.b....++rr.", "..brrr.b....", "..b....+rrr.", "rrb..b.b....", "....r......."]
+CLUES = {k: ("a clue", str(len(cells))) for k, cells in sg.lights_named(ROWS, {}).items()}
+BARE = {k: (text, None) for k, (text, _) in CLUES.items()}
+
+
+def flipped(y, x):
+    """ROWS with the bar right of one square read the other way."""
+    rows = [list(r) for r in ROWS]
+    rows[y][x] = {".": "r", "r": ".", "b": "+", "+": "b"}[rows[y][x]]
+    return ["".join(r) for r in rows]
+
+
+OFF = flipped(0, 6)
+
+
+def why(line, lists=(CLUES, CLUES), readers=()):
+    return sg.checked(line, lists, readers)[1]
+
+
+def says(what, line, part, **kw):
+    got = why(line, **kw) or "taken"
+    check(what, part if part in got else got, part)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    at = Path(tmp)
+    line = {"id": "listener-1", "rows": ROWS, "by": "opus", "evidence": ["seen"], "folder": at}
+    counts = {**line, "method": "counts"}
+
+    def grid(name, rows):
+        (at / name).write_text("\n".join(rows) + "\n")
+        return name
+
+    def measured(name, rows):
+        (at / name).write_text(json.dumps([{"rows": rows, "lattice": [[1], [1]]}]))
+        return name
+
+    got, no = sg.checked(counts, [CLUES, CLUES])
+    check("a grid its clue counts fill is settled", (no, got and got["row"][:4]), (None, ["listener-1", "counts", "1.0000", "opus"]))
+    check("it counts as itself and its evidence", list(sg.witnesses(got).values()), [ROWS, ROWS])
+    sg.record(got, at / "table.tsv")
+    check("the record is kept", (at / "table.tsv").read_text(), "listener-1\tcounts\t1.0000\topus\tthe typed clue lists\tseen\n")
+    says("one look with no method is refused", line, "names no method")
+    says("nor is a look a method", {**line, "method": "looking"}, "names no method")
+    says("nobody named is refused", {**counts, "by": ""}, "who settled it")
+    says("no words of evidence is refused", {**counts, "evidence": []}, "who settled it")
+    check("a bar moved is refused", why({**counts, "rows": OFF}) is None, False)
+    says("counts that are not printed settle nothing", counts, "print no count", lists=[CLUES, BARE])
+    says("a light with no clue is refused", counts, "no clue is typed", lists=[dict(list(CLUES.items())[1:])])
+    says("numbers off the lights are refused", {**counts, "numbers": [[1, 5, 5]]}, "printed numbers")
+
+    px = {**line, "method": "picture", "file": measured("px.json", ROWS)}
+    check("bars as measured are settled with no count", why(px, [BARE]), None)
+    says("evidence that is not there is refused", {**px, "file": "none.json"}, "is not there")
+    off = {**px, "file": measured("off.json", OFF)}
+    says("a side the picture differs on needs a count", off, "no printed count", lists=[BARE])
+    check("and stands by one", why(off, [CLUES]), None)
+    says("another picture is refused", {**px, "file": measured("else.json", ["." * 12] * 12)}, "as measured")
+
+    (at / "look.png").write_bytes(b"\x89PNG\r\n")
+    solution = {**line, "method": "solution", "file": grid("solution.grid", ROWS), "look": "look.png"}
+    check("the printed solution's grid settles it", why(solution, [BARE]), None)
+    says("another solution does not", {**solution, "file": grid("s2.grid", OFF)}, "printed solution", lists=[BARE])
+    says("a solution nobody can look at is refused", {**solution, "look": None}, "is not there", lists=[BARE])
+    says("a reader's own file is no solution", solution, "own typing", lists=[BARE], readers=[at / "solution.grid"])
+
+    both = {**line, "method": "readings", "files": [grid("a.grid", ROWS), grid("b.grid", OFF)], "look": "look.png"}
+    check("two readings that differed are settled by a look", why(both, [BARE]), None)
+    says("two that did not were not", {**both, "files": [grid("c.grid", ROWS), "a.grid"]}, "do not differ", lists=[BARE])
+    says("one is not two", {**both, "files": ["a.grid", "a.grid"]}, "two readings", lists=[BARE])
+    says("a look is a picture", {**both, "look": "a.grid"}, "no picture", lists=[BARE])
+    check("what neither reads is refused",
+          "neither reading" in (sg.by_readings(flipped(6, 9), [at / "a.grid", at / "b.grid"], at / "look.png") or ""), True)
+
+    (at / "g.jsonl").write_text("".join(json.dumps(r) + "\n" for r in (
+        {"id": "a", "rows": ROWS, "settled": True, "settled_by": "looking", "evidence": ["looked at"]},
+        {"id": "b", "rows": ROWS, "settled": False},
+        {"id": "c", "rows": ROWS, "settled": True, "settled_by": "logic", "evidence": ["x"]})))
+    check("an open grid is no line, and logic is the counts",
+          {k: v.get("method") for k, v in sg.settled_lines([at / "g.jsonl"]).items()}, {"a": None, "c": "counts"})
+
+    dirs = {r: at / r for r in ("opus", "sonnet")}
+    for d in dirs.values():
+        d.mkdir()
+        (d / "p.txt").write_text("A 1 A clue (4)\n")
+        (d / "p.grid").write_text("\n".join(ROWS) + "\n")
+    check("two readers who agree to the byte are two", sg.one_typing(dirs, "p"), None)
+    for d in dirs.values():
+        (d / "p.numbers").write_text("1 0 0\n")
+    check("one grid and numbers file under both names is asked for its source",
+          "--grids" in (sg.one_typing(dirs, "p") or ""), True)
+    check("unless the grid is settled another way", sg.one_typing(dirs, "p", settled=True), None)
+    for name, d in dirs.items():
+        (d / "p.answer.json").write_text(json.dumps({"model": name, "text": "{}", "cost": 1}))
+    check("each reader's own answer shows two", sg.one_typing(dirs, "p"), None)
+    (dirs["sonnet"] / "p.answer.json").write_bytes((dirs["opus"] / "p.answer.json").read_bytes())
+    check("the same answer twice shows one", "answer of their own" in (sg.one_typing(dirs, "p") or ""), True)
+    (dirs["sonnet"] / "p.txt").unlink()
+    os.link(dirs["opus"] / "p.txt", dirs["sonnet"] / "p.txt")
+    check("a linked clue file is one typing, settled grid or not",
+          "one file" in (sg.one_typing(dirs, "p", settled=True) or ""), True)
+
+TOOL = Path(sg.__file__).with_name("code_pins.py")
+before = TOOL.read_bytes()
+shown = subprocess.run([sys.executable, TOOL, "--print"], capture_output=True, text=True, check=True).stdout
+check("the pins are printed", dict(row.split("\t") for row in shown.splitlines()), code_pins.STANDS)
+check("and not changed", TOOL.read_bytes() == before, True)
+
+sys.exit(len(fails))

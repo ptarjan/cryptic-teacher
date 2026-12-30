@@ -142,6 +142,7 @@ import paper_notes
 import parted_pages
 import renamed_ids
 import saved_scans
+import settled_grid
 import source_rows
 import typed_forms
 import unclued_counts
@@ -3647,7 +3648,7 @@ def typed_bars(typed, clues, uncounted=(), pid=None, sourced=False):
     """(rows, None) of a Mephisto whose barred grid two readers typed alike and our reader did not read so, or (None,
     why): every light clued and every count its light's (held_copies.misfit, by `pid`'s rows), its lights half-turn symmetric
     (half_turn_printed). `uncounted`: the lights the page prints with no count (uncounted_of). `sourced`: the one grid of
-    `typed` is a named source's (--grids), and needs no second."""
+    `typed` is a settled one (--grids), and needs no second."""
     import reconstruct_grid as rg
     rows = next(iter(typed.values()))
     if len(typed) < (1 if sourced else 2) or any(g != rows for g in typed.values()):
@@ -4310,19 +4311,6 @@ def headed_as(gm, row, text, looked=False):
     return None
 
 
-def settled_grids(paths):
-    """{puzzle id: (rows, source)} of --grids files, one JSON a line: {"id", "rows" (a .grid file's), "settled": true,
-    "evidence": [what settled it]}. A line not marked settled, or naming no evidence, is no source; a later line of an id
-    stands over an earlier."""
-    out = {}
-    for path in paths:
-        for line in path.read_text(encoding="utf-8").splitlines():
-            row = json.loads(line) if line.strip() else {}
-            if row.get("settled") is True and row.get("rows") and row.get("evidence"):
-                out[row["id"]] = row["rows"], f"{path.name}: {'; '.join(row['evidence'])}"
-    return out
-
-
 def passed_over(gjr, light, clues, lists):
     """Whether the page's cryptic lists print under `light`'s number a clue at least as long as the light's typed one
     that none typed under that number is: the typing left a cryptic clue for the Concise's shorter one. The typed
@@ -4504,7 +4492,7 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
     is a clue's number (one_number_off): that clue goes under its own light, and (printed, light) into `slips`, where two
     typed the grid so; else the page is held.
 
-    `sourced`: the page's grid as a named source gives it (--grids): it stands where two typed alike would. Every grid
+    `sourced`: the page's grid as settled (--grids, settled_grid.checked): it stands where two typed alike would. Every grid
     read, typed or settled takes the puzzle's DIAGRAM_BAR_WRONG rows first (source_rows.mended_bars). `shortened`
     (full_counts): only a grid two typed alike or a source gives takes such counts, as they fix no grid."""
     import numpy as np
@@ -7093,8 +7081,8 @@ def main(argv=None):
                     '(solution_proven, beside a fault of SOLUTION_FAULTS)}}: grids and lights settled '
                     'against the page pictures; a barred blocked-series id takes "rows" alone (told_bars)')
     ap.add_argument("--grids", type=Path, action="append", default=[],
-                    help='JSON lines {"id", "rows", "settled": true, "evidence"}: Mephisto grids a named source settled, '
-                    "taken where two .grid files alike would be")
+                    help="JSON lines, each a grid settled another way than by two readers alike: its method, who settled it and the "
+                    "evidence, which is run again (tools/settled_grid.py)")
     ap.add_argument("--away", type=Path, help="JSON {id: [check]}: a run without home's files (tools/typed_dry_run.py). The "
                     "checks each page cannot have here; one that passes the rest is said to lack them, never to file")
     args = ap.parse_args(argv)
@@ -7119,7 +7107,7 @@ def main(argv=None):
     printed = {r["page"]: r.get("number_printed", "") for r in numbers}
     cuts = cut_scans(args.cut)
     told_of = json.loads(args.told.read_text()) if args.told else {}
-    sourced_grids = settled_grids(args.grids)
+    settled_lines, settled = settled_grid.settled_lines(args.grids), {}  # settled: {pid: its grid, the evidence run}
     looks_of = readers_of(args.looks) if args.looks else {}
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     away = json.loads(args.away.read_text(encoding="utf-8")) if args.away else None
@@ -7235,11 +7223,39 @@ def main(argv=None):
             return None
         return clues, by, alike, len(readings)
 
+    def blocks_of(pid):
+        return settled_grid.witnesses(settled[pid]) if pid in settled else typed_grids(args.readings, stem_of[pid])
+
+    def bars_of(pid):
+        if pid in settled:
+            return settled_grid.witnesses(settled[pid])
+        return {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+
+    def numbers_in(pid):
+        if pid in settled:
+            return [settled[pid]["numbers"] or None] * 2
+        return [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]
+
+    def two_or_settled(pid):
+        """Whether the page's readers are two (settled_grid.one_typing) and what a --grids line says of it holds; else its
+        row says why not."""
+        line, stem, dirs = settled_lines.get(pid), stem_of[pid], typed[stem_of[pid]]
+        # an --away run files nothing, and the readers' own answers stay home
+        why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
+        if line and not why:
+            lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_lines(pid))[0] for d in pages[pid].values()]
+            got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()])
+            if got:
+                settled[pid], rows[pid]["grid"] = got, " ".join(got["row"][1:])
+        if why:
+            rows[pid]["result"] = why
+        return not why
+
     def scan_page(pid):
         row, copy_at = rows[pid], fa.CROPS / "unfiled" / f"{pid}.json"
         # a closer look's grid is a second grid of the page (typed_grid)
-        grids = {**typed_grids(args.readings, stem_of[pid]),
-                 **(typed_grids(args.looks, stem_of[pid]) if args.looks else {})}
+        grids = blocks_of(pid) if pid in settled else {**blocks_of(pid),
+                                                       **(typed_grids(args.looks, stem_of[pid]) if args.looks else {})}
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
         day, like = day_of[pid], None
@@ -7462,7 +7478,7 @@ def main(argv=None):
         from fetch_puzzle import puzzle_path
         series, number = series_meta.parse_id(pid)
         row, path = rows[pid], puzzle_path(series, number)
-        grids = typed_grids(args.readings, stem_of[pid])
+        grids = blocks_of(pid)
         if not path.exists() or not grids:
             row["result"] = "held: " + ("no typed grid to try the filed one by" if path.exists() else "no puzzle file here")
             return
@@ -7577,11 +7593,9 @@ def main(argv=None):
         if not (got := settle(pid, None, prints)):
             return
         clues, by, alike, _ = got
-        typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+        typed = bars_of(pid)
         slips = []
-        grid, source = sourced_grids.get(pid) or (None, None)
-        if source:
-            rows[pid]["grid"] = source
+        grid = settled[pid]["rows"] if pid in settled else None
         preambles = [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]
         shortened = bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)
         puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips, shortened=shortened,
@@ -7647,7 +7661,8 @@ def main(argv=None):
         if not (got := settle(pid, None, lambda text: any(same_words(text, w) for w in ours_))):
             return
         clues, by, alike, _ = got
-        typed = {n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{stem_of[pid]}.grid"))}
+        typed = settled_grid.witnesses(settled[pid]) if pid in settled else {
+            n: g for n, d in pages[pid].items() if (g := grid_rows(d / f"{stem_of[pid]}.grid"))}
         with tempfile.TemporaryDirectory() as tmp:
             _, ours, unread = gjr.page_grid(img, Path(tmp) / "grid.png")
         grid, why = typed_grid(ours, typed)
@@ -7824,7 +7839,7 @@ def main(argv=None):
                 return
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
-        typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+        typed = bars_of(pid)
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
         white = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("blank")
@@ -7837,7 +7852,7 @@ def main(argv=None):
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
         # what the readers typed alike, else what every grid read off the page agrees on (its other puzzle's among them)
         cells = lettered_pages.lengths(next(iter(typed.values()), None), next(iter(pages[pid].values())) / f"{stem_of[pid]}.numbers") if by_letter \
-            else typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
+            else typed_cells([*typed.values()], numbers_in(pid)) \
             or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
         greek_alike(laid["clues"], read_by.get(pid) or {})  # none where every clue is a loose line
@@ -7848,7 +7863,7 @@ def main(argv=None):
             return
         lay_told_groups(laid["clues"], told.get("groups") or (), told.get("silent") or ())
         given = "rows" in told or "add" in told
-        carried = [v for d in pages[pid].values() if (v := numbers_of(d / f"{stem_of[pid]}.numbers"))]
+        carried = [v for v in numbers_in(pid) if v]
         # counts of whole words over lights whose squares take several letters: lay_counted holds the filed puzzle to them
         fuller = {k: cells[k] for k in counted_lights((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("fullSquares")) if k in cells}
         proven, by_row = {}, []
@@ -8285,7 +8300,7 @@ def main(argv=None):
         own = own_left(pid, clues, own)
         if (second := second_clues(pid, taken)) is None:
             return
-        grids = typed_grids(args.readings, stem_of[pid])
+        grids = blocks_of(pid)
         drawn = typed_grid(None, grids)[0] if grids else None
         seconds = []
         if second:
@@ -8358,7 +8373,7 @@ def main(argv=None):
             rows[pid]["result"] = "already filed"
             continue
         try:
-            if take_forms(pid):
+            if take_forms(pid) and two_or_settled(pid):
                 alone = not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values())
                 (figured_page if alone else filed_page if pid in filed else routes.get(series, scan_page))(pid)
         except Exception as e:  # one bad page is a row, not the end of the run
@@ -8366,6 +8381,8 @@ def main(argv=None):
             traceback.print_exc()
         finally:
             saved_files.clear()
+        if rows[pid].get("result") == "filed" and pid in settled:
+            settled_grid.record(settled[pid])
         if rows[pid].get("result") == "filed" and pid in witnessed:  # the recorded look, for every later gate
             sharded_table.update("printed_letters", {
                 f"{pid}/{held_copies.light_of(e)}": [text, text, "a reader and a closer look at the printed clue typed it "
