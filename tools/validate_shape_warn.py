@@ -19,7 +19,7 @@ from validate_shape_ops import (
     CHARADE_IN_CHARADE, NO_INDICATOR, NO_WORD_MARK, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
     REPEATED_SELECTION, SINGLE_LEAF, BARE_IN_CHARADE, ANAGRAM_OF_CONTAINER, ARITY_INS, ARITY_OTHER,
     DEL_SINGLE, IND_IN_LEAF, SCRAMBLED_LEAF, charade_in_charade, unindicated_ops, unindicated_marked_ops, unindicated_op_names,
-    no_signal_hint, unindicated_hint,
+    no_signal_hint, unindicated_hint, unindicated_op_nodes, BARE_SIGNAL_WORDS,
     cdef_repeats, bad_arity, span_overlaps, span_overlap_text, in_definition, leaf_folds,
     repeated_selections, single_leaf, bare_in_charade, anagram_of_container, arity_ins, arity_other,
     del_single, ind_in_leaf, scrambled_leaves,
@@ -264,7 +264,8 @@ def _route_warnings(tag, ann, clue=None, answer=None, unsignalled=False):
     if k := unindicated_ops(tree, ann):
         bare = sorted(set(unindicated_op_names(tree, ann)))
         out.append(f"{tag}: {k} {NO_INDICATOR}(s) ({', '.join(bare)}): name the indicator word on the op, "
-                   f"or the op is not in the clue" + unindicated_hint(tree, ann)
+                   f"or the op is not in the clue" + indicator_lines(tree, ann, clue, unsignalled)
+                   + unindicated_hint(tree, ann)
                    + (no_signal_hint(tree, clue) if unsignalled else ""))
     if k := unindicated_marked_ops(tree, ann) - unindicated_ops(tree, ann):
         out.append(f"{tag}: {k} {NO_WORD_MARK}(s) ({', '.join(sorted(set(unindicated_op_names(tree, ann, True)) - set(unindicated_op_names(tree, ann))))}): "
@@ -363,7 +364,7 @@ def _route_warnings(tag, ann, clue=None, answer=None, unsignalled=False):
                    f"or name the words between as link words, definition or an op of the fodder")
     if clue and (k := link_vocab_misuse(tree, ann, clue)):
         out.append(f"{tag}: {k} {LINK_VOCAB}: a link word is is/gives/makes/for/from/'s; any other word of the clue "
-                   f"is the definition, a fodder or leaf word, or an indicator: file it there")
+                   f"is the definition, a fodder or leaf word, or an indicator: file it there" + link_lines(tree, ann, clue))
     if k := meta_draft(ann):
         out.append(f"{tag}: {k} {META_DRAFT}: the solver never saw a draft; say what the clue does, not what was "
                    f"filed before")
@@ -611,15 +612,89 @@ def drop_coincidence_clause(note):
     return out or None
 
 
+def _located(tree, clue):
+    """`tree`, or where the model just wrote it and it has no places, a copy with them worked out, as the view does;
+    None when they cannot be."""
+    if clue and any(("words" in n and "at" not in n) or any("at" not in i for i in n.get("indicators") or [])
+                    for n in _walk(tree)):
+        try:
+            return wordplay.locate(copy.deepcopy(tree), clue)
+        except wordplay.WordplayError:
+            return None
+    return tree
+
+
+#: Words of a gap that never sign an op by themselves, so no line proposes them.
+_NO_OP_WORDS = frozenset({"a", "an", "the", "is", "are", "be", "s", "it", "this", "that"})
+#: The most lines a finding proposes.
+_LINES_MOST = 3
+
+
+def _with_indicator(tree, node, text):
+    """A copy of `tree` whose op `node` (that very object) has the indicator `text`."""
+    if tree is node:
+        return {**tree, "indicators": [{"text": text}]}
+    if not tree.get("parts"):
+        return tree
+    return {**tree, "parts": [_with_indicator(p, node, text) if isinstance(p, dict) else p for p in tree["parts"]]}
+
+
+def indicator_lines(tree, ann, clue, unsignalled=False):
+    """What a noIndicator finding adds: for each op with none, the `wp` to write for each run of clue words that nothing
+    holds yet, on the condition that the run says the op, which only the run can judge; or that no word is left, unless
+    the source may print no signal (`unsignalled`: no_signal_hint says what to write then)."""
+    if not clue or not isinstance(tree, dict):
+        return ""
+    runs = [r for r in stored_link_words(tree, ann, clue)
+            if clue.count(r) == 1 and set(words_of(r)) - _NO_OP_WORDS]
+    out, lines = "", 0
+    for node in unindicated_op_nodes(tree, ann):
+        said = [r for r in runs if node["op"] != "anagram" or not set(words_of(r)) <= BARE_SIGNAL_WORDS]
+        for r in said:
+            if lines < _LINES_MOST:
+                out += f"; if {r!r} says the {node['op']}, write wp `{wordplay.render(_with_indicator(tree, node, r))}`"
+                lines += 1
+        if not said and not unsignalled and _located(tree, clue) is not None:
+            out += (f"; no clue word is left to say the {node['op']}: a word quoted in a leaf or `def` is it, or the clue "
+                    f"parses another way, or write {{\"withheld\": \"no clue word signals the {node['op']}\"}}")
+    return out
+
+
+def link_lines(tree, ann, clue):
+    """What a linkVocab finding adds: for each run of words that is no link, each place it can stand as the clue prints
+    it, with the text to write there: `removedWord` where the preamble lets the clue hold one (`_mayRemoveWord`), and
+    the definition, indicator or leaf it touches grown over it."""
+    tree = _located(tree, clue)
+    if tree is None:
+        return ""
+    vocab = link_vocabulary()
+    held = [(d["at"], d["text"], '`"def": "{}"`') for d in (ann or {}).get("definitions") or []
+            if isinstance(d, dict) and isinstance(d.get("at"), int) and d.get("text")]
+    for n in _walk(tree):
+        held += [(i["at"], i["text"], "the indicator `<{}>`") for i in n.get("indicators") or [] if "at" in i]
+        if "words" in n and "at" in n and "op" not in n:
+            held.append((n["at"], n["words"], "the leaf `[{}]`"))
+    out = ""
+    for run in [r for r in stored_link_words(tree, ann, clue) if clue.count(r) == 1 and bad_link_tokens(r, vocab)][:_LINES_MOST]:
+        a, b = clue.index(run), clue.index(run) + len(run)
+        ways = [f'`"removedWord": "{run}"` if it is the word the preamble says to take out'] if (ann or {}).get("_mayRemoveWord") else []
+        for at, text, form in held:
+            end = at + len(text)
+            if end <= a and not clue[end:a].strip(" "):
+                ways.append(form.format(clue[at:b]))
+            elif b <= at and not clue[b:at].strip(" "):
+                ways.append(form.format(clue[a:end]))
+        out += (f"; {run!r}: write " + ", or ".join(dict.fromkeys(ways)) + ", as the clue means it" if ways else
+                f"; {run!r} touches nothing filed: give it a leaf `[{run}]` or an op `<{run}>` of its own")
+    return out and out + "; if none is so, parse the clue another way or withhold it"
+
+
 def stored_link_words(tree, ann, clue):
     """The link words of a stored annotation, as annotation.view derives them: the runs of the clue no definition,
     indicator or leaf covers. [] when the tree is not located."""
-    if clue and any(("words" in n and "at" not in n) or any("at" not in i for i in n.get("indicators") or [])
-                    for n in _walk(tree)):
-        try:    # a tree the model just wrote has no places: work them out on a copy, as the view does
-            tree = wordplay.locate(copy.deepcopy(tree), clue)
-        except wordplay.WordplayError:
-            return []
+    tree = _located(tree, clue)
+    if tree is None:
+        return []
     spans = []
     for d in (ann or {}).get("definitions") or []:
         if isinstance(d, dict) and d.get("text"):

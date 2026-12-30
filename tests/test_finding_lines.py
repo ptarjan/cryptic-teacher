@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+# The noIndicator and linkVocab findings give the line to write for each clue word nothing holds, on the condition only the
+# run can judge, and the error a run reads quotes them whole. Neither ever makes a finding go away.
+#
+#     python3 tests/test_finding_lines.py
+import _path  # puts tools/ on sys.path
+import validate_annotations as V
+import wordplay
+from _check import indented as check, fails
+
+
+def found(expr, clue, defs, marker, unsignalled=False, **more):
+    ann = {"wordplay": wordplay.parse(expr, clue), "definitions": [{"text": d, "at": clue.index(d)} for d in defs], **more}
+    return [w for w in V.shape_warnings("1A", ann, clue, None, unsignalled) if marker in w]
+
+
+red = ("redhead circling American city", ["city"])
+got = found("ins([redhead]TED, [American]US)", *red, V.NO_INDICATOR)
+check("a bare container is told its whole wp with the free word", len(got) == 1
+      and "if 'circling' says the container, write wp `ins<circling>([redhead]TED, [American]US)`" in got[0])
+check("a signed one has no finding", found("ins<circling>([redhead]TED, [American]US)", *red, V.NO_INDICATOR) == [])
+cats = ("strange cats here", ["here"])
+got = found("ana([strange cats])", *cats, V.NO_INDICATOR)
+check("with no word left it says so, and how to withhold", len(got) == 1 and "no clue word is left to say the anagram" in got[0]
+      and '{"withheld": "no clue word signals the anagram"}' in got[0])
+check("but not where the source may print no signal",
+      "no clue word is left" not in found("ana([strange cats])", *cats, V.NO_INDICATOR, unsignalled=True)[0])
+got = found("ana([cats])", "the cats in here", ["here"], V.NO_INDICATOR)
+check("a word that never signals an anagram is not proposed", len(got) == 1 and "ana<in>" not in got[0])
+
+flat = ("Talapoin memo part of flat", ["flat"])
+got = found("[Talapoin]X + [part]Y", *flat, V.LINK_VOCAB)
+check("a word that is no link is shown each place it can stand", len(got) == 1
+      and "`[memo part]`" in got[0] and "`[Talapoin memo]`" in got[0] and "removedWord" not in got[0])
+got = found("[Talapoin]X + [part]Y", *flat, V.LINK_VOCAB, _mayRemoveWord=True)
+check("and as the removedWord where the preamble allows one", '`"removedWord": "memo"`' in got[0])
+errors = V.backlog_errors("x-1", got, {"wordplay.linkVocab": {}})
+check("the error quotes the lines and names the clue", len(errors) == 1 and '"removedWord": "memo"' in errors[0] and "1A" in errors[0])
+
+raise SystemExit(1 if fails else 0)

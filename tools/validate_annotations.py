@@ -468,6 +468,8 @@ def tree_view(puzzle):
             shape_ann = {**shape_ann, "definitions": [{"text": t, "at": at} for at, t in annotation.held_definitions(held, puzzle)]}
         if marks := preamble_grants.partner_marks(puzzle, entry_id(held)):
             shape_ann = {**shape_ann, **marks}   # the run-together partner's words are no link words here
+        if "removedWord" not in ann and definitions.removed_word_device(puzzle, entry_id(held)):
+            shape_ann = {**shape_ann, "_mayRemoveWord": True}   # a word left over may be the one the preamble takes out
         if running_text_device(puzzle):
             shape_ann = {**shape_ann, "_runningText": True}   # the preamble's filler prose is no link word
         for op in check_device_ops(ann, preamble_grants.of_entry(puzzle, entry_id(held)), puzzle_solutions(puzzle)):
@@ -1538,14 +1540,15 @@ def backlog_errors(stem, warnings, allowed=None, style=None):
         cap = allowed[field].get(stem, 0)
         if n > cap:
             ms = BACKLOG_MARKERS[field]
-            # noIndicator's whole finding: it may quote the leaf to write ("O.B.E. dress"), periods and all
-            named = [w.split(": ", 1)[1] if field == "wordplay.noIndicator" else w.split(": ", 1)[1].split(". ", 1)[0]
+            # The whole finding of these two: it quotes the line to write ("O.B.E. dress"), periods and all
+            whole = field in ("wordplay.noIndicator", "wordplay.linkVocab")
+            named = [w if whole else w.split(": ", 1)[1].split(". ", 1)[0]
                      for w in warnings if any(m in w for m in ms) and ": " in w][:4]
             errors.append(
                 f"{n} clue(s) missing {field}, and this puzzle is allowed {cap} — "
                 f"{field} is required on everything annotated since it was added. "
                 f"The warnings above name them and say what to write."
-                + (f" Missing: {'; '.join(named)}." if field in ("blocks.note", "wordplay.noIndicator") else "")
+                + (f" Missing: {'; '.join(named)}." if field == "blocks.note" or whole else "")
                 + (_block_note_example(warnings) if field == "blocks.note" else ""))
     return errors
 
