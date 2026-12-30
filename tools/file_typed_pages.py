@@ -5714,6 +5714,24 @@ def edge_puzzle(fgl, reading, typed, layout, shapes):
     return {**puzzle, **shapes}, None
 
 
+def one_list(rows, keys):
+    """({key: light}, None) of a page that prints its clues in one numbered list with no Across or Down: a clue under a
+    bare number ("7") is the light that starts at it in the grid `rows`. (None, why) where a number starts two lights, which
+    the page does not tell apart: its clues are then typed under "5-across" and "5-down", as their answers fit; and
+    (None, None) where no key is a bare number."""
+    bare = [k for k in keys if re.fullmatch(r"\d+(?:-\d+)?", k)]
+    if not bare or any(not re.fullmatch(r"\d+(?:-(?:\d+|across|down))?", k) for k in keys):
+        return None, None
+    lengths, out = lengths_of(rows), {k: k for k in keys if k not in bare}
+    for k in bare:
+        starts = [light for way in ("across", "down") if (light := f"{k.split('-')[0]}-{way}") in lengths]
+        if "-" in k or len(starts) != 1:
+            return None, f"held: clue {k} of one list with no Across or Down is " + (
+                f"any of {starts}: type it under the light its answer fits" if starts else "at no light")
+        out[k] = starts[0]
+    return out, None
+
+
 def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     """(the unsolved puzzle, None) of a page whose readers typed its grid (`layout`, layout_of's): its answers go round
     their numbers (ring_puzzle), or run a way the solver finds (`told`, the page's row of OPEN_SEEN), or fill the grid's
@@ -5734,8 +5752,11 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     if len({frozenset(t["clues"]) for t in typed.values()}) != 1:
         return None, "held: the readers name different clues"
     keys = {k: f"{i}-across" for i, k in enumerate(next(iter(typed.values()))["clues"], 1)}
-    clues, _, _, lines = settled({name: {keys[k]: (c.get("clue") or "", c.get("enum")) for k, c in t["clues"].items()}
-                                  for name, t in typed.items()})
+    # a light the page prints with no clue, for the solver to write one, as every reader says
+    unprinted = {k for k in keys if all(t["clues"][k].get("missing") is True and not t["clues"][k].get("clue") for t in typed.values())}
+    clues, _, _, lines = settled({name: {keys[k]: (c.get("clue") or "", c.get("enum")) for k, c in t["clues"].items()
+                                         if k not in unprinted} for name, t in typed.items()})
+    clues = {**clues, **{keys[k]: ("", None) for k in unprinted}}
     if lines:
         return None, "held: the readers differ on clues: " + " / ".join(lines)
     said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
@@ -5759,6 +5780,11 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
             if not why:
                 body.update(looseClues=True, offGrid=items)
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
+    lights, why = one_list(rows, keys)
+    if why:
+        return None, why
+    if lights:
+        keys = {lights[k]: light for k, light in keys.items()}
     placed = {k: clues[light] for k, light in keys.items() if re.fullmatch(r"\d+-(?:across|down)", k)}
     rest = [k for k in keys if k not in placed]
     if rest and partly_numbered(rows, numbers or {}):
@@ -5779,7 +5805,11 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
     if not rest:
         if bare := sorted(set(lengths_of(rows)) - set(placed), key=fgl.order):
             return None, f"held: lights with no clue: {bare}"
-        return fgl.build(reading, rows), None
+        puzzle = fgl.build(reading, rows)
+        for e in puzzle["entries"]:
+            if held_copies.light_of(e) in unprinted:
+                e["clue"] = {"missing": True}
+        return {**puzzle, **({"clueGroups": [{"lights": list(placed)}]} if lights else {})}, None
     items, why = clue_lines(loose, preamble, {k: clues[keys[k]] for k in rest})
     if why:
         return None, why
@@ -6129,6 +6159,8 @@ def file_lists(args):
             return edge_puzzle(fgl, reading, typed, layout, shapes)
         puzzle, why = grid_puzzle(fgl, reading, typed, layout, [lines for lines, _ in read if lines],
                            opened.get(f"listener-{number}"), unclued.get(f"listener-{number}"))
+        if not why and (seen_squares := marks.get(f"listener-{number}")):
+            shapes["marked"], why = marked_squares(seen_squares, len(layout[min(layout)][0][0]), len(layout[min(layout)][0]))
         return (None, why) if why else ({**puzzle, **shapes}, None)
 
     def boarded(number):

@@ -1033,7 +1033,7 @@ tree.
   (`tools/puzzle_integrity.py` `check_clue_groups`). The clue list, the print view and
   Tab follow that order; groups of down lights alone at the end stand in the
   second column. A first group with no `heading` holds the clues printed before any; alone, it is a page with no headings
-  whose clues stand in another order than by number. The filer writes it from two agreeing rows of
+  whose clues stand in another order than by number, or in one numbered list with no Across or Down (Listener 3816). The filer writes it from two agreeing rows of
   `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
   1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
   ACROSS or DOWN); headings with no clue numbers go in the `preamble`.
