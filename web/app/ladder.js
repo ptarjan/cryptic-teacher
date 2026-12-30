@@ -206,7 +206,11 @@ import {
       return `<p>There's no separate wordplay here: <mark class="def">${escClue(defs[0].text)}</mark>
           is a whole-clue description of the answer.</p>`;
     } else {
-      return `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0])}</p>`;
+      // `answerIsThis`: "this" stands for the answer, and the clue says what it turns into (tools/this_clue.py).
+      return ann.answerIsThis
+        ? `<p>“This” stands for the answer here, and <mark class="def">${escClue(defs[0].text)}</mark> defines it. The rest
+          of the clue says what the answer turns into: find that other word, then undo what was done to get back.</p>`
+        : `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>${defPlace(clue, defs[0])}</p>`;
     }
   }
 

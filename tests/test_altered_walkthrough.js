@@ -114,4 +114,15 @@ const text = (html) => {
   check(L.formulaOf(ann, []).after.endsWith("entered at 10D"), `1-across: the formula ends where the answer goes: ${L.formulaOf(ann, []).after}`);
 }
 
+{
+  // "This" stands for the answer (`answerIsThis`, tools/this_clue.py): the definition rung says so, on such a clue alone.
+  const { L, entry } = open("listener-1313");
+  const e = entry("1-across");
+  const rung = () => text(L.ladderFor(e).find((s) => s.key === "definition").html);
+  check(!rung().includes("stands for the answer"), `1-across: an ordinary clue says nothing of "this": ${rung()}`);
+  e.annotation = { ...e.annotation, answerIsThis: true };
+  check(rung().includes("“This” stands for the answer here") && rung().includes("what the answer turns into"),
+    `1-across: what "this" stands for: ${rung()}`);
+}
+
 process.exit(fails.length ? 1 : 0);

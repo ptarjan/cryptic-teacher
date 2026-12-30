@@ -91,6 +91,7 @@ from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definit
 import provenance
 import open_grid
 import ring_lights
+import this_clue
 import shared_signs
 import groups
 import wordplay
@@ -1062,7 +1063,7 @@ def file_proven(puzzle):
     return filed
 
 
-def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None, froms=()):
+def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None, froms=(), this=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -1089,6 +1090,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     the blank as ever.
 
     `asked`: the entry ids whose definitions are judged, all of them when None (fill_problems).
+
+    `this`, entry id -> the wordplay the fill gives as "answerIsThis": a definition straight after "this" stands where that
+    proves the clue says what its answer turns into (tools/this_clue.py), and nowhere else.
 
     `froms`: entry id -> the answer an altered light was made from, which is what a wrongly numbered clue's count counts
     (Listener 2386: INFANT is entered, INFANTA clued (7) at another number)."""
@@ -1169,6 +1173,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
         elif hint_proves(puzzle, eid, "".join((answers or {}).get(i) or "" for i in entry.get("group") or [eid]),
                          definitions[eid]):
             pass
+        elif eid in (this or {}) and not (unproved := this_clue.fill_fault(
+                clue, definitions[eid], this[eid], froms.get(eid) or held_letters(puzzle, (answers or {}).get(eid) or "", normalise))):
+            pass
         else:
             if middle is not None:
                 middle.append(eid)
@@ -1177,7 +1184,12 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                 f"{clue!r}, but a definition sits at one end. Middle words are wordplay, "
                 "so this answer is probably the word the wordplay starts from: reparse "
                 "until every clue word has a job. If the definition does reach an end, "
-                f"state all of it{or_none if undefined else ''}")
+                f"state all of it{or_none if undefined else ''}"
+                + (f". Its {this_clue.KEY!r} is not proved: {unproved}" if eid in (this or {}) else
+                   ". If \"this\" stands for the answer here and the clue says what the answer turns into (\"Taking dollar this "
+                   "waitress is stingy\": NIPPY, taking S, is SNIPPY), give the wordplay from that other word back to the answer: "
+                   "\"answerIsThis\": \"del<Taking>([stingy]SNIPPY, [dollar]S)\""
+                   if any(this_clue.THIS.search(text[:i]) for i in spots) else ""))
     problems += [f"{eid}: the definition {definitions[eid]!r} is only in a clue another answer's definition takes "
                  f"({', '.join(sorted(homes[eid]))}): each wrongly numbered clue belongs to one answer"
                  for eid in _unplaced(homes)]
@@ -1537,7 +1549,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notListed" | "notCut": {entry id: words}}.
+    "notCharade" | "notSound" | "notListed" | "notCut": {entry id: words}}, and its "answerIsThis" (this_clue.KEY).
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -1553,7 +1565,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
             + check_unclued(puzzle, fill, cells))
     middle = []
     # An altered light is judged by the answer its clue gives, not by the letters entered.
-    refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked, froms)
+    refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked, froms,
+                                (kept or {}).get(this_clue.KEY))
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
     if full_squares.KEY in puzzle and not problems:
         rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
@@ -2149,7 +2162,8 @@ def main():
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
-              "notSound": unsounded, "notListed": unlisted, "notCut": uncut},
+              "notSound": unsounded, "notListed": unlisted, "notCut": uncut,
+              this_clue.KEY: {eid: v[this_clue.KEY] for eid, v in raw.items() if isinstance(v, dict) and v.get(this_clue.KEY)}},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade

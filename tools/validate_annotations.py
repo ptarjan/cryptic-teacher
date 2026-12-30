@@ -99,6 +99,7 @@ import see_clue  # a "See N" light clued by the clue that names it; tools/see_cl
 import puzzle_schema  # tools/data/puzzle.schema.json
 import wordplay  # tools/wordplay.py
 import annotation  # the derived fields: view(), view_puzzle()
+import this_clue  # a clue that runs from its answer to another word
 import style_profile  # which conventions a source and era keeps; tools/style_profile.py
 from style_profile import emit
 from annotation import assembly, explanation, whole_anagram, wordplay_letters
@@ -292,7 +293,8 @@ def validate_puzzle(puzzle, corpus=False):
     # A whole clue printed at another entry's number (the preamble says clues are wrongly numbered) is held to that
     # rule here, on the file as stored; every check below then reads each entry with the clue it is solved from.
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
-                      for eid, why in preamble_grants.clue_source_problems(puzzle) + clue_reads.problems(puzzle)]
+                      for eid, why in preamble_grants.clue_source_problems(puzzle) + clue_reads.problems(puzzle)
+                      + [(i, f"{this_clue.KEY} is not proved: {why}") for i, why in this_clue.problems(puzzle)]]
     puzzle = annotation.puzzle_as_read(puzzle)
     # Letters the clue prints and the preamble has struck out: every check below reads what is left.
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"

@@ -1473,7 +1473,7 @@ def view_puzzle(puzzle, problems=None):
 
 # Keys the model shape passes through as they are (the stored annotation's own).
 MODEL_PASS = ("definedByPreamble", "wordplayOnly", "andLit", "explanation", "features", "hiddenLetter", "alteration",
-              "wordplaySource", "definitionSource", "removedWord")
+              "wordplaySource", "definitionSource", "removedWord", "answerIsThis")
 MODEL_KEYS = ("def", "wp", "notes", "answer") + MODEL_PASS
 # The `features` flags from_model writes in as false when the model left them out.
 FEATURE_DEFAULTS = {"aptDefinition": False}
@@ -1766,7 +1766,7 @@ def from_model(m, entry, puzzle=None):
     out = {}
     if defs:
         out["definitions"] = defs
-    for k in ("definedByPreamble", "wordplayOnly", "andLit"):
+    for k in ("definedByPreamble", "wordplayOnly", "andLit", "answerIsThis"):
         if k in m:
             out[k] = m[k]
     display = display_answer(entry, puzzle) if entry.get("solution") else None
@@ -2045,7 +2045,7 @@ def to_model(ann):
             out["wp"] = [out["wp"]] + [wordplay.render(t) for t in ann[ALSO]]
     if ann.get("spelling"):
         out["answer"] = ann["spelling"]
-    for k in ("definedByPreamble", "wordplayOnly", "andLit"):
+    for k in ("definedByPreamble", "wordplayOnly", "andLit", "answerIsThis"):
         if k in ann:
             out[k] = ann[k]
     notes = {}

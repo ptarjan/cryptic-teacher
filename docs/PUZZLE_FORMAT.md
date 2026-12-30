@@ -627,6 +627,15 @@ filed, and the expression cannot write one. The tree, in brief:
   say, so the block carries only the leaf's note. It gives no letters of its own
   and is the whole wordplay, but the definition stays a `definitions` entry. Type
   `reverse_clue`, family "Reverse clue".
+- **A clue that runs from its answer** ("Taking dollar this waitress is stingy": "this" stands for the answer NIPPY, which taking
+  S is SNIPPY, stingy) has `"answerIsThis": true` beside one definition, the word or words straight after "this" or "these". Its
+  `wordplay` goes from the other word back to the answer, as it is solved: `del<Taking>([stingy]SNIPPY, [dollar]S)`, or `comp`
+  (letters taken in and shuffled), `ana` or `rev`. The key is a claim, and `tools/this_clue.py` proves it or the check refuses the
+  hint: undoing the op on the answer gives the other word, which is a lexicon word that its own words of the clue mean, or is
+  printed in the clue letter for letter ("About-faces could make this neat without first three?", ABOUTFACES less ABC is
+  FEATOUS); every letter comes from clue words; and only linking words are left over. A solve's fill gives the
+  same expression as `"answerIsThis": "del<Taking>(...)"`, and only then may its definition stand in the middle of the clue. A
+  definition after "this" with no such proof is refused as any other is. The page says what "this" stands for.
 - **A phrase reading** (the answer cut into other words says what the clue words say: "Only
   females" for NO MEN, NOMEN; "outskirts of Coventry" for C AND Y, CANDY) is
   `{"op": "phrase", "reading": "NO MEN", "parts": [{"words": "Only females"}]}`, written

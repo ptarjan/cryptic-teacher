@@ -1881,6 +1881,10 @@
      "description": "The whole clue is also the definition.",
      "const": true
     },
+    "answerIsThis": {
+     "description": "The clue runs from its answer to another word: \"this\" stands for the answer, the word after it is the definition, and the clue says what the answer turns into (\"Taking dollar this waitress is stingy\": NIPPY, taking S, is SNIPPY). `wordplay` goes from the other word back to the answer. A claim that tools/this_clue.py proves.",
+     "const": true
+    },
     "explanation": {
      "description": "The prose a solver reads on the last hint rung, after the blocks: what the clue seems to say, how the trick works, and why the answer means the definition. Each is plain text, one or two sentences.",
      "type": "object",
