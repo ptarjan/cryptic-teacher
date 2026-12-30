@@ -24,6 +24,13 @@ def test_a_stop_of_anag_before_its_comma_is_print():
     assert punctuation.faults("Mike's anger (anag., two words).") == []
 
 
+def test_a_shortened_words_stop_before_a_comma_is_print():
+    import punctuation
+    for text in ('"I can call" (Henry IV., Pt. I.)', "Might also cover 11 ac., but is far more likely to rob"):
+        assert punctuation.faults(text) == [] and punctuation.mended(text) == text
+    assert punctuation.mended("By the water., perhaps") == "By the water, perhaps"
+
+
 def test_a_closer_looks_hyphen_goes_before_a_spaced_one():
     import file_typed_pages
     typed, look = "Village name, of Anglo \u2014 Saxon origin", "Village name, of Anglo-Saxon origin"

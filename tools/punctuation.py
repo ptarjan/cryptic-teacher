@@ -64,6 +64,17 @@ GLUED_STOP = re.compile(r"(?<![\w.'@/])([A-Za-z]{2,})\.([A-Za-z][a-z]*)\b(?![.@/
 LOST_SPACE_ABBR = {("e", "g"), ("i", "e")}
 #: Not "''Tis": a quote's mark before the clipped word's own apostrophe, as print sets it.
 TWO_APOSTROPHES = re.compile(r"''(?!(?:[Tt](?:is|was|were|will|would)|[Ee]re)\b)")
+#: Words print shortens with a stop that no reader's speck makes of a word: "11 ac., but", "13 dn., perhaps", "et al., a".
+#: Only a comma or colon after them is asked about here; ABBREVIATIONS' other rules (a stop glued to a word) are not theirs.
+SHORTENED = {"ac", "dn", "al", "jnr", "snr", "rd", "lb", "lbs", "oz", "macb", "jan", "feb", "aug",
+             "sept", "oct", "nov"}
+
+
+def _shortened(word):
+    """Whether `word` keeps its stop before a comma or colon: an abbreviation, or a numeral of a play or king ("Henry IV., Pt. I.")."""
+    return word.lower() in ABBREVIATIONS | SHORTENED or re.fullmatch(r"(?=[IVX]{2})X{0,3}(?:IX|IV|V?I{0,3})", word) is not None
+
+
 TWO_MARKS = re.compile(r"[,;:][,;:]|[,;:]\.(?!\.)|(?<![\w.])([A-Za-z]{2,})\.(?=[,;:])")
 SPACED_COMMA = re.compile(r"(?<=[A-Za-z]) ,(?=[ A-Za-z]|$)")
 #: Marks a reader made of a speck: a middle dot (print only as the raised point between figures, "$0·01"), a stop standing
@@ -124,7 +135,7 @@ def faults(text, capitals=True):
     for m in TWO_APOSTROPHES.finditer(text):
         out.append((m.start(), "two apostrophes for a double quote", text[max(0, m.start() - 8):m.end() + 8]))
     for m in TWO_MARKS.finditer(text):
-        if m[1] and m[1].lower() in ABBREVIATIONS:
+        if m[1] and _shortened(m[1]):
             continue
         out.append((m.start(), "two marks in a row", text[max(0, m.start() - 8):m.end() + 8]))
     for m in SPACED_COMMA.finditer(text):
@@ -247,7 +258,7 @@ def _edits(text):
         s = m.group()
         glued = m.end() + (1 if m[1] else 0) < len(text) and text[m.end() + (1 if m[1] else 0)].isalnum()
         if m[1]:
-            if m[1].lower() not in ABBREVIATIONS and not glued:
+            if not _shortened(m[1]) and not glued:
                 out.append((m.end() - 1, m.end(), ""))
         elif s[0] == s[1]:
             out.append((m.start() + 1, m.end(), " " if glued else ""))
