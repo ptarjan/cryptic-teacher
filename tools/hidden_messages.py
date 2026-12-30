@@ -478,6 +478,34 @@ def message_problems(puzzle):
     return out
 
 
+#: "The remaining clues are normal and their first letters give additional information" (Listener 3624): the clues whose answers
+#: go in unaltered are the ones the message is read off.
+NORMAL_INITIALS = re.compile(r"\b(?:remaining|other) clues are normal\b[^.]*\bfirst letters\b", re.I)
+
+
+def quoted_line_problems(puzzle):
+    """What is wrong with a message that a `fullSquares` grant quotes on an `openGrid` page, whose clues are lines. Its letters
+    are lines' first letters, in the order of the list; and where the preamble says it is read off the clues left normal
+    (NORMAL_INITIALS), in a solved puzzle it is just what the lines with no `alteration` begin with. So the message that says how many
+    squares are empty is a check on which answers were altered, too."""
+    import preamble_grants
+    if "openGrid" not in puzzle:
+        return []
+    lines, out = [item for item in puzzle.get("offGrid") or [] if not item.get("noAnswer")], []
+    firsts = [letters((item.get("clue") or {}).get("text"))[:1] for item in lines]
+    for msg in puzzle.get("messages") or []:
+        want = letters(msg["text"])
+        if msg.get("kind") != "clue" or not any(preamble_grants.quoted_message({"messages": [msg]}, g) for g in puzzle.get("preambleGrants") or []):
+            continue
+        left = iter(firsts)
+        if not all(ch in left for ch in want):
+            out.append(f"message {msg['text']!r}, which a grant rests on, is not spelt by first letters of the clues in order")
+        elif NORMAL_INITIALS.search(preamble_grants.stated(puzzle)) and all(item.get("solution") for item in lines) and want != (
+                got := "".join(ch for ch, item in zip(firsts, lines) if "alteration" not in item)):
+            out.append(f"message {msg['text']!r}, which a grant rests on, is read off the clues whose answers go in unaltered, and those begin {got}")
+    return out
+
+
 # --- preamble detection ------------------------------------------------------
 #
 # A preamble names a device when it says a letter per clue is extra, omitted,

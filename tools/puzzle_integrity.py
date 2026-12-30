@@ -219,6 +219,7 @@ import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
 import groups  # linked answers
+import hidden_messages  # a message a grant quotes
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import kept_letters  # an open grid whose lines enter some of their letters
 import leading_quote
@@ -2086,7 +2087,7 @@ def loose_faults(puzzle):
 
 
 def check_loose(puzzle, flags):
-    flags.extend(("SHAPE", puzzle.get("id"), why) for why in loose_faults(puzzle))
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in loose_faults(puzzle) + hidden_messages.quoted_line_problems(puzzle))
 
 
 def entry_letters(puzzle):
