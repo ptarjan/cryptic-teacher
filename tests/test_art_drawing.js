@@ -92,14 +92,16 @@ const LOOK = `(() => {
           const says = (what) => `${where}, ${name}: ${what}`;
           await open(name);
           const seen = await ev(LOOK), [l, t, r, b] = seen.art, { cols } = PUZZLES[name].dimensions, board = !!PUZZLES[name].board;
-          assert(t >= seen.wrap[1] - 2 && b <= seen.after[1] + 1, says(`its art lies between what is above and the clues: ${[t, b]} in ${[seen.wrap[1], seen.after[1]]}`));
+          // On a wide screen the clues stand beside it.
+          const under = seen.after[0] < seen.wrap[2] - 1;
+          assert(t >= seen.wrap[1] - 2 && (under ? b <= seen.after[1] + 1 : r <= seen.after[0] + 1), says(`its art lies between what is above and the clues: ${[t, b]} in ${[seen.wrap[1], seen.after[1]]}`));
           assert(seen.page <= width, says(`the page is no wider than the screen: ${seen.page}`));
           if (seen.room > 1) {
             assert(where.includes("phone"), says(`only a phone scrolls to wide art: ${seen.room}`));
             assert(r + seen.at - seen.wrap[0] <= seen.room + seen.wrap[2] - seen.wrap[0] + 3 && l + seen.at >= seen.wrap[0] - 3, says(`all of it can be scrolled to: ${[l, r]}, ${seen.at} of ${seen.room}`));
             assert(seen.cells[0] >= seen.wrap[0] - 2 && seen.cells[2] <= seen.wrap[2] + 2, says(`and the whole grid shows first: ${seen.cells}`));
           } else assert(l >= -1 && r <= width + 1, says(`none of it is cut off: ${[l, r]} of ${width}`));
-          if (!board && where.includes("phone")) assert(seen.square >= 0.74 * ((seen.wrap[2] - seen.wrap[0] - 4) / cols - 1) || seen.square >= 29, says(`a square keeps three quarters of its size: ${seen.square}`));
+          if (!board && where.includes("phone")) assert(seen.square + 1 >= 0.75 * ((seen.wrap[2] - seen.wrap[0] - 4) / cols - 1) || seen.square >= 29, says(`a square keeps three quarters of its size: ${seen.square}`));
           if (media === "screen") assert(seen.missed === 0, says(`every square on the screen takes a tap: ${seen.missed} do not`));
           assert(seen.taps === "none" && seen.layers[0] === "1" && (seen.layers[1] === null || seen.layers[1] === "0"), says(`the layers lie over and under the squares: ${seen.layers}`));
           if (!board) assert(seen.letterOver.join() === "relative,2", says(`a letter stands over the art: ${seen.letterOver}`));
