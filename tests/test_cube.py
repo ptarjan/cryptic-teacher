@@ -46,8 +46,9 @@ def lines(clues=None, heads=("# ACROSS", "# DOWN", "# THROUGH")):
                    for way, head in zip("ADT", heads))
 
 
-def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The squares are the layers of a cube.", look=None):
-    """(the filer's word, the puzzle or None) of a page that two readers type so; `look` the clues a closer look read."""
+def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The squares are the layers of a cube.", look=None, loose=None, shapes=None):
+    """(the filer's word, the puzzle or None) of a page that two readers type so; `look` the clues a closer look read, `loose`
+    their .loose and `shapes` the attributes two rows give of it."""
     folder = folder / str(len(list(folder.iterdir())))
     (folder / "store").mkdir(parents=True)
     patch.setattr(gl, "STORE", folder / "store")
@@ -55,7 +56,8 @@ def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The 
                "source": {"publisher": "The Listener", "retrievedFrom": "gale", "file": "", "url": "https://go.gale.com/ps/i.do?id=x"}}
     (gl.STORE / f"{PID}.json").write_text(json.dumps(reading))
     (gl.STORE / gl.LEDGER).write_text(json.dumps({"sha": "a", "file": "a.pdf", "number": 9001, "why": None}) + "\n")
-    files = {"txt": lines() if txt is None else txt, "grid": grid, "parts": parts, "note.txt": f"title: Made up\npreamble: {preamble}\n",
+    patch.setattr(typed, "seen_shapes", lambda *a: {PID: {k: [v, v] for k, v in (shapes or {}).items()}})
+    files = {**({"loose": loose} if loose else {}), "txt": lines() if txt is None else txt, "grid": grid, "parts": parts, "note.txt": f"title: Made up\npreamble: {preamble}\n",
              "numbers": "".join(f"{n} {y} {x}\n" for (y, x), n in at.items())}
     for reader in ("one", "two"):
         (folder / "typed" / reader).mkdir(parents=True)
@@ -295,6 +297,33 @@ def test_the_checks_of_a_net():
     p["numberedParts"][3]["x"] = 0
     assert cube.net_faults(p) == ["the parts of a net are not six squares of one size that fold to a cube"]
     assert any("throughBars is for" in why for why in puzzle_integrity.parts_faults({**netted(), "throughBars": ["." * 15] * 11}))
+
+
+def test_a_net_is_filed_with_its_lists_or_with_loose_lines(tmp_path, monkeypatch):
+    p, words = netted(), iter([f"{a} {b} by the road" for a in ("old", "new", "red") for b in WORDS])
+    rows = ["".join("#" if ch == "#" else "." for ch in row) for row in reconstruct_grid.grid_of(p)]
+    at = {(y, x): int(name) for y, row in enumerate(p["squareLabels"]) for x, name in enumerate(row) if name}
+    parts = "".join(f"part {q['x']} {q['y']} 3 3 {q['name']}\n" for q in p["numberedParts"]) + "paper white\nsolid net\nedges match\n"
+    page = {"txt": "", "grid": "\n".join(rows) + "\n", "at": at, "preamble": p["preamble"]}
+    told = "".join(f"# FACE {name}\n" + "".join(f"- [{light}] {next(words)}\n" for light in ("1A", "3A", "1D", "2D")) for name in "ABCDEF")
+    # with the way of each light told, each clue is its own light's
+    result, got = filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, **page)
+    assert result.startswith("passes"), result
+    assert got["solid"] == "net" and got["edgesMatch"] is True and "offGrid" not in got and len(got["clueGroups"]) == 6
+    # with the way left to the solver, the lines stand under their faces' headings and name no light
+    untold = told.replace("A]", "]").replace("D]", "]")
+    assert "starts a light each way" in filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=untold, **page)[0]
+    result, got = filed(tmp_path, monkeypatch, parts=parts + "clues loose\n", loose=untold, **page)
+    assert result.startswith("passes"), result
+    assert len(got["offGrid"]) == 24 and got["offGrid"][4]["heading"] == "FACE B" and all(e["clue"] == {"lines": []} for e in got["entries"])
+    # its black squares printed as circles, and figures to go in the rest
+    round_ = ["".join("s" if (y, x) not in at and rows[y][x] == "#" and paper == "." else paper for x, paper in enumerate(row))
+              for y, row in enumerate(p["blank"])]
+    discs = [{"circle": [q["x"] + 1.5, q["y"] + 1.5, 0.42], "fill": "black"} for q in p["numberedParts"]]
+    result, got = filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, shapes={"blank": round_, "drawn": discs, "digits": True}, **page)
+    assert result.startswith("passes") and got["digits"] is True and got["blank"][1][1] == "s" and len(got["drawn"]) == 6, result
+    # a preamble that says nothing of the edges
+    assert "does not say that meeting edges" in filed(tmp_path, monkeypatch, parts=parts + "clues listed\n", loose=told, **{**page, "preamble": "Fold it."})[0]
 
 
 def test_a_face_that_prints_one_number():

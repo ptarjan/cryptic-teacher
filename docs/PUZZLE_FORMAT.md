@@ -92,6 +92,8 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - `edgesMatch: true`: on a net, the squares either side of each edge of the folded cube hold the same, as the preamble says. Which squares those are
     is worked out from how the parts lie and never typed; one that meets a black square has no partner. A fill or a solved puzzle in which two differ is
     refused, and what the app's user types in one goes into the other.
+  - Black circles in a face (Listener 2455) are its black squares: `#` in `<id>.grid`, and three pairs of rows of `listener_shape_eye.tsv`: `blank`, whole, with `o` on
+    the white paper and `s` at each of them; `drawn`, a `{"circle": [2.5, 1.5, 0.42], "fill": "black"}` each; and `digits`, `true`, where the letters become figures.
   - Typed in `<id>.parts`: `solid layers`, `shut 2 0` for a thick side (the row and column in `<id>.grid`, from 0, of the square in front of it), `unclued 9 Down, 2 Through`
     for lights whose number has no clue, and `idle 14` for how many runs of three squares or more the page gives neither a number nor a clue; or `solid net` and
     `edges match`. The through clues are lines `T 2 the clue (5)` of `<id>.txt`, last, in the page's order, under `# THROUGH`. A closer look (`--looks`) names one by our number, `D 47 the clue (5)`.
@@ -1520,7 +1522,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd`, `blocksToAdd` and `digits` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
   is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page
   (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the
