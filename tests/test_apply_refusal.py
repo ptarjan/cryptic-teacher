@@ -140,6 +140,21 @@ check("notSound lets the answer stand", not heard("AUGURS", rejects={"15-across"
 for kept, fires in ((None, True), ({"notSound": {"15-across": "AUGURS"}}, False)):
     check(f"a solve's checks ask it, notSound given: {not fires}", fires == ("sounds like" in "".join(
         apply_solution.fill_problems(bore, {"15-across": "AUGERS"}, {"15-across": "Soothsayer's"}, kept=kept)[2])))
+# listener-1038 PERK, answered PERY: no word at all, one unchecked letter from listed ones.
+perk = {**bore, "entries": [{**bore["entries"][0], "length": 4,
+                             "clue": {"text": "Peer within sounds like Beveridge", "enumeration": "4"}}]}
+perk_cells = {(i, 0): {"a": 1, "b": 1} if i < 3 else {"a": 1} for i in range(4)}
+listed = lambda ans, cells=perk_cells, **kw: apply_solution.check_listed(perk, {"15-across": ans}, cells, **kw)
+check("an answer that is no word is refused, the listed ones named", "PERK" in "".join(listed("PERY")))
+check("a listed answer passes", not listed("PERK"))
+check("a name the other data holds passes", not listed("OHIO"))
+check("a listed word the crossings rule out does not fire", not listed(
+    "PERY", {(i, 0): {"a": 1, "b": 1} for i in range(4)}))
+rivals = listed("PERY")[0].split('"notListed": "')[1].split('"')[0]
+check("notListed as the refusal gives it lets the answer stand", not listed("PERY", rejects={"15-across": rivals}))
+for kept, fires in ((None, True), ({"notListed": {"15-across": rivals}}, False)):
+    check(f"a solve's checks ask it, notListed given: {not fires}", fires == ("no word list here has PERY" in "".join(
+        apply_solution.fill_problems(perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2])))
 # genius-163 GREY, answered GRAY: GREASY less a chemical symbol. E and S stand apart in it; As does not.
 cut_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 else {"a": 1} for i in range(4)}
 cut = lambda ans, whole="GREASY", cells=cut_cells, **kw: apply_solution.check_cut(

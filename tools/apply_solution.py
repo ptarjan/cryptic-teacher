@@ -57,6 +57,7 @@ import argparse
 import copy
 import datetime
 import functools
+import gzip
 import json
 import os
 import re
@@ -1447,6 +1448,46 @@ def check_sound(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+@functools.lru_cache(maxsize=1)
+def _known_words():
+    """What the word lists lack but the repo's other data holds, mostly names: cmudict's words, WordNet's, and the clue
+    phrases of blocks.json."""
+    data = Path(__file__).resolve().parent / "data"
+    with gzip.open(data / "cmudict.txt.gz", "rt", encoding="utf-8") as f:
+        words = {normalise(line.split("\t")[0]) for line in f if line[:1] != "#"}
+    with gzip.open(data / "wordnet.json.gz", "rt", encoding="utf-8") as f:
+        words.update(map(normalise, json.load(f)["words"]))
+    return frozenset(words | set(map(normalise, _held_readings())))
+
+
+def check_listed(puzzle, fill, cells, rejects=None, skip=()):
+    """One-word answers that may be no word at all, as problems: neither the word lists nor _known_words have it, and
+    changing one unchecked letter makes a listed word (PERY for "Peer within sounds like Beveridge", which is PERK:
+    PERKIN, a beverage, less IN). Over a sample of 2,216 puzzles it fires on 147 of 66,109 correct answers, nearly all
+    of them rare words and names.
+    `rejects`, entry id -> the listed words (the fill's "notListed"), lets such an answer stand."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer = held_letters(puzzle, fill.get(eid) or "", normalise)
+        if (eid in skip or len(answer) < 4 or len(answer) != entry["length"] or not answer.isalpha() or entry.get("group")
+                or str(entry["clue"].get("enumeration") or "").strip() != str(len(answer))):
+            continue
+        lexicon = wordplay._lexicon_words()     # cached
+        if answer in lexicon:
+            continue
+        spots = groups.cells(entry)
+        rivals = sorted(w for i, held in enumerate(answer) if len(cells.get(spots[i], ())) < 2
+                        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if c != held and (w := answer[:i] + c + answer[i + 1:]) in lexicon)
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        if set(rivals) - kept and answer not in _known_words():
+            problems.append(
+                f"{eid}: no word list here has {answer}, and {', '.join(rivals)} fits every crossing too. Reparse the clue "
+                f"for each of these: which one means the definition, with wordplay for every letter? If {answer} is a real "
+                f'word or name that does, keep it and add "notListed": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def check_cut(puzzle, fill, froms, cells, rejects=None):
     """Altered entries cut in the wrong place, as problems: the answer is its `from` less letters that do not stand
     together there, where taking out as many adjacent letters leaves another lexicon word that differs only in
@@ -1487,7 +1528,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notCut": {entry id: words}}.
+    "notCharade" | "notSound" | "notListed" | "notCut": {entry id: words}}.
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -1524,6 +1565,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
+    rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
@@ -2041,6 +2083,7 @@ def main():
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
     uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
     unsounded = {eid: v["notSound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSound")}
+    unlisted = {eid: v["notListed"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notListed")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     unread = clue_reads.filed(puzzle, fill)
@@ -2074,7 +2117,7 @@ def main():
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
-              "notSound": unsounded, "notCut": uncut},
+              "notSound": unsounded, "notListed": unlisted, "notCut": uncut},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade
