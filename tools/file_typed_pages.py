@@ -12,7 +12,7 @@
                    gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
                    beside it holds the clues that do print their light's number, and may be empty
     <id>.heads     beside a label file (--labels), Listener: the clues' labels name no light. "grid: unnumbered", "labels:
-                   printed" or "labels: none", and "7<TAB>GROUP B" for a title over the seventh clue. Every reader writes
+                   printed", "labels: none" or "labels: some" (Listener 4207), and "7<TAB>GROUP B" for a title over the seventh clue. Every reader writes
                    one, and the label file is then taken as that page's <id>.loose (lettered_lines)
     <id>.figures   what the page prints beside its grid: a code square, jigsaw pieces. It, and what else a reader may type in
                    <id>.txt and <id>.loose of how a page prints its clues (names, headings, running text, verse, italics),
@@ -189,10 +189,11 @@ def looks_marked(looks, folder, stem):
 LABELLED = re.compile(r"^(\d{1,2})-(across|down)\t[ \t]*(.*\S)\s*$")
 
 
-def label_lines(text):
+def label_lines(text, letters=True):
     """(the "A 1 clue" lines of a label file, None), or (None, why) where any line names no light or a light twice:
-    a clue is never dropped, and a direction never guessed. Lights a page names by letters come out as "A [a] clue"."""
-    if by_letter := lettered_pages.letter_lines(text):
+    a clue is never dropped, and a direction never guessed. Lights a page names by letters come out as "A [a] clue",
+    but where .heads says `letters` name none."""
+    if by_letter := letters and lettered_pages.letter_lines(text):
         return by_letter, None
     out = {}
     for line in text.splitlines():
@@ -243,7 +244,7 @@ def from_labels(folders, out):
                         files[".note.txt"] = "".join(untitled(STANDING_RULES.sub("", line), heads[1], count).rstrip() + "\n"
                                                      for line in note.read_text(encoding="utf-8").splitlines())
                 else:
-                    lines, why = label_lines(text)
+                    lines, why = label_lines(text, not any((f / f"{stem}.heads").exists() for f in readers.values()))
                     files = {".txt": lines}
                 if why:
                     refused[stem] = f"held: {name}: {why}"
@@ -6026,7 +6027,7 @@ def dotted_rows(readings, cols, rows):
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
 #: arrows drawn over the grid, labels along its edges, that it prints no entry numbers or leaves bars or black squares to the solver, a table inside its preamble, and
-#: the letters it prints in the grid's squares (`printed`); that every answer is a number (`numeric`) where neither its clues nor its
+#: the letters it prints in the grid's squares (`printed`); which bars are dashed (`dashedBars`); that every answer is a number (`numeric`) where neither its clues nor its
 #: preamble show it (source_rows.number_clues, numbers_stated); or that its rows of squares are octagons and small squares (`board`).
 #: A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which
 #: must agree (a curve of `drawn` as drawn_art.agreed says). Four are of its clues: `clueLabels` (label_clues), `italicClues` (slope_clues), `alsoClued` (add_clues) and
@@ -6040,7 +6041,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "dashedBars", "drawn", "edgeLabels", "finish", "fullSquares", "italicClues", "noNumbers", "numeric",
                              "preambleTable", "printed", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():

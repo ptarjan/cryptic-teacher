@@ -208,7 +208,8 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     }
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.
-    [["bar", S.P.bars], ["dot", S.P.dotted]].forEach(([kind, rows]) => (rows || []).forEach((row, y) => {
+    // `dashedBars` says which bars the page prints dashed.
+    [["bar", S.P.bars], ["dot", S.P.dotted], ["cut", S.P.dashedBars]].forEach(([kind, rows]) => (rows || []).forEach((row, y) => {
       [...row].forEach((ch, x) => {
         const c = S.cells[y] && S.cells[y][x], el = c ? c.el : boxes[[x, y]];
         if (!el) return;

@@ -631,6 +631,18 @@ check("a dotted line of another shape is flagged", all("4 rows of 4" in str(dott
 check("no dotted line at all is flagged", "has no line" in str(dotted_faults(*["...."] * 4)[0]))
 check("another character is refused", "does not match" in str(dotted_faults("....", "..x.", "....", "....")[1]))
 
+
+def dashed_faults(*rows, bars=("....", "..+.", "....", "....")):
+    """The faults of LISTED with those `bars` and `dashedBars` as `rows`."""
+    return pi.dashed_faults({**LISTED, "bars": list(bars), "dashedBars": list(rows)})
+
+
+check("a dashed bar is one of the bars", dashed_faults("....", "..b.", "....", "....") == [])
+check("a dashed line that is no bar is flagged", "not in `bars`" in str(dashed_faults("....", ".r..", "....", "....")))
+check("dashed bars of another shape, or none, are flagged", "4 rows of 4" in str(dashed_faults("....")) and "no bar" in str(dashed_faults(*["...."] * 4)))
+dashed = {**LISTED, "bars": ["....", "..+.", "....", "...."], "dashedBars": ["....", "..b.", "....", "...."]}
+check("the schema knows them", not [why for why in puzzle_schema.validate(puzzle_schema.order(dashed)) if "dashed" in why])
+
 edges = file_typed_pages.read_dotted("1 below, 2 right, 2 below")
 check("two agreeing readings give the dotted line",
       file_typed_pages.dotted_rows([edges, edges], 2, 2) == (["b+", ".."], None))

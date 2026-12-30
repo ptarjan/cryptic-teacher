@@ -3057,6 +3057,10 @@ def test_lettered_clues_are_loose_lines_under_the_page_s_titles():
     assert [x["label"] for x in lines] == ["A", "a", "jq"]
     _, (lines, _) = lettered("unnumbered-1\tOne\nunnumbered-2\tTwo\n", ["grid: unnumbered\nlabels: none\n"] * 2)
     assert [x["clue"]["text"] for x in lines] == ["One", "Two"] and "label" not in lines[0]
+    # one list with labels, times of day among them, and one that prints none
+    _, (lines, _) = lettered("00:01-across\tOne\nunnumbered-2\tTwo\n",
+                             ["grid: unnumbered\nlabels: some\n1\tACROSS\n2\tDEPOTS\n"] * 2)
+    assert [(x["heading"], x.get("label")) for x in lines] == [("ACROSS", "00:01"), ("DEPOTS", None)]
     # titles the readers read differently hold the page
     _, (lines, why) = lettered(text, [page, page.replace("DOWN", "UP AND DOWN")])
     assert lines is None and "differ" in why, why
@@ -3070,6 +3074,7 @@ def test_lettered_clues_need_the_page_to_print_no_numbers_and_every_label_to_be_
             (text, [page, page.replace("unnumbered", "numbered")], "may name lights"),
             (text, [page, page.replace("grid: unnumbered\n", "")], "may name lights"),
             (text, [page, page.replace("printed", "none")], "labels are said to be none"),
+            (text, [page.replace("printed", "some")] * 2, "every clue has one or none has"),
             (text, [page.replace("3\tDOWN\n", "")] * 2, "under no down title"),
             (text, [page + "9\tMORE\n"] * 2, "a title over no clue"),
             (text.replace("b-", "a-"), [page] * 2, "two clues under a-across"),

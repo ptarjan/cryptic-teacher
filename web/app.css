@@ -649,6 +649,11 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell:is(.sep-r, .bar-r) { box-shadow: 1px 0 0 var(--blockfill); }
 .cell:is(.sep-b, .bar-b) { box-shadow: 0 1px 0 var(--blockfill); }
 .cell:is(.sep-r, .bar-r):is(.sep-b, .bar-b) { box-shadow: 1px 1px 0 var(--blockfill); }
+/* A bar the page prints dashed (`dashedBars`): the gap beside it shows through, as the breaks do. */
+.cell.cut-r { border-right-style: dashed; box-shadow: none; }
+.cell.cut-b { border-bottom-style: dashed; box-shadow: none; }
+.cell.cut-r.bar-b:not(.cut-b) { box-shadow: 0 1px 0 var(--blockfill); }
+.cell.cut-b.bar-r:not(.cut-r) { box-shadow: 1px 0 0 var(--blockfill); }
 .cell.dash-r::before {
   content: ""; position: absolute; right: -4px; top: 50%; width: 7px; height: 2px;
   background: var(--blockfill); z-index: 2;

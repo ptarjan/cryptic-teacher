@@ -33,7 +33,7 @@ def letter_lines(text):
 
 #: A label file's clue whose label names no light: "A", "a-across" (a letter under an Across title), "jq", "7" or, for a
 #: clue the page prints no label by, "unnumbered-7".
-NO_LIGHT = re.compile(r"^(?:unnumbered-(?P<nth>\d{1,2})|(?P<label>[A-Za-z]{1,2}|\d{1,2})(?:-(?P<way>across|down))?)"
+NO_LIGHT = re.compile(r"^(?:unnumbered-(?P<nth>\d{1,2})|(?P<label>[A-Za-z]{1,2}|\d{1,2}(?::\d{2})?)(?:-(?P<way>across|down))?)"
                       r"\t[ \t]*(?P<clue>.*\S)\s*$")
 
 
@@ -52,7 +52,7 @@ def heads_of(path):
             return None, f"no title line: {line[:60]!r}"
     if said.get("grid") != "unnumbered":
         return None, "its grid is not said to print no numbers, so its labels may name lights"
-    if said.get("labels") not in ("printed", "none"):
+    if said.get("labels") not in ("printed", "none", "some"):
         return None, "it does not say whether the clues' labels are printed"
     return (said, titles), None
 
@@ -69,7 +69,7 @@ def lettered_lines(text, heads):
         m = NO_LIGHT.match(line)
         if not m or m["way"] and m["label"].isdigit():
             return None, f"a label that is neither a letter nor a bare number on a page with no numbers: {line[:60]!r}"
-        if (m["nth"] is None) != (said["labels"] == "printed"):
+        if said["labels"] != "some" and (m["nth"] is None) != (said["labels"] == "printed"):
             return None, f"labels are said to be {said['labels']}: {line[:60]!r}"
         if m["nth"] and int(m["nth"]) != n:
             return None, f"clue {n} is typed as unnumbered-{m['nth']}"
@@ -84,6 +84,8 @@ def lettered_lines(text, heads):
         if m["clue"][0] in "[<":
             return None, f"a clue that opens with a bracket: {line[:60]!r}"
         out.append(f"- [{m['label']}] {m['clue']}" if m["label"] else f"- {m['clue']}")
+    if said["labels"] == "some" and len({one.startswith("unnumbered-") for one in seen}) < 2:
+        return None, "labels are said to be some, and every clue has one or none has"
     if not lines or max(titles, default=0) > len(lines):
         return None, "a title over no clue" if lines else "no clue line"
     return "\n".join(out) + "\n", None

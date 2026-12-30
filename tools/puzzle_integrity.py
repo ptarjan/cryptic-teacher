@@ -2437,6 +2437,18 @@ def unruled_faults(puzzle, white):
     return out if edges else ["`unruled` leaves no line out"]
 
 
+def dashed_faults(puzzle):
+    """What is wrong with `dashedBars`, which of the page's bars it prints dashed: rows of another shape than the grid's, no bar at
+    all, or a side that has none in `bars`."""
+    rows, cols, dashed, bars = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["dashedBars"], puzzle.get("bars") or []
+    if len(dashed) != rows or any(len(row) != cols for row in dashed):
+        return [f"`dashedBars` is not {rows} rows of {cols}"]
+    at = [(x, y, side, word) for y, row in enumerate(dashed) for x, ch in enumerate(row)
+          for side, word in (("r", "right of"), ("b", "below")) if ch in (side, "+")]
+    return [f"the dashed bar {word} ({x}, {y}) is not in `bars`" for x, y, side, word in at
+            if y >= len(bars) or bars[y][x] not in (side, "+")] if at else ["`dashedBars` has no bar"]
+
+
 def added_bars_faults(puzzle):
     """What is wrong with `barsToAdd`: a preamble that speaks of no bars to add, or a `board`, which has no plain sides to draw
     them on."""
@@ -2513,6 +2525,8 @@ def check_extra_cells(puzzle, flags):
         seen.add(at)
         if "text" in m and not str(m["text"] or "").strip():
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
+    if "dashedBars" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in dashed_faults(puzzle))
     if "dotted" in puzzle:
         flags.extend(("CELLS", pid, why) for why in dotted_faults(puzzle, letters))
     if "unruled" in puzzle:

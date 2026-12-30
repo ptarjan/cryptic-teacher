@@ -1273,6 +1273,10 @@ tree.
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
   edge that is a bar is in `bars` alone, and a dotted edge lies between two white
   squares (`tools/puzzle_integrity.py` `dotted_faults`).
+- `dashedBars` is which bars of `bars` the paper prints dashed where the rest are solid (Listener 1713), in the same form. They
+  bound lights as any bar does and stay in `bars`; the key says how they are drawn, for a preamble that speaks of them
+  (`dashed_faults`). Typed as the JSON rows in `listener_shape_eye.tsv`, two readers alike. A dashed or dotted line that parts no lights is `dotted`
+  or `drawn`, and bars the solver may add are `barsToAdd`.
 - `unruled` is the lines of a grid of squares that the paper leaves out, where it rules only round blocks of squares
   (Listeners 1800, 1953), in the form of `bars`: `r` for no line on the square's right, `b` for none below, `+` for
   neither. Two white squares lie either side, and the line is no bar or dotted one. `"unruled": "crosses"` is a grid
@@ -1451,7 +1455,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `dashedBars`, `drawn`, `edgeLabels`, `finish`, `noNumbers`, `numeric` (typed `true`, where neither clues nor preamble show it: Listener 1200), `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). `drawn` that is all plain lines through whole and half squares goes by that rule. Any other art
   is typed once: the first row holds the shapes, and the next reader lays our drawing of them beside the page
   (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the

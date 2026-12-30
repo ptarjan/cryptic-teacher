@@ -34,6 +34,10 @@ main(async () => {
   check(drawn.marks === "5" && drawn.last.includes("↘\uFE0E"),
     "a black square's text is drawn in it alone, as plain type: " + drawn.last);
   check(drawn.dots === "/0" && drawn.bars === "1/", "the dotted line is drawn under its square, and is no bar");
+  // A bar printed dashed is drawn as a bar, and marked as one with breaks.
+  draw({ dashedBars: [".r.", "..."] });
+  const broken = element("grid").children.map((el) => ["bar-r", "cut-r", "cut-b"].filter((c) => el.classList.contains(c)).join("+"));
+  check(broken.join("/") === "/bar-r+cut-r////", "a dashed bar is one of the bars, with its own look: " + broken.join("/"));
   draw({ marked: [{ x: 0, y: 0, stroke: "\\" }] });
   const struck = element("grid").children, wears = (el, cls) => el.className.split(" ").includes(cls);
   check(struck[0].innerHTML.includes('x1="0" y1="0" x2="10" y2="10"') && !wears(struck[0], "marked")

@@ -387,6 +387,10 @@ def bar_lines(puzzle):
     bars = puzzle.get("bars") if "openGrid" in puzzle else None
     out = [f"PRINTED BARS {side} these squares (column,row from 0): " + " ".join(at) for side, mark in (("RIGHT OF", "r"), ("UNDER", "b"))
            if (at := [f"{x},{y}" for y, row in enumerate(bars or []) for x, ch in enumerate(row) if ch in (mark, "+")])]
+    if dashed := puzzle.get("dashedBars"):
+        said = [f"{side} " + " ".join(at) for side, mark in (("right of", "r"), ("under", "b"))
+                if (at := [f"{x},{y}" for y, row in enumerate(dashed) for x, ch in enumerate(row) if ch in (mark, "+")])]
+        out.append(f"DASHED BARS: of its bars the page prints these dashed (column,row from 0): {'; '.join(said)}.")
     if "barsToAdd" in puzzle:
         out.append("The page leaves bars out of its grid for the solver to add, as the preamble says. They are no part of a fill.")
     if "blocksToAdd" in puzzle and "openGrid" not in puzzle:
