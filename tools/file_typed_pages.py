@@ -6252,8 +6252,9 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
             named -= {None}
         elif None in named:
             named = {None}
-    # the lines of a `cyclic` page are named by the letters at the grid's edge, which open_grid.faults holds them to
-    bare = way == "cyclic" and not printed or named == {None} and (way == "string" or not printed)
+    # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
+    # its discs, typed as rows: open_grid.faults holds them to it
+    bare = way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
     if odd := sorted({*named, *printed}, key=str):
         odd = [n for n in odd if printed.get(n, 0) != 1 or n not in named]
     if not bare and (not printed or odd):
@@ -6262,6 +6263,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=()):
         return None, f"held: the number {off[0]} is printed in a black square"
     bars = [row.replace("#", ".") for row in rows]
     return {"lightPaths": "line", "openGrid": {"way": way} if way else True, "looseClues": True,
+            **({"board": {"shape": "round", "arrow": True}} if way == "dial" else {}),
             **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}),
             "squareLabels": print_labels(rows, numbers), "entries": open_grid.row_entries(rows), "offGrid": lines}, None
 

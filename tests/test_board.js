@@ -45,6 +45,11 @@ main(async () => {
   check(lines.includes(">Bull<") && lines.includes("Ram &amp; Co"), "the sectors' names stand round the rim");
   check((lines.match(/M/g) || []).length === 10, "each square is outlined once, none for the columns a wide square covers");
 
+  const lock = boardOf({ ...S.P, dimensions: { rows: 2, cols: 4 }, board: { shape: "round", arrow: true } });
+  const under = lock.square(0, 0).at;
+  check(Math.abs(under[0] - lock.width / 2) < 1e-9 && under[1] < lock.width / 2 && lock.names.length === 1
+    && lock.names[0].y < under[1], "an arrow stands over the first segment, in the middle at the top");
+
   S.P = { id: "diamond-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", board: { shape: "diamond" },
     bars: ["r..", "...", "..."], squareLabels: [["1", "", ""], ["", "", ""], ["", "", ""]],
     entries: [0, 1, 2].map((y) => light(y + 1, "across", at(0, y), 3)) };

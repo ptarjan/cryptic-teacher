@@ -1385,7 +1385,7 @@ def board_faults(puzzle):
     if puzzle.get("lightPaths") != "line" or not names:
         return ["board goes with lightPaths line and squareLabels"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
-    own = {"diamond": set(), "round": {"rings", "sectors"}}.get(board["shape"], {"columns", "bars"})
+    own = {"diamond": set(), "round": {"rings", "sectors", "arrow"}}.get(board["shape"], {"columns", "bars"})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:

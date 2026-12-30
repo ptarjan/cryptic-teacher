@@ -302,7 +302,9 @@ clues tell the square an answer starts in by number, `squareLabels` numbers ever
 reads anywhere along either string, and `squareLabels` holds the numbers printed at the string's two ends, which are no
 clue's. `{"way": "cyclic"}` (Listener 1774, 1931, 2069): each row and each column is a ring of three words, clued under the letter
 that `edgeLabels` has at its edge ("B2", or one line "B" for all three, whose `solution` is the words run together), in the
-order of the clues or, where the label says "R", in reverse. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
+order of the clues or, where the label says "R", in reverse. `{"way": "dial"}` (Listener 1556): the rows are the discs of a lock on a round
+`board` with an `arrow`, and a line's `label` is the turns that set it, a disc each from the outer one ("2L 2R 1L 2L 1R", R clockwise),
+on from the line before; a solved line reads inwards under the arrow, past the squares left empty. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902); a line's `path` then starts where the solve says, and that choice counts
@@ -1122,7 +1124,8 @@ tree.
   - `{"shape": "round", "rings": [48, 24], "sectors": ["Goat", ...]}`: row 0 is the outer ring, column 0 the first
     segment clockwise from the top, a radial light runs down (Listeners 3256, 3267). `rings`, the squares of each ring,
     is there where inner rings have fewer: a square several columns wide is held at its first column, and a radial
-    light through it lists its `cells`. `sectors` is the names printed round the rim. A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
+    light through it lists its `cells`. `sectors` is the names printed round the rim. `"arrow": true` prints an arrow outside
+    the rim over the first segment, which then stands in the middle at the top (Listener 1556). A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
   - `{"shape": "hex"}`: six-sided squares (Listener 2379). Each row stands half a square further right than the one
     above, so (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). Squares of the
     rectangle that are not on the paper are `o` in `blank`; any other square in no light is black, or holds the

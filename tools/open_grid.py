@@ -4,7 +4,8 @@ clue, and every clue is a line of `offGrid` that no entry names. `way`, where th
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints a diagram with no number, for answers that run across or down as
 their list's heading says; an `either` one's list does not say which way (Listener 3482); a `string` one joins each row on to
-the next, and each column (Listener 3042); a `cyclic` one's rows and columns are rings of words (cyclic_faults). On a `value` one
+the next, and each column (Listener 3042); a `cyclic` one's rows and columns are rings of words (cyclic_faults), and a `dial`
+one's rows are the discs of a lock (dial_faults). On a `value` one
 an answer goes in as the one letter its numbers work out to (value_letter).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
@@ -21,7 +22,7 @@ from groups import cells, off_grid
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight.
 WAYS = ("cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
-        "split", "points", "path", "cyclic")
+        "split", "points", "path", "cyclic", "dial")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points")
@@ -36,7 +37,7 @@ RUNS = ("cardinal", "straight", "stairs")
 #: an EMPTY one gives a line no start, and a `value` one lays none.
 LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic")
+EMPTY = ("plain", "either", "string", "cyclic", "dial")
 
 
 def way_of(puzzle):
@@ -154,6 +155,8 @@ def plain_faults(puzzle):
         return out
     if way == "cyclic":
         return cyclic_faults(puzzle)
+    if way == "dial":
+        return dial_faults(puzzle)
     if not all(e.get("solution") for e in entries):
         return out
     runs = lines_of(puzzle, {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))})
@@ -195,6 +198,36 @@ def cyclic_faults(puzzle):
             orders = [words[::-1]] + [[word[::-1] if back else word for word, (_, _, back) in zip(words, items)]] * (len(items) > 1)
         if not any(len(laid := "".join(order)) == len(ring) and laid in ring * 2 for order in orders):
             out.append(f"openGrid: {items[0][0]['label']} {at}: {' '.join(words)} does not go round {ring}")
+    return out
+
+
+def dial_faults(puzzle):
+    """What is wrong with a `dial` page (Listener 1556): its rows are the discs of a lock, the outer one first, and a line's
+    label is the turns that set it, a disc each ("2L 1R": the outer disc two squares anticlockwise, the next one clockwise),
+    from where the line before left them. The first line may name no turn: the discs stand as printed. In a solved puzzle
+    each line reads inwards under the arrow, past the squares left empty."""
+    board, rows, out, lines = puzzle.get("board") or {}, puzzle["dimensions"]["rows"], [], headings(puzzle)
+    if board.get("shape") != "round" or not board.get("arrow") or "rings" in board:
+        out.append("openGrid dial: the discs are a round board with an arrow, each of as many squares")
+    turned, river = [0] * rows, {}
+    discs = {e["position"]["y"]: parts(e) for e in puzzle["entries"]}
+    for k, (item, _) in enumerate(lines, 1):
+        label = item.get("label") or ""
+        turns = re.findall(r"(\d+)([LR])", label)
+        if re.sub(r"\d+[LR]", "", label).strip() if turns or k > 1 else re.search(r"\d", label):
+            out.append(f"openGrid dial: line {k}: {label!r} is not a list of turns")
+        elif len(turns) != (rows if turns or k > 1 else 0):
+            out.append(f"openGrid dial: line {k}: {len(turns)} turns for {rows} discs")
+        else:
+            turned = [at + int(n) * (1 if way == "R" else -1) for at, (n, way) in zip(turned, turns)] or turned
+            river[k] = turned
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    for k, at in river.items():
+        said = lines[k - 1][0].get("solution")
+        read = "".join(discs[y][-n % len(discs[y])] for y, n in enumerate(at))
+        if said and said != read:
+            out.append(f"openGrid: line {k}: {said} is not under the arrow, which shows {read}")
     return out
 
 

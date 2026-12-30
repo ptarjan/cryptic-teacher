@@ -340,7 +340,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic"]
+       "enum": ["cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial"]
       }
      }
     }
@@ -661,6 +661,10 @@
      "type": "array",
      "minItems": 1,
      "items": {"type": "integer", "minimum": 1}
+    },
+    "arrow": {
+     "description": "`round` only: an arrow outside the rim points down at the first segment, which stands in the middle at the top.",
+     "const": true
     },
     "sectors": {
      "description": "`round` only: the names printed round the rim, clockwise from the top, each over an equal share of it.",

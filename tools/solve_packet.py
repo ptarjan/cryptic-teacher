@@ -101,6 +101,10 @@ OPEN_WAYS = {
     "cyclic": "Each row and each column is a ring of three words that fill it, the last running on from its end to its start. "
               "The letter of a clue's label is the one at the edge of its row or column. The words stand in the order of their "
               "clues, or in reverse where the label says R. Where one line clues all three, give them run together.",
+    "dial": "The rows are the discs of a lock, the outer one first, each with its squares clockwise from the one under the arrow. "
+            "A clue's label is the turns made before it, a disc each from the outer one in (2L: two squares anticlockwise; 1R: "
+            "one clockwise), on from where the clue above left them; the first clue's discs stand as given. Each answer then "
+            "reads inwards under the arrow, past the squares left empty.",
     "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
              "square of the line's number.",
     "quadrangle": "An odd number's answer starts in its square and goes on in every other square, straight left, right, up "

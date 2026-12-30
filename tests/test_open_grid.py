@@ -200,6 +200,25 @@ def test_the_words_of_a_cyclic_line_go_round_it_from_any_square():
                                    "openGrid cyclic: B across has not its three clues, or one line for them all"]
 
 
+def test_a_line_of_a_dial_reads_under_the_arrow_once_its_discs_are_turned():
+    def line(label, answer, **more):
+        return {**more, "label": label, "clue": {"text": "x"}, "solution": answer}
+    p = {"dimensions": {"cols": 4, "rows": 3}, "lightPaths": "line", "openGrid": {"way": "dial"}, "looseClues": True,
+         "board": {"shape": "round", "arrow": True}, "squareLabels": [[""] * 4] * 3, "entries": [
+             {**e, "solution": row.replace("/", ""), "split": row}
+             for e, row in zip(open_grid.row_entries(["...."] * 3), ("C/D/O/B", "A/O//U", "T/N/E/G"))],
+         "offGrid": [line("Already set", "CAT"), line("1R 1R 1R", "BUG"), line("2L 2L 2L", "DON"), line("5L 1L 1R", "OT")]}
+    assert open_grid.faults(p) == [] == puzzle_integrity.board_faults(p)
+    p["offGrid"][1]["label"] = "1L 1R 1R"
+    assert open_grid.faults(p)[0] == "openGrid: line 2: BUG is not under the arrow, which shows DUG"
+    p["offGrid"][1]["label"] = "1R 1R"
+    assert open_grid.faults(p) == ["openGrid dial: line 2: 2 turns for 3 discs"]
+    p["offGrid"][1]["label"] = "one right"
+    assert open_grid.faults({**p, "board": {"shape": "round"}}) == [
+        "openGrid dial: the discs are a round board with an arrow, each of as many squares",
+        "openGrid dial: line 2: 'one right' is not a list of turns"]
+
+
 def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
     p = {**blank("either", "GAS", "SE"), "fullSquares": [], "preamble": "Leave some squares empty",
          "preambleGrants": [{"grants": ["fullSquares"], "words": "Leave some squares empty"}]}

@@ -12,20 +12,22 @@ import { esc } from "./text.js";
   // it `has`, and one whose bars are pairs of squares gives each `bar` as a line.
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
-  // than the outer one (`rings`) has squares several columns wide, each held at its first column.
-  function round({ cols, rows }, { rings, sectors = [] }) {
+  // than the outer one (`rings`) has squares several columns wide, each held at its first column. Under an `arrow`
+  // the first segment stands in the middle at the top.
+  function round({ cols, rows }, { rings, sectors = [], arrow }) {
     const turn = 2 * Math.PI / cols;
+    const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
     // The hole in the middle is as big as the narrowest square needs.
     const hole = Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
-    const mid = hole + rows + (sectors.length ? NAME_ROOM : EDGE);
+    const mid = hole + rows + (sectors.length || arrow ? NAME_ROOM : EDGE);
     const point = (r, a) => [mid + r * Math.sin(a), mid - r * Math.cos(a)];
     const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => point(r, a + (b - a) * i / n));
     const first = (x, y) => x - x % wide[y];
     return {
       width: 2 * mid,
       square(x, y) {
-        const out = hole + rows - y, a = x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
+        const out = hole + rows - y, a = from + x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
         const across = (out - 0.5) * (b - a);
         return {
           sides: { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
@@ -44,7 +46,7 @@ import { esc } from "./text.js";
       names: sectors.map((text, i) => {
         const a = (i + 0.5) / sectors.length * 360, [x, y] = point(hole + rows + NAME_ROOM / 2, a * Math.PI / 180);
         return { text, x, y, turned: a > 90 && a < 270 ? a - 180 : a };
-      }),
+      }).concat(arrow ? [{ text: "\u2193", x: mid, y: NAME_ROOM / 2, turned: 0 }] : []),
     };
   }
   const MIN_WIDTH = 0.7;
