@@ -1389,6 +1389,12 @@ def on_times_page(reading):
     return (reading.get("date") or "") > gl.LAST_ISSUE.isoformat()
 
 
+def uncounted_blocked(reading):
+    """Whether two readers typed the clue list (`typed`) and no clue of it has a printed count: a Listener of sums, whose
+    grid may be blocked (No 3447). The quick crossword beside it prints a count on every clue, so its list is not this one."""
+    return reading.get("typed") is True and not any(c.get("enumeration") for c in reading["clues"].values())
+
+
 def outside(rows):
     """The cells of `rows` that lie off a shaped grid (No 3770, a map in a frame): black ones joined side by side to the
     edge in an area that holds a square of four. A blocked crossword prints no four blacks in a square."""
@@ -1444,7 +1450,7 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
             reading.get("verdict", {}).get("seePages"))
         return None, verdict, None
     others = []
-    if on_times_page(reading):
+    if on_times_page(reading) and not uncounted_blocked(reading):
         # The Listener's grid there is barred; a blocked one is the quick crossword's, whose list the reader may have
         # taken for the Listener's (No 3671): the two agree, and would file under the Listener's number.
         # A told grid's runs left unnumbered are shut in the fitted rows, so their cells look unlit: the page's rows.

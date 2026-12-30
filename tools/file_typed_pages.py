@@ -280,7 +280,17 @@ def same_words(a, b):
 
     def split(text, sep):
         return [w for w in map(clue_words, re.split(sep, str(text or ""))) if w]
-    return any(split(a, sep) == split(b, sep) for sep in (r"[\W_]+", r"(?:[^\w\-\u2010-\u2015]|_)+"))
+    return (any(split(a, sep) == split(b, sep) for sep in (r"[\W_]+", r"(?:[^\w\-\u2010-\u2015]|_)+"))
+            or bool(formula(a)) and formula(a) == formula(b))
+
+
+def formula(text):
+    """`text` with no spaces where it is a formula and no words, else "": No 1651 prints "\u03d5\u2081 N", which a reader may set
+    as "\u03d5\u2081N". Its signs and its small figures are all kept, and the two shapes of phi are one letter."""
+    text = str(text or "")
+    if re.search(r"[^\W\d_\u00b2\u00b3\u00b9\u2070-\u2089]{3}", text) or not re.search(r"[+\-\u2212\u00d7\u00f7/=()\u221a\u2080-\u2089]", text):
+        return ""
+    return re.sub(r"\s+", "", text).replace("\u03d5", "\u03c6")
 
 
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
@@ -1317,7 +1327,8 @@ def outline_unheld(rows, blank=None):
     if blank and len(blank) == len(rows):
         rows = ["".join("." if b in "os" else c for c, b in zip(row, off, strict=True)) for row, off in zip(rows, blank)]
     sides = {"top": rows[0], "bottom": rows[-1], "left": "".join(r[0] for r in rows), "right": "".join(r[-1] for r in rows)}
-    if short := [name for name, side in sides.items() if 2 * side.count("#") > len(side)]:
+    # squares outside an outline lie in runs: an edge whose every "#" stands alone between squares is a blocked grid's (No 1651)
+    if short := [name for name, side in sides.items() if 2 * side.count("#") > len(side) and "##" in side]:
         return (f"held: outline: most of the grid's {' and '.join(short)} edge is outside the print's outline, "
                 "and a puzzle is a rectangle")
     return None
@@ -4666,7 +4677,9 @@ def loose_notice(text):
     told = False
     for sentence in boilerplate._sentences(text):
         own = told and AWARDS.search(sentence) and not re.search(r"closing\s*date|marked", sentence, re.IGNORECASE)
-        if gale_preamble.NOT_PREAMBLE.search(sentence) and not own:
+        # the notice prints its Editor with a capital: an editor with none is one the preamble's own story tells of (No 1080)
+        named = [m.group() for m in gale_preamble.NOT_PREAMBLE.finditer(sentence)]
+        if any(word != "editor" for word in named) and not own:
             return True
         told = told or bool(PUZZLE_TALK.search(sentence)) and not AWARDS.search(sentence)
     return False
