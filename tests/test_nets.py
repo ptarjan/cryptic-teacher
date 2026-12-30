@@ -22,6 +22,7 @@ import puzzle_integrity as pi
 import puzzle_io
 import puzzle_schema
 import ring_lights
+import solve_packet
 import tiles
 import typed_boards
 
@@ -238,6 +239,13 @@ refuses("a clue on a page with none", "circles", "has a clue", lambda p: p["entr
 refuses("no clue and no preamble", "circles", "no preamble says", lambda p: p.pop("preamble"))
 refuses("lines on a page with none", "circles", "clue lines", lambda p: p.update(offGrid=[{"clue": {"text": "Words"}}]))
 refuses("a page of blank clues that does not say so", "circles", "clues are blank", lambda p: p.pop("noClueList"))
+
+# ---------- what a solver is told
+said = {name: "\n".join(solve_packet.board_lines(p)) for name, p in filed.items()}
+check("the packet says what the rows of each figure are", all(solve_packet.FIGURES[name] in said[name] for name in solve_packet.FIGURES))
+check("and which way a light goes round, and that a page has no clue", "clockwise, from a square" in said["pentagon"] and "or anticlockwise" in said["diamonds"]
+      and "in the middle" in said["diamonds"] and all("PRINTS NO CLUE" in said[name] for name in ("circles", "one ring")))
+check("and that a line has an answer for each of its lights", "goes in each of" in "\n".join(solve_packet.line_lines(filed["diamonds"])))
 
 # ---------- the fill turns the rings
 puzzle = copy.deepcopy(filed["pentagon"])

@@ -383,7 +383,7 @@ def line_lines(puzzle):
                       f"each in a light of its own" if item.get("alsoAnswers") else "")
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
-                   + (f" -- goes in one of {', '.join(item['among'])}" if item.get("among") else "")
+                   + (f" -- goes in {'each' if item.get('answers', 1) == len(item['among']) > 1 else 'one'} of {', '.join(item['among'])}" if item.get("among") else "")
                    + (f" -- its {len(item['lights'])} answers go, in this order, at "
                       f"{'; '.join(' then '.join(answer) for answer in item['lights'])} (the page says so: name no \"line\")"
                       if item.get("lights") else f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
@@ -411,12 +411,41 @@ def bar_lines(puzzle):
     return [*out, ""] if out else []
 
 
+#: What the rows and columns are on the figures of tools/nets.py.
+FIGURES = {
+    "diamonds": "THE GRID IS SQUARES WITH A DIAMOND IN EACH: three columns by three rows to a square, the diamond at its middle and a triangle in "
+                "each corner.",
+    "isometric": "THE GRID IS A SOLID seen from above its south-west corner, its three sides one under the other in the rows: the south "
+                 "side from the west, the west side from the north, and the plan with north at the top.",
+    "shield": "THE GRID IS A SHIELD: under its rows of squares the columns bend and end on the middle line, whose cells are in the middle column.",
+    "dome": "THE GRID IS A DOME OVER A BODY OF SQUARES: the first rows are its rings from the outer one in, a column a radius from the left, then "
+            "a row of the spaces in its middle, and then the body.",
+    "circles": "THE GRID IS CIRCLES JOINED BY LINES: row 0 is the one in the middle, and each row under it a layer about it, clockwise from the top.",
+}
+
+
+def figure_board_lines(puzzle):
+    """What a solver is told of a `tiles` board that is a figure, of lights that close on themselves, and of a page with no clue."""
+    out = [FIGURES[net]] if (net := (puzzle.get("board") or {}).get("net")) in FIGURES else []
+    if (puzzle.get("startHidden") or True) is not True and puzzle["startHidden"].get("squares") == "light":
+        rule = puzzle["startHidden"]
+        out.append("LIGHTS THAT GO ROUND: where a light's squares close on themselves its answer is read round them, clockwise"
+                   + ("" if rule.get("way") == "clockwise" else " or anticlockwise") + ", from a square the page does not tell"
+                   + (", and one in the middle holds a letter of it" if "centre" in rule else "")
+                   + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
+                     "Give the answer as it is read; where each starts is worked out from the whole fill.")
+    if puzzle.get("noClueList"):
+        out.append("THE PAGE PRINTS NO CLUE: the preamble says what every light holds. A light that goes round (\"k-unclued\") is given clockwise "
+                   "from its first square, whichever way it reads.")
+    return [*out, ""] if out else []
+
+
 def board_lines(puzzle):
     """How the rows and lights of a `round` board lie on the page, which the lights below do not say, and how a fill gives an
     answer that runs the other way."""
     board = puzzle.get("board") or {}
     if board.get("shape") != "round" or "openGrid" in puzzle:
-        return []
+        return figure_board_lines(puzzle)
     out = ["THE GRID IS ROUND: a row is a ring, row 0 the outer one, and a column a segment, clockwise from the top. Each light below "
            "is given one way whatever its answer does: a down light from the outside in, an across one clockwise. Where the "
            "preamble has an answer entered the other way, give its light the letters as they then stand, and the word clued as "
@@ -426,7 +455,7 @@ def board_lines(puzzle):
                    '"line" says which number stands over it.')
     if dots := [f"{x:g},{y:g}" for line in puzzle.get("drawn") or [] if len(line.get("points") or ()) == 1 for x, y in line["points"]]:
         out.append("DOTS the page prints (segments clockwise from the top, rings in from the outer edge of row 0): " + " ".join(dots))
-    return [*out, ""]
+    return [*out, "", *figure_board_lines(puzzle)]
 
 
 def marked_lines(puzzle):
@@ -585,7 +614,7 @@ def packet(puzzle):
                     key=lambda e: (e["direction"], e["number"])):
         named = e["clue"].get("lines")
         words = e["clue"].get("text", "") if named is None else \
-            f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
+            f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]" if not puzzle.get("noClueList") else "[no clue: see the preamble]"
         printed_name = f" [printed {e['label']}]" if e.get("label") not in (None, label(e), str(e["number"])) else ""
         lines.append(f"{entry_id(e)}  {label(e)}{printed_name} ({e['length']}) {words}")
         if said := shared_link(puzzle, e):
