@@ -39,13 +39,14 @@ room for whole trees, and a quiet 4.3 GB each would fill its disk.
 """
 import contextlib
 import os
-import re
 import shutil
 import stat
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+import gitio
 
 SHARED = "puzzles"
 #: In a tree's git dir: its mtime is when its files were last linked. Without it a refresh is due at once.
@@ -250,26 +251,12 @@ def fill(main, tree):
     return count
 
 
-#: One entry of `git ls-files -z -s --debug`, whose layout git does not promise:
-#: nothing matches another one, and then nothing is linked.
-ENTRY = re.compile(rb"(100\d{3}) ([0-9a-f]+) 0\t([^\0]+)\0  ctime: \d+:\d+\n  mtime: (\d+):(\d+)\n"
-                   rb"  dev: \d+\tino: (\d+)\n  uid: \d+\tgid: \d+\n  size: (\d+)\tflags: [0-9a-f]+\n")
-
-
-def index_entries(tree, *paths):
-    """(mode, blob, name, mtime ns, inode, size), the first three as bytes, of each file the index of `tree`
-    holds under `paths`: the index alone is read, no file is stat'ed."""
-    for m in ENTRY.finditer(git(tree, "ls-files", "-z", "-s", "--debug", "--", *paths)):
-        mode, blob, name, sec, ns, ino, size = m.groups()
-        yield mode, blob, name, int(sec) * 10 ** 9 + int(ns), int(ino), int(size)
-
-
 def settled(tree, names):
     """{path: (mode, blob, mtime ns, inode, size)} of the checkout's puzzles
     in `names` as git last found them, without those as new as the index itself."""
     index = os.stat(git_path(tree, "--git-path", "index")).st_mtime_ns
     out = {}
-    for mode, blob, name, at, ino, size in index_entries(tree, SHARED):
+    for mode, blob, name, at, ino, size in gitio.index_entries(git(tree, "ls-files", "-z", "-s", "--debug", "--", SHARED)):
         if at < index and (name := os.fsdecode(name)) in names:
             out[name] = (mode, blob, at, ino, size)
     return out

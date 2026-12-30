@@ -12,12 +12,27 @@ import functools
 import io
 import itertools
 import os
+import re
 import struct
 import subprocess
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+#: One entry of `git ls-files -z -s --debug`, whose layout git does not promise:
+#: nothing matches another one, and then nothing is linked.
+ENTRY = re.compile(rb"(100\d{3}) ([0-9a-f]+) 0\t([^\0]+)\0  ctime: \d+:\d+\n  mtime: (\d+):(\d+)\n"
+                   rb"  dev: \d+\tino: (\d+)\n  uid: \d+\tgid: \d+\n  size: (\d+)\tflags: [0-9a-f]+\n")
+
+
+def index_entries(listing):
+    """(mode, blob, name, mtime ns, inode, size), the first three as bytes, of each entry of `listing`, the
+    bytes of `git ls-files -z -s --debug`."""
+    for m in ENTRY.finditer(listing):
+        mode, blob, name, sec, ns, ino, size = m.groups()
+        yield mode, blob, name, int(sec) * 10 ** 9 + int(ns), int(ino), int(size)
 
 
 def run(*args, repo=None, **how):

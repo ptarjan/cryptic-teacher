@@ -45,7 +45,7 @@ from pathlib import Path
 
 import budget
 import code_reach
-import link_tree
+import gitio
 import parallel
 import puzzle_paths
 import unit_more
@@ -222,15 +222,17 @@ def vouched(paths):
     listed = {}
     try:
         # An entry as new as the index may have been rewritten within the same tick: not vouched for.
-        index = os.stat(link_tree.git_path(root, "--git-path", "index")).st_mtime_ns
-        for _, blob, name, mtime, _, size in link_tree.index_entries(root, os.path.commonpath(list(want))):
+        index = os.stat(Path(root, gitio.out("rev-parse", "--git-path", "index", repo=root).strip())).st_mtime_ns
+        listing = gitio.out("ls-files", "-z", "-s", "--debug", "--", os.path.commonpath(list(want)), repo=root,
+                            text=False)
+        for _, blob, name, mtime, _, size in gitio.index_entries(listing):
             name = os.fsdecode(name)
             if (p := want.get(name)) is None or mtime >= index:
                 continue
             sig = _sig(p)
             if sig and sig[0] == mtime and sig[1] & 0xFFFFFFFF == size:
                 listed[name] = blob.decode()
-    except (OSError, link_tree.CannotLink):
+    except (OSError, subprocess.CalledProcessError):
         return None
     return listed
 
