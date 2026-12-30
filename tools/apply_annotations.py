@@ -595,6 +595,35 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     return None
 
 
+def land_proven(puzzle, hints, committed, relisted, mended):
+    """Land each of `hints` ({entry id: the run's hint}) once more, on the light whose answer it has just proved
+    (apply_solution.file_proven); why one is refused. The first landing had no answer to mend or judge the tree by, though
+    the validator has one: the run's first check failed on a shape its second, made on the answered file, had mended, and
+    home, which lands the same hints on the blank light, refused what the run had seen pass (mephisto-149 7-down, 12-30)."""
+    import annotation
+    errors = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        if eid not in hints:
+            continue
+        was = committed.get(eid) or {}
+        new = landed(hints[eid], entry, puzzle["entries"], eid, errors, puzzle, mended)
+        if new is None:
+            continue
+        read = annotation.as_read(entry, puzzle, new)
+        keep_spelling(new, read, was)
+        new, moved, why = cut_letter_gate(new, read if groups.shares_light(entry) else entry, puzzle["entries"], puzzle, was,
+                                          relisted.get(eid))
+        if moved:
+            mended.setdefault("cutLetters", []).append(f"{eid} ({', '.join(moved)})")
+        if why:
+            errors.append(f"{eid}: {why}")
+            continue
+        entry["annotation"] = new
+        move_alteration(entry)
+    return errors
+
+
 def cut_letter_gate(new, entry, entries, puzzle, was=None, relisted=None):
     """(`new`, what was mended, why it is refused or None): validate_cut_letters on a new tree, one that
     differs from the annotation `was` on file or answers a shape re-annotation row. Anagram fodder is left
@@ -1100,6 +1129,10 @@ def apply(path, annotations, by=None, only=None, partial=False):
     stamped = see_clue.stamp(puzzle)
     # A light the cold solve left blank for a mid-clue definition is answered once its hint proves the answer.
     proven = apply_solution.file_proven(puzzle)
+    hints = {k: annotations[k] for k in proven if isinstance(annotations.get(k), dict)}
+    if why := land_proven(puzzle, hints, committed, relisted, mended):
+        raise SystemExit(f"apply_annotations: {path.name}: refused to write — fix these in the _ann "
+                         f"file:\n" + "\n".join(f"  {e}" for e in why))
     try:
         write_puzzle_file(path, puzzle)
     except puzzle_integrity.RefusedWrite as err:

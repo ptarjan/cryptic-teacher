@@ -21,6 +21,7 @@ import apply_solution as S
 import puzzle_io
 import puzzle_paths
 import shape_queue
+import wordplay
 from _check import indented as check, fails
 
 
@@ -129,5 +130,33 @@ check("landing the hint files the answer in the same write",
       light.get("solution") == "ERIC" and "partial" not in written["solutions"])
 check("the filed light's hint still proves it, its spelling now derived",
       "spelling" not in light["annotation"] and S.hint_proves(written, "22-across", "ERIC", "him"))
+
+# A hint is mended with the answer it proves (mephisto-149 7-down, [One]A + ana<scrambled>([minute]MIN + [piece])): landed on
+# the blank light it kept its first piece inside the anagram, which the validator refused, and a second check of the same
+# hints, on the answered file, mended it and passed.
+light = next(e for e in held["entries"] if S.entry_id(e) == "22-across")
+light["clue"]["text"] = "Energy I Cr scrambled for him"
+SHAPED = {"def": "him", "wp": "ana<scrambled>([Energy]E + [I Cr])", "answer": "ERIC",
+          "notes": {"him": HINT["definitions"][0]["note"], "scrambled": "scrambled means jumbled, so the letters are mixed",
+                    "Energy": "E is the symbol for energy in physics"},
+          "explanation": {**HINT["explanation"], "walkthrough": "'him' is the whole definition."},
+          "features": {"aptDefinition": False, "misdirectedWord": "scrambled"}}
+
+
+def land(wp):
+    A.apply(path, {"22-across": {**copy.deepcopy(SHAPED), "wp": wp}}, by="claude-opus-5-5", only=["22-across"])
+    return path.read_text(encoding="utf-8")
+
+
+def tree(text):
+    return wordplay.render(next(e for e in json.loads(text)["entries"] if S.entry_id(e) == "22-across")["annotation"]["wordplay"])
+
+
+path.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+first = land(SHAPED["wp"])
+check("a hint that proves its light's answer is mended with it", tree(first) == "[Energy]E + ana<scrambled>([I Cr])")
+check("so a second check of the same hint changes nothing", land(SHAPED["wp"]) == first)
+path.write_text(json.dumps(held, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+check("a hint already in shape lands as written", tree(land("[Energy]E + ana<scrambled>([I Cr])")) == "[Energy]E + ana<scrambled>([I Cr])")
 
 sys.exit(1 if fails else 0)
