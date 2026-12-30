@@ -13,6 +13,16 @@
    "words": "Each clue is actually two clues side by side"
   }
  ],
+ "messages": [
+  {
+   "text": "YOU MAY NEED TO CONSIDER THE OTHER CLUES INSTEAD",
+   "kind": [
+    "added",
+    "spare"
+   ],
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -45,6 +55,9 @@
   "date": "2026-12-29",
   "check": "40 entries, 88 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -86,7 +99,45 @@
     "text": "\"Hello Sailor!\" — Captain RN in variety entertainment",
     "enumeration": "4"
    },
-   "solution": "AHAB"
+   "solution": "AHAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hello",
+       "at": 1,
+       "gives": "AH",
+       "note": "Hello can be a cry of surprise on noticing something, as ah is"
+      },
+      {
+       "words": "Sailor",
+       "at": 7,
+       "gives": "AB",
+       "note": "an AB is an able-bodied seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Royal Navy captain camps up a sailor's greeting in a variety show.",
+     "walkthrough": "The clue to use stops at 'Captain', a famous fictional one; the naval 'RN' starts the clue to another word, and that second clue is short of a U.",
+     "definitionFit": "He commands the whaler Pequod in Herman Melville's novel Moby-Dick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hello"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "U"
+    }
+   }
   },
   {
    "number": 11,
@@ -100,7 +151,71 @@
     "text": "Grass in sack returned before prisoner's run in — one conditionally released a part within confines of Pentonville",
     "enumeration": "7"
    },
-   "solution": "PAROLEE"
+   "solution": "PAROLEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one conditionally released",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 84,
+       "note": "within means inside, so one piece is held by another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "confines of",
+         "at": 91,
+         "note": "confines are the outer limits, so only the letters at the edges count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Pentonville",
+         "at": 103
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 77
+        },
+        {
+         "words": "part",
+         "at": 79,
+         "gives": "ROLE",
+         "note": "an actor's part is a role"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner on conditional release is mixed up with smuggled grass inside a London jail.",
+     "walkthrough": "The clue to use starts at 'one'. Pentonville is a London prison, there only for its spelling. The first clue, to another word, is short of an M.",
+     "definitionFit": "A prisoner let out early on condition of good behaviour is on parole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "M"
+    }
+   }
   },
   {
    "number": 12,
@@ -114,7 +229,73 @@
     "text": "Part of vault that is empty ruin with the Parisian ringing, ringing — stem Quasimodo finally",
     "enumeration": "6"
    },
-   "solution": "LIERNE"
+   "solution": "LIERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of vault",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "ringing",
+       "at": 51,
+       "note": "ringing can mean encircling, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Parisian",
+       "at": 38,
+       "gives": "LE",
+       "note": "the French word for 'the', as a Parisian would say it, is le"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "that is",
+         "at": 14,
+         "gives": "IE",
+         "note": "i.e., short for id est, means that is"
+        },
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "empty",
+           "at": 22,
+           "note": "empty means with nothing inside, so only the outer letters stay"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ruin",
+           "at": 28
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a ruined Parisian vault echoes to bells until Quasimodo finally stops them.",
+     "walkthrough": "The clue to use stops at the first 'ringing', which has nothing to do with bells. The second clue, to another word, is short of an A.",
+     "definitionFit": "In Gothic vaulting it is a short rib that links the main ribs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ringing"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "A"
+    }
+   }
   },
   {
    "number": 13,
@@ -142,7 +323,52 @@
     "text": "What may appear in bloom in Algeria by middle of May, long due, though, after two quarters",
     "enumeration": "4"
    },
-   "solution": "SEIF"
+   "solution": "SEIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long due",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 72,
+       "note": "after says this piece follows the next one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two quarters",
+       "at": 78,
+       "gives": "SE",
+       "note": "quarters are compass points, here south and east"
+      },
+      {
+       "words": "though",
+       "at": 64,
+       "gives": "IF",
+       "note": "if can mean though, as in 'a pleasant if chilly day'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Algerian bloom expected in mid-May turns up two quarters late.",
+     "walkthrough": "An N has dropped out of 'due': restore it and you want something long made of sand. The clue to use starts at 'long'.",
+     "definitionFit": "Once mended the phrase is 'long dune': a ridge of desert sand stretched out by the wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "N"
+    }
+   }
   },
   {
    "number": 16,
@@ -170,7 +396,56 @@
     "text": "Do central quartet of canaries — serin, maybe — perhaps troll, eg, or trill?",
     "enumeration": "4"
    },
-   "solution": "RAIN"
+   "solution": "RAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "serin, maybe",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Do",
+       "at": 0,
+       "note": "to do can be to cook or doctor something, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "central quartet of",
+         "at": 3,
+         "note": "a central quartet is the four in the middle, so take the middle four letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "canaries",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four singing canaries and a finch may be joined by a warbling troll.",
+     "walkthrough": "The bird 'serin' has lost an E: 'serein' is a fine shower that falls from a clear sky after sunset. The second clue starts at 'perhaps' and leads to another word.",
+     "definitionFit": "Restored to 'serein', the definition names one fine tropical kind of drizzle, hence 'maybe'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serin"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
+   }
   },
   {
    "number": 20,
@@ -212,7 +487,45 @@
     "text": "Covered $100 by bank, British one (in Edinburgh?)",
     "enumeration": "4"
    },
-   "solution": "CLAD"
+   "solution": "CLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "$100",
+       "at": 8,
+       "gives": "C",
+       "note": "a C, or C-note, is a hundred dollars in American slang"
+      },
+      {
+       "words": "by",
+       "at": 13,
+       "gives": "LAD",
+       "note": "with its missing O put back this reads 'boy', a lad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank, perhaps a British one in Edinburgh, underwrites a hundred dollars.",
+     "walkthrough": "The clue to use stops at 'by', which has lost its O. The second clue starts at 'bank' and leads to another word.",
+     "definitionFit": "Someone wearing clothes is covered, as is a wall faced with stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Covered"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "O"
+    }
+   }
   },
   {
    "number": 26,
@@ -240,7 +553,58 @@
     "text": "Class one hundred and fifty one — bat won after seventy, century and duck",
     "enumeration": "4"
    },
-   "solution": "SCOW"
+   "solution": "SCOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bat",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 42,
+       "note": "after says this piece follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seventy, century",
+       "at": 48,
+       "gives": "SC",
+       "note": "S is a medieval Roman numeral for 70, listed in Chambers, and C is the usual one for a hundred"
+      },
+      {
+       "words": "duck",
+       "at": 69,
+       "gives": "O",
+       "note": "a duck is a cricketer's score of nought, written O"
+      },
+      {
+       "words": "won",
+       "at": 38,
+       "gives": "W",
+       "note": "W is the abbreviation for won in sports tables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classy cricketer makes 151, then wins after scores of seventy, a hundred and nought.",
+     "walkthrough": "It looks like cricket scoring, but 'bat' has lost its O: put it back for something that floats. The clue to use starts at 'bat'.",
+     "definitionFit": "With the lost letter restored the definition is 'boat': this is a flat-bottomed one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bat"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "O"
+    }
+   }
   },
   {
    "number": 31,
@@ -254,7 +618,49 @@
     "text": "Fiddler will see company minstrels in second company dance",
     "enumeration": "6"
    },
-   "solution": "SCOPAS"
+   "solution": "SCOPAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "minstrels",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "second",
+       "at": 38,
+       "gives": "S"
+      },
+      {
+       "words": "company",
+       "at": 45,
+       "gives": "CO"
+      },
+      {
+       "words": "dance",
+       "at": 53,
+       "gives": "PAS",
+       "note": "a pas is a dance or step in ballet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fiddler plans to meet a troupe of minstrels at another company's ball.",
+     "walkthrough": "The clue to use starts at 'minstrels'. The first clue, to another word, is short of an N.",
+     "definitionFit": "It is a plural of scop, the Old English name for a bard who sang or recited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "N"
+    }
+   }
   },
   {
    "number": 32,
@@ -282,7 +688,63 @@
     "text": "Scene of operations that were initially cancelled, altering special spaces for old lungs, maybe",
     "enumeration": "7"
    },
-   "solution": "THEATRE"
+   "solution": "THEATRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of operations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altering",
+       "at": 51,
+       "note": "altering means changing, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 20
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "initially cancelled",
+         "at": 30,
+         "note": "initially cancelled means the initial is struck out, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "were",
+         "at": 25
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planned surgery is called off so that a hospital can refit rooms for worn-out lungs.",
+     "walkthrough": "The clue to use stops at 'altering', and the scene can be surgical or military. The second clue, to another word, is short of an I.",
+     "definitionFit": "Surgeons work in one, and a region where a war is fought is another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "operations"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "I"
+    }
+   }
   },
   {
    "number": 34,
@@ -310,7 +772,44 @@
     "text": "Some stars present Mobil Pacific money, returning bauble for island monument",
     "enumeration": "7"
    },
-   "solution": "SERPENT"
+   "solution": "SERPENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mobil",
+       "at": 19,
+       "note": "with its missing E put back this reads 'mobile', so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "present",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Celebrities hand over oil money from the Pacific and get back a trinket for an island memorial.",
+     "walkthrough": "The oil company Mobil is a word that has lost its E. The clue to use stops there; the second starts at 'Pacific' and leads to another word.",
+     "definitionFit": "The constellation Serpens is also known by this English name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stars"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
+   }
   },
   {
    "number": 36,
@@ -338,7 +837,45 @@
     "text": "One in Rio harbour stops, salutes sloppily and pitches quaintly",
     "enumeration": "7"
    },
-   "solution": "TALUSES"
+   "solution": "TALUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pitches quaintly",
+      "at": 47,
+      "note": "pitches are slopes here, and 'quaintly' warns that the form is unusual"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sloppily",
+       "at": 34,
+       "note": "sloppily means in a messy way, so the letters are left untidy"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salutes",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harbour resident in Rio stops, gives a slovenly salute and flings something in an old-fashioned way.",
+     "walkthrough": "The pitches are slopes, not throws, and 'quaintly' marks an uncommon plural. The clue to use starts at 'salutes'; the first clue, to another word, is short of a T.",
+     "definitionFit": "A talus is the sloping part of a fortification, and this is an unusual way to make several."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pitches"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "T"
+    }
+   }
   },
   {
    "number": 2,
@@ -366,7 +903,63 @@
     "text": "Pause after breakdown, rescue not completed, AA shower possibly quit London area",
     "enumeration": "7"
    },
-   "solution": "CAESURA"
+   "solution": "CAESURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "breakdown",
+       "at": 12,
+       "note": "a breakdown is a falling to pieces, so the letters come apart and are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not completed",
+         "at": 30,
+         "note": "not completed means the end is missing, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rescue",
+         "at": 23
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "AA",
+       "at": 45
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranded motorist waits in the rain while the AA patrol abandons the job and leaves London.",
+     "walkthrough": "The AA is a British motoring organisation that repairs stranded cars. The clue to use stops there; the second clue, to another word, is short of an E.",
+     "definitionFit": "It is the break in the middle of a line of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breakdown"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
+   }
   },
   {
    "number": 4,
@@ -408,7 +1001,50 @@
     "text": "Black Rhodesian writer wishing happiness to ashen, good and ill, African men",
     "enumeration": "8"
    },
-   "solution": "GRISEOUS"
+   "solution": "GRISEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ashen",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 51,
+       "gives": "G"
+      },
+      {
+       "words": "ill",
+       "at": 60,
+       "gives": "RISE",
+       "note": "with its missing H put back this reads 'hill', and a rise is a small hill"
+      },
+      {
+       "words": "African men",
+       "at": 65,
+       "gives": "OUS",
+       "note": "ou is a South African word for a man, here in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Rhodesian novelist sends good wishes to pale African men, whether well or sick.",
+     "walkthrough": "'Ill' is a hill that has lost its H. The clue to use starts at 'ashen', and the first clue leads to another word.",
+     "definitionFit": "Both words describe something pale grey in colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ill"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "H"
+    }
+   }
   },
   {
    "number": 7,
@@ -422,7 +1058,44 @@
     "text": "Concord maybe confused Gore — Gore's old, plus!",
     "enumeration": "4"
    },
-   "solution": "ALSO"
+   "solution": "ALSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plus",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Gore's",
+       "at": 30,
+       "gives": "ALS",
+       "note": "Al Gore was the American vice-president under Bill Clinton, so his first name with its 's' is wanted"
+      },
+      {
+       "words": "old",
+       "at": 37,
+       "gives": "O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The aeroplane, and his age as well, muddled an American politician.",
+     "walkthrough": "The clue to use starts at the second 'Gore'. The first clue, to another word, is short of an E.",
+     "definitionFit": "Each adds a further item, like 'and' or 'as well'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gore's"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
+   }
   },
   {
    "number": 8,
@@ -464,7 +1137,50 @@
     "text": "Pay Jack to contend with puffed up Hutton after \"bottoms up!\"",
     "enumeration": "7"
    },
-   "solution": "PURVIEW"
+   "solution": "PURVIEW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 4,
+       "gives": "PUR",
+       "note": "pur is an old name for the jack in the card game post and pair"
+      },
+      {
+       "words": "to contend",
+       "at": 9,
+       "gives": "VIE",
+       "note": "to vie is to contend or compete"
+      },
+      {
+       "words": "with",
+       "at": 20,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jack is paid to take on a swollen-headed Hutton after a few drinks.",
+     "walkthrough": "'Pay' has lost its L: 'play' in the sense of room to operate is the definition. The clue to use stops at 'with', and the second leads to another word.",
+     "definitionFit": "Once mended the definition is 'Play', meaning scope or range of activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pay"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "L"
+    }
+   }
   },
   {
    "number": 15,
@@ -492,7 +1208,53 @@
     "text": "Rat in a state in washing liquid that is grimy, squealing?",
     "enumeration": "8"
    },
-   "solution": "EVALUATE"
+   "solution": "EVALUATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "pick": 2,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "washing liquid",
+       "at": 18,
+       "gives": "ELUATE",
+       "note": "in chemistry it is the liquid obtained by washing a substance out with a solvent"
+      },
+      {
+       "words": "a state",
+       "at": 7,
+       "gives": "VA",
+       "note": "VA is the abbreviation for the state of Virginia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A filthy, frantic rodent squeals in the washing-up water.",
+     "walkthrough": "The rat has lost its tail: add an E for 'Rate', a verb. The clue to use stops at 'liquid', and the second leads to another word.",
+     "definitionFit": "Once mended the definition is 'Rate', to judge how good or valuable something is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rat"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "E"
+    }
+   }
   },
   {
    "number": 19,
@@ -520,7 +1282,71 @@
     "text": "Birds in post office after foreign currency, while customers consider returning after 5 am",
     "enumeration": "7"
    },
-   "solution": "VENDEES"
+   "solution": "VENDEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "customers",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 80,
+       "pick": 2,
+       "note": "after says this piece follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 86,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "am",
+       "at": 88,
+       "gives": "END",
+       "note": "with its missing I put back this reads 'aim', and an end is an aim"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 70,
+         "note": "returning means coming back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "consider",
+         "at": 61,
+         "gives": "SEE",
+         "note": "to see can be to consider, as in 'I'll see what can be done'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foreign birds occupy the post office while its customers wonder about coming back at dawn.",
+     "walkthrough": "'5 am' is no time of day once 'am' regains its I. The clue to use starts at 'customers', and the first clue leads to another word.",
+     "definitionFit": "They are the people to whom goods are sold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "am"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "I"
+    }
+   }
   },
   {
    "number": 22,
@@ -547,7 +1373,62 @@
     "text": "Calorie in salad of token light lunch — most lack lunch's starter — that is binding",
     "enumeration": "6"
    },
-   "solution": "NOCKET"
+   "solution": "NOCKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light lunch",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "salad of",
+         "at": 11,
+         "note": "a salad is a tossed mixture, so the letters are tossed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "token",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "Calorie",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for Calorie"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dieter counts the calories in a skimpy salad and skips the first course.",
+     "walkthrough": "The clue to use stops at 'lunch'. The second clue, to another word, is short of an S.",
+     "definitionFit": "It is a dialect word, also spelt nacket, for a snack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "salad"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "S"
+    }
+   }
   },
   {
    "number": 25,
@@ -561,7 +1442,44 @@
     "text": "Confounded bishop, in order to avoid Inge's society, squints",
     "enumeration": "5"
    },
-   "solution": "CASTS"
+   "solution": "CASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "squints",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inge's",
+       "at": 37,
+       "gives": "CAST",
+       "note": "with its missing T put back this reads 'tinge's', and a tinge is a cast of colour"
+      },
+      {
+       "words": "society",
+       "at": 44,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baffled bishop peers sideways to dodge Dean Inge's circle.",
+     "walkthrough": "The churchman Inge is a tinge that has lost its T. The clue to use starts at his name, and the first clue leads to another word.",
+     "definitionFit": "A cast in the eye is a slight inward or outward turn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inge's"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "T"
+    }
+   }
   },
   {
    "number": 27,
@@ -603,7 +1521,45 @@
     "text": "Ross rule among Scots to block their worthless content of sporrans",
     "enumeration": "4"
    },
-   "solution": "ORRA"
+   "solution": "ORRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "their worthless",
+      "at": 31,
+      "note": "'their' points back to the Scots, so a Scottish word is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "content of",
+       "at": 47,
+       "note": "content means what is held within, so look inside for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sporrans",
+       "at": 58
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ross governs the Scots and stops them carrying rubbish in their pouches.",
+     "walkthrough": "A sporran is the pouch worn with a kilt. The clue to use starts at 'their', meaning the Scots'; the first clue, to another word, is short of a D.",
+     "definitionFit": "It is a Scots adjective for what is odd, spare or of no value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "content"
+    },
+    "hiddenLetter": {
+     "kind": "added",
+     "letter": "D"
+    }
+   }
   }
  ]
 }
