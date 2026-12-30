@@ -72,10 +72,10 @@ def test_a_theme_light_and_loose_clues_have_no_number_to_stand_under(tmp_path):
 def test_our_reading_lost_a_digit_of_a_number():
     two = {"one": {"11-down": ("River by the old road …", "4")}, "two": {"11-down": ("River by the old road . . .", "4")}}
     ours = {"1-down": ("River by the old road (4)", None), "2-down": ("Stone in a field", "5")}
-    assert typed.misnumbered(ours, two) == {"1-down"}
-    assert typed.misnumbered(ours, {"one": two["one"]}) == set()  # one reader
-    assert typed.misnumbered(ours, {**two, "two": {"12-down": two["two"]["11-down"]}}) == set()
-    assert typed.misnumbered(ours, {**two, "two": {**two["two"], "1-down": ("Cloud", "5")}}) == set()
+    assert typed.read_misnumbered(ours, two) == {"1-down"}
+    assert typed.read_misnumbered(ours, {"one": two["one"]}) == set()  # one reader
+    assert typed.read_misnumbered(ours, {**two, "two": {"12-down": two["two"]["11-down"]}}) == set()
+    assert typed.read_misnumbered(ours, {**two, "two": {**two["two"], "1-down": ("Cloud", "5")}}) == set()
 
 
 def test_a_told_clue_moves_to_its_own_light():

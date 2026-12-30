@@ -5889,7 +5889,7 @@ def own_lights(pid, own, path=UNCLUED_SEEN):
     return {k for k, (text, _) in own.items() if text.strip() and held_copies.words(text) != other.get(k)}
 
 
-def misnumbered(own, typings):
+def read_misnumbered(own, typings):
     """The lights of our reading (`own`, {light: (text, count)}) whose words every one of two readers or more (`typings`) has at
     one same other light and none has at this one: our reader lost a digit of the number (Listener 4141's 11 down as 1)."""
     words = lambda clue: held_copies.words(re.sub(r"\s*\([^()]*\)\s*$", "", (clue or ("",))[0] or ""))
@@ -8571,7 +8571,7 @@ def main(argv=None):
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
-        seen = {"own": own_lights(pid, own) - misnumbered(own, typings), "preamble": preamble, "preambles": list(said.values()),
+        seen = {"own": own_lights(pid, own) - read_misnumbered(own, typings), "preamble": preamble, "preambles": list(said.values()),
                 "seen": seen_rows().get(pid, {}), "twice": pid in looked_twice(),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))

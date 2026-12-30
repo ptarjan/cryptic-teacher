@@ -4612,7 +4612,7 @@ check("an uncounted stray line after a numberless list is no clue: the five coun
 
 # NUMBERLESS_EARLY: fits_alone serves the Gale Times pages of 1930-39; the 1930-34 rows read before its fix are due.
 _gt = lambda y, n: f.numberless_fit_on(f.paper_of(Path(f"GaleTimes{y}UKEnglish/{y}-{n}")), Path(f"GaleTimes{y}UKEnglish/{y}-{n}"))
-_row = lambda rel, at: {"edition": rel, "readAt": at, "verdicts": [{"id": "times-1", "number": 1, "unfiled": 3,
+_row = lambda rel, at: {"edition": rel, "readAt": at, "verdicts": [{"id": "times-999999", "number": 999999, "unfiled": 3,  # none filed
                                                                     "blank": {"3-across": "no reading laid a clue on it"}}]}
 check("fits_alone serves every Gale paper and year (NUMBERLESS_ANY); the early reason is due for a 1930-34 Times row read before it, not 1935-39",
       (True, True, True, True, False, False),
