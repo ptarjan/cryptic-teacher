@@ -572,12 +572,16 @@ settle_conflict() {
     REST_CTREE=$settled
     mapfile -t REST_PATHS < <(printf '%s\n' "${REST_PATHS[@]}" | grep -vxF "$(printf '%s\n' "${legacy[@]}")")
   fi
-  # A path whose change master already holds, or held before something newer: master's side.
-  local lacking held=()
+  # A path whose change master already holds, or held before something newer: master's side, and with a puzzle its
+  # rows of tools/data/, which the merge gave to the replayed side.
+  local lacking held=() pids=()
   if [ "${#REST_PATHS[@]}" -gt 0 ] &&
      lacking=$(python3 "$here/already_landed.py" "$parent" "$onto" "$commit" "" "${REST_PATHS[@]}"); then
     mapfile -t held < <(comm -23 <(printf '%s\n' "${REST_PATHS[@]}" | LC_ALL=C sort) <(printf '%s\n' "$lacking" | LC_ALL=C sort))
-    if [ "${#held[@]}" -gt 0 ] && settled=$(onto_side "$REST_CTREE" "$onto" "${held[@]}"); then
+    mapfile -t pids < <(printf '%s\n' "${held[@]}" | grep '^puzzles/.*\.json$')
+    if [ "${#held[@]}" -gt 0 ] && settled=$(onto_side "$REST_CTREE" "$onto" "${held[@]}") &&
+       { [ "${#pids[@]}" = 0 ] ||
+         settled=$(python3 "$here/reapply_annotation.py" --origin-rows "$parent" "$onto" "$commit" "$settled" "${pids[@]}"); }; then
       echo "push_puzzle_commit: origin/master already has ${held[*]} of $(git log -1 --format=%s "$commit")" >&2
       REST_CTREE=$settled
       mapfile -t REST_PATHS < <(printf '%s' "$lacking")

@@ -85,6 +85,7 @@ case "\$1" in
     ! grep -q FOREVER "\$4" || { echo "not a model's"; exit 1; }
     echo "\$(sed s/DOUBTED/BLANKED/ "\$4")" >"\$(file "\$2")"; echo "reopen_answers: \$2: \$5 blanked" ;;
   tools/provenance.py) echo "Made-by: a test" ;;
+  */already_landed.py) exec "$real" "$REPO/tools/already_landed.py" "\${@:2}" ;;
   tools/downloads.py|*/resolve_promotion_conflict.py|*/reapply_annotation.py|*/legacy_table.py) exit 1 ;;
 esac
 exit 0

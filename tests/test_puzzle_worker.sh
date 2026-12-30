@@ -53,6 +53,10 @@ check "only the annotate pool gives a run a fill path" \
 check "the burn checks the fill only through pool_apply_fill, which solve_applied and the run's own subshell call" \
   "$(grep -c '^[^#]*worker_apply ' tools/prereset_backfill.sh) $(awk '/^pool_apply_fill\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'worker_apply ') $(awk '/^solve_applied\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'pool_apply_fill ') $(awk '/^pool_launch\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'pool_apply_fill ')" "1 1 1 1"
 
+# shellcheck disable=SC2016  # the patterns match the literal text
+check "the burn offers and sets aside commits only in its sync's publish_commits" \
+  "$(grep -c '^[^#]*push_puzzle_commit\.sh \(--set-aside \)\?"\$c"' tools/prereset_backfill.sh) $(awk '/^publish_commits\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c '^[^#]*push_puzzle_commit\.sh \(--set-aside \)\?"\$c"')" "2 2"
+
 echo "what is done to one puzzle after its run is the worker's alone"
 # Validating a puzzle, committing it, pushing it on its own, reopening its
 # answers and discarding it are per-puzzle steps; a scheduler that grows its
@@ -65,11 +69,13 @@ for f in tools/daily_update.sh tools/prereset_backfill.sh; do
   # (committed and pushed as HEAD before anything annotates, its subject from
   # tools/commit_subject.py) and closing sweep, the burn's republish. Anything
   # else is a puzzle's. The burn's hourly sync publishes each local commit
-  # origin lacks, whatever it holds. (--sync-target only names the ref the
+  # origin lacks, whatever it holds, and hands one that conflicts back to
+  # push_puzzle_commit.sh to keep (--set-aside, which commits and pushes
+  # nothing); both only in publish_commits, below. (--sync-target only names the ref the
   # sync resets onto; it pushes nothing. --run is the unit's fallback when the
 # rebase will not go: every commit origin lacks, not one puzzle.)
   check "$f does not commit or push one puzzle itself" \
-    "$(grep '^[^#]*push_puzzle_commit\|^[^#]*git commit' "$f" | grep -vc "| python3 tools/commit_subject\.py \|Republish after \|push_puzzle_commit\.sh HEAD ||$\|! tools/push_puzzle_commit\.sh HEAD; }$\|push_puzzle_commit\.sh \"\$c\" \&\& continue$\|push_puzzle_commit\.sh --sync-target \|! tools/push_puzzle_commit\.sh --run; then$")" "0"
+    "$(grep '^[^#]*push_puzzle_commit\|^[^#]*git commit' "$f" | grep -vc "| python3 tools/commit_subject\.py \|Republish after \|push_puzzle_commit\.sh HEAD ||$\|! tools/push_puzzle_commit\.sh HEAD; }$\|^ *rc=0; tools/push_puzzle_commit\.sh \"\$c\" || rc=\$?$\|^ *if \[ \"\$rc\" = 3 \] \&\& tools/push_puzzle_commit\.sh --set-aside \"\$c\" \"\$1\"; then continue; fi$\|push_puzzle_commit\.sh --sync-target \|! tools/push_puzzle_commit\.sh --run; then$")" "0"
   check "$f does not reopen answers itself" "$(grep -c '^[^#]*tools/reopen_answers\.py' "$f")" "0"
   check "$f defines none of the worker's functions" \
     "$(grep -oE '^(worker_[a-z_]+|puzzle_spec|clues_spec|index_lock|index_unlock|discard_puzzle|stage_puzzle)\(\)' "$f" | tr '\n' ' ')" ""
