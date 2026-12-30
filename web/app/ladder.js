@@ -101,7 +101,7 @@ import {
     // The clue is solved from other words than are printed (`reads`): say how they come of the print, and what they are.
     const readsNote = (cls) => `<p class="${cls}">${ann.clueReads.tailAt
       ? `The second part of this clue is printed at ${esc(ann.clueReads.tailAt.replace("-across", "A").replace("-down", "D"))}. Put together, the clue is`
-      : `This clue is printed in code. With the code word ${esc(S.P.clueCode || "")} it reads`}: “${escClue(ann.clueReads.text)}”</p>`;
+      : `This clue is printed in code. ${typeof S.P.clueCode === "object" ? "With each letter changed back" : `With the code word ${esc(S.P.clueCode || "")}`} it reads`}: “${escClue(ann.clueReads.text)}”</p>`;
     const srcNote = ann.clueReads ? readsNote("wp-source") : wholeAt ? wholeNote("wp-source") : ann.wordplaySource
       ? `<p class="wp-source">The wordplay for this answer is printed in the clue of ${esc(ann.wordplaySource.replace("-across", "A").replace("-down", "D"))}: “${escClue(ann.wordplayClue || "")}” (the preamble swaps wordplay between clues).</p>`
       : "";

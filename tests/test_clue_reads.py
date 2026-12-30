@@ -112,6 +112,22 @@ answers, defs = apply_solution.split_fill(given)
 check("the definition is words of the reading", [], apply_solution.check_definitions(annotation.puzzle_as_read(coded), defs, answers=answers))
 check("... never of the print", 1, len(apply_solution.check_definitions(coded, defs, answers=answers)))
 
+# A code that changes letter for letter: a map, which two clues must share.
+MAP = {"A": "X", "B": "C", "C": "D", "D": "D", "T": "R"}
+MAPPED = puzzle([entry(1, "DXR", "TOM", "Cat"), entry(2, "CXR (XD)", "OWL", "Bat (ad)")], clueCode=MAP)
+check("two clues read by one map", [], clue_reads.problems(MAPPED))
+check("a letter the map lacks is not guessed", "D?R", clue_reads.encoded("Cot", MAP))
+wrong = copy.deepcopy(MAPPED)
+wrong["entries"][0]["clue"]["reads"]["text"] = "Bat"
+check("a reading the map does not print is refused", True, "and the page prints DXR" in str(clue_reads.problems(wrong)))
+lone = copy.deepcopy(MAPPED)
+del lone["entries"][1]["clue"]["reads"]
+check("one clue alone proves no map", True, "proves nothing" in str(clue_reads.problems(lone)))
+unread = copy.deepcopy(lone)
+del unread["clueCode"], unread["entries"][0]["clue"]["reads"]
+check("a map is filed from a fill", ([], MAP), (clue_reads.filed(unread, {
+    "clueCode": {a.lower(): b for a, b in MAP.items()}, "1-across": {"reads": "Cat"}, "2-across": {"reads": "Bat (ad)"}}), unread["clueCode"]))
+
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
 

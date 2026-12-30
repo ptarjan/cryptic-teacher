@@ -8,7 +8,9 @@ stands only where `preambleGrants` gives the clue `clueReads`, and only where th
 
   * in code (Listener 1503): the puzzle's `clueCode` is the code word, and `reads.text` put in the code letter for
     letter is what the page prints. The code is columnar: the words are written in rows under the code word and the
-    columns read off in the alphabetical order of its letters (encoded);
+    columns read off in the alphabetical order of its letters (encoded). Or it changes each letter for another by one rule
+    (Listener 3622): `clueCode` is then the letter each is printed as, {"A": "X", "B": "C", ...}, two of which may be
+    alike. Two clues or more must read by it, as one alone would fit many readings;
   * its second part printed at another number (Listener 779): `tailAt` is the clue whose print ends with that part. The
     first part is this clue's own, both are in one list, and what is left of the other clue is its own first part.
 
@@ -27,11 +29,14 @@ def letters(text):
     return re.sub(r"[^A-Z0-9]", "", str(text or "").upper())
 
 
-def encoded(text, word):
-    """The letters of `text` written in rows under `word`, its columns read off in the alphabetical order of the word's
+def encoded(text, code):
+    """`text` in the code `code`: its letters each as the map has it ("?" where it has none), or, for a code word, the letters of `text` written in rows under `word`, its columns read off in the alphabetical order of the word's
     letters, equal ones from the left (Listener 1503's example: "Kate takes a liberty ..." under WARDEN is
     AEESH EATLR TLYIA ...)."""
-    plain, wide = letters(text), len(word)
+    plain = letters(text)
+    if isinstance(code, dict):
+        return "".join(ch if ch.isdigit() else code.get(ch, "?") for ch in plain)
+    word, wide = code, len(code)
     return "".join(plain[i::wide] for i in sorted(range(wide), key=lambda i: (word[i], i)))
 
 
@@ -67,6 +72,9 @@ def problems(puzzle):
         KEY in (h.get("clue") or {}) for h in others) else []
     if code and not any("tailAt" not in r for r in held.values()):
         out.append(("puzzle", f"{CODE}, but no clue `{KEY}` out of it"))
+    if isinstance(code, dict) and sum("tailAt" not in r for r in held.values()) == 1:
+        out.append(("puzzle", f"{CODE} changes letter for letter, and one clue alone reads by it: it proves nothing"))
+    named = "the letters given" if isinstance(code, dict) else code
     for i, reads in held.items():
         own, at = ids[i]["clue"].get("text") or "", reads.get("tailAt")
         if not preamble_grants.allows(puzzle, preamble_grants.CLUE_READS, i):
@@ -76,7 +84,7 @@ def problems(puzzle):
             if not code:
                 out.append((i, f"`{KEY}` with neither the puzzle's {CODE} nor a `tailAt` to show it is what is printed"))
             elif encoded(reads["text"], code) != letters(own):
-                out.append((i, f"{reads['text']!r} in the code of {code} is {encoded(reads['text'], code)}, "
+                out.append((i, f"{reads['text']!r} in the code of {named} is {encoded(reads['text'], code)}, "
                                f"and the page prints {letters(own)}"))
         elif at not in ids or at == i or at.partition("-")[2] != i.partition("-")[2]:
             out.append((i, f"tailAt {at!r} is not another clue of its list"))
@@ -101,7 +109,7 @@ def filed(puzzle, fill):
     is wrong]. A second part's number is the one clue of the list that ends with it, left out where several do (then the
     fill names it: "tailAt")."""
     if code := fill.pop(CODE, None):
-        puzzle[CODE] = letters(code)
+        puzzle[CODE] = {letters(a): letters(b) for a, b in code.items()} if isinstance(code, dict) else letters(code)
     ids, out = {entry_id(e): e for e in puzzle.get("entries") or []}, []
     for i, given in fill.items():
         if i not in ids or not isinstance(given, dict) or not given.get(KEY):
