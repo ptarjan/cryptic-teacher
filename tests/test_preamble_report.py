@@ -6,6 +6,7 @@ import _path  # puts tools/ on sys.path
 
 import file_preambles
 import preamble_grants
+import preamble_rows
 import puzzle_integrity
 import puzzle_schema
 import validate_annotations
@@ -33,6 +34,12 @@ check("a printed wording replaces it", False, "preambleReport" in printed)
 flags = []
 puzzle_integrity.check_preamble({**filed, "preambleReport": {"from": "blog", "text": "x"}}, flags)
 check("a blog report names its post", True, any("url" in str(f) for f in flags))
+
+pid, row = next((i, r) for i, r in preamble_rows.held().items() if r.get("preambleReport"))
+for said, puzzle in ((True, {"id": pid}), (False, preamble_rows.apply({"id": pid}, row)[0])):
+    flags = []
+    puzzle_integrity.check_preamble(puzzle, flags)
+    check(f"a row {'left off' if said else 'on'} its puzzle's file", said, any("file_preambles.py" in str(f) for f in flags))
 
 for kind, note in preamble_grants.REPORT_NOTE.items():
     check(f"a run is told a {kind} report is not the printed wording", True, "printed" in note)

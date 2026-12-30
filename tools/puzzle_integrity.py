@@ -217,6 +217,7 @@ import leading_quote
 import ocr_clues
 import paper_notes
 import preamble_grants
+import preamble_rows
 import provenance
 import punctuation
 import puzzle_paths
@@ -2377,6 +2378,11 @@ def check_preamble(puzzle, flags):
     if report and (report.get("from") == "blog") != bool(report.get("url")):
         flags.append(("SHAPE", puzzle.get("id"), "preambleReport: `url` is the credited post of a `blog` report, "
                       "and no other has one"))
+    # Any later write lays the row on, so a hint run would be refused for a change it did not make.
+    row = preamble_rows.held().get(puzzle.get("id"))
+    if row and preamble_rows.apply(puzzle, row)[1]:
+        flags.append(("SHAPE", puzzle.get("id"), "its row of tools/data/preambles.json is not on its file: run "
+                      "tools/file_preambles.py ID and commit the puzzle with the row"))
     if preamble_grants.stated(puzzle) and "awaitsPreamble" in puzzle:
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble beside a preamble: the "
                       "preamble it awaited is here (write_puzzle_file drops the flag)"))
