@@ -191,10 +191,13 @@ def misnumbered(puzzle):
     return {entry_id(e): e for e in (puzzle or {}).get("entries") or [] if allows(puzzle, CLUE_ELSEWHERE, entry_id(e))}
 
 
-def clue_fits(entry, source):
+def clue_fits(entry, source, whole=None):
     """Whether the letter count printed with `source`'s clue can be `entry`'s: a clue printed at the wrong number keeps
-    its own count. True where none is printed, or the entry is linked or altered (its count is not its light's)."""
+    its own count. True where none is printed, or the entry is linked or altered (its count is not its light's). `whole`:
+    the answer a fill says the entry was altered from, before the file holds the alteration: the count is then its own."""
     count = sum(int(n) for n in re.findall(r"\d+", str((source.get("clue") or {}).get("enumeration") or "")))
+    if whole:
+        return not count or bool(entry.get("group")) or count == len(whole)
     return not count or bool(entry.get("group") or entry.get("alteration")) or count == entry.get("length", count)
 
 

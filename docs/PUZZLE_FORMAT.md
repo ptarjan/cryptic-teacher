@@ -735,7 +735,8 @@ tree.
   (`preamble_grants.clue_source_problems`, held by the validator and by `puzzle_integrity` flag SWAPPED); no
   `wordplaySwap` or `definitionSwap` goes with it. A reader takes such an entry through `annotation.as_read` (or the
   puzzle through `puzzle_as_read`), which hands it the clue it is solved from. `tools/apply_solution.py` lets a fill state a
-  definition found at an end of any covered clue of that letter count, no two answers taking one clue.
+  definition found at an end of any covered clue of that letter count, no two answers taking one clue; the count of an entry
+  altered before it goes in is that of the answer it was made from (Listener 2386, 2227).
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
   the clue `noDefinition`, and never beside `definitions`.

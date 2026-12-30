@@ -153,6 +153,15 @@ check("a definition no covered clue of that length prints is refused", 1, len(fi
 check("an entry not covered keeps to its own clue", 1, len(fill(**{"4_across": "Pet"})))
 check("a definition mid-clue is refused there too", 1, len([m for m in fill(**{"1_across": "with"}) if "at an end" in m]))
 
+# an entry altered before it goes in (Listener 2386: INFANTA is clued (7) at another number, INFANT entered): the printed
+# count is the clued answer's, so it is that length, and no other, that finds the clue
+q = copy.deepcopy(PUZZLE)
+q["entries"][0]["length"] -= 1
+short = lambda froms: apply_solution.check_definitions(copy.deepcopy(q), defs, answers=answers, froms=froms)
+check("a clue counting another length than the light is refused", 1, len(short({})))
+check("unless the fill says what the entry was altered from", [], short({"1-across": answers["1-across"]}))
+check("and that is of the clue's count", 1, len(short({"1-across": answers["1-across"] + "SS"})))
+
 # the readers of a clue's text beside its annotation
 q = copy.deepcopy(p)
 for e in q["entries"]:

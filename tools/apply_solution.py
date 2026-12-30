@@ -1038,7 +1038,7 @@ def file_proven(puzzle):
     return filed
 
 
-def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None):
+def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None, froms=()):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -1064,8 +1064,12 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     refuses it once the reading is filed if the grants do not cover it. A read preamble, or none, refuses
     the blank as ever.
 
-    `asked`: the entry ids whose definitions are judged, all of them when None (fill_problems)."""
+    `asked`: the entry ids whose definitions are judged, all of them when None (fill_problems).
+
+    `froms`: entry id -> the answer an altered light was made from, which is what a wrongly numbered clue's count counts
+    (Listener 2386: INFANT is entered, INFANTA clued (7) at another number)."""
     problems = []
+    froms = dict(froms)
     waits = deferred is not None and preamble_grants.unread(puzzle)
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to.
@@ -1098,7 +1102,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             continue
         if eid in moved:
             printed = {i: _fold(LINKED_PREFIX.sub("", x["clue"].get("text", ""))) for i, x in moved.items()
-                       if preamble_grants.clue_fits(entry, x)}
+                       if preamble_grants.clue_fits(entry, x, froms.get(eid))}
             held = {i: [m.start() for m in re.finditer(re.escape(d), t)] for i, t in printed.items() if d in t}
             homes[eid] = {i for i, spots in held.items()
                           if definition_anywhere(puzzle, eid)
@@ -1477,7 +1481,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
             + check_unclued(puzzle, fill, cells))
     middle = []
     # An altered light is judged by the answer its clue gives, not by the letters entered.
-    refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked)
+    refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked, froms)
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
     if full_squares.KEY in puzzle and not problems:
         rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
