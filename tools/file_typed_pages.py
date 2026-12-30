@@ -7223,7 +7223,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         lines, why = own_ways(lines, {two[1].strip().casefold(): "up", two[2].strip().casefold(): "down"})
         if why:
             return None, why
-    if way == "own" and not all("way" in item for item in lines):
+    if way == "own" and not two and any("heading" in item for item in lines):
         return None, "held: the page's row does not name the headings its two kinds of line stand under"
     # "6a" and "6b" are two clues of the one printed 6 (open_grid.starts)
     printed = collections.Counter(map(str, numbers.values()))

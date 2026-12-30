@@ -2145,6 +2145,18 @@ def loose_fill(puzzle, fill):
     return judged, puzzle_integrity.loose_faults(filled)
 
 
+def trace_rows(puzzle, fill):
+    """(`fill` with the rows of an `openGrid` page that it gives by its lines' traced paths alone, [why it cannot be]). A fill
+    that gives any row's letters is left as it is."""
+    given = {cid: v for cid, _ in groups.off_grid(puzzle) if isinstance(v := fill.get(cid), dict)} if "openGrid" in puzzle else {}
+    paths = {cid: v["path"] for cid, v in given.items() if v.get("path")}
+    named = {entry_id(e): e["number"] for e in puzzle["entries"]}
+    if not paths or any((v.get("answer") if isinstance(v, dict) else v) for eid in named if (v := fill.get(eid)) is not None):
+        return fill, []
+    rows, why = open_grid.rows_traced(puzzle, {cid: as_held(puzzle, v.get("answer") or "") for cid, v in given.items()}, paths)
+    return ({**fill, **{eid: rows[n] for eid, n in named.items()}}, []) if rows else (fill, why)
+
+
 def render_grid(puzzle, cells):
     w, h = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     rows = []
@@ -2282,6 +2294,17 @@ def main():
     else:
         path = resolve_puzzle(args.number)
         puzzle = read_puzzle_file(path)
+        traced, problems = trace_rows(puzzle, fill)
+        if problems:
+            print(f"{args.number}: REJECTED, its rows cannot be worked out from the paths, nothing written:")
+            for p in problems[:40]:
+                print(f"  {p}")
+            print(PATCH_HOW)
+            raise SystemExit(1)
+        if traced is not fill:      # on disk too: whoever judges this fill next reads whole rows
+            fill = traced
+            Path(args.fill).write_text(json.dumps(fill, indent=0, ensure_ascii=False), encoding="utf-8")
+            print(f"{args.number}: the {len(puzzle['entries'])} rows are worked out from the paths")
     # An entry the preamble alters (Letters Latent) gives its full answer as
     # "from", as promote_clues_only reads it.
     # A held set that is another puzzle's grid comes off before anything is judged against it: it is
