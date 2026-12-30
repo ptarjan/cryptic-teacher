@@ -72,4 +72,29 @@ const open = (more) => boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, ...
   }
 }
 
+// boot.js: a page older than this app.js lacks an element it asks for, and nothing is drawn. The update check, which
+// moves the visitor to the server's page, begins all the same.
+for (const type of ["error", "unhandledrejection"]) {
+  const heard = {}, asked = [];
+  let threw = null;
+  const realFetch = global.fetch;
+  global.fetch = (url, opts) => { asked.push([String(url), (opts || {}).cache]); return new Promise(() => {}); };
+  try {
+    open({ index() {
+      const byId = global.document.getElementById.bind(global.document);
+      global.document.getElementById = (id) => (id === "both-section" ? null : byId(id));
+      const listen = global.window.addEventListener;
+      global.window.addEventListener = (t, fn) => { (heard[t] = heard[t] || []).push(fn); listen.call(global.window, t, fn); };
+    } });
+  } catch (e) { threw = e; }
+  check(threw && /classList/.test(threw.message), `a page without the section stops the first draw: ${threw && threw.message}`);
+  const checks = () => asked.filter(([url, cache]) => cache === "no-store" && /head-live\.json/.test(url)).length;
+  check(checks() === 0, `and the draw never got to the update check: ${JSON.stringify(asked)}`);
+  (heard[type] || []).forEach((fn) => fn({}));
+  check(checks() === 1, `the ${type} begins it: ${JSON.stringify(asked)}`);
+  (heard[type] || []).forEach((fn) => fn({}));
+  check(checks() === 1, "once");
+  global.fetch = realFetch;
+}
+
 process.exit(fails.length ? 1 : 0);

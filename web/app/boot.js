@@ -216,13 +216,24 @@ import { bindKeys } from "./keys.js";
     showApp();
   }
 
+  // The update check, begun once: after the first puzzle is drawn, or at the first uncaught error if that comes
+  // sooner. A page from a cache can name a stamp of app.js no cache holds, and the server answers any stamp with its
+  // newest app.js: that one may ask for an element the older page lacks, and throw before it draws. The check finds
+  // the server's page newer and reloads onto it.
+  let updating = false;
+  function startUpdates() {
+    if (updating) return;
+    updating = true;
+    autoUpdateInit();
+  }
+
   function afterFirstPaint() {
     // All of this waits until the grid is on screen, because it is network work. If the pull brings anything new,
     // sync.js redraws. The started puzzles are only needed by the picker.
     if (syncOn()) syncPull();
     refreshNotify();
     offlineInit();
-    autoUpdateInit();
+    startUpdates();
     loadStartedPuzzles(() => {
       if (!$("picker-panel").classList.contains("hidden")) renderPicker();
     });
@@ -251,5 +262,7 @@ import { bindKeys } from "./keys.js";
       .then(done);
   }
 
+  window.addEventListener("error", startUpdates);
+  window.addEventListener("unhandledrejection", startUpdates);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
