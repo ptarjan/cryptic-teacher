@@ -71,7 +71,9 @@ check("solved rings pass", faults(puzzle) == [], faults(puzzle))
 
 puzzle = copy.deepcopy(RINGS)
 for name, change, says in (("a fill that crosses nowhere", {"2-across": "UVWXYZUV"}, "no way of turning"),
-                           ("a fill that fits many ways", dict.fromkeys(FILL, "AAAAAAAA"), "more ways than one"),
+                           # 2's other five letters go round either way: two grids
+                           ("a fill that fits many ways", {**dict.fromkeys(FILL, "AAAAAAAA"), "2-across": "AAAPQRST"},
+                            "more ways than one"),
                            ("part of a fill", {"2-across": ""}, "2-across: no answer")):
     why = ring_lights.turn(puzzle, {**FILL, **change})
     check(f"refused: {name}", any(says in w for w in why) and puzzle == RINGS, why)
