@@ -187,11 +187,6 @@ def numbers_of(path):
     return out or None
 
 
-def print_labels(rows, numbers):
-    """The `squareLabels` of a typed grid and its printed numbers."""
-    return [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
-
-
 def lettered_lights(rows, numbers, lone=False):
     """{(the letter that names it, way): (our number for it, its length)} of the lights of a typed grid whose squares print
     letters; {} for a page with none. `lone`: with each lettered square shut on both sides of a way, which a clue may make a
@@ -199,7 +194,7 @@ def lettered_lights(rows, numbers, lone=False):
     import reconstruct_grid
     if not rows or not any(isinstance(n, str) for n in (numbers or {}).values()):
         return {}
-    names = print_labels(rows, numbers)
+    names = lettered.print_labels(rows, numbers)
     at = lettered.numbers(names)
     runs = [(way, cells) for (_, way), cells in reconstruct_grid.light_cells(rows).items()]
     runs += [(way, [cell]) for cell in numbers for way in WAYS.values() if lone and reconstruct_grid.alone(rows, *cell, way)]

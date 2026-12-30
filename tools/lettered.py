@@ -28,6 +28,11 @@ def names(text):
     return said
 
 
+def print_labels(rows, numbers):
+    """The `squareLabels` of a typed grid and its printed numbers."""
+    return [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+
+
 def printed(rows):
     """Whether some square of `rows`, a puzzle's `squareLabels`, prints a name: a letter, or a number with a half."""
     return any(names(text) for row in rows or () for text in row)

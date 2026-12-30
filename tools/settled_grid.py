@@ -38,7 +38,6 @@ from itertools import combinations
 from pathlib import Path
 
 import lettered
-import typed_forms
 
 WAYS = ("across", "down")
 METHODS = ("counts", "picture", "solution", "readings")
@@ -94,7 +93,7 @@ def named_by_letter(rows, numbers, unnumbered=(), clued=()):
     """lights_named of a page that names its lights by letters (tools/lettered.py), under our numbers for them, by which its typed
     clues go to the filer."""
     import reconstruct_grid as rg
-    names, left, out = typed_forms.print_labels(rows, numbers), set(unnumbered), {}
+    names, left, out = lettered.print_labels(rows, numbers), set(unnumbered), {}
     ours = lettered.numbers(names)
     runs = {(cells[0], way): cells for (_, way), cells in rg.light_cells(rows).items()}
     lone = {(at, way): [at] for at in numbers for way in WAYS if f"{ours[at]}-{way}" in clued and rg.alone(rows, *at, way)}
@@ -307,7 +306,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     numbers = {}
     for n, y, x in line.get("numbers") or ():
         numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
-    letters = lettered.by_letter(typed_forms.print_labels(rows, numbers))
+    letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
     if not lists and (not letters or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"

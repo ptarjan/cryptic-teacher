@@ -165,7 +165,7 @@ def form(fgl, laid, loose, grids, numbers, preamble, bare=(), seen=None):
     lettered_puzzle's."""
     if len(numbers) < 2 or len(grids) < 2 or any(v != numbers[0] for v in numbers) or any(g != grids[0] for g in grids):
         return None, {}, "held: lights named by letters want two readers who type the grid and the numbers alike"
-    if not lettered.by_letter(typed_forms.print_labels(grids[0], numbers[0])):    # its numbers, some with a half, link clues as any do
+    if not lettered.by_letter(lettered.print_labels(grids[0], numbers[0])):    # its numbers, some with a half, link clues as any do
         import file_typed_pages as typed
         clues = laid["clues"]
         size = {f"{n}-{way}": k for (_, way), (n, k) in typed_forms.lettered_lights(grids[0], numbers[0]).items()} | {
@@ -203,7 +203,7 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     of its own; or clues under letters no square prints, which the preamble keeps out of the diagram (Listener 1825)."""
     import file_typed_pages as typed
     import reconstruct_grid as rg
-    names, clues, runs, unnamed = typed_forms.print_labels(rows, numbers), laid["clues"], [], {}
+    names, clues, runs, unnamed = lettered.print_labels(rows, numbers), laid["clues"], [], {}
     at = lettered.numbers(names)
     for (_, way), cells in rg.light_cells(rows).items():
         if cells[0] in numbers and (names[cells[0][0]][cells[0][1]].isdigit() or lettered.name_of(names, *cells[0], way)):

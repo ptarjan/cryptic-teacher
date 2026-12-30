@@ -144,6 +144,7 @@ import enumeration
 import file_held_copies as held_copies
 import head_letters
 import json_merge
+import lettered
 import lettered_pages
 import paper_notes
 import parted_pages
@@ -2467,7 +2468,7 @@ def lights_said(pattern, preamble):
     return {f"{int(n)}-{way.lower()}" for n, way in pattern.findall(preamble)}
 
 
-print_labels = typed_forms.print_labels
+print_labels = lettered.print_labels
 
 
 def parted_puzzle(fgl, laid, rows, numbers, preamble):

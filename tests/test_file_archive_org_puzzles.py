@@ -3946,7 +3946,7 @@ check("an Independent on Sunday 2001-04 page left with a light blank 'no reading
        bool(f.ios_foot_due({**_if, "edition": "GaleIndependent2002UKEnglish/2002-06-30"})) or f.IOS_FOOT not in f.RANKS,
        f.blanket_or_fix(_if, "scan stale, answers missing") == f.IOS_FOOT])
 _sf = {"edition": "GaleSundayTelegraph1999UKEnglish/1999-09-05", "readAt": "2026-11-14T18:09:33+00:00", "inputs": "x",
-       "verdicts": [{"number": 1993, "id": "sundaytel-1993", "blank": {"26-down": "no reading laid a clue on it"}}]}
+       "verdicts": [{"number": 999999, "id": "sundaytel-999999", "blank": {"26-down": "no reading laid a clue on it"}}]}
 check("a Gale Sunday Telegraph 1995-2000 page left with a light blank 'no reading laid a clue' is due SUNTEL_FOOT, not one read "
       "since, a 1990 page, a page with no such blank or another paper's; it keeps the reason past the blanket",
       [True, False, False, False, False, True],
