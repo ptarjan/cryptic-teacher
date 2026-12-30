@@ -15,8 +15,39 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "24-down": "CITY"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "SKIPPERS",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "PUSHCHAIR",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ACTION",
+    "sure": 96,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "CITY",
+    "sure": 30,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +66,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODSTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go by rail",
+      "at": 32,
+      "note": "names the way this freight travels, where the answer is the thing that travels"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 6,
+       "note": "by means next to, so one piece stands directly beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "go",
+       "at": 3
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 20,
+         "note": "unusual means out of the ordinary, so the letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "road isn't",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travelling by road is perfectly normal, yet here the railway is recommended.",
+     "walkthrough": "The first 'go' is used just as it is printed; only the words after 'by' are disturbed. The second 'go' belongs to the definition, and the whole clue also describes freight fairly.",
+     "definitionFit": "Freight is carried in wagons that run on the railway, so this is what is seen to go by rail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unusual"
+    }
    }
   },
   {
@@ -54,6 +136,85 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GHOSTTOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deserted place",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 36,
+         "note": "outside means that one piece has another between its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "High-performance car",
+         "at": 0,
+         "gives": "GT",
+         "note": "GT stands for gran turismo, a fast touring car"
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "on",
+           "at": 50,
+           "note": "on places one piece above the next, which suits a down clue"
+          }
+         ],
+         "parts": [
+          {
+           "words": "house",
+           "at": 44,
+           "gives": "HO"
+          },
+          {
+           "words": "street",
+           "at": 53,
+           "gives": "ST"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abandoned",
+         "at": 26,
+         "note": "abandoned can mean wild and unrestrained, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "now",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports car has been dumped by a house in an empty street.",
+     "walkthrough": "'Now abandoned' appears to describe the car, but the two words work together as a separate step.",
+     "definitionFit": "It is a settlement whose people have all left, like those left behind by a gold rush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abandoned"
+    }
    }
   },
   {
@@ -66,7 +227,8 @@
    "length": 4,
    "clue": {
     "text": "A shop with no allure, ramshackle but never closing?"
-   }
+   },
+   "solution": "OPEN"
   },
   {
    "number": 3,
@@ -78,6 +240,13 @@
    "length": 8,
    "clue": {
     "text": "24 A tacky site'll get renovated in state capital"
+   },
+   "solution": "SALTLAKE",
+   "annotationWithheld": {
+    "why": "24 A tacky site'll get renovated in state capital: the leading '24' is the linked light's number run into the clue. The anagram of 'A tacky site'll' gives SALT LAKE CITY (4,4,4) over 3-down and 24-down, but the two lights are not filed as a group, so the wordplay cannot be checked against 3-down alone. Link them (tools/link_see_pointers.py --allow indysunday-249/24-down) and it can be hinted",
+    "clue": "24 A tacky site'll get renovated in state capital",
+    "answer": "SALTLAKE",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -91,6 +260,47 @@
    "clue": {
     "text": "Watery stuff the man put in alcoholic drink",
     "enumeration": "5"
+   },
+   "solution": "RHEUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watery stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 21,
+       "note": "put in means inserted, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "alcoholic drink",
+       "at": 28,
+       "gives": "RUM",
+       "note": "rum is a spirit made from sugar cane"
+      },
+      {
+       "words": "the man",
+       "at": 13,
+       "gives": "HE",
+       "note": "he is the pronoun for the man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been diluting the drinks with something thin.",
+     "definitionFit": "It is the thin mucus that runs from the nose or eyes, as with a cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -104,6 +314,47 @@
    "clue": {
     "text": "Bias in class (in English)",
     "enumeration": "7"
+   },
+   "solution": "INCLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bias",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 5
+      },
+      {
+       "words": "class",
+       "at": 8,
+       "gives": "CL",
+       "note": "CL is an abbreviation for class"
+      },
+      {
+       "words": "in",
+       "at": 15
+      },
+      {
+       "words": "English",
+       "at": 18,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "English lessons at school are taught with some prejudice.",
+     "definitionFit": "As verbs, both mean to dispose someone towards a particular view or choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "class"
+    }
    }
   },
   {
@@ -117,6 +368,51 @@
    "clue": {
     "text": "Thrown together — is to get made better externally?",
     "enumeration": "10"
+   },
+   "solution": "IMPROVISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrown together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 21,
+       "note": "to get something is to acquire it, so one piece takes in another"
+      },
+      {
+       "text": "externally",
+       "at": 40,
+       "note": "externally says which piece is on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "made better",
+       "at": 28,
+       "gives": "IMPROVED",
+       "note": "improved means made better"
+      },
+      {
+       "words": "is",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something hastily assembled is about to have its outside smartened up.",
+     "walkthrough": "The words run in an unusual order: 'made better externally' is a unit, telling you which piece does the enclosing.",
+     "definitionFit": "Something made up quickly from whatever is to hand has been thrown together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "externally"
+    }
    }
   },
   {
@@ -130,6 +426,46 @@
    "clue": {
     "text": "Welsh place making limited contributions to British economy",
     "enumeration": "6"
+   },
+   "solution": "BRECON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Welsh place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "limited contributions to",
+       "at": 19,
+       "note": "each word contributes only a limited part of itself, the letters at its start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "British",
+       "at": 44,
+       "note": "the opening pair of letters is also a standard abbreviation of the word"
+      },
+      {
+       "words": "economy",
+       "at": 52,
+       "note": "the opening four letters are also a common shortening of the word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in Wales adds only a little to the nation's wealth.",
+     "walkthrough": "The two words do not give the same number of letters, so 'limited' has to be taken loosely.",
+     "definitionFit": "It is a market town in Powys, mid Wales, that gives its name to a range of mountains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contributions"
+    }
    }
   },
   {
@@ -143,6 +479,59 @@
    "clue": {
     "text": "Marble wreck, yellow, covered in powdery substance",
     "enumeration": "9"
+   },
+   "solution": "MARMOREAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wreck",
+       "at": 7,
+       "gives": "MAR",
+       "note": "to mar something is to spoil or wreck it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covered in",
+         "at": 22,
+         "note": "covered in means wrapped by something, so one piece has another on both sides of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "powdery substance",
+         "at": 33,
+         "gives": "MEAL",
+         "note": "meal is grain ground to a coarse powder"
+        },
+        {
+         "words": "yellow",
+         "at": 14,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold or yellow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruined marble object, yellow in colour, lies under a coating of dust.",
+     "walkthrough": "'Marble' has to be read as an adjective, as in a marble statue, and 'wreck' as a verb.",
+     "definitionFit": "It is a literary adjective for things made of, or resembling, that polished stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wreck"
+    }
    }
   },
   {
@@ -156,6 +545,40 @@
    "clue": {
     "text": "Eat — but don't use all the ketchup!",
     "enumeration": "4"
+   },
+   "solution": "ETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "don't use all",
+       "at": 10,
+       "note": "not using all of something means taking only a part, here a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ketchup",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is told to tuck in but to leave some sauce for everyone else.",
+     "walkthrough": "'Eat' is meant in the chemical sense, as when acid eats into metal.",
+     "definitionFit": "Acid that eats into a metal plate cuts a design in it, as a printmaker does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eat"
+    }
    }
   },
   {
@@ -169,6 +592,59 @@
    "clue": {
     "text": "Read out the prayers perhaps, making church turn around in ceremony",
     "enumeration": "6"
+   },
+   "solution": "RECITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Read out the prayers perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 56,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ceremony",
+       "at": 59,
+       "gives": "RITE",
+       "note": "a rite is a religious or solemn ceremony"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn around",
+         "at": 44,
+         "note": "to turn around is to face the other way, so the piece is written backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 37,
+         "gives": "CE",
+         "note": "CE is the abbreviation for Church of England"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prayers spoken during a service cause the whole congregation to turn round.",
+     "definitionFit": "Saying prayers aloud from a text or from memory is one example of this, hence 'perhaps'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "church"
+    }
    }
   },
   {
@@ -182,6 +658,39 @@
    "clue": {
     "text": "Ploy maid devised for important games",
     "enumeration": "8"
+   },
+   "solution": "OLYMPIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "important games",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "devised",
+       "at": 10,
+       "note": "devised means contrived or worked out, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ploy maid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant has been drawn into a cunning scheme for some big matches.",
+     "definitionFit": "It is the staging of the great international sports festival held every four years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ploy"
+    }
    }
   },
   {
@@ -195,6 +704,54 @@
    "clue": {
     "text": "Showing good judgement with recording and making money, we hear",
     "enumeration": "10"
+   },
+   "solution": "DISCERNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing good judgement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "recording",
+       "at": 28,
+       "gives": "DISC",
+       "note": "a disc is a record, and so a recording"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ERNING",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 56,
+         "note": "we hear means that a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "making money",
+         "at": 42,
+         "gives": "EARNING",
+         "note": "earning is making money, as from a job"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wise musician has cut a record and is reported to be growing rich.",
+     "walkthrough": "Only the 'making money' part is heard; the recording is spelt in the ordinary way.",
+     "definitionFit": "A person with taste and sound judgement, able to tell good from bad, is described so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recording"
+    }
    }
   },
   {
@@ -208,6 +765,56 @@
    "clue": {
     "text": "Trader somehow drove bargain finally",
     "enumeration": "6"
+   },
+   "solution": "VENDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 7,
+       "note": "somehow means in one way or another, so the letters may fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drove",
+       "at": 15
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 29,
+         "note": "finally points to the end of a word, so only its closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bargain",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A merchant haggled hard and struck a deal in the end.",
+     "walkthrough": "'Drove bargain' looks like a single phrase about haggling, but 'finally' works on 'bargain' alone.",
+     "definitionFit": "A trader is someone who sells goods, such as a stallholder in the street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drove"
+    }
    }
   },
   {
@@ -221,6 +828,31 @@
    "clue": {
     "text": "Those who lead teams may get butterflies",
     "enumeration": "8"
+   },
+   "solution": "SKIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who lead teams",
+      "at": 0,
+      "meaning": "captains of sports sides, by an informal name"
+     },
+     {
+      "text": "butterflies",
+      "at": 29,
+      "meaning": "small, darting insects of a family named for their quick, bouncing flight"
+     }
+    ],
+    "explanation": {
+     "surface": "Team captains may well feel nervous before the big match.",
+     "walkthrough": "'Get butterflies' suggests a nervous stomach, but these are real insects.",
+     "definitionFit": "Informally these are team captains, and the same name belongs to a family of small, quick-flying butterflies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butterflies"
+    }
    }
   },
   {
@@ -234,6 +866,35 @@
    "clue": {
     "text": "In which youngster may make progress without making big strides?",
     "enumeration": "9"
+   },
+   "solution": "PUSHCHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which youngster may make progress without making big strides?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which youngster may make progress without making big strides?",
+       "at": 0,
+       "note": "progress is meant literally, as moving along, and the youngster takes no strides because somebody else does the walking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child may be advancing at school, though only slowly.",
+     "walkthrough": "'Progress' and 'big strides' suggest school reports, but both are physical: the child travels without taking a step.",
+     "definitionFit": "It is a baby buggy, a seat on wheels in which a small child travels without walking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strides"
+    }
    }
   },
   {
@@ -246,7 +907,8 @@
    "length": 8,
    "clue": {
     "text": "See 2"
-   }
+   },
+   "solution": "ALLHOURS"
   },
   {
    "number": 17,
@@ -259,6 +921,47 @@
    "clue": {
     "text": "It's stupid going round hospital department without making any noise",
     "enumeration": "8"
+   },
+   "solution": "SILENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without making any noise",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 12,
+       "note": "going round means encircling, so one piece has another in its middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stupid",
+       "at": 5,
+       "gives": "SILLY",
+       "note": "silly means foolish or stupid"
+      },
+      {
+       "words": "hospital department",
+       "at": 24,
+       "gives": "ENT",
+       "note": "ENT is the ear, nose and throat department"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Creeping noiselessly about a hospital ward is a foolish thing to do.",
+     "definitionFit": "An action done with no sound at all is done in this manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -272,6 +975,52 @@
    "clue": {
     "text": "Left superior medic earlier with back pain",
     "enumeration": "7"
+   },
+   "solution": "LUMBAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "back pain",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Left",
+       "at": 0,
+       "gives": "L"
+      },
+      {
+       "words": "superior",
+       "at": 5,
+       "gives": "U",
+       "note": "U is the abbreviation for upper, meaning superior"
+      },
+      {
+       "words": "medic",
+       "at": 14,
+       "gives": "MB",
+       "note": "MB is the abbreviation for Bachelor of Medicine, a doctor's degree"
+      },
+      {
+       "words": "earlier",
+       "at": 20,
+       "gives": "AGO",
+       "note": "ago means earlier, in the past"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient with a bad back walked out on the senior doctor.",
+     "walkthrough": "'Left' looks like a verb for walking out, but it is the direction.",
+     "definitionFit": "It is the medical name for an ache in the lower part of the back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    }
    }
   },
   {
@@ -285,6 +1034,40 @@
    "clue": {
     "text": "To land in crash or explosion",
     "enumeration": "6"
+   },
+   "solution": "ASHORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says that the letters are to be found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crash or explosion",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aircraft comes down in a disastrous blaze.",
+     "walkthrough": "'To land' looks like a pilot's verb, but it means 'towards the land', as when sailors go there from a ship.",
+     "definitionFit": "Sailors who go from the ship on to the beach have gone to land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -298,6 +1081,59 @@
    "clue": {
     "text": "Start getting nothing right before one has drink",
     "enumeration": "6"
+   },
+   "solution": "ORIGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before says that what has been given so far comes ahead of the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 14,
+       "gives": "O",
+       "note": "O is nought, or nothing"
+      },
+      {
+       "words": "right",
+       "at": 22,
+       "gives": "R"
+      },
+      {
+       "words": "one",
+       "at": 35,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "drink",
+       "at": 43,
+       "gives": "GIN",
+       "note": "gin is an alcoholic drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes a hash of everything until the first tipple.",
+     "walkthrough": "'Start' reads as a verb, but the definition is the noun.",
+     "definitionFit": "It is the point from which a thing begins or the source it comes from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Start"
+    }
    }
   },
   {
@@ -311,6 +1147,41 @@
    "clue": {
     "text": "Unreliable Jim-he'd no bottle",
     "enumeration": "8"
+   },
+   "solution": "DEMIJOHN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bottle",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unreliable",
+       "at": 0,
+       "note": "something unreliable cannot be trusted to stay as it is, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jim-he'd no",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jim cannot be depended on because he lacked the courage.",
+     "walkthrough": "'No bottle' is British slang for no courage, but here the last word is a real vessel, and 'no' belongs with the letters before it.",
+     "definitionFit": "It is a large, narrow-necked vessel for wine or spirits, often cased in wicker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bottle"
+    }
    }
   },
   {
@@ -327,6 +1198,48 @@
     "asPrinted": [
      "homee"
     ]
+   },
+   "solution": "JOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shabby establishment?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 6,
+       "note": "outside means that one piece has another enclosed by it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scrap",
+       "at": 0,
+       "gives": "JOT",
+       "note": "a jot is a tiny amount, a scrap"
+      },
+      {
+       "words": "homee",
+       "at": 14,
+       "gives": "IN",
+       "note": "the paper prints an extra letter here; read as 'home', it means in, as in 'is anyone in?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Junk left lying about in front of a house makes the place look run-down.",
+     "walkthrough": "The printed 'homee' is evidently a slip for 'home'.",
+     "definitionFit": "It is slang for a disreputable bar, club or eating place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scrap"
+    }
    }
   },
   {
@@ -340,6 +1253,30 @@
    "clue": {
     "text": "Fighting a case in court?",
     "enumeration": "6"
+   },
+   "solution": "ACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighting",
+      "at": 0,
+      "meaning": "combat, as when soldiers see some of it at the front"
+     },
+     {
+      "text": "a case in court?",
+      "at": 9,
+      "meaning": "a lawsuit, as when somebody brings one against a neighbour"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawyer is contesting a suit before the judge.",
+     "walkthrough": "The clue reads as one phrase about a barrister; split it after the first word and each part defines the same noun.",
+     "definitionFit": "Soldiers in combat are said to see it, and a person who sues somebody brings one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fighting"
+    }
    }
   },
   {
@@ -365,6 +1302,41 @@
    "clue": {
     "text": "Skirt? Man has one",
     "enumeration": "4"
+   },
+   "solution": "MAXI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skirt?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Man",
+       "at": 7,
+       "gives": "MAX",
+       "note": "Max is a man's name"
+      },
+      {
+       "words": "one",
+       "at": 15,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is surprising to find that a man owns a skirt.",
+     "definitionFit": "It is a skirt that reaches the ankles, the opposite of a mini."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -378,6 +1350,63 @@
    "clue": {
     "text": "One article on Religious instruction by an unorthodox believer",
     "enumeration": "9"
+   },
+   "solution": "UNITARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unorthodox believer",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on sets one piece right up against the next"
+      },
+      {
+       "text": "by",
+       "at": 37,
+       "note": "by means beside, so the next piece stands alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "UNIT",
+       "note": "a unit is a single thing, the number one"
+      },
+      {
+       "words": "article",
+       "at": 4,
+       "gives": "A",
+       "note": "a is the indefinite article in grammar"
+      },
+      {
+       "words": "Religious instruction",
+       "at": 15,
+       "gives": "RI",
+       "note": "RI is the abbreviation for religious instruction, once the name of a school subject"
+      },
+      {
+       "words": "an",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heretic has written a newspaper piece about teaching scripture.",
+     "walkthrough": "The 'article' is a word from grammar, not a piece of journalism.",
+     "definitionFit": "This Christian rejects the Trinity, holding that God is one person, which mainstream churches consider heterodox."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -391,6 +1420,48 @@
    "clue": {
     "text": "Emollient type without influence or man of prophetic utterance?",
     "enumeration": "10"
+   },
+   "solution": "SOOTHSAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man of prophetic utterance?",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 15,
+       "note": "without is used in its old sense of outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Emollient type",
+       "at": 0,
+       "gives": "SOOTHER",
+       "note": "an emollient person calms others down, as a soother does"
+      },
+      {
+       "words": "influence",
+       "at": 23,
+       "gives": "SAY",
+       "note": "to have a say in something is to have influence over it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Either he is a mild fellow with no power, or he is a prophet.",
+     "walkthrough": "'Without' normally means lacking, but here it has the old meaning 'outside', as in 'a green hill far away without a city wall'.",
+     "definitionFit": "Someone who claims to foretell the future, like the one who warned Caesar about the Ides of March."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   }
  ]
