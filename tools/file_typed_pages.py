@@ -1775,21 +1775,25 @@ def lights_holding(lights, cell, clued):
     return out if None not in out.values() and len(set(out.values())) == len(out) else None
 
 
-def self_clued(groups, clues, cells):
+def self_clued(groups, clues, cells, told=()):
     """{leader: [light]} of the lights `groups` ({leader: its lights}) takes that are answers of their own too, as the
     print says it: the leader's typed label in `clues` ({light: (text, count)}) names the light's way ("(52-13U)" over a 13
     down that heads "(13-37)": Listener 439) or its count is the group's `cells`, and the light's own line is a clue, not
     a pointer. A bare number with no count to bear it out may be a misread one: it is none, but where no clue of the page has a
-    count (labels_alone) and the label is a plain list, "(35, 29)" and no chain "(35-29)" (Listener 248)."""
-    out, alone = {}, labels_alone(clues)
+    count (labels_alone) and the label is a plain list, "(35, 29)" and no chain "(35-29)" (Listener 248), or where the
+    groups settled on the page (`told`: --told's "groups") name it both ways, in this answer and at the head of its own
+    ("39F—40, 22F rev." beside "40, 44.": Listener 1054)."""
+    out, alone, told = {}, labels_alone(clues), [list(g) for g in told]
     for head, group in groups.items():
         text, count = clues.get(head) or ("", None)
-        if head not in cells or resolved_tails(head, clues, cells) != group[1:]:
+        both = [k for k in group[1:] if any(k == g[0] for g in told)] if list(group) in told else []
+        if not {head, *group} <= {*cells} or not both and resolved_tails(head, clues, cells) != group[1:]:
             continue
         m = LABEL.match(text) if labelled(head, text) else CHAINED.match(text)
         said = re.findall(r"\d+([ADUBR]?)", m.group(1))[1:] if m else [""] * len(group[1:])
         fills = bool(count) and sum(cells[k] for k in group) == sum(map(int, re.findall(r"\d+", count)))
-        if named := [k for k, letter in zip(group[1:], said) if (letter in LETTERED or fills or alone and labelled(head, text))
+        if named := [k for k, letter in zip(group[1:], said) if (letter in LETTERED or fills or k in both
+                                                                 or alone and labelled(head, text))
                      and has_own_clue(k, clues)]:
             out[head] = named
     return out
@@ -2161,10 +2165,14 @@ def read_back(puzzle):
     import groups
     explained = R_REVERSED.search(puzzle.get("preamble") or "") or KEYED_BACK.search(puzzle.get("preamble") or "")
     by_id = {held_copies.light_of(e): e for e in puzzle["entries"]}
+    squares = square_letters(puzzle.get("marked"), {(e["position"]["y"], e["position"]["x"]): e["number"]
+                                                    for e in by_id.values() if e.get("position")})
     for _, h in groups.linked(puzzle["entries"]):
         marked = groups.marked_in(h, "BUR" if explained else "BU")
         if marked is None:
             continue
+        # a letter that its number's square prints names the square, and turns nothing (turned_lights)
+        marked = {k for k in marked if k in by_id and not any((by_id[k]["number"], c) in squares for c in "BUR")} if squares else marked
         if back := [k for k in dict.fromkeys(h["group"]) if k in by_id and k in marked and not groups.runs_back(by_id[k])]:
             h["backwards"] = back
 
@@ -3364,6 +3372,10 @@ def lay_told_groups(clues, groups, silent=()):
             if tail not in group and (clues.get(tail) or {}).get("ours"):
                 del clues[tail]
         clues[head]["group"] = list(group)
+        # a label left on the words that says this group and no more ("(13, 36) To entrap") goes, as label_tails takes it
+        text = clues[head].get("text") or ""
+        if labelled(head, text) == list(group) and len(SIDED.findall(words := unlabelled(head, text)[0])) == len(SIDED.findall(text)):
+            clues[head]["text"] = words
         number, way = head.split("-")
         for tail in group[1:]:
             if tail in silent:
@@ -4468,12 +4480,13 @@ def cut_preamble(said, filed):
 
 def wall_off(puzzle):
     """Mark `uncrossed` each light of `puzzle` with a clue of its own that the typed grid shuts off from every other light. One
-    with no clue is so only where the page was seen to number it (listener_puzzle)."""
+    with no clue is so only where the page was seen to number it (listener_puzzle), or a clue's link names it ("40, 44.")."""
     import groups
+    linked = {k for e in puzzle["entries"] for k in e.get("group") or ()}
     if not puzzle.get("lightPaths"):
         alone = groups.crossing_nothing(puzzle, puzzle["entries"])
         for e in puzzle["entries"]:
-            if e["clue"].get("text") and held_copies.light_of(e) in alone:
+            if (e["clue"].get("text") or held_copies.light_of(e) in linked) and held_copies.light_of(e) in alone:
                 e["uncrossed"] = True
 
 
@@ -8668,7 +8681,7 @@ def main(argv=None):
                     break
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)
-            both = self_clued(groups, clues, cells)
+            both = self_clued(groups, clues, cells, told.get("groups") or ())
             links_said = shared_by_print(groups, clues, cells)
             if not why and overlinked(groups, clues, told.get("silent") or (), both, links_said):
                 why = "two links take one light"
@@ -8766,7 +8779,8 @@ def main(argv=None):
                             e["label"] = said_
             if not why:  # a light an answer takes that has its own clue is an answer of its own too
                 named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
-                                    {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})
+                                    {held_copies.light_of(e): e["length"] for e in puzzle["entries"]},
+                                    told.get("groups") or ())
                 for e in puzzle["entries"]:
                     if held_copies.light_of(e) in named:
                         e["selfClued"] = named[held_copies.light_of(e)]

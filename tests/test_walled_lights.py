@@ -45,6 +45,10 @@ def test_black_squares_shut_one_off_as_bars_do():
     p["entries"] = [{k: v for k, v in e.items() if k != "uncrossed"} | {"clue": {"missing": True}} for e in p["entries"]]
     typed.wall_off(p)   # one with no clue is a light only where its number was seen on the page
     assert walled(p) == []
+    lead, shut = p["entries"][0], next(e for e in p["entries"] if (e["position"], e["direction"]) == ({"x": 0, "y": 4}, "across"))
+    lead["group"] = [groups.entry_id(lead), groups.entry_id(shut)]  # or a clue's link names it ("40, 44.": Listener 1054)
+    typed.wall_off(p)
+    assert walled(p) == [({"x": 0, "y": 4}, 6, "across", True)]
 
 
 def test_the_mark_is_held_to_the_grid(tmp_path, monkeypatch):

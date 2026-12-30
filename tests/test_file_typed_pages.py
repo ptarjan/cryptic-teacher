@@ -1055,6 +1055,11 @@ def test_a_told_group_s_silent_tail_points_at_its_head():
     typed.lay_told_groups(clues, [["14-across", "32-down"], ["6-across", "15-across"], ["9-down", "1-down"]])
     assert clues["14-across"]["group"] == ["14-across", "32-down"] and clues["32-down"] == {"text": "See 14A.", "ours": True}
     assert clues["15-across"] == {"text": "See 6"} and set(clues) == {"14-across", "32-down", "15-across", "6-across"}
+    # the label that says the told group goes from its words; one that says another, or which way a light runs, stays
+    for label, left in (("(13, 36) ", ""), ("(13, 37) ", "(13, 37) "), ("(13, 36B) ", "(13, 36B) ")):
+        clues = {"13-across": {"text": f"{label}To entrap"}}
+        typed.lay_told_groups(clues, [["13-across", "36-across"]])
+        assert clues["13-across"] == {"text": f"{left}To entrap", "group": ["13-across", "36-across"]}, label
 
 
 def test_a_partner_the_page_has_no_line_for_is_filed_with_no_pointer():
@@ -4241,6 +4246,12 @@ def test_an_answer_may_run_through_a_light_that_heads_a_link_of_its_own():
     assert "52-down" not in groups_of({**clues, "52-down": ("(52-13) Three heavenly dimensions", None)})[0]
     pointed = {**clues, "13-down": ("See 52D.", None)}
     assert typed.self_clued(groups, pointed, cells) == {}
+    # a bare number is borne out by groups settled on the page that name the light both ways, never by one of the two
+    bare = {**clues, "52-down": ("(52-13) Three heavenly dimensions", None)}
+    assert typed.self_clued(groups, bare, cells, list(groups.values())) == own
+    assert typed.self_clued(groups, bare, cells, [groups["52-down"]]) == {}
+    assert typed.self_clued(groups, bare, cells, [groups["13-down"]]) == {}
+    assert typed.self_clued(groups, {**bare, "13-down": ("See 52D.", None)}, cells, list(groups.values())) == {}
     assert typed.overlinked(groups, pointed, (), {}) == ["13-down"]
 
 
@@ -4335,6 +4346,14 @@ def test_a_second_clue_on_one_number_reads_its_own_light_backwards():
     assert item["backwards"] == ["16-across"] and "backwards" not in lead
     import annotation
     assert annotation.display_answer(groups.item_entry(lead, 0), puzzle) == "SPIT ED"
+    # a letter the number's own square prints names the square: "11B, 12B" (Listener 1054)
+    for marked, back in (([], ["11-across", "12-across"]), ([{"x": 0, "y": 0, "text": "B"}], ["12-across"]),
+                         ([{"x": 0, "y": 0, "text": "B"}, {"x": 0, "y": 1, "text": "B"}], None)):
+        eleven, twelve = ({"number": n, "direction": "across", "position": {"x": 0, "y": y}, "length": 4, "clue": {"text": said}}
+                          for n, y, said in ((11, 0, "A foul sickness"), (12, 1, "See 11A.")))
+        eleven |= {"label": "11B, 12B", "group": ["11-across", "12-across"]}
+        typed.read_back({"preamble": "Solve.", "marked": marked, "entries": [eleven, twelve]})
+        assert eleven.get("backwards") == back, marked
     # the light's own clue's key is not the further clue's
     bare = {k: v for k, v in item.items() if k != "backwards"}
     assert "backwards" not in groups.item_entry({**lead, "backwards": ["29-across"], "alsoLeads": [bare]}, 0)
