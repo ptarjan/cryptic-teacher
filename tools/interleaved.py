@@ -101,6 +101,54 @@ def stray_before(mine, other):
             and sum(map(len, other)) >= clue_repair.EDGE_RUN_LETTERS)
 
 
+def line_run_in(mine, other, number, own):
+    """Whether clue text `mine`, the line of light number `own`, holds the line of light number `number`, `other`, run into
+    it, and does not merely share its words: the other line's opening words stand inside with the capital a line opens on,
+    or behind that light's number, or this line goes on after the whole of the other with a capital or its own number
+    ("Pet shop Bird that sings"), or holds the other in pieces (clue_repair.shares_blocks). A setter's repeat runs on in
+    his sentence: "Bird" and "This bird sings"."""
+    a, b = ([m.group() for m in CLUE_TOKEN.finditer(t or "")] for t in (mine, other))
+    x, y = [w.lower() for w in a], [w.lower() for w in b]
+    if x == y or not y:
+        return False
+    opens = y[:3]
+    capital = lambda w: w[:1].isupper() and w != "I"
+    for i in range(1, len(x) - len(opens) + 1):
+        if x[i:i + len(opens)] == opens and (a[i - 1] == str(number) or len(y) > 1 and capital(a[i])):
+            return True
+    if len(y) > 1 and x[:len(y)] == y and (capital(a[len(y)]) or a[len(y)] == str(own)):
+        return True
+    return clue_repair.shares_blocks(x, y)
+
+
+#: A note in words on an answer's own words, as a clue's sentence may hold it: "(more than one word)", "(one word)".
+_WORDS_NOTE = re.compile(r"\((?:(?:more|less|than|or|and|one|two|three|four|five|six|seven|eight|nine|ten)\s+)+words?\)", re.I)
+#: A figure in a clue's text that opens what a neighbour's line would be, "No. 10 Star", "3. How pointless".
+_FIGURE = re.compile(r"(?<![\w\u00b7.,])(\d{1,2})\.?\s+(?=[\"'\u201c\u2018]?[A-Z])")
+
+
+def figures_stand(light, texts):
+    """Whether the brackets and figures inside the clue of `light` in `texts` ({light: clue text}) read as its own words, for
+    a clue known to end in a count that fills its light. A bracketed count is, where the sentence goes on after it in small
+    letters ("read about it (51) going ahead"): a second clue opens on a capital or its number. A figure is, where no light
+    of that number has the words after it on its own line, or has no line."""
+    text = texts[light]
+    if _STRAY_MARK.search(text) or _HYPHEN_NUMBER.search(text):
+        return False
+    for m in _COUNT_THEN_WORDS.finditer(text):
+        if not re.match(r"\([^()]*\)[,;:]?\s+[a-z]", m.group()):
+            return False
+    if any(m.group().startswith("(") and not _WORDS_NOTE.fullmatch(m.group()) for m in _COUNT_WITH_WORDS.finditer(text)):
+        return False
+    for m in _FIGURE.finditer(text):
+        after = tokens(text[m.end():])[:2]
+        for o in (k for k in texts if k != light and k.split("-")[0] == m.group(1)):
+            line = tokens(texts[o])
+            if not line or any(line[i:i + len(after)] == after for i in range(len(line))):
+                return False
+    return True
+
+
 def interleaved_clues(texts, pid=None, repeats=()):
     """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
     INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of

@@ -4138,17 +4138,37 @@ def printed_twice(puzzle, typings):
                 by[i]["clue"]["printedTwice"] = True
 
 
+def standing(puzzle):
+    """The lights of a typed `puzzle` whose clue is known for a line of its own: the list is whole (every light has words, or
+    was seen to have none) and the clue's printed count fills its light or group, or the list prints no counts. The typist
+    put each line under its number, so a line of another light run into one leaves that light with none, or the line with
+    a count that is not its own."""
+    entries = {held_copies.light_of(e): e for e in puzzle["entries"]}
+    clues = {k: e.get("clue") or {} for k, e in entries.items()}
+    if not all((c.get("text") or "").strip() or c.get("missing") for c in clues.values()):
+        return set()
+    counts = {k: None if c.get("countFrom") == "grid" else c.get("enumeration") for k, c in clues.items() if c.get("text")}
+    if held_copies.mostly_countless({k: ("", n) for k, n in counts.items()}):
+        return set(counts)
+    return {k for k, n in counts.items() if n and sum(enumeration.counts(n)) == sum(
+        entries[g].get("length") or 0 for g in entries[k].get("group") or [k] if g in entries)}
+
+
 def printed_repeats(puzzle, by, readers):
     """Mark `printedRepeat` on two clues that share words (the gates against one clue read onto two lights:
     source_rows.duplicated_clues, interleaved.holds and stray_before, fa_clues.read_twice) where each was read twice and one of the two
     readings is a closer look off the page picture (--looks) that read it the same: the repeat is the print's
     ("Something to eat in the lounge" under "... in the revolution"). Every whole-page reader of a page with one or two
     typed the clue so (two of them, where there are more); on a page with one, the look is the second reading. Never
-    without a look, and never one light of a pair alone. `by`: {light: names agreeing} (settled), `readers`: the names
-    that typed the whole page.
+    one light of a pair alone. `by`: {light: names agreeing} (settled), `readers`: the names that typed the whole page.
+    Without a look, a pair stands where both clues are known for lines of their own (standing) and neither holds the
+    other's line run in (interleaved.line_run_in).
 
-    Mark `printedReference`, on the same evidence, on a clue whose numbers each name a light by number and direction
-    ("Just fancy a composite 20D as a bogy"): the write gate reads any other number inside a clue as a neighbour's."""
+    Mark `printedReference`, on a look, on a clue whose numbers each name a light by number and direction ("Just fancy a
+    composite 20D as a bogy"): the write gate reads any other number inside a clue as a neighbour's. And, look or none, on
+    a clue standing() knows whose brackets and figures are its own words (interleaved.figures_stand); such a figure
+    before a capital ("25 Franc gold") is kept in its `asPrinted`, as ocr_clues.bled asks."""
+    import ocr_clues
     import interleaved
     import puzzle_integrity
     from fa_clues import read_twice
@@ -4162,13 +4182,24 @@ def printed_repeats(puzzle, by, readers):
     def seen(light):
         names = set(by.get(light) or ())
         return len(names & set(readers)) >= min(2, len(readers)) and names - set(readers)
+    texts = {k: entries[k]["clue"]["text"] for k in words}
+    stand = standing(puzzle)
+    run_in = {a for pair in pairs for a, b in itertools.permutations(pair)
+              if interleaved.line_run_in(texts[a], texts[b], b.split("-")[0], a.split("-")[0])}
     for pair in pairs:
-        if all(map(seen, pair)):
+        if all(map(seen, pair)) or set(pair) <= stand - run_in:
             for light in pair:
                 entries[light]["clue"]["printedRepeat"] = True
     for light in words:
-        if puzzle_integrity.names_lights(entries[light]["clue"]["text"], words) and seen(light):
-            entries[light]["clue"]["printedReference"] = True
+        clue = entries[light]["clue"]
+        if puzzle_integrity.names_lights(texts[light], words) and seen(light):
+            clue["printedReference"] = True
+        if light in stand and re.search(r"\(|\d", texts[light]) and interleaved.figures_stand(light, texts):
+            if interleaved.interleaved_clues({light: texts[light]}):
+                clue["printedReference"] = True
+            if cited := [t for m in ocr_clues.NUMBERED_IN.finditer(texts[light]) if (t := m.group().split()[0])
+                         not in (clue.get("asPrinted") or ())]:
+                clue["asPrinted"] = list(dict.fromkeys([*(clue.get("asPrinted") or ()), *cited]))
 
 
 def worded_misfit(puzzle):
@@ -4180,7 +4211,7 @@ def worded_misfit(puzzle):
     out = []
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
-        total = held_copies.worded_total(clue.get("text"))
+        total = held_copies.worded_total(clue.get("text"), length[light])
         if clue.get("enumeration") or total is None or source_rows.printed_count_wrong(puzzle.get("id"), light, None):
             continue
         tails = [held_copies.light_of(t) for t in puzzle["entries"]

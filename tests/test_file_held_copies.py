@@ -170,7 +170,8 @@ def test_a_whole_typed_list_of_a_paper_that_prints_no_counts():
                                              {"enumeration": "1-3", "separators": [{"at": 1, "mark": "-"}]}]
     assert "does not fit" in typed(("Kept", "1-4"), grid)
     assert "does not fit" in typed(("Kept", "1-3"), {"enumeration": "4"})
-    assert "does not fit" in typed(("Kept", None), {"enumeration": "4"})
+    # A list with no figure at all prints none, whatever the paper's other weeks do.
+    assert typed(("Kept", None), {"enumeration": "4"}) == typed(("Kept", None), grid)
     assert "does not fit" in typed(("Kept (two words\u20142, 2)", None), {"enumeration": "4"})
 
 

@@ -3705,7 +3705,8 @@ def check_new_interleaved(old, new, flags):
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
-    names a light (printed_reference), or such a clue marked `printedReference` (a typed page's, looked at again), and a
+    names a light (printed_reference), or such a clue marked `printedReference` (a typed page's: file_typed_pages.printed_repeats), whose brackets and figures may
+    stand inside it too (interleaved.figures_stand), and a
     clue whose number names a light that keeps its own clue (names_a_light). Another clue's words stand in a clue its
     source_clue_wrong row prints so
     (interleaved.row_printed)."""
@@ -3731,6 +3732,8 @@ def check_new_interleaved(old, new, flags):
             elif lid != other and lid not in found and interleaved.stray_before(toks[lid], toks[other]):
                 found[lid] = f"opens on a stray word before the whole of {other}'s clue"
     for lid, why in found.items():
+        if lid in looked and why.startswith("holds a column's line past its count") and interleaved.figures_stand(lid, texts):
+            continue
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")
                                                and (lid in looked and names_lights(texts[lid], texts)
                                                     or printed_reference(new.get("id"), lid, texts)

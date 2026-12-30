@@ -1241,8 +1241,11 @@ tree.
   - `breaks`: where the lines of a clue set as verse end, offsets into `text`: `[16, 42]` is one line end at the space at
     16 and, in a text 42 long, one after the whole clue and its count. The same offset twice is an empty line after it.
   - `printedRepeat: true`: the words this clue shares with another light's are
-    printed on both (two readings and a look at the page), so the pair is not
-    taken for one clue read onto two lights.
+    printed on both, so the pair is not taken for one clue read onto two
+    lights: two readings and a look at the page, or a typed list where each
+    has a line of its own (`file_typed_pages.printed_repeats`).
+  - `printedReference: true`: the numbers and brackets inside this typed clue
+    are its own words ("Tenant of No. 10"), not a neighbour's line run in.
   - `typeMark`: the mark the page prints at the clue's number to say what type
     of clue it is, where the preamble names several (Azed 2064's "DLM 11", a
     definition and letter mixture: `"typeMark": "DLM"`). Every clue with words
