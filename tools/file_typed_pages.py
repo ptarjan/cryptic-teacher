@@ -5120,7 +5120,7 @@ def path_between(label, at, rows):
 
 
 #: Words of a preamble that say its answers run on from one another along a chain or spiral.
-CHAINED = re.compile(r"\b(?:chains?|spirals?)\b", re.IGNORECASE)
+SAYS_CHAIN = re.compile(r"\b(?:chains?|spirals?)\b", re.IGNORECASE)
 
 
 def path_puzzle(typed, layout, solutions=()):
@@ -5180,7 +5180,7 @@ def path_puzzle(typed, layout, solutions=()):
     if said and not preamble:
         return None, "held: the typed preambles do not agree"
     lines = [label for label in keys if label not in paths and not ENDS.fullmatch(label)
-             and not HEADING_WAY.fullmatch(label)] if chains and CHAINED.search(preamble or "") else []
+             and not HEADING_WAY.fullmatch(label)] if chains and SAYS_CHAIN.search(preamble or "") else []
     for i, (label, light) in enumerate(((k, v) for k, v in keys.items() if k not in lines), 1):
         cells, why = (paths[label][0], None) if label in paths else path_between(label, at, rows)
         if why:
