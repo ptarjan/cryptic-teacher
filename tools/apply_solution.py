@@ -74,6 +74,7 @@ from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
 from series import official_key, of as series_of
+import annex
 import annotation
 import clue_reads
 import clue_text
@@ -301,6 +302,8 @@ def check_geometry(puzzle):
                 cell = (c.get("x"), c.get("y"))
                 lights_at[cell] = lights_at.get(cell, 0) + 1
         for at in {c for run in figure.values() for c in run}:
+            lights_at.pop(at, None)
+        for at in annex.squares(puzzle):    # its rows cross nothing: the rule is of the numbered grid
             lights_at.pop(at, None)
         checked = sum(1 for n in lights_at.values() if n > 1)
         ratio = checked / len(lights_at)

@@ -118,6 +118,7 @@ import random
 import sys
 from pathlib import Path
 
+import annex
 import groups
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
 
@@ -1265,7 +1266,8 @@ def grid_of(puzzle):
     `bars` rows with its black squares, else its black squares as
     reconstruct() would render them: the squares no entry covers. A run the
     page prints and does not number (`unnumberedRuns`) is barred shut in it,
-    as it is no entry's light: `bars` is the page's."""
+    as it is no entry's light: `bars` is the page's. A second grid beside
+    the numbered one (`annex`) is no part of it."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     white = [[False] * cols for _ in range(rows)]
     for e in puzzle["entries"]:
@@ -1284,6 +1286,7 @@ def grid_of(puzzle):
                      for y, row in enumerate(puzzle["bars"]))
     else:
         grid = tuple("".join("." if c else "#" for c in row) for row in white)
+    grid = annex.without(puzzle, grid)
     if not puzzle.get("unnumberedRuns"):
         return grid
     return tuple(shut(grid, [(run["direction"], run_cells(run)) for run in puzzle["unnumberedRuns"]]))

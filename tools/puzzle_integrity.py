@@ -216,6 +216,7 @@ import errata
 import full_squares
 import grid_halfturn
 import cube  # solid
+import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
 import groups  # linked answers
@@ -1512,7 +1513,7 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
-    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
+    for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
                 *paper_note_faults(puzzle), *board_faults(puzzle)):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):

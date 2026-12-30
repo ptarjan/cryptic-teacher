@@ -271,6 +271,7 @@ KEY_TAGS = {
         "throughBars": "barred",
         "fullSquares": "full-squares",
         "unclued": "unclued",
+        "annex": NO_TAG + "its rows are unclued lights, which have a tag",
         "board": "shaped-grid",
         "printed": "letters-given",
         "numeric": "numerical",

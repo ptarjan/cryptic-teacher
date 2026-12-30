@@ -19,6 +19,9 @@
                    is typed_forms.py's: its notes say how each is written
     <id>.parts     Listener: the diagrams of a page whose grid is several, and how its clues are shared out among their
                    like-numbered lights; the page's <id>.grid and <id>.numbers then hold them all (parted_pages.py)
+    <id>.annex     Listener: a second grid printed beside the numbered one, empty and with no number (annex.py): "name: Annex words" where
+                   the page heads it, "beside: right 0" (right, left or below it; the row, or for one below the column, of the numbered
+                   grid that it starts level with, from 0), then its rows, "." a square and "#" none. The page's .grid is the numbered one alone
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
                    page the paper explains later, "solution note: [listener-1271] ..." (later_note, one_square_puzzle)
@@ -131,6 +134,7 @@ import unicodedata
 from itertools import pairwise
 from pathlib import Path
 
+import annex
 import byline
 import cube
 import damaged_print
@@ -4278,7 +4282,7 @@ def blank_line(puzzle):
         lit = {e["position"][axis] + i for e in puzzle["entries"]
                for i in range(e["length"] if e["direction"] == way else 1)}
         # the paper between or beside the diagrams of a grid in parts (numberedParts) is no part of any
-        off = set(range(n)) if "numberedParts" in puzzle else set()
+        off = set(range(n)) if "numberedParts" in puzzle else annex.beyond(puzzle, axis)
         for p in puzzle.get("numberedParts") or ():
             off -= set(range(p[axis], p[axis] + p["rows" if axis == "y" else "cols"]))
         if bare := sorted(set(range(n)) - lit - off):
@@ -7645,6 +7649,13 @@ def main(argv=None):
         row["date"] = puzzle["date"]
         stem = stem_of[pid]
         if why := headed(puzzle, pages[pid], looks_of.get(stem, {}), stem):
+            row["result"] = why
+            return
+        said, why = annex.typed([path.read_text(encoding="utf-8") if (path := d / f"{stem}.annex").exists() else None
+                                 for d in pages[pid].values()])
+        if said:    # laid last: the numbered grid is judged alone, as the page's own
+            puzzle, why = annex.laid(puzzle, said)
+        if why:
             row["result"] = why
             return
         printed_repeats(puzzle, by, pages[pid])

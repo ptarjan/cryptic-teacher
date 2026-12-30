@@ -424,6 +424,19 @@
    "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
    "const": true
   },
+  "annex": {
+   "description": "A second grid the page prints beside its numbered one, empty, with no number in it and no clue to its rows (Listener 2283): its rectangle, 0-based, and the name the page gives it. Its rows, top to bottom, are `unclued` lights whose words the solver works out; its columns are no lights. White paper (`blank`) stands between the two (tools/annex.py).",
+   "type": "object",
+   "required": ["name", "x", "y", "cols", "rows"],
+   "additionalProperties": false,
+   "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "x": {"type": "integer", "minimum": 0},
+    "y": {"type": "integer", "minimum": 0},
+    "cols": {"type": "integer", "minimum": 1},
+    "rows": {"type": "integer", "minimum": 1}
+   }
+  },
   "numberedParts": {
    "description": "The parts of a grid that is several diagrams, each printing names of its own for its lights, so one number stands in several squares (Listener 4075, either side of a central bar): a name and a rectangle each, 0-based, no square in two and every light in them; the other squares are black, or white paper (`blank`). `squareLabels` has what is printed, each entry's `label` names its light by it (\"7A left\"), and `number` is the whole grid's sequence. A part prints clue numbers 1, 2, 3 ... unless `prints` says `names`, letters or numbers in an order of their own, or `nothing`; `openBars` is one whose bars are the solver's to find (tools/grid_parts.py). On an `openGrid` of way `block` they are the layers of a solid.",
    "type": "array",

@@ -334,7 +334,8 @@ import { panelView, settleAsk } from "./panelview.js";
     panel.classList.remove("hidden");
     S.guessing = null;
     ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
-    setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
+    const row = S.P.annex && S.P.unclued[S.unclued.indexOf(light)].note;  // a second grid's rows are told apart by name alone
+    setHTML($("hint-clue"), `<span class="entry-tag">${esc(row || "Unclued")}</span>`);
     setButtons($("hint-track"), []);
     const open = canCheck() && !paperHides() && light.some((c) => !rightIn(c, c.sol));
     if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {

@@ -47,7 +47,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
         `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
   }
 
-  // The most columns of a grid in several diagrams that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
+  // The most columns of a grid in several diagrams, or with a second one beside it (`annex`), that a phone shows whole: a wider one keeps squares a finger can hit, and scrolls.
   const PARTS_FIT = 17;
   // Brings the cursor's square into the part of a wide grid that shows.
   function followCursor() {
@@ -72,7 +72,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
     const near = art ? art.near : 0, wrap = $("grid-wrap");
     grid.style.setProperty("--out-near", near);
     if (wrap) wrap.classList.toggle("art-wide", near < out.left + out.right);
-    if (wrap) wrap.classList.toggle("parts-wide", !!p.numberedParts && p.dimensions.cols > PARTS_FIT);
+    if (wrap) wrap.classList.toggle("parts-wide", !!(p.numberedParts || p.annex) && p.dimensions.cols > PARTS_FIT);
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
       lay.style.setProperty("--out-x", out.left + out.right);

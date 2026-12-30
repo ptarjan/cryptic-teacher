@@ -34,6 +34,7 @@ import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
 from fetch_puzzle import resolve_puzzle
 from puzzle_io import read_puzzle_view
+import annex
 import groups
 from groups import entry_id
 import source_rows
@@ -547,11 +548,15 @@ def unclued_lines(puzzle):
     lights, cross_of = groups.unclued(puzzle), {}
     if not lights:
         return []
+    beside = annex.lights(puzzle)
     for e in puzzle["entries"]:
         for i, cell in enumerate(groups.cells(e)):
             cross_of.setdefault(cell, []).append((entry_id(e), i))
-    out = ["UNCLUED LIGHTS (no clue; the preamble says what they are). Give the letters of one you have worked out as an "
-           "answer in the fill (\"1-unclued\": {\"answer\": ...}); they are held to the crossings below:"]
+    out = [f"A SECOND GRID, {puzzle[annex.KEY]['name']!r}: the page prints it empty beside the numbered one, {len(beside)} rows with no number and "
+           f"no clue. Its words are part of the solve: work them out from the preamble and the solved clues, and give each as an answer, "
+           f"{beside[0][0]} for the first row to {beside[-1][0]} for the last. A row crosses nothing, and its columns need make no words."] if beside else []
+    out += [] if len(beside) == len(lights) else ["UNCLUED LIGHTS (no clue; the preamble says what they are). Give the letters of one you have worked out as an "
+            "answer in the fill (\"1-unclued\": {\"answer\": ...}); they are held to the crossings below:"]
     for uid, light in lights:
         at = [f"pos{i}={eid} pos{k + 1}" for i, sq in enumerate(groups.cells(light), 1) for eid, k in cross_of.get(sq, [])[:1]]
         out.append(f"  {uid} ({len(light['cells'])}) {light.get('note', '')}".rstrip()

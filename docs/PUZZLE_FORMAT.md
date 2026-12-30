@@ -83,6 +83,16 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - A page that prints a list for each part, under a heading that names it, has each clue on its own light, and the lists in `clueGroups` (`{"heading": "GRID A: ACROSS", "lights": [...]}`, `grid_parts.list_faults`): the app sets the last part's lists as its second column. A light the page's key says is reversed keeps the page's R in its `label` ("7AR left"), and its answer an `alteration`. A light whose first square prints no number is `unnumbered`, with no clue, and its label is its row or column ("left: row 3"). A list whose heading names no part, of lines under letters that no square prints, is `offGrid` lines that are `notEntered` (`grid_parts.outside`; Listener 1872's words A to Z).
   - `"some"` is a part that prints a number in a few squares alone (Listener 1892): its lights are called as those of a part that prints `"nothing"`.
   - Typed as `<id>.parts` beside the page's `<id>.grid` and `<id>.numbers`, by two readers alike (`tools/parted_pages.py` says how each line is written).
+- `annex`: a second grid the page prints beside its numbered one, empty, with no number and no clue, for words the solver works out (Listener 2283's "annex words";
+  `tools/annex.py` has the rules and the checks): `{name, x, y, cols, rows}`, its rectangle and the page's name for it. A diagram that prints a number, or has a clue to any of
+  its lights, is one of the `numberedParts`; one that only the solver's pen is for, no word of it checked, is a `diagram` in `figures` with `fill`.
+  - Its rows, top to bottom, are `unclued` lights with a `note`, "Annex words, row 3"; a fill gives them as `"3-unclued"`, and a wrong or missing letter is told as in any unclued light.
+    Its columns are no lights. A row may be shorter than the rest. Nothing else is in it, and a line of white paper (`blank`) stands between the two grids.
+  - The numbered grid is what it would be with no annex: `reconstruct_grid.grid_of` leaves the annex out, so no number, count, crossing or share of checked squares changes. It goes with
+    none of `annex.NOT_WITH` (a `board`, `openGrid`, `numberedParts`, `edgeLabels`, `drawn` and the like).
+  - Typed as `<id>.annex`, two readers alike: `name: Annex words` where the page heads it (else it is "Annex"), `beside: right 0` (`right` or `left` of the numbered grid, and the row of that, from 0,
+    that its first row is level with; or `below`, and the column), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
+    The filer judges the page without it, by whatever route its clues take, and lays it on last.
 - `solid`: the parts are a cube (`tools/cube.py` has the rules and the checks). It is not for an `openGrid`, whose way `block` says it.
   - `"layers"`: the parts, all of one size, are its layers in order, and one numbering runs on over them, 1, 2, 3 ... along the rows of the
     first, then of the next (Listeners 1177, 1302, 1663, 2713). A number stands where a light starts across, down or through, which may be a
