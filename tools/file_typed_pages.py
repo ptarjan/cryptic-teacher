@@ -2491,7 +2491,8 @@ def judged_by_counts(fgl, ours, counted, judge):
     """(puzzle, verdict, why) of judge(grids) on the page's grids `ours`, held where that passes with other lights than
     those of `counted` (counted_grid's, or None). Where it does not pass, that of `counted` beside the page's blocked
     grids (its other puzzle's: another_list), when it passes with counted's own lights and no other; the verdict then
-    says "counted"."""
+    says "counted". Lights the rows of what was seen leave with no clue (`uncluedSeen`) may end elsewhere than counted's:
+    No 2301 prints no bar over its bottom left square, though one stands at the half turn of it."""
     import reconstruct_grid as rg
     puzzle, verdict, why = judge(ours)
     if not counted:
@@ -2502,7 +2503,8 @@ def judged_by_counts(fgl, ours, counted, judge):
         got = {(e["number"], e["direction"], e["position"]["y"], e["position"]["x"], e["length"]) for e in puzzle["entries"]}
         return sorted({f"{light[0]}-{light[1]}" for light in got ^ want}, key=fgl.order)
     if not why:
-        if differ := off(puzzle):
+        # A light two readers saw no clue for has no count: the counts end it by the half turn alone, the picture by its bars
+        if not set(differ := off(puzzle)) <= set(verdict.get("uncluedSeen") or ()):
             return puzzle, verdict, f"held: the counts settle another grid than the picture's, at {differ}"
         return puzzle, verdict, None
     other = [g for g in ours if fgl.blocked(g["fit"].get("rows") or g["grid"]["rows"])]
@@ -4287,8 +4289,12 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
     """Our stored `reading` with the typed clues for its own. A linked clue ("9,12") is typed under its first number: where our
     reading of the same words names the group, it keeps it, and a "See 9" of ours stands on a tail the readers typed none for.
     With `cells` ({light id: cells} of the grid) the tails a typed label names are laid too (label_tails). A light of `alone`
-    typed as its count alone is printed with no clue: it keeps the count."""
+    typed as its count alone is printed with no clue: it keeps the count.
+    A stored link naming a light the grid does not have is a misread one: the page's typing stands for it."""
     laid, own = {}, reading["clues"]
+    if cells:
+        own = {k: {f: v for f, v in c.items() if f != "group"} if any(t not in cells for t in c.get("group") or ()) else c
+               for k, c in own.items()}
     # the puzzle's own numbers, one of which a clue may cite before a capital ("See 38. Length", odd_alike)
     numbers_of = {int(k.split("-")[0]) for k in (*clues, *own, *(cells or ()))}
     for light, (text, count) in clues.items():
@@ -4905,7 +4911,7 @@ def unclued_listed(page):
 
 
 #: A count printed with its number of words after it, at the clue's end.
-WORDS_COUNT = re.compile(r"\((\d{1,2}),\s*(?:two|three|four|five)\s+words\)\s*\.?$", re.IGNORECASE)
+WORDS_COUNT = re.compile(r"\((\d{1,2}),\s*(?:two|three|four|five|[2-5])\s+words\)\s*\.?$", re.IGNORECASE)
 
 
 def unclued_joined(puzzle, verdict, left):

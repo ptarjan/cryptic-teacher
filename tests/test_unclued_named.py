@@ -29,6 +29,27 @@ def test_missing_clues_to():
 
 def test_count_with_words():
     assert typed.WORDS_COUNT.search("Rode about informally returning (5, two words)")[1] == "5"
+    assert typed.WORDS_COUNT.search("Cover front and rear of naked one in this? (8,2 words)")[1] == "8"
+    assert not typed.WORDS_COUNT.search("Cover front and rear (8,2)")
+
+
+def test_counts_do_not_end_a_light_with_no_clue():
+    import types
+    import reconstruct_grid as rg
+    fgl = types.SimpleNamespace(order=lambda k: k, blocked=lambda rows: False)
+    counted = {"fit": {"rows": ["...", "r..", "b..", "..."]}}
+    lit = {k: (cells[0], len(cells)) for k, cells in rg.light_cells(counted["fit"]["rows"]).items()}
+
+    def judged(seen):
+        entries = [{"number": n, "direction": d, "position": {"y": y, "x": x}, "length": length}
+                   for (n, d), ((y, x), length) in lit.items()]
+        return typed.judged_by_counts(fgl, [], counted, lambda grids: ({"entries": entries}, {"uncluedSeen": seen}, None))[2]
+    assert judged([]) is None
+    assert lit[1, "down"] == ((0, 0), 3)
+    lit[1, "down"] = ((0, 0), 4)
+    assert judged(["1-down"]) is None
+    assert judged([]).startswith("held: the counts settle another grid")
+    assert judged(["2-down"]).startswith("held: the counts settle another grid")
 
 
 def test_entered_light_is_not_counted():
