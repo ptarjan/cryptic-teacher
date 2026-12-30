@@ -209,7 +209,8 @@ a line's squares after its number, and a solved line is held to it; `true` says 
 whose diagram is empty, no bar, block or number, and whose answers run across or down, unnumbered, for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
 and a solved line reads along a row or down a column. `{"way": "either"}` is the same empty diagram with a list
-that has neither heading (Listener 3482), each line reading along a row or down a column. Where the preamble has squares left
+that has neither heading (Listener 3482), each line reading along a row or down a column; where its clues tell the square an
+answer starts in by number, `squareLabels` numbers every square in reading order. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
 line reads past them. `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
 (Listener 3473: the values of the longer answer's halves multiplied and divided by the shorter's, `open_grid.value_letter`):

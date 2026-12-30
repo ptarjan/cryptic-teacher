@@ -86,6 +86,8 @@ import { panelView, settleAsk } from "./panelview.js";
         its words, so we have neither the clue nor its answer. You can still check and reveal every other clue.</p></div>`
         : silence === "loose"
         ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
+          : S.P.openGrid && S.P.openGrid.way === "value"
+          ? "Each square takes one letter, worked out from the two answers of the clue with its number."
           : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —

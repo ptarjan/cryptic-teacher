@@ -18,6 +18,8 @@ import argparse
 
 import clue_text
 import clues_only
+import full_squares
+import open_grid
 import paper_notes
 import groups
 import known_grids
@@ -63,12 +65,29 @@ def preamble_lines(puzzle):
     return out
 
 
+#: What an `openGrid`'s way (tools/open_grid.py) asks of a line's answer in the grid.
+OPEN_WAYS = {
+    "straight": "Each answer reads in one straight line from the square of its number, on at the opposite edge.",
+    "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
+    "plain": "Each answer reads across or down, as its list is headed.",
+    "either": "Each answer reads across or down.",
+    "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
+             "square of the line's number.",
+}
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
         return []
-    lights = groups.line_lights(puzzle)
-    out = ["CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
+    lights, traced = groups.line_lights(puzzle), "openGrid" in puzzle
+    out = ["CLUE LINES (the page leaves where each answer runs to the solver, so the lights below are only the rows of the "
+           "grid, with no clue). The fill gives each row's letters by its light (\"1-across\") and each line's answer as "
+           "\"<its place in this list>-offgrid\", with its definition; no light takes a \"line\"."
+           + (f" {OPEN_WAYS[way]}" if (way := open_grid.way_of(puzzle)) else "")
+           + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
+              if full_squares.granted(puzzle) else "") + " The lines:"] if traced else [
+           "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
            "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
            "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
     for k, item in enumerate(puzzle["offGrid"], 1):
@@ -81,6 +100,8 @@ def line_lines(puzzle):
                    + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
                       if item.get("notEntered") else "")
                    + (f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
+    if traced:
+        return [*out, ""]
     bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 

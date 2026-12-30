@@ -141,7 +141,7 @@ import { refreshAll } from "./open.js";
     box.setAttribute("autocapitalize", "characters");
     // Two answers entered as one letter (tools/open_grid.py value_letter): the box takes the longer first.
     const pair = S.P.openGrid && S.P.openGrid.way === "value";
-    if (pair) { box.placeholder = "8 letters, then 4"; box.size = 16; box.maxLength = 12; }
+    if (pair) { box.placeholder = "8, then 4"; box.size = 12; box.maxLength = 12; }
     box.setAttribute("aria-label", pair ? "Answers: the one of 8 letters, then the one of 4" : counted ? "Answer (" + (e.clue.enumeration || e.length) + ")" : "Answer");
     box.addEventListener("click", (ev) => ev.stopPropagation());
     box.addEventListener("focus", () => { if (S.pick !== e) { S.hintFocus = null; S.pick = e; refreshAll(); } });

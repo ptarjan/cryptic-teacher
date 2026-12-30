@@ -78,7 +78,7 @@ main(async () => {
   // A line whose two answers go in as one letter (openGrid value): the box says which comes first.
   open({ ...FIXTURE, openGrid: { way: "value" } });
   const both = boxes(row("3-offgrid"))[0];
-  check(/8 letters, then 4/.test(both.placeholder) && both.maxLength === 12, "the box asks for the longer answer first: " + both.placeholder);
+  check(/8, then 4/.test(both.placeholder) && both.maxLength === 12, "the box asks for the longer answer first: " + both.placeholder);
 
   // A numerical's sums, tied to no light. open.js sets the phone's digit keypad off the same flag (`numeric`).
   open({ ...FIXTURE, numeric: true, entries: FIXTURE.entries.map((e) => ({ ...e, solution: "12345", clue: { lines: [] } })),

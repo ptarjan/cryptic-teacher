@@ -9,6 +9,7 @@ import file_typed_pages as typed
 import full_squares
 import open_grid
 import puzzle_integrity
+import solve_packet
 
 ROWS = ["....", ".r#.", "....", "...."]
 LETTERS = ["TARC", "OP.E", "DINS", "GEMS"]
@@ -82,6 +83,12 @@ def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
     assert open_grid.faults(p) == []
     p["offGrid"][1]["solution"] = "XA"
     assert open_grid.faults(p) == ["openGrid: line 2: XA does not read across or down in the grid"]
+    p["offGrid"][1]["solution"] = "AX"
+    p["squareLabels"] = [["1", "2", "3", "4"], ["5", "6", "7", "8"]]
+    assert open_grid.faults(p) == []
+    p["squareLabels"][1][3] = ""
+    assert "empty grid" in open_grid.faults(p)[0]
+    p["squareLabels"] = [[""] * 4 for _ in range(2)]
     p["offGrid"][0]["heading"] = "Across"
     assert "says which way" in open_grid.faults(p)[0]
     assert "neither an Across nor a Down" in open_grid.faults(blank("plain", "GARS"))[0]
@@ -99,6 +106,14 @@ def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
     p["entries"] = [apply_solution.with_split(p, e, rows[f"{e['number']}-across"]) for e in p["entries"]]
     assert open_grid.faults(p) == [] == full_squares.problems(p)
     assert apply_solution.find_squares({**p, "fullSquares": []}, {**rows, "2-across": "E/XX/X/E"}, {})[1]
+
+
+def test_a_solving_run_is_told_to_give_rows_and_lines():
+    said = "\n".join(solve_packet.line_lines(blank("either", None)))
+    assert "-offgrid" in said and "reads across or down" in said and "two strokes" not in said and "No line named" not in said
+    empty = {**blank("plain", None), "preambleGrants": [{"grants": ["fullSquares"], "words": "Leave some"}]}
+    assert "two strokes" in "\n".join(solve_packet.line_lines(empty))
+    assert set(solve_packet.OPEN_WAYS) == set(open_grid.WAYS)
 
 
 def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():

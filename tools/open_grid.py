@@ -101,7 +101,10 @@ def plain_faults(puzzle):
     in the Across or the Down list (`plain`) or under neither heading, and in a solved puzzle it reads along a row or down a
     column, past any square the setter leaves empty (`fullSquares`)."""
     out, way = [], way_of(puzzle)
-    if "bars" in puzzle or any(map(any, puzzle["squareLabels"])):
+    names = [name for row in puzzle["squareLabels"] for name in row]
+    # The clues of an `either` page may call the squares by number: then each has its own, in reading order.
+    counted = way == "either" and names == [str(n) for n in range(1, len(names) + 1)]
+    if "bars" in puzzle or any(names) and not counted:
         out.append(f"openGrid {way}: the page prints an empty grid, so no bars and no squareLabels")
     lines, entries = headings(puzzle), puzzle["entries"]
     if way == "either":
