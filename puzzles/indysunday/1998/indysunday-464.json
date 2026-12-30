@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PUCK",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "BANANAREPUBLIC",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DICKWHITTINGTON",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TWIG",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "WOMENSINSTITUTE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,30 @@
    "clue": {
     "text": "Fairy travels over ice",
     "enumeration": "4"
+   },
+   "solution": "PUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fairy",
+      "at": 0,
+      "meaning": "the mischievous sprite of English folklore, Robin Goodfellow"
+     },
+     {
+      "text": "travels over ice",
+      "at": 6,
+      "meaning": "what the rubber disc struck by ice hockey players does"
+     }
+    ],
+    "explanation": {
+     "surface": "A winged sprite goes skimming across a frozen lake.",
+     "walkthrough": "The second half describes what the thing does rather than naming it: read it as 'it travels over ice'.",
+     "definitionFit": "Shakespeare's sprite in A Midsummer Night's Dream shares a name with the disc used in ice hockey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "travels"
+    }
    }
   },
   {
@@ -42,6 +99,58 @@
    "clue": {
     "text": "Base friend found lashing steed violently",
     "enumeration": "8"
+   },
+   "solution": "PEDESTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Base",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found lashing",
+       "at": 12,
+       "note": "lashing can mean tying or binding round, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 5,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "violently",
+         "at": 32,
+         "note": "violently suggests rough treatment, so the letters are thrown into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steed",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A contemptible friend was caught whipping a horse brutally.",
+     "walkthrough": "'Base' poses as an adjective meaning contemptible, and 'lashing' as whipping; here it is lashing in the sense of tying with rope.",
+     "definitionFit": "Both name the support on which a statue or column stands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lashing"
+    }
    }
   },
   {
@@ -55,6 +164,45 @@
    "clue": {
     "text": "Store with reputation falling short",
     "enumeration": "5"
+   },
+   "solution": "CACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Store",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "falling short",
+       "at": 22,
+       "note": "falling short means not reaching full length, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reputation",
+       "at": 11,
+       "gives": "CACHET",
+       "note": "cachet is prestige or good reputation"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop does not live up to its good name.",
+     "walkthrough": "'Store' looks like a shop, but it is a hidden stock of supplies.",
+     "definitionFit": "Both can mean a stockpile kept for later, or to put one away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Store"
+    }
    }
   },
   {
@@ -68,6 +216,41 @@
    "clue": {
     "text": "Payment set aside for holiness is most unsatisfactory",
     "enumeration": "8"
+   },
+   "solution": "FEEBLEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most unsatisfactory",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Payment",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is a sum paid for a service"
+      },
+      {
+       "words": "set aside for holiness",
+       "at": 8,
+       "gives": "BLEST",
+       "note": "blest, a spelling of blessed, means made holy or consecrated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Money reserved for a religious purpose turns out to be a great disappointment.",
+     "walkthrough": "'Payment set aside' reads as money put by, but the last four words of that opening phrase belong together: they describe something consecrated.",
+     "definitionFit": "A feeble excuse or effort is a poor, inadequate one, and the superlative supplies 'most'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aside"
+    }
    }
   },
   {
@@ -79,8 +262,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Rubbish included in French ar repeatedly seen in country properties?",
+    "text": "Rubbish included in French art repeatedly seen in country properties?",
     "enumeration": "7"
+   },
+   "solution": "ESTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country properties",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "included in",
+       "at": 8,
+       "note": "included in means contained by, so one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly seen",
+         "at": 31,
+         "note": "repeatedly seen means appearing more than once, so the piece is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "French art",
+         "at": 20,
+         "gives": "ES",
+         "note": "art is the old verb form in 'thou art', which in French is 'es', as in 'tu es'"
+        }
+       ]
+      },
+      {
+       "words": "Rubbish",
+       "at": 0,
+       "gives": "TAT",
+       "note": "tat is a British informal word for cheap, tasteless goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor paintings from France keep turning up in grand rural houses.",
+     "walkthrough": "The French art is a verb, not painting: 'thou art' is 'tu es'.",
+     "definitionFit": "These are large areas of privately owned land in the countryside, usually with a grand house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "art"
+    }
    }
   },
   {
@@ -100,6 +338,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BANANAREPUBLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruitful but unstable country?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruitful but unstable country",
+       "at": 0,
+       "note": "fruitful is to be taken literally, as having plenty of fruit, in a phrase for a small state with shaky politics and a single export crop"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A productive nation suffers from political upheaval.",
+     "walkthrough": "'Fruitful' usually means productive; here it points to an actual tropical fruit, on whose export such a state's economy was said to depend.",
+     "definitionFit": "The term describes a politically unstable state dependent on one export, originally tropical fruit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fruitful"
+    }
    }
   },
   {
@@ -113,6 +380,57 @@
    "clue": {
     "text": "English and steady, I am inwardly worthy",
     "enumeration": "9"
+   },
+   "solution": "ESTIMABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worthy",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inwardly",
+         "at": 25,
+         "note": "inwardly means on the inside, so one part is placed within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "steady",
+         "at": 12,
+         "gives": "STABLE",
+         "note": "stable means steady or firm"
+        },
+        {
+         "words": "I am",
+         "at": 20,
+         "gives": "IM",
+         "note": "I am contracts to I'm"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reliable English person quietly feels deserving.",
+     "definitionFit": "Both describe someone deserving respect and admiration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inwardly"
+    }
    }
   },
   {
@@ -126,6 +444,48 @@
    "clue": {
     "text": "Seaweed the French put out offers flavour",
     "enumeration": "4"
+   },
+   "solution": "TANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flavour",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 19,
+       "note": "put out means ejected, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Seaweed",
+       "at": 0,
+       "gives": "TANGLE",
+       "note": "tangle is a name for large brown seaweeds such as kelp"
+      },
+      {
+       "words": "the French",
+       "at": 8,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kelp served up by a nation of cooks adds taste to a dish.",
+     "walkthrough": "The French look like the people, but it is only their word for 'the'.",
+     "definitionFit": "Both can mean a distinctive taste, especially a sharp one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -145,6 +505,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TWODIMENSIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flat",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooking",
+       "at": 18,
+       "note": "cooking changes raw ingredients into something else, so the letters are mixed into a new dish"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Idle woman is not",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy lady is making no meals in her apartment.",
+     "walkthrough": "'Flat' looks like an apartment, but it is the adjective.",
+     "definitionFit": "Something flat has length and breadth but no depth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flat"
+    }
    }
   },
   {
@@ -158,6 +552,58 @@
    "clue": {
     "text": "Challenges sir coming up to grab little lady",
     "enumeration": "6"
+   },
+   "solution": "RIVALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Challenges",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to grab",
+       "at": 25,
+       "note": "to grab means to seize hold of, so one part closes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 15,
+         "note": "coming up means rising, so in a down light the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sir",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "little lady",
+       "at": 33,
+       "gives": "VAL",
+       "note": "Val is a short form of the name Valerie; 'little' signals the shortened name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confronts a gentleman who is approaching to seize a small woman.",
+     "walkthrough": "'Challenges' is a verb here, not a set of difficult tasks.",
+     "definitionFit": "To compete with someone or something is to challenge it, as when one city matches another in beauty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -177,6 +623,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DICKWHITTINGTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One doing a turn in the theatre currently?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One doing a turn in the theatre currently",
+       "at": 0,
+       "note": "a turn is a stage act, but here it is also a change of direction, made by a hero of Christmas pantomime when he heard the bells call him back to London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer is presently appearing on stage with a short act.",
+     "walkthrough": "British theatres stage pantomimes, comic family shows of old tales, around Christmas, hence 'currently'. In this one the bells tell the hero to 'turn again' and he becomes Lord Mayor of London.",
+     "definitionFit": "He is the pantomime hero who, with his cat, turns back towards London on hearing Bow Bells."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -190,6 +665,44 @@
    "clue": {
     "text": "Wobbly seats — daft -should be firm!",
     "enumeration": "9"
+   },
+   "solution": "STEADFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firm",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wobbly",
+       "at": 0,
+       "note": "wobbly means unsteady, so the letters shift about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seats",
+       "at": 7
+      },
+      {
+       "words": "daft",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rickety chairs are a silly idea, as they ought to be solid.",
+     "walkthrough": "The surface complains about bad furniture, and the wobbling produces its own opposite.",
+     "definitionFit": "Someone firm in belief or loyalty is unwavering and does not budge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wobbly"
+    }
    }
   },
   {
@@ -203,6 +716,52 @@
    "clue": {
     "text": "Eastern chap about to become celebrity",
     "enumeration": "4"
+   },
+   "solution": "NAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrity",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean turned round, so what it follows is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Eastern",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "words": "chap",
+         "at": 8,
+         "gives": "MAN",
+         "note": "a chap is an informal word for a man"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from the Orient is on the verge of stardom.",
+     "walkthrough": "'About to' looks like 'on the point of'; separate the two words, and only the first is an instruction.",
+     "definitionFit": "Both can mean a famous person, as when a big star is hired to draw the crowds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -216,6 +775,50 @@
    "clue": {
     "text": "Female out hunting will get a mister somehow",
     "enumeration": "7"
+   },
+   "solution": "ARTEMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female out hunting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 28
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "somehow",
+         "at": 37,
+         "note": "somehow means in one way or another, so the letters are to be arranged in some other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mister",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single woman on the prowl is sure to land herself a man.",
+     "walkthrough": "'Out hunting' suggests a woman looking for a husband; the hunting is the real thing, done with bow and arrow.",
+     "definitionFit": "She is the Greek goddess of the chase, the counterpart of the Roman Diana."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hunting"
+    }
    }
   },
   {
@@ -229,6 +832,39 @@
    "clue": {
     "text": "Shopkeeper mad as rent becomes ridiculous",
     "enumeration": "9"
+   },
+   "solution": "TRADESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shopkeeper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes ridiculous",
+       "at": 23,
+       "note": "becoming ridiculous means turning absurd, so the letters are put into a crazy order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mad as rent",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retailer is furious because the landlord is charging a silly amount.",
+     "definitionFit": "A shopkeeper is a person engaged in retail trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ridiculous"
+    }
    }
   },
   {
@@ -242,6 +878,41 @@
    "clue": {
     "text": "Saint has special garment, something flashy",
     "enumeration": "6"
+   },
+   "solution": "STROBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something flashy",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Saint",
+       "at": 0,
+       "gives": "ST"
+      },
+      {
+       "words": "special garment",
+       "at": 10,
+       "gives": "ROBE",
+       "note": "a robe is a garment worn for ceremonies or office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy figure owns a showy outfit for special occasions.",
+     "walkthrough": "'Flashy' suggests gaudy clothing, but it is meant literally: the thing gives out flashes.",
+     "definitionFit": "This lamp, familiar from discos, produces rapid bursts of light, so it is literally full of flashes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flashy"
+    }
    }
   },
   {
@@ -261,6 +932,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DEADBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exhausted",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Boring",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "a dead place or party is dull and boring"
+      },
+      {
+       "words": "musical rhythm",
+       "at": 7,
+       "gives": "BEAT",
+       "note": "the beat is the regular pulse of music"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull, repetitive tune leaves the listener worn out.",
+     "definitionFit": "Both are ways of saying completely worn out, the first an informal one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boring"
+    }
    }
   },
   {
@@ -274,6 +979,57 @@
    "clue": {
     "text": "Fellow with little hesitation drinking good bottle",
     "enumeration": "6"
+   },
+   "solution": "MAGNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bottle",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "drinking",
+         "at": 30,
+         "note": "drinking means swallowing, so one part takes another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fellow",
+         "at": 0,
+         "gives": "MAN",
+         "note": "a fellow is a man"
+        },
+        {
+         "words": "good",
+         "at": 39,
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "words": "little hesitation",
+       "at": 12,
+       "gives": "UM",
+       "note": "um is a short sound made by a hesitating speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chap barely pauses before downing a fine bottle of wine.",
+     "definitionFit": "This is a large wine or champagne container holding 1.5 litres, twice the usual size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drinking"
+    }
    }
   },
   {
@@ -287,6 +1043,46 @@
    "clue": {
     "text": "Young lady, one on religious campaign",
     "enumeration": "7"
+   },
+   "solution": "MISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious campaign",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young lady",
+       "at": 0,
+       "gives": "MISS",
+       "note": "a miss is a girl or unmarried young woman"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "on",
+       "at": 16,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl has joined a crusade to spread her faith.",
+     "walkthrough": "'On' looks like a link to the campaign, but it is simply spelt out in the answer.",
+     "definitionFit": "It is an organised effort to spread a faith, often by preachers sent abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -300,6 +1096,63 @@
    "clue": {
     "text": "Before start of exhibition is salesperson allowed to get well stocked?",
     "enumeration": "7"
+   },
+   "solution": "REPLETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well stocked",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "before means ahead of, so the parts it governs come earlier than the one it introduces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salesperson",
+       "at": 30,
+       "gives": "REP",
+       "note": "a rep, short for representative, sells a company's goods"
+      },
+      {
+       "words": "allowed",
+       "at": 42,
+       "gives": "LET",
+       "note": "let means allowed or permitted"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 7,
+         "note": "the start of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exhibition",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Can a trade-fair seller fill the stand with goods before the show opens?",
+     "definitionFit": "Both describe something abundantly filled or supplied, like a full larder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -313,6 +1166,52 @@
    "clue": {
     "text": "A particular type of food must first have right salad ingredient",
     "enumeration": "6"
+   },
+   "solution": "RADISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "salad ingredient",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "must first have",
+       "at": 26,
+       "note": "must first have says that something is needed at the front, so what comes next in the clue goes ahead of the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 42,
+       "gives": "R"
+      },
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "particular type of food",
+       "at": 2,
+       "gives": "DISH",
+       "note": "a dish is food prepared in a particular way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "To make a certain meal properly, you need the correct thing in the salad bowl.",
+     "walkthrough": "'Right salad ingredient' reads as one phrase, 'the correct one'; cut it after the first word.",
+     "definitionFit": "It is a crisp, peppery red root often sliced raw into salads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -326,6 +1225,40 @@
    "clue": {
     "text": "Cap used in fake pistol",
     "enumeration": "4"
+   },
+   "solution": "KEPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 4,
+       "note": "used in means employed within, so the word is found inside the letters that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fake pistol",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small explosive charge makes a toy gun go bang.",
+     "walkthrough": "The toy gun makes 'cap' look like the little paper explosive; it is headgear.",
+     "definitionFit": "This is a French military hat with a flat top and a peak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cap"
+    }
    }
   },
   {
@@ -339,6 +1272,47 @@
    "clue": {
     "text": "Item of furniture team presented to the directors",
     "enumeration": "9"
+   },
+   "solution": "SIDEBOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Item of furniture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "presented to",
+       "at": 23,
+       "note": "presented to means brought before, so one part is set in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "team",
+       "at": 18,
+       "gives": "SIDE",
+       "note": "a side is a sports team"
+      },
+      {
+       "words": "the directors",
+       "at": 36,
+       "gives": "BOARD",
+       "note": "a company's directors together form its board"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of colleagues shows its new chair or desk to the company bosses.",
+     "definitionFit": "It is a piece of dining-room furniture with cupboards and drawers for dishes and glasses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "team"
+    }
    }
   },
   {
@@ -352,6 +1326,62 @@
    "clue": {
     "text": "Taking advantage of a car substitute needing minimum of energy",
     "enumeration": "5"
+   },
+   "solution": "ABUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking advantage of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 37,
+       "note": "needing says a further part is still required, so it is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 20,
+       "gives": "A"
+      },
+      {
+       "words": "car substitute",
+       "at": 22,
+       "gives": "BUS",
+       "note": "a bus is public transport that can be taken instead of a car"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "minimum of",
+         "at": 45,
+         "note": "the minimum of a word is its smallest amount, taken as just the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "energy",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes use of an alternative to driving that takes little effort.",
+     "definitionFit": "To exploit a person or a privilege is to misuse it, and the noun names that exploitation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "energy"
+    }
    }
   },
   {
@@ -365,6 +1395,30 @@
    "clue": {
     "text": "Grasp bit of tree",
     "enumeration": "4"
+   },
+   "solution": "TWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grasp",
+      "at": 0,
+      "meaning": "to understand or catch on, in informal British use"
+     },
+     {
+      "text": "bit of tree",
+      "at": 6,
+      "meaning": "a small thin shoot growing from a branch"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone takes hold of a branch.",
+     "walkthrough": "'Grasp' looks like seizing with the hand, but it is grasping with the mind.",
+     "definitionFit": "Informally, the verb means to understand something at last; the noun is a small woody shoot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Grasp"
+    }
    }
   },
   {
@@ -384,6 +1438,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WOMENSINSTITUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female group from West Indies contracted and re-expanded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Female group from West Indies contracted and re-expanded",
+       "at": 0,
+       "note": "contracted means abbreviated: shorten the name of the islands to its initials, then expand those initials differently to get an organisation for females"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Caribbean women's organisation shrank and later grew again.",
+     "walkthrough": "'Contracted' and 're-expanded' seem to describe membership numbers, but they are about abbreviation. The organisation is a British one, known for its jam-making and community work, and called 'the WI'.",
+     "definitionFit": "This British community organisation for females shares the initials WI with the Caribbean islands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contracted"
+    }
    }
   },
   {
@@ -397,6 +1480,48 @@
    "clue": {
     "text": "Lanky Heather follows bunch up to no good",
     "enumeration": "8"
+   },
+   "solution": "GANGLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lanky",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 14,
+       "note": "follows means comes after, so the part named first goes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bunch up to no good",
+       "at": 22,
+       "gives": "GANG",
+       "note": "a gang is a group, often of criminals or troublemakers"
+      },
+      {
+       "words": "Heather",
+       "at": 6,
+       "gives": "LING",
+       "note": "ling is a common kind of heather"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tall, thin girl called Heather trails after some troublemakers.",
+     "walkthrough": "Heather looks like a girl's name, helped by its place in the sentence; it is the moorland plant.",
+     "definitionFit": "Both describe someone tall, thin and awkward in movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heather"
+    }
    }
   },
   {
@@ -410,6 +1535,50 @@
    "clue": {
     "text": "Amphibian in unfamiliar territory initially",
     "enumeration": "4"
+   },
+   "solution": "NEWT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Amphibian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unfamiliar",
+       "at": 13,
+       "gives": "NEW",
+       "note": "something new to you is unfamiliar"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 34,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "territory",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frog or toad starts out in a place it does not know.",
+     "definitionFit": "It is a small, long-tailed creature of the salamander family that breeds in ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   }
  ]
