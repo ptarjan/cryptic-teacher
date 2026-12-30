@@ -254,7 +254,7 @@
    "enum": ["line", "listed"]
   },
   "startHidden": {
-   "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`) or those the number is printed in (`printed`), `centre` puts a letter in the number's own square, the answer's first or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
+   "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`) or those the number is printed in (`printed`), `centre` puts a letter in the number's own square, the answer's first, its first or last (`end`), or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
    "anyOf": [
     {
      "const": true
@@ -268,10 +268,15 @@
        "enum": ["compass", "printed"]
       },
       "centre": {
-       "enum": ["first", "any"]
+       "enum": ["first", "end", "any"]
       },
       "way": {
        "enum": ["clockwise", "steps"]
+      },
+      "numbersSpell": {
+       "description": "The preamble's own words for what the letters in the numbered squares make, in some order (Listener 1550).",
+       "type": "string",
+       "minLength": 8
       }
      }
     }

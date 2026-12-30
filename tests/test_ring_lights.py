@@ -10,6 +10,7 @@ import sys
 from _check import detailed_below as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import apply_solution
 import puzzle_integrity as pi
 import ring_lights
 
@@ -119,5 +120,47 @@ check("in its place in the answer", first == [[(1, 0), (2, 0), (1, 1), (2, 1), (
 for e in puzzle["entries"]:
     e["solution"] = "ABCDEFG"
 check("solved sixes pass", faults(puzzle) == [], faults(puzzle))
+
+# The same letters in the same squares are one grid, however the answer is read (Listeners 1088, 2754).
+check("a word of period four is two ways, not sixteen",
+      len(ring_lights.apart(ring_lights.ways(ring_lights.ring(1, 1)), "ABABABAB")) == 2)
+ONE = {"1": [(0, 0), (1, 0), (1, 1), (0, 1)]}
+found = ring_lights.placings(ONE, {"1": "ABAB"}, None, {(0, 0): "B"})
+check("a letter known already settles which", len(found) == 1 and found[0]["1"][0] in ((1, 0), (0, 1)), found)
+
+# What the numbered squares make in some order.
+FILL7 = {"1-across": "BCADEFG", "2-across": "XEACYDZ", "3-across": "PQFADXE"}
+HUBS = "".join(dict(zip([(1, 0), (2, 0), (1, 1), (2, 1), (1, 2)], "BCADE"))[at] for at in ring_lights.hubs(HEXES))
+puzzle = {**copy.deepcopy(HEXES), "startHidden": {"centre": "any", "numbersSpell": "makes a D"}}
+check("refused: words the preamble does not print", any("preamble's own words" in f for f in faults(puzzle)), faults(puzzle))
+for text, fits in (("E-A, D!", True), ("EAR", False)):
+    puzzle = {**copy.deepcopy(HEXES), "startHidden": {"centre": "any", "numbersSpell": text}, "preamble": f"They make {text}"}
+    check(f"{text}: unsolved, it passes", faults(puzzle) == [], faults(puzzle))
+    check(f"{text}: the numbered squares hold {HUBS}", (ring_lights.turn(puzzle, FILL7) == []) is fits)
+    for e, squares in zip(puzzle["entries"], first):
+        e.update(solution=FILL7[f"{e['number']}-across"], cells=[{"x": x, "y": y} for x, y in squares])
+    check(f"{text}: solved, it is asked again", (ring_lights.spell_faults(puzzle) == []) is fits, ring_lights.spell_faults(puzzle))
+found = ring_lights.ways(ring_lights.ring(1, 1, {"centre": "end"}), {"centre": "end"})
+check("a centre at either end: 32 ways", len(found) == 32 and all((1, 1) in (w[0], w[-1]) for w in found), len(found))
+
+# A light left blank says nothing of its start, and its hint's answer finds it again.
+puzzle = copy.deepcopy(HEXES)
+ring_lights.turn(puzzle, FILL7)
+blank = puzzle["entries"][1]
+laid = copy.deepcopy(blank["cells"])
+for e in puzzle["entries"]:
+    e["solution"] = None if e is blank else FILL7[f"{e['number']}-across"]
+ring_lights.set_cells(blank, ring_lights.unlaid(puzzle, blank))
+check("a blank light goes clockwise", ring_lights.light_faults(puzzle, blank, "2") == [] and blank["cells"] != laid)
+check("and is laid again from its answer", ring_lights.settled(puzzle, "2-across", "XEACYDZ")["entries"][1]["cells"] == laid)
+check("and not from one that fits nowhere", ring_lights.settled(puzzle, "2-across", "QQQQQQQ") is puzzle)
+
+# An unclued light's letters in a fill.
+WORDS = {"id": "x-1", "dimensions": {"cols": 2, "rows": 1}, "unclued": [{"cells": [{"x": 0, "y": 0}, {"x": 1, "y": 0}]}], "entries": []}
+CELLS = {(0, 0): {"1-down": "A"}}
+for name, given, says in (("the letters its crossings have", "AB", None), ("another", "CB", "1-unclued=C, 1-down=A"),
+                          ("too few", "A", "fills 1 squares"), ("none", "", None)):
+    why = apply_solution.check_unclued(WORDS, {"1-unclued": given}, CELLS)
+    check(f"an unclued light given {name}", (why == []) if says is None else says in str(why), why)
 
 sys.exit(1 if fails else 0)

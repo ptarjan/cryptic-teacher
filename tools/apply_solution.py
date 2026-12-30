@@ -288,7 +288,7 @@ def check_fill(puzzle, fill):
     problems = []
     by_id = {entry_id(e): e for e in puzzle["entries"]}
 
-    off = dict(groups.off_grid(puzzle))
+    off = {**dict(groups.off_grid(puzzle)), **dict(groups.unclued(puzzle))}
     for key in fill:
         if key not in by_id and key not in off:
             problems.append(f"{key}: not an entry in this puzzle")
@@ -393,6 +393,27 @@ def check_off_grid(puzzle, fill):
             continue
         if len(answer) != want:
             problems.append(f"{cid}: {fill.get(cid)!r} is {len(answer)} letters, its clue counts {want}")
+    return problems
+
+
+def check_unclued(puzzle, fill, cells):
+    """Problems for each unclued light the fill answers ("1-unclued"): a letter for each of its squares, the one the
+    answer crossing it there has, and no other than the file's own answer for it. One the fill leaves out stays as it is.
+    `cells`: check_fill's, {square: {entry id: its letters there}}."""
+    problems, full = [], full_squares.listed(puzzle)
+    for uid, light in groups.unclued(puzzle):
+        if not str(fill.get(uid) or "").strip():
+            continue
+        laid, squares = full_squares.laid(puzzle, light, fill[uid], lambda a: as_held(puzzle, a)), groups.cells(light)
+        if len(laid) != len(squares):
+            problems.append(f"{uid}: {fill[uid]!r} fills {len(laid)} squares, the light has {len(squares)}")
+            continue
+        if light.get("solution") not in (None, "", "".join(laid)):
+            problems.append(f"{uid}: the file has {light['solution']}, the fill {''.join(laid)}")
+        for at, part in zip(squares, laid):
+            wrong = sorted(f"{eid}={ch}" for eid, ch in cells.get(at, {}).items() if ch != part)
+            if wrong and at not in full:
+                problems.append(f"cell {at}: crossing letters disagree — {uid}={part}, {', '.join(wrong)}")
     return problems
 
 
@@ -941,10 +962,12 @@ def hint_proves(puzzle, eid, answer, definition=None):
     entry = next((e for e in puzzle["entries"] if entry_id(e) == eid), None)
     if entry is None:
         return False
+    answer = as_held(puzzle, answer or "")
+    puzzle = ring_lights.settled(puzzle, eid, answer)
+    entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
     lights = clue_lights(puzzle, entry)
     ann = entry.get("annotation") if isinstance(entry.get("annotation"), dict) else {}
     tree = ann.get("wordplay")
-    answer = as_held(puzzle, answer or "")
     if (not isinstance(tree, dict) or not tree.get("op") or not _letters_checked(tree)
             or not lights or any(x.get("alteration") for x in lights)):
         return False
@@ -993,6 +1016,9 @@ def file_proven(puzzle):
             proven.add(eid)
             for light, share in zip(lights, shares):
                 if not light.get("solution"):
+                    if "startHidden" in puzzle:
+                        laid = ring_lights.settled(puzzle, entry_id(light), share)["entries"]
+                        ring_lights.set_cells(light, groups.cells(next(e for e in laid if entry_id(e) == entry_id(light))))
                     light["solution"] = filed[entry_id(light)] = share
                     light.pop(WITHHELD, None)
     if filed:
@@ -1447,7 +1473,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     cells, crossings, problems = check_fill(puzzle, fill)
     # The grid before the fill: a fill that agrees with an incoherent grid has
     # agreed with nothing, so nothing may be written into one.
-    rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
+    rest = (check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
+            + check_unclued(puzzle, fill, cells))
     middle = []
     # An altered light is judged by the answer its clue gives, not by the letters entered.
     refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked)
@@ -1978,6 +2005,8 @@ def main():
                 entry[WITHHELD] = withheld_note(SET_ASIDE_WHY, entry)
             continue
         if entry_id(entry) in left_out:
+            if "startHidden" in puzzle:
+                ring_lights.set_cells(entry, ring_lights.unlaid(puzzle, entry))
             if retry and entry_id(entry) in mid:
                 continue    # blank as it was: the note on it stands
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
@@ -2018,6 +2047,9 @@ def main():
                                    **({"builds": "entered"} if builds else {})}
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = as_held(puzzle, fill[cid])
+    for uid, light in groups.unclued(puzzle):
+        if str(fill.get(uid) or "").strip():
+            light.update(with_split(puzzle, light, fill[uid]))
     answer_rows = file_typos(puzzle, typos) if typos else None
     kept, credit, typo_url = credit_typos(puzzle, kept, credit, typos)
     # A "See N" light whose answer joins its leader's into a phrase the corpus holds is linked to it

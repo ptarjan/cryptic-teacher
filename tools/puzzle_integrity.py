@@ -1316,6 +1316,9 @@ def check_paths(puzzle, flags):
         bad("numbersInside is for squareLabels without lightPaths")
     if "startHidden" in puzzle and way != "line":
         bad("startHidden goes with lightPaths line")
+    elif "startHidden" in puzzle and puzzle.get("squareLabels"):
+        for why in ring_lights.spell_faults(puzzle):
+            bad(why)
     if "openGrid" in puzzle and way != "line":
         bad("openGrid goes with lightPaths line")
     if not way:

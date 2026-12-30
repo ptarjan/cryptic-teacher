@@ -85,6 +85,21 @@ def line_lines(puzzle):
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 
 
+def unclued_lines(puzzle, cross_of):
+    """The unclued lights, with the name a fill answers each by. `cross_of`: {square: [(entry id, its place there)]}."""
+    lights = groups.unclued(puzzle)
+    if not lights:
+        return []
+    out = ["UNCLUED LIGHTS (no clue; the preamble says what they are). Give the letters of one you have worked out as an "
+           "answer in the fill (\"1-unclued\": {\"answer\": ...}); they are held to the crossings below:"]
+    for uid, light in lights:
+        at = [f"pos{i}={eid} pos{k + 1}" for i, sq in enumerate(groups.cells(light), 1) for eid, k in cross_of.get(sq, [])[:1]]
+        out.append(f"  {uid} ({len(light['cells'])}) {light.get('note', '')}".rstrip()
+                   + (f"\n    solved: {light['solution']}" if light.get("solution") else "")
+                   + (f"\n    crossings: {'; '.join(at)}" if at and "startHidden" not in puzzle else ""))
+    return [*out, ""]
+
+
 def looked_line(puzzle, entry, was):
     """The line for a light the blind second look flagged (tools/second_look.py,
     solutions.looked), or None. It is not the no-parse line: that one says no
@@ -119,7 +134,11 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle) + line_lines(puzzle)
+    held = {}
+    for e in puzzle["entries"]:
+        for i, cell in enumerate(groups.cells(e)):
+            held.setdefault(cell, []).append((entry_id(e), i))
+    lines += preamble_lines(puzzle) + line_lines(puzzle) + unclued_lines(puzzle, held)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # The answers the paper printed, where it printed some (a scan that kept

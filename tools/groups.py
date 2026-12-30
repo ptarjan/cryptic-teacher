@@ -304,6 +304,11 @@ def off_grid(puzzle):
             if not item.get("noAnswer")]
 
 
+def unclued(puzzle):
+    """[(id, light)] for each `unclued` light: light k (1-based) is "<k>-unclued", the name a fill gives its letters by."""
+    return [(f"{k}-unclued", light) for k, light in enumerate(puzzle.get("unclued") or [], 1)]
+
+
 def line_lights(puzzle):
     """{k: [entry]} of a `looseClues` puzzle: the lights that answer clue line k (`offGrid`, from 1), as their
     `clue.lines` say, in entry order. A line no light names is not in it."""
