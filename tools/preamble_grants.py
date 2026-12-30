@@ -71,6 +71,11 @@ FULL_SQUARES = "fullSquares"
 #: reader took "left blank" for a square that no letter goes in. Not one blank only at first, which ends with one of the two (Listener 4199).
 BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^.;]{{0,60}}?\b(?:clash|clashes|disagree|conflict)\b[^.;]{{0,100}}?"
                            r"\b(?:left|leave them|remain) (?:blank|empty)\b(?! (?:initially|at first|for now|until))", re.I)
+#: "The entry method for many answers exhibits the theme: affected cells (all of which are checked) must be highlighted" (Listener 3994):
+#: answers go in some way of the theme's that is a fact of single squares, and every one of those is crossed. The words do not say that it is
+#: several letters to a square, so the grant they make takes only a fill whose crossings prove it (full_squares._shown_unproved).
+SHOWN_BY_ENTRY = re.compile(r"\b(?:entry method|method of entry)\b[^.]{0,80}?\b(?:affected|such|these) (?:squares|cells)\b[^.;\w]{0,3}"
+                            r"(?:all (?:of (?:which|them) )?(?:are )?|every one (?:is )?)(?:cross-?)?checked\b", re.I)
 #: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
 #: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
 #: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
@@ -276,12 +281,18 @@ def blank_clashes(puzzle):
     return {"grants": [FULL_SQUARES], "count": count, "words": said[0]} if count else None
 
 
+def shown_by_entry(puzzle):
+    """The words of the puzzle's preamble that make the grant of SHOWN_BY_ENTRY, or None."""
+    said = SHOWN_BY_ENTRY.search(stated(puzzle))
+    return said and said[0]
+
+
 def with_squares_read(puzzle, grants):
-    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes or left_blank, in place of any `fullSquares` of the reader's own;
+    """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank or shown_by_entry, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method)."""
     import entry_method    # both import this module
     import left_blank
-    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle)) and {"grants": [FULL_SQUARES], "words": words})
+    said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words})
     if not (said or entry_method.stated(puzzle)) or not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])

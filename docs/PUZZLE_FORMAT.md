@@ -326,6 +326,8 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   needed. The player must fill the square with all its letters. Squares where answers clash and which the finished grid leaves
   blank ("20 squares where crossing words clash ... should be left blank in the final grid", Listener 3569) are the same: both letters
   are what the solver finds there. Code reads those words and their count (`preamble_grants.blank_clashes`), whatever the reader says.
+  So too where the page says only that its entry method affects squares, all of them checked (Listener 3994, `preamble_grants.shown_by_entry`):
+  a fill then proves them if every crossing agrees and its answers can be cut in no other way (`full_squares._shown_unproved`).
 - The paper slipped, its own two answers disagreeing: the square has `slip`, a source's sentence (`words`) that names both
   lights or both answers, and the `url` it is on. Both answers must be a source's (`solutions.printed`, `graded`, `hand`, or a
   published or write-up origin), never a model's, and are one letter each there. The player may enter either letter.

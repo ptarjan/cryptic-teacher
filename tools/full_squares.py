@@ -342,6 +342,8 @@ def _too_long_unproved(puzzle, laid_in, held, wholes):
 
 #: How many ways of cutting its answers _counted_unproved tries before it gives a page up as not proved.
 MOST_TRIED = 200_000
+#: So with _shown_unproved, whose every step looks at all the answers still to lay: a grid whose crossings settle it takes one for each.
+MOST_CUTS = 2_000
 
 
 def _cut_all(answer, n):
@@ -392,6 +394,53 @@ def _counted_unproved(puzzle, laid_in, held, wholes):
         return (f"the answers can be cut another way with every crossing agreeing and no more than your {most} full squares, at cells "
                 f"{sorted(c for c in held if mine[c] != other[c])}")
     return f"more than {MOST_TRIED} ways to cut the answers were tried" if tried > MOST_TRIED else None
+
+
+def _shown_unproved(puzzle, laid_in, held, squares):
+    """Why the squares of a page that says only that its entry method affects squares, each of them checked (preamble_grants.SHOWN_BY_ENTRY),
+    may be another cut's, or None. Every crossing agrees, each full square is crossed, SAME_STEP squares or more are full, in as many
+    answers, and there is no other way at all to put the same answers in their lights, with no more letters to a square and one in each
+    unchecked one, that has every crossing agree. So the fill chose none of the squares: its answers did."""
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}, and the preamble speaks of no clash"
+    if alone := sorted(c for c in squares if len(held[c]) < 2):
+        return f"cell {alone[0]} is full and no answer crosses there: the preamble says every such square is checked"
+    lights, cut = {entry_id(e): cells(e) for e in puzzle["entries"]}, set()
+    for e in puzzle["entries"]:
+        eid, got = entry_id(e), laid_in[entry_id(e)]
+        printed = 0 if e.get("group") else sum(enumeration.counts((e.get("clue") or {}).get("enumeration")))
+        if printed and printed not in (len(got), sum(map(len, got))):
+            return f"{eid} has {sum(map(len, got))} letters, and its clue prints {printed}"
+        cut |= {eid} if any(len(p) > 1 for p in got) else set()
+    if min(len(squares), len(cut)) < SAME_STEP:
+        return f"{len(squares)} squares in {len(cut)} answers are too few to tell from a wrong answer's: {SAME_STEP} of each are needed"
+    mine, most = {c: next(iter(at.values())) for c, at in held.items()}, max(len(p) for at in held.values() for p in at.values())
+    other, tried = None, 0
+
+    def ways(rest, squares_, filled):
+        """Every way to put the letters `rest` in `squares_`, past what is `filled`."""
+        if not squares_ or not len(squares_) <= len(rest) <= most * len(squares_):
+            return [] if squares_ or rest else [[]]
+        c, left = squares_[0], squares_[1:]
+        sizes = [len(filled[c])] if c in filled else range(1, 1 + (most if len(held[c]) > 1 else 1))
+        return [[rest[:n], *way] for n in sizes if n <= len(rest) and filled.get(c, rest[:n]) == rest[:n] for way in ways(rest[n:], left, filled)]
+
+    def lay(todo, filled):
+        nonlocal other, tried
+        tried += 1
+        if other or tried > MOST_CUTS:
+            return
+        if not todo:
+            other = filled if filled != mine else None
+            return
+        found = {eid: ways("".join(laid_in[eid]), lights[eid], filled) for eid in todo}
+        eid = min(sorted(todo), key=lambda i: len(found[i]))
+        for way in found[eid]:
+            lay(todo - {eid}, {**filled, **dict(zip(lights[eid], way))})
+    lay(frozenset(lights), {})
+    if other:
+        return f"the crossings let the answers be cut in more ways than one, at cells {sorted(c for c in held if mine[c] != other[c])}"
+    return f"more than {MOST_CUTS} ways to cut the answers were tried" if tried > MOST_CUTS else None
 
 
 @functools.cache
@@ -529,6 +578,8 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
 
       * or the preamble says some answers are one letter too long for their lights (TOO_LONG): the clue counts say which,
         and no other way to cut them has every crossing agree (_too_long_unproved).
+      * or the preamble says only that the way answers go in affects squares, all of them checked (preamble_grants.SHOWN_BY_ENTRY): the
+        answers can be cut in no other way at all with every crossing agreeing (_shown_unproved).
       * or no words say so and the page's printed counts do, over some lights' squares (preamble_grants.BY_COUNTS): the same
         proof, for any number of letters too many (_counted_unproved).
       * or the preamble has clashing letters give way to numbers (clash_numbers): every square is worked out from whole answers.
@@ -584,6 +635,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     why = ("; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
            else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
+           else _shown_unproved(puzzle, laid_in, held, squares) if not counts and preamble_grants.shown_by_entry(puzzle)
            else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed
            else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
