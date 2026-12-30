@@ -29,8 +29,69 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "40 entries, 90 crossings, 0 conflicts",
+  "reopened": {
+   "29-across": "EAT"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "THRASH",
+    "sure": 84,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "FAST",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "MEDLEY",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "NIB",
+    "sure": 94,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ANON",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "DRESSES",
+    "sure": 93,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "GONGS",
+    "sure": 95,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "METRES",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "EAT",
+    "sure": 68,
+    "flag": true
+   },
+   "35-across": {
+    "answer": "ERECT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +103,59 @@
    "length": 10,
    "clue": {
     "text": "If they're fat — not active, and out of condition — commuters might miss this early train home (10. Two words)"
+   },
+   "solution": "THREEFIFTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commuters might miss this early train home",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of condition",
+       "at": 33,
+       "note": "something out of condition is in poor shape, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 17,
+         "note": "not rules something out, so what follows it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If they're fat",
+         "at": 0
+        },
+        {
+         "words": "active",
+         "at": 21,
+         "gives": "A",
+         "note": "A is a grammatical abbreviation for active"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "THREE FIFTY",
+    "explanation": {
+     "surface": "Overweight, unfit commuters may be too slow to catch the first train back.",
+     "walkthrough": "The 'out of condition' commuters are only a picture; the phrase works on the letters. The train is named by its departure time.",
+     "definitionFit": "Trains are known by their departure times, and one leaving at ten to four goes before most commuters finish work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "condition"
+    }
    }
   },
   {
@@ -55,6 +169,30 @@
    "clue": {
     "text": "Lay about one pound on …",
     "enumeration": "6"
+   },
+   "solution": "THRASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lay about one",
+      "at": 0,
+      "meaning": "to lay about one is to strike out on all sides"
+     },
+     {
+      "text": "pound on",
+      "at": 14,
+      "meaning": "to pound on something is to beat it heavily"
+     }
+    ],
+    "explanation": {
+     "surface": "It seems to concern placing a bet of roughly a pound.",
+     "walkthrough": "'One pound' looks like a sum of money, but the two words belong to different halves: 'pound' is a verb.",
+     "definitionFit": "To lay about one is to hit out in all directions, and to pound on something is to beat it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -68,6 +206,63 @@
    "clue": {
     "text": "… not more — as odds are too long and deceptive — they're just bluffing",
     "enumeration": "12"
+   },
+   "solution": "RODOMONTADES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they're just bluffing",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "deceptive",
+       "at": 38,
+       "note": "deceptive things are not as they appear, so the letters are in a false order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not more",
+       "at": 2
+      },
+      {
+       "words": "as",
+       "at": 13
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "are too long",
+         "at": 21,
+         "note": "something too long has to be cut, so its last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "odds",
+         "at": 16
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gamblers facing hopeless odds decide not to raise and simply bluff.",
+     "walkthrough": "The clue runs on from the previous one. The bluffing is not at cards: it is empty talk.",
+     "definitionFit": "These are extravagant boasts, so they amount to nothing but bluster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bluffing"
+    }
    }
   },
   {
@@ -81,6 +276,52 @@
    "clue": {
     "text": "Like a gin cocktail at closing time?",
     "enumeration": "7"
+   },
+   "solution": "EVENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "closing time",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Like",
+       "at": 0,
+       "gives": "EVEN",
+       "note": "even can mean equal or like"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cocktail",
+         "at": 11,
+         "note": "a cocktail is a mixture, so the letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gin",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker asks for a last cocktail before the bar shuts.",
+     "walkthrough": "'Closing time' is when a pub stops serving, but here it is the part of the day that brings it to a close.",
+     "definitionFit": "It is the time when the day draws to a close."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "closing"
+    }
    }
   },
   {
@@ -94,6 +335,59 @@
    "clue": {
     "text": "Embraces? In the East it is not permitted to have one — society is against it",
     "enumeration": "7"
+   },
+   "solution": "ENLACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embraces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is against it",
+       "at": 64,
+       "note": "against means next to and touching, so one piece adjoins the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the East",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the abbreviation for east"
+      },
+      {
+       "words": "it is not permitted",
+       "at": 22,
+       "gives": "NL",
+       "note": "NL is short for non licet, Latin for 'it is not permitted'"
+      },
+      {
+       "words": "one",
+       "at": 50,
+       "gives": "ACE",
+       "note": "an ace is a one in cards or dice"
+      },
+      {
+       "words": "society",
+       "at": 56,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hugging in public is frowned on in Eastern countries.",
+     "walkthrough": "'Embraces' looks like a plural noun, but it works as a verb. The abbreviation NL stands for the Latin 'non licet'.",
+     "definitionFit": "To clasp someone or wind round them closely is to embrace them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "against"
+    }
    }
   },
   {
@@ -107,6 +401,40 @@
    "clue": {
     "text": "You'll have to do otherwise for nice fruit",
     "enumeration": "7"
+   },
+   "solution": "FIRCONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "You'll have to do otherwise",
+       "at": 0,
+       "note": "otherwise means in another way, so the letters must be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for nice",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is told to look elsewhere for something good to eat.",
+     "walkthrough": "The 'fruit' is nothing you would eat: it is fruit in the botanist's sense.",
+     "definitionFit": "It is the woody seed-bearing body of a conifer, a fruit in the broad botanical sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fruit"
+    }
    }
   },
   {
@@ -120,6 +448,31 @@
    "clue": {
     "text": "Lent perhaps extravagantly",
     "enumeration": "4"
+   },
+   "solution": "FAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lent perhaps",
+      "at": 0,
+      "meaning": "Lent is a period of abstinence before Easter; 'perhaps' marks it as an example"
+     },
+     {
+      "text": "extravagantly",
+      "at": 13,
+      "meaning": "an adverb describing how a spendthrift lives"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody may have been too generous with loans.",
+     "walkthrough": "'Lent' looks like the past tense of 'lend', and its capital is hidden at the start of the clue.",
+     "definitionFit": "Lent is a period of going without food, and people who live extravagantly are said to live in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lent"
+    }
    }
   },
   {
@@ -133,6 +486,42 @@
    "clue": {
     "text": "Sensational racket! And it's a plant too!",
     "enumeration": "12"
+   },
+   "solution": "YELLOWRATTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's a plant too",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sensational",
+       "at": 0,
+       "gives": "YELLOW",
+       "note": "yellow journalism is the sensational kind"
+      },
+      {
+       "words": "racket",
+       "at": 12,
+       "gives": "RATTLE",
+       "note": "a rattle is a noise or racket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shocking swindle turns out to involve planted evidence.",
+     "walkthrough": "'Racket' and 'plant' suggest crime, but one is a noise and the other grows in meadows.",
+     "definitionFit": "It is a meadow wildflower whose ripe seeds shake noisily in their pods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plant"
+    }
    }
   },
   {
@@ -146,6 +535,41 @@
    "clue": {
     "text": "Feels — fumbles — and so gives runs away",
     "enumeration": "5"
+   },
+   "solution": "FLEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "runs away",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fumbles",
+       "at": 8,
+       "note": "to fumble is to handle clumsily, so the letters get muddled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Feels",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy cricketer misses the ball and lets the other side score.",
+     "walkthrough": "'Gives runs away' sounds like poor cricket, but 'gives' only joins the two halves and 'runs away' stays together.",
+     "definitionFit": "To run away from danger is to take flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -159,6 +583,30 @@
    "clue": {
     "text": "Is this cloth a mess because yarns of different colours are used in it?",
     "enumeration": "6"
+   },
+   "solution": "MEDLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this cloth",
+      "at": 0,
+      "meaning": "a fabric woven from wool dyed before spinning"
+     },
+     {
+      "text": "a mess because yarns of different colours are used in it",
+      "at": 14,
+      "meaning": "a jumble or mixture of different things"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether a multicoloured fabric has been spoiled.",
+     "walkthrough": "The word names both a jumble and a particular woven fabric, whose mixture of coloured yarns explains the name.",
+     "definitionFit": "It is a cloth woven from yarns of different colours, and also a jumble or mixture of any kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mess"
+    }
    }
   },
   {
@@ -172,6 +620,54 @@
    "clue": {
     "text": "Schoolboy given imposition for again getting no marks — being backward",
     "enumeration": "5"
+   },
+   "solution": "LINER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolboy given imposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "being backward",
+       "at": 56,
+       "note": "backward tells you to read the letters from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "again",
+         "at": 31,
+         "gives": "RE",
+         "note": "the prefix re- means again, as in rewrite"
+        },
+        {
+         "words": "getting no marks",
+         "at": 37,
+         "gives": "NIL",
+         "note": "a score of no marks is nil"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slow pupil is punished for scoring zero once more.",
+     "walkthrough": "An 'imposition' is a British school punishment: writing out the same sentence many times, known as doing lines.",
+     "definitionFit": "A pupil set an imposition must write out lines, so the pupil might be called this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -185,6 +681,30 @@
    "clue": {
     "text": "Bill is a person of importance!",
     "enumeration": "3"
+   },
+   "solution": "NIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bill",
+      "at": 0,
+      "meaning": "a bird's bill is its beak, for which there is another old word"
+     },
+     {
+      "text": "a person of importance",
+      "at": 8,
+      "meaning": "old slang for a gentleman or a bigwig"
+     }
+    ],
+    "explanation": {
+     "surface": "A man called Bill is said to be very important.",
+     "walkthrough": "'Bill' looks like a man's name at the start of a sentence, but it is a bird's beak.",
+     "definitionFit": "The word is an old one for a bird's beak, and also slang for a bigwig, as in 'his nibs'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -198,6 +718,42 @@
    "clue": {
     "text": "Mountain peak with a sharp point — as seen from below",
     "enumeration": "3"
+   },
+   "solution": "BEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mountain peak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "as seen from below",
+       "at": 35,
+       "note": "seen from below, a down entry is read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sharp point",
+       "at": 21,
+       "gives": "NEB",
+       "note": "a neb is a beak, or a sharp projecting point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber at the foot of a mountain looks up at its jagged summit.",
+     "walkthrough": "The view from below belongs to the entry in the grid, which runs down, and not to the mountain.",
+     "definitionFit": "A Scottish word for a mountain, as in Nevis, the highest in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "below"
+    }
    }
   },
   {
@@ -211,6 +767,48 @@
    "clue": {
     "text": "Oil which was not previously put into beer",
     "enumeration": "5"
+   },
+   "solution": "ANELE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 29,
+       "note": "one thing put into another sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "beer",
+       "at": 38,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "not previously",
+       "at": 14,
+       "gives": "NE",
+       "note": "ne is an obsolete word for 'not', so it is what people said for 'not' previously"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some oil has been added to beer for the first time.",
+     "walkthrough": "'Not previously' reads as 'never before', but it asks for an earlier form of the word 'not'. 'Oil' is a verb here.",
+     "definitionFit": "An archaic verb meaning to anoint, that is, to apply holy oil to someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "previously"
+    }
    }
   },
   {
@@ -224,6 +822,56 @@
    "clue": {
     "text": "Entrance to a public dance — after Otto has left — is free",
     "enumeration": "3"
+   },
+   "solution": "RID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "free",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Entrance to",
+       "at": 0,
+       "note": "the entrance to something is its front, so the opening part is what is kept"
+      },
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after says that the departure comes first and the remainder is what counts"
+      },
+      {
+       "text": "has left",
+       "at": 40,
+       "note": "someone who has left is gone, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a public dance",
+       "at": 12,
+       "gives": "RIDOTTO",
+       "note": "a ridotto was a public dancing party, popular in the eighteenth century"
+      },
+      {
+       "words": "Otto",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once Otto has gone home, nobody pays to get into the dance.",
+     "walkthrough": "'Free' looks like the price of admission; here it means to release or clear of something.",
+     "definitionFit": "To free someone of a nuisance is to clear or relieve them of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    }
    }
   },
   {
@@ -237,6 +885,42 @@
    "clue": {
     "text": "Only when overdrawn is this given fresh support",
     "enumeration": "7"
+   },
+   "solution": "RESOLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "given fresh support",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "overdrawn",
+       "at": 10,
+       "gives": "RED",
+       "note": "overdrawn means in the red, so the other piece goes in RED"
+      },
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "sole means only, as in 'the sole survivor'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bank customer gets renewed backing only once the account is in debt.",
+     "walkthrough": "The 'support' is not a bank's: it is the part of a shoe that holds up the foot.",
+     "definitionFit": "A shoe that has had a new bottom fitted has new support under the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -250,6 +934,30 @@
    "clue": {
     "text": "Soon this will be without a name — however short",
     "enumeration": "4"
+   },
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soon",
+      "at": 0,
+      "meaning": "in a little while, in old or poetic English"
+     },
+     {
+      "text": "this will be without a name — however short",
+      "at": 5,
+      "meaning": "the shortened form of 'anonymous', printed under a poem whose author is unknown"
+     }
+    ],
+    "explanation": {
+     "surface": "Before long something will lose its name, brief though that name is.",
+     "walkthrough": "'However short' hints that the second sense is an abbreviation.",
+     "definitionFit": "It is an old word for 'in a little while', and also the abbreviation for 'anonymous', meaning without a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -263,6 +971,49 @@
    "clue": {
     "text": "Masculine — without the Latin prefix — is the French for I!",
     "enumeration": "3"
+   },
+   "solution": "ILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the French for I",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Masculine",
+       "at": 0,
+       "gives": "VIRILE",
+       "note": "virile means manly or masculine"
+      },
+      {
+       "words": "the Latin prefix",
+       "at": 20,
+       "gives": "VIR",
+       "note": "vir is the Latin word for man, and it stands at the front of the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammatical note: the French first-person pronoun is masculine when it has no Latin prefix.",
+     "walkthrough": "'The French for I' wants to be 'je', the pronoun; here I is the abbreviation for island.",
+     "definitionFit": "I is a map abbreviation for island, and this is the French word for one, as in Ile de France."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -276,6 +1027,45 @@
    "clue": {
     "text": "Out of the mess I came too drunk — approaching stupor in fact!",
     "enumeration": "12"
+   },
+   "solution": "SEMICOMATOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "approaching stupor in fact",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Out of the",
+       "at": 0,
+       "note": "out of tells you the material from which the new arrangement is made"
+      },
+      {
+       "text": "drunk",
+       "at": 27,
+       "note": "someone drunk is unsteady and disordered, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mess I came too",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier who has drunk too much staggers out of the officers' mess.",
+     "walkthrough": "'Drunk' describes the speaker in the story, and the answer nearly describes that condition as well.",
+     "definitionFit": "Someone in this state is only partly conscious, which is close to complete stupor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -289,6 +1079,58 @@
    "clue": {
     "text": "The consequence of turning round negligently may be unfortunate",
     "enumeration": "3"
+   },
+   "solution": "END",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The consequence",
+      "at": 0,
+      "meaning": "the final result or outcome of something"
+     },
+     {
+      "text": "may be unfortunate",
+      "at": 45,
+      "meaning": "people are said to come to an unfortunate one, or a sticky one"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 19,
+       "note": "turning means going round to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "of",
+         "at": 16,
+         "note": "of shows that the letters belong to, and are taken from, the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "round negligently",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless driver swings the car round and may have an accident.",
+     "walkthrough": "'Turning round' reads as one action, but the two words have separate jobs.",
+     "definitionFit": "A consequence is a final outcome, and a careless person may come to an unfortunate or sticky one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -302,6 +1144,31 @@
    "clue": {
     "text": "Treats for which ceremonial clothing is required",
     "enumeration": "7"
+   },
+   "solution": "DRESSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treats",
+      "at": 0,
+      "meaning": "a verb: attends to a wound with bandages"
+     },
+     {
+      "text": "for which ceremonial clothing is required",
+      "at": 7,
+      "meaning": "as an adjective, the word describes a formal event needing special clothes, and such outfits are named by it too"
+     }
+    ],
+    "explanation": {
+     "surface": "Special outings call for people to wear their smartest clothes.",
+     "walkthrough": "'Treats' looks like a noun for special outings, but it is a verb for what a nurse does to a wound.",
+     "definitionFit": "To treat a wound is to clean and bandage it, and formal occasions call for these garments."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Treats"
+    }
    }
   },
   {
@@ -315,6 +1182,57 @@
    "clue": {
     "text": "A lawyer — though not English — is wrong to make this rudely",
     "enumeration": "5"
+   },
+   "solution": "RAWLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rudely",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is wrong",
+       "at": 32,
+       "note": "something wrong is not in its right order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "though not",
+         "at": 11,
+         "note": "not rules something out, so what follows it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A lawyer",
+         "at": 0,
+         "gives": "LAWYER",
+         "note": "the word lawyer itself supplies the letters"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign lawyer is at fault for doing something in an offensive way.",
+     "walkthrough": "'Rudely' suggests bad manners, but its older sense is the one needed.",
+     "definitionFit": "Something rudely made is crude and unfinished, which is what raw means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rudely"
+    }
    }
   },
   {
@@ -328,6 +1246,41 @@
    "clue": {
     "text": "Where one makes one's last stand? Or début? It could be either",
     "enumeration": "7"
+   },
+   "solution": "REDOUBT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one makes one's last stand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It could be either",
+       "at": 44,
+       "note": "could be says that the letters may turn into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Or début",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor's appearance might be a farewell or a first night.",
+     "walkthrough": "'Last stand' and 'début' suggest the theatre, but the stand is a military one.",
+     "definitionFit": "It is a fortified stronghold, often the final place that defenders retreat to and hold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -341,6 +1294,53 @@
    "clue": {
     "text": "Alexander gets a stripe — but it's given with some hesitation",
     "enumeration": "7"
+   },
+   "solution": "ALISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alexander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "it's given with",
+       "at": 30,
+       "note": "given with means accompanied by, so another piece comes alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "stripe",
+       "at": 17,
+       "gives": "LIST",
+       "note": "list is an old word for a stripe or strip"
+      },
+      {
+       "words": "some hesitation",
+       "at": 46,
+       "gives": "ER",
+       "note": "er is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alexander is promoted in the army, though rather reluctantly.",
+     "walkthrough": "The 'stripe' suggests a lance corporal's badge, but it is only a strip of colour.",
+     "definitionFit": "It is a Scottish form of the name Alexander, by way of Gaelic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stripe"
+    }
    }
   },
   {
@@ -354,6 +1354,31 @@
    "clue": {
     "text": "Medals struck — for racing drivers?",
     "enumeration": "5"
+   },
+   "solution": "GONGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medals",
+      "at": 0,
+      "meaning": "British slang for medals or honours"
+     },
+     {
+      "text": "struck — for racing drivers?",
+      "at": 7,
+      "meaning": "British police cars once had bells that were sounded to make speeding motorists stop"
+     }
+    ],
+    "explanation": {
+     "surface": "Special medals have been minted to honour motor-racing champions.",
+     "walkthrough": "'Medals struck' reads as medals minted. The 'racing drivers' are motorists breaking the speed limit, whom British police once stopped by sounding a bell.",
+     "definitionFit": "British slang for medals, and also the bells that police cars sounded to stop speeding motorists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "racing"
+    }
    }
   },
   {
@@ -367,6 +1392,48 @@
    "clue": {
     "text": "Chatter — that's what one who speaks sneeringly about the British is responsible for",
     "enumeration": "6"
+   },
+   "solution": "GIBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chatter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 48,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who speaks sneeringly",
+       "at": 22,
+       "gives": "GIBER",
+       "note": "a giber is a person who gibes or mocks"
+      },
+      {
+       "words": "the British",
+       "at": 54,
+       "gives": "B",
+       "note": "B is an abbreviation for British"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who mocks the nation has started a lot of talk.",
+     "walkthrough": "'About' reads as 'concerning' in the sneering talk, but it describes position.",
+     "definitionFit": "To talk rapidly without making sense is to chatter, as monkeys do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -380,6 +1447,45 @@
    "clue": {
     "text": "Before the end of the ball …",
     "enumeration": "3"
+   },
+   "solution": "ERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the end of",
+       "at": 7,
+       "note": "only the end is wanted, so the opening letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ball",
+       "at": 18,
+       "gives": "SPHERE",
+       "note": "a sphere is a ball in shape"
+      },
+      {
+       "gives": "SPH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happened while the dancing was still going on.",
+     "walkthrough": "The ball is a round object, not a dance. Its 'end' here is the whole second half.",
+     "definitionFit": "This is an old poetic preposition meaning earlier than."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -393,6 +1499,48 @@
    "clue": {
     "text": "If nothing is put into the post when reorganised — of course it will be lower",
     "enumeration": "5"
+   },
+   "solution": "STOOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will be lower",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when reorganised",
+       "at": 32,
+       "note": "something reorganised has its parts put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 3,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      },
+      {
+       "words": "the post",
+       "at": 23,
+       "gives": "POST",
+       "note": "the word post itself supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If nobody invests in the postal service, its standard will fall.",
+     "walkthrough": "'Lower' sounds like a comparative adjective, but the answer is a position of the body.",
+     "definitionFit": "A person who bends the body forward and down has a lowered head and shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "post"
+    }
    }
   },
   {
@@ -406,6 +1554,35 @@
    "clue": {
     "text": "They are measured in feet, but not in yards",
     "enumeration": "6"
+   },
+   "solution": "METRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are measured in feet, but not in yards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are measured in feet, but not in yards",
+       "at": 0,
+       "note": "feet are units of length, but they are also the units of rhythm in a line of poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some lengths are given in feet but never converted to yards.",
+     "walkthrough": "'Yards' pushes you towards lengths; the feet are iambs and dactyls, the rhythmic units of verse.",
+     "definitionFit": "Rhythmic patterns of verse are counted in feet, as in iambic pentameter, which has five."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -419,6 +1596,40 @@
    "clue": {
     "text": "… having grossly eaten I'm tired of being put amongst others",
     "enumeration": "12"
+   },
+   "solution": "INTERMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being put amongst others",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "having grossly",
+       "at": 2,
+       "note": "grossly means coarsely or badly, so the letters have been handled roughly and disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eaten I'm tired",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overfed guest is weary of being seated in a crowd.",
+     "walkthrough": "The clue runs on from the previous one, but the dots at the join do nothing in the wordplay.",
+     "definitionFit": "Something placed in the middle of a series has others on either side of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grossly"
+    }
    }
   },
   {
@@ -432,6 +1643,49 @@
    "clue": {
     "text": "Approaches made not long ago by the Roman method",
     "enumeration": "5"
+   },
+   "solution": "NEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Approaches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 29,
+       "note": "by means next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not long ago",
+       "at": 16,
+       "gives": "NE",
+       "note": "ne is an obsolete word for 'not', so it is what people said for 'not' long ago"
+      },
+      {
+       "words": "the Roman method",
+       "at": 32,
+       "gives": "ARS",
+       "note": "ars is the Latin word for art, skill or method"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roads leading to a place were recently built in the Roman style.",
+     "walkthrough": "'Not long ago' reads as 'recently', but it asks for the word used for 'not' in olden days.",
+     "definitionFit": "To approach a place is to get closer to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ago"
+    }
    }
   },
   {
@@ -458,6 +1712,53 @@
    "clue": {
     "text": "This cycle can't be ridden up a hill!",
     "enumeration": "4"
+   },
+   "solution": "ROTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This cycle can't be ridden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 27,
+       "note": "up in a down entry means that the letters are read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 30,
+         "gives": "A"
+        },
+        {
+         "words": "hill",
+         "at": 32,
+         "gives": "TOR",
+         "note": "a tor is a rocky hill, as on Dartmoor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bicycle is no use for climbing a slope.",
+     "walkthrough": "The 'cycle' is not a bicycle: it is a repeating round of duties.",
+     "definitionFit": "It is a list of duties that come round in turn, a cycle in that sense, with no wheels."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cycle"
+    }
    }
   },
   {
@@ -471,6 +1772,43 @@
    "clue": {
     "text": "A dishonoured cheque will bounce!",
     "enumeration": "3"
+   },
+   "solution": "DUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dishonoured cheque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "will bounce",
+       "at": 21,
+       "note": "something that bounces comes back, and these letters are the same when they come back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dishonoured cheque",
+       "at": 0,
+       "gives": "DUD",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cheque from an empty account is returned by the bank.",
+     "walkthrough": "'Bounce' is what bad cheques do at the bank, and here the word itself also comes back unchanged.",
+     "definitionFit": "A cheque that the bank refuses to pay is worthless, and is known by this informal name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bounce"
+    }
    }
   },
   {
@@ -484,6 +1822,43 @@
    "clue": {
     "text": "Backward children hide from it",
     "enumeration": "4"
+   },
+   "solution": "STOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hide from it",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Backward",
+       "at": 0,
+       "note": "backward tells you to read the letters from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children",
+       "at": 9,
+       "gives": "TOTS",
+       "note": "tots are small children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Slow or shy children keep out of sight of something.",
+     "walkthrough": "'Hide' looks like a verb, but it is a skin: the animal named is a source of leather.",
+     "definitionFit": "This is a dialect word for a young ox or bullock, an animal from which a hide is obtained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hide"
+    }
    }
   },
   {
@@ -497,6 +1872,41 @@
    "clue": {
     "text": "Forged notes which are of a reddish-brown colour",
     "enumeration": "7"
+   },
+   "solution": "BADIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a reddish-brown colour",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Forged",
+       "at": 0,
+       "gives": "BAD",
+       "note": "bad money is forged or counterfeit money"
+      },
+      {
+       "words": "notes",
+       "at": 7,
+       "gives": "IOUS",
+       "note": "IOUs are notes promising to pay a debt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Counterfeit banknotes can be spotted by their reddish-brown tint.",
+     "walkthrough": "The notes are not banknotes but written promises to pay.",
+     "definitionFit": "A rare word used mainly in botany for a chestnut or reddish-brown colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -510,6 +1920,44 @@
    "clue": {
     "text": "It sounds as if rent fell!",
     "enumeration": "3"
+   },
+   "solution": "TOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fell",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TOR",
+     "indicators": [
+      {
+       "text": "It sounds as if",
+       "at": 0,
+       "note": "it sounds as if means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rent",
+       "at": 16,
+       "gives": "TORE",
+       "note": "rent means ripped, so the word is tore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tenants may be paying less for their homes.",
+     "walkthrough": "'Rent fell' suggests cheaper housing, but 'rent' is ripped, and 'fell' is a northern English word for a hill.",
+     "definitionFit": "A fell is a hill in northern England, and this is a rocky hill, as on Dartmoor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fell"
+    }
    }
   },
   {
@@ -523,6 +1971,29 @@
    "clue": {
     "text": "This is vertical when set at right angles",
     "enumeration": "5"
+   },
+   "solution": "ERECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is vertical",
+      "at": 0,
+      "meaning": "an adjective for something standing straight up"
+     },
+     {
+      "text": "set at right angles",
+      "at": 22,
+      "meaning": "a verb: in geometry, to draw a perpendicular on a line"
+     }
+    ],
+    "explanation": {
+     "surface": "Something stands upright once it has been positioned squarely.",
+     "walkthrough": "The first sense is an adjective and the second is a verb.",
+     "definitionFit": "The adjective means upright, and in geometry the verb means to raise a perpendicular on a line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -536,6 +2007,41 @@
    "clue": {
     "text": "A bride, by leaving by the church door, shows she's a girl coming out!",
     "enumeration": "3"
+   },
+   "solution": "DEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a girl coming out",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shows she's",
+       "at": 40,
+       "note": "shows means displays, so the words before it have something on view within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bride, by leaving by the church door",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newly married woman walks out of the church after the wedding.",
+     "walkthrough": "'Coming out' is not leaving church: it meant a young woman's formal entry into fashionable society.",
+     "definitionFit": "Short for a debutante, a young woman making her first formal appearance in society, known as coming out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -549,6 +2055,54 @@
    "clue": {
     "text": "A crack, when pressure is applied to it, appears in a sewer",
     "enumeration": "10"
+   },
+   "solution": "SEAMSTRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sewer",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 9,
+       "note": "when introduces what happens to the first piece"
+      },
+      {
+       "text": "is applied to it",
+       "at": 23,
+       "note": "applied to means attached to, so one piece is joined to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A crack",
+       "at": 0,
+       "gives": "SEAM",
+       "note": "a seam can be a crack or fissure, as in rock"
+      },
+      {
+       "words": "pressure",
+       "at": 14,
+       "gives": "STRESS",
+       "note": "stress is pressure or strain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drainage pipe splits because of the load on it.",
+     "walkthrough": "The 'sewer' is not a drain: say it to rhyme with 'mower'.",
+     "definitionFit": "She earns her living with needle and thread, so she is a person who sews."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sewer"
+    }
    }
   }
  ]
