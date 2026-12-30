@@ -21,6 +21,7 @@ from math import comb, factorial, log2
 from operator import add, mul
 
 import barred_lights
+import full_squares
 import grid_parts
 import kept_letters
 import preamble_grants
@@ -101,7 +102,6 @@ def stops(puzzle):
 def placeable(puzzle):
     """Whether each line has a finite list of places from its printed number (tools/place_lines.py): not where the list alone
     gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
-    import full_squares
     return way_of(puzzle) in LAID and not option(puzzle, "unprinted") and not (way_of(puzzle) in LINED and full_squares.fill_finds(puzzle))
 
 
@@ -1219,8 +1219,7 @@ def guess_bits(word):
     """The bits it takes to name `word`, which no clue proves: a listed word of four letters or more is one choice of the whole list,
     and any letter outside such words one of 26. So letters put together out of the grid cost more than their crossings are worth,
     and only a long real word earns something."""
-    import wordplay     # its list is large, and few pages have an unclued line
-    listed = wordplay._lexicon_words()
+    listed = full_squares._words()      # not wordplay's: that would put its code in the key of every integrity row
     best = [0.0]
     for end in range(1, len(word) + 1):
         best.append(min([best[-1] + log2(26)] + [best[at] + log2(len(listed)) for at in range(end - 3) if word[at:end] in listed]))
