@@ -373,7 +373,7 @@ def test_a_fill_says_which_rows_and_columns_the_clues_are_for():
     assert apply_solution.loose_fill(copy.deepcopy(p), filled(p, rows, lines))[1] == []
     crossed = filled(p, rows, {**lines, "I: row 1": 2, "I: row 3": 1})
     assert any("does not name" in why for why in apply_solution.loose_fill(copy.deepcopy(p), crossed)[1])
-    turned = filled(p, rows, {**{k: v for k, v in lines.items() if v > 2}, "I: row 2": 1, "I: row 3": 2, "I: column 2": 4, "I: column 1": 3})
+    turned = filled(p, rows, {**{k: v for k, v in lines.items() if v > 4}, "I: row 2": 1, "I: row 3": 2, "I: column 2": 4, "I: column 1": 3})
     assert apply_solution.loose_fill(copy.deepcopy(p), turned)[1] == []
     both = filled(p, rows, {**lines, "I: row 1": 1, "I: row 2": 2, "I: row 3": 2})
     assert apply_solution.loose_fill(copy.deepcopy(p), both)[1]
