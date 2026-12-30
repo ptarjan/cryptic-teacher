@@ -1,0 +1,47 @@
+"""A preamble that names every blank light by number serves unclued_listed as one saying "unclued" does."""
+import _calls
+import _path  # puts tools/ on sys.path
+import file_typed_pages as typed
+
+JAGO = ("Something is happening in 42. Starting at 28dn, this part of the 18 22dn of the 41 7 10 35 goes via the "
+        "42 22ac and 8, ending in 1ac where the 15dn 23 should be seen. The Chambers Dictionary (2011) is the primary "
+        "reference.")
+
+
+def lights(short):
+    return {typed.light_id(k) for k in short.split()}
+
+
+def test_names_every():
+    assert typed.names_every(JAGO, lights("1A 7A 18A 22A 41A 42A 8D 10D 15D 22D 23D 28D 35D"))
+    assert typed.names_every("The missing clues to 8, 31 and 18 across are three words.", lights("8A 18A 31A"))
+    assert typed.names_every("The rows numbered 1 and 42 contain a phrase.", lights("1A 42A"))
+    assert not typed.names_every("The rows numbered 1 and 42 contain a phrase.", lights("1A 41A"))
+    assert not typed.names_every("The missing clues to 8 and 18 across are words.", lights("8D 18A"))
+    assert not typed.names_every("There are 8 words and 18 letters.", lights("8A 18A"))
+    assert not typed.names_every("The Chambers Dictionary (2011).", lights("20A 11A"))
+
+
+def test_missing_clues_to():
+    said = "The missing clues to 8, 31 and 18 across are three words."
+    assert typed.accounts_for(said, lights("8A 18A 31A"), lights("1A 8A 18A 31A"))
+
+
+def test_count_with_words():
+    assert typed.WORDS_COUNT.search("Rode about informally returning (5, two words)")[1] == "5"
+
+
+def test_entered_light_is_not_counted():
+    said = "An anagram must be entered at 26 across; this name is associated with the five unclued entries."
+    left = ["13-across", "19-across", "26-across", "47-across", "1-down", "12-down"]
+    assert typed.miscounted_lights(said, left, "are left unclued") is None
+    assert "26-across" in typed.counted_blank(said.replace("five", "six"), left)
+
+
+def test_entries_without_clues():
+    assert typed.SAYS_UNCLUED.search("Nine entries without explicit clues could be the result of 5 Down.")
+    assert not typed.SAYS_UNCLUED.search("Some entries are made without clue numbers.")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

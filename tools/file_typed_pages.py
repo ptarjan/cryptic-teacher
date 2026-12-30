@@ -4439,7 +4439,7 @@ LIGHT_RUN = re.compile(rf"(?<![\w.,£/]){_ITEM}(?:(?:\s*(?:,\s*and\b|,|&|\band\b
                        re.IGNORECASE)
 #: The sentence of a run of lights says they have no clue: it calls them so, or calls the run a chain (Zander's Missing
 #: Links: the chain's links are the lights to be found).
-NO_CLUE = re.compile(r"\bun-?clued\b|\bno clues?\b|\bnot clued\b|\bwithout clues\b|\bchain\b", re.IGNORECASE)
+NO_CLUE = re.compile(r"\bun-?clued\b|\bno clues?\b|\bnot clued\b|\bwithout clues\b|\bchain\b|\bmissing clues? to\b", re.IGNORECASE)
 #: A count of lights alone ("Fifteen lights are historically associated"): read only in a sentence that speaks of no
 #: clue, only where the preamble states no unclued count, and of LONE_COUNT lights or more.
 LIGHTS_COUNT = re.compile(rf"\b(?<!other )(?<!remaining ){COUNT}\s+lights\b", re.IGNORECASE)
@@ -4580,7 +4580,8 @@ def accounts_for(preamble, blank, lights, runs=()):
 #: page, light ("5A"), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who,
 #: and, where our reading has another puzzle's clue of the page there, that clue's words (own_lights).
 UNCLUED_SEEN = Path(__file__).resolve().parent / "data" / "listener_unclued_eye.tsv"
-SAYS_UNCLUED = re.compile(r"\bun-?clued\b|\b(?:are|is)\s+not\s+clued\b", re.IGNORECASE)
+SAYS_UNCLUED = re.compile(r"\bun-?clued\b|\b(?:are|is)\s+not\s+clued\b"
+                          r"|\b(?:entries|lights|answers)\s+without\s+(?:explicit\s+|any\s+)?clues\b", re.IGNORECASE)
 #: What join() says it did to fit a grid or list that did not fit as read: no page filed by the unclued rule has one.
 UNSURE = ("lenient", "blanked", "numbersMisread", "numberMoved", "strayNumber", "numbering", "flipped", "asRead", "counted")
 
@@ -4641,9 +4642,24 @@ def listed_between(typed, lid):
     return around, int(n) in listed
 
 
+ENTERED_AT = re.compile(r"\b(?:entered|written)\s+(?:at|in)\s+(\d+)\s*(across|down)\b", re.IGNORECASE)
+
+
+def counted_blank(preamble, blank):
+    """`blank` as `preamble`'s count of unclued lights takes it: where that count is not of all of them, the lights it
+    has something else entered at (ENTERED_AT) are left out."""
+    told = {f"{n}-{way.lower()}" for n, way in ENTERED_AT.findall(preamble)}
+    differs = any(not WAY_COUNT.match(preamble, m.start())
+                  and unclued_counts.number(next(g for g in m.groups() if g)) != len(blank)
+                  for m in UNCLUED_COUNT.finditer(preamble))
+    return [k for k in blank if k not in told] if differs else list(blank)
+
+
 def miscounted_lights(preamble, blank, have):
     """Why a count of unclued lights `preamble` states is not that of the lights `blank` (which `have` no clue or a row),
-    or None."""
+    or None. A light the preamble has something else entered at ("must be entered at 26 across") is not one of those
+    it counts."""
+    blank = counted_blank(preamble, blank)
     if counted_in_parts(preamble) == len(blank):
         return None
     for m in UNCLUED_COUNT.finditer(preamble):
@@ -4687,6 +4703,37 @@ def silent_way(puzzle, preambles):
     return None
 
 
+#: A number of the preamble that may be a light's (not part of a longer figure), and the nouns that make it a count.
+NUMBER_SAID = re.compile(rf"(?<![\w.,£/]){_ITEM}(?![\w/]|[.,]\d)", re.IGNORECASE)
+COUNTED_NOUN = re.compile(r"\s*(?:%|(?:letters?|cells?|squares?|words?|entries|clues?|lights?|answers?|digits?|times)\b)",
+                          re.IGNORECASE)
+
+
+def names_every(preamble, lights):
+    """Whether `preamble` names every one of `lights` by its number ("The source is 17 9 and the person responsible is
+    19"): with its own direction, or bare where no other of `lights` shares the number. A way written after a list is the
+    whole list's. It may name other lights too: unclued_listed's rows and looks say which have no clue."""
+    text = plain_lights(__import__("quotes").straight(" ".join(str(preamble or "").split())))
+    said, waiting, last = [], [], 0
+    for m in NUMBER_SAID.finditer(text):
+        if COUNTED_NOUN.match(text, m.end()):
+            waiting = []
+            continue
+        item = LIGHT_ITEM.match(m.group())
+        way = {"a": "across", "d": "down"}.get((item[2] or item[3] or "").lower()[:1])
+        if waiting and not re.fullmatch(r"\s*(?:,\s*and|,|&|and)?\s*", text[last:m.start()], re.IGNORECASE):
+            waiting = []
+        said.append([int(item[1]), way])
+        last = m.end()
+        if item[3]:
+            for i in waiting:
+                said[i][1] = way
+        waiting = [] if way else waiting + [len(said) - 1]
+    numbers = collections.Counter(k.split("-")[0] for k in lights)
+    return bool(lights) and all([int(n), way] in said or numbers[n] == 1 and [int(n), None] in said
+                                for n, way in (k.split("-") for k in lights))
+
+
 def unclued_listed(page):
     """(the lights to lay with no clue before the join, None), or (None, why not): the lights `page` has a row for, where
     what needs no grid holds. `page`: {"preamble": the one to file, "preambles": each reader's, "readers": {reader:
@@ -4694,15 +4741,16 @@ def unclued_listed(page):
     direction of each unclued light told as an unnumbered run (told_grids), which has no row}. 1: the preamble says
     "unclued", each reader typed it so, and any count it states is the rows' and runs' together. 2: each of two readers
     looked for each and saw no clue, and for no light another typed one for. 5: each row names the clue numbers its
-    direction's typed list runs from and to, and none of our words are on its light."""
+    direction's typed list runs from and to, and none of our words are on its light. A preamble that does not say "unclued"
+    serves in 1 where it names every row's light by number (names_every)."""
     said, filed, left = page["preambles"], page["preamble"], set(page["seen"])
-    if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) for p in (filed, *said)):
-        return None, "the preamble to file, and two readers' of it, must say unclued"
+    if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) or names_every(p, left) for p in (filed, *said)):
+        return None, "the preamble to file, and two readers' of it, must say unclued or name every such light"
     if any(held_copies.words(p) != held_copies.words(filed) for p in said):
         return None, "the readers' preambles differ"
     if not left:
         return None, "no row of what was seen on the whole page"
-    if why := miscounted(filed, [k.split("-")[1] for k in left] + list(page.get("runs") or ())):
+    if why := miscounted(filed, [k.split("-")[1] for k in counted_blank(filed, left)] + list(page.get("runs") or ())):
         return None, why
     if len(page["readers"]) < 2:
         return None, "one reader"
@@ -4719,6 +4767,10 @@ def unclued_listed(page):
     return left, None
 
 
+#: A count printed with its number of words after it, at the clue's end.
+WORDS_COUNT = re.compile(r"\((\d{1,2}),\s*(?:two|three|four|five)\s+words\)\s*\.?$", re.IGNORECASE)
+
+
 def unclued_joined(puzzle, verdict, left):
     """Why the join of a list with the lights `left` laid with no clue may not be filed, or None. 3: the grid's lights
     without a clue are those and no others, and every other count fills its light. 4: the grid fitted the page's picture
@@ -4733,12 +4785,17 @@ def unclued_joined(puzzle, verdict, left):
         return f"clued lights mended: {mended}"
     length = {held_copies.light_of(e): e.get("length") for e in puzzle["entries"]}
     wrong = []
-    for e in puzzle["entries"]:
+    # a list that prints no count at all ("13 SEARCH + ORB") has none to hold to
+    printed = any(e["clue"].get("enumeration") or re.search(r"\(\d[^()]*\)\s*\.?$", e["clue"].get("text") or "")
+                  for e in puzzle["entries"])
+    for e in puzzle["entries"] if printed else ():
         lid, clue = held_copies.light_of(e), e["clue"]
         if lid in left or lid in tails or POINTER.fullmatch(clue.get("text") or ""):
             continue
         cells = [length.get(k) for k in (e.get("group") or [lid])]
-        if None in cells or sum(map(int, re.findall(r"\d+", clue.get("enumeration") or ""))) != sum(cells):
+        said = WORDS_COUNT.search(clue.get("text") or "")  # "(9, two words)" stays in the clue's words
+        count = clue.get("enumeration") or (said[1] if said else "")
+        if None in cells or sum(map(int, re.findall(r"\d+", count))) != sum(cells):
             wrong.append(lid)
     return f"no count that fills the light: {sorted(wrong)}" if wrong else None
 
@@ -6925,7 +6982,7 @@ def main(argv=None):
             if why := miscounted(preamble or "", seen["runs"]):
                 row["result"] = f"held: {why}"
                 return
-        elif any(SAYS_UNCLUED.search(p) for p in said.values()):  # lights left unclued are laid so before the join
+        elif any(SAYS_UNCLUED.search(p) or names_every(p, seen["seen"]) for p in said.values()):  # lights left unclued are laid so before the join
             left, refused = unclued_listed(seen)
             if left and (clued := sorted(k for k in left if k in laid["clues"])):
                 left, refused = None, f"a link lays a clue on {clued}"
