@@ -297,6 +297,7 @@ KEY_TAGS = {
         "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
     },
     "offGrid": {
+        "after": NO_TAG + "how a loose clue list is laid out",
         "answers": "several-answers",
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",

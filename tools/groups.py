@@ -321,7 +321,11 @@ def line_lights(puzzle):
 
 def line_name(puzzle, k):
     """What the paper calls clue line k: its `label`, else its place in the list."""
-    return puzzle["offGrid"][k - 1].get("label") or f"line {k}"
+    item = puzzle["offGrid"][k - 1]
+    if item.get("label") or not item.get("after"):
+        return item.get("label") or f"line {k}"
+    number, way = item["after"].split("-")
+    return f"clue under {number} {way.title()}"
 
 
 def off_grid_count(puzzle, cid):

@@ -524,7 +524,10 @@ check("a blank area of another shape, or of no cell, is flagged",
 check("a drawn line on the grid passes", shape_faults(drawn=[{"points": [[0, 0.5], [4, 4]], "dashed": True}]) == ([], []))
 check("a drawn line off the grid is flagged",
       "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [4.1, 1]]}])[0]))
-check("a drawn line of one point is refused", shape_faults(drawn=[{"points": [[0, 0]]}])[1] != [])
+check("a drawn line of one point is a dot", shape_faults(drawn=[{"points": [[1, 1]]}]) == ([], []))
+check("a dashed dot is flagged, and no point at all refused",
+      "dashed" in str(shape_faults(drawn=[{"points": [[1, 1]], "dashed": True}])[0])
+      and shape_faults(drawn=[{"points": []}])[1] != [])
 check("a drawn line may end in an arrowhead", shape_faults(drawn=[{"points": [[0, 0], [1, 1]], "arrow": True}]) == ([], []))
 # What the page prints outside the grid: a label a square, a caption a side.
 NESW = {"top": {"labels": ["1", "2", "", "4"], "caption": "NORTH"}, "left": {"caption": "WEST"}}
@@ -582,6 +585,12 @@ check("a light labelled as entered backwards is turned round, its number where i
     p["squareLabels"][0]))({**BOXED, "marked": [], "entries": [dict(BOXED["entries"][0])]})
       == (None, "line", {"x": 2, "y": 0}, ["1", "", ""]))
 check("a label for no light holds the page", "9-down" in file_typed_pages.label_clues(BOXED, {"9-down": "9U"}))
+sloped = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "As it is", "enumeration": "4"}},
+                      {"number": 2, "direction": "down", "clue": {"lines": []}}]}
+check("a clue in italics is marked over its whole text", file_typed_pages.slope_clues(sloped, ["1-across"]) is None
+      and sloped["entries"][0]["clue"]["italics"] == [{"at": 0, "length": 8}])
+check("one typed for a light with no clue holds the page",
+      all(file_typed_pages.slope_clues(sloped, [light]).startswith("held") for light in ("2-down", "9-down")))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",
       file_typed_pages.shape_values({"blank": two}) == ({"blank": ["o.", ".."]}, None)

@@ -58,6 +58,23 @@ def blank(p):
         item.pop("solution", None)
 
 
+def test_a_line_under_a_numbered_clue():
+    """`after` names a light with a clue of its own, and the line is called by it."""
+    clued = next(entry_id(e) for e in HELD["entries"] if e["clue"].get("text"))
+    bare = next(entry_id(e) for e in HELD["entries"] if not e["clue"].get("text"))
+    at = next(k for k, item in enumerate(HELD["offGrid"]) if not item.get("noAnswer"))
+
+    def under(light):
+        return lambda p: p["offGrid"][at].update(after=light)
+    assert refusal(under(clued)) == ""
+    assert "no clue of its own" in refusal(under(bare))
+    assert "no clue of its own" in refusal(under("99-down"))
+    named = made(under(clued))
+    named["offGrid"][at].pop("label", None)
+    number, way = clued.split("-")
+    assert groups.line_name(named, at + 1) == f"clue under {number} {way.title()}"
+
+
 def test_it_files_as_it_is(tmp_path):
     assert refusal() == "", refusal()
     assert refusal(blank) == "", refusal(blank)

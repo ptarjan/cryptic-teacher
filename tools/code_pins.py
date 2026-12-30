@@ -295,4 +295,9 @@ STANDS = {
     # typed pages file. The keys named are those of master before the edit.
     "efca7e425ae8f12b": "9e295d4d159078cc",  # the readKey: laptop_ocr.read_key, warm_first
     "a84e87d2a7dff187": "2379938d54d6b8cc",  # file_gale_listener's join_key
+    # Listeners 700, 2701, 1531 and 1589: italic clues, printed dots and an `offGrid` line's `after` (puzzle_integrity,
+    # groups.line_name): asked when a typed puzzle is filed or checked, never of a scanned page's own reading. The keys
+    # named are those of master before the edit.
+    "a597b61380a3d32c": "876b614f6e474861",  # the readKey: laptop_ocr.read_key, warm_first
+    "365f7abf13ebdb6d": "0ac68fc579af448e",  # file_gale_listener's join_key
 }

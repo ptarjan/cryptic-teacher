@@ -20,6 +20,9 @@ import { esc } from "./text.js";
   const polyline = (points, dashed) => `<polyline${dashed ? ' class="dashed"' : ""} ` +
     `points="${points.map(([x, y]) => `${+x},${+y}`).join(" ")}" vector-effect="non-scaling-stroke"/>`;
 
+  // A `drawn` line of one point: a stroke of no length, which its round ends make a dot.
+  const dot = ([x, y]) => `<path class="dot" d="M${+x},${+y}h0" vector-effect="non-scaling-stroke"/>`;
+
   // The two strokes of the arrowhead at the end of a `drawn` line, in squares.
   function arrowHead(points) {
     const [[x0, y0], [x, y]] = points.slice(-2);
@@ -138,7 +141,7 @@ import { esc } from "./text.js";
       const { cols, rows } = S.P.dimensions;
       grid.insertAdjacentHTML("beforeend", `<svg class="drawn" viewBox="0 0 ${cols} ${rows}" ` +
         `preserveAspectRatio="none" aria-hidden="true">` + S.P.drawn.map((l) =>
-          polyline(l.points, l.dashed) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
+          (l.points.length > 1 ? polyline(l.points, l.dashed) : dot(l.points[0])) + (l.arrow ? polyline(arrowHead(l.points)) : "")).join("") + `</svg>`);
     }
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"

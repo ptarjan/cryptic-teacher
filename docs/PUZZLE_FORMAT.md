@@ -195,6 +195,10 @@ the words entered), each such line has `notEntered: true`: it is solved, typed a
 names it. The key is refused where the printed preamble does not say so. A line of that page that prints only where its
 answer goes ("404. 3") is a `noAnswer` line its light names: the light has no clue, so none is owed.
 
+Where the page prints some clues with no number among its numbered ones, each under a pair of them (Listener 1589), the
+numbered clues stay on their lights and each unnumbered one is an item whose `after: "4-across"` is the clue it stands
+under: the app lists it there. A reader types it `- <4-across> the clue (5)` in the page's `.loose` file.
+
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
 is clue to, each in a light of its own (Nation 3460's to-do list, which prints no enumeration; an Azed "Right and
 Left", every clue of which is two run together and prints both counts, "6,6"): a solved line is named by that many
@@ -1027,7 +1031,9 @@ tree.
   their `number`, which the clue list, links and keyboard use; the squares show none. Never
   with `squareLabels`, which are printed.
 - `blank`, `drawn`, `edgeLabels` and `noNumbers` are filed from two agreeing rows of
-  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked).
+  `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are two that go on clues:
+  `clueLabels` (`{"14-across": "14R"}`, the entries' `label`) and `italicClues` (`["5-across"]`, each clue's `italics`
+  over its whole text).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

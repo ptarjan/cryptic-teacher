@@ -3256,6 +3256,18 @@ def test_loose_lines_take_quote_spacing_as_one_reading():
         for a, b in ((wrong, right), (right, wrong)):
             assert read(a, b)[0][0]["clue"]["text"] == right
     assert read("A 'one' two", "A one 'two'")[0] is None
+
+
+def test_a_line_printed_under_a_numbered_clue_says_which():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "x.loose"
+        path.write_text("- <4-across> Vessel found in a fen (5)\n- <10-down> [b] Another\n- [c] <third> of it\n")
+        assert typed.loose_of(path) == ([
+            {"after": "4-across", "clue": {"text": "Vessel found in a fen", "enumeration": "5"}},
+            {"after": "10-down", "label": "b", "clue": {"text": "Another"}},
+            {"label": "c", "clue": {"text": "<third> of it"}}], None)
+
+
 def test_a_typed_line_or_preamble_in_no_field_holds_the_page():
     puzzle = {"title": "Numerics", "entries": [{"clue": {"text": "Some words here"}}]}
     preamble = "Six answers are clued by definition only."

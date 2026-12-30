@@ -106,6 +106,16 @@ main(async () => {
     "a clue's type mark shows before its words: " + words("5-across"));
   check(/^<b class="type-mark">RL<\/b> /.test(words("1-offgrid")), "and a line's: " + words("1-offgrid"));
 
+  // Lines the page prints under a numbered clue (`after`, Listener 1589) are listed there, in the order printed.
+  const [first, second] = FIXTURE.offGrid;
+  open({ ...FIXTURE, offGrid: [{ clue: first.clue, solution: first.solution, after: "1-across" },
+    { clue: second.clue, solution: second.solution, after: "1-across" }, ...FIXTURE.offGrid.slice(2)] });
+  const under = element("clues-across").children.map((li) => li.id).join();
+  check(under.startsWith("clue-1-across,clue-1-offgrid,clue-2-offgrid,clue-4-across"), "a line stands under its clue: " + under);
+  check(rows().map((li) => li.className || li.id).join() === "clue-3-offgrid,line-heading,clue-4-offgrid,line-only",
+    "and the others in the list of lines");
+  check(boxes(row("1-offgrid")).length === 1, "with its box");
+
   // Without the flag: Genius 280's kind of off-grid clue.
   const plain = { ...FIXTURE, entries: FIXTURE.entries.map((e) => ({ ...e, clue: { text: "Words", enumeration: "5" } })),
                   offGrid: [{ clue: { text: "Below the grid", enumeration: "3" }, solution: "CAT" }] };

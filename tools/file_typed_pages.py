@@ -1639,6 +1639,18 @@ def turn_lights(puzzle, turned):
     return None
 
 
+def slope_clues(puzzle, lights):
+    """Mark the whole clue of each of `lights` (["5-across"], a shape row's `italicClues`) as printed in italics; why the
+    page is held, or None."""
+    entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    if stray := sorted(light for light in lights if not (entries.get(light, {}).get("clue") or {}).get("text")):
+        return f"held: a clue in italics is typed for {stray[0]}, which has no clue"
+    for light in lights:
+        clue = entries[light]["clue"]
+        clue["italics"] = [{"at": 0, "length": len(clue["text"])}]
+    return None
+
+
 def way_labels(typings):
     """({light id: (number, way)}, None) of the WAY_LABELs of `typings` ({reader: {light: (text, count)}}), or (None,
     why) where two readers do not type the same."""
@@ -2138,8 +2150,9 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
             not in {tuple(map(tuple, cells[lid])) for lid in loose}]
 
 
-#: A line of a reader's .loose file: "- [b] the clue (6)", "= the line" or "# a title".
-LOOSE = re.compile(r"^([-=#])\s*(?:\[([^\]]+)\]\s*)?(.+)$")
+#: A line of a reader's .loose file: "- [b] the clue (6)", "= the line" or "# a title"; "- <4-across> the clue (5)" for
+#: one the page prints under 4 Across's clue.
+LOOSE = re.compile(r"^([-=#])\s*(?:<(\d+-(?:across|down))>\s*)?(?:\[([^\]]+)\]\s*)?(.+)$")
 
 
 def loose_of(path):
@@ -2151,16 +2164,17 @@ def loose_of(path):
     out, heading = [], None
     for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
         m = LOOSE.match(line)
-        if not m or UNREAD.search(line.replace(f"[{m.group(2)}]", "", 1)):
+        if not m or UNREAD.search(line.replace(f"[{m.group(3)}]", "", 1)):
             return None, f"no whole clue line: {line[:80]!r}"
-        kind, label, text = m.groups()
+        kind, after, label, text = m.groups()
         text = dashes.normal(quotes.straight(" ".join(text.split())))
         if kind == "#":
             heading = f"[{label}] {text}" if label else text
             continue
         words, count = enumeration.split(text)
         clue = {"text": words, "enumeration": count} if kind == "-" and count and words else {"text": text}
-        out.append({**({"heading": heading} if heading else {}), **({"label": label} if label else {}),
+        out.append({**({"heading": heading} if heading else {}), **({"after": after} if after else {}),
+                    **({"label": label} if label else {}),
                     **({"noAnswer": True} if kind == "=" else {}), "clue": clue})
         heading = None
     return (out, None) if out and not heading else (None, "a title over no line" if heading else "no clue line")
@@ -4997,8 +5011,9 @@ def dotted_rows(readings, cols, rows):
 
 
 #: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, lines and
-#: arrows drawn over the grid, labels along its edges, and that it prints no entry numbers. A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page
-#: and attribute, which must agree.
+#: arrows drawn over the grid, labels along its edges, and that it prints no entry numbers. A row is a reading of one of
+#: the puzzle's attributes, as the JSON the puzzle holds; two a page and attribute, which must agree. Two are of its
+#: clues: `clueLabels` (label_clues) and `italicClues` (slope_clues).
 SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
 
 
@@ -5007,7 +5022,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("blank", "clueLabels", "drawn", "edgeLabels", "noNumbers"):
+        if attribute not in ("blank", "clueLabels", "drawn", "edgeLabels", "italicClues", "noNumbers"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
@@ -6565,7 +6580,8 @@ def main(argv=None):
             values, why = shape_values(shapes)
             if why:
                 return why
-            if why := label_clues(puzzle, values.pop("clueLabels", {})):
+            if why := (label_clues(puzzle, values.pop("clueLabels", {}))
+                       or slope_clues(puzzle, values.pop("italicClues", []))):
                 return why
             puzzle.update(values)
         if "marks" not in cache:

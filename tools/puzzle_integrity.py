@@ -1656,7 +1656,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("label", "heading", "noAnswer", "notEntered", "answers")
+LINE_KEYS = ("after", "label", "heading", "noAnswer", "notEntered", "answers")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges).
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b", re.I)
@@ -1712,6 +1712,9 @@ def loose_faults(puzzle):
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named)
     out += open_grid.faults(puzzle)
+    clued = {entry_id(e) for e in puzzle.get("entries") or [] if (e.get("clue") or {}).get("text")}
+    out += [f"clue line {k}: printed after {item['after']}, which has no clue of its own"
+            for k, item in enumerate(items, 1) if item.get("after", None) not in {None, *clued}]
     runs = [e["solution"] for e in lit if e.get("chain") == "open" and e.get("solution")]
     solved = puzzle_is_solved(puzzle)
     if solved and "openGrid" in puzzle and (bare := [groups.line_name(puzzle, k) for k, item in enumerate(items, 1)
@@ -1890,9 +1893,12 @@ def shut_in(puzzle, x, y):
 
 
 def drawn_faults(puzzle):
-    """What is wrong with the puzzle's `drawn` lines: a point off the grid."""
+    """What is wrong with the puzzle's `drawn` lines: a point off the grid, or a dot (one point) said to be dashed or an
+    arrow."""
     rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
-    return [f"a drawn line's point ({x}, {y}) is off the grid" for line in puzzle["drawn"]
+    return [f"a drawn dot at {line['points'][0]} is dashed or an arrow" for line in puzzle["drawn"]
+            if len(line["points"]) == 1 and (line.get("dashed") or line.get("arrow"))] + [
+        f"a drawn line's point ({x}, {y}) is off the grid" for line in puzzle["drawn"]
             for x, y in line["points"] if not (0 <= x <= cols and 0 <= y <= rows)]
 
 

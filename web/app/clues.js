@@ -95,10 +95,11 @@ import { refreshAll } from "./open.js";
           lastClueTap = Date.now();
           selectEntry(e, true);
         });
-        ol.appendChild(li);
+        if (!putAfter(e, li)) ol.appendChild(li);
       });
     });
     if (S.P.looseClues) layLines($("clues-offgrid"));
+    if (S.P.looseClues && !$("clues-offgrid").children.length) $("offgrid-section").classList.add("hidden");
     renderUncluedList();
     refreshClues();
   }
@@ -113,10 +114,22 @@ import { refreshAll } from "./open.js";
       li.innerHTML = html;
       ol.insertBefore(li, rows[0] || null);
     };
-    S.P.offGrid.forEach((o) => {
+    S.P.offGrid.filter((o) => !o.after).forEach((o) => {
       if (o.heading) add("line-heading", esc(o.heading));
       if (o.noAnswer) add("line-only", clueLineHTML(o)); else rows.shift();
     });
+  }
+  // Put a line the page prints under a numbered clue (`after`) there, in that clue's list; false for any other line.
+  function putAfter(e, li) {
+    const after = e.offGrid && S.P.offGrid[e.number - 1].after;
+    const under = after && ["across", "down"].map((dir) => $("clues-" + dir))
+      .find((ol) => [...ol.children].some((row) => row.id === "clue-" + after));
+    if (!under) return false;
+    const rows = [...under.children];
+    let at = rows.findIndex((row) => row.id === "clue-" + after) + 1;
+    while (rows[at] && /-offgrid$/.test(rows[at].id)) at += 1;
+    under.insertBefore(li, rows[at] || null);
+    return true;
   }
   // A clue line as printed, its name before its words.
   const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")

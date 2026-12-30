@@ -387,6 +387,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid > svg.drawn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   fill: none; stroke: var(--cellfg); stroke-width: 2px; }
 #grid > svg.drawn .dashed { stroke-dasharray: 7 5; }
+#grid > svg.drawn .dot { stroke-width: 7px; stroke-linecap: round; }
 /* What the page prints outside the grid (`edgeLabels`): lines of 16px, inside #grid so that they print and in its
    margin so that they take their room from the squares. */
 #grid.edged { margin: calc(var(--edge-top) * 16px) calc(var(--edge-right) * 16px) calc(var(--edge-bottom) * 16px) calc(var(--edge-left) * 16px); }
