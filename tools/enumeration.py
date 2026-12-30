@@ -89,10 +89,14 @@ WORDS_FIRST = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|[2-8])\s+wo
                          r"(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\s*\)\s*\.?\s*$", re.IGNORECASE)
 
 
+#: The note of a page that prints no counts of letters: "(three words)" (Listener 3994).
+WORDS_ONLY = re.compile(r"\(\s*(?:one|two|three|four|five|six|seven|eight|[1-8])\s+words?\s*\)\s*\.?\s*$", re.IGNORECASE)
+
+
 def unworded(text):
-    """`text` without the closing count worded() reads, or one that names as many words as it counts, words first
-    (WORDS_FIRST), for a test of where the clue's words end."""
-    m = WORDED.search(text or "") or WORDS_TOTAL.search(text or "")
+    """`text` without the closing count worded() reads, one that names as many words as it counts, words first
+    (WORDS_FIRST), or one of words alone (WORDS_ONLY), for a test of where the clue's words end."""
+    m = WORDED.search(text or "") or WORDS_TOTAL.search(text or "") or WORDS_ONLY.search(text or "")
     if not m:
         m = WORDS_FIRST.search(text or "")
         if m and len(m[2].split(",")) != NUMBER_WORDS[m[1].lower()]:
