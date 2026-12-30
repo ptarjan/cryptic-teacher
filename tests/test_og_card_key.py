@@ -120,7 +120,7 @@ def run():
     import og_list, row_cache
     salts = []
 
-    def fake_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None):
+    def fake_map(name, fn, paths, roots=(), salt="", deps=None, **_):
         salts.append((fn.__name__, salt))
         return [False] * len(list(paths))
     row_cache.cached_map = fake_map

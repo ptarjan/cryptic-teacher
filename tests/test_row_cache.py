@@ -223,6 +223,25 @@ import time
 today = int(time.time() // 86400)
 
 
+# stale_s: rows that have an older one are made afresh for so long, and the older ones stand after it.
+def aged(code, **how):
+    """The rows and what was parsed under `code`, a file a batch."""
+    code_reach.text_key = lambda *a, **k: code
+    parsed.clear()
+    rows = row_cache.cached_map("row_cache", parse, files, stale_ok=True, **how)
+    return [r["v"] for r in rows], sorted(parsed)
+
+
+kept = row_cache.STORE, row_cache.COLD_MISSING, row_cache.FIRST_BATCH, code_reach.text_key, files[1].read_text()
+row_cache.STORE, row_cache.COLD_MISSING, row_cache.FIRST_BATCH = tmp / "aged.sqlite", 0, 1
+check("with no older rows all are made, whatever the time", aged("one", stale_s=0), ([0, 9, 2], ["a-1", "b-2", "c-3"]))
+files[1].write_text(json.dumps({"id": "b-2", "v": 7}))
+check("out of time, another code makes the changed file's row alone", aged("two", stale_s=0), ([0, 7, 2], ["b-2"]))
+check("with time it makes the rest", aged("two", stale_s=60), ([0, 7, 2], ["a-1", "c-3"]))
+files[1].write_text(kept[4])
+row_cache.STORE, row_cache.COLD_MISSING, row_cache.FIRST_BATCH, code_reach.text_key = kept[:4]
+
+
 def stale_rows(mark):
     with sqlite3.connect(row_cache.STORE) as db:
         db.execute("INSERT OR REPLACE INTO rows VALUES('stale', x'', x'', 0)")

@@ -535,7 +535,7 @@ class TooManyMisses(Exception):
 
 
 def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, listed=None, stale_ok=False,
-               max_miss=None, lazy=False, deps_now=None, share=True):
+               stale_s=None, max_miss=None, lazy=False, deps_now=None, share=True):
     """[fn(p) for p in paths], each row reused when its file, its code and
     deps(p, row) are those it was made from. `name` is fn's module:
     code_reach.text_key(name, {fn.__name__, *roots}). `listed` is
@@ -551,6 +551,8 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
     code has made come first; at the deadline the map returns, with the
     unit marked as having backlog left, instead of stopping, so the caller
     always has a complete answer and the rows catch up across runs.
+
+    `stale_s`: with `stale_ok`, how many seconds the rows that have an older one are made afresh for, deadline or none.
 
     `max_miss`: raise TooManyMisses, making nothing, when more rows than this
     are missing, or more of the view digests they are checked with.
@@ -689,13 +691,14 @@ def cached_map(name, fn, paths, roots=(), salt="", deps=None, prepare=None, list
             # each stored as it is made: a cold cache (new code, a grown
             # corpus) is then a few runs that each stop cleanly, not a kill.
             unstored = []
-            i, n, spent_s = 0, min(BATCH, FIRST_BATCH), 0.0
+            i, n, spent_s, began = 0, min(BATCH, FIRST_BATCH), 0.0, time.monotonic()
             while i < len(miss):
-                if stale_ok and i >= fresh_from and budget.spent():
+                late = budget.spent() or stale_s is not None and time.monotonic() - began >= stale_s
+                if stale_ok and i >= fresh_from and late:
                     # Only rows that have an older row are left: the answer is
                     # complete, so keep it and finish them next run.
                     unit_more.backlog_left()
-                    print(f"out of time (CT_DEADLINE): row cache for {ns}: {i - fresh_from} of {len(old)} rows"
+                    print(f"out of time ({'CT_DEADLINE' if budget.spent() else 'stale_s'}): row cache for {ns}: {i - fresh_from} of {len(old)} rows"
                           f" made afresh; the rest keep the row older code made, next run", file=sys.stderr)
                     break
                 part = miss[i:min(i + n, fresh_from) if stale_ok and i < fresh_from else i + n]

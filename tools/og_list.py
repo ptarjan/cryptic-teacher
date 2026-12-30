@@ -29,6 +29,7 @@ drawing), but a card is redrawn only if its HTML came out different.
 """
 import contextlib
 import functools
+import os
 import sys
 import time
 
@@ -97,8 +98,12 @@ def _wanted():
 
 
 def _card_rows(ids, by_id, salt):
-    return row_cache.cached_map("og_list", card_row, [by_id[p] for p in ids],
-                                salt=salt, deps=blog_deps)
+    """The rows; past OG_ROWS_S seconds (a push's deploy sets it), those an edit to the drawing code left to make again are
+    the older code's. It took such a deploy 107 to 480 s to make all, to draw OG_LIMIT cards: what they change shows a few
+    deploys later. A puzzle with no row, or one of other content, always gets its own."""
+    secs = os.environ.get("OG_ROWS_S", "").strip()
+    return row_cache.cached_map("og_list", card_row, [by_id[p] for p in ids], salt=salt, deps=blog_deps,
+                                stale_ok=True, stale_s=float(secs) if secs else None)
 
 
 def main(argv):

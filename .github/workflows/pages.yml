@@ -328,6 +328,8 @@ jobs:
         run: bash tools/make_og.sh --all
         env:
           OG_LIMIT: "120"
+          # A push's deploy waits a minute for the cards' rows when the drawing code moved; the daily build makes all.
+          OG_ROWS_S: ${{ (github.event_name == 'schedule' || inputs.full) && ' ' || '60' }}
       # The stored pages that still fit are reused; the rest (a new puzzle and its
       # pager neighbours, or every page after a template change) are rendered
       # across the cores.
