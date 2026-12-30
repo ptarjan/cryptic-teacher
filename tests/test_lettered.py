@@ -157,10 +157,20 @@ def test_how_readers_type_it(tmp_path):
     assert typed_forms.named_apart(forms) == {}     # no light of a `lightPaths` page
     readers["three"] = lay(tmp_path, "three", clues + "A [c] = 9\n")
     assert "no across light of the typed grid starts at the letter c" in typed_forms.taken(readers, "listener-7", tmp_path / "p")[2]
-    # a letter twice in a square, or one after a number, is no print of such a page
-    for bad in ("A 0 0\nB 0 0\n", "1 0 0\na 0 0\n", "ab 0 0\n"):
+    # two capitals in a square, or two letters in one name, are no print of such a page
+    for bad in ("A 0 0\nB 0 0\n", "ab 0 0\n"):
         (tmp_path / "x.numbers").write_text(bad)
         assert typed.numbers_of(tmp_path / "x.numbers") is None, bad
+
+
+def test_a_number_and_a_letter_in_one_square_are_for_an_edge_page_alone(tmp_path):
+    (tmp_path / "listener-7.one.numbers").write_text("1 0 0\na 0 0\n")
+    (tmp_path / "listener-7.two.numbers").write_text("1 0 0\nb 0 1\n")
+    assert typed.numbers_of(tmp_path / "listener-7.one.numbers") == {(0, 0): "1 a"}
+    for way in ("", "plain first", "block"):
+        assert "listener-7.one.numbers" in typed.corner_unheld(tmp_path, 7, ["two", "one"], way), way
+    assert typed.corner_unheld(tmp_path, 7, ["two", "one"], "edge first") is None
+    assert typed.corner_unheld(tmp_path, 7, ["two", "three"], "") is None     # a number and a letter in squares of their own
 
 
 def test_a_closer_look_types_letters_too(tmp_path):
