@@ -122,7 +122,7 @@ check(reserved.length > 5 && reserved.every((k) => open("/", { ["ct:" + k]: "1" 
 const front = /<main id="front">([\s\S]*?)<\/main>/.exec(html)[1];
 check(/How the hints work/.test(front) && !/class="[^"]*\bhidden\b/.test(front), "the home page's words need no script");
 check(html.indexOf('id="ct-front"') < html.indexOf('src="site.js"'), "the choice is made before site.js draws the tab bar");
-check(new RegExp(`<h1><a [^>]*href="${HOME}"`).test(html), "the solver's title links the home page");
+check((/<h1><a [^>]*href="([^"]*)"/.exec(html) || [])[1] === HOME, "the solver's title links the home page");
 check(/id="tap-hint"[\s\S]*?<\/div>/.exec(html)[0].includes(`href="${HOME}"`), "so does the first-visit box");
 
 process.exit(fails.length ? 1 : 0);

@@ -10,10 +10,11 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { read } = require("../tools/css_src.js");
+const { dropElements } = require("../tools/strip_html.js");
 const { noted: assert, fails } = require("./_check.js");
 const ROOT = path.join(__dirname, "..");
 
-const BODY = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/^[\s\S]*?<body[^>]*>/, "").replace(/<script[\s\S]*?<\/script>/g, "");
+const BODY = dropElements(fs.readFileSync(path.join(ROOT, "index.html"), "utf8").replace(/^[\s\S]*?<body[^>]*>/, ""), "script");
 const PAGE = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${read(ROOT, ["web/shared.css", "web/app.css"])}</style><body>${BODY}`;
 const draw = (puzzle) => `(async () => {
   window.CTQuotes = { curl: (s) => s };

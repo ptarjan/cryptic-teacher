@@ -26,7 +26,7 @@
 const fs = require("fs");
 const path = require("path");
 const { boot } = require("../tools/fake_dom.js");
-const { stripComments } = require("./_html.js");
+const { stripComments } = require("../tools/strip_html.js");
 const part = require("./_slices.js").parts(3);  // each section below boots the app itself, and runs in one slice
 
 const ID = "cryptic-30066";

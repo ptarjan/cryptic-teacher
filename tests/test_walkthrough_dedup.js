@@ -14,7 +14,7 @@ const { app } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
 const { types } = require("../tools/data/clue_types.json");
 const { htmlText } = require("../tools/fake_dom.js");
-const { stripTags } = require("./_html.js");
+const { stripTags } = require("../tools/strip_html.js");
 
 main(async () => {
   const { wordplaySteps: steps } = await app("walkthrough"), { ladderSteps } = await app("ladder"), { learnHref } = await app("steps");

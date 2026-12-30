@@ -22,15 +22,9 @@
 const { ready, appFormula, blank, mathFault } = require("./test_formula_math.js");
 const { app, openClue } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
+const { stripTags, dropElements } = require("../tools/strip_html.js");
 
-// Strip until nothing changes, so a tag left over by one removal (CodeQL
-// js/incomplete-multi-character-sanitization) cannot survive.
-const strip = (html) => {
-  let prev;
-  do { prev = html; html = html.replace(/<p[\s\S]*?<\/p>/g, "").replace(/<[^>]+>/g, ""); } while (html !== prev);
-  return html;
-};
-const text = (html) => strip(html).replace(/\s+/g, " ").trim();
+const text = (html) => stripTags(dropElements(html, "p")).replace(/\s+/g, " ").trim();
 
 const CLUES = {
   "14D IRON CROSS": {

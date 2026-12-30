@@ -2,7 +2,7 @@
 // Part of tools/smoke_test.js: required in order, on the harness' shared object.
 "use strict";
 const T = require("./harness");
-const { assert, nuxLine, registry, storage } = T;
+const { assert, nuxLine, registry, storage, stripTags } = T;
 // --- the newcomer's line: the site teaches itself, once, then shuts up ---
 // This harness boots with empty storage, which is exactly a first-ever visit —
 // the only visit owed these lines. Asserted HERE, before anything below climbs a
@@ -77,19 +77,12 @@ assert(registry["hint-rungs"].children.filter((c) => /rung-point/.test(c.classNa
   global.window.scrolls.length = 0;
 }
 
-// Tag-stripped text, repeated until stable so a nested "<scr<b>ipt>" cannot survive one pass.
-function textOf(html) {
-  let prev;
-  do { prev = html; html = html.replace(/<[^>]*>/g, ""); } while (html !== prev);
-  return html;
-}
-
 // --- escape hatch: reveal a letter BEFORE using any ladder hints ---
 assert(registry["hint-escape"].innerHTML.includes("Reveal letter"), "escape hatch offered at level 0");
 assert(registry["hx-letter"].onclick, "escape-hatch button wired");
 registry["hx-letter"].onclick();
 assert(/<strong>1<\/strong> hint\b/.test(registry["scorebar"].innerHTML), "a revealed letter counts as a hint in the score: " + registry["scorebar"].innerHTML);
-assert(/1 hint/.test(textOf(registry["scorebar"].innerHTML)), "the score bar counts the revealed letter as a hint: " + registry["scorebar"].innerHTML);
+assert(/1 hint/.test(stripTags(registry["scorebar"].innerHTML)), "the score bar counts the revealed letter as a hint: " + registry["scorebar"].innerHTML);
 
 // A question that is still open, in either of its two forms — words to point at
 // or families to choose between. Keyed off the block that wraps a live question

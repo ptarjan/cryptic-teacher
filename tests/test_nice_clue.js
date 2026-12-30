@@ -11,7 +11,7 @@
 const fs = require("fs");
 const { app } = require("./_app.js");
 const { main, plain: check } = require("./_check.js");
-const { stripTags } = require("./_html.js");
+const { stripTags } = require("../tools/strip_html.js");
 
 const SENTENCE = "A witty clue with no wasted words, or one where every word is both definition and wordplay";
 const ANN = { answer: "ABCHAIRN", type: ["charade", "anagram"], definitions: [{ text: "here", at: 38 }],

@@ -17,13 +17,7 @@
       keeps them, and its clue list still has none. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
-// Strip tags until nothing changes, so "<scr<b>ipt" cannot reassemble.
-function stripTags(s, rep) {
-  let prev;
-  s = String(s);
-  do { prev = s; s = s.replace(/<[^>]*>/g, rep); } while (s !== prev);
-  return s;
-}
+const { stripTags } = require("../tools/strip_html.js");
 
 const { plain: check, fails } = require("./_check.js");
 

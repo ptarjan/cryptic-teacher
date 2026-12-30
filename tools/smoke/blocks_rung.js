@@ -478,10 +478,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
     // the hint-focus wrapper from the verdict to the new question and drops the
     // verdict's "fresh" class, ~33 characters of tags with nothing taken away
     // (run 41158582032).
-    // Tags stripped to a fixed point (one pass can leave a tag the strip itself
-    // joined up: code-scanning alert 54).
-    const untag = (h) => { let was; do { was = h; h = h.replace(/<[^>]*>/g, ""); } while (h !== was); return h; };
-    const settled = (h) => untag(kept(h).replace(/(<div id="hint-focus">)?<div class="hint-step guess"[\s\S]*$/, ""));
+    const settled = (h) => stripTags(kept(h).replace(/(<div id="hint-focus">)?<div class="hint-step guess"[\s\S]*$/, ""));
     const grew = settled(before2).length;
     other.onclick();
     const after2 = registry["hint-body"].innerHTML;

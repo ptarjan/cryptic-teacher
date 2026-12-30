@@ -9,13 +9,7 @@
 "use strict";
 const ID = "genius-273";
 const { plain: check, fails } = require("./_check.js");
-// Strip tags until nothing changes, so "<scr<b>ipt" cannot reassemble.
-function stripTags(s, rep) {
-  let prev;
-  s = String(s);
-  do { prev = s; s = s.replace(/<[^>]*>/g, rep); } while (s !== prev);
-  return s;
-}
+const { stripTags } = require("../tools/strip_html.js");
 const text = (s) => stripTags(s, "");
 
 const d = require("../tools/fake_dom.js").boot({ query: "?p=" + ID });

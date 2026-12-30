@@ -6,6 +6,7 @@
 "use strict";
 const acorn = require("./vendor/acorn.js");
 const { stripHtml } = require("./web_build.js");
+const { dropElements } = require("./strip_html.js");
 
 const ATTRIBUTE = /\bid="([^"$]+)"/g;
 const text = (n) => (n && n.type === "Literal" && typeof n.value === "string" ? n.value
@@ -40,7 +41,7 @@ function read(code) {
 
 /* `page`: index.html's text. `modules`: { file: code } of web/app/. A line for each id asked for and never there. */
 function missing(page, modules) {
-  const markup = stripHtml(page).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, "");
+  const markup = dropElements(stripHtml(page), "script", "style");
   const there = new Set([...markup.matchAll(ATTRIBUTE)].map((m) => m[1]));
   const found = Object.entries(modules).map(([file, code]) => [file, read(code)]);
   found.forEach(([, { made }]) => made.forEach((id) => there.add(id)));

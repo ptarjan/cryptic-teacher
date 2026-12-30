@@ -790,8 +790,7 @@ function bootApp(opts) {
 const boot = bootApp;
 
 // The text of a rung's HTML, as the tools that read the ladder compare it.
-const htmlText = (html) => String(html)
-  .replace(/<[^>]*>/g, " ")
+const htmlText = (html) => stripTags(html, " ")
   .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<")
   .replace(/&gt;/g, ">").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&")
   .replace(/\s+/g, " ").trim();

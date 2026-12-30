@@ -5,13 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const ROOT = require("path").join(__dirname, "..", "..");
-// Strip tags until nothing changes, so "<scr<b>ipt" cannot reassemble.
-function stripTags(s, rep) {
-  let prev;
-  s = String(s);
-  do { prev = s; s = s.replace(/<[^>]*>/g, rep); } while (s !== prev);
-  return s;
-}
+const { stripTags } = require("../strip_html.js");
 const pp = require("../puzzle_paths");
 const acorn = require("../vendor/acorn.js");
 
@@ -185,7 +179,7 @@ const numberOf = (id) => (((global.CRYPTIC_INDEX || {}).puzzles || [])
 const LADDER_FILE = "web/app/ladder.js";
 function ladderTexts(src) {
   const out = new Set();
-  const add = (text) => text.replace(/<[^>]*>|&[#\w]+;/g, " ").split("\0").map((t) => t.replace(/\s+/g, " ").trim())
+  const add = (text) => stripTags(text, " ").replace(/&[#\w]+;/g, " ").split("\0").map((t) => t.replace(/\s+/g, " ").trim())
     .filter((t) => /[A-Za-z]\W* \W*[A-Za-z]/.test(t)).forEach((t) => out.add(t));
   const visit = (node, see) => {
     if (!node || typeof node !== "object") return;

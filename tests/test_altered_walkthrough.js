@@ -28,12 +28,7 @@ function open(id) {
   const select = (key) => d.registry["clue-" + key].listeners.click[0]();
   return { d, L, entry, select };
 }
-// Strip tags until nothing changes, so "<scr<b>ipt" cannot reassemble.
-const text = (html) => {
-  let prev;
-  do { prev = html; html = html.replace(/<[^>]*>/g, ""); } while (html !== prev);
-  return html.replace(/\s+/g, " ");
-};
+const text = (html) => stripTags(html).replace(/\s+/g, " ");
 
 {
   const t = open("listener-1313");

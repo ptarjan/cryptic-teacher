@@ -34,6 +34,9 @@ main(async () => {
   wheel.ringBackspace();
   check(drawn() === "3 tiles, selected -, struck 2", "Backspace with nothing selected deletes the last letter: " + drawn());
 
+  wheel.addRingLetter("<b>&");
+  check(wheel.wheelHTML(e, e.annotation).includes(">&lt;b&gt;&amp;</button>"), "a tile's letter is drawn as text, never as markup");
+
   const css = require("../tools/css_src").read(ROOT);
   const sel = (/\.ana-tile\.sel \{([^}]*)\}/.exec(css) || [])[1] || "";
   check(/background: var\(--cell-sel, var\(--sel\)\)/.test(sel), "the selected tile is filled like the cursor, with a colour defined outside #grid");

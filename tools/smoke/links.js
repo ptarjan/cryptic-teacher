@@ -232,8 +232,8 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
         // "...a hundred" then the chip "The last sheep..." read as HUNDREDTH
         // though no learner sees them run together. Inline emphasis tags
         // stay joined so a word split by <mark>/<strong> is still caught.
-        .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001")
-        .replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
+        .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001");
+      bare = stripTags(bare, " ").replace(/&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
       for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
       for (const word of clue.toUpperCase().split(/[^A-Z]+/)) {
         if (secrets.some((s) => word !== s && word.includes(s))) bare = bare.split(word).join("-");

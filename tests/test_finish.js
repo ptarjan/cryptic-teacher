@@ -30,7 +30,7 @@ const PLAIN = "Show the plain grid", PICTURE = "Show the finished picture";
       const hidden = async (when) => {
         const seen = await look();
         assert(!seen.box && !seen.laid && !seen.painted && !seen.parts && seen.label === "Crossword grid", `${when}: nothing is shown: ${JSON.stringify(seen)}`);
-        const tells = await ev(`/finished picture|finish-box|fin-|A round tower/i.test(document.body.outerHTML.replace(/<style[\\s\\S]*?<\\/style>|<script[\\s\\S]*?<\\/script>/g, ""))`);
+        const tells = await ev(`/finished picture|finish-box|fin-|A round tower/i.test((() => { const page = document.body.cloneNode(true); page.querySelectorAll("style, script").forEach((el) => el.remove()); return page.outerHTML; })())`);
         assert(!tells, `${when}: the page does not say that there is a picture`);
       };
 

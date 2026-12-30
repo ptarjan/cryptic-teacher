@@ -98,7 +98,7 @@ for (const e of candidates.slice(0, 80)) {
   // 1
   check(n >= 3 && /formula-lead">(definition|answer) \(\d+\) =</.test(f) && /formula-chip">(synonym|as written|abbreviation|selection|anagram|sound) \d+</.test(f)
       && !/formula-chip">piece/.test(f),
-    `blankPicture (${id}): ${n} chips, each a role and a count: ${f.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")}`);
+    `blankPicture (${id}): ${n} chips, each a role and a count: ${stripTags(f, " ").replace(/\s+/g, " ")}`);
   check(!f.toUpperCase().replace(/[^A-Z]/g, " ").split(" ").includes(answer),
     `blankPicture (${id}): the formula does not carry the answer`);
   check(!/class="gives"/.test(f) && !/<button|data-piece/.test(f), `blankPicture (${id}): no letters and no buttons in the type rung's formula`);

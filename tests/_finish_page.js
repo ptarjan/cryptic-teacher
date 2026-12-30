@@ -5,6 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { read } = require("../tools/css_src.js");
+const { dropElements } = require("../tools/strip_html.js");
 const ROOT = path.join(__dirname, "..");
 
 const N = 6;
@@ -36,7 +37,7 @@ const PUZZLES = {
 
 const page = () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const body = html.slice(html.indexOf("<body"), html.indexOf("</body>")).replace(/<script\b[\s\S]*?<\/script>/g, "");
+  const body = dropElements(html.slice(html.indexOf("<body"), html.indexOf("</body>")), "script");
   return `<!doctype html><html class="ct-solve" lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<style>${read(ROOT, ["web/shared.css", "web/app.css"])}</style><script>${fs.readFileSync(path.join(ROOT, "quotes.js"), "utf8")}</script>${body}</body></html>`;
 };

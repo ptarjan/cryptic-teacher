@@ -1,5 +1,6 @@
 import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
+import { esc } from "./text.js";
 import { partAnagram } from "./blocks.js";
 import { annOf, entryKey, sharesLight } from "./entry.js";
 import { wpLetters } from "./walkthrough.js";
@@ -211,7 +212,7 @@ import { renderHintPanel } from "./panel.js";
             : chosen ? "Selected — tap again or press Backspace to cross it off"
             : "Tap to select, then tap again to cross off"}"
           style="left:calc(50% + ${x}px);
-                 top:calc(50% + ${y}px)${extra || ""}">${ring.letters[idx]}</button>`;
+                 top:calc(50% + ${y}px)${extra || ""}">${esc(ring.letters[idx])}</button>`;
   }
 
   // The ring grows with its letters so the tiles never overlap. What has to clear is the straight line between two

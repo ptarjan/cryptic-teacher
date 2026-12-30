@@ -30,7 +30,7 @@ const { execFileSync } = require("child_process");
 const { boot, ROOT } = require("../tools/fake_dom.js");
 
 const { plain: check, fails } = require("./_check.js");
-const { scriptBody } = require("./_html.js");
+const { scriptBody } = require("../tools/strip_html.js");
 
 const HOME = "https://cryptic.paultarjan.com/";
 
