@@ -242,6 +242,7 @@ import redaction
 import style_profile
 import reprints
 import ring_lights  # startHidden
+import clash_dots  # a dot where two entries clash
 import shared_signs  # sharedSigns
 import square_values  # squaresHold
 import open_grid
@@ -258,7 +259,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
+from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -2962,6 +2963,8 @@ def alteration_ops(puzzle):
         out = {**out, "symbol": _accidental}
     if (puzzle or {}).get("sharedSigns"):
         out = {**out, "symbol": shared_signs.shares}
+    if clash_dots.said(puzzle):
+        out = {**out, "symbol": clash_dots.dotted}
     if mixed_alphabet(puzzle):
         out = {**out, "translation": ALTERATION_OPS["replacement"]}
     if full_squares.halved_page(puzzle):
@@ -3019,9 +3022,13 @@ def line_miscount(puzzle, count, answer, whole):
     """What is wrong with the count of a clue line of an `openGrid` that prints `count` letters, or None: `answer` is what
     goes in the grid, `whole` the answer it was altered from, or None. Where the preamble lets the two differ the count is
     the clued answer's, so a line of another length has to say that one, and of that many letters. Where the preamble says
-    which letters are entered, those are what goes in (kept_letters)."""
+    which letters are entered, those are what goes in (kept_letters). Where it says the counts are of the cells an entry takes
+    (source_rows.CELLS_COUNTED), the count is held to what goes in and to nothing else."""
     if "openGrid" not in puzzle or not (whole or len(answer) != count):
         return None
+    if cells_counted(puzzle):
+        return (f"{answer} takes {len(answer)} cells, and its clue counts {count}, which the preamble says are cells" if len(answer) != count
+                else kept_letters.misentered(puzzle, answer, whole) if whole else None)
     if not whole:
         return (f"{answer} is {len(answer)} letters, its clue counts {count}: give the answer the clue counts as `from`, "
                 "beside the letters entered")
@@ -3397,6 +3404,7 @@ def check_symbols(puzzle, flags):
     pid = puzzle.get("id")
     if clash_numbers.stated(puzzle) and all(e.get("solution") for e in puzzle.get("entries") or []):
         flags += [("CELLS", pid, why) for why in clash_numbers.faults(puzzle)]
+    flags += [("CELLS", pid, why) for why in clash_dots.faults(puzzle)]
     if "sharedSigns" in puzzle:
         flags += [("SHAPE", pid, why) for why in shared_signs.faults(puzzle)]
         if puzzle.get("symbols") is not True:

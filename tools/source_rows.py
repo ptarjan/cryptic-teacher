@@ -372,11 +372,12 @@ _ACCIDENTALS = r"\baltered\b[^.]{0,60}?\bby\s+the\s+addition\s+of\s+a\s+(?:flat\
 ACCIDENTALS_STATED = re.compile("(?i)" + _ACCIDENTALS)
 
 #: A preamble that says squares hold symbols: Genius 185 "each square contains only one character",
-#: Listener 3697 "the symbolic replacement needed to resolve the grid".
+#: Listener 3697 "the symbolic replacement needed to resolve the grid", 4071 "Five dots must appear in the completed grid".
 SYMBOLS_STATED = re.compile(
     r"(?i)\b(?:squares?|cells?)\s+(?:contains?|holds?)\s+(?:only\s+)?(?:one|a(?:\s+single)?)\s+(?:character|symbol)\b"
     r"|\bsymbolic\s+replacement\b[^.]*\bgrid\b"
     r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b"
+    r"|\bdots\s+must\s+appear\s+in\s+the\s+(?:completed\s+|final\s+)?grid\b"
     r"|" + _ACCIDENTALS)
 
 
@@ -421,6 +422,18 @@ COUNTS_STATED = re.compile(
     # or that part of an answer is taken out before it goes in ("These drinking words have been deleted before being
     # put in the diagram", "a Christmas word taken out before entry in the grid")
     r"|\b(?:deleted|omitted|removed|taken\s+out)\s+before\s+(?:entry\b|being\s+(?:put|entered)\s+in(?:to)?\s+the\s+(?:diagram|grid)\b)")
+
+
+#: A preamble that says each printed count is of the cells an entry takes, not of the letters of its answer (Listener 4071: "Numbers
+#: in brackets give the numbers of cells used for the grid entries"; 4068: "refer to the lengths of grid entries").
+CELLS_COUNTED = re.compile(
+    r"(?i)\bnumbers?\s+in\s+(?:brackets|parentheses)\s+(?:gives?|refers?\s+to|indicates?|is|are)\s+the\s+"
+    r"(?:numbers?\s+of\s+cells\s+(?:used\s+)?(?:for|in)|lengths?\s+of)\s+(?:the\s+|each\s+)?grid\s+entr(?:y|ies)\b")
+
+
+def cells_counted(puzzle):
+    """Whether the preamble says the clues' counts are of the cells their entries take (CELLS_COUNTED)."""
+    return bool(CELLS_COUNTED.search((puzzle or {}).get("preamble") or ""))
 
 
 def counts_waived(puzzle):
