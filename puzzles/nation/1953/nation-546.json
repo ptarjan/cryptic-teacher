@@ -16,8 +16,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "reopened": {
+   "23-across": "STRAP"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "CARP",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ROUND",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DESTROYER",
+    "sure": 99,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SMALLARMS",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "ARSON",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SYRUP",
+    "sure": 58,
+    "flag": true
+   },
+   "24-down": {
+    "answer": "PAYEE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "NULLITY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -37,10 +88,35 @@
      }
     ]
    },
+   "solution": "CARPENTERS",
    "group": [
     "1-across",
     "6-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wife of one who joins",
+      "at": 0,
+      "meaning": "one who joins timber is a woodworker, and a wife is a spouse"
+     },
+     {
+      "text": "part of the crew",
+      "at": 26,
+      "meaning": "a petty officer who helps the ship's woodworker"
+     }
+    ],
+    "explanation": {
+     "surface": "A woman's husband has signed on with a ship's company.",
+     "walkthrough": "'Joins' looks like enlisting in the crew, but it is what a joiner does with wood.",
+     "definitionFit": "A woodworker's spouse fits the first half, and a ship's rating who assists with timber repairs fits the second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joins"
+    }
+   }
   },
   {
    "number": 1,
@@ -53,6 +129,30 @@
    "clue": {
     "text": "Find fault with sea food?",
     "enumeration": "4"
+   },
+   "solution": "CARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find fault with",
+      "at": 0,
+      "meaning": "to complain or nag about something"
+     },
+     {
+      "text": "sea food",
+      "at": 16,
+      "meaning": "a fish that is eaten"
+     }
+    ],
+    "explanation": {
+     "surface": "A diner complains about the fish.",
+     "walkthrough": "The fish lives in fresh water, so 'sea food' is loose for fish as food.",
+     "definitionFit": "To nag is to find fault, and the same word names an edible fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fault"
+    }
    }
   },
   {
@@ -66,6 +166,12 @@
    "clue": {
     "text": "Torn in time? Quite the opposite!",
     "enumeration": "7"
+   },
+   "solution": "REAGENT",
+   "annotationWithheld": {
+    "why": "Torn in time? Quite the opposite!: the wordplay is AGE (time) in RENT (torn), which uses the whole clue, and no word defines REAGENT",
+    "clue": "Torn in time? Quite the opposite!",
+    "answer": "REAGENT"
    }
   },
   {
@@ -79,6 +185,34 @@
    "clue": {
     "text": "Formed by removing water from trees.",
     "enumeration": "5"
+   },
+   "solution": "ESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formed by removing water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "trees",
+       "at": 30,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Timber is dried out to make some product.",
+     "walkthrough": "In chemistry, an acid and an alcohol combine to make this kind of compound, and water is given off.",
+     "definitionFit": "It is a compound made when an acid and an alcohol react and lose water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trees"
+    }
    }
   },
   {
@@ -98,6 +232,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEDDYBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edward of 30",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 49,
+       "note": "perhaps suggests one possibility among others, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Several hundred",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for five hundred"
+      },
+      {
+       "words": "12",
+       "at": 26,
+       "gives": "BETRAYED",
+       "note": "12 points to the answer at 12 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crowd of hundreds has gathered with some thirty-year-old called Edward.",
+     "walkthrough": "The numbers are other answers in the grid: 30 across supplies the animal, and Edward has a familiar short form.",
+     "definitionFit": "Ted is short for Edward, and the first word of 30 across is the animal this toy represents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "30"
+    }
    }
   },
   {
@@ -111,6 +288,31 @@
    "clue": {
     "text": "A few shots for 19, for a song, perhaps.",
     "enumeration": "5"
+   },
+   "solution": "ROUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A few shots for 19",
+      "at": 0,
+      "meaning": "19 points to 19 across, guns: a volley or a unit of ammunition for them"
+     },
+     {
+      "text": "a song, perhaps",
+      "at": 24,
+      "meaning": "a song in which voices enter one after another with the same tune, like Three Blind Mice"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone buys a few shots very cheaply.",
+     "walkthrough": "'For a song' looks like the idiom meaning very cheaply; here it is a real song.",
+     "definitionFit": "It can be a volley or unit of ammunition, and also a song for overlapping voices such as Three Blind Mice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "song"
+    }
    }
   },
   {
@@ -123,7 +325,8 @@
    "length": 4,
    "clue": {
     "text": "See 1A."
-   }
+   },
+   "solution": "MATE"
   },
   {
    "number": 7,
@@ -136,6 +339,41 @@
    "clue": {
     "text": "And put up a \"slow\" sign!",
     "enumeration": "7"
+   },
+   "solution": "ANDANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a \"slow\" sign",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "And",
+       "at": 0,
+       "gives": "AND"
+      },
+      {
+       "words": "put up",
+       "at": 4,
+       "gives": "ANTE",
+       "note": "to put up is to stake money in a game such as poker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road crew is told to add a traffic warning.",
+     "walkthrough": "The 'sign' is a marking on a musical score, not a road sign.",
+     "definitionFit": "It is the tempo marking that tells musicians to play at a moderately slow pace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -149,6 +387,40 @@
    "clue": {
     "text": "Revealing something no longer important?",
     "enumeration": "10"
+   },
+   "solution": "EXPRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Revealing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "something no longer",
+       "at": 10,
+       "gives": "EX",
+       "note": "something no longer what it was is a former one, as in a past partner"
+      },
+      {
+       "words": "important",
+       "at": 30,
+       "gives": "PRESSING",
+       "note": "important here means urgent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lets out a secret that has ceased to matter.",
+     "definitionFit": "To put a feeling into words is to reveal it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revealing"
+    }
    }
   },
   {
@@ -162,6 +434,50 @@
    "clue": {
     "text": "With gay spots, perhaps, the orchestra should get a little money!",
     "enumeration": "8"
+   },
+   "solution": "BANDANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With gay spots, perhaps",
+      "at": 0,
+      "note": "describes the thing by its look: it often has bright spots"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "should get",
+       "at": 39,
+       "note": "should get means one piece receives another, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the orchestra",
+       "at": 25,
+       "gives": "BAND",
+       "note": "an orchestra is a group of musicians"
+      },
+      {
+       "words": "a little money",
+       "at": 50,
+       "gives": "ANNA",
+       "note": "a small coin once used in India, a sixteenth of a rupee"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Musicians playing cheerful nightclubs deserve some pay.",
+     "walkthrough": "'Gay' is the older sense of brightly coloured, and the 'spots' are printed on cloth, not nightclubs.",
+     "definitionFit": "It is a coloured neckerchief, often printed with bright spots."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spots"
+    }
    }
   },
   {
@@ -175,6 +491,40 @@
    "clue": {
     "text": "Do rates change the way you like some foods? ?",
     "enumeration": "7"
+   },
+   "solution": "ROASTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the way you like some foods",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "change tells you the letters are to be altered into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do rates",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether prices affect how you enjoy your meals.",
+     "walkthrough": "'Change the way' reads as one phrase; the definition starts at 'the way'.",
+     "definitionFit": "Cooked in the oven is how many people like their beef or potatoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rates"
+    }
    }
   },
   {
@@ -197,7 +547,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "UPANDUP"
   },
   {
    "number": 12,
@@ -210,6 +561,41 @@
    "clue": {
     "text": "Irradiated pledge exposed to the other side.",
     "enumeration": "8"
+   },
+   "solution": "BETRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exposed to the other side",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pledge",
+       "at": 11,
+       "gives": "BET",
+       "note": "a pledge is a stake, something wagered"
+      },
+      {
+       "words": "Irradiated",
+       "at": 0,
+       "gives": "RAYED",
+       "note": "irradiated means treated with beams of radiation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A promise has been bathed in radiation and shown to the opposing camp.",
+     "walkthrough": "'Exposed' seems to continue the radiation story, but here it means given away to an enemy.",
+     "definitionFit": "Someone handed over treacherously to the enemy has been exposed to the other side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exposed"
+    }
    }
   },
   {
@@ -223,6 +609,48 @@
    "clue": {
     "text": "The writer of 7 when the article is rejected.",
     "enumeration": "5"
+   },
+   "solution": "DANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is rejected",
+       "at": 33,
+       "note": "something rejected is thrown out, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "7",
+       "at": 14,
+       "gives": "ANDANTE",
+       "note": "7 points to the answer at 7 down, a musical tempo mark"
+      },
+      {
+       "words": "article",
+       "at": 25,
+       "gives": "AN",
+       "note": "the article here is the indefinite one, in its form before a vowel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author has a piece turned down by an editor.",
+     "walkthrough": "The 'article' is a word of grammar, not a piece submitted to a magazine.",
+     "definitionFit": "The Italian poet of the Divine Comedy is a famous writer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -242,6 +670,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HORSESENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not as common as the synonym implies",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vaguely",
+       "at": 12,
+       "note": "vaguely means without clear form, so the letters lose their fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shores seen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coastline glimpsed through mist is rarer than its other name suggests.",
+     "walkthrough": "The unnamed synonym has the word 'common' in it, though the quality itself is rare in people.",
+     "definitionFit": "It is sound practical judgment, whose other name begins with 'common' though few people have it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -266,10 +729,34 @@
      }
     ]
    },
+   "solution": "ONTHE",
    "group": [
     "15-across",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It seems to be rising",
+      "at": 0,
+      "meaning": "said of something climbing or improving"
+     },
+     {
+      "text": "fair",
+      "at": 22,
+      "meaning": "an American informal sense: honest and above board"
+     }
+    ],
+    "explanation": {
+     "surface": "A funfair or a fine day appears to be on its way.",
+     "walkthrough": "The two halves run together with no comma: cut the clue before 'fair'.",
+     "definitionFit": "The phrase describes something steadily climbing, and in American usage it also means honest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fair"
+    }
+   }
   },
   {
    "number": 16,
@@ -282,6 +769,57 @@
    "clue": {
     "text": "Sort of lies around what might tell them, sometimes indicated by * * *.",
     "enumeration": "8"
+   },
+   "solution": "ELLIPSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sometimes indicated by * * *",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "sort of means in a way, so the letters appear in a different form"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lies",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "what might tell them",
+       "at": 20,
+       "gives": "LIPS",
+       "note": "them means the untruths, and the mouth is what speaks them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Untruths surround the person who may tell them, marked by asterisks.",
+     "definitionFit": "It is the leaving out of words, which a row of asterisks or dots can mark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -295,6 +833,40 @@
    "clue": {
     "text": "The last part makes you mad, and gets you in trouble.",
     "enumeration": "9"
+   },
+   "solution": "ENDANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets you in trouble",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The last part",
+       "at": 0,
+       "gives": "END",
+       "note": "the last part of anything is its finish"
+      },
+      {
+       "words": "makes you mad",
+       "at": 14,
+       "gives": "ANGERS",
+       "note": "mad in the American sense of furious, so this is enrages"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The finale of something infuriates you and lands you in hot water.",
+     "definitionFit": "To put someone at risk is to get them in trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mad"
+    }
    }
   },
   {
@@ -308,6 +880,30 @@
    "clue": {
     "text": "Ship exemplified by Siva.",
     "enumeration": "9"
+   },
+   "solution": "DESTROYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ship",
+      "at": 0,
+      "meaning": "a fast warship that guards larger vessels"
+     },
+     {
+      "text": "exemplified by Siva",
+      "at": 5,
+      "meaning": "Siva, or Shiva, is the Hindu god who brings things to ruin, beside Brahma the creator and Vishnu the preserver"
+     }
+    ],
+    "explanation": {
+     "surface": "A vessel is typified by one named Siva.",
+     "walkthrough": "It reads as if Siva were the name of a ship; it is the Hindu god.",
+     "definitionFit": "It is a fast warship, and also the role of Siva, who ends the world in Hindu belief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ship"
+    }
    }
   },
   {
@@ -327,6 +923,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SMALLARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why a midget has to reach",
+      "at": 0,
+      "meaning": "a very short person would have short limbs, so things are further off"
+     },
+     {
+      "text": "weapons",
+      "at": 30,
+      "meaning": "pistols, rifles and other guns carried by hand"
+     }
+    ],
+    "explanation": {
+     "surface": "A very short person stretches up to a gun rack.",
+     "walkthrough": "The first half takes the phrase literally, as little limbs; the second is the military term.",
+     "definitionFit": "Short limbs would explain the stretching, and hand-held guns are weapons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reach"
+    }
    }
   },
   {
@@ -351,10 +972,37 @@
      }
     ]
    },
+   "solution": "APRILIN",
    "group": [
     "20-down",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Abril?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Abril",
+       "at": 0,
+       "note": "the name of the fourth month, as people say it in Lisbon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer is also the title of a popular song of the early 1950s. Spanish uses the same spelling for the month.",
+     "definitionFit": "Abril is what the fourth month is called by people in Lisbon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 21,
@@ -367,6 +1015,34 @@
    "clue": {
     "text": "A burning passion?",
     "enumeration": "5"
+   },
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A burning passion?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A burning passion",
+       "at": 0,
+       "note": "take burning literally: a passion for setting things alight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Burning' normally just means intense; here there are real flames.",
+     "definitionFit": "Setting fire to property is a crime, and for a pyromaniac it is a passion for burning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "burning"
+    }
    }
   },
   {
@@ -386,6 +1062,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SEABIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "29, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but not necessarily 10",
+       "at": 26,
+       "note": "10 points to 10 across, a way of cooking; the letters are cooked too, though in some other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "braised",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dish has been braised, though it need not have been cooked another way.",
+     "walkthrough": "The numbers are other answers in the grid: 29 across is a kind of eagle, and 10 across a way of cooking.",
+     "definitionFit": "The eagle at 29 across lives on coasts, so it is an example of this kind of creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "braised"
+    }
    }
   },
   {
@@ -411,7 +1121,8 @@
    "length": 8,
    "clue": {
     "text": "See 20 down."
-   }
+   },
+   "solution": "PORTUGAL"
   },
   {
    "number": 24,
@@ -424,6 +1135,34 @@
    "clue": {
     "text": "Some things are in his favor.",
     "enumeration": "5"
+   },
+   "solution": "PAYEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some things are in his favor.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some things are in his favor",
+       "at": 0,
+       "note": "a check is made out in favor of the person who is to receive the money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In his favor' looks like having advantages; it is the banking phrase for whom a check is made out to.",
+     "definitionFit": "Checks are drawn in favor of the person who is to receive the money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "favor"
+    }
    }
   },
   {
@@ -437,6 +1176,39 @@
    "clue": {
     "text": "Extreme in painful transactions.",
     "enumeration": "5"
+   },
+   "solution": "ULTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extreme",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in tells you to look inside the words that are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painful transactions",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes to excess in business deals that hurt.",
+     "definitionFit": "Used of political views or as a prefix, it means going beyond the normal limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transactions"
+    }
    }
   },
   {
@@ -450,6 +1222,41 @@
    "clue": {
     "text": "This should be a sign that Verne's captain will return.",
     "enumeration": "4"
+   },
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This should be a sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "will return",
+       "at": 43,
+       "note": "to return is to come back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Verne's captain",
+       "at": 27,
+       "gives": "NEMO",
+       "note": "the captain of the submarine Nautilus in Jules Verne's Twenty Thousand Leagues Under the Sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portent suggests that the submarine commander will be back.",
+     "definitionFit": "It is a portent, a sign of something to come."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -463,6 +1270,32 @@
    "clue": {
     "text": "Nothingness.",
     "enumeration": "7"
+   },
+   "solution": "NULLITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothingness.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nothingness",
+       "at": 0,
+       "note": "a plain definition: the state of being nothing, or of having no force"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This clue is a straight definition with no wordplay, which this setter sometimes allows himself.",
+     "definitionFit": "Both words name the state of being void or amounting to zero."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -476,6 +1309,12 @@
    "clue": {
     "text": "It starts out as though it might be pretty backward, yet almost has a conclusive triumph.",
     "enumeration": "7"
+   },
+   "solution": "YTTRIUM",
+   "annotationWithheld": {
+    "why": "It starts out as though it might be pretty backward, yet almost has a conclusive triumph: YT (start of 'pretty' backward) + TRIUM(ph) uses the whole clue, and no word defines YTTRIUM; 'It' alone is not a definition",
+    "clue": "It starts out as though it might be pretty backward, yet almost has a conclusive triumph.",
+    "answer": "YTTRIUM"
    }
   },
   {
@@ -489,6 +1328,43 @@
    "clue": {
     "text": "Just the bird to make a profit, by the sound of it.",
     "enumeration": "4"
+   },
+   "solution": "ERNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just the bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERNE",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 32,
+       "note": "by the sound of it means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to make a profit",
+       "at": 14,
+       "gives": "EARN",
+       "note": "to make a profit is to bring in money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has found the ideal bird for making money.",
+     "walkthrough": "'Just the bird' sounds like 'just the thing'; it simply asks for a bird.",
+     "definitionFit": "It is a sea eagle, much loved by crossword setters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Just"
+    }
    }
   },
   {
@@ -508,6 +1384,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEARGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where they used to worry",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Carry",
+       "at": 0,
+       "gives": "BEAR",
+       "note": "to carry is to support or transport"
+      },
+      {
+       "words": "a plot",
+       "at": 6,
+       "gives": "GARDEN",
+       "note": "a plot here is a piece of cultivated ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conspirators take their scheme to the place where they once fretted.",
+     "walkthrough": "'Worry' is what dogs do with their teeth: at these old arenas they were set on a chained animal for sport.",
+     "definitionFit": "It was an arena for baiting, where dogs used to worry a chained animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worry"
+    }
    }
   }
  ]
