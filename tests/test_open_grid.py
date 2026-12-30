@@ -5,12 +5,14 @@ import copy
 import random
 
 import _path  # puts tools/ on sys.path
+import apply_annotations
 import apply_solution
 import file_typed_pages as typed
 import full_squares
 import groups
 import open_grid
 import puzzle_integrity
+import puzzle_io
 import puzzle_tags
 import solve_packet
 import typed_boards
@@ -124,6 +126,30 @@ def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
     p["offGrid"][0]["heading"] = "Across"
     assert "says which way" in open_grid.faults(p)[0]
     assert "neither an Across nor a Down" in open_grid.faults(blank("plain", "GARS"))[0]
+
+
+def reversed_line():
+    """A solved empty page whose second line, TAR, the preamble has go in backwards."""
+    p = {**blank("either", "GARS", "TAR"), "id": "made-1", "preamble": "The answer to every second clue must be reversed."}
+    for item in p["offGrid"]:
+        item["clue"] = {"text": "Sailor from rat returning"}
+    for e, row in zip(p["entries"], ("GARS", "RATE")):
+        e["solution"] = row
+    p["offGrid"][1].update(solution="RAT", alteration={"from": "TAR", "steps": [{"op": "reversal"}]})
+    return p
+
+
+def test_a_hint_for_a_line_explains_the_clues_own_word_and_a_withheld_one_keeps_its_reason():
+    p = reversed_line()
+    hint = {"definitions": [{"text": "Sailor", "at": 0}],
+            "wordplay": {"op": "reversal", "indicators": [{"text": "returning", "at": 16}], "parts": [{"words": "rat", "at": 12}]}}
+    errors = []
+    apply_annotations.apply_also(p, {"1-offgrid": None, "2-offgrid": hint}, errors, {"1-offgrid": {"why": "cut short"}})
+    assert errors == [] and p["offGrid"][1]["annotation"]
+    assert p["offGrid"][0][puzzle_io.WITHHELD]["why"] == "cut short"
+    assert puzzle_io.unannotated(p) == [] and puzzle_io.withheld_clues(p) == {"1-offgrid": "cut short"}
+    p["offGrid"][0]["clue"] = {"text": "Mended"}
+    assert [cid for cid, _ in puzzle_io.unannotated(p)] == ["1-offgrid"]
 
 
 def test_a_page_that_says_no_way_and_prints_no_number_is_held_to_the_paths_its_lines_state():

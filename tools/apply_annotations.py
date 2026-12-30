@@ -753,8 +753,8 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
     ("22-across/2", groups.clue_id), in place: normalized as its light
     standing as that answer's leader (groups.as_leader); likewise that of each answer
     off the grid (groups.line_clues). Others untouched. A clue whose wordplay does not check is left
-    as it was and named in `errors`. `withheld` (take_withheld's)  is the clues the
-    run will not annotate: a further clue keeps the reason as its own `annotationWithheld`, as a
+    as it was and named in `errors`. `withheld` (take_withheld's) is the clues the
+    run will not annotate: a further clue, and a clue line, keeps the reason as its own `annotationWithheld`, as a
     light does, so it is not asked for again (ftcryptic-9794 20-across/2: the run withheld it three
     times, 12-10..13, and each time apply dropped the reason, the clue stayed due and was bought again)."""
     errors = [] if errors is None else errors
@@ -779,11 +779,15 @@ def apply_also(puzzle, annotations, errors=None, withheld=None):
             continue
         if annotations[cid] is None:
             item.pop("annotation", None)
+            if cid in withheld:
+                item[WITHHELD] = withheld_note(entry=groups.line_entry(puzzle, cid), **withheld[cid])
         else:
             view = groups.alone(puzzle, cid)["entries"]
             new = landed(annotations[cid], view[0], view, cid, errors)
             if new is not None:
                 item["annotation"] = new
+                item.pop(WITHHELD, None)
+                move_alteration(item)
 
 
 #: The _ann file's field for a clue the run will not annotate: {"withheld": "<why>"}.

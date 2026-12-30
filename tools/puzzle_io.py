@@ -430,8 +430,7 @@ def unannotated(puzzle, every=False):
     on_grid = [e for _, e in pairs if e.get("direction") != groups.OFF_GRID]
     readable = {id(e) for e in clued(on_grid)}
     return [(cid, e) for cid, e in pairs if not e.get("annotation")
-            and (every or e.get("direction") == groups.OFF_GRID
-                 or (id(e) in readable and not withheld_stands(e)))]
+            and (every or ((e.get("direction") == groups.OFF_GRID or id(e) in readable) and not withheld_stands(e)))]
 
 
 def unannotated_clues(puzzle):
