@@ -199,12 +199,16 @@ import { cubeNote } from "./cube.js";
   }
   // A light named by the letter its first square prints where others print a number (tools/lettered.py): its own number is
   // ours, and is shown nowhere. Where the letter starts a light each way, the direction tells them apart.
-  export const lettered = (e) => !e.offGrid && !!(S.P && S.P.squareLabels && !S.P.numberedParts) && /^[A-Za-z]{1,2}$/.test(e.label || "");
+  export const lettered = (e) => !e.offGrid && !!(S.P && S.P.squareLabels && !S.P.numberedParts) && /^([A-Za-z]{1,2}|\d+½)$/.test(e.label || "");
+  // So is one the page numbers with a half, "3½", which is named with its way as any number is: "3½A".
+  export const halved = (e) => lettered(e) && e.label.endsWith("½");
+  // Where a light stands in its list: by its number, or by the printed one that has a half.
+  export const placeOf = (e) => (!e.offGrid && /^\d+½$/.test(e.label || "") ? parseInt(e.label, 10) + 0.5 : e.number);
   const twoLights = (e) => lettered(e) && S.entries.some((o) => o.label === e.label && !o.offGrid && o.direction !== e.direction);
   // The light's name in a sentence: "12 across", "k down".
   export const spokenName = (e) => `${lettered(e) ? e.label : e.number} ${e.direction}`;
   // An off-grid clue has no grid reference, so no tag.
-  export const tag = (e) => (e.offGrid ? null : twoLights(e) ? `${e.label}-${e.direction}`
+  export const tag = (e) => (e.offGrid ? null : halved(e) ? e.label + (e.direction === "across" ? "A" : "D") : twoLights(e) ? `${e.label}-${e.direction}`
     : e.label || e.number + (e.direction === "across" ? "A" : "D"));
   // The light an address names: by its tag, or by its number, which is all the static pages' links have.
   export const taggedAs = (asked) => S.entries.find((e) => tag(e) === asked)
@@ -228,7 +232,7 @@ import { cubeNote } from "./cube.js";
   }
   // The light as the page names it, for reading only (`tag` is its address). A number that starts a light each way
   // still says which.
-  export const shownName = (e) => (twoLights(e) ? spokenName(e) : e.label) || (plainNumbers()
+  export const shownName = (e) => (halved(e) ? tag(e) : twoLights(e) ? spokenName(e) : e.label) || (plainNumbers()
     && !S.entries.some((o) => !o.offGrid && o.number === e.number && o.direction !== e.direction) ? String(e.number) : tag(e));
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
   // an `unnumbered` light's number is ours, printed nowhere on the page.
@@ -281,7 +285,7 @@ import { cubeNote } from "./cube.js";
       .concat(puz.sharedSigns ? ["Some squares take a printed sign, such as * or &. The signs few keyboards have are keys under the grid."] : [])
       .concat((puz.alphabet || {}).some ? ["Some squares take a letter that is not in English: its key is under the grid. One that looks like an English letter is typed as that letter."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
-        .sort((a, b) => a.number - b.number).map(spokenName);
+        .sort((a, b) => placeOf(a) - placeOf(b)).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
     })).concat(cubeNote(puz)).join(" ");
   }

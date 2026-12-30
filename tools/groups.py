@@ -63,12 +63,14 @@ import re
 # This is the one statement of the shape: puzzle_io.is_continuation, the
 # linked-enumeration normaliser, every parser and cross_validate read it here.
 POINTER = re.compile(
-    r"(?i)^see(?![a-z])[\s\d,&.]*"
-    r"(?:(?:across|down|and|or|also|above|dn|ac|a|d)\b[\s\d,&.]*)*$")
+    r"(?i)^see(?![a-z])[\s\d½,&.]*"
+    r"(?:(?:across|down|and|or|also|above|dn|ac|a|d)\b[\s\d½,&.]*)*$")
 # The leg's own cell count some papers print beside a pointer ("See 2 (6)").
 _POINTER_COUNT = re.compile(r"\s*\(\s*\d[\d\s,.;'’\-–]*\)\s*$")
 _WRAPPED = re.compile(r"(?i)^\(\s*(see\b[^()]*)\)")
 _NUMBER = re.compile(r"\d+")
+#: A printed number with a half, "3½" (lettered.HALF).
+_HALVED = re.compile(r"(\d+)½")
 
 
 def is_pointer(text, counted=False):
@@ -98,10 +100,11 @@ def opening_pointer(text):
 
 
 def pointer_target(text, counted=False):
-    """The first number a pointer names, or None for a real clue (is_pointer)."""
+    """The first number a pointer names, 3.5 for "See 3½" (lettered.place), or None for a real clue (is_pointer)."""
     if not is_pointer(text, counted):
         return None
-    return int(_NUMBER.search(text).group())
+    m = _NUMBER.search(text)
+    return int(m.group()) + 0.5 if _HALVED.match(text, m.start()) else int(m.group())
 
 
 _LIGHT = r"\d{1,2}(?:\s*(?:across|down|acr|ac|dn)\b|\s*\((?:across|down)\)|[ad]\b)?\.?"

@@ -525,7 +525,11 @@ def number_lines(puzzle):
             *(["LIGHTS NAMED BY LETTERS: a letter printed in a square names the light that starts there"
                + (", a capital the across light and a small letter the down one" if lettered.cased(names) else "")
                + ". Clues use those names (\"[printed a]\" below); the numbers below are ours, for the fill alone. In a hint call a light by its "
-               "letter, never by our number.", ""] if lettered.printed(names) and not {"lightPaths", "numberedParts"} & puzzle.keys() else [])]
+               "letter, never by our number.", ""] if lettered.by_letter(names) and not {"lightPaths", "numberedParts"} & puzzle.keys() else []),
+            *(["NUMBERS WITH A HALF: the page numbers these lights so, and its clues name them so (\"See "
+               + next(filter(None, map(lettered.half, puzzle["entries"]))) + "\"). The fill calls them by a number of ours: "
+               + ", ".join(f"{entry_id(e)} is {lettered.half(e)} {e['direction']}" for e in puzzle["entries"] if lettered.half(e))
+               + ". In a hint call a light by its printed number, never by ours.", ""] if any(map(lettered.half, puzzle["entries"])) else [])]
 
 
 def group_lines(puzzle):
@@ -644,7 +648,7 @@ def packet(puzzle):
                   f"its text lacks, and it is read again off the page. It is no reason to withdraw the puzzle.", ""]
     notes = nation_key.notes_for(puzzle)
     for e in sorted(puzzle["entries"],
-                    key=lambda e: (e["direction"], e["number"])):
+                    key=lambda e: (e["direction"], lettered.place(e))):
         named = e["clue"].get("lines")
         words = e["clue"].get("text", "") if named is None else \
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]" if not puzzle.get("noClueList") else "[no clue: see the preamble]"

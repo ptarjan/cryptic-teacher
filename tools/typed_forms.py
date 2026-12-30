@@ -11,6 +11,8 @@ alike. In <id>.txt:
     A [a] the clue (5)         a page that prints letters in squares in place of numbers (tools/lettered.py): the letter in the
     D [a] the clue (5)         light's first square. <id>.numbers has each letter where it is printed ("a 0 3"; two lines where
                                one square prints two, "A 0 0" and "a 0 0"), and <id>.grid the grid
+    A [3½] the clue (5)        a number printed with a half, between 3 and 4 (tools/lettered.py): "3½ 2 5" in <id>.numbers. A link is
+                               typed as printed, "A [3½] (3½, 7) the clue (4,5)", and the light it runs on in as "A 7 See 3½"
     T 2 the clue (5)           a clue of the Through list of a grid that is a cube's layers (cube.py), under "# THROUGH"
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
     # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
@@ -81,7 +83,7 @@ import lettered
 import preamble_grants
 import puzzle_integrity
 import quotes
-from groups import entry_id
+from groups import entry_id, is_pointer
 
 SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
@@ -107,6 +109,9 @@ ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 #: The name of a light that is no number of ours: the letter its first square prints ("[A]", Listener 4223), or under an
 #: ASLANT heading the two printed numbers it runs between ("[1-47]", Listener 557).
 LETTER = re.compile(r"[A-Z]")
+#: A clue line under a number with a half and no brackets; and the label of a linked clue that names one, "(3½, 7D)".
+HALF_LINE = re.compile(r"^([AD]) (\d{1,2}½)\s+(\S.*)$")
+HALF_LABEL = re.compile(r"^\((?=[^()]*½)\s*\d{1,2}½?[AD]?(?:\s*(?:,|&|and\b)\s*\d{1,2}½?[AD]?)+\s*\)")
 BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
@@ -196,6 +201,34 @@ def lettered_lights(rows, numbers):
             if (name := lettered.name_of(names, *cells[0], way))}
 
 
+def our_halves(text, lit):
+    """(`text`, None) with each number with a half that a pointer ("See 3½") or the label of a linked clue ("(3½, 7) ...") names
+    made our number for that light (`lit`: lettered_lights'), by which the filer lays links; or (None, the one no square prints).
+    printed_halves puts it back."""
+    label = HALF_LABEL.match(text)
+    end = len(text) if is_pointer(text, counted=True) else label.end() if label else 0
+    ours = {name: number for (name, _), (number, _) in (lit or {}).items() if lettered.HALF.fullmatch(name)}
+    if not ours:
+        return text, None
+    if odd := [name for name in lettered.HALF.findall(text[:end]) if name not in ours]:
+        return None, odd[0]
+    return lettered.HALF.sub(lambda m: str(ours[m[0]]), text[:end]) + text[end:], None
+
+
+def printed_halves(puzzle):
+    """Put the printed number back where a pointer on `puzzle` names a light with a half by our number (our_halves). Why the page is
+    held, or None: a label left in a clue's words, whose lights its count and their own lines do not bear out."""
+    names = {e["number"]: name for e in puzzle["entries"] if (name := lettered.half(e))}
+    ours = re.compile(rf"(?<!\d)(?:{'|'.join(map(str, names))})(?!\d)") if names else None
+    for e in puzzle["entries"] if names else ():
+        text = e["clue"].get("text") or ""
+        if is_pointer(text, counted=True):
+            e["clue"]["text"] = ours.sub(lambda m: names[int(m[0])], text)
+        elif (label := re.match(r"\([\dAD\s,&and]+\)", text)) and ours.search(label[0]):
+            return f"held: the link {ours.sub(lambda m: names[int(m[0])], label[0])} is not borne out by its count and the lights it names"
+    return None
+
+
 def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
@@ -230,6 +263,8 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
                 groups = [[None, []], *(g for g in lists if g[1])]
             if "through" not in (groups[-1][0] or "").lower():
                 groups.append(["Through", []])
+        if m := HALF_LINE.match(line):
+            line = f"{m[1]} [{m[2]}] {m[3]}"
         if m := NAMED.match(line):
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
             if number and re.fullmatch(r"\(\d{1,2}\)", name):
@@ -262,7 +297,10 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None):
         if m := LINE.match(line):
             light = f"{int(m[2])}-{WAYS[m[1]]}"
             said, ends, italics = notation(m[3], setting == "verse")
-            if ends or italics:
+            if (plain_said := our_halves(said, lit))[1]:
+                return None, None, f"{light} names {plain_said[1]}, which no square of the typed .numbers prints"
+            if ends or italics or plain_said[0] != said:
+                said = plain_said[0]
                 line = f"{m[1]} {m[2]} {said}"
             found.update({(what, light): value for what, value in (("ends", ends), ("italics", italics)) if value})
             words[light] = squashed(uncounted(said))
@@ -712,6 +750,8 @@ def lay(puzzle, forms):
         if typed and not any(t.endswith(squashed(text)) for t in typed) or max(n for v in value for n in (v if isinstance(v, tuple) else (v,))) > len(squashed(text)):
             return f"held: the {what} typed at {where} do not fit its words as filed"
         item["clue"]["breaks" if what == "ends" else what] = (placed_ends if what == "ends" else placed_italics)(text, value)
+    if why := printed_halves(puzzle):
+        return why
     if "setting" in forms:
         puzzle["runningClues"] = True
     if puzzle.get("runningClues") and (bad := stray_refs(puzzle)):

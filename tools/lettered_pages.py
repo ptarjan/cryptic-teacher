@@ -8,10 +8,11 @@ import lettered
 import puzzle_integrity
 import source_rows
 import typed_forms
+from reconstruct_grid import light_cells
 
 #: A label file's clue under the letter printed in its light's first square: "a-across", or "A" on a page whose capitals are
-#: across lights and small letters down ones (tools/lettered.py).
-LETTER_LABELLED = re.compile(r"^(([A-Za-z])\2?)(?:-(across|down))?\t[ \t]*(.*\S)\s*$")
+#: across lights and small letters down ones (tools/lettered.py), or "3½-across".
+LETTER_LABELLED = re.compile(r"^(([A-Za-z])\2?|\d{1,2}½(?=-))(?:-(across|down))?\t[ \t]*(.*\S)\s*$")
 
 
 #: Its clue under a number.
@@ -160,14 +161,24 @@ def form(fgl, laid, loose, grids, numbers, preamble):
     """file_typed_pages.printed_form's answer for such a page: `grids` and `numbers` are each reader's."""
     if len(numbers) < 2 or len(grids) < 2 or any(v != numbers[0] for v in numbers) or any(g != grids[0] for g in grids):
         return None, {}, "held: lights named by letters want two readers who type the grid and the numbers alike"
+    if not lettered.by_letter(typed_forms.print_labels(grids[0], numbers[0])):    # its numbers, some with a half, link clues as any do
+        import file_typed_pages as typed
+        clues = laid["clues"]
+        size = {f"{n}-{way}": k for (_, way), (n, k) in typed_forms.lettered_lights(grids[0], numbers[0]).items()} | {
+            f"{numbers[0][cells[0]]}-{way}": len(cells) for (_, way), cells in light_cells(grids[0]).items()
+            if isinstance(numbers[0].get(cells[0]), int)}
+        tails = typed.pointed_tails(clues, {k: (c.get("text"), c.get("enumeration")) for k, c in clues.items()}, size, {})
+        laid = {**laid, "clues": {k: {**c, "group": [k, tails[k]]} if k in tails else c for k, c in clues.items()}}
     puzzle, why = lettered_puzzle(fgl, laid, grids[0], numbers[0], loose, preamble)
     return puzzle, {k: k for k in laid["clues"]}, f"held: letters in squares: {why}" if why else None
 
 
 def cited_names(texts, preamble):
-    """The letters `texts`, sums, name lights by ("K\u00b2 + (2n)\u00b2", "BS - G"), and those that stand alone in the `preamble`."""
+    """The letters `texts`, sums, name lights by ("K\u00b2 + (2n)\u00b2", "BS - G"), those that stand alone in the `preamble`, and any
+    number with a half in either."""
+    halves = set(lettered.HALF.findall(" ".join([*texts, preamble or ""])))
     said = {ch for text in texts for run in re.findall(r"[A-Za-z]+", text) if len(run) < 4 for ch in (*run, run)}
-    return said | set(re.findall(r"(?<![\w'])([A-Za-z]{1,2})(?![\w'])", preamble or ""))
+    return halves | said | set(re.findall(r"(?<![\w'])([A-Za-z]{1,2})(?![\w'])", preamble or ""))
 
 
 def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble):
@@ -193,7 +204,10 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble):
     if why := typed.numbered_fit(fgl, shut, {k: (c.get("text"), c.get("enumeration")) for k, c in clues.items()},
                            {ours: usual for usual, (ours, _) in lights.items()}, preamble,
                            {k: c["group"] for k, c in clues.items() if c.get("group")}):
-        return None, f"the typed grid does not fit its clues: {why}"
+        def printed(m):
+            ours, cells = lights.get(m[0], (m[0], None))
+            return f"{cells and lettered.name_of(names, *cells[0], m[1]) or ours.split('-')[0]}-{m[1]}"
+        return None, "the typed grid does not fit its clues: " + re.sub(r"\b\d+-(across|down)\b", printed, why)
     if loose:
         every = {name for row in names for text in row for name in lettered.names(text)}
         out = puzzle_integrity.NOT_ENTERED.search(preamble or "")
@@ -222,7 +236,7 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble):
             e["clue"] = {"text": text}      # a clue that is one bracketed number, which build() takes for a count where it fills its light
         if loose and ours not in clues:
             e["clue"] = {"lines": []}
-    puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
+    puzzle["entries"].sort(key=lambda e: (e["direction"], lettered.place(e)))
     puzzle.update({**({"preamble": preamble} if preamble else {}), "squareLabels": names,
                    **({"looseClues": True, "offGrid": loose} if loose else {})})
     if why := next(iter(lettered.faults(puzzle, [(k.split("-")[1], cells) for k, (_, cells) in lights.items()])), None):

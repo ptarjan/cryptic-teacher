@@ -26,17 +26,18 @@ from pathlib import Path
 
 import enumeration
 import groups
+import lettered
 
 KEY = "seeClue"
 
 # "See 6 across", "See 12a", "See 5 down": the one number and its direction word, if any.
-_DIRECTED = re.compile(r"(?i)^see\s*(\d+)\s*(across|ac|a|down|dn|d)?\b")
+_DIRECTED = re.compile(r"(?i)^see\s*(\d+½?)\s*(across|ac|a|down|dn|d)?\b")
 _DIRECTION = {"a": "across", "ac": "across", "across": "across", "d": "down", "dn": "down", "down": "down"}
 
 # A number as a token: not inside a larger numeral ("1914", "10,000", "1.5", "3-15", "£15", "15%",
 # "1/2") and not the tail of a name ("M15"). A direction word may follow it ("15 across", "15a").
 _BEFORE = r"(?<![\w£$.\-/])(?<!\d,)"
-_AFTER = r"(?![\d%/])(?!,\d)(?!\.\d)(?!-\d)"
+_AFTER = r"(?![\d%/½])(?!,\d)(?!\.\d)(?!-\d)"
 _WORD = re.compile(r"(?i)(?:\s*(across|down|ac|dn)\b|([ad])\b)?")
 
 
@@ -47,7 +48,7 @@ def _count_stripped(text):
 
 def pointer(entry):
     """(number, direction or None) when the light's whole clue is a bare pointer at one
-    number, else None."""
+    number, else None. "See 3½" gives 3.5, as lettered.place has the light so named."""
     text = _count_stripped((entry.get("clue") or {}).get("text")).strip(" .…\t\n")
     if not groups.is_pointer(text, counted=True):
         return None
@@ -57,7 +58,7 @@ def pointer(entry):
     m = _DIRECTED.match(stripped)
     if not m:
         return None
-    return int(m.group(1)), _DIRECTION.get((m.group(2) or "").lower())
+    return lettered.value(m.group(1)), _DIRECTION.get((m.group(2) or "").lower())
 
 
 def hits(text, number):
@@ -65,7 +66,7 @@ def hits(text, number):
     as a token. Offsets are code points; `end` takes in a following direction word."""
     text = _count_stripped(text)
     out = []
-    for m in re.finditer(_BEFORE + str(number) + _AFTER, text):
+    for m in re.finditer(_BEFORE + lettered.written(number) + _AFTER, text):
         w = _WORD.match(text, m.end())
         word = (w.group(1) or w.group(2) or "").lower()
         out.append((m.start(), w.end() if word else m.end(), _DIRECTION.get(word)))
@@ -120,15 +121,16 @@ def source(entries, entry):
     split = _split_ids(entries)
     if me in split:
         return None, f"{me} is part of a split answer (a group): its link is the group's"
-    mine = [e for e in entries if e is not entry and e["number"] == number
+    here = lettered.place(entry)
+    mine = [e for e in entries if e is not entry and lettered.place(e) == number
             and (said is None or e["direction"] == said) and not _is_blank_or_pointer(e)]
     if not mine:
-        return None, f"no clued light numbered {number}{' ' + said if said else ''} for \"See {number}\" to point at"
-    named = [e for e in mine if spans((e.get("clue") or {}).get("text"), entry["number"], entry["direction"])]
+        return None, f"no clued light numbered {lettered.written(number)}{' ' + said if said else ''} for \"See {lettered.written(number)}\" to point at"
+    named = [e for e in mine if spans((e.get("clue") or {}).get("text"), here, entry["direction"])]
     if len(mine) > 1 and len(named) == 1:
         mine = named        # undirected pointer, two lights at that number, exactly one names this light
     if len(mine) > 1:
-        return None, (f"\"See {number}\" has {len(mine)} candidate lights "
+        return None, (f"\"See {lettered.written(number)}\" has {len(mine)} candidate lights "
                       f"({', '.join(groups.entry_id(e) for e in mine)}) and "
                       f"{'both name' if len(named) > 1 else 'neither names'} this light")
     src = mine[0]
@@ -138,10 +140,10 @@ def source(entries, entry):
         return None, f"the clue at {sid} is part of a split answer"
     if not _enumeration_fits(src):
         return None, f"the clue at {sid} prints an enumeration that does not total its length (a split answer)"
-    if not spans(text, entry["number"], entry["direction"]):
-        if any(d for _, _, d in hits(text, entry["number"])):
-            return None, f"the clue at {sid} names {entry['number']} only in the other direction"
-        return None, f"the clue at {sid} does not name {entry['number']}"
+    if not spans(text, here, entry["direction"]):
+        if any(d for _, _, d in hits(text, here)):
+            return None, f"the clue at {sid} names {lettered.written(here)} only in the other direction"
+        return None, f"the clue at {sid} does not name {lettered.written(here)}"
     if not _words(_count_stripped(text)):
         return None, f"the clue at {sid} is only a number: it says nothing about this light"
     mine_letters = _letters(entry.get("solution"))
@@ -183,12 +185,12 @@ def unheld_pointers(entries):
             continue
         number, said = ptr
         for t in entries:
-            if t is e or t["number"] != number or (said and t["direction"] != said):
+            if t is e or lettered.place(t) != number or (said and t["direction"] != said):
                 continue
             if _is_blank_or_pointer(t):
                 continue
             for h in groups.holders(t) or [t]:
-                if spans((h.get("clue") or {}).get("text"), e["number"], e["direction"]):
+                if spans((h.get("clue") or {}).get("text"), lettered.place(e), e["direction"]):
                     continue  # the head's own clue names this light ("written by 7" over a "See 15" at 7): one clue serves both, none is lost
                 if not t.get("group") and h is not t:
                     out.append((e, t, "full"))  # t's own clue is t's alone, and none of its linked ones lists the pointer
@@ -209,7 +211,7 @@ def view_fields(entries, entry):
         raise ValueError(why)
     text = (src.get("clue") or {}).get("text") or ""
     return {KEY: groups.entry_id(src), "seeClueText": text,
-            "seeAt": [list(s) for s in spans(text, entry["number"], entry["direction"])]}
+            "seeAt": [list(s) for s in spans(text, lettered.place(entry), entry["direction"])]}
 
 
 def problems(puzzle, entry, ann):

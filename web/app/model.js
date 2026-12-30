@@ -1,6 +1,6 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
-import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, squareAt } from "./entry.js";
+import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, placeOf, squareAt } from "./entry.js";
 import { wayOf } from "./cube.js";
 import { refreshAll } from "./open.js";
 
@@ -19,7 +19,7 @@ import { refreshAll } from "./open.js";
     const printed = (S.P.clueGroups || []).flatMap((g) => g.lights || []);
     const place = (e) => (printed.indexOf(e.base || entryId(e)) + 1) || printed.length + 1;
     S.entries = expandEntries(S.P.entries).concat(offGridEntries(S.P)).sort((a, b) =>
-      place(a) - place(b) || DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number);
+      place(a) - place(b) || DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || placeOf(a) - placeOf(b));
     S.byId = {};
     S.entries.forEach((e) => { S.byId[entryId(e)] = e; });
     S.leaderOf = buildLeaderOf(S.entries);

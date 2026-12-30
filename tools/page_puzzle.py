@@ -155,7 +155,8 @@ def no_explanation(e):
         return '<p class="muted">The page ties no clue to this light: finding which it answers is part of the puzzle.</p>'
     if e["clue"].get("missing"):
         if e.get("lineName"):
-            return '<p class="muted">The page prints no clue for this light, only its letter in the grid, which other clues use.</p>'
+            return '<p class="muted">The page prints no clue for this light, only its ' + (
+                "number in the grid.</p>" if lettered.half(e) else "letter in the grid, which other clues use.</p>")
         why = (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
                else "With no clue, there is no wordplay to explain.")
         return f'<p class="muted">The paper printed no clue here. {why}</p>'
@@ -625,7 +626,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
                 if row else []),
               (n.dw or f"No {n.pretty}", "")]
 
-    across, down = (sorted((e for e in puz["entries"] if e["direction"] == way), key=lambda e: e["number"])
+    across, down = (sorted((e for e in puz["entries"] if e["direction"] == way), key=lettered.place)
                     for way in ("across", "down"))
     entries = across + down
     blog_only = is_blog_only(entries)

@@ -3,7 +3,9 @@
 `squareLabels` holds each square's print: a number, a letter ("a", "Q", or "aa" once an alphabet runs out), or a capital and a
 small letter with a space between ("A a") where the page has letters of their own for its across lights and its down ones. On
 such a page (`cased`) a capital names an across light and a small letter a down one, wherever it stands. On any other the one
-letter names each light that starts in its square, as a number does, and the clue's list says which.
+letter names each light that starts in its square, as a number does, and the clue's list says which. A number with a half,
+"3½", is a name of that last kind, on a page whose other squares print whole numbers: it stands between 3 and 4 in the lists
+(place).
 
 A light named so has the letter as its entry's `label`. Its `number` is ours and is never shown: after the last number
 printed, the lettered squares in reading order. puzzle_integrity holds a puzzle to this (faults), and
@@ -11,8 +13,10 @@ file_typed_pages.py files by it.
 """
 import re
 
+#: A printed number with a half.
+HALF = re.compile(r"\d{1,2}½")
 #: One name. A doubled letter goes on from z ("aa"); two that differ are no name.
-NAME = re.compile(r"([A-Za-z])\1?")
+NAME = re.compile(r"([A-Za-z])\1?|\d{1,2}½")
 
 
 def names(text):
@@ -25,8 +29,34 @@ def names(text):
 
 
 def printed(rows):
-    """Whether some square of `rows`, a puzzle's `squareLabels`, prints a letter."""
+    """Whether some square of `rows`, a puzzle's `squareLabels`, prints a name: a letter, or a number with a half."""
     return any(names(text) for row in rows or () for text in row)
+
+
+def by_letter(rows):
+    """Whether some square of `rows` prints a letter that names a light, and not only numbers with a half."""
+    return any(not HALF.fullmatch(name) for row in rows or () for text in row for name in names(text))
+
+
+def half(entry):
+    """The number with a half that names the light, "3½", or None."""
+    label = entry.get("label") or ""
+    return label if HALF.fullmatch(label) else None
+
+
+def value(printed):
+    """A printed number, "3" or "3½", as one to sort and compare by: 3 or 3.5."""
+    return int(printed[:-1]) + 0.5 if HALF.fullmatch(printed) else int(printed)
+
+
+def written(number):
+    """`value` undone: "3½" of 3.5."""
+    return f"{int(number)}½" if number != int(number) else str(number)
+
+
+def place(entry):
+    """Where the light stands in its list: its number, or as printed where that has a half, 3.5 for "3½"."""
+    return value(half(entry) or str(entry["number"]))
 
 
 def cased(rows):
@@ -38,7 +68,7 @@ def name_of(rows, y, x, way):
     """The name `rows` prints for the light that runs `way` from the square (y, x), or None."""
     said = names(rows[y][x])
     if cased(rows):
-        said = [name for name in said if name.isupper() == (way == "across")]
+        said = [name for name in said if HALF.fullmatch(name) or name.isupper() == (way == "across")]
     return said[0] if said else None
 
 
@@ -63,6 +93,8 @@ def faults(puzzle, lights):
     if said != list(range(1, len(said) + 1)):
         out.append("the numbers of squareLabels do not run 1, 2, 3 ... in reading order")
     every = [name for row in rows for text in row for name in names(text)]
+    if stray := [name for name in every if HALF.fullmatch(name) and int(name[:-1]) > len(said)]:
+        out.append(f"squareLabels prints {stray[0]!r}, and no number {stray[0][:-1]}")
     if twice := sorted({name for name in every if every.count(name) > 1}):
         out.append(f"squareLabels prints {twice[0]!r} in two squares")
     used = {name_of(rows, *cells[0], way) for way, cells in lights}
