@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "30 entries, 45 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "LOOSE",
+   "2-down": "FREEHAND",
+   "3-down": "STATES",
+   "4-down": "DRIP",
+   "5-down": "PURSER",
+   "6-down": "PHONECALL",
+   "7-across": "LOWRETURN",
+   "8-across": "OUGHT",
+   "9-down": "DEBTOR",
+   "10-across": "ASCENT",
+   "11-across": "PLEASANT",
+   "12-across": "PASSES",
+   "13-down": "SEEMS",
+   "14-across": "THRICE",
+   "15-down": "ENLIGHTEN",
+   "16-across": "ENID",
+   "17-across": "SWEAR",
+   "17-down": "STATIC",
+   "18-across": "ALLY",
+   "18-down": "APERITIF",
+   "19-across": "FIESTA",
+   "20-down": "STRAND",
+   "21-across": "SERVED",
+   "22-down": "RESIDE",
+   "23-down": "UTTER",
+   "24-across": "CHERRIES",
+   "26-across": "SHIRTY",
+   "27-across": "MEANT",
+   "28-across": "DISDAINED"
+  },
+  "looked": {
+   "25-down": {
+    "answer": "STIR",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +74,29 @@
     "text": "At liberty to be promiscuous",
     "enumeration": "5"
    },
-   "solution": "LOOSE"
+   "solution": "LOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At liberty",
+      "at": 0,
+      "meaning": "free, not tied up or shut in"
+     },
+     {
+      "text": "promiscuous",
+      "at": 17,
+      "meaning": "having many casual sexual partners, said disapprovingly"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'At liberty to' looks like one phrase meaning allowed to; cut it after 'liberty' and each side means the same word.",
+     "definitionFit": "An escaped animal is at large, and the same adjective is an old-fashioned label for someone of easy morals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liberty"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +110,31 @@
     "text": "Like the drawing produced when given carte blanche?",
     "enumeration": "8"
    },
-   "solution": "FREEHAND"
+   "solution": "FREEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like the drawing produced",
+      "at": 0,
+      "meaning": "describes a sketch made without ruler, compass or tracing"
+     },
+     {
+      "text": "when given carte blanche",
+      "at": 26,
+      "meaning": "carte blanche is full permission to act as you please, which is said to leave you with an unrestricted hand"
+     }
+    ],
+    "explanation": {
+     "surface": "An artist is told to draw anything they like.",
+     "walkthrough": "The second half is the two-word idiom for having full discretion, which the grid runs together as the word for sketching unaided.",
+     "definitionFit": "Such a sketch is made without instruments, and someone with full discretion is said to be given exactly this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +148,58 @@
     "text": "Says thanks and sets about returning",
     "enumeration": "6"
    },
-   "solution": "STATES"
+   "solution": "STATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Says",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 27,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sets",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "thanks",
+       "at": 5,
+       "gives": "TA",
+       "note": "ta is an informal British word for thank you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expresses gratitude and then starts the journey back.",
+     "walkthrough": "'Sets about' reads as 'begins', but the two words do separate jobs.",
+     "definitionFit": "To say something formally is to declare or express it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sets"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +213,30 @@
     "text": "Bore and get a little water",
     "enumeration": "4"
    },
-   "solution": "DRIP"
+   "solution": "DRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bore",
+      "at": 0,
+      "meaning": "a dull, feeble person"
+     },
+     {
+      "text": "a little water",
+      "at": 13,
+      "meaning": "a single drop falling, as from a leaking tap"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody drills a hole in the ground and finds a small supply of water.",
+     "walkthrough": "'Bore' looks like drilling a well, but here it is a tedious person.",
+     "definitionFit": "Informally it is a dull, wet sort of person; literally it is a falling drop from a tap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bore"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +250,31 @@
     "text": "The tight-lipped ship's officer?",
     "enumeration": "6"
    },
-   "solution": "PURSER"
+   "solution": "PURSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The tight-lipped",
+      "at": 0,
+      "meaning": "someone who draws their lips together into a pucker"
+     },
+     {
+      "text": "ship's officer",
+      "at": 17,
+      "meaning": "the member of the crew who looks after money and passengers' needs"
+     }
+    ],
+    "explanation": {
+     "surface": "A member of the crew refuses to give anything away.",
+     "walkthrough": "The first half invents a noun from the verb for puckering the lips: the person who does it.",
+     "definitionFit": "This officer handles the accounts on board, and by a punning use the name also fits one who puckers the lips."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tight-lipped"
+    }
+   }
   },
   {
    "number": 6,
@@ -106,7 +294,57 @@
      }
     ]
    },
-   "solution": "PHONECALL"
+   "solution": "PHONECALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a ring",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "laid out",
+         "at": 9,
+         "note": "laid out can mean arranged, so the letters are set in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One chap",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "fifty",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "pounds",
+       "at": 24,
+       "gives": "L",
+       "note": "L stands for pounds sterling, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man spends a modest sum on jewellery for his fiancée.",
+     "walkthrough": "'Laid out fifty pounds' suggests spending, and the ring sounds like jewellery; it is the sort you make by dialling.",
+     "definitionFit": "In British usage, giving someone a ring means telephoning them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
+   }
   },
   {
    "number": 7,
@@ -126,7 +364,41 @@
      }
     ]
    },
-   "solution": "LOWRETURN"
+   "solution": "LOWRETURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there's not much profit in it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vulgar",
+       "at": 4,
+       "gives": "LOW",
+       "note": "low can mean coarse or vulgar, as in low humour"
+      },
+      {
+       "words": "answer",
+       "at": 11,
+       "gives": "RETURN",
+       "note": "to return can be to answer or retort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Giving a coarse reply will do you no good.",
+     "walkthrough": "The comma marks the join: everything after 'is' is the definition.",
+     "definitionFit": "An investment that pays back very little yields hardly any gain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
+   }
   },
   {
    "number": 8,
@@ -140,7 +412,43 @@
     "text": "Should you have anything to declare",
     "enumeration": "5"
    },
-   "solution": "OUGHT"
+   "solution": "OUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Should",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OUGHT",
+     "indicators": [
+      {
+       "text": "to declare",
+       "at": 25,
+       "note": "to declare is to say out loud, so a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "anything",
+       "at": 16,
+       "gives": "AUGHT",
+       "note": "aught is an old word for anything"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customs officer addresses a traveller about dutiable goods.",
+     "walkthrough": "The customs question supplies the disguise; 'declare' here simply means speak.",
+     "definitionFit": "Both verbs express duty or what is advisable, though this one is normally followed by 'to'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "declare"
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +462,57 @@
     "text": "Impecunious person the doctor-to-be bumped into",
     "enumeration": "6"
    },
-   "solution": "DEBTOR"
+   "solution": "DEBTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Impecunious person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 43,
+       "note": "into shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 23,
+       "gives": "DR"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bumped",
+         "at": 36,
+         "note": "bumped means knocked about, so the letters are jolted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to-be",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical student collides with somebody who has no money.",
+     "walkthrough": "'Doctor-to-be' looks like a medical student, but the hyphens must be ignored to separate the doctor from 'to-be'.",
+     "definitionFit": "Someone short of money is likely to owe it to others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor-to-be"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +526,42 @@
     "text": "An aroma that gets one up",
     "enumeration": "6"
    },
-   "solution": "ASCENT"
+   "solution": "ASCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets one up",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an and a are both the indefinite article, and the shorter form is used here"
+      },
+      {
+       "words": "aroma",
+       "at": 3,
+       "gives": "SCENT",
+       "note": "a scent is a smell, often a pleasant one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The smell of breakfast cooking tempts somebody out of bed.",
+     "walkthrough": "'Gets one up' suggests leaving bed, but here it means taking someone higher, as on a mountain.",
+     "definitionFit": "A climb is what takes a person to a higher place; the clue describes it by what it does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "up"
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +575,51 @@
     "text": "Nice excuses to get a tan, anyhow",
     "enumeration": "8"
    },
-   "solution": "PLEASANT"
+   "solution": "PLEASANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "excuses",
+       "at": 5,
+       "gives": "PLEAS",
+       "note": "pleas can be excuses, as in a plea of illness"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyhow",
+         "at": 27,
+         "note": "anyhow can mean in a careless, haphazard way, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tan",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone invents good reasons to lie in the sun.",
+     "walkthrough": "The capital might suggest the French resort, which suits the tan, but it is the ordinary adjective.",
+     "definitionFit": "Both adjectives describe something agreeable or enjoyable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nice"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +633,30 @@
     "text": "Gets by, making gestures with the hands",
     "enumeration": "6"
    },
-   "solution": "PASSES"
+   "solution": "PASSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gets by",
+      "at": 0,
+      "meaning": "overtakes, or goes beyond"
+     },
+     {
+      "text": "gestures with the hands",
+      "at": 16,
+      "meaning": "the movements a conjuror or hypnotist makes over something"
+     }
+    ],
+    "explanation": {
+     "surface": "A person with no common language copes by using signs.",
+     "walkthrough": "'Gets by' suggests coping, but it means going past; the gestures are those of a conjuror or hypnotist.",
+     "definitionFit": "One sense is the verb for overtaking; the other is a noun for a magician's waves of the hand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gets"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +670,41 @@
     "text": "Appears to be, you understand, a female, marital status unknown",
     "enumeration": "5"
    },
-   "solution": "SEEMS"
+   "solution": "SEEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appears to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "you understand",
+       "at": 15,
+       "gives": "SEE",
+       "note": "see is used in speech to mean 'you understand', as in 'I was tired, see'"
+      },
+      {
+       "words": "a female, marital status unknown",
+       "at": 31,
+       "gives": "MS",
+       "note": "Ms is the title that does not show whether a woman is married"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker cautiously describes a woman about whom little is known.",
+     "walkthrough": "'You understand' looks like a conversational aside, but it supplies letters.",
+     "definitionFit": "Both are what you say of something judged by its outward look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "understand"
+    }
+   }
   },
   {
    "number": 14,
@@ -224,7 +718,47 @@
     "text": "How many times in the second hour?",
     "enumeration": "6"
    },
-   "solution": "THRICE"
+   "solution": "THRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How many times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second",
+       "at": 22,
+       "gives": "TRICE",
+       "note": "a trice is a very short time, a moment"
+      },
+      {
+       "words": "hour",
+       "at": 29,
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks how often a thing happens between one and two o'clock.",
+     "walkthrough": "'Second hour' looks like a position on the clock, but the words are two separate measures of time.",
+     "definitionFit": "The answer tells you a number of occasions, namely three; the clue asks the question it would answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 15,
@@ -238,7 +772,30 @@
     "text": "Inform, to dispel the gloom",
     "enumeration": "9"
    },
-   "solution": "ENLIGHTEN"
+   "solution": "ENLIGHTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inform",
+      "at": 0,
+      "meaning": "to give someone knowledge or understanding"
+     },
+     {
+      "text": "dispel the gloom",
+      "at": 11,
+      "meaning": "taken literally, to make a dark place brighter"
+     }
+    ],
+    "explanation": {
+     "surface": "Telling people the facts will cheer them up.",
+     "walkthrough": "'Gloom' suggests low spirits, but it is literal darkness that is driven away.",
+     "definitionFit": "Giving knowledge is the usual figurative sense; shedding brightness on a dark place is the literal one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gloom"
+    }
+   }
   },
   {
    "number": 16,
@@ -252,7 +809,46 @@
     "text": "I interrupt to stop her",
     "enumeration": "4"
    },
-   "solution": "ENID"
+   "solution": "ENID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupt",
+       "at": 2,
+       "note": "to interrupt is to break into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stop",
+       "at": 15,
+       "gives": "END",
+       "note": "to end is to stop"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker cuts in to prevent a woman from carrying on.",
+     "walkthrough": "'Her' is a very loose definition: it only tells you to find a woman's name.",
+     "definitionFit": "It is a woman's first name, as with the children's writer Blyton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "her"
+    }
+   }
   },
   {
    "number": 17,
@@ -266,7 +862,68 @@
     "text": "Before mid-afternoon, prepared, as we promise",
     "enumeration": "5"
    },
-   "solution": "SWEAR"
+   "solution": "SWEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "promise",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Before",
+       "at": 0,
+       "note": "before shows that one piece comes ahead of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "prepared",
+         "at": 22,
+         "note": "prepared means made ready, so the letters are worked into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as we",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "mid",
+         "at": 7,
+         "note": "mid means the central part, so only the central letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "afternoon",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As agreed, everything will be ready by about three o'clock.",
+     "walkthrough": "'As we promise' looks like one phrase, but the last word stands apart from the other two.",
+     "definitionFit": "To give a solemn undertaking or oath is to vow that something is so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mid-afternoon"
+    }
+   }
   },
   {
    "number": 17,
@@ -280,7 +937,30 @@
     "text": "Still crackling",
     "enumeration": "6"
    },
-   "solution": "STATIC"
+   "solution": "STATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still",
+      "at": 0,
+      "meaning": "not moving"
+     },
+     {
+      "text": "crackling",
+      "at": 6,
+      "meaning": "the electrical noise that spoils a radio signal"
+     }
+    ],
+    "explanation": {
+     "surface": "The fire, or perhaps the roast pork, has not stopped making a noise.",
+     "walkthrough": "'Still' looks like an adverb meaning 'even now', but it is an adjective meaning motionless.",
+     "definitionFit": "As an adjective it means motionless; as a noun it is interference heard on a radio."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
+   }
   },
   {
    "number": 18,
@@ -294,7 +974,39 @@
     "text": "Without exception, young friend",
     "enumeration": "4"
    },
-   "solution": "ALLY"
+   "solution": "ALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "friend",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Without exception",
+       "at": 0,
+       "gives": "ALL",
+       "note": "all means every one, with none left out"
+      },
+      {
+       "words": "young",
+       "at": 19,
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youthful companion is being addressed, or praised without reservation.",
+     "definitionFit": "A person or country on your side gives you support, as a companion does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exception"
+    }
+   }
   },
   {
    "number": 18,
@@ -308,7 +1020,34 @@
     "text": "The opening shot",
     "enumeration": "8"
    },
-   "solution": "APERITIF"
+   "solution": "APERITIF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opening shot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opening shot",
+       "at": 0,
+       "note": "a shot can be a small measure of alcohol, and this one is taken at the start of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase suggests the first bullet fired in a battle, but the shot is one you drink.",
+     "definitionFit": "It is an alcoholic drink taken before a meal to sharpen the appetite."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
+   }
   },
   {
    "number": 19,
@@ -322,7 +1061,44 @@
     "text": "\"Fete\" is right; \"fate\" is wrong",
     "enumeration": "6"
    },
-   "solution": "FIESTA"
+   "solution": "FIESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fete",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 27,
+       "note": "wrong means not as it should be, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fate",
+       "at": 18
+      },
+      {
+       "words": "is",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is correcting the spelling of a word on a village poster.",
+     "walkthrough": "It reads as a spelling correction, but 'is' beside 'wrong' belongs with 'fate' and supplies letters.",
+     "definitionFit": "Both are festive public celebrations, one word from French and the other from Spanish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
+   }
   },
   {
    "number": 20,
@@ -336,7 +1112,30 @@
     "text": "Lock and abandon",
     "enumeration": "6"
    },
-   "solution": "STRAND"
+   "solution": "STRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lock",
+      "at": 0,
+      "meaning": "a length of hair"
+     },
+     {
+      "text": "abandon",
+      "at": 9,
+      "meaning": "to leave someone helpless, with no means of getting away"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone secures a building and leaves it for good.",
+     "walkthrough": "'Lock' looks like a verb for securing a door, but it is a noun to do with hair.",
+     "definitionFit": "It is a thin length of hair, and also to leave someone high and dry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lock"
+    }
+   }
   },
   {
    "number": 21,
@@ -350,7 +1149,30 @@
     "text": "Provided with food that was adequate",
     "enumeration": "6"
    },
-   "solution": "SERVED"
+   "solution": "SERVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provided with food",
+      "at": 0,
+      "meaning": "given a meal at table, as by a waiter"
+     },
+     {
+      "text": "was adequate",
+      "at": 24,
+      "meaning": "was good enough for the purpose"
+     }
+    ],
+    "explanation": {
+     "surface": "The guests were given a meal that was only just good enough.",
+     "walkthrough": "The second sense is the one in phrases such as 'it did its job well enough'.",
+     "definitionFit": "Diners are brought their meal by a waiter; a makeshift that did the job was good enough for the purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adequate"
+    }
+   }
   },
   {
    "number": 22,
@@ -364,7 +1186,63 @@
     "text": "He will be dropped off here at eleven, to settle in",
     "enumeration": "6"
    },
-   "solution": "RESIDE"
+   "solution": "RESIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settle in",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 28,
+       "note": "at means next to, so one piece is placed beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "will be dropped off",
+         "at": 3,
+         "note": "to be dropped off is to be left behind, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "here",
+         "at": 23
+        },
+        {
+         "words": "He",
+         "at": 0,
+         "note": "the pronoun is used just as it is spelt"
+        }
+       ]
+      },
+      {
+       "words": "eleven",
+       "at": 31,
+       "gives": "SIDE",
+       "note": "a side is a team, and football and cricket teams have eleven players"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man arrives by car late in the morning to move into his new home.",
+     "walkthrough": "'Eleven' looks like the time of arrival, but it is the number of players in a cricket or football team.",
+     "definitionFit": "To make your home in a place is to live there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eleven"
+    }
+   }
   },
   {
    "number": 23,
@@ -378,7 +1256,30 @@
     "text": "Complete, as you say",
     "enumeration": "5"
    },
-   "solution": "UTTER"
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complete",
+      "at": 0,
+      "meaning": "total or absolute, as in complete nonsense"
+     },
+     {
+      "text": "say",
+      "at": 17,
+      "meaning": "to speak or give voice to"
+     }
+    ],
+    "explanation": {
+     "surface": "The speaker agrees that something is finished.",
+     "walkthrough": "'As you say' sounds like polite agreement, but only its last word is needed for the second meaning.",
+     "definitionFit": "It is an adjective meaning absolute, and a verb meaning to speak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complete"
+    }
+   }
   },
   {
    "number": 24,
@@ -392,7 +1293,46 @@
     "text": "Calls her in to get the fruit",
     "enumeration": "8"
    },
-   "solution": "CHERRIES"
+   "solution": "CHERRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Calls",
+       "at": 0,
+       "gives": "CRIES",
+       "note": "cries are shouts or calls"
+      },
+      {
+       "words": "her",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody shouts for a girl to come indoors and fetch the fruit.",
+     "walkthrough": "'Calls her in' reads as one action, summoning a girl; take the three words separately.",
+     "definitionFit": "They are small round stone fruits, usually red; 'fruit' can be plural in sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calls"
+    }
+   }
   },
   {
    "number": 25,
@@ -405,6 +1345,34 @@
    "clue": {
     "text": "Porridge you don't allow to burn",
     "enumeration": "4"
+   },
+   "solution": "STIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porridge you don't allow to burn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Porridge you don't allow to burn",
+       "at": 0,
+       "note": "porridge is British slang for time in prison, and the breakfast kind needs a spoon kept moving in the pan"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on two facts: 'porridge' is British slang for a prison sentence, and real porridge catches on the pan unless you keep the spoon moving.",
+     "definitionFit": "It is a slang word for prison, and also what you do to oats in a pan to prevent them from sticking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Porridge"
+    }
    }
   },
   {
@@ -419,7 +1387,34 @@
     "text": "How peeved the man looked when his jacket was stolen?",
     "enumeration": "6"
    },
-   "solution": "SHIRTY"
+   "solution": "SHIRTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How peeved the man looked when his jacket was stolen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How peeved the man looked when his jacket was stolen",
+       "at": 0,
+       "note": "with no jacket on, he shows the garment worn beneath it, and that garment gives a slang word for bad-tempered"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word means bad-tempered in British slang, and taken literally it suits a man left without his jacket.",
+     "definitionFit": "It is British slang for annoyed, and a man robbed of his jacket is visibly left in what he wore under it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jacket"
+    }
+   }
   },
   {
    "number": 27,
@@ -433,7 +1428,30 @@
     "text": "Pretended one was destined for",
     "enumeration": "5"
    },
-   "solution": "MEANT"
+   "solution": "MEANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretended",
+      "at": 0,
+      "meaning": "an old sense of pretend is to intend or have in mind"
+     },
+     {
+      "text": "was destined for",
+      "at": 14,
+      "meaning": "was intended by fate for someone, as lovers say of each other"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody made believe that a great future lay ahead.",
+     "walkthrough": "'Pretended' is used in an obsolete sense, intended, rather than its modern one, made believe.",
+     "definitionFit": "Both carry the idea of intention: having something in mind, or being intended by fate for someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretended"
+    }
+   }
   },
   {
    "number": 28,
@@ -447,7 +1465,58 @@
     "text": "Scorned the said hash and ate out",
     "enumeration": "9"
    },
-   "solution": "DISDAINED"
+   "solution": "DISDAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scorned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 30,
+       "note": "out can mean on the outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ate",
+       "at": 26,
+       "gives": "DINED",
+       "note": "to have dined is to have eaten a meal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hash",
+         "at": 17,
+         "note": "a hash is a jumble or mess, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "said",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner turned up their nose at the dish on offer and went to a restaurant.",
+     "walkthrough": "'Ate out' looks like going to a restaurant, but its two words do separate jobs.",
+     "definitionFit": "To treat something with contempt is to look down on it as unworthy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hash"
+    }
+   }
   }
  ]
 }
