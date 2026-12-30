@@ -8,6 +8,8 @@ import { esc } from "./text.js";
   // Each shape gives { width, square(x, y), step(x, y, dx, dy), names }. A square is { sides, at, size, num, mark }:
   // `sides` its outline as four runs of points, clockwise from the top (the order of a printed square's own sides);
   // `at` its middle; `size` how big a printed square its letter would fit; `num` and `mark` where those stand in it.
+  // A shape that is not as high as it is wide says its `height`, one whose black squares are drawn says which squares
+  // it `has`, and one whose bars are pairs of squares gives each `bar` as a line.
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
   // than the outer one (`rings`) has squares several columns wide, each held at its first column.
@@ -68,8 +70,74 @@ import { esc } from "./text.js";
     };
   }
 
-  const SHAPES = { round, diamond };
-  export const boardOf = (p) => (p.board ? SHAPES[p.board.shape](p.dimensions, p.board) : null);
+  // Hexagons in slanted axes, their middles one unit apart: (1, 0) is the square to the right, (0, 1) the one below and
+  // half to the right, and (1, -1) joins the third pair of sides. With `columns` the page's axes change places: (0, 1)
+  // is straight down and (1, 0) below to the right. These are the six about a square, clockwise from the top left (from
+  // the top with `columns`); tools/ring_lights.py has the same list.
+  const SIX = [[0, -1], [1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0]];
+  const HALF = Math.sqrt(3) / 2;
+
+  // `triangle` is the same net with every third square, `corner`, where six triangles meet: a number printed there, or
+  // its letter, stands in a circle, and each other square is the triangle between the three corners beside it.
+  function hex({ cols, rows }, { columns, bars = [] }, { blank }, triangles) {
+    const has = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && !(blank && blank[y][x] === "o");
+    const corner = (x, y) => triangles && (x - y) % 3 === 0;
+    const middle = (x, y) => (columns ? [x * HALF, y + x / 2] : [x + y / 2, y * HALF]);
+    // The line between two squares: the ends lie either side of the point halfway from middle to middle.
+    const long = triangles ? HALF : HALF / 3;
+    const between = (x, y, u, v) => {
+      const [ax, ay] = middle(x, y), [bx, by] = middle(u, v), [dx, dy] = [bx - ax, by - ay];
+      return [1, -1].map((s) => [(ax + bx) / 2 + s * dy * long, (ay + by) / 2 - s * dx * long]);
+    };
+    const outline = (x, y) => {
+      if (corner(x, y)) {
+        const [cx, cy] = middle(x, y);
+        return Array.from({ length: 25 }, (_, i) => [cx + CIRCLE * Math.sin(i * Math.PI / 12), cy - CIRCLE * Math.cos(i * Math.PI / 12)]);
+      }
+      const points = SIX.map(([dx, dy]) => [x + dx, y + dy]).filter(([u, v]) => !corner(u, v)).map(([u, v]) => between(x, y, u, v)[0]);
+      return [...points, points[0]];
+    };
+    const every = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (has(x, y)) every.push(...outline(x, y));
+    const [left, right, top, foot] = [Math.min(...every.map((q) => q[0])), Math.max(...every.map((q) => q[0])),
+      Math.min(...every.map((q) => q[1])), Math.max(...every.map((q) => q[1]))];
+    const put = ([px, py]) => [px - left + EDGE, py - top + EDGE];
+    return {
+      width: right - left + 2 * EDGE,
+      height: foot - top + 2 * EDGE,
+      has,
+      square(x, y) {
+        const points = outline(x, y).map(put), at = put(middle(x, y)), round = corner(x, y);
+        // The number stands inside the topmost corner, or inside the left of two, and by a side where that is level.
+        const high = points.reduce((a, b) => (b[1] < a[1] - 0.01 || (b[1] < a[1] + 0.01 && b[0] < a[0]) ? b : a));
+        const inwards = (q, part) => [q[0] + (at[0] - q[0]) * part, q[1] + (at[1] - q[1]) * part];
+        return {
+          sides: { t: points, r: [], b: [], l: [] },
+          at,
+          round,
+          size: round ? 2 * CIRCLE : triangles ? 0.75 : 0.9,
+          num: round ? [at[0], at[1] - 0.28] : inwards(high, triangles ? 0.45 : 0.3),
+          mark: [at[0] + 0.3, at[1] - 0.2],
+        };
+      },
+      // Across the slant a step goes half a square aside, one way and then the other, so that a straight run of steps
+      // stays in its line; among triangles it goes to the one of the two that is a triangle.
+      step(x, y, dx, dy) {
+        const [along, d] = columns ? [dy, dx] : [dx, dy], line = columns ? x : y;
+        if (along) return [x + dx, y + dy];
+        const back = (odd) => (odd ? -d : 0);
+        const ways = [(line % 2 !== 0) === (d > 0), (line % 2 !== 0) !== (d > 0)]
+          .map((odd) => (columns ? [x + d, y + back(odd)] : [x + back(odd), y + d]));
+        return ways.find(([u, v]) => !corner(u, v) && has(u, v)) || ways[0];
+      },
+      bars: bars.map(([x, y, u, v]) => between(x, y, u, v).map(put)),
+      names: [],
+    };
+  }
+  const CIRCLE = 0.42;
+
+  const SHAPES = { round, diamond, hex, triangle: (size, board, p) => hex(size, board, p, true) };
+  export const boardOf = (p) => (p.board ? SHAPES[p.board.shape](p.dimensions, p.board, p) : null);
 
   // The square beside (x, y), or null at an edge.
   export function beside(x, y, dx, dy) {
@@ -81,16 +149,18 @@ import { esc } from "./text.js";
   const pct = (n, of) => (100 * n / of).toFixed(3) + "%";
   // One square's element, put in its place and cut to its outline. The cut also decides which square a tap lands on.
   export function placeSquare(board, el, x, y) {
-    const { sides, at, size, num, mark } = board.square(x, y);
+    const { sides, at, size, num, mark, round } = board.square(x, y), high = board.height || board.width;
     const points = [...sides.t, ...sides.r, ...sides.b, ...sides.l];
     const w = 2 * Math.max(...points.map(([px]) => Math.abs(px - at[0])));
     const h = 2 * Math.max(...points.map(([, py]) => Math.abs(py - at[1])));
     const inside = ([px, py]) => [pct(px - at[0] + w / 2, w), pct(py - at[1] + h / 2, h)];
     el.style.left = pct(at[0] - w / 2, board.width);
-    el.style.top = pct(at[1] - h / 2, board.width);
+    el.style.top = pct(at[1] - h / 2, high);
     el.style.width = pct(w, board.width);
-    el.style.height = pct(h, board.width);
-    el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
+    el.style.height = pct(h, high);
+    // A circle where lines meet stands over them.
+    if (round) Object.assign(el.style, { borderRadius: "50%", zIndex: 1, boxShadow: "0 0 0 1px var(--blockfill)" });
+    else el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
     el.style.setProperty("--cellsize", `calc(var(--unit) * ${size.toFixed(3)})`);
     [["num", num], ["mark", mark]].forEach(([kind, q]) => {
       const [left, top] = inside(q);
@@ -112,8 +182,9 @@ import { esc } from "./text.js";
         if ("b+".includes(bar)) thick.push(line(sides.b));
       }
     }
-    const w = board.width.toFixed(3);
-    return `<svg class="board-lines" viewBox="0 0 ${w} ${w}" aria-hidden="true">` +
+    (board.bars || []).forEach((bar) => thick.push(line(bar)));
+    const w = board.width.toFixed(3), h = (board.height || board.width).toFixed(3);
+    return `<svg class="board-lines" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
       `<path d="${thin.join("")}" vector-effect="non-scaling-stroke"/>` +
       `<path class="thick" d="${thick.join("")}" vector-effect="non-scaling-stroke"/>` +
       board.names.map(({ text, x, y, turned }) => `<text transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) ` +

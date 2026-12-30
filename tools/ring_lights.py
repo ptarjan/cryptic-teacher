@@ -1,5 +1,6 @@
 """The lights of a `startHidden` puzzle (docs/PUZZLE_FORMAT.md): each runs through the squares about the one its number is
-printed in, from a square the solver finds. `true` is the eight squares round the number, either way; an object says what
+printed in, from a square the solver finds. `true` is the eight squares round the number, or six
+on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`). An unsolved light's `cells` go clockwise from the top left, its number's
 own square last; once every answer is known only one way of reading them agrees at every crossing (`turn`)."""
 import math
@@ -10,6 +11,9 @@ from groups import entry_id
 
 #: The squares round (0, 0), clockwise from the top left.
 ROUND = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]
+#: The same on a board of hexagons or triangles, whose axes slant (web/app/board.js SIX).
+SIX = [(0, -1), (1, -1), (1, 0), (0, 1), (-1, 1), (-1, 0)]
+SIX_SIDED = {"hex", "triangle"}
 
 
 def rule_of(puzzle):
@@ -28,16 +32,21 @@ def clockwise(squares):
     return sorted(squares, key=place)
 
 
-def ring(x, y, rule=None):
+def about(puzzle):
+    """The squares round (0, 0) on the puzzle's grid."""
+    return SIX if (puzzle.get("board") or {}).get("shape") in SIX_SIDED else ROUND
+
+
+def ring(x, y, rule=None, steps_round=ROUND):
     """The squares of the light round a number printed at (x, y), clockwise from the top left, that square last."""
     rule = rule or {}
-    about = [d for d in ROUND if 0 in d] if rule.get("squares") == "compass" else ROUND
-    return [(x + dx, y + dy) for dx, dy in about] + ([(x, y)] if "centre" in rule else [])
+    taken = [d for d in ROUND if 0 in d] if rule.get("squares") == "compass" else steps_round
+    return [(x + dx, y + dy) for dx, dy in taken] + ([(x, y)] if "centre" in rule else [])
 
 
-def printed_ring(at, rule):
+def printed_ring(at, rule, steps_round=ROUND):
     """The squares, clockwise, of the light whose number is printed in the squares `at`."""
-    return clockwise(at) if rule.get("squares") == "printed" else ring(*at[0], rule)
+    return clockwise(at) if rule.get("squares") == "printed" else ring(*at[0], rule, steps_round)
 
 
 def steps(squares):
@@ -68,7 +77,7 @@ def light_faults(puzzle, e, name):
     at = [(x, y) for y, row in enumerate(puzzle["squareLabels"]) for x, n in enumerate(row) if n == name]
     if not at or len(at) > 1 and rule.get("squares") != "printed":
         return [f"{name!r} is printed in {len(at)} squares, not one"]
-    whole, squares = printed_ring(at, rule), groups.cells(e)
+    whole, squares = printed_ring(at, rule, about(puzzle)), groups.cells(e)
     if squares == whole and not e.get("solution"):
         return []
     if squares not in ways(whole, rule):

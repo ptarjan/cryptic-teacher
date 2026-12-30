@@ -14,9 +14,10 @@ import { esc } from "./text.js";
     grid.classList.toggle("board", !!board);
     // How many squares wide and high the drawing is.
     const wide = board ? board.width.toFixed(3) : S.P.dimensions.cols;
-    const high = board ? wide : S.P.dimensions.rows;
+    const high = board ? (board.height || board.width).toFixed(3) : S.P.dimensions.rows;
     grid.style.gridTemplateColumns = board ? "" : `repeat(${wide}, var(--cellsize))`;
     grid.style.setProperty("--cols", wide);
+    grid.style.setProperty("--rows", high);
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
     // the numbers go on their shared parent.
     const lay = grid.closest && grid.closest(".layout");
@@ -29,7 +30,7 @@ import { esc } from "./text.js";
       for (let x = 0; x < S.P.dimensions.cols; x++) {
         const div = document.createElement("div");
         const c = S.cells[y][x];
-        if (!c && board) continue;
+        if (!c && board && !(board.has && board.has(x, y))) continue;
         if (board) placeSquare(board, div, x, y);
         if (!c) {
           div.className = "cell block";
@@ -91,7 +92,7 @@ import { esc } from "./text.js";
       }
     }
     if (board) {
-      grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, (x, y) => !!S.cells[y][x]));
+      grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, board.has || ((x, y) => !!S.cells[y][x])));
       refreshGrid();
       return;
     }

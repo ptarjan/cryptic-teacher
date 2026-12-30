@@ -96,4 +96,28 @@ wrong = copy.deepcopy(LIKE)
 wrong["entries"][0].update(solution="ABCD", cells=[{"x": x, "y": y} for x, y in ((0, 0), (0, 1), (1, 1), (1, 0))])
 check("refused: it read the way its page rules out", any("do not go once round" in f for f in faults(wrong)), faults(wrong))
 
+# Six round a number, and the number's own square: the fill says where in each answer that comes.
+def six(number, x, y):
+    cells = [{"x": u, "y": v} for u, v in ring_lights.ring(x, y, {"centre": "any"}, ring_lights.SIX)]
+    return {**light(number, x, y), "position": dict(cells[0]), "length": 7, "cells": cells}
+
+
+HEXES = {"id": "listener-1", "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line", "startHidden": {"centre": "any"},
+         "board": {"shape": "hex"}, "blank": ["o...", "....", "...o", "..oo"],
+         "squareLabels": [[""] * 4, ["", "1", "2", ""], ["", "3", "", ""], [""] * 4],
+         "entries": [six(1, 1, 1), six(2, 2, 1), six(3, 1, 2)]}
+check("rings of six and a middle pass", faults(HEXES) == [], faults(HEXES))
+puzzle = copy.deepcopy(HEXES)
+# 1 goes B(1,0) C(2,0) A(1,1) D(2,1) E(1,2) F(0,2) G(0,1); 2 goes X(2,2) E A C Y(3,0) D Z(3,1);
+# 3 goes P(1,3) Q(0,3) F A D X E.
+check("the fill places the middle letter too", ring_lights.turn(
+    puzzle, {"1-across": "BCADEFG", "2-across": "XEACYDZ", "3-across": "PQFADXE"}) == [])
+first = [[(c["x"], c["y"]) for c in e["cells"]] for e in puzzle["entries"]]
+check("in its place in the answer", first == [[(1, 0), (2, 0), (1, 1), (2, 1), (1, 2), (0, 2), (0, 1)],
+                                              [(2, 2), (1, 2), (1, 1), (2, 0), (3, 0), (2, 1), (3, 1)],
+                                              [(1, 3), (0, 3), (0, 2), (1, 1), (2, 1), (2, 2), (1, 2)]], first)
+for e in puzzle["entries"]:
+    e["solution"] = "ABCDEFG"
+check("solved sixes pass", faults(puzzle) == [], faults(puzzle))
+
 sys.exit(1 if fails else 0)

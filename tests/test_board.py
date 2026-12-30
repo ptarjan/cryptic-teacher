@@ -34,6 +34,15 @@ DIAMOND = {"id": "diamond-1", "dimensions": {"cols": 3, "rows": 3}, "lightPaths"
            "entries": [light(1, "across", 0, 0, 3, label="1R"), light(2, "across", 0, 1, 3, label="2R"),
                        light(4, "across", 0, 2, 3, label="4R"), light(1, "down", 0, 0, 3, label="1L"),
                        light(3, "down", 1, 0, 3, label="3L"), light(5, "down", 2, 0, 3, label="5L")]}
+# Three hexagons in a row over two, and three triangles under a numbered corner.
+HEX = {"id": "hex-1", "dimensions": {"cols": 3, "rows": 2}, "lightPaths": "line",
+       "board": {"shape": "hex", "bars": [[1, 0, 2, 0]]}, "blank": ["...", "..o"],
+       "squareLabels": [["1", "2", ""], ["", "", ""]],
+       "entries": [light(1, "across", 0, 0, 2), light(2, "down", 1, 0, 2, [(1, 0), (0, 1)])]}
+TRIANGLE = {"id": "triangle-1", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line",
+            "board": {"shape": "triangle", "columns": True}, "blank": ["o..", "...", "..o"], "startHidden": True,
+            "squareLabels": [["", "", ""], ["", "1", ""], ["", "", ""]],
+            "entries": [light(1, "across", 1, 0, 6, [(1, 0), (2, 0), (2, 1), (1, 2), (0, 2), (0, 1)])]}
 
 
 def faults(puzzle):
@@ -51,7 +60,7 @@ def refuses(puzzle, what, needle, mutate):
         print(f"    said {said}", file=sys.stderr)
 
 
-for p in (ROUND, DIAMOND):
+for p in (ROUND, DIAMOND, HEX, TRIANGLE):
     check(f"{p['id']} passes check_paths", faults(p) == [])
     check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
 
@@ -66,6 +75,13 @@ refuses(ROUND, "a radius that turns", "does not go straight in",
 refuses(ROUND, "an arc that skips a square", "not the next square of its ring",
         lambda p: p["entries"].append(light(5, "across", 0, 1, 2, [(0, 1), (2, 1)])))
 refuses(ROUND, "a board without line paths", "board goes with", lambda p: p.pop("lightPaths"))
+refuses(HEX, "a step between squares that only touch in a square grid", "share no side",
+        lambda p: p["entries"].append(light(3, "down", 0, 0, 2, [(0, 0), (1, 1)])))
+refuses(HEX, "a bar between squares apart", "is not between two squares", lambda p: p["board"].update(bars=[[0, 0, 2, 0]]))
+refuses(HEX, "a bar off the page", "is not between two squares", lambda p: p["board"].update(bars=[[2, 0, 2, 1]]))
+refuses(HEX, "rings", "a hex board has no rings", lambda p: p["board"].update(rings=[3, 3]))
+refuses(HEX, "bars of a square grid", "bars in `board`", lambda p: p.update(bars=["r..", "..."]))
+refuses(TRIANGLE, "a drawn corner with no number", "no number, and is not blank", lambda p: p.update(blank=["...", "...", "..o"]))
 refuses(DIAMOND, "numbers along the rows", "line by line",
         lambda p: p.update(squareLabels=[["1", "2", "3"], ["4", "", ""], ["5", "", ""]]))
 refuses(DIAMOND, "rings on a diamond", "no rings", lambda p: p["board"].update(rings=[3, 3, 3]))
@@ -117,5 +133,37 @@ for what, got, said in (
         ("differing words", made(clues={}), "differ on clues"),
         ("a label no field holds", made(typed_={**READ, "two": {**READ["two"], "labels": {"2": "2R"}}}), "typed a label")):
     check(f"a round page is held for {what}", got[0] is None and said in got[1])
+
+# A page of hexagons goes the same way: here two numbers side by side with a light round each, three rows of 3, 4 and 3
+# hexagons (the lights of 1 and 2 share the two between them), then the same squares with lights between numbers.
+ROWS = [[2, ". . ."], [1, ". 1 2 ."], [2, ". . ."]]
+RINGED = {"shape": "hex", "lines": ROWS, "italic": [2]}
+WORDS = {name: {"clues": {"1": {"clue": "First", "enum": None}, "2": {"clue": "Second", "enum": None}},
+                "labels": {}, "preamble": ""} for name in ("one", "two")}
+body, why = made(seen=(RINGED, RINGED), typed_=WORDS)
+check("a typed page of hexagons is held for nothing", why is None and faults({"id": "hex-2", **body}) == [])
+check("a light goes round each number, its start unknown", body["startHidden"] and [
+      (e["number"], e["length"], len({(c["x"], c["y"]) for c in e["cells"]})) for e in body["entries"]]
+      == [(1, 6, 6), (2, 6, 6)])
+check("a clue printed in italics says so", body["entries"][1]["clue"]["italics"] == [{"at": 0, "length": 6}])
+check("a number no clue leads to has an unclued light", len(made(
+      seen=({**RINGED, "unclued": [2], "italic": []},) * 2,
+      typed_={k: {**t, "clues": {"1": t["clues"]["1"]}} for k, t in WORDS.items()})[0]["unclued"]) == 1)
+check("a number with no clue holds the page", "not the same" in made(seen=(RINGED, RINGED), typed_={
+      k: {**t, "clues": {"1": t["clues"]["1"]}} for k, t in WORDS.items()})[1])
+
+CROSSED = {"shape": "hex", "lines": [[2, "1 . 2"], [1, "3 . 4 5"], [2, "6 . 7"]], "cuts": [[4, 5]]}
+NAMED = {name: {"clues": {"1": {"clue": "Over two", "enum": count}, "3": {"clue": "Three", "enum": "3"}},
+                "labels": {"1": f"1{dash}2 and 6{dash}7", "3": f"3{dash}4"}, "preamble": ""}
+         for name, dash, count in (("one", "-", "2 words: 3, 3"), ("two", " \u2014 ", "3,3"))}
+body, why = made(seen=(CROSSED, CROSSED), typed_=NAMED)
+check("a page whose clues name two numbers is held for nothing", why is None and faults({"id": "hex-3", **body}) == [])
+check("its lights run from the one number to the other, an answer over two of them linked",
+      [(e["label"], e["length"], e["clue"], e.get("group")) for e in body["entries"]]
+      == [("1-2", 3, {"text": "Over two", "enumeration": "3,3"}, ["1-across", "6-across"]),
+          ("3-4", 3, {"text": "Three", "enumeration": "3"}, None), ("6-7", 3, {"text": "See 1"}, None)])
+check("a thick side stands between two numbers", body["board"]["bars"] == [[2, 1, 3, 1]])
+BENT = {name: {**t, "labels": {**t["labels"], "3": "2-6"}} for name, t in NAMED.items()}
+check("two numbers in no line hold the page", "no straight line" in made(seen=(CROSSED, CROSSED), typed_=BENT)[1])
 
 sys.exit(1 if fails else 0)

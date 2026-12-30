@@ -373,7 +373,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* A grid that is no rectangle (`board`, board.js): each square is put in its place and cut to its outline, and one
    drawing holds every line. The square's --cellsize is its letter's, --unit the board's. */
 #grid.board {
-  display: block; width: calc(var(--cols) * (var(--cellsize) + 1px)); aspect-ratio: 1;
+  display: block; width: calc(var(--cols) * (var(--cellsize) + 1px)); aspect-ratio: var(--cols) / var(--rows);
   border: 0; background: none; --unit: var(--cellsize);
 }
 .board .cell { position: absolute; }

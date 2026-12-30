@@ -1227,11 +1227,33 @@ def check_clue_groups(puzzle, flags):
 COLUMN_IGNORED = re.compile(r"\bcentral\s+column\s+is\s+ignored\s+when\s+entering\b", re.I)
 
 
+def six_sided_faults(puzzle, lights):
+    """What is wrong with a `hex` or `triangle` board: a light or a bar between squares that share no side, a bar off the
+    board, or on a `triangle` one a corner where triangles meet that is drawn and has no number."""
+    board, names, blank = puzzle["board"], puzzle["squareLabels"], puzzle.get("blank")
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+
+    def on(x, y):
+        return 0 <= x < cols and 0 <= y < rows and not (blank and blank[y][x] == "o")
+
+    def beside(x, y, u, v):
+        return (u - x, v - y) in ring_lights.SIX
+    out = ["a board of six-sided squares has its bars in `board`"] if puzzle.get("bars") else []
+    out += [f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) share no side"
+            for e, cells in lights for (x, y), (u, v) in zip(cells, cells[1:]) if not beside(x, y, u, v)]
+    out += [f"bar {bar} is not between two squares of the board that share a side" for bar in board.get("bars") or []
+            if not (beside(*bar) and on(*bar[:2]) and on(*bar[2:]))]
+    if board["shape"] == "triangle":
+        out += [f"({x}, {y}) is a corner of the triangles with no number, and is not blank" for y in range(rows)
+                for x in range(cols) if (x - y) % 3 == 0 and on(x, y) and not names[y][x]]
+    return out
+
+
 def board_faults(puzzle):
     """What is wrong with the puzzle's `board`, the shape of a grid that is no rectangle (docs/PUZZLE_FORMAT.md). On a
     `round` one the squares that lights, rings and marks use are the ones it has, a down light goes straight in (or out)
     and an across one round its ring; on a `diamond` the numbers run line by line down the page, one to each square
-    where a light starts."""
+    where a light starts; on a `hex` or `triangle` one see six_sided_faults."""
     board, size = puzzle.get("board"), puzzle["dimensions"]
     if board is None:
         return []
@@ -1239,9 +1261,12 @@ def board_faults(puzzle):
     if puzzle.get("lightPaths") != "line" or not names:
         return ["board goes with lightPaths line and squareLabels"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
+    own = {"diamond": set(), "round": {"rings", "sectors"}}.get(board["shape"], {"columns", "bars"})
+    if extra := sorted(set(board) - {"shape"} - own):
+        return [f"a {board['shape']} board has no {extra[0]}"]
+    if board["shape"] in ring_lights.SIX_SIDED:
+        return six_sided_faults(puzzle, lights)
     if board["shape"] == "diamond":
-        if extra := sorted(set(board) - {"shape"}):
-            return [f"a diamond board has no {extra[0]}"]
         starts = {cells[0][::-1] for _, cells in lights}
         order = sorted(starts, key=lambda at: (at[0] + at[1], at[1] - at[0]))
         printed = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}

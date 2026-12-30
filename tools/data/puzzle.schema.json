@@ -254,7 +254,7 @@
    "enum": ["line", "listed"]
   },
   "startHidden": {
-   "description": "Each light fills the eight squares round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`) or those the number is printed in (`printed`), `centre` puts a letter in the number's own square, the answer's first or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
+   "description": "Each light fills the eight squares (six on a `hex` or `triangle` board) round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An object says what its page does otherwise: `squares` are the four at the compass points of the number (`compass`) or those the number is printed in (`printed`), `centre` puts a letter in the number's own square, the answer's first or any, and `way` is clockwise only, or any path of steps across and down. An unsolved light's `cells` go clockwise from the top left, the number's own square last, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
    "anyOf": [
     {
      "const": true
@@ -575,12 +575,22 @@
    }
   },
   "board": {
-   "description": "A grid that is no rectangle of squares: how its rows and columns are drawn (web/app/board.js) and which square is beside which. `diamond`: the grid stood on its first corner, across running down to the right and down running down to the left. `round`: row 0 is the outer ring and column 0 the first segment clockwise from the top, so a down light is a radius. Only with `lightPaths` (tools/puzzle_integrity.py board_faults).",
+   "description": "A grid that is no rectangle of squares: how its rows and columns are drawn (web/app/board.js) and which square is beside which. `diamond`: the grid stood on its first corner, across running down to the right and down running down to the left. `round`: row 0 is the outer ring and column 0 the first segment clockwise from the top, so a down light is a radius. `hex`: six-sided squares, row y half a square further right than the one above, so that (x, y) is beside (x, y-1), (x+1, y-1), (x+1, y), (x, y+1), (x-1, y+1) and (x-1, y). `triangle`: the same net, in which every square with (x-y) divisible by 3 is a corner where six triangles meet (a circle where it has a number, else `blank`) and each other square is a triangle. On both, squares that are not on the paper are `blank`, and other squares with no cell are black. Only with `lightPaths` (tools/puzzle_integrity.py board_faults).",
    "type": "object",
    "additionalProperties": false,
    "required": ["shape"],
    "properties": {
-    "shape": {"enum": ["round", "diamond"]},
+    "shape": {"enum": ["round", "diamond", "hex", "triangle"]},
+    "columns": {
+     "description": "`hex` and `triangle` only: the squares stand in upright columns, (x, y+1) straight below (x, y) and (x+1, y) half a square lower to the right.",
+     "const": true
+    },
+    "bars": {
+     "description": "`hex` and `triangle` only: the thick lines, each [x, y, u, v], the side the squares (x, y) and (u, v) share.",
+     "type": "array",
+     "minItems": 1,
+     "items": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}}
+    },
     "rings": {
      "description": "`round` only: the squares of each ring, outer first, where the inner ones have fewer. A square several columns wide is held at its first column; the others are in no light.",
      "type": "array",

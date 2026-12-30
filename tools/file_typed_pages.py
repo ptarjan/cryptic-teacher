@@ -126,6 +126,7 @@ import file_held_copies as held_copies
 import json_merge
 import paper_notes
 import renamed_ids
+import ring_lights as number_rings
 import saved_scans
 import source_rows
 import unclued_counts
@@ -5250,8 +5251,20 @@ def typed_answers(path):
 #: the square of that ring beginning at that segment. `clues` {clue: words} and `preamble` give the
 #: words of a page whose typed picture cut them off. `doc` is the id of the scan looked at, for a page the ledger does
 #: not hold.
+#:
+#: A grid of hexagons or triangles says its `shape`, `columns` as in the puzzle file, and `lines`, each [how far in it
+#: starts, in half squares, "its tokens"]. For `hex` they are the rows (with `columns`, the upright columns, from the
+#: left, each from its top): a number, `.` a plain square, `#` a black one, `_` none. For `triangle` they are the corners
+#: where triangles meet, in lines across (without `columns`, upright lines): a number, or `_`. A number has a light round
+#: it, and a triangle is there where it touches a number. `sevens` is "all" where each number's own square takes a
+#: letter of its light too; `thick` lists the hexagons, [line, place in it] from 0, whose whole outline is thick; `unclued` lists the
+#: numbers no clue leads to, and `italic` the clues printed in italics.
+#: Where the clues of a grid of hexagons are named by two numbers ("3-14"), each light runs straight from the one to the
+#: other and none goes round a number; "1-35 and 2-36" is one answer over two lights. `cuts` lists the pairs of numbers
+#: with a thick side between them.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc"}
+SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc"}
 
 
 def seen_boards(path=BOARDS_SEEN):
@@ -5260,8 +5273,8 @@ def seen_boards(path=BOARDS_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, grid, who = line.split("\t")
         grid = json.loads(grid)
-        if extra := set(grid) - BOARD_KEYS:
-            raise ValueError(f"{page}: not a round grid's: {sorted(extra)}")
+        if extra := set(grid) - (SIX_SIDED_KEYS if "shape" in grid else BOARD_KEYS):
+            raise ValueError(f"{page}: not a {grid.get('shape', 'round')} grid's: {sorted(extra)}")
         if who.strip():
             out[page].append(grid)
     return dict(out)
@@ -5281,41 +5294,189 @@ def ring_lights(ring, y, wide, cols, black=()):
     return [{"cells": cells} for cells in out]
 
 
-def board_puzzle(typed, readings):
-    """(the attributes and entries of a page with a round grid, None), or (None, why it is held). `typed`: its readers'
-    whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'. The segments are numbered
-    clockwise from the top, and a clue is the radius from the segment of its number unless the reading places it."""
-    if len(readings) < 2 or any(r != readings[0] for r in readings):
-        return None, "held: a round grid, and no two readings of which agree are typed"
-    if len(typed) < 2:
-        return None, "held: one reader alone typed the page"
-    grid = readings[0]
-    rings, eye = grid["rings"], grid.get("clues") or {}
-    cols, rows = rings[0], len(rings)
-    if any(cols % n for n in rings):
-        return None, f"held: rings {rings} do not share the segments of the outer one"
-    wide = [cols // n for n in rings]
-    read, numbers = {}, {}
+#: The name of a light that runs from one printed number to another, or of one answer over several such lights.
+BETWEEN = re.compile(r"\d+-\d+(?: and \d+-\d+)*")
+
+
+def board_words(typed, grid):
+    """({clue: (words, count)}, each clue under its number, or under its name where that is BETWEEN two numbers, the preamble or None, None) of a page whose grid was seen as `grid`, or (None, None, why
+    it is held)."""
+    eye, read, numbers = grid.get("clues") or {}, {}, {}
     for name, t in sorted(typed.items()):
-        if said := {k: v for k, v in (t.get("labels") or {}).items() if v and re.sub(r"[\s.]", "", v) != k}:
-            return None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
+        labels = {k: re.sub(r"\s*[-\u2010-\u2015]\s*", "-", v).strip(" .") for k, v in (t.get("labels") or {}).items() if v}
+        names = {k: v for k, v in labels.items() if "shape" in grid and BETWEEN.fullmatch(v)}
+        if said := {k: v for k, v in labels.items() if k not in names and re.sub(r"[\s.]", "", v) != k}:
+            return None, None, f"held: {name} typed a label beside clue {min(said)}: {said[min(said)]!r}"
         for k, clue in t["clues"].items():
+            k = names.get(k, k)
             light = numbers.setdefault(k, f"{len(numbers) + 1}-down")  # settled() keys a light by number and direction
             words, count = eye.get(k) or clue.get("clue") or "", clue.get("enum")
+            count = count and re.sub(r"^\d+ words:\s*(?=\d+,)", "", count)  # "5 words: 4, 5, 3, 3, 9"
+            count = count and re.sub(r",\s+(?=\d)", ",", count)
             if count and not re.match(r"\d+(?! *words)", count):  # "(hyphenated)", "(2 words)": no count, so words
                 words, count = words if words.endswith(f"({count})") else f"{words} ({count})", None
             read.setdefault(name, {})[light] = words, count
     if stray := sorted(set(eye) - set(numbers)):
-        return None, f"held: a clue was seen for {stray[0]}, which no reader typed"
+        return None, None, f"held: a clue was seen for {stray[0]}, which no reader typed"
     clues, _, _, lines = settled(read)
     if lines:
-        return None, "held: the readers differ on clues: " + " / ".join(lines)
+        return None, None, "held: the readers differ on clues: " + " / ".join(lines)
+    said = {name: grid.get("preamble") or t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, None, "held: the typed preambles do not agree"
+    return {k: clues[light] for k, light in numbers.items()}, preamble, None
+
+
+def six_sided_squares(grid):
+    """({(x, y): token} in the axes of the puzzle file, {(line, place): (x, y)}) of a grid of hexagons or triangles."""
+    triangles, columns = grid["shape"] == "triangle", grid.get("columns")
+    at, placed = {}, {}
+    for i, (start, tokens) in enumerate(grid["lines"]):
+        for k, token in enumerate(tokens.split()):
+            half = start + 2 * k  # how far along its line, in half squares
+            if (half - i) % 2:
+                raise ValueError(f"line {i} is not half a square along from the one before it")
+            # Lines of corners are three half squares apart, and run across the axis that rows of hexagons run along.
+            x, y = ((3 * i - half) // 2, half) if triangles else ((half - i) // 2, i)
+            if columns:
+                x, y = y, x
+            if token != "_":
+                at[x, y], placed[i, k] = token, (x, y)
+    if triangles:
+        at |= {(x + dx, y + dy): "." for x, y in at for dx, dy in number_rings.SIX}
+    left, top = (min(c[i] for c in at) for i in (0, 1))
+    if triangles:
+        left -= (left - top) % 3  # keeps the corners where x - y is a multiple of three
+    return ({(x - left, y - top): token for (x, y), token in at.items()},
+            {k: (x - left, y - top) for k, (x, y) in placed.items()})
+
+
+def lights_between(clues, squares, numbers, columns):
+    """([entries], None) of clues named by the BETWEEN two numbers their light runs straight from and to, or (None, why
+    it is held). A light is across where it runs rightwards on the page and else down, or whichever its number has
+    free."""
+    entries, fetched = [], []
+    for name, clue in clues.items():
+        lights = []
+        for a, b in (pair.split("-") for pair in name.split(" and ")):
+            if a not in numbers or b not in numbers:
+                return None, f"held: the grid has no number {b if a in numbers else a}, of light {a}-{b}"
+            (x, y), (u, v) = numbers[a], numbers[b]
+            far = max(abs(u - x), abs(v - y), abs(u + v - x - y))
+            step = ((u - x) // (far or 1), (v - y) // (far or 1))
+            cells = [(x + i * step[0], y + i * step[1]) for i in range(far + 1)]
+            if step not in number_rings.SIX or cells[-1] != (u, v):
+                return None, f"held: no straight line of squares runs from {a} to {b}"
+            if off := [at for at in cells if squares.get(at, "#") == "#"]:
+                return None, f"held: there is no white square at {off[0]}, on light {a}-{b}"
+            right = step[0] if columns else 2 * step[0] + step[1]
+            lights.append({"number": int(a), "right": right, "label": f"{a}-{b}", "position": {"x": x, "y": y},
+                           "length": len(cells), "cells": [{"x": x, "y": y} for x, y in cells], "clue": None,
+                           "solution": None})
+        text, count = clue
+        lights[0]["clue"] = {"text": text, **({"enumeration": count} if count else {})}
+        for light in lights[1:]:
+            light["clue"] = {"text": f"See {lights[0]['number']}"}
+        entries += lights
+        fetched += [lights] * (len(lights) > 1)
+    taken = set()
+    for light in sorted(entries, key=lambda e: e["right"] < 0):
+        ways = ("across", "down") if light.pop("right") > 0 else ("down", "across")
+        way = next((way for way in ways if (light["number"], way) not in taken), None)
+        if not way:
+            return None, f"held: more than two lights start at number {light['number']}"
+        taken.add((light["number"], way))
+        light["direction"] = way
+    for lights in fetched:
+        lights[0]["group"] = [f"{e['number']}-{e['direction']}" for e in lights]
+    return sorted(entries, key=lambda e: (e["number"], e["direction"])), None
+
+
+def lights_round(clues, squares, numbers, grid):
+    """([entries], [lights no clue leads to], None) of a grid with a light round each number, or (None, None, why it is
+    held)."""
+    silent = {str(k) for k in grid.get("unclued") or ()}
+    if odd := set(clues) ^ (set(numbers) - silent) | silent - set(numbers):
+        return None, None, f"held: the clues and the numbers in the grid are not the same: {sorted(odd)}"
+    entries, unclued = [], []
+    for k in sorted(numbers, key=int):
+        cells = number_rings.ring(*numbers[k], {"centre": "any"} if grid.get("sevens") else {}, number_rings.SIX)
+        if off := [at for at in cells if at not in squares or squares[at] == "#"]:
+            return None, None, f"held: there is no white square at {off[0]}, beside number {k}"
+        if k in silent:
+            unclued.append({"cells": [{"x": x, "y": y} for x, y in cells]})
+            continue
+        text, count = clues[k]
+        entries.append({"number": int(k), "direction": "across", "position": {"x": cells[0][0], "y": cells[0][1]},
+                        "length": len(cells), "cells": [{"x": x, "y": y} for x, y in cells],
+                        "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
+    return entries, unclued, None
+
+
+def six_sided_puzzle(clues, grid):
+    """(the attributes and entries of a page with a grid of hexagons or triangles, None), or (None, why it is held)."""
+    squares, placed = six_sided_squares(grid)
+    numbers = {token: at for at, token in squares.items() if token.isdigit()}
+    cols, rows = (max(at[i] for at in squares) + 1 for i in (0, 1))
+    board = {"shape": grid["shape"], **({"columns": True} if grid.get("columns") else {})}
+    unclued, straight = [], all(BETWEEN.fullmatch(name) for name in clues)
+    if straight:
+        entries, why = lights_between(clues, squares, numbers, grid.get("columns"))
+    else:
+        entries, unclued, why = lights_round(clues, squares, numbers, grid)
+    if why:
+        return None, why
+    lit = {(c["x"], c["y"]) for e in entries + unclued for c in e["cells"]}
+    unclued += ({"cells": [{"x": x, "y": y}]} for y, x in sorted((y, x) for (x, y), token in squares.items() if token == "." and (x, y) not in lit))
+    bars = {tuple(sorted((at, (at[0] + dx, at[1] + dy)))) for at in (placed[i, k] for i, k in grid.get("thick") or ())
+            for dx, dy in number_rings.SIX if (at[0] + dx, at[1] + dy) in squares}
+    bars |= {tuple(sorted(numbers[str(k)] for k in pair)) for pair in grid.get("cuts") or ()}
+    for e in entries:
+        (first, second), across = e["cells"][:2], e["direction"] == "across"
+        if straight and second == {"x": first["x"] + across, "y": first["y"] + (not across)}:
+            del e["cells"]  # the plain run of its direction, which the file leaves unsaid
+        if (e["label"] if straight else e["number"]) in (grid.get("italic") or ()):
+            e["clue"]["italics"] = [{"at": 0, "length": len(e["clue"]["text"])}]
+    blank = ["".join("." if (x, y) in squares else "o" for x in range(cols)) for y in range(rows)]
+    return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
+            **({} if straight else {"startHidden": {"centre": "any"} if grid.get("sevens") else True}),
+            "board": {**board, **({"bars": [[*a, *b] for a, b in sorted(bars)]} if bars else {})},
+            **({"blank": blank} if any("o" in row for row in blank) else {}),
+            "squareLabels": [[t if (t := squares.get((x, y), "")).isdigit() else "" for x in range(cols)]
+                             for y in range(rows)],
+            "entries": entries, **({"unclued": unclued} if unclued else {})}, None
+
+
+def board_puzzle(typed, readings):
+    """(the attributes and entries of a page whose grid is no rectangle, None), or (None, why it is held). `typed`: its
+    readers' whole answers ({name: {"clues", "labels", "preamble"}}); `readings`: seen_boards'."""
+    if len(readings) < 2 or any(r != readings[0] for r in readings):
+        shape = readings[0].get("shape", "round") if readings else "board"
+        return None, f"held: a {shape} grid, and no two readings of which agree are typed"
+    if len(typed) < 2:
+        return None, "held: one reader alone typed the page"
+    grid = readings[0]
+    clues, preamble, why = board_words(typed, grid)
+    body, why = (None, why) if why else (six_sided_puzzle if "shape" in grid else round_puzzle)(clues, grid)
+    return (None, why) if why else ({**body, **({"preamble": preamble} if preamble else {})}, None)
+
+
+def round_puzzle(clues, grid):
+    """(the attributes and entries of a page with a round grid, None), or (None, why it is held). The segments are
+    numbered clockwise from the top, and a clue is the radius from the segment of its number unless the reading places
+    it."""
+    rings = grid["rings"]
+    cols, rows = rings[0], len(rings)
+    if any(cols % n for n in rings):
+        return None, f"held: rings {rings} do not share the segments of the outer one"
+    wide = [cols // n for n in rings]
     black = {int(y): set(at) for y, at in (grid.get("black") or {}).items()}
     if bad := [(y, n) for y, at in black.items() for n in at if not 1 <= n <= cols or (n - 1) % wide[y]]:
         return None, f"held: no square of ring {bad[0][0]} begins at segment {bad[0][1]}"
     placed = {str(x + 1): [x, 0, "down", rows] for x in range(cols) if x + 1 not in black.get(0, ())}
     placed |= grid.get("lights") or {}
-    if odd := set(numbers) ^ set(placed):
+    if odd := set(clues) ^ set(placed):
         return None, f"held: the clues and the lights of the grid are not the same: {sorted(odd)}"
     entries, labels = [], [[""] * cols for _ in range(rows)]
     for k in sorted(placed, key=int):
@@ -5323,7 +5484,7 @@ def board_puzzle(typed, readings):
         cells = ([{"x": x - x % wide[y + i], "y": y + i} for i in range(length)] if way == "down"
                  else [{"x": (x + i * wide[y]) % cols, "y": y} for i in range(length)])
         plain = all(c == ({"x": x, "y": y + i} if way == "down" else {"x": x + i, "y": y}) for i, c in enumerate(cells))
-        text, count = clues[numbers[k]]
+        text, count = clues[k]
         labels[y][x] = k
         entries.append({"number": int(k), "direction": way, "position": {"x": x, "y": y}, "length": length,
                         **({} if plain else {"cells": cells}),
@@ -5344,16 +5505,11 @@ def board_puzzle(typed, readings):
                 return None, f"held: no square of ring {y} begins at segment {number}"
             marked.append({"x": x, "y": int(y), **({"text": text} if text else {})})
     unclued = [light for y in grid.get("unclued") or () for light in ring_lights(bars[y], y, wide[y], cols, black.get(y, ()))]
-    said = {name: grid.get("preamble") or t["preamble"] for name, t in typed.items() if t.get("preamble")}
-    preamble, _ = preamble_of(None, said)
-    if said and not preamble:
-        return None, "held: the typed preambles do not agree"
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line",
             "board": {"shape": "round", **({"rings": rings} if set(wide) != {1} else {})},
             **({"bars": bars} if grid.get("bars") else {}), "squareLabels": labels, "entries": entries,
             **({"unclued": unclued} if unclued else {}),
-            **({"marked": sorted(marked, key=lambda m: (m["y"], m["x"]))} if marked else {}),
-            **({"preamble": preamble} if preamble else {})}, None
+            **({"marked": sorted(marked, key=lambda m: (m["y"], m["x"]))} if marked else {})}, None
 
 
 def file_lists(args):
@@ -5439,7 +5595,7 @@ def main(argv=None):
                     "pages that list each light's squares (listed_puzzle) or name where it runs (path_puzzle), or "
                     "leave it to a typed grid (grid_puzzle), each reader's .grid, .numbers, .lights and .loose beside it; with --listed")
     ap.add_argument("--boards", type=Path, help="a folder of one folder a reader, each the whole answers "
-                    "(listener-<n>.json) typed off pages with a round grid (board_puzzle); with --listed")
+                    "(listener-<n>.json) typed off pages with a round grid or one of hexagons or triangles (board_puzzle); with --listed")
     ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists or --boards")
     ap.add_argument("--looks", type=Path, help="a folder of one folder a closer look: <id>.txt, only the clues looked at (settled)")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")

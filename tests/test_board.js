@@ -59,6 +59,33 @@ main(async () => {
   placeSquare(diamond, { style }, 0, 0);
   check(/^polygon\(/.test(style.clipPath) && parseFloat(style.left) > 0, "a square is placed and cut to its outline");
 
+  // Seven hexagons, one round the others, the corners of their rectangle not on the page.
+  const flower = (board) => ({ id: "hex-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", board, startHidden: true,
+    blank: ["o..", "...", "..o"], squareLabels: [["", "", ""], ["", "1", ""], ["", "", ""]],
+    entries: [light(1, "across", at(1, 0), 6, [at(1, 0), at(2, 0), at(2, 1), at(1, 2), at(0, 2), at(0, 1)])] });
+  S.P = flower({ shape: "hex", bars: [[1, 1, 2, 1]] });
+  buildModel();
+  const hex = boardOf(S.P), near = (a, b) => Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1]) - 1) < 1e-9;
+  const hub = hex.square(1, 1).at;
+  check(S.P.entries[0].cells.every((c) => near(hex.square(c.x, c.y).at, hub)), "six hexagons stand round one, as near as each other");
+  check(new Set(hex.square(1, 1).sides.t.map((q) => q.map((n) => n.toFixed(6)).join())).size === 6, "a hexagon has six corners");
+  check(hex.width > 3 && hex.width < 3.5 && hex.height < hex.width, "the drawing is as wide as the squares on the page");
+  check(walk(0, 1, RIGHT, RIGHT, RIGHT) === "1,1 2,1 edge", "a row runs right");
+  check(walk(1, 0, IN, IN) === "1,1 0,2", "down goes half a square to the right, then back");
+  const hexLines = boardLines(hex, S.P, hex.has);
+  check((hexLines.match(/M/g) || []).length === 8, "seven outlines and one bar are drawn");
+  S.P = flower({ shape: "hex", columns: true });
+  buildModel();
+  check(walk(1, 0, IN, IN) === "1,1 1,2", "in columns, down goes straight down");
+  check(boardOf(S.P).square(1, 2).at[0] === boardOf(S.P).square(1, 1).at[0], "and so do the squares");
+
+  S.P = { ...flower({ shape: "triangle", columns: true }) };
+  buildModel();
+  const net = boardOf(S.P), corners = net.square(1, 0).sides.t.map((q) => q.map((n) => n.toFixed(6)).join());
+  check(new Set(corners).size === 3 && net.square(1, 1).round, "the squares round a corner are triangles");
+  check(net.square(1, 0).sides.t.some((q) => Math.hypot(q[0] - net.square(1, 1).at[0], q[1] - net.square(1, 1).at[1]) < 1e-9),
+        "and they meet in it");
+
   S.P = { id: "plain-1", dimensions: { rows: 2, cols: 2 }, entries: [light(1, "across", at(0, 0), 2)] };
   check(boardOf(S.P) === null && walk(0, 0, LEFT, RIGHT, RIGHT) === "edge 1,0 edge", "an ordinary grid ends at its edges");
 });

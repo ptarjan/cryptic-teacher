@@ -51,4 +51,14 @@ main(async () => {
     buildModel();
     check(select.walkCells(S.entries[0]).map((c) => `${c.x},${c.y}`).join(" ") === says, "a ring's strip goes clockwise, the middle last");
   }
+  // Six triangles round a number whose own square takes a letter: round, then that one.
+  const six = [[1, 1], [1, 0], [2, 0], [2, 1], [1, 2], [0, 2], [0, 1]].map(([x, y]) => ({ x, y }));
+  S.P = { id: "listener-1", dimensions: { rows: 3, cols: 3 }, lightPaths: "line", startHidden: { centre: "any" },
+    board: { shape: "triangle" }, squareLabels: [["", "", ""], ["", "1", ""], ["", "", ""]],
+    entries: [{ ...light(1, [...six.slice(3), ...six.slice(1, 3), six[0]], "ABCDEFG"), length: 7 }] };
+  buildModel();
+  check(select.walkCells(S.entries[0]).map((c) => `${c.x},${c.y}`).join(" ") === "1,0 2,0 2,1 1,2 0,2 0,1 1,1",
+        "the six round the number, then its own square");
+  S.cur = { x: 1, y: 1, dir: "across" };
+  check(walk(7, () => select.moveInEntry(1)) === "1,0 2,0 2,1 1,2 0,2 0,1 1,1", "typing takes all seven");
 });
