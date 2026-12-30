@@ -1873,7 +1873,8 @@ def numbered_on(numbers, typed, clues):
         return numbers
     last = max(said[0].values())
     named = sorted({n for k, c in clues.items() for lid in labelled(k, c[0]) if (n := int(lid.split("-")[0])) > last})
-    bare = sorted({c[0] for c in rg.light_cells(typed[0]).values()} - set(said[0]))
+    # a run of two squares with no number is left so by the page (two of 348's are), and is no light a label names
+    bare = sorted({c[0] for c in rg.light_cells(typed[0]).values() if len(c) > 2} - set(said[0]))
     if not named or named != [*range(last + 1, last + 1 + len(bare))] or bare[0] < max(said[0]):
         return numbers
     return [{**n, **dict(zip(bare, named, strict=True))} if n else n for n in numbers]
@@ -5140,11 +5141,12 @@ def label_tails(laid, own, clues, cells):
         each = own_counts(head, text, count)
         unlisted = unlisted_tails(head, clues, cells) if head in cells and (each or not count) else None
         ours = {k: ((own.get(k) or {}).get("text") or "", None) for k in unlisted or ()}
-        # our reading set the head's very clue at the label's further light and none at the head ("43 & 44. A favourite
-        # resort" read at 44 alone: Listener 183): the label it lost, no words of that light's own
-        if not ((own.get(head) or {}).get("text") or "").strip():
-            said = held_copies.words(unlabelled(head, text)[0])
-            ours = {k: ("" if held_copies.words(v[0]) == said else v[0], None) for k, v in ours.items()}
+        # our reading set the head's very clue at the label's further light, at the head too or not ("43 & 44. A favourite
+        # resort" read at 44 alone: Listener 183), or a pointer there at another of the label's lights ("See 54" at 55
+        # under "(49, 54, 55)": Listener 348): the label it lost, no words of that light's own
+        said = held_copies.words(unlabelled(head, text)[0])
+        ours = {k: ("" if held_copies.words(v[0]) == said or any(points_at(k, t, ours) for t in ours if t != k) else v[0], None)
+                for k, v in ours.items()}
         if unlisted and each:
             unlisted = None if any(ours[k][0].strip() and not points_at(k, head, ours) for k in unlisted) else unlisted
         elif unlisted and (any(t.strip() and not points_at(k, head, ours) for k, (t, _) in ours.items())

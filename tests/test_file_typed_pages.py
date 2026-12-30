@@ -1137,6 +1137,26 @@ def test_lights_past_the_last_printed_number_take_the_numbers_a_label_names():
     assert typed.numbered_on([printed, {(1, 0): 1}], [rows, rows], clues) == [printed, {(1, 0): 1}]
     past = {(1, 0): 1}  # a light before the last printed number has none: a number was missed
     assert typed.numbered_on([past] * 2, [rows, rows], clues) == [past] * 2
+    # the two rows with no bar between them, as under one square of 348's: runs of two with no number and no clue
+    open_rows = ["bbb", "...", "..."]
+    assert typed.numbered_on([printed] * 2, [open_rows, open_rows], clues) == on
+
+
+def test_our_reading_may_set_a_labels_clue_at_its_further_light_too():
+    # Listener 348: the label "(49), (54), (55)", our reading's clue at 49 and at 54 and "See 54" at 55
+    clue = "Fish and fleas (8 words)."
+    typed_as, cells = {"1-across": (f"(1, 2, 3) {clue}", None)}, {"1-across": 3, "2-across": 3, "3-across": 3}
+
+    def laid(second, third):
+        own = {"1-across": {"text": clue, "group": ["1-across", "2-across"]},
+               "2-across": {"text": second, "group": ["2-across", "3-across"]}, "3-across": {"text": third}}
+        return typed.listener_reading({"clues": own}, typed_as, set(), cells)["clues"]
+    got = laid(clue, "See 2")
+    assert got["1-across"]["text"] == clue and got["1-across"]["group"] == ["1-across", "2-across", "3-across"]
+    assert [got[k]["text"] for k in ("2-across", "3-across")] == ["See 1A.", "See 1A."]
+    # words of a further light's own are another reading of the page: no link
+    for other in (("Cheese.", "See 2"), (clue, "Cheese."), (clue, "See 9")):
+        assert not laid(*other)["1-across"].get("group"), other
 
 
 def test_a_pointer_may_bracket_the_number_it_cites():
