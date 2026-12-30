@@ -390,4 +390,8 @@ STANDS = {
     # it. The keys named are those of master before the edit.
     "d32c59bee59da598": "c0bfad24322faf5e",  # the readKey: laptop_ocr.read_key, warm_first
     "f9d4c529c790c11e": "15a497beefa1ebac",  # file_gale_listener's join_key
+    # A label of a mark alone keeps it (puzzle_integrity.check_paths): asked only of a puzzle with `lightPaths`. So no read or
+    # join changes. The keys named are those the results stand under.
+    "edaf19f2ad6c3faa": "8aa3e3263e50baa9",  # the readKey: laptop_ocr.read_key, warm_first
+    "8fba539a5b56c130": "d06fc725bd12d049",  # file_gale_listener's join_key
 }
