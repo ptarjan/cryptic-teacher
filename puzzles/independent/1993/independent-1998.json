@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 22 answers the paper printed",
+  "printed": {
+   "1-across": "LOOKSUP",
+   "1-down": "LACONIC",
+   "2-down": "OPENANDSHUTCASE",
+   "3-down": "SITE",
+   "4-down": "PIRANHA",
+   "5-across": "SOLICIT",
+   "5-down": "SECULAR",
+   "7-down": "CLOUDCUCKOOLAND",
+   "8-down": "TITRATE",
+   "9-across": "CREATURECOMFORT",
+   "11-across": "ANGLE",
+   "12-across": "EDDA",
+   "14-down": "APHID",
+   "16-across": "RAPTURE",
+   "17-across": "ASHAMED",
+   "17-down": "AMOROUS",
+   "18-down": "DEEPFRY",
+   "19-across": "STICKUP",
+   "24-down": "OGLE",
+   "25-down": "ESAU",
+   "27-across": "SCENERY",
+   "28-across": "THUNDER"
+  },
+  "looked": {
+   "6-down": {
+    "answer": "LAME",
+    "sure": 97,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "CEDILLA",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SUBJECT",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "DERBY",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +88,29 @@
      }
     ]
    },
-   "solution": "LOOKSUP"
+   "solution": "LOOKSUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uses dictionary",
+      "at": 0,
+      "meaning": "finds the meaning or spelling of a word in a reference book"
+     },
+     {
+      "text": "improves",
+      "at": 21,
+      "meaning": "said of business or the weather when it starts getting better"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves read as cause and effect, a better vocabulary; each half separately means the same phrase.",
+     "definitionFit": "A person consulting a reference book does this to a word, and so does a situation that is getting better."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "improves"
+    }
+   }
   },
   {
    "number": 1,
@@ -50,7 +124,58 @@
     "text": "Spartan tossed coin into water in France",
     "enumeration": "7"
    },
-   "solution": "LACONIC"
+   "solution": "LACONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spartan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 20,
+       "note": "into signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "water in France",
+       "at": 25,
+       "gives": "LAC",
+       "note": "lac is the French for lake, a body of water"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tossed",
+         "at": 8,
+         "note": "tossed means thrown about, so the letters land in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coin",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient Greek throws money in a French fountain.",
+     "walkthrough": "Sparta was in the region of Laconia, and its people were famous for using few words, which gave English this adjective.",
+     "definitionFit": "Spartans came from Laconia and were known for their terse speech, so the word describes both the people and their brevity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spartan"
+    }
+   }
   },
   {
    "number": 2,
@@ -78,7 +203,31 @@
      }
     ]
    },
-   "solution": "OPENANDSHUTCASE"
+   "solution": "OPENANDSHUTCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What surgeon will do to patient",
+      "at": 0,
+      "meaning": "a surgeon cuts into the body at the start of an operation and stitches it up at the end, and the patient is the one being treated"
+     },
+     {
+      "text": "it's perfectly clear",
+      "at": 33,
+      "meaning": "said of a legal matter in which there is no room for doubt"
+     }
+    ],
+    "explanation": {
+     "surface": "It is obvious how a surgeon is going to treat someone.",
+     "walkthrough": "The last word is the patient: doctors refer to the people they treat that way. The first two verbs are the start and finish of an operation.",
+     "definitionFit": "A surgeon cuts into and then sews up the person being treated, and a matter with an obvious verdict goes by the same phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 3,
@@ -92,7 +241,43 @@
     "text": "Position sounds as if it makes sense",
     "enumeration": "4"
    },
-   "solution": "SITE"
+   "solution": "SITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SITE",
+     "indicators": [
+      {
+       "text": "sounds as if it makes",
+       "at": 9,
+       "note": "this is about how a word sounds, so it is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sense",
+       "at": 31,
+       "gives": "SIGHT",
+       "note": "sight is one of the five senses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's stance on a matter seems reasonable.",
+     "walkthrough": "'Makes sense' reads as one phrase about being logical; cut it, and the sense is one of the five.",
+     "definitionFit": "Both words name the place where something, such as a building, is located."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sense"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +291,35 @@
     "text": "Fond of eating fish?",
     "enumeration": "7"
    },
-   "solution": "PIRANHA"
+   "solution": "PIRANHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fond of eating fish?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fond of eating fish?",
+       "at": 0,
+       "note": "it looks like a person who enjoys seafood, but 'fond of eating' can describe the fish itself, one with a great appetite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a seafood supper.",
+     "walkthrough": "'Eating fish' looks like a diner's pleasure. Make the fish the one doing the eating and it becomes a ravenous South American species.",
+     "definitionFit": "This South American freshwater species has sharp teeth and a reputation for devouring flesh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +333,41 @@
     "text": "Petition is well within the law",
     "enumeration": "7"
    },
-   "solution": "SOLICIT"
+   "solution": "SOLICIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Petition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "well",
+       "at": 12,
+       "gives": "SO",
+       "note": "both words can open a remark or prompt a reply, as in 'Well, what happened?'"
+      },
+      {
+       "words": "within the law",
+       "at": 17,
+       "gives": "LICIT",
+       "note": "licit means permitted, the opposite of illicit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A formal request breaks no legal rules.",
+     "walkthrough": "'Well within' reads as one phrase meaning comfortably inside; split it, and 'well' is the conversational opener.",
+     "definitionFit": "As a verb, to petition people is to ask them earnestly for something, such as votes or funds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +381,57 @@
     "text": "Profane clause surprisingly supported by right",
     "enumeration": "7"
    },
-   "solution": "SECULAR"
+   "solution": "SECULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "supported by",
+       "at": 28,
+       "note": "in a down answer, what supports something stands underneath it, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "surprisingly",
+         "at": 15,
+         "note": "surprisingly means in an unexpected way, so the letters turn up in an unexpected order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clause",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 41,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blasphemous passage in a document unexpectedly wins the backing of conservatives.",
+     "walkthrough": "'Profane' suggests swearing, but its older meaning is simply 'not sacred', as in 'sacred and profane'.",
+     "definitionFit": "Both words describe things that belong to the world and not to religion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 6,
@@ -147,6 +444,30 @@
    "clue": {
     "text": "Material with silver thread is imperfect",
     "enumeration": "4"
+   },
+   "solution": "LAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material with silver thread",
+      "at": 0,
+      "meaning": "a fabric with metallic threads woven in, spelt with an acute accent on its last letter"
+     },
+     {
+      "text": "imperfect",
+      "at": 31,
+      "meaning": "weak or unsatisfactory, as an excuse may be"
+     }
+    ],
+    "explanation": {
+     "surface": "A cloth with a shiny strand running through it has a flaw.",
+     "walkthrough": "The fabric has an accent and two syllables, but grids ignore accents.",
+     "definitionFit": "One is a glittering fabric used for evening wear; the other describes something defective, such as a feeble excuse or an injured leg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imperfect"
+    }
    }
   },
   {
@@ -171,7 +492,30 @@
      }
     ]
    },
-   "solution": "CLOUDCUCKOOLAND"
+   "solution": "CLOUDCUCKOOLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Setting for Greek play",
+      "at": 0,
+      "meaning": "the city in the sky built in Aristophanes' comedy 'The Birds'"
+     },
+     {
+      "text": "wholly unrealistic",
+      "at": 26,
+      "meaning": "said of ideas or plans that belong to a fantasy world"
+     }
+    ],
+    "explanation": {
+     "surface": "The scenery for an ancient drama fails to convince.",
+     "walkthrough": "The play is 'The Birds' by Aristophanes, in which the birds build a city in the air between gods and men.",
+     "definitionFit": "In 'The Birds' it is the city built in the air, and today it describes hopelessly impractical, fanciful thinking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Setting"
+    }
+   }
   },
   {
    "number": 8,
@@ -185,7 +529,41 @@
     "text": "Perform laboratory experiment to find bird's speed?",
     "enumeration": "7"
    },
-   "solution": "TITRATE"
+   "solution": "TITRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perform laboratory experiment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "bird's",
+       "at": 38,
+       "gives": "TIT",
+       "note": "a tit is a small songbird"
+      },
+      {
+       "words": "speed",
+       "at": 45,
+       "gives": "RATE",
+       "note": "rate means how fast something goes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scientists carry out tests to measure how fast a bird flies.",
+     "definitionFit": "Chemists do this when they add one solution to another drop by drop to measure its concentration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "speed"
+    }
+   }
   },
   {
    "number": 9,
@@ -205,7 +583,42 @@
      }
     ]
    },
-   "solution": "CREATURECOMFORT"
+   "solution": "CREATURECOMFORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something of an indulgence",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "CREATURE",
+       "note": "a creature is any living beast"
+      },
+      {
+       "words": "welfare",
+       "at": 7,
+       "gives": "COMFORT",
+       "note": "comfort is a state of physical well-being"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looking after animals properly is treated as rather a luxury.",
+     "walkthrough": "'Animal welfare' looks like a single cause to campaign for; take its two words separately.",
+     "definitionFit": "Good food, a warm bed and the like are material pleasures with which people treat themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Animal"
+    }
+   }
   },
   {
    "number": 10,
@@ -218,6 +631,40 @@
    "clue": {
     "text": "Close of Arne composition?",
     "enumeration": "4"
+   },
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Close",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composition",
+       "at": 14,
+       "note": "a composition is something put together, so the letters are put together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arne",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final bars of a piece by the composer Arne.",
+     "walkthrough": "Thomas Arne was the 18th-century English composer of 'Rule, Britannia!'. 'Close' looks like the ending of his piece, but it rhymes with 'dose'.",
+     "definitionFit": "Both words describe something only a short distance away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Close"
+    }
    }
   },
   {
@@ -232,7 +679,30 @@
     "text": "Old tribesman's point of view",
     "enumeration": "5"
    },
-   "solution": "ANGLE"
+   "solution": "ANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old tribesman",
+      "at": 0,
+      "meaning": "a member of a Germanic people who settled in Britain after the Romans left"
+     },
+     {
+      "text": "point of view",
+      "at": 16,
+      "meaning": "the particular slant from which a subject or story is approached"
+     }
+    ],
+    "explanation": {
+     "surface": "What a member of an ancient tribe thought about things.",
+     "walkthrough": "The Germanic people meant here settled alongside the Saxons and gave England its name.",
+     "definitionFit": "One sense is a member of the Germanic people who gave England its name; the other is a journalist's slant on a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tribesman"
+    }
+   }
   },
   {
    "number": 12,
@@ -246,7 +716,46 @@
     "text": "English dukes are featured in Icelandic poetry",
     "enumeration": "4"
    },
-   "solution": "EDDA"
+   "solution": "EDDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Icelandic poetry",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "dukes",
+       "at": 8,
+       "gives": "DD",
+       "note": "D is the abbreviation for duke, doubled here for the plural"
+      },
+      {
+       "words": "are",
+       "at": 14,
+       "gives": "A",
+       "note": "an are is a metric unit of 100 square metres, abbreviated to a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noblemen from England turn up in the verse of Iceland.",
+     "walkthrough": "'Are' looks like a plain verb, but it is also a unit of land area, a hundredth of a hectare, and has its own abbreviation.",
+     "definitionFit": "The name belongs to a medieval collection of Old Norse poems about gods and heroes, preserved in Iceland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
+   }
   },
   {
    "number": 13,
@@ -259,6 +768,51 @@
    "clue": {
     "text": "Depression caused by poor housing initially, perhaps",
     "enumeration": "5"
+   },
+   "solution": "SLUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "poor housing",
+       "at": 21,
+       "gives": "SLUM",
+       "note": "a slum is a squalid, run-down place to live"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 34,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "perhaps",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad living conditions may be what first made someone feel so low.",
+     "walkthrough": "'Depression' sounds like a medical condition here, but it is the economic kind. The comma separates two words that belong together.",
+     "definitionFit": "Both words name a severe and lasting fall in economic activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Depression"
+    }
    }
   },
   {
@@ -273,7 +827,48 @@
     "text": "Character seen in commercial break is a pest",
     "enumeration": "5"
    },
-   "solution": "APHID"
+   "solution": "APHID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pest",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 10,
+       "note": "seen in signals that one piece appears inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commercial break",
+       "at": 18,
+       "gives": "AD",
+       "note": "an ad is a commercial, the kind that interrupts a television programme"
+      },
+      {
+       "words": "Character",
+       "at": 0,
+       "gives": "PHI",
+       "note": "phi is a character of the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who appears in television adverts is a nuisance.",
+     "walkthrough": "'Character' looks like a person in an advert, but it is a written one, from the Greek alphabet.",
+     "definitionFit": "Greenfly are an example: small insects that damage garden plants by sucking their sap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Character"
+    }
+   }
   },
   {
    "number": 15,
@@ -286,6 +881,35 @@
    "clue": {
     "text": "Sign at the bottom of the letter",
     "enumeration": "7"
+   },
+   "solution": "CEDILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sign at the bottom of the letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sign at the bottom of the letter",
+       "at": 0,
+       "note": "the letter is one of the alphabet, not one sent by post, and the sign is a mark written beneath it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to put your signature at the end of your correspondence.",
+     "walkthrough": "'Sign' looks like a verb telling you to add your name, but it is a noun: a small mark, as under the c in 'façade'.",
+     "definitionFit": "This is the hook-shaped mark written beneath a c in French or Portuguese to give it an s sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -300,7 +924,58 @@
     "text": "Put out when conveyed in unusual transport",
     "enumeration": "7"
    },
-   "solution": "RAPTURE"
+   "solution": "RAPTURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transport",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "conveyed in",
+       "at": 13,
+       "note": "something conveyed in a vehicle is carried inside it, so one piece is carried within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unusual",
+       "at": 25,
+       "gives": "RARE",
+       "note": "rare means seldom met with"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 4,
+         "note": "out can mean wrong or dislocated, so letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Put",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed at having to travel in an odd vehicle.",
+     "walkthrough": "'Unusual transport' suggests a strange vehicle, but the last word is the emotional kind, as in 'transports of delight'.",
+     "definitionFit": "To be in a transport of joy is to be carried away by ecstasy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transport"
+    }
+   }
   },
   {
    "number": 17,
@@ -314,7 +989,68 @@
     "text": "Humiliated, like bad actor appearing before leaders of Equity deputation",
     "enumeration": "7"
    },
-   "solution": "ASHAMED"
+   "solution": "ASHAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Humiliated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appearing before",
+       "at": 27,
+       "note": "appearing before means coming earlier, so what precedes this phrase is placed in front of what follows it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "like",
+       "at": 12,
+       "gives": "AS",
+       "note": "as and like both introduce a comparison"
+      },
+      {
+       "words": "bad actor",
+       "at": 17,
+       "gives": "HAM",
+       "note": "a ham is an actor who overacts"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leaders of",
+         "at": 44,
+         "note": "leaders are the ones at the front, so only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Equity",
+         "at": 55
+        },
+        {
+         "words": "deputation",
+         "at": 62
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor performer is embarrassed when facing the top people from the actors' union.",
+     "walkthrough": "Equity is the British actors' trade union, which keeps the theatrical story going.",
+     "definitionFit": "Someone who has been humiliated is left feeling embarrassment and disgrace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 17,
@@ -328,7 +1064,65 @@
     "text": "Venereal soldiers gated by medical officer in Australia",
     "enumeration": "7"
    },
-   "solution": "AMOROUS"
+   "solution": "AMOROUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Venereal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in signals that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Australia",
+       "at": 46,
+       "gives": "AUS"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "gated by",
+         "at": 18,
+         "note": "gated means shut in, so one piece is confined within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "medical officer",
+         "at": 27,
+         "gives": "MO",
+         "note": "MO is the abbreviation for medical officer, an army doctor"
+        },
+        {
+         "words": "soldiers",
+         "at": 9,
+         "gives": "OR",
+         "note": "OR stands for other ranks, soldiers who are not officers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops with an embarrassing infection are confined to barracks by an army doctor down under.",
+     "walkthrough": "To 'gate' someone, in British schools and colleges, is to confine them to the premises. 'Venereal' suggests disease, but it comes from Venus, goddess of love.",
+     "definitionFit": "Venereal comes from Venus, goddess of love, and in its broad sense means relating to sexual desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Venereal"
+    }
+   }
   },
   {
    "number": 18,
@@ -348,7 +1142,48 @@
      }
     ]
    },
-   "solution": "DEEPFRY"
+   "solution": "DEEPFRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 23,
+       "note": "what comes from a source has the source before it, so this piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ocean",
+       "at": 28,
+       "gives": "DEEP",
+       "note": "the deep is a poetic name for the sea"
+      },
+      {
+       "words": "small fish",
+       "at": 12,
+       "gives": "FRY",
+       "note": "fry are young or small fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants a recipe for sprats caught at sea.",
+     "walkthrough": "The whole question hangs together, since small fish such as whitebait are often prepared in just this way.",
+     "definitionFit": "This is a method of preparing food by immersing it in very hot oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 19,
@@ -362,7 +1197,48 @@
     "text": "Second credit increase is daylight robbery",
     "enumeration": "7"
    },
-   "solution": "STICKUP"
+   "solution": "STICKUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daylight robbery",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "credit",
+       "at": 7,
+       "gives": "TICK",
+       "note": "tick is informal British English for credit, as in buying something on tick"
+      },
+      {
+       "words": "increase",
+       "at": 14,
+       "gives": "UP",
+       "note": "to up a price or an offer is to raise it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raising the cost of borrowing yet again is a shocking rip-off.",
+     "walkthrough": "In Britain 'daylight robbery' usually means outrageous overcharging, which suits the credit story; here it is meant literally.",
+     "definitionFit": "An armed raid on a bank or shop in opening hours is a theft committed openly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "robbery"
+    }
+   }
   },
   {
    "number": 19,
@@ -375,6 +1251,30 @@
    "clue": {
     "text": "Person worked on by hypnotist's subordinate",
     "enumeration": "7"
+   },
+   "solution": "SUBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person worked on by hypnotist",
+      "at": 0,
+      "meaning": "the one who is put into a trance"
+     },
+     {
+      "text": "subordinate",
+      "at": 32,
+      "meaning": "under the authority or control of another"
+     }
+    ],
+    "explanation": {
+     "surface": "A stage performer's assistant has somebody in a trance.",
+     "walkthrough": "The 's looks possessive, making the assistant the hypnotist's; read it as 'is' and two separate meanings appear.",
+     "definitionFit": "It names the person put into a trance or experimented on, and describes anyone under another's authority."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subordinate"
+    }
    }
   },
   {
@@ -388,6 +1288,48 @@
    "clue": {
     "text": "Trail-blazer, somebody needing external support",
     "enumeration": "7"
+   },
+   "solution": "PIONEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trail-blazer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "needing external",
+       "at": 23,
+       "note": "external means on the outside, so one piece needs another wrapped round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "support",
+       "at": 40,
+       "gives": "PIER",
+       "note": "a pier is a pillar holding up a bridge or arch"
+      },
+      {
+       "words": "somebody",
+       "at": 14,
+       "gives": "ONE",
+       "note": "one can stand for an unspecified person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explorer cannot manage without help from others.",
+     "walkthrough": "'External support' suggests backing from outside; here the first of those words says where the second one goes.",
+     "definitionFit": "Someone who opens up new territory or a new field is the first to go there, leading the way for others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -401,6 +1343,58 @@
    "clue": {
     "text": "Word comes to ring hospital after a time",
     "enumeration": "4"
+   },
+   "solution": "OATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 28,
+       "note": "after means following, so one piece comes later than others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ring",
+       "at": 14,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      },
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      },
+      {
+       "words": "time",
+       "at": 36,
+       "gives": "T"
+      },
+      {
+       "words": "hospital",
+       "at": 19,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A message arrives telling someone to phone the hospital in a while.",
+     "walkthrough": "'Ring hospital' looks like making a phone call; separate the two words and the ring is a shape.",
+     "definitionFit": "To give your word is to make a solemn promise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -414,6 +1408,31 @@
    "clue": {
     "text": "Race encountered in China, it's said",
     "enumeration": "5"
+   },
+   "solution": "DERBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Race",
+      "at": 0,
+      "meaning": "a famous horse race for three-year-olds, run at Epsom in England"
+     },
+     {
+      "text": "encountered in China, it's said",
+      "at": 5,
+      "meaning": "said aloud, the country's name could equally be crockery, and this is a well-known English make of porcelain"
+     }
+    ],
+    "explanation": {
+     "surface": "Rumour has it that a certain people can be met in the Far East.",
+     "walkthrough": "The capital letter points to the country, but 'it's said' invites you to hear the word, not see it: fine porcelain is meant. Royal Crown is the full name's opening.",
+     "definitionFit": "It is the Epsom horse race, and also the porcelain made in the English city of that name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
    }
   },
   {
@@ -427,6 +1446,47 @@
    "clue": {
     "text": "Corporate symbol, see, leading to success",
     "enumeration": "4"
+   },
+   "solution": "LOGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Corporate symbol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading to",
+       "at": 23,
+       "note": "if one thing leads to another it comes first, so the pieces stand in that order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "see",
+       "at": 18,
+       "gives": "LO",
+       "note": "lo is an old word telling people to look, as in 'lo and behold'"
+      },
+      {
+       "words": "success",
+       "at": 34,
+       "gives": "GO",
+       "note": "to make a go of something is to make it succeed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A company's emblem is what brings it prosperity.",
+     "definitionFit": "Businesses use such a design, like Apple's apple, as their recognisable badge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -441,7 +1501,56 @@
     "text": "Stare impertinently round with endless enjoyment",
     "enumeration": "4"
    },
-   "solution": "OGLE"
+   "solution": "OGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stare impertinently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "round",
+       "at": 20,
+       "gives": "O",
+       "note": "the letter O is round in shape"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 31,
+         "note": "endless means lacking an end, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enjoyment",
+         "at": 39,
+         "gives": "GLEE",
+         "note": "glee is great delight"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gazes rudely about, taking limitless pleasure in it.",
+     "walkthrough": "'Round' looks like part of the staring, 'all about', but it is a shape.",
+     "definitionFit": "Both mean to look at someone in an openly lecherous way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 25,
@@ -455,7 +1564,42 @@
     "text": "Biblical cultivator takes cutting from vine — Sauvignon?",
     "enumeration": "4"
    },
-   "solution": "ESAU"
+   "solution": "ESAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical cultivator",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "takes cutting from",
+       "at": 20,
+       "note": "a cutting is a piece snipped out of something larger, so a run of letters is snipped out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vine — Sauvignon",
+       "at": 39,
+       "gives": "ESAU",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener from Scripture propagates a grape plant.",
+     "walkthrough": "'Takes' belongs with 'cutting from', since the definition is the person alone. Genesis calls him a hunter and 'a man of the field', so 'cultivator' is a loose description.",
+     "definitionFit": "Jacob's elder twin in Genesis is called 'a man of the field', which the setter stretches to a grower of crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
+   }
   },
   {
    "number": 26,
@@ -478,6 +1622,47 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ORANGEFREESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "SA province",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Protestant",
+       "at": 0,
+       "gives": "ORANGE",
+       "note": "the adjective for the Protestant order in Northern Ireland named after King William III"
+      },
+      {
+       "words": "rescues",
+       "at": 11,
+       "gives": "FREES",
+       "note": "frees means sets at liberty"
+      },
+      {
+       "words": "art gallery",
+       "at": 19,
+       "gives": "TATE",
+       "note": "the Tate is a gallery of art in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchgoer saves a museum of paintings somewhere in South Africa.",
+     "walkthrough": "SA is South Africa. The puzzle dates from 1993, when the province still had its old name; the last word of that name has since been joined by none of the others.",
+     "definitionFit": "This was a province of South Africa, around Bloemfontein, until it was renamed in the 1990s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Protestant"
+    }
    }
   },
   {
@@ -492,7 +1677,31 @@
     "text": "Flats with a picturesque outlook",
     "enumeration": "7"
    },
-   "solution": "SCENERY"
+   "solution": "SCENERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flats",
+      "at": 0,
+      "meaning": "in a theatre, flats are upright painted panels forming part of the stage set"
+     },
+     {
+      "text": "a picturesque outlook",
+      "at": 11,
+      "meaning": "a beautiful view of the countryside"
+     }
+    ],
+    "explanation": {
+     "surface": "Apartments for sale that have a lovely view.",
+     "walkthrough": "'Flats' wants to be British apartments, as in an estate agent's advert, but these ones stand on a stage.",
+     "definitionFit": "Painted panels make up a stage set, and an attractive landscape is what a fine view offers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flats"
+    }
+   }
   },
   {
    "number": 28,
@@ -506,7 +1715,41 @@
     "text": "Weather feature found by Swiss lake, the Germans say",
     "enumeration": "7"
    },
-   "solution": "THUNDER"
+   "solution": "THUNDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weather feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Swiss lake",
+       "at": 25,
+       "gives": "THUN",
+       "note": "Lake Thun lies in the Bernese Oberland in Switzerland"
+      },
+      {
+       "words": "the Germans say",
+       "at": 37,
+       "gives": "DER",
+       "note": "der is a German word for 'the', so it is what Germans say for that word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Germans report some kind of climatic phenomenon beside a lake in Switzerland.",
+     "walkthrough": "'The Germans say' looks like people giving a report; read it as 'the', as Germans would say it.",
+     "definitionFit": "It is the rumbling noise that accompanies lightning in a storm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
+   }
   }
  ]
 }
