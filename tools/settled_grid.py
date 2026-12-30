@@ -37,6 +37,18 @@ def total(count):
     return sum(map(int, re.findall(r"\d+", count or "")))
 
 
+#: A count the paper prints with a note on its words, "(11, three words)", "(9, hyphen)": typed_clues leaves it in the
+#: clue's words, and its one figure is still the printed length of the light.
+NOTED = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:(?:one|two|three|four|five|six)\s+words|hyphen(?:ed)?)\s*\)$")
+
+
+def printed_total(clue):
+    """The squares a typed clue (text, count) prints, 0 where it prints none."""
+    text, count = clue
+    noted = not count and NOTED.search(text or "")
+    return int(noted[1]) if noted else total(count)
+
+
 def sides(rows):
     """{(row, col, "r" or "b"): whether a bar is there} of every inner side, and the blocks."""
     out = {}
@@ -76,9 +88,9 @@ def by_counts(lights, lists):
     for clues in lists:
         if bare := sorted(set(lights) - set(clues)):
             return f"no clue is typed for its lights {bare[:6]}"
-        if short := sorted(k for k, (_, count) in clues.items() if not total(count)):
+        if short := sorted(k for k, clue in clues.items() if not printed_total(clue)):
             return f"{short[:6]} print no count to hold it by"
-        if wrong := sorted(k for k, (_, count) in clues.items() if total(count) != len(lights[k])):
+        if wrong := sorted(k for k, clue in clues.items() if printed_total(clue) != len(lights[k])):
             return f"the count does not fill the light in {wrong[:6]}"
     return None
 
