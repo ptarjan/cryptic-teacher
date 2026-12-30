@@ -557,9 +557,21 @@ def labelled(label):
     return file_typed_pages.label_clues(puzzle, {"1-across": label}) or paths(puzzle)
 
 
-check("a label that is the clue's number and its letter passes", labelled("1B") == [] and labelled("1B, 7D") == [])
+check("a label of the clue's number and what is printed about it passes",
+      all(labelled(label) == [] for label in ("1B", "1B, 7D", "B1", "1-7", "1 back", "1 (R)")))
 check("another number, or the number alone, is flagged",
-      all("label without lightPaths" in str(labelled(label)) for label in ("2B", "12B", "1")))
+      all("label without lightPaths" in str(labelled(label)) for label in ("2B", "12B", "1", "7-1", "B2")))
+MAP = {"top": {"labels": ["A", "B", "C"]}, "left": {"labels": ["1", "2", "3"]}}
+
+
+def referred(label, **keys):
+    return paths({**BOXED, "marked": [], "entries": [{**BOXED["entries"][0], "label": label}], **keys})
+
+
+check("on a grid named along its edges a label may name the light's first square, either name first",
+      all(referred(label, edgeLabels=MAP) == [] for label in ("A1", "1A", "A1-C1")))
+check("but no other square, and none without the edges' names", all("label without lightPaths" in str(why) for why in (
+    referred("B2", edgeLabels=MAP), referred("D4", edgeLabels=MAP), referred("A2"))))
 check("a label for no light holds the page", "9-down" in file_typed_pages.label_clues(BOXED, {"9-down": "9U"}))
 two = [["o.", ".."]] * 2
 check("two agreeing readings give the shape, one or two that differ hold the page",
@@ -814,6 +826,10 @@ check("a light in two groups is flagged", "4-across is listed 2 times" in str(gr
     [*GROUPS[:2], {"heading": "DOWN", "lights": ["1-down", "2-down", "4-across"]}])[0]))
 check("a group's light the puzzle lacks is flagged", "9-down is no light" in str(group_faults(
     [*GROUPS, {"heading": "MORE", "lights": ["9-down"]}])[0]))
-check("a group with no heading is refused", group_faults([*GROUPS[:2], {"lights": ["1-down", "2-down"]}])[1] != [])
+check("a group with no heading is refused after another",
+      "group 3 has no heading" in str(group_faults([*GROUPS[:2], {"lights": ["1-down", "2-down"]}])[0]))
+check("clues before any heading, or on a page with none, are a first group without one", all(
+    group_faults(printed) == ([], []) for printed in (
+        [{"lights": GROUPS[0]["lights"]}, *GROUPS[1:]], [{"lights": ["2-down", *LIGHTS[:4]]}])))
 
 sys.exit(1 if fails else 0)

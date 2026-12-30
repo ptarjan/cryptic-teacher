@@ -533,13 +533,13 @@
    }
   },
   "clueGroups": {
-   "description": "The headings a page prints over its clues where they are not a plain Across and Down (\"THEMATIC ACROSS\", \"ROTATION 1\"), in the page's order: each with the lights whose clues stand under it, in order. Every light of the puzzle is in one group, once (tools/puzzle_integrity.py check_clue_groups). The app and its print view list the clues this way.",
+   "description": "The headings a page prints over its clues where they are not a plain Across and Down (\"THEMATIC ACROSS\", \"ROTATION 1\"), in the page's order: each with the lights whose clues stand under it, in order. Clues the page prints before any heading are a first group with no `heading`; that group alone is a page with no headings whose clues stand in another order than by number. Every light of the puzzle is in one group, once (tools/puzzle_integrity.py check_clue_groups). The app and its print view list the clues this way.",
    "type": "array",
-   "minItems": 2,
+   "minItems": 1,
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["heading", "lights"],
+    "required": ["lights"],
     "properties": {
      "heading": {
       "type": "string",
@@ -555,6 +555,10 @@
      }
     }
    }
+  },
+  "runningClues": {
+   "description": "The page prints its clues one after another as one text, prose or verse, and not as a list a clue a line. Their order is `clueGroups`', or by number, or `offGrid`'s; where the lines of verse end is each clue's `breaks`. A text that does not say where one clue ends and the next begins is one `noAnswer` line of a `looseClues` puzzle. The app and its print view set the clues so.",
+   "const": true
   },
   "dotted": {
    "description": "A dotted line the paper prints across the grid to divide its areas, in the form of `bars`: a string per row, a character per cell, \"r\" for the line on the cell's right, \"b\" for it below, \"+\" for both, \".\" for neither. It parts no lights, so it is never in `bars`: an edge is one or the other, and lies between two white squares (tools/puzzle_integrity.py dotted_faults). The app and its print view draw it.",
@@ -669,6 +673,37 @@
      "properties": {
       "labels": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
       "caption": {"type": "string", "pattern": "^\\S(.{0,18}\\S)?$"}
+     }
+    }
+   }
+  },
+  "figures": {
+   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table) or a jigsaw `piece`. `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, which nothing checks (tools/puzzle_integrity.py figure_faults).",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["kind", "rows"],
+    "properties": {
+     "kind": {"enum": ["code", "piece"]},
+     "name": {"description": "The title or number printed by it.", "type": "string", "pattern": "^\\S(.{0,58}\\S)?$"},
+     "edges": {
+      "description": "`code` only: what is printed along its sides, a string a column (top, bottom) or a row (left, right).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+       "top": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+       "right": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+       "bottom": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}},
+       "left": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}}
+      }
+     },
+     "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^\\S{0,3}$"}}
      }
     }
    }
@@ -1072,7 +1107,7 @@
      "const": true
     },
     "label": {
-     "description": "A `lightPaths` or `numberedParts` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction. On any other light, its number with what its clue prints after it (`22B`, `36B, 51B`: puzzle_integrity.own_label).",
+     "description": "A `lightPaths` or `numberedParts` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction. On any other light, its number with what its clue prints about it (`22B`, `B22`, `36B, 51B`, `3-7`, `12 back`), or, on a grid with `edgeLabels`, the name of its first square by them (`B3`: puzzle_integrity.own_label).",
      "type": "string",
      "minLength": 1
     },
@@ -1294,6 +1329,15 @@
         "minimum": 1
        }
       }
+     }
+    },
+    "breaks": {
+     "description": "Where the page ends a line of a clue set as verse, in order, in code points of `text`: at a space, or at the words' end, where the next clue starts a new line. The same place twice is an empty line after it.",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "integer",
+      "minimum": 1
      }
     },
     "asPrinted": {

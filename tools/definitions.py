@@ -763,6 +763,9 @@ def set_clue_text(holder, text, label=""):
     clue.pop("italics", None)
     if italics:
         clue["italics"] = italics
+    import enumeration  # lazy, as dashes is
+    if breaks := enumeration.moved_breaks(clue.pop("breaks", ()), old, text):
+        clue["breaks"] = breaks
     if placed is not None:
         ann["definitions"] = placed
     for s, at in carried:

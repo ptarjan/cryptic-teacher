@@ -24,6 +24,7 @@ import { refreshAll } from "./open.js";
                                           { timing: {}, clearedAt: now, updated: now }));
       forEachCell((c) => { c.letter = ""; c.wrong = false; c.revealed = false; });
       S.entries.forEach((e) => { if (e.offGrid) { e.typed = ""; e.revealed = false; } });
+      S.figureLetters = {};
       applyPrinted();
       S.timing = {};
       // The wheel is dealt once per clue per attempt, so a fresh attempt deals again.

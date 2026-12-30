@@ -12,12 +12,15 @@ import { blockPieces } from "./pieces.js";
   //
   // `edges` puts data-edge="start"/"end" on the pieces at the two ends of a mark, for a caller that marks one range
   // up in several pieces (pickableClueHTML): they paint as one band, and only its ends are rounded.
-  export function markUp(text, marks, italics, edges) {
+  //
+  // `breaks` are where a clue set as verse ends its lines: a line break stands there in place of the space.
+  export function markUp(text, marks, italics, edges, breaks = []) {
     // Curled whole, before it is cut, so each quote is read in context.
     text = CTQuotes.curl(text);
     const cuts = [0, text.length];
     marks.forEach((m) => cuts.push(m.i, m.i + m.len));
     italics.forEach((r) => cuts.push(r.at, r.at + r.length));
+    cuts.push(...breaks);
     const pts = cuts.filter((p, i) => p >= 0 && p <= text.length && cuts.indexOf(p) === i)
                     .sort((a, b) => a - b);
     let out = "";
@@ -25,7 +28,8 @@ import { blockPieces } from "./pieces.js";
       const a = pts[s];
       const covers = (i, len) => i <= a && a < i + len;
       const m = marks.filter((k) => covers(k.i, k.len))[0];
-      let piece = esc(text.slice(a, pts[s + 1]));
+      const ends = "<br>".repeat(breaks.filter((b) => b === a).length);
+      let piece = ends + esc(text.slice(ends ? a + 1 : a, pts[s + 1]));
       if (italics.filter((r) => covers(r.at, r.length)).length) piece = "<i>" + piece + "</i>";
       // A mark cut short by its slice does not end here: the rest is in the next slice.
       const edge = m && edges
@@ -43,6 +47,8 @@ import { blockPieces } from "./pieces.js";
     const at = cpToIdx(clueText(e), r.at);
     return { at, length: cpToIdx(clueText(e), r.at + r.length) - at };
   });
+  // The line ends of a clue set as verse, as string indexes.
+  export const breaksOf = (e) => (e.clue.breaks || []).map((b) => cpToIdx(clueText(e), b));
   // The clue's words, without its enumeration; "" where the paper printed none.
   export function clueText(e) { return e.clue.text || ""; }
   // The enumeration as the paper prints it, " (5,4)", then the note on a clue whose lost words we rebuilt from the
@@ -53,7 +59,7 @@ import { blockPieces } from "./pieces.js";
     ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
-  export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e)) + enumHTML(e);
+  export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e), false, breaksOf(e)) + enumHTML(e);
 
   // Where a fragment sits in the clue. The first substring match is wrong two ways: it can fall mid-word (the
   // indicator 'in' inside "Concluding"), or on words another fragment already holds. So each fragment takes the

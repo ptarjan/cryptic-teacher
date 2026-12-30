@@ -7,6 +7,7 @@ import { entryId, fitsGrid, gridPrint, savedSquare } from "./entry.js";
 import { syncPushSoon } from "./sync.js";
 import { applyPrinted, forEachCell } from "./model.js";
 import { gridDone } from "./check.js";
+import { figureKeys } from "./figures.js";
 
   // store.set clears the cache for this tab's writes; another tab of the site writes the same localStorage, and
   // only the storage event says so. key is null when a tab cleared the whole store.
@@ -62,6 +63,8 @@ import { gridDone } from "./check.js";
     // An off-grid clue's letters are held under its entry id, the whole answer in one value.
     const offIds = S.entries.filter((e) => e.offGrid).map(entryId);
     S.entries.forEach((e) => { if (e.offGrid && e.typed) letters[entryId(e)] = e.typed + (e.revealed ? "!" : ""); });
+    const figureIds = figureKeys();
+    figureIds.forEach((k) => { if (S.figureLetters[k]) letters[k] = S.figureLetters[k]; });
     // When each square last changed, re-stamped only where something moved. A stamp with no letter is how a
     // deletion gets to the other device: without it the merge cannot tell a cleared square from one never filled,
     // and would put the letter back.
@@ -70,7 +73,7 @@ import { gridDone } from "./check.js";
       const k = c.x + "," + c.y;
       if (JSON.stringify(letters[k]) !== JSON.stringify(was[k])) letterAt[k] = now;
     });
-    offIds.forEach((k) => { if (letters[k] !== was[k]) letterAt[k] = now; });
+    offIds.concat(figureIds).forEach((k) => { if (letters[k] !== was[k]) letterAt[k] = now; });
     // `updated` lets two devices be merged (sync/merge.js). It is written even with sync off, so turning sync on
     // later does not treat this work as undated. Every change a solver makes is saved, so the gaps between saves
     // add up to the time spent.
@@ -113,6 +116,8 @@ import { gridDone } from "./check.js";
         if (v) { const { l, r } = savedSquare(v); c.letter = l; c.revealed = !!r; }
       });
     }
+    S.figureLetters = {};
+    figureKeys().forEach((k) => { S.figureLetters[k] = (s && s.letters && s.letters[k]) || ""; });
     S.entries.forEach((e) => {
       if (!e.offGrid) return;
       const v = (s && s.letters && s.letters[entryId(e)]) || "";
