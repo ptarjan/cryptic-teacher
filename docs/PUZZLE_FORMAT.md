@@ -91,6 +91,12 @@ It needs the `replacedWord` grant. A fill gives only `answer` and `from`, and `t
 goes; where one answer fits none of the lights, or two, no `at` is written. The walkthrough tells the solver where the
 answer goes and whose stands here. Its tag is `altered`.
 
+An answer altered twice (Listener 3848: RIMU, anagrammed, then a letter fitted into the corner of a square) states the words
+between in its fill, in order: `{"answer": "M/U/DI/R", "from": "RIMU", "via": ["MUIR"]}`, filed as `steps` whose `gives` are
+those words. Each step must be one the preamble states: in its words for that op (`apply_solution.STEP_WORDS`), a misprint
+being one letter changed, or, for a letter in the corner of a square, by the `fullSquares` grant and the answer's own cut.
+The walkthrough shows each step and its word. `--check-only` runs every check of the write, the write gate's too.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

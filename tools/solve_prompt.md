@@ -6,11 +6,11 @@ Solve cold, then annotate this turn.
 
     python3 tools/solve_packet.py <number>
 
-Run only if your task lacks its output: the preamble, each clue with its length, and a crossing map, your only
-proof of a wrong answer. A puzzle with no grid yet gets its own packet: follow its
+Run only if your task lacks its output. Its crossing map is your only
+proof of a wrong answer. With no grid yet, follow its
 fill shape instead of entry ids.
 
-A grid search runs only as `python3 tools/reconstruct_grid.py --lights … [--words …]`;
+A grid search runs only as `python3 tools/reconstruct_grid.py --lights … [--words …]`, or as a tool the packet names;
 no search script of your own or multiprocessing.
 
 ## Output
@@ -27,7 +27,7 @@ entry, wherever it stands.
 
 Where the preamble alters an answer before entry, `answer` is as entered, the grid's
 length, and `from` as clued:
-`{"answer": "FORCES", "from": "FORCEPS"}`.
+`{"answer": "FORCES", "from": "FORCEPS"}`. Altered twice: also `"via": ["<word between>"]`.
 
 A printed answer misread off a scan, or the blog's mistyped: give the right one, plus
 `"answerTypo": ["DOPE", "<evidence, 40+ characters>"]`. A crossed misread too big to prove

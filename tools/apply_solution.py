@@ -1639,6 +1639,86 @@ def unsolved_lights(puzzle, raw, squares=()):
     return given, problems
 
 
+#: What a preamble says of the answers for each op a stated step may be (altered): its own words, printed or reported.
+#: An `insertion` in a square that takes several letters goes by the `fullSquares` grant instead.
+STEP_WORDS = {op: re.compile(rf"(?i)\b(?:{words})") for op, words in {
+    "anagram": r"anagram|jumbl|re-?arrang|scrambl|shuffl|permut",
+    "substitution": r"misprint|substitut|(?:letters?|one) (?:is |are |to be |must be )?(?:changed|altered|replaced)|(?:chang|alter|replac)\w* (?:of )?(?:a|one|each|any|the)\b[\w ]{0,20}\bletter",
+    "reversal": r"revers|backward",
+    "move": r"mov(?:e|es|ed|ing)\b|cycl|transpos",
+    "deletion": r"omit|omission|remov|delet|drop|discard|los(?:e|es|ing|t)\b",
+    "insertion": r"insert|extra letter|\badd(?:s|ed|ing)? (?:a|an|one|the)\b[\w ]{0,20}\bletter|letters? (?:is |are |to be |must be )?added",
+}.items()}
+
+
+def step_stated(puzzle, op, before, after, split):
+    """Whether the preamble has an answer altered by `op` as a step of several: in its words (STEP_WORDS), a misprint being
+    one letter changed, or, for an `insertion`, by its grant that a square takes several letters, where the answer's
+    cut `split` ends the step with the new letters beside another in one square."""
+    if op == "insertion" and full_squares.granted(puzzle) and split:
+        parts = split.split("/")
+        if after == "".join(parts) and any(len(p) > 1 and before == "".join([*parts[:i], p[:a] + p[b:], *parts[i + 1:]])
+                                           for i, p in enumerate(parts) for a in range(len(p)) for b in range(a + 1, len(p) + 1)
+                                           if b - a < len(p)):
+            return True
+    if op == "substitution" and sum(a != b for a, b in zip(before, after)) != 1:
+        return False
+    return op in STEP_WORDS and bool(STEP_WORDS[op].search(preamble_grants.stated(puzzle)))
+
+
+def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None):
+    """(the `alteration` that turns the answer `frm` into `entered`, None), or (None, why none does). One step where the
+    fill says no more. `via`, the words it passes on the way (RIMU, "via": ["MUIR"], MUDIR), makes a step to each in
+    turn, and each has to be one the preamble states (step_stated): a chain of any ops joins any two words."""
+    import genius_puzzles   # both import this module
+    import puzzle_integrity
+    builds = definitions.wordplay_builds_entry(puzzle, eid)
+    ops, allowed = puzzle_integrity.alteration_ops(puzzle), puzzle_integrity.fill_ops(puzzle, eid)
+    if via:
+        steps, before = [], frm
+        for after in (*via, entered):
+            fits = [op for op in ("reversal", "move", "anagram", "deletion", "insertion", "substitution")
+                    if after and op in allowed and ops[op](before, after)]
+            if not fits:
+                return None, f"{eid}: no one alteration turns {before} into {after or 'nothing'}, a step of its \"via\""
+            op = next((op for op in fits if step_stated(puzzle, op, before, after, split)), None)
+            if not op:
+                return None, (f"{eid}: {before} to {after} is a step of its \"via\" ({' or '.join(fits)}) that the preamble does "
+                              f"not state for an answer")
+            steps.append({"op": op, "gives": after})
+            before = after
+        steps[-1].pop("gives")
+    else:
+        steps = moved or genius_puzzles.steps_for(
+            frm, entered, allowed, replace=builds or preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, eid),
+            whole=puzzle_integrity.replaces_word(puzzle, eid), ops=ops)
+    if not steps:
+        return None, (f"{eid}: no alteration turns {frm} into {entered}. If the preamble alters it twice, give the words "
+                      f'between in order, "via": ["..."]')
+    return {"from": frm, "steps": steps, **({"builds": "entered"} if builds else {})}, None
+
+
+def fill_alterations(puzzle, raw, fill, froms, left_out=()):
+    """({entry id: its `alteration`}, problems) of a whole fill: every light whose answer `froms` differs from what `fill`
+    enters there, but those it leaves blank."""
+    import puzzle_integrity
+    vias = {eid: [as_held(puzzle, w) for w in ([v["via"]] if isinstance(v["via"], str) else v["via"])]
+            for eid, v in raw.items() if isinstance(v, dict) and v.get("via")}
+    problems = [f"{eid}: \"via\" is the words between \"from\" and the answer entered, and it gives no \"from\""
+                for eid in vias if eid not in froms]
+    words = {eid: as_held(puzzle, word) for eid, word in fill.items() if word}
+    moved, out = puzzle_integrity.moved_steps(puzzle, words, froms) if froms else {}, {}
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        if eid in left_out or not froms.get(eid) or not words.get(eid) or froms[eid] == words[eid]:
+            continue
+        split = with_split(puzzle, entry, fill[eid]).get("split") if full_squares.KEY in puzzle else None
+        out[eid], why = altered(puzzle, eid, froms[eid], words[eid], vias.get(eid), split, moved.get(eid))
+        if why:
+            problems.append(why)
+    return out, problems
+
+
 def split_fill(fill):
     """(entry id -> answer, entry id -> definition) from a fill whose values are
     {"answer": ..., "definition": ...}. A bare answer string has no definition,
@@ -1680,16 +1760,10 @@ def promote_clues_only(record, fill):
             frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
             entered = held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
             if frm and frm != entered:
-                # Imported here: puzzle_integrity imports this module.
-                import genius_puzzles
-                import puzzle_integrity
-                builds = definitions.wordplay_builds_entry(puzzle, entry_id(e))
-                steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle, entry_id(e)),
-                                                 replace=builds, ops=puzzle_integrity.alteration_ops(puzzle))
-                if not steps:
-                    return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
-                e["alteration"] = {"from": frm, "steps": steps,
-                                   **({"builds": "entered"} if definitions.wordplay_builds_entry(puzzle, entry_id(e)) else {})}
+                e["alteration"], why = altered(puzzle, entry_id(e), frm, entered,
+                                               [held_letters(record, w, normalise) for w in v.get("via") or []])
+                if why:
+                    return None, None, [why]
     # A linked light answers with its own share, however the fill gave it.
     leading = {entry_id(e) for e in puzzle["entries"] if e.get("group")}
     for eid, letters in parts.items():
@@ -1714,9 +1788,7 @@ def promote_jigsaw(record, fill):
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems
-    # Imported here: both import this module.
-    import genius_puzzles
-    import puzzle_integrity
+    import puzzle_integrity     # it imports this module
     by_id = {}
     split = Counter(n for n, _ in parts.values())
     see = {entry_id(e) for e in puzzle["entries"] if (e["clue"].get("text") or "").startswith("See ")}
@@ -1742,11 +1814,10 @@ def promote_jigsaw(record, fill):
         frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
         if frm:
             entered = held_letters(record, v["answer"], normalise)
-            steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle, entry_id(e)),
-                                             ops=puzzle_integrity.alteration_ops(puzzle))
-            if not steps:
-                return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
-            e["alteration"] = {"from": frm, "steps": steps}
+            e["alteration"], why = altered(puzzle, entry_id(e), frm, entered,
+                                           [held_letters(record, w, normalise) for w in v.get("via") or []])
+            if why:
+                return None, None, [why]
     return puzzle, by_id, []
 
 
@@ -1901,7 +1972,7 @@ def main():
     ap.add_argument("--model", default="unknown", help="which model produced the fill")
     ap.add_argument("--effort", default="", help="the effort it ran at (A/B arm, tools/ab_report.py)")
     ap.add_argument("--check-only", action="store_true",
-                    help="report and exit without touching the puzzle file")
+                    help="run every check a write runs, the write gate's too, and leave the puzzle file as it is")
     ap.add_argument("--no-reindex", action="store_true",
                     help="leave puzzles/index.json for the caller to rebuild")
     ap.add_argument("--view", action="store_true",
@@ -1998,7 +2069,8 @@ def main():
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notSound": unsounded, "notCut": uncut},
         claims=claims, aside=aside, unsolved=unsolved)
-    rest = unlaid + unproved + ill + rest
+    alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
+    rest = unlaid + unproved + ill + rest + unmade
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")
@@ -2041,9 +2113,7 @@ def main():
     if deferred:
         print(f"{UNREAD_NOTE} {', '.join(deferred)} (no definition given; the preamble no one has read may supply it)")
     print(render_grid(puzzle, cells))
-    if args.check_only:
-        return
-    if args.view and mid:
+    if args.view and mid and not args.check_only:
         # Filing a blank light settles it for the rest of the run, so the run says so itself.
         print(f"nothing written yet: mend the definition of {', '.join(mid)} and rerun, or rerun with "
               f"--no-reindex in place of --view to leave it blank, then run "
@@ -2054,6 +2124,8 @@ def main():
     printed = len(kept)
     if printed == len(puzzle["entries"]):
         # Nothing to solve: the paper printed every answer.
+        if args.check_only:
+            return
         raise SystemExit(f"{args.number} already has published solutions — refusing to overwrite")
 
     for eid in aside:
@@ -2065,9 +2137,6 @@ def main():
                  and "model" not in provenance.solution_detail(puzzle) else [])
     posted = provenance.solution_detail(puzzle).get("date") if "blog" in provenance.solution_detail(puzzle) else None
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
-    if froms:
-        import puzzle_integrity
-        moved = puzzle_integrity.moved_steps(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items() if word}, froms)
     for entry in puzzle["entries"]:
         if entry_id(entry) in aside:
             if entry_id(entry) not in stored:   # else an earlier fill's hint or note stands
@@ -2102,20 +2171,8 @@ def main():
             if split:
                 entry["split"] = split
         entry["solution"] = new
-        frm = froms.get(entry_id(entry))
-        if frm and frm != new:
-            import genius_puzzles
-            import puzzle_integrity
-            builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
-            part = preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, entry_id(entry))
-            steps = moved.get(entry_id(entry)) or genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)),
-                replace=builds or part,
-                whole=puzzle_integrity.replaces_word(puzzle, entry_id(entry)),
-                ops=puzzle_integrity.alteration_ops(puzzle))
-            if not steps:
-                raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
-            entry["alteration"] = {"from": frm, "steps": steps,
-                                   **({"builds": "entered"} if builds else {})}
+        if entry_id(entry) in alterations:
+            entry["alteration"] = alterations[entry_id(entry)]
     for cid, item in groups.off_grid(puzzle):
         item["solution"] = as_held(puzzle, fill[cid])
     for uid, light in groups.unclued(puzzle):
@@ -2179,6 +2236,16 @@ def main():
     # stamping its own name would erase which fetcher that was. What this tool
     # did is recorded in the solutions detail, above.
     puzzle = provenance.with_solution_detail(puzzle, detail)
+    if args.check_only:
+        # Every refusal of the write itself, and nothing written. A grid being taken off as another puzzle's is not asked:
+        # the gate lets that by only once its pin is down.
+        if not foreign:
+            try:
+                write_puzzle_file(path, puzzle, generator=generator, dry_run=True)
+            except ValueError as e:     # puzzle_integrity.RefusedWrite
+                if "retrieved from a blog" not in str(e):
+                    raise SystemExit(f"REJECTED by the write's own checks, nothing written:\n  {e}") from None
+        return
     # The pin goes down first: it is what tells the write gate (check_rewrite) the held answers are
     # not this puzzle's, and it keeps every filer from restoring them. A refused write takes it back.
     was_pinned = None
