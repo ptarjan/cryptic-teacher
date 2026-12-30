@@ -3050,7 +3050,8 @@ def check_alphabet(puzzle, flags):
         return
     pid = puzzle.get("id")
     if isinstance(named := puzzle["alphabet"], dict):
-        said = " ".join(f"{puzzle.get('title') or ''} | {puzzle.get('preamble') or ''}".split())
+        # The audit reads a view, whose `name` holds the title (puzzle_io.read_puzzle_view).
+        said = " ".join(f"{puzzle.get('title') or puzzle.get('name') or ''} | {puzzle.get('preamble') or ''}".split())
         if not mixed_alphabet(puzzle):
             flags.append(("SHAPE", pid, f"alphabet: `some` is one of {sorted(MIXED)}, never {named.get('some')!r}"))
         elif " ".join(str(named.get("words")).split()) not in said:

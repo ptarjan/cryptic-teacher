@@ -71,6 +71,8 @@ same("a sound puzzle", flags(SOME, *grid["entries"]), [])
 same("one still unsolved", flags(SOME, {**light(1, "across", 0, 0, "ABC"), "solution": None}), [])
 same("words neither the title nor the preamble prints", ["neither the title" in w for w in flags(
     {**SOME, "alphabet": {"some": "russian", "words": "in Cyrillic"}}, *grid["entries"])], [True])
+viewed = {**{k: v for k, v in SOME.items() if k != "title"}, "name": "Listener crossword No 3,126: Russian Revolution"}
+same("the audit's view has the title in its name", flags(viewed, *grid["entries"]), [])
 same("an unknown alphabet", ["`some` is one of" in w for w in flags({**SOME, "alphabet": {"some": "klingon", "words": "Russian"}})], [True])
 same("Russian letters in an answer nobody translated", ["no answer entered in translation" in w for w in flags(
     SOME, grid["entries"][0], light(2, "down", 1, 0, "AЙ"))], [True])
