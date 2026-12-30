@@ -76,6 +76,8 @@ check("the write gate asks", ["SWAPPED"], [f[0] for f in flags])
 # The hints quote what the clue reads as; the file keeps the print.
 one = CODED["entries"][0]
 check("the clue as it is solved", {"text": EXAMPLE, "enumeration": "8"}, annotation.as_read(one, CODED)["clue"])
+check("what the file says of the print is not said of the reading", {"text": EXAMPLE, "enumeration": "8"}, clue_reads.clue_of(
+    {"clue": {**one["clue"], "asPrinted": ["AEESH"], "italics": [{"at": 0, "length": 5}]}}))
 check("the whole puzzle read so", [EXAMPLE, "Dance"], [e["clue"]["text"] for e in annotation.puzzle_as_read(CODED)["entries"]])
 check("a clue with none is itself", True, annotation.as_read(CODED["entries"][1], CODED) is CODED["entries"][1])
 hint = annotation.from_model({"def": "just like her", "wp": "cd([just like her])", "notes": {"just like her": "a Kate"}}, one, CODED)

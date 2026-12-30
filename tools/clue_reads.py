@@ -42,12 +42,12 @@ def text_of(entry):
 
 
 def clue_of(entry):
-    """`entry`'s clue as it is solved: the printed one, or one whose `text` is what it reads as, with nothing measured on
+    """`entry`'s clue as it is solved: the printed one, or one whose `text` is what it reads as, with nothing said of
     the printed words."""
     clue = (entry or {}).get("clue") or {}
     if KEY not in clue:
         return clue
-    return {**{k: v for k, v in clue.items() if k not in (KEY, "italics", "breaks")}, "text": clue[KEY]["text"]}
+    return {**{k: v for k, v in clue.items() if k not in (KEY, "italics", "breaks", "asPrinted")}, "text": clue[KEY]["text"]}
 
 
 def _halves(own, reads, other):
