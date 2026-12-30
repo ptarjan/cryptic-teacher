@@ -919,6 +919,28 @@ def _cut_beside(answer, before, after):
         if not _less_links(parts[0][:i], LEFT_WORDS) and not _less_links(parts[0][j:], LEFT_WORDS))
 
 
+def _composite_beside(answer, before, after):
+    """Whether the clue makes a composite anagram about "this", the definition after it with one word at most between: a run of
+    whole words on one side is an anagram of the answer and a run on the other, nine letters or more in all, and a word outside both is a known
+    anagram indicator ("With fantastic string, this snobby horsey family dig equestrian racing results": STRING and EQUIDAE are DIG
+    EQUESTRIAN mixed, Listener 4253)."""
+    first, last = (re.findall(r"[a-z]+", s.replace("'", "")) for s in (before, after))
+    at = next((i for i in (len(first) - 1, len(first) - 2) if i >= 0 and first[i] in ("this", "these")), None)
+    if at is None or len(answer) < 4:
+        return False
+    first, want = first[:at], sorted(answer.lower())
+
+    def runs(words):
+        return [("".join(words[i:j]), [*words[:i], *words[j:]]) for i in range(len(words)) for j in range(i + 1, len(words) + 1)]
+    for given, given_rest in runs(first):
+        for made, made_rest in runs(last):
+            more, less = (made, given) if len(made) > len(given) else (given, made)
+            if len(less) >= 3 and len(more) >= 9 and len(more) == len(less) + len(want) and sorted(more) == sorted([*less, *want]) \
+                    and any(w.upper() in _held_indicators("anagram") for w in (*given_rest, *made_rest)):
+                return True
+    return False
+
+
 #: The words that say the letters are only the answer's first, or its last.
 OPENS, CLOSES = {"start", "beginning", "opening"}, {"end", "ending", "finish"}
 
@@ -963,6 +985,7 @@ def _at_an_end(text, d, spots, answer):
                or _anagram_beside(answer, text[:i], text[i + len(d):])
                or _cut_beside(answer, text[:i], text[i + len(d):])
                or _part_beside(answer, text[:i], text[i + len(d):])
+               or _composite_beside(answer, text[:i], text[i + len(d):])
                for i in spots)
 
 
@@ -1117,7 +1140,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
-    makes most of it from one end (_part_beside) or names its own kind (_kind_said), or where the hint on file
+    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside) or names its own kind (_kind_said), or where the hint on file
     proves the answer and files that definition (hint_proves).
 
     `middle`, a list, collects the entry ids refused for a definition in the

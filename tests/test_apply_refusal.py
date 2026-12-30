@@ -178,6 +178,17 @@ for text, d, ans in (("Effect loners achieve to make blossoming possible", "blos
         sp(text), {"15-across": d}, answers={"15-across": ans}))
     check(f"a word that is no anagram is still refused: {ans}", "sits in the middle" in "".join(
         apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans[:-1] + "Z"})))
+# listener-4253 EQUIDAE: a composite anagram, where the answer and other words of the clue are mixed into the rest.
+horsey = "With fantastic string, this snobby horsey family dig equestrian racing results"
+for what, text, ans, passes in (
+        ("proves it", horsey, "EQUIDAE", True),
+        ("the other way about", "Dig equestrian racing for this horsey family and string", "EQUIDAE", True),
+        ("another answer", horsey, "EQUINAE", False),
+        ("no \"this\"", horsey.replace("this ", "the "), "EQUIDAE", False),
+        ("no indicator", "With string, this snobby horsey family dig equestrian results", "EQUIDAE", False),
+        ("a word short", horsey.replace("dig ", ""), "EQUIDAE", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "horsey family"}, answers={"15-across": ans}))
+    check(f"a mid-clue definition in a composite anagram: {what}", ("sits in the middle" in said) != passes)
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators
