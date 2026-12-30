@@ -10719,6 +10719,27 @@ check("an item binding the day before's paper dates it back from the number its 
                                                                8536: datetime.date(1994, 8, 19)}))
        for n in (8533, 8534)])
 
+
+def one_title(paper, n, label, dateline, held):
+    """(number, day) a one-title item labelled `label` files No `n` as, its leaf printing `dateline`."""
+    real, f.printed_dateline = f.printed_dateline, lambda d, leaf: dateline
+    try:
+        hit = {"number": n, "leaf": 1}
+        day = f.mislabelled_day("x", paper, {"puzzles": [hit], "item": "XUKEnglish"}, hit, label, held) or label
+    finally:
+        f.printed_dateline = real
+    return f.placed(n, day, held)[0], day
+
+
+D = datetime.date
+for paper, n, label, dateline, day, held in (
+        (f.FT, 8703, D(1995, 3, 5), None, D(1995, 3, 6), {8701: D(1995, 3, 3), 8704: D(1995, 3, 7)}),
+        (f.FT, 9168, D(1996, 9, 8), None, D(1996, 9, 9), {9166: D(1996, 9, 6), 9169: D(1996, 9, 10)}),
+        (f.TIMES, 20641, D(1997, 11, 18), D(1997, 11, 19), D(1997, 11, 19), {20639: D(1997, 11, 17), 20642: D(1997, 11, 20)}),
+        (f.TIMES, 19130, D(1993, 1, 16), D(1993, 1, 18), D(1993, 1, 18), {19128: D(1993, 1, 15), 19131: D(1993, 1, 19)})):
+    check(f"No {n} in an item labelled {label} files under its printed number on {day}",
+          (n, day), one_title(paper, n, label, dateline, held))
+
 check("why= names the lights an ask is for, blank or unsettled, with no space",
       "5d(blank),12a(unsettled)", f.why_lights({"12-across", "5-down"}, {"5-down"}))
 check("why= caps a long list with +N",

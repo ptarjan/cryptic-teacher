@@ -10395,6 +10395,28 @@ def printed_dateline(d, leaf):
         return None
 
 
+#: How far from a one-title item's label the day its own print gives may lie.
+LABEL_SLIP = 3
+
+
+def mislabelled_day(d, paper, found, hit, label, held):
+    """The day of a one-title archive.org edition of a daily whose item `label` is wrong, or None. The count of the filed
+    neighbours of a wrong date renumbers a title read right (FT No 8,703 and 9,168 in items labelled a Sunday, Times
+    20,641 and 19,130 a day or two early all filed one low). The leaf's printed dateline dates it; failing one, a Sunday
+    label, which no daily is, gives way to the free day the filed neighbours of the printed number count to."""
+    if paper not in (FT, TIMES) or len(found["puzzles"]) != 1 or ONE_DAY_ITEM.match(found.get("item") or ""):
+        return None
+    day = printed_dateline(d, hit["leaf"])
+    if day is None and label.weekday() == 6:
+        n = hit["number"]
+        day = numbered_day(n, held)
+        if day is not None and not (set(Held.of(held).on_day.get(day, ())) <= {n} and held.get(n, day) == day):
+            return None
+    if day is None or day.weekday() == 6 or abs((day - label).days) > LABEL_SLIP:
+        return None
+    return day
+
+
 def filed_number(d, found, hit):
     """(number, day, None) that a title files as, or (None, day, why) it is
     refused. A Gale Independent on Sunday Prize Crossword no held file holds is placed among the Prizes held
@@ -10412,6 +10434,7 @@ def _filed_number(d, found, hit):
     # settled by the filed neighbours (placed) or refused.
     edition = corrected_date(d) or datetime.date.fromisoformat(found["date"])
     sure = False
+    label = edition
     if paper is FT:
         dated, why, sure = issue_dated(d.name, edition, item_editions(d, found))
         if why:
@@ -10425,11 +10448,14 @@ def _filed_number(d, found, hit):
     held = held_dates(filing_series(paper))
     # PRINTED_DATELINE: an item that holds titles on several leaves can hold several issues (the item titled Sep 29 1973 binds
     # the Monday Oct 1 page, which prints No. 2,288): the leaf's own printed dateline dates it, not the item's title or a count of
-    # the other leaves' numbers. A single-title item keeps its title's date.
+    # the other leaves' numbers. A single-title item keeps its label's date unless its own print says otherwise (mislabelled_day).
     printed = printed_dateline(d, hit["leaf"]) if len(found["puzzles"]) > 1 else None
     if printed is not None:
         day = printed
         sure = sure and printed == edition
+    elif (own := mislabelled_day(d, paper, found, hit, label, held)) is not None:
+        day = own
+        sure = sure and own == edition
     else:
         day = issue_day(edition, n, [n] + [h["number"] for h in found["puzzles"]
                                            if h.get("leaf") != hit["leaf"] and held.get(h["number"], edition) >= edition],
