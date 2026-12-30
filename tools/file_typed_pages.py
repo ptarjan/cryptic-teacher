@@ -4231,7 +4231,7 @@ def printed_repeats(puzzle, by, readers):
         if puzzle_integrity.names_lights(texts[light], words) and seen(light):
             clue["printedReference"] = True
         if light in stand and re.search(r"\(|\d", texts[light]) and interleaved.figures_stand(light, texts):
-            if interleaved.interleaved_clues({light: texts[light]}):
+            if "stray mark" in interleaved.interleaved_clues({light: texts[light]}).get(light, ""):  # "20D as a" wants the look
                 clue["printedReference"] = True
             if cited := [t for m in ocr_clues.NUMBERED_IN.finditer(texts[light]) if (t := m.group().split()[0])
                          not in (clue.get("asPrinted") or ())]:
