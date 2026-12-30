@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BARKING",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RECOVERED",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "GREENS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DAVIDANDGOLIATH",
+    "sure": 99,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "STAIRCASE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DRUNKARD",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "TESTERS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,31 @@
    "clue": {
     "text": "Place near London in canine occupation.",
     "enumeration": "7"
+   },
+   "solution": "BARKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place near London",
+      "at": 0,
+      "meaning": "a town just east of the capital, once in Essex and now part of Greater London"
+     },
+     {
+      "text": "canine occupation",
+      "at": 21,
+      "meaning": "what a noisy dog spends its time doing"
+     }
+    ],
+    "explanation": {
+     "surface": "A town on the edge of the capital has been taken over by dogs.",
+     "walkthrough": "'Occupation' looks like an invasion or a job; here it is simply an activity that keeps a dog busy.",
+     "definitionFit": "One is a town in the east of Greater London, the other the noise-making that a dog busies itself with."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occupation"
+    }
    }
   },
   {
@@ -42,6 +110,48 @@
    "clue": {
     "text": "Given a mark or African currency is in bottom place.",
     "enumeration": "7"
+   },
+   "solution": "BRANDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given a mark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 33,
+       "note": "is in tells you that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bottom place",
+       "at": 39,
+       "gives": "BED",
+       "note": "a bed is the lowest place, as of the sea or a river"
+      },
+      {
+       "words": "African currency",
+       "at": 16,
+       "gives": "RAND",
+       "note": "the rand is the currency of South Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "German money, or some from Africa, has sunk to the lowest value.",
+     "walkthrough": "The mark was the German currency, so it seems to belong with the African one; here it is a stamp or burn on the skin.",
+     "definitionFit": "Cattle are given a mark of ownership with a hot iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mark"
+    }
    }
   },
   {
@@ -55,6 +165,30 @@
    "clue": {
     "text": "Got back when no longer ill.",
     "enumeration": "9"
+   },
+   "solution": "RECOVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got back",
+      "at": 0,
+      "meaning": "regained something that had been lost"
+     },
+     {
+      "text": "no longer ill",
+      "at": 14,
+      "meaning": "well again after a sickness"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody returned home once the sickness had passed.",
+     "walkthrough": "'Got back' reads as 'returned', but it needs an object: to get back something lost.",
+     "definitionFit": "One sense is having regained a lost thing, the other having regained one's health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -68,6 +202,57 @@
    "clue": {
     "text": "Newspapers would end with this poem if held upside down.",
     "enumeration": "5"
+   },
+   "solution": "ILIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this poem",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if held upside down",
+       "at": 36,
+       "note": "in a down answer, something held upside down is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "would end with",
+         "at": 11,
+         "note": "what something ends with is a stretch contained in it, so only a run of its letters is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Newspapers",
+         "at": 0,
+         "gives": "DAILIES",
+         "note": "dailies are papers published every day"
+        },
+        {
+         "gives": "ES"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turn a certain piece of verse on its head and the press would finish with it.",
+     "walkthrough": "It is the newspapers, not the poem, that are held upside down. Turn the word for them round first, and the poem is what it then ends with.",
+     "definitionFit": "It is Homer's long epic about the Trojan War."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -81,6 +266,31 @@
    "clue": {
     "text": "Places for putting vegetables.",
     "enumeration": "6"
+   },
+   "solution": "GREENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Places for putting",
+      "at": 0,
+      "meaning": "areas of short grass on a golf course, each with a hole"
+     },
+     {
+      "text": "vegetables",
+      "at": 19,
+      "meaning": "cabbage, spinach, kale and the like"
+     }
+    ],
+    "explanation": {
+     "surface": "Racks or bins where the kitchen vegetables are stored.",
+     "walkthrough": "'Putting' looks like 'placing', but say it to rhyme with 'cutting' and you are on a golf course.",
+     "definitionFit": "Golfers use a putter on these areas, and children are told to eat up vegetables of this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "putting"
+    }
    }
   },
   {
@@ -94,6 +304,40 @@
    "clue": {
     "text": "Lots of whales so lochs are disturbed.",
     "enumeration": "7"
+   },
+   "solution": "SCHOOLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lots of whales",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are disturbed",
+       "at": 24,
+       "note": "things that are disturbed have been moved out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "so lochs",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "So many whales have arrived that the Scottish lakes are churned up.",
+     "walkthrough": "'So' reads as 'therefore', but its two letters are needed in the mixture.",
+     "definitionFit": "Whales swim in groups, and this is the collective noun for such groups."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "so"
+    }
    }
   },
   {
@@ -107,6 +351,70 @@
    "clue": {
     "text": "Marches proudly to incite rising during southern campaigns.",
     "enumeration": "8"
+   },
+   "solution": "SWAGGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marches proudly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "southern",
+       "at": 40,
+       "gives": "S"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 33,
+         "note": "during means in the course of, so one piece comes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "campaigns",
+         "at": 49,
+         "gives": "WARS",
+         "note": "wars are military campaigns"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rising",
+           "at": 26,
+           "note": "in a down answer, rising letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "incite",
+           "at": 19,
+           "gives": "EGG",
+           "note": "to egg someone on is to incite them"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops parade to stir up a revolt while fighting in the south.",
+     "walkthrough": "'Rising' looks like a rebellion being incited, but it is a direction of reading.",
+     "definitionFit": "Someone who does this walks with a conceited, strutting air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -120,6 +428,41 @@
    "clue": {
     "text": "Though they are invented by the sub-editor the chief puts in the padding.",
     "enumeration": "9"
+   },
+   "solution": "HEADLINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Though they are invented by the sub-editor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the chief",
+       "at": 43,
+       "gives": "HEAD",
+       "note": "a head is a chief or leader"
+      },
+      {
+       "words": "puts in the padding",
+       "at": 53,
+       "gives": "LINES",
+       "note": "to line a coat is to put a layer of material inside it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior journalist makes up stories and the editor bulks them out.",
+     "walkthrough": "'Padding' suggests needless words in an article, but it is the inside layer of a garment. A sub-editor prepares newspaper copy for printing.",
+     "definitionFit": "Writing the titles that go above newspaper stories is one of a sub-editor's jobs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "padding"
+    }
    }
   },
   {
@@ -133,6 +476,60 @@
    "clue": {
     "text": "Place in the circle with an actor looking up.",
     "enumeration": "5"
+   },
+   "solution": "OMAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with simply sets one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the circle",
+       "at": 9,
+       "gives": "O",
+       "note": "the letter O is a circle in shape"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "looking up",
+         "at": 34,
+         "note": "in a down answer, looking up means reading from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an actor",
+         "at": 25,
+         "gives": "AHAM",
+         "note": "a ham is a bad or showy actor, and the article 'a' comes along too"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre seat in the dress circle, beside a performer who is gazing upwards.",
+     "walkthrough": "The circle is a tier of seats in a British theatre, which makes 'place' look like a seat; it is a place on the map.",
+     "definitionFit": "It is a city in Nebraska, and gave its name to a Normandy landing beach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -146,6 +543,54 @@
    "clue": {
     "text": "Mother got rid of after a second and destroyed.",
     "enumeration": "7"
+   },
+   "solution": "SMASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "destroyed",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a second",
+       "at": 24,
+       "gives": "S",
+       "note": "S is the abbreviation for second, the unit of time"
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "got rid of",
+       "at": 7,
+       "gives": "SHED",
+       "note": "to shed something, such as a skin or a load, is to get rid of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum was disposed of in an instant and wiped out.",
+     "walkthrough": "'Got rid of' seems to be done to the mother, but it is a separate piece.",
+     "definitionFit": "Something broken violently to bits has been destroyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -159,6 +604,58 @@
    "clue": {
     "text": "Attribute to one being in tangled braces.",
     "enumeration": "7"
+   },
+   "solution": "ASCRIBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being in",
+       "at": 17,
+       "note": "being in something means sitting inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tangled",
+         "at": 26,
+         "note": "tangled things are in a muddle, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "braces",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blame falls on a person caught up in their own twisted trouser straps.",
+     "walkthrough": "'One being' looks like a single creature, but the two words part company. 'Attribute' is a verb here, not a noun.",
+     "definitionFit": "To attribute a work or a remark to someone is to credit them with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -172,6 +669,57 @@
    "clue": {
     "text": "State of a priest without a degree.",
     "enumeration": "7"
+   },
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 18,
+         "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "priest",
+         "at": 11,
+         "gives": "LAMA",
+         "note": "a lama is a Buddhist priest of Tibet or Mongolia"
+        },
+        {
+         "words": "a degree",
+         "at": 26,
+         "gives": "BA",
+         "note": "BA is Bachelor of Arts, a university degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The condition of a clergyman who never graduated.",
+     "walkthrough": "'Without' suggests the degree is missing, but in its old sense of 'outside' it means the degree is there, wrapped up.",
+     "definitionFit": "It is one of the fifty that make up the USA, in the Deep South."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -195,6 +743,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DAVIDANDGOLIATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jew and Philistine unevenly matched",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Jew and Philistine unevenly matched",
+       "at": 0,
+       "note": "a famous biblical duel in which a shepherd boy with a sling faced an armoured champion"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Philistine' can mean an uncultured person, but here it is meant literally, one of the biblical people of that name.",
+     "definitionFit": "In the first book of Samuel a young Israelite fells a huge Philistine warrior, the standard image of an unequal contest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Philistine"
+    }
    }
   },
   {
@@ -208,6 +783,49 @@
    "clue": {
     "text": "This is socially acceptable in what to wear for imprisonment.",
     "enumeration": "6"
+   },
+   "solution": "DURESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imprisonment",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what to wear",
+       "at": 31,
+       "gives": "DRESS",
+       "note": "dress is clothing, the thing one wears"
+      },
+      {
+       "words": "This is socially acceptable",
+       "at": 0,
+       "gives": "U",
+       "note": "U is short for upper-class, so for language or manners that are socially acceptable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on the polite thing to put on when you are going to jail.",
+     "walkthrough": "U and non-U were labels made popular in Britain in the 1950s by Nancy Mitford for upper-class and other usage.",
+     "definitionFit": "In older and legal English the word means forcible restraint or confinement, not only pressure or threats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wear"
+    }
    }
   },
   {
@@ -221,6 +839,34 @@
    "clue": {
     "text": "Flight which may continue after landing.",
     "enumeration": "9"
+   },
+   "solution": "STAIRCASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flight which may continue after landing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flight which may continue after landing",
+       "at": 0,
+       "note": "not a journey by air: this kind of flight is climbed on foot, and its landing is a level platform"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plane's flight is over once it lands. The other sort of flight can start again on the far side of a landing.",
+     "definitionFit": "It is a flight of steps, and a landing is the level place between one set of steps and the next."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Flight"
+    }
    }
   },
   {
@@ -234,6 +880,33 @@
    "clue": {
     "text": "\"The rolling English —— made the rolling English road\" (Chesterton).",
     "enumeration": "8"
+   },
+   "solution": "DRUNKARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The rolling English —— made the rolling English road\" (Chesterton)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The rolling English —— made the rolling English road\" (Chesterton)",
+       "at": 0,
+       "note": "a quotation with one word left out: the person whose unsteady walk explains the winding lanes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from G. K. Chesterton's poem 'The Rolling English Road'. The first 'rolling' is a stagger, the second describes a road that winds.",
+     "definitionFit": "The missing word in Chesterton's line is a tippler, who rolls along because he has had too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rolling"
+    }
    }
   },
   {
@@ -247,6 +920,58 @@
    "clue": {
     "text": "Limit in gain, possibly, although plentiful.",
     "enumeration": "9"
+   },
+   "solution": "ABOUNDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plentiful",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "possibly",
+         "at": 15,
+         "note": "possibly suggests another way things might be, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gain",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "Limit",
+       "at": 0,
+       "gives": "BOUND",
+       "note": "a bound is a limit, as in 'out of bounds'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be a cap on profits, though there is plenty to go round.",
+     "walkthrough": "'Limit in gain' sounds like a ceiling on profit; 'in' is really telling you where to put something.",
+     "definitionFit": "Something present in great numbers or quantity is plentiful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -260,6 +985,41 @@
    "clue": {
     "text": "Fine club for a racecourse.",
     "enumeration": "8"
+   },
+   "solution": "GOODWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "racecourse",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine",
+       "at": 0,
+       "gives": "GOOD",
+       "note": "fine and good both express approval"
+      },
+      {
+       "words": "club",
+       "at": 5,
+       "gives": "WOOD",
+       "note": "a wood is a golf club used for long shots"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excellent society for people who enjoy a day at the races.",
+     "walkthrough": "The club is for hitting a golf ball, not for joining.",
+     "definitionFit": "It is a horse-racing track on the Sussex Downs in southern England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -273,6 +1033,40 @@
    "clue": {
     "text": "Is riot made wild? — then he intercedes.",
     "enumeration": "8"
+   },
+   "solution": "MEDIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he intercedes",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 13,
+       "note": "wild means out of control, so the letters run loose into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "riot made",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When a disturbance gets out of hand, a peacemaker steps in.",
+     "walkthrough": "'Made wild' reads as one phrase, but 'made' supplies letters and only 'wild' gives the instruction.",
+     "definitionFit": "Someone who intercedes steps between two quarrelling sides to help them settle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -286,6 +1080,53 @@
    "clue": {
     "text": "It is gruesome, for if the carriage were to disappear the horse would remain.",
     "enumeration": "7"
+   },
+   "solution": "MACABRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is gruesome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "were to disappear",
+       "at": 36,
+       "note": "if taking something away leaves another thing whole, the first was sitting inside the second"
+      },
+      {
+       "text": "would remain",
+       "at": 64,
+       "note": "what is left once the inner part has gone must be the outer part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the horse",
+       "at": 54,
+       "gives": "MARE",
+       "note": "a mare is a female horse"
+      },
+      {
+       "words": "the carriage",
+       "at": 23,
+       "gives": "CAB",
+       "note": "a cab was once a horse-drawn carriage for hire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In a ghostly scene, a coach vanishes and leaves its horse standing in the road.",
+     "walkthrough": "The clue works backwards: it describes taking the answer apart, so you put it together by undoing that.",
+     "definitionFit": "It describes things that are grim and concerned with death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -299,6 +1140,40 @@
    "clue": {
     "text": "Class in the mass or treat individually.",
     "enumeration": "6"
+   },
+   "solution": "ASSORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says that the answer is contained within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the mass or treat individually",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should pupils be taught all together or given personal attention?",
+     "walkthrough": "'Class' looks like a noun, a group of pupils, but it is a verb here.",
+     "definitionFit": "To class things is to arrange them into groups by kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Class"
+    }
    }
   },
   {
@@ -312,6 +1187,30 @@
    "clue": {
     "text": "Canopies for examiners.",
     "enumeration": "7"
+   },
+   "solution": "TESTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canopies",
+      "at": 0,
+      "meaning": "coverings over four-poster beds, or over pulpits"
+     },
+     {
+      "text": "examiners",
+      "at": 13,
+      "meaning": "people who try out or check things"
+     }
+    ],
+    "explanation": {
+     "surface": "Awnings have been put up to shelter the people marking the papers.",
+     "walkthrough": "The bed-covering sense is the rarer one, and is met mostly in old houses and museums.",
+     "definitionFit": "The word names the covers above old four-poster beds, and also people who put things or candidates on trial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Canopies"
+    }
    }
   },
   {
@@ -325,6 +1224,40 @@
    "clue": {
     "text": "Sham at writhing in illness.",
     "enumeration": "6"
+   },
+   "solution": "ASTHMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illness",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "writhing",
+       "at": 8,
+       "note": "writhing is twisting about, so the letters twist into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sham at",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is only pretending to squirm with sickness.",
+     "walkthrough": "'Sham' suggests a faked complaint, but the word is there only for its letters.",
+     "definitionFit": "It is a condition of the lungs that makes breathing difficult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sham"
+    }
    }
   },
   {
@@ -344,6 +1277,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COLORADOSPRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place in America",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "racial",
+       "at": 23,
+       "gives": "COLOR",
+       "note": "to do with the hue of someone's skin, in the American spelling"
+      },
+      {
+       "words": "trouble",
+       "at": 30,
+       "gives": "ADO",
+       "note": "ado is fuss or trouble, as in Much Ado About Nothing"
+      },
+      {
+       "words": "arises",
+       "at": 38,
+       "gives": "SPRINGS",
+       "note": "to spring is to arise or originate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town in the United States is known for its race riots.",
+     "walkthrough": "The American spelling of the first piece is fair, since the place is in America.",
+     "definitionFit": "It is a city in the western United States, near Pikes Peak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arises"
+    }
    }
   },
   {
@@ -357,6 +1332,49 @@
    "clue": {
     "text": "Although there are burdens here the boys carry nothing.",
     "enumeration": "5"
+   },
+   "solution": "LOADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Although there are burdens here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carry",
+       "at": 41,
+       "note": "to carry something is to hold it, so one piece holds another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the boys",
+       "at": 32,
+       "gives": "LADS",
+       "note": "lads are boys"
+      },
+      {
+       "words": "nothing",
+       "at": 47,
+       "gives": "O",
+       "note": "O looks like a zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is plenty to lift, yet the lazy young men stand empty-handed.",
+     "walkthrough": "'Carry nothing' sounds like idleness, but the 'nothing' really is being carried.",
+     "definitionFit": "Burdens are heavy things that have to be carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -370,6 +1388,42 @@
    "clue": {
     "text": "Be loathsome but the reverse of an outcast.",
     "enumeration": "5"
+   },
+   "solution": "REPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be loathsome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the reverse of",
+       "at": 17,
+       "note": "the reverse of something is that thing turned back to front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an outcast",
+       "at": 32,
+       "gives": "LEPER",
+       "note": "a leper was shut out of society, and the word is still used for any outcast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Behave disgustingly and yet be welcomed everywhere.",
+     "walkthrough": "'The reverse of an outcast' suggests a popular person, but it is the word, not the idea, that is turned.",
+     "definitionFit": "To be loathsome to people is to drive them away in disgust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -383,6 +1437,65 @@
    "clue": {
     "text": "Courage has an advertisement about Virginia being embraced by brother.",
     "enumeration": "7"
+   },
+   "solution": "BRAVADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being embraced by",
+       "at": 44,
+       "note": "to be embraced is to be held in someone's arms, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brother",
+       "at": 62,
+       "gives": "BRO"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 29,
+         "note": "about can mean around, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an advertisement",
+         "at": 12,
+         "gives": "AD",
+         "note": "an ad is a short form of advertisement"
+        },
+        {
+         "words": "Virginia",
+         "at": 35,
+         "gives": "VA",
+         "note": "VA is the postal abbreviation for the state of Virginia"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beer company's poster shows a girl called Virginia being hugged by her brother.",
+     "walkthrough": "Courage was a well-known British brewery, so an advertisement for it sounds natural. 'About' seems to mean 'concerning', and Virginia is the state, not a girl.",
+     "definitionFit": "It is a show of boldness, often more swagger than real bravery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -396,6 +1509,48 @@
    "clue": {
     "text": "Old Greek soldier who is made bright in expectation.",
     "enumeration": "7"
+   },
+   "solution": "HOPLITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Greek soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in tells you that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "expectation",
+       "at": 40,
+       "gives": "HOPE",
+       "note": "hope is the expectation of something good"
+      },
+      {
+       "words": "made bright",
+       "at": 25,
+       "gives": "LIT",
+       "note": "something lit has had light brought to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A veteran from Athens cheers up as he looks forward to something.",
+     "walkthrough": "'Made bright' suggests a cheerful mood, but it is meant literally, of light. 'Old' means from ancient times.",
+     "definitionFit": "He was a heavily armed foot soldier of the ancient Greek city-states."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bright"
+    }
    }
   },
   {
@@ -415,6 +1570,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EASTEND",
+   "annotationWithheld": {
+    "why": "Part of London with a gun in the middle. (4,3): 'a gun' gives A STEN, but no clue word supplies the outer letters E and D, so the wordplay as held cannot be completed",
+    "clue": "Part of London with a gun in the middle.",
+    "answer": "EASTEND"
    }
   },
   {
@@ -428,6 +1589,48 @@
    "clue": {
     "text": "Member stands amid the booze and gives information.",
     "enumeration": "7"
+   },
+   "solution": "ALLEGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives information",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stands amid",
+       "at": 7,
+       "note": "to stand amid something is to be in the middle of it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the booze",
+       "at": 19,
+       "gives": "ALES",
+       "note": "ales are beers, a kind of alcoholic drink"
+      },
+      {
+       "words": "Member",
+       "at": 0,
+       "gives": "LEG",
+       "note": "a member can be a limb, and a leg is one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody from the club, surrounded by drinks, passes on what he knows.",
+     "walkthrough": "'Member' suggests a person in a club or in Parliament, but it is a limb.",
+     "definitionFit": "To state something as fact, usually without proof, is to give information of a kind, as in laying a charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Member"
+    }
    }
   }
  ]
