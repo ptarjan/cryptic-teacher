@@ -199,6 +199,17 @@ for what, text, ans, passes in (
         ("a word short", horsey.replace("dig ", ""), "EQUIDAE", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "horsey family"}, answers={"15-across": ans}))
     check(f"a mid-clue definition in a composite anagram: {what}", ("sits in the middle" in said) != passes)
+# listener-1159 INTERNAL: "nail" bent, before the definition, goes round the gull after it.
+bent = "There's a bent nail, but this kind of evidence is provided by a gull"
+for what, text, ans, passes in (
+        ("proves it", bent, "INTERNAL", True),
+        ("another answer", bent, "INTERVAL", False),
+        ("no indicator", bent.replace("bent", "zinc"), "INTERNAL", False),
+        ("other letters", bent.replace("nail", "nails"), "INTERNAL", False),
+        ("another word named", bent.replace("gull", "zebra"), "INTERNAL", False),
+        ("words left over", bent + " flying home", "INTERNAL", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "this kind of evidence"}, answers={"15-across": ans}))
+    check(f"a mid-clue definition between an anagram and the word it goes round: {what}", ("sits in the middle" in said) != passes)
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators

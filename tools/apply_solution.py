@@ -945,6 +945,30 @@ def _composite_beside(answer, before, after):
     return False
 
 
+def _wrapped_beside(answer, before, after):
+    """Whether the clue mixes letters on one side of the definition and names on the other the word they go round, the two
+    making the whole answer ("There's a bent nail, but this kind of evidence is provided by a gull" = I-N(TERN)AL): three
+    letters or more of whole words, a known anagram indicator next to them, round a held reading of three or more that
+    ends its side, and only a few words over on each (MAX_LINK, and the anagram indicator)."""
+    want = answer.lower()
+    sides = [re.findall(r"[a-z]+", s.replace("'", "")) for s in (before, after)]
+    for mixed, named in (sides, sides[::-1]):
+        inner = {r.lower() for i in range(min(len(named), MAX_LINK + 1))
+                 for r in _held_readings().get(" ".join(_less_links(named[i:])).upper(), ()) if 3 <= len(r) <= len(want) - 3}
+        outer = {"".join(sorted(want[:at] + want[at + len(r):])) for r in inner
+                 for at in range(1, len(want) - len(r)) if want.startswith(r, at)}
+        if not outer:
+            continue
+        for i in range(len(mixed)):
+            for j in range(i + 1, len(mixed) + 1):
+                if "".join(sorted("".join(mixed[i:j]))) not in outer or len(mixed) - (j - i) > MAX_LINK + 1:
+                    continue
+                if any(" ".join(said).upper() in _held_indicators("anagram")
+                       for k in range(1, MAX_LINK + 1) for said in (mixed[max(0, i - k):i], mixed[j:j + k]) if said):
+                    return True
+    return False
+
+
 #: "3 down this hurry years": a clue that opens on another light and goes on to "this", which stands where the answer does.
 SENTENCE_OF = re.compile(r"\s*(\d+)\s*(across|down|ac|dn|a|d)\b\.?\s*this\s*", re.IGNORECASE)
 #: How many clues must have used a definition for the answer before it is taken as one here.
@@ -1018,6 +1042,7 @@ def _at_an_end(text, d, spots, answer):
                or _cut_beside(answer, text[:i], text[i + len(d):])
                or _part_beside(answer, text[:i], text[i + len(d):])
                or _composite_beside(answer, text[:i], text[i + len(d):])
+               or _wrapped_beside(answer, text[:i], text[i + len(d):])
                for i in spots)
 
 
@@ -1173,7 +1198,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
     it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
-    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside) or names its own kind (_kind_said), or where the hint on file
+    makes most of it from one end (_part_beside), mixes it with other words into the rest (_composite_beside), mixes letters round a word it names (_wrapped_beside) or names its own kind (_kind_said), or where the hint on file
     proves the answer and files that definition (hint_proves), or "this" and the definition stand where the answer does in a sentence about another
     light, and the crossings leave no other answer (said_in_place).
 
