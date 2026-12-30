@@ -370,4 +370,9 @@ STANDS = {
     # file. So no read or join changes. The keys named are those of master before the edit.
     "5258d339098e8bfd": "22ffa50c36ff30d3",  # the readKey: laptop_ocr.read_key, warm_first
     "843223c69e3de8a2": "3777833bab6014b5",  # file_gale_listener's join_key
+    # Coded letters, misprinted clue numbers, a box of lines and captions in halves (puzzle_integrity): asked only of a puzzle
+    # with those keys, which only typed pages file; and rows of 3091 in the misprint tables, looked up by its id. So no read or
+    # join changes. The keys named are those the results stand under.
+    "c25522921eaf5760": "03fb8288189b3bbe",  # the readKey: laptop_ocr.read_key, warm_first
+    "c9d9d4636c40d124": "68e5a4fcbac29d28",  # file_gale_listener's join_key
 }

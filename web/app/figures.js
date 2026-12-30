@@ -33,13 +33,13 @@ import { saveState } from "./progress.js";
       `autocapitalize="characters" spellcheck="false" aria-label="Row ${y + 1}, column ${x + 1}">`;
   }
 
-  const linesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
+  const writingLinesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
     + fig.rows.map(([text], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
       + `maxlength="${LINE_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" `
       + `aria-label="${esc([fig.name, text || `line ${y + 1}`].filter(Boolean).join(", "))}"></label>`).join("") + `</figure>`;
 
   function figureHTML(fig, f) {
-    if (fig.kind === "lines") return linesHTML(fig, f);
+    if (fig.kind === "lines") return writingLinesHTML(fig, f);
     const { top, right, bottom, left } = fig.edges || {};
     const edge = (text) => `<span class="fig-edge">${esc(text || "")}</span>`;
     const across = (labels) => (labels ? (left ? edge("") : "") + labels.map(edge).join("") + (right ? edge("") : "") : "");
