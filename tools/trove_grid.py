@@ -83,7 +83,8 @@ def otsu(gray):
 def labelled(mask):
     """`mask`'s 4-connected True patches as arrays in the order a row-by-row scan first meets them:
     (area, left, top, width, height, sum of rows, sum of columns)."""
-    import cv2
+    from ocr_clues import capped_cv2
+    cv2 = capped_cv2()
     count, labels, stats, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=4, ltype=cv2.CV_32S)
     ys, xs = np.nonzero(mask)
     of = labels[ys, xs]

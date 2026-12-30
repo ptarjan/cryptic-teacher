@@ -22973,6 +22973,8 @@ _SOLUTION_KEY = []
 #: only takes fewer lights: a row read before it reads no more for it.
 _SOLUTION_PINS = {# trove_grid labels its patches with OpenCV, the same patches quicker: no solution grid reads otherwise.
                 "054f60188a2e04c7": "432a5818529a9b11",
+                # its OpenCV comes through capped_cv2: the same labels.
+                "be2718cd3bd89882": "432a5818529a9b11",
                 # light_cells stands in grid_lights, moved word for word out of reconstruct_grid: the one definition of the reach that differs.
                 "9f629ea9f865a741": "432a5818529a9b11",
                 # ios_barred.agreement is quicker, its answer the same: no solution grid reads otherwise.
@@ -24188,6 +24190,8 @@ _SOLVED_CODE = []
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# trove_grid labels its patches with OpenCV, the same patches quicker (_SOLUTION_PINS): no kept reading moves.
                 "bdd60bc87e1933a3": "38e723ed4569aa42",
+                # its OpenCV comes through capped_cv2: the same labels.
+                "2471dc21bbef95e4": "38e723ed4569aa42",
                 # light_cells stands in grid_lights, word for word (_SOLUTION_PINS): no kept reading moves.
                 "968b4911bd6e4a1f": "38e723ed4569aa42",
                 # ios_barred.agreement is quicker (_SOLUTION_PINS): no kept reading moves.
