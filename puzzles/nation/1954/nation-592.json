@@ -16,8 +16,34 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "29 entries, 50 crossings, 0 conflicts",
+  "reopened": {
+   "25-down": "YALU"
+  },
+  "looked": {
+   "19-down": {
+    "answer": "OUTPOST",
+    "sure": 95,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "TABU",
+    "sure": 15,
+    "flag": true
+   },
+   "27-across": {
+    "answer": "ALLUSION",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +56,12 @@
    "clue": {
     "text": "No! No! It goes twice as loud here for Pierre and little Albert!",
     "enumeration": "11"
+   },
+   "solution": "NONOFFICIAL",
+   "annotationWithheld": {
+    "why": "No! No! It goes twice as loud here for Pierre and little Albert! The wordplay is complete (NO + NO + FF + ICI + AL) and uses every word, but no word of the clue defines NONOFFICIAL, and the whole clue does not describe it.",
+    "clue": "No! No! It goes twice as loud here for Pierre and little Albert!",
+    "answer": "NONOFFICIAL"
    }
   },
   {
@@ -43,6 +75,58 @@
    "clue": {
     "text": "Sort of uprooted about you, in an effused way.",
     "enumeration": "9"
+   },
+   "solution": "OUTPOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in an effused way",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 17,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "a sort of something is a variation on it, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "uprooted",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "you",
+       "at": 23,
+       "gives": "U",
+       "note": "U is the texting-style abbreviation for you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's gushing manner has left you feeling torn from your home.",
+     "walkthrough": "'About you' reads as 'concerning you', but 'about' says where a letter goes.",
+     "definitionFit": "To effuse is to pour out, so what has been effused has flowed forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -56,6 +140,36 @@
    "clue": {
     "text": "Like an errant cop without much of an accent?",
     "enumeration": "7"
+   },
+   "solution": "OFFBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without much of an accent",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OFF BEAT",
+     "parts": [
+      {
+       "words": "Like an errant cop",
+       "at": 0,
+       "note": "a policeman who has strayed is away from the round he should be patrolling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman gone astray speaks with hardly any regional accent.",
+     "walkthrough": "The 'accent' is musical stress, not a way of speaking.",
+     "definitionFit": "In music, the unstressed part of a bar carries little or no accent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accent"
+    }
    }
   },
   {
@@ -68,7 +182,8 @@
    "length": 4,
    "clue": {
     "text": "See 23 down."
-   }
+   },
+   "solution": "FALL"
   },
   {
    "number": 5,
@@ -81,6 +196,48 @@
    "clue": {
     "text": "Associated Press overseas dispatch about ready?",
     "enumeration": "7"
+   },
+   "solution": "CAPABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ready",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "overseas dispatch",
+       "at": 17,
+       "gives": "CABLE",
+       "note": "a cable is a telegram sent by undersea line"
+      },
+      {
+       "words": "Associated Press",
+       "at": 0,
+       "gives": "AP",
+       "note": "AP is the abbreviation for Associated Press, the American news agency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A news agency's report from abroad is nearly finished.",
+     "walkthrough": "'About ready' reads as 'almost ready', but the two words have separate jobs.",
+     "definitionFit": "Someone ready for a task is able and fit to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -103,7 +260,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "ANDAN"
   },
   {
    "number": 7,
@@ -116,6 +274,12 @@
    "clue": {
     "text": "Peek?",
     "enumeration": "6"
+   },
+   "solution": "UPKEEP",
+   "annotationWithheld": {
+    "why": "Peek? The clue is one word, a picture of KEEP written upwards (UP KEEP), and no word of it defines UPKEEP in the sense of maintenance.",
+    "clue": "Peek?",
+    "answer": "UPKEEP"
    }
   },
   {
@@ -134,7 +298,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BEFORE"
   },
   {
    "number": 9,
@@ -147,6 +312,34 @@
    "clue": {
     "text": "This is left up to the malicious.",
     "enumeration": "8"
+   },
+   "solution": "SPITEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "malicious",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "is left up",
+       "at": 5,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decision has been handed over to people who wish others harm.",
+     "walkthrough": "'Left up to' reads as one phrase meaning entrusted to; the clue wants 'to' kept out of the letters.",
+     "definitionFit": "Someone malicious acts out of ill will, wanting to hurt or annoy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -160,6 +353,42 @@
    "clue": {
     "text": "Spread throughout the army for its own good.",
     "enumeration": "6"
+   },
+   "solution": "PADRES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread throughout the army for its own good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "throughout the army",
+       "at": 7,
+       "note": "throughout means scattered all over a place, so the letters are dispersed into new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spread",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is being distributed to all the troops because it will benefit them.",
+     "walkthrough": "'Spread' is the word to work on, not an instruction, and the whole sentence also describes the answer.",
+     "definitionFit": "Military chaplains are posted among the regiments to look after the soldiers' spiritual welfare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spread"
+    }
    }
   },
   {
@@ -182,7 +411,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BEFOREA"
   },
   {
    "number": 12,
@@ -195,6 +425,46 @@
    "clue": {
     "text": "Leave one degree, and not off the end.",
     "enumeration": "7"
+   },
+   "solution": "ABANDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one degree",
+       "at": 6,
+       "gives": "AB",
+       "note": "AB is an American form of BA, the Bachelor of Arts degree"
+      },
+      {
+       "words": "and",
+       "at": 18,
+       "gives": "AND"
+      },
+      {
+       "words": "not off the end",
+       "at": 22,
+       "gives": "ON",
+       "note": "what has not come off the end of something is still on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to step away by a single degree without falling off the edge.",
+     "walkthrough": "'One degree' suggests an angle or a temperature; it is a university degree.",
+     "definitionFit": "To leave someone or something for good is to desert or forsake them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -213,7 +483,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "GOETH"
   },
   {
    "number": 14,
@@ -231,7 +502,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "SPIRIT"
   },
   {
    "number": 15,
@@ -244,6 +516,40 @@
    "clue": {
     "text": "Never owe this — you might get to be conceited.",
     "enumeration": "8"
+   },
+   "solution": "OVERWEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be conceited",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "this — you might get",
+       "at": 10,
+       "note": "the words offer something that could be got out of the letters, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Never owe",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A warning that staying clear of debt could make you smug.",
+     "walkthrough": "It is a rare verb today; its participle, ending in -ing, is the familiar form.",
+     "definitionFit": "The verb means to think too highly of oneself, to be arrogant or presumptuous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "owe"
+    }
    }
   },
   {
@@ -263,6 +569,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WITHGUSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how they act when keen",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Tough wits",
+       "at": 0,
+       "note": "no word signals the shuffle; setters of the day left that out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hard-bitten jokers perform in a certain way when they are eager.",
+     "walkthrough": "'Keen' could mean sharp, as wits are, but here it means enthusiastic.",
+     "definitionFit": "People who are eager do things with relish and enthusiasm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keen"
+    }
    }
   },
   {
@@ -276,6 +610,41 @@
    "clue": {
     "text": "Deer more than half get last.",
     "enumeration": "8"
+   },
+   "solution": "HINDMOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "last",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deer",
+       "at": 0,
+       "gives": "HIND",
+       "note": "a hind is a female red deer"
+      },
+      {
+       "words": "more than half",
+       "at": 5,
+       "gives": "MOST",
+       "note": "a majority of something is most of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The greater part of a herd of deer comes in at the back.",
+     "walkthrough": "'More than half' looks like an order to cut letters from a word; it is simply a phrase to be replaced by a synonym.",
+     "definitionFit": "What is furthest to the rear comes at the end, as in 'the devil take the ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -289,6 +658,45 @@
    "clue": {
     "text": "I don't stay and turn bad like a native.",
     "enumeration": "6"
+   },
+   "solution": "IGOROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a native",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "don't stay",
+       "at": 2,
+       "gives": "GO",
+       "note": "to not stay is to go"
+      },
+      {
+       "words": "turn bad",
+       "at": 17,
+       "gives": "ROT",
+       "note": "to turn bad is to rot, as food does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker leaves and goes to the bad, as the locals do.",
+     "walkthrough": "The 'native' belongs to one particular place: the mountains of northern Luzon in the Philippines.",
+     "definitionFit": "The word names a people indigenous to the highlands of Luzon, and describes anything belonging to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
    }
   },
   {
@@ -302,6 +710,34 @@
    "clue": {
     "text": "Not found in the incoming mail tray.",
     "enumeration": "7"
+   },
+   "solution": "OUTPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not found in the incoming mail tray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not found in the incoming mail tray",
+       "at": 0,
+       "note": "an office desk has two trays, one for letters arriving and one for letters leaving; this belongs to the other tray"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer has to be split in two, and its second half is the British word for mail. Its usual meaning, a remote military station, is not in the clue.",
+     "definitionFit": "Mail that is leaving would sit in the other tray, the one for letters to be sent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "incoming"
+    }
    }
   },
   {
@@ -315,6 +751,48 @@
    "clue": {
     "text": "Took a seat in front of the vessel, with rings around it.",
     "enumeration": "6"
+   },
+   "solution": "SATURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with rings around it",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 12,
+       "note": "in front of means ahead of, so one piece comes before the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Took a seat",
+       "at": 0,
+       "gives": "SAT",
+       "note": "to have taken a seat is to have sat down"
+      },
+      {
+       "words": "the vessel",
+       "at": 24,
+       "gives": "URN",
+       "note": "an urn is a vase, or a large container for tea or ashes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sits down facing a ship that has circles around it.",
+     "walkthrough": "The 'vessel' looks like a ship, but it is a container.",
+     "definitionFit": "The sixth planet from the Sun is famous for its bright bands of ice and rock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -328,6 +806,46 @@
    "clue": {
     "text": "Commonly exhausted, and all in, like a bulb.",
     "enumeration": "7"
+   },
+   "solution": "SHALLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a bulb",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Commonly exhausted",
+       "at": 0,
+       "gives": "SHOT",
+       "note": "shot is an informal word for worn out; 'commonly' marks it as everyday speech"
+      },
+      {
+       "words": "all",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is worn out and done for, like a light bulb that has burned out.",
+     "walkthrough": "'All in' is itself a phrase for exhausted, and the 'bulb' seems electric; it is one from the vegetable garden.",
+     "definitionFit": "It is a small relative of the onion, and grows as a bulb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bulb"
+    }
    }
   },
   {
@@ -341,6 +859,40 @@
    "clue": {
     "text": "This might turn to rain, but conceivably could be welcome.",
     "enumeration": "6"
+   },
+   "solution": "RATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conceivably could be welcome",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This might turn",
+       "at": 0,
+       "note": "to turn is to change, so the letters may change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to rain",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather may worsen, though a shower might be just what is needed.",
+     "walkthrough": "'Turn to rain' reads as a weather forecast, but 'to' belongs with 'rain' as part of the letters.",
+     "definitionFit": "A fixed allowance of food would be welcome to anyone who is hungry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -354,6 +906,47 @@
    "clue": {
     "text": "And make the vessel come around with fruit on board.",
     "enumeration": "7"
+   },
+   "solution": "COMPOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit on board",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 25,
+       "note": "around means surrounding, so one piece is wrapped about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "come",
+       "at": 20
+      },
+      {
+       "words": "the vessel",
+       "at": 9,
+       "gives": "POT",
+       "note": "a pot is a container, a vessel for cooking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone orders a cargo ship loaded with fruit to change direction.",
+     "walkthrough": "'On board' suits a ship, but board is also an old word for a dining table, as in 'bed and board'.",
+     "definitionFit": "It is a dessert of stewed fruit in syrup, so it is fruit served at the table."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -374,6 +967,7 @@
      }
     ]
    },
+   "solution": "PRIDE",
    "group": [
     "23-down",
     "13-down",
@@ -384,7 +978,84 @@
     "14-across",
     "11-across",
     "4-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently some lions are in front of the killing, and a stiff drink is due before next autumn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Evidently some lions",
+       "at": 0,
+       "gives": "PRIDE",
+       "note": "a group of lions is a pride"
+      },
+      {
+       "words": "are in front of",
+       "at": 21,
+       "gives": "GOETHBEFORE",
+       "note": "to be in front of something is to go before it, here with the old verb ending -eth"
+      },
+      {
+       "words": "the killing",
+       "at": 37,
+       "gives": "DESTRUCTION",
+       "note": "killing is destruction of life"
+      },
+      {
+       "words": "and",
+       "at": 50,
+       "gives": "AND"
+      },
+      {
+       "words": "a",
+       "at": 54,
+       "gives": "AN",
+       "note": "an is the other form of the indefinite article; the King James Bible uses it even in front of a sounded h"
+      },
+      {
+       "words": "stiff",
+       "at": 56,
+       "gives": "HAUGHTY",
+       "note": "a stiff manner is a haughty one, cold and proud"
+      },
+      {
+       "words": "drink",
+       "at": 62,
+       "gives": "SPIRIT",
+       "note": "a spirit is a strong alcoholic drink, such as whisky"
+      },
+      {
+       "words": "is due before",
+       "at": 68,
+       "gives": "BEFORE",
+       "note": "what is due before something is to come earlier than it"
+      },
+      {
+       "words": "next autumn",
+       "at": 82,
+       "gives": "AFALL",
+       "note": "... is the American word for autumn, and the next one is a ... to come"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Lions lead the way to the kill, and someone needs a strong drink before the season changes.",
+     "walkthrough": "The clue is a word-by-word disguise of a proverb from the Bible (Proverbs 16:18), usually misquoted in a shorter form.",
+     "definitionFit": "Taken phrase by phrase, the clue paraphrases the biblical warning that arrogance leads to ruin."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "stiff"
+    }
+   }
   },
   {
    "number": 24,
@@ -402,7 +1073,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "HAUGHTY"
   },
   {
    "number": 25,
@@ -428,6 +1100,63 @@
    "clue": {
     "text": "Fish — you might find it in a sort of favor.",
     "enumeration": "6"
+   },
+   "solution": "BONITO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you might find",
+       "at": 7,
+       "note": "what you might find somewhere is contained there, so one piece sits within another"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a sort of",
+         "at": 28,
+         "note": "a sort of something is a variation on it, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "favor",
+         "at": 38,
+         "gives": "BOON",
+         "note": "a boon is a favor or blessing"
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fish may turn up as a kind of kindness.",
+     "walkthrough": "'It' seems to refer back to the fish, but it is a word to be used as it stands.",
+     "definitionFit": "It is a fish of the tuna and mackerel family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -441,6 +1170,33 @@
    "clue": {
     "text": "Incidentally, you might mention this.",
     "enumeration": "8"
+   },
+   "solution": "ALLUSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incidentally, you might mention this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Incidentally, you might mention this",
+       "at": 0,
+       "note": "'incidentally' describes the manner of the mention: a passing, indirect reference rather than a direct one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Incidentally' looks like 'by the way', a mere opening to the sentence; here it tells you how the mention is made.",
+     "definitionFit": "A reference made in passing, without saying outright what is meant, is an incidental mention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Incidentally"
+    }
    }
   },
   {
@@ -459,7 +1215,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "DESTRUCTION"
   }
  ]
 }
