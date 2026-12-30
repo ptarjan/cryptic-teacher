@@ -125,9 +125,11 @@ carries the same status words. A batch takes the first puzzles in the burn's ord
 repository: no page image that must be read (but see "Page pictures") and no preamble to read a
 second time (`cloud_burn.home_only`). One with a cached blog post and all its answers goes without the post, which never leaves home: see
 "Who lands". One that lacks answers waits only while the post's reader, run over it at the pick, would give some
-(`apply_blog_answers.would_file`). The lane files those itself beside the pool, by code alone, and commits them
-(`cloud_burn.py posts`, `cloud_lane.sh cloud_ready`): CI's `solutions` run cannot, where the post is only in home's cache.
-Page pictures not cut yet are cut in the same step. No run starts here on either meanwhile (`cloud_burn.KINDS` "waits"),
+(`apply_blog_answers.would_file`). The runner that judges the queue (below) has the posts too, and files all
+of those before it judges, in one commit (`tools/file_posts.sh`); what it could not file, or has no post for, the lane files
+beside the pool, by code alone (`cloud_burn.py posts`, `cloud_lane.sh cloud_posts`).
+Page pictures not cut yet are cut at home, as they are private, beside that and three at a time (`cloud_burn.py cut`,
+`cloud_cut`). No run starts here on either meanwhile (`cloud_burn.KINDS` "waits"),
 and once done the puzzle is the cloud's. Otherwise it is a solve like any other, and
 a change to the reader that lets it fill one makes that puzzle home's again. A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
@@ -145,9 +147,9 @@ stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how
 
 **Who judges what can go.** A GitHub runner (`.github/workflows/burn-facts.yml`) reads every puzzle the burn may queue each
 time `master` has moved, and pushes the answers as the one commit of the branch `burn-facts` (`tools/burn_facts.py`): whether it is a solve,
-how many clues are due, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
+how many clues are due, whether its cached blog post gives answers, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
 that file and opens no puzzle. A puzzle `master` changed since it was judged waits for the next file. Home adds what only it
-has: the leases, the failure ledger, blog posts and page images. With no file younger than an hour and a half a pick reads
+has: the leases, the failure ledger, the page images and a blog post the runner has not got. With no file younger than an hour and a half a pick reads
 the puzzles itself; the burn's re-plan and its reader of changed puzzles wait for the runner's next file instead, read at
 home only when the newest is six hours old (`burn_facts.SILENT_S`), and a home reading under way stops, keeping what it
 read, once a file arrives (`prereset_plan.facts_came`). Each re-plan's line in the burn's log says how long it took and
@@ -206,7 +208,7 @@ published without that answer, which is sent back once to be solved again, as at
 else is left to home, which judges it again from the start and alone files failures, withdraws, mends or asks a model.
 `cloud_burn.py land-again MOST` hands results that wait at home to the runner once more, for when it has learned to land them.
 So a not-landed row is always home's, and so is its reason. A puzzle with a cached blog post is always left to home
-(`"post"` in its job): the runner has no posts, and home's apply compares every answer with the post
+(`"post"` in its job): the runner that lands has no posts, and home's apply compares every answer with the post
 (`apply_solution.check_sources`), as for a run of its own. One that fails there stays home for its next run
 (`cloud_burn.POST_HOME`), as only home can tell a run what the post says. Work kept of such a puzzle is never pushed
 to the public branch a session starts from (`push_kept`), as it may quote the post. A bag goes as a whole: one puzzle left leaves them all.

@@ -129,6 +129,14 @@ class Facts(unittest.TestCase):
                 self.assertEqual(burn_facts.waits(), want, age)
             start.assert_called_once_with("burn-facts.yml", burn_facts.REPO)   # asked for once, not at every look
 
+    def test_a_post_the_runner_has_not_got_is_asked_of_home(self):
+        import apply_blog_answers
+        for pid, found, gives, want in (("independent-1", [{}], True, True), ("independent-1", [{}], False, False),
+                                        ("independent-1", [], False, None), ("times-1", [{}], True, None)):
+            with mock.patch.object(apply_blog_answers, "cache_records", lambda p, found=found: found), \
+                 mock.patch.object(apply_blog_answers, "would_file", lambda p, gives=gives: gives):
+                self.assertIs(burn_facts.post_gives({"id": pid}), want, (pid, found, gives))
+
     def test_a_copy_is_judged_as_home_would(self):
         rows = {"times-1": {}, "times-2": {"hasSolutions": True}, "times-3": {}, "times-4": {}}
         fact = {"like": ["times-4", "times-1", "times-2", "times-3"]}

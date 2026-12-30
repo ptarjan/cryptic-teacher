@@ -18,9 +18,12 @@ puzzle there is (whole).
 The file is gzipped lines: {"commit", "at", "whole"}, then "ID<TAB>{...}" for every puzzle a queue could hold (candidates), so
 that home parses only the ids it asks for. A fact is of one version of the puzzle, its `blob`: load() leaves out one
 that master has changed since, and the next file has it. What the runner cannot know is no part of a fact and is asked
-at home: the ledgers, leases, fills and blog posts kept there, and whether a page picture is on the share.
+at home: the ledgers, leases and fills kept there, and whether a page picture is on the share. The cached blog posts are
+on both: the runner files the answers they give before it judges (tools/file_posts.sh), and a fact says, as "post", whether
+one it has still gives some, which home then files.
 """
 import contextlib
+import functools
 import gzip
 import json
 import os
@@ -103,8 +106,17 @@ def settle_copies(pid, fact, rows, ids):
         fact["like"] = maybe
 
 
-def judge(pids):
-    """{id: fact} for `pids`, without the row. One that does not read has none."""
+def post_gives(puzzle):
+    """Whether a cached blog post gives answers `puzzle` lacks, or None when no post of it is here: home may have one."""
+    import apply_blog_answers
+    if puzzle["id"].rsplit("-", 1)[0] not in apply_blog_answers.CACHE_SERIES or not apply_blog_answers.cache_records(puzzle):
+        return None
+    return apply_blog_answers.would_file(puzzle)
+
+
+def judge(pids, posts=False):
+    """{id: fact} for `pids`, without the row. One that does not read has none. With `posts` the cached blog posts are
+    opened too, for those a solve is wanted of."""
     import annotate_check
     import apply_solution
     import clue_bag
@@ -142,6 +154,8 @@ def judge(pids):
                     fact["cut"] = cut
                 if not fact["partial"] and not all(e.get("solution") for e in puzzle["entries"]):
                     fact["like"] = clues_only.like(puzzle, clue_index(edits=False))
+                if posts and fact["solves"] and (gives := post_gives(puzzle)) is not None:
+                    fact["post"] = gives
             out[pid] = {"path": str(Path(path).resolve().relative_to(REPO)), "refused": refused.get(pid, []), **fact}
         except cloud_burn.UNREAD as err:
             print(f"facts: {pid} is not judged: {err!r}", file=sys.stderr)
@@ -158,7 +172,7 @@ def make(path):
     ids, facts = sorted(rows), {}
     # Spawned: a forked one would share this process's hold on the clue store.
     with ProcessPoolExecutor(os.cpu_count(), mp_context=multiprocessing.get_context("spawn")) as pool:
-        for part in pool.map(judge, [ids[i:i + PART] for i in range(0, len(ids), PART)]):
+        for part in pool.map(functools.partial(judge, posts=True), [ids[i:i + PART] for i in range(0, len(ids), PART)]):
             facts.update(part)
     print(f"facts: judged after {time.time() - began:.0f}s", file=sys.stderr, flush=True)
     lists, pairs = whole(every, ids)

@@ -438,6 +438,11 @@ class Choice(Case):
                     self.assertEqual(self.why(filed), cb.POST_GIVES)
                 with mock.patch.object(apply_blog_answers, "would_file", lambda p: False):
                     self.assertIsNone(self.why(filed))   # tried: it gives no more
+                # The runner that has the post tried it: none is opened here.
+                with mock.patch.object(apply_blog_answers, "would_file", side_effect=AssertionError("a post is opened")):
+                    for gives, want in ((True, cb.POST_GIVES), (False, None)):
+                        with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "post": gives, "page_unasked": True, "scan": False}}):
+                            self.assertEqual(cb.home_only("times-1"), want)
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
         report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}
@@ -794,24 +799,27 @@ class Pictures(Case):
     def test_a_pick_takes_only_what_is_cut_already(self):
         """2026-12-29: two batches cut their own, 64 puzzles, and nothing else went to the cloud for 17 minutes."""
         def cut(pid):
-            asked.append(pid)
+            with (self.dir / "asked").open("a") as f:   # a cut is a process of its own
+                f.write(f"{pid}\n")
             path = self.dir / f"{pid}.png"
             path.write_bytes(b"")
             return [] if pid == "times-2" else [path]
-        asked, ids = [], ["times-1", "times-2", "times-3", "times-4"]
+        def asked():
+            return sorted((self.dir / "asked").read_text().split())
+        ids = ["times-1", "times-2", "times-3", "times-4"]
         self.remember(*ids[:3])
         self.remember("times-4", why="")
         cb.main(["pictures", "all"])
         self.lend("batch-z", "times-3")
         with mock.patch.object(cloud_pictures, "pictures", cut):
             self.assertEqual(cb.cut_pictures(ids), 1)
-            self.assertEqual(asked, ["times-1", "times-2"])   # not one that is out, nor one that needs none
+            self.assertEqual(asked(), ["times-1", "times-2"])   # not one that is out, nor one that needs none
             self.assertEqual([cb.Whose().known(p) for p in ids], ["", cb.NO_PICTURE, cb.NOT_CUT, ""])
             self.assertEqual(cb.cut_pictures(ids), 0)
             (self.dir / "times-1.png").unlink()   # cleared away to make room
             self.assertEqual(cb.Whose().known("times-1"), cb.NOT_CUT)
             self.assertEqual(cb.cut_pictures(ids), 1)
-        self.assertEqual(asked, ["times-1", "times-2", "times-1"])
+        self.assertEqual(asked(), ["times-1", "times-1", "times-2"])
 
     def test_what_code_alone_makes_ready_is_no_run_here(self):
         """2026-12-29: 77 puzzles waited for answers their cached posts gave, and each could go only through a run here."""
@@ -828,7 +836,9 @@ class Pictures(Case):
         self.remember("times-5", why="")
         self.remember("times-6", why=cb.BEGUN)
         self.lend("batch-z", "times-4")
-        with mock.patch.object(apply_blog_answers, "file_cached", file_cached), contextlib.redirect_stderr(io.StringIO()):
+        # All of them in one go, however long it takes: each start of it costs minutes on a busy disk.
+        with mock.patch.object(apply_blog_answers, "file_cached", file_cached), mock.patch.object(cb, "HOME_S", -1), \
+             contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(list(cb.file_posts(ids)), ["times-1"])
         self.assertEqual(asked, ["times-1", "times-2", "times-3"])
         self.assertEqual([cb.Whose().known(p) for p in ids[1:3]], [cb.POST_UNFILED] * 2)

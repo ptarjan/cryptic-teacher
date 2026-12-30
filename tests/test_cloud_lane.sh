@@ -499,21 +499,27 @@ wide=1
   }
   worker_commit_posts() { echo "$*" >>"$d/filed"; }
   alert() { echo "$*" >>"$d/alerts"; }
-  CLOUD_CUT_US=0 CLOUD_CUT_PID=""
+  CLOUD_READY_US=0 CLOUD_POSTS_PID="" CLOUD_CUT_PID=""
   cloud_pick() { :; }
   CLOUD_RUN_WIDTH=8 CLOUD_MOST=2 CLOUD_SIZE=40   # else asked of the python3 above, which says nothing
   echo "1 2" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
-  cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
+  cloud_tick 0 >/dev/null; wait "$CLOUD_POSTS_PID"
   check "with none lent nothing is cut" no "$([ -e "$d/cut" ] && echo yes || echo no)"
   check "the answers cached posts give are filed for what is queued" "$P-31 $P-32" "$(xargs <"$d/posts")"
   check "and committed" "$P-31" "$(cat "$d/filed")"
-  CLOUD_CUT_US=0
+  CLOUD_READY_US=0
   echo all >"$CLOUD_DIR/pictures"
-  cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
+  cloud_tick 0 >/dev/null; wait "$CLOUD_POSTS_PID" "$CLOUD_CUT_PID"
   check "those of what is queued are cut beside the pool" "$P-31 $P-32" "$(xargs <"$d/cut")"
   check "all well, nothing is said" no "$([ -e "$d/alerts" ] && echo yes || echo no)"
-  POSTS_RC=1 CUT_RC=1 cloud_ready "$P-31"
+  POSTS_RC=1 cloud_posts "$P-31"; CUT_RC=1 cloud_cut "$P-31"
   check "a step that fails is said" 2 "$(wc -l <"$d/alerts" | xargs)"
+  rm "$d/posts" "$d/cut"; sleep 60 & CLOUD_CUT_PID=$!
+  CLOUD_READY_US=0
+  cloud_ready "$P-31"; wait "$CLOUD_POSTS_PID"
+  check "a slow cut holds up no answers, and no second one starts" "yes no" \
+    "$([ -e "$d/posts" ] && echo yes || echo no) $([ -e "$d/cut" ] && echo yes || echo no)"
+  kill "$CLOUD_CUT_PID"
   [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
 rm -f "$CLOUD_DIR/pictures"; echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
 # --- published by a runner-----------------------------------------------------------

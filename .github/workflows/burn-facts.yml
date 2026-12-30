@@ -1,6 +1,7 @@
 # Judges, off master, every puzzle the hint burn may queue, and pushes the answers as the one commit of the branch
 # burn-facts (tools/burn_facts.py says what and why). The home machine looks them up when it picks puzzles for the
-# cloud, and opens no puzzle file for it.
+# cloud, and opens no puzzle file for it. Before it judges, it files the answers the cached blog posts give
+# (tools/file_posts.sh), so that no puzzle waits for home to do that.
 #
 # A run goes on for hours, as its checkout and its index are most of the work: each time master has moved it judges
 # again, and every half hour when it has not, as home goes by no old answers (burn_facts.OLD_S). It asks for the next as
@@ -24,6 +25,7 @@ env:
   OPENBLAS_NUM_THREADS: "1"
   OMP_NUM_THREADS: "1"
   OPENCV_FOR_THREADS_NUM: "1"
+  CT_DOWNLOADS: /tmp/cryptic-downloads
 
 jobs:
   judge:
@@ -66,10 +68,28 @@ jobs:
           # A clue spliced into its neighbour is told by the archive.org reader's code (clue_cutoff.spliced_lights).
           pip: numpy pillow pypdf opencv-python-headless
       - uses: ./.github/actions/corpus-index
+      # The posts daily-units.yml keeps; it alone saves them.
+      - name: Restore the fifteensquared posts
+        uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/fifteensquared
+          key: fifteensquared-${{ github.run_id }}
+          restore-keys: fifteensquared-
+      - uses: ./.github/actions/seed-cache
+        with:
+          asset: fifteensquared-seed.tgz
+          folder: /tmp/cryptic-downloads/fifteensquared
+          unless-dir: /tmp/cryptic-downloads/fifteensquared/posts
+      - name: List the posts
+        run: |
+          mkdir -p /tmp/cryptic-downloads/fifteensquared
+          python3 tools/media_manifest.py build posts-fifteensquared || echo "::warning::the posts are not listed: home files their answers"
       - name: Judge at every move of master
         env:
           CT_NO_PAGE_IMAGE: "1"
           OCR_REMOTE: ""
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           python3 tools/build_annotate_prompt.py
           last="" made=0 failed=0
@@ -77,6 +97,7 @@ jobs:
             if git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master &&
                { [ "$(git rev-parse origin/master)" != "$last" ] || [ $((SECONDS - made)) -ge 1800 ]; }; then
               git reset -q --hard origin/master
+              tools/file_posts.sh || echo "::warning::not every post's answers were filed"
               if python3 tools/burn_facts.py make "$RUNNER_TEMP/facts.jsonl.gz" &&
                  python3 tools/burn_facts.py publish "$RUNNER_TEMP/facts.jsonl.gz"; then
                 last=$(git rev-parse HEAD) made=$SECONDS failed=0

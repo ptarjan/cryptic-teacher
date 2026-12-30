@@ -139,7 +139,7 @@ MEMO_S, REFUSED_S = 86400, 3600
 REFUSES, NO_COLD = "the burn's own launch checks refuse it", "no cold solve of it is started now"
 BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 #: Of one whose answers the cached post gives and no run has filed yet (apply_blog_answers.would_file).
-#: `posts` files them. CI's `solutions` run cannot: it has only the posts it fetched, and these are on the media disk.
+#: The runner that judges the queue files them (tools/file_posts.sh); `posts` files here what it could not.
 POST_GIVES = "its blog post gives answers that are not filed yet"
 #: Of one `posts` could not file though the post gives them: a run here takes it.
 POST_UNFILED = "its blog post gives answers that could not be filed"
@@ -151,8 +151,9 @@ POST_HOME = "what was made of it did not pass, and the blog post it is mended by
 PAGE, NO_PICTURE = "it has a page image to read", "its page pictures could not be cut or sent for a cloud run"
 #: Such a one until `cut` has cut them: a batch that cut its own took 17 minutes to go, with every later pick behind it.
 NOT_CUT = "its page pictures are not cut yet"
-#: Seconds one `cut` starts new ones for. The next takes the queue as it is by then.
-CUT_S = 600
+#: Seconds one `cut` starts new ones for. The next takes the queue as it is by then. CUT_WIDTH are cut side by side: a cut
+#: is 5 s of work and a minute of waits for the media disk and for its turn on a busy machine.
+CUT_S, CUT_WIDTH = 600, 3
 #: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
 HOME_S = 60
 #: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
@@ -432,9 +433,12 @@ def home_only(pid):
     if corroborate.may_have_post(pid):
         if not corroborate.has_post(pid):
             return "the index of the blog posts its answers are compared with does not read"
-        # The reader of the posts is tried on it here: one that lacks answers the post does not give is a solve like
-        # any other. A clue record has no file for the reader to fill.
-        if solves(pid) and (filed := puzzle_paths.find(pid)):
+        # The reader of the posts is tried on it, by the runner where it has the post, else here: one that lacks answers
+        # the post does not give is a solve like any other. A clue record has no file for the reader to fill.
+        if said and "post" in said:
+            if said["post"]:
+                return POST_GIVES
+        elif solves(pid) and (filed := puzzle_paths.find(pid)):
             import apply_blog_answers
             if apply_blog_answers.would_file(read_puzzle_file(filed) if said else puzzle):
                 return POST_GIVES
@@ -489,12 +493,10 @@ def cut_files():
 
 
 def file_posts(queue):
-    """Write the answers the cached blog posts give into what `queue` holds that waits for them, reading for HOME_S at
-    most. Yields each id once it is written, for the caller to commit."""
-    whose, end = Whose(), time.monotonic() + HOME_S
+    """Write the answers the cached blog posts give into all that `queue` holds that waits for them: the start of this is
+    most of its cost. Yields each id once it is written, for the caller to commit."""
+    whose = Whose()
     for pid in dict.fromkeys(queue):
-        if time.monotonic() > end:
-            break
         if whose.known(pid) != POST_GIVES or leased(pid):
             continue
         import apply_blog_answers   # half a minute on a busy disk: only when there is something to file
@@ -513,20 +515,33 @@ def file_posts(queue):
 def cut_pictures(queue):
     """Cut the page pictures of what `queue` holds to be lent with them, in its order, ahead of the pick that takes it.
     Returns how many were cut."""
+    import multiprocessing
+    from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+
     import cloud_pictures
     whose, end, n = Whose(), time.monotonic() + CUT_S, 0
-    for pid in dict.fromkeys(queue):
-        if time.monotonic() > end:
-            break
-        if whose.known(pid) != NOT_CUT or leased(pid):
-            continue
-        if files := cloud_pictures.pictures(pid):
-            whose.cut[pid] = [str(f) for f in files]
-            _replace(root() / "cut.json", json.dumps({p: f for p, f in whose.cut.items() if os.path.exists(f[0])}))
-            n += 1
-        else:
-            whose.note([pid], NO_PICTURE, MEMO_S)
-            whose.save()
+    todo = [pid for pid in dict.fromkeys(queue) if whose.known(pid) == NOT_CUT]
+    if not todo:
+        return 0
+    todo.reverse()
+    # Processes, as MuPDF draws in one thread only; forked, before anything of the cutting is loaded.
+    with ProcessPoolExecutor(CUT_WIDTH, mp_context=multiprocessing.get_context("fork")) as pool:
+        out = {}
+        while True:
+            while todo and len(out) < CUT_WIDTH and time.monotonic() < end:
+                if not leased(pid := todo.pop()):
+                    out[pool.submit(cloud_pictures.pictures, pid)] = pid
+            if not out:
+                break
+            for done in wait(out, return_when=FIRST_COMPLETED).done:
+                pid = out.pop(done)
+                if files := done.result():
+                    whose.cut[pid] = [str(f) for f in files]
+                    _replace(root() / "cut.json", json.dumps({p: f for p, f in whose.cut.items() if os.path.exists(f[0])}))
+                    n += 1
+                else:
+                    whose.note([pid], NO_PICTURE, MEMO_S)
+                    whose.save()
     return n
 
 

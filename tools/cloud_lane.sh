@@ -35,8 +35,8 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
-CLOUD_CUT_SECS="${CLOUD_CUT_SECS:-60}"       # how often the queue is looked through for what cloud_ready can make ready
-CLOUD_CUT_US=0 CLOUD_CUT_PID=""
+CLOUD_READY_SECS="${CLOUD_READY_SECS:-60}"   # how often the queue is looked through for what cloud_ready can make ready
+CLOUD_READY_US=0 CLOUD_POSTS_PID="" CLOUD_CUT_PID=""
 CLOUD_FILLING="" CLOUD_FILL_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
 CLOUD_GATE=""                 # 1: it is known which puzzles are home's; "" (0 from an older shell): not yet
@@ -581,16 +581,34 @@ cloud_picked() {
   [ "$CLOUD_PICK_US" = 0 ] || CLOUD_ASK_US=0   # what it found the launch checks to refuse is home's to put on record
 }
 
-# Make the queue's puzzles ready that wait for code alone, beside the pool: file and commit the answers their cached blog
-# posts give, then cut the page pictures of those lent with them, so that a pick takes only what is ready. Nothing starts
-# on them here meanwhile (cloud_burn.KINDS "waits"), so a step that fails is said; burn_log.py rings when none gets done.
+# Make the queue's puzzles ready that wait for code alone, beside the pool, so that a pick takes only what is ready.
+# Nothing starts on them here meanwhile (cloud_burn.KINDS "waits"), so a step that fails is said; burn_log.py rings when
+# none gets done. The two are beside each other, as they wait for different things: a cut for the media disk, for minutes.
 cloud_ready() {   # queue ids...
+  local now=${EPOCHREALTIME/./}
+  [ $((now - CLOUD_READY_US)) -ge $((CLOUD_READY_SECS * 1000000)) ] || return 0
+  CLOUD_READY_US=$now
+  if [ -z "$CLOUD_POSTS_PID" ] || ! kill -0 "$CLOUD_POSTS_PID" 2>/dev/null; then
+    ( cloud_posts "$@" ) 9>&- &
+    CLOUD_POSTS_PID=$!
+  fi
+  if [ -s "$CLOUD_DIR/pictures" ] && { [ -z "$CLOUD_CUT_PID" ] || ! kill -0 "$CLOUD_CUT_PID" 2>/dev/null; }; then
+    ( cloud_cut "$@" ) 9>&- &
+    CLOUD_CUT_PID=$!
+  fi
+}
+
+# File and commit the answers cached blog posts give that the runner did not file (tools/file_posts.sh).
+cloud_posts() {   # queue ids...
   local ids rc=0
   ids=$(printf '%s\n' "$@" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py posts) || rc=1
   # shellcheck disable=SC2086  # one id per word
   [ -z "$ids" ] || worker_in_turn worker_commit_posts $ids || rc=1
   [ "$rc" = 0 ] || alert "the cloud lane could not file the answers cached blog posts give, so those puzzles wait — see .prereset.debug.log."
-  [ -s "$CLOUD_DIR/pictures" ] || return 0
+}
+
+# Cut the page pictures of those lent with them.
+cloud_cut() {   # queue ids...
   printf '%s\n' "$@" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py cut ||
     alert "the cloud lane could not cut page pictures, so those puzzles wait — see .prereset.debug.log."
 }
@@ -641,13 +659,7 @@ cloud_tick() {   # stop
     ( tools/low_cpu.sh python3 tools/cloud_burn.py poll ) 9>&- &
     CLOUD_POLL_PID=$!
   fi
-  if [ "$CLOUD_WANT" != 0 ] && [ "$at" -lt "${#queue[@]}" ] && cloud_open &&
-     [ $((now - CLOUD_CUT_US)) -ge $((CLOUD_CUT_SECS * 1000000)) ] &&
-     { [ -z "$CLOUD_CUT_PID" ] || ! kill -0 "$CLOUD_CUT_PID" 2>/dev/null; }; then
-    CLOUD_CUT_US=$now
-    ( cloud_ready "${queue[@]:$at}" ) 9>&- &
-    CLOUD_CUT_PID=$!
-  fi
+  if [ "$CLOUD_WANT" != 0 ] && [ "$at" -lt "${#queue[@]}" ] && cloud_open; then cloud_ready "${queue[@]:$at}"; fi
   if [ $((now - CLOUD_SAY_US)) -ge $((CLOUD_SAY_SECS * 1000000)) ]; then
     CLOUD_SAY_US=$now
     line=$(python3 tools/cloud_burn.py status)
