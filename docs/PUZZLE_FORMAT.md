@@ -180,6 +180,8 @@ for the solver to find. The lines are the puzzle's `offGrid` items, in print ord
 number has `"clue": {"lines": [1]}`, the lines it answers counting `offGrid` from 1, and nothing beside it.
 `"lines": []` is a light whose line is not known, or that has none; it is never `missing`, which says the paper lost a
 clue and sets off a search for it.
+Where no line goes in the grid at all (Listener 3367's journeys of a knight, under the title DAYS), a light with no clue is no
+entry but an `unclued` one, though another light prints a number in its first square.
 
 ```json
 "looseClues": true,
@@ -1165,6 +1167,9 @@ Other fields:
   second try on the same inputs), a puzzle hinted whole included, behind every puzzle with no hints. Not a
   light still withheld, nor one in `solutions.setAside`. A retry that fills them drops `partial`, the withheld
   record and any hint written round the blank light, which alone is then due.
+  A person files a solve with a light nobody could solve in the same way: the fill gives it `{"unsolved": "why"}` in place of an
+  answer (`apply_solution.unsolved_lights`, Listener 3367's 29-down), and the reason is its `annotationWithheld`. The limits
+  are the same, one or two lights, and a run may not.
 - `solutions.leftOut` lists the lights a blog's write-up gave no answer for and a model's solve filled, on a
   puzzle read off that blog. Its `origin` is then `model`; every answer outside the list stays credited to the
   blog (`graded`), the paper (`printed`) or a person's reading (`hand`), or the write is refused. A blank light

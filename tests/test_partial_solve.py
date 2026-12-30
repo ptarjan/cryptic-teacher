@@ -57,6 +57,27 @@ check("another failing check refuses it whole", left == [])
 left, _ = plan({"1-across": ""})
 check("a missing definition is not set aside", left == [])
 
+# A light a person says nobody could solve (Listener 3367's 29-down) is left blank; the rest is judged as ever.
+import os
+os.environ.pop("CT_TASK_PUZZLE", None)
+WHY = {"unsolved": "no word was found that fits its crossings"}
+said = lambda raw, p=puzzle, **k: S.unsolved_lights(p, raw, **k)
+check("an unsolved light is left blank for the reason given", said({"2-across": WHY, "1-across": {"answer": "ABCDE"}})
+      == ({"2-across": WHY["unsolved"]}, []))
+check("a fill that says so of none is as before", said({"1-across": {"answer": "ABCDE"}}) == ({}, []))
+for name, raw in [("without a reason", {"2-across": {"unsolved": " "}}), ("beside an answer", {"2-across": {**WHY, "answer": "ABCDE"}}),
+                  ("on no light", {"9-down": WHY}), ("on three lights", {f"{n}-across": WHY for n in (2, 3, 4)})]:
+    check(f"it is refused {name}", bool(said(raw)[1]))
+check("... and with squares the fill would prove", bool(said({"2-across": WHY}, squares=[{"x": 0, "y": 0, "holds": "AB"}])[1]))
+os.environ["CT_TASK_PUZZLE"] = "cryptic-1"
+check("... and from a run, which gives its best answer", "only a person" in "".join(said({"2-across": WHY})[1]))
+del os.environ["CT_TASK_PUZZLE"]
+blanks = {f"{i + 1}-across": "ABCDE" for i in range(8) if i != 1}
+check("its blank answer is no fault, and any other is", [p for p in S.check_fill(puzzle, blanks, {"2-across"})[2] if "no answer" in p] == []
+      and [p for p in S.check_fill(puzzle, {**blanks, "3-across": ""}, {"2-across"})[2] if "no answer" in p] == ["3-across: no answer given"])
+check("the check says which was not solved", S.blank_note(["2-across", "3-across"], (), {"3-across"})
+      == ", 2-across left blank (its definition is mid-clue), 3-across left blank (not solved)")
+
 # The file shape and the queues.
 solved = {**puzzle, "solutions": {"origin": "model", "model": "m", "date": "2026-12-04", "check": "c",
                                   "partial": ["2-across"]}}

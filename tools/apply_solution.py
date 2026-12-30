@@ -287,9 +287,10 @@ def check_geometry(puzzle):
     return problems
 
 
-def check_fill(puzzle, fill):
+def check_fill(puzzle, fill, unsolved=()):
     """Return (cells, crossings, problems). Never raises on bad input — the caller decides
-    what to do with the list, and an empty list is the only thing that writes."""
+    what to do with the list, and an empty list is the only thing that writes. `unsolved`: lights the fill
+    says it leaves blank (unsolved_lights)."""
     problems = []
     by_id = {entry_id(e): e for e in puzzle["entries"]}
 
@@ -301,6 +302,8 @@ def check_fill(puzzle, fill):
     cells = {}
     for entry in puzzle["entries"]:
         raw = fill.get(entry_id(entry))
+        if entry_id(entry) in unsolved:
+            continue
         if raw is None or not str(raw).strip():
             problems.append(f"{entry_id(entry)}: no answer given")
             continue
@@ -997,12 +1000,13 @@ def hint_proves(puzzle, eid, answer, definition=None):
 
 
 #: What solutions.check says of the lights a solve left blank (partial_plan's, then answer_typos' set aside).
-MID_CLUE_NOTE, ASIDE_NOTE = "its definition is mid-clue", "the scan's answer is misread"
-BLANK_NOTE = re.compile(rf"(?:, \d+-(?:across|down))+ left blank \((?:{MID_CLUE_NOTE}|{ASIDE_NOTE})\)")
+MID_CLUE_NOTE, ASIDE_NOTE, UNSOLVED_NOTE = "its definition is mid-clue", "the scan's answer is misread", "not solved"
+BLANK_NOTE = re.compile(rf"(?:, \d+-(?:across|down))+ left blank \((?:{MID_CLUE_NOTE}|{ASIDE_NOTE}|{UNSOLVED_NOTE})\)")
 
 
-def blank_note(ids, aside=()):
-    by_why = (([i for i in ids if i not in aside], MID_CLUE_NOTE), ([i for i in ids if i in aside], ASIDE_NOTE))
+def blank_note(ids, aside=(), unsolved=()):
+    by_why = (([i for i in ids if i not in aside and i not in unsolved], MID_CLUE_NOTE), ([i for i in ids if i in aside], ASIDE_NOTE),
+              ([i for i in ids if i in unsolved], UNSOLVED_NOTE))
     return "".join(f", {', '.join(g)} left blank ({why})" for g, why in by_why if g)
 
 
@@ -1033,7 +1037,8 @@ def file_proven(puzzle):
                 del ann["spelling"]
         solutions = puzzle["solutions"]
         left = [i for i in solutions["partial"] if i not in filed]
-        note = [blank_note(left, provenance.set_aside(puzzle))]   # where the first note stood
+        said = re.search(rf"((?:, \d+-(?:across|down))+) left blank \({UNSOLVED_NOTE}\)", solutions["check"])
+        note = [blank_note(left, provenance.set_aside(puzzle), re.findall(r"[\w-]+", said[1]) if said else ())]   # where the first note stood
         solutions["check"] = BLANK_NOTE.sub(lambda m: note.pop() if note else "", solutions["check"])
         if left:
             solutions["partial"] = left
@@ -1465,7 +1470,7 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
-def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None):
+def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=None, claims=None, aside=None, unsolved=()):
     """The checks an answer passes before it is filed, whoever gives it (a solve's fill, or a hint that answers a
     light sent back: file_reopened): (cells, crossings, the problems of the grid and the answers, the refusals of
     check_definitions, the entry ids refused for a mid-clue definition, the answerTypos accepted). check_sources is the caller's, asked
@@ -1476,11 +1481,14 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
     "notCharade" | "notSound" | "notCut": {entry id: words}}.
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
-    to leave blank, their held answer not asked of the fill; a claim may add to it.
+    to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
+    blank itself (unsolved_lights).
     """
+    if unsolved:
+        asked = (set(asked) if asked is not None else {entry_id(e) for e in puzzle["entries"]}) - set(unsolved)
     aside = {} if aside is None else aside
     typos, typo_problems = answer_typos(puzzle, claims, fill, aside=aside) if claims else ({}, [])
-    cells, crossings, problems = check_fill(puzzle, fill)
+    cells, crossings, problems = check_fill(puzzle, fill, unsolved)
     # The grid before the fill: a fill that agrees with an incoherent grid has
     # agreed with nothing, so nothing may be written into one.
     rest = (check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
@@ -1602,6 +1610,31 @@ def partial_plan(puzzle, rest, refused, middle):
         return []
     blank = provenance.model_partial(puzzle)
     return left if not blank or set(left) < set(blank) else []
+
+
+def unsolved_lights(puzzle, raw, squares=()):
+    """({entry id: why} of the lights the fill `raw` says nobody could solve, problems). A person files them, giving
+    {"unsolved": "why"} in place of the answer (Listener 3367's 29-down): the rest passes every check and is filed, and the
+    light stays blank and withheld for that reason, as one of a partial_plan does and under its limits. A run may not: it
+    gives its best answer, which the checks judge, or withdraws."""
+    given = {eid: v["unsolved"] for eid, v in raw.items() if isinstance(v, dict) and "unsolved" in v}
+    if not given:
+        return {}, []
+    by_id, blank = {entry_id(e): e for e in puzzle["entries"]}, provenance.model_partial(puzzle)
+    said = ", ".join(sorted(given))
+    problems = [f"{eid}: `unsolved` is one sentence saying why, with no answer beside it, on a light with a clue of its own"
+                for eid, why in sorted(given.items())
+                if not (isinstance(why, str) and why.strip()) or raw[eid].get("answer") or eid not in by_id
+                or not by_id[eid]["clue"].get("text") or by_id[eid].get("group")]
+    if os.environ.get("CT_TASK_PUZZLE"):
+        problems.append(f"{said}: only a person files a light as `unsolved`: give the answer that fits best")
+    if len(given) > MAX_PARTIAL or len(given) * 4 > len(by_id):
+        problems.append(f"{said}: at most {MAX_PARTIAL} lights, and a quarter of the puzzle, may be left `unsolved`")
+    if blank and not set(given) < set(blank):
+        problems.append(f"{said}: a retry leaves only some of the lights an earlier solve left blank ({', '.join(blank)})")
+    if squares or any(by_id[i].get("solution") for i in given if i in by_id):
+        problems.append(f"{said}: `unsolved` goes with no squares of several letters found by the fill, and on no light answered already")
+    return given, problems
 
 
 def split_fill(fill):
@@ -1932,7 +1965,8 @@ def main():
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     unread = clue_reads.filed(puzzle, fill)
     judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
-    fill, defs = split_fill(fill)
+    raw = fill
+    fill, defs = split_fill({eid: v for eid, v in raw.items() if not (isinstance(v, dict) and "unsolved" in v and not v.get("answer"))})
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits. So do crossings that
     # give every such character twice (crossed_characters), whatever the preamble's words.
@@ -1956,19 +1990,21 @@ def main():
     if judged is puzzle:
         judged = annotation.puzzle_as_read(puzzle)
     deferred = [] if waiting is not None else None
+    unsolved, ill = unsolved_lights(puzzle, raw, squares)
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notSound": unsounded, "notCut": uncut},
-        claims=claims, aside=aside)
-    rest = unlaid + unproved + rest
+        claims=claims, aside=aside, unsolved=unsolved)
+    rest = unlaid + unproved + ill + rest
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")
-    retry = bool(provenance.model_partial(puzzle))
+    was_blank = provenance.model_partial(puzzle)
+    retry = bool(was_blank)
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
-    mid = [] if foreign or squares or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
-    left_out = sorted({*mid, *aside})
+    mid = [] if foreign or squares or unsolved or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
+    left_out = sorted({*mid, *aside, *unsolved})
     problems = rest + refused
     if mid:
         problems = []
@@ -1990,7 +2026,8 @@ def main():
         print(PATCH_HOW)
         raise SystemExit(1)
 
-    print("all entries answered, all lengths right, every crossing agrees"
+    print(("all entries answered" if not unsolved else f"all entries answered but {', '.join(sorted(unsolved))}, left blank as not solved")
+          + ", all lengths right, every crossing agrees"
           + (f" but the {len(squares)} squares that take several letters, filed with it: "
              + ", ".join(f"({s['x']}, {s['y']}) {s['holds']}" for s in squares) if squares else ""))
     if new := sorted(set(aside) - set(stored)):
@@ -2039,14 +2076,14 @@ def main():
         if entry_id(entry) in left_out:
             if "startHidden" in puzzle:
                 ring_lights.set_cells(entry, ring_lights.unlaid(puzzle, entry))
-            if retry and entry_id(entry) in mid:
+            if retry:
                 continue    # blank as it was: the note on it stands
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
             # listed in solutions.partial (so the solve queues do not ask for it again).
             entry.pop("annotation", None)
-            entry[WITHHELD] = withheld_note(PARTIAL_WHY, entry)
+            entry[WITHHELD] = withheld_note(unsolved.get(entry_id(entry), PARTIAL_WHY), entry)
             continue
-        if (entry.get(WITHHELD) or {}).get("why") in (PARTIAL_WHY, ALONE_WHY):
+        if (entry.get(WITHHELD) or {}).get("why") in (PARTIAL_WHY, ALONE_WHY) or retry and entry_id(entry) in was_blank:
             entry.pop(WITHHELD)     # the retry filled the blank light: it is hinted like any other
         # Read as check_fill read it: a numerical's digits passed there and were stripped here (listener-1996).
         new = as_held(puzzle, fill[entry_id(entry)])
@@ -2110,7 +2147,7 @@ def main():
         detail["printed"] = kept
     if left_out:
         detail["partial"] = left_out
-        detail["check"] += blank_note(left_out, aside)
+        detail["check"] += blank_note(left_out, aside, unsolved)
     # The misread stays on file for as long as the model's detail does: no fill or reread puts it back.
     if wrong := {**provenance.set_aside(puzzle), **aside}:
         detail["setAside"] = wrong

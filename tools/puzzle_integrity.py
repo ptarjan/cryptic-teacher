@@ -1804,7 +1804,9 @@ def loose_faults(puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and not item.get("notEntered") and "openGrid" not in puzzle \
                 and not (answer and any(open_grid.along(run, answer) for run in runs)):
-            out.append(f"{name}: the puzzle is solved and no light names this line")
+            out.append(f"{name}: the puzzle is solved and no light names this line"
+                       + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
+                                           f"clue and belongs in `unclued`, not among the entries)"))
         if solved and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
