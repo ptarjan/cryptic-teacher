@@ -32,7 +32,8 @@ NOT_SHOWCASED = {}
 # At most this many puzzles of one series among a feature's cards on /showcase/;
 # its own page lists them all.
 FEATURE_PER_SERIES = {"hidden-message": 3, "asymmetric": 2, "barred": 3, "big-grid": 2,
-                      "unclued": 3, "letters-given": 3, "special-rules": 3}
+                      "unclued": 3, "letters-given": 3, "special-rules": 3, "winding": 3,
+                      "full-squares": 3, "altered": 3, "letter-tricks": 3}
 
 PER_SECTION = 6
 

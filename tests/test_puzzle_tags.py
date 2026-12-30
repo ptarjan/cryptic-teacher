@@ -126,6 +126,63 @@ check("a series with no usual size is held to the corpus's: only its grid past 1
       {p for p in pt.big_grids(areas) if p.startswith("l-")} == {"l-3"}, pt.big_grids(areas))
 check("a usual-sized grid is not big", not pt.big_grids(areas) & {"d-0", "q-0", "l-1"})
 
+# --- the odd forms, each on the key that states it ---
+import puzzle_schema
+import showcase
+bare = {"dimensions": {"rows": 1, "cols": 2}, "solutions": {"origin": "published"},
+        "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0},
+                     "length": 2, "clue": {"text": "x"}, "solution": "AB"}]}
+
+def formed(level, key):
+    """`bare` with `key` set as a puzzle that has that form would."""
+    p = copy.deepcopy(bare)
+    value = {"messages": [{}], "preambleGrants": [{"grants": ["letterStep"]}],
+             "fullSquares": [{"x": 0, "y": 0, "holds": "AB"}], "offGrid": [{}]}.get(key, True)
+    if level == "puzzle":
+        p[key] = value
+    elif level == "entry":
+        p["entries"][0][key] = {}
+    else:
+        p.update(looseClues=True, offGrid=[{key: True}])
+    return p
+
+schema = puzzle_schema.SCHEMA
+keys = {"puzzle": set(schema["properties"]),
+        "entry": set(schema["$defs"]["entry"]["properties"]),
+        "clue": set(schema["$defs"]["clue"]["properties"]),
+        "offGrid": set(schema["properties"]["offGrid"]["items"]["properties"])}
+for level, held in keys.items():
+    listed = set(pt.KEY_TAGS[level])
+    check(f"every {level} key in the schema has a tag or says why not, in puzzle_tags.KEY_TAGS",
+          held == listed, {"unlisted": sorted(held - listed), "gone": sorted(listed - held)})
+    for key, tag in pt.KEY_TAGS[level].items():
+        check(f"{level}.{key} names a tag or gives a reason", tag in pt.TAGS or tag.startswith(pt.NO_TAG), tag)
+
+NEW_TAGS = {"loose-clues", "shaped-grid", "winding", "full-squares", "overlapping", "altered",
+            "letter-tricks", "symbols", "off-grid"}
+# A key that only details another's form (a light's `cells` under `lightPaths`) is not read on its own.
+DETAILS = {("entry", "cells"), ("entry", "chain"), ("entry", "route"), ("entry", "split"),
+           ("clue", "lines"), ("puzzle", "startHidden")}
+for level, table in pt.KEY_TAGS.items():
+    for key, tag in table.items():
+        if tag in NEW_TAGS and (level, key) not in DETAILS:
+            got = tagged(formed(level, key))
+            check(f"{level}.{key} tags {tag}", tag in got, got)
+check("a plain puzzle has none of them", not NEW_TAGS & set(tagged(bare)), tagged(bare))
+for shape in schema["properties"]["board"]["properties"]["shape"]["enum"]:
+    check(f"typing {shape!r} in the search finds a {shape} board",
+          shape in pt.TAGS["shaped-grid"]["label"], pt.TAGS["shaped-grid"]["label"])
+round_board = tagged({**bare, "board": {"shape": "round"}, "lightPaths": "line"})
+check("a round board's light paths are the grid's shape, not winding answers",
+      round_board == ["shaped-grid"], round_board)
+check("a clash the paper slipped into is not a form",
+      "full-squares" not in tagged({**bare, "fullSquares": [{"x": 0, "y": 0, "holds": "AB", "slip": {}}]}))
+loose = tagged(formed("puzzle", "looseClues"))
+check("a loose clue list is found under jigsaw, and keeps its grid numbers",
+      pt.has_tag(loose, "jigsaw") and "jigsaw" not in loose, loose)
+check("every new tag has a /showcase/ section of its own or shows in the one it implies",
+      all(pt.TAGS[t].get("implies", t) in showcase.features() for t in NEW_TAGS))
+
 # --- the index carries them ---
 row = index_build.index_row(fp.resolve_puzzle("independent-9740"))
 check("the index row carries the tags", row.get("tags") == ["quintuple-pangram"], row.get("tags"))

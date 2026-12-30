@@ -854,7 +854,9 @@ tree.
   2020-12) lists every key, its type and the closed lists it draws from.
   Every write prunes empty values and refuses what breaks the schema, the
   validator reports it, and CI checks every puzzle with
-  `python3 tools/puzzle_schema.py`.
+  `python3 tools/puzzle_schema.py`. A new key also needs a line in `KEY_TAGS`
+  (`tools/puzzle_tags.py`): the feature tag the search and /showcase/ name it
+  by, or why it has none.
 - **The entries are the grid, plus two optional keys.** A square is white when
   an entry covers it or an `unclued` light lists it. An unclued light, such as a
   shaded quotation running round a ring, lists its `cells` in reading order with

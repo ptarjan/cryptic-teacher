@@ -23,6 +23,7 @@ from pathlib import Path
 
 import full_squares
 import groups
+import preamble_grants
 from groups import entry_id
 
 # A grid where every letter appears at least n times is an n-fold pangram,
@@ -70,6 +71,12 @@ TAGS = {
         "blurb": "Some or all of the clues come without grid numbers: solve them, "
                  "then fit each answer into the grid wherever it will go.",
     },
+    "loose-clues": {
+        "label": "jigsaw clue list",
+        "blurb": "The grid is numbered, but some clues are printed apart from the "
+                 "numbers: solve them, then work out which answer each one gives.",
+        "implies": "jigsaw",
+    },
     "unclued": {
         "label": "unclued answers",
         "blurb": "Some answers have no clue of their own. The theme, the note "
@@ -97,6 +104,17 @@ TAGS = {
         "blurb": "Bars between squares end the answers instead of black squares, "
                  "so almost every letter is shared by two answers.",
     },
+    "shaped-grid": {
+        "label": "round or diamond grid",
+        "blurb": "The grid is not an upright rectangle: it is a circle, with answers "
+                 "running round the rings and in along the spokes, or a diamond, "
+                 "with answers running slantwise.",
+    },
+    "winding": {
+        "label": "winding answers",
+        "blurb": "Some answers do not run straight across or down: they bend, spiral, "
+                 "circle a square, go backwards or follow a route through the grid.",
+    },
     "asymmetric": {
         "label": "asymmetric grid",
         "blurb": "The black squares do not repeat when the grid is turned upside "
@@ -116,11 +134,114 @@ TAGS = {
         "blurb": "Every answer is a number, one digit to a square, and the clues "
                  "are arithmetic, not wordplay: type digits into the grid.",
     },
+    "full-squares": {
+        "label": "several letters in a square",
+        "blurb": "Some squares take two letters or more, shared by the answers that "
+                 "cross there.",
+    },
+    "overlapping": {
+        "label": "overlapping answers",
+        "blurb": "Answers run into each other, sharing the squares where one ends "
+                 "and the next begins.",
+    },
+    "altered": {
+        "label": "answers altered to fit",
+        "blurb": "Some answers change before they go into the grid: letters are "
+                 "dropped, added, moved, swapped, jumbled or reversed.",
+    },
+    "letter-tricks": {
+        "label": "extra or wrong letters",
+        "blurb": "Some clues or their wordplay gain, lose or misprint a letter. The "
+                 "letters often spell out a message.",
+    },
+    "symbols": {
+        "label": "numbers or symbols in the squares",
+        "blurb": "Words share the grid with figures or keyboard symbols, or every "
+                 "letter is written as a number.",
+    },
+    "off-grid": {
+        "label": "answers left out of the grid",
+        "blurb": "Some clues have answers that are not written along any line of "
+                 "the grid.",
+    },
     "special-rules": {
         "label": "special rules",
         "blurb": "The note above the clues changes how the puzzle works: some "
                  "answers share a theme and have no definition, or go into the "
                  "grid altered or jigsaw-wise.",
+    },
+}
+
+
+# Every key a puzzle file may hold (tools/data/puzzle.schema.json: the puzzle's,
+# an entry's, a clue's and an off-grid line's), with the tag that names it to a
+# solver, or why no tag does. tests/test_puzzle_tags.py fails on a key the schema
+# has and this table lacks, so a new form of puzzle is browsable or says why not.
+NO_TAG = "no tag: "
+_BOOKKEEPING = NO_TAG + "identity, credit or bookkeeping, not the puzzle's form"
+_WORDING = NO_TAG + "how one clue's words are printed or were recovered"
+_NUMBERING = NO_TAG + "how squares and clues are numbered or named"
+_DECORATION = NO_TAG + "printed decoration or layout, solved like any other"
+_PLAIN = NO_TAG + "part of every puzzle"
+_PREAMBLE = NO_TAG + "the preamble states it, which special-rules reads"
+KEY_TAGS = {
+    "puzzle": {
+        **dict.fromkeys(("id", "number", "prize", "title", "label", "setter", "date", "year",
+                         "preambleReport", "paperErrorNote", "awaitsPreamble", "solutionNote",
+                         "source", "solutions", "annotatedBy"), _BOOKKEEPING),
+        **dict.fromkeys(("dimensions", "entries"), _PLAIN),
+        **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
+        **dict.fromkeys(("numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
+                         "unnumberedRuns"), _NUMBERING),
+        **dict.fromkeys(("marked", "clueGroups", "dotted", "blank", "drawn"), _DECORATION),
+        "preamble": "special-rules",
+        "preambleGrants": "letter-tricks",
+        "messages": "letter-tricks",
+        "cluesUnplaced": "jigsaw",
+        "mirrorFill": NO_TAG + "only ever beside a jigsaw",
+        "looseClues": "loose-clues",
+        "sharedLights": "overlapping",
+        "lightPaths": "winding",
+        "startHidden": "winding",
+        "bars": "barred",
+        "fullSquares": "full-squares",
+        "unclued": "unclued",
+        "board": "shaped-grid",
+        "printed": "letters-given",
+        "numeric": "numerical",
+        "digits": "symbols",
+        "lettersAsNumbers": "symbols",
+        "symbols": "symbols",
+        "asymmetric": "asymmetric",
+        "offGrid": "off-grid",
+    },
+    "entry": {
+        **dict.fromkeys(("number", "direction", "position", "length", "clue", "solution",
+                         "group", "annotation"), _PLAIN),
+        **dict.fromkeys(("blogAnswer", "solutionConfidence", "annotationWithheld"), _BOOKKEEPING),
+        **dict.fromkeys(("wordplaySource", "definitionSource"), _PREAMBLE),
+        **dict.fromkeys(("unnumbered", "label"), _NUMBERING),
+        **dict.fromkeys(("selfClued", "alsoLeads"), NO_TAG + "a way of linking answers, as many puzzles do"),
+        "cells": "winding",
+        "chain": "winding",
+        "route": "winding",
+        "split": "full-squares",
+        "alteration": "altered",
+        "overlap": "overlapping",
+    },
+    "clue": {
+        **dict.fromkeys(("text", "enumeration", "separators"), _PLAIN),
+        **dict.fromkeys(("italics", "asPrinted", "countFrom", "missing", "redacted", "unsourced",
+                         "missingNote", "pairedCount", "printedTwice", "printedRepeat",
+                         "printedReference", "reconstructed"), _WORDING),
+        "lines": "loose-clues",
+        "typeMark": NO_TAG + "labels each clue's kind; too few puzzles to browse",
+    },
+    "offGrid": {
+        **dict.fromkeys(("heading", "label", "answers"), NO_TAG + "how a loose clue list is laid out"),
+        **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
+        "noAnswer": NO_TAG + "a line with nothing to solve",
+        "notEntered": "off-grid",
     },
 }
 
@@ -300,6 +421,23 @@ def is_asymmetric(puzzle):
     return any((cols - 1 - x, rows - 1 - y) not in white for x, y in white)
 
 
+def has_full_squares(puzzle):
+    """The setter meant some squares to take several letters. A square where the
+    paper's own answers clash (`slip`) is its mistake; an empty list is a
+    preamble saying some are full, on a puzzle not solved yet."""
+    full = puzzle.get(full_squares.KEY)
+    return full is not None and (not full or any("slip" not in s for s in full))
+
+
+def has_off_grid(puzzle):
+    """An answer no light takes. A `looseClues` page's lines are tied to lights,
+    all but the ones marked `notEntered`."""
+    lines = puzzle.get("offGrid") or []
+    if puzzle.get("looseClues"):
+        return any(line.get("notEntered") for line in lines)
+    return bool(lines)
+
+
 def tags(puzzle):
     """The puzzle's tags, in TAGS order, all but big-grid: that one compares a
     puzzle with the rest of its series, so reindex() adds it (big_grids)."""
@@ -312,6 +450,17 @@ def tags(puzzle):
         "asymmetric": is_asymmetric(puzzle),
         "letters-given": "printed" in puzzle,
         "numerical": puzzle.get("numeric") is True,
+        "loose-clues": bool(puzzle.get("looseClues")),
+        "shaped-grid": "board" in puzzle,
+        # A round or diamond board is drawn with light paths whether or not an answer winds.
+        "winding": "lightPaths" in puzzle and "board" not in puzzle,
+        "full-squares": has_full_squares(puzzle),
+        "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
+        "altered": any("alteration" in e for e in puzzle["entries"]),
+        "letter-tricks": bool(puzzle.get("messages")) or any(
+            preamble_grants.LETTER_STEP in g["grants"] for g in puzzle.get("preambleGrants") or []),
+        "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "lettersAsNumbers")),
+        "off-grid": has_off_grid(puzzle),
     }
     jigsaw = jigsaw_tag(puzzle)
     if jigsaw:
