@@ -443,6 +443,19 @@ class Choice(Case):
                     for gives, want in ((True, cb.POST_GIVES), (False, None)):
                         with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "post": gives, "page_unasked": True, "scan": False}}):
                             self.assertEqual(cb.home_only("times-1"), want)
+                # Nothing is told by an older copy than the one the runner judged, and nothing of it is remembered.
+                for said in ({"post": True, "page_unasked": True, "scan": False}, {"page_unasked": True, "scan": False},
+                             {"post": False, "page_unasked": False, "scan": True}):
+                    with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "blob": "newer", **said}}), \
+                         mock.patch.object(cb, "blob_here", lambda pid: "older"), \
+                         mock.patch.object(apply_blog_answers, "would_file", side_effect=AssertionError("an old copy is read")):
+                        self.assertEqual(self.why(filed), cb.BEHIND, said)
+                with mock.patch.object(cb, "FACTS", {"times-1": {"solves": True, "blob": "newer", "post": True}}), \
+                     mock.patch.object(cb, "blob_here", lambda pid: "older"):
+                    whose = cb.Whose()
+                    self.assertEqual(whose.ask("times-1"), cb.BEHIND)
+                    whose.save()
+                    self.assertIsNone(cb.Whose().known("times-1"))
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
         report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}
@@ -845,7 +858,7 @@ class Pictures(Case):
             self.assertEqual(list(cb.file_posts(ids)), ["times-1"])
         self.assertEqual(asked, ["times-1", "times-2", "times-3"])
         self.assertEqual([cb.Whose().known(p) for p in ids[1:3]], [cb.POST_UNFILED] * 2)
-        self.assertEqual([cb.KINDS.get(why) for why in (cb.POST_GIVES, cb.NOT_CUT, cb.POST_UNFILED)], ["waits", "waits", None])
+        self.assertEqual([cb.KINDS.get(why) for why in (cb.POST_GIVES, cb.NOT_CUT, cb.BEHIND, cb.POST_UNFILED)], ["waits"] * 3 + [None])
 
     def test_the_session_is_told_whose_pictures_it_has(self):
         self.remember("times-1")

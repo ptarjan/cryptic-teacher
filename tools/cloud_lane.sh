@@ -510,14 +510,14 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
   local batch="$1" f="$2" n=0 back ids=() names=() going=() last=$((SECONDS + CLOUD_FILL_SECS))
   # The pool reads the disk only when nobody else does, which on a busy host is minutes for a second's work. This little is not left so.
   ! command -v ionice >/dev/null 2>&1 || ionice -c2 -n7 -p "$BASHPID" 2>/dev/null
-  while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
+  while [ ! -e "$f.unsent" ] && [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
     [ "$n" = 0 ] || batch="$1-$n"
     n=$((n + 1))
     # All that are wanted out of one pick: each reads the ledgers and hundreds of puzzles.
     CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py pick "$batch" $((CLOUD_WANT - $(cloud_out))) <"$f.in" >"$f.out" ||
-      { python3 tools/cloud_burn.py pick-failed "$batch"; return; }
+      { python3 tools/cloud_burn.py pick-failed "$batch"; break; }
     mapfile -t names < <(cut -d' ' -f1 "$f.out" | uniq | grep .)
-    [ ${#names[@]} -gt 0 ] || return
+    [ ${#names[@]} -gt 0 ] || break
     for batch in "${names[@]}"; do
       sed -n "s/^$batch //p" "$f.out" >"$f.ids"
       back=$(cloud_begun <"$f.ids")
@@ -526,7 +526,8 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
       mapfile -t ids < <(grep -vxFf <(printf '%s\n' "$back" | grep .) "$f.ids")
       [ ${#ids[@]} -gt 0 ] || continue
       # Side by side: one takes two to four minutes, nearly all of it waiting for the disk and for GitHub, while a
-      # batch is home in twenty, so one after another they never filled fourteen places.
+      # batch is home in twenty. The next pick is made while the last of these still go: waiting for them all between
+      # picks, which take minutes too, left a third of the places empty.
       if [ ${#going[@]} -ge "$CLOUD_SENDS" ]; then wait "${going[0]}"; going=("${going[@]:1}"); fi
       # After one that is not sent, those behind it are given back too.
       if [ -e "$f.unsent" ] || ! { [ -e "$f.go" ] && kill -0 $$ 2>/dev/null; }; then
@@ -539,10 +540,10 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
         else : >"$f.unsent"; fi ) &
       going+=("$!")
     done
-    [ ${#going[@]} -eq 0 ] || wait "${going[@]}"
-    going=()
-    [ ! -e "$f.unsent" ] && [ "$SECONDS" -lt "$last" ] || return
+    [ "$SECONDS" -lt "$last" ] || break
   done
+  # The filler has ended (FILE.done) only once every batch is out: cloud_picked then clears its files.
+  [ ${#going[@]} -eq 0 ] || wait "${going[@]}"
 }
 
 # What cloud_pick has sent leaves the queue, at every turn; one the pool started before its lease was there to see is

@@ -143,6 +143,9 @@ BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 POST_GIVES = "its blog post gives answers that are not filed yet"
 #: Of one `posts` could not file though the post gives them: a run here takes it.
 POST_UNFILED = "its blog post gives answers that could not be filed"
+#: Of one that must be read here to be told, while the file here is not the one the runner judged. Not remembered: the
+#: tree catches up.
+BEHIND = "home's copy of its file is not yet the one the runner judged"
 #: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
 #: its answers by, so another would give the same ones again.
 POST_HOME = "what was made of it did not pass, and the blog post it is mended by is at home"
@@ -437,14 +440,18 @@ def home_only(pid):
         # the post does not give is a solve like any other. A clue record has no file for the reader to fill.
         if said and "post" in said:
             if said["post"]:
-                return POST_GIVES
+                return BEHIND if behind(pid) else POST_GIVES
         elif solves(pid) and (filed := puzzle_paths.find(pid)):
+            if behind(pid):
+                return BEHIND
             import apply_blog_answers
             if apply_blog_answers.would_file(read_puzzle_file(filed) if said else puzzle):
                 return POST_GIVES
     if said:
         if said.get("page_unasked", True) or not said["scan"]:
             return None
+        if behind(pid):
+            return BEHIND
         puzzle = read_puzzle_file(puzzle_paths.find(pid))
     # The image is looked for on the share: last.
     if not page_unasked(puzzle) and (page_held(pid, puzzle) or not annotate_check.no_page_image(puzzle)):
@@ -659,7 +666,7 @@ def bagger(runs, queue):
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again. A
 #: change to the code that reads the posts does so by itself, so a puzzle it can now fill is home's again.
-RULE = "11-" + hashlib.sha256(b"".join(Path(__file__).with_name(f"{name}.py").read_bytes()
+RULE = "12-" + hashlib.sha256(b"".join(Path(__file__).with_name(f"{name}.py").read_bytes()
                                        for name in ("apply_blog_answers", "corroborate"))).hexdigest()[:8]
 
 
@@ -667,6 +674,17 @@ def file_mark(pid):
     """git's blob id of `pid`'s file, as its fact names it or as this tree has it: "" for none."""
     if FACTS is not None:
         return (fact(pid) or {}).get("blob", "")
+    return blob_here(pid)
+
+
+def behind(pid):
+    """Whether `pid` has a fact of a file other than the one this tree has."""
+    named = (fact(pid) or {}).get("blob")
+    return bool(named) and named != blob_here(pid)
+
+
+def blob_here(pid):
+    """git's blob id of `pid`'s file as this tree has it, "" for none."""
     import hashlib
 
     import clues_only
@@ -743,7 +761,7 @@ class Whose:
             why = home_only(pid) or ""
         except UNREAD as e:
             why = f"unread: {type(e).__name__}"
-        self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S, mark)
+        self.note([pid], why, 0 if why == BEHIND else REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S, mark)
         return self._told(pid)
 
     def note(self, pids, why, secs, mark=None):
@@ -1026,7 +1044,7 @@ def home(queue, now=None):
 #: The word beside an id that is home's (cloud_lane.sh cloud_answered). One with no such reason that takes a session to
 #: itself is "whole". What rests leaves the burn's queue: a burn on older code starts it here, as it did.
 #: "waits": a step of the lane's own (`posts`, `cut`) makes it ready, for the cloud as a rule, so no run is spent on it here.
-KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting", POST_GIVES: "waits", NOT_CUT: "waits"}
+KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting", POST_GIVES: "waits", NOT_CUT: "waits", BEHIND: "waits"}
 
 
 # --- sending --------------------------------------------------------------------
