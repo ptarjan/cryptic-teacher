@@ -16,6 +16,12 @@ for line, want in [("26 = Sailor boy in his hammock awaiting Santa? (4)", "26 Sa
                    ("4 |(6)", "4 |(6)"),
                    ("5 Acid test (4)", "5 Acid test (4)")]:
     check(line, ppb.restore_edges(line), want)
+for line, want in [("Foolishly missed train but manages (I |)", "Foolishly missed train but manages (11)"),
+                   ("A constraint used in business (|!)", "A constraint used in business (11)"),
+                   ("Ad-libbed under broken-down vehicle inside (I 1)", "Ad-libbed under broken-down vehicle inside (11)"),
+                   ("The second Richard (II)", "The second Richard (II)"),
+                   ("Capital sum (I 5)", "Capital sum (I 5)")]:
+    check(line, ppb.restore_count(line), want)
 check("quote opens a clue", bool(ppb.LEADING_NUMBER_RE.match("25 “Missile man (3)")), True)
 if failed:
     print("\n".join(failed))

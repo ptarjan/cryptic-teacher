@@ -199,12 +199,18 @@ ORPHAN_NUMBER_DOT_RE = re.compile(r"^\.\s+(?=[A-Za-z(\"'‘])")
 
 
 
+# A count of 11 whose figures were read as other upright strokes: "(I |)", "(|!)", "(I 1)". "(II)" and "(ll)" alone
+# are left: a numeral or letters may close a line.
+ELEVEN_RE = re.compile(r"\((?=[Il\s]*[1|!])[1Il|!]\s?[1Il|!]\)(?=[^\w()]{0,4}$)")
+
+
 def restore_count(line: str) -> str:
     """`line` with a count that lost its opening bracket written back as
     "(n)": the digits are the print's own, only the bracket is put back. A line
     that already ends in a count, or opens as many brackets as it closes, is
     returned as it was."""
     line = STRAY_AFTER_COUNT_RE.sub(r"\1", line.rstrip())
+    line = ELEVEN_RE.sub("(11)", line)
     line = SPECK_COUNT_RE.sub(r"(\1)", line.rstrip()) if SPECK_COUNT_RE.search(line.rstrip()) else line
     if ENUMERATION_RE.search(line.strip()) or line.count(")") <= line.count("("):
         return line

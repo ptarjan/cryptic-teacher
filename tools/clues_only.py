@@ -1265,7 +1265,7 @@ def junk_in_clue(record):
     for direction, lights in (record.get("clues") or {}).items():
         for i, light in enumerate(lights, 1):
             clue = light.get("clue") or {}
-            why = ocr_clues.bled(clue.get("text"))
+            why = ocr_clues.bled(clue.get("text"), clue.get("asPrinted") or ())
             if not why and str(clue.get("enumeration") or "").strip("() ") == "0":
                 why = "has an enumeration of (0)"
             if why:
