@@ -4576,6 +4576,18 @@ def test_a_printed_label_takes_the_place_of_its_copy_in_the_words():
     assert any("a label and some none" in why for _, _, why in flags), flags
 
 
+def test_a_label_links_its_lights_on_a_page_with_no_counts():
+    """Listener 422 prints "33B-60" at 33 across and "See 33 and 49." at 60 down, and no count anywhere."""
+    def laid(count, pointer="See 33 and 49."):
+        entries = {"33-across": {"number": 33, "length": 4, "clue": {"text": "Ice in winter only.", **count}},
+                   "60-down": {"number": 60, "length": 3, "clue": {"text": pointer}}}
+        typed.link_label(entries, "33-across", "33B-60")
+        return entries["33-across"].get("group")
+    assert laid({}) == ["33-across", "60-down"]
+    assert laid({"enumeration": "4"}) is None, "a printed count still has to be the lights'"
+    assert laid({}, "See 49.") is None, "the pointer has to name the head"
+
+
 def test_a_link_label_may_say_rev():
     """Listener 233 prints "36 and 37 rev." at 36 down and "See 36" at 37."""
     assert typed.without_copy("(36 and 37 rev.) Goes on", "36 and 37 rev.") == "Goes on"

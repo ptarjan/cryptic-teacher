@@ -2688,10 +2688,12 @@ def without_copy(text, label):
 def link_label(entries, light, label):
     """Give the `light` of `entries` ({id: entry}) whose `label` runs on through further lights ("23-30-22", Listener
     1398) its `group`, where each of them is one light of its number, prints no clue but a pointer back ("See 1 and 23")
-    and the lights are as long together as the clue's count. Two lights with a word of the answer printed between them
+    and the lights are as long together as the clue's count, where the page prints counts (Listener 422 prints none,
+    "33B-60": the label and the pointer back are then the print's word for it). Two lights with a word of the answer printed between them
     ("6 the 35", Listener 333) are linked so on a page that prints no counts: no square holds the word, so none would fill."""
     e, said = entries[light], re.sub(rf"(?<=\d)[RBU]\b|\s*{_LINK_REV}", "", label).strip(" ().\u2026")
-    worded = None if any(x["clue"].get("enumeration") for x in entries.values()) else re.fullmatch(r"(\d+) (?!(?:and|rev|anag) )[a-z]+ (\d+)", said)
+    uncounted = not any(x["clue"].get("enumeration") for x in entries.values())
+    worded = None if not uncounted else re.fullmatch(r"(\d+) (?!(?:and|rev|anag) )[a-z]+ (\d+)", said)
     numbers = list(worded.groups()) if worded else [n.strip() for n in re.split(_LINK_JOIN, said)]
     if e.get("group") or len(numbers) < 2 or not all(map(str.isdigit, numbers)) or int(numbers[0]) != e["number"]:
         return
@@ -2699,7 +2701,7 @@ def link_label(entries, light, label):
               and numbers[0] in re.findall(r"\d+", entries[k]["clue"]["text"])] for n in numbers[1:]]
     if all(len(found) == 1 for found in tails):
         group = [light, *(found[0] for found in tails)]
-        if worded or sum(enumeration.counts(e["clue"].get("enumeration") or "")) == sum(entries[k]["length"] for k in group):
+        if uncounted or sum(enumeration.counts(e["clue"].get("enumeration") or "")) == sum(entries[k]["length"] for k in group):
             e["group"] = group
 
 
