@@ -658,7 +658,7 @@ def inda_prize_article(titles, number=None):
 #: has nothing to preview: Gale's copy lacks the magazine (2009-05-10 ends at page 110, 2012-03-25 at 105, both on the
 #: sport). Version 2 asks the misses again now that the plain rows of 2006-15 say which page it was on.
 BEELZEBUB_KIND = "beelzebub"
-MATCHER[BEELZEBUB_KIND] = 2
+MATCHER[BEELZEBUB_KIND] = 3  # 3: previews read at its own cell sizes (preview_beelzebub), over more pages
 #: Its title, OCR's "Beezebub" too.
 BEELZEBUB_TITLE = re.compile(r"\bb\w{3,8}bub", re.IGNORECASE)
 
@@ -1099,6 +1099,8 @@ PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND), ("TTDA", JUMB
 #: The rows of another puzzle the same issue prints, whose known page is not previewed for this one.
 OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
+#: The Beelzebub's magazine page moves by dozens from week to week: 12 pages round its neighbours' missed it.
+BEELZEBUB_PREVIEWS = 30
 
 
 def unseen(prod, day, e, kind=None):
@@ -1136,7 +1138,8 @@ def preview_pages(prod, day, last, docs, kind=None):
         others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
     taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
-    likely = [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
+    likely = [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken]
+    likely = likely[:BEELZEBUB_PREVIEWS if kind == BEELZEBUB_KIND else PREVIEWS]
     if kind:
         return likely
     first = likely[0] if likely else last
@@ -1234,7 +1237,7 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
 
 #: The check a kind's previews are put to, preview_grid for any other row.
 PREVIEW_CHECKS = {MEPHISTO_KIND: "preview_barred", JUMBO_KIND: "preview_jumbo", INDA_PRIZE_KIND: "preview_prize",
-                  BEELZEBUB_KIND: "preview_barred"}
+                  BEELZEBUB_KIND: "preview_beelzebub"}
 _EYES = []  # the thread that asks the gaming PC, with its own session there, and the future of that session's opening
 
 
@@ -1317,6 +1320,15 @@ def preview_barred(jpeg):
     import barred_page
     from PIL import Image
     return barred_page.has_barred(Image.open(io.BytesIO(jpeg)))
+
+
+def preview_beelzebub(jpeg):
+    """Whether the page preview `jpeg` shows the Beelzebub's barred grid."""
+    import io
+
+    import barred_page
+    from PIL import Image
+    return barred_page.has_beelzebub(Image.open(io.BytesIO(jpeg)))
 
 
 def telegraph_pages(day, near, last):

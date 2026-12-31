@@ -7,6 +7,10 @@ rules are printed dotted and the scan drops them, 13 evenly spaced lines both wa
 Measured on known Sunday Times pages of 1993-2001 at gale_docs.PREVIEW_SCALE (2026-12-27): the 45 Mephisto pages
 score 0.074 or more with blocks of 0.057 or less; the 19 pages of the ordinary crossword 0.031 or less, or blocks of
 0.089 or more.
+
+The Independent on Sunday's Beelzebub has cells of its own sizes (has_beelzebub). Measured at 0.22 and 0.3 of the scan
+(2026-12-31): 26 of 27 of its pages of 1990-2016 score 0.18 or more (the two-page spread of 2006-12-24 about 0); pages
+with sudoku grids and no barred one 0.13 or less, or blocks of 0.18 or more.
 """
 import numpy as np
 from PIL import Image, ImageFilter
@@ -15,6 +19,10 @@ CELLS = 12
 #: The grid's cell as a share of the page's width: the Mephisto is 0.26-0.36 of the magazine's page wide.
 PITCHES = (0.0205, 0.0305)
 COMB_LEAST = 0.05
+#: The Beelzebub's cell is 0.018 of the page's width beside its column of clues (2010), 0.036 on the tall pages of
+#: 2014-16. A sudoku's page can score 0.11 at these sizes, so it asks more than the Mephisto's COMB_LEAST.
+BEELZEBUB_PITCHES = (0.0165, 0.040)
+BEELZEBUB_LEAST = 0.15
 BLOCKS_MOST = 0.075
 #: Only a magazine's page (1.2 to 1.3 times as high as wide) is combed: a broadsheet's (1.5 or more) holds enough type and
 #: tables for a false one (1989-03-19), and its grids' rules are printed solid.
@@ -55,8 +63,9 @@ def third(layers, least, most):
     return z
 
 
-def comb(img):
-    """(score, blocks) of the best place on `img` for CELLS + 1 evenly spaced lines both across and down."""
+def comb(img, pitches=PITCHES):
+    """(score, blocks) of the best place on `img` for CELLS + 1 evenly spaced lines both across and down, `pitches`
+    apart (shares of the page's width)."""
     gray = np.asarray(img.convert("L"), dtype=np.float32)
     h, w = gray.shape
     paper = max(float(np.percentile(gray, 90)), 1.0)
@@ -65,7 +74,7 @@ def comb(img):
     np.cumsum(ink, 1, out=rows[:, 1:])
     np.cumsum(ink, 0, out=cols[1:])
     best, box = 0.0, None
-    for pitch in np.arange(w * PITCHES[0], w * PITCHES[1], 0.25):
+    for pitch in np.arange(w * pitches[0], w * pitches[1], 0.25):
         side = round(CELLS * pitch)
         if side + 4 >= min(h, w):
             break
@@ -116,3 +125,12 @@ def has_barred(img):
             img.paste(255, b)
     score, solid = comb(img)
     return score >= COMB_LEAST and solid < BLOCKS_MOST
+
+
+def has_beelzebub(img):
+    """Whether the page image `img` shows the Beelzebub's barred grid. By the comb alone: a lattice box with no blocks
+    is a sudoku's too, and the magazine prints two beside it."""
+    if img.height > TALLEST * img.width:
+        return False
+    score, solid = comb(img, BEELZEBUB_PITCHES)
+    return score >= BEELZEBUB_LEAST and solid < BLOCKS_MOST

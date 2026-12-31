@@ -53,4 +53,17 @@ score, solid = barred_page.comb(speckled)
 check("the comb alone takes a lattice with a few solid squares", True,
       score >= barred_page.COMB_LEAST and solid < barred_page.BLOCKS_MOST)
 check("a lattice read as blocked stays refused", False, barred_page.has_barred(speckled))
+# The Independent on Sunday's Beelzebub: cells smaller than the Mephisto's beside its clues (2010), larger on the tall
+# pages of 2014-16, so previews read with the Mephisto's sizes showed no grid.
+for side, years in ((200, "2010"), (390, "2014-16")):
+    drawn = page(12, side, dotted=True)
+    check(f"the Beelzebub's cell size of {years}, unseen at the Mephisto's", (False, True),
+          (barred_page.has_barred(drawn), barred_page.has_beelzebub(drawn)))
+sudoku = page(12, 290, grid=False)
+for left in (60, 270):
+    for k in range(10):
+        at = k * 20
+        ImageDraw.Draw(sudoku).line((left, 90 + at, left + 180, 90 + at), fill=0, width=1 if k % 3 else 3)
+        ImageDraw.Draw(sudoku).line((left + at, 90, left + at, 270), fill=0, width=1 if k % 3 else 3)
+check("two sudoku are not the Beelzebub", False, barred_page.has_beelzebub(sudoku))
 sys.exit(1 if fails else 0)

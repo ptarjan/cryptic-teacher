@@ -480,6 +480,12 @@ e = gd.lookup("STHA", D(1981, 7, 12), Previews({D(1981, 7, 12): shared}), kind=g
               docs={"STHA/1981-07-12": {"doc": "IF0000001000", "page": 12}})
 check("in 1981 the ordinary crossword's own page, under another of its documents", (12, "IF0000001001"), (e["page"], e["doc"]))
 gd.preview_barred = saved_barred
+# A Beelzebub's magazine page moves by dozens between weeks: more of the issue is previewed than for another grid.
+bz = {"INDA/2010-02-14": {"doc": "X", "title": "Beelzebub Crossword No. 1043", "page": 100},
+      "INDA/2010-02-28": {"doc": "Y", "title": "Beelzebub Crossword No. 1045", "page": 140}}
+check("the Beelzebub's previews: seven pages round each neighbour, the Mephisto's limit of 12 lifted", (14, "preview_beelzebub"),
+      (len(gd.preview_pages("INDA", D(2010, 2, 21), 160, bz, gd.BEELZEBUB_KIND)),
+       gd.PREVIEW_CHECKS[gd.BEELZEBUB_KIND]))
 check("a scan's run-on Mephisto title, not an article on Mephistopheles", [0, 0, None],
       [gd.mephisto_article([t]) for t in ("Mephistor Crossword", "Mephistocrossword", "Mephistopheles")])
 check("a Mephisto missed before the finder looked beside its columns is asked again, a found one is not", [True, False, False],
