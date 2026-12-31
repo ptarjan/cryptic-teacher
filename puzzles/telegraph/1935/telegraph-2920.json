@@ -168,7 +168,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -468,16 +469,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "This makes a man the reverse of Al",
+    "text": "This makes a man the reverse of A1",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "MANIA",
-   "annotationWithheld": {
-    "why": "Clue as held, 'This makes a man the reverse of Al', may read A1 for 'Al'; a parse of MAN plus AI turned round leaves 'This makes' with no definition the cold-solve answer can be shown to fit",
-    "clue": "This makes a man the reverse of Al",
-    "answer": "MANIA",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This makes a man the reverse of A1",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a man",
+       "at": 11,
+       "gives": "MAN",
+       "note": "man is used for its own three letters"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the reverse of",
+         "at": 17,
+         "note": "the reverse of something is the same thing taken backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A1",
+         "at": 32,
+         "gives": "AI",
+         "note": "A1 means first-class or in perfect health; the figure one is written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some affliction leaves a fellow far from fit.",
+     "walkthrough": "'A1' was the top medical grade for army recruits. The whole clue describes the answer as well as building it.",
+     "definitionFit": "It is a mental disorder, and anyone suffering from it is far from being in first-class condition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -878,11 +920,33 @@
     "countFrom": "grid"
    },
    "solution": "UTTER",
-   "annotationWithheld": {
-    "why": "Clue 'Part of a buttercup' gives the answer only as a hidden run in 'buttercup'; no word of the clue defines it, and wordplayOnly is refused here",
-    "clue": "Part of a buttercup",
-    "answer": "UTTER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of a",
+       "at": 0,
+       "note": "only a part is wanted, so the answer is a run of letters lying within the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buttercup",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A petal, perhaps, of a yellow meadow flower.",
+     "walkthrough": "The clue seems to ask for a petal or a stamen, but the part is of the word, not the plant. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
