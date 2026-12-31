@@ -72,7 +72,7 @@ const typed = (puzzle, keys) => { S.P = puzzle; return keys.map((k) => (squareKe
 const every = Array.from({ length: 0x2700 }, (_, i) => String.fromCharCode(i));
 const said = { respelt: { words: "w" }, entries: [] };
 console.log(JSON.stringify({ said: typed(said, ["'", "\\u2019", "-", "\\u016b", "\\u0259", "a", "1", "#", "Tab"]), plain: typed({}, ["'", "-", "\\u016b"]),
-  every: typed(said, every), pasted: (S.P = said, squareChars("w\\u012bt\\u2019\\u0259l")), note: [slipNote(said), slipNote({ entries: [] })] }));
+  every: typed(said, every), pasted: (S.P = said, squareChars("w\\u012bt\\u2019\\u0259l")), note: [said, { entries: [] }, ...["KOF", "MIS'HIT", undefined].map((solution) => ({ ...said, entries: [{ solution }] }))].map((p) => slipNote(p)) }));
 """
 app = json.loads(subprocess.run(["node", "--input-type=module", "-e", APP], capture_output=True, check=True, text=True).stdout)
 same("the page takes a typed mark, a curly one, and a letter without its accent", app["said"], ["'", "'", "-", "U", "E", "A", "", "", ""])
@@ -80,7 +80,7 @@ same("a plain puzzle takes none", app["plain"], ["", "", ""])
 same("the page and the checks take the same characters", "".join(sorted(set("".join(app["every"])))),
      "".join(c for c in map(chr, range(0x2700)) if source_rows.is_grid_answer(c, SAID)))
 same("a pasted word", app["pasted"], "WIT'EL")
-same("the page says how to type them, here alone", ["apostrophe" in n for n in app["note"]], [True, False])
+same("the page says how to type them, here alone, and not where the answers held have none", ["apostrophe" in n for n in app["note"]], [True, False, False, True, True])
 
 print("FAILED" if fails else "all ok")
 sys.exit(1 if fails else 0)

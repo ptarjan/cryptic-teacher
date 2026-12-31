@@ -358,6 +358,9 @@ over a letter is not held (GRĀN is GRAN), and a schwa is held as E: the page sa
 sound, only the count of letters and the crossings. A stress mark stands in no other entry, and `respelt` never
 beside `numeric`, `digits`, `symbols`, `lettersAsNumbers` or `alphabet` (`puzzle_integrity.check_respelt`). The hints build the word
 itself, not its pronunciation.
+Where the letters of one sound share a square (Listener 2333: COUGH as K/O/F, SOUND as S/OW/N/D), that square is in `fullSquares`
+under a `preambleGrants` row that quotes the preamble, beside `respelt`. The page speaks of stress marks unless every light is
+solved and none holds one.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
 Listener 4184 says nothing of figures and has `digits` by hand: with NINEPINS as 9PINS and three more so, 1992 stands down a column
 and, with ELECTION, MAJOR and KINNOCK, each in a straight line, makes the 24 cells its preamble asks solvers to highlight.

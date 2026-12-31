@@ -318,11 +318,13 @@ import { valueNote } from "./values.js";
   }
   // A square as a save holds it: "A", "A!" revealed, { l: "AJ", r: revealed } for several letters.
   export const savedSquare = (v) => (v && typeof v === "object" ? v : { l: v ? v[0] : "", r: !!v && v.length > 1 });
+  // Whether every answer is held and none has a stress mark or a hyphen in it.
+  const markless = ({ entries }) => entries.length > 0 && entries.every((e) => e.solution && !/['-]/.test(e.solution));
   // The lines under the preamble about a square that takes either of two characters: the paper's own slips (each names
   // the lights, never the square), and a grid where a figure is also a letter.
   export function slipNote(puz) {
     return (puz.figuresAsLetters ? ["In this grid 1 is also the letter I, and 0 the letter O; either is accepted."] : [])
-      .concat(puz.respelt ? ["A stress mark or a hyphen has a square of its own here: type an apostrophe or a hyphen. Leave out the accent over a letter, and type E for a schwa (ə)."] : [])
+      .concat(puz.respelt && !markless(puz) ? ["A stress mark or a hyphen has a square of its own here: type an apostrophe or a hyphen. Leave out the accent over a letter, and type E for a schwa (ə)."] : [])
       .concat(puz.sharedSigns ? ["Some squares take a printed sign, such as * or &. The signs few keyboards have are keys under the grid."] : [])
       .concat((puz.alphabet || {}).some ? ["Some squares take a letter that is not in English: its key is under the grid. One that looks like an English letter is typed as that letter."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
