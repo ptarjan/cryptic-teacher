@@ -47,5 +47,11 @@ def test_a_count_printed_before_a_pointer_is_no_column_line():
     assert not puzzle_integrity.counted_pointer("(4) and see the rest of the next column")
 
 
+def test_or_offers_the_same_numbers_parted_two_ways():
+    m = enumeration.ALTERNATIVE_COUNT.search("Suspend half of Rugby (5, 3 or 5-3)")
+    assert enumeration.alternative_total(m) == 8
+    m = enumeration.ALTERNATIVE_COUNT.search("Hold over (5, 3 or 5, 3)")
+    assert enumeration.alternative_total(m) is None
+
 if __name__ == "__main__":
     _calls.run(globals())

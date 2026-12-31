@@ -482,8 +482,11 @@ ALTERNATIVE_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*(?:\s*(?
 def alternative_total(m):
     """The total of an ALTERNATIVE_COUNT match whose cuttings differ and add up alike, else None: "3/5", one count with a
     stroke between its words (Cryptic 25193), offers no choice."""
-    cuts = [tuple(map(int, re.findall(r"\d+", part))) for part in re.split(r"\bor\b|/", m[1])]
-    return sum(cuts[0]) if len({sum(cut) for cut in cuts}) == 1 and len(set(cuts)) > 1 else None
+    parts = re.split(r"\bor\b|/", m[1])
+    cuts = [tuple(map(int, re.findall(r"\d+", part))) for part in parts]
+    # "5, 3 or 5-3": the same numbers parted two ways, which "or" offers and a stroke does not
+    ways = {re.sub(r"\s", "", part) for part in parts} if re.search(r"\bor\b", m[1]) else set(cuts)
+    return sum(cuts[0]) if len({sum(cut) for cut in cuts}) == 1 and len(ways) > 1 else None
 
 
 def either_or_kept(clue, totals=()):
