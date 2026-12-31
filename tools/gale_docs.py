@@ -380,9 +380,10 @@ INDA_CRYPTIC = re.compile(r"^\W*(?:beelzebub\b.*cross|the prize cross-? ?w[oa]rd
 #: The Independent's daily cryptic as Gale titles it: "The Independent Crossword" (1986-98), "The Monday
 #: Crossword" to "The Saturday (Prize) Crossword" (OCR's "Wedenesday", "Tuseday", "Thur'sday" too), "Weekend
 #: Crossword", "(Prize) Cryptic crossword #N" (OCR's "Crytic"); not a feature or offer naming it ("How to Solve
-#: the Independent Crossword", "Crossword Guide Offer", "Cryptic confessions of a crossword addict").
+#: the Independent Crossword", "Crossword Guide Offer", "The Independent Crossword Guide", "Cryptic confessions
+#: of a crossword addict").
 INDA_DAILY = re.compile(r"^\W*(?:the\W+)?(?:independent|(?:mon|tu\w*|we\w*|th[\w']*|fri|sat\w*)day(?:\W+prize)?|weekend"
-                        r"|(?:prize\W+)?cr[a-z]*tic)\W+cross-? ?w[oa]rd\b", re.IGNORECASE)
+                        r"|(?:prize\W+)?cr[a-z]*tic)\W+cross-? ?w[oa]rd\b(?!\W+(?:guid|offer|book|competition))", re.IGNORECASE)
 
 
 #: The Saturday magazine's barred puzzle of 2003-05, "Weekend Crossword No 421" or "#434": numbered under 1000, so

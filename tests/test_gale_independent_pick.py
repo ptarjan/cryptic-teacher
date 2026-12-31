@@ -73,4 +73,7 @@ for t in ("Weekend Crossword No 421", "Weekend Crossword #434"):
 assert pick(["Weekend Crossword", "Crossword"]) == "Crossword"
 assert pick(["Weekend Crossword"]) == "Weekend Crossword" and not gale_docs.inda_puzzle("Weekend Crossword")
 assert gale_docs.inda_puzzle("Weekend Crossword No 5,221")
+# 1988-09-01's contents list the paper's own crossword book before the puzzle.
+for t in ("The Independent Crossword Guide", "Independent Crossword Guide Offer"):
+    assert pick([t, "The Independent Crossword"]) == "The Independent Crossword" and not gale_docs.inda_puzzle(t), t
 print("ok")
