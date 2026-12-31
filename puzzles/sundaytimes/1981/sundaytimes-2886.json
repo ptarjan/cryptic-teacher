@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "19-down",
+    "was": "USURPS",
+    "now": "OSIRIS",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "12-across": {
     "answer": "LIEGE",
@@ -33,6 +41,11 @@
    "18-across": {
     "answer": "COLONISATION",
     "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DOGGER",
+    "sure": 93,
     "flag": false
    }
   }
@@ -165,15 +178,65 @@
    },
    "length": 6,
    "clue": {
-    "text": "Praised and clapped after a very beginning",
+    "text": "Praised and clapped after a very quiet beginning",
     "enumeration": "6"
    },
    "solution": "LAUDED",
-   "annotationWithheld": {
-    "why": "Held as 'Praised and clapped after a very beginning': a word is missing after 'very' (perhaps 'soft', giving A PP, the opening of APPLAUDED that is left off), and without it nothing in the clue supplies PP. No scan shows it.",
-    "clue": "Praised and clapped after a very beginning",
-    "answer": "LAUDED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 20,
+       "note": "after says that what is wanted comes only once something else has gone by"
+      },
+      {
+       "text": "beginning",
+       "at": 39,
+       "note": "beginning marks the opening stretch as the part to be passed over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clapped",
+       "at": 12,
+       "gives": "APPLAUDED",
+       "note": "to clap a performance is to show approval with the hands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 26,
+         "gives": "A"
+        },
+        {
+         "words": "very quiet",
+         "at": 28,
+         "gives": "PP",
+         "note": "pp is the musical abbreviation for pianissimo, very soft"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An audience starts almost silently, then warms up and shows its approval.",
+     "walkthrough": "The quiet opening is not something to add: the answer is what remains of a longer word once that opening is over.",
+     "definitionFit": "Both verbs mean spoke highly of, or gave honour to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginning"
+    }
    }
   },
   {
@@ -185,10 +248,43 @@
    },
    "length": 9,
    "clue": {
-    "enumeration": "9",
-    "missing": true
+    "text": "Minister in a case bound to be upset",
+    "enumeration": "9"
    },
-   "solution": "SUBDEACON"
+   "solution": "SUBDEACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minister",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be upset",
+       "at": 25,
+       "note": "to upset something is to knock it over, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "case bound",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is caught up in an affair certain to cause distress.",
+     "walkthrough": "'Minister' suggests a politician, but this one belongs to the church.",
+     "definitionFit": "This is a member of the clergy ranking just below a deacon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minister"
+    }
+   }
   },
   {
    "number": 4,
@@ -357,15 +453,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Hair does get untidy",
+    "text": "Hair does get untidy in the country",
     "enumeration": "8"
    },
    "solution": "RHODESIA",
-   "annotationWithheld": {
-    "why": "Held as 'Hair does get untidy': the answer is an anagram of 'Hair does', but no word of the clue as held defines it, so the definition at the end has been lost. No scan shows it.",
-    "clue": "Hair does get untidy",
-    "answer": "RHODESIA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the country",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "get untidy",
+       "at": 10,
+       "note": "to get untidy is to fall out of order, which is what happens to these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hair does",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hairstyle is ruined by a day out among the fields.",
+     "walkthrough": "'The country' suggests fields and wind; here it is a state, and one whose name has since changed.",
+     "definitionFit": "This was the name of the African state that became Zimbabwe in 1980."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -546,15 +669,60 @@
    },
    "length": 12,
    "clue": {
-    "text": "Arriving first, so later",
+    "text": "Arriving first, so later involved in the dance",
     "enumeration": "12"
    },
    "solution": "FORESTALLING",
-   "annotationWithheld": {
-    "why": "Held as 'Arriving first, so later': the clue looks cut short after 'so'. 'Arriving first' can define the answer, but nothing held explains 'so later' or gives the letters, and no scan shows the rest.",
-    "clue": "Arriving first, so later",
-    "answer": "FORESTALLING",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arriving first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in puts one set of letters inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the dance",
+       "at": 37,
+       "gives": "FLING",
+       "note": "a fling is a lively Scottish dance, as in the Highland fling"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "involved",
+         "at": 25,
+         "note": "involved can mean complicated or tangled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "so later",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up early and so joins the dancing only afterwards.",
+     "walkthrough": "'Involved in' looks like a single phrase meaning taking part; split it, and each word gives its own instruction.",
+     "definitionFit": "To get in ahead of somebody and so prevent their action is the sense meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    }
    }
   },
   {
@@ -652,15 +820,70 @@
    },
    "length": 12,
    "clue": {
-    "text": "The old man has gone astray coat",
+    "text": "The old man has gone astray in a shabby raincoat",
     "enumeration": "12"
    },
    "solution": "OCTOGENARIAN",
-   "annotationWithheld": {
-    "why": "Held as 'The old man has gone astray coat': words are missing before 'coat'. The answer is an anagram of 'gone' + 'raincoat', so a word such as 'in' and the 'rain' of 'raincoat' have been lost, and no scan shows them.",
-    "clue": "The old man has gone astray coat",
-    "answer": "OCTOGENARIAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts one set of letters inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shabby",
+         "at": 33,
+         "note": "shabby means in a poor, untidy state, so the letters lose their neat order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "raincoat",
+         "at": 40
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "astray",
+         "at": 21,
+         "note": "something astray has wandered from its proper place, so the letters move about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gone",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly man has wandered off wearing a tatty mackintosh.",
+     "walkthrough": "Two separate shuffles are at work, one nested in the other, so 'gone' stays together as a mixed block.",
+     "definitionFit": "Someone in their eighties can fairly be called an old man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gone"
+    }
    }
   },
   {
@@ -672,15 +895,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "After trouble dole out",
+    "text": "After trouble dole out flattery",
     "enumeration": "9"
    },
    "solution": "ADORATION",
-   "annotationWithheld": {
-    "why": "Held as 'After trouble dole out': ADO ('trouble') and RATION ('dole out') build the answer, but no word of the clue as held defines it, so the definition has been lost. No scan shows it.",
-    "clue": "After trouble dole out",
-    "answer": "ADORATION",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flattery",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after sets the order, with one piece following another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 6,
+       "gives": "ADO",
+       "note": "ado is fuss or bother, as in Much Ado About Nothing"
+      },
+      {
+       "words": "dole out",
+       "at": 14,
+       "gives": "RATION",
+       "note": "to dole something out is to share it in fixed amounts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once there has been a row, hand round some compliments.",
+     "definitionFit": "Excessive praise and worship of a person come near to each other, though flattery is usually less sincere."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dole"
+    }
    }
   },
   {
@@ -849,15 +1106,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "A",
+    "text": "A gentleman in love lives as a god",
     "enumeration": "6"
    },
-   "solution": "USURPS",
-   "annotationWithheld": {
-    "why": "Held as the single word 'A': the rest of the clue is missing, so there is neither a definition nor wordplay to explain, and no scan shows it.",
-    "clue": "A",
-    "answer": "USURPS",
-    "recheck": "the page scan is now shown"
+   "solution": "OSIRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a god",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in puts one piece inside the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "love",
+         "at": 15,
+         "gives": "O",
+         "note": "love is a score of nothing in tennis, written as a zero"
+        },
+        {
+         "words": "lives",
+         "at": 20,
+         "gives": "IS",
+         "note": "to live is to exist or to be, here in the third person"
+        }
+       ]
+      },
+      {
+       "words": "A gentleman",
+       "at": 0,
+       "gives": "SIR",
+       "note": "sir is a polite way of addressing a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-bred man who has fallen for someone feels divine.",
+     "walkthrough": "'In love' reads as one phrase, but the gentleman stands in both 'love' and 'lives' taken together.",
+     "definitionFit": "He was the ancient Egyptian ruler of the underworld, husband of Isis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -869,15 +1172,56 @@
    },
    "length": 6,
    "clue": {
-    "text": "Closely united even if",
+    "text": "Closely united even if old age were forgotten",
     "enumeration": "6"
    },
    "solution": "WELDED",
-   "annotationWithheld": {
-    "why": "Held as 'Closely united even if': the clue breaks off after 'if', so the wordplay is missing, and no scan shows it.",
-    "clue": "Closely united even if",
-    "answer": "WELDED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Closely united even if old age were forgotten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "even if",
+       "at": 15,
+       "note": "even if says the first description still holds whether or not the other piece is there"
+      },
+      {
+       "text": "were forgotten",
+       "at": 31,
+       "note": "something that could be forgotten must have been there, so one piece sits within another until it is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Closely united",
+       "at": 0,
+       "gives": "WED",
+       "note": "people joined in marriage are closely united"
+      },
+      {
+       "words": "old age",
+       "at": 23,
+       "gives": "ELD",
+       "note": "eld is an archaic word for old age"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A couple stay devoted, whatever the passing years may do.",
+     "walkthrough": "The clue works backwards: take 'old age' out of the answer and what is left still means united. 'Closely united' gives the plain meaning as well.",
+     "definitionFit": "Pieces of metal fused by heat are joined as tightly as can be, and the word stays a union without its middle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forgotten"
+    }
    }
   },
   {
@@ -936,10 +1280,51 @@
    },
    "length": 5,
    "clue": {
-    "enumeration": "5",
-    "missing": true
+    "text": "The fat give point to decorations",
+    "enumeration": "5"
    },
-   "solution": "OBESE"
+   "solution": "OBESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 19,
+       "note": "to shows one piece being attached to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "decorations",
+       "at": 22,
+       "gives": "OBES",
+       "note": "an OBE is a British honour, Officer of the Order of the British Empire, here in the plural"
+      },
+      {
+       "words": "point",
+       "at": 13,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Overweight people make ornaments seem worthwhile.",
+     "walkthrough": "The decorations are medals, not ornaments, and the point is on a compass.",
+     "definitionFit": "Both can name very overweight people as a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decorations"
+    }
+   }
   },
   {
    "number": 23,
@@ -1017,15 +1402,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Female shows males about of producing children",
+    "text": "Female shows males about an unusual way of producing children",
     "enumeration": "6"
    },
    "solution": "MAIDEN",
-   "annotationWithheld": {
-    "why": "Held as 'Female shows males about of producing children': a word is missing between 'about' and 'of', and it is the word that must supply the letters inside MEN. No scan shows it.",
-    "clue": "Female shows males about of producing children",
-    "answer": "MAIDEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "males",
+       "at": 13,
+       "gives": "MEN",
+       "note": "males are adult human beings of one sex, in the plural"
+      },
+      {
+       "words": "an unusual way of producing children",
+       "at": 25,
+       "gives": "AID",
+       "note": "AID is the old abbreviation for artificial insemination by donor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman lectures men on an odd method of having babies.",
+     "walkthrough": "The abbreviation was familiar when this puzzle appeared; doctors later changed it to DI, because the letters had become better known as the name of a disease.",
+     "definitionFit": "It is an old or literary word for a girl or young unmarried woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1037,15 +1457,48 @@
    },
    "length": 8,
    "clue": {
-    "text": "Girl if coloured",
+    "text": "Girl who has success if coloured",
     "enumeration": "8"
    },
    "solution": "WINIFRED",
-   "annotationWithheld": {
-    "why": "Held as 'Girl if coloured': IF and RED ('coloured') are there, but the word or words giving the opening WIN are missing between 'Girl' and 'if', and no scan shows them.",
-    "clue": "Girl if coloured",
-    "answer": "WINIFRED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "success",
+       "at": 13,
+       "gives": "WIN",
+       "note": "a success in a contest is a victory"
+      },
+      {
+       "words": "if",
+       "at": 21,
+       "gives": "IF"
+      },
+      {
+       "words": "coloured",
+       "at": 24,
+       "gives": "RED",
+       "note": "red is one example of a colour, so something red is coloured"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman does well provided she has some colour about her.",
+     "walkthrough": "'Coloured' does not say which colour; the setter leaves you to try the usual short ones.",
+     "definitionFit": "This is a traditional female first name, often shortened to Freda or Winnie."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
    }
   },
   {
@@ -1057,15 +1510,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "One who bank",
+    "text": "One who follows the bank",
     "enumeration": "6"
    },
    "solution": "DOGGER",
-   "annotationWithheld": {
-    "why": "Held as 'One who bank': words are missing between 'who' and 'bank', so neither the wordplay nor the full definition can be read, and no scan shows them.",
-    "clue": "One who bank",
-    "answer": "DOGGER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who follows",
+      "at": 0,
+      "meaning": "to dog somebody is to trail them closely, so this is a person who does that"
+     },
+     {
+      "text": "the bank",
+      "at": 16,
+      "meaning": "a large sandbank in the North Sea, known from the BBC shipping forecast"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is trailing along behind a financial institution.",
+     "walkthrough": "The bank is neither a money-lender nor a riverside: it is a shallow fishing ground off the east coast of England.",
+     "definitionFit": "A person who trails another closely, and the name of a North Sea sandbank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
    }
   },
   {
