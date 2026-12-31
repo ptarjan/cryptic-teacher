@@ -112,6 +112,11 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
   - Typed as `<id>.annex`, two readers alike: `name: Annex words` where the page heads it (else it is "Annex"), `beside: right 0` (`right` or `left` of the numbered grid, and the row of that, from 0,
     that its first row is level with; or `below`, and the column), then its rows, `.` a square and `#` none. `<id>.grid`, `<id>.numbers` and `<id>.txt` are of the numbered grid alone.
     The filer judges the page without it, by whatever route its clues take, and lays it on last.
+- `barsLeftOut`: `{"added": [[row, column, "r"|"b"]], "notAdopted": [...]}`, from 0: bars the printed diagram leaves out, which its
+  printed solution shows (Listener 3100). `bars` has the added ones; the diagram as printed is `bars` without them. `notAdopted` records
+  the other sides where the solution's print differs from `bars`; none of them is filed. Told to the filer as `--told`'s "barsLeftOut"
+  with a "solution" proof (`file_typed_pages.solution_proven`), which takes all of: the printed numbers fit with the added bars and not
+  without them, two readings of the solution agree on a letter in every square, and both show every added bar.
 - `solid`: the parts are a cube (`tools/cube.py` has the rules and the checks). It is not for an `openGrid`, whose way `block` says it.
   - `"layers"`: the parts, all of one size, are its layers in order, and one numbering runs on over them, 1, 2, 3 ... along the rows of the
     first, then of the next (Listeners 1177, 1302, 1663, 2713). A number stands where a light starts across, down or through, which may be a

@@ -1769,6 +1769,34 @@ def test_a_square_printed_without_its_number_and_a_third_reading_of_the_picture(
     assert typed.solution_proven(told, clues, None)[0] == {"1-across": 4}
 
 
+def test_bars_the_diagram_left_out_are_added_on_a_poor_solution_print_only_when_all_holds():
+    rows, edge = ["....", ".b..", "....", "...."], [1, 1, "b"]
+    clues, told = solved(rows, barsLeftOut=[edge])
+    drawn = typed.bars_flipped(rows, [edge])
+    poor = ["r...", *rows[1:]]  # the solution's print has a bar of its own, which is not adopted
+    told["solution"].update(typed=drawn, measured=drawn, rows=poor, rowsAgain=rows, lettersAgain=told["solution"]["letters"])
+    assert typed.solution_proven(told, clues, None) == ({}, None)
+    assert typed.bars_left_out(told) == {"added": [edge], "notAdopted": [[0, 0, "r"]]}
+    (table, key, (was, belongs, _)), = typed.solution_rows("listener-0", told, clues)
+    assert (table, key, was, belongs) == ("diagram_bar_wrong", "listener-0/r2c2", ".", "b")
+
+    def why(told=told, **proof):
+        return typed.solution_proven({**told, "solution": {**told["solution"], **proof}}, clues, None)[1]
+    assert "does not show every added bar" in why(rowsAgain=drawn) and "does not show every added bar" in why(rows=drawn)
+    assert "do not agree" in why(lettersAgain=["ABCE"] * 4)
+    assert "every square" in why(letters=["ABC?"] * 4, lettersAgain=["ABC?"] * 4)
+    assert "not where the bars start" in why(numbers=solved(drawn)[1]["solution"]["numbers"])
+    assert "two readings of the puzzle's own picture" in why(typed=rows)
+    assert "only bars" in why({**told, "barsLeftOut": [edge, [0, 0, "r"]]})
+
+    # a bar no number asks for: the numbers fit without it
+    rows, edge = ["....", "....", "b...", "...."], [2, 0, "b"]
+    clues, told = solved(rows, barsLeftOut=[edge])
+    drawn = typed.bars_flipped(rows, [edge])
+    told["solution"].update(typed=drawn, measured=drawn, rowsAgain=rows, lettersAgain=told["solution"]["letters"])
+    assert "fit without the added bars" in typed.solution_proven(told, clues, None)[1]
+
+
 def test_bars_drawn_out_of_place_are_each_asked_for():
     rows = ["....", ".b..", "....", "...."]
     clues, told = solved(rows, wrongBars=[[1, 1, "b"], [2, 1, "b"]])

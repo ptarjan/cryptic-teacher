@@ -277,6 +277,7 @@ KEY_TAGS = {
         "sharedLights": "overlapping",
         "lightPaths": "winding",
         "startHidden": "winding",
+        "barsLeftOut": NO_TAG + "bars its diagram leaves out, which a printed solution shows; the puzzle plays as any barred one",
         "openGrid": "winding",   # or `blank-grid`, where its page prints no number an answer starts at (tags())
         "bars": "barred",
         "throughBars": "barred",
