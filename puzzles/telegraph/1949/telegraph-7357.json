@@ -129,6 +129,21 @@
     "answer": "GHETTO",
     "sure": 98,
     "flag": false
+   },
+   "5-down": {
+    "answer": "ONTHESPREE",
+    "sure": 92,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "EXIT",
+    "sure": 35,
+    "flag": true
+   },
+   "33-across": {
+    "answer": "NOMINEE",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -311,15 +326,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "One should make more of gem-cut ting in the relation",
+    "text": "One should make more of gem-cutting in the relation",
     "enumeration": "7"
    },
    "solution": "AUGMENT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One should make more ting in the relation'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'One should make more of gem-cutting in the relation' (OCR misread: the feed splits the single word 'cutting' into 'cut ting', which makes no sense), which is more than a misread and has no scan behind it.",
-    "clue": "One should make more of gem-cut ting in the relation",
-    "answer": "AUGMENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One should make more of",
+      "at": 0,
+      "note": "the clue phrases the verb as advice; the sense needed is simply to make more of something"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 36,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the relation",
+       "at": 39,
+       "gives": "AUNT",
+       "note": "an aunt is a relation, the sister of a parent"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cutting",
+         "at": 28,
+         "note": "cutting something up divides it, so its letters can be set out in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gem",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family member's skill as a jeweller deserves more attention.",
+     "walkthrough": "'Gem-cutting' looks like a jeweller's trade; separate the two words and the second tells you what to do to the first.",
+     "definitionFit": "To increase something or add to it is to make more of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -331,14 +392,36 @@
    },
    "length": 10,
    "clue": {
-    "text": "Where Berlin isn't any"
+    "text": "Where Berlin isn't any more?"
    },
    "solution": "ONTHESPREE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Where Berlin isn't any\", with no letter count: it is cut short after 'any' (probably a word such as 'more' or 'longer' is lost), and no scan exists to restore it",
-    "clue": "Where Berlin isn't any",
-    "answer": "ONTHESPREE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Berlin isn't any more?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Berlin isn't any more?",
+       "at": 0,
+       "note": "the phrase gives the city's position on its river, and is also an idiom for being out drinking and merrymaking"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Berlin seems to have vanished from its old place on the map.",
+     "walkthrough": "The Spree is the river that runs through Berlin. The city is still beside it, but in 1949, after the war and the blockade, its revels were over.",
+     "definitionFit": "Berlin stands beside its river still, but its days of riotous merrymaking had ended."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
    }
   },
   {
@@ -350,7 +433,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Two things to do to a as a pointer",
+    "text": "Two things to do to a letter, just as a pointer",
     "enumeration": "4-4",
     "separators": [
      {
@@ -360,11 +443,40 @@
     ]
    },
    "solution": "SIGNPOST",
-   "annotationWithheld": {
-    "why": "Clue held as \"Two things to do to a as a pointer\": a noun is missing between 'to a' and 'as' (the sense needs a word such as 'letter', something one signs and posts), and no scan exists to restore it",
-    "clue": "Two things to do to a as a pointer",
-    "answer": "SIGNPOST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pointer",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two things to do to a letter",
+       "at": 0,
+       "gives": "SIGN",
+       "note": "the first thing to do to a finished letter is to put your name at the bottom"
+      },
+      {
+       "words": "Two things to do to a letter",
+       "at": 0,
+       "gives": "POST",
+       "note": "the second thing is to put it in the mail, for which the British verb is post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offering a helpful hint about dealing with correspondence.",
+     "walkthrough": "'As a pointer' sounds like 'by way of a hint'; the pointer is a real one, at the roadside.",
+     "definitionFit": "A roadside board with arms shows travellers which way to go."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pointer"
+    }
    }
   },
   {
@@ -1072,14 +1184,40 @@
    },
    "length": 7,
    "clue": {
-    "text": "Restore as result of a m"
+    "text": "Restore as result of a miracle?"
    },
    "solution": "RECLAIM",
-   "annotationWithheld": {
-    "why": "Clue held as \"Restore as result of a m\", with no letter count: it is cut short in the middle of its last word (an anagram of MIRACLE would fit), and no scan exists to restore it",
-    "clue": "Restore as result of a m",
-    "answer": "RECLAIM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "as result of",
+       "at": 8,
+       "note": "one thing resulting from another suggests it is made out of it, here by setting the same letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "miracle",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been brought back to health by divine intervention.",
+     "definitionFit": "To bring waste or flooded land back into use is to restore it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "miracle"
+    }
    }
   },
   {
@@ -1414,10 +1552,9 @@
    },
    "solution": "COON",
    "annotationWithheld": {
-    "why": "Clue held as \"A fellow difficult to see\": the crossings leave CO?N, and the only reading found for the filled word rests on a racial slur, with no wordplay to confirm it; no scan exists to check the text",
+    "why": "The scan gives the whole clue, 'A fellow difficult to see at 10 across', where 10 across is NIGHT. Its only reading for the filled word is a racial slur about skin colour, with no wordplay to hint instead.",
     "clue": "A fellow difficult to see",
-    "answer": "COON",
-    "recheck": "the page scan is now shown"
+    "answer": "COON"
    }
   },
   {
@@ -1512,15 +1649,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Where one can hear th across",
+    "text": "Where one can hear the end of 22 across",
     "enumeration": "4"
    },
    "solution": "ERIN",
-   "annotationWithheld": {
-    "why": "Clue held as \"Where one can hear th across\": the text is garbled at 'th', where a word or a clue number has been lost, and no scan exists to restore it",
-    "clue": "Where one can hear th across",
-    "answer": "ERIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one can hear the end of 22 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one can hear the end of 22 across",
+       "at": 0,
+       "note": "the last four letters of the answer at 22 across spell Erse, an old name for the Irish language; the question is where it is spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to know where to listen to the last part of something.",
+     "walkthrough": "'The end' is literal: the closing letters of the answer at 22 across. They name a language, so the place to hear it is its home country.",
+     "definitionFit": "It is a poetic name for Ireland, the country where Erse, or Irish, is spoken."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -1532,15 +1691,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "Somebody's-candidate thing or other",
+    "text": "Somebody's candidate for something or other",
     "enumeration": "7"
    },
    "solution": "NOMINEE",
-   "annotationWithheld": {
-    "why": "Clue held as \"Somebody's-candidate thing or other\": the words 'thing or other' appear to be stray text run in from elsewhere on the page, and no scan exists to read the clue off",
-    "clue": "Somebody's-candidate thing or other",
-    "answer": "NOMINEE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Somebody's candidate for something or other",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Somebody's candidate for something or other",
+       "at": 0,
+       "note": "a plain description kept deliberately vague: it does not say who puts the person forward, or for which post"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person of no fixed ambition is being pushed towards some job.",
+     "walkthrough": "There is no trick beyond the vagueness: the clue will not say what the post is or who made the choice.",
+     "definitionFit": "A person put forward by another for a post, prize or election is that person's candidate."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
