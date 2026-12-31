@@ -2,7 +2,7 @@
 
    Every z-index is a named layer, or 0-2 for ordering inside one component; no
    script sets a z-index of its own. Layers keep their order (strip under the
-   pinned clue under popovers ... under the update pill). */
+   pinned clue under popovers ... under the fireworks). */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -17,7 +17,7 @@ const bad = used.filter((v) => !/^[0-2]$/.test(v) && !/^var\(--z-[a-z-]+\)$/.tes
 check(bad.length === 0, "every z-index is 0-2 or a --z layer: " + bad.join(","));
 const undef = used.map((v) => (/^var\(--z-([a-z-]+)\)$/.exec(v) || [])[1]).filter((n) => n && !(n in layers));
 check(undef.length === 0, "every layer used is defined: " + undef.join(","));
-const order = ["strip", "sticky", "popover", "page-panel", "tabbar", "scrim", "toast", "celebration", "update"];
+const order = ["strip", "sticky", "popover", "page-panel", "tabbar", "scrim", "toast", "celebration"];
 check(order.every((n, i) => n in layers && (i === 0 || layers[order[i - 1]] < layers[n])),
   "layers are defined in stacking order");
 

@@ -12,7 +12,6 @@
   --z-scrim: 55;         /* the tour's dimmer, over the tab bar so that its way out is, and a deleted tile fading */
   --z-toast: 60;         /* toasts and the welcome dialog */
   --z-celebration: 70;   /* the firework canvas */
-  --z-update: 80;        /* the "updated, tap to reload" pill: over everything */
   --bg: #faf9f6;
   --fg: #1a1a1a;
   --muted: #6b6b6b;
@@ -383,7 +382,6 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; 
    only the bar), or the grid would reflow under the solver's finger. */
 .tabbar { display: none; }
 html.standalone { --tabbar-h: calc(56px + max(12px, env(safe-area-inset-bottom, 0px))); }
-html.standalone:not(.kbd-up) { --tabbar-clear: var(--tabbar-h); }
 html.standalone body { padding-bottom: calc(48px + var(--tabbar-h)); }
 html.standalone .tabbar {
   display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-tabbar);

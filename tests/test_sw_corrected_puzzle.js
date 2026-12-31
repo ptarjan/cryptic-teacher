@@ -119,6 +119,24 @@ function worker() {
   check(keys.length === 1 && keys[0] === FILE + "?v=bbbb", "a saved newer stamp is the only copy: " + keys.join(" "));
   check((await launch()) === "NEWER", "and it is what a direct open gets");
 
+  // Someone mid-word: the reload waits, unannounced, until the app is hidden and shown again.
+  const heard = {};
+  document.addEventListener = (type, fn) => { (heard[type] = heard[type] || []).push(fn); };
+  net.body = puzzle("NEWEST");
+  await p.clear();
+  delete window.CRYPTIC_PUZZLES["p-1"];
+  await fetchServed("p-1");
+  autoUpdateInit();
+  heard.keydown.forEach((f) => f());
+  const before = reloads, shown = p.made.length;
+  (p.winListeners.load || []).forEach((f) => f());
+  await tick();
+  check(reloads === before && p.made.length === shown, "a newer copy found mid-word neither reloads nor puts a notice up");
+  document.hidden = false;
+  heard.visibilitychange.forEach((f) => f());
+  await tick();
+  check(reloads === before + 1, "shown again, the page reloads");
+
   if (fails.length) console.error(fails.length + " failed");
   process.exit(fails.length ? 1 : 0);
 })();

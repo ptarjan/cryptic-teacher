@@ -1,4 +1,3 @@
-import { $ } from "./dom.js";
 import { store } from "./store.js";
 import { pageLeaving } from "./sync.js";
 import { at, homeUrl } from "./open.js";
@@ -10,11 +9,12 @@ import { served, unzipText } from "./index.js";
      network. A stamped asset (?v=<hash>) this page does not have, or a changed list, means a newer version. So does
      a changed puzzle file, for the one this page drew from an unstamped address (served, in index.js).
      A reload loses nothing (progress is saved, keepView restores the view), but a solver mid-word should not see the
-     grid vanish: after input in the last UPDATE_BUSY_MS a pill is shown, and the reload waits for a tap on it or
-     for the app to be hidden and shown again. The reload first pushes any pending sync.
+     grid vanish: after input in the last UPDATE_BUSY_MS the reload waits for the app to be hidden and shown again.
+     Nothing on screen says so: the list changes many times a day, so a notice would always be up. The reload first
+     pushes any pending sync.
      The worker answers launches from its held copies, so the check hands it the copies it compared ("adopt" in
      sw.js) and the reload waits for that; otherwise the reloaded page would find the same update again. A page that
-     finds something newer within UPDATE_LOOP_MS of its own update reload shows the pill, so it cannot loop. */
+     finds something newer within UPDATE_LOOP_MS of its own update reload waits the same way, so it cannot loop. */
   const UPDATE_GAP_MS = 5 * 60 * 1000, UPDATE_BUSY_MS = 20 * 1000, UPDATE_LOOP_MS = 2 * 60 * 1000;
   // A worker that does not know "adopt" never answers it: the reload goes ahead after this long.
   const UPDATE_ADOPT_MS = 3000;
@@ -54,21 +54,11 @@ import { served, unzipText } from "./index.js";
       store.session.set(UPDATE_RELOAD_KEY, Date.now());
       adopted.then(() => pageLeaving()).then(() => location.reload());
     }
-    function pill() {
-      if ($("update-pill")) return;
-      const b = document.createElement("button");
-      b.id = "update-pill";
-      b.type = "button";
-      b.textContent = "Updated — tap to reload";
-      b.className = "update-pill";
-      b.onclick = reloadNow;
-      document.body.appendChild(b);
-    }
     function apply(fromVisible) {
       if (!found) return;
       const recent = Date.now() - Number(store.session.get(UPDATE_RELOAD_KEY, 0) || 0) < UPDATE_LOOP_MS;
       const busy = Date.now() - lastInput < UPDATE_BUSY_MS;
-      if (recent || (busy && !fromVisible)) { pill(); return; }
+      if (recent || (busy && !fromVisible)) return;
       reloadNow();
     }
     // The server's copy of the puzzle this page was served, when it is not the same one: a correction. A body that
