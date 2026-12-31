@@ -18,6 +18,12 @@ STANDS = {
     # changes. The keys named are those the results stand under.
     "f21cb362aa86cc83": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
     "9523fe4c6d67fc48": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
+    # The same filing code, further on: file_typed_pages lays a typed Mephisto's linked, damaged and unnumbered clues,
+    # integrity_dates dates a fortnightly run as a puzzle is written, and settled_grid reads one more way of noting a count,
+    # "(8, two words, with hyphen)". A join asks that count only of a clue that is a bare pointer to another light
+    # (settled_grid.points_on), which no count so noted is. So no kept read or join changes.
+    "a69e34b83866fcab": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
+    "555c7312420ee6aa": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
     # A filing that only shortens a held clue keeps the held clue (scan_queue.keep_longer_text), and an opening quote mark a
     # source_clue_wrong row prints stays (leading_quote.unclean): both act as a puzzle is written, after its page is read and
     # joined. So no read or join changes. The keys named are those of master before the edits.
