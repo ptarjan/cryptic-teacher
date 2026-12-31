@@ -623,6 +623,30 @@ def test_a_clue_that_is_only_figures_is_its_words():
     assert not typed.FIGURES_ONLY.match("A1 (1" + ",1" * 25000 + "x")  # hangs if a line splits two ways
 
 
+def test_a_line_that_is_one_figure_is_the_clue_only_of_a_light_it_does_not_count():
+    lengths = {"18-down": 8, "5-across": 5, "7-down": 6}
+    said = lambda: {"18-down": ("", "18"), "5-across": ("", "5"), "7-down": ("", "4"), "9-down": ("", "18"), "1-across": ("Odd", "3")}
+    got = {"m0": said()}
+    typed.figures_not_counts(got, lengths, alone={"7-down"})
+    assert got["m0"] == {**said(), "18-down": ("(18)", None)}, "its own count, a printed count alone and no light stay"
+    heard, read = [], {"18-down": ("(18)", None)}
+    typed.settled({"a": read, "b": read}, looks={"c": read}, witness=lambda *a: heard.append(a))
+    assert heard == [("18-down", "(18)")] and typed.needs_look("(18)")
+    typed.settled({"a": read, "b": read}, witness=lambda *a: heard.append(a))
+    assert len(heard) == 1, "two readers with no closer look vouch for nothing"
+    where = "nation-test", "18-down"
+    assert not source_rows.figure_clue(*where, "(18)", {8}), "seen printed by nobody"
+    source_rows.see_print(*where, "(18)", "test")
+    try:
+        assert source_rows.figure_clue(*where, "(18)", {8})
+        assert not source_rows.figure_clue(*where, "(18)", {8, 18}), "the count of its linked lights"
+        assert not source_rows.figure_clue("nation-test", "17-down", "(18)", {8}), "another light's row"
+        assert held.misfit({"18-down": 8}, read) and held.misfit({"18-down": 8}, read, uncounted={"18-down"}) is None
+    finally:
+        del source_rows.PRINTED_LETTERS[where]
+        source_rows._seen_texts.cache_clear()
+
+
 def test_a_label_or_a_split_word_is_no_difference():
     said = "Words printed in the score."
     clues, _, _, lines = settled({"1-across": (said, None)}, {"1-across": ("(1 & 8) " + said, None)})

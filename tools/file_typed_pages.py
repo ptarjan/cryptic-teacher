@@ -500,6 +500,17 @@ def from_labels(folders, out):
 FIGURES_ONLY = re.compile(r"^([AD])\s*(\d{1,2})[.\s]\s*((?:\(\s*\d[\d\s.]*[,\-][\d\s,.\-]*\)\s*)+)$")
 
 
+def figures_not_counts(readings, lengths, alone=()):
+    """`readings` ({name: {light: (text, count)}}), changed in place: a line that is one figure and no words, not the letters
+    of its light (`lengths`), has that figure for its clue ("(18)" on a light of eight, Nation 523) and no count. Its own
+    light's letters are the count of a clue with no words, as is any figure of a light in `alone`, which the page was
+    seen to print a count alone for."""
+    for said in readings.values():
+        said.update({k: (f"({count})", None) for k, (text, count) in said.items()
+                     if not (text or "").strip() and k in lengths and k not in alone
+                     and re.fullmatch(r"\d{1,3}", str(count or "")) and int(count) != lengths[k]})
+
+
 def figure_clues(path):
     """{light: (text, None)} of the lines of a reader's file whose whole clue is bracketed figures (one: lettered_pages.bare_figures)."""
     out = lettered_pages.bare_figures(path)
@@ -788,6 +799,8 @@ def needs_look(text):
     import ocr_clues
     if punctuation.spaced_commas(text) and not punctuation.quotation(text):
         return "a space before a comma"
+    if source_rows.BARE_FIGURE.fullmatch(text or ""):
+        return "one figure in brackets is the whole clue"
     lone = ocr_clues.lone_printed(text)
     cited = enumeration.citing_end(text)
     return ocr_clues.bled(text) or cited is not None and f"its words end in ({cited}), a light's number" or next((f"{why}: {raw!r}" for raw, why in ocr_clues.suspect(text)
@@ -8943,6 +8956,8 @@ def main(argv=None):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
             typed_by[pid] = {name: dict(said) for name, said in readings.items()}
         renumbered_twice(told_of.get(pid) or {}, readings)
+        for said in (readings, looks):
+            figures_not_counts(said, lengths or {}, alone)
         if lengths:  # a settled grid's: the one part of a count its reader could not read
             row["damagedCounts"] = {}
             row["rebuiltCounts"] = rebuilt_counts({**{("typed", n): c for n, c in readings.items()},
@@ -9195,7 +9210,8 @@ def main(argv=None):
                 clues[head] = unlabelled(head, clues[head][0])[0], clues[head][1]  # the group says what the label did
         # a count the paper printed wrong (its row) is filed as printed, held to its light by the count it means
         meant, misprinted = meant_typed(pid, clues)
-        uncounted = uncounted_of(pid, meant)
+        uncounted = uncounted_of(pid, meant) | {k for k, (text, count) in meant.items() if not count and k in lengths
+                                                and source_rows.figure_clue(pid, k, text, {lengths[k]})}
         seconds, given = [], set()
         firsts = {**{held_copies.light_of(e): e["group"] for e in copy_["entries"] if e.get("group")}, **groups}
         for second in further:

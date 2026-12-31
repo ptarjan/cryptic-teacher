@@ -263,7 +263,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -631,18 +631,20 @@ def check_shape(puzzle, today, flags):
             # Strict: a printed clue we do not hold has no words here, and no answer of ours in their place.
             flags.append(("SHAPE", pid, f"{eid}: clue.unsourced goes with clue.missing, no text, no clue.redacted "
                                        f"and no solution"))
-        if not missing and not has_words(clue) and not figures and "lines" not in e["clue"]:   # (check_loose's to judge)
+        group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
+        # one bracketed figure seen printed as this light's whole clue, or a list of nothing else: words, and no count
+        bare = figures or figure_clue(pid, eid, clue, {e.get("length"), group_total})
+        if not missing and not has_words(clue) and not bare and "lines" not in e["clue"]:   # (check_loose's to judge)
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
         # in: it passes a truthiness test and fails has_words. Store it the way
         # a printed-blank clue is stored, as missing with no text.
-        if clue.strip() and not has_words(clue) and not figures:
+        if clue.strip() and not has_words(clue) and not bare:
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} is only an "
                           f"enumeration; store it as clue.missing with no text"))
         # The enumeration has its own key; a writer that left it on the words
         # did not build its clue with enumeration.clue().
-        group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
-        if figures:
+        if bare:
             pass
         elif enumeration.unsplit(e["clue"], {e.get("length"), group_total}):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in its "

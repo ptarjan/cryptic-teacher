@@ -260,6 +260,20 @@ def figure_list(puzzle):
     return len(texts) >= 8 and all(re.fullmatch(r"\(\d{1,3}\)|\d{1,3}", t) for t in texts)
 
 
+#: A clue that is one figure in brackets and nothing else.
+BARE_FIGURE = re.compile(r"\(\d{1,3}\)")
+
+
+def figure_clue(pid, eid, text, totals):
+    """Whether one bracketed figure is the whole clue `text` of the light `eid` of `pid` in a list of worded clues, the setter's
+    joke and no count: "(18)" on a light of eight (Nation 523's 18 down). Only where that light's own PRINTED_LETTERS row
+    says it was seen printed so, and never a figure that is one of `totals` (the light's letters, or its linked lights'),
+    which is the count of a clue whose words were lost."""
+    text = (text or "").strip()
+    row = PRINTED_LETTERS.get((pid, eid))
+    return bool(BARE_FIGURE.fullmatch(text)) and int(text[1:-1]) not in totals and bool(row) and row[0] == text
+
+
 def number_clues(puzzle):
     """Whether the puzzle's clues are sums, not sentences: at least 0.85 of eight or more hold no word of prose
     (a lower-case word of three letters outside NUMBER_WORDS), at least 0.4 hold an operator or a named relation as

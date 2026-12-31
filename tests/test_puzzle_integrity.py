@@ -800,6 +800,7 @@ def block_out10():
     import copy
     from datetime import date
     import puzzle_integrity as pi
+    import source_rows
     from groups import entry_id
 
     p0 = pi.read_puzzle_file(frozen("cryptic-24104"))
@@ -815,6 +816,11 @@ def block_out10():
 
     print("BARE", shape({"text": "(8)", "enumeration": "9"}))
     print("MISSING", shape({"enumeration": "9", "missing": True}))
+    print("FIGURE", shape({"text": "(18)"}))
+    source_rows.see_print(p0["id"], "1-across", "(18)", "test")
+    print("FIGURESEEN", shape({"text": "(18)"}))
+    source_rows.see_print(p0["id"], "1-across", "(15)", "test")
+    print("COUNTSEEN", shape({"text": "(15)"}))
 
 def block_out11():
     import copy, json, os, shutil
@@ -1222,6 +1228,9 @@ try:
     died(out10, "the bare-count fixture")
     same("text of nothing but a count is flagged", field("BARE", out10), "1")
     same("missing with no text is not", field("MISSING", out10), "0")
+    same("one figure that is not the light's count is flagged too", field("FIGURE", out10), "1")
+    same("until its own row says it was seen printed", field("FIGURESEEN", out10), "0")
+    same("the light's own count is no clue, whoever saw it", field("COUNTSEEN", out10), "1")
 
     # DATE at write time (2026-10-11): the FT full pass re-filed ftcryptic-8021
     # (first printed 5 December 1992) off the 12 December scan that prints it
