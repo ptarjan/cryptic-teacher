@@ -6,6 +6,8 @@ letters backwards. solve() tries every word of the lexicon for `@` and every who
 
 `sums.in` "squares" (Listener 4023): a clue is the product of the numbers in its light's squares, A ten and B eleven.
 
+`sums.in` "product" (Listener 861): a clue is the product of the values of its answer's letters, A=1 ... Z=26.
+
 A hint of either is `sum([the clue's words], "the equation")`, and faults() proves it."""
 import re
 from fractions import Fraction
@@ -18,7 +20,9 @@ from wordplay_check import _lexicon_words as lexicon_words
 KEY = "sums"
 #: What the preamble's `words` have to say for each kind.
 SAID = {"letters": re.compile(r"(?i)\bA\s*=\s*1\b.*\bZ\s*=\s*0\b.*\bscale of (?:xxvi|26|twenty-six)\b", re.DOTALL),
-        "squares": re.compile(r"(?i)\bclues give the product of the entries\b")}
+        "squares": re.compile(r"(?i)\bclues give the product of the entries\b"),
+        "product": re.compile(r"(?i)\bclue is the product of the (?:numerical )?values? of (?:its|the) letters\b.*\bA\s*=\s*1\b.*\bZ\s*=\s*26\b",
+                              re.DOTALL)}
 FIGURES = {**{str(n): n for n in range(10)}, "A": 10, "B": 11}
 #: The most values of `n`, and of an equation with `?` in it twice, that are tried.
 MOST_N, MOST_TRIED = 400, 26 ** 4
@@ -314,8 +318,8 @@ def page_faults(puzzle):
 def faults(puzzle, entry, tree):
     """What is wrong with a hint's `sum`, []: the equation is true of the filed answers, of this answer and no other near it, and
     every number, word and light in it is in the clue, or, a word the clue describes, in the note on it."""
-    if isinstance(tree, dict) and tree.get("op") == "cryptic" and (puzzle.get(KEY) or {}).get("in") == "squares":
-        return ["a product of squares is worked out, and is no cryptic definition: sum([the clue], \"5 * 5 * 9 = 225\"), with `def` null"]
+    if isinstance(tree, dict) and tree.get("op") == "cryptic" and (puzzle.get(KEY) or {}).get("in") in ("squares", "product"):
+        return ["a product is worked out, and is no cryptic definition: sum([the clue], \"5 * 5 * 9 = 225\"), with `def` null"]
     if not isinstance(tree, dict) or tree.get("op") != "sum":
         return []
     if KEY not in puzzle:
@@ -327,6 +331,8 @@ def faults(puzzle, entry, tree):
             raise SumError("write an equation, with = in it")
         if puzzle[KEY]["in"] == "squares":
             return _squares_faults(sum_, clue, answer)
+        if puzzle[KEY]["in"] == "product":
+            return _product_faults(sum_, clue, az_letters.letters(answer))
         words = {**answers(puzzle), "?": az_letters.letters(answer)}
         if ("?",) not in leaves(sum_):
             raise SumError("the equation has no ?, the answer of this light")
@@ -367,12 +373,32 @@ def squares_reading(clue, answer):
     return " * ".join(str(FIGURES[ch]) for ch in answer) + f" = {clue}"
 
 
+def _product_faults(sum_, clue, answer):
+    """faults() of a clue that is the product of its answer's letter values."""
+    factors, values = leaves(sum_[1]), [value(ch) or 26 for ch in answer]
+    if [f[1] for f in factors if f[0] == "int"] != values or len(factors) != len(values) or prod(values) != work(sum_[1], {}):
+        return [f"sum: the left side is the values of the answer's letters multiplied, in order: {' * '.join(map(str, values))}"]
+    number = clue.replace(",", "")
+    if not number.isdigit() or sum_[2] != ("int", int(number)):
+        return ["sum: the right side is the number the clue prints"]
+    return [] if prod(values) == int(number) else [f"sum: not true: the letters of {answer} multiply to {prod(values)}, never {clue}"]
+
+
+def product_reading(clue, answer):
+    """The equation of a hint whose clue is the product of its answer's letter values."""
+    return " * ".join(str(value(ch) or 26) for ch in az_letters.letters(answer)) + f" = {clue.replace(',', '')}"
+
+
 def told(puzzle):
     """What a run is told of the form: in the hint view, and with the tool in the solver's packet."""
     if puzzle[KEY]["in"] == "squares":
         return ('each clue is the product of the numbers in its light\'s squares, A ten and B eleven. Its `wp` is sum([4356], "11 * 11 * 9 * 2 * 2 = 4356"), '
                 "the squares in order, and `def` is null: never cd(). The note says how the clue is read; the walkthrough, how the factors and the "
                 "crossings settle which square holds what")
+    if puzzle[KEY]["in"] == "product":
+        return ('each clue is the product of the values of its answer\'s letters, A=1 to Z=26. Its `wp` is sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = '
+                '345600"), the letters in order, and `def` is null: never cd(). The note says how the clue is read; the walkthrough, how the factors '
+                "of the number and the crossings settle the word")
     return ("a word is a number in the scale of 26, A=1 ... Y=25 and Z=0, and many clues are sums on such words. The `wp` of one is "
             'sum([the clue\'s words, all of them], "5 * (? + 14) = AQDSP"): ? is this answer, 5D another light\'s, a WORD one the clue prints or '
             "that some of its words mean, which the note then names in capitals; + - * / ^ !, root(n, x) and rev(x). `def` is null, or the words "

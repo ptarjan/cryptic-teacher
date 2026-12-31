@@ -23,6 +23,10 @@ PRODUCT = "The clues give the product of the entries in each row and column"
 SQUARES = {"id": "listener-4023", "dimensions": {"cols": 5, "rows": 1}, "preamble": PRODUCT + ".", "digits": True, "sums": {"in": "squares", "words": PRODUCT},
            "solutions": {"origin": "model"}, "entries": [light(1, "across", 0, 0, "BB922", "4356"), light(2, "across", 0, 1, "55007", "0")]}
 
+VALUED = "Each clue is the product of the numerical value of its letters, when A=1, B=2 . . . Z=26"
+PRODUCTS = {"id": "listener-861", "dimensions": {"cols": 7, "rows": 2}, "preamble": VALUED + ".", "sums": {"in": "product", "words": VALUED},
+            "solutions": {"origin": "model"}, "entries": [light(1, "across", 0, 0, "HEPATIC", "345,600"), light(2, "across", 0, 1, "ZOO", "5,850")]}
+
 # The arithmetic.
 check("words are numbers", (1, 26, 0, 27), tuple(map(sums.value, ("A", "AZ", "Z", "AA"))))
 check("and back, as long as the light", ("ZAZ", "AZ", None, None), (sums.spelt(26, 3), sums.spelt(26, 2), sums.spelt(26, 1), sums.spelt(-1, 3)))
@@ -68,6 +72,16 @@ check("in another order", True, "in order" in said(SQUARES, 0, "11 * 9 * 11 * 2 
 check("a clue that is not their product", True, "right side" in said(SQUARES, 0, "11 * 11 * 9 * 2 * 2 = 4357"))
 check("a product is no cryptic definition", 1, len(sums.faults(SQUARES, SQUARES["entries"][0], {"op": "cryptic", "parts": [{"words": "4356"}]})))
 
+check("the letters' values multiplied, Z 26", ("", ""), (said(PRODUCTS, 0, "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345600"), said(PRODUCTS, 1, "26 * 15 * 15 = 5850")))
+check("the reading made from clue and answer", "26 * 15 * 15 = 5850", sums.product_reading("5,850", "ZOO"))
+check("letters in another order", True, "in order" in said(PRODUCTS, 0, "5 * 8 * 16 * 1 * 20 * 9 * 3 = 345600"))
+check("a number the letters do not make", True, "right side" in said(PRODUCTS, 0, "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345601"))
+check("an answer the clue is not the product of", True, "multiply to 5850" in said(
+    {**PRODUCTS, "entries": [light(1, "across", 0, 0, "ZOO", "5,851")]}, 0, "26 * 15 * 15 = 5851"))
+check("nor is a product a cryptic definition", 1, len(sums.faults(PRODUCTS, PRODUCTS["entries"][0], {"op": "cryptic", "parts": [{"words": "345,600"}]})))
+check("the clue with its commas is what the wordplay is written over", 'sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345600")',
+      wordplay.render(wordplay.parse('sum([345,600], "8 * 5 * 16 * 1 * 20 * 9 * 3 = 345600")', "345,600")))
+
 # The form: written, stored, tried and read back.
 tree = wordplay.parse('sum([Twice a weapon.], "? = 2 * PIKE")', "Twice a weapon.")
 check("written as it was read", 'sum([Twice a weapon.], "? = 2 * PIKE")', wordplay.render(tree))
@@ -86,7 +100,7 @@ hinted["entries"][0]["annotation"] = {"wordplay": {"op": "sum", "reading": "? = 
 check("the validator works it out", True, any("not true" in why for why in validate_annotations.tree_view(hinted)[1]))
 
 # The puzzle's own flag.
-check("sound flags", ([], []), (sums.page_faults(LETTERS), sums.page_faults(SQUARES)))
+check("sound flags", ([], [], []), (sums.page_faults(LETTERS), sums.page_faults(SQUARES), sums.page_faults(PRODUCTS)))
 for what, more in (("words the preamble lacks", {"sums": {"in": "letters", "words": "A=1, Z=0, scale of 26"}}), ("another kind", {"sums": {"in": "roman", "words": WORDS}}),
                    ("words that say no sum", {"sums": {"in": "squares", "words": WORDS}}), ("a numerical", {"numeric": True})):
     check(f"refused: {what}", 1, len(sums.page_faults({**LETTERS, **more})))

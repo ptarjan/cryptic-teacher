@@ -687,6 +687,9 @@ STANDS = {
     # listener-4059, 2026-12-31: lines that start at printed marks, and lists priced apart, on a heading page; no other page has either
     "e1de8f607ac20ff7": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "a2cc850d3e665527": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # listener-861, 2026-12-31: a third way of `sums`, a clue the product of its answer's letter values, set on a puzzle by a person
+    "c57f230459f13b12": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "70f5c28bb2ee22e6": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

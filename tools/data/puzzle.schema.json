@@ -1511,12 +1511,12 @@
    }
   },
   "sums": {
-   "description": "The clues are sums on the answers, as `words` of the preamble say (tools/letter_sums.py). `in` \"letters\": a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408). `in` \"squares\": a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023). The wordplay of such a clue is the op `sum`, an equation that is worked out and has to be true.",
+   "description": "The clues are sums on the answers, as `words` of the preamble say (tools/letter_sums.py). `in` \"letters\": a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408). `in` \"squares\": a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023). `in` \"product\": a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861). The wordplay of such a clue is the op `sum`, an equation that is worked out and has to be true.",
    "type": "object",
    "required": ["in", "words"],
    "additionalProperties": false,
    "properties": {
-    "in": {"enum": ["letters", "squares"]},
+    "in": {"enum": ["letters", "squares", "product"]},
     "words": {"type": "string", "minLength": 8}
    }
   },

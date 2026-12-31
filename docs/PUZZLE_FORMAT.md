@@ -272,10 +272,11 @@ numerical (`numeric: true`, every answer a number) is a different thing: it is n
 A puzzle whose clues are sums on answers that are words or squares files `sums`, a person's to set, `words` the preamble's own that say so
 (`tools/letter_sums.py`). `{"in": "letters"}`: a word is a number in the scale of 26, A=1 to Y=25 and Z=0 (Listeners 240, 287, 408: "Twice a
 mediæval weapon"). `{"in": "squares"}`: a clue is the product of the numbers in its light's squares, A ten and B eleven (Listener 4023, "4356"
-for BB922). Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
+for BB922). `{"in": "product"}`: a clue is the product of the values of its answer's letters, A=1 to Z=26 (Listener 861, "345,600" for
+HEPATIC). Its hints have the op `sum`, `{"op": "sum", "reading": "5 * (? + 14) = AQDSP", "parts": [{"words": ...}]}`, written `sum([the clue's words],
 "5 * (? + 14) = AQDSP")`: `?` is the answer, `5D` another light's, a word in capitals its number. The check works the equation out exactly. It
 has to be true of this answer and of none within 60 of it; each number and light in it is one the clue names, and each word is printed there or named in the note. In
-`squares` the left side is the light's squares in order and the right the clue, and a `cryptic` hint is refused. Type `sum`; no definition where
+`squares` the left side is the light's squares in order and the right the clue, in `product` the values of the answer's letters in order and the clue without its commas, and in both a `cryptic` hint is refused. Type `sum`; no definition where
 the sum is the whole clue. `search_sums.py ID 8-down "? = 2 * @" --pattern "..R.."` searches the lexicon for such a clue's answers, `@` a word
 and `n` a whole number, and the solver's packet names it. A `numeric` puzzle has no `sums`, as it takes no hints.
 
