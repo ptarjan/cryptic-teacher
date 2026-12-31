@@ -76,6 +76,15 @@ for p in (LISTED, LINE, EDGED):
     check(f"{p['id']} passes check_paths", paths(p) == [])
     check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
 
+# A stop or a way letter may stand between a light's number and "anag." (Listeners 396 and 422), and no other word.
+for said, passes in (("2. anag.", True), ("2B anag.", True), ("2. over", False), ("2. 9 anag.", False)):
+    p = copy.deepcopy(LISTED)
+    for n, e in enumerate(p["entries"], 1):
+        e["label"] = said if n == 2 else str(n)
+    check(f"the label {said!r} {'stands' if passes else 'is refused'}",
+          any("is not printed at its first square" in why and said in why for why in paths(p)) != passes)
+
+
 # A square may start one vertical light read up and another read down (Listener 1003's square 26), and no other pair.
 def shared(*lights):
     found = apply_solution.check_geometry({"dimensions": {"cols": 1, "rows": 5}, "lightPaths": "line",
