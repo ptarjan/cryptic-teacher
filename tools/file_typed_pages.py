@@ -5532,8 +5532,9 @@ SENDS_BACK = re.compile(r"(?:^|[.;:!?(\[\u2014]\s*)see\s+(?:(?:the\s+)?(?:preamb
 
 def unintroduced(puzzle):
     """Why a solver cannot use `puzzle`: a clue sends to an introduction and no preamble is filed (Listener 2578's "See
-    preamble" on three lights), or None."""
-    if (puzzle.get("preamble") or "").strip():
+    preamble" on three lights), or None. A preambles.json row is filed by the write itself (puzzle_write)."""
+    import puzzle_write
+    if (puzzle.get("preamble") or puzzle_write.PREAMBLE_ROWS.get(puzzle.get("id"), {}).get("preamble") or "").strip():
         return None
     out = [held_copies.light_of(e) for e in puzzle["entries"]
            if SENDS_BACK.search(((e.get("clue") or {}).get("text") or "").strip())]

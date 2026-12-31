@@ -853,6 +853,9 @@ def test_a_clue_that_sends_to_a_preamble_is_held_where_none_is_filed():
     for text in ("See the introduction of spring", "Clouds you see above the hills", "See above the clouds",
                  "Introduction to see in the dark", "See 5 down"):
         assert typed.unintroduced(puzzle(text)) is None, text
+    import puzzle_write
+    rowed = next(k for k, row in puzzle_write.PREAMBLE_ROWS.items() if row.get("preamble"))
+    assert typed.unintroduced({**puzzle("See preamble"), "id": rowed}) is None
     result, wrote = typed.write_checked("test", "listener", puzzle("See preamble"), False, {})
     assert result.startswith("held: a clue sends the solver to a preamble") and wrote is None
 
