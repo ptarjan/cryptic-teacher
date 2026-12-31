@@ -584,4 +584,60 @@ with tempfile.TemporaryDirectory() as tmp:
     check("... but not where the preamble does not say so", bool(no) and "fullSquares" not in now, no)
     puzzle_paths.find, hand_answers.write_puzzle_file = real, real_write
 
+# --- a page that prints which way each square is split, and how many letters of each answer that takes (Listener 2840)
+TWICE = ("A horizontally split square is used once and a vertically split square twice for across lights, and a horizontally split square "
+         "twice and a vertically split square once for down lights.")
+
+
+def used_twice(across, downs, strokes=("-|", "|-")):
+    entries, lay = [], {}
+    for way, lines in (("across", across), ("down", downs)):
+        for i, cut in enumerate(lines):
+            at = {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0}
+            entries.append({"number": i + 1, "direction": way, "position": at, "length": 2, "clue": {"text": "A clue"},
+                            "solution": cut.replace("/", ""), "split": cut})
+            lay[f"{i + 1}-{way}"] = cut.split("/")
+    p = {"preamble": TWICE, "preambleGrants": [{"grants": ["fullSquares"], "words": TWICE}], "entries": entries,
+         "marked": [{"x": x, "y": y, "stroke": s, "split": True} for y, row in enumerate(strokes) for x, s in enumerate(row)]}
+    got, why = full_squares.worked_out(p, lay)
+    return got, why, full_squares.problems({**p, "fullSquares": got or [{"x": 0, "y": 0, "holds": "AB"}]})
+
+
+got, why, filed = used_twice(["A/CD", "EF/G"], ["BA/F", "C/GH"])
+check("each split square holds the two letters one answer has there", [s["holds"] for s in got] == ["BA", "CD", "EF", "GH"] and not filed, (got, why, filed))
+got, why, filed = used_twice(["Z/CD", "EF/G"], ["BA/F", "C/GH"])
+check("... the other's one letter is of the two", not got and "neither of the letters BA" in why and any("neither" in f for f in filed), (why, filed))
+got, why, _ = used_twice(["A/CD", "EF/G"], ["BA/F", "C/GH"], ("||", "|-"))
+check("... and the page's stroke says which answer has two", not got and "split '|'" in why, why)
+
+# --- the unchecked letters of the unclued lights make a phrase the page prints (Listener 3505)
+SOME = "Some squares need to contain two letters."
+
+
+def phrase(words, across=("S/TO/A/T", "P/L/AN/E"), downs={0: "S/A/P", 2: "A/R/AN"}):
+    """Two rows with a gap between them, crossed by some columns; the lower row is unclued."""
+    said = f"{SOME} The unclued lights must be deduced; their unchecked letters form the phrase: {words}"
+    entries, lay = [], {}
+    for name, at, cut in [("1-across", (0, 0), across[0]), ("9-across", (0, 2), across[1])] + [(f"{x + 1}-down", (x, 0), d) for x, d in downs.items()]:
+        number, way = name.split("-")
+        lay[name] = cut.split("/")
+        entries.append({"number": int(number), "direction": way, "position": {"x": at[0], "y": at[1]}, "length": len(lay[name]), "split": cut,
+                        "solution": cut.replace("/", ""), "clue": {"missing": True} if name == "9-across" else {"text": "A clue"}})
+        if "/" + "/".join(lay[name]) == "/" + "/".join("".join(lay[name])):
+            del entries[-1]["split"]
+    p = {"preamble": said, "preambleGrants": [{"grants": ["fullSquares"], "words": SOME[:-1]}], "entries": entries}
+    return full_squares.worked_out(p, lay)
+
+
+got, why = phrase('"L" E', downs={0: "S/A/P", 1: "TO/M/L", 2: "A/R/AN"})
+check("a phrase the unchecked letters do not make", not got and "L missing" in why, why)
+got, why = phrase('"L" E', downs={0: "S/A/P", 2: "A/R/AN", 3: "T/O/E"})
+check("... nor one with a letter fewer", not got and "E missing" in why, why)
+got, why = phrase('"LAN" E', downs={0: "S/A/P"})
+check("a full square that nothing checks and that could be cut elsewhere is not proved", not got and "cut another way" in why, why)
+got, why = phrase('"L" E', across=("ST/O/A/T", "P/L/AN/E"), downs={0: "ST/A/P", 2: "A/R/AN"})
+check("a page whose phrase and crossings settle every full square", [s["holds"] for s in got] == ["ST", "AN"], (got, why))
+got, why = phrase('"L" E', across=("ST/O/A/T", "P/L/AN/E"), downs={0: "ST/A/P", 2: "E/R/AN"})
+check("... has no clash", not got and "never clash" in why, why)
+
 sys.exit(1 if fails else 0)

@@ -615,9 +615,15 @@ def marked_lines(puzzle):
             + [f"a dot in the {'top right' if way == 'across' else 'bottom left'} corner" for way in m.get("dots") or ()]
         if what or "split" not in m:
             said.append(f"{at} {' '.join(what) or 'outlined'}")
+    if split and full_squares.USED_TWICE.search(preamble_grants.stated(puzzle)):
+        halves = ("One split (-) takes one letter of its across answer and two of its down answer, and one split (|) two of the across answer and one of the "
+                  'down. The one is always of the two. Give each answer cut at its squares, "DO/U/B/LE"')
+    else:
+        halves = ("Each half takes a letter: there the across answer and the down answer may differ, and nowhere else. Give each light its own "
+                  "answer whole")
     return ([f"MARKED SQUARES the page prints (column,row from 0): {'; '.join(said)}", ""] if said else []) + (
-        [f"SPLIT SQUARES (column,row from 0), each parted by a printed line, from corner to corner or (| and -) through its middle: {' '.join(split)}. Each half takes "
-         "a letter: there the across answer and the down answer may differ, and nowhere else. Give each light its own answer whole.", ""]
+        [f"SPLIT SQUARES (column,row from 0), each parted by a printed line, from corner to corner or (| and -) through its middle: {' '.join(split)}. "
+         f"{halves}.", ""]
         if split else [])
 
 

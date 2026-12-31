@@ -429,7 +429,11 @@ than clash; or both answers put the same several letters in the square; or the
 preamble says some answers are one letter too long for their lights (Listener 3830, `full_squares.TOO_LONG`), each clue's count
 says whether its answer is, and no other way to cut them has every crossing agree; or it has one square that gives a solution
 with one letter, the other and both (Listener 3105, `THREE_WAYS`), and the light there is three words so and cut nowhere else: that
-light needs no definition, and which words they are is the hint's to show. Any other
+light needs no definition, and which words they are is the hint's to show; or the page prints which way each square is split
+(`marked`), and its preamble says that one split across takes one letter of its across answer and two of its down answer, and one split
+upright the other way about (Listener 2840, `USED_TWICE`): each answer has just those, and the one letter is of the two; or
+it lets some squares hold two letters and prints the phrase that the unchecked letters of its unclued lights make (Listener 3505,
+`UNCHECKED_PHRASE`): they make it, no square clashes, and no answer can be cut another way with as few full squares. Any other
 clash is refused, as is a square that takes different runs from its two answers (LACK across, B down), or a cut one no other answer crosses
 (Listener 4305): a person lists those, and
 then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.

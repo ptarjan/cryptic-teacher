@@ -219,6 +219,12 @@ def problems(puzzle):
         out.append(f"{KEY}: {why}")
     if squares and entries and element_symbols.stated(puzzle) and all(e.get("solution") for e in entries) and (why := element_symbols.unproved(held)):
         out.append(f"{KEY}: {why}")
+    if squares and entries and USED_TWICE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
+            why := _used_twice_unproved(puzzle, held)):
+        out.append(f"{KEY}: {why}")
+    if squares and entries and UNCHECKED_PHRASE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (
+            why := _phrase_unproved(puzzle, {entry_id(e): parts(e) for e in entries}, held)):
+        out.append(f"{KEY}: {why}")
     if squares and entries and DIE.search(preamble_grants.stated(puzzle)) and all(e.get("solution") for e in entries) and (why := _die_unproved(held)):
         out.append(f"{KEY}: {why}")
     for cell, square in listed(puzzle).items():
@@ -423,6 +429,11 @@ def _counted_unproved(puzzle, laid_in, held, wholes):
             cut[eid] = e
     if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
         return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}, which no count explains"
+    return _cut_otherwise(laid_in, held, cut)
+
+
+def _cut_otherwise(laid_in, held, cut):
+    """That the lights `cut` ({entry id: entry}) can be cut another way, every crossing agreeing and no more squares full, or None."""
     mine = {c: next(iter(at.values())) for c, at in held.items()}
     fixed = {c: part for c, at in held.items() for eid, part in at.items() if eid not in cut}
     most, other, tried = sum(len(p) > 1 for p in mine.values()), None, 0
@@ -448,6 +459,33 @@ def _counted_unproved(puzzle, laid_in, held, wholes):
         return (f"the answers can be cut another way with every crossing agreeing and no more than your {most} full squares, at cells "
                 f"{sorted(c for c in held if mine[c] != other[c])}")
     return f"more than {MOST_TRIED} ways to cut the answers were tried" if tried > MOST_TRIED else None
+
+
+#: A page that lets some squares hold two letters, never says how many, and prints what the letters of its unclued lights that no
+#: other answer checks make: ... their unchecked letters form the phrase: "EACH HAS SAFE DEFINITION" SUGGESTED TOAD (Listener 3505).
+UNCHECKED_PHRASE = re.compile(r"\bunclued lights\b.*\btheir unchecked letters form the phrase:? (?P<phrase>[^a-z]+)$", re.S)
+
+
+def _unclued(puzzle):
+    return {entry_id(e) for e in puzzle["entries"] if not (e.get("clue") or {}).get("text")}
+
+
+def _phrase_unproved(puzzle, laid_in, held):
+    """Why the squares of an UNCHECKED_PHRASE page are not proved, or None. Both answers put the same letters in every square they
+    share, the letters of the unclued lights that nothing crosses are the printed phrase's, each as often, and no answer can be cut
+    another way with every crossing agreeing and no more squares full. So a full square that is crossed is checked by both its
+    letters, one that is not is in the phrase or could be nowhere else, and the fill chose none of them."""
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}, and the preamble has two answers never clash"
+    if many := sorted(c for c, at in held.items() if len(next(iter(at.values()))) > 2):
+        return f"cell {many[0]} takes {next(iter(held[many[0]].values()))}, and the preamble lets a square hold two letters"
+    want = Counter(re.sub(r"[^A-Z]", "", UNCHECKED_PHRASE.search(preamble_grants.stated(puzzle))["phrase"]))
+    unclued = _unclued(puzzle)
+    got = Counter("".join(part for at in held.values() if len(at) == 1 for eid, part in at.items() if eid in unclued))
+    if got != want:
+        return (f"the unchecked letters of the unclued lights are not the printed phrase's: {''.join(sorted((got - want).elements())) or 'none'} "
+                f"too many, {''.join(sorted((want - got).elements())) or 'none'} missing")
+    return _cut_otherwise(laid_in, held, {entry_id(e): e for e in puzzle["entries"] if any(len(p) > 1 for p in laid_in[entry_id(e)])})
 
 
 def _shown_unproved(puzzle, laid_in, held, squares):
@@ -569,6 +607,37 @@ def unchecked(puzzle):
     return set() if pair and all(len(h) == 2 and set(h) == pair for h in holds) else set(full)
 
 
+#: A page whose split squares take two letters of one answer and one of the other, the way each is split saying which
+#: (Listener 2840, "Spoiled for Choice II"). Each clue counts its answer's letters, not its squares.
+USED_TWICE = re.compile(r"\ba horizontally split square is used once and a vertically split square twice for across lights, and a horizontally "
+                        r"split square twice and a vertically split square once for down lights\b", re.I)
+
+
+def _used_twice_unproved(puzzle, held):
+    """Why the squares of a USED_TWICE page are not proved by `held` ({square: {entry id: its letters there}}), or None. The page
+    prints the stroke of each split square (`marked`), so how many letters each answer has there is the page's word and never the
+    fill's: "-" is one across and two down, "|" the other way about. The one letter is of the two, for every square that is
+    crossed, and every split square is: a wrong letter shows at each, as at a crossing of an ordinary grid but for the choice of two."""
+    strokes = {(m["x"], m["y"]): m["stroke"] for m in puzzle.get("marked") or [] if m.get("split") and "stroke" in m}
+    for c, at in sorted(held.items(), key=lambda pair: pair[0][::-1]):
+        across, down = ([part for eid, part in at.items() if eid.endswith(way)] for way in ("-across", "-down"))
+        if c not in strokes:
+            if len({*across, *down}) != 1 or len((across or down)[0]) != 1:
+                return f"cell {c} takes {' and '.join(at.values())}, and the page prints it whole"
+            continue
+        if len(across) != 1 or len(down) != 1:
+            return f"cell {c} is split and no answer crosses there to show its letters"
+        want = (1, 2) if strokes[c] == "-" else (2, 1)
+        if (len(across[0]), len(down[0])) != want:
+            return f"cell {c}, split {strokes[c]!r}, has {want[0]} of the across answer's letters and {want[1]} of the down's, not {across[0]} and {down[0]}"
+        one, two = sorted((across[0], down[0]), key=len)
+        if one not in two:
+            return f"cell {c}: {one} is neither of the letters {two} its other answer puts there"
+    if missing := set(strokes) - set(held):
+        return f"cell {min(missing)} is split and holds no letter"
+    return None
+
+
 def _dots_unnumbered(counts, held, squares):
     """Why the clashes of a page that numbers them by how far apart their two letters stand (preamble_grants.DOTTED_CLASHES)
     are not as many as it says, numbered 1, 2, 3 ... each once, or None. That order proves every clash at once, however many
@@ -667,6 +736,10 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         wrong in one letter passes it, and where in its light an answer is cut is the fill's word. The hints, which
         must build every answer from its clue, are what then tells a wrong letter.
       * or nothing clashes at all: both answers put the same several letters in the square.
+      * or the page prints the phrase its unclued lights' unchecked letters make (UNCHECKED_PHRASE): they do, letter for letter, no
+        square clashes, and no answer can be cut another way (_phrase_unproved).
+      * or the page prints which way each square is split, and says which way gives the across answer two letters and the down
+        answer one (USED_TWICE): the one is always of the two (_used_twice_unproved).
       * or the page halves every answer (HALVED) and counts the squares: which squares are full follows from the whole
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
         it only as a puzzle has `halves` on its grant, filed by a person, and may give no count (_halved).
@@ -731,11 +804,14 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
     says = preamble_grants.stated(puzzle)
     three_ways = bool(THREE_WAYS.search(says))
+    used_twice = bool(USED_TWICE.search(says))
     import clash_numbers    # it imports this module
     numbered = clash_numbers.stated(puzzle)     # each square of two digits is worked out from the answers that cross there
     why = (arrow_squares.unproved(puzzle, laid_in) if arrow_squares.stated(puzzle)
            else element_symbols.unproved(held) if element_symbols.stated(puzzle)
            else _die_unproved(held) if DIE.search(says)
+           else _used_twice_unproved(puzzle, held) if used_twice
+           else _phrase_unproved(puzzle, laid_in, held) if not counts and UNCHECKED_PHRASE.search(says)
            else "; ".join(clash_numbers.faults(puzzle, laid_in, wholes)) or None if numbered else None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
            else _haves_unproved(puzzle, {entry_id(e): laid_in[entry_id(e)] for e in entries}, held) if preamble_grants.haves(puzzle)
            else _counted_unproved(puzzle, laid_in, held, wholes) if preamble_grants.by_counts(puzzle) and len(grants) == 1
@@ -752,10 +828,14 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     if not why and NOT_UNCLUED.search(says) and (sure := sorted(
             {entry_id(e) for e in entries if not (e.get("clue") or {}).get("text")} & {eid for c in squares for eid in held[c]})):
         why = f"the preamble says no unclued answer clashes, and {', '.join(sure)} does"
-    if not why and defined is not None and not three_ways and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
+    # The printed phrase stands in for the definitions of the lights whose letters make it: they have no clue to take one from.
+    by_phrase = _unclued(puzzle) if not counts and UNCHECKED_PHRASE.search(says) else set()
+    if not why and defined is not None and not three_ways and (bare := sorted({e for c in squares for e in held[c]} - set(defined) - by_phrase)):
         why = f"no definition is given for {', '.join(bare)}"
     if why:
         return [], why
+    if used_twice:      # the two letters, in the order the answer that has both puts them
+        return [{"x": x, "y": y, "holds": max(held[x, y].values(), key=len)} for x, y in sorted(squares, key=lambda c: c[::-1])], None
     return [{"x": x, "y": y, "holds": "".join(dict.fromkeys(held[x, y][eid] for eid in sorted(held[x, y], key=lambda i: i.endswith("-down"))))}
             for x, y in sorted(squares, key=lambda c: (c[1], c[0]))], None
 
