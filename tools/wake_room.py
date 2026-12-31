@@ -13,6 +13,10 @@ the caller's to count, not a crash. The room each caller wakes stays its own con
 
 A room that runs on another machine is named web.NAME here, so a NAME that does not resolve is tried
 as that (room_for). alert.sh asks the same through `wake_room.py --room NAME`.
+
+A scheduled job may not wake a room in RELAY: wake() sends its words to the room RELAY names, opening with
+a line that asks that room's session to pass them on. A wake the bridge will never take returns REFUSED,
+which a caller does not retry.
 """
 import os
 import shutil
@@ -26,6 +30,10 @@ ASK_TIMEOUT = 30  # seconds for one question about a room's name
 #: The household bridge's words for a room that is there, on a peer, and takes no wake from the dry
 #: run, which names no sending room. The wake itself then says whether it is taken.
 ON_A_PEER = "is reached through a collecting peer"
+#: {a room a job may not wake: the room whose session passes its words on}.
+RELAY = {"cryptic-desktop": "cryptic-crosswords"}
+LEAD = "For #{}: pass this on with message_agent, want=now."
+REFUSED = 4  # wake()'s code for ON_A_PEER, final; wake.sh's own codes stop at 3
 
 
 def household_wake():
@@ -44,6 +52,12 @@ def wake_sh():
         if cand and os.access(cand, os.X_OK):
             return cand
     return None
+
+
+def relay(room):
+    """(the room to wake for `room`, the line its words open with): `room` itself and "" unless RELAY names it."""
+    name = room.removeprefix("web.")
+    return (RELAY[name], LEAD.format(name)) if name in RELAY else (room, "")
 
 
 def room_for(sh, room):
@@ -77,10 +91,16 @@ def wake(text, room, quiet=True, limit=None, silent=False, timeout=TIMEOUT):
         print("wake failed: no wake.sh found", file=sys.stderr)
         return 127
     out = subprocess.DEVNULL if silent else None
+    room, lead = relay(room)
+    if lead:
+        text = f"{lead}\n{text}"
     room = room_for(sh, room)
     try:
-        return subprocess.run([sh, *(["-q"] if quiet else []), "-c", room, text[:limit]], check=False,
-                              timeout=timeout, stdin=subprocess.DEVNULL, stdout=out, stderr=out).returncode
+        got = subprocess.run([sh, *(["-q"] if quiet else []), "-c", room, text[:limit]], check=False, timeout=timeout,
+                             stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.PIPE, text=True, errors="replace")
+        if not silent and got.stderr:
+            print(got.stderr, end="", file=sys.stderr, flush=True)
+        return REFUSED if got.returncode and ON_A_PEER in (got.stderr or "") else got.returncode
     except subprocess.TimeoutExpired:
         print(f"wake failed: {sh} still running after {timeout}s", file=sys.stderr)
         return 124
@@ -91,7 +111,8 @@ def wake(text, room, quiet=True, limit=None, silent=False, timeout=TIMEOUT):
 
 def main(argv):
     """The shell scripts' door: `wake_room.py --path` prints the wake.sh that would run (exit 1 when
-    none), `wake_room.py --room ROOM` prints room_for()'s name for it, `wake_room.py [-q] -c ROOM TEXT` wakes ROOM
+    none), `wake_room.py --room ROOM` prints room_for()'s name for it, `wake_room.py --relay ROOM` prints the room to
+    wake and the opening line when RELAY names ROOM (nothing when not), `wake_room.py [-q] -c ROOM TEXT` wakes ROOM
     and exits with wake()'s code."""
     if argv == ["--path"]:
         sh = wake_sh()
@@ -101,10 +122,17 @@ def main(argv):
         sh = wake_sh()
         print(room_for(sh, argv[1]) if sh else argv[1])
         return 0
+    if len(argv) == 2 and argv[0] == "--relay":
+        room, lead = relay(argv[1])
+        if lead:
+            sh = wake_sh()
+            print(room_for(sh, room) if sh else room)
+            print(lead)
+        return 0
     quiet = argv[:1] == ["-q"]
     rest = argv[quiet:]
     if len(rest) != 3 or rest[0] != "-c":
-        print("usage: wake_room.py --path | --room ROOM | [-q] -c ROOM TEXT", file=sys.stderr)
+        print("usage: wake_room.py --path | --room ROOM | --relay ROOM | [-q] -c ROOM TEXT", file=sys.stderr)
         return 2
     return wake(rest[2], rest[1], quiet=quiet)
 

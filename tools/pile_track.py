@@ -69,6 +69,7 @@ HOUR = 3600
 IDLE = HOUR              # no work for this long alarms
 AGAIN = 3 * HOUR         # and the same spell again after this
 ROOM_GAP = HOUR          # a room is woken at most this often
+RELAY_CAP = 7500         # characters of a wake another room passes on: the bridge cuts one past 8000
 RECHECK = 3 * HOUR       # a wait nobody has checked for this long is asked about, and a room at most this often
 ACCOUNT_GAP = HOUR / 2   # code looks for the reasons itself (account) at most this often
 GREW = 10                # a pile at more than twice the size its wait's reason was given at, and this many over, has outgrown it
@@ -665,7 +666,36 @@ def unchecked(state, now):
     return dict(out)
 
 
-def recheck(state, now, tell):
+def sent(rc):
+    """Whether a wake is done with: taken, or refused for good."""
+    return rc in (0, wake_room.REFUSED)
+
+
+def fit(text):
+    """`text` within RELAY_CAP: the last rows that do not fit are named without their lines."""
+    lines, dropped = text.split("\n"), []
+    rows = [i for i, line in enumerate(lines) if line.startswith("- ")]
+
+    def joined():
+        more = f"\nWithout their lines here (`python3 tools/pile_track.py show`): {', '.join(dropped)}." if dropped else ""
+        return "\n".join(lines) + more
+    while rows and len(joined()) > RELAY_CAP:
+        dropped.insert(0, lines.pop(rows.pop())[2:].split(":")[0])
+    return joined()
+
+
+def pass_on(state, now, held, tell):
+    """One wake for each room another passes words on to (wake_room.RELAY), its alarms and rechecks together, at most
+    one in ROOM_GAP. `held`: {owner: [(text, mark)]}; each mark is made once the wake is sent."""
+    relayed = state.setdefault("relayed", {})
+    for room, parts in held.items():
+        if now - relayed.get(room, 0) >= ROOM_GAP and sent(tell(fit("\n\n".join(t for t, _ in parts)), room, quiet=False)):
+            relayed[room] = now
+            for _, mark in parts:
+                mark()
+
+
+def recheck(state, now, tell, held):
     """Ask each owner to prove its unchecked waits: one wake naming all, at most one in RECHECK."""
     rooms = state.setdefault("rechecked", {})
     for room, rows in unchecked(state, now).items():
@@ -677,8 +707,13 @@ def recheck(state, now, tell):
                 "--found TEXT`, TEXT being what you looked at. That does not move an end time. Where a reason no longer "
                 "holds, give the pile its new one with `wait`, its --until now if nothing holds it.\n"
                 + "\n".join(line for _, line in rows))
-        if tell(text, room, quiet=False) == 0:
+
+        def mark(room=room):
             rooms[room] = now
+        if room in wake_room.RELAY:
+            held[room].append((text, mark))
+        elif sent(tell(text, room, quiet=False)):
+            mark()
 
 
 def wake(state, now, tell=wake_room.wake):
@@ -686,6 +721,7 @@ def wake(state, now, tell=wake_room.wake):
     Then recheck() the waits."""
     account(state, now)
     rooms = state.setdefault("rooms", {})
+    held = collections.defaultdict(list)
 
     def told(name):
         at = state["piles"][name].get("alarmed", 0)
@@ -701,16 +737,22 @@ def wake(state, now, tell=wake_room.wake):
         if room == SCANS:
             text += ("\nThe reader's record names a page only when something is found, filed or ruled out, so a pile that is "
                      "only being scanned looks idle here: say so with `wait`.")
-        if tell(text, room, quiet=False) == 0:
+
+        def mark(room=room, rows=rows):
             rooms[room] = now
             for name, _ in rows:
                 state["piles"][name]["alarmed"] = now
-    recheck(state, now, tell)
+        if room in wake_room.RELAY:
+            held[room].append((text, mark))
+        elif sent(tell(text, room, quiet=False)):
+            mark()
+    recheck(state, now, tell, held)
+    pass_on(state, now, held, tell)
     down = last_word(state)
     if down and now - down >= FEED_STALE and state.get("feed_told") != down:
         text = ("Pile tracker (tools/pile_track.py): the desktop reader's record of its work has said nothing since "
                 f"{local(down)}, so whether its piles move is unknown. {state.get('feed_error') or ''}")
-        if tell(text, SITE, quiet=False) == 0:
+        if sent(tell(text, SITE, quiet=False)):
             state["feed_told"] = down
 
 
@@ -723,7 +765,7 @@ def ledger_missing(state, now, tell=wake_room.wake):
     text = (f"Pile tracker (tools/pile_track.py): no coverage ledger was saved today ({day}), and the last try is over, so "
             "/progress/ has no count for the day. The end of .coverage.log says how each try ended; "
             "`tools/coverage_try.sh daily` tries again.")
-    if tell(text, SITE, quiet=False) == 0:
+    if sent(tell(text, SITE, quiet=False)):
         state["ledger_told"] = day
 
 

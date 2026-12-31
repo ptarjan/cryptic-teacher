@@ -171,7 +171,17 @@ alert() {
   # only a scheduled job's), so an alert it raised reached nobody (12-26:
   # cryptic-crosswords, gone): it then goes to the room that does this work.
   local said="${ALERT_ICON:-⚠️} cryptic-teacher: $*"
-  if "$wake_sh" -c "$(alert_room "$wake_sh" "$ALERT_CHANNEL")" "$said" ||
+  # A room a job may not wake (wake_room.RELAY) is told through the room
+  # that passes it on, which the text's first line asks of it.
+  local to text="$said" relay
+  relay="$(WAKE_SH="$wake_sh" python3 "$(dirname "${BASH_SOURCE[0]}")/wake_room.py" --relay "$ALERT_CHANNEL" 2>/dev/null)" || relay=""
+  if [ -n "$relay" ]; then
+    to="${relay%%$'\n'*}"
+    text="${relay#*$'\n'}"$'\n'"$said"
+  else
+    to="$(alert_room "$wake_sh" "$ALERT_CHANNEL")"
+  fi
+  if "$wake_sh" -c "$to" "$text" ||
      "$wake_sh" -c "$(alert_room "$wake_sh" "${ALERT_FALLBACK_CHANNEL:-cryptic-desktop}")" "(for $ALERT_CHANNEL) $said"; then
     touch "$stamp" 2>/dev/null || true
   else

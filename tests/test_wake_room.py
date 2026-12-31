@@ -49,6 +49,31 @@ check("a room on a peer the dry run may not wake is still a room", (0, ["web.pee
 check("neither resolves: the name as it was, and the wake fails", (1, ["nowhere"]), woken("nowhere"))
 check("a web. name is not prefixed again", (1, ["web.nowhere"]), woken("web.nowhere"))
 
+# ---- a room a job may not wake is told through the room that passes it on
+real, wake_room.RELAY = wake_room.RELAY, {"desk": "here"}
+(tools / "wake.sh").rename(tools / "plain.sh")
+(tools / "wake.sh").write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" > "{tmp}/argv"\n')
+(tools / "wake.sh").chmod(0o755)
+wake_room.wake("the piles", "desk", quiet=False, silent=True)
+check("relayed, opening with whom to pass it to", ["-c", "here", "For #desk: pass this on with message_agent, want=now.",
+                                                    "the piles"], (tmp / "argv").read_text().splitlines())
+(tools / "wake.sh").write_text('#!/bin/sh\necho "wake: the bridge refused it: x is reached through a collecting peer" >&2\nexit 3\n')
+check("a collecting peer's refusal is final", wake_room.REFUSED, wake_room.wake("t", "here", silent=True))
+(tools / "wake.sh").write_text('#!/bin/sh\nexit 3\n')
+check("another refusal is not", 3, wake_room.wake("t", "here", silent=True))
+(tools / "plain.sh").replace(tools / "wake.sh")
+wake_room.RELAY = real
+check("the desktop's room is relayed by this repo's", ("cryptic-crosswords",
+      "For #cryptic-desktop: pass this on with message_agent, want=now."), wake_room.relay("web.cryptic-desktop"))
+
+env_desk = {k: v for k, v in os.environ.items() if not k.startswith("ALERT_") and k != "HOUSEHOLD_LIVE_CHECKOUT"}
+env_desk.update(ALERT_ENV_FILE=str(tmp / "house" / ".env"), ALERT_STATE_DIR=str(tmp / "alerts-desk"),
+                ALERT_CHANNEL="cryptic-desktop")
+sent.write_text("")
+subprocess.run(["bash", "-c", '. "$1"; alert "for the desk"', "_", str(REPO / "tools" / "alert.sh")], env=env_desk,
+               check=False, capture_output=True)
+check("alert.sh relays the desktop's alert", "cryptic-crosswords", (sent.read_text().split() or [""])[0])
+
 env = {k: v for k, v in os.environ.items() if not k.startswith("ALERT_") and k != "HOUSEHOLD_LIVE_CHECKOUT"}
 env.update(ALERT_ENV_FILE=str(tmp / "house" / ".env"), ALERT_STATE_DIR=str(tmp / "alerts"), ALERT_CHANNEL="far")
 sent.write_text("")
@@ -77,5 +102,31 @@ P.wake(state, 100300, failing)
 check("and the next tick tries both again", ["far"] * 4, asked)
 P.wake(state, 100600, lambda text, room, quiet=True: 0)
 check("a sent one is recorded", ({"far": 100600}, {"far": 100600}), (state["rooms"], state["rechecked"]))
+
+# ---- the desktop's alarms and rechecks: one wake, its own slot, and a final refusal is not tried again
+P.alarms = lambda state, now: {P.SCANS: [("azed/copy", "- azed copy: idle")], P.SITE: [("azed/own", "- azed own: idle")]}
+P.unchecked = lambda state, now: {P.SCANS: [("azed/read", "- azed read: waits")]}
+state = {"piles": {"azed/copy": {"n": 1}, "azed/own": {"n": 1}}}
+told = []
+
+
+def refusing(text, room, quiet=True):
+    told.append((room, text))
+    return wake_room.REFUSED if room == P.SCANS else 0
+
+
+P.wake(state, 100000, refusing)
+P.wake(state, 100300, refusing)
+check("one wake for the site, one combined for the desktop, none again", [P.SITE, P.SCANS], [r for r, _ in told])
+check("both kinds in it, not the site's", (True, True, False),
+      tuple(line in told[-1][1] for line in ("azed copy: idle", "azed read: waits", "azed own")))
+check("recorded under the desktop", ({P.SITE, P.SCANS}, {P.SCANS}), (set(state["rooms"]), set(state["rechecked"])))
+del state["rechecked"][P.SCANS]
+P.wake(state, 100600, refusing)
+check("at most one in ROOM_GAP", 2, len(told))
+
+long = P.fit("head\n" + "\n".join(f"- azed p{i}: {'x' * 300}" for i in range(40)))
+check("a long one stays within the cap and names every pile", (True, True),
+      (len(long) <= P.RELAY_CAP, all(f"azed p{i}" in long for i in range(40))))
 
 sys.exit(1 if fails else 0)
