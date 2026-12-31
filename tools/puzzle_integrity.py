@@ -203,6 +203,7 @@ from pathlib import Path
 import annotation
 import boilerplate
 import cipher_square  # answers entered in a key-word's cipher
+import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
@@ -2965,6 +2966,8 @@ ALTERATION_OPS = {
     "halving": lambda before, after: False,
     # The answer in the cipher of a key-word's square, two letters for each: only in a puzzle that files `cipher` (cipher_square).
     "encipher": lambda before, after: False,
+    # The notes that the answer names (TEA BAG as BABAG): only in a puzzle that files `noteNames` (note_entry).
+    "noteName": lambda before, after: False,
 }
 
 
@@ -3010,7 +3013,8 @@ def fill_ops(puzzle, eid):
     writing digits only where the puzzle grants it."""
     return {op for op in ALTERATION_OPS if (op not in DIGIT_OPS or states_digit_op(puzzle, op, eid))
             and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))
-            and (op != "halving" or full_squares.halved_page(puzzle)) and (op != "encipher" or "cipher" in (puzzle or {}))}
+            and (op != "halving" or full_squares.halved_page(puzzle)) and (op != "encipher" or "cipher" in (puzzle or {}))
+            and (op != "noteName" or "noteNames" in (puzzle or {}))}
 
 
 def alteration_ops(puzzle):
@@ -3031,6 +3035,8 @@ def alteration_ops(puzzle):
         out = {**out, "halving": full_squares.halving(puzzle)}
     if "cipher" in (puzzle or {}):
         out = {**out, "encipher": cipher_square.enciphers(puzzle)}
+    if "noteNames" in (puzzle or {}):
+        out = {**out, "noteName": note_entry.names}
     if respelt(puzzle):
         out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):
@@ -3105,7 +3111,8 @@ def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
-    flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)]
+    flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
+              + note_entry.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

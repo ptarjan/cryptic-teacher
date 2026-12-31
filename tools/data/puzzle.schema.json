@@ -1505,6 +1505,21 @@
     "words": {"type": "string", "minLength": 8}
    }
   },
+  "noteNames": {
+   "description": "The answers are made of the names of notes and go in as the notes, whatever notation names them (the Listener book's \"Symphony in C\": TEA BAG as BABAG): `words` are the preamble's own for it, `flat` the square of the one accidental, where the preamble says there is one; it holds the letter of its note (tools/note_entry.py). Each entry whose answer has another spelling has an `alteration` with the step `noteName`.",
+   "type": "object",
+   "required": ["words"],
+   "additionalProperties": false,
+   "properties": {
+    "words": {"type": "string", "minLength": 8},
+    "flat": {
+     "type": "object",
+     "required": ["x", "y"],
+     "additionalProperties": false,
+     "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
+    }
+   }
+  },
   "respelt": {
    "description": "Answers go into the grid as the dictionary's pronunciation of them, which gives a stress mark a square of its own (Listener 3429: MISHIT as MIS'HIT): `words` are the preamble's own for it, `length` the letters of the answers it covers, where it says so. Solutions then hold an apostrophe (the stress mark) and a hyphen beside A-Z; an accent over a letter is not held, and a schwa is held as E. Each such entry has an `alteration` with the step `respelling` (puzzle_integrity.check_respelt).",
    "type": "object",
@@ -1945,7 +1960,8 @@
     "translation",
     "respelling",
     "halving",
-    "encipher"
+    "encipher",
+    "noteName"
    ]
   },
   "hiddenLetterKind": {
@@ -3467,7 +3483,7 @@
      }
     },
     "bars": {
-     "description": "As `grid`, where the diagram printed is barred: its bars, as for a grid puzzle.",
+     "description": "As `grid`, where the diagram printed is barred: its bars, as for a grid puzzle. On an across and down list, the bars proved for it (clues_only._proved_bars_build).",
      "$ref": "#/properties/bars"
     },
     "dimensions": {

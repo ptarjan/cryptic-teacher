@@ -927,6 +927,8 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
     (barred_grid.settle_sizes)."""
     import barred_grid
     from reconstruct_grid import light_cells
+    if record.get("bars"):
+        return _proved_bars_build(record, answers)
     if not numbered(record):
         return None, ["the clue list keeps no numbers, which a barred grid is worked out from"]
     dims = record["dimensions"]
@@ -964,6 +966,34 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in run], "solution": bare}]
         puzzle["unnumberedRuns"] = [{"x": run[0][1], "y": run[0][0], "direction": got["bare"][1], "length": len(run)}]
     return puzzle, []
+
+
+def _proved_bars_build(record, answers):
+    """_barred_book_build where the record holds the `bars` proved for it (its list may print no numbers), and in `grid` the
+    squares in no light: `answers`, each list in the order of its lights, all known, have to be as long as those lights and
+    agree at every crossing."""
+    from grid_lights import light_cells
+    import source_rows
+    bars, size = record["bars"], record["dimensions"]
+    if (len(bars[0]), len(bars)) != (size["cols"], size["rows"]):
+        return None, ["the record's own bars are not of its size"]
+    drawn = ["".join("#" if shut == "#" else bar for shut, bar in zip(*rows)) for rows in zip(record.get("grid") or bars, bars)]
+    spec = _printed_lights(record)
+    if source_rows.counts_altered(record["id"], record.get("preamble")):
+        spec = [[(light[0], None, *light[2:]) for light in lights] for lights in spec]
+    entries, problems = entries_from_slots(numbered_slots(drawn), *spec)
+    if problems:
+        return None, problems
+    held, seen = {}, {d: iter(answers[d]) for d in DIRECTIONS}
+    for (n, d), at in sorted(light_cells(drawn).items()):
+        word = next(seen[d]) or ""
+        if len(word) != len(at) or any(held.setdefault(square, ch) != ch for square, ch in zip(at, word)):
+            return None, [f"{n}-{d}: the record's own bars do not hold {word or 'an answer not given'}"]
+    altered, why = _altered_counts(record, entries)
+    if why:
+        return None, [why]
+    puzzle, problems = _book_puzzle(record, entries, size["cols"], size["rows"], altered)
+    return (None, problems) if problems else ({**puzzle, "bars": list(bars)}, [])
 
 
 def _altered_counts(record, entries):
@@ -1420,7 +1450,7 @@ def builder(record):
         # A printed jigsaw with no diagram on the record has nowhere to put its answers.
         return None if build is _printed_jigsaw_build and not (record.get("grid") or record.get("bars")) else build
     build = BUILDERS.get(key)
-    return None if build is _barred_book_build and not numbered(record) else build
+    return None if build is _barred_book_build and not (numbered(record) or record.get("bars")) else build
 
 
 def cold_solvable(record):

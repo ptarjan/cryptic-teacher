@@ -219,6 +219,11 @@ theirs: its row and column in a square of a key-word and the rest of the alphabe
 preamble's own; a person files it with the solve, which finds `key`. Each answer in cipher has an `alteration` of one step, `encipher`,
 worked out letter by letter; it is every light of two squares to a letter of its clue's count, and no other.
 
+`noteNames`: `{"words": "...", "flat": {"x": 1, "y": 6}}` where the answers are made of the names of notes and go in as the notes (the Listener
+book's "Symphony in C", book-31020; `tools/note_entry.py`): the letters A to G, the German H for B, and the sol-fa names with DO for C, so TEA BAG
+goes in as BABAG. `words` are the preamble's own. FLAT after a note takes no square and flattens it: `flat` is the square of the one accidental,
+which holds the plain letter. An answer that is not its own notes has an `alteration` of one step, `noteName`, worked out name by name.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each
