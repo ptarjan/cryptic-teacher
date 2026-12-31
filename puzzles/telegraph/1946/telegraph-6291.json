@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "36 entries, 64 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "6-down",
+    "was": "VENTS",
+    "now": "VENUS",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "BENDED",
@@ -142,6 +150,21 @@
    },
    "35-across": {
     "answer": "SELECT",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "ELEVATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RAINDROP",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "YEOMEN",
     "sure": 97,
     "flag": false
    }
@@ -323,15 +346,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "But it may also you down",
+    "text": "But it may also get you down",
     "enumeration": "8"
    },
    "solution": "ELEVATOR",
-   "annotationWithheld": {
-    "why": "Clue held as 'But it may also you down': a verb is missing between 'also' and 'you' (let, get, take or bring would all fit) and no scan exists to show which was printed",
-    "clue": "But it may also you down",
-    "answer": "ELEVATOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But it may also get you down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But it may also get you down",
+       "at": 0,
+       "note": "a machine whose name speaks only of raising people, although it brings them to the lower floors as well"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something might make you feel depressed as well.",
+     "walkthrough": "To get someone down is to depress them; here it is meant literally, and 'But' hints that the name promises only the upward journey.",
+     "definitionFit": "The lift carries people down as well as up, whatever its name suggests."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -385,15 +430,60 @@
    },
    "length": 5,
    "clue": {
-    "text": "Breaks down",
+    "text": "Part of the heaven with us",
     "enumeration": "5"
    },
-   "solution": "VENTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Breaks down': the crossings give V?N?S, but no word of that pattern is defined by the whole clue, and no scan exists to show whether it was misread or cut short",
-    "clue": "Breaks down",
-    "answer": "VENTS",
-    "recheck": "the page scan is now shown"
+   "solution": "VENUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the heaven with us",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with sets one thing beside another, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "only a part is wanted, so take a run of neighbouring letters and leave the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the heaven",
+         "at": 8,
+         "gives": "VEN"
+        }
+       ]
+      },
+      {
+       "words": "us",
+       "at": 24
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A little piece of paradise is here among us.",
+     "walkthrough": "The whole clue also describes the answer, one of the bodies that share the sky and the solar system with us.",
+     "definitionFit": "The planet nearest to ours is a bright object in the night sky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "heaven"
+    }
    }
   },
   {
@@ -523,15 +613,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "One often sees this little ule of water",
+    "text": "One often sees this little globule of water",
     "enumeration": "8"
    },
    "solution": "RAINDROP",
-   "annotationWithheld": {
-    "why": "Clue held as 'One often sees this little ule of water': the word printed as 'ule' has lost its opening letters (perhaps globule), more than a misread letter or two, and no scan exists to show it",
-    "clue": "One often sees this little ule of water",
-    "answer": "RAINDROP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One often sees this little globule of water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One often sees this little globule of water",
+       "at": 0,
+       "note": "a plain description of what falls from the clouds and runs down a window pane"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny bead of water is a common sight.",
+     "definitionFit": "A single bead of water falling from a cloud is a common sight in wet weather."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -668,11 +777,32 @@
     "enumeration": "3"
    },
    "solution": "NAG",
-   "annotationWithheld": {
-    "why": "Clue held as 'Part of an agreement': NAG is hidden in 'an agreement', signalled by 'Part of', but no word of the clue defines it",
-    "clue": "Part of an agreement",
-    "answer": "NAG",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a part is wanted, so take a run of neighbouring letters across the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an agreement",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One clause of a contract is being discussed.",
+     "walkthrough": "No word of the clue defines the answer, which can be a horse or a person who keeps finding fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -809,11 +939,32 @@
     "enumeration": "6"
    },
    "solution": "YEOMEN",
-   "annotationWithheld": {
-    "why": "Clue held as 'Theatrical if of the Guard': 'if' is a garbled word that cannot be restored with confidence, and no scan exists to show it",
-    "clue": "Theatrical if of the Guard",
-    "answer": "YEOMEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theatrical if of the Guard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Theatrical if of the Guard",
+       "at": 0,
+       "note": "add 'of the Guard' to the word wanted and you have the title of a comic opera by Gilbert and Sullivan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guardsman is inclined to be dramatic.",
+     "walkthrough": "Read a pause after 'Theatrical'. The Savoy opera of 1888 is set at the Tower of London, whose warders bear this name.",
+     "definitionFit": "With 'of the Guard' added, these men give a Gilbert and Sullivan opera its title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Theatrical"
+    }
    }
   },
   {

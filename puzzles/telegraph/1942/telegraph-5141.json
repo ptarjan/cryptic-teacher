@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-25",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "31-across",
+    "was": "PETDOG",
+    "now": "SEADOG",
+    "date": "2026-12-31"
+   }
+  ],
   "reopened": {
    "15-down": "OYSTERBED"
   },
@@ -142,6 +150,11 @@
    "22-down": {
     "answer": "SHALLOW",
     "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "SEADOG",
+    "sure": 97,
     "flag": false
    }
   }
@@ -461,11 +474,45 @@
     "enumeration": "8"
    },
    "solution": "ANGLESEY",
-   "annotationWithheld": {
-    "why": "Corner affirmative upset: ANGLE (corner) + YES (affirmative) reversed uses every word of the clue, and no word defines the Welsh island",
-    "clue": "Corner affirmative upset",
-    "answer": "ANGLESEY",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Corner",
+       "at": 0,
+       "gives": "ANGLE",
+       "note": "an angle is the corner where two lines meet"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 19,
+         "note": "upset means turned over, so in a down light the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "affirmative",
+         "at": 7,
+         "gives": "YES",
+         "note": "yes is the affirmative reply"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a corner says yes and is unhappy about it.",
+     "walkthrough": "No word of the clue defines the answer, which is the large island off the north-west coast of Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -892,11 +939,40 @@
     "enumeration": "3"
    },
    "solution": "AWL",
-   "annotationWithheld": {
-    "why": "Has its place in a dish in Devonshire: the answer put inside DISH gives DAWLISH, a town in Devon, which uses every word of the clue, and no word defines the cobbler's tool",
-    "clue": "Has its place in a dish in Devonshire",
-    "answer": "AWL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Has its place in",
+       "at": 0,
+       "note": "the thing wanted sits inside another word, so taking the outer word away leaves it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Devonshire",
+       "at": 24,
+       "gives": "DAWLISH",
+       "note": "Dawlish is a seaside town in Devon, in south-west England"
+      },
+      {
+       "words": "a dish",
+       "at": 17,
+       "gives": "DISH",
+       "note": "the word is used as it stands, for its own four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some item belongs on a plate of food in the West Country.",
+     "walkthrough": "The clue says what the answer makes when put into 'dish': a Devon resort. No word defines the answer, a cobbler's tool for piercing leather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -1474,7 +1550,35 @@
      }
     ]
    },
-   "solution": "PETDOG"
+   "solution": "SEADOG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may have loved his old bark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may have loved his old bark",
+       "at": 0,
+       "note": "a bark is a sailing ship as well as the noise of an animal, so think of a veteran sailor whose nickname suits both"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal was fond of the noise it used to make.",
+     "walkthrough": "A bark, or barque, is a sailing vessel, and the nickname for an experienced sailor contains an animal that barks.",
+     "definitionFit": "A veteran sailor might be fond of the ship he once served in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bark"
+    }
+   }
   }
  ]
 }

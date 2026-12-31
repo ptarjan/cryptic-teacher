@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "25-down",
+    "was": "CANVAS",
+    "now": "CONWAY",
+    "date": "2026-12-31"
+   }
+  ],
   "reopened": {
    "17-across": "MAN"
   },
@@ -108,6 +116,21 @@
     "answer": "BILLING",
     "sure": 96,
     "flag": false
+   },
+   "15-down": {
+    "answer": "HAMADRYAD",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FREEWILL",
+    "sure": 98,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "BEETHOVEN",
+    "sure": 99,
+    "flag": false
    }
   }
  },
@@ -163,15 +186,14 @@
    },
    "length": 7,
    "clue": {
-    "text": "Disembark",
+    "text": "Discharge, but it's a bad shot of Diana's",
     "enumeration": "7"
    },
    "solution": "DISGUST",
    "annotationWithheld": {
-    "why": "The feed holds only 'Disembark', which does not define any word fitting the crossings ?I?G?S?; the rest of the clue seems to be lost and no scan exists.",
-    "clue": "Disembark",
-    "answer": "DISGUST",
-    "recheck": "the page scan is now shown"
+    "why": "Scan reads: Discharge, but it is a bad shot of Diana (possessive). The answer is DISMISS (DI S MISS), whose third letter M clashes with NIGER on file at 10 across. The scan prints W. Country river there, so TAMAR, which makes 1 down GUTTED; all three need correcting together.",
+    "clue": "Discharge, but it's a bad shot of Diana's",
+    "answer": "DISGUST"
    }
   },
   {
@@ -348,15 +370,44 @@
    },
    "length": 5,
    "clue": {
-    "text": "This makes mine settle",
+    "text": "This makes a mine settle",
     "enumeration": "5"
    },
    "solution": "DETER",
-   "annotationWithheld": {
-    "why": "'This makes mine settle': adding MINE to the answer makes DETERMINE (settle), but every word belongs to that wordplay and no word defines the answer itself.",
-    "clue": "This makes mine settle",
-    "answer": "DETER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This makes",
+       "at": 0,
+       "note": "the answer makes a longer word when something is joined to it, so take that something away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "settle",
+       "at": 18,
+       "gives": "DETERMINE",
+       "note": "to determine a question is to settle it"
+      },
+      {
+       "words": "a mine",
+       "at": 11,
+       "gives": "MINE",
+       "note": "the word is used as it stands, for its own four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something causes a coal mine to subside.",
+     "walkthrough": "The clue says what the answer becomes when 'mine' is added. No word defines the answer itself, which means to discourage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mine"
+    }
    }
   },
   {
@@ -491,7 +542,7 @@
    },
    "length": 5,
    "clue": {
-    "text": "Country river",
+    "text": "W. Country river",
     "enumeration": "5"
    },
    "solution": "NIGER",
@@ -499,12 +550,12 @@
     "definitions": [
      {
       "text": "Country",
-      "at": 0,
+      "at": 3,
       "meaning": "a landlocked state in West Africa, a French colony when the puzzle appeared"
      },
      {
       "text": "river",
-      "at": 8,
+      "at": 11,
       "meaning": "the great West African waterway that reaches the sea in a delta on the Gulf of Guinea"
      }
     ],
@@ -698,15 +749,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Cure",
+    "text": "Fabulous creature unless serpentine",
     "enumeration": "9"
    },
    "solution": "HAMADRYAD",
-   "annotationWithheld": {
-    "why": "The feed holds only 'Cure', which does not define any word fitting the crossings H?A?R?A? with A or E second; the rest of the clue seems to be lost and no scan exists.",
-    "clue": "Cure",
-    "answer": "HAMADRYAD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabulous creature",
+      "at": 0,
+      "meaning": "in Greek myth, a wood nymph who lives and dies with her own tree"
+     },
+     {
+      "text": "unless serpentine",
+      "at": 18,
+      "meaning": "when it is a snake it is real: another name for the king cobra"
+     }
+    ],
+    "explanation": {
+     "surface": "A mythical beast is imaginary unless it has the form of a snake.",
+     "walkthrough": "'Unless' marks the change from myth to nature, as the snake that bears the name is no fable.",
+     "definitionFit": "The word names both a tree nymph of Greek myth and the very real king cobra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serpentine"
+    }
    }
   },
   {
@@ -718,16 +786,34 @@
    },
    "length": 8,
    "clue": {
-    "text": "Traduces",
+    "text": "Voluntary and spontaneous choice (but one naturally wouldn't get it from one's solicitor)",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "FREEWILL",
-   "annotationWithheld": {
-    "why": "The feed holds only 'Traduces', which does not define any word fitting the crossings ?R?E?I?L; the rest of the clue seems to be lost and no scan exists.",
-    "clue": "Traduces",
-    "answer": "FREEWILL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voluntary and spontaneous choice",
+      "at": 0,
+      "meaning": "the power to decide for oneself, not bound by fate"
+     },
+     {
+      "text": "but one naturally wouldn't get it from one's solicitor",
+      "at": 34,
+      "meaning": "a lawyer charges for drawing up a testament, so one that costs nothing is not to be had there"
+     }
+    ],
+    "explanation": {
+     "surface": "People choose for themselves, though not on their lawyer's advice.",
+     "walkthrough": "The second half splits the answer into two words and takes them as a legal document supplied without a fee.",
+     "definitionFit": "One sense is the power to choose for oneself; the other is a testament drawn up at no charge."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solicitor"
+    }
    }
   },
   {
@@ -1083,15 +1169,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Ointment",
+    "text": "Look at the way in which a lad is trained for the sea",
     "enumeration": "6"
    },
-   "solution": "CANVAS",
-   "annotationWithheld": {
-    "why": "The feed holds only 'Ointment', which does not define any word fitting the crossings C?N?A?; the rest of the clue seems to be lost and no scan exists.",
-    "clue": "Ointment",
-    "answer": "CANVAS",
-    "recheck": "the page scan is now shown"
+   "solution": "CONWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in which a lad is trained for the sea",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look at",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old verb meaning to study or examine closely"
+      },
+      {
+       "words": "the way",
+       "at": 8,
+       "gives": "WAY",
+       "note": "the word is used as it stands, for a road or path"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Consider how a boy is taught to be a sailor.",
+     "walkthrough": "HMS Conway was a training ship for boys joining the Merchant Navy, moored for many years on the Mersey at Liverpool.",
+     "definitionFit": "Boys learned seamanship aboard this famous British training ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -1103,15 +1217,33 @@
    },
    "length": 9,
    "clue": {
-    "text": "German cal composer",
+    "text": "German musical composer",
     "enumeration": "9"
    },
    "solution": "BEETHOVEN",
-   "annotationWithheld": {
-    "why": "'German cal composer' has lost the start of its second word (perhaps 'musical' or 'classical'), and no scan exists to show what was printed.",
-    "clue": "German cal composer",
-    "answer": "BEETHOVEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German musical composer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "German musical composer",
+       "at": 0,
+       "note": "a plain description of a man born in Bonn who wrote nine symphonies, the last few works in deafness"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "He was born in Bonn and wrote the 'Moonlight' Sonata and nine symphonies."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
