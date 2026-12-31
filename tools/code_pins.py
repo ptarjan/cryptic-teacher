@@ -834,6 +834,10 @@ STANDS = {
     # joined. So no read or join changes.
     "459a1b2b8ddffee8": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
     "5f014bd468effec3": "42e96874179f205f",  # file_gale_listener's join_key
+    # The `turnedOver` step (Listener 2979): only a puzzle that files `turnedAlphabet` has it, which a person files after the page is
+    # read and joined. So no read or join changes.
+    "35282d750d7a699c": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "56e66c1588461055": "42e96874179f205f",  # file_gale_listener's join_key
 }
 
 

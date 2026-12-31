@@ -7,6 +7,7 @@ import { boardOf, placeSquare } from "./board.js";
 import { isEntrySolved } from "./check.js";
 import { entryId } from "./entry.js";
 import { esc } from "./text.js";
+import { signFigures } from "./turned.js";
 import { saveState } from "./progress.js";
 import { refreshGrid } from "./grid.js";
 
@@ -213,7 +214,7 @@ import { refreshGrid } from "./grid.js";
   export function preambleFigures() {
     const rows = new Map();
     (S.P.figures || []).forEach((fig, f) => { if (fig.after) rows.set(fig.after, (rows.get(fig.after) || "") + figureHTML(fig, f)); });
-    return [...rows].map(([after, html]) => ({ after, html: `<div class="fig-row">${html}</div>` }));
+    return [...rows].map(([after, html]) => ({ after, html: `<div class="fig-row">${html}</div>` })).concat(signFigures());
   }
 
   const boxesIn = (el) => [...el.querySelectorAll("input[data-square]")];

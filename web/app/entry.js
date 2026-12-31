@@ -4,6 +4,7 @@ import { wholeWord } from "./blocks.js";
 import { boardOf } from "./board.js";
 import { cubeNote } from "./cube.js";
 import { valueNote } from "./values.js";
+import { signNote } from "./turned.js";
 
   // An entry's id, "<number>-<direction>": what `group` lists. Derived; the puzzle file stores none.
   // A virtual lead (expandEntries) carries its own id, "22-across~2".
@@ -330,7 +331,7 @@ import { valueNote } from "./values.js";
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
         .sort((a, b) => placeOf(a) - placeOf(b)).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
-    })).concat(cubeNote(puz)).concat(barredNote(puz)).concat(valueNote()).join(" ");
+    })).concat(cubeNote(puz)).concat(barredNote(puz)).concat(valueNote()).concat(signNote(puz)).join(" ");
   }
   // What is said of a grid that prints its bars and no number (openGrid `barred`), of what the page leaves the solver to find.
   const barredNote = ({ openGrid: open }) => (!open || !open.barred ? [] : ["The page prints no numbers in this grid.",

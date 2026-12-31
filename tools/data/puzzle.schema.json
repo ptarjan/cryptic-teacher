@@ -1591,6 +1591,21 @@
    "additionalProperties": false,
    "properties": {"words": {"type": "string", "minLength": 8}}
   },
+  "turnedAlphabet": {
+   "description": "The squares take the signs of another alphabet, and some lights are entered upside-down as wholes, where each sign is another letter's (Listener 2979: LYNX as UPYL): `words` are the preamble's own, `signs` the set the app draws, `letters` the alphabet, `turns` the pairs that turn into one another, where one of a pair may be no letter of the alphabet (tools/turned_entry.py). A light entered so has an `alteration` with the step `turnedOver`.",
+   "type": "object",
+   "required": ["words", "signs", "letters", "turns"],
+   "additionalProperties": false,
+   "properties": {
+    "words": {"type": "string", "minLength": 8},
+    "signs": {"enum": ["utopian"]},
+    "letters": {"type": "string", "pattern": "^[A-Z]{2,26}$"},
+    "turns": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Z]{2}$"}},
+    "shown": {"type": "string", "pattern": "^[A-Z?]{2,26}$", "description": "The letters whose signs the page prints, in its order."},
+    "unnamed": {"type": "string", "pattern": "^[A-Z]{1,26}$", "description": "The letters whose signs it prints with a question mark, after those of `shown`."},
+    "after": {"type": "string", "minLength": 3, "description": "The words of the preamble these signs stand after."}
+   }
+  },
   "numberBases": {
    "description": "Each letter of the answers is a whole number, an answer is worth the product of its letters (two words added, a hyphen a minus sign), and goes in as that number in the base of its row or column, X for ten and Y for eleven (Listener 3329): `values` are the letters' numbers, `across` the bases of the rows from the top, `down` those of the columns from the left, `words` the preamble's own (tools/base_entry.py). Goes with `digits`. Each entry has an `alteration` with the step `inBase`.",
    "type": "object",
@@ -2063,7 +2078,8 @@
     "encipher",
     "noteName",
     "inBase",
-    "morse"
+    "morse",
+    "turnedOver"
    ]
   },
   "hiddenLetterKind": {

@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const FILES = ["web/app/state.js", "web/app/dom.js", "web/app/values.js", "web/app/text.js", "web/app/count.js", "web/app/store.js",
+const FILES = ["web/app/state.js", "web/app/dom.js", "web/app/values.js", "web/app/turned.js", "web/app/text.js", "web/app/count.js", "web/app/store.js",
                "web/app/hints.js", "web/app/clock.js", "web/app/blocks.js", "web/app/cube.js", "web/app/entry.js",
                "web/app/pieces.js", "web/app/marks.js", "web/app/walkthrough.js", "web/app/formula.js",
                "web/app/ids.js", "web/app/index.js", "web/app/progress.js", "web/app/newcomer.js",

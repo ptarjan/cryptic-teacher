@@ -249,6 +249,13 @@ an `alteration` of one step, `inBase`; a clue's count is of the letters of the a
 `tools/morse_entry.py`), so YAWS takes twelve squares, `-.--.-.--...`. `words` are the preamble's own. It goes with `symbols`, a dot held as `.` and
 a dash as `-`, and each entry has an `alteration` of one step, `morse`, whose `from` is the word. An entry's `length` counts squares, not letters.
 
+`turnedAlphabet`: `{"words": "...", "signs": "utopian", "letters": "ABC...", "turns": ["AV", "DE"]}` where the squares take the signs of another alphabet
+and some lights are entered upside-down as wholes (Listener 2979; `tools/turned_entry.py`): read from the other end, with each sign turned into another letter's,
+so LYNX goes in as UPYL. `turns` are the pairs that change places; any other letter stays itself. A square holds the letter its sign is with the page
+upright, so two lights cross as in any grid; one of a pair may be no letter of `letters` (V is a turned A). `words` are the preamble's own. Each light
+entered so has an `alteration` of one step, `turnedOver`, whose `from` is the word. The app draws the signs of the set `signs` names (`web/app/turned.js`).
+`shown`, `unnamed` and `after` say which signs the preamble prints with their letters, which with a question mark, and the words they stand after.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

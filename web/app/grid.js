@@ -6,6 +6,7 @@ import { nuxPointsStrip } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
 import { cellInEntry, downSquares, gridEntry, keyboardUp, namedSquares, onCellClick, selectEntry } from "./select.js";
 import { twinsOf } from "./cube.js";
+import { letterSign, turnedAlphabet } from "./turned.js";
 import { hasOwnKeys, holdsTerms, squaresHold, valueHtml } from "./values.js";
 import { esc } from "./text.js";
 import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
@@ -296,6 +297,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       const halved = c.split && c.letter.length === 2;
       if (halved) span.innerHTML = [...c.letter].map((l) => `<b>${esc(l)}</b>`).join("");
       else if (squaresHold()) span.innerHTML = valueHtml(c.letter);
+      else if (turnedAlphabet() && c.letter) span.innerHTML = letterSign(c.letter);
       else span.textContent = c.letter;
       span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" + (holdsTerms() ? " term" : "") : "");
       // Several letters share the square's width.
