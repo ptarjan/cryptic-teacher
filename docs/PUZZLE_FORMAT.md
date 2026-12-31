@@ -245,6 +245,10 @@ added and a hyphen a minus sign, and goes in as that number in the base of its l
 are the bases of the rows from the top, `down` of the columns from the left, `words` the preamble's own. It goes with `digits`, and each entry has
 an `alteration` of one step, `inBase`; a clue's count is of the letters of the answer, not of its squares.
 
+`inMorse`: `{"words": "..."}` where the answers go in as Morse, a dot or a dash to a square and nothing between two letters (Listener 941;
+`tools/morse_entry.py`), so YAWS takes twelve squares, `-.--.-.--...`. `words` are the preamble's own. It goes with `symbols`, a dot held as `.` and
+a dash as `-`, and each entry has an `alteration` of one step, `morse`, whose `from` is the word. An entry's `length` counts squares, not letters.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

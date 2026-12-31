@@ -1584,6 +1584,13 @@
     }
    }
   },
+  "inMorse": {
+   "description": "The answers go in as Morse, a dot or a dash to a square, letters run together (Listener 941: YAWS as -.--.-.--...): `words` are the preamble's own for it (tools/morse_entry.py). Goes with `symbols`. Each entry has an `alteration` with the step `morse`.",
+   "type": "object",
+   "required": ["words"],
+   "additionalProperties": false,
+   "properties": {"words": {"type": "string", "minLength": 8}}
+  },
   "numberBases": {
    "description": "Each letter of the answers is a whole number, an answer is worth the product of its letters (two words added, a hyphen a minus sign), and goes in as that number in the base of its row or column, X for ten and Y for eleven (Listener 3329): `values` are the letters' numbers, `across` the bases of the rows from the top, `down` those of the columns from the left, `words` the preamble's own (tools/base_entry.py). Goes with `digits`. Each entry has an `alteration` with the step `inBase`.",
    "type": "object",
@@ -2055,7 +2062,8 @@
     "halving",
     "encipher",
     "noteName",
-    "inBase"
+    "inBase",
+    "morse"
    ]
   },
   "hiddenLetterKind": {

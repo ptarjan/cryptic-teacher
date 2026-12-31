@@ -587,6 +587,9 @@ def figure_board_lines(puzzle):
     if (puzzle.get("startHidden") or True) is not True and "pair" in puzzle["startHidden"]:
         out.append("TWO ANSWERS A LIGHT: a light of eight holds two answers of four letters, one read clockwise and the other anticlockwise. Give the "
                    "two run together as they are entered, read one way round: TAPE and CORD as TAPEDROC.")
+    if "inMorse" in puzzle:
+        out.append("ENTERED IN MORSE: a square holds a dot or a dash, letters run together, so a light's length counts signs, not letters. Give the entry in "
+                   "signs, \".\" and \"-\", with the word as \"from\": YAWS is \"-.--.-.--...\".")
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
                                            if puzzle["squaresHold"] == "card" else "ONE TERM OF AN EXPRESSION IN x, WITH ITS SIGN: give a light's terms with a stroke between two, the power after the x, \"8X4/4X3/-2X/13\" for 8x^4 + 4x^3 - 2x + 13."

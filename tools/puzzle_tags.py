@@ -261,6 +261,7 @@ KEY_TAGS = {
         "messages": "letter-tricks",
         "noteNames": NO_TAG + "the lights it alters have a tag",
         "numberBases": NO_TAG + "it goes with `digits`, whose tag the page has",
+        "inMorse": NO_TAG + "it goes with `symbols`, whose tag the page has",
         "cipher": NO_TAG + "its key-word or its pairs are the solver's to find, and the lights it alters have a tag",
         "cluesUnplaced": "jigsaw",
         "mirrorFill": NO_TAG + "only ever beside a jigsaw",

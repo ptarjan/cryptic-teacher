@@ -204,6 +204,7 @@ import annotation
 import boilerplate
 import cipher_square  # answers entered in a key-word's cipher
 import base_entry  # answers entered as numbers in the base of their row or column
+import morse_entry  # answers entered in dots and dashes
 import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
@@ -3024,6 +3025,8 @@ ALTERATION_OPS = {
     "noteName": lambda before, after: False,
     # What the answer is worth, in a number base (SEN as 41): only in a puzzle that files `numberBases` (base_entry).
     "inBase": lambda before, after: False,
+    # The answer in Morse (YAWS as -.--.-.--...): only in a puzzle that files `inMorse` (morse_entry).
+    "morse": lambda before, after: False,
 }
 
 
@@ -3072,7 +3075,8 @@ def fill_ops(puzzle, eid):
     return {op for op in ALTERATION_OPS if (op not in DIGIT_OPS or states_digit_op(puzzle, op, eid))
             and (op != "respelling" or respelt(puzzle)) and (op != "translation" or mixed_alphabet(puzzle))
             and (op != "halving" or full_squares.halved_page(puzzle)) and (op != "encipher" or "cipher" in (puzzle or {}))
-            and (op != "noteName" or "noteNames" in (puzzle or {})) and (op != "inBase" or "numberBases" in (puzzle or {}))}
+            and (op != "noteName" or "noteNames" in (puzzle or {})) and (op != "inBase" or "numberBases" in (puzzle or {}))
+            and (op != "morse" or "inMorse" in (puzzle or {}))}
 
 
 def alteration_ops(puzzle):
@@ -3097,6 +3101,8 @@ def alteration_ops(puzzle):
         out = {**out, "noteName": note_entry.names}
     if "numberBases" in (puzzle or {}):
         out = {**out, "inBase": base_entry.enters(puzzle)}
+    if "inMorse" in (puzzle or {}):
+        out = {**out, "morse": morse_entry.signals}
     if respelt(puzzle):
         out = {**out, "respelling": _respelling(puzzle["respelt"].get("length"))}
     if isinstance(numbers, dict):
@@ -3172,7 +3178,7 @@ def check_alterations(puzzle, flags):
     pid = puzzle.get("id")
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
-              + note_entry.faults(puzzle) + base_entry.faults(puzzle)]
+              + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
