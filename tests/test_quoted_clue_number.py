@@ -1,6 +1,6 @@
 """A number printed after a quoted clue is a clue number where the clue's own count, after it, fills the light."""
 import _calls
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import enumeration
 
 

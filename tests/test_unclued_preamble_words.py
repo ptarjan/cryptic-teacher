@@ -1,6 +1,6 @@
 """A light printed only "See preamble (three words)" is unclued: those are its own words, not a pointer."""
 import _calls
-import _path  # noqa: F401
+import _path  # puts tools/ on sys.path
 import file_trove_puzzles
 
 
