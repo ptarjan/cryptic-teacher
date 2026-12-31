@@ -132,6 +132,14 @@ def keep_reading(old, puzzle):
         puzzle.pop("preambleGrants")
 
 
+def lay_reading(puzzle):
+    """Give `puzzle` the reading PREAMBLE_ROWS holds of the preamble it carries. One built from its clues alone
+    brings its preamble and no reading, and its hints were refused for want of it (book-9053)."""
+    row = PREAMBLE_ROWS.get(puzzle["id"], {})
+    if puzzle.get("preamble") and "preambleGrants" in row and row.get("preamble", puzzle["preamble"]) == puzzle["preamble"]:
+        puzzle.setdefault("preambleGrants", row["preambleGrants"])
+
+
 def recheck_for_preamble(old, puzzle):
     """A preamble filed or changed by this write marks the standing withheld clues of `puzzle` `recheck`
     (tools/recheck_withheld.py): the note may explain what stopped them. Once per change, since the run that
@@ -245,6 +253,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
     # changed one is read again (tools/read_preamble.py).
     keep_reading(old, puzzle)
+    if corpus:
+        lay_reading(puzzle)
     # A puzzle awaiting its preamble awaits it until one is filed, whatever
     # writer rewrites it; then it is annotated again.
     # A themeClue stands in for the preamble (tools/file_preambles.py).
