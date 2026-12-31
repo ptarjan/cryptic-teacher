@@ -717,9 +717,10 @@ def _book_grid(record, answers, max_nodes, groups):
             return None, {}, [f"no single grid holds these answers: {why}"]
     drawn, lights = bars or grid, _printed_lights(record)
     entries, problems = (entries_from_slots(numbered_slots(bars), *lights) if bars else entries_from_grid(grid, *lights))
-    if problems:
-        return None, {}, problems
-    puzzle, problems = _book_puzzle(record, entries, len(drawn[0]), len(drawn))
+    linked, more = _own_tails(record, entries)
+    if problems or more:
+        return None, {}, problems or more
+    puzzle, problems = _book_puzzle(record, entries, len(drawn[0]), len(drawn), linked=linked)
     if problems:
         return None, {}, problems
     if bars:
@@ -744,9 +745,29 @@ def _printed_lights(record):
              for light in record["clues"][d]] for d in DIRECTIONS]
 
 
-def _book_puzzle(record, entries, cols, rows, altered=()):
+def _own_tails(record, entries):
+    """({leader's id: its answer's ids}, problems): the linked answers whose other lights have clues of their own, which
+    the page states in the clue's printed number, "2, 31 (3,2,4)" (a clue's `group`). `entries` are the grid's, each
+    direction in clue order. The first is the clue's own light and each other one prints no "See N"."""
+    from groups import entry_id
+    linked, problems, by_id = {}, [], {entry_id(e): e for e in entries}
+    for d in DIRECTIONS:
+        for light, e in zip(record["clues"][d], (e for e in entries if e["direction"] == d)):
+            if not light.get("group"):
+                continue
+            ids = light["group"]
+            if ids[0] != entry_id(e) or any(i not in by_id for i in ids):
+                problems.append(f"{entry_id(e)}: the page links {' '.join(ids)}, which this grid does not number so")
+            elif any(pointer_target(by_id[i]["clue"], counted=True) is not None for i in ids):
+                problems.append(f"{entry_id(e)}: a light of its group only points at another, which links them by itself")
+            else:
+                linked[ids[0]] = list(ids)
+    return linked, problems
+
+
+def _book_puzzle(record, entries, cols, rows, altered=(), linked=None):
     """(puzzle, problems): `entries` as the grid puzzle of `record`'s book, unsolved, its instructions kept. `altered`:
-    the ids of the lights whose count the preamble says is not theirs (_as_entered)."""
+    the ids of the lights whose count the preamble says is not theirs (_as_entered). `linked`: _own_tails' answers."""
     import series
     from file_penguin_puzzle import build
     index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
@@ -754,7 +775,7 @@ def _book_puzzle(record, entries, cols, rows, altered=()):
     try:
         puzzle = build({"book_number": position, "setter": record.get("setter"),
                         "puzzle": {"dimensions": {"cols": cols, "rows": rows}, "entries": entries,
-                                              "altered": altered}},
+                                              "altered": altered, "linked": linked or {}}},
                        identifier, "unsolved", unsolved=True)
     except SystemExit as refusal:
         return None, [str(refusal)]

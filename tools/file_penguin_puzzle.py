@@ -243,6 +243,9 @@ def build(record, identifier, model, unsolved=False):
     # is left exactly as the solve wrote it.
     normalise_record({"puzzle": {"entries": entries}, "fill": fill})
     groups = resolve_groups(entries)
+    # A linked answer whose other lights have clues of their own (clues_only._own_tails): they stay answers themselves.
+    linked = src.get("linked") or {}
+    groups.update(linked)
 
     seps = {}
     for e in entries:
@@ -273,6 +276,8 @@ def build(record, identifier, model, unsolved=False):
                                      missing=not has_words(enumeration.split(line)[0]))
         if groups.get(entry_id(e), [None])[0] == entry_id(e):
             e["group"] = list(groups[entry_id(e)])
+            if entry_id(e) in linked:
+                e["selfClued"] = e["group"][1:]
         # null, not absent, on an unsolved puzzle: that is how every unsolved
         # puzzle in this corpus spells an unanswered light.
         e["solution"] = normalise(fill[entry_id(e)]) if entry_id(e) in fill else None
