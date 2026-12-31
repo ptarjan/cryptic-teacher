@@ -78,4 +78,13 @@ assert (e["doc"], e["title"]) == ("B", "No. 8773"), e
 assert gale_docs.stale("TGRH", {"why": gale_docs.NO_CROSSWORD, "matcher": 9})
 assert not gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "alone": True, "matcher": 9})
 assert gale_docs.stale("TGRH", {"doc": "A", "title": "Big Book of Crosswords", "matcher": 8})
+# A feature's number is not the puzzle's (1935-05-23, 1941-11-05, 1961-03-20): the puzzle outranks it, and an
+# older entry that kept one is looked up again.
+for about, puzzle in (("3,001st Crossword", "Crossword Puzzle No. 3,001"), ("5,000 Crosswords", "No. 5,005 across"),
+                      ("1942 Crossword", "No. 10,987 across")):
+    assert pick([about, puzzle]) == puzzle, about
+    assert not gale_docs.numbered(about), about
+    assert gale_docs.stale("TGRH", {"doc": "A", "title": about, "matcher": 2}), about
+assert gale_docs.stale("TGRH", {"doc": "A", "title": "19,000th Crossword Competition", "matcher": 10})
+assert pick(["Crossword Puzzle", "Today's Crossword Puzzle No. 1,375"]) == "Today's Crossword Puzzle No. 1,375"
 print("ok")

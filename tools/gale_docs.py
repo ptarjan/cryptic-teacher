@@ -310,7 +310,9 @@ def crosswords(prod, titles, number=None, sunday=False, day=None):
     if prod == "INDA":  # the Sunday's puzzle is "Beelzebub Crossword No 954", beside "The Prize Crossword"
         cands.sort(key=lambda i: not re.search(r"beelzebub", titles[i], re.IGNORECASE))
     if prod == "TGRH":
-        cands.sort(key=lambda i: not (TELEGRAPH_DAILY.search(titles[i]) or TELEGRAPH_PLAIN.search(titles[i])))
+        # A numbered title before the bare one: 1930-02-24 lists "Crossword Puzzle" before "Today's Crossword
+        # Puzzle No. 1,375".
+        cands.sort(key=lambda i: 0 if TELEGRAPH_DAILY.search(titles[i]) else 1 if TELEGRAPH_PLAIN.search(titles[i]) else 2)
         # "Crossword No 12,345" (any digits) is the puzzle itself: before the rest
         cands.sort(key=lambda i: not re.search(r"^\W*[cg]ross-? ?w[oa]rd\W*no\.?\W*\d", titles[i], re.IGNORECASE))
         # The 1970s-80s puzzle is indexed under its clue heading ("No. 18,147 across") or, on a
@@ -319,6 +321,7 @@ def crosswords(prod, titles, number=None, sunday=False, day=None):
         cands.sort(key=lambda i: not (i in bare or ACROSS.search(titles[i]) or PRIZE_COMPETITION.search(titles[i])))
     if prod == "TGRH":  # the Sunday Telegraph: "Prize Puzzle No. 1976" (1990s), "Two-in-One Crossword" before
         cands.sort(key=lambda i: not SUNDAY_PUZZLE.search(titles[i]))
+        cands.sort(key=lambda i: bool(TELEGRAPH_ABOUT.search(titles[i])))  # an anniversary feature after any puzzle
     if prod == "FTHA":
         # The puzzle itself is titled "Crossword" or "Crossword / N"; promos
         # ("Tomorrow: Out 10,000th Crossword") and "Ft Money Crossword" come after.
@@ -336,6 +339,10 @@ CHILDREN = re.compile(r"\bchild", re.IGNORECASE)
 
 #: "Crossword" as Gale's OCR spells it in a Telegraph title (1987's "Prize Crosswod").
 TELEGRAPH_CW = r"[cg]ross?-? ?w[oa]r?d"
+#: A feature about crosswords whose number is not a puzzle's: "5,000 Crosswords" (1941-11, nine days running),
+#: "3,001st Crossword", "19,000th Crossword Competition", and 1961's "1942 Crossword".
+TELEGRAPH_ABOUT = re.compile(rf"\d(?:st|nd|rd|th)\W+{TELEGRAPH_CW}|\d[\d,]*\W+{TELEGRAPH_CW}s\b"
+                             rf"|^\W*19\d\d\W+{TELEGRAPH_CW}\W*$", re.IGNORECASE)
 #: The Saturday puzzle of the 1970s-80s, indexed "Prize Competition-No. 17,831" or
 #: "Summer Special Prize Competition-No. 16,938", without the word crossword.
 PRIZE_COMPETITION = re.compile(r"prize\s+competition\W*no\.?\W*\d", re.IGNORECASE)
@@ -409,8 +416,8 @@ def numbered(title):
     21,053", "No. 12,212 across") or is the "Prize Crossword": not a
     competition article ("... Win £5,000", "Crossword Competition / 14"), or
     its plain "Crossword", "Today's Crossword Puzzle" (TELEGRAPH_PLAIN); nor another puzzle's ("Children's Crossword
-    Puzzle No. 43")."""
-    if ANOTHER_PUZZLE.search(title):
+    Puzzle No. 43"), nor a number that is not a puzzle's (TELEGRAPH_ABOUT)."""
+    if ANOTHER_PUZZLE.search(title) or TELEGRAPH_ABOUT.search(title):
         return False
     return bool(TELEGRAPH_PLAIN.search(title) or ACROSS.search(title) or TELEGRAPH_SOLUTION.search(title)
                 or re.search(r"(?<![£\d,.])\d{1,2},?\d{3}(?![\d,])", title)
