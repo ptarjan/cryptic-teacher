@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -541,9 +542,78 @@
     "enumeration": "9"
    },
    "solution": "STEVENAGE",
-   "annotationWithheld": {
-    "why": "Checks up on household after male town: VETS reversed + MENAGE needs M removed, and 'after' does not signal a deletion; the clue as held appears to lack its deletion indicator",
-    "clue": "Checks up on household after male town"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 10,
+       "note": "in a down clue, one piece on another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down clue, up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Checks",
+         "at": 0,
+         "gives": "VETS",
+         "note": "to vet someone or something is to check them carefully"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 23,
+         "note": "after shows that what remains once a departure has happened is wanted"
+        },
+        {
+         "text": "left",
+         "at": 34,
+         "note": "left means departed, so a letter goes away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "household",
+         "at": 13,
+         "gives": "MENAGE",
+         "note": "a ménage is the group of people living together in one home"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks in on a family once the man has moved out of the area.",
+     "walkthrough": "'Checks up on' reads as one phrase, but each word has its own job. 'Left town' has to be split as well: the leaving is done by the male alone.",
+     "definitionFit": "Stevenage is in Hertfordshire, north of London, and was the first of Britain's post-war New Towns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
