@@ -5,17 +5,100 @@
  "setter": "Zag",
  "date": "2002-11-30",
  "preamble": "This crossword consists of two separate puzzles based on identical diagrams, the two clues for each grid entry being presented together in either order. Solvers must disentangle the two sets of clues and solve the puzzles. The order of the diagrams has no significance. Multiples/divisors of a number exclude the number itself and no answer starts with a zero.",
- "preambleGrants": [],
+ "looseClues": true,
+ "numberedParts": [
+  {
+   "name": "left",
+   "x": 0,
+   "y": 0,
+   "cols": 5,
+   "rows": 5
+  },
+  {
+   "name": "right",
+   "x": 6,
+   "y": 0,
+   "cols": 5,
+   "rows": 5
+  }
+ ],
+ "squareLabels": [
+  [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  [
+   "",
+   "6",
+   "7",
+   "",
+   "",
+   "",
+   "",
+   "6",
+   "7",
+   "",
+   ""
+  ],
+  [
+   "8",
+   "9",
+   "",
+   "10",
+   "11",
+   "",
+   "8",
+   "9",
+   "",
+   "10",
+   "11"
+  ],
+  [
+   "12",
+   "13",
+   "",
+   "14",
+   "",
+   "",
+   "12",
+   "13",
+   "",
+   "14",
+   ""
+  ],
+  [
+   "15",
+   "",
+   "",
+   "16",
+   "",
+   "",
+   "15",
+   "",
+   "",
+   "16",
+   ""
+  ]
+ ],
  "dimensions": {
-  "cols": 5,
+  "cols": 11,
   "rows": 5
  },
  "bars": [
-  ".rb..",
-  "rb.rb",
-  "brrb.",
-  "r.br.",
-  "..r.."
+  ".rb....rb..",
+  "rb.rb.rb.rb",
+  "brrb..brrb.",
+  "r.br..r.br.",
+  "..r.....r.."
  ],
  "source": {
   "publisher": "Listener",
@@ -26,8 +109,18 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "claude-opus-5-6",
+  "date": "2026-12-31",
+  "check": "34 entries, 36 crossings, 0 conflicts"
  },
+ "blank": [
+  ".....o.....",
+  ".....o.....",
+  ".....o.....",
+  ".....o.....",
+  ".....o....."
+ ],
  "numeric": true,
  "entries": [
   {
@@ -38,9 +131,13 @@
     "y": 0
    },
    "length": 2,
+   "label": "1A left",
    "clue": {
-    "text": "prime; square — 1d"
-   }
+    "lines": [
+     1
+    ]
+   },
+   "solution": "61"
   },
   {
    "number": 3,
@@ -50,81 +147,237 @@
     "y": 0
    },
    "length": 3,
+   "label": "3A left",
    "clue": {
-    "text": "multiple of 2d; square"
-   }
+    "lines": [
+     3
+    ]
+   },
+   "solution": "816"
   },
   {
    "number": 6,
+   "direction": "across",
+   "position": {
+    "x": 6,
+    "y": 0
+   },
+   "length": 2,
+   "label": "1A right",
+   "clue": {
+    "lines": [
+     2
+    ]
+   },
+   "solution": "85"
+  },
+  {
+   "number": 8,
+   "direction": "across",
+   "position": {
+    "x": 8,
+    "y": 0
+   },
+   "length": 3,
+   "label": "3A right",
+   "clue": {
+    "lines": [
+     4
+    ]
+   },
+   "solution": "225"
+  },
+  {
+   "number": 11,
    "direction": "across",
    "position": {
     "x": 1,
     "y": 1
    },
    "length": 3,
+   "label": "6A left",
    "clue": {
-    "text": "square; square — 10a"
-   }
-  },
-  {
-   "number": 8,
-   "direction": "across",
-   "position": {
-    "x": 0,
-    "y": 2
+    "lines": [
+     5
+    ]
    },
-   "length": 2,
-   "clue": {
-    "text": "even; odd"
-   }
-  },
-  {
-   "number": 10,
-   "direction": "across",
-   "position": {
-    "x": 3,
-    "y": 2
-   },
-   "length": 2,
-   "clue": {
-    "text": "see 4d; see 11d"
-   }
+   "solution": "729"
   },
   {
    "number": 13,
    "direction": "across",
    "position": {
-    "x": 1,
-    "y": 3
+    "x": 7,
+    "y": 1
    },
    "length": 3,
+   "label": "6A right",
    "clue": {
-    "text": "6a — 7d; multiple of 7d"
-   }
+    "lines": [
+     6
+    ]
+   },
+   "solution": "133"
   },
   {
    "number": 15,
    "direction": "across",
    "position": {
     "x": 0,
+    "y": 2
+   },
+   "length": 2,
+   "label": "8A left",
+   "clue": {
+    "lines": [
+     8
+    ]
+   },
+   "solution": "61"
+  },
+  {
+   "number": 17,
+   "direction": "across",
+   "position": {
+    "x": 3,
+    "y": 2
+   },
+   "length": 2,
+   "label": "10A left",
+   "clue": {
+    "lines": [
+     10
+    ]
+   },
+   "solution": "68"
+  },
+  {
+   "number": 19,
+   "direction": "across",
+   "position": {
+    "x": 6,
+    "y": 2
+   },
+   "length": 2,
+   "label": "8A right",
+   "clue": {
+    "lines": [
+     7
+    ]
+   },
+   "solution": "56"
+  },
+  {
+   "number": 21,
+   "direction": "across",
+   "position": {
+    "x": 9,
+    "y": 2
+   },
+   "length": 2,
+   "label": "10A right",
+   "clue": {
+    "lines": [
+     9
+    ]
+   },
+   "solution": "11"
+  },
+  {
+   "number": 24,
+   "direction": "across",
+   "position": {
+    "x": 1,
+    "y": 3
+   },
+   "length": 3,
+   "label": "13A left",
+   "clue": {
+    "lines": [
+     11
+    ]
+   },
+   "solution": "481"
+  },
+  {
+   "number": 27,
+   "direction": "across",
+   "position": {
+    "x": 7,
+    "y": 3
+   },
+   "length": 3,
+   "label": "13A right",
+   "clue": {
+    "lines": [
+     12
+    ]
+   },
+   "solution": "798"
+  },
+  {
+   "number": 29,
+   "direction": "across",
+   "position": {
+    "x": 0,
     "y": 4
    },
    "length": 3,
+   "label": "15A left",
    "clue": {
-    "text": "multiple of 8a; square — 1d + 1a"
-   }
+    "lines": [
+     13
+    ]
+   },
+   "solution": "549"
   },
   {
-   "number": 16,
+   "number": 30,
    "direction": "across",
    "position": {
     "x": 3,
     "y": 4
    },
    "length": 2,
+   "label": "16A left",
    "clue": {
-    "text": "prime; product of digits of another answer"
-   }
+    "lines": [
+     15
+    ]
+   },
+   "solution": "37"
+  },
+  {
+   "number": 31,
+   "direction": "across",
+   "position": {
+    "x": 6,
+    "y": 4
+   },
+   "length": 3,
+   "label": "15A right",
+   "clue": {
+    "lines": [
+     14
+    ]
+   },
+   "solution": "426"
+  },
+  {
+   "number": 32,
+   "direction": "across",
+   "position": {
+    "x": 9,
+    "y": 4
+   },
+   "length": 2,
+   "label": "16A right",
+   "clue": {
+    "lines": [
+     16
+    ]
+   },
+   "solution": "40"
   },
   {
    "number": 1,
@@ -134,9 +387,13 @@
     "y": 0
    },
    "length": 3,
+   "label": "1D left",
    "clue": {
-    "text": "remainder on division by 12d = another answer; sum of digits = 12d"
-   }
+    "lines": [
+     17
+    ]
+   },
+   "solution": "646"
   },
   {
    "number": 2,
@@ -146,9 +403,13 @@
     "y": 0
    },
    "length": 2,
+   "label": "2D left",
    "clue": {
-    "text": "16a + 10a; divisor of 1d"
-   }
+    "lines": [
+     20
+    ]
+   },
+   "solution": "17"
   },
   {
    "number": 4,
@@ -158,9 +419,13 @@
     "y": 0
    },
    "length": 3,
+   "label": "4D left",
    "clue": {
-    "text": "multiple of 10a; square"
-   }
+    "lines": [
+     22
+    ]
+   },
+   "solution": "196"
   },
   {
    "number": 5,
@@ -170,69 +435,479 @@
     "y": 0
    },
    "length": 2,
+   "label": "5D left",
    "clue": {
-    "text": "see 11d; see 7d"
-   }
+    "lines": [
+     24
+    ]
+   },
+   "solution": "62"
+  },
+  {
+   "number": 6,
+   "direction": "down",
+   "position": {
+    "x": 6,
+    "y": 0
+   },
+   "length": 3,
+   "label": "1D right",
+   "clue": {
+    "lines": [
+     18
+    ]
+   },
+   "solution": "815"
   },
   {
    "number": 7,
+   "direction": "down",
+   "position": {
+    "x": 7,
+    "y": 0
+   },
+   "length": 2,
+   "label": "2D right",
+   "clue": {
+    "lines": [
+     19
+    ]
+   },
+   "solution": "51"
+  },
+  {
+   "number": 9,
+   "direction": "down",
+   "position": {
+    "x": 9,
+    "y": 0
+   },
+   "length": 3,
+   "label": "4D right",
+   "clue": {
+    "lines": [
+     21
+    ]
+   },
+   "solution": "231"
+  },
+  {
+   "number": 10,
+   "direction": "down",
+   "position": {
+    "x": 10,
+    "y": 0
+   },
+   "length": 2,
+   "label": "5D right",
+   "clue": {
+    "lines": [
+     23
+    ]
+   },
+   "solution": "55"
+  },
+  {
+   "number": 12,
    "direction": "down",
    "position": {
     "x": 2,
     "y": 1
    },
    "length": 3,
+   "label": "7D left",
    "clue": {
-    "text": "multiple of 5d; multiple of 6a"
-   }
+    "lines": [
+     25
+    ]
+   },
+   "solution": "248"
   },
   {
-   "number": 9,
+   "number": 14,
+   "direction": "down",
+   "position": {
+    "x": 8,
+    "y": 1
+   },
+   "length": 3,
+   "label": "7D right",
+   "clue": {
+    "lines": [
+     26
+    ]
+   },
+   "solution": "399"
+  },
+  {
+   "number": 16,
    "direction": "down",
    "position": {
     "x": 1,
     "y": 2
    },
    "length": 3,
+   "label": "9D left",
    "clue": {
-    "text": "multiple of 8a; product of digits of 1d"
-   }
+    "lines": [
+     28
+    ]
+   },
+   "solution": "144"
   },
   {
-   "number": 11,
+   "number": 18,
    "direction": "down",
    "position": {
     "x": 4,
     "y": 2
    },
    "length": 3,
+   "label": "11D left",
    "clue": {
-    "text": "3a + 10a — 16a; 3a — 5d — 16a"
-   }
+    "lines": [
+     29
+    ]
+   },
+   "solution": "847"
   },
   {
-   "number": 12,
+   "number": 20,
+   "direction": "down",
+   "position": {
+    "x": 7,
+    "y": 2
+   },
+   "length": 3,
+   "label": "9D right",
+   "clue": {
+    "lines": [
+     27
+    ]
+   },
+   "solution": "672"
+  },
+  {
+   "number": 22,
+   "direction": "down",
+   "position": {
+    "x": 10,
+    "y": 2
+   },
+   "length": 3,
+   "label": "11D right",
+   "clue": {
+    "lines": [
+     30
+    ]
+   },
+   "solution": "130"
+  },
+  {
+   "number": 23,
    "direction": "down",
    "position": {
     "x": 0,
     "y": 3
    },
    "length": 2,
+   "label": "12D left",
    "clue": {
-    "text": "divisor of 8a; multiple of another answer"
-   }
+    "lines": [
+     32
+    ]
+   },
+   "solution": "65"
   },
   {
-   "number": 14,
+   "number": 25,
    "direction": "down",
    "position": {
     "x": 3,
     "y": 3
    },
    "length": 2,
+   "label": "14D left",
    "clue": {
-    "text": "6a — square; sum of digits of 13a"
-   }
+    "lines": [
+     34
+    ]
+   },
+   "solution": "13"
+  },
+  {
+   "number": 26,
+   "direction": "down",
+   "position": {
+    "x": 6,
+    "y": 3
+   },
+   "length": 2,
+   "label": "12D right",
+   "clue": {
+    "lines": [
+     31
+    ]
+   },
+   "solution": "14"
+  },
+  {
+   "number": 28,
+   "direction": "down",
+   "position": {
+    "x": 9,
+    "y": 3
+   },
+   "length": 2,
+   "label": "14D right",
+   "clue": {
+    "lines": [
+     33
+    ]
+   },
+   "solution": "84"
+  }
+ ],
+ "offGrid": [
+  {
+   "heading": "Across",
+   "label": "1",
+   "clue": {
+    "text": "prime"
+   },
+   "solution": "61"
+  },
+  {
+   "label": "1",
+   "clue": {
+    "text": "square — 1d"
+   },
+   "solution": "85"
+  },
+  {
+   "label": "3",
+   "clue": {
+    "text": "multiple of 2d"
+   },
+   "solution": "816"
+  },
+  {
+   "label": "3",
+   "clue": {
+    "text": "square"
+   },
+   "solution": "225"
+  },
+  {
+   "label": "6",
+   "clue": {
+    "text": "square"
+   },
+   "solution": "729"
+  },
+  {
+   "label": "6",
+   "clue": {
+    "text": "square — 10a"
+   },
+   "solution": "133"
+  },
+  {
+   "label": "8",
+   "clue": {
+    "text": "even"
+   },
+   "solution": "56"
+  },
+  {
+   "label": "8",
+   "clue": {
+    "text": "odd"
+   },
+   "solution": "61"
+  },
+  {
+   "label": "10",
+   "clue": {
+    "text": "see 4d"
+   },
+   "solution": "11"
+  },
+  {
+   "label": "10",
+   "clue": {
+    "text": "see 11d"
+   },
+   "solution": "68"
+  },
+  {
+   "label": "13",
+   "clue": {
+    "text": "6a — 7d"
+   },
+   "solution": "481"
+  },
+  {
+   "label": "13",
+   "clue": {
+    "text": "multiple of 7d"
+   },
+   "solution": "798"
+  },
+  {
+   "label": "15",
+   "clue": {
+    "text": "multiple of 8a"
+   },
+   "solution": "549"
+  },
+  {
+   "label": "15",
+   "clue": {
+    "text": "square — 1d + 1a"
+   },
+   "solution": "426"
+  },
+  {
+   "label": "16",
+   "clue": {
+    "text": "prime"
+   },
+   "solution": "37"
+  },
+  {
+   "label": "16",
+   "clue": {
+    "text": "product of digits of another answer"
+   },
+   "solution": "40"
+  },
+  {
+   "heading": "Down",
+   "label": "1",
+   "clue": {
+    "text": "remainder on division by 12d = another answer"
+   },
+   "solution": "646"
+  },
+  {
+   "label": "1",
+   "clue": {
+    "text": "sum of digits = 12d"
+   },
+   "solution": "815"
+  },
+  {
+   "label": "2",
+   "clue": {
+    "text": "16a + 10a"
+   },
+   "solution": "51"
+  },
+  {
+   "label": "2",
+   "clue": {
+    "text": "divisor of 1d"
+   },
+   "solution": "17"
+  },
+  {
+   "label": "4",
+   "clue": {
+    "text": "multiple of 10a"
+   },
+   "solution": "231"
+  },
+  {
+   "label": "4",
+   "clue": {
+    "text": "square"
+   },
+   "solution": "196"
+  },
+  {
+   "label": "5",
+   "clue": {
+    "text": "see 11d"
+   },
+   "solution": "55"
+  },
+  {
+   "label": "5",
+   "clue": {
+    "text": "see 7d"
+   },
+   "solution": "62"
+  },
+  {
+   "label": "7",
+   "clue": {
+    "text": "multiple of 5d"
+   },
+   "solution": "248"
+  },
+  {
+   "label": "7",
+   "clue": {
+    "text": "multiple of 6a"
+   },
+   "solution": "399"
+  },
+  {
+   "label": "9",
+   "clue": {
+    "text": "multiple of 8a"
+   },
+   "solution": "672"
+  },
+  {
+   "label": "9",
+   "clue": {
+    "text": "product of digits of 1d"
+   },
+   "solution": "144"
+  },
+  {
+   "label": "11",
+   "clue": {
+    "text": "3a + 10a — 16a"
+   },
+   "solution": "847"
+  },
+  {
+   "label": "11",
+   "clue": {
+    "text": "3a — 5d — 16a"
+   },
+   "solution": "130"
+  },
+  {
+   "label": "12",
+   "clue": {
+    "text": "divisor of 8a"
+   },
+   "solution": "14"
+  },
+  {
+   "label": "12",
+   "clue": {
+    "text": "multiple of another answer"
+   },
+   "solution": "65"
+  },
+  {
+   "label": "14",
+   "clue": {
+    "text": "6a — square"
+   },
+   "solution": "84"
+  },
+  {
+   "label": "14",
+   "clue": {
+    "text": "sum of digits of 13a"
+   },
+   "solution": "13"
   }
  ]
 }
