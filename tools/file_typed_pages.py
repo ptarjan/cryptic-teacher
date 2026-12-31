@@ -4357,6 +4357,32 @@ def loose_puzzle(fgl, reading, rows, lines, numbering=None):
     return {**puzzle, "looseClues": True, "offGrid": ladder_lines(lines, puzzle.get("preamble") or reading.get("preamble"))}
 
 
+def lay_loose(puzzle, lines, bare):
+    """`puzzle`, a page that numbers some of its clues and prints the rest apart with none (Telegraph 16590), made a
+    `looseClues` one in place: the lights `bare`, no numbered clue's, take the clue `lines`, which light is whose not
+    known. Why the lines are not those lights' (loose_misfit), or None."""
+    lights = [e for e in puzzle["entries"] if held_copies.light_of(e) in bare]
+    if not lights:
+        return "held: loose clues, but every light has a clue of its own"
+    for e in lights:
+        e["clue"] = {"lines": []}
+    puzzle.update({"looseClues": True, "offGrid": lines})
+    why = unclued_counts.loose_misfit(puzzle.get("preamble"), lines, [e["length"] for e in lights])
+    return f"held: loose clues: {why}" if why else None
+
+
+def unlined(puzzle):
+    """`puzzle` with its lights whose clue is loose lines as ones with no clue, for the tests of the clues at the numbers."""
+    return {**puzzle, "entries": [{**e, "clue": {"missing": True}} if "lines" in (e.get("clue") or {}) else e
+                                  for e in puzzle["entries"]]}
+
+
+def loose_suspect(fa, puzzle):
+    """The loose clue lines of `puzzle` with a word no list knows, or None."""
+    odd = [word for line in puzzle.get("offGrid") or [] if (word := fa.suspect(line["clue"]["text"]))]
+    return f"held: loose clues: a word no list knows: {odd}"[:300] if odd else None
+
+
 def loose_uncounted(puzzle):
     """Why the lights of a page whose every clue is a loose line are not those its lines and preamble make (loose_misfit), or
     None. The Listener prints no clue for some words of two letters: where every line prints its count and none is 2, such
@@ -10158,6 +10184,14 @@ def main(argv=None):
         link_shared_heads(copy_, clues, further)
         clues, groups = link_groups(copy_, clues, {*(unprinted_table().get(pid) or ())} - set(clues))
         unprinted = unprinted_of(pid, copy_, clues)  # its table says what the page was seen to print
+        loose, why = loose_lines(pages[pid], looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]),
+                                 stem_of[pid], args.one_reader)
+        if why:
+            row["result"] = why
+            return
+        # the lights of the clues printed with no number: every one no numbered clue, nor the group of one, takes
+        unnumbered = set(lengths) - set(clues) - unprinted - {k for g in groups.values() for k in g} if loose else set()
+        unprinted = unprinted | unnumbered
         if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues, unprinted):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return
@@ -10214,6 +10248,8 @@ def main(argv=None):
         if not why and said and len(said) + len(looked) >= 2 and not puzzle.get("preamble") \
                 and (preamble := preamble_of(None, said, looked)[0]):
             puzzle["preamble"] = preamble
+        if loose and not why:
+            why = lay_loose(puzzle, loose, unnumbered)
         why = why or slope_clues(puzzle, seen_of(pid, "italicClues") or ())
         why = why or typed_heading(puzzle, pages[pid], stem_of[pid], seen_notes)
         if not why and (forms_of.get(pid) or marks_of(pid)):  # words in italics, and what the page prints in its squares
@@ -10222,7 +10258,7 @@ def main(argv=None):
             # decide() files only a puzzle whole of clues and counts that fit: one the paper left a clue or a count out
             # of, or miscounted, or that gives a light two linked clues, goes through the write gates
             import quick_set_held
-            why = quick_set_held.held(puzzle) or unwhole(fa, puzzle, unprinted)
+            why = quick_set_held.held(puzzle) or unwhole(fa, unlined(puzzle), unprinted) or loose_suspect(fa, puzzle)
             if not why:
                 printed_back(puzzle, misprinted)
                 gale_page(pid, gts.TOOL if pdf else fa.TOOL, puzzle, {} if pdf else own, by)

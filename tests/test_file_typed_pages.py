@@ -3823,6 +3823,28 @@ def test_a_side_mark_is_compared_by_what_it_says_not_how_it_is_bracketed():
         assert "marks or labels" in typed.lost_print(filed(kept), {"opus": {"1-across": (read, None)}}, None), (kept, read)
 
 
+def test_clues_printed_apart_with_no_number_take_the_lights_no_numbered_clue_has():
+    # Telegraph 16590: twelve numbered clues, "All other clues are normal, but are not numbered"
+    def page(lengths):
+        return {"id": "telegraph-1", "entries": [
+            {"number": n, "direction": "across", "length": size,
+             "clue": {"text": "Numbered", "enumeration": str(size)} if n == 1 else {"missing": True}}
+            for n, size in enumerate(lengths, 1)]}
+    lines = [{"clue": {"text": "Tramp has to hitch", "enumeration": "4"}},
+             {"clue": {"text": "Posters can make an impression", "enumeration": "8-7"}}]
+    laid = page([5, 15, 4])
+    assert typed.lay_loose(laid, lines, {"2-across", "3-across"}) is None
+    assert laid["looseClues"] is True and laid["offGrid"] == lines
+    assert [e["clue"].get("lines") for e in laid["entries"]] == [None, [], []]
+    assert "loose clues" in typed.lay_loose(page([5, 15, 6]), lines, {"2-across", "3-across"})  # a count no light has
+    assert "loose clues" in typed.lay_loose(page([5, 15, 4, 4]), lines, {"2-across", "3-across", "4-across"})
+    assert "every light" in typed.lay_loose(page([5]), lines, set())
+    assert [e["clue"].get("missing") for e in typed.unlined(laid)["entries"]] == [None, True, True]
+    known = SimpleNamespace(suspect=lambda text: "hitcb" if "hitcb" in text else None)
+    assert typed.loose_suspect(known, laid) is None
+    assert "hitcb" in typed.loose_suspect(known, {"offGrid": [{"clue": {"text": "Tramp has to hitcb"}}]})
+
+
 def test_loose_lines_take_quote_spacing_as_one_reading():
     tmp_path = Path(tempfile.mkdtemp())
     def read(a, b):
