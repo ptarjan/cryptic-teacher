@@ -1057,8 +1057,9 @@ def _past_spoken_label(clue, d):
     return rest.startswith(d) or (d in rest and _only_links(rest[rest.rfind(d) + len(d):]))
 
 
-#: The letter an alphabetical jigsaw opens a clue with, in place of a number: "D, depository of the French politician".
-INITIAL_LABEL = re.compile(r"([A-Z]),\s+")
+#: The letter an alphabetical jigsaw opens a clue with, in place of a number: "D, depository of the French politician". The
+#: letter may be the clue's own first word instead, with no comma: "V is extremely light, and true of old" (book-9104).
+INITIAL_LABEL = re.compile(r"([A-Z])(?:,\s+|\s+)")
 
 
 def _initial_labels(puzzle, answers):

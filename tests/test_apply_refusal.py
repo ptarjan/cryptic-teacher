@@ -265,6 +265,9 @@ abc = {"cluesUnplaced": True, "entries": [
 abc_defs, abc_words = {"1-across": "depository", "2-across": "dodge"}, {"1-across": "DUMP", "2-across": "JINK"}
 check("a definition after an alphabetical jigsaw's label passes",
       not apply_solution.check_definitions(abc, abc_defs, answers=abc_words))
+very = {"number": 3, "direction": "across", "length": 4, "clue": {"text": "V is extremely light, and true of old"}, "position": {"x": 0, "y": 3}}
+check("nor does a letter that is the clue's own first word end them (book-9104)", not apply_solution.check_definitions(
+    {**abc, "entries": [*abc["entries"], very]}, {**abc_defs, "3-across": "extremely"}, answers={**abc_words, "3-across": "VERY"}))
 check("the letters are no labels when one is not its answer's own", "sits in the middle" in "".join(
     apply_solution.check_definitions(abc, abc_defs, answers={**abc_words, "2-across": "DUCK"})))
 check("nor in a numbered puzzle", "sits in the middle" in "".join(
