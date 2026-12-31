@@ -470,4 +470,12 @@ r = subprocess.run([sys.executable, "-c", written], input=fixture, capture_outpu
                    cwd=puzzle_write.ROOT, check=False)
 same("a write after a model call imports nothing new", [r.returncode, r.stdout.strip(), r.stderr[-500:]], [0, "[]", ""])
 
+# Letters moved to share a cell once the grid is complete are entered a letter a square: no fullSquares (Listener 4272).
+MOVED = ("In the completed grid, every instance of certain letters must be moved thematically from three thematic names, "
+         "to share a cell with another letter, leaving its original cell blank.")
+ENTERED = "Every instance of certain letters must be moved to share a cell with another letter before entry."
+SHARE = {"grants": ["fullSquares"], "words": "to share a cell with another letter"}
+for said, want in ((MOVED, []), (ENTERED, [SHARE])):
+    same(f"the grant on {said!r}", G.with_squares_read({"preamble": said, "entries": []}, [SHARE]), want)
+
 sys.exit(1 if fails else 0)

@@ -102,6 +102,11 @@ HAVES = re.compile(r"\b(\d{1,3}) \W?haves\W? and (\d{1,3}) \W?have-nots\b[^.]{0,
 #: not of what clashes are no grant that squares take several letters.
 CLASH = re.compile(r"\bclash", re.I)
 OF_LETTERS = re.compile(r"\b(?:letters?|characters?|squares?|cells?|answers?|entry|entries|lights?|words?|solutions?|across|down|crossing|intersect\w*)\b", re.I)
+#: "In the completed grid, every instance of certain letters must be moved ... to share a cell with another letter, leaving its
+#: original cell blank" (Listener 4272): a step taken once every answer is in, a letter a square, so no answer is entered with
+#: two letters in a square, and words inside it grant no `fullSquares`.
+MOVED_AFTER = re.compile(r"\bin the (?:completed|finished) (?:grid|diagram)\b[^.]{0,200}?\bmoved\b[^.]{0,120}?"
+                         r"\bto share (?:a|the same) (?:cell|square)\b[^.]*", re.I)
 #: What such a grant has as its `why`, in place of `words`, where the preamble says nothing of it and the page's counts do
 #: (Listener 1678): {"grants": ["fullSquares"], "why": "counts", "lights": {"22-down": 10, ...}}, each light whose printed
 #: count is over its squares, with that count (counted_problems). Two readers of the page name the lights
@@ -454,9 +459,16 @@ def bare_clash(grant):
     return grant.get("grants") == [FULL_SQUARES] and bool(CLASH.search(words)) and not OF_LETTERS.search(words)
 
 
+def moved_after(puzzle, grant):
+    """Whether `grant`'s words are of a move made in the completed grid (MOVED_AFTER), so no `fullSquares`."""
+    words = str(grant.get("words") or "")
+    return grant.get("grants") == [FULL_SQUARES] and bool(words) and any(words in m[0] for m in MOVED_AFTER.finditer(stated(puzzle)))
+
+
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
-    and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash).
+    and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash)
+    or a move made in the completed grid (moved_after).
     A `definitionAnywhere` of clues told apart by their place in the list is counted (by_place).
     Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
     clues with none (counted_undefined) and the reader granted that to no clue."""
@@ -466,7 +478,7 @@ def with_squares_read(puzzle, grants):
         or ((have := HAVES.search(stated(puzzle))) and {"grants": [FULL_SQUARES], "words": have[0]})
     if not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
-    grants = by_place(puzzle, [g for g in grants if not bare_clash(g)])
+    grants = by_place(puzzle, [g for g in grants if not (bare_clash(g) or moved_after(puzzle, g))])
     if (spare := SPARE_STATED.search(stated(puzzle))) and not any(SPARE_LETTERS in (g.get("grants") or ()) for g in grants):
         grants.append({"grants": [SPARE_LETTERS], "words": spare[0]})
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):
