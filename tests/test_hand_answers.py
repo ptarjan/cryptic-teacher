@@ -398,5 +398,12 @@ counted = copy.deepcopy(barred)
 counted["entries"][0]["clue"] = {"text": "Pet", "enumeration": "4"}
 check("a count that is not the light's holds it", "counts 4 on a light of 3" in lined(own, *full, of=counted)[2])
 
+# A light that runs from layer to layer (`cells`) lights its own squares; the blocks are the rest.
+layers = {**copy.deepcopy(blank), "dimensions": {"cols": 5, "rows": 1}, "entries": [
+    {**entry(1, "down", 0, 0, "", None), "length": 2, "cells": [{"x": 0, "y": 0}, {"x": 3, "y": 0}]},
+    {**entry(2, "down", 1, 0, "", None), "length": 2, "cells": [{"x": 1, "y": 0}, {"x": 4, "y": 0}]}]}
+check("a layered grid's blocks are what no light runs through", H.typed_grid(layers, sheet(("CA#OD",)))[1] is None)
+check("and another block is refused", "row 1" in (H.typed_grid(layers, sheet(("CAT#D",)))[1] or ""))
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

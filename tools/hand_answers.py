@@ -420,7 +420,12 @@ def typed_grid(puzzle, grids):
             return None, f"{len(rows)} rows of {wide} typed on a grid of {size['rows']} by {size['cols']}"
         dark = sorted({(y + 1, x + 1) for e in puzzle["entries"] for x, y in squares(e) if rows[y][x] == "#"})
         return (None, f"a block typed in a light, row and column {dark[0]}") if dark else (rows, None)
-    want = archive.trove_solution_ocr.puzzle_grid(puzzle)
+    if any(e.get("cells") for e in puzzle["entries"]):    # a light that runs from layer to layer, or bends
+        lit = {c for e in puzzle["entries"] for c in squares(e)}
+        want = ["".join("." if (x, y) in lit else "#" for x in range(puzzle["dimensions"]["cols"]))
+                for y in range(puzzle["dimensions"]["rows"])]
+    else:
+        want = archive.trove_solution_ocr.puzzle_grid(puzzle)
     if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
         off = [f"row {i + 1}" for i, w in enumerate(want)
                if i >= len(rows) or "".join("#" if ch == "#" else "." for ch in rows[i]) != w]
@@ -614,9 +619,10 @@ def alter(puzzle, was, altered):
     return "; ".join(why for _, _, why in flags) or None
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None):
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
-    puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers."""
+    puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
+    `lines_of` --lines' clue lines ({number: {entry id: line}}), which a `looseClues` puzzle's lights must all name."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -644,8 +650,17 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if why:
             out["refused"].append((pid, why))
             continue
-        _, crossings, bad = apply_solution.check_fill(puzzle, answers)
-        bad += apply_solution.check_off_grid(puzzle, answers)
+        judged, bad, told = puzzle, [], (lines_of or {}).get(str(puzzle["number"]))
+        fill_ = dict(answers)
+        if told:
+            if set(told) != set(answers) or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
+                out["refused"].append((pid, "--lines does not name one clue line of its own for each light of a loose-clued puzzle"))
+                continue
+            fill_ = {lid: {"answer": word, "line": told[lid]} for lid, word in answers.items()}
+            judged, bad = apply_solution.loose_fill(puzzle, fill_)
+        _, crossings, wrong = apply_solution.check_fill(judged, answers)
+        bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
+            k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()})
         if bad:
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
@@ -653,6 +668,9 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
+        if told:    # each clue line holds the answer its light gives it
+            for cid, item in groups.off_grid(puzzle):
+                item["solution"] = fill_[cid]["answer"]
         why = alter(puzzle, was, mine)
         if why:
             out["refused"].append((pid, why))
@@ -699,6 +717,8 @@ def main(argv=None):
     ap.add_argument("--bars", help="--grids: a folder of the barred grids' printed bars, <number>.json")
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
+    ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
+                                    "{number: {entry id: line}}, where the clues themselves prove it")
     args = ap.parse_args(argv)
     if args.grids or args.pages or not (args.file or args.squares):
         if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:
@@ -706,7 +726,8 @@ def main(argv=None):
             return 2
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line],
                           args.apply, args.replace, args.bars,
-                          json.loads(Path(args.altered).read_text()) if args.altered else None)
+                          json.loads(Path(args.altered).read_text()) if args.altered else None,
+                          json.loads(Path(args.lines).read_text()) if args.lines else None)
         for pid, said in got["done"]:
             print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
         for pid, why in got["refused"]:
