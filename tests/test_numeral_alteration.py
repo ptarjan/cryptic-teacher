@@ -104,6 +104,10 @@ same("nor with one letter as two digits", altered([("SASS", "4141")], "letterVal
 same("nor so between two entries", altered([("YUFTS", "51154"), ("FAT", "215")], "letterValue", AS_DIGITS), ["2-across"])
 same("a word is replaced where the grant covers it, and there only",
      altered([("DEPART", "ARRIVE"), ("STING", "NETTLE")], "replacement", OTHER_WORD), ["2-across"])
+by_line = {"preambleGrants": [{**OTHER_WORD[0], "clues": ["1-offgrid"]}], "offGrid": [{"clue": {"text": t}} for t in ("Go", "Itch")],
+           "entries": [{"number": n, "direction": "across", "clue": {"lines": lines}} for n, lines in ((1, [1]), (2, [2]), (3, [1, 2]), (4, []))]}
+same("a light takes the grant of the clue lines it answers, if each has it",
+     [n for n in (1, 2, 3, 4) if pi.replaces_word(by_line, f"{n}-across")], [1])
 steps = genius_puzzles.steps_for
 every = set(pi.ALTERATION_OPS)
 same("two words of one length are a replacement", steps("DEPART", "ARRIVE", every, whole=True), [{"op": "replacement"}])

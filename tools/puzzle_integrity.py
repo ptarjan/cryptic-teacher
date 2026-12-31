@@ -2998,9 +2998,11 @@ REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to
 def replaces_word(puzzle, eid):
     """Whether entry `eid` may be another whole word than the answer clued, the one case a `replacement`
     alteration step stands: the puzzle's special instructions say so, in words known to (REPLACED_WORD, printed
-    or reported) or as read (preambleGrants gives the entry replacedWord)."""
+    or reported) or as read (preambleGrants gives the entry replacedWord, or each clue line it answers: Listener 3538)."""
+    lines = next((e["clue"].get("lines") for e in (puzzle or {}).get("entries") or [] if e.get("clue") and entry_id(e) == eid), None)
     return bool(REPLACED_WORD.search(preamble_grants.stated(puzzle or {}))) \
-        or preamble_grants.allows(puzzle, preamble_grants.REPLACED_WORD, eid)
+        or preamble_grants.allows(puzzle, preamble_grants.REPLACED_WORD, eid) \
+        or bool(lines) and all(preamble_grants.allows(puzzle, preamble_grants.REPLACED_WORD, f"{k}-{groups.OFF_GRID}") for k in lines)
 
 
 #: The ops that write digits: they stand only where preambleGrants gives the entry the op's grant
