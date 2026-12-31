@@ -142,6 +142,9 @@ for what, says, count in (("a count in words", "Twenty-two cells in which answer
                           ("the same in this order", "Seven cells where entries clash must be left blank initially.", None),
                           ("clashes that are resolved", "Ten cells where answers clash must be resolved. Two others are left blank.", None),
                           ("no count", "Those squares where answers clash should be left blank.", None),
+                          ("squares that give no answer a letter (Listener 3129)",
+                           "Fourteen of the squares do not contribute letters to any of the answers.", 14),
+                          ("squares that give some answers none", "Four of the squares do not contribute letters to the down answers.", None),
                           ("blanks with no clash", "Six squares where no word runs should be left blank.", None)):
     same(f"clashes left blank: {what}", (G.blank_clashes({"preamble": says}) or {}).get("count"), count)
 

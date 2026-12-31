@@ -68,7 +68,7 @@ a light the print enters otherwise goes. Leave out a puzzle that alters its answ
 
 A caption that misprints the number names a barred puzzle all the same where it gives the puzzle's title and its setter, and a number
 one figure or one swap of neighbours off (misnumbered: Listener 3492's solution is headed "4392: Crewel by Kea"). A grid is typed in the
-puzzle's own `alphabet` (Greek), and its squares fill the `unclued` lights too, each held to three readings as any other.
+puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquares`) is typed '#', and the answers jump it. The squares of the `unclued` lights are filled too, each held to three readings as any other.
 """
 import argparse
 import collections
@@ -82,6 +82,7 @@ import answer_typo
 import file_blog_puzzles
 import full_squares
 import groups
+import preamble_grants
 import provenance
 import puzzle_integrity
 import puzzle_paths
@@ -423,6 +424,16 @@ def lit_squares(puzzle):
     return {c for light in (*puzzle["entries"], *(puzzle.get("unclued") or ())) for c in squares(light)}
 
 
+def left_empty(puzzle):
+    """The (x, y) of each square of `puzzle` listed as holding no letter (`fullSquares`, "empty")."""
+    return {c for c, square in full_squares.listed(puzzle).items() if square.get("empty")}
+
+
+#: A preamble by which one of the empty squares holds the solver's cross (Listener 3129: "The solver should place the cross in the
+#: appropriate square"), printed there as an X.
+CROSS_PLACED = re.compile(r"\bplace (?:the|a) cross in the (?:\w+ )?square\b", re.I)
+
+
 def typed_grid(puzzle, grids):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
     own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
@@ -445,7 +456,8 @@ def typed_grid(puzzle, grids):
         if [len(r) for r in rows] != [size["cols"]] * size["rows"]:
             wide = "/".join(sorted({str(len(r)) for r in rows}))
             return None, f"{len(rows)} rows of {wide} typed on a grid of {size['rows']} by {size['cols']}"
-        dark = sorted({(y + 1, x + 1) for e in puzzle["entries"] for x, y in squares(e) if rows[y][x] == "#"})
+        dark = sorted({(y + 1, x + 1) for e in puzzle["entries"] for x, y in squares(e) if rows[y][x] == "#"}
+                      - {(y + 1, x + 1) for x, y in left_empty(puzzle)})
         return (None, f"a block typed in a light, row and column {dark[0]}") if dark else (rows, None)
     if any(e.get("cells") for e in puzzle["entries"]):    # a light that runs from layer to layer, or bends
         lit = lit_squares(puzzle)
@@ -552,6 +564,7 @@ def vouched(puzzle, spelled, altered):
 def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words.
+    An answer that jumps a square left empty is given cut, a part a square ("T/A/B//A/R/D").
     An `unclued` light's answer is there by its id (groups.unclued)."""
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
@@ -592,9 +605,17 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
         return "".join(at(x, y) for x, y in squares(entry))
     first = next(iter(typed.values()))
     told = vouched(puzzle, {entry_id(e): spelled(e, lambda x, y: first[y][x]) for e in puzzle["entries"]}, altered)
-    letters, open_ = {}, []
+    letters, open_, bare, crossed = {}, [], left_empty(puzzle), []
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
+            if (x, y) in bare:      # every reader typed it empty, or the one cross the solver places
+                marks = {rows[y][x] for rows in typed.values()}
+                letters[x, y] = ""
+                if marks == {"X"} and CROSS_PLACED.search(preamble_grants.stated(puzzle)):
+                    crossed.append((x, y))
+                elif marks != {"#"}:
+                    open_.append(f"row {y + 1} column {x + 1} {'/'.join(sorted(marks))}, listed as empty")
+                continue
             if ch == "#" or (x, y) not in lit:
                 continue
             said = [rows[y][x] for rows in typed.values() if rows[y][x] != "?"]
@@ -604,6 +625,8 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
                 open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
             else:
                 letters[x, y] = votes[0][0]
+    if len(crossed) > 1:
+        return None, sorted(typed), f"{len(crossed)} of the empty squares hold a cross, and the solver places one"
     if open_:
         return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
 
@@ -619,15 +642,16 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     why = archive.wrong_grid(puzzle["entries"], fill_, puzzle["id"].rsplit("-", 1)[0], int(puzzle["number"]), printed=str(day))
     if why:
         return None, sorted(typed), why
+    cut = {entry_id(e): "/".join(letters[c] for c in squares(e)) for e in puzzle["entries"] if bare & set(squares(e))}
     if puzzle.get("numeric"):       # no word to be a letter off
-        return {**fill_, **loose}, sorted(typed), None
+        return {**fill_, **cut, **loose}, sorted(typed), None
     own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
     words = {**fill_, **{k: a["from"] for k, a in (altered or {}).items()}}
     doubtful = [] if replace else [k for k in archive.flagged_lights(
         words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
-    return {**fill_, **loose}, sorted(typed), None
+    return {**fill_, **cut, **loose}, sorted(typed), None
 
 
 def with_unclued(puzzle, answers, letters):
@@ -661,7 +685,8 @@ def alter(puzzle, was, altered):
 def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
-    `lines_of` --lines' clue lines ({number: {entry id: line}}), which a `looseClues` puzzle's lights must all name."""
+    `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
+    its own must name."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -689,14 +714,16 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if why:
             out["refused"].append((pid, why))
             continue
-        judged, bad, told = puzzle, [], (lines_of or {}).get(str(puzzle["number"]))
+        judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_ = dict(answers)
         if told:
-            if set(told) != set(answers) or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
+            # a light with a clue of its own answers no line
+            if set(told) != {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})} or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
                 out["refused"].append((pid, "--lines does not name one clue line of its own for each light of a loose-clued puzzle"))
                 continue
-            fill_ = {lid: {"answer": word, "line": told[lid]} for lid, word in answers.items()}
+            fill_ = {lid: {"answer": word, **({"line": told[lid]} if lid in told else {}),
+                           **({"from": mine[lid]["from"]} if lid in mine else {})} for lid, word in answers.items()}
             judged, bad = apply_solution.loose_fill(puzzle, fill_)
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
@@ -707,7 +734,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         before = set(provenance.check(puzzle))
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
-            e["solution"] = answers[entry_id(e)]
+            e["solution"] = answers[entry_id(e)].replace("/", "")
+            e.pop("split", None)
+            if "/" in answers[entry_id(e)]:
+                e["split"] = answers[entry_id(e)]
         for uid, light in groups.unclued(puzzle):
             light["solution"] = loose[uid]
         if told:    # each clue line holds the answer its light gives it
@@ -760,7 +790,8 @@ def main(argv=None):
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
-                                    "{number: {entry id: line}}, where the clues themselves prove it")
+                                    "{number: {entry id: line}}, where the clues themselves, or the note under the "
+                                    "solution, prove it")
     args = ap.parse_args(argv)
     if args.grids or args.pages or not (args.file or args.squares):
         if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:

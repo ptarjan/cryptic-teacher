@@ -443,5 +443,24 @@ layers = {**copy.deepcopy(blank), "dimensions": {"cols": 5, "rows": 1}, "entries
 check("a layered grid's blocks are what no light runs through", H.typed_grid(layers, sheet(("CA#OD",)))[1] is None)
 check("and another block is refused", "row 1" in (H.typed_grid(layers, sheet(("CAT#D",)))[1] or ""))
 
+# A square the setter leaves empty is typed as a block inside its lights, and the answers jump it (Listener 3129).
+CROSS = "Two of the squares do not contribute letters to any of the answers. The solver should place the cross in the appropriate square."
+gaps = {**copy.deepcopy(blank), "preamble": CROSS, "bars": ["...", "...", "..."], "dimensions": {"cols": 3, "rows": 3}, "entries": [
+    entry(1, "across", 0, 0, "TEA", None), entry(4, "across", 0, 1, "TEA", None),
+    entry(5, "across", 0, 2, "TEA", None)],
+    "fullSquares": [{"x": 1, "y": 0, "empty": True}, {"x": 2, "y": 1, "empty": True}]}
+
+
+def gapped(*rows, of=gaps):
+    return H.typed_answers(of, dict(zip("abc", [sheet(rows)] * 3)), "2000-01-02", bars=of["bars"])
+
+
+check("an answer jumps the square left empty", (gapped("O#N", "GOX", "TEA")[0] or {}).get("1-across") == "O//N")
+check("and the one the solver's cross stands in", (gapped("O#N", "GOX", "TEA")[0] or {}).get("4-across") == "G/O/")
+check("a letter typed there is refused", "listed as empty" in gapped("OWN", "GOX", "TEA")[2])
+check("so is the cross where the page has none", "listed as empty" in gapped("O#N", "GOX", "TEA", of={**gaps, "preamble": CROSS.split(". ")[0]})[2])
+check("a second cross is refused", "places one" in gapped("OXN", "GOX", "TEA")[2])
+check("a block in a square not listed is refused", "a block typed in a light" in gapped("O#N", "GOX", "T#A")[2])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

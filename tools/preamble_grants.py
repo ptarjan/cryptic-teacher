@@ -79,6 +79,9 @@ BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^
 #: positions of the clashing letters" (Listener 3808): both letters stand in each, and the separations are 1 to 25, each once.
 DOTTED_CLASHES = re.compile(rf"\ba dot must be placed in the cent(?:re|er) of {COUNT} (?:squares|cells) where letters clash, "
                             r"(?:conceptually )?numbered by the separation in alphabetical positions\b", re.I)
+#: "Fourteen of the squares do not contribute letters to any of the answers" (Listener 3129): each is left empty, and the answers jump it.
+NO_LETTERS = re.compile(rf"\b{COUNT} of the (?:squares|cells) (?:do not|don't) contribute (?:a letter|letters|any letters?) to any (?:of the )?"
+                        r"(?:answers?|entry|entries|lights?)\b", re.I)
 #: "The entry method for many answers exhibits the theme: affected cells (all of which are checked) must be highlighted" (Listener 3994):
 #: answers go in some way of the theme's that is a fact of single squares, and every one of those is crossed. The words do not say that it is
 #: several letters to a square, so the grant they make takes only a fill whose crossings prove it (full_squares._shown_unproved).
@@ -407,8 +410,8 @@ def with_counted(puzzle, grants):
 
 
 def blank_clashes(puzzle):
-    """The `fullSquares` grant the preamble's own words make by BLANK_CLASHES or DOTTED_CLASHES, with the count they give, or None."""
-    said = BLANK_CLASHES.search(stated(puzzle)) or DOTTED_CLASHES.search(stated(puzzle))
+    """The `fullSquares` grant the preamble's own words make by BLANK_CLASHES, DOTTED_CLASHES or NO_LETTERS, with the count they give, or None."""
+    said = next(filter(None, (rule.search(stated(puzzle)) for rule in (BLANK_CLASHES, DOTTED_CLASHES, NO_LETTERS))), None)
     count = said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS.get(said[1].lower()))
     return {"grants": [FULL_SQUARES], "count": count, "words": said[0]} if count else None
 
