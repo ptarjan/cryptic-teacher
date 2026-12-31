@@ -688,12 +688,13 @@ def number_lines(puzzle):
 
 
 def group_lines(puzzle):
-    """The page's groups of clues (`clueGroups`) where it prints a line under one (`foot`), with that line."""
+    """The page's groups of clues (`clueGroups`) where it prints a line under one (`foot`), with that line, or sets some apart
+    by a space alone (`gap`), which the order of the clues does not show."""
     listed = puzzle.get("clueGroups") or []
-    if not any("foot" in g for g in listed):
+    if not any("foot" in g or "gap" in g for g in listed):
         return []
-    return ["THE PAGE'S GROUPS OF CLUES, and the line it prints under each:"] + [
-        f"  {g.get('heading') or '(no heading)'}: {', '.join(g.get('lights') or ())}" + (f" -- under them: {g['foot']}" if "foot" in g else "")
+    return ["THE PAGE'S GROUPS OF CLUES" + (", and the line it prints under each:" if any("foot" in g for g in listed) else ":")] + [
+        f"  {g.get('heading') or ('(set apart by a space)' if 'gap' in g else '(no heading)')}: {', '.join(g.get('lights') or ())}" + (f" -- under them: {g['foot']}" if "foot" in g else "")
         for g in listed] + [""]
 
 

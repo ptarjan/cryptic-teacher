@@ -743,6 +743,11 @@ STANDS = {
     # pages file. So no read or join changes. The keys named are those the results stand under.
     "347d633c89e84ca2": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
     "1bcc60b4fbbfea11": "4975ef4242e46e46",  # file_gale_listener's join_key
+    # Sets of clues a space alone parts (`gap` of a clueGroups group, listener-3224): asked only
+    # of clueGroups, which only typed pages and held copies file, after a page is read and joined.
+    # So no read or join changes. The keys named are those the results stand under.
+    "d8e92d24bee01daa": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
+    "991812dff701f9fb": "4975ef4242e46e46",  # file_gale_listener's join_key
 }
 
 

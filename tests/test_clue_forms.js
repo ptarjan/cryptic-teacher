@@ -81,6 +81,12 @@ main(async () => {
   check(/^Every d\u25AFg</.test(mended) && /restored as o, not printed \(from the &lt;proverb&gt;\)/.test(mended),
     "a restored letter is told beside the clue, with where it is from: " + mended);
 
+  // Sets of clues a space alone parts (Listener 3224) stay one list, under no heading.
+  element("clues-both").children = [];
+  open({ ...PUZZLE, runningClues: undefined, clueGroups: [{ lights: ["3-across"] }, { gap: true, lights: ["1-across"] }, { gap: true, lights: ["1-down"] }] });
+  check(rows().map((li) => li.className || li.id).join() === "clue-3-across,line-only line-gap,clue-1-across,line-only line-gap,clue-1-down"
+    && rows()[1].innerHTML === "", "a space stands between two sets, and a last set of down clues stays with them: " + rows().map((li) => li.className || li.id));
+
   // A line under a group, letters in code before a clue, a misprinted number, and a box to write in.
   element("clues-both").children = [];
   const [a1, a3, d1] = PUZZLE.entries;

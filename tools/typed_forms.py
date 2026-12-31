@@ -17,6 +17,7 @@ alike. In <id>.txt:
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
     # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
                                printed under it, and there may be none
+    # [gap]                    the clue lines after it stand apart from those before by a space alone, under no heading
     #> Coded word QRST         a line printed under the last clue of a heading's group, typed after that clue's line
     A 1 [. . = MN] the clue (5)      letters printed in code before the clue's number, after blanks and an equals sign
     A 14 [printed 13] the clue (5)   a number the page misprints: the light the clue fills, then the number printed
@@ -99,6 +100,8 @@ SETTING = re.compile(r"^##\s*(running text|verse)\s*$", re.IGNORECASE)
 HEADING = re.compile(r"^#\s*([^#\s].*?)\s*$")
 #: A heading printed across both clue columns.
 ACROSS_BOTH = re.compile(r"^(.*\S)\s*\[both columns\]$", re.IGNORECASE)
+#: What a reader types for a heading where the page sets the next clues apart by a space and prints none.
+GAP = "[gap]"
 #: A line printed under a group's last clue.
 FOOT = re.compile(r"^#>\s*(\S.*?)\s*$")
 #: What a reader types for a name where a page prints letters in code before a clue's number, or misprints the number.
@@ -296,6 +299,8 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 if "wide" in found:
                     return None, None, "two labels across both clue columns"
                 found["wide"] = len(groups)
+            if m[1] == GAP and not groups[-1][1]:
+                return None, None, "a gap with no clue before it"
             groups.append([wide[1] if wide else m[1], []])
             continue
         if m := THROUGH.match(line):
@@ -999,7 +1004,7 @@ def unkept(puzzle, page=""):
 
 def lay_groups(puzzle, groups, wide=None, feet=None):
     """Put the clues' headings and order, `groups` [(heading or None, [light id])], on `puzzle` as `clueGroups`, unless they
-    are the plain Across and Down by number. A light the page prints no clue line for stands after the light it is linked to,
+    are the plain Across and Down by number; a heading of GAP is none, but the space that sets the group apart (`gap`). A light the page prints no clue line for stands after the light it is linked to,
     or last. The group at `wide` is a label across both columns: a page plain but for it still has its clues under it as it
     says, and a page typed with no other heading its Across and Down. `feet`: {a group's place: the line printed under it}.
     Why the page is held, or None."""
@@ -1038,7 +1043,7 @@ def lay_groups(puzzle, groups, wide=None, feet=None):
             and [(h or "").strip(" .:").lower() for h, _ in groups] == [way for way, ids in by_number if ids] \
             or not feet and [tuple(g) for g in groups] == [(None, [k for _, ids in by_number for k in ids])]:
         return None
-    laid = [{**({"heading": heading} if heading else {}), **({"across": True} if k == wide else {}), **({"lights": under} if under else {}),
+    laid = [{**({"gap": True} if heading == GAP else {"heading": heading} if heading else {}), **({"across": True} if k == wide else {}), **({"lights": under} if under else {}),
              **({"foot": feet[k]} if k in (feet or {}) else {})}
             for k, (heading, under) in enumerate(groups)]
     if puzzle.get("clueGroups", laid) != laid:

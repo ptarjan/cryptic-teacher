@@ -44,7 +44,8 @@ import { squaresHold } from "./values.js";
     const cut = parts ? printed.findIndex((g) => partAt(g) === partAt(printed[printed.length - 1])) : 0;
     if (cut > 0) return { across: printed.slice(0, cut), down: printed.slice(cut) };
     const down = (g) => g.lights.every((id) => S.byId[id].direction === "down");
-    const at = Math.max(1, printed.findLastIndex((g) => !down(g)) + 1);
+    let at = Math.max(1, printed.findLastIndex((g) => !down(g)) + 1);
+    while (printed[at] && printed[at].gap) at += 1;   // a group with no heading of its own stays under the one before
     return { across: printed.slice(0, at), down: printed.slice(at) };
   }
   // The lights of a page that prints its clues as one text with no headings, by number.
@@ -111,7 +112,7 @@ import { squaresHold } from "./values.js";
         const group = column && column.findIndex((g) => g.lights[0] === entryId(e));
         if (group > 0) {  // the first group's heading is the column's own
           foot(column[group - 1]);
-          line("line-heading", esc(column[group].heading));
+          if (column[group].gap) line("line-only line-gap", ""); else line("line-heading", esc(column[group].heading));
         }
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);

@@ -1211,7 +1211,12 @@ check("a group's light the puzzle lacks is flagged", "9-down is no light" in str
     [*GROUPS, {"heading": "MORE", "lights": ["9-down"]}])[0]))
 check("a group with no heading is refused after another",
       "group 3 has no heading" in str(group_faults([*GROUPS[:2], {"lights": ["1-down", "2-down"]}])[0]))
+APART = {"gap": True, "lights": ["1-down", "2-down"]}
+check("but for one that a space sets apart", group_faults([*GROUPS[:2], APART]) == ([], []))
 WIDE = {"heading": "Anag. 21", "across": True}
+check("a space sets no first group apart, nor one with a heading or after a label over both columns", all(
+    "set apart by a `gap`" in str(group_faults(printed)[0]) for printed in (
+        [APART, *GROUPS[:2]], [*GROUPS[:2], {**APART, "heading": "DOWN"}], [WIDE, APART, *GROUPS[:2]])))
 check("a label across both columns heads no clue or some, above the others or below", all(
     group_faults(printed) == ([], []) for printed in (
         [*GROUPS, WIDE], [WIDE, *GROUPS], [*GROUPS[:2], {"heading": "DOWN", "lights": ["1-down"]}, {**WIDE, "lights": ["2-down"]}])))

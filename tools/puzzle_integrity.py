@@ -1446,7 +1446,7 @@ def paper_note_faults(puzzle):
 def check_clue_groups(puzzle, flags):
     """SHAPE: `clueGroups`, the page's own headings with the clues under each, that do not list every light once. The app
     lists the clues by them, so a light left out would show no clue. A label printed `across` both columns may head none:
-    there is one, first or last."""
+    there is one, first or last. A group with no heading is the first, or says a space sets it apart from the one before (`gap`)."""
     if "clueGroups" not in puzzle:
         return
     lights = [entry_id(e) for e in puzzle.get("entries") or []]
@@ -1462,7 +1462,9 @@ def check_clue_groups(puzzle, flags):
                  or not puzzle["clueGroups"][wide[0] - 1].get("heading")):
         faults.append("a label printed `across` both columns has its words in `heading`, and is one, before or after the other groups")
     faults += [f"group {k} has no heading: only the first may stand before any"
-               for k, g in enumerate(puzzle["clueGroups"], 1) if k > 1 and not g.get("heading")]
+               for k, g in enumerate(puzzle["clueGroups"], 1) if k > 1 and not g.get("heading") and not g.get("gap")]
+    faults += [f"group {k} is set apart by a `gap`: from clues printed before it, and under no heading"
+               for k, g in enumerate(puzzle["clueGroups"], 1) if g.get("gap") and (k == 1 or k - 1 in wide or k in wide or g.get("heading"))]
     flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
 
 

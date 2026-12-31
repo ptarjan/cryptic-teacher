@@ -11,6 +11,7 @@ from _check import plain as check, fails
 import file_gale_listener
 import file_typed_pages
 import puzzle_integrity
+import solve_packet
 import typed_dry_run
 import typed_forms
 
@@ -107,6 +108,13 @@ headed = "# Across\n" + "\n".join(map(line, list(TEXT)[:3])) + "\n# Down\n" + "\
 check("so one reader may type them and another not", "groups" not in typed_forms.read_clues(headed)[1]
       and "groups" in typed_forms.read_clues(headed.replace("# Down", "# Undertones"))[1])
 check("a heading over nothing holds the page", "no clue line" in str(laid(PLAIN + "\n# MORE")[1]))
+p, why = laid("\n".join(map(line, order[:2])) + "\n# [gap]\n" + "\n".join(map(line, order[2:])))
+check("a space between sets of clues is no heading", not why and p["clueGroups"] == [
+    {"lights": order[:2]}, {"gap": True, "lights": order[2:]}])
+check("the solver is told the sets", "(set apart by a space): " + ", ".join(order[2:]) in "\n".join(solve_packet.group_lines(p))
+      and not solve_packet.group_lines({**p, "clueGroups": [{"lights": order}]}))
+check("a space before the first clue, or over none, holds the page", all(
+    why and word in why for (_, why), word in ((laid("# [gap]\n" + PLAIN), "no clue before it"), (laid(PLAIN + "\n# [gap]"), "no clue line"))))
 bare = puzzle()
 clue(bare, "5-across")["clue"] = {"missing": True}
 clue(bare, "4-across")["group"] = ["4-across", "5-across"]
