@@ -10175,7 +10175,7 @@ def main(argv=None):
         # clues that count other words than their own: their lights' squares, and those of all a link takes, stand for the counts
         others = {k for k in counting_others(preamble_of(reading.get("preamble"), said)[0], forms_of.get(pid), [clues]) if k in cells}
         fuller.update({k: cells[k] for k in others})
-        joined = {k: sum(cells.get(g, 0) for g in dict.fromkeys([k, *(laid["clues"].get(k, {}).get("group") or ())])) for k in others}
+        spanned = {k: sum(cells.get(g, 0) for g in dict.fromkeys([k, *(laid["clues"].get(k, {}).get("group") or ())])) for k in others}
         proven, by_row = {}, []
         if told.get("misprint"):
             proven, why = misprint_proven(told, laid["clues"])
@@ -10532,7 +10532,7 @@ def main(argv=None):
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **joined, **by_rule})
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **spanned, **by_rule})
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
