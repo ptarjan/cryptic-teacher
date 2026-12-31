@@ -1686,6 +1686,67 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=()):
     return problems
 
 
+#: Words that join a clue's wordplay to its definition, beside LINK_WORDS ("A tot found in Sudanese river").
+JOINS = LINK_WORDS | {"found", "seen", "into"}
+
+
+def _spelt_out(words, size, clues):
+    """The strings of `size` letters that readings `clues` clues or more use (blocks.json) spell, laid in clue order, two
+    or more of them, with no word of `words` over but JOINS."""
+    runs = [set() for _ in range(len(words) + 1)]     # runs[i]: (letters so far, pieces) once words[:i] are read
+    runs[0].add(("", 0))
+    for i, word in enumerate(words):
+        if word in JOINS:
+            runs[i + 1] |= runs[i]
+        for j in range(i + 1, min(i + 3, len(words)) + 1) if runs[i] else ():
+            for piece, n in _held_readings().get(" ".join(words[i:j]).upper(), {}).items():
+                if n >= clues and piece.isalpha():
+                    runs[j] |= {(run + piece, min(k + 1, 2)) for run, k in runs[i] if len(run) + len(piece) <= size}
+    return {run for run, k in runs[-1] if k == 2 and len(run) == size}
+
+
+def check_spelt(puzzle, fill, defs, froms, cells, rejects=None, skip=()):
+    """Answers in no word list where the clue's words, every one used, spell another string, as problems: one letter apart
+    from the answer, in an unchecked cell, and no known reading of the words spells the answer (ASUA, entered SUAA, for "A tot
+    found in Sudanese river", which is A + SUM, entered SUMA). The rival need be in no list either, which check_listed asks,
+    and an altered light is asked too, by the answer its clue gives (`froms`): the rival has to go in by the same alteration.
+    One-word answers only. Over a sample of 3,979 puzzles it fires on 2 of 118,278 correct answers; over 3,055 Listener, Genius
+    and Azed ones, on 4 of 116,497 (26,842 of them altered).
+    `rejects`, entry id -> the other strings (the fill's "notListed"), lets such an answer stand."""
+    problems, froms = [], dict(froms)
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        entered = held_letters(puzzle, fill.get(eid) or "", normalise)
+        answer, d = held_letters(puzzle, froms.get(eid) or "", normalise) or entered, _fold(defs.get(eid) or "")
+        text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
+        if (eid in skip or len(answer) < 4 or len(entered) != entry["length"] or len(answer) != len(entered) or not answer.isalpha()
+                or entry.get("group") or str(entry["clue"].get("enumeration") or "").strip() != str(len(answer))
+                or not d or d not in text or answer in wordplay._lexicon_words() or answer in _known_words()):
+            continue
+        words = re.findall(r"[a-z]+", text.replace(d, " ", 1).replace("'", ""))
+        near = {w: next(i for i, c in enumerate(w) if c != answer[i]) for w in _spelt_out(words, len(answer), CHARADE_CLUES)
+                if sum(a != b for a, b in zip(w, answer)) == 1}
+        if not near or answer in _spelt_out(words, len(answer), 1):
+            continue
+        spots, rivals = groups.cells(entry), {}
+        steps = (altered(puzzle, eid, answer, entered)[0] or {}).get("steps") if answer != entered else None
+        for w, at in near.items():
+            for i, held in enumerate(entered):
+                laid = entered[:i] + w[at] + entered[i + 1:]
+                if held == answer[at] and len(cells.get(spots[i], ())) < 2 and (
+                        laid == w if answer == entered else
+                        steps and (altered(puzzle, eid, w, laid)[0] or {}).get("steps") == steps):
+                    rivals[w] = laid
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        if rivals.keys() - kept:
+            named = ", ".join(w if w == laid else f"{w} (entered {laid})" for w, laid in sorted(rivals.items()))
+            problems.append(
+                f"{eid}: no word list here has {answer}, and the clue's words spell {named}, which fits every crossing too. "
+                f"Reparse it letter by letter: a rare name is the one the wordplay spells, not one known to fit the "
+                f'definition. If {answer} has full wordplay, keep it and add "notListed": "{",".join(sorted(rivals))}" to the entry')
+    return problems
+
+
 def check_propped(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Two crossing answers that may both be wrong, as problems: the preamble defines both (neither is given a definition),
     no word list here nor _known_words has either, and another letter where they cross makes one of them a listed word that
@@ -1886,10 +1947,11 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_jumbled(puzzle, fill, froms, cells, (kept or {}).get("notListed"))
     # A wrongly numbered clue's answer is not tested against the words printed at its own number, nor is one whose clue
     # belongs as a whole to another entry.
-    known = {*froms, *provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
-             *(entry_id(e) for e in puzzle["entries"] if misplaced_definitions(puzzle, entry_id(e)))}
+    settled = {*provenance.printed_answers(puzzle), *preamble_grants.misnumbered(puzzle),
+               *(entry_id(e) for e in puzzle["entries"] if misplaced_definitions(puzzle, entry_id(e)))}
     if asked is not None:
-        known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
+        settled |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
+    known = settled | set(dict(froms))   # nor is an altered light's, but by check_spelt, which reads its clue's own answer
     kept = kept or {}
     full = full_squares.unchecked(puzzle)   # no crossing agrees there, so none checks a letter
     agreed = {cell: at for cell, at in cells.items() if cell not in full}
@@ -1899,6 +1961,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known)
+    rest += check_spelt(puzzle, fill, defs, froms, agreed, kept.get("notListed"), settled)
     rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     rest += check_propped(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos

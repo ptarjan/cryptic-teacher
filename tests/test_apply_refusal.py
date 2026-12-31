@@ -156,6 +156,21 @@ check("notListed as the refusal gives it lets the answer stand", not listed("PER
 solved = lambda kept=None: [p for p in apply_solution.fill_problems(
     perk, {"15-across": "PERY"}, {"15-across": "Peer"}, kept=kept)[2] if "no word list here has PERY" in p]
 check("a solve's checks ask it", len(solved()) == 1)
+# listener-1809 ASUM, entered SUMA, answered ASUA: a rare river the wordplay does not spell, on a page that moves first letters.
+river = {**bore, "preamble": "The first letter of every light is out of place.", "entries": [
+    {**bore["entries"][0], "length": 4, "clue": {"text": "A tot found in Sudanese river", "enumeration": "4"}}]}
+river_cells = {(i, 0): {"a": 1, "b": 1} if i != 2 else {"a": 1} for i in range(4)}
+spelt = lambda ans, whole, cells=river_cells, puzzle=river, **kw: apply_solution.check_spelt(
+    puzzle, {"15-across": ans}, {"15-across": "Sudanese river"}, {"15-across": whole} if whole else {}, cells, **kw)
+check("an unlisted altered answer is refused where the clue spells another, named", "ASUM (entered SUMA)" in "".join(spelt("SUAA", "ASUA")))
+check("so is an unaltered one", "spell ASUM," in "".join(spelt("ASUA", None, {(i, 0): {"a": 1} for i in range(4)})))
+check("the answer the clue spells passes", not spelt("SUMA", "ASUM"))
+check("a rival the crossings rule out does not fire", not spelt("SUAA", "ASUA", {(i, 0): {"a": 1, "b": 1} for i in range(4)}))
+check("nor does one that leaves a word of the clue over", not spelt("SUAA", "ASUA", puzzle={
+    **river, "entries": [{**river["entries"][0], "clue": {"text": "A tot drowned in Sudanese river", "enumeration": "4"}}]}))
+check("notListed lets the answer stand", not spelt("SUAA", "ASUA", rejects={"15-across": "ASUM"}))
+check("a solve's checks ask it of an altered light", "the clue's words spell ASUM" in "".join(apply_solution.fill_problems(
+    river, {"15-across": "SUAA"}, {"15-across": "Sudanese river"}, froms={"15-across": "ASUA"})[2]))
 # listener-1109 EISSEN, right but given without its "from": the whole clue defines NESSIE, and nothing in it says reversed.
 ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw: apply_solution.check_backwards(
     {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
