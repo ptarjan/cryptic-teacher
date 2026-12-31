@@ -629,6 +629,8 @@ def labelled(label):
 check("a label in round brackets says its own number", all("is not printed" not in labelled(said) for said in ("(1 anag.)", "1 anag.", "(1)")))
 check("reference marks after the brackets are no part of it", all("is not printed" not in labelled(said) for said in ("(1)***", "(1B)*", "(1 anag.)*")))
 check("nor do they make another light's label this one's", all("is not printed" in labelled(said) for said in ("(2)***", "(2 anag.)*")))
+check("a note before the number leaves it the light's own", all("is not printed" not in labelled(said) for said in ("Anag. 1", "(Anag. 1)", "Rev. 1")))
+check("nor is it another light's, or any other word", all("is not printed" in labelled(said) for said in ("Anag. 2", "(Anag. 2)", "Anag. 1, 7", "Aged. 1")))
 check("another light's in brackets does not", all("is not printed" in labelled(said) for said in ("(2 anag.)", "(1 anag. 7)")))
 
 check("nor a way letter in square brackets, nor a mark inside the round ones",
@@ -881,6 +883,21 @@ def run_on(pointer, count="5"):
 check("a label that runs on through a light which points back links the two", run_on("See 1 and 3") == ["1-down", "2-down"])
 check("but not one with a clue of its own, one that points elsewhere, or a count of other lights",
       not (run_on("A clue") or run_on("See 11") or run_on("See 1", "6")))
+
+
+def worded(label, pointer="See 6.", count=None):
+    """The group a label gives 6 across on a page of no counts, or of one where `count` is given."""
+    entries = {f"{n}-across": {"number": n, "direction": "across", "length": 5, "clue": {"text": text, **({"enumeration": count} if count else {})}}
+               for n, text in ((6, "A rival"), (35, pointer))}
+    file_typed_pages.link_label(entries, "6-across", label)
+    return entries["6-across"].get("group")
+
+
+check("two lights with a word printed between them are linked on a page of no counts (Listener 333)",
+      worded("6 the 35") == worded("(6 the 35)") == ["6-across", "35-across"])
+check("but not where the other light has a clue or points elsewhere, on a page of counts, or under a note on the letters",
+      not (worded("6 the 35", "A clue") or worded("6 the 35", "See 16") or worded("6 the 35", count="3,3,5")
+           or worded("6 rev 35") or worded("6 and 35") or worded("35 the 6")))
 sloped = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "As it is", "enumeration": "4"}},
                       {"number": 2, "direction": "down", "clue": {"lines": []}}]}
 check("a clue in italics is marked over its whole text", file_typed_pages.slope_clues(sloped, ["1-across"]) is None

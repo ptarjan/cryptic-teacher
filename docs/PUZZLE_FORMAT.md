@@ -1908,7 +1908,7 @@ tree.
   (`python3 tools/draw_art.py listener-1850 ~/1850.svg`, or `--value FILE` for one not typed yet; the file is never in the repository) and types `"same"`, or the
   shapes put right, which want a `"same"` after them (`drawn_art.agreed`). So are five that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"` or `"14, 44U"`, links lights that print only
-  "See 23" in a `group`, and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
+  "See 23" in a `group` (so does `"6 the 35"`, a word of the answer printed between two lights, on a page with no counts: Listener 333), and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
   lights in the same order; a clue whose number is printed plain needs no row, `file_typed_pages.without_copy`), `italicClues` (`["5-across"]`, each clue's `italics`
   over its whole text; `{"5-across": "was"}`, over those words, or over each of a list of them), `boldClues` (the same list, each clue's `bold`), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
   One more, `fullSquares` (`{"why": "counts", "lights": ["22-down", "42-across"]}`), says that the page's counts are of whole words

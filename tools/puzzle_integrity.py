@@ -2244,11 +2244,11 @@ def number_label(number, label):
 
 def headed_link(e):
     """Does the entry's `label` print its number and then the other lights of its `group`, in order ("17 and 6",
-    "36 and 39U and 40", "2-42 anag."), or its number with "anag." or "rev." after it ("21 anag.")?"""
+    "36 and 39U and 40", "2-42 anag."), or its number with "anag." or "rev." after it ("21 anag.") or before it ("Anag. 19")?"""
     if not number_label(e["number"], e["label"]):
         return False
     linked = [lid.split("-")[0] for lid in e.get("group") or []] or [str(e["number"])]
-    said = re.sub(r"\s*(?:anag|rev)\.?$", "", e["label"])
+    said = re.sub(r"^(\(?)(?:Anag|Rev)\. (?=\d)|\s*(?:anag|rev)\.?$", r"\1", e["label"])
     return (len(linked) > 1 or said != e["label"]) and re.findall(r"\d+", said) == linked
 
 

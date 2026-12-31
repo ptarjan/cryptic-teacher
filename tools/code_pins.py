@@ -710,6 +710,11 @@ STANDS = {
     # `shared`, and only a typed page's filing asks. So no kept read or join changes. The keys named are those the results stand under.
     "3c2b81dca18c7e2b": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "08b9a8645b4da457": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # A link label with a word between two lights ("6 the 35"), and "Anag. 19" or "Rev. 19" as a light's label: only a typed page's shape
+    # row lays the first, and puzzle_integrity's label check lets the second by. No kept read or join holds such a label, so none changes.
+    # The keys named are those the results stand under.
+    "4d2874fff2970f29": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "9135493297df7ac7": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 
