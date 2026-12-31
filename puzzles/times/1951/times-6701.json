@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -188,9 +189,39 @@
     "enumeration": "5"
    },
    "solution": "RATED",
-   "annotationWithheld": {
-    "why": "'Trade upset and why, per-haps (5)', printed as on the scan: 'Trade upset' gives RATED as an anagram, but 'and why, perhaps' does not define RATED and no reading found makes it do so",
-    "clue": "Trade upset and why, per-haps"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "why, per-haps",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 6,
+       "note": "upset means knocked into disorder, so the letters it points at are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trade",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business has been disturbed, and someone offers a possible reason.",
+     "walkthrough": "The end of the clue asks for a possible reason why the trade is upset. Rates were the British local property tax, and to rate someone is also to scold them.",
+     "definitionFit": "Being scolded, or assessed for local property tax, is a possible reason why shopkeepers would be unhappy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -486,10 +517,70 @@
     "enumeration": "8"
    },
    "solution": "IMPRINTS",
-   "annotationWithheld": {
-    "why": "Clue held as 'What I introduce is not a manuscript in print, but the reverse': I before PRINT in MS builds the answer, but no clue word defines it",
-    "clue": "What I introduce is not a manuscript in print, but the reverse",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "What",
+       "at": 0,
+       "note": "what points to the whole thing being built, with the next word at its head"
+      },
+      {
+       "text": "introduce",
+       "at": 7,
+       "note": "to introduce something is to come first and lead it in, so this piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 5
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is not a",
+         "at": 17,
+         "note": "this denies the arrangement as it is worded, preparing for the opposite one"
+        },
+        {
+         "text": "in",
+         "at": 37,
+         "note": "in means one piece is placed inside another"
+        },
+        {
+         "text": "but the reverse",
+         "at": 47,
+         "note": "the containment described is to be swapped over: the container becomes the contents"
+        }
+       ],
+       "parts": [
+        {
+         "words": "manuscript",
+         "at": 26,
+         "gives": "MS"
+        },
+        {
+         "words": "print",
+         "at": 40,
+         "gives": "PRINT",
+         "note": "the word is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author insists that the work being presented is not a handwritten text that got published.",
+     "walkthrough": "The clue is all wordplay, with no separate definition. Its last three words swap the containment over: not a manuscript in print, but print in a manuscript."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {

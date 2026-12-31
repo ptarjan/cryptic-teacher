@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -108,10 +109,38 @@
     "enumeration": "5"
    },
    "solution": "RANGE",
-   "annotationWithheld": {
-    "why": "Orangemen sign off (5): the wordplay is ORANGEMEN less OMEN (sign), but no clue word is left to define the answer, and the check needs a definition",
-    "clue": "Orangemen sign off",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 15,
+       "note": "off means taken away, so some letters are removed from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Orangemen",
+       "at": 0
+      },
+      {
+       "words": "sign",
+       "at": 10,
+       "gives": "OMEN",
+       "note": "an omen is a sign of things to come"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the Protestant order in Ulster end their broadcast.",
+     "walkthrough": "'Sign off' reads as one phrase but must be split. The letters taken away are not all together: the first goes from the front and the rest from the end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -627,10 +656,33 @@
     "enumeration": "7"
    },
    "solution": "EXPOSES",
-   "annotationWithheld": {
-    "why": "Late sittings ? (7): EX (late) + POSES (sittings) builds the letters, but the clue gives no definition of the answer, and the check needs one",
-    "clue": "Late sittings ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Late",
+       "at": 0,
+       "gives": "EX",
+       "note": "late can mean former, for which ex is the usual prefix"
+      },
+      {
+       "words": "sittings",
+       "at": 5,
+       "gives": "POSES",
+       "note": "sittings for an artist or photographer are poses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parliament seems to be meeting far into the night.",
+     "walkthrough": "'Late sittings' suggests Parliament at midnight, but 'late' is former, and the sittings are in an artist's studio. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sittings"
+    }
    }
   },
   {
@@ -1067,10 +1119,38 @@
     "enumeration": "4"
    },
    "solution": "IRIS",
-   "annotationWithheld": {
-    "why": "A Manx Hibernian (4): IRISH (Hibernian) made tailless like a Manx cat gives the letters, but nothing in the clue defines the answer",
-    "clue": "A Manx Hibernian",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A Manx",
+       "at": 0,
+       "note": "a Manx cat has no tail, so a word described this way loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hibernian",
+       "at": 7,
+       "gives": "IRISH",
+       "note": "Hibernia was the Roman name for Ireland, so Hibernian means Irish"
+      },
+      {
+       "gives": "H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone comes from both the Isle of Man and Ireland.",
+     "walkthrough": "The Manx cat, from the Isle of Man, is a breed born without a tail. The clue is all wordplay: nothing in it defines the flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {

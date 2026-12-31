@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -207,10 +208,32 @@
     "enumeration": "8"
    },
    "solution": "ANTHERAL",
-   "annotationWithheld": {
-    "why": "It is other than real: the anagram of 'than real' signalled by 'other' gives the entry, but no clue word defines it ('It is' only stands for the entry)",
-    "clue": "It is other than real",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It is other",
+       "at": 0,
+       "note": "to be other is to be different, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "than real",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is described as imaginary.",
+     "walkthrough": "'Other than' looks like one phrase, but the split comes between its words. The clue is all wordplay: nothing in it says the answer relates to the pollen-bearing part of a flower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "other"
+    }
    }
   },
   {
@@ -475,10 +498,38 @@
     "enumeration": "9"
    },
    "solution": "ISLANDERS",
-   "annotationWithheld": {
-    "why": "Defamation is about it: IS round SLANDER gives the entry, but no clue word defines it ('it' only stands for the entry)",
-    "clue": "Defamation is about it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 11
+      },
+      {
+       "words": "Defamation",
+       "at": 0,
+       "gives": "SLANDER",
+       "note": "slander is spoken defamation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The subject under discussion is an attack on someone's good name.",
+     "walkthrough": "'About it' sounds like the topic of a libel case, but it says where the small word goes. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -494,10 +545,58 @@
     "enumeration": "5"
    },
    "solution": "SISSY",
-   "annotationWithheld": {
-    "why": "I'm in a ship followed by another: S(I)S + SY gives the entry, but no clue word defines it",
-    "clue": "I'm in a ship followed by another",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "followed by",
+       "at": 14,
+       "note": "followed by means that the next piece comes afterwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 4,
+         "note": "in means one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a ship",
+         "at": 7,
+         "gives": "SS",
+         "note": "SS is the abbreviation for steamship"
+        },
+        {
+         "words": "I'm",
+         "at": 0,
+         "gives": "I",
+         "note": "the speaker being placed here is simply I"
+        }
+       ]
+      },
+      {
+       "words": "another",
+       "at": 26,
+       "gives": "SY",
+       "note": "this is a second ship: SY is the abbreviation for steam yacht"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger at sea notices that a second vessel is on their tail.",
+     "walkthrough": "The two ships have different abbreviations, for a steamship and a steam yacht. The clue is all wordplay, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
    }
   },
   {
@@ -594,13 +693,38 @@
    },
    "length": 3,
    "clue": {
-    "text": "French crossword ? side-down word",
+    "text": "French crossword? Upside-down word",
     "enumeration": "3"
    },
    "solution": "TOM",
-   "annotationWithheld": {
-    "why": "French crossword? Upside-down word (scan; feed reads 'side-down'): MOT (French for word) reversed gives the entry, but no clue word defines it",
-    "clue": "French crossword ? side-down word"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Upside-down word",
+       "at": 18,
+       "note": "in a down entry, a word turned upside down is read from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French crossword",
+       "at": 0,
+       "gives": "MOT",
+       "note": "mot is the French for word, here one to be written in a crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A puzzle from Paris seems to have an entry the wrong way up.",
+     "walkthrough": "The clue is all wordplay: nothing in it defines the answer. The turn works on the page because this is a down entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crossword"
+    }
    }
   },
   {
@@ -616,10 +740,53 @@
     "enumeration": "6"
    },
    "solution": "JOLYON",
-   "annotationWithheld": {
-    "why": "It wasn't quite a Marine who got on: JOLLY less an L + ON gives the entry, but no clue word defines the Forsyte name",
-    "clue": "It wasn't quite a Marine who got on",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "who got",
+       "at": 25,
+       "note": "to get something is to acquire it, so the first piece has the next one added"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It wasn't quite",
+         "at": 0,
+         "note": "not quite means falling short of complete, so a letter is missing from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a Marine",
+         "at": 16,
+         "gives": "JOLLY",
+         "note": "a jolly is old naval slang for a Royal Marine"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "on",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who was nearly a military man made a success of life.",
+     "walkthrough": "'Jolly' is old British naval slang for a Royal Marine. The clue is all wordplay: nothing in it defines the name, best known from Galsworthy's Forsyte novels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "got"
+    }
    }
   },
   {
@@ -673,10 +840,33 @@
     "enumeration": "8"
    },
    "solution": "TILTYARD",
-   "annotationWithheld": {
-    "why": "Slope three feet: TILT + YARD gives the entry, but no clue word defines it",
-    "clue": "Slope three feet",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Slope",
+       "at": 0,
+       "gives": "TILT",
+       "note": "to slope is to tilt, or lean at an angle"
+      },
+      {
+       "words": "three feet",
+       "at": 6,
+       "gives": "YARD",
+       "note": "three feet make one yard in imperial measure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of ground rises by the height of a small child.",
+     "walkthrough": "The clue is all wordplay: nothing in it defines the answer, an enclosure where knights jousted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -861,10 +1051,56 @@
     "enumeration": "7"
    },
    "solution": "AMATEUR",
-   "annotationWithheld": {
-    "why": "Herb upset under a small carpet: A MAT + EUR (rue reversed) gives the entry, but no clue word defines it",
-    "clue": "Herb upset under a small carpet",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 11,
+       "note": "in a down entry, under means that this piece comes below the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "small carpet",
+       "at": 19,
+       "gives": "MAT",
+       "note": "a mat is a small piece of floor covering"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 5,
+         "note": "upset means turned over, so in a down entry the piece is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Herb",
+         "at": 0,
+         "gives": "RUE",
+         "note": "rue is a bitter-leaved herb"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pot of parsley has been spilt beneath a little rug.",
+     "walkthrough": "The clue is all wordplay: nothing in it defines the answer, someone who is not a professional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -1009,10 +1245,32 @@
     "enumeration": "5"
    },
    "solution": "MOCHA",
-   "annotationWithheld": {
-    "why": "It is apparent in a dynamo changing speed: hidden in dynaMO CHAnging, but no clue word defines the coffee ('It' only stands for the entry)",
-    "clue": "It is apparent in a dynamo changing speed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It is apparent in",
+       "at": 0,
+       "note": "something apparent in the words can be seen there, spelt out by consecutive letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dynamo changing speed",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You can notice something when a generator runs faster or slower.",
+     "walkthrough": "The physics lesson is a blind; only the spelling of the phrase matters. Nothing in the clue defines the coffee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apparent"
+    }
    }
   },
   {
@@ -1066,14 +1324,39 @@
    },
    "length": 9,
    "clue": {
-    "text": "I thought you said *.Crushed Asia \"",
+    "text": "I thought you said \"Crushed Asia\"",
     "enumeration": "9"
    },
    "solution": "CRUSTACEA",
-   "annotationWithheld": {
-    "why": "I thought you said Crushed Asia: a homophone of 'crushed Asia' gives the entry, but no clue word defines it",
-    "clue": "I thought you said *.Crushed Asia \"",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CRUSTACEA",
+     "indicators": [
+      {
+       "text": "I thought you said",
+       "at": 0,
+       "note": "the speaker reports what they believed they heard, so the words are taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crushed Asia",
+       "at": 20,
+       "note": "the two words are to be spoken quickly as one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener has misheard someone as speaking of a flattened continent.",
+     "walkthrough": "The joke is a mishearing, so say the last two words quickly. Nothing in the clue defines the class of animals that includes crabs and lobsters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Crushed"
+    }
    }
   },
   {
