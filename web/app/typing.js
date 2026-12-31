@@ -5,7 +5,7 @@ import { beacon } from "./count.js";
 import { saveState } from "./progress.js";
 import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, moveThrough, otherWay, stepEntry } from "./select.js";
 import { copyOver, layered } from "./cube.js";
-import { cardKeys, holdsCards, valueWith } from "./values.js";
+import { hasOwnKeys, valueKeys, valueWith } from "./values.js";
 import { checkSolvedEntries, entryCells, isEntrySolved, pulseCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
@@ -42,14 +42,14 @@ import { refreshAll } from "./open.js";
   }
 
   // The keys under the grid for what the open puzzle's squares take and a keyboard may lack: letters of another alphabet, printed
-  // signs, or a card's ranks and suits with a key that deletes.
+  // signs, or a card's ranks and suits, or the parts of a term, with a key that deletes.
   export function showKeys() {
     const row = $("alphabet-keys");
     if (!row) return;   // a page cached from before it has none
-    const keys = alphabetKeys().map((c) => [c, c]).concat(cardKeys());
+    const keys = alphabetKeys().map((c) => [c, c]).concat(valueKeys());
     row.innerHTML = keys.map(([c, says]) => `<button type="button" class="tool" data-letter="${c}"${c ? "" : ' aria-label="Delete"'}>${says}</button>`).join("");
     row.classList.toggle("hidden", !keys.length);
-    row.classList.toggle("cards", holdsCards());
+    row.classList.toggle("cards", hasOwnKeys());
     row.onmousedown = (ev) => ev.preventDefault();   // the keyboard stays up
     row.onclick = (ev) => {
       const key = ev.target.closest("[data-letter]");

@@ -1,6 +1,6 @@
 // Text, letters and dates as the app writes them.
 import { S } from "./state.js";
-import { asCard, CARD_CLASS, holdsCards } from "./values.js";
+import { asKeyed, hasOwnKeys, keyClass } from "./values.js";
 
   export const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -83,9 +83,9 @@ import { asCard, CARD_CLASS, holdsCards } from "./values.js";
   }
   // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
   // and a Latin letter becomes its key's.
-  const inAlphabet = (s) => (holdsCards() ? asCard(s) : hasMarks() ? asSaid(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
+  const inAlphabet = (s) => (hasOwnKeys() ? asKeyed(s) : hasMarks() ? asSaid(s) : mixed() ? asPrinted(s) : !ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
     .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
-  const squareClass = () => (holdsCards() ? CARD_CLASS : isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
+  const squareClass = () => (hasOwnKeys() ? keyClass() : isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : "") + (hasMarks() ? MARK_CLASS : "") + alphabetKeys().join(""));
   export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the

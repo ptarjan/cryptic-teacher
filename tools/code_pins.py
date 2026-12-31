@@ -818,6 +818,10 @@ STANDS = {
     # The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
     "2343392703a17bff": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
     "d55c65eac47bfe70": "42e96874179f205f",  # file_gale_listener's join_key
+    # A square that holds a term of an expression ("terms in x", Listener 822): asked only of a puzzle with `squaresHold`, which a
+    # typed page or a person files, after a page is read and joined. So no read or join changes.
+    "2e51cf7966a4b342": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "a55ce758e672a7ce": "42e96874179f205f",  # file_gale_listener's join_key
 }
 
 

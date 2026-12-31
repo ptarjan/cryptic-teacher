@@ -583,6 +583,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .board .cell[style*="--figure"] .letter { font-size: round(down, calc(var(--cellsize) * .62), 1px); }
 /* A square's whole value (`squaresHold`): a card's rank and suit side by side, or in an upright cell one over the other. */
 .cell .letter.value, .board .cell[style] .letter.value { display: flex; font-size: calc(var(--cellsize) * .46); }
+.cell .letter.value.term { font-size: calc(var(--cellsize) * .36); white-space: nowrap; }
+.cell .letter.value.term sup { font-size: .72em; line-height: 0; }
 .board .cell[data-tall] .letter.value { flex-direction: column; align-items: center; font-size: calc(var(--cellsize) * .52); }
 .board .cell.marked[style*="--figure"]:not(.walk-point) { outline: 0; }
 .board .cell.hub[style*="--figure"] { box-shadow: none; }

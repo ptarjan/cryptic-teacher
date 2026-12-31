@@ -37,6 +37,8 @@ const PUZZLES = {
   { squaresHold: "two digits", looseClues: true, squareLabels: [["A", "C"], ["B", "D"]], offGrid: [{ noAnswer: true, clue: { text: "2A = B" } }] }),
   // Numbers of one digit or two, each as it is, in squares that ordinary lights run through.
   mixed: { id: "test-1", dimensions: { cols: 3, rows: 1 }, numeric: true, squaresHold: "1 to 22", entries: [light(1, "across", [at(0, 0), at(1, 0), at(2, 0)], "7/12/21")] },
+  // Terms of expressions in x, each with its sign.
+  terms: { id: "test-1", dimensions: { cols: 4, rows: 1 }, numeric: true, squaresHold: "terms in x", entries: [light(1, "across", FOURTEEN.slice(0, 4), "8X4/-12X2/-2X/13")] },
 };
 
 // The values of all the squares, where the cursor is, and what the check says.
@@ -103,6 +105,19 @@ const LOOKS = {
       says("a number that can have no second digit is done at one, 1 and 2 wait for theirs, and 27 begins again: " + typed.join(" ")));
     const said = await ev(`[["7", "12", "21"], ["7", "1", "21"], ["7", "12", ""]].map((row) => { row.forEach((v, x) => { S.cells[0][x].letter = v; S.cells[0][x].wrong = false; }); return checked(); })`);
     assert(said[0].startsWith("All 3") && said[1].startsWith("1 wrong") && said[2].startsWith("All 2 letters in the grid correct so far") && said[2].includes("1 square still blank"), says("a check takes 1 for a number, not for half of 12: " + said.join("|")));
+  },
+  async terms(ev, says, width, media) {
+    await ev(READY);
+    if (media === "screen") {
+      const typed = await ev(`(S.cur = { x: 0, y: 0, dir: "across" }, ["8", "x", "4", "-", "1", "2", "x", "2", "0"].map((k) => { type(k); return now(); }))`);
+      assert(typed[2] === "1,0 8X4 - - -" && typed[6] === "1,0 8X4 -12X - -" && typed[7] === "2,0 8X4 -12X2 - -" && typed[8] === typed[7],
+        says("a term with its power is done, and one without waits for it: " + typed.join("|")));
+      const keys = await ev(`({ n: keys.length, right: Math.max(...keys.map((b) => box(b)[2])), tapped: ["-", "2", "X", ""].map((k) => { tap(k); return S.cells[0][2].letter; }), note })`);
+      assert(keys.n === 13 && keys.right <= width && keys.tapped.join() === "-,-2,-2X,-2" && /one term/.test(keys.note), says("the keys under the grid type a term and delete: " + JSON.stringify(keys)));
+    }
+    const got = await ev(`(["8X4", "-12X2", "-2X", "13"].forEach((v, x) => { S.cells[0][x].letter = v; }), import("/web/app/grid.js").then((g) => { g.refreshGrid(); return { ...stray(), said: S.cells[0].map((c) => c.el.querySelector(".letter").innerHTML), check: checked() }; }))`);
+    assert(got.said[1].includes("\u221212<i>x</i><sup>2</sup>") && got.out === 0 && got.least >= 8, says("each is drawn as print has it, inside its cell: " + JSON.stringify(got)));
+    assert(got.check.startsWith("All 4"), says("and a check takes them: " + got.check));
   },
   async sums(ev, says) {
     await ev(READY);

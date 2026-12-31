@@ -18,7 +18,7 @@ import { refreshClues, renderClues } from "./clues.js";
 import { preambleFigures, refreshFigures, renderFigures } from "./figures.js";
 import { currentEntry, leadsThrough, rightOrDown } from "./select.js";
 import { movePage, showKeys } from "./typing.js";
-import { holdsCards } from "./values.js";
+import { hasOwnKeys } from "./values.js";
 import { canCheck, checkHalfFilled, sealArrivedProgress } from "./check.js";
 import { forgetPanel } from "./help.js";
 import { renderHintPanel } from "./panel.js";
@@ -167,7 +167,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     S.P = puzzle;
     // A phone raises its number pad for a numerical puzzle, its letters otherwise.
     $("kbd").setAttribute("inputmode", S.P.numeric ? "numeric" : "text");
-    if (holdsCards()) $("kbd").setAttribute("inputmode", "none");   // cards have keys of their own under the grid (showKeys)
+    if (hasOwnKeys()) $("kbd").setAttribute("inputmode", "none");   // cards and terms have keys of their own under the grid (showKeys)
     S.meta = BY_ID[id] || { annotated: false };
     rowFlags();
     S.pick = null;

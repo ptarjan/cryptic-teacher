@@ -723,7 +723,7 @@ def check_shape(puzzle, today, flags):
         # not go through convert().
         if not is_grid_answer(solution, puzzle):
             flags.append(("SHAPE", pid, f"{eid}: solution {solution!r} is not bare "
-                          + ("cards" if puzzle.get(square_values.KEY) == "card" else "digits" if puzzle.get("numeric") is True
+                          + ("cards" if puzzle.get(square_values.KEY) == "card" else "terms in x" if puzzle.get(square_values.KEY) == "terms in x" else "digits" if puzzle.get("numeric") is True
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
                              else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)

@@ -14,6 +14,7 @@ import full_squares
 import puzzle_integrity as pi
 import puzzle_schema
 import solve_packet
+import source_rows
 import square_values
 from groups import entry_id
 
@@ -123,6 +124,14 @@ check("numbers all of one digit are cut in the file too", apply_solution.with_sp
 refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, solution="23", split="23"))
 refuses("nought where numbers begin at 1", TWENTYTWO, "0 is no number from 1 to 22", held(0, solution="0", split="0"))
 refuses("a 0 before a number entered as it is", TWENTYTWO, "07 is no number from 1 to 22", held(0, solution="07", split="07"))
+TERMS = {**ROW, "squaresHold": "terms in x", "entries": [light(1, "across", (0, 0), (1, 0)), light(1, "down", (0, 0), (0, 1))]}
+SIGNED = solved(TERMS, {"1-across": "8x\u2074/\u22122x", "1-down": "8X4/13"})
+check("a term is held with its sign and its power", faults(SIGNED) == [] and [e["split"] for e in SIGNED["entries"]] == ["8X4/-2X", "8X4/13"], faults(SIGNED))
+check("its characters are an answer's there, and not on a page of numbers", source_rows.is_grid_answer("8X4-2X", TERMS) and not source_rows.is_grid_answer("8X4-2X", {"numeric": True}))
+check("two terms that differ in sign disagree at a crossing", any("disagree" in why for why in apply_solution.check_fill(TERMS, {"1-across": "2X/3", "1-down": "-2X/3"})[2]))
+check("its solver is told so", "TERM OF AN EXPRESSION" in "\n".join(solve_packet.figure_board_lines(TERMS)))
+for bad in ("0X", "1X", "X1", "-", "4-", "07"):
+    refuses(f"{bad} for a term", SIGNED, f"{bad} is no term in x", held(0, solution=bad + "3", split=bad + "/3"))
 refuses("an unclued card of no kind", KNOWN, "unclued light 1: D is no card", lambda p: p["unclued"][0].update(solution="D", split="D"))
 refuses("a name the page prints nowhere", CARDS, "is not printed at its first square", held(0, label="X"))
 refuses("cards that lie apart on a page of letters", CARDS, "share no side", lambda p: (p.pop("squaresHold"), p["entries"].append(
