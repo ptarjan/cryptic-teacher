@@ -233,6 +233,93 @@ def cut_lights(path):
     return out
 
 
+def lines_without(path, lights):
+    """The lines of a typed file but for its typing of the clues of `lights`, [] where there is no file."""
+    return [line for line in (path.read_text(encoding="utf-8").splitlines() if path.exists() else ()) if not (
+        (m := held_copies.TYPED.match(held_copies.apart(line)))
+        and f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}" in lights)]
+
+
+def weighed(light, want, looks, typings, cut, ink, answer="", page=""):
+    """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
+    With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
+    end it left unread ("root{?}") is no other reading. With none, three looks alike and one at most that is not, of a clue
+    a typing calls cut (`cut`). `ink`, what the crop shows, is asked for always. Every other look and typing may differ in
+    the count, and in one word of a cut clue, and in nothing more."""
+    import quotes
+    from puzzle_io import clue_words
+    ended = lambda text: re.sub(r"(?<=\w)\{\?\}", "", text) if answer else text
+    split = lambda text: [w for w in map(clue_words, text.split()) if w]
+    said = {n: (ended(look[light][0]), look[light][1]) for n, look in looks.items() if light in look}
+    said = {n: v for n, v in said.items() if v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")}
+    agree = sorted(n for n, v in said.items() if v[1] == want[1] and same_words(v[0], want[0]))
+    apart = sorted(set(said) - set(agree))
+    for text in [v[0] for v in said.values()] + [t[light][0] for t in typings if light in t]:
+        off = [a != b for a, b in zip(split(text), split(want[0]))]
+        if len(split(text)) != len(split(want[0])) or sum(off) > (light in cut):
+            return None, f"another reading has other words: {text}"
+    if not ink.strip() or not want[1] or unread("".join(want)):
+        return None, "the line lacks its count or what the ink shows"
+    if not any(quotes.straight(said[n][0]) == quotes.straight(want[0]) for n in agree):
+        return None, "no look reads it so"
+    if answer:
+        if not page.strip() or [len(re.sub(r"[^A-Z]", "", w)) for w in re.split(r"[ -]+", answer.strip())] != [
+                int(n) for n in re.findall(r"\d+", want[1])]:
+            return None, f"the count is not that of the answer {answer} on a page named"
+        why = f"the paper's own solution ({page}) prints {answer}, and a closer look ({', '.join(agree)}) reads the clue so"
+    elif light not in cut or len(agree) < 3 or len(apart) > 1:
+        return None, f"{len(agree)} looks to {len(apart)} are no clear majority on a cut clue"
+    else:
+        why = f"{len(agree)} closer looks ({', '.join(agree)}) read the cut clue so"
+    others = "".join(f"; {n} read {said[n][0]} ({said[n][1]})" for n in apart)
+    return agree, f"{why}; the ink: {ink}{others}"
+
+
+def weigh(folders, looks, stem, into):
+    """(`looks` ({name: folder}) as weighed() leaves them, {light: (text, count, why)}, why the page is held or None), by the
+    lines of any look's <stem>.settled: a clue as typed_clues reads it, what the ink shows and, for a printed solution, the
+    answer and its page, with tabs between. The looks that agree stand in that clue's words, beside the solution as one
+    more; any other is laid aside, named in `why`. All are copies under `into`: the looks on file stay as they are."""
+    rows = [line.split("\t") for d in sorted({f.parent for f in looks.values()}) for path in sorted(d.glob(f"*/{stem}.settled"))
+            for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not rows:
+        return looks, {}, None
+    into.mkdir(parents=True, exist_ok=True)
+
+    def clues_of(lines):
+        (one := into / "one.txt").write_text("\n".join(line for line in lines if not line.startswith("CUT")) + "\n", encoding="utf-8")
+        return held_copies.typed_clues([one])[0] or {}
+    texts = {n: folder / f"{stem}.txt" for n, folder in looks.items() if (folder / f"{stem}.txt").exists()}
+    seen = {n: clues_of(lines_without(path, ())) for n, path in texts.items()}
+    typed = [clues_of(lines_without(path, ())) for folder in folders.values() if (path := folder / f"{stem}.txt").exists()]
+    cut = set().union(*(cut_lights(folder / f"{stem}.txt") or () for folder in folders.values()))
+    settled_so, lines = {}, collections.defaultdict(list)
+    for row in rows:
+        want = clues_of(row[:1])
+        if len(want) != 1 or len(row) not in (2, 4) or set(want) & set(settled_so):
+            return looks, {}, f"held: a .settled line is not one clue, the ink, and an answer with its page: {row[0]}"[:300]
+        (light, said), = want.items()
+        agree, why = weighed(light, said, seen, typed, cut, *row[1:])
+        if agree is None:
+            return looks, {}, f"held: the .settled line of {light} does not stand: {why}"[:300]
+        settled_so[light] = (*said, why)
+        for name in agree + ["the printed solution"] * (len(row) == 4):
+            lines[name].append(row[0])
+    out = dict(looks)
+    for name in {*texts, *lines}:
+        (folder := into / name).mkdir(exist_ok=True)
+        for path in looks[name].glob(f"{stem}.*") if name in looks else ():
+            (folder / path.name).write_bytes(path.read_bytes())
+        kept = lines_without(texts[name], settled_so) if name in texts else []
+        (folder / f"{stem}.txt").write_text("\n".join([*kept, *lines[name]]) + "\n", encoding="utf-8")
+        out[name] = folder
+    return out, settled_so, None
+
+
+#: A clue of figures and the signs of arithmetic alone, with one of each at the least.
+SUM_ONLY = re.compile(r"(?=.*\d)(?=.*[+−–=×÷/-])[\d\s+−–=×÷/.,()-]+")
+
+
 def looked_whole(light, looks, typings):
     """Whether two closer looks or more (`looks`, [{light: (text, count)}]) read the clue of `light` whole and alike, words
     and count, and nothing read whole says otherwise: no other look, and none of `typings`, the files that do not call it
@@ -256,12 +343,7 @@ def uncut(folders, looks, stem, into):
     seen = [held_copies.typed_clues([folder / f"{stem}.txt"])[0] or {} for folder in looks.values() if (folder / f"{stem}.txt").exists()]
     out, typed = dict(folders), {}
     for name, folder in folders.items():  # a cut file's own lines, but for those it calls cut
-        path = folder / f"{stem}.txt"
-        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-        kept = [line for line in lines if not line.startswith("CUT") and not (
-            (m := held_copies.TYPED.match(held_copies.apart(line)))
-            and f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}" in (cut[name] or ()))]
-        typed[name] = kept
+        typed[name] = [line for line in lines_without(folder / f"{stem}.txt", cut[name] or ()) if not line.startswith("CUT")]
     with tempfile.TemporaryDirectory() as tmp:
         said = {}
         for k, (name, kept) in enumerate(typed.items()):
@@ -5689,6 +5771,8 @@ def listener_reading(reading, clues, alike, cells=None, alone=()):
         # a bracketed side label two typings set ("[R]") is kept with the odd tokens: no clue prints a square bracket else
         if light in alike and (odd := held_copies.odd_alike(text, numbers_of) + SIDE_BRACKET.findall(text)):
             laid[light]["asPrinted"] = odd
+        if SUM_ONLY.fullmatch(laid[light]["text"]):  # "9−1+0=0": it has no word to check
+            laid[light]["asPrinted"] = laid[light]["text"].split()
         if curly := [w for w in laid[light]["text"].split() if OWN_CURLY.search(text) and re.search("[{}]", w)]:  # settled() has asked every reader
             laid[light]["asPrinted"] = list(dict.fromkeys([*laid[light].get("asPrinted", ()), *curly]))
         if mine.get("group") and same_words(mine.get("text"), text):
@@ -5957,7 +6041,8 @@ def keep_printed(puzzle, alike):
     letter twice): a count inside the words ("Little girl (10), outwardly brash"), else the one or two words the paper
     misspelt ("soneone") or set as no word is spelt ("ninkers"). A clue the mends change in more words than that is left for
     the write check to hold. A page typed once has its misprint typed alike by a closer look at the clue. In any clue typed
-    with its count, a number before that count is the words' own ("round about 51 (5)"), no count read twice."""
+    with its count, a number before that count is the words' own ("round about 51 (5)"), no count read twice. A
+    clue of figures and signs alone ("9−1+0=0") has no word to check: all of it is the print's."""
     import file_archive_org_puzzles as fa
     import repair_fetched
     mended = repair_fetched.mechanical(copy.deepcopy(puzzle), repair_fetched.ARCHIVE_FILER)[0]
@@ -5969,6 +6054,9 @@ def keep_printed(puzzle, alike):
         end = text.split()[-1:]
         if lost and clue.get("enumeration") and end[0].isdigit() and text.split()[:-1] == now[light].split():
             clue["asPrinted"] = list(dict.fromkeys([*clue.get("asPrinted", ()), *end]))
+            continue
+        if SUM_ONLY.fullmatch(text):
+            clue["asPrinted"] = text.split()
             continue
         if light not in alike:
             continue
@@ -8340,11 +8428,19 @@ def main(argv=None):
                 source_rows.see_print(pid, light, text, f"a reader and a closer look at the clue typed it alike ({why})")
                 witnessed.setdefault(pid, {})[text] = why
         read_by[pid], look_by[pid] = readings, looks
+        for light, (text, _, why) in weighed_of.get(pid, {}).items():
+            source_rows.see_print(pid, light, text, why)
+            witnessed.setdefault(pid, {})[text] = why
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted, witness)
         for light in cited & {*(clues or ())} if not lines else ():  # the bracket stays on the words whatever writes them
             text, why = clues[light][0], "a figure that names another light, typed alike on a page that prints no counts"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
+        for light, (text, count, why) in weighed_of.get(pid, {}).items():
+            row.setdefault("weighed", {})[light] = why
+            if not lines and (light not in clues or clues[light][1] != count or not same_words(clues[light][0], text)):
+                row["result"] = f"held: {light} settled otherwise than its .settled line"
+                return None
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
             json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(lines) + "\n")
@@ -8628,6 +8724,12 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
+        looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed")
+        if why:
+            rows[pid]["result"] = why
+            return False
+        if looks:
+            looks_of[stem_of[pid]] = looks
         pages[pid] = uncut(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.uncut")
         if "shapes" not in cache:
             cache["shapes"] = seen_shapes()
@@ -9656,6 +9758,7 @@ def main(argv=None):
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
     saved_files = saved_scans.Scans()
     shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
+    weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh()
     witnessed = {}  # {pid: {clue text: why a guard refuses it unseen}}
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
@@ -9677,8 +9780,9 @@ def main(argv=None):
             sharded_table.update("printed_count_wrong", {f"{pid}/{light}": list(row) for light, row in misprints.get(pid, {}).items()})
         if rows[pid].get("result") == "filed" and pid in witnessed:  # the recorded look, for every later gate
             sharded_table.update("printed_letters", {
-                f"{pid}/{held_copies.light_of(e)}": [text, text, "a reader and a closer look at the printed clue typed it "
-                                                     f"alike; without this row: {witnessed[pid][text]}"]
+                f"{pid}/{held_copies.light_of(e)}": [text, text, next(
+                    (why for said, _, why in weighed_of.get(pid, {}).values() if said == text),
+                    f"a reader and a closer look at the printed clue typed it alike; without this row: {witnessed[pid][text]}")]
                 for e in shown[pid]["entries"] if (text := (e.get("clue") or {}).get("text")) in witnessed[pid]})
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")
