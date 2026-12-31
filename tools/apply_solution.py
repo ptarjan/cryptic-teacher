@@ -2128,13 +2128,16 @@ def promote_jigsaw(record, fill):
     are fitted into the grid (clues_only.fit_jigsaw), and each light gets its
     clue's answer, a linked answer's continuation its share of the letters and
     no definition (its leader carries it)."""
-    if set(fill) != {"unplaced"} or not isinstance(fill["unplaced"], list):
+    if set(fill) - {"perimeter"} != {"unplaced"} or not isinstance(fill["unplaced"], list):
         return None, None, [(f"{record['id']} is a jigsaw held clues-only: the fill is "
                              '{"unplaced": [...]}, one answer per clue in the order '
-                             "the file lists them")]
+                             "the file lists them, and \"perimeter\" beside it, the words a perimetrical "
+                             "jigsaw's edge reads")]
     given = fill["unplaced"]
     answers = {"unplaced": [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                             for v in given]}
+    if fill.get("perimeter"):
+        answers["perimeter"] = fill["perimeter"]
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems

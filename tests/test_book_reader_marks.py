@@ -107,6 +107,12 @@ check("a cross-reference to 1", book_text.mended("See 1", None), "See 1")
 
 # A count of two lights apart, and a first word that opens with l.
 check("lights apart", ppb.mend_marks("Twins (8 and 8)\nRun (3,6 and 5,4)"), "Twins (8,8)\nRun (3,6,5,4)")
+clues = [ppb.parse_clue_chunk(c) for c in ("8 Gaullist smart about artist (6)", "9 7 skin turns up, though tired (8)",
+                                            "10 Overture, for example (6)")]
+check("a clue opening with another's number", [(c["number"], c["clue"]) for c in ppb.number_before_number(clues)][1],
+      ("9", "7 skin turns up, though tired"))
+clues[1] = ppb.parse_clue_chunk("7 5 men and a boy (8)")
+check("two numbers out of turn", ppb.number_before_number(clues)[1]["clue"], "7 5 men and a boy")
 check("two answers to one clue", ppb.mend_marks("Jesse of US (5 or 7).\nBuy 5 or 7"), "Jesse of US (5,7).\nBuy 5 or 7")
 check("a count's 'and' in the words", ppb.mend_marks("Five (8 and 8) more"), "Five (8 and 8) more")
 check("little", light_spec.LEADING_LABEL_RE.sub("", "little to eat"), "little to eat")

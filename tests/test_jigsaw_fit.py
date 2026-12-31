@@ -134,6 +134,30 @@ trove = {**record, "id": "canberra-881019", "series": "canberra", "grid": ["." *
 if clues_only.builder(trove) is not clues_only._printed_jigsaw_build:
     fails.append("a Trove jigsaw with its diagram has no builder")
 
+# A perimetrical jigsaw: two grids hold these answers, and which way is across is anyone's guess, until the
+# edge is given.
+if [len(r) for r in jigsaw_fit.rings("A" * 8, 5, 5)] != [8, 8] or len(jigsaw_fit.rings("A" * 16, 5, 5)) != 1:
+    fails.append("the edge's letters are not laid on every square or every second one")
+if jigsaw_fit.rings("A" * 9, 5, 5):
+    fails.append("nine letters were laid round a 16-square edge")
+if sorted(jigsaw_fit.rings("ABCDEFGH", 5, 5)[1]) != [1, 3, 5, 9, 15, 19, 21, 23]:
+    fails.append("every second edge square from beside the corner is wrong")
+# Book 9116, whose edge is HERE WE COME GATHERING NUTS IN MAY.
+NUTS = ("ADZE ALTHOUGH ANGELO CLOSET DIOR DUST EFFORT EGURGITATE ERIE GATEAU HOWDYEDO IGNITRON ILLUSAGE MEASLY NAAMAN "
+        "NORRIS REDSKY SEAPIG SERVINGMEN SPOONERISM SPRUCING STAGECOACH TAHITI TANAISTE TAVERN THECLA WARNINGS YOURSELF")
+rows, placed, why = jigsaw_fit.fit(NUTS.split(), 15, 15, ring="HEREWECOMEGATHERINGNUTSINMAY")
+if why or rows[0] != "#H#E#R#E#W#E#C#" or rows[1] != "YOURSELF#ANGELO" or len(placed) != 28:
+    fails.append(f"the perimetrical jigsaw came out as {why or rows}")
+if jigsaw_fit.fit(NUTS.split(), 15, 15, ring="HEREWECOMEGATHERINGNUTSINMAR")[0] is not None:
+    fails.append("a grid was taken whose edge does not read the line")
+said = {"preamble": "Around the perimeter, beginning at the top left and going clockwise, goes (3,2) a line (4)."}
+if clues_only.perimeter(said, {"perimeter": "the ax fell"}) != ("THEAXFELL", None):
+    fails.append("the perimeter's words did not read by the preamble's counts")
+if not clues_only.perimeter(said, {"perimeter": "the axe fell"})[1]:
+    fails.append("a perimeter against the preamble's counts was taken")
+if not clues_only.perimeter({"preamble": "Alphabetical Jigsaw."}, {"perimeter": "the ax fell"})[1]:
+    fails.append("a perimeter no preamble speaks of was taken")
+
 for f in fails:
     print("FAIL", f)
 print(f"test_jigsaw_fit: {len(fails)} failure(s)")

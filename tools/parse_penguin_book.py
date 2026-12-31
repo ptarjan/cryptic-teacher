@@ -1311,7 +1311,7 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         if mode == "across_down" and (text := instructions(raw_lines[:content_start - 1])):
             record["preamble"] = text
     elif mode == "jigsaw":
-        record["clues"] = [parse_clue_chunk(c) for c in segment_clues(content_lines)]
+        record["clues"] = number_before_number([parse_clue_chunk(c) for c in segment_clues(content_lines)])
         # The "Method:" instruction is the jigsaw's preamble: it is what says
         # the answers go in wherever they fit (acquire_book files it with the
         # clues). A leaf with no such line is only guessed a jigsaw, so has none.
@@ -1331,6 +1331,16 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
         record["down"] = []
 
     return record
+
+
+def number_before_number(clues: list[dict]) -> list[dict]:
+    """A jigsaw's clue 9 that opens with a reference to clue 7 ("9  7 skin turns up") kept its number among
+    its words, for no letter follows it: it is taken off where the clues on both sides are numbered 8 and 10."""
+    for before, clue, after in zip(clues, clues[1:], clues[2:]):
+        m = re.match(r"(\d{1,2})\s+(?=\d)", clue["clue"])
+        if m and not clue["number"] and _number(before) == int(m[1]) - 1 and _number(after) == int(m[1]) + 1:
+            clue["number"], clue["clue"] = m[1], clue["clue"][m.end():]
+    return clues
 
 
 def _number(clue: dict) -> int | None:

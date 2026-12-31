@@ -62,7 +62,8 @@ class _State:
 
 
 class Fitter:
-    def __init__(self, words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES):
+    def __init__(self, words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES, ring=None):
+        self.ring = ring     # {square: letter} the preamble's perimeter gives, else None
         self.cols, self.rows = cols, rows
         self.words = [w.upper() for w in words]
         self.max_nodes = max_nodes
@@ -270,7 +271,7 @@ class Fitter:
         """One key for a grid and its transpose: the only symmetry of the
         square that keeps every answer reading forwards."""
         forms = [rows]
-        if self.cols == self.rows:
+        if self.cols == self.rows and not self.ring:
             forms.append(["".join(r[x] for r in rows) for x in range(self.cols)])
         return min("/".join(f) for f in forms)
 
@@ -323,7 +324,7 @@ class Fitter:
         found = {}
         n = len(seed[1])
         starts = [(x, y, d)
-                  for d in ((ACROSS,) if self.cols == self.rows else (ACROSS, DOWN))
+                  for d in ((ACROSS,) if self.cols == self.rows and not self.ring else (ACROSS, DOWN))
                   for y in range(self.rows) for x in range(self.cols)
                   if (x + n <= self.cols if d == ACROSS else y + n <= self.rows)]
         sys.setrecursionlimit(max(sys.getrecursionlimit(), 4 * len(self.words) * self.cols + 500))
@@ -334,6 +335,8 @@ class Fitter:
                 s.cover = [self._blank[:], self._blank[:]]
                 s.units = rest[:]
                 s.placed = []
+                if not all(self._white(s, i, ch) for i, ch in (self.ring or {}).items()):
+                    return {}, True
                 if not self._place(s, seed[1], x, y, d):
                     continue
                 s.placed.append((seed[0], 0, seed[1], x, y, d))
@@ -345,19 +348,38 @@ class Fitter:
         return found, True
 
 
-def fit(words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES):
+def rings(letters, cols, rows):
+    """[{square: letter}] each way `letters` run clockwise round the edge from the top left corner: a letter
+    on every square, or on every second one, starting in the corner or beside it."""
+    edge = ([(x, 0) for x in range(cols - 1)] + [(cols - 1, y) for y in range(rows - 1)]
+            + [(x, rows - 1) for x in range(cols - 1, 0, -1)] + [(0, y) for y in range(rows - 1, 0, -1)])
+    squares = [y * cols + x for x, y in edge]
+    return [dict(zip(squares[start::step], letters))
+            for step in (1, 2) if step * len(letters) == len(squares) for start in range(step)]
+
+
+def fit(words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES, ring=None):
     """(rows, placements, None) when the answers interlock in one grid (up to
     the square's symmetries), else (None, None, why). `placements` lists
     (answer index, part, letters, x, y, "across"|"down"), part 0 for an answer
-    in one light or a linked answer's leader, 1 for its continuation."""
+    in one light or a linked answer's leader, 1 for its continuation.
+
+    `ring` (a perimetrical jigsaw) is what reads clockwise round the edge from
+    the top left: the grid must show it, which also settles which way is across."""
     words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
     if not words or not all(words):
         return None, None, "an answer is missing"
     longest = max(cols, rows)
     if any(len(w) > 2 * longest for w in words):
         return None, None, "an answer is too long for two lights of this grid"
-    fitter = Fitter(words, cols, rows, max_nodes)
-    found, finished = fitter.run()
+    edges = rings(ring, cols, rows) if ring else [None]
+    if not edges:
+        return None, None, f"the perimeter's {len(ring)} letters fill neither every edge square nor every second one"
+    found, finished = {}, True
+    for edge in edges:
+        grids, ended = Fitter(words, cols, rows, max_nodes, edge).run()
+        found.update(grids)
+        finished = finished and ended
     if len(found) > 1:
         return None, None, f"{len(found)} different grids hold these answers"
     if not finished:

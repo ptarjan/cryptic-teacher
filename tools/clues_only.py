@@ -852,12 +852,29 @@ def misprinted_counts(record):
     return sum((collections.Counter(lengths) - collections.Counter(counts)).values())
 
 
+def perimeter(record, answers):
+    """(letters, None), what a perimetrical jigsaw's edge reads clockwise from the top left corner, as the
+    answers' "perimeter" gives it in words; (None, None) when they give none; (None, why) when the preamble
+    says no such thing, or its counts ("(3,4,2,5,3,4) 'Ay, 6, but ...' (3,4)") are not the words' lengths."""
+    words = re.sub(r"[^A-Z ]", "", (answers.get("perimeter") or "").upper()).split()
+    if not words:
+        return None, None
+    said = record.get("preamble") or ""
+    if not all(re.search(sign, said, re.I) for sign in (r"\bperimeter\b", r"\bclockwise\b", r"\btop left\b")):
+        return None, "the preamble does not start a line of words round the perimeter clockwise from the top left"
+    counts = [int(n) for group in re.findall(r"\((\d+(?:,\s*\d+)*)\)", said) for n in group.split(",")]
+    if counts != [len(w) for w in words]:
+        return None, f"the perimeter's words are {','.join(str(len(w)) for w in words)}; the preamble counts {counts}"
+    return "".join(words), None
+
+
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
     (tools/jigsaw_fit.py), numbered, each light given its clue. A record with
     the printed `grid` or `bars` places them on it (fit_grid), every answer on a
-    light; one without takes the one grid they interlock in (fit). A linked
+    light; one without takes the one grid they interlock in (fit), showing the
+    `answers["perimeter"]` a perimetrical jigsaw gives (perimeter). A linked
     answer's leader carries the clue and the whole count; its continuation
     reads "See N", the shape every book's linked lights take. The part map is
     {entry id: (clue index, letters in that light)}, how apply_solution hands
@@ -895,9 +912,12 @@ def fit_jigsaw(record, answers):
         if off:
             return None, None, [f"answers that take no light of the printed grid: {', '.join(off)}"]
     else:
+        ring, why = perimeter(record, answers)
+        if why:
+            return None, None, [why]
         rows, placed, why = jigsaw_fit.fit(given, dims["cols"], dims["rows"],
-                                           max_nodes=JIGSAW_BUDGET)
-        if why == jigsaw_fit.NONE_HOLDS:
+                                           max_nodes=JIGSAW_BUDGET, ring=ring)
+        if why == jigsaw_fit.NONE_HOLDS and not ring:
             rows, placed, why = _fit_cut(given, lights, dims["cols"], dims["rows"])
         if rows is None:
             return None, None, [f"the answers fit no single grid: {why}"]
