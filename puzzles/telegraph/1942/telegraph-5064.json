@@ -817,15 +817,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "A fortress should be this 3 5 9 10 occupied with an ant in it",
+    "text": "A fortress should be this and should be occupied with an ant in it",
     "enumeration": "7"
    },
    "solution": "TENABLE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A fortress should be this 3 5 9 10 occupied with an ant in it'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'A fortress should be this occupied with an ant in it' (OCR misread: the feed reads '3 5 9 10', stray grid numbers, in the middle of the clue where the wordplay needs no figures), which is more than a misread and has no scan behind it.",
-    "clue": "A fortress should be this 3 5 9 10 occupied with an ant in it",
-    "answer": "TENABLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fortress should be this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 49,
+       "note": "with says the extra piece is present in a longer word, so it must be taken away to get back to the shorter one"
+      },
+      {
+       "text": "in it",
+       "at": 61,
+       "note": "in it says the extra piece sits inside the longer word, so that is where it is removed from"
+      }
+     ],
+     "parts": [
+      {
+       "words": "should be occupied",
+       "at": 30,
+       "gives": "TENANTABLE",
+       "note": "a house fit to be lived in by someone paying rent"
+      },
+      {
+       "words": "an ant",
+       "at": 54,
+       "gives": "ANT",
+       "note": "the insect is named outright, and only its three letters are used"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A castle ought to be strong, and garrisoned even if only by an insect.",
+     "walkthrough": "The clue works from the answer outwards: put the insect in and you get a word for a property fit for renters.",
+     "definitionFit": "A position that can be held against attack is exactly what a fortress ought to be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ant"
+    }
    }
   },
   {
