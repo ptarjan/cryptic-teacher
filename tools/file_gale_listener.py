@@ -1140,7 +1140,9 @@ def build(reading, rows, page=None, runs=(), boxed=frozenset()):
         # gate (puzzle_integrity SHAPE) wants. A bracket saying anything else is the clue's own words and stays.
         # The same where the vote kept the enumeration and the text still holds a second copy of it (No 3756's
         # "... (7)" with enumeration "7"): the copy goes, the kept enumeration stays.
-        if text and enumeration.unsplit({"text": text, "enumeration": enum} if enum else {"text": text}, {len(cells)}) \
+        # A line seen to end on another light's count (enumeration.ends_uncounted) has none of its own there.
+        if text and not enumeration.ends_uncounted(series_meta.puzzle_id(SERIES, reading["number"]), lid, text) \
+                and enumeration.unsplit({"text": text, "enumeration": enum} if enum else {"text": text}, {len(cells)}) \
                 and (enum or sum(enumeration.counts(enumeration.split(text)[1])) == len(cells)):
             text, tail = enumeration.split(text)
             text, enum = (text or "").strip(), enum or tail

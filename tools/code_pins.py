@@ -797,6 +797,10 @@ STANDS = {
     # with `sums`, which a typed page or a person files. So no read or join changes. The keys named are those of master.
     "f45cceb3f5c2c56e": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "ed084b3a093fe7b7": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # enumeration.left_count keeps a line uncounted_clues.json quotes whole, asked for by puzzle and light only as a typed page
+    # is built, filed or checked: no read or join names a puzzle to it. So none changes, and both stand where the last pin put them.
+    "0dffb3db28323e44": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "eeca7d25079ac952": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

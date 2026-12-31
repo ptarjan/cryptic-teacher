@@ -179,4 +179,45 @@ worded = {"text": "Bend gold into shape, say (6, hyphenated)", "enumeration": "6
 got = source_rows.mend_left_counts(scan(worded["text"], enumeration="6", countFrom="grid"))["entries"][0]["clue"]
 check("a count of words over the grid's bare total is one count", got, {"text": worded["text"]})
 check("a broken count of words is kept", count_leak.worded_twice({"text": "Pair (5, 2 words)", "enumeration": "2,3"}), False)
+# A line seen to end on another light's count, quoted whole in uncounted_clues.json (listener-1357's theme lines), keeps
+# that bracket in its words for the splitter, the writer and SHAPE alike; any other text of the light is read as ever.
+line, at = "Theme-word B (6). Variations 26 (4) and 28 (6)", ("listener-1357", "44-across")
+misread = line.replace("28", "23")
+check("the quoted line ends on another light's count", enumeration.ends_uncounted(*at, line), True)
+check("a misread copy of it does not", enumeration.ends_uncounted(*at, misread), False)
+check("nor the same words at another light", enumeration.ends_uncounted("listener-1357", "42-across", line), False)
+check("nor a row that quotes no whole line",
+      enumeration.ends_uncounted(*at, line, {"listener-1357": {"44-across": "the line prints no count"}}), False)
+check("the quoted line holds no left count", enumeration.left_count(line, {6}, at), None)
+check("a misread copy's is cut", enumeration.left_count(misread, {6}, at), misread[:-4])
+
+
+def theme(text):
+    return {"id": at[0], "source": {"retrievedFrom": "newspaper"}, "entries": [
+        {"id": at[1], "number": 44, "direction": "across", "length": 6, "clue": {"text": text}}]}
+
+
+check("the writer leaves the quoted line whole",
+      source_rows.mend_left_counts(theme(line))["entries"][0]["clue"], {"text": line})
+check("and cuts a misread copy", source_rows.mend_left_counts(theme(misread))["entries"][0]["clue"],
+      {"text": misread[:-4], "enumeration": "6"})
+
+
+def ends_in_count(text, seen, **clue):
+    page = copy.deepcopy(puzzle)
+    entry = page["entries"][0]
+    entry["clue"] = {"text": text, **clue}
+    rows = {page["id"]: {pi.entry_id(entry): f'the line reads "{seen}"'}}
+    kept, enumeration.uncounted_lines = enumeration.uncounted_lines, lambda: rows
+    try:
+        return any("ends in" in str(f) for f in shape(page))
+    finally:
+        enumeration.uncounted_lines = kept
+
+
+length = puzzle["entries"][0]["length"]
+line = f"Theme-word B ({length}). Variations 26 (4) and 28 ({length})"
+check("SHAPE lets the quoted line by", ends_in_count(line, line), False)
+check("SHAPE refuses a misread copy", ends_in_count(line.replace("28", "23"), line), True)
+check("SHAPE refuses the line beside a count of its own", ends_in_count(line, line, enumeration=str(length)), True)
 sys.exit(1 if fails else 0)

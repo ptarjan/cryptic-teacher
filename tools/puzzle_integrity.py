@@ -637,6 +637,7 @@ def check_shape(puzzle, today, flags):
         group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
         # one bracketed figure seen printed as this light's whole clue, or a list of nothing else: words, and no count
         bare = figures or figure_clue(pid, eid, clue, {e.get("length"), group_total})
+        whole = not e["clue"].get("enumeration") and enumeration.ends_uncounted(pid, eid, clue)  # its last bracket is another light's
         if not missing and not has_words(clue) and not bare and "lines" not in e["clue"]:   # (check_loose's to judge)
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
@@ -647,7 +648,7 @@ def check_shape(puzzle, today, flags):
                           f"enumeration; store it as clue.missing with no text"))
         # The enumeration has its own key; a writer that left it on the words
         # did not build its clue with enumeration.clue().
-        if bare:
+        if bare or whole:
             pass
         elif enumeration.unsplit(e["clue"], {e.get("length"), group_total}):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in its "
@@ -662,7 +663,7 @@ def check_shape(puzzle, today, flags):
         # left on the words is that count misread, whatever it reads (enumeration.left_count; the writer cuts it).
         elif (from_ocr(puzzle)
               and not e["clue"].get("pairedCount")
-              and enumeration.left_count(clue, {e.get("length"), group_total}) is not None):
+              and enumeration.left_count(clue, {e.get("length"), group_total}, (pid, eid)) is not None):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in a count the scan's reader "
                           f"left on its words; cut it (source_rows.mend_left_counts)"))
         # The same count kept after the words, inside them, or said twice beside a count of words: the print's count has its

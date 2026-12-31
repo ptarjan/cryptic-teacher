@@ -1318,7 +1318,10 @@ def mend_left_counts(puzzle, generator=None):
             continue
         totals = left_count_totals(puzzle, e)
         text = clue.get("text") or ""
-        cut = enumeration.left_count(text, totals)
+        at = puzzle.get("id"), entry_id(e)
+        if enumeration.ends_uncounted(*at, text):
+            continue
+        cut = enumeration.left_count(text, totals, at)
         words = text if cut is None else cut
         # The count left after the words or inside them, and a count of words said twice (tools/count_leak.py).
         words = count_leak.mended(words, clue.get("enumeration"), max(totals, default=None), lights,

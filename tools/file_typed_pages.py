@@ -1244,9 +1244,9 @@ def last_variation(pid, clues, table=None):
     out = dict(clues)
     for light, seen in (table.get(pid) or {}).items():
         text, count = clues.get(light) or ("", None)
-        line = re.search(r'line reads "(.*\(\d+\))"', seen)
-        if count and line and words(text) == words(line[1]):
-            out[light] = line[1], None
+        line = enumeration.quoted_line(seen)
+        if count and line and words(text) == words(line):
+            out[light] = line, None
     return out
 
 
@@ -10605,9 +10605,14 @@ def main(argv=None):
                 named = self_clued({held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
                                     {held_copies.light_of(e): e["length"] for e in puzzle["entries"]},
                                     told.get("groups") or ())
+                shared = {} if numbered else shared_by_print(
+                    {held_copies.light_of(e): e["group"] for e in puzzle["entries"] if e.get("group")}, clues,
+                    {held_copies.light_of(e): e["length"] for e in puzzle["entries"]})
                 for e in puzzle["entries"]:
                     if held_copies.light_of(e) in named:
                         e["selfClued"] = named[held_copies.light_of(e)]
+                    if said_ := shared.get(held_copies.light_of(e)):  # as on a numbered page, above
+                        e["label"] = said_
             if not why and altered_row and (unsure := [k for k in ("mended", *UNSURE) if verdict.get(k)]):
                 why = f"held: counts the preamble alters, on a page not read outright: {unsure}"
             if not why and rows_told:

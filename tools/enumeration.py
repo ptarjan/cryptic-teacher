@@ -10,7 +10,10 @@ light's length: a linked answer's leader prints the whole group's count, a
 Private Eye continuation prints its own, and some prints ("6 and 5", "1 4",
 "(8) (8)") carry what separators cannot say."""
 
+import functools
+import json
 import re
+from pathlib import Path
 
 # Digit runs joined by one mark each, as printed: "5,4", "2-3", "4'1", "3/5",
 # "6 and 5", "1 4" (a space alone as the break), "6.6".
@@ -572,7 +575,32 @@ def _sums(figure):
     return reach[len(figure)]
 
 
-def left_count(text, totals=()):
+#: The lines a page prints with no count of their own ({puzzle id: {light: what the page was seen to print there}}).
+UNCOUNTED = Path(__file__).resolve().parent / "data" / "uncounted_clues.json"
+
+
+@functools.cache
+def uncounted_lines(path=UNCOUNTED):
+    """The rows of `path` (UNCOUNTED)."""
+    return json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else {}
+
+
+def quoted_line(seen):
+    """The line an uncounted_clues.json row quotes whole, count and all ('the line reads "Theme-word B (6). Variations 26 (4)
+    and 28 (6)"'), or None: the bracket it ends on is another light's count, not the clue's own."""
+    m = re.search(r'line reads "(.*\(\d+\))"', seen or "")
+    return m and m[1]
+
+
+def ends_uncounted(pid, light, text, table=None):
+    """Whether `text`, the clue of `light` in puzzle `pid`, is the line its uncounted_clues.json row quotes whole
+    (quoted_line), letter for letter: the bracket at its end stays in the words. Any other text, a cut or misread copy of
+    the line too, is read as ever. left_count, source_rows.mend_left_counts and puzzle_integrity's SHAPE check all ask here."""
+    line = quoted_line(((uncounted_lines() if table is None else table).get(pid) or {}).get(light))
+    return bool(line) and " ".join((text or "").split()) == " ".join(line.split())
+
+
+def left_count(text, totals=(), at=(None, None)):
     """`text` cut of the count a scan reader left on it, or None when it holds none. A scanned clue ends at its
     own printed count, and the count has its own key, so a trailing bracket of figures (or of nothing: a count
     lost to "()") is that count, whether the reader lost a comma ("(74)" for "7,4"), a digit ("(37)") or the
@@ -581,8 +609,9 @@ def left_count(text, totals=()):
     digits than a word has letters (a year, a quantity: "(1917)", "(500)", "(1888-1976)") stays unless its digits,
     cut into parts of one or two with the commas lost, fill one of `totals` (the light's, its group's) together:
     "(910)" is 9,10 over nineteen squares. Text with no letter before the bracket is no clue's words and is
-    left to the caller."""
-    if totals and bracketed_pointer(text, totals):
+    left to the caller. `at`, (puzzle id, light): a line the page was seen to end on another light's count keeps it
+    (ends_uncounted)."""
+    if ends_uncounted(*at, text) or totals and bracketed_pointer(text, totals):
         return None
     m = _LEFT.search(text or "")
     if not m:
