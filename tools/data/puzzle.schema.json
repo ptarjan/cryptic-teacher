@@ -1436,6 +1436,16 @@
     "words": {"type": "string", "minLength": 1}
    }
   },
+  "cipher": {
+   "description": "The answers to some clues are entered in cipher, two letters for each of theirs, its row and column in a square of 25 made of a key-word and the rest of the alphabet (Listener 3258): `key` is the key-word, which the solve finds, `words` the preamble's own for the square (tools/cipher_square.py). Each such entry has an `alteration` with the step `encipher`.",
+   "type": "object",
+   "required": ["key", "words"],
+   "additionalProperties": false,
+   "properties": {
+    "key": {"type": "string", "pattern": "^[A-IK-Z]{5,15}$"},
+    "words": {"type": "string", "minLength": 8}
+   }
+  },
   "respelt": {
    "description": "Answers go into the grid as the dictionary's pronunciation of them, which gives a stress mark a square of its own (Listener 3429: MISHIT as MIS'HIT): `words` are the preamble's own for it, `length` the letters of the answers it covers, where it says so. Solutions then hold an apostrophe (the stress mark) and a hyphen beside A-Z; an accent over a letter is not held, and a schwa is held as E. Each such entry has an `alteration` with the step `respelling` (puzzle_integrity.check_respelt).",
    "type": "object",
@@ -1875,7 +1885,8 @@
     "replacement",
     "translation",
     "respelling",
-    "halving"
+    "halving",
+    "encipher"
    ]
   },
   "hiddenLetterKind": {

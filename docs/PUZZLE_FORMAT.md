@@ -210,6 +210,11 @@ square is worked out from the two whole answers that cross there, the counts are
 in line with it, which is what says how many times 26 is added. The app has a key for the shape. What the preamble has the solver change once the
 grid is full is not filed.
 
+`cipher`: `{"key": "ENDOPLASMIC", "words": "..."}` where the preamble has some answers entered in cipher, two letters for each of
+theirs: its row and column in a square of a key-word and the rest of the alphabet (Listener 3258; `tools/cipher_square.py`). `words` are the
+preamble's own; a person files it with the solve, which finds `key`. Each answer in cipher has an `alteration` of one step, `encipher`,
+worked out letter by letter; it is every light of two squares to a letter of its clue's count, and no other.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each
