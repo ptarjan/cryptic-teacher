@@ -1297,6 +1297,16 @@ def totals_not_counts(readings, preambles):
         said.update({k: (f"{text} ({count})", None) for k, (text, count) in said.items() if count})
 
 
+def counting_others(preamble, forms, lists):
+    """The lights whose clues count other words than their own (source_rows.ITALICS_COUNT_OTHERS), of a page whose typed `forms`
+    (typed_forms.taken) put the whole clue in italics; `lists`: each reader's {light: (text, count)}."""
+    if not source_rows.ITALICS_COUNT_OTHERS.search(preamble or ""):
+        return set()
+    texts = {light: text for clues in lists for light, (text, _) in (clues or {}).items()}
+    return {light for light, text in texts.items()
+            if source_rows.counts_others(preamble, text, typed_forms.placed_italics(text, (forms or {}).get(("italics", light)) or []))}
+
+
 def cited_not_counts(readings, line):
     """The lights of `readings` ({name: {light: (text, count)}}), changed in place, whose one bracketed figure is another
     light's number and no count: the page, whose grid `line` (--grids) settles, prints no count at all, every figure typed
@@ -9363,8 +9373,10 @@ def main(argv=None):
         why = None if away else settled_grid.one_typing(dirs, stem, settled=bool(line))
         if line and not why:
             lists = [held_copies.typed_clues([d / f"{stem}.txt"], moved_of(pid))[0] for d in pages[pid].values()]
+            others = counting_others(told := next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), ""),
+                                     forms_of.get(pid), lists)
+            lists = [{k: (text, None if k in others else n) for k, (text, n) in clues.items()} for clues in lists]
             cited_not_counts({n: c or {} for n, c in enumerate(lists)}, line)
-            told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
             seen_bare = set(seen_rows().get(pid) or ()) if pid in looked_twice() else set()  # two saw the page print no clue for it
             seen_bare |= unlisted_lights(pid, lists) if stem.startswith("mephisto-") else set()
             seen_bare |= set((told_of.get(pid) or {}).get("silent") or ())  # told so: a link's tail the page prints no line for
@@ -10119,6 +10131,10 @@ def main(argv=None):
         carried = [v for v in numbers if v]
         # counts of whole words over lights whose squares take several letters: lay_counted holds the filed puzzle to them
         fuller = {k: cells[k] for k in counted_lights((shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("fullSquares")) if k in cells}
+        # clues that count other words than their own: their lights' squares, and those of all a link takes, stand for the counts
+        others = {k for k in counting_others(preamble_of(reading.get("preamble"), said)[0], forms_of.get(pid), [clues]) if k in cells}
+        fuller.update({k: cells[k] for k in others})
+        joined = {k: sum(cells.get(g, 0) for g in dict.fromkeys([k, *(laid["clues"].get(k, {}).get("group") or ())])) for k in others}
         proven, by_row = {}, []
         if told.get("misprint"):
             proven, why = misprint_proven(told, laid["clues"])
@@ -10475,7 +10491,7 @@ def main(argv=None):
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **by_rule})
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **fuller, **joined, **by_rule})
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}

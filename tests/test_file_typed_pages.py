@@ -4937,3 +4937,20 @@ def test_a_light_that_turns_a_corner_is_one_unclued_light():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_clue_in_italics_may_count_other_words_than_its_light():
+    """Listener 1594: an italic clue is an anagram of two other words, each counted; a clue in roman counts its own light."""
+    said = "Two are shown in the italicised clues as anagrams together with the number of letters in each. The other clues are normal."
+    lists = [{"1-across": ("Hero palms cigar", "8,6"), "15-across": ("Line taken to sound a count", "5"), "2-down": ("A Crochet robot", "7,6")}]
+    forms = {("italics", "1-across"): [(14, 0)], ("italics", "2-down"): [(13, 6)]}
+    assert typed.counting_others(said, forms, lists) == {"1-across"}, "a word in italics is no clue in italics"
+    assert typed.counting_others(said, None, lists) == set()
+    assert typed.counting_others("Clues in italics are anagrams.", forms, lists) == set()
+    rows = typed.source_rows
+    clue = lambda text, count, **more: {"text": text, "enumeration": count, **more}
+    puzzle = {"preamble": said, "entries": [
+        {"number": 1, "direction": "across", "clue": clue("Hero palms cigar", "8,6", italics=[{"at": 0, "length": 16}])},
+        {"number": 15, "direction": "across", "clue": clue("Line taken to sound a count", "5")}]}
+    assert rows.count_waived(puzzle, "1-across", [14], 9) and not rows.count_waived(puzzle, "15-across", [5], 4)
+    assert not rows.count_waived({**puzzle, "preamble": "The other clues are normal."}, "1-across", [14], 9)

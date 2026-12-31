@@ -763,6 +763,11 @@ STANDS = {
     # down light (listener-1727): no scan is read or joined otherwise.
     "142be76755a1d504": "a6548a3fab6bc688",  # the readKey: laptop_ocr.read_key, warm_first
     "398928bcf77d95c4": "864478899b99e355",  # file_gale_listener's join_key
+    # source_rows.counts_others: on a page whose preamble says its italicised clues are anagrams with the number of letters
+    # in each, a clue wholly in italics counts other words than its light (Listener 1594); no other page's reading or join
+    # changes.
+    "6af81f37d2ee1eb6": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "4ceee1c5a4a060b9": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

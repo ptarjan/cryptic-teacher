@@ -492,9 +492,31 @@ def count_altered(puzzle, light, counts, *cells):
     return lengths is None or bool(lengths & set(cells))
 
 
+#: A preamble whose clues in italics are anagrams of other words than the light's, each with those words' lengths: "Two are shown
+#: in the italicised clues as anagrams together with the number of letters in each" (Listener 1594: two of a set of three,
+#: "A crochet robot (7,6)", for the third). The clues in roman count their lights as ever.
+ITALICS_COUNT_OTHERS = re.compile(
+    r"(?i)\bshown\s+in\s+(?:the\s+)?(?:italici[sz]ed\s+clues|clues\s+in\s+italics)\s+as\s+anagrams,?\s+(?:together\s+)?with\s+the\s+"
+    r"numbers?\s+of\s+letters\s+in\s+each\b")
+
+
+def counts_others(preamble, text, italics):
+    """Whether a clue's count is of other words than its light's (ITALICS_COUNT_OTHERS): all its `text` is within the
+    clue's spans of `italics`."""
+    if not ITALICS_COUNT_OTHERS.search(preamble or ""):
+        return False
+    slanted = {i for span in italics for i in range(span["at"], span["at"] + span["length"])}
+    return bool(italics) and not any(ch.isalnum() and i not in slanted for i, ch in enumerate(text or ""))
+
+
 def count_waived(puzzle, light, counts, *cells):
     """Whether the preamble lets the `counts` of `light` differ from `cells`: as its COUNTS_ALTERED row says where it has
-    one, else for every light of a page whose words match COUNTS_STATED."""
+    one, else for every light of a page whose words match COUNTS_STATED, and for a clue whose count is of other words
+    (counts_others)."""
+    if ITALICS_COUNT_OTHERS.search((puzzle or {}).get("preamble") or ""):
+        clue = next((e["clue"] for e in puzzle.get("entries") or () if f"{e['number']}-{e['direction']}" == light), {})
+        if counts_others(puzzle["preamble"], clue.get("text"), clue.get("italics") or []):
+            return True
     if counts_altered((puzzle or {}).get("id"), counts_said(puzzle)):
         return count_altered(puzzle, light, counts, *cells)
     return counts_waived(puzzle)
