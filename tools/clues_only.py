@@ -657,8 +657,8 @@ def linked_sharings(record, answers):
     for choice in itertools.product(*options) if options else ():
         if len({leader for leader, _ in choice}) != len(choice):
             continue
-        new = {**record, "clues": {d: [dict(light) for light in clues[d]] for d in DIRECTIONS}}
-        given = {d: list(answers[d]) for d in DIRECTIONS}
+        new = {**record, "clues": {**clues, **{d: [dict(light) for light in clues[d]] for d in DIRECTIONS}}}
+        given = {**answers, **{d: list(answers[d]) for d in DIRECTIONS}}
         groups = {}
         for leader, shares in choice:
             groups[leader] = [key for key, _ in shares[1:]]
@@ -725,9 +725,13 @@ def _book_grid(record, answers, max_nodes, groups):
         return None, {}, problems
     if bars:
         puzzle["bars"] = list(bars)
+    if DIAGONAL in record["clues"]:
+        problems = ["a barred grid with a diagonal light"] if bars else _with_diagonals(record, puzzle, answers)
+        if problems:
+            return None, {}, problems
     # The kth light of a direction, in clue order, is its kth by number.
     ids = {(d, i): entry_id(e) for d in DIRECTIONS
-           for i, e in enumerate(sorted((e for e in puzzle["entries"] if e["direction"] == d),
+           for i, e in enumerate(sorted((e for e in puzzle["entries"] if e["direction"] == d and not e.get("cells")),
                                         key=lambda e: e["number"]))}
     linked = {e["group"][0]: e["group"] for e in puzzle["entries"] if e.get("group")}
     parts = {}
@@ -743,6 +747,54 @@ def _printed_lights(record):
     return [[[None, light.get("length"), "clues-only", {"clue": " " if light["clue"].get("missing") else light["clue"].get("text"),
                                                         "enumeration": light["clue"].get("enumeration")}]
              for light in record["clues"][d]] for d in DIRECTIONS]
+
+
+# The heading some blocked grids print a third list of clues under, and that list's key on the record and in the fill.
+DIAGONAL = "diagonal"
+
+
+def _with_diagonals(record, puzzle, answers):
+    """Why the clues the page prints under DIAGONAL are not on the blocked `puzzle` ([] when they are now): each starts at
+    the square its `number` is printed in and runs corner to corner over white squares, the one way in which every crossing
+    letter is its answer's (`answers`, each list in clue order). It is stored under the direction its number has no light
+    in, down first, with its `cells` (docs/PUZZLE_FORMAT.md, lightPaths)."""
+    from file_penguin_puzzle import separators
+    from groups import cells, entry_id
+    import enumeration
+    lights, words, entries, held = record["clues"][DIAGONAL], answers.get(DIAGONAL) or (), puzzle["entries"], {}
+    if len(words) != len(lights) or not all(words):
+        return [f"{len(lights)} diagonal clues and {sum(map(bool, words))} answers to them"]
+    for d in DIRECTIONS:
+        for e, word in zip((e for e in entries if e["direction"] == d), answers[d]):
+            held.update(zip(cells(e), word or ()))
+    starts = {e["number"]: (e["position"]["x"], e["position"]["y"]) for e in entries}
+    taken, added = {entry_id(e) for e in entries}, []
+    for light, word in zip(lights, words):
+        n, count = light.get("number"), light["clue"].get("enumeration")
+        free = [f"{n}-{d}" for d in ("down", "across") if f"{n}-{d}" not in taken]
+        if n not in starts or not free or light.get("length") not in (None, len(word)):
+            return [f"{n}-diagonal: no numbered square of the grid can start it, or its count is not its answer's"]
+        (x, y), ways = starts[n], []
+        for dx, dy in itertools.product((1, -1), repeat=2):
+            line = [(x + dx * k, y + dy * k) for k in range(len(word))]
+            if all(held.get(at) == letter for at, letter in zip(line, word)):
+                ways.append(line)
+        if len(ways) != 1:
+            return [f"{n}-diagonal: {word} runs {len(ways)} ways from its number over the letters of the other lights"]
+        taken.add(free[0])
+        entry = {"number": n, "direction": free[0].split("-")[1], "position": {"x": x, "y": y}, "length": len(word),
+                 "cells": [{"x": u, "y": v} for u, v in ways[0]], "solution": None}
+        breaks = separators([free[0]], {free[0]: entry}, count, {}) if count else {}
+        printed = f"{light['clue']['text']} ({count})" if count else light["clue"]["text"]
+        added.append({**entry, "clue": enumeration.clue(printed, separators=breaks.get(free[0]))})
+    puzzle["clueGroups"] = [{"heading": DIAGONAL.upper(), "lights": [entry_id(e) for e in added]},
+                            *({"heading": d.upper(), "lights": [entry_id(e) for e in entries if e["direction"] == d]}
+                              for d in DIRECTIONS)]
+    names, size = {at: str(n) for n, at in starts.items()}, puzzle["dimensions"]
+    puzzle["lightPaths"] = "line"
+    puzzle["squareLabels"] = [[names.get((x, y), "") for x in range(size["cols"])] for y in range(size["rows"])]
+    puzzle["entries"] = sorted([*entries, *added], key=lambda e: (e["direction"], e["number"]))
+    return []
 
 
 def _own_tails(record, entries):

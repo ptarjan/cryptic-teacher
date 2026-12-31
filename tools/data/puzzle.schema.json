@@ -3510,6 +3510,14 @@
         "$ref": "#/$defs/cluesOnlyLight"
        }
       },
+      "diagonal": {
+       "description": "On a blocked grid: the lights the page clues under a heading DIAGONAL, each with its printed `number`, the square it starts in (clues_only._with_diagonals).",
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/cluesOnlyLight"
+       }
+      },
       "unplaced": {
        "type": "array",
        "minItems": 1,
@@ -3529,7 +3537,7 @@
    "additionalProperties": false,
    "properties": {
     "number": {
-     "description": "The clue's printed number, kept only on a barred book's list, whose grid is worked out from the numbers (clues_only._barred_book_build); every light has one or none does.",
+     "description": "The clue's printed number, kept only on a barred book's list, whose grid is worked out from the numbers (clues_only._barred_book_build), where every light has one or none does; and on a `diagonal` light.",
      "type": "integer",
      "minimum": 1
     },

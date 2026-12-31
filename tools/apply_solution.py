@@ -2314,21 +2314,23 @@ def promote_clues_only(record, fill):
         return promote_jigsaw(record, fill)
     bare = fill.get(clues_only.UNNUMBERED) if record.get(clues_only.UNNUMBERED) else None
     fill = {d: v for d, v in fill.items() if bare is None or d != clues_only.UNNUMBERED}
-    if set(fill) != set(clues_only.DIRECTIONS) or not all(
-            isinstance(v, list) for v in fill.values()):
+    lists = [*clues_only.DIRECTIONS, *([clues_only.DIAGONAL] if clues_only.DIAGONAL in record["clues"] else [])]
+    if set(fill) != set(lists) or not all(isinstance(v, list) for v in fill.values()):
         return None, None, [(f"{record['id']} is held clues-only: the fill is "
                              '{"across": [...], "down": [...]}, one answer per clue '
                              "in the order the file lists them")]
     answers = {d: [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
-                   for v in fill[d]] for d in clues_only.DIRECTIONS}
+                   for v in fill[d]] for d in lists}
     if bare is not None:
         answers[clues_only.UNNUMBERED] = held_letters(record, bare, normalise)
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems
     by_id = {}
-    for direction in clues_only.DIRECTIONS:
-        lights = sorted((e for e in puzzle["entries"] if e["direction"] == direction),
+    for direction in lists:
+        # A diagonal light is stored under across or down, with its squares.
+        lights = sorted((e for e in puzzle["entries"]
+                         if (direction == clues_only.DIAGONAL if e.get("cells") else e["direction"] == direction)),
                         key=lambda e: e["number"])
         by_id.update({entry_id(e): v for e, v in zip(lights, fill[direction])})
         # An entry the preamble alters (Letters Latent) gives its answer as

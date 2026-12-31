@@ -1436,6 +1436,9 @@ tree.
   `"unnumbered"`, and the puzzle filed holds it in `unclued` and `unnumberedRuns` (book-31013's ONLDBROWN).
 - `group` on a clues-only light names a linked answer's lights as its printed number does ("2, 31"), where each other
   light has a clue of its own. The grid puzzle's leader then has that `group` and `selfClued` (`clues_only._own_tails`).
+- `clues.diagonal` on a blocked book's clues-only record is the list the page heads DIAGONAL (book-9033), each light with its
+  printed `number`. The grid puzzle has it as a `lightPaths` `line` light with its `cells`, under the direction its number
+  has free, and `clueGroups` has the three lists (`clues_only._with_diagonals`).
 - `grid` (clues-only records only) is the blank diagram a jigsaw's paper printed,
   rows of `.` and `#`; `bars` on such a record is a barred diagram's, as on a grid
   puzzle (an Azed Jigsaw). A printed count the grid's light lengths prove misprinted
