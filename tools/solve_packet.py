@@ -425,6 +425,10 @@ def open_way(puzzle):
         if puzzle.get("runningClues"):
             said += (" The clues are in the text, each cited by its light's number and length; \"(=57)\" is the answer of light 57 again. "
                      "The numbers go in reading order from a corner that is yours to find: along its row and over the edge, then the row beneath, the top row after the last.")
+    if open_grid.way_of(puzzle) == "sum" and puzzle.get("runningClues"):
+        names = open_grid.text_cites(puzzle)
+        said += (f" The labels stand inside the text, each in place of the one word whose letters add up to its cards. Give each of the {len(names)} "
+                 f"words by its label, \"{names[0]}{open_grid.WORD_KEY}\": \"HELD\", with no definition; the text itself has no answer.")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
     if apart := open_grid.diagrams(puzzle):

@@ -95,6 +95,8 @@ ORDERS = ("printed", "any", "first")
 CARDS = {"A": 20, "K": 18, "Q": 16, "J": 14, **{str(n): n for n in range(2, 11)}}
 #: The squares a line of a `sum` page names: column 8 from row S to row C, "8S-C"; row S from column 1 to 5, "S1-5".
 CITED = re.compile(r"(\d{1,2})([A-Z])-([A-Z])|([A-Z])(\d{1,2})-(\d{1,2})")
+#: What a fill adds to such a name for the word that takes its place in the text: "2S-C-word".
+WORD_KEY = "-word"
 #: What stands as such a name inside running text, right or not: capitals and figures both, about one hyphen ("3-0" is no name).
 CITE_LIKE = re.compile(r"(?<![\w-])(?=[A-Z\d-]*[A-Z])(?=[A-Z\d-]*\d)[A-Z\d]+-[A-Z\d]+(?![\w-])")
 #: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
