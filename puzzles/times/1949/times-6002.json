@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "A hot brew with caffeine is a stimulant held up to the face as one drinks."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "face"
@@ -110,7 +110,6 @@
      "definitionFit": "Trainee officers are young recruits, while the older sense means younger sons of a family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "youngsters"
     }
@@ -162,7 +161,6 @@
      "definitionFit": "The imprisoned king of Ruritania is the title figure of Anthony Hope's novel, a story he wrote alone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Hope"
@@ -212,7 +210,6 @@
      "definitionFit": "Fast square-rigged warships were vessels of the age of sail, the kind of ship an old seafarer would have known."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sailor"
     }
@@ -272,7 +269,6 @@
      "definitionFit": "A side of cured pork is the prize given to couples proving a year of marital harmony at Dunmow."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Bacon"
@@ -315,7 +311,6 @@
      "definitionFit": "A ship's drift to leeward is what must be made up, as in the idiom about recovering lost ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "make-up"
@@ -357,7 +352,6 @@
      "definitionFit": "The Scottish games event of heaving a long pole is literally chucking wood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "woodchuck"
@@ -442,7 +436,6 @@
      "definitionFit": "Farm animals kept for sale are the stock a cattle dealer trades, and a dying beast is a literal dead loss."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dead"
@@ -491,7 +484,6 @@
      "definitionFit": "Permits to drive a car are official papers; golfers drive balls with no such paperwork."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Golfers"
@@ -511,10 +503,50 @@
     "enumeration": "6"
    },
    "solution": "TROJAN",
-   "annotationWithheld": {
-    "why": "Clue 'I leave the janitor in confusion' gives the letters (JANITOR less I, rearranged) but no word defines the answer, and the whole clue does not describe a Trojan, so no honest definition can be marked.",
-    "clue": "I leave the janitor in confusion",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in confusion",
+       "at": 20,
+       "note": "confusion means disorder, so the letters are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leave",
+         "at": 2,
+         "note": "to leave is to go away, so something drops out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the janitor",
+         "at": 8,
+         "gives": "JANITOR",
+         "note": "the word janitor itself supplies the letters"
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks out on a bewildered caretaker.",
+     "walkthrough": "'I' seems to be the person walking out, but it is a letter that does the leaving. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -559,7 +591,6 @@
      "definitionFit": "Denial is refusal or contradiction, and self-denial is a form of refusing, close to the sense of saying no."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "eating"
     }
@@ -607,7 +638,6 @@
      "definitionFit": "Silvered tresses mark old age, and they are not the reddish colour called rusty."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "locks"
@@ -648,7 +678,6 @@
      "definitionFit": "A rock that falls from space was once a body travelling through the heavens."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -666,10 +695,32 @@
     "enumeration": "4"
    },
    "solution": "AGRA",
-   "annotationWithheld": {
-    "why": "Clue 'A gratifying start' gives the letters (the start of 'A gratifying') but no word defines the Indian city, so no honest definition can be marked.",
-    "clue": "A gratifying start",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "start",
+       "at": 13,
+       "note": "the start of a phrase is its opening letters, here more than one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A gratifying",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has begun in a pleasing way.",
+     "walkthrough": "'Start' here covers the first four letters of the two words run together. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -706,7 +757,6 @@
      "definitionFit": "In a battery or valve the electrodes at negative potential carry that name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -743,7 +793,6 @@
      "definitionFit": "Ungrateful people are the thankless ones, and fuel is burnt in fireplace grates."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Thankless"
@@ -792,7 +841,6 @@
      "definitionFit": "Eagerly excited is a synonym of keen and enthusiastic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "giant"
     }
@@ -832,7 +880,6 @@
      "definitionFit": "The same name covers a scented bulb flower and a zircon gemstone, so these are gems that are also flowers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -873,7 +920,6 @@
      "definitionFit": "Striped American mammals defend themselves by spraying a foul-smelling fluid."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "scent"
@@ -914,7 +960,6 @@
      "definitionFit": "To prize someone is to hold them in high regard, a synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -954,7 +999,6 @@
      "definitionFit": "The king of Judah who dug the Siloam tunnel is credited in Kings with the pool and conduit."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -995,7 +1039,6 @@
      "definitionFit": "Lingering signs are evidence, and the harness straps of a draught horse are equine; one word covers both."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "equine"
@@ -1038,7 +1081,6 @@
      "definitionFit": "The title of Boughton's opera calls this unit of time immortal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Immortalized"
     }
@@ -1090,7 +1132,6 @@
      "definitionFit": "The furniture at which a family eats meals is said to groan when heavily laden with food."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "groan"
@@ -1110,10 +1151,41 @@
     "enumeration": "6"
    },
    "solution": "SPARSE",
-   "annotationWithheld": {
-    "why": "Clue 'Box to two points of the compass' gives the letters (SPAR, box, then S and E) but no word defines the answer, so no honest definition can be marked.",
-    "clue": "Box to two points of the compass",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 4,
+       "note": "to brings one piece up to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Box",
+       "at": 0,
+       "gives": "SPAR",
+       "note": "to box is to spar, as fighters do in training"
+      },
+      {
+       "words": "two points of the compass",
+       "at": 7,
+       "gives": "SE",
+       "note": "S and E are the abbreviations for south and east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors recite part of the compass from memory.",
+     "walkthrough": "To 'box the compass' is to name all its points in order, which hides the boxing of the ring. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Box"
+    }
    }
   },
   {
@@ -1152,7 +1224,6 @@
      "definitionFit": "The Cornish knight of the romance died after being falsely told the ship's sail signalled Iseult's absence."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wrong"
     }

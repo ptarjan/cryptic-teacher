@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -158,10 +159,50 @@
     "enumeration": "7"
    },
    "solution": "MONITOR",
-   "annotationWithheld": {
-    "why": "Tin turns up in Othello (7): NIT reversed inside MOOR gives the answer, but no clue word defines a monitor",
-    "clue": "Tin turns up in Othello",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Othello",
+       "at": 16,
+       "gives": "MOOR",
+       "note": "Othello is the Moor of Venice in Shakespeare's play"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 4,
+         "note": "in a down clue, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tin",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of metal makes an unexpected appearance in a Shakespeare play.",
+     "walkthrough": "The clue gives wordplay only, with no definition. Othello is the man here, not the play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Othello"
+    }
    }
   },
   {
@@ -363,10 +404,42 @@
     "enumeration": "10"
    },
    "solution": "PALATINATE",
-   "annotationWithheld": {
-    "why": "Friend a tin consumed (10): PAL + A + TIN + ATE gives the answer, but no clue word defines a palatinate",
-    "clue": "Friend a tin consumed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "pal is an informal word for a friend"
+      },
+      {
+       "words": "a",
+       "at": 7
+      },
+      {
+       "words": "tin",
+       "at": 9,
+       "note": "tin is used here as printed"
+      },
+      {
+       "words": "consumed",
+       "at": 13,
+       "gives": "ATE",
+       "note": "consumed means ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry companion has polished off a whole can of food.",
+     "walkthrough": "The clue gives wordplay only, with no definition; the answer is the territory of a count with royal powers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
    }
   },
   {
@@ -383,9 +456,9 @@
    },
    "solution": "SPATHE",
    "annotationWithheld": {
-    "why": "She embraces the Irishman in the spa after reorganization (6): S(PAT)HE and an anagram of THE SPA each give the answer, but no clue word defines a spathe",
+    "why": "'She embraces the Irishman in the spa after reorganization' as held gives two complete wordplays, SHE round PAT and an anagram of THE SPA. Whichever is taken, the words of the other are left with no job, and wordplay-only filing accepts one parse that uses every clue word.",
     "clue": "She embraces the Irishman in the spa after reorganization",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "SPATHE"
    }
   },
   {
@@ -752,10 +825,36 @@
     "enumeration": "7"
    },
    "solution": "ORCHARD",
-   "annotationWithheld": {
-    "why": "It sounds like an alternative to somewhat burnt (7): sound of 'or charred' gives the answer, but no clue word defines an orchard; 'It' is not a definition",
-    "clue": "It sounds like an alternative to somewhat burnt",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ORCHARD",
+     "indicators": [
+      {
+       "text": "It sounds like",
+       "at": 0,
+       "note": "sounds like means a phrase is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an alternative to somewhat burnt",
+       "at": 15,
+       "gives": "ORCHARRED",
+       "note": "the word that offers an alternative, followed by a word for partly burnt or blackened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone describes a noise that suggests another option besides slightly scorched food.",
+     "walkthrough": "The clue gives wordplay only, with no definition. 'Alternative' supplies the conjunction that introduces a second choice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "alternative"
+    }
    }
   },
   {
@@ -878,10 +977,39 @@
     "enumeration": "7"
    },
    "solution": "PERIDOT",
-   "annotationWithheld": {
-    "why": "A bride from fairyland with a dowry (7): PERI + DOT gives the answer, but no clue word defines the gemstone",
-    "clue": "A bride from fairyland with a dowry",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 23,
+       "note": "with sets one piece beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bride from fairyland",
+       "at": 0,
+       "gives": "PERI",
+       "note": "a peri is a beautiful fairy of Persian myth, so a bride from fairyland would be one"
+      },
+      {
+       "words": "a dowry",
+       "at": 28,
+       "gives": "DOT",
+       "note": "dot is a word, taken from French, for a bride's marriage portion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fairy-tale maiden comes to her wedding with a handsome marriage portion.",
+     "walkthrough": "The clue gives wordplay only, with no definition; the answer is a green gemstone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

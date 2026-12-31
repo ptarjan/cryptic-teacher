@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -720,10 +721,40 @@
     "enumeration": "4"
    },
    "solution": "OTIC",
-   "annotationWithheld": {
-    "why": "Nothing more than a convulsion (4): O + TIC gives the letters but no clue word defines 'relating to the ear'",
-    "clue": "Nothing more than a convulsion",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "more than",
+       "at": 8,
+       "note": "having more than something means there is an addition to it, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "a convulsion",
+       "at": 18,
+       "gives": "TIC",
+       "note": "a tic is a sudden involuntary twitch of the muscles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It was merely a spasm and no cause for alarm.",
+     "walkthrough": "'Nothing more than' reads as 'merely'; stop after the first word, which stands for a figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nothing"
+    }
    }
   },
   {
@@ -1082,10 +1113,39 @@
     "enumeration": "4"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "Manx weasel (4): STOAT without its tail gives the letters but no clue word defines the portico",
-    "clue": "Manx weasel",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Manx",
+       "at": 0,
+       "note": "the Manx cat, from the Isle of Man in the Irish Sea, has no tail, so a word so described loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "weasel",
+       "at": 5,
+       "gives": "STOAT",
+       "note": "a stoat is a close relative of the weasel"
+      },
+      {
+       "gives": "T",
+       "note": "the last letter, the tail that is missing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small hunting animal comes from the Isle of Man.",
+     "walkthrough": "The island is famous for a breed of cat born without a tail, and the setter gives the weasel the same lack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {

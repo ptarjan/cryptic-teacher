@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -384,10 +385,51 @@
     "enumeration": "8"
    },
    "solution": "GATHERER",
-   "annotationWithheld": {
-    "why": "Thereabouts disorder rises: the wordplay is THERE inside rev(RAG) ('disorder rises'), which builds the answer, but no word is left to define a gatherer.",
-    "clue": "Thereabouts disorder rises",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "abouts",
+       "at": 5,
+       "note": "split off from the word it is printed in, this says that one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rises",
+         "at": 21,
+         "note": "in a down clue, rising means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "disorder",
+         "at": 12,
+         "gives": "RAG",
+         "note": "a rag is a noisy, disorderly students' lark"
+        }
+       ]
+      },
+      {
+       "words": "There",
+       "at": 0,
+       "note": "there is used here as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trouble is brewing somewhere in the neighbourhood.",
+     "walkthrough": "The first word must be cut in two before it makes sense. The clue gives wordplay only, with no definition; the answer is a word for a collector."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Thereabouts"
+    }
    }
   },
   {
@@ -855,10 +897,32 @@
     "enumeration": "7"
    },
    "solution": "BIRETTA",
-   "annotationWithheld": {
-    "why": "A bitter change: 'change' rearranges A BITTER into the answer, but no word is left to define the clerical cap.",
-    "clue": "A bitter change",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change",
+       "at": 9,
+       "note": "change is an instruction to alter the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bitter",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds that things have altered painfully for the worse.",
+     "walkthrough": "The clue gives wordplay only, with no definition; the answer is a square cap worn by Roman Catholic clergy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {

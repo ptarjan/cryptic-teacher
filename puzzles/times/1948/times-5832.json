@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -69,9 +70,38 @@
     "enumeration": "5"
    },
    "solution": "ETHER",
-   "annotationWithheld": {
-    "why": "'The French out of leather' (5): LEATHER less LA gives the letters, but no clue word defines the answer; the definition seems to be missing",
-    "clue": "The French out of leather"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 11,
+       "note": "out of says that one piece is removed from another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leather",
+       "at": 18
+      },
+      {
+       "words": "The French",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "French people are dressed in garments that are not hide.",
+     "walkthrough": "'The French' looks like a nation, but it is the French word for 'the'. Its two letters are not side by side in the word they leave. The clue gives wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -189,10 +219,32 @@
     "enumeration": "5"
    },
    "solution": "SAGES",
-   "annotationWithheld": {
-    "why": "'They are concealed in winding passages' (5): the letters are hidden in 'passages', but no clue word defines wise men; 'They' alone cannot be the definition",
-    "clue": "They are concealed in winding passages",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "They are concealed in",
+       "at": 0,
+       "note": "concealed means kept out of sight, so the letters lie unbroken within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "winding passages",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people are hiding in a maze of twisting corridors.",
+     "walkthrough": "'Winding' tempts you to twist the letters, but they can be read straight off. The clue gives wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passages"
+    }
    }
   },
   {
@@ -610,10 +662,36 @@
     "enumeration": "9"
    },
    "solution": "MACHINERY",
-   "annotationWithheld": {
-    "why": "'Mary will make it with a niche' (9): MARY and NICHE rearranged give the letters, but no clue word defines the answer ('it' cannot)",
-    "clue": "Mary will make it with a niche",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will make it with a",
+       "at": 5,
+       "note": "to make something is to build it from materials, so the letters are the parts to be put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mary",
+       "at": 0
+      },
+      {
+       "words": "niche",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is going to build something that has an alcove.",
+     "walkthrough": "'Make' is a building instruction to the solver. The clue gives wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {

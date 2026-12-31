@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -345,10 +346,37 @@
     "enumeration": "5"
    },
    "solution": "HATCH",
-   "annotationWithheld": {
-    "why": "Clue 'Thatched? No, Ted !' is pure wordplay (THATCHED less T and ED) with no clue word left to define HATCH",
-    "clue": "Thatched? No, Ted !",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 10,
+       "note": "saying no to something means it is not there, so its letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thatched",
+       "at": 0
+      },
+      {
+       "words": "Ted",
+       "at": 14,
+       "note": "the name is used just as it is spelt, its letters coming out in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks Ted whether the roof is made of straw, and is told it is not.",
+     "walkthrough": "It reads as a question put to a man called Ted. The three letters to go are not together: one is at the front and two are at the end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -1139,10 +1167,33 @@
     "enumeration": "5"
    },
    "solution": "BELOW",
-   "annotationWithheld": {
-    "why": "Clue 'Elbow out of joint' is an anagram of ELBOW with no clue word left to define BELOW",
-    "clue": "Elbow out of joint",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of joint",
+       "at": 6,
+       "note": "a thing out of joint is dislocated, so the letters are put out of their proper places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elbow",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has dislocated an arm.",
+     "walkthrough": "The injury is to the word itself, not to anybody's arm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
    }
   },
   {

@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -308,10 +309,32 @@
     "enumeration": "5"
    },
    "solution": "INGLE",
-   "annotationWithheld": {
-    "why": "'It occurs in what is singled out' gives INGLE hidden in 'singled' (or 'singled' with its outer letters out), but no clue word defines INGLE (a fireside); 'It' cannot stand for it",
-    "clue": "It occurs in what is singled out",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It occurs in what is",
+       "at": 0,
+       "note": "what occurs in something is found inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singled out",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens whenever a person or thing is specially chosen.",
+     "walkthrough": "'It' is the word you are looking for, and 'occurs in' is meant literally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occurs"
+    }
    }
   },
   {
@@ -694,10 +717,32 @@
     "enumeration": "9"
    },
    "solution": "TARNISHES",
-   "annotationWithheld": {
-    "why": "'This snare is transformed' is a bare anagram of THIS SNARE with no definition: no clue word means TARNISHES",
-    "clue": "This snare is transformed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is transformed",
+       "at": 11,
+       "note": "to be transformed is to take a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "This snare",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trap has been turned into something quite different.",
+     "walkthrough": "The trap is only there for its letters, along with the 'This' in front of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snare"
+    }
    }
   },
   {
@@ -844,10 +889,58 @@
     "enumeration": "7"
    },
    "solution": "EPOCHAL",
-   "annotationWithheld": {
-    "why": "'Henry has the cope on up side down' builds EPOC (COPE upside down) on top of HAL (Henry), but no clue word defines EPOCHAL",
-    "clue": "Henry has the cope on up side down",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 6,
+       "note": "one who has something is joined to it, so the two pieces go together"
+      },
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down entry, what is on something stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up side down",
+         "at": 22,
+         "note": "in a down entry, a word turned upside down is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the cope",
+         "at": 10,
+         "gives": "COPE",
+         "note": "the word is used just as it is spelt, without its article"
+        }
+       ]
+      },
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "HAL",
+       "note": "Hal is a familiar form of the name, as with Shakespeare's Prince Hal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman called Henry has put his ceremonial cloak on the wrong way up.",
+     "walkthrough": "A cope is a long cloak worn by clergy. This is a down entry, so the garment he has 'on' sits above him in the grid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "on"
+    }
    }
   },
   {

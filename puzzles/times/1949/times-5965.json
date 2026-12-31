@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -67,7 +68,6 @@
      "definitionFit": "A rope-pulling contest between two teams is lost by the side hauled forward over the centre mark."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "go-ahead"
@@ -87,10 +87,34 @@
     "enumeration": "6"
    },
    "solution": "THRUST",
-   "annotationWithheld": {
-    "why": "'The truth's distorted' is an anagram of TRUTH'S with no word defining THRUST",
-    "clue": "The truth's distorted",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distorted",
+       "at": 12,
+       "note": "distorted means twisted out of shape, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The truth's",
+       "at": 0,
+       "gives": "TRUTHS",
+       "note": "the word truth's itself supplies the letters, its apostrophe dropped"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been bending the facts.",
+     "walkthrough": "The clue has no definition, as some Times clues of the 1940s did not: the bent facts are all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "truth's"
+    }
    }
   },
   {
@@ -106,10 +130,38 @@
     "enumeration": "6"
    },
    "solution": "GRATIS",
-   "annotationWithheld": {
-    "why": "'Gratifies without a suggestion of shame' is GRATIFIES less FIE with no word defining GRATIS",
-    "clue": "Gratifies without a suggestion of shame",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "without means lacking, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gratifies",
+       "at": 0
+      },
+      {
+       "words": "a suggestion of shame",
+       "at": 18,
+       "gives": "FIE",
+       "note": "fie is an old exclamation meaning 'for shame'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives pleasure and does not blush about it.",
+     "walkthrough": "'Fie' is what a scolding character in an old play says. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suggestion"
+    }
    }
   },
   {
@@ -148,7 +200,6 @@
      "definitionFit": "The three classical sisters Clotho, Lachesis and Atropos, who spin, measure and cut the thread of life."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "embrace"
@@ -201,7 +252,6 @@
      "definitionFit": "The pronoun stands for a woman, and this is a female first name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "origin"
     }
@@ -220,10 +270,52 @@
     "enumeration": "6"
    },
    "solution": "EPOCHS",
-   "annotationWithheld": {
-    "why": "'She returns embracing a policeman' is SHE round COP reversed, with no word defining EPOCHS",
-    "clue": "She returns embracing a policeman",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 4,
+       "note": "returns means comes back, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "embracing",
+         "at": 12,
+         "note": "embracing means holding in the arms, so one piece wraps round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "She",
+         "at": 0,
+         "gives": "SHE"
+        },
+        {
+         "words": "a policeman",
+         "at": 22,
+         "gives": "COP",
+         "note": "cop is slang for a police officer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman comes home with her arms round a constable.",
+     "walkthrough": "The clue has no definition: the scene on the doorstep is all instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -262,7 +354,6 @@
      "definitionFit": "Before it meant a rooftop flat, the word named a lean-to outbuilding attached to a wall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "puts"
@@ -305,7 +396,6 @@
      "definitionFit": "Someone sworn to stay unmarried and abstain from sex, and so the least likely person to take a spouse."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Wednesday"
@@ -348,7 +438,6 @@
      "definitionFit": "Guarantees or pledges given for another, punned as draws that are certain to happen."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Certs"
@@ -397,7 +486,6 @@
      "definitionFit": "The essayist Charles Lamb's best-known essay takes this dish of whole cooked pork as its topic."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Lamb"
@@ -440,7 +528,6 @@
      "definitionFit": "Izaak Walton's classic book celebrates fishing with rod and line, so his disciple is a fisherman."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Old"
@@ -489,7 +576,6 @@
      "definitionFit": "Uproar and chaos; a row here is a noisy commotion, not a line."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "row"
     }
@@ -531,7 +617,6 @@
      "definitionFit": "Tidy and trim, as everything on a well-run vessel must be."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Craftily"
@@ -551,10 +636,31 @@
     "enumeration": "5"
    },
    "solution": "HABIT",
-   "annotationWithheld": {
-    "why": "'A bit aspirated' is H plus A BIT with no word defining HABIT",
-    "clue": "A bit aspirated",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "aspirated",
+       "at": 6,
+       "gives": "H",
+       "note": "to aspirate a word is to sound an H at the front of it"
+      },
+      {
+       "words": "A bit",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is pronounced rather breathily.",
+     "walkthrough": "'A bit' reads as 'slightly', but it is the thing being aspirated. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -570,10 +676,37 @@
     "enumeration": "6"
    },
    "solution": "PHENOL",
-   "annotationWithheld": {
-    "why": "'It's no help when analysed' is an anagram of NO HELP with no word defining PHENOL",
-    "clue": "It's no help when analysed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "it's says the word sought is made of these letters"
+      },
+      {
+       "text": "when analysed",
+       "at": 13,
+       "note": "to analyse is to break into parts, so the letters are taken apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no help",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looked at closely, something proves useless.",
+     "walkthrough": "'Analysed' suggests a chemist at work, but the clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "analysed"
+    }
    }
   },
   {
@@ -618,7 +751,6 @@
      "definitionFit": "The long hair of a horse's mane or tail, which is shed when the tail is cut short."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "dock"
@@ -661,7 +793,6 @@
      "definitionFit": "The missing word in Shakespeare's line, the living world that seems lifeless during night."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "dead"
     }
@@ -709,7 +840,6 @@
      "definitionFit": "Undoing a knot slackens it, so the verb is a synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bond"
     }
@@ -760,7 +890,6 @@
      "definitionFit": "A street closed at one end, so there is no through route along it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -808,7 +937,6 @@
      "definitionFit": "Reflection is careful thought, the act of mulling something over."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Reflection"
     }
@@ -827,10 +955,28 @@
     "enumeration": "5"
    },
    "solution": "USHER",
-   "annotationWithheld": {
-    "why": "'What objects we and she are!' is US plus HER with no word defining USHER",
-    "clue": "What objects we and she are!",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "US HER",
+     "parts": [
+      {
+       "words": "What objects we and she are",
+       "at": 0,
+       "note": "objects is the grammar term: change each pronoun from its subject form to its object form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remarks on how strange a group of people look.",
+     "walkthrough": "'What objects!' sounds like an insult, but think of a grammar lesson. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "objects"
+    }
    }
   },
   {
@@ -846,10 +992,33 @@
     "enumeration": "6"
    },
    "solution": "TEMPER",
-   "annotationWithheld": {
-    "why": "'Temperamental? Not half!' takes part of TEMPERAMENTAL with no word defining TEMPER",
-    "clue": "Temperamental? Not half!",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Not half",
+       "at": 15,
+       "note": "not half says that less than half of the word is kept, from its opening"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Temperamental",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is agreed to be extremely moody.",
+     "walkthrough": "'Not half!' is British slang for 'very much so', but here it is meant exactly: six letters of thirteen fall just short of half. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "half"
+    }
    }
   },
   {
@@ -888,7 +1057,6 @@
      "definitionFit": "The jacks in a pack of cards, whose old name also means scoundrels."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Pasteboard"
@@ -931,7 +1099,6 @@
      "definitionFit": "Storm seabirds that sailors nicknamed Mother Carey's chickens."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Carey"
@@ -974,7 +1141,6 @@
      "definitionFit": "A slow-witted pupil, once punished with a tall cone-shaped cap."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "High-hatter"
@@ -1017,7 +1183,6 @@
      "definitionFit": "A home, the place where an inhabitant dwells."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "liver"
@@ -1060,7 +1225,6 @@
      "definitionFit": "A condiment or dressing, the one the goose-and-gander proverb names."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "relish"
     }
@@ -1101,7 +1265,6 @@
      "definitionFit": "A giver, the person who hands over a gift."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "present"
@@ -1150,7 +1313,6 @@
      "definitionFit": "Winding in a continuous curve, circling about a centre again and again."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "April's"
     }
@@ -1198,7 +1360,6 @@
      "definitionFit": "The total sales a firm takes in; brisk trade means a big figure."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "entertainment's"
     }
@@ -1240,7 +1401,6 @@
      "definitionFit": "Rolled tobacco leaves that are lit and smoked."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "puffed"
@@ -1282,7 +1442,6 @@
      "definitionFit": "An act of retaliation, paying an enemy back for a wrong."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }

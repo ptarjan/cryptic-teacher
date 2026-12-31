@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -978,10 +979,73 @@
     "enumeration": "10"
    },
    "solution": "DOCUMENTED",
-   "annotationWithheld": {
-    "why": "The doctor and Edward have the menu folded between them: wordplay DOC + ana(MENU) inside... + TED gives the answer, but no clue word defines it, so def and wordplay would share every word",
-    "clue": "The doctor and Edward have the menu folded between them",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have the",
+       "at": 22,
+       "note": "to have something is to hold it, so one piece is held by others"
+      },
+      {
+       "text": "between them",
+       "at": 43,
+       "note": "between them places a piece in the middle, with something on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "and",
+         "at": 11,
+         "note": "and joins two pieces side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The doctor",
+         "at": 0,
+         "gives": "DOC",
+         "note": "doc is an informal word for a doctor"
+        },
+        {
+         "words": "Edward",
+         "at": 15,
+         "gives": "TED",
+         "note": "Ted is a familiar form of the name"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "folded",
+         "at": 36,
+         "note": "folded paper is bent out of its flat state, so the letters are put into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "menu",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two diners share a restaurant's bill of fare.",
+     "walkthrough": "Both diners are known by short, informal names. The clue gives wordplay alone, with no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "folded"
+    }
    }
   },
   {
@@ -1407,7 +1471,12 @@
     "text": "\"His —— is this, he can be praised of none \" (Swinburne)",
     "enumeration": "6"
    },
-   "solution": "PRAISE"
+   "solution": "PRAISE",
+   "annotationWithheld": {
+    "why": "Fill-in quotation (Swinburne) whose text is sound, but its printed word 'praised' contains the answer, so as a cryptic definition the check refuses it for showing the answer; there is no other wordplay to file.",
+    "clue": "\"His —— is this, he can be praised of none \" (Swinburne)",
+    "answer": "PRAISE"
+   }
   }
  ]
 }
