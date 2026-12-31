@@ -143,6 +143,11 @@
     "answer": "EYES",
     "sure": 80,
     "flag": false
+   },
+   "1-down": {
+    "answer": "SACK",
+    "sure": 88,
+    "flag": false
    }
   }
  },
@@ -164,11 +169,32 @@
     "countFrom": "grid"
    },
    "solution": "SOMNOLENCE",
-   "annotationWithheld": {
-    "why": "This might have been once solemn: an anagram of 'once solemn' signalled by 'might have been', but no word of the clue defines the answer, and read straight it does not describe it",
-    "clue": "This might have been once solemn",
-    "answer": "SOMNOLENCE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This might have been",
+       "at": 0,
+       "note": "what might have been is another possible outcome, so the letters could have fallen in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once solemn",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something now treated lightly may in earlier days have been a grave affair.",
+     "walkthrough": "The clue has no definition, as setters of the 1930s allowed. 'Once' looks like 'formerly', but it is only there for its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -180,16 +206,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Rebel cadet anag down Given this, one should have plenty of leisure",
+    "text": "Given this, one should have plenty of leisure",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "SACK",
-   "annotationWithheld": {
-    "why": "Rebel cadet anag down Given this, one should have plenty of leisure: the stray words 'Rebel cadet anag down' ran in from another clue, and there is no scan to read the printed clue from",
-    "clue": "Rebel cadet anag down Given this, one should have plenty of leisure",
-    "answer": "SACK",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given this, one should have plenty of leisure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given this, one should have plenty of leisure",
+       "at": 0,
+       "note": "the gift is an unwelcome one: a worker who is handed it has no job to go to, hence all the free time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some generous present promises its lucky owner a life of ease.",
+     "walkthrough": "'Given' suggests a welcome present; think instead of what an employer gives an unwanted worker. The leisure is unemployment.",
+     "definitionFit": "Someone dismissed from a job has been given it, and being out of work leaves time on their hands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Given"
+    }
    }
   },
   {
@@ -241,10 +289,49 @@
    },
    "length": 5,
    "clue": {
-    "enumeration": "5",
-    "missing": true
+    "text": "Backward part of a dandelion",
+    "enumeration": "5"
    },
-   "solution": "OILED"
+   "solution": "OILED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Backward",
+       "at": 0,
+       "note": "backward means facing the other way, so the letters found are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 9,
+         "note": "only a portion of what follows is wanted, a run of neighbouring letters inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a dandelion",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some botanist is describing the rear portion of a common yellow wild flower.",
+     "walkthrough": "The clue has no definition, as setters of the 1930s allowed: the instruction to the solver is all there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backward"
+    }
+   }
   },
   {
    "number": 4,
