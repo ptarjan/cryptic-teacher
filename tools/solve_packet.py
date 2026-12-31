@@ -287,6 +287,10 @@ OPEN_WAYS = {
                "order; blocks share the squares between them. The answer of a numbered line starts in the square of its number and goes "
                "from square to touching square, aslant too, none twice and never over a square a letter is printed in, and ends in a "
                "square touching the next number, or on that number where no clue has it. No path is asked for.",
+    "spiral": "The Along answers, end to end in the order of their clues, are one spiral over the whole grid, from a corner in to the "
+              "middle or out from there. Each Athwart number goes straight in from the edge across the coils, as far as its answer has "
+              "letters and no further than where the spiral turns to run beside it; an answer with two numbers goes on at the second. The "
+              "numbers go round the edge as the spiral does, and not every row and column has one.",
     None: "Each answer runs through the square of its number; how it is entered is for you to find.",
 }
 #: Of an `own` page whose list does not say which of its two ways a line goes (Listener 1205).
@@ -474,7 +478,7 @@ def line_lines(puzzle):
            + (f" {RUNS_OUT}" if open_grid.runs_out(puzzle) else "")
            + (f" {ROWS_FROM_PATHS if way in open_grid.STATED else GIVE_TRACED}" if way in open_grid.TRACED and not (
                way in open_grid.LINED and full_squares.fill_finds(puzzle)) else "")
-           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw") else "")
+           + (f" {PROVE_PATHS}" if way in open_grid.CROSSED and way not in ("pieces", "jigsaw", "spiral") else "")
            + (" A square left empty is nothing between two strokes, a letter a square: \"A/B//C\"."
               + "".join(f" By the page {g['count']} squares hold no letter, or several; the rest hold one." for g in grants if "count" in g)
               if (grants := full_squares.granted(puzzle)) else "")

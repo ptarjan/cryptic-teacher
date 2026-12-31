@@ -702,6 +702,10 @@ STANDS = {
     # text of such a clue differs, as it is filed. So no kept read or join changes.
     "5072164eab2f346a": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "aa72a721ff9ec07b": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # openGrid's way `spiral` (open_grid.spiral_faults and spiral_page_faults): asked only of a puzzle with that way, which only
+    # typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "824d9867d258ae7f": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "9be3dbd39ddd46ae": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

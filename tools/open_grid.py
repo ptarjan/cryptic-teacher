@@ -37,14 +37,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights", "spiral")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -1894,6 +1894,122 @@ def jigsaw_faults(puzzle, lines, letters):
     return out
 
 
+#: What a `spiral` page says of its first list (Listener 3902).
+WHOLE_GRID = re.compile(r"""\bAlong["'\u201d\u2019]?\s+entries\s+fill\s+the\s+whole\s+grid\b""", re.I)
+
+
+def spirals(size):
+    """Each spiral that starts in a corner of a grid of `size`, goes along an edge and turns inwards wherever the way on is taken, as a
+    list of its squares."""
+    cols, rows = size
+    for start in ((0, 0), (cols - 1, 0), (0, rows - 1), (cols - 1, rows - 1)):
+        for by in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if not inside(moved(start, by), size):
+                continue
+            run, seen = [start], {start}
+            while (on := next((sq for turn in (by, by[::-1], (-by[1], -by[0])) if inside(
+                    sq := moved(run[-1], turn), size) and sq not in seen), None)):
+                by = (on[0] - run[-1][0], on[1] - run[-1][1])
+                run.append(on)
+                seen.add(on)
+            yield run
+
+
+def strips_athwart(run, size):
+    """The strips of two squares or more that go straight in from the edge across the coils of the spiral `run`, in the order it comes
+    to them along the edge: each stops before the square where the spiral turns to run along it, or comes back outwards."""
+    at, out = {sq: k for k, sq in enumerate(run)}, []
+    for sq in run:
+        for by in STEPS:
+            if by[0] and by[1] or inside(moved(sq, (-by[0], -by[1])), size):
+                continue
+            strip, on, back = [], sq, (-by[0], -by[1])
+            while inside(on, size) and (not strip or at[on] > at[strip[-1]]) and not any(
+                    0 <= k < len(run) and run[k] in (moved(on, by), moved(on, back)) for k in (at[on] - 1, at[on] + 1)):
+                strip.append(on)
+                on = moved(on, by)
+            out += [strip] * (len(strip) > 1)
+    return out
+
+
+def spiral_lists(puzzle):
+    """The lines of a `spiral` page as its two lists have them: [the Along ones], [the Athwart ones], what is under another title."""
+    lists, title = {"along": [], "athwart": []}, None
+    for item in puzzle.get("offGrid") or []:
+        title = (item.get("heading") or title or "").lower()
+        if not item.get("noAnswer"):
+            lists.setdefault(title, []).append(item)
+    return lists.pop("along"), lists.pop("athwart"), [item for rest in lists.values() for item in rest]
+
+
+def spiral_page_faults(puzzle):
+    """What is wrong with a `spiral` page, solved or not: its preamble says that the Along entries fill the grid, those have no number and
+    their counts come to its squares, and the numbers of the Athwart ones are 1, 2, 3 ..., each once, one line having two or more."""
+    along_, athwart, rest = spiral_lists(puzzle)
+    out = [] if WHOLE_GRID.search(preamble_grants.stated(puzzle)) else ["openGrid spiral: the preamble does not say that the Along entries "
+                                                                        "fill the whole grid"]
+    if rest or not along_ or not athwart or any("label" in item for item in along_):
+        out.append("openGrid spiral: its lists are Along, with no numbers, and Athwart, and no other")
+    if sorted(n for item in athwart for n in strip_numbers(item)) != list(range(1, sum(len(strip_numbers(item)) for item in athwart) + 1)):
+        out.append("openGrid spiral: the numbers of the Athwart lines are not 1, 2, 3 ..., each once")
+    return out
+
+
+def strip_numbers(item):
+    """The numbers of an Athwart line: "1, 9" goes in at 1 and goes on at 9."""
+    return [int(n) for n in re.findall(r"\d+", item.get("label") or "")]
+
+
+def spiral_faults(puzzle, letters):
+    """What is wrong with the solved lines of a `spiral` page (Listener 3902). The Along answers, end to end in the order of their clues,
+    are one spiral over the whole grid, in from a corner or out to it. An Athwart answer goes straight in from the edge across its coils
+    (strips_athwart), and one with two numbers takes two such strips; the numbers go round the edge as the spiral does. So the fill
+    chooses the spiral, which strips have a number, and where a word of two numbers is cut, and the letters the two lists share
+    outweigh that. Only the entry the preamble itself says is unclued may be crossed by none."""
+    size, (along_, athwart, _) = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), spiral_lists(puzzle)
+    out, runs_ = [], {}
+    for item in (*along_, *athwart):
+        run, word, why = stated_path(puzzle, item, None)
+        runs_[id(item)] = run
+        if why or (wrong := next((sq for sq, ch in zip(run, word) if letters.get(sq) != ch), None)):
+            out.append(f"openGrid: {item['solution']}: {why or 'does not read in the grid at {},{}'.format(*wrong)}")
+    if out:
+        return out
+    whole, ways = [sq for item in along_ for sq in runs_[id(item)]], list(spirals(size))
+    if whole not in ways and whole[::-1] not in ways:
+        return ["openGrid: the Along answers, end to end in the order of their clues, are not one spiral over the whole grid"]
+    strips_ = strips_athwart(whole if whole in ways else whole[::-1], size)
+    if whole not in ways:
+        strips_.reverse()
+    took, cut = {}, {}
+    for item in athwart:
+        left, numbers = runs_[id(item)], strip_numbers(item)
+        for n in numbers:
+            k, many = max(((k, next((i for i, (a, b) in enumerate(zip(strip, left)) if a != b), min(len(strip), len(left))))
+                           for k, strip in enumerate(strips_)), key=lambda one: one[1])
+            if many < 2:
+                break
+            took[n], left = k, left[many:]
+        if left or any(n not in took for n in numbers):
+            out.append(f"openGrid: {item['label']} {item['solution']} does not go straight in from the edge across the spiral, once for each number")
+        cut[id(item)] = log2(comb(len(item["solution"]) - 1, len(numbers) - 1))
+    if out:
+        return out
+    order = [took[n] for n in sorted(took)]
+    if back := [n for n, (a, b) in enumerate(zip(order, order[1:]), 2) if b <= a]:
+        return [f"openGrid: number {back[0]} does not come after number {back[0] - 1} round the edge, the way the spiral goes"]
+    # what one line alone chooses, where the others stand: for each number any strip between its neighbours'
+    ends = [-1, *order, len(strips_)]
+    own = [cut[id(item)] + sum(log2(ends[n + 1] - ends[n - 1] - 1) for n in strip_numbers(item)) for item in athwart]
+    crossed = {sq for item in athwart for sq in runs_[id(item)]}
+    out = [f"openGrid: no Athwart answer crosses {item['solution']}, and the preamble does not say that it is unclued"
+           for k, item in enumerate(puzzle["offGrid"], 1) if any(item is one for one in along_) and not crossed & set(runs_[id(item)])
+           and not preamble_grants.allows(puzzle, preamble_grants.NO_DEFINITION, f"{k}-offgrid")]
+    return out + unproved([f"{item['label']} {item['solution']}" for item in athwart], [runs_[id(item)] for item in athwart],
+                          log2(2 * len(ways)) + log2(comb(len(strips_), len(order))) + sum(cut.values()), own,
+                          [runs_[id(item)] for item in along_])
+
+
 def shape_faults(puzzle):
     """What is wrong with a `pieces` page before it is solved: it prints its shapes, all of as many squares, and has lines
     with a number and lines with none."""
@@ -2037,6 +2153,8 @@ def crossed_faults(puzzle, letters):
         return piece_faults(puzzle, lines, letters)
     if way == "jigsaw":
         return jigsaw_faults(puzzle, lines, letters)
+    if way == "spiral":
+        return spiral_faults(puzzle, letters)
     numbered = any(start)
     names = [f"{item['label'] if numbered and 'label' in item else f'line {k}'} {item['solution']}" for k, item in enumerate(lines, 1)]
     listed = [tuple(map(int, item["path"].split()[0].split(",")))[::-1] for item in lines] if stated and all(item.get("path") for item in lines) else []
@@ -2399,7 +2517,7 @@ def faults(puzzle):
     # A page that says no way and prints no number leaves the start of each line to the solver too.
     bare, first = way is None and not any(name for row in names for name in row), begins(puzzle)
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
-    if way != "jigsaw" and not bare and (lost := list(dict.fromkeys(
+    if way not in ("jigsaw", "spiral") and not bare and (lost := list(dict.fromkeys(
             item.get("label") for (_, item), squares in zip(off_grid(puzzle), first)
             if len(squares) != 1 and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
             and (squares or item.get("label") in start)))):
@@ -2411,6 +2529,8 @@ def faults(puzzle):
         out += shape_faults(puzzle)
     if way == "jigsaw":
         out += jigsaw_page_faults(puzzle)
+    if way == "spiral":
+        out += spiral_page_faults(puzzle)
     if way == "centred" and not out:
         out += centred_page_faults(puzzle)
     told = way == "own" and any("way" in item for _, item in off_grid(puzzle))     # or no list says which of the two a line is

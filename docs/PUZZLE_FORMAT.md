@@ -746,6 +746,13 @@ as its list says and past no bar, as far as its first square in there, and goes 
 at a bar or the edge. Each solved line states its `path`, and only the knight's moves count as the fill's choice, which the crossings
 must outweigh.
 
+`{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
+that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
+code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go
+round the edge as the spiral does (`open_grid.strips_athwart`). Each solved line states its `path`; the fill's choice is the spiral,
+which strips have a number, and where an answer of two is cut. An Along answer that nothing crosses is one the preamble says is unclued
+(a `noDefinition` grant).
+
 Four more ways. `{"way": "mines"}` (Listener 3700): each line goes straight on by king's moves and turns only before a square
 the solve leaves empty, a mine; it ends at the grid's edge or before a mine; every other square is used twice or more, and
 each mine is met twice or more. Each solved line states its `path`. `{"way": "compass"}` (4217): the points of the compass
