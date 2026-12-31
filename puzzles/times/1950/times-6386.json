@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -289,10 +290,40 @@
     "enumeration": "7"
    },
    "solution": "LIKENED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Told falsehoods about Kenneth (7)' is LIED around KEN and nothing defines LIKENED",
-    "clue": "Told falsehoods about Kenneth.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Told falsehoods",
+       "at": 0,
+       "gives": "LIED",
+       "note": "lied means said things that were untrue"
+      },
+      {
+       "words": "Kenneth",
+       "at": 22,
+       "gives": "KEN",
+       "note": "Ken is the short form of this name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spread untrue stories concerning a man.",
+     "walkthrough": "'About' looks like 'concerning', but it places one piece round another. No word defines the answer, which means compared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -924,14 +955,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Strikes' attitudes after work",
+    "text": "Strikes attitudes after work",
     "enumeration": "7"
    },
    "solution": "OPPOSES",
-   "annotationWithheld": {
-    "why": "Clue as held 'Strikes attitudes after work (7)' is OP + POSES; no word defines OPPOSES",
-    "clue": "Strikes' attitudes after work",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 18,
+       "note": "after means following, so one piece comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "work",
+       "at": 24,
+       "gives": "OP",
+       "note": "op is short for opus, a musical work"
+      },
+      {
+       "words": "Strikes attitudes",
+       "at": 0,
+       "gives": "POSES",
+       "note": "poses means adopts a posture for show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody puts on airs once the working day is over.",
+     "walkthrough": "'Strikes' beside 'work' suggests an industrial dispute, but it belongs with 'attitudes'. No word defines the answer, which means resists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Strikes"
+    }
    }
   },
   {

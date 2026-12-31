@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -712,10 +713,41 @@
     "enumeration": "6"
    },
    "solution": "HERESY",
-   "annotationWithheld": {
-    "why": "Here's your opening (6): the wordplay is HERE'S plus Y (first letter of 'your'), but no word is left to define HERESY, and the clue is not an &lit for it",
-    "clue": "Here's your opening",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Here's",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 12,
+         "note": "an opening is a beginning, so only the starting letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is being offered a chance to begin.",
+     "walkthrough": "No word defines the answer, a belief contrary to orthodox doctrine; old Times clues sometimes gave wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -1147,10 +1179,39 @@
     "enumeration": "4"
    },
    "solution": "EVER",
-   "annotationWithheld": {
-    "why": "A let-off for the young hare (4): EVER is LEVERET with L, E, T let off, but no word is left to define EVER ('A' cannot mean it)",
-    "clue": "A let-off for the young hare",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 6,
+       "note": "off means removed, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young hare",
+       "at": 18,
+       "gives": "LEVERET",
+       "note": "a leveret is a hare in its first year"
+      },
+      {
+       "words": "let",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young animal escapes the punishment it was due.",
+     "walkthrough": "'Let-off' has to be split: the letters of its first half are taken away, though they do not sit side by side. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "let-off"
+    }
    }
   },
   {

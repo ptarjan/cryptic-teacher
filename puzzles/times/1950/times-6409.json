@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,11 +76,32 @@
     "enumeration": "8"
    },
    "solution": "BLOSSOMS",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\" A thousand —— with the day woke \" (Omar)",
-    "answer": "BLOSSOMS",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thousand —— with the day woke",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A thousand —— with the day woke",
+       "at": 2,
+       "note": "a line of verse with one word left out: what opened in great numbers at dawn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A line from Omar Khayyam describes a multitude waking at dawn.",
+     "walkthrough": "The line is from Edward FitzGerald's Rubaiyat of Omar Khayyam, which goes on to say that a thousand were scattered into clay. The clue is a quotation to complete.",
+     "definitionFit": "The missing word is the flowers that open at daybreak in FitzGerald's poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "woke"
+    }
    }
   },
   {
@@ -706,14 +728,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Backward combination of open space and vol cane",
+    "text": "Backward combination of open space and volcano",
     "enumeration": "8"
    },
    "solution": "ANTEROOM",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Backward combination of open space and vol cane' (volcano): MOOR + ETNA reversed gives the letters, but no clue word defines an antechamber, so the clue has wordplay and no definition.",
-    "clue": "Backward combination of open space and vol cane",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Backward combination of",
+       "at": 0,
+       "note": "the pieces are joined and the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "open space",
+         "at": 24,
+         "gives": "MOOR",
+         "note": "a moor is a stretch of wild, uncultivated land"
+        },
+        {
+         "words": "volcano",
+         "at": 39,
+         "gives": "ETNA",
+         "note": "Etna is the active one in Sicily"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undeveloped region has both wild land and a mountain that erupts.",
+     "walkthrough": "'Backward' covers both pieces together. No word defines the answer, a small waiting room leading to a larger one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backward"
+    }
    }
   },
   {

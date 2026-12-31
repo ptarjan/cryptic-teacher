@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,10 +76,33 @@
     "enumeration": "6"
    },
    "solution": "SADDEN",
-   "annotationWithheld": {
-    "why": "'Unhappy study' gives SAD + DEN, but no clue word defines the verb SADDEN; the wordplay takes up both words.",
-    "clue": "Unhappy study",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unhappy",
+       "at": 0,
+       "gives": "SAD",
+       "note": "sad means feeling sorrow"
+      },
+      {
+       "words": "study",
+       "at": 8,
+       "gives": "DEN",
+       "note": "a den is a private room for work or leisure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of academic work is a gloomy affair.",
+     "walkthrough": "'Study' is the room, not the activity. No word defines the answer, a verb meaning to make sorrowful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -1148,10 +1172,49 @@
     "enumeration": "6"
    },
    "solution": "ENDEAR",
-   "annotationWithheld": {
-    "why": "Clue 'A 9 before the end might make this' (6): the wordplay rearranges DEANERY (9-down) less its last letter, but no clue word defines ENDEAR.",
-    "clue": "A 9 before the end might make this",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make this",
+       "at": 19,
+       "note": "this says the letters could be made into something else, so they are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "before the end",
+         "at": 4,
+         "note": "stopping before the end leaves off the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "9",
+         "at": 2,
+         "gives": "DEANERY",
+         "note": "the number sends you to the answer at 9 down, a church official's house"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure placed ahead of the finish could produce the desired result.",
+     "walkthrough": "The 9 is a cross-reference to 9 down, not a figure. No word defines the answer, a verb meaning to make someone beloved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
    }
   },
   {
