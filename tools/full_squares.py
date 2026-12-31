@@ -551,6 +551,17 @@ def unchecked(puzzle):
     return set() if pair and all(len(h) == 2 and set(h) == pair for h in holds) else set(full)
 
 
+def _dots_unnumbered(counts, held, squares):
+    """Why the clashes of a page that numbers them by how far apart their two letters stand (preamble_grants.DOTTED_CLASHES)
+    are not as many as it says, numbered 1, 2, 3 ... each once, or None. That order proves every clash at once, however many
+    one answer has: wrong letters would have to make each number of the row, and none twice."""
+    if counts != {len(squares)} or any(len(held[c]) != 2 or any(len(part) != 1 for part in held[c].values()) for c in squares):
+        return f"the fill has {len(squares)} clashes, and the preamble says {' and '.join(map(str, sorted(counts)))}, each of two letters"
+    apart = sorted(abs(ord(a) - ord(b)) for a, b in (held[c].values() for c in squares))
+    return None if apart == list(range(1, len(squares) + 1)) else (
+        f"the clashing letters stand {', '.join(map(str, apart))} apart, and the preamble numbers the squares by that, each number once")
+
+
 def _unproved(counts, held, squares, by_light=None):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
     `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
@@ -713,6 +724,7 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
            else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
            else _unproved(set(), held, squares, lambda: None) if split
            else _one_or_two_unproved(puzzle, laid_in, held, squares) if not counts and ONE_OR_TWO.search(says)
+           else _dots_unnumbered(counts, held, squares) if preamble_grants.DOTTED_CLASHES.search(says)
            else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
                           if IGNORED.search(says) else None))
     if not why and NOT_UNCLUED.search(says) and (sure := sorted(

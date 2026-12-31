@@ -358,6 +358,8 @@ A square that takes more than one letter is listed in `fullSquares`, whoever mad
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is
 cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `puzzle_integrity`).
 
+- Clashes the preamble counts and numbers by how far apart their two letters stand (Listener 3808's dots) are proved by those
+  numbers, 1 to the count, each once.
 - The setter meant it ("Where letters clash, enter both"): `preambleGrants` holds a `fullSquares` item quoting the words, whose
   `count`, if the preamble says how many squares there are, the list matches. Where the preamble leaves it to the message its clues
   spell, the words are that message's (`messages`, Listener 3404: "FOURTEEN SQUARES MUST BE FILLED"). `[]` is a puzzle not solved yet whose preamble says

@@ -46,4 +46,14 @@ same("the empty squares are filed", filed(FIRST, "D//E/R", "/U/V/"),
 same("a disc with no blank is refused", filed(FIRST, "D//E/R", "O/U/V/E"),
      ([], "the preamble has blank squares in every row, and 2-across has none"))
 same("where the page does not say each row has one, it may be full", filed("some spaces are left blank", "D//E/R", "O/U/V/E")[1], None)
+# clashes numbered by how far apart their letters stand (Listener 3808): the count is granted, and each number comes once
+DOTS = ("A dot must be placed in the centre of 25 squares where letters clash, conceptually numbered by the separation in "
+        "alphabetical positions of the clashing letters.")
+same("dots at the clashes are a counted grant", preamble_grants.blank_clashes({"preamble": DOTS})["count"], 25)
+same("dots where nothing is numbered are none", preamble_grants.blank_clashes({"preamble": DOTS.split(",")[0] + "."}), None)
+HELD = {(0, 0): {"1-across": "A", "1-down": "B"}, (1, 0): {"1-across": "F", "2-down": "D"}, (2, 0): {"1-across": "E", "3-down": "H"}}
+same("separations of 1, 2 and 3 number three dots", full_squares._dots_unnumbered({3}, HELD, set(HELD)), None)
+same("a separation that comes twice is refused",
+     "stand 1, 2, 2 apart" in full_squares._dots_unnumbered({3}, {**HELD, (2, 0): {"1-across": "E", "3-down": "G"}}, set(HELD)), True)
+same("another number of clashes than the page says is refused", "has 3 clashes" in full_squares._dots_unnumbered({25}, HELD, set(HELD)), True)
 sys.exit(1 if fails else 0)
