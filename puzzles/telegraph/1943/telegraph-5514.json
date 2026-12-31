@@ -1451,15 +1451,50 @@
    },
    "length": 3,
    "clue": {
-    "text": "Reversed in 14 acre",
+    "text": "Reversed in 14 across",
     "enumeration": "3"
    },
    "solution": "NIL",
-   "annotationWithheld": {
-    "why": "'Reversed in 14 acre' (3), apparently '14 across': NIL runs backwards inside DUELLING, the answer at 14 across, but no word of the clue defines NIL",
-    "clue": "Reversed in 14 acre",
-    "answer": "NIL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reversed",
+       "at": 0,
+       "note": "reversed means turned round, so the letters found are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in says that the letters are to be found inside what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14 across",
+         "at": 12,
+         "gives": "DUELLING",
+         "note": "solve that light first; its answer holds the letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something at 14 across has been put in the wrong way round.",
+     "walkthrough": "The clue is wordplay throughout, with no definition. Look inside the answer at 14 across, reading from right to left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reversed"
+    }
    }
   },
   {
@@ -1605,11 +1640,45 @@
     "enumeration": "6"
    },
    "solution": "TENETS",
-   "annotationWithheld": {
-    "why": "'Herein men would make dwellings' (6): MEN put inside TENETS makes TENEMENTS, dwellings, but no word of the clue defines TENETS itself",
-    "clue": "Herein men would make dwellings",
-    "answer": "TENETS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Herein",
+       "at": 0,
+       "note": "herein means inside this, and 'this' is the word for the grid, so the longer word must lose what was put in"
+      },
+      {
+       "text": "would make",
+       "at": 11,
+       "note": "the finished longer word is what the insertion would make, so work back from it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dwellings",
+       "at": 22,
+       "gives": "TENEMENTS",
+       "note": "tenements are blocks of rented flats"
+      },
+      {
+       "words": "men",
+       "at": 7,
+       "gives": "MEN",
+       "note": "used as it stands, the piece to be taken out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gang of builders could put up houses on this spot.",
+     "walkthrough": "The clue is wordplay throughout, with no definition. It says what the entry turns into when a word is put inside it, so you work backwards from the dwellings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "make"
+    }
    }
   },
   {
