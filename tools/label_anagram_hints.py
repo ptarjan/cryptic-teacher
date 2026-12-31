@@ -8,13 +8,14 @@ the closing label its letters are the answer's, every one), so its whole hint is
 the label for indicator and `wordplayOnly`, and no model is asked for it. A clue is written only when its paper and
 year allow the flag (docs/STYLE_PROFILES.md 4.3), it carries an annotationWithheld that still stands, and the puzzle
 has hints. --skip-file names clues to leave, one "<puzzle>#<clue>" a line (text after a tab is ignored): an &lit is
-filed as one by the hint writer (tools/recheck_withheld.py marks it), never here. The finished puzzle is validated, and one the
-new hints would break is left as it was and named.
+filed as one by the hint writer (tools/recheck_withheld.py marks it), never here. The finished puzzle is validated: a clue
+an error names stays withheld, and a puzzle broken in any other way is left as it was and named.
 
 Without --write it only prints each clue, its fodder and its answer.
 """
 import argparse
 import copy
+import re
 import sys
 from pathlib import Path
 
@@ -56,22 +57,34 @@ def due(puzzle, skip=()):
             and style_profile.labelled_anagram(e) and style.allows_flag("wordplayOnly", e)]
 
 
+def errors_of(puzzle):
+    """Every ERROR the finished file gets: the validator's own and the per-field ratchet's (a missing `surface` or
+    `spelling` is only a warning until backlog_errors counts it)."""
+    _, errors, warnings = validate_annotations.validate_puzzle(puzzle, corpus=True)[:3]
+    return errors + validate_annotations.backlog_errors(puzzle["id"], warnings, style=style_profile.of(puzzle))
+
+
 def fill(puzzle, skip=()):
-    """(the ids written, None), or ([], why) with `puzzle` as it was when the validator finds an error the file did not have."""
+    """(the ids written, None), or ([], why) with `puzzle` as it was when the validator finds an error the file did not have.
+    A clue the check wants a field for that code cannot write (AESOP'S FABLES needs its `spelling`) is left withheld, for
+    the hint writer."""
     entries = due(puzzle, skip)
     if not entries:
         return [], None
-    had = set(validate_annotations.validate_puzzle(puzzle, corpus=True)[1])
+    had = set(errors_of(puzzle))
     before = copy.deepcopy(entries)
     for e in entries:
         del e[puzzle_io.WITHHELD]
         e["annotation"] = hint(e)
-    new = [m for m in validate_annotations.validate_puzzle(puzzle, corpus=True)[1] if m not in had]
+    new = [m for m in errors_of(puzzle) if m not in had]
     if new:
         for e, was in zip(entries, before):
             e.clear()
             e.update(was)
-        return [], "; ".join(new)
+        named = {t for m in new for t in re.findall(r"\b\d+[AD]\b", m.split(": ")[0])}
+        faulty = {f"{puzzle['id']}#{entry_id(e)}" for e in entries
+                  if f"{e['number']}{e['direction'][0].upper()}" in named}
+        return fill(puzzle, set(skip) | faulty) if faulty else ([], "; ".join(new))
     return [entry_id(e) for e in entries], None
 
 
