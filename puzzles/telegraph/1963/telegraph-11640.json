@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "16-across",
+    "was": "CORKAGE",
+    "now": "CORSAGE",
+    "date": "2026-12-31"
+   }
+  ],
   "reopened": {
    "11-across": "FATE"
   },
@@ -906,15 +914,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "It is intended to stop a in the middle",
+    "text": "It is intended to stop a sag in the middle",
     "enumeration": "7"
    },
-   "solution": "CORKAGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It is intended to stop a in the middle'. A word is missing after 'a', there is no scan to restore it, and CORKAGE is only a guess from the crossings.",
-    "clue": "It is intended to stop a in the middle",
-    "answer": "CORKAGE",
-    "recheck": "the page scan is now shown"
+   "solution": "CORSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is intended to stop a sag in the middle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the middle",
+       "at": 32,
+       "gives": "CORE",
+       "note": "the core of something is its centre"
+      },
+      {
+       "words": "sag",
+       "at": 25
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some support has been designed to prevent drooping at the centre.",
+     "walkthrough": "CORKAGE also fits the crossings, but only this word is built by the clue. The whole clue doubles as a description of a fitted garment.",
+     "definitionFit": "It is the close-fitting bodice of a dress, which holds in the figure around the waist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stop"
+    }
    }
   },
   {
@@ -1258,15 +1301,58 @@
    },
    "length": 4,
    "clue": {
-    "text": "Confused Ireland when lad it",
+    "text": "Confused Ireland when lad left it",
     "enumeration": "4"
    },
    "solution": "ERIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Confused Ireland when lad it'. A verb is missing between 'lad' and 'it' (probably 'left': IRELAND without LAD, rearranged). That word is the deletion indicator, and there is no scan to restore it.",
-    "clue": "Confused Ireland when lad it",
-    "answer": "ERIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Confused",
+       "at": 0,
+       "note": "confused means muddled, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 26,
+         "note": "left means went away, so some letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ireland",
+         "at": 9
+        },
+        {
+         "words": "lad",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bewildered country has seen a boy emigrate.",
+     "walkthrough": "'It' points back to the country just named, so that word supplies the letters and tells you what the pronoun means.",
+     "definitionFit": "The pronoun stands for the country in the clue, and this is that country's old poetic name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
