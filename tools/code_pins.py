@@ -690,6 +690,9 @@ STANDS = {
     # listener-861, 2026-12-31: a third way of `sums`, a clue the product of its answer's letter values, set on a puzzle by a person
     "c57f230459f13b12": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "70f5c28bb2ee22e6": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # listener-3451, 2026-12-31: a line may take part of a full square on a page that counts squares (`partSquares`); no other page has it
+    "2d87876a13d62892": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "63b71d956a31bae2": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

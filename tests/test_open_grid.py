@@ -976,6 +976,26 @@ def test_lines_that_start_at_printed_marks_pay_for_which_mark_alone():
     assert any("which prints no '*' of its own" in why for why in open_grid.faults(p))
 
 
+def test_a_line_takes_part_of_a_full_square_where_the_clues_count_squares():
+    """Listener 3451: HOLY WAR and RAWHEAD cross at HOLYHEAD, "for the number of squares given in parentheses"."""
+    words = "Dots should be placed in squares which are required to contain more than one letter"
+
+    def page(across=("HOLYWAR", "4"), down=("RAWHEAD", "4"), said=f"They run for the number of squares given in parentheses. {words}."):
+        lines = [{"label": "1", "clue": {"text": "x", "enumeration": across[1]}, "solution": across[0]},
+                 {"label": "2", "clue": {"text": "y", "enumeration": down[1]}, "solution": down[0]}]
+        return {"preamble": said, "openGrid": {"way": "cardinal", "partSquares": words}, "dimensions": {"cols": 5, "rows": 5},
+                "squareLabels": [["1" if (x, y) == (0, 3) else "2" if (x, y) == (0, 0) else "" for x in range(5)] for y in range(5)],
+                "offGrid": lines, "entries": []}
+    letters = {(0, 3): "HOLYHEAD", (1, 3): "W", (2, 3): "A", (3, 3): "R", (0, 0): "R", (0, 1): "A", (0, 2): "W"}
+    assert open_grid.part_faults(page(), letters) == [] == open_grid.laid_faults(page(), letters)
+    assert "over 7 squares" in open_grid.part_faults(page(across=("HOLYWAR", "7")), letters)[0]
+    assert "not every letter of which a line takes" in open_grid.part_faults(page(), {**letters, (0, 3): "HOLYHEADS"})[0]
+    assert "holds WAX by one line, which may be cut another way" in open_grid.part_faults(page(across=("HOLYWAXAR", "4")), {**letters, (1, 3): "WAX"})[0]
+    assert open_grid.cuts({(1, 0): "E"}, [(0, 0), (1, 0), (2, 0)], "CARMEN") == 1 < open_grid.cuts({(2, 0): "N"}, [(0, 0), (1, 0), (2, 0)], "CARMEN")
+    assert "counts squares" in open_grid.part_faults(page(said=words), letters)[0]
+    assert "no count" in open_grid.part_faults(page(across=("HOLYWAR", None)), letters)[0]
+
+
 def test_lists_entered_by_methods_of_their_own_are_priced_apart():
     p = starred(*COLUMNS)
     p["offGrid"][8]["heading"] = "Set B"

@@ -621,7 +621,10 @@ on the lines as `label` and say nothing of where they start; a number or letter 
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
 the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
 reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore some clues for filling the grid, and does not say which, `"ignored": 1` is its count
-(Listener 4137, and 3969's "two answers will be left over"): a solved list has just so many answers that do not read in the grid. `"starred":
+(Listener 4137, and 3969's "two answers will be left over"): a solved list has just so many answers that do not read in the grid. `"partSquares":
+"Dots should be placed in squares which are required to contain more than one letter"` (Listener 3451, `cardinal`, whose clues count squares)
+has each line take some of the letters of a full square, in a row, and leave the rest: HOLY WAR and RAWHEAD meet at HOLYHEAD. Each line then reads
+over just as many squares as its clue counts, and each letter of a full square is one that some line takes (`open_grid.part_faults`). `"starred":
 {"heading": "Thematic clues: Set 1", "mark": "*", "words": "Asterisks indicate the starting points for the Set 1 answers"}` beside `heading`
 (Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
 not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart

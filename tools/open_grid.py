@@ -2164,11 +2164,85 @@ def in_order(puzzle, letters=None):
     return out, None
 
 
+#: The words of a page that counts squares, some of several letters, of which a line may take some and leave the rest (Listener 3451).
+SQUARES_COUNTED = re.compile(r"\bfor\s+the\s+number\s+of\s+squares\s+given\s+in\s+(?:parentheses|brackets)\b", re.I)
+#: The count of a line whose clue prints its words beside it: "(4,2 words)", four squares.
+WORDS_BESIDE = re.compile(r"\((\d+),\s*\d+\s+words\)")
+
+
+def takes_parts(puzzle):
+    """The words by which a line of this page takes only some of the letters of a full square (`partSquares` of `openGrid`), or None."""
+    said = puzzle.get("openGrid")
+    return said.get("partSquares") if isinstance(said, dict) else None
+
+
+def pieces_taken(letters, run, answer):
+    """How `answer` reads along just the squares `run`, each time as [(square, from, to)], the letters it takes of each: the one
+    of a square of one letter, and one or more in a row of a square of several."""
+    if not run or len(answer) < len(run):
+        return [[]] if not run and not answer else []
+    held = letters.get(run[0], "")
+    return [[(run[0], a, b), *more] for a in range(len(held)) for b in range(a + 1, len(held) + 1) if answer.startswith(held[a:b])
+            for more in pieces_taken(letters, run[1:], answer[b - a:])]
+
+
+def cuts(known, run, answer):
+    """How many ways there are to cut `answer` over the squares `run`, one or more letters in each, where only the `known` are told."""
+    if not run or not answer:
+        return int(not run and not answer)
+    pieces = {answer[:k] for k in range(1, len(answer) + 1)}
+    if run[0] in known:
+        pieces = {piece for piece in pieces if piece in known[run[0]]}
+    return sum(cuts(known, run[1:], answer[len(piece):]) for piece in pieces)
+
+
+def part_faults(puzzle, letters):
+    """What is wrong with the solved lines of a `cardinal` page whose lines take parts of its full squares (takes_parts): its
+    preamble counts squares and says those words; each line reads from its number over just as many squares as its clue
+    counts; and every letter of a full square is one some line takes. Two lines run
+    through each full square; or one does, whose count and crossings leave no other way to cut it (cuts)."""
+    words, size, start = takes_parts(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
+    said = puzzle.get("preamble") or ""
+    if way_of(puzzle) != "cardinal" or words not in said or not SQUARES_COUNTED.search(said):
+        return ["openGrid: `partSquares` is of a `cardinal` page whose preamble says those words and counts squares"]
+    out, taken, laid, alone = [], {}, [], []
+    for item, _ in headings(puzzle):
+        if item.get("noAnswer") or not (answer := item.get("solution")):
+            continue
+        beside = WORDS_BESIDE.search(item["clue"].get("text") or "")
+        count = str(item["clue"].get("enumeration") or (beside[1] if beside else ""))
+        if not count.isdigit():
+            out.append(f"openGrid: {item['label']} {answer}: no count of its squares")
+            continue
+        found = [way for ray in rays("cardinal", start[item["label"]][0], size, stops(puzzle)) if len(ray) >= int(count)
+                 for way in pieces_taken(letters, ray[:int(count)], answer)]
+        if not found:
+            out.append(f"openGrid: {item['label']}: {answer} does not read from its number over {count} squares")
+        else:       # a line that reads two ways shows only the squares of both
+            sure = set.intersection(*({sq for sq, _, _ in way} for way in found))
+            laid.append(sure)
+            alone += [([sq for sq, _, _ in way], answer) for way in found[:1]]
+            for sq, k in {(sq, k) for way in found for sq, a, b in way if sq in sure for k in range(a, b)}:
+                taken.setdefault(sq, set()).add(k)
+    if out:
+        return out
+    through = Counter(sq for run in laid for sq in run)
+    for (x, y), part in sorted(letters.items()):
+        if len(part) > 1 and len(taken.get((x, y), ())) < len(part):
+            out.append(f"openGrid: the square {x},{y} holds {part}, not every letter of which a line takes")
+        elif len(part) > 1 and through[x, y] < 2 and any(
+                cuts({sq: part for sq, part in letters.items() if through[sq] > 1}, run, answer) != 1 for run, answer in alone if (x, y) in run):
+            out.append(f"openGrid: the square {x},{y} holds {part} by one line, which may be cut another way over its squares")
+    return out
+
+
 def laid_faults(puzzle, letters):
     """What is wrong with the solved lines of a LINED page over the grid's `letters` {square: what it holds}. Each reads from
     its number, square by square; on a `heading` page two that run one way share no square, as each stops where the next
     begins; and a square of several letters is on some line, which is what shows it. A `free` line states its `path`, which
     is held to its crossings (unproved), those of a page whose paper printed the solution but for the paths excepted."""
+    if takes_parts(puzzle):
+        return part_faults(puzzle, letters)
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
     out, by_name, loose, laid, sure = [], {}, [], [], []
     for item, at in headings(puzzle):
