@@ -48,6 +48,9 @@ JOBS_ROOT = (ROOT if os.environ.get("CT_DOWNLOADS") or not local_config.get("job
 #: desktop, where the local config's media_root is not the share's mount but CT_DOWNLOADS is):
 #: each Gale paper's pages, <paper>/ and <paper>/Fetched/ (tools/gale_fetch.py, tools/gale_listener.py).
 GALE_CROSSWORDS = ROOT.parent / "Gale crosswords"
+#: Where the Gale jobs' own small state is written and read back (the checklist page, the Mephisto docs.json):
+#: the local disk where jobs_root is set, so a job run every minute leaves the media drive alone.
+GALE_STATE = GALE_CROSSWORDS if JOBS_ROOT == ROOT or local_config.get("mac_host") else JOBS_ROOT / "gale"
 #: The Gale docId in a puzzle's source.url: "docId=GALE%7CCS52504471" (a Times page) or ".../apps/doc/FQ4202731560/INDA"
 #: (the other archives' permalink); the page is GALE_<docId>.pdf in its paper's Fetched folder.
 GALE_DOC_ID = re.compile(r"(?:docId=GALE(?:%7C|\|)|/apps/doc/)([A-Z]{2}(?:[A-Z]{4})?\d{8,12})", re.IGNORECASE)

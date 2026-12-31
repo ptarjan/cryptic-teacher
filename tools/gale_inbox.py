@@ -62,6 +62,8 @@ HOST = os.environ.get("GALE_INBOX_HOST") or local_config.get("mac_host")
 #: media disk (the local config's media_root).
 GALE_ROOT = local_config.path("media_root") + "/Gale crosswords"
 CHECKLIST_NAME = "Checklist.html"
+#: Where the progress page and the Mephisto docs are published: GALE_ROOT, or the local disk (downloads.GALE_STATE).
+STATE_ROOT = GALE_ROOT if HOST or downloads.GALE_STATE == downloads.GALE_CROSSWORDS else str(downloads.GALE_STATE)
 
 
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-o", "HostKeyAlias=localhost",
@@ -813,6 +815,22 @@ def put(path, data):
     os.replace(tmp, path)
 
 
+def local_state(path):
+    """Whether `path` is in the state folder on the local disk."""
+    return STATE_ROOT != GALE_ROOT and str(path).startswith(STATE_ROOT)
+
+
+def unchanged(last, sha, dest):
+    """Whether `dest` already has what `sha` names, per the record `last` (a local destination must also exist: one
+    just moved off the drive has a record and no file)."""
+    return last.get("sha") == sha and (not local_state(dest) or os.path.exists(dest))
+
+
+def away_for(dest):
+    """Whether `dest` is on the media disk and that is not there."""
+    return not local_state(dest) and downloads.disk_missing()
+
+
 #: {"sha": the page as last copied to the Mac, its "Updated" stamp left out;
 #: "at": when}. The Mac folder is on the spinning Media disk (Paul
 #: 2026-10-14: "I don't want anything regularly scanning the spinning disk"),
@@ -824,21 +842,21 @@ PUBLISH_EVERY = 3600
 STAMP = re.compile(rb"Updated [A-Z][a-z]{2} \d{2} [A-Z][a-z]{2} \d{2}:\d{2}")
 
 
-def publish(path=CHECKLIST, host_inbox=GALE_ROOT, out=sys.stdout, now=None):
+def publish(path=CHECKLIST, host_inbox=STATE_ROOT, out=sys.stdout, now=None):
     """Copy the progress page into the Mac folder under its own name,
     replaced whole (written aside, then renamed), when it changed since the
     last copy and PUBLISH_EVERY has passed. A slow or absent disk is the
     next tick's retry, never the tick's failure. Returns whether it copied."""
     now = time.time() if now is None else now
-    if downloads.disk_missing():    # no write attempt at all while the media disk is away
-        return False
     data = path.read_bytes()
     sha = hashlib.sha1(STAMP.sub(b"", data)).hexdigest()
     try:
         last = json.loads(PUBLISHED.read_text())
     except (FileNotFoundError, ValueError):
         last = {}
-    if last.get("sha") == sha or now - last.get("at", 0) < PUBLISH_EVERY:
+    if unchanged(last, sha, f"{host_inbox}/{path.name}") or now - last.get("at", 0) < PUBLISH_EVERY:
+        return False
+    if away_for(host_inbox):    # asked only with something to write: the question itself reads the drive
         return False
     try:
         put(f"{host_inbox}/{path.name}", data)
@@ -853,7 +871,7 @@ def publish(path=CHECKLIST, host_inbox=GALE_ROOT, out=sys.stdout, now=None):
 #: The Mephisto index export (gale_docs.MEPHISTO_EXPORT) as copied to the Mac:
 #: Media/Gale crosswords/Mephisto/docs.json, replaced whole (written aside, then
 #: renamed) when it changed, at most every MEPHISTO_PUBLISH_EVERY (spinning disk).
-MEPHISTO_DOCS = f"{GALE_ROOT}/Mephisto/docs.json"
+MEPHISTO_DOCS = f"{STATE_ROOT}/Mephisto/docs.json"
 MEPHISTO_PUBLISHED = HOME / "mephisto_docs.published.json"
 MEPHISTO_PUBLISH_EVERY = 900
 
@@ -863,8 +881,6 @@ def publish_mephisto(out=sys.stdout, now=None, force=False):
     last copy. Rebuilds the export from the index first when the index is
     newer than it (a missed write). Returns whether it copied."""
     now = time.time() if now is None else now
-    if downloads.disk_missing():    # the Mac's media disk is away: no write attempt
-        return False
     src = gale_docs.MEPHISTO_EXPORT
     if not src.exists() or gale_docs.CACHE.stat().st_mtime > src.stat().st_mtime + 3600:
         gale_docs.export_mephisto()
@@ -874,7 +890,9 @@ def publish_mephisto(out=sys.stdout, now=None, force=False):
         last = json.loads(MEPHISTO_PUBLISHED.read_text())
     except (FileNotFoundError, ValueError):
         last = {}
-    if last.get("sha") == sha or (not force and now - last.get("at", 0) < MEPHISTO_PUBLISH_EVERY):
+    if unchanged(last, sha, MEPHISTO_DOCS) or (not force and now - last.get("at", 0) < MEPHISTO_PUBLISH_EVERY):
+        return False
+    if away_for(MEPHISTO_DOCS):
         return False
     try:
         put(MEPHISTO_DOCS, data)
@@ -1362,7 +1380,7 @@ def _sync_locked(out, force):
             CHECKLIST.write_text(checklist())
             json_merge.write_atomic(PAGE_INPUTS, json.dumps(made_of), sync=False)
         if publish(out=out):
-            print(f"progress page published to {GALE_ROOT}/{CHECKLIST_NAME}", file=out)
+            print(f"progress page published to {STATE_ROOT}/{CHECKLIST_NAME}", file=out)
 
 
 def main(argv=None):

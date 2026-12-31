@@ -50,7 +50,7 @@ NUMBER_FIX = 3
 #: The Gale list of titles, beside the saved pages (downloads.GALE_CROSSWORDS, which the live units set through
 #: CT_DOWNLOADS): gale_inbox.MEPHISTO_DOCS follows local.json's media_root, unset on the queue's machine, so the live
 #: units read an empty list (0 titles, no anchors) and refused every page before 1995 whatever the offset runs said.
-DOCS_PATH = downloads.GALE_CROSSWORDS / "Mephisto" / "docs.json"
+DOCS_PATH = downloads.GALE_STATE / "Mephisto" / "docs.json"
 #: Bumped when only the lists' foot changes: the pages read with their first Down clues blank are read again.
 TAIL_FIX = 1
 #: Bumped when only the lists' bare numbers and missing headings change (bare_mended): the pages refused "no clue
