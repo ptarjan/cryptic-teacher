@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "38 entries, 66 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "20-down",
+    "was": "PROBE",
+    "now": "PRONE",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-down": {
     "answer": "GRUEL",
@@ -134,6 +142,16 @@
     "answer": "DODGED",
     "sure": 93,
     "flag": false
+   },
+   "14-down": {
+    "answer": "BRICKFIELD",
+    "sure": 97,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "PRONE",
+    "sure": 93,
+    "flag": false
    }
   }
  },
@@ -195,10 +213,9 @@
    },
    "solution": "WINDY",
    "annotationWithheld": {
-    "why": "Held clue 'Not very but starting win (5)' is cut short: WINDY (nervous) begins with WIN, but words are missing after 'very' (perhaps 'brave') and there is no scan to read them from.",
+    "why": "Scan reads 'Not very calm, but starting to win (5)'. WINDY is not very calm and starts with WIN, but no word of the clue gives the closing D and Y, so the wordplay does not build the answer.",
     "clue": "Not very but starting win",
-    "answer": "WINDY",
-    "recheck": "the page scan is now shown"
+    "answer": "WINDY"
    }
   },
   {
@@ -794,15 +811,37 @@
    },
    "length": 10,
    "clue": {
-    "text": "Here the their jobs while fired",
+    "text": "Here the workers continue their jobs while their products are fired",
     "enumeration": "10"
    },
    "solution": "BRICKFIELD",
-   "annotationWithheld": {
-    "why": "Held clue 'Here the their jobs while fired (10)' is garbled: 'the their' has lost at least a verb, so the workers' part of the BRICKFIELD joke cannot be read, and there is no scan.",
-    "clue": "Here the their jobs while fired",
-    "answer": "BRICKFIELD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here the workers continue their jobs while their products are fired",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Here the workers continue their jobs while their products are fired",
+       "at": 0,
+       "note": "'fired' suggests dismissal, but these products are baked hard in a kiln, at the place where the clay is dug"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At this odd workplace the goods get the sack and the staff stay on.",
+     "walkthrough": "'Fired' beside 'workers' and 'jobs' suggests the sack; it is the word for baking clay in a kiln.",
+     "definitionFit": "It is a yard where clay is dug, shaped into building blocks and baked in kilns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fired"
+    }
    }
   },
   {
@@ -1127,15 +1166,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "A narrow of water",
+    "text": "In a position to be counted out",
     "enumeration": "5"
    },
-   "solution": "PROBE",
-   "annotationWithheld": {
-    "why": "Held clue 'A narrow of water (5)' is garbled: it looks like the clue of 13 down with a word lost, there is no scan, and nothing in it gives a parse for any word fitting P?O?E.",
-    "clue": "A narrow of water",
-    "answer": "PROBE",
-    "recheck": "the page scan is now shown"
+   "solution": "PRONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a position to be counted out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a position to be counted out",
+       "at": 0,
+       "note": "think of the boxing ring, where the referee counts to ten over a fighter; the clue wants how that fighter is lying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is likely to be left out of the reckoning.",
+     "walkthrough": "'Position' looks like circumstances, but it is bodily posture: a boxer who is flat on the canvas while the referee counts.",
+     "definitionFit": "A boxer lying flat, face down on the canvas, is the one the referee counts out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "position"
+    }
    }
   },
   {
