@@ -8670,6 +8670,13 @@ def story_typed(folder, stem):
     return m[1]
 
 
+def lone_numbers(rows, numbers):
+    """The `numbers` ({(y, x): number}) printed at no light's first square in the grid `rows`: each a light of that one square."""
+    import reconstruct_grid as rg
+    first = {cells[0] for cells in rg.light_cells(rows).values()}
+    return {n for cell, n in numbers.items() if cell not in first}
+
+
 def running_puzzle(fgl, reading, rows, numbers, lines, named=None, ends=()):
     """(the unsolved puzzle, None) of a page whose clues are running text alone, `lines` its paragraphs: every light's clue
     is somewhere in them. Where the page numbers its squares its own way (`numbers`, {(y, x): number}), a light at no number
@@ -9845,7 +9852,8 @@ def main(argv=None):
         apart = [story for d in dirs if (story := story_typed(d, stem))]
         head = None
         if apart and "setting" in (forms_of.get(pid) or {}):
-            if len(apart) != len(dirs) or any(map(typed_forms.cited, apart)):
+            # lettered cites are the other forms' to hold, but for a page with a light of one square, whose number they have no light at
+            if len(apart) != len(dirs) or any(map(typed_forms.cited, apart)) and not (grids and any(lone_numbers(grids[0], v) for v in numbers)):
                 return None
             said = {n: t for n, d in pages[pid].items() if (t := note_of(d / f"{stem}.note.txt").get("preamble"))}
             head, texts = preamble_of(None, said)[0] or "", apart

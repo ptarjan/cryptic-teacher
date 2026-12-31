@@ -58,8 +58,9 @@ def read(texts, grids, numbers, over=(), head=None):
         return None
     preamble, story = split(texts[0]) if head is None else (head, texts[0])
     rows, at = grids[0], numbers[0]
-    starts = collections.defaultdict(dict)
+    starts, through = collections.defaultdict(dict), set()
     for (_, way), cells in rg.light_cells(rows).items():
+        through.update((at[cell], way) for cell in cells if cell in at)
         if cells[0] in at:
             starts[at[cells[0]]][way] = len(cells)
     lights = {(n, way) for n, ways in starts.items() for way in ways}
@@ -90,7 +91,8 @@ def read(texts, grids, numbers, over=(), head=None):
             continue
         size, have = 0, [None]
         for n, way, back in chain:
-            if not way and n in at.values() and n not in starts:  # a number no light starts at is a light of its one square
+            # a number no light starts at is a light of its one square, "34D" where only an across light runs through it
+            if n in at.values() and n not in starts and (n, way) not in through:
                 lone.add(n)
                 size += 1
                 continue

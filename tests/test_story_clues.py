@@ -37,6 +37,17 @@ def test_a_bare_number_two_lights_start_at_is_held():
     assert "two lights at 1" in read(STORY.replace("1A", "1"))[1]
 
 
+def test_a_light_of_one_square_may_be_cited_with_its_way():
+    """The Listener No 276: 34 stands inside an across light, a bar above it and one below, and the verse cites 34D."""
+    at = {**{cell: n + (n > 3) for cell, n in AT.items()}, (0, 3): 4}  # 4 is inside 1 across, over a block
+    def with_lone(cite):
+        text = STORY.replace("4B", "5B").replace("of 5 (5)", "of 6 (5)") + f" O {cite}!"
+        return story_clues.read([text] * 2, [ROWS] * 2, [at] * 2)
+    assert with_lone("4D")[1] is None and with_lone("4")[1] is None, with_lone("4D")
+    assert "no light at 4" in with_lone("4A")[1]
+    assert "(1 squares)" in with_lone("4D (2)")[1]
+
+
 def test_a_count_that_is_not_the_lights_is_held():
     assert "cites do not fit" in read(STORY.replace("2 (5)", "2 (4)"))[1]
 

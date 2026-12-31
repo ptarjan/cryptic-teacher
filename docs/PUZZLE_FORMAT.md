@@ -1708,7 +1708,7 @@ tree.
   list. Each clue is its light's own, as ever; their order is `clueGroups`', or by number where there is none. A text
   that does not say where one clue ends and the next begins is a `looseClues` puzzle whose lines are all `noAnswer`, a
   line a paragraph, and every light `"lines": []` (Listeners 1196, 1114). A light at no printed number is `unnumbered`
-  there, and a printed number no light starts at is one of the `oneSquareLights`. A light the text only ever cites "B",
+  there, and a printed number no light starts at is one of the `oneSquareLights`, cited bare or with its way ("34D", Listener 276). A light the text only ever cites "B",
   "U" or "rev" is entered that way, its squares in `cells` (`tools/story_clues.py`, Listeners 761, 1286). The app sets the clues so, each still a tap of its own.
 - `dotted` is a dotted line the paper prints to divide the grid's areas, in the
   form of `bars` (a string per row; `r`, `b`, `+`, `.`). It is drawn and nothing
