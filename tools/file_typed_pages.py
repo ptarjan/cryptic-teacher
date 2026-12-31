@@ -123,6 +123,7 @@ import collections
 import contextlib
 import copy
 import datetime
+import difflib
 import filecmp
 import functools
 import itertools
@@ -331,6 +332,45 @@ def looked_whole(light, looks, typings):
     alike = lambda v: v[1] == seen[0][1] and same_words(v[0], seen[0][0])
     return (len(seen) > 1 and bool(seen[0][1] or not counted) and all(map(alike, seen))
             and all(alike(v) for t in typings if whole(v := t.get(light))))
+
+
+def slip_of(typed, looked):
+    """The word of `looked` that `typed` has a slip of, or None: the two texts are the same words but for one, which in `typed`
+    is a word no list knows (ocr_clues.suspect) and in `looked` is not, or is that word typed letter by letter."""
+    import ocr_clues
+    from puzzle_io import clue_words
+    a, b = ([w for w in map(clue_words, text.split()) if w] for text in (typed, looked))
+    odd = lambda text: {clue_words(w) for token, _ in ocr_clues.suspect(text) for w in token.split()}
+    apart = [op for op in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op[0] != "equal"]
+    if not apart:
+        return None
+    (_, i, _, k, _), (_, _, j, _, m) = apart[0], apart[-1]
+    was, now = a[i:j], b[k:m]
+    letters = "".join(was) == "".join(now) and sum(len(w) == 1 for w in was) >= ocr_clues.SPACED_WORD
+    slip = len(was) == len(now) == 1 and was[0] in odd(typed) and not ocr_clues.is_word(was[0])
+    return " ".join(now) if (letters or slip) and not set(now) & odd(looked) else None
+
+
+def looked_over_slips(looks, typings):
+    """{light: (text, count, why)}, as weigh() has them: the clues that two closer looks or more, by two different readers
+    (MODELS), read whole and alike to the letter, count too, no other look otherwise, where every typing (`typings`,
+    [{light: (text, count)}]) says the same or has a slip of one word (slip_of), and one has. A known word for another, or
+    another count, is a difference and no slip."""
+    import quotes
+    whole = lambda v: v and v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")
+    reader = lambda name: next((m for m in MODELS if name.lower().startswith(m)), name)
+    out = {}
+    for light in sorted({k for look in looks.values() for k in look}):
+        seen = {n: v for n, look in looks.items() if whole(v := look.get(light))}
+        said = [v for t in typings if whole(v := t.get(light))]
+        if len({reader(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
+            continue
+        text, count = next(iter(seen.values()))
+        slips = [slip_of(t, text) for t, n in said if n == count and not same_words(t, text)]
+        if slips and all(slips) and all(n == count for _, n in said):
+            why = f"{len(seen)} closer looks ({', '.join(sorted(seen))}) read {slips[0]!r} alike, where the typing has a slip that is no word"
+            out[light] = quotes.straight(text), count, why
+    return out
 
 
 def uncut(folders, looks, stem, into):
@@ -8464,6 +8504,8 @@ def main(argv=None):
                 source_rows.see_print(pid, light, text, f"a reader and a closer look at the clue typed it alike ({why})")
                 witnessed.setdefault(pid, {})[text] = why
         read_by[pid], look_by[pid] = readings, looks
+        if not misprinted:  # where the paper misprints on purpose, the odd word may be the print's
+            weighed_of[pid] = {**looked_over_slips(looks, [*readings.values()]), **weighed_of.get(pid, {})}
         for light, (text, _, why) in weighed_of.get(pid, {}).items():
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
@@ -8475,7 +8517,7 @@ def main(argv=None):
         for light, (text, count, why) in weighed_of.get(pid, {}).items():
             row.setdefault("weighed", {})[light] = why
             if not lines and (light not in clues or clues[light][1] != count or not same_words(clues[light][0], text)):
-                row["result"] = f"held: {light} settled otherwise than its .settled line"
+                row["result"] = f"held: {light} settled otherwise than its closer looks"
                 return None
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
@@ -9794,7 +9836,7 @@ def main(argv=None):
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
     saved_files = saved_scans.Scans()
     shaped, misprints = {}, {}  # {pid: `blank` of a settled shape}, {pid: {light: its printed_count_wrong row}}
-    weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh()
+    weighed_of = {}  # {pid: {light: (text, count, why)}}, weigh(), looked_over_slips()
     witnessed = {}  # {pid: {clue text: why a guard refuses it unseen}}
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
