@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -66,7 +67,6 @@
      "definitionFit": "Hamlet's famous reply to Polonius is a thrice-repeated noun, and puzzles are built from those same units of language."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -84,10 +84,56 @@
     "enumeration": "13"
    },
    "solution": "CHOREOGRAPHIC",
-   "annotationWithheld": {
-    "why": "A dull task to be done, before sorting the crop, Haig: wordplay CHORE + anagram of CROP HAIG gives the answer, but no clue word defines it as held",
-    "clue": "A dull task to be done, before sorting the crop, Haig",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 24,
+       "note": "before fixes the order, one piece standing ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dull task to be done",
+       "at": 0,
+       "gives": "CHORE",
+       "note": "a chore is a tedious job that has to be done"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sorting",
+         "at": 31,
+         "note": "to sort things is to put them in a different order, here the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the crop",
+         "at": 39,
+         "gives": "CROP",
+         "note": "the word crop is used as it is written"
+        },
+        {
+         "words": "Haig",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Haig is told of tedious work ahead of grading the harvest.",
+     "walkthrough": "Haig is the British commander of the First World War, here only for the letters of his name. The clue gives no definition; the word built relates to arranging dances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Haig"
+    }
    }
   },
   {
@@ -125,7 +171,6 @@
      "definitionFit": "Captain Cuttle is a Dickens character, and a cuttle is a cephalopod living beneath the sea."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "submarine"
@@ -176,7 +221,6 @@
      "definitionFit": "Otho was a Roman emperor in AD 69, a man and so fairly 'he'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -216,7 +260,6 @@
      "definitionFit": "To go into a room, especially another's, you usually knock on the door beforehand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "knock"
     }
@@ -257,7 +300,6 @@
      "definitionFit": "Shakespeare's line names the mountain range where Antony survived on strange flesh during a hard retreat."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -297,7 +339,6 @@
      "definitionFit": "Shakespeare's Nym names this as the only dog, a proverbial name for a firm grip."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -343,7 +384,6 @@
      "definitionFit": "A Victorian street worker who swept muddy road junctions clear for walkers, unlike Shakespeare's chimney-sweepers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -383,7 +423,6 @@
      "definitionFit": "A pawl-and-toothed-wheel mechanism lets motion go one way, the pawl engaging the wheel's teeth."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "engagement"
@@ -403,10 +442,33 @@
     "enumeration": "6"
    },
    "solution": "APOLLO",
-   "annotationWithheld": {
-    "why": "An election leads to nothing: A + POLL + O gives the answer, but no clue word defines it as held",
-    "clue": "An election leads to nothing",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An election",
+       "at": 0,
+       "gives": "APOLL",
+       "note": "an election is a poll, and the article 'a' comes with it"
+      },
+      {
+       "words": "leads to nothing",
+       "at": 12,
+       "gives": "O",
+       "note": "'leads to' only joins on what comes next: nothing, or zero, written as the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A national vote changes nothing at all.",
+     "walkthrough": "The clue gives no definition. The name built is the Greek god of music and the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leads"
+    }
    }
   },
   {
@@ -452,7 +514,6 @@
      "definitionFit": "Sandra is a woman's name, so a 'she'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -492,7 +553,6 @@
      "definitionFit": "British barristers promoted to senior counsel wear a silk gown, so the promotion is called taking silk."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "counsel"
@@ -530,7 +590,6 @@
      "definitionFit": "Groats, hulled oats, make porridge, so one is not all of it; the groat was also an old English fourpenny coin."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -548,10 +607,32 @@
     "enumeration": "4"
    },
    "solution": "EFTS",
-   "annotationWithheld": {
-    "why": "May be seen in the right and the left sides: the answer is hidden in 'left sides', but no clue word defines it as held",
-    "clue": "May be seen in the right and the left sides",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "May be seen in",
+       "at": 0,
+       "note": "what may be seen in a phrase is visible there, so read a run of letters straight out of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the right and the left sides",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is visible on both sides of a scene or of politics.",
+     "walkthrough": "The clue gives no definition, and the search crosses a gap between words. The word found is an old name for newts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sides"
+    }
    }
   },
   {
@@ -596,7 +677,6 @@
      "definitionFit": "Merle is a woman's name, so a female."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -644,7 +724,6 @@
      "definitionFit": "Dover is a place, a port town in Kent, so an answer to a question of location."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -690,7 +769,6 @@
      "definitionFit": "A child of a parent's first cousin is a family relation whose ordinal name does not imply a first of the same kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -709,10 +787,64 @@
     "enumeration": "6"
    },
    "solution": "OLDHAM",
-   "annotationWithheld": {
-    "why": "Confusion of half of 6 next 'morning: anagram of HOLD (half of HOLDFAST) + AM gives the answer, but no clue word defines it as held",
-    "clue": "Confusion of half of 6 next 'morning",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "next",
+       "at": 23,
+       "note": "next means adjoining, so another piece is placed alongside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Confusion of",
+         "at": 0,
+         "note": "confusion is disorder, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half of",
+           "at": 13,
+           "note": "half of a word is the first four letters of its eight"
+          }
+         ],
+         "parts": [
+          {
+           "words": "6",
+           "at": 21,
+           "gives": "HOLDFAST",
+           "note": "the number sends you to the answer at that light in this grid"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "morning",
+       "at": 29,
+       "gives": "AM",
+       "note": "am is the abbreviation for the hours of the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of a party of six are bewildered the following day.",
+     "walkthrough": "'6' is not a quantity but a pointer to another light in the grid. The clue gives no definition; the name built is a mill town near Manchester."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -752,7 +884,6 @@
      "definitionFit": "Conceited people are said to be inflated with pride, and a balloon is literally inflated with air."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -798,7 +929,6 @@
      "definitionFit": "A deceitful person is called this; read literally it is a merchant in duplicates."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -839,7 +969,6 @@
      "definitionFit": "Cassius claims his co-conspirator's name would raise a spirit as readily as Caesar's."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -886,7 +1015,6 @@
      "definitionFit": "A spouse is often called one's 'one', the single partner chosen above all."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -922,7 +1050,6 @@
      "definitionFit": "To march is to advance steadily; the Welsh and Scottish Marches are frontier lands dividing nations."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -940,9 +1067,32 @@
     "enumeration": "5"
    },
    "solution": "CRUET",
-   "annotationWithheld": {
-    "why": "Broken truce: an anagram of TRUCE gives the answer, but no clue word defines it as held",
-    "clue": "Broken truce"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is in pieces, so the letters no longer stand in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "truce",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fighting has started again after a ceasefire.",
+     "walkthrough": "The clue gives no definition. The word built is a small container for salt, pepper, oil or vinegar at table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -987,7 +1137,6 @@
      "definitionFit": "Brie is a soft French cheese."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1023,7 +1172,6 @@
      "definitionFit": "In music, a curved mark joins notes legato; an insulting remark on someone's reputation goes by the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1063,7 +1211,6 @@
      "definitionFit": "A chimney's smoke channel is pronounced just like the short name of influenza, the illness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -1104,7 +1251,6 @@
      "definitionFit": "Samson's wedding wager in the Book of Judges was a puzzle question about honey in a lion's carcass."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "specialities"
     }
@@ -1151,7 +1297,6 @@
      "definitionFit": "The punctuation dot ends a written sentence; a prisoner wants his prison sentence ended."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "prisoner"
@@ -1205,7 +1350,6 @@
      "definitionFit": "The B-29 Superfortress was an American heavy bomber aircraft, a flying war machine."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lock"
     }

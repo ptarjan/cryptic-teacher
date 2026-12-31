@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -122,10 +123,32 @@
     "enumeration": "3"
    },
    "solution": "LEA",
-   "annotationWithheld": {
-    "why": "'Included in a clean bill of health' (3): LEA is in 'clean', but no clue word defines a meadow; 'health' does not mean grassland, so the clue lacks a definition as held",
-    "clue": "Included in a clean bill of health",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Included in",
+       "at": 0,
+       "note": "something included in a phrase is contained there, so the letters can be read straight out of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a clean bill of health",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor's certificate of perfect fitness covers one more item.",
+     "walkthrough": "The clue has no definition: the phrase is only a stretch of text to search. The word sought means a meadow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -481,10 +504,45 @@
     "enumeration": "7"
    },
    "solution": "LORETTO",
-   "annotationWithheld": {
-    "why": "'See, the otter turns' (7): LO from 'See' plus RETTO, OTTER rearranged, gives the letters, but then no word is left to define the place; 'See' would have to be both LO and the definition",
-    "clue": "See, the otter turns",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 15,
+         "note": "to turn is to face the other way, so what it goes with is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the otter",
+         "at": 5,
+         "gives": "OTTER",
+         "note": "the animal's name is used as it is written"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on a riverbank points out an animal changing direction.",
+     "walkthrough": "The clue gives no definition. The word it builds is the name of a Scottish boarding school near Edinburgh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -1001,10 +1059,39 @@
     "enumeration": "5"
    },
    "solution": "UNDER",
-   "annotationWithheld": {
-    "why": "'Thundering with nothing' (5): UNDER is THUNDERING less the letters of THING, read in 'no thing', but that needs part of the word 'nothing' as letters and the clue has no definition left",
-    "clue": "Thundering with nothing",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 11,
+       "note": "with tells you the state the first word is left in once the loss has been made"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thundering",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 16,
+       "gives": "THING",
+       "note": "split it as 'no thing': the letters of THING are to be absent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A storm rumbles on and nothing accompanies it.",
+     "walkthrough": "'Nothing' suggests O or NIL, but here it is 'no thing', and the five letters to lose stand at the two ends of the long word. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -1168,10 +1255,33 @@
     "enumeration": "7"
    },
    "solution": "RAMPAGE",
-   "annotationWithheld": {
-    "why": "'Racket era' (7): RAMP (a racket, a swindle) plus AGE (era) gives the letters, but no word is left to define an uproar; 'Racket' would have to be both RAMP and the definition",
-    "clue": "Racket era",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Racket",
+       "at": 0,
+       "gives": "RAMP",
+       "note": "ramp is British slang for a swindle or racket"
+      },
+      {
+       "words": "era",
+       "at": 7,
+       "gives": "AGE",
+       "note": "an era is a long period of history, an age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A period of history was notable for noise or for tennis.",
+     "walkthrough": "'Racket' is neither noise nor sports gear but a swindle, for which ramp is old British slang. The clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Racket"
+    }
    }
   },
   {
