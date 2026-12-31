@@ -719,6 +719,10 @@ STANDS = {
     # types Greek with a breathing mark, so no kept read or join changes. The keys named are those of master before the edit.
     "e5fa4ea21afdd234": "b40bbcc67682b2c4",  # the readKey: laptop_ocr.read_key, warm_first
     "24106300ddb79665": "16f36ffb48486129",  # file_gale_listener's join_key
+    # puzzle_integrity's label check lets "28. anag." and "32B anag." by (Listeners 396 and 422): only a typed page's shape row
+    # lays such a label. No kept read or join holds one, so none changes. The keys named are those the results stand under.
+    "7b356bda77c18951": "54c6e003c873e6c8",  # the readKey: laptop_ocr.read_key, warm_first
+    "bf8b4a92b2c35b2b": "16f36ffb48486129",  # file_gale_listener's join_key
 }
 
 
