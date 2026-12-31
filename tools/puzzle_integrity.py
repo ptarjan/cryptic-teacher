@@ -2670,6 +2670,10 @@ def check_extra_cells(puzzle, flags):
         if "solution" in light and len(sol) != len(cells):
             flags.append(("CELLS", pid, f"unclued light {n}: solution {light['solution']!r} has "
                           f"{len(sol)} letters for {len(cells)} squares"))
+        # The schema takes another alphabet's capitals; only a puzzle answered in it does (Listener 10, Greek), and it takes no others.
+        if "solution" in light and not is_grid_answer(light["solution"], puzzle) and (
+                own_alphabet(puzzle) or not re.fullmatch("[A-Z0-9]+", light["solution"])):
+            flags.append(("CELLS", pid, f"unclued light {n}: solution {light['solution']!r} is not in the puzzle's letters"))
         # A chain that ends in the square it starts from (Listener 1217) has that one square twice.
         looped = puzzle.get("lightPaths") == "line" and len(cells) > 3 and cells[0] == cells[-1]
         if len(set(cells)) != len(cells) - looped:

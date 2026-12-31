@@ -49,6 +49,25 @@ same("an unknown alphabet", flags(alphabet="klingon"), 1)
 for key in ("numeric", "digits", "symbols", "lettersAsNumbers"):
     same(f"never beside {key}", flags(alphabet="greek", **{key: True}), 1)
 
+
+
+def unclued(solution, **keys):
+    """What the schema and the checks say of an unclued light of three squares down column 2 that holds `solution`."""
+    puzzle = {"id": "x", "dimensions": {"cols": 3, "rows": 3}, "entries": [], **keys,
+              "unclued": [{"cells": [{"x": 1, "y": y} for y in range(3)], "solution": solution}]}
+    out = []
+    puzzle_integrity.check_extra_cells(puzzle, out)
+    return (sum("unclued[0].solution" in e for e in puzzle_schema.validate(puzzle)),
+            sum("letters" in f[2] for f in out))
+
+
+# A light with no number and no clue holds Greek capitals as an entry does (Listener 10).
+same("a Greek unclued light", unclued("ΥΜΜ", alphabet="greek"), (0, 0))
+same("... but no letters of ours", unclued("YMM", alphabet="greek"), (0, 1))
+same("... and no Greek in a plain puzzle's", unclued("ΥΜΜ"), (0, 1))
+same("a plain unclued light as before", unclued("YMM"), (0, 0))
+same("no small letters or accents", unclued("υμμ", alphabet="greek"), (1, 1))
+
 LIGHT = {"number": 1, "direction": "across"}
 # A Listener titled "Greek" is filed so, before a solve is spent on it.
 for title, preamble, answer, want in (
