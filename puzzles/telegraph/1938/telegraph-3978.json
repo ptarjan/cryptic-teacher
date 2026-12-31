@@ -850,11 +850,33 @@
     "enumeration": "3"
    },
    "solution": "EAR",
-   "annotationWithheld": {
-    "why": "'Part of 2 down': EAR is a run of letters inside TEARS, the answer at 2 down, but the clue has no word that defines it",
-    "clue": "Part of 2 down",
-    "answer": "EAR",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only a portion of the longer word is wanted, a run of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "2 down",
+       "at": 8,
+       "gives": "TEARS",
+       "note": "the answer at that light is what a weeping person sheds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It reads as a bare cross-reference to a section of another light.",
+     "walkthrough": "Solve 2 down first. No word defines the answer, the organ of hearing."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1221,11 +1243,55 @@
     "enumeration": "3"
    },
    "solution": "ROE",
-   "annotationWithheld": {
-    "why": "'It is not unknown to have met this backwards in the sky': MET + ROE backwards makes METEOR, seen in the sky, but no word of the clue defines ROE",
-    "clue": "It is not unknown to have met this backwards in the sky",
-    "answer": "ROE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backwards",
+       "at": 35,
+       "note": "the letters found are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "It is not unknown to have",
+         "at": 0,
+         "note": "the clue says the letters beside this can go with the wanted word to make something longer, so work back from that"
+        },
+        {
+         "text": "this",
+         "at": 30,
+         "note": "this stands for the wanted word, the part left when the other letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in the sky",
+         "at": 45,
+         "gives": "METEOR",
+         "note": "a meteor is a shooting star, a streak of light seen at night"
+        },
+        {
+         "words": "met",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman recalls an encounter while flying the wrong way.",
+     "walkthrough": "'Met' is letters, not an encounter. The clue says what the answer helps to make, and nothing defines the answer itself, the eggs of a fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "met"
+    }
    }
   },
   {
