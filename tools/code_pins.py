@@ -859,6 +859,10 @@ STANDS = {
     # The `otherAnswer` grant (canberra-840213) is asked only of a puzzle holding that grant, filed by a person after its page is read and joined: no kept read or join comes out otherwise
     "67ecee8fe9027471": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
     "4ab9247e8764d125": "da86a9495e3d01e8",  # file_gale_listener's join_key
+    # The rule for a number printed one square off its light is gone. Listener 3323 alone used it, and its diagram lacks two bars
+    # (diagram_bar_wrong.json), so no kept read or join came of it. The keys named are those of master before the edit.
+    "4127ddd06232d667": "98a1b5451cc9465f",  # the readKey: laptop_ocr.read_key, warm_first
+    "b52efd7704d914ed": "da86a9495e3d01e8",  # file_gale_listener's join_key
 }
 
 

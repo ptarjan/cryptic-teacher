@@ -1143,15 +1143,6 @@ def mended_bars(pid, grid):
     return ["".join(row) for row in out]
 
 
-def numbers_moved(pid):
-    """{the cell (row, column) from 0 a number belongs in: the cell the diagram of `pid` prints it in}: a number whose two
-    DIAGRAM_NUMBER_WRONG rows take it out of one cell and set it in another (Listener 3323)."""
-    rows = {tuple(int(v) - 1 for v in re.fullmatch(r"r(\d+)c(\d+)", where).groups()): (was, belongs)
-            for (row_pid, where), (was, belongs, _why) in DIAGRAM_NUMBER_WRONG.items() if row_pid == pid}
-    printed = {was: cell for cell, (was, belongs) in rows.items() if belongs is None}
-    return {cell: printed[belongs] for cell, (was, belongs) in rows.items() if was is None and belongs in printed}
-
-
 def mended_numbers(pid, printed, starts):
     """`printed` ({(row, column) from 0: number} read off the diagram of `pid`) with its DIAGRAM_NUMBER_WRONG cells
     put right; None when a row of its is not what the page prints there or not what the bars (`starts`, {cell:

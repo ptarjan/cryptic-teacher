@@ -278,7 +278,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, numbers_moved, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -1286,8 +1286,7 @@ def numbers_inside(puzzle):
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order; one the diagram prints off its
-    light, source_rows.numbers_moved, runs so where it is printed), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
+    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
     `label`. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
     holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
@@ -1303,9 +1302,7 @@ def page_numbers_fault(puzzle):
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
     bare = {(run["y"], run["x"]) for run in puzzle.get("unnumberedRuns") or ()}
-    moved = numbers_moved(puzzle.get("id"))
-    if not all(map(str.isdigit, at.values())) or not in_order(
-            {moved.get(c, c): int(n) for c, n in at.items()}, bare):
+    if not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
         if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
