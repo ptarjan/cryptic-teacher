@@ -355,6 +355,15 @@ def fits(got, msg):
     return bool(re.fullmatch("".join(f"(?:{'|'.join(g)})" if isinstance(g, tuple) else g for g in got), want))
 
 
+WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")
+
+
+def last_letter(entry, hidden):
+    """The last letter of the word of the clue that the letter `hidden` begins."""
+    m = WORD.match(entry["clue"].get("text") or "", hidden["at"]) if "at" in hidden else None
+    return letters(m[0])[-1:] if m else None
+
+
 def message_letters(puzzle, msg):
     """(the letters `msg` reads in order, one item a clue, whether every clue it reads is annotated).
     In a message of several kinds a misprint gives both its letters, as the two orders they may be read in, and so does each
@@ -393,7 +402,7 @@ def message_letters(puzzle, msg):
             pair = (hl.get("printed") or "") + (hl.get("letter") or "")
             got.append((pair, pair[::-1]))
         else:
-            given = hl.get("printed") if msg.get("printed") else hl.get("letter")
+            given = hl.get("printed") if msg.get("printed") else last_letter(e, hl) if msg.get("last") else hl.get("letter")
             got.append((given or "")[:1] if msg.get("initial") else given)
     if again and sum(len(x or "") for x in got) != len(letters(msg.get("text"))):
         got = [x for k, x in enumerate(got) if k not in again]
@@ -548,6 +557,28 @@ def quoted_line_problems(puzzle):
         elif NORMAL_INITIALS.search(preamble_grants.stated(puzzle)) and all(item.get("solution") for item in lines) and want != (
                 got := "".join(ch for ch, item in zip(firsts, lines) if "alteration" not in item)):
             out.append(f"message {msg['text']!r}, which a grant rests on, is read off the clues whose answers go in unaltered, and those begin {got}")
+    return out
+
+
+def quoted_word_problems(puzzle):
+    """What is wrong with the messages that a `twoSteps` grant rests on, which are read off one word of each clue printed for a light, in
+    order: its first letter (`kind` clue) and, for a message with `last`, its last (Listener 3519: "warships", "highbrow", "Ashanti" begin
+    WHA and end SWI). So every such clue has a word that gives its letter of each message at once."""
+    import preamble_grants
+    grants = [g for g in puzzle.get("preambleGrants") or [] if g["grants"] == [preamble_grants.TWO_STEPS]]
+    msgs = [m for m in puzzle.get("messages") or [] if m.get("kind") == "clue" and m.get("order") == "clues"]
+    if not any(preamble_grants.quoted_message({"messages": [m]}, g) for m in puzzle.get("messages") or [] for g in grants):
+        return []
+    clues = [e for e in clue_order(puzzle) if (e.get("clue") or {}).get("text")]
+    firsts, lasts = ([letters(m["text"]) for m in msgs if bool(m.get("last")) == last] for last in (False, True))
+    if len(firsts) != 1 or len(lasts) > 1 or any(len(m) != len(clues) for m in (*firsts, *lasts)):
+        return [f"the messages a grant rests on are one of the first letters of a word in each of the {len(clues)} clues printed for lights, and "
+                f"at most one of their last"]
+    out = []
+    for k, e in enumerate(clues):
+        words = [letters(m[0]) for m in WORD.finditer(e["clue"]["text"])]
+        if not any(w[:1] == firsts[0][k] and all(w[-1:] == m[k] for m in lasts) for w in words):
+            out.append(f"{entry_id(e)}: no word of its clue has {' and '.join(m[k] for m in (*firsts, *lasts))}, its letters of the messages a grant rests on")
     return out
 
 

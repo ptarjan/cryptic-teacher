@@ -1290,6 +1290,11 @@ tree.
   `tools/data/preambles.json`, and they are held tighter: `words` quotes the theme clue, `clues` names every
   clue covered by its id (never `across`, `down` or no `clues` at all), and only `noDefinition`
   is granted.
+  `twoSteps`, an item of its own that a person files, is for answers altered twice before entry where only a message the clues spell
+  names the steps (Listener 3519: SWINGS ENTERED AS ANAGRAMS ROUNDABOUTS BACK TO FRONT): `words` quotes that message, `chains` gives the
+  steps of each way (`[["deletion", "anagram"], ["insertion", "reversal"]]`) and `count` the answers so altered, exactly. A fill gives
+  the word between as `via`. It is refused unless one word of each clue gives its letter of the messages (`hidden_messages.quoted_word_problems`),
+  just `count` answers go by a chain, and the letters lost by some are those gained by others (`preamble_grants.two_step_faults`).
 - `"device": true` on an indicator-less op: stamped by code (never the annotator) where `preambleGrants` signs
   the op for that clue, or, under a `letterStep`, on a deletion taking only bare letters or a container holding
   them (`validate_shape_ops.letter_step_ops`, `letter_step_allowed`), in `wordplay` and each `alsoWordplay` route. `check_device_ops` refuses it anywhere else.
@@ -1449,6 +1454,7 @@ tree.
   (across by number, then down) or `unordered`; `from` ("25-down") is the clue the first letter comes from, where the letters
   are read round from a later clue than the first (Listener 3404); `direction` is absent when both
   directions spell it; `printed: true` reads a misprint's wrong letters;
+  `last: true` (kind `clue`) reads the last letter of the word that the `hiddenLetter` begins (Listener 3519);
   `placement` is absent when the preamble only asks that it be read. `kind` is a list
   when the phrase reads clues of different devices (`["added", "spare", "misprint"]`, Listener 4180: a letter left out
   of the clue, one too many, one for another); each misprint then gives both its letters, either first. A message

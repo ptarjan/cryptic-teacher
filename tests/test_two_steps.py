@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Answers altered twice before entry, by steps that only a message the clues spell names (Listener 3519, "Fair Play": SWINGS ENTERED AS
+ANAGRAMS ROUNDABOUTS BACK TO FRONT): the `twoSteps` grant, its count, its letters lost and gained, and its messages' words."""
+import _path  # puts tools/ on sys.path
+import apply_solution
+import hidden_messages
+import preamble_grants
+from _check import want_got_args as check, fails
+
+GRANT = {"grants": ["twoSteps"], "count": 2, "words": "MIX OR TURN", "chains": [["deletion", "anagram"], ["insertion", "reversal"]]}
+MESSAGES = [{"text": "LOSE OR GAIN", "kind": "clue", "order": "clues"}, {"text": "MIX OR TURN IT", "kind": "clue", "order": "clues", "last": True}]
+
+
+def light(number, answer=None, text=None, **more):
+    return {"number": number, "direction": "across", "position": {"x": 0, "y": number}, "length": len(answer or "ABCD"),
+            "clue": {"text": text} if text else {"lines": []}, **({"solution": answer} if answer else {}), **more}
+
+
+def turned(frm, between, ops):
+    return {"alteration": {"from": frm, "steps": [{"op": ops[0], "gives": between}, {"op": ops[1]}]}}
+
+
+SWING = light(1, "ARMS", **turned("MASSEUR", "MASR", GRANT["chains"][0]))
+ROUND = light(2, "SLESUORAC", **turned("CAROLS", "CAROUSELS", GRANT["chains"][1]))
+
+
+def page(*entries, **grant):
+    return {"id": "x-1", "preamble": "One redundant word tells how to enter the answers.", "preambleGrants": [{**GRANT, **grant}],
+            "messages": MESSAGES, "entries": list(entries)}
+
+
+def enter(frm, via, word, **grant):
+    out, why = apply_solution.altered(page(light(1), **grant), "1-across", frm, word, via)
+    return [s["op"] for s in out["steps"]] if out else "refused"
+
+
+check("a word's letters go and the rest is jumbled", ["deletion", "anagram"], enter("MASSEUR", ["MASR"], "ARMS"))
+check("letters come in and the whole is turned", ["insertion", "reversal"], enter("CAROLS", ["CAROUSELS"], "SLESUORAC"))
+check("no other two steps", "refused", enter("CAROLS", ["CAROUSELS"], "CAROUSLES"))
+check("nor without the grant's chain", "refused", enter("CAROLS", ["CAROUSELS"], "SLESUORAC", chains=[["deletion", "anagram"]]))
+
+check("lost letters are the gained ones, in the number counted", [], preamble_grants.problems(page(SWING, ROUND)))
+check("one short of the count", 1, len(preamble_grants.problems(page(SWING, ROUND, count=3))))
+check("letters gained that none loses", 1, len(preamble_grants.problems(page(SWING, light(2, "STOOBAES", **turned("SEAS", "SEABOOTS", GRANT["chains"][1]))))))
+check("nothing asked of an unsolved page", [], preamble_grants.problems(page(light(1))))
+check("the grant stands alone", 1, len(preamble_grants.problems(page(light(1), grants=["twoSteps", "noDefinition"], words="One redundant word"))))
+check("and quotes a message", 1, len(preamble_grants.problems(page(light(1), words="BACK TO FRONT"))))
+
+WORDS = ["loom", "ONI", "Sex", "echo", "over", "rot", "guru", "altar", "in", "nisi"]
+CLUES = [light(k, text=f"Clue has {w} here") for k, w in enumerate(WORDS, 1)]
+TEXTS = [{**MESSAGES[0]}, {**MESSAGES[1], "text": "MIX OR TURN I"}]
+said = {**page(*CLUES), "messages": TEXTS}
+check("one word a clue spells both messages", [], hidden_messages.quoted_word_problems(said))
+check("a clue with no such word", 1, len(hidden_messages.quoted_word_problems({**said, "entries": [*CLUES[:4], light(5, text="Nothing"), *CLUES[5:]]})))
+check("a clue too few", 1, len(hidden_messages.quoted_word_problems({**said, "entries": CLUES[:-1]})))
+hinted = [{**e, "annotation": {"hiddenLetter": {"kind": "clue", "letter": w[0].upper(), "at": 9}}} for e, w in zip(CLUES, WORDS)]
+check("hints read the last letters", ["MIXORTURNI", True], [("".join(g) if isinstance(g, list) else g) for g in
+      hidden_messages.message_letters({**said, "entries": hinted}, TEXTS[1])])
+
+raise SystemExit(1 if fails else 0)

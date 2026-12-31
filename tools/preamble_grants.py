@@ -23,6 +23,7 @@ validate_committed.check_hand_filed_unchanged refuses a run that edits it. They 
 not in a table of their own, so one new reading remakes that puzzle's cached rows and no other's.
 """
 import re
+from collections import Counter
 
 import groups
 import lettered
@@ -130,7 +131,48 @@ AT_NUMBER = re.compile(r"\bat (\d+)\b")
 #: outright (definitions.DEFINITION_ELSEWHERE): no clue keeps its own definition, and the clues go in pairs.
 DEFINITION_SWAPPED = "definitionSwapped"
 
+#: "SWINGS ENTERED AS ANAGRAMS ROUNDABOUTS BACK TO FRONT" (Listener 3519, a message its clues spell and its preamble only points to):
+#: each covered answer is altered twice before entry, by one of the grant's `chains` of ops and no other. A person files it, with the
+#: `count` of the answers so altered, which a solved puzzle has to hold exactly (two_step_faults).
+TWO_STEPS = "twoSteps"
+
 GROUPS = ("across", "down")
+
+
+def chain_of(puzzle, eid, fits):
+    """The chain of ops that a `twoSteps` grant gives the light `eid`, whose steps may be any of `fits`, a list of ops for each; or None."""
+    return next((chain for g in of_entry(puzzle, eid) if TWO_STEPS in g["grants"] for chain in g.get("chains") or []
+                 if len(chain) == len(fits) and all(op in fit for op, fit in zip(chain, fits))), None)
+
+
+def two_step_faults(puzzle):
+    """What is wrong with the answers of a solved puzzle that a `twoSteps` grant covers: as many are altered by its chains as it counts,
+    and where some lose letters and some gain them, those that one loses are those that another gains ("What you lose on the swings
+    you gain on the roundabouts": MASSEUR less USE, CAROLS with USE)."""
+    grants = [g for g in (puzzle or {}).get("preambleGrants") or [] if TWO_STEPS in g["grants"]]
+    entries = puzzle.get("entries") or [] if grants else []
+    if not entries or not all(e.get("solution") for e in entries):
+        return []
+    out = []
+    for g in grants:
+        lost, gained, made = [], [], []
+        for e in entries:
+            steps = (e.get("alteration") or {}).get("steps") or []
+            if [s["op"] for s in steps] not in g["chains"]:
+                continue
+            made.append(entry_id(e))
+            before = e["alteration"]["from"]
+            for s in steps:
+                after = s.get("gives") or e["solution"]
+                if s["op"] in ("deletion", "insertion"):
+                    longer, shorter = Counter(max(before, after, key=len)), Counter(min(before, after, key=len))
+                    (lost if s["op"] == "deletion" else gained).append("".join(sorted((longer - shorter).elements())))
+                before = after
+        if len(made) != g["count"]:
+            out.append(f"{len(made)} answers are altered by the two steps of {g['words']!r}, not {g['count']}: {', '.join(made)}")
+        if lost and gained and sorted(lost) != sorted(gained):
+            out.append(f"the letters lost ({', '.join(sorted(lost))}) are not those gained ({', '.join(sorted(gained))}), by {g['words']!r}")
+    return out
 
 
 def swapped(puzzle):
@@ -435,9 +477,10 @@ def counted_problems(puzzle, grant):
 
 
 def quoted_message(puzzle, grant):
-    """Whether `grant`, the squares of several letters alone, quotes the text of one of the puzzle's `messages`."""
+    """Whether `grant`, the squares of several letters alone or the two steps of an answer alone, quotes the text of one of the
+    puzzle's `messages`."""
     words = " ".join(str(grant.get("words") or "").split())
-    return grant["grants"] == [FULL_SQUARES] and any(words in m["text"] for m in puzzle.get("messages") or [])
+    return grant["grants"] in ([FULL_SQUARES], [TWO_STEPS]) and any(words in m["text"] for m in puzzle.get("messages") or [])
 
 
 def covers(grant, eid):
@@ -622,6 +665,8 @@ def used(puzzle, entry):
         out.add(CLUE_ELSEWHERE)
     out |= {STEP_GRANTS[step["op"]] for step in (entry.get("alteration") or {}).get("steps") or []
             if step.get("op") in STEP_GRANTS}
+    if chain_of(puzzle, entry_id(entry), [[s.get("op")] for s in (entry.get("alteration") or {}).get("steps") or []]):
+        out.add(TWO_STEPS)
     if "reads" in (entry.get("clue") or {}):
         out.add(CLUE_READS)
     clue = clue_reads.text_of(entry)
@@ -734,6 +779,10 @@ def problems(puzzle):
                        f"which one number (\"at 55\")")
         if "halves" in g and FULL_SQUARES not in g["grants"]:
             out.append(f"preambleGrants: `halves` says how squares come to take two letters, and this grants no `{FULL_SQUARES}`")
+        if TWO_STEPS in g["grants"] and (len(g["grants"]) > 1 or "clues" in g or not {"count", "chains"} <= set(g)):
+            out.append(f"preambleGrants: `{TWO_STEPS}` is an item of its own, with `chains` and their `count`, and no `clues`")
+        if "chains" in g and TWO_STEPS not in g["grants"]:
+            out.append(f"preambleGrants: `chains` says how answers are altered twice, and this grants no `{TWO_STEPS}`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
-    return out
+    return out + (two_step_faults(puzzle) if not out else [])

@@ -160,6 +160,11 @@ def preamble_lines(puzzle):
                 "In the fill give each light the definition that fits its answer, verbatim from that other clue. A light with no clue "
                 "takes no definition; where the preamble puts its definition among the clues as extra words, those words belong to neither "
                 "the wordplay nor the definition of the clue they stand in.", ""]
+    for g in puzzle.get("preambleGrants") or []:
+        if preamble_grants.TWO_STEPS in g["grants"]:
+            out += [f"A message the clues spell says how {g['count']} answers are altered twice before entry, {g['words']!r}: "
+                    + ", or ".join(" then ".join(chain) for chain in g["chains"])
+                    + '. Give each as entered, the whole answer as "from" and the word between the two steps as "via": ["..."].', ""]
     if over := preamble_grants.by_counts(puzzle):
         out += ["The counts are of whole words; a light with fewer squares holds several letters in some of them: "
                 + ", ".join(f"{light} ({count})" for light, count in over.items())

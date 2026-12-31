@@ -2021,7 +2021,9 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
         steps = [{"op": "halving"}]
     elif via:
         steps, before = [], frm
-        for after in (*via, entered):
+        words = [frm, *via, entered]
+        granted = preamble_grants.chain_of(puzzle, eid, [[op for op in allowed if x and y and ops[op](x, y)] for x, y in zip(words, words[1:])])
+        for after in (*via, entered) if not granted else ():
             fits = [op for op in ("reversal", "move", "anagram", "deletion", "insertion", "substitution")
                     if after and op in allowed and ops[op](before, after)]
             if not fits:
@@ -2032,6 +2034,7 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None, letters
                               f"not state for an answer")
             steps.append({"op": op, "gives": after})
             before = after
+        steps = steps or [{"op": op, "gives": after} for op, after in zip(granted, words[1:])]
         steps[-1].pop("gives")
     else:
         steps = moved or one_step(entered) or removed_and_jumbled(puzzle, frm, entered, allowed)
