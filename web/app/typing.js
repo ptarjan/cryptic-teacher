@@ -89,8 +89,9 @@ import { refreshAll } from "./open.js";
   export function onKey(ev) {
     if ($("app").classList.contains("hidden")) return;
     // A key on the grid hands the clue back from an off-grid one to the cursor's.
-    if (!S.jigsaw && S.pick) { S.pick = null; refreshAll(); }
-    const k = ev.key;
+    // One with squares of its own keeps it while they are typed.
+    const k = ev.key, held = S.pick && S.pick.ownSquares && (squareKey(k) || k === "Backspace" || k === "Delete");
+    if (!S.jigsaw && S.pick && !held) { S.pick = null; refreshAll(); }
     if (squareKey(k)) { typeLetter(squareChars(k)); ev.preventDefault(); }
     else if (k === "Backspace") { backspace(); ev.preventDefault(); }
     else if (k === "Delete") { clearCell(S.cells[S.cur.y][S.cur.x]); refreshAll(); saveState(); ev.preventDefault(); }

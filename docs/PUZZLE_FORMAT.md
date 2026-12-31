@@ -605,10 +605,12 @@ line: `{"label": "1, 42", "clue": {"text": "...", "enumeration": "4;4"}, "answer
 A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`): `[{"x": 0, "y": 2}, ...]`,
 one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
 middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
-readings). No light names such a line; the app lights its squares.
+readings). No light names such a line; the app lights its squares
+and types along them.
 A part of `numberedParts` with `prints: "squares"` has a letter in some squares, which its clue lines go by and its lights do not
 (Listener 3179's diagram I: "b)" under Across, "(3)", is the three squares from b). Its rows and columns are entries with `"lines": []`.
-A page's `.parts` needs no "clues" line for it where the `.loose` heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II").
+A page's `.parts` needs no "clues" line for it where the `.loose` heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II"). Two readers' labels
+that differ only by the bracket or full stop printed after them ("b)" and "b", "1." and "1") are one label, filed without it.
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions

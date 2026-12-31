@@ -297,7 +297,10 @@ import { refreshAll } from "./open.js";
     return n && run.length >= n ? run.slice(0, n) : [start];
   }
   // The column the cursor is typing down, on such a page; [] while it goes along a row, but for one that goes on over an edge.
+  // A picked line's own squares, which make no light, are typed in their order too.
   export function downSquares() {
+    const own = S.pick && S.pick.ownSquares ? namedSquares(S.pick) : [];
+    if (own.some((sq) => sq.x === S.cur.x && sq.y === S.cur.y)) return own;
     const down = S.cur.dir === "down", c = rightOrDown() && (down || joined()) && S.cells[S.cur.y] && S.cells[S.cur.y][S.cur.x];
     return c ? [...squaresFrom(c, down, -1).reverse(), ...squaresFrom(c, down).slice(1)] : [];
   }
@@ -373,7 +376,8 @@ import { refreshAll } from "./open.js";
     S.pick = e;
     const [start, next] = namedSquares(e);
     if (start) { S.cur.x = start.x; S.cur.y = start.y; }
-    if (start && rightOrDown()) S.cur.dir = listOf(e) || (next && next.x === start.x ? "down" : "across");
+    if (start && e.ownSquares) S.cur.dir = next.x === start.x ? "down" : "across";
+    else if (start && rightOrDown()) S.cur.dir = listOf(e) || (next && next.x === start.x ? "down" : "across");
     refreshAll();
   }
 

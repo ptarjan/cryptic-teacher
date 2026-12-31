@@ -315,6 +315,12 @@ main(async () => {
   const own = S.byId["1-offgrid"];
   check(own.length === 3 && own.jumbled && namedSquares(own).map((c) => c.x + "," + c.y).join(" ") === "1,0 1,1 1,2",
     "a line's own squares are the ones lit: " + JSON.stringify(own.ownSquares));
+  pickLine(own, true);
+  const { onKey } = await app("typing"), key = (k) => onKey({ key: k, preventDefault() {} });
+  ["x", "y", "z"].forEach(key);
+  check([0, 1, 2].map((y) => S.cells[y][1].letter).join("") === "XYZ" && S.cur.dir === "down", "and typing goes down them: " + S.cur.dir);
+  key("ArrowUp");
+  check(!S.pick && S.cur.y === 1, "an arrow hands the clue back to the cursor's light");
 
   // A page of a diagram and a preamble: the preamble stands in the clue list, over the lights' names.
   open({ id: "listener-1", dimensions: { rows: 1, cols: 3 }, lightPaths: "line", noClueList: true, numeric: true, preamble: "Read it round.",
