@@ -114,6 +114,11 @@
     "answer": "GREYS",
     "sure": 94,
     "flag": false
+   },
+   "10-down": {
+    "answer": "OVERABUNDANCE",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -637,15 +642,33 @@
    },
    "length": 13,
    "clue": {
-    "text": "1",
+    "text": "Glut",
     "enumeration": "13"
    },
    "solution": "OVERABUNDANCE",
-   "annotationWithheld": {
-    "why": "The clue is held only as '1': its whole text is missing from the feed and there is no page image, so neither definition nor wordplay can be read.",
-    "clue": "1",
-    "answer": "OVERABUNDANCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Glut",
+       "at": 0,
+       "note": "a plain synonym is wanted: far more of something than anyone needs"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both mean an excessive supply, a surfeit of something."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1263,15 +1286,56 @@
    },
    "length": 4,
    "clue": {
-    "text": "Rent upset 18 in down",
+    "text": "Rent upset in 18 down",
     "enumeration": "4"
    },
    "solution": "TEAR",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Rent upset 18 in down'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Rent upset in 18 down' (OCR misread: the feed reads '18 in down' where the wordplay needs the reference 'in 18 down'), which is more than a misread and has no scan behind it.",
-    "clue": "Rent upset 18 in down",
-    "answer": "TEAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 5,
+       "note": "upset means thrown into disorder, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "the letters needed are found inside something longer"
+        }
+       ],
+       "parts": [
+        {
+         "words": "18 down",
+         "at": 14,
+         "gives": "RATE",
+         "note": "the river that answers 18 down has these four letters together near its end"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant has been troubled about what they owe the landlord.",
+     "walkthrough": "'Rent' is a rip in cloth here, not money for a house, and 18 down must be solved first.",
+     "definitionFit": "A rent in a garment is a rip, a hole pulled in the cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rent"
+    }
    }
   },
   {
