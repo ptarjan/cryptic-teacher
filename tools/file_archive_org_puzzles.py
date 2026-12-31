@@ -206,6 +206,7 @@ import scan_queue
 import series as series_meta
 import source_rows
 import pale_grid
+import printed_blanks
 import trove_grid
 import listed_solution
 import trove_solution_ocr
@@ -11673,6 +11674,10 @@ def read_puzzle(d, found, hit, solutions, ocr_first=True):
         # The page's own dateline, running head and solution-grid letters a reader ran onto a clue are cut on
         # the same cached words (furniture_words).
         puzzle = furniture_words.mended(puzzle, windows)
+        if paper_of(d) in (TIMES, GALE):
+            # A quotation's missing word is printed as a rule, which no reader gives a box: the page picture shows it (printed_blanks).
+            puzzle = printed_blanks.mended(puzzle, CROPS / "rapid", f"{d.name}_{hit['number']}",
+                                           [ocr_clues.reader_key(w) for w in ocr_clues.READERS], lambda: page(d, hit["leaf"]))
     if isinstance(verdict, dict):
         # read_page's private "_weak" (a set of lights) is read_puzzle's own: a later read_page its VLM fallbacks
         # make (VLM down, "vlm 0") hands back a verdict still holding it, which the ledger cannot write as JSON.

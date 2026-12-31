@@ -685,6 +685,12 @@ check("not where the line runs on after it, nor a hyphen ending its line (mirror
       [oc.blank_strokes(page(head, ahead, em), [(100, 40, 700, 60)], WORDS[:2], H),
        oc.blank_strokes(page(head, ahead, lambda d: d.rectangle((400, 50, 412, 52), fill=0)),
                         [(100, 40, 413, 60)], WORDS[:2], H)])
+# The Times's rules, scanned a little off the level (`slant`): no row holds the whole of one.
+off = lambda d: [d.rectangle((400 + 10 * k, 47 + k, 409 + 10 * k, 48 + k), fill=0) for k in range(5)]
+check("a rule that falls from end to end is a blank with `slant`, and only then", [1, 0],
+      [len(oc.blank_strokes(page(text, off), [LINE], WORDS, H, slant=s)) for s in (True, False)])
+check("a hyphen is none with `slant` either (mirror)", [],
+      oc.blank_strokes(page(text, rule(236, 245, 50)), [LINE], WORDS, H, slant=True))
 blank = (1202, 603, 1227, 605, "——")
 readings = {"ch": [(1080, 588, 1473, 617, "And the-is heard above the")],
             "en5": [(1080, 588, 1473, 617, "And the - is heard above the")],

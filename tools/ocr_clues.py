@@ -595,6 +595,9 @@ BLANK_INK = 175
 BLANK_LONG = 1.1
 BLANK_LONGEST = 5
 BLANK_THICK = 0.2
+#: How far a rule off the level falls from end to end, in a word's height
+#: (blank_strokes' `slant`).
+BLANK_SLANT = 0.12
 #: A gap in a blank's rule (the space between the dashes of "——") at most,
 #: in a word's height.
 BLANK_GAP = 0.4
@@ -610,11 +613,15 @@ BLANK_WALL = 1.8
 #: where a dash is one. One run into the word before it and ending its
 #: line (No 4 15D's "no——" over "could draw") needs only BLANK_LONG.
 BLANK_RUN_IN = 1.8
+#: A piece of a worn rule at least, and the ink beside a rule that is still a
+#: speck at most (in pixels), in a word's height (blank_strokes' `slant`).
+BLANK_PIECE = 0.4
+BLANK_SPECK = 0.15
 BLANK = "——"
 DASHES = re.compile(r"\s*[-‐-―_~=]+\s*")
 
 
-def blank_strokes(img, lines, words, h):
+def blank_strokes(img, lines, words, h, slant=False):
     """[(x0, y0, x1, y1, text)] each printed blank in the clue `lines`
     ([(x0, y0, x1, y1)], the lists' printed lines) of the page `img`, a
     word "——" ("——'" when a closing quote follows it); `h` is a word's
@@ -622,43 +629,80 @@ def blank_strokes(img, lines, words, h):
     and within its span (No 15's 23 down, "Give me a" over "——'"). No
     reader sees a faint one, and each reads a dark one its own way
     ("the-is", " - "). `words` ([(x0, y0, x1, y1, text)]) are the page's:
-    a rule under or through one is a mark on it, no blank."""
+    a rule under or through one is a mark on it, no blank. `slant` finds a
+    rule printed or scanned a little off the level too (the Times pages):
+    its ends lie on different rows, so one row holds a part of it that
+    never stands apart. Each row is then taken with the ones just under
+    it, and a rule turned down on one row is tried again on the next."""
     import numpy as np
     words = [w for w in words if not DASHES.fullmatch(w[4])]
     ink = np.asarray(img.convert("L")) < BLANK_INK
     found, seen = [], set()
-    for y in np.flatnonzero(ink.sum(axis=1) >= 0.75 * BLANK_LONG * h):
+    level = ink
+    if slant:
+        level = ink.copy()
+        for k in range(1, max(2, round(BLANK_SLANT * h)) + 1):
+            level[:-k] |= ink[k:]
+    for y in np.flatnonzero(level.sum(axis=1) >= 0.75 * BLANK_LONG * h):
         y = int(y)
         if y in seen:
             continue
-        xs = np.flatnonzero(ink[y])
+        xs = np.flatnonzero(level[y])
         for run in np.split(xs, np.flatnonzero(np.diff(xs) > BLANK_GAP * h) + 1):
             x0, x1 = int(run[0]), int(run[-1]) + 1
             before = after = False
-            if len(run) < 0.75 * (x1 - x0):
+            parts = np.split(run, np.flatnonzero(np.diff(run) > 1) + 1)
+            solid = max(parts, key=len)
+            if len(run) < 0.75 * (x1 - x0) or slant and len(parts) > 3 and len(solid) < 0.75 * (x1 - x0):
                 # The run's longest unbroken stretch is the rule, the words
-                # touching it on either side.
-                solid = max(np.split(run, np.flatnonzero(np.diff(run) > 1) + 1), key=len)
+                # touching it on either side (more than three pieces are
+                # letters, which rows taken together all but close up).
+                if slant:
+                    # A letter the rule runs into is no part of it: its
+                    # columns are taller than a rule.
+                    tall = ink[max(0, y - round(0.25 * h)):y + round(0.35 * h), run].sum(axis=0) > BLANK_THICK * h + 1
+                    if tall.all():
+                        continue
+                    thin = run[~tall]
+                    parts = np.split(thin, np.flatnonzero(np.diff(thin) > 1) + 1)
+                    solid = max(parts, key=len)
+                    # A worn rule breaks: its next piece is one a letter's
+                    # stroke is too short for.
+                    at = next(i for i, p in enumerate(parts) if p is solid)
+                    a = z = at
+                    while a > 0 and len(parts[a - 1]) >= BLANK_PIECE * h and parts[a][0] - parts[a - 1][-1] <= BLANK_APART * h:
+                        a -= 1
+                    while z + 1 < len(parts) and len(parts[z + 1]) >= BLANK_PIECE * h \
+                            and parts[z + 1][0] - parts[z][-1] <= BLANK_APART * h:
+                        z += 1
+                    solid = np.concatenate(parts[a:z + 1])
                 before, after = int(solid[0]) > x0, int(solid[-1]) + 1 < x1
                 x0, x1 = int(solid[0]), int(solid[-1]) + 1
                 if not BLANK_LONG * h <= x1 - x0 <= BLANK_LONGEST * h:
                     continue
-                if x1 - x0 < BLANK_RUN_IN * h and (after or not line_end(x1, y, lines, h)):
+                if x1 - x0 < (BLANK_RUN_IN - 0.2 * slant) * h and (after or not line_end(x1, y, lines, h)):
                     continue
             elif not BLANK_LONG * h <= x1 - x0 <= BLANK_LONGEST * h:
                 continue
             run_in = before or after
             span = ink[:, x0:x1].mean(axis=1)
             y0, y1 = y, y + 1
-            while y0 > 0 and span[y0 - 1] >= 0.3:
+            own = BLANK_SPECK if slant else 0.3  # a falling rule's end rows hold a short part of it
+            while y0 > 0 and span[y0 - 1] >= own:
                 y0 -= 1
-            while y1 < len(span) and span[y1] >= 0.3:
+            while y1 < len(span) and span[y1] >= own:
                 y1 += 1
-            if y1 - y0 > max(3, BLANK_THICK * h) or span[max(0, y0 - 3):max(0, y0 - 1)].max(initial=0) > 0.15 \
+            if y1 - y0 > max(3, BLANK_THICK * h) + (BLANK_SLANT * h if slant else 0) or span[max(0, y0 - 3):max(0, y0 - 1)].max(initial=0) > 0.15 \
                     or span[y1 + 1:y1 + 3].max(initial=0) > 0.15:
                 continue
-            seen.update(range(y0, y1))
-            if apart(ink, x0, y0, x1, y1, h, before, after) and placed((x0, (y0 + y1) / 2, x1), lines, h) \
+            if not slant:
+                seen.update(range(y0, y1))
+            elif (ink[max(0, y - round(0.25 * h)):y + round(0.35 * h), x0:x1].sum(axis=0) > BLANK_THICK * h + BLANK_SLANT * h + 1).mean() > 0.1 \
+                    or broken(ink[y0:y1, x0:x1].any(axis=0), h):
+                continue  # an opening quote and the bar of the T after it
+            elif any(min(f[2], x1) > max(f[0], x0) and f[1] - h / 2 <= y <= f[3] + h / 2 for f in found):
+                continue
+            if apart(ink, x0, y0, x1, y1, h, before, after, slant) and placed((x0, (y0 + y1) / 2, x1), lines, h) \
                     and not any(w[1] - 0.2 * h <= y <= w[3] + 0.2 * h and min(w[2], x1) - max(w[0], x0) > 0.3 * (x1 - x0)
                                 # A rule run into a word is no underline: a
                                 # word over it, or one running on past it on
@@ -672,7 +716,16 @@ def blank_strokes(img, lines, words, h):
     return found
 
 
-def apart(ink, x0, y0, x1, y1, h, before=False, after=False):
+def broken(dark, h):
+    """Whether the columns `dark` of a stroke are pieces with gaps between
+    them, none as long as a rule: an opening quote and a letter's bar."""
+    import numpy as np
+    at = np.flatnonzero(dark)
+    longest = max(map(len, np.split(at, np.flatnonzero(np.diff(at) > 1) + 1)))
+    return dark.mean() < 0.8 and longest < BLANK_LONG * h
+
+
+def apart(ink, x0, y0, x1, y1, h, before=False, after=False, slant=False):
     """Whether a rule stands apart as a blank does: a space before it at any
     height (a dash after a mark, "NOTE.\u2014Clues", "competitors:\u2014",
     is punctuation; a colon's dots miss the rule's own rows), a space after
@@ -681,11 +734,22 @@ def apart(ink, x0, y0, x1, y1, h, before=False, after=False):
     between its walls). A rule run into the word `before` it or `after` it
     (blank_strokes) needs no space on that side; one run into the word
     after it alone has the space before it from its own rows down: an
-    opening quote stands above them ("'——and")."""
+    opening quote stands above them ("'——and"). `slant` (blank_strokes):
+    a speck beside the rule is no letter, a quote or stop before it stands
+    above or below it, and a rule BLANK_RUN_IN words long is a blank however
+    close its line is set (the Times's "the——" at a line's end)."""
     gap = max(3, int(BLANK_APART * h))
+    if slant:
+        band = slice(max(0, int(y0 - BLANK_SLANT * h)), int(y1 + BLANK_SLANT * h) + 1)
+        beside = [ink[band, max(0, x0 - 1 - gap):max(0, x0 - 1)], ink[y0:y1, x1 + 1:x1 + 1 + 2 * gap]]
+        close = [b.sum() > BLANK_SPECK * h for b in beside]
+        before = before or x1 - x0 >= BLANK_RUN_IN * h or not close[0]
+        after = after or x1 - x0 >= BLANK_RUN_IN * h or not close[1]
     space = ink[max(0, int(y0 - (1 if after else 0.45 * h))):int(y1 + 0.45 * h), max(0, x0 - 1 - gap):max(0, x0 - 1)]
     if not before and space.any() or not after and ink[y0:y1, x1 + 1:x1 + 1 + 2 * gap].any():
         return False
+    if slant and x1 - x0 >= BLANK_RUN_IN * h:
+        return True  # small type, close set: letters of lines above one another touch and stand as tall as a grid's bar
     near = ink[max(0, int(y0 - 2 * h)):int(y1 + 2 * h), max(0, int(x0 - h)):int(x1 + h)]
     for col in near.T:
         run = 0
