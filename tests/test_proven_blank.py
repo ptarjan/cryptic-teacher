@@ -123,6 +123,27 @@ check("and they are filed", S.file_proven(p) == {"1-across": "RIC"} and p["entri
 check("a wrong crossing refuses them", not S.hint_proves(shortened(down="OWL"), "1-across", "RIC"))
 check("so does a word its wordplay does not build", not S.hint_proves(shortened(frm="URIC"), "1-across", "RIC"))
 check("and an alteration that does not make them", not S.hint_proves(shortened(op="reversal"), "1-across", "RIC"))
+
+
+# Listener 2191 46a (LINER entered ELR, solved and left blank): the preamble is scrambled, so its steps are read off the other lights.
+def scrambled(frm="ERIC", gives="ERI", ops=("deletion", "move"), others=3, unlike=0):
+    p = variant(hint={**copy.deepcopy(HINT), "spelling": "RIE"}, down="ROE")
+    p["preamble"] = "Part of each across light is to be econtad in the deremar."
+    p["entries"][0].update(length=3, alteration={"from": frm, "steps": [{"op": ops[0], "gives": gives}, {"op": ops[1]}]})
+    p["entries"] += [{"number": 20 + i, "direction": "across", "position": {"x": 0, "y": 5 + i}, "length": 3, "solution": "TCA",
+                      "clue": {"text": "Pet", "enumeration": "4"}, "alteration": {"from": "CHAT", "steps": [
+                          {"op": "deletion", "gives": "CAT"}, {"op": "move" if i < others else "reversal"}]}}
+                     for i in range(others + unlike)]
+    return p
+
+
+vouched = lambda **kw: S.hint_proves(scrambled(**kw), "1-across", "RIE", "him")
+check("steps the preamble scrambles are shown by the page's other lights", vouched())
+check("two other lights are too few", not vouched(others=2))
+check("so is half of them", not vouched(unlike=3))
+check("a step not true of its words is refused", not vouched(gives="ERC"))
+check("so are steps the other lights do not take", not vouched(ops=("deletion", "anagram")))
+check("and a word the wordplay does not build", not vouched(frm="ERIN"))
 check("the run is told how to file an altered light", '"answer": "RIC" and "alteration": {"from": "ERIC"' in S.prove_altered(
     shortened(), {}, {"1-across": "RIC", "1-down": "ROE"}, {"1-across": "ERIC"}, ["1-across"]))
 check("and nothing more of an unaltered one", S.prove_altered(PUZZLE, {}, {"1-across": "ERIC"}, {}, ["1-across"]) == "")

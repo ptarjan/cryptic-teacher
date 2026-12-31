@@ -1136,9 +1136,28 @@ def as_stored(entry, light, share):
     return share[::-1] if entry_id(light) in (entry.get("backwards") or ()) else share
 
 
+#: Steps that put no letter of their own in: what is entered is all the clue's answer's.
+ADDS_NONE = frozenset({"deletion", "move", "reversal", "anagram"})
+
+
+def page_vouches(puzzle, light, words):
+    """Whether the page's answered lights show the steps of `light`'s `alteration`, through `words`, where its preamble words them
+    past reading (Listener 2191 is itself scrambled: "econtad in the deremar"): two steps or more, none adding a letter (ADDS_NONE),
+    each true of its two words, and the same steps in order as over half of the other altered lights take, three at least."""
+    import puzzle_integrity
+    chain = lambda e: [s.get("op") for s in e["alteration"].get("steps") or []]
+    steps, ops = chain(light), puzzle_integrity.alteration_ops(puzzle)
+    if len(steps) < 2 or not ADDS_NONE.issuperset(steps) or light["alteration"].get("builds") \
+            or definitions.wordplay_builds_entry(puzzle, entry_id(light)):
+        return False
+    others = [chain(e) == steps for e in puzzle["entries"]
+              if entry_id(e) != entry_id(light) and e.get("solution") and e.get("alteration")]
+    return sum(others) >= 3 and 2 * sum(others) > len(others) and all(ops[op](a, b) for op, a, b in zip(steps, words, words[1:]))
+
+
 def alteration_stands(puzzle, light, entered):
     """Whether the `alteration` a hint gave `light` is the one the preamble makes of its `from` to enter `entered`:
-    worked out again (altered), never taken on the hint's word."""
+    worked out again (altered), or shown by the page's other lights (page_vouches), never taken on the hint's word."""
     alt = light["alteration"]
     steps = alt.get("steps") if isinstance(alt, dict) else None
     if not steps or not all(isinstance(s, dict) for s in steps):
@@ -1148,8 +1167,9 @@ def alteration_stands(puzzle, light, entered):
     if not frm or frm == entered or not all(via):
         return False
     made, _ = altered(puzzle, entry_id(light), frm, entered, via or None)
-    return (bool(made) and [s["op"] for s in made["steps"]] == [s.get("op") for s in steps]
-            and made.get("builds") == alt.get("builds"))
+    if not made:
+        return page_vouches(puzzle, light, [frm, *via, entered])
+    return [s["op"] for s in made["steps"]] == [s.get("op") for s in steps] and made.get("builds") == alt.get("builds")
 
 
 def hint_proves(puzzle, eid, answer, definition=None):
