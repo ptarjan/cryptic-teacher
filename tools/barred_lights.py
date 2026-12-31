@@ -221,7 +221,7 @@ def joined_faults(puzzle, listed):
     held = dict(off_grid(puzzle))
     for item, found, counts in chains:
         # a line that "See N" lines carry on has its answer from them all, and its label names all of the lights
-        answers = [held[cid].get("solution") for cid in item["group"]] if "group" in item else [item.get("solution")]
+        answers = [held.get(cid, {}).get("solution") for cid in item["group"]] if "group" in item else [item.get("solution")]
         if not all(answers):
             continue
         parts = ["".join(letters.get(sq) or "" for sq in lights.get(n, {}).get(way, ()))[::-1 if back else 1] for n, way, back in found]
