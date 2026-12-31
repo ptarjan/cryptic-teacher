@@ -1144,6 +1144,15 @@ def test_a_label_left_on_the_words_links_where_the_count_is_theirs():
     assert laid["34-down"]["group"] == ["34-down", "25-down"] and laid["34-down"]["text"] == clues["34-down"][0]
 
 
+def test_a_run_on_label_may_say_its_lights_direction():
+    cells = {"1-across": 5, "21-across": 4, "21-down": 3, "13-down": 4, "6-down": 3, "6-across": 5}
+    clues = {"1-across": ("& 21 across. Words of it", "9"), "13-down": ("& 6 down. More of it", "7")}
+    assert typed.resolved_tails("1-across", clues, cells) == ["21-across"]
+    assert typed.resolved_tails("13-down", clues, cells) == ["6-down"]
+    laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
+    assert laid["1-across"]["text"] == "Words of it" and laid["13-down"]["group"] == ["13-down", "6-down"]
+
+
 def test_a_light_two_links_take_names_both_their_leaders():
     groups = {"8-down": ["8-down", "26-across"], "43-across": ["43-across", "26-across"]}
     assert puzzle_io.leaders_named("See 8D and 43A.") == 2 and puzzle_io.leaders_named("See 8D.") == 1

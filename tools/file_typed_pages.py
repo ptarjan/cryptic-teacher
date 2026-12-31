@@ -529,8 +529,9 @@ def formula(text):
 LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\.?\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
 #: A label whose first number is the clue's own on the page, the rest left before its words, and dropped from them once
 #: the group is laid: "(R) and 36 (R). He had" (No
-#: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails).
-RUN_ON = re.compile(r"^(?:\(R\)\s*)?(?:and\b|&)\s*(\d{1,2})([ADUB]?)\s*(?:\(R\))?\s*[.:]")
+#: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails). The number may say its light's direction,
+#: "& 21 across." (sundaytel-255).
+RUN_ON = re.compile(r"^(?:\(R\)\s*)?(?:and\b|&)\s*(\d{1,2})([ADUB]?|\s+(?:[Aa]cross|[Dd]own|ac|dn))\s*(?:\(R\))?\s*[.:]")
 #: A label chaining its numbers with hyphens ("(4-32-s)"). Anything after them is part of the clue as printed, so this
 #: label only names lights, on our reading's word or the printed count's (label_tails): without either it stays in the text.
 CHAINED = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*-\s*\d{1,2}[ADUBR]?)+)\s*(?:-\s*s\s*)?\)")
@@ -5219,19 +5220,136 @@ def full_counts(lengths, clues, shortened):
     return {k: (text, str(lengths[k]) if k in printed else n) for k, (text, n) in clues.items()}, printed
 
 
-def mephisto_built(gm, row, rows, clues, alike, shortened=False):
+def mephisto_linked(lengths, clues):
+    """(`clues`, {leader: its group}, None) with the label of each linked clue ("(12, 13) Crept round ... (13, two words)")
+    taken off its words (held_copies.label_links) and each further light given its "See 12"; or (None, None, why). The count
+    printed for the answer, in figures or in words, must fill the group's lights ({light: length}): it is the proof."""
+    if not any(held_copies.label_of(k, text) for k, (text, _) in clues.items()):
+        return clues, {}, None
+    copy_ = {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": n} for k, n in lengths.items()]}
+    out, copy_ = held_copies.label_links(copy_, clues)
+    groups = {held_copies.light_of(e): e["group"] for e in copy_["entries"] if e.get("group")}
+    if left := sorted(k for k, (text, _) in out.items() if held_copies.label_of(k, text)):
+        return None, None, f"held: the label of the linked clue at {left} names no lights of the grid"
+    if own := sorted(k for e in copy_["entries"] for k in e.get("selfClued") or ()):
+        return None, None, f"held: a linked clue names {own}, which have clues of their own"
+    for leader, group in groups.items():
+        text, count = out[leader]
+        said = sum(enumeration.counts(count)) if count else held_copies.worded_total(text)
+        if said != sum(lengths[k] for k in group):
+            return None, None, f"held: the count at {leader} is not the squares of {group}"
+    if odd := sorted(k for leader, group in groups.items() for k in group[1:]
+                     if out[k][1] or not held_copies.points_at(out[k][0], *leader.split("-"))):
+        return None, None, f"held: {odd} do not point at their linked clue"
+    return out, groups, None
+
+
+#: A count of unclued solutions as a Mephisto preamble words it ("Four unclued solutions", "the eight otherwise unclued
+#: solutions", "Eight solutions are unclued", "All eight are otherwise unclued", "four of the unclued solutions"), and the
+#: rest of them after it ("the other four").
+UNCLUED_SOLUTIONS = re.compile(
+    rf"\b{unclued_counts.COUNT}\s+(?:(?:of|the|otherwise)\s+)*unclued\b|"
+    rf"\b{unclued_counts.COUNT}\s+(?:solutions?\s+)?(?:are|is)\s+(?:otherwise\s+)?unclued\b", re.IGNORECASE)
+THE_OTHERS = re.compile(rf"\bthe\s+other\s+{unclued_counts.COUNT}\b", re.IGNORECASE)
+#: The standing line under every Mephisto's clues, which one reader may type as the end of its preamble.
+REFERENCE_LINE = re.compile(r"\s*(?:The\s+)?Chambers\s+Dictionary(?:\s+\(?\d{4}\)?)?\s+is\s+the\s+(?:recommended\s+)?reference\s+for\s+all\s+"
+                            r"solutions\s+except\s+proper\s+nouns\.?\s*$")
+#: An answer of the preamble's own that takes a whole row ("The notional two-word title ... entered in the top row").
+ROW_ENTERED = re.compile(r"\bentered\s+in\s+the\s+(top|bottom)\s+row\b", re.IGNORECASE)
+
+
+def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
+    """({printed light: light_cells' own}, [light_cells' of the lights with no printed number], None) of a barred page that
+    leaves its unclued solutions unnumbered, or (None, None, why). `numbers`: {cell: number} as each reader saw the page
+    print them, without its clues; two must see the same. `clued`: the lights of the clue lists.
+
+    The page is taken only where all it prints says so: the numbers run 1, 2, 3 ... on light starts, every clue starts at its
+    number, every numbered light has its clue but those of `silent` (rows of unprinted_clues.json: a clue the readers lost
+    leaves its number behind), and the preamble speaks of unclued solutions, as many as there are lights with no clue where
+    it counts them. It must count them where a numbered light has none."""
+    import reconstruct_grid as rg
+    if len(numbers) < 2 or any(got != numbers[0] for got in numbers):
+        return None, None, "held: printed numbers: two readers do not see them alike"
+    lights = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items()}
+    at = edge_numbers(rows, numbers[0], {int(k.split("-")[0]) for k in clued})
+    if [at[c] for c in sorted(at)] != list(range(1, len(at) + 1)) or set(at) - {c[0] for c in lights.values()}:
+        return None, None, "held: printed numbers: they do not run 1, 2, 3 ... each on a light's start"
+    to_usual = {f"{at[cells[0]]}-{k.split('-')[1]}": k for k, cells in lights.items() if cells[0] in at}
+    if off := sorted(set(clued) - set(to_usual)):
+        return None, None, f"held: printed numbers: clues whose light does not start at their printed number: {off}"
+    if bare := sorted(set(to_usual) - set(clued) - set(silent)):
+        return None, None, f"held: numbered lights with no clue, and no row that the page prints none: {bare}"
+    blank = [k for k, cells in lights.items() if cells[0] not in at]
+    text = preamble or ""
+    long_ = [k for k in blank if len(lights[k]) > 2]
+    counted = [k for k in (*long_, *(to_usual[k] for k in silent))]
+    if m := ROW_ENTERED.search(text):
+        y = 0 if m[1].lower() == "top" else len(rows) - 1
+        counted = [k for k in counted if not (k.endswith("across") and lights[k][0][0] == y and len(lights[k]) == len(rows[0]))]
+    if long_ and not re.search(r"\bunclued\b", text, re.IGNORECASE):
+        return None, None, f"held: printed numbers: {len(long_)} lights have no number, and the preamble speaks of none unclued"
+    said = [unclued_counts.number(next(filter(None, m.groups()))) for m in UNCLUED_SOLUTIONS.finditer(text)]
+    if len(said) > 1 or silent and not said:
+        return None, None, "held: printed numbers: the preamble does not count the unclued solutions, or counts them twice"
+    if said and said[0] + sum(unclued_counts.number(n) for n in THE_OTHERS.findall(text)) != len(counted):
+        return None, None, f"held: printed numbers: {len(counted)} lights have no clue, not as many as the preamble counts"
+    return to_usual, blank, None
+
+
+def edge_numbers(rows, at, clued):
+    """`at` ({cell: number} as the page is seen to print them) with each number a scan's cut left edge takes with it: one the
+    clue lists (`clued` numbers) have, in the first column, the one light start between its neighbours' squares."""
+    import reconstruct_grid as rg
+    starts = sorted({cells[0] for cells in rg.light_cells(rows).values()})
+    out, where = dict(at), {n: c for c, n in at.items()}
+    for n in sorted(clued - set(where)):
+        if n + 1 not in where or n > 1 and n - 1 not in where:
+            continue
+        between = [c for c in starts if c < where[n + 1] and (n == 1 or c > where[n - 1])]
+        if len(between) == 1 and between[0][1] == 0:
+            out[between[0]] = n
+    return out
+
+
+def mephisto_unnumbered(gm, row, rows, clues, alike, numbers, preamble, silent, uncounted=()):
+    """(puzzle, None) of a page whose unclued solutions have no number (unnumbered_solutions), under the numbers it prints,
+    with those lights "unclued"; or (None, why)."""
+    pid = f"mephisto-{row['number']}"
+    to_usual, blank, why = unnumbered_solutions(rows, numbers, clues, preamble, silent)
+    if why:
+        return None, why
+    lengths = lengths_of(rows)
+    printed = {k: lengths[usual] for k, usual in to_usual.items() if k in clues}
+    if why := held_copies.misfit(printed, clues, pid=pid, uncounted=uncounted):
+        return None, why
+    if meant_typed(pid, clues)[1] or any(held_copies.label_of(k, text) for k, (text, _) in clues.items()):
+        return None, "held: a linked clue or a misprinted count on a page with unnumbered lights"
+    puzzle, why = mephisto_built(gm, row, rows, {to_usual[k]: c for k, c in clues.items()}, {to_usual[k] for k in alike if k in clues})
+    if not why:
+        numbered_as_printed(puzzle, rows, to_usual, blank)
+    return puzzle, why
+
+
+def mephisto_built(gm, row, rows, clues, alike, shortened=False, groups=None):
     """(puzzle, None) of the clues on the page's barred grid `rows`, or (None, why). A count the paper printed wrong, with
-    its row (source_rows.PRINTED_COUNT_WRONG), is built as the light reads it and filed as printed."""
+    its row (source_rows.PRINTED_COUNT_WRONG), is built as the light reads it and filed as printed. `groups`:
+    mephisto_linked's."""
+    groups = groups or {}
     meant, misprinted = meant_typed(f"mephisto-{row['number']}", clues)
     meant, whole = full_counts(lengths_of(rows), meant, shortened)
     misprinted = {**misprinted, **{k: clues[k][1] for k in whole}}
-    laid = {k: (text, count, None) for k, (text, count) in meant.items()}
+    laid = {k: (text, count, groups.get(k)) for k, (text, count) in meant.items()}
     printed = {k: odd for k in alike if (odd := held_copies.odd_alike(clues[k][0]))}
     puzzle = gm.built(row["file"], row["number"], datetime.date.fromisoformat(row["date"]), rows, laid, printed)
     lost = reworded(puzzle, {k: text for k, (text, _) in clues.items()})
     if lost:
         return None, f"held: the build would change the typed words of {lost}"
     printed_back(puzzle, misprinted)
+    for e in puzzle["entries"]:  # the builder links only by a count in figures: "(13, two words)" stays on the words
+        if (light := held_copies.light_of(e)) in groups:
+            e["group"] = groups[light]
+        elif e.get("group"):
+            return None, f"held: the build would link {e['group']}, which no label says"
     return puzzle, None
 
 
@@ -5368,7 +5486,7 @@ def misnumbered_rows(puzzle):
 
 
 def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None, path=None,
-                    uncounted=(), sourced=None, shortened=False):
+                    uncounted=(), sourced=None, shortened=False, numbers=(), preamble=None, silent=()):
     """(puzzle, None) of the page `row` names (its saved file at `path`) with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
     of the .grid files: our reader's grid must be one of them, else one two readers typed alike stands (typed_bars).
 
@@ -5378,7 +5496,10 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
 
     `sourced`: the page's grid as settled (--grids, settled_grid.checked): it stands where two typed alike would. Every grid
     read, typed or settled takes the puzzle's DIAGRAM_BAR_WRONG rows first (source_rows.mended_bars). `shortened`
-    (full_counts): only a grid two typed alike or a source gives takes such counts, as they fix no grid."""
+    (full_counts): only a grid two typed alike or a source gives takes such counts, as they fix no grid. So too with linked
+    clues (mephisto_linked) and with printed `numbers` ({cell: number} a reader) that are not the grid's own: such a page
+    leaves its unclued lights unnumbered (mephisto_unnumbered, with the page's `preamble` and the numbered lights it is seen
+    to print no clue for, `silent`)."""
     import numpy as np
     import reconstruct_grid as rg
     if read_barred is None:
@@ -5397,6 +5518,21 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         return None, "held: a diagram_bar_wrong row is not what the grid prints"
     agreed = agreed and source_rows.mended_bars(pid, agreed)
     typed = {reader: source_rows.mended_bars(pid, g) or g for reader, g in (typed or {}).items()}
+    if numbers and agreed:
+        own = {cells[0]: n for (n, _), cells in rg.light_cells(agreed).items()}
+        if any(got != own for got in numbers):
+            return mephisto_unnumbered(gm, row, agreed, clues, alike, numbers, preamble, silent, uncounted)
+    if agreed:
+        linked, groups, why = mephisto_linked(lengths_of(agreed), clues)
+        if why:
+            return None, why
+        if groups:
+            grid = lengths_of(agreed)
+            whole = {k: (text, str(grid[k])) if k in {g for group in groups.values() for g in group} else (text, count)
+                     for k, (text, count) in linked.items() if k in grid}
+            why = "held: a linked clue on a page whose preamble shortens answers" if shortened \
+                else held_copies.misfit(grid, {**linked, **whole}, pid=pid, uncounted=uncounted)
+            return (None, why) if why else mephisto_built(gm, row, agreed, linked, alike, groups=groups)
 
     def moved(slip):
         """mephisto_built of the agreed grid with the misnumbered clue under its own light."""
@@ -5950,7 +6086,7 @@ def resolved_tails(head, clues, cells):
     elif (m := CHAINED.match(text or "")) and int(re.match(r"\d+", m.group(1)).group()) == int(head.split("-")[0]):
         named = re.findall(r"(\d+)([ADUBR]?)", m.group(1))[1:]
     elif clues[head][1] and (m := RUN_ON.match(text or "")):
-        named = [(m.group(1), m.group(2))]
+        named = [(m.group(1), m.group(2).strip()[:1].upper())]  # "& 21 across." says what "& 21A." does
     else:
         return None
     out = []
@@ -8642,8 +8778,12 @@ def main(argv=None):
                 named = re.search(r"\brequire no further clues\b", told) and all(held)
                 return [] if named else bare
             unnamed = functools.partial(clues_elsewhere, dirs, looks_of.get(stem) or {}, stem, functools.partial(unsaid, told))
+            # a Mephisto that leaves its unclued solutions unnumbered: its own readers' numbers and its preamble say which they are
+            told_all = pid.startswith("mephisto-") and all(lists) and all(
+                unnumbered_solutions(line["rows"], [n for d in dirs.values() if (n := numbers_of(d / f"{stem}.numbers"))], set(clues), told,
+                                     set(unprinted_table().get(pid) or ()) - set(clues))[2] is None for clues in lists)
             got, why = settled_grid.checked(line, lists, [d / f"{stem}.grid" for d in dirs.values()], told, further_lights,
-                                            lambda lights, bare, agreed: unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
+                                            lambda lights, bare, agreed: [] if told_all else unnamed(lights, unparted(lights, [k for k in bare if k not in seen_bare]), agreed),
                                             seen_of(pid, "blank"),
                                             story=all(story_typed(d, stem) for d in pages[pid].values()))
             if got:
@@ -9064,20 +9204,22 @@ def main(argv=None):
         typed = bars_of(pid)
         slips = []
         grid = grid_told[pid]["rows"] if pid in grid_told else None
-        preambles = [note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values()]
+        preambles = [REFERENCE_LINE.sub("", note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") or "") for d in pages[pid].values()]
         shortened = bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)
         puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips, shortened=shortened,
-                                      path=where[found_[0]["file"]], uncounted=uncounted_of(pid, clues), sourced=grid)
+                                      path=where[found_[0]["file"]], uncounted=uncounted_of(pid, clues), sourced=grid,
+                                      numbers=[n for n in numbers_in(pid) if n], silent=(silent := set(unprinted_table().get(pid) or ()) - set(clues)),
+                                      preamble=preambles[0] if len({" ".join((p or "").split()) for p in preambles}) == 1 else None)
         waived = None
-        if not why and shortened:
-            # the counts that do not fill their lights are the whole answers': the preamble that says so is filed
+        if not why and (shortened or silent or puzzle.get("unclued")):
+            # the counts that do not fill their lights are the whole answers', or lights have no clue: the preamble that says so is filed
             said = {" ".join(p.split()) for p in preambles}
             if len(said) != 1:
                 why = "held: the readers typed the preamble apart"
             else:
                 puzzle["preamble"] = said.pop()
-                waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
-        if why := why or unwhole(fa, puzzle, waived=waived) or mephisto_shut(gm, puzzle, where[found_[0]["file"]]):
+                waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if shortened else None
+        if why := why or unwhole(fa, puzzle, silent, waived=waived) or mephisto_shut(gm, puzzle, where[found_[0]["file"]]):
             rows[pid]["result"] = why
             return
         for printed, light in slips:
