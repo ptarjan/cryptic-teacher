@@ -72,6 +72,16 @@ def test_a_page_that_is_not_what_its_preamble_says_fails(tmp_path, monkeypatch):
         assert column_words.faults(q, ROWS), k
 
 
+def test_a_printed_solution_gives_the_lines_answers(tmp_path, monkeypatch):
+    p = filed(tmp_path, monkeypatch)[1]
+    done = solved(p)
+    lights = {groups.entry_id(e): e["solution"] for e in done["entries"]}
+    told = {cid: line["solution"] for cid, line in groups.off_grid(done)}
+    assert column_words.answered(p, ROWS, lights, told) == (done, [])
+    assert column_words.answered(p, ROWS, lights, {**told, "3-offgrid": "NO"})[1]
+    assert column_words.answered(p, ROWS, lights, {"3-offgrid": "ON"})[1]
+
+
 def test_what_does_not_fit_the_page_holds_it(tmp_path, monkeypatch):
     for said in ({"lines": LINES[:-1]}, {"grid": "...\n" * 4}, {"preamble": PREAMBLE.replace(": XI", ": XII")},
                  {"preamble": PREAMBLE.replace("five pairs", "six pairs")}, {"txt": "D 1 Upon the river (2)\n"},

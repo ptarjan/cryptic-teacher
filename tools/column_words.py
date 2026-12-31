@@ -11,6 +11,7 @@ and tools/puzzle_integrity.py to hold a puzzle to:
 - once solved, the words lie in the columns so, in their order down each, none on another, one whose label says "rev." reading up, and the letters left over
   are the sentence's."""
 import collections
+import copy
 import functools
 import re
 
@@ -193,3 +194,15 @@ def faults(puzzle, rows):
         if why := unlaid(told, columns, words([li for li in lines if "label" in li])[0]):
             out.append(f"columnWords: {why}")
     return out
+
+
+def answered(puzzle, rows, lights, told):
+    """(`puzzle` with the letters `lights` ({entry id: ANSWER}) and each clue line's own answer `told` ({line id: ANSWER}), [why they
+    cannot be]). No light names a line here, so a printed solution's reader gives the lines' answers, and the columns hold them."""
+    owed = [cid for cid, _ in groups.off_grid(puzzle)]
+    if set(told) != set(owed):
+        return puzzle, ["--lines does not give the answer of each clue line of a page of words down its columns"]
+    solved = copy.deepcopy(puzzle)
+    for cid, item in groups.clue_holders(solved):
+        item["solution"] = told[cid] if cid in told else lights[cid]
+    return solved, faults(solved, rows)

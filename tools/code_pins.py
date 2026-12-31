@@ -771,8 +771,8 @@ STANDS = {
     # Words lying somewhere down the columns (`columnWords`, listener-1192): asked only of a typed page whose preamble says so and of
     # a puzzle with the key, which only typed pages file, after a page is read and joined. So no read or join changes. The keys
     # named are those of master before the edits.
-    "1635ca18217d32fd": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
-    "f6ec9d8c9ea1ce9f": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    "bd349ddec6713549": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "ea6d9ff563bbb458": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 
