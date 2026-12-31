@@ -6008,6 +6008,46 @@ def ways_untyped(typings, preamble, names=None):
         if texts and bare else None
 
 
+#: What The Listener of the 1930s set between a clue's number and its words: "42B." for a light entered backwards (No 718),
+#: "(28[R])" (No 560), "(8U)*" with a star its footnote keys, "(26) anag." (No 383).
+SIGN = r"\s*(?:[\[(]?\s*([BUR])(?![A-Za-z'\u2019])\s*[\])]*)?\s*(\*{0,4})[.,:)\]\s]*(anag\.)?"
+#: The footnote that says what a star means: "*Last letter omitted." (No 443), "** Last two letters missing" (No 417).
+STAR_NOTE = re.compile(r"^\W*\*{1,4}\s*([A-Z][^*]*\b(?:letters?|omitted|missing|reversed|misprint\w*|unelided)\b[^*]{0,60})$")
+
+
+def signs_untyped(windows, typings, preamble, names=None):
+    """Why the `typings` ({reader: {light: (text, count)}}) left out marks the page prints, or None. The `windows` (saved_lines:
+    our own readings of the scan) show a way letter, a star or "anag." between a clue's number and its words (SIGN), or a star's
+    footnote (STAR_NOTE), and no typed clue, name of one (`names`, typed_forms.names_typed) or `preamble` has it. Readers who all
+    left the marks off (Nos 378, 417, 443, 560, 718) leave no difference to see; <id>.marks files of closer looks put them on.
+    Two windows have to read the same mark, and more of them than read the clue bare: one alone may be dirt."""
+    pages = [" ".join(str(w[4]) for w in lines if len(w) > 4) for lines in windows]
+    typed, missed = {}, {}
+    for typing in typings.values():
+        for light, (text, _) in typing.items():
+            typed.setdefault(light, []).append(text or "")
+    for light, texts in typed.items():
+        number, words = light.split("-")[0], unlabelled(light, texts[0])[0]
+        head = re.findall(r"[^\W_]+", words)[:3]
+        if len("".join(head)) < 6:
+            continue
+        clue = re.compile(rf"(?<!\d){number}{SIGN}\W*" + r"\W*".join(map(re.escape, head)))
+        reads = [found for page in pages if (found := clue.search(page))]
+        carrier = " ".join([(names or {}).get(light) or "", *(m[0] for t in texts if (m := LABEL.match(t)))])
+        for at, has in ((1, rf"(?<!\d){number}\W*{{}}(?![a-z])|\b(?:rev|back|up)"), (2, r"\*"), (3, "(?i:anag)")):
+            marks = [found[at][:4 if at == 3 else 1] for found in reads if found[at]]
+            mark = max(marks, key=marks.count, default="")
+            if marks.count(mark) > 1 and 2 * len(marks) > len(reads) and not re.search(has.format(mark), carrier):
+                missed[light] = f"{missed.get(light, number)}{' ' if at == 3 else ''}{mark}"
+    said = squashed(" ".join([preamble or "", *(t for texts in typed.values() for t in texts)]))
+    notes = [{squashed(m[1]): m[1].strip() for w in lines if len(w) > 4 and (m := STAR_NOTE.match(str(w[4])))} for lines in windows]
+    lost = {key: text for one in notes for key, text in one.items() if key not in said and sum(key in other for other in notes) > 1}
+    why = [f"{name} {found}" for name, found in (
+        ("the page prints marks at clues that nobody typed, these at least:", [missed[k] for k in sorted(missed, key=lambda k: (k.split("-")[1], int(k.split("-")[0])))]),
+        ("a star's footnote nobody typed:", sorted(lost.values()))) if found]
+    return "held: print is lost: " + "; ".join(why) if why else None
+
+
 def lost_print(puzzle, typings, preamble, silent=()):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
     its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
@@ -9625,10 +9665,13 @@ def main(argv=None):
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
         windows = []
 
-        def prints(text):
+        def saved():
             if not windows:
                 windows.extend(w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0])))
-            return any(printed_in(w, text) for w in windows)
+            return windows
+
+        def prints(text):
+            return any(printed_in(w, text) for w in saved())
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
         if story := story_page(pid, reading):
             puzzle, why = story
@@ -9754,7 +9797,8 @@ def main(argv=None):
             return
         typings = {n: unended(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}) for n, d in pages[pid].items()}
         # the clues split_page() took out are typed ones too: No 2136's one "R" after a number is on its second at 16
-        if why := ways_untyped({**typings, "second": second}, preamble, typed_forms.names_typed(forms_of.get(pid))):
+        labels = typed_forms.names_typed(forms_of.get(pid))
+        if why := ways_untyped({**typings, "second": second}, preamble, labels) or signs_untyped(saved(), typings, preamble, labels):
             row["result"] = why
             return
         # a number both readers typed that no clue starts at, where another clue says what its light is for
