@@ -43,6 +43,11 @@
     "answer": "CHAIN",
     "sure": 99,
     "flag": false
+   },
+   "19-down": {
+    "answer": "TRIEDON",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -845,10 +850,15 @@
    },
    "length": 4,
    "clue": {
-    "enumeration": "4",
-    "missing": true
+    "text": "Variants on teas and stew that won't meet, more or less aptly placed",
+    "enumeration": "4"
    },
-   "solution": "EAST"
+   "solution": "EAST",
+   "annotationWithheld": {
+    "why": "The scan prints one clue for two separate lights: '15 and 18 Variants on teas and stew that won't meet, more or less aptly placed (4 and 4)'. Here 'Variants on teas' is the anagram and 'that won't meet, more or less aptly placed' the shared definition, but 'and stew' belongs only to 18 across, so on this light alone it has no job. It needs the two lights filed as one clue line with two answers",
+    "clue": "Variants on teas and stew that won't meet, more or less aptly placed",
+    "answer": "EAST"
+   }
   },
   {
    "number": 16,
@@ -985,10 +995,15 @@
    },
    "length": 4,
    "clue": {
-    "enumeration": "4",
-    "missing": true
+    "text": "Variants on teas and stew that won't meet, more or less aptly placed",
+    "enumeration": "4"
    },
-   "solution": "WEST"
+   "solution": "WEST",
+   "annotationWithheld": {
+    "why": "The scan prints one clue for two separate lights: '15 and 18 Variants on teas and stew that won't meet, more or less aptly placed (4 and 4)'. Here 'Variants on ... stew' is the anagram and 'that won't meet, more or less aptly placed' the shared definition, but 'teas and' belongs only to 15 across and stands between indicator and fodder on this light. It needs the two lights filed as one clue line with two answers",
+    "clue": "Variants on teas and stew that won't meet, more or less aptly placed",
+    "answer": "WEST"
+   }
   },
   {
    "number": 19,
@@ -999,7 +1014,7 @@
    },
    "length": 7,
    "clue": {
-    "text": "Attempted deceit: saw if it Girf, fitted",
+    "text": "Attempted deceit: saw if it fitted",
     "enumeration": "5,2",
     "separators": [
      {
@@ -1009,11 +1024,29 @@
     ]
    },
    "solution": "TRIEDON",
-   "annotationWithheld": {
-    "why": "Attempted deceit: saw if it Girf, fitted - 'Girf,' is a stray word in the feed; the clue looks like a double definition ('Attempted deceit' / 'saw if it fitted'), but no page image or other print is available to confirm what the paper printed",
-    "clue": "Attempted deceit: saw if it Girf, fitted",
-    "answer": "TRIEDON",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attempted deceit",
+      "at": 0,
+      "meaning": "made an effort to fool someone, as a cheeky chancer does; British slang calls such an effort a try-on"
+     },
+     {
+      "text": "saw if it fitted",
+      "at": 18,
+      "meaning": "put a garment on to check its size, as in a shop's changing room"
+     }
+    ],
+    "explanation": {
+     "surface": "A swindler tested a lie to find out whether it suited the facts.",
+     "walkthrough": "'Attempted' is a verb here, with 'deceit' as its object. In the British slang sense the phrase usually has 'it' in the middle.",
+     "definitionFit": "One sense is British slang for making a cheeky effort to fool somebody; the other is what a shopper did with clothes in a changing room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fitted"
+    }
    }
   },
   {
@@ -1189,15 +1222,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Frank has power and per-by 10. formed",
+    "text": "Frank has power and performed",
     "enumeration": "6"
    },
    "solution": "CANDID",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Frank has power and per-by 10. formed'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Frank has power and performed' (OCR misread: the feed reads 'per-by 10. formed', a word split at a line end with stray type in it, where the wordplay needs 'performed'), which is more than a misread and has no scan behind it.",
-    "clue": "Frank has power and per-by 10. formed",
-    "answer": "CANDID",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "has power",
+       "at": 6,
+       "gives": "CAN",
+       "note": "to have the power to do something is to be able to do it, so 'has power' means can"
+      },
+      {
+       "words": "performed",
+       "at": 20,
+       "gives": "DID",
+       "note": "performed means carried out or did"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Frank holds authority and has given a performance.",
+     "walkthrough": "'Frank' opens the clue looking like a man's name, but it is the adjective.",
+     "definitionFit": "Both words describe someone open and honest who speaks without holding back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
