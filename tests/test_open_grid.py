@@ -466,6 +466,32 @@ def test_lines_are_named_by_the_letter_at_the_edge_and_share_no_square():
     assert open_grid.faults(filled(p, [["A", "", "T"], "NOD"], ["AN", "O", "TD", "NOD", "A", "T"])) == []
 
 
+def test_each_row_has_one_square_where_its_answers_clash_and_both_letters_go_in():
+    """Listener 4019: every row and column is its answers end to end, one letter of each clash read across and the other down."""
+    words = "Each row contains exactly one cell where crossing entries clash; these cells occur with 180-degree symmetry"
+    p = named(["...", "...", "..."], {}, dict.fromkeys("ABCZYX", "3"), "edge any wraps",
+              edgeLabels={"bottom": {"labels": ["A", "B", "C"]}, "right": {"labels": ["Z", "Y", "X"]}})
+    p = {**p, "preamble": f"{words}. Both letters must be entered.", "openGrid": {**p["openGrid"], "rowClash": {"words": words, "reads": "C.G. PNON"}}}
+    assert open_grid.faults(p) == []
+    names = [i["label"] for i in p["offGrid"]]
+
+    def told(rows=(["CG", "A", "T"], ["O", "PN", "E"], ["A", "D", "ON"]), page=p, **new):
+        answers = {"Z": "CAT", "Y": "OPE", "X": "ADO", "A": "AGO", "B": "AND", "C": "TEN", **new}
+        return " | ".join(open_grid.faults(filled(page, rows, [answers[n] for n in names])))
+    assert told() == ""
+    assert "OPE across do not fill" not in told(A="AGE") and "AGE down do not fill CG/O/A" in told(A="AGE")
+    assert "ACO down do not fill CG/O/A" in told(A="ACO")            # both answers would read the same letter of the clash
+    assert "clashes read GCPNON" in told((["GC", "A", "T"], ["O", "PN", "E"], ["A", "D", "ON"]))
+    assert "has one square of two different letters in each row" in told((["CG", "A", "T"], ["O", "P", "E"], ["A", "D", "ON"]))
+    assert "not the same turned half round" in told((["C", "AX", "T"], ["O", "PN", "E"], ["A", "D", "ON"]))
+    assert "quotes the preamble's words" in told(page={**p, "preamble": "Both letters must be entered."})
+    # and the squares of two letters are worked out from a fill
+    laid = {"1-across": ["CG", "A", "T"], "2-across": ["O", "PN", "E"], "3-across": ["A", "D", "ON"]}
+    grant = {**p, "preambleGrants": [{"grants": ["fullSquares"], "words": "Both letters must be entered"}]}
+    assert full_squares._left_empty(grant, laid) == ([{"x": 0, "y": 0, "holds": "CG"}, {"x": 1, "y": 1, "holds": "PN"}, {"x": 2, "y": 2, "holds": "ON"}], None)
+    assert "takes several letters" in full_squares._left_empty({**grant, "openGrid": {"way": "edge", "order": "any", "wraps": True}}, laid)[1]
+
+
 def test_a_row_of_one_square_and_a_row_all_empty_may_be_given_as_empty():
     """Listener 3674: single squares that no answer enters are rows of their own."""
     rows = [{"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": length, "clue": {"lines": []}}

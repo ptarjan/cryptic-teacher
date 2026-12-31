@@ -455,6 +455,16 @@
        "description": "An `edge` page whose clues stand under the row or column their answers begin in: one that does not fit goes on at the start of the next row or column (Listener 4175), with `wraps` from the last to the first too.",
        "const": true
       },
+      "rowClash": {
+       "description": "An `edge` page each of whose rows has one square where its across and its down answers put different letters, both written there (Listener 4019). `words`: the preamble's for it; `reads`: what the letters in those squares read, along the rows from the top.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["words", "reads"],
+       "properties": {
+        "words": {"type": "string", "minLength": 1},
+        "reads": {"type": "string", "minLength": 1}
+       }
+      },
       "across": {
        "description": "An `edge` page of two diagrams: the part of the grid whose rows the across list clues, its first column and row and its columns and rows (Listener 3045).",
        "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}

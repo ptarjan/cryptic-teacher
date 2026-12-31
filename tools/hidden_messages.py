@@ -541,15 +541,22 @@ def quoted_line_problems(puzzle):
     """What is wrong with a message that a `fullSquares` grant quotes on an `openGrid` page, whose clues are lines. Its letters
     are lines' first letters, in the order of the list; and where the preamble says it is read off the clues left normal
     (NORMAL_INITIALS), in a solved puzzle it is just what the lines with no `alteration` begin with. So the message that says how many
-    squares are empty is a check on which answers were altered, too."""
+    squares are empty is a check on which answers were altered, too. A message of the extra letters the clues of one list give has a
+    letter for each of them (Listener 3813: MOVE THE D AND SLIDE THE TILES from 24 clues across)."""
     import preamble_grants
     if "openGrid" not in puzzle:
         return []
+    import open_grid
     lines, out = [item for item in puzzle.get("offGrid") or [] if not item.get("noAnswer")], []
+    under = [at for item, at in open_grid.headings(puzzle) if not item.get("noAnswer")]
     firsts = [letters((item.get("clue") or {}).get("text"))[:1] for item in lines]
     for msg in puzzle.get("messages") or []:
         want = letters(msg["text"])
-        if msg.get("kind") != "clue" or not any(preamble_grants.quoted_message({"messages": [msg]}, g) for g in puzzle.get("preambleGrants") or []):
+        if not any(preamble_grants.quoted_message({"messages": [msg]}, g) for g in puzzle.get("preambleGrants") or []):
+            continue
+        if msg.get("kind") == "extra" and msg.get("order") == "clues" and "direction" in msg and len(want) != (n := under.count(msg["direction"])):
+            out.append(f"message {msg['text']!r}, which a grant rests on, has {len(want)} letters, and {n} clues {msg['direction']} give one each")
+        if msg.get("kind") != "clue":
             continue
         left = iter(firsts)
         if not all(ch in left for ch in want):

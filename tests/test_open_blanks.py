@@ -105,6 +105,21 @@ refused("letters the clues do not begin with", spelt("SIX BLANKS", (), False), "
 refused("a fill that alters one of its clues", spelt(altered=(1, 2)), "those begin TOBLANKS")
 refused("a fill that leaves another as it is", spelt(altered=()), "those begin TUWOBLANKS")
 
+
+
+def slid(message, across=9, down=9):
+    lines = [{**({"heading": head} if not k else {}), "clue": {"text": "x"}} for head, n in (("Across", across), ("Down", down)) for k in range(n)]
+    return hidden_messages.quoted_line_problems({"id": "x-1", "preamble": "Extra letters.", "openGrid": {"way": "plain"}, "offGrid": lines, "entries": [
+        ], "preambleGrants": [{**QUOTED[0], "words": message}], "messages": [{"text": message, "kind": "extra", "direction": "across", "order": "clues"}]})
+
+
+check("a message of extra letters has one from each clue of its list (Listener 3813)", [], slid("TWO BLANKS", 9, 3))
+refused("a clue too many for it", slid("TWO BLANKS", 10, 9), "has 9 letters, and 10 clues across")
+bare = {**page(), "fullSquares": [{"x": x, "y": 0, "empty": True} for x in range(4)]}
+bare["entries"] = [{**bare["entries"][0], "split": "///"}]
+check("a row left wholly empty is filed with its strokes and no solution", [], [why for why in full_squares.problems(bare) if "split" in why])
+check("and not with a letter in them", 1, len([why for why in full_squares.problems({**bare, "entries": [{**bare["entries"][0], "split": "/A//"}]}) if "split" in why]))
+
 if fails:
     raise SystemExit(len(fails))
 print("all open-grid blank checks passed")

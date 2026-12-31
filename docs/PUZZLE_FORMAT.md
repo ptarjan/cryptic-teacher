@@ -651,6 +651,10 @@ whose across list names no row, each answer reading along any of them, beside a 
 `"whole": true` one whose names, printed in the first squares, are of whole rows or columns, past any printed bar, and `"across": [0, 0, 9, 9]`, `"down": [10, 0, 9, 9]` the part of the grid (first column and row, columns,
 rows) each list is read in, for a page of two diagrams (Listener 3045), filed as one grid with black squares between them. In a
 solved puzzle the answers of one name read in their line and share no square (`open_grid.edge_faults`); the app lights the whole line.
+`"rowClash": {"words": ..., "reads": ...}` is a page each of whose rows has one square where its across and its down answers put
+different letters, both written there (Listener 4019), beside a `fullSquares` grant: `words` is the preamble's for it and `reads` what those
+letters say along the rows. A solved one has one such square a row, the same turned half round, and every row and column is its answers
+end to end, one letter of each clash read across and the other down (`open_grid.row_clash_faults`).
 `{"way": "sum"}` (Listener 1371) is a pack of cards, a suit a row (`edgeLabels` `left` names them) and a card a square, "10" too: a
 line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
@@ -680,7 +684,8 @@ wordings itself, whatever the reader says (`preamble_grants.empty_squares`: "som
 that has some "on each disc" (1556) has one in every row. The page may
 leave the number to the message its clues spell (3624: GRID HAS SEVEN BLANKS): a person files the message in `messages`, `kind` "clue", and a
 grant that quotes it. Its letters must be first letters of the clue lines, in order, and where the preamble says it is read off the clues left
-normal, a solved puzzle's lines with no `alteration` have to begin with just those (`hidden_messages.quoted_line_problems`). `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
+normal, a solved puzzle's lines with no `alteration` have to begin with just those (`hidden_messages.quoted_line_problems`); one of `kind` "extra" with a `direction`
+has a letter for every clue of that list (3813, a 15-puzzle whose tiles slide: MOVE THE D AND SLIDE THE TILES). `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
 (Listener 3473: the values of the longer answer's halves multiplied and divided by the shorter's, `open_grid.value_letter`):
 the line's `solution` is the answer of eight letters and then the one of four, which the box in the list says, and a solved
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no

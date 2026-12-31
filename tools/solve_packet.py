@@ -371,6 +371,8 @@ def edge_said(puzzle):
                         "next row or column" + (", and from the last to the first." if said.get("wraps") else ", and none goes past the last.")]
                        if said.get("runsOn") else ["A row or column goes on over the edge to its other end."] if said.get("wraps") else []),
                      *([f"The {said['plain']} clues name no line: each answer reads {said['plain']} somewhere in the grid."] if "plain" in said else []),
+                     *(["Each row has one square where the across and the down answer put different letters: write both there, as \"A/BC/D\"."]
+                       if "rowClash" in said else []),
                      *parts, "Where one line has several answers, give them run together as they stand in the grid."])
 
 
