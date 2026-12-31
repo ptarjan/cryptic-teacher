@@ -296,6 +296,18 @@ check("squares named by two figures file",
 
 # A light's squares as a person read them off the page stand in for what the readers typed for it.
 inside = reader(a="Vessel in 1, 2 and 4")
+# A page that prints a row's name before its column's, and its list at either end of the clue.
+AFTER = {"names": [["1Nx", "1Ny"], ["1Sx", "1Sy"]], "axes": (["+x", "+y"], ["1N", "1S"]), "unclued": False}
+where = {n: 0 for row in AFTER["names"] for n in row}
+for text, squares, words in (("1Nx, 1Sy So cautious", "1Nx-1Sy", "So cautious"), ("Move, droll fellow. 1Nx; 1Sy.", "1Nx-1Sy", "Move, droll fellow."),
+                             ("King in\u2014gulled (1Nx1Sy)", "1Nx-1Sy", "King in\u2014gulled"), ("Denied in red (1Nx,1Sy).", "1Nx-1Sy", "Denied in red"),
+                             ("1Nx is one square", "", "1Nx is one square"), ("1Nx, 1Sz So cautious", "", "1Nx, 1Sz So cautious")):
+    check(f"the named squares of {text!r}", file_typed_pages.names_listed(text, where) == (squares, words))
+page = {**reader(a="1Nx, 1Ny, 1Sx Vessel", b="1Sy, 1Nx Pronoun"), "labels": {"a": "A.", "b": "B."}}
+body, why = file_typed_pages.listed_puzzle({"one": page, "two": page}, [], named=AFTER)
+check("its entries keep the letters their clues are printed under", why is None
+      and [(e["label"], e["route"], e["clue"]["text"]) for e in body["entries"]]
+      == [("A", "1Nx-1Ny-1Sx", "Vessel"), ("B", "1Sy-1Nx", "Pronoun")] and paths({"id": "listed-3", **body}) == [])
 body, why = file_typed_pages.listed_puzzle({"one": inside, "two": inside}, [],
                                            {"a": ("1-2 and 4", None, None)})
 check("a seen row gives squares that stand inside the clue",

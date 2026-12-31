@@ -183,7 +183,9 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - entry `route`: `listed` only, the paper's list of squares as printed (or, where a solve shows that two lists have a square of each exchanged, as
   `tools/data/listed_route_wrong.json` puts them right, held by `tools/listed_routes.py` to what the preamble says the finished diagram reads: Listener 2688). Where the paper places a light by a row or
   a column and the squares along it ("a 10, 1, 3", "2 j-l"), `route` names each square in full, `a10-a1-a3`, as it does names printed with nothing between ("FeAdMj": `Fe-Ad-Mj`), and the entry has
-  no `label`. How such a page names its squares is a row of `tools/data/listener_names_eye.tsv`.
+  no `label`. How such a page names its squares is a row of `tools/data/listener_names_eye.tsv`: a column named `+a` there has its name after the row's
+  (`4S1W`, `fk`: Listeners 1680, 1182), and an entry of such a page keeps the letter its clue is printed under as its `label`. The list may head the clue or end it,
+  with commas or in brackets (`file_typed_pages.names_listed`).
 
 A `line` light may pass over the central column where the preamble says it is ignored (`COLUMN_IGNORED`).
 `tools/file_typed_pages.py` files `line` puzzles from two readers' typed bars and numbers (`line_puzzle`) in three cases.

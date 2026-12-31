@@ -8313,7 +8313,7 @@ NAMES_SEEN = Path(__file__).resolve().parent / "data" / "listener_names_eye.tsv"
 
 def seen_names(path=NAMES_SEEN):
     """{page: {"names": [[a square's name, "" for none, ...], ...], "axes": (columns, rows) or None, "unclued": bool}} of
-    NAMES_SEEN's rows that say who looked."""
+    NAMES_SEEN's rows that say who looked. A column named "+a" is one whose letter the page prints after its row's."""
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
         page, grid, across, down, unclued, who = line.split("\t")
@@ -8324,6 +8324,7 @@ def seen_names(path=NAMES_SEEN):
             raise ValueError(f"{path.name}: {page}: its rows and columns are not as many as their names")
         count = iter(range(1, sum(map(len, rows)) + 1))
         out[page] = {"names": [["" if ch == "#" or cols and "-" in (cols[x], lines[y])
+                                else lines[y] + cols[x][1:] if cols and cols[x][0] == "+"
                                 else cols[x] + lines[y] if cols else str(next(count)) for x, ch in enumerate(row)]
                                for y, row in enumerate(rows)],
                      "axes": (cols, lines) if cols else None, "unclued": unclued == "rows"}
@@ -8338,6 +8339,20 @@ def run_together(text, where):
     if len(names) < 2 or "".join(names) != opened[1]:
         return "", text
     return "-".join(names), text[opened.end():]
+
+
+def names_listed(text, where):
+    """("OB-ZA-PE", the clue's words) of a clue that its squares' names head or end, each between commas or semicolons, or
+    in brackets with nothing between them ("4S1W, 4N2E So cautious", "Move to and fro. TK, TH, NH.", "King (BgBjGj)"),
+    `where` holding every name of the grid; ("", `text`) where they do neither. A clue of squares alone has no words."""
+    name = "(?:" + "|".join(sorted(map(re.escape, where), key=len, reverse=True)) + r")(?![A-Za-z0-9])"
+    listed, near = rf"{name}(?:\s*[,;]\s*{name})+", name.removesuffix(r"(?![A-Za-z0-9])")
+    m = (re.match(rf"\s*\(?({listed})\)?\s*[.:]?(?:\s+|$)", text or "")
+         or re.search(rf"(?:^|(?<=[\s.!?]))\(?({listed})\)?\.?\s*$", text or "")
+         or re.search(rf"\(((?:{near}){{2,}})\)\.?\s*$", text or ""))
+    if not m:
+        return "", text
+    return "-".join(re.findall(near, m[1])), (text[:m.start()] + text[m.end():]).strip()
 
 
 def axis_list(label, head, axes):
@@ -8668,7 +8683,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         square_names = [[str(y * cols + x + 1) for x in range(cols)] for y in range(rows)]
     where = {name: (x, y) for y, row in enumerate(square_names) for x, name in enumerate(row) if name}
     # a column named by a letter is printed apart from its rows ("a 10, 1, 3"); two figures are printed as one ("6X")
-    axes = bool(named and named["axes"] and any(name.isalpha() for name in named["axes"][0]))
+    axes = bool(named and named["axes"] and any(name.isalpha() or name[0] == "+" for name in named["axes"][0]))
     read, lists, names, at = {}, {}, {}, {}
     for name, t in sorted(typed.items()):
         labels, head = {k.lower(): v for k, v in (t.get("labels") or {}).items()}, None
@@ -8678,6 +8693,10 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
                 squares, words, count = "-".join(squares), clue.get("clue") or "", clue.get("enum")
                 if not squares:
                     squares, words = run_together(words, where)
+                if not squares:
+                    squares, words = names_listed(words, where)
+                if not squares:
+                    squares = names_listed(re.sub(r"^\s*\(?[A-Za-z]\)?\.\s*", "", labels.get(k.lower()) or ""), where)[0]
             else:
                 squares, words, count = listed_light(clue, labels.get(k.lower()))
             if eye := seen.get(k.lower()):
@@ -8714,7 +8733,7 @@ def listed_puzzle(typed, solutions, seen=None, marks=(), named=None):
         covered.update(squares)
         cells = [{"x": where[n][0], "y": where[n][1]} for n in squares]
         text, count = clues[at[k]]
-        entries.append({"number": i, "direction": "across", **({} if axes else {"label": names[k]}), "route": printed,
+        entries.append({"number": i, "direction": "across", **({} if axes and not (k.isalpha() and named["axes"][0][0][0] == "+") else {"label": names[k]}), "route": printed,
                         "position": cells[0], "length": len(cells), "cells": cells,
                         "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
     if missed := [n for n in where if n not in covered]:
