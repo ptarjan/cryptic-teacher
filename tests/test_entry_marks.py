@@ -65,6 +65,13 @@ check("the lights a label turns", ["1-down", "3-across"], [i for e in UP["entrie
 
 check("an R is read with its key only", (False, True), tuple(entry_marks.labelled_back(
     {"preamble": said, "entries": [light("1-across", "Lit.", 3, label="1.R")]}, "1-across") for said in ("R is rare.", "R=reversed, U=up.")))
+def bare_r(across, down, *more):
+    lights = [light(f"{n}-{way}", "Lit.", 3, label=f"{n}R") for way, ns in (("across", across), ("down", down)) for n in ns]
+    return entry_marks.labelled_back({"preamble": "Remove a name.", "entries": [*lights, *more]}, "1-across")
+
+
+check("bare R's on lights of both ways mean reversed, and not on few or among other letters (Listener 2264)", (True, False, False),
+      (bare_r((1, 4, 7), (2, 3, 5)), bare_r((1, 4, 7), (2, 3)), bare_r((1, 4, 7), (2, 3, 5), light("9-down", "Lit.", 3, label="9M"))))
 check("a U among letters that sort the clues is one of them", False, entry_marks.labelled_back(
     {"entries": [light("1-down", "Lit.", 3, label="1U"), light("2-down", "Lit.", 3, label="2M")]}, "1-down"))
 

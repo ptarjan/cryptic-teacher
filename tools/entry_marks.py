@@ -23,12 +23,23 @@ MIDDLE = re.compile(r"\s*\(middle letter (?:missing|omitted)\)", re.I)
 
 
 #: A label's own number and the way its light runs. A letter alone is close to its number: "11 B" may be a list's. An R is read only
-#: with its key, "R=reversed" (Listener 2136), and no letter where the page's labels sort its clues by others (1288's "12U" among "1M", "6M").
+#: with its key, "R=reversed" (Listener 2136), or where it marks lights of both ways (plain_rs), and no letter where the page's labels sort its clues by others (1288's "12U" among "1M", "6M").
 LABELLED = re.compile(r"\W*(\d+)(?:\.?(?P<letter>[BUR])\b|\s*\(?(?P<word>UP|BACK)\b)", re.I)
 
 
 KEYED_R = re.compile(r"\bR\s*=\s*revers", re.I)
 SORTED = re.compile(r"\W*\d+\.?[C-QS-TV-Z]\b")
+
+
+#: How many lights of each direction the page's bare R's have to mark, to be read with no key.
+PLAIN_R = 3
+
+
+def plain_rs(puzzle):
+    """Whether the page marks lights R, "12R", with no key to it, in a way that says no more than "reversed" (Listener 2264, on 7
+    across and 13 down): PLAIN_R lights or more of each direction, and no label with another letter, which might sort the clues."""
+    lettered = [(e["direction"], m[1].upper()) for e in puzzle.get("entries") or [] if (m := re.match(r"\W*\d+\W*([A-Z])", str(e.get("label") or ""), re.I))]
+    return {r for _, r in lettered} == {"R"} and all(sum(d == way for d, _ in lettered) >= PLAIN_R for way in ("across", "down"))
 
 
 def labelled_back(puzzle, eid):
@@ -45,7 +56,7 @@ def labelled_back(puzzle, eid):
     if m["letter"] and any(SORTED.match(str(q.get("label") or "").replace("D", "")) for q in puzzle["entries"]):
         return False
     said = (m["letter"] or m["word"]).upper()
-    return said in {"across": ("B", "BACK"), "down": ("U", "UP")}[e["direction"]] or said == "R" and bool(KEYED_R.search(preamble_grants.stated(puzzle)))
+    return said in {"across": ("B", "BACK"), "down": ("U", "UP")}[e["direction"]] or said == "R" and (bool(KEYED_R.search(preamble_grants.stated(puzzle))) or plain_rs(puzzle))
 
 
 def legend(puzzle):
