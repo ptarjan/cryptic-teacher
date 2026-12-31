@@ -732,11 +732,32 @@
     "countFrom": "grid"
    },
    "solution": "CAN",
-   "annotationWithheld": {
-    "why": "A part of Canada: every word is used by the wordplay (the answer is a run of letters in 'Canada'), and no word defines the answer",
-    "clue": "A part of Canada",
-    "answer": "CAN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A part of",
+       "at": 0,
+       "note": "a part is a section of the whole, so only some neighbouring letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Canada",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to ask for a province or region of a large country.",
+     "walkthrough": "Geography is a false trail: the part wanted is a part of the country's name, not of its territory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -1019,11 +1040,32 @@
     "countFrom": "grid"
    },
    "solution": "DOWER",
-   "annotationWithheld": {
-    "why": "Do we read a German, Goethe, readily, Richard? (hidden): the clue is only text to search and its label, and no word defines the answer",
-    "clue": "Do we read a German, Goethe, readily, Richard? (hidden)",
-    "answer": "DOWER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 48,
+       "note": "the label says the letters lie concealed in the running text, ready to be picked out in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Do we read a German, Goethe, readily, Richard?",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Richard is asked whether people find the German writer Goethe easy to read.",
+     "walkthrough": "The question is only a hiding place, and nothing in it describes what is concealed; try the very start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "readily"
+    }
    }
   },
   {
@@ -1203,10 +1245,40 @@
     "countFrom": "grid"
    },
    "solution": "SABOT",
-   "annotationWithheld": {
-    "why": "This age is generally associated with strikes: the answer followed by 'age' makes SABOTAGE, which the rest of the clue describes, and no word defines the answer itself",
-    "clue": "This age is generally associated with strikes",
-    "answer": "SABOT"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "'This' stands for the entry itself, printed in front of another piece; remove that piece from the longer word to be left with the entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is generally associated with strikes",
+       "at": 9,
+       "gives": "SABOTAGE",
+       "note": "deliberate damage to an employer's plant or machinery, often linked with industrial disputes"
+      },
+      {
+       "words": "age",
+       "at": 5,
+       "gives": "AGE",
+       "note": "the word is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The present era is one known for its industrial unrest.",
+     "walkthrough": "'This age' looks like the times we live in; read it as an unknown word with three more letters joined on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
