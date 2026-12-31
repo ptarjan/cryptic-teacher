@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -457,10 +458,74 @@
     "enumeration": "5"
    },
    "solution": "UHLAN",
-   "annotationWithheld": {
-    "why": "'Hugh's head is turned by a first sight of Lancs (5)': HU turned plus LAN gives the letters, but no clue word defines a lancer; the clue is wordplay only",
-    "clue": "Hugh's head is turned by a first sight of Lancs",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 22,
+       "note": "one thing by another stands next to it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is turned",
+         "at": 12,
+         "note": "something turned faces the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head",
+           "at": 7,
+           "note": "the head of a word is its opening part, here two letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Hugh's",
+           "at": 0,
+           "gives": "HUGH",
+           "note": "the name Hugh, without its possessive ending"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a first sight of",
+         "at": 25,
+         "note": "what is seen first of a word is its opening, here three letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lancs",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hugh looks round as the northern English county comes into view.",
+     "walkthrough": "No clue word defines the answer, a cavalry lancer of the old Prussian and Polish armies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -858,10 +923,38 @@
     "enumeration": "4"
    },
    "solution": "ENID",
-   "annotationWithheld": {
-    "why": "'I intervene finally (4)': I inside END gives the letters, but no word defines the girl's name",
-    "clue": "I intervene finally",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervene",
+       "at": 2,
+       "note": "to intervene is literally to come between, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finally",
+       "at": 12,
+       "gives": "END",
+       "note": "finally means at the end"
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After long hesitation, the speaker steps into the quarrel.",
+     "walkthrough": "No clue word defines the answer, a girl's name known from Arthurian legend."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intervene"
+    }
    }
   },
   {

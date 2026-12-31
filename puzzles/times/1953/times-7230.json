@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -669,10 +670,54 @@
     "enumeration": "9"
    },
    "solution": "SENTIMENT",
-   "annotationWithheld": {
-    "why": "'Dispatched but men divide it' gives SENT + IT around MEN for SENTIMENT, but no clue word defines the answer",
-    "clue": "Dispatched but men divide it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but",
+       "at": 11,
+       "note": "this conjunction joins what comes before it to what comes after"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dispatched",
+       "at": 0,
+       "gives": "SENT",
+       "note": "dispatched means put in the post or on its way"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "divide",
+         "at": 19,
+         "note": "to divide something is to split it, so letters go in the middle of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 26
+        },
+        {
+         "words": "men",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parcel went off whole, yet the fellows who received it shared it out.",
+     "walkthrough": "No clue word defines the answer, a feeling or an emotional opinion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divide"
+    }
    }
   },
   {
@@ -737,10 +782,34 @@
     "enumeration": "3"
    },
    "solution": "TIS",
-   "annotationWithheld": {
-    "why": "'Take a back seat' gives SIT reversed for TIS, but nothing in the clue defines TIS ('it is'): every word is used by the wordplay",
-    "clue": "Take a back seat",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Take a back",
+       "at": 0,
+       "note": "taking something back means going the opposite way, so letters are read in reverse"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat",
+       "at": 12,
+       "gives": "SIT",
+       "note": "to seat oneself is to take a chair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to let others do the leading.",
+     "walkthrough": "The familiar phrase for keeping out of the limelight is split up here. No clue word defines the answer, an old contraction of 'it is'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

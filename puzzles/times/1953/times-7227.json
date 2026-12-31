@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -816,10 +817,52 @@
     "enumeration": "8"
    },
    "solution": "MONITORS",
-   "annotationWithheld": {
-    "why": "Clue held and printed as 'Crude cash turns up among North Africans': the wordplay MO(rev TIN)ORS uses 'cash turns up among North Africans', and 'Crude' does not define MONITORS, so no definition is visible",
-    "clue": "Crude cash turns up among North Africans",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 20,
+       "note": "being among others means standing in their midst, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "North Africans",
+       "at": 26,
+       "gives": "MOORS",
+       "note": "Moors are a Muslim people of north-west Africa"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 11,
+         "note": "in a down clue, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crude cash",
+         "at": 0,
+         "gives": "TIN",
+         "note": "tin is old slang, a crude word, for money"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Primitive coins are discovered in the hands of people from Morocco.",
+     "walkthrough": "'Crude' marks a slang word for money. No clue word defines the answer, school prefects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crude"
+    }
    }
   },
   {
