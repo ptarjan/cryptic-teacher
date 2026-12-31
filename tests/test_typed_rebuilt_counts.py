@@ -1,3 +1,6 @@
+"""Counts, lost digits and clue numbers of typed pages, settled by the lights of the grid (file_typed_pages)."""
+from unittest import mock
+
 import _calls
 import _path  # puts tools/ on sys.path
 import file_typed_pages as ftp
@@ -48,6 +51,24 @@ def test_a_misprinted_number_each_way():
     assert ftp.misnumbered_each_way(lengths, clues) == {"2-across": "5-across", "18-down": "19-down"}
     assert ftp.misnumbered_each_way(lengths, {**clues, "2-across": ("B", "5")}) == {}
     assert ftp.misnumbered_each_way(lengths, {**clues, "3-down": ("F", "4")}) == {}
+    late = {k: clues[k] for k in ("1-across", "18-across", "2-across", "2-down", "18-down")}
+    assert ftp.misnumbered_each_way(lengths, late) == {}  # its count fills 5 across, but it stands after 18
+
+
+def test_a_misprint_a_wrong_typed_grid_calls_for_does_not_outvote_a_grid_the_print_fits():
+    ours = ["..." + "#...", ".#.#.#.", ".......", "##.#.##", ".......", ".#.#.#.", "...#..."]
+    numbers = ftp.lengths_of(ours)
+    clues = {k: ("words", str(n)) for k, n in numbers.items()}
+    assert ftp.outvoted(ours, {"a": ours, "b": ours}, clues) is None
+    slip = next(k for k in numbers if k.endswith("down"))
+    with mock.patch.object(ftp, "misnumbered_each_way", lambda lengths, _: {slip: "99-down"}):
+        assert ftp.outvoted(ours, {"a": ours, "b": ours}, clues) is None
+
+
+def test_the_row_of_a_misprinted_number_says_only_what_the_page_shows():
+    assert "which its count fills" in ftp.slip_row("9-down", "19-down", ("B", "5"))[2]
+    bare = ftp.slip_row("9-down", "19-down", ("B", None))[2]
+    assert "count" not in bare and "in whose place in the list it stands" in bare
 
 
 def test_a_misprinted_number_where_no_count_is_printed():

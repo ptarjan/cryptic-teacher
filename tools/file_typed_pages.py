@@ -355,7 +355,7 @@ def looked_over_slips(looks, typings):
     """{light: (text, count, why)}, as weigh() has them: the clues that two closer looks or more, by two different readers
     (MODELS), read whole and alike to the letter, count too, no other look otherwise, where every typing (`typings`,
     [{light: (text, count)}]) says the same or has a slip of one word (slip_of), and one has. A known word for another, or
-    another count, is a difference and no slip."""
+    another count, is a difference and no slip; nor is an odd word two typings have alike, which may be the print's."""
     import quotes
     whole = lambda v: v and v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")
     reader = lambda name: next((m for m in MODELS if name.lower().startswith(m)), name)
@@ -366,8 +366,10 @@ def looked_over_slips(looks, typings):
         if len({reader(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
             continue
         text, count = next(iter(seen.values()))
-        slips = [slip_of(t, text) for t, n in said if n == count and not same_words(t, text)]
-        if slips and all(slips) and all(n == count for _, n in said):
+        off = [t for t, n in said if n == count and not same_words(t, text)]
+        slips = [slip_of(t, text) for t in off]
+        if slips and all(slips) and all(n == count for _, n in said) \
+                and not any(same_words(a, b) for a, b in itertools.combinations(off, 2)):
             why = f"{len(seen)} closer looks ({', '.join(sorted(seen))}) read {slips[0]!r} alike, where the typing has a slip that is no word"
             out[light] = quotes.straight(text), count, why
     return out
@@ -1656,16 +1658,21 @@ def outvoted(ours, typed, clues):
     if len(grids) < 2 or any(g != grids[0] for g in grids) or not clues:
         return None
     rows = grids[0]
-    slips = misnumbered_each_way(lengths_of(rows), clues)  # a clue the page misnumbers is on the light it is for
+    # A clue the page misnumbers is on the light it is for, in each grid's own terms: a misprint is claimed for a grid at the
+    # price of a fault, and ours is held to the numbers as printed too, or a wrong typed grid would call right numbers slips.
+    printed, theirs = clues, misnumbered(ours, clues)
+    if slips := misnumbered_each_way(lengths_of(ours), clues):
+        theirs = min(theirs, len(slips) + misnumbered(ours, {slips.get(k, k): v for k, v in clues.items()}))
+    slips = misnumbered_each_way(lengths_of(rows), clues)
     clues = {slips.get(k, k): v for k, v in clues.items()}
-    anothers = misnumbered(ours, clues) > len(clues) // 2  # another puzzle's grid may be of another size
+    anothers = misnumbered(ours, printed) > len(clues) // 2  # another puzzle's grid may be of another size
     near = [len(r) for r in rows] == [len(r) for r in ours] \
         and sum(a != b for x, y in zip(rows, ours) for a, b in zip(x, y)) <= 2
     misread = ours != [r[::-1] for r in ours[::-1]] and all(n for _, n in clues.values()) and not misnumbered(rows, clues)
     if not (near or anothers or misread) or trove_grid.unchecked(rows) or rows != [r[::-1] for r in rows[::-1]] \
             or set(clues) - set(lengths_of(rows)):
         return None
-    return rows if misnumbered(rows, clues) < misnumbered(ours, clues) else None
+    return rows if misnumbered(rows, clues) + len(slips) < theirs else None
 
 
 #: Sides no picture is measured to (an even one is far oftener a line lost than printed) that two readers may type alike:
@@ -5255,9 +5262,9 @@ def misnumbered_across(lengths, clues):
 
 def misnumbered_each_way(lengths, clues):
     """{printed: light} of the clues the page prints under a number no light of their way has, at most one a way, where
-    one light of that way has no clue: its count fills that light, or, on a page that prints no count at all, it
-    stands in its list where the light's own number would (Times 278 heads 19 down "9", between 17 and 21). {} unless
-    that leaves every light one clue (Sunday Times 2546 heads 5 across "2" and 19 down "18")."""
+    one light of that way has no clue: it stands in its list where the light's own number would (Times 278 heads 19 down
+    "9", between 17 and 21), and its count fills that light, or the page prints no count at all. {} unless that leaves
+    every light one clue (Sunday Times 2546 heads 5 across "2" and 19 down "18")."""
     if one := misnumbered_across(lengths, clues):
         return dict([one])
     out, bare = {}, not any(n for _, n in clues.values())
@@ -5271,7 +5278,7 @@ def misnumbered_each_way(lengths, clues):
         (light,), (printed,) = missing, extra
         order = [int((light if k == printed else k).split("-")[0]) for k in clues if k.endswith(way)]
         count = clues[printed][1]
-        if not (sum(enumeration.counts(count)) == lengths[light] if count else bare and order == sorted(order)):
+        if order != sorted(order) or not (sum(enumeration.counts(count)) == lengths[light] if count else bare):
             return {}
         out[printed] = light
     return out
@@ -5280,9 +5287,9 @@ def misnumbered_each_way(lengths, clues):
 def slip_row(printed, light, clue, proof="two readers typed the grid alike"):
     """The clue_number_wrong row of a clue (text, count) a page prints as `printed` for the light `light`."""
     line = " ".join(filter(None, (clue[0], clue[1] and f"({clue[1]})")))
+    fits = "which its count fills" if clue[1] else "in whose place in the list it stands"
     return [f"{printed.split('-')[0]} {line}", f"{light.split('-')[0]} {line}",
-            (f"the page prints this clue as {printed}, where no light starts, and none for {light}, which its count fills; "
-             f"{proof}")]
+            f"the page prints this clue as {printed}, where no light starts, and none for {light}, {fits}; {proof}"]
 
 
 def misnumbered_rows(puzzle):

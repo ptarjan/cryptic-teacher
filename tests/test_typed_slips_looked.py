@@ -27,6 +27,13 @@ def test_a_known_word_or_a_count_is_no_slip():
     assert over(HELPS, HELPS, HELPS) is None
 
 
+def test_an_odd_word_two_typings_have_alike_may_be_the_prints():
+    odd = {"11-down": ("This heips to keep a train on the rails", "6")}
+    said = {n: {"11-down": (HELPS, "6")} for n in ("opus", "sonnet")}
+    assert ft.looked_over_slips(said, [odd, odd]) == {}
+    assert ft.looked_over_slips(said, [odd, {"11-down": ("This hclps to keep a train on the rails", "6")}])
+
+
 def test_one_reader_or_a_look_apart_settles_nothing():
     typed = "This heips to keep a train on the rails"
     assert over(typed, HELPS) is None
