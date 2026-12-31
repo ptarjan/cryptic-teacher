@@ -684,8 +684,14 @@ def _book_grid(record, answers, max_nodes, groups):
     through, which links each "See N" light to No N. Each of `groups` ({leader: [partners]}, lights as
     (direction, index)) must come out linked."""
     from groups import entry_id
-    grid, why = derive_grid(record, answers, max_nodes)
     bars = None
+    if record.get("grid"):
+        # A grid proved outside this search (which can run out of budget): the answers must all cross in it.
+        grid, why = record["grid"], "the record's own grid does not hold them"
+        if known_grids.clashes(grid, answers) != []:
+            grid = None
+    else:
+        grid, why = derive_grid(record, answers, max_nodes)
     if grid is None:
         if why == NO_GRID:
             # A book of blocked grids prints its specials barred (Araucaria's, 12x10).
@@ -1107,6 +1113,8 @@ def _jigsaw_build(record, answers):
     puzzle["cluesUnplaced"] = True
     if record.get("preamble"):
         puzzle["preamble"] = record["preamble"]
+    if record.get("bars"):
+        puzzle["bars"] = list(record["bars"])
     puzzle["_parts"] = parts
     _mark_mirror(puzzle, record)
     return puzzle, []

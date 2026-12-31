@@ -49,4 +49,14 @@ assert [(e["number"], e["position"]["x"], e["position"]["y"], e["length"], e["di
     sorted(lights, key=lambda s: (s[0], s[4] != "across"))
 assert clues_only._book_build(record, {**words, "across": wrong})[1][0].startswith(
     "no single grid holds these answers: the search found no grid, and no barred grid")
+
+# A record's own grid is used only when every answer crosses in it, and is never searched past.
+BLOCKED = ["...", ".#.", "..."]
+own = {**record, "dimensions": {"cols": 3, "rows": 3}, "grid": BLOCKED,
+       "clues": {d: [{"length": 3, "clue": {"text": f"Clue for {d} {i}", "enumeration": "3"}} for i in range(2)]
+                 for d in words}}
+puzzle, problems = clues_only._book_build(own, {"across": ["CAT", "TEN"], "down": ["COT", "TIN"]})
+assert not problems and [e["number"] for e in puzzle["entries"]] == [1, 1, 2, 3], problems
+assert clues_only._book_build(own, {"across": ["CAT", "TEN"], "down": ["COT", "TIP"]})[1] == [
+    "no single grid holds these answers: the record's own grid does not hold them"]
 print("ok")
