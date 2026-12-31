@@ -639,19 +639,21 @@ def plain_faults(puzzle):
     if not full:
         return out
     runs = lines_of(puzzle, letters)
+    laid = [item.get("solution") for item, _ in lines if not unlaid(item)]     # what is in the grid to run through it
     if way == "string" and all(item.get("solution") for item, _ in lines) and (
-            bare := pairs_unread(puzzle, letters, [item["solution"] for item, _ in lines])):
+            bare := pairs_unread(puzzle, letters, laid)):
         out.append(f"openGrid: squares of several letters that no line runs through both across and down: {bare[:5]}")
     if way in ("plain", "either") and "blocksToAdd" in puzzle and UNUSED.search(puzzle.get("preamble") or "") \
-            and all(item.get("solution") for item, _ in lines) and (bare := unread_letters(puzzle, letters, lines)):
+            and all(item.get("solution") for item, _ in lines) \
+            and (bare := unread_letters(puzzle, letters, [(item, at) for item, at in lines if not unlaid(item)])):
         out.append(f"openGrid: the page has every unused square blacked out, and no line reads through {bare[:5]}")
     if way in ("plain", "either") and kept_letters.stated(puzzle) and "bars" not in puzzle and all(item.get("solution") for item, _ in lines):
         cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
-                                       [item["solution"] for item, _ in lines])
+                                       laid)
     unread = [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
               for k, (item, at) in enumerate(lines, 1)
-              if item.get("solution") and at != "drawn" and not any(
+              if item.get("solution") and not unlaid(item) and at != "drawn" and not any(
                   runs_in(item["solution"], run, option(puzzle, "wraps")) for run in runs[at])]
     if "ignored" in puzzle["openGrid"] and all(item.get("solution") for item, _ in lines):
         many = puzzle["openGrid"]["ignored"]
@@ -1155,6 +1157,8 @@ def edge_faults(puzzle):
     ring, order = bool(said.get("wraps")), said["order"]
     under, loose, anywhere = {}, [], lines_of(puzzle, letters)
     for item, way, squares, own in lines:
+        if unlaid(item):
+            continue
         if way and way == said.get("plain"):
             if item.get("solution") and not any(runs_in(item["solution"], run, ring) for run in anywhere[way]):
                 out.append(f"openGrid: {item['solution']} does not read {way} in the grid")
@@ -2545,7 +2549,7 @@ def stride(puzzle, item, to):
 def stride_faults(puzzle, letters):
     """The solved lines of a `strides` page (Listener 3800) that do not read along their squares in the grid's `letters`."""
     return [f"openGrid: {item['label']} {to}: {item['solution']} does not read in strides of its number"
-            for item, to in headings(puzzle) if item.get("solution") and any(
+            for item, to in headings(puzzle) if item.get("solution") and not unlaid(item) and any(
                 letters.get(sq) != ch for sq, ch in zip(stride(puzzle, item, to), item["solution"]))]
 
 
@@ -2554,7 +2558,7 @@ def proved_way(puzzle):
     the lines cross as much as once each. Lines that are all `diagonal` are `straight` too, and the narrower way is theirs.
     None where no way fits, two others do, a letter or an answer is missing, or the lines cross too little to check one
     another."""
-    lines = [item.get("solution") for _, item in off_grid(puzzle)]
+    lines = [item.get("solution") for _, item in off_grid(puzzle) if not unlaid(item)]
     if way_of(puzzle) or not lines or not all(lines) \
             or any(len(e.get("solution") or "") != e["length"] for e in puzzle["entries"]) \
             or sum(map(len, lines)) - sum(e["length"] for e in puzzle["entries"]) < len(lines):
@@ -2673,9 +2677,9 @@ def faults(puzzle):
     if way == "value":
         return [f"openGrid: {item['label']}: {item['solution']} works out to {value_letter(item['solution'])}, and its "
                 f"square holds {letters.get(start[item['label']][0])}" for _, item in off_grid(puzzle)
-                if item.get("solution") and value_letter(item["solution"]) != letters.get(start[item["label"]][0])]
+                if item.get("solution") and not unlaid(item) and value_letter(item["solution"]) != letters.get(start[item["label"]][0])]
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
             + (f" to {end[0]},{end[1]}" if (end := square_of(item, "ends")) else "")
             for (_, item), squares in zip(off_grid(puzzle), first)
-            if item.get("solution") and not reads(letters, size, squares[0], item["solution"], item.get("way", way), puzzle.get("bars"), square_of(item, "ends"))]
+            if item.get("solution") and not unlaid(item) and not reads(letters, size, squares[0], item["solution"], item.get("way", way), puzzle.get("bars"), square_of(item, "ends"))]

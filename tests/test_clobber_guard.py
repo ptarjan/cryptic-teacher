@@ -207,6 +207,7 @@ with contextlib.redirect_stdout(said):
 check("and says so when the deepest fetch is not enough", rc == G.BLIND, said.getvalue())
 
 # A commit titled "File <id>" holds that puzzle.
+os.chdir(f"{tmp}/work")      # the cases above end in the shallow clone
 git("checkout", "-q", "master")
 before = git("rev-parse", "HEAD")
 commit("File times-7: the burn", {"puzzles/times/2000/times-7.json": "clues\n"})

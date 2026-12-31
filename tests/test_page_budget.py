@@ -88,8 +88,9 @@ class Site:
         asked = tuple((r, self.asset(r)) for r in self.links)
         with open(self.log, "a", encoding="utf-8") as out:
             out.write(pid + "\n")
-        return ({"id": pid}, text, {}, {}, {"id": pid},
-                (asked, page_cache.text_hash(text), {}, [], page_reuse.indicator_lexicon_hash(), {}, {"id": pid}, ()), mark)
+        facts = {"id": pid, "tags": []}     # as showcase.file_facts() gives them
+        return (facts, text, {}, {}, facts,
+                (asked, page_cache.text_hash(text), {}, [], page_reuse.indicator_lexicon_hash(), {}, facts, ()), mark)
 
     def deploy(self, code, limit=4):
         """One run of pages.yml under `code`: the ids it rendered. No `limit`: the daily run, or a forced one."""

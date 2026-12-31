@@ -42,8 +42,9 @@ same("a letter the alphabet has not", altered(page(second=(None, "JINX"))), ["2-
 same("a preamble that turns nothing", altered(page(says="Lights are entered normally.", words="Lights are entered"))[0],
      "turnedAlphabet: the preamble does not have lights entered upside-down")
 same("words the preamble has not", altered(page(words="Turn it all over")), ["turnedAlphabet: its `words` are not in the preamble"])
-same("a letter in two pairs", altered(page(turns=["AV", "AE"])), ["turnedAlphabet: a letter is named twice in `letters` or `turns`"])
-same("a pair of no letters", altered(page(turns=["VW"])), ["turnedAlphabet: a pair of `turns` has no letter of the alphabet"])
+# the bad pair joins the good ones, or the page's own lights no longer turn into one another
+same("a letter in two pairs", altered(page(turns=[*TURNED["turns"], "AE"])), ["turnedAlphabet: a letter is named twice in `letters` or `turns`"])
+same("a pair of no letters", altered(page(turns=[*TURNED["turns"], "JZ"])), ["turnedAlphabet: a pair of `turns` has no letter of the alphabet"])
 same("signs that stand after words the preamble has not", altered(page(shown="BC", after="these letters:")),
      ["turnedAlphabet: the words its signs stand `after` are not in the preamble"])
 same("a fill's step is found", genius_puzzles.steps_for("LYNX", "UPYL", puzzle_integrity.fill_ops(page(), "1-across"), ops=puzzle_integrity.alteration_ops(page())), STEP)

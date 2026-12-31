@@ -88,13 +88,21 @@ def _bare_tokens(text):
     return out
 
 
+def _echoes(low, want):
+    """The clue words made of the end of the word before them and the quote's next word: a line's end
+    read twice ('forming inga' for 'forming a'), debris though an answer may spell it ('inga', a tree)."""
+    after = set(zip(want, want[1:]))
+    return {w for prev, w in zip(low, low[1:]) for a, b in after
+            if a == prev and w.endswith(b) and len(w) - len(b) >= 2 and prev.endswith(w[:-len(b)])}
+
+
 def _debris_window(quoted, clue):
     """(the clue with each long quote's debris window replaced by the quote's own words, [(window, quote)])
     for a quote the clue does not hold as written. The window is the one run of clue tokens whose letters
     (spacing and apostrophes ignored) lie within DEBRIS_EDITS of the quote's, and every token of it the
     quote does not use must be no word (not the lexicon's nor the corpus's: a real word the quote
-    skipped, 'pie' in 'American pie pioneer', is the model's slip), not a bare number. Letters that
-    are all the quote's (a spacing slip, 'eighthtrick') are the closest window there is. None, [] when
+    skipped, 'pie' in 'American pie pioneer', is the model's slip) unless it echoes the word before
+    it (_echoes), and not a bare number. Letters that are all the quote's (a spacing slip, 'eighthtrick') are the closest window there is. None, [] when
     no quote has exactly one such window."""
     pairs = []
     for q in quoted:
@@ -106,7 +114,7 @@ def _debris_window(quoted, clue):
         if len(qkey) < DEBRIS_MIN_LETTERS or len(qt) < 2 or any(
                 low[i:i + len(want)] == want for i in range(len(low) - len(want) + 1)):
             continue
-        used = set(want)
+        used, echoes = set(want), _echoes(low, want)
         if not all(ocr_clues.known(w) for w in want if w not in low):
             continue        # the quote's own word must be a word, or it may be the slip
         best = []
@@ -116,7 +124,7 @@ def _debris_window(quoted, clue):
                 if abs(len(key) - len(qkey)) > DEBRIS_EDITS:
                     continue
                 gap = [t[0] for t in toks[i:j] if t[0].casefold() not in used]
-                if not gap or any(g.isdigit() or ocr_clues.known(g) for g in gap):
+                if not gap or any(g.isdigit() or (g.casefold() not in echoes and ocr_clues.known(g)) for g in gap):
                     continue
                 d = V.edit_distance(key, qkey)
                 if d <= DEBRIS_EDITS:

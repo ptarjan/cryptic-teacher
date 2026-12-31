@@ -124,7 +124,9 @@ check("numbers all of one digit are cut in the file too", apply_solution.with_sp
 refuses("a number past 22", TWENTYTWO, "23 is no number from 1 to 22", held(0, solution="23", split="23"))
 refuses("nought where numbers begin at 1", TWENTYTWO, "0 is no number from 1 to 22", held(0, solution="0", split="0"))
 refuses("a 0 before a number entered as it is", TWENTYTWO, "07 is no number from 1 to 22", held(0, solution="07", split="07"))
-TERMS = {**ROW, "squaresHold": "terms in x", "entries": [light(1, "across", (0, 0), (1, 0)), light(1, "down", (0, 0), (0, 1))]}
+#: A plain square of four: no card board, no names at the squares, and each light has its own clue.
+TERMS = {**{k: v for k, v in ROW.items() if k not in ("board", "squareLabels", "lightPaths", "looseClues", "offGrid")},
+         "squaresHold": "terms in x", "entries": [light(1, "across", (0, 0), (1, 0)), light(1, "down", (0, 0), (0, 1))]}
 SIGNED = solved(TERMS, {"1-across": "8x\u2074/\u22122x", "1-down": "8X4/13"})
 check("a term is held with its sign and its power", faults(SIGNED) == [] and [e["split"] for e in SIGNED["entries"]] == ["8X4/-2X", "8X4/13"], faults(SIGNED))
 check("its characters are an answer's there, and not on a page of numbers", source_rows.is_grid_answer("8X4-2X", TERMS) and not source_rows.is_grid_answer("8X4-2X", {"numeric": True}))
