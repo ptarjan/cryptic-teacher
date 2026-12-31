@@ -103,19 +103,36 @@ const { noted: assert, fails } = require("./_check.js");
     await swipe(200, 700, 200);
     assert(await num("scrollY") > 0, "the puzzle page scrolls again: " + await num("scrollY"));
 
-    // An answer of 25 squares (Listener 3298) wraps inside the panel, and one that fits stays on its line.
-    const strip = (n) => ev(`(() => {
-      const s = document.querySelector(".pat-boxes"), w = s.querySelector(".pat-word"), box = w.children[0];
-      s.replaceChildren(w);
-      w.replaceChildren(...Array.from({ length: ${n} }, () => box.cloneNode()));
-      s.style.setProperty("--n", ${n}); s.style.setProperty("--w", 0);
-      const at = [...w.children].map((b) => b.getBoundingClientRect());
-      return { lines: new Set(at.map((r) => Math.round(r.top))).size, right: Math.max(...at.map((r) => r.right)),
+    // An answer of 25 squares (Listener 3298) wraps inside the panel, and one that fits stays on its line. The strip
+    // is built here, as patternHTML (web/app/guess.js) writes it, from an enumeration of our own: nothing of the open
+    // puzzle's answer is in it. Borrowing its first word's span kept that word's margin under --w 0, and a newest
+    // puzzle opening on a (5,3) answer wrapped 13 boxes that the page itself fits.
+    const strip = (enumeration) => ev(`(() => {
+      const box = '<button type="button" class="pat-box checked" data-i="0"></button>';
+      const parts = ${JSON.stringify(enumeration)}.split(/([,’-])/);
+      let html = "", n = 0, w = 0;
+      for (let i = 0; i < parts.length; i += 2) {
+        const sep = parts[i + 1];
+        n += +parts[i];
+        const brk = sep ? (sep === "," ? " brk-space" : " brk-tight") : "";
+        html += '<span class="pat-word' + brk + '">' + box.repeat(+parts[i]) + "</span>";
+        if (sep) { w++; if (sep !== ",") html += '<span class="pat-sep" aria-hidden="true">' + sep + "</span>"; }
+      }
+      const host = document.getElementById("hint-pattern");
+      host.innerHTML = '<span class="pat-boxes" role="img" style="--n:' + n + ";--w:" + w + '">' + html + "</span>";
+      const at = [...host.querySelectorAll(".pat-box")].map((b) => b.getBoundingClientRect());
+      return { boxes: at.length, lines: new Set(at.map((r) => Math.round(r.top))).size,
+               right: Math.max(...at.map((r) => r.right)),
                page: document.documentElement.scrollWidth, wide: document.documentElement.clientWidth };
     })()`);
-    const long = await strip(25), fits = await strip(13);
-    assert(long.lines > 1 && long.right <= long.wide && long.page <= long.wide, "a 25-square answer wraps: " + JSON.stringify(long));
-    assert(fits.lines === 1 && fits.right <= fits.wide, "a 13-square one is one line: " + JSON.stringify(fits));
+    const long = await strip("25");
+    assert(long.boxes === 25 && long.lines > 1 && long.right <= long.wide && long.page <= long.wide,
+           "a 25-square answer wraps: " + JSON.stringify(long));
+    for (const shape of ["13", "5,8", "5,3,5", "3-4,6", "6’7"]) {
+      const fits = await strip(shape);
+      assert(fits.boxes === 13 && fits.lines === 1 && fits.right <= fits.wide,
+             `a 13-square (${shape}) is one line: ` + JSON.stringify(fits));
+    }
 
     // ---- 4. a tablet: the row sits right above the hint panel, not above the
     // tall grid, and does not float: static, in flow, the head of the hint card.
