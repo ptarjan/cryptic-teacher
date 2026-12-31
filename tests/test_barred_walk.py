@@ -30,9 +30,9 @@ words = {d: [read(x, y, run, at) for _, x, y, run, at in lights if at == d] for 
 got, why = barred_walk.numbered(words["across"], words["down"])
 assert why is None and got["bars"] == BARS and got["letters"] == letters, (why, got)
 
-# The fifth across answer with its second letter wrong.
+# The fifth across answer with its first letter wrong: a down answer crosses it there (none crosses its second).
 wrong = list(words["across"])
-wrong[4] = wrong[4][0] + ("Q" if wrong[4][1] != "Q" else "Z") + wrong[4][2:]
+wrong[4] = ("Q" if wrong[4][0] != "Q" else "Z") + wrong[4][1:]
 assert barred_walk.numbered(wrong, words["down"]) == (None, barred_walk.NONE_HOLDS)
 assert barred_walk.numbered(words["across"][:-1], words["down"])[0] is None
 assert barred_walk.numbered([*words["across"][:-1], None], words["down"]) == (None, "an answer is missing")

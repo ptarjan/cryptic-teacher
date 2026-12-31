@@ -6030,7 +6030,7 @@ def ways_untyped(typings, preamble, names=None):
 
 #: What The Listener of the 1930s set between a clue's number and its words: "42B." for a light entered backwards (No 718),
 #: "(28[R])" (No 560), "(8U)*" with a star its footnote keys, "(26) anag." (No 383).
-SIGN = r"\s*(?:[\[(]?\s*([BUR])(?![A-Za-z'\u2019])\s*[\])]*)?\s*(\*{0,4})[.,:)\]\s]*(anag\.)?"
+SIGN = r"\s*(?:[\[(]?\s*([BUR])(?![A-Za-z'\u2019])\s*[\])]*)?[\s\])]*(\*{0,4})[.,:)\]\s]*(anag\.)?"
 #: The footnote that says what a star means: "*Last letter omitted." (No 443), "** Last two letters missing" (No 417).
 STAR_NOTE = re.compile(r"^\W*\*{1,4}\s*([A-Z][^*]*\b(?:letters?|omitted|missing|reversed|misprint\w*|unelided)\b[^*]{0,60})$")
 
