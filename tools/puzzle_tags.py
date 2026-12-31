@@ -289,6 +289,7 @@ KEY_TAGS = {
         "numberedLists": NO_TAG + "only how the page numbers its lights",
         "board": "shaped-grid",
         "printed": "letters-given",
+        "wordplayElsewhere": NO_TAG + "says what the hints leave out, which is no kind of puzzle to look for",
         "numeric": "numerical",
         "squaresHold": NO_TAG + "a kind of numerical, which has a tag",
         "sums": NO_TAG + "a way its clues are read; three puzzles of one setter, and one more",

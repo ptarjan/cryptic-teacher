@@ -1606,6 +1606,10 @@
     }
    }
   },
+  "wordplayElsewhere": {
+   "description": "Each clue's wordplay belongs to another answer, and the hints give only the definitions, saying in words where the wordplay is (Genius 61). Such a puzzle gets no difficulty band (tools/puzzle_style.py unrated). Hints that take the wordplay apart use `wordplaySwap` and each entry's `wordplaySource` instead, and then this goes.",
+   "const": true
+  },
   "numeric": {
    "description": "Every answer is a number, one digit to a square (a numerical: Listener No 111). Solutions are 0-9, not A-Z (fetch_puzzle.is_grid_answer); app.js types digits into the grid and raises a phone's number pad; puzzle_tags tags it `numerical`; puzzle_style calls it straight, so the hint queue takes it last and its ladder has no wordplay rungs.",
    "const": true

@@ -107,6 +107,9 @@ def style(puzzle):
 UNRATED = {
     "plain": ("plain definitions", "This puzzle's clues are plain definitions. Our rating measures how hard the "
                                    "wordplay is, so it has nothing to measure here."),
+    "elsewhere": ("wordplay in other clues", "Each clue's wordplay in this puzzle belongs to a different answer, and "
+                                             "our hints give only the definitions. Our rating measures the wordplay "
+                                             "that leads to each answer, so it cannot rate this puzzle yet."),
     "numbers": ("number puzzle", "This puzzle's answers are numbers. Our rating measures wordplay and how rare the "
                                  "answer words are, so it has nothing to measure here."),
     "running": ("one running text", "This puzzle's clues are printed as one running text. Our rating compares "
@@ -119,6 +122,8 @@ def unrated(puzzle):
     whose clues holds a hint of its own, so that nothing is left to explain in it and yet no clue is explained."""
     if puzzle.get("numeric") is True:
         return "numbers"
+    if puzzle.get("wordplayElsewhere") is True:   # ahead of "plain": style() sees only definitions in its hints
+        return "elsewhere"
     if is_straight(puzzle):
         return "plain"
     if not any(isinstance(item.get("annotation"), dict) for _, item in groups.clue_holders(puzzle)):

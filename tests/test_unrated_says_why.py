@@ -67,6 +67,8 @@ for named in (True, False):
 
 plain = real("listener-1")
 check("a definition puzzle says so", ps.unrated(plain) == "plain" and ps.unrated(loosened(plain, True)) == "plain")
+check("a puzzle whose wordplay sits in other clues says so, not that its clues are plain",
+      ps.unrated({**plain, "wordplayElsewhere": True}) == "elsewhere")
 check("a number puzzle says so", ps.unrated({**own, "numeric": True}) == "numbers")
 running = {**copy.deepcopy(own), "offGrid": [{"clue": {"text": "One long text."}, "noAnswer": True}]}
 for e in running["entries"]:
