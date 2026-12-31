@@ -594,13 +594,8 @@ def book_of(series, number):
 # Key order is the schema's (puzzle_schema.order), not listed here.
 SOURCE_REQUIRED = ("publisher", "retrievedFrom", "acquiredBy", "acquiredOn",
                    "gridOrigin")
-#: The keys that back a claim that the answers are not the publisher's.
-SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
-                   "printed", "corrected", "reopened", "graded", "refuted", "looked", "partial",
-                   "setAside", "leftOut")
-#: What each non-published origin must carry.
-DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
-                   "model": ("model", "date", "check")}
+SOLUTION_DETAIL = puzzle_schema.SOLUTION_DETAIL
+DETAIL_REQUIRED = puzzle_schema.DETAIL_REQUIRED
 
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 

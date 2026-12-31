@@ -41,6 +41,14 @@ SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 #: (file_archive_org_puzzles.clue_solved_reads): our guess, weaker than a solve of the whole grid.
 CLUE_SOLVER = "clue-wordplay+wordnet"
 
+#: The keys that back a claim that the answers are not the publisher's.
+SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
+                   "printed", "corrected", "reopened", "graded", "refuted", "looked", "partial",
+                   "setAside", "leftOut")
+#: What each non-published origin must carry.
+DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
+                   "model": ("model", "date", "check")}
+
 def is_empty(v):
     return v is None or v == "" or v == [] or v == {}
 

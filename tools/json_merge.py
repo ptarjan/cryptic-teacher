@@ -299,7 +299,7 @@ def merge_puzzle(o, a, b, path=""):
                              b.get(k, MISSING), f"{path}/{k}")
             if v is not MISSING:
                 out[k] = v
-        return out
+        return _published_record(base, a, b, out) if key == "solutions" else out
     if isinstance(a, list) and isinstance(b, list):
         if key == "annotatedBy":
             return merge_lists(o, a, b)
@@ -316,6 +316,18 @@ def merge_puzzle(o, a, b, path=""):
             olds = o if same_items(o, a) else [MISSING] * len(a)
             return [merge_puzzle(x, y, z, f"{path}/{i}") for i, (x, y, z) in enumerate(zip(olds, a, b))]
     raise Conflict(path or "/")
+
+
+def _published_record(o, a, b, merged):
+    """`merged`, the key by key merge of the `solutions` records `a` and `b`, without the solve's detail once one
+    side published the answers: what that side dropped, the other side's addition must not bring back (book-7021:
+    book_keys published a model solve while a second look added `looked`, and provenance.check refuses the splice)."""
+    import puzzle_schema
+    origin = merged.get("origin")
+    if origin == o.get("origin") or origin in puzzle_schema.DETAIL_REQUIRED:
+        return merged
+    published = next((side for side in (b, a) if side.get("origin") == origin), {})
+    return {k: v for k, v in merged.items() if k in published or k not in puzzle_schema.SOLUTION_DETAIL}
 
 
 def reapply_puzzle(o, a, b, notes, path="", wrote=None, fixes=None):
