@@ -221,6 +221,8 @@ OPEN_WAYS = {
            "columns, and with A=1 ... Z=26 the letters of its answer add up to their cards: J is 14, Q 16, K 18, A 20, any other its number.",
     "value": "Each line's two answers are given run together, the one of eight letters first, and their letter goes in the "
              "square of the line's number.",
+    "strides": "Each answer starts in the square of its number and goes on along its row (Across) or its column (Down) by as many "
+               "squares at a time as its number, each row and column being a loop.",
     "quadrangle": "An odd number's answer starts in its square and goes on in every other square, straight left, right, up "
                   "or down, not past an edge. An even number's goes diagonally from square to square, and off a wall at 90 "
                   "degrees.",
@@ -384,6 +386,10 @@ def open_way(puzzle):
         said = EITHER_WAY
     if open_grid.option(puzzle, "stops"):
         said = said.replace(", on at the opposite edge", ", not past an edge")
+    if open_grid.option(puzzle, "overlaps"):
+        said += " Two answers of one list may share squares: a line need not stop where the next one's number stands."
+    if many := isinstance(puzzle["openGrid"], dict) and puzzle["openGrid"].get("ignored"):
+        said += f" The answers of {many} of the clues are not in the grid; which, is for you to find. Give those answers too."
     if open_grid.option(puzzle, "wraps") and open_grid.way_of(puzzle) != "edge":
         said += " One that goes over the right or the bottom edge goes on at the start of the same row or column."
     if open_grid.option(puzzle, "barred"):

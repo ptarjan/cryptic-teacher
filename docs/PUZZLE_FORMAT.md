@@ -590,7 +590,12 @@ on the lines as `label` and say nothing of where they start; a number or letter 
 (Listener 4003). `"barred": true`, on a `plain` or `either` page, says that the page prints every bar, so that each run of two squares or
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
 the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
-reads it ("listener-773/3-offgrid"). Where only some lights of two letters are clued, `spareTwos` is the preamble's words that say so, or true
+reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore some clues for filling the grid, and does not say which, `"ignored": 1` is its count
+(Listener 4137): a solved list has just so many answers that do not read in the grid. `"overlaps": true` beside `heading` is a page
+whose own numbers and counts lay two lines of one list over one square (Listener 3955), refused where they do not.
+`{"way": "strides"}` is a line that goes on along its row or its column by as many squares at a time as its number, each row and
+column a loop (Listener 3800); a page that leaves the way to the solver says `true`, and a complete fill proves it.
+Where only some lights of two letters are clued, `spareTwos` is the preamble's words that say so, or true
 where the page is silent and only its bars and counts show it (Listener 773; its row has no words): a list may have fewer clues of two letters than the grid has runs, and app and packet say that any such
 light may have no clue. Which runs those are is not marked, unsolved or solved: they are the ones no line reads in. With `wraps` as well
 (Listener 1334) a light goes on over an edge unless a bar stands there, `r` in the last column of `bars` or `b` in the last row; the app

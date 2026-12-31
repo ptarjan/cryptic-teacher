@@ -26,6 +26,7 @@ import grid_parts
 import kept_letters
 import preamble_grants
 import unclued_counts
+from unclued_counts import COUNT, NUMBER_WORDS
 from full_squares import parts
 from groups import cells, off_grid, square_named
 import ring_lights
@@ -36,7 +37,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred")
+        "armorial", "jigsaw", "centred", "strides")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -51,7 +52,7 @@ CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
 CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split", "block")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
-PROVABLE = ("straight", "stairs", "diagonal")
+PROVABLE = ("straight", "stairs", "diagonal", "strides")
 #: The ways that lay an answer along one of its `runs`.
 RUNS = ("cardinal", "straight", "stairs", "diagonal", "heading")
 #: Those whose squares may hold several letters or none, where the preamble says so, as each line is read square by square
@@ -63,7 +64,11 @@ LINED = ("cardinal", "straight", "heading", "armorial")
 #: `barred`: the page prints every bar, so each run between them is a light (tools/barred_lights.py).
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
-           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either")}
+           "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
+           "overlaps": ("heading",)}
+#: `overlaps`: the page's own numbers and counts lay two lines of one list over one square (forced_overlap).
+#: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137).
+IGNORED = re.compile(rf"\b{COUNT} of the (?:remaining |other )?clues (?:must|should|is to|are to) be ignored for the purposes? of filling\b", re.I)
 #: Morse code, the letters alone.
 MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))
@@ -462,6 +467,30 @@ def unread_letters(puzzle, letters, lines):
     return sorted((square for square, part in letters.items() if part and square not in used), key=lambda c: c[::-1])
 
 
+def ignored_said(puzzle):
+    """How many clues the preamble has the solver ignore for filling the grid (IGNORED), or None."""
+    said = IGNORED.search(preamble_grants.stated(puzzle))
+    return said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS[said[1].lower()])
+
+
+def forced_overlap(puzzle):
+    """The first two lines of one list that the page itself lays over one square, (number, the later number), or None: the
+    earlier one's printed count takes it past the square of the later one's number, along its row or column. Read where each
+    square holds one letter, so that a count is a line's squares."""
+    if full_squares.fill_finds(puzzle):
+        return None
+    start, ends = starts(puzzle), []
+    for item, to in headings(puzzle):
+        many = (item["clue"].get("enumeration") or "") if to and not item.get("noAnswer") else ""
+        if (n := sum(map(int, re.findall(r"\d+", many)))) and len(at := start.get(item["label"]) or ()) == 1:
+            ends.append((item["label"], to, at[0], n))
+    for name, to, (x, y), n in ends:
+        for other, way, (u, v), _ in ends:
+            if way == to and (v == y and 0 < u - x < n if to == "across" else u == x and 0 < v - y < n):
+                return name, other
+    return None
+
+
 def plain_faults(puzzle):
     """What is wrong with an `openGrid` whose way is one of EMPTY: no square prints a line's name (the names the list has are
     its own, "3" or "K", and say nothing of where a line starts; what else a square prints is `marked`), each line is
@@ -476,6 +505,8 @@ def plain_faults(puzzle):
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "spareTwos" in puzzle["openGrid"] and not option(puzzle, "barred"):
         out.append("openGrid: `spareTwos` is of a page whose bars mark every light (`barred`)")
+    if "ignored" in puzzle["openGrid"] and (way not in ("plain", "either") or ignored_said(puzzle) != puzzle["openGrid"]["ignored"]):
+        out.append("openGrid: `ignored` is the count a plain page's preamble gives of clues to be ignored for filling the grid")
     names = [name for row in puzzle["squareLabels"] for name in row]
     # The clues of an `either` page may call the squares by number: then each has its own, in reading order. A `string`'s
     # numbers are its two ends.
@@ -517,10 +548,15 @@ def plain_faults(puzzle):
         cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
         out += kept_letters.cut_faults(puzzle, ["".join(letters.get((x, y), " ") for x in range(cols)) for y in range(rows)],
                                        [item["solution"] for item, _ in lines])
-    return out + [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
-            for k, (item, at) in enumerate(lines, 1)
-            if item.get("solution") and at != "drawn" and not any(
-                runs_in(item["solution"], run, option(puzzle, "wraps")) for run in runs[at])]
+    unread = [f"openGrid: line {k}: {item['solution']} does not read {at or 'across or down'} in the grid"
+              for k, (item, at) in enumerate(lines, 1)
+              if item.get("solution") and at != "drawn" and not any(
+                  runs_in(item["solution"], run, option(puzzle, "wraps")) for run in runs[at])]
+    if "ignored" in puzzle["openGrid"] and all(item.get("solution") for item, _ in lines):
+        many = puzzle["openGrid"]["ignored"]
+        unread = [] if len(unread) == many else [
+            f"openGrid: the preamble has {many} of the answers left out of the grid, and {len(unread)} do not read in it", *unread]
+    return out + unread
 
 
 def lattice(puzzle):
@@ -1750,7 +1786,8 @@ def crossed_faults(puzzle, letters):
             elif way == "compass":
                 own.append(compass_bits(item["solution"]))
             elif way == "mines":  # its first step is any of eight, and each turn any of the seven others
-                own.append(log2(8) * (len(run) > 1) + log2(7) * turns)
+                # a square it comes back to had to agree
+                own.append(max(log2(8) * (len(run) > 1) + log2(7) * turns - AGREE * (len(run) - len(set(run))), 0.0))
             else:
                 own.append(max(len(run) - 1, 0) * log2(max(len(pointed(item["solution"])), 1)))
         else:
@@ -1864,7 +1901,7 @@ def laid_faults(puzzle, letters):
             sure += [(name, k, run) for k, run in ways[0]]
     if out:
         return out
-    if way_of(puzzle) == "heading":
+    if way_of(puzzle) == "heading" and not option(puzzle, "overlaps"):
         taken = {}
         for name, k, run in sure:
             if met := next((taken[k, sq] for sq in run if (k, sq) in taken), None):
@@ -1889,6 +1926,21 @@ def laid_faults(puzzle, letters):
     total, own = path_choices(told, size)
     any_square = log2(len(letters))     # where it starts
     return unproved(names, [run for run, _, _ in told], total + any_square * len(told), [bits + any_square for bits in own], laid)
+
+
+def stride(puzzle, item, to):
+    """The squares of the line `item` of a `strides` page: from its number's square, on along its row (`to` "across") or its
+    column by as many squares as its number, each row and column a loop."""
+    (x, y), n = starts(puzzle)[item["label"]][0], number_of(item["label"])
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    return [((x + k * n) % cols, y) if to == "across" else (x, (y + k * n) % rows) for k in range(len(item["solution"]))]
+
+
+def stride_faults(puzzle, letters):
+    """The solved lines of a `strides` page (Listener 3800) that do not read along their squares in the grid's `letters`."""
+    return [f"openGrid: {item['label']} {to}: {item['solution']} does not read in strides of its number"
+            for item, to in headings(puzzle) if item.get("solution") and any(
+                letters.get(sq) != ch for sq, ch in zip(stride(puzzle, item, to), item["solution"]))]
 
 
 def proved_way(puzzle):
@@ -1954,6 +2006,10 @@ def faults(puzzle):
         out.append("openGrid: only a line whose page states no rule for its squares has a `path`")
     if way == "heading":
         out += heading_faults(puzzle)
+        if option(puzzle, "overlaps") and not forced_overlap(puzzle):
+            out.append("openGrid: `overlaps` is of a page whose numbers and counts lay two lines of one list over one square")
+    if way == "strides" and (lost := [item.get("label") for item, at in headings(puzzle) if not at or not re.match(r"\d", item.get("label") or "")]):
+        out.append(f"openGrid strides: lines with no number, or in neither an Across nor a Down list: {lost[:5]}")
     start = {name: squares for name, squares in start.items() if not any(item.get("label") == name for item in loose)}
     if option(puzzle, "unprinted"):
         if not any(map(any, names)):
@@ -1987,6 +2043,8 @@ def faults(puzzle):
     letters = {sq: part for e in entries for sq, part in zip(cells(e), parts(e))}
     if way == "centred":
         return centred_faults(puzzle, letters)
+    if way == "strides":
+        return stride_faults(puzzle, letters)
     if way in CROSSED:
         return crossed_faults(puzzle, letters)
     if way in ("heading", "armorial") or option(puzzle, "stops") or option(puzzle, "unprinted") or way in LINED and any(

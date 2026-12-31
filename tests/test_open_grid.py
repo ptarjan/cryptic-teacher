@@ -1627,6 +1627,54 @@ def test_an_open_chain_holds_its_lines_letters():
     assert puzzle_integrity.loose_faults({**ring, "board": {"shape": "round"}}) == []
 
 
+def strode(*lines):
+    """SQUARE with the lines `lines` (number, its square, "across" or "down", its length), each read in strides of its number."""
+    p = {"dimensions": {"cols": 5, "rows": 5}, "lightPaths": "line", "openGrid": {"way": "strides"}, "looseClues": True,
+         "squareLabels": [[""] * 5 for _ in range(5)], "entries": open_grid.row_entries(["....."] * 5), "offGrid": []}
+    for e, row in zip(p["entries"], SQUARE):
+        e["solution"] = row
+    for k, (n, (x, y), to, many) in enumerate(lines):
+        p["squareLabels"][y][x] = str(n)
+        run = [((x + i * n) % 5, y) if to == "across" else (x, (y + i * n) % 5) for i in range(many)]
+        p["offGrid"].append({**({"heading": to.title()} if not k or lines[k - 1][2] != to else {}), "label": str(n),
+                             "clue": {"text": "A clue"}, "solution": "".join(SQUARE[v][u] for u, v in run)})
+    return p
+
+
+def test_a_line_in_strides_of_its_number_is_proved_on_a_page_that_says_no_way():
+    p = strode(*((n, (k, k), "across", 5) for k, n in enumerate((2, 3, 7, 8, 9))),
+               *((n, ((k + 1) % 5, k), "down", 5) for k, n in enumerate((12, 13, 14, 16, 17))))
+    assert open_grid.faults(p) == []
+    assert open_grid.proved_way({**p, "openGrid": True}) == "strides"
+    p["offGrid"][0]["solution"] = p["offGrid"][0]["solution"][::-1]
+    assert "does not read in strides of its number" in open_grid.faults(p)[0]
+    assert open_grid.proved_way({**p, "openGrid": True}) is None
+
+
+def test_two_lines_of_one_list_share_squares_only_where_the_page_itself_lays_them_so():
+    p = {"dimensions": {"cols": 5, "rows": 1}, "lightPaths": "line", "openGrid": {"way": "heading", "overlaps": True}, "looseClues": True,
+         "squareLabels": [["1", "", "2", "", ""]], "entries": open_grid.row_entries(["....."]),
+         "offGrid": [{"heading": "Across", "label": "1", "clue": {"text": "Fish", "enumeration": "4"}, "solution": "GARS"},
+                     {"label": "2", "clue": {"text": "Points", "enumeration": "3"}, "solution": "RSE"}]}
+    p["entries"][0]["solution"] = "GARSE"
+    assert open_grid.faults(p) == []
+    assert open_grid.faults({**p, "openGrid": {"way": "heading"}}) == ["openGrid: 1 and 2 run across over one square"]
+    p["offGrid"][0]["clue"]["enumeration"] = "2"        # by its count it stops before 2
+    assert "`overlaps` is of a page" in open_grid.faults(p)[0]
+
+
+def test_the_preamble_counts_the_answers_left_out_of_the_grid():
+    p = {**blank("either", "GARS", "AX", "TANGRAM"), "openGrid": {"way": "either", "ignored": 1},
+         "preamble": "One of the remaining clues must be ignored for the purpose of filling the grid."}
+    for e, row in zip(p["entries"], ("GARS", "EXXE")):
+        e["solution"] = row
+    assert open_grid.faults(p) == []
+    assert "does not read" in open_grid.faults({**p, "openGrid": {"way": "either"}})[0]
+    assert "`ignored` is the count" in open_grid.faults({**p, "preamble": "Another."})[0]
+    p["offGrid"][2]["solution"] = "GE"      # all of them read: none is left out
+    assert "1 of the answers left out of the grid, and 0 do not read" in open_grid.faults(p)[0]
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

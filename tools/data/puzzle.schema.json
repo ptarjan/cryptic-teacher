@@ -407,7 +407,7 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides"]
       },
       "order": {
        "description": "Only on an `edge` page, and always there: how the answers of the clues that share a row's or a column's name stand in it. `printed`: in the order of the clues; `any`: the page does not say; `first`: the first clue is of the row it names, and each other one of a row the solver finds (Listener 3852).",
@@ -461,6 +461,15 @@
       "faceDown": {
        "description": "Only on a `jigsaw` page: it prints its pieces face down, so each is turned over before it is placed.",
        "const": true
+      },
+      "overlaps": {
+       "description": "`heading` only: the page's own numbers and counts lay two lines of one list over one square, so a line need not stop where the next begins (Listener 3955: 1 across has four letters and 3 across starts on its third).",
+       "const": true
+      },
+      "ignored": {
+       "description": "`plain` and `either` only: how many clues the preamble has the solver ignore for filling the grid, which ones being for the solver to find (Listener 4137). So many of a solved list's answers, and no other number, do not read in the grid.",
+       "type": "integer",
+       "minimum": 1
       },
       "unprinted": {
        "description": "`cardinal` and `heading` only: the diagram prints a few of the numbers, and the list alone has the others, which go along the rows in turn (Listeners 4024, 4323).",
