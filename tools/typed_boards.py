@@ -25,6 +25,8 @@ CENTRE_FIRST = re.compile(r"\bfirst\s+letter\s+in\s+the\s+numbered\s+square\b", 
 BY_STEPS = re.compile(r"\b(?:vertically\s+or\s+horizontally|horizontally\s+or\s+vertically)[\s,]+but\s+not\s+diagonally\b", re.IGNORECASE)
 #: The surrounding letters in no order the page gives (Listener 3487).
 ANY_ORDER = re.compile(r"\bin\s+any\s+(?:way|order)\s+(?:a?round|surrounding)\b", re.IGNORECASE)
+#: Two four-letter answers in the eight squares, one read each way (Listener 3201).
+PAIRED = re.compile(r"\bpair\s+of\s+four-letter\s+answers\b[^.]*\bback\s+to\s+back\b", re.IGNORECASE)
 CLOCKWISE = re.compile(r"(?<!anti)(?<!anti-)(?<!counter)(?<!counter-)\bclockwise\b", re.IGNORECASE)
 EITHER_WAY = re.compile(r"\b(?:anti|counter)-?\s?clockwise\b|\beither\s+(?:direction|way)\b", re.IGNORECASE)
 
@@ -47,6 +49,10 @@ def ring_rule(rows, numbers, preamble):
     elif not any((c + x, r + y) in white for r, c in numbers for x in (-1, 1) for y in (-1, 1)):
         rule["squares"] = "compass"
         size = 4
+    elif PAIRED.search(text):
+        rule["pair"] = True
+        size = 8
+        said.pop(4, None)
     elif not (block or 8 in said or 9 in said):
         return None, None
     else:
@@ -102,7 +108,8 @@ def ring_puzzle(rows, numbers, clues, rule):
         return None, "held: the numbers are not each printed in as many squares"
     if missed := sorted(white - covered):
         return None, f"held: no light goes through the squares {missed}"
-    return {"lightPaths": "line", "startHidden": rule, "squareLabels": file_typed_pages.print_labels(rows, numbers), "entries": entries}, None
+    bars = [row.replace("#", ".") for row in rows]
+    return {"lightPaths": "line", "startHidden": rule, **({"bars": bars} if any(set(row) - {"."} for row in bars) else {}), "squareLabels": file_typed_pages.print_labels(rows, numbers), "entries": entries}, None
 
 
 #: The round grid a page prints, read off its picture: a row a reading, two a page, which must agree. `grid` is JSON:

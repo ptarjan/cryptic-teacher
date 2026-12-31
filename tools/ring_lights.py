@@ -2,7 +2,7 @@
 printed in, from a square the solver finds. `true` is the eight squares round the number, or six
 on a board of hexagons or triangles, either way; an object says what
 else its page does (`squares`, `centre`, `way`, `numbersSpell`,
-`sidesSpell`, `centres`). An unsolved light's `cells` go clockwise from the top left,
+`sidesSpell`, `centres`, `pair`). An unsolved light's `cells` go clockwise from the top left,
 its number's own square last. `squares` "light" is a page whose lights each go round squares of their own, about no printed
 number (four pentagons that make a hexagon): a light in one row or column of the grid starts where the page says. Once every answer is known only one grid agrees at every crossing (`turn`)."""
 import math
@@ -245,6 +245,9 @@ def spell_faults(puzzle):
             letters = {at: ch for e in puzzle["entries"] for at, ch in zip(groups.cells(e), e["solution"])}
             if repeats(middles({entry_id(e): groups.cells(e) for e in puzzle["entries"]}, rule), letters):
                 out.append("startHidden.centres: two of the middle squares hold the same letter")
+    if "pair" in rule and (set(rule) != {"pair"} or not re.search(r"\bfour-letter\b", printed, re.I)
+                           or any(e["length"] != 8 for e in puzzle["entries"])):
+        out.append("startHidden.pair is two answers of the preamble's four letters in a ring of eight, with nothing else said of it")
     for key, squares, words in spelt(puzzle):
         text = " ".join(words.split())
         if text not in printed or key == "numbersSpell" and "centre" not in rule_of(puzzle):

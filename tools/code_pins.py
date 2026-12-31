@@ -768,6 +768,13 @@ STANDS = {
     # changes.
     "6af81f37d2ee1eb6": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "4ceee1c5a4a060b9": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # A numberedLists list that goes on from the one before (listener-3248), and startHidden's `pair` with the bars of a
+    # ring page (listener-3201): both are read as a typed page is filed, or asked of a puzzle with that key, which no reader
+    # or join writes. So no read or join changes. The keys named are those the results stand under.
+    "47672399611101c2": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "3069535bcf338445": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    "6d63ff24019df554": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "0e6f1f7ef4edfaff": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

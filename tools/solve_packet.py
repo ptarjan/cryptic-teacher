@@ -572,6 +572,9 @@ def figure_board_lines(puzzle):
                    + (", and one in the middle holds a letter of it" if "centre" in rule else "")
                    + ". A crossing's pos counts such a light's squares clockwise from the top left, one in the middle last, and says nothing of the letter's place. "
                      "Give the answer as it is read; where each starts is worked out from the whole fill.")
+    if (puzzle.get("startHidden") or True) is not True and "pair" in puzzle["startHidden"]:
+        out.append("TWO ANSWERS A LIGHT: a light of eight holds two answers of four letters, one read clockwise and the other anticlockwise. Give the "
+                   "two run together as they are entered, read one way round: TAPE and CORD as TAPEDROC.")
     if puzzle.get("squaresHold"):
         out.append("EACH SQUARE HOLDS " + ("A PLAYING CARD: give a light's cards in order, rank and then suit, with a stroke between two, \"AS/10H/KC\"."
                                            if puzzle["squaresHold"] == "card" else "A NUMBER FROM 1 TO 22: give a light's numbers with a stroke between two, \"7/18/2\"."

@@ -464,6 +464,11 @@ for words, want in (("NINE OF US", None), ("ALL NINE OK", {"centre": "any", "num
     body, why = gridded({str(n): ("Ring", None) for n in range(1, 10)}, ["." * 27] * 3, NINE, SPELLS + words + ".")
     check(f"what the numbered squares spell is filed where it can fill them: {words}", why is None
           and body["startHidden"] == (want or {"centre": "any"}), (why, body and body["startHidden"]))
+PAIR_TEXT = "Each pair of four-letter answers around a number is entered back to back, one clockwise and the other anticlockwise."
+body, why = gridded({"1": ("Ring", None)}, ["b..", "...", "..."], {(1, 1): 1}, PAIR_TEXT)
+check("two answers of four run round a number, and the page's bars are kept", why is None and body["startHidden"] == {"pair": True}
+      and body["bars"][0] == "b.." and paths({**body, "preamble": PAIR_TEXT}) == [], (why, body))
+check("which only a page of four-letter answers says", any("startHidden.pair" in f for f in paths({**body, "preamble": RING_TEXT})))
 check("a ring whose letters go in any way is held", "any order" in gridded({"1": ("Ring", None)}, OPEN, {(1, 1): 1},
       "Answers have nine letters, one in the central square and the remainder in any way surrounding it.")[1])
 CROSS_TEXT = "The four letters are arranged clockwise round the numeral. The clues are in groups."
