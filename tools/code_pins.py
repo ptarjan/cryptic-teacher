@@ -728,6 +728,11 @@ STANDS = {
     # named are those the results stand under.
     "55c37f08b311ea11": "54c6e003c873e6c8",  # the readKey: laptop_ocr.read_key, warm_first
     "e3e1be387c19d32f": "16f36ffb48486129",  # file_gale_listener's join_key
+    # puzzle_integrity's label check lets an across and a down light of one number print one label (Listener 422's "(24)*"):
+    # asked as a lightPaths puzzle is written, after its page is read and joined, and it only lets by what was refused. So
+    # no kept read or join changes. The keys named are those the results stand under.
+    "997270bc012fadbe": "9951bf8b7c76ef22",  # the readKey: laptop_ocr.read_key, warm_first
+    "7bd9d629d6925f0b": "4975ef4242e46e46",  # file_gale_listener's join_key
 }
 
 

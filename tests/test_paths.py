@@ -76,6 +76,11 @@ for p in (LISTED, LINE, EDGED):
     check(f"{p['id']} passes check_paths", paths(p) == [])
     check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
 
+# An across and a down light of one number may print one label; two lights of one list may not.
+for way, passes in (("down", True), ("across", False)):
+    said = paths(changed(LINE, lambda p, a, b: (a.update(label="(1)*"), b.update(number=1, direction=way, label="(1)*"))))
+    check(f"one label at a light across and one {way}", any("one label" in why for why in said) != passes)
+
 # A stop or a way letter may stand between a light's number and "anag." (Listeners 396 and 422), and no other word.
 for said, passes in (("2. anag.", True), ("2B anag.", True), ("2. over", False), ("2. 9 anag.", False)):
     p = copy.deepcopy(LISTED)
