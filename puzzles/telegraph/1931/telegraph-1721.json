@@ -786,11 +786,48 @@
     "countFrom": "grid"
    },
    "solution": "AGENT",
-   "annotationWithheld": {
-    "why": "Made from the end of 3 down: the clue is only an anagram of GEANT, the end of the 3 down answer, and no word defines the answer",
-    "clue": "Made from the end of 3 down",
-    "answer": "AGENT",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Made from",
+       "at": 0,
+       "note": "something made from a set of materials reworks them, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the end of",
+         "at": 10,
+         "note": "the end of a word is its closing stretch of letters, here five of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "3 down",
+         "at": 21,
+         "gives": "PAGEANT",
+         "note": "this points to the entry at 3 down, whose answer supplies the letters"
+        },
+        {
+         "gives": "PA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been put together out of the leftovers of another entry.",
+     "walkthrough": "The answer at 3 down has to be found first. No word of this clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
