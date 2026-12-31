@@ -63,4 +63,6 @@ def main(path, sha, cache):
 
 
 if __name__ == "__main__":
+    import reader_env
+    reader_env.enter()
     main(*sys.argv[1:])

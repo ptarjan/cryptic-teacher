@@ -4286,4 +4286,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import reader_env
+    reader_env.enter()
     sys.exit(main())

@@ -1660,6 +1660,8 @@ def compact(cache=CACHE, min_lines=1000):
 
 
 if __name__ == "__main__":
+    import reader_env
+    reader_env.enter()
     prod, day = sys.argv[1], datetime.date.fromisoformat(sys.argv[2])
     e = lookup(prod, day, Gale())
     print(json.dumps(e, indent=1))
