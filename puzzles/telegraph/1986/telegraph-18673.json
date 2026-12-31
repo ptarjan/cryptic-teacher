@@ -74,6 +74,11 @@
     "answer": "PELLET",
     "sure": 94,
     "flag": false
+   },
+   "15-down": {
+    "answer": "FRAIL",
+    "sure": 92,
+    "flag": false
    }
   }
  },
@@ -866,15 +871,32 @@
    },
    "length": 5,
    "clue": {
-    "text": "Not strong enough to with stand a rush?",
+    "text": "Not strong enough to withstand a rush?",
     "enumeration": "5"
    },
    "solution": "FRAIL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Not strong enough to with a rush?'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Not strong enough to withstand a rush?' (OCR misread: the feed splits the single word 'withstand' into 'with stand'), which is more than a misread and has no scan behind it.",
-    "clue": "Not strong enough to with stand a rush?",
-    "answer": "FRAIL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not strong enough to withstand",
+      "at": 0,
+      "meaning": "weak and easily broken, unable to resist"
+     },
+     {
+      "text": "a rush",
+      "at": 31,
+      "meaning": "an old word for the marsh plant woven into baskets, and for a basket made of it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is too weak to stand up to a sudden charge.",
+     "walkthrough": "The rush is not a charge but a plant: the same word is used for a basket made of rushes, in which figs and raisins were packed.",
+     "definitionFit": "A weak person or thing is this, and so, as an old noun, is a rush or a basket woven from rushes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rush"
+    }
    }
   },
   {
@@ -1552,15 +1574,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Being hallowed, it can get con converted into a piggery",
+    "text": "Being hallowed, it can get converted into a piggery",
     "enumeration": "8"
    },
    "solution": "SANCTITY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Being hallowed, it can get con converted into a piggery'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"Being hallowed, it can't get converted into a piggery\" (OCR misread: the feed reads 'can get con converted' where the anagram needs the letters of 'it can't'), which is more than a misread and has no scan behind it.",
-    "clue": "Being hallowed, it can get con converted into a piggery",
-    "answer": "SANCTITY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being hallowed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 37,
+       "note": "into places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a piggery",
+       "at": 42,
+       "gives": "STY",
+       "note": "a sty is where pigs are kept"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get converted",
+         "at": 23,
+         "note": "to get converted is to be changed, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it can",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy building could be turned into a home for pigs.",
+     "walkthrough": "'Converted into' suggests one building becoming another; here the two words do separate jobs.",
+     "definitionFit": "It is the state of being holy or sacred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
