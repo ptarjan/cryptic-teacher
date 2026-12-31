@@ -673,7 +673,7 @@
    "const": true
   },
   "numberedLists": {
-   "description": "The page numbers each list of its clues from 1: every list by its printed name, the way its lights run and its first and last line, 1-based, in the order it is counted (tools/numbered_lists.py). `numbers`: the printed numbers of its lights in that order, where they are not 1, 2, 3. On a clues-only record: the page numbers its lists so, and the grid built is numbered by the answers (clues_only._lists_build).",
+   "description": "The page numbers each list of its clues from 1: every list by its printed name, the way its lights run and its first and last line, 1-based, in the order it is counted (tools/numbered_lists.py). `numbers`: the printed numbers of its lights in that order, where they are not 1, 2, 3. `from`: the first of its numbers, where they go on from the list before. On a clues-only record: the page numbers its lists so, and the grid built is numbered by the answers (clues_only._lists_build).",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -684,7 +684,8 @@
      "name": {"type": "string", "minLength": 1},
      "way": {"enum": ["across", "back", "down", "up"]},
      "lines": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
-     "numbers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}
+     "numbers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+     "from": {"type": "integer", "minimum": 2}
     }
    }
   },

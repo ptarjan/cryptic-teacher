@@ -137,7 +137,7 @@ LETTER = re.compile(r"[A-Z]")
 #: A clue line under a number with a half and no brackets; and the label of a linked clue that names one, "(3½, 7D)".
 HALF_LINE = re.compile(r"^([AD]) (\d{1,2}½)\s+(\S.*)$")
 HALF_LABEL = re.compile(r"^\((?=[^()]*½)\s*\d{1,2}½?[AD]?(?:\s*(?:,|&|and\b)\s*\d{1,2}½?[AD]?)+\s*\)")
-IN_LIST = re.compile(r"\d{1,2} [^\W\d].*")
+IN_LIST = re.compile(r"\d{1,2}(?: [^\W\d].*)?")    # the number alone in lists that run on (numbered_lists, `from`)
 BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
@@ -296,7 +296,7 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
     `moved` {(printed light, the clue's words): its own light} for a clue told to stand under another's number (Listener 3570);
     `linked` (light, its two lines' words): whether two clues at one light are two linked answers the caller keeps apart (Listener 2136's
     "16-29" and "16R-57"); any other two hold the page. `in_lists`: each clue's name is its number in
-    a list of its own, "[3 England 1st innings]" (tools/numbered_lists.py)."""
+    a list of its own, "[3 England 1st innings]", or "[17]" (tools/numbered_lists.py)."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     at_light = collections.defaultdict(list)
     raws = []
@@ -354,7 +354,8 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
             way, number, name, said = m[1], m[2], " ".join(m[3].split()), m[4]
             if number and re.fullmatch(r"\(\d{1,2}\)", name):
                 name = f"{name} {number}"  # the pair number printed before the clue's own
-            apart = number and next(((what, m) for what, form in (("coded", CODED), ("printed", PRINTED))
+            listed = in_lists and bool(number) and IN_LIST.fullmatch(name)
+            apart = number and not listed and next(((what, m) for what, form in (("coded", CODED), ("printed", PRINTED))
                                      if (m := form.match(name))), None)
             if apart:
                 line, light = f"{way} {number} {said}", f"{int(number)}-{WAYS[way]}"
@@ -362,7 +363,7 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
                 found[what, light] = m_[m_.lastindex]
                 if what == "printed" and m_[1]:  # a starred clue under a misprinted number: its label is the mark and its own number
                     found["name", light] = f"{m_[1]}{int(number)}"
-            elif number and (in_lists and IN_LIST.fullmatch(name) or puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
+            elif number and (listed or puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name) and (letters is None or name in letters)
                              or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name

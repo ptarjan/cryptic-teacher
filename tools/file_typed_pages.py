@@ -10140,6 +10140,8 @@ def main(argv=None):
             row["result"] = f"held: {why}"
             return
         lay_told_groups(laid["clues"], told.get("groups") or (), told.get("silent") or ())
+        if in_lists(pid):
+            numbered_lists.link(laid["clues"], typed_forms.names_typed(forms_of.get(pid)))
         given = "rows" in told or "add" in told
         carried = [v for v in numbers if v]
         # counts of whole words over lights whose squares take several letters: lay_counted holds the filed puzzle to them

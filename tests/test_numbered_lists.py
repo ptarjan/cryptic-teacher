@@ -16,7 +16,7 @@ LISTS = "Home first | across | 1-3\nAway first | across | 5-7\nCentre | across |
 WORDS = "river stone cloud paper light table music bread glass horse train plant north south dance fruit money water chair house beach".split()
 
 
-def page(lists=LISTS, grid=GRID, once=False):
+def page(lists=LISTS, grid=GRID, once=False, alone=False):
     """The files of the page whose lists and bars are these, each clue as the lists have it."""
     told = numbered_lists.read_lists(lists)
     found, why = numbered_lists.lights(told, grid.split())
@@ -26,7 +26,7 @@ def page(lists=LISTS, grid=GRID, once=False):
         if name != heading:
             lines.append(f"# {name.upper()} (TOTAL {n + 90})")
             heading = name
-        lines.append(f"{way[0].upper()} {ours} [{number} {name}] The {WORDS[n % len(WORDS)]} by the old road number {n + 20} ({len(cells)})")
+        lines.append(f"{way[0].upper()} {ours} [{number if alone else f'{number} {name}'}] The {WORDS[n % len(WORDS)]} by the old road number {n + 20} ({len(cells)})")
         at.setdefault(cells[0], []).append(number)
     numbers = [f"{n} {y} {x}" for (y, x), held in at.items() for n in (sorted(set(held)) if once else held)]
     return {"txt": "\n".join(lines) + "\n", "grid": grid, "lists": lists, "numbers": "\n".join(numbers) + "\n",
@@ -69,6 +69,22 @@ def test_lists_from_two_ends_share_each_line():
     assert numbered_lists.printed(found, {**numbers, **twice})[0, 0] == "1 1"
     assert numbered_lists.printed(found, numbers)[0, 0] == "1", "a number that is both lights' may be printed once"
     assert numbered_lists.printed(found, {**numbers, (2, 0): [4]}) == (2, 0)
+
+
+def test_a_list_goes_on_from_the_one_before(tmp_path, monkeypatch):
+    """Listener 3248: across 1 to 16, down 17 to 30, and a square that starts one of each prints both."""
+    on = "Across | across | 1-7\nDown | down | 1-7 | from 14\n"
+    result, p = _listener_page.filed(tmp_path, monkeypatch, page(on, alone=True))
+    assert result.startswith("passes on Actions"), result
+    assert not checked(p), checked(p)
+    assert p["squareLabels"][0][0] == "1 14" and p["numberedLists"][1]["from"] == 14
+    assert {e["label"] for e in p["entries"]} == {str(n) for n in range(1, 27)}
+    for wrong in (lambda p: p["numberedLists"][1].pop("from"), lambda p: p["numberedLists"][1].update({"from": 15}),
+                  lambda p: p["entries"][0].update(label="1 Across")):
+        bad = copy.deepcopy(p)
+        wrong(bad)
+        assert numbered_lists.faults(bad, ROWS), "numbers that do not go on pass"
+    assert "does not go on" in numbered_lists.lights(numbered_lists.read_lists(on.replace("14", "15")), ROWS)[1]
 
 
 def test_what_the_readers_do_not_say_holds_it(tmp_path, monkeypatch):
