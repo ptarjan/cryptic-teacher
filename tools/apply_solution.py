@@ -1201,7 +1201,19 @@ def file_proven(puzzle):
     return filed
 
 
-def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None, froms=(), this=None):
+def without_removed(puzzle, eid, clue, word):
+    """(the clue less the superfluous `word` a fill names as its "removedWord", None), or (the clue, why it may not be left
+    out): only a puzzle whose preamble says clues hold such a word, and only a whole word the clue prints once."""
+    if not definitions.removed_word_device(puzzle, eid):
+        return clue, "its removedWord is given, but the preamble does not say this clue holds a superfluous word"
+    found = list(re.finditer(r"(?<![\w'])" + re.escape(word.strip()) + r"(?![\w'])", clue, re.I)) \
+        if isinstance(word, str) and word.strip() else []
+    if len(found) != 1:
+        return clue, f"its removedWord {word!r} is not one whole word the clue prints once"
+    return re.sub(r"\s{2,}", " ", clue[:found[0].start()] + clue[found[0].end():]).strip(), None
+
+
+def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=None, asked=None, froms=(), this=None, removed=None):
     """Every answer's stated definition as problems: missing, not words of its
     clue, or in the middle of it. A definition sits at one end of a cryptic
     clue (unless the preamble misplaces it: misplaced_definitions); words stated as the definition from the middle are wordplay, and an
@@ -1232,6 +1244,10 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `this`, entry id -> the wordplay the fill gives as "answerIsThis": a definition straight after "this" stands where that
     proves the clue says what its answer turns into (tools/this_clue.py), and nowhere else.
+
+    `removed`, entry id -> the word the fill gives as "removedWord": where the preamble says clues hold a superfluous word
+    (definitions.removed_word_device), the definition is judged in the clue less that word (without_removed), so one printed
+    beside it still sits at the end.
 
     `froms`: entry id -> the answer an altered light was made from, which is what a wrongly numbered clue's count counts
     (Listener 2386: INFANT is entered, INFANTA clued (7) at another number)."""
@@ -1279,6 +1295,11 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             else:
                 problems.append(f"{eid}: no definition given")
             continue
+        if eid in (removed or {}):
+            clue, fault = without_removed(puzzle, eid, clue, removed[eid])
+            if fault:
+                problems.append(f"{eid}: {fault}")
+                continue
         if eid in moved:
             printed = {i: _fold(LINKED_PREFIX.sub("", x["clue"].get("text", ""))) for i, x in moved.items()
                        if preamble_grants.clue_fits(entry, x, froms.get(eid), wrong_lengths)}
@@ -1982,7 +2003,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase": {entry id: words}}, and its "answerIsThis" (this_clue.KEY).
+    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase": {entry id: words}}, its "answerIsThis" (this_clue.KEY) and its "removedWord".
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -1999,7 +2020,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     middle = []
     # An altered light is judged by the answer its clue gives, not by the letters entered.
     refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked, froms,
-                                (kept or {}).get(this_clue.KEY))
+                                (kept or {}).get(this_clue.KEY), (kept or {}).get("removedWord"))
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
     if full_squares.KEY in puzzle and not problems:
         rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
@@ -2739,7 +2760,8 @@ def main():
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notSound": unsounded, "notListed": unlisted, "notCut": uncut, "notPhrase": unphrased,
-              this_clue.KEY: {eid: v[this_clue.KEY] for eid, v in raw.items() if isinstance(v, dict) and v.get(this_clue.KEY)}},
+              **{key: {eid: v[key] for eid, v in raw.items() if isinstance(v, dict) and v.get(key)}
+                 for key in (this_clue.KEY, "removedWord")}},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade

@@ -1404,6 +1404,8 @@ tree.
   in a ring of three is refused (`apply_solution.check_definitions`, `definitions.swap_pairs`), and so are such sources in the file. A light with
   no clue, or whose clue is "See preamble", is in no pair. The definitions of clueless lights that stand in the clues as extra words are
   each that clue's `removedWord`, which may be several words ("Wise old men").
+  A solve's fill may name it too, beside the entry's definition (`"removedWord": "extracting"`), where the preamble says clues hold such a word:
+  the definition is then judged in the clue less that word, which the clue must print whole and once.
 - `clue.reads` is for a clue that is not solved from the words printed at its number: `{"text": "Measures heat", "tailAt":
   "11-across"}`. The clue's `text` stays as printed, `reads.text` is the clue as it is solved, and the hints quote that. It is
   used in three ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's
