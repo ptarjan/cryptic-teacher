@@ -217,6 +217,7 @@ DIGITS_STATED = re.compile(
     r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
     r"|\bfigures\s+must\s+be\s+substituted\s+for\b"
     r"|\bencoded\s+(?:to|into|as)\s+a\s+(?:single\s+)?digit\b"
+    r"|\bvalues\s+of\s+the\s+answers\s+are\s+entered\s+in\s+the\s+grid\s+in\s+the\s+appropriate\s+number\s+base\b"
     r"|\b(?:numerical|numeric)\s+equivalents?\s+of\s+(?:the|their|its|all)\s+letters\b"
     r"|" + _POSITIONS +
     # A 6x6 Playfair square holds 36 characters: the 26 letters and the ten digits.

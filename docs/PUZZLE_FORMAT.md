@@ -224,6 +224,12 @@ book's "Symphony in C", book-31020; `tools/note_entry.py`): the letters A to G, 
 goes in as BABAG. `words` are the preamble's own. FLAT after a note takes no square and flattens it: `flat` is the square of the one accidental,
 which holds the plain letter. An answer that is not its own notes has an `alteration` of one step, `noteName`, worked out name by name.
 
+`numberBases`: `{"values": {"A": 10, ...}, "across": [9, 5, ...], "down": [5, 8, ...], "words": "..."}` where each letter is a whole number and
+each row and column has a number base (Listener 3329, book-31017; `tools/base_entry.py`): an answer is worth the product of its letters, two words
+added and a hyphen a minus sign, and goes in as that number in the base of its line, X for ten and Y for eleven, so SEN in base 5 is 41. `across`
+are the bases of the rows from the top, `down` of the columns from the left, `words` the preamble's own. It goes with `digits`, and each entry has
+an `alteration` of one step, `inBase`; a clue's count is of the letters of the answer, not of its squares.
+
 `lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
 number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each

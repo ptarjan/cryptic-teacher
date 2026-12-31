@@ -2368,6 +2368,8 @@ def promote_clues_only(record, fill):
         return None, None, [(f"{record['id']} is held clues-only: the fill is "
                              '{"across": [...], "down": [...]}, one answer per clue '
                              "in the order the file lists them")]
+    if digits_stated(record) and any(re.search("[0-9]", str(v.get("answer") if isinstance(v, dict) else v)) for d in lists for v in fill[d]):
+        record = {**record, "digits": True}    # as main() flags a grid puzzle whose preamble says its squares hold figures
     answers = {d: [entered_letters(record, v) for v in fill[d]] for d in lists}
     if bare is not None:
         answers[clues_only.UNNUMBERED] = ([held_letters(record, word, normalise) for word in bare] if isinstance(bare, list)

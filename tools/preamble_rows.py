@@ -26,9 +26,9 @@ def read_further(puzzle, row):
 
 
 def apply(puzzle, row):
-    """`puzzle` with `row`'s preamble, themeClue, preambleGrants and noteNames on it, and whether it changed."""
+    """`puzzle` with `row`'s preamble, themeClue, preambleGrants, noteNames and numberBases on it, and whether it changed."""
     out = dict(puzzle)
-    for key in ("preamble", "preambleReport", "themeClue", "preambleGrants", "noteNames"):
+    for key in ("preamble", "preambleReport", "themeClue", "preambleGrants", "noteNames", "numberBases"):
         # [] is a preambleGrants too: read, and grants nothing.
         if (key in row and not read_further(puzzle, row)) if key == "preambleGrants" else row.get(key):
             out[key] = row[key]

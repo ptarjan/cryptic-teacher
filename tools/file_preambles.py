@@ -43,7 +43,7 @@ from puzzle_io import read_puzzle_file
 def for_clues_only(row):
     """`row` as a record of clues alone takes it: no grants and no entry form, which the
     write of the grid puzzle built from the record lays (puzzle_write.lay_reading)."""
-    return {k: v for k, v in row.items() if k not in ("preambleGrants", "noteNames")}
+    return {k: v for k, v in row.items() if k not in ("preambleGrants", "noteNames", "numberBases")}
 
 
 def main(argv=None):
