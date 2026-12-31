@@ -3792,7 +3792,8 @@ def lettered_clues(paths):
         for count in LETTERED_COUNT.finditer(line):
             if not (said := line[at:count.start()].strip()):
                 return None, f"held: clue {label} prints a count over no words"
-            out.append((f"({label}) {said}", count.group(1)))
+            space = "" if re.match(clue_text.RUNS_ON, said) else " "
+            out.append((f"({label}){space}{said}", count.group(1)))
             at = count.end()
         if not at or line[at:].strip():
             return None, f"held: clue {label} does not end in its count"

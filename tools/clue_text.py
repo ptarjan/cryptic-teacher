@@ -30,8 +30,10 @@ import threading
 from difflib import SequenceMatcher
 
 #: The label a lettered jigsaw prints before each clue, "(A) " (by its answer's first letter): kept in the clue's
-#: text and no part of its definition or wordplay.
-LETTER_LABEL = re.compile(r"^\([A-Z](?:,[A-Z])*\)\s+")
+#: text and no part of its definition or wordplay. No space parts it from words that run straight on from the
+#: letter (RUNS_ON): "(K)'s", "(L), very indolent".
+RUNS_ON = r"(?=['’](?:s|d|ll|re|ve|m)\b|[,;:!?]|\.(?!\.)|-\w)"
+LETTER_LABEL = re.compile(r"^\([A-Z](?:,[A-Z])*\)(?:\s+|" + RUNS_ON + ")")
 
 #: Whether the linked-clue mends are in force (torn_counts_joined's join, clue_repair.split_lost's keep of a
 #: number a linked head names), and how often either would have changed a text while they were off. On by

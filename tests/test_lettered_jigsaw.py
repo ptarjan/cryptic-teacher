@@ -52,5 +52,14 @@ if not read(one)[1]:
 if read(one[1:], one[1:]) != (None, None) or read(["- A line with no letter (5)"] * 2, one) != (None, None):
     fails.append("a list not lettered from A was taken for an alphabetical jigsaw")
 
+# words that run straight on from the letter take no space after the label, and the label still comes off
+import clue_text
+on = ["- [A] 's planted first (7)", "- [B] , planted second (7)", "- [C] 'Planted third' (5)", "- [D] … and fourth (5)"]
+texts = [text for text, _ in read(on, on)[0] or ()]
+if texts != ["(A)'s planted first", "(B), planted second", "(C) 'Planted third'", "(D) … and fourth"]:
+    fails.append(f"a clue running on from its letter was spaced wrong: {texts}")
+elif [clue_text.LETTER_LABEL.sub("", t) for t in texts] != ["'s planted first", ", planted second", "'Planted third'", "… and fourth"]:
+    fails.append(f"a label was not read off its clue: {texts}")
+
 print("\n".join(fails) or "ok")
 sys.exit(1 if fails else 0)

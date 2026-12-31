@@ -27,6 +27,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import clue_text
 import json_merge
 import puzzle_paths
 
@@ -175,7 +176,7 @@ def clue_keys(puzzle):
     for e in puzzle.get("entries") or []:
         c = e.get("clue")
         text = c.get("text") if isinstance(c, dict) else c
-        if isinstance(text, str) and (k := norm(re.sub(r"^\([A-Z]\)\s+", "", text))):
+        if isinstance(text, str) and (k := norm(clue_text.LETTER_LABEL.sub("", text))):
             keys.add(k)
     return keys
 
