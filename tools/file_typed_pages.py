@@ -4901,7 +4901,7 @@ def moved_lines(pid):
 
 def renumbered_by(pid, by, clues):
     """`by` ({light: readers}) under the lights moved_clues() left the clues on."""
-    moved = {light: f"{int(was.split()[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
+    moved = {light: f"{int(re.match(r"\d+", was)[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
              source_rows.CLUE_NUMBER_WRONG.items() if row_pid == pid and was and light in clues}
     return {**by, **{light: by[at] for light, at in moved.items() if light not in by and at in by}}
 
@@ -4910,7 +4910,7 @@ def own_left(pid, clues, own):
     """`own` ({light: our reading's line}) less the lines at the printed number's light of each clue a CLUE_NUMBER_WRONG
     row of `pid` moved off it, where `clues` leaves that light with none: it can then be one the page prints no clue for
     (unprinted_of)."""
-    left = {f"{int(was.split()[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
+    left = {f"{int(re.match(r"\d+", was)[0])}-{light.split('-')[1]}" for (row_pid, light), (was, _, _) in
             source_rows.CLUE_NUMBER_WRONG.items() if row_pid == pid and was and light in clues} - set(clues)
     return {k: v for k, v in own.items() if k not in left}
 
@@ -5197,6 +5197,11 @@ def number_slips(pid, clues, table=None):
         printed, meant, _ = table.get((pid, light)) or (None, None, None)
         if printed and meant and meant.startswith(f"{number} ") and held_copies.exact(f"{number} {text}") == held_copies.exact(printed):
             out[light] = meant[len(number) + 1:], count
+        # the misprint in a linked head's further numbers, "18, 6 God of ..." for "18, 8 God of ...": the row has the line
+        # whole, a reader's text runs on from the head's number and has no count
+        elif printed and meant and meant.startswith(f"{number},") and held_copies.exact(f"{number}{text}") == held_copies.exact(
+                held_copies.COUNT.sub("", printed)):
+            out[light] = held_copies.COUNT.sub("", meant)[len(number):], count
     return out
 
 

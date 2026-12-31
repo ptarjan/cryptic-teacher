@@ -226,10 +226,16 @@ STAR_AFTER = re.compile(r"^([AD] \d{1,2}\.? )(?![\s(,&*]|and\s+\d)(.*\(\s*\d{1,2
 SIDED_LINK = re.compile(r"^([AD]) (\d{1,2})([RUB](?:,\s*\d{1,2}[ADRUB]?)+)\.\s+(?=\S)")
 
 
+#: A link's label whose comma a reader took for a stop, "D 18.6 God of ..." for "18, 6 God of ...".
+STOPPED_LINK = re.compile(r"^([AD] \d{1,2})\.(?=\d{1,2} )")
+
+
 def apart(line):
     """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE), a link's label that has
-    one set in brackets (SIDED_LINK) and a star printed after the count set before the words (STAR_AFTER)."""
-    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line.strip())))
+    one set in brackets (SIDED_LINK), a link's comma typed as a stop set right (STOPPED_LINK) and a star printed after the
+    count set before the words (STAR_AFTER)."""
+    line = STOPPED_LINK.sub(r"\1, ", line.strip())
+    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", SIDED_LINK.sub(r"\1 \2 (\2\3) ", line)))
 
 
 #: A printed number typed alone, its line holding no words.
