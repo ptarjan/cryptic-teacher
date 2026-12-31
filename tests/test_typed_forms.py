@@ -325,12 +325,12 @@ check("a mark a clue's label carries is not lost", file_typed_pages.lost_print(
 ADDED = "The numbers are the numerical totals of the letters in each word (A 1, B 2 . . . Z 26)."
 ENDS = "\n".join([*(f"A [row {n}] {10 + n}" for n in (1, 2, 3)), "D [column 1] 20", "D [column 2] 21 [+21]", "D [column 3] 22"])
 plain, forms, _ = typed_forms.read_clues(ENDS, ["..."] * 3)
-check("a total is a line under its light's own number", ["A 1 11", "A 4 12", "A 5 13", "D 1 20", "D 2 21", "D 3 22"], plain)
-check("on a grid with no numbers, and no block of clues", (True, True, False),
+check("a total is a line under its light's own number", ["A 1 11", "A 4 12", "A 5 13", "D 1 20", "D 2 21", "D 3 22"] == plain)
+check("on a grid with no numbers, and no block of clues", (True, True, False) ==
       ("totals" in forms, "unnumbered" in forms, any(isinstance(k, tuple) and k[0] == "block" for k in forms)))
 ends = {"preamble": ADDED, "entries": [{"number": int(n), "direction": "across" if w == "A" else "down", "clue": {"text": t}}
                                        for w, n, t in (x.split() for x in plain)]}
-check("the totals are laid where the preamble says what they are", (None, "total", True), (typed_forms.lay(ends, forms),
+check("the totals are laid where the preamble says what they are", (None, "total", True) == (typed_forms.lay(ends, forms),
       ends.get("sums", {}).get("in"), ends.get("noNumbers")))
 check("a total printed beyond the lights is told", "one more total, 21, at the end of column 2" in ends["paperErrorNote"])
 check("and the clues are of words, not a numerical's", not source_rows.number_clues(ends))
