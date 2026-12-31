@@ -1013,8 +1013,9 @@ def last_printed(series):
 
 
 #: Numbers a paper went past with no puzzle, on paper or web. The Independent on Sunday's 1361 was in its last issue
-#: (20 March 2016); its website, a week behind, ran 1361 on 27 March and 1363 on 3 April.
-SKIPPED_NUMBERS = {"indysunday": {1362}}
+#: (20 March 2016); its website, a week behind, ran 1361 on 27 March and 1363 on 3 April. The Sunday Times printed
+#: 2535 on 30 September 1973 and 2537 on 7 October; 2819 on 30 March 1980 and 2821 on 6 April.
+SKIPPED_NUMBERS = {"indysunday": {1362}, "sundaytimes": {2536, 2820}}
 
 #: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
 #: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
