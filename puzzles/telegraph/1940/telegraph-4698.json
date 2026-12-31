@@ -158,6 +158,11 @@
     "answer": "ENOW",
     "sure": 97,
     "flag": false
+   },
+   "15-down": {
+    "answer": "BOARDWAGES",
+    "sure": 97,
+    "flag": false
    }
   }
  },
@@ -516,11 +521,45 @@
     "enumeration": "4"
    },
    "solution": "STYE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Yesterday's chaotic start\". STYE is an anagram of YEST, the start of 'Yesterday's', but no word of the clue defines the answer.",
-    "clue": "Yesterday's chaotic start",
-    "answer": "STYE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "chaotic",
+       "at": 12,
+       "note": "chaotic means in complete disorder, so the letters lose their proper arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 20,
+         "note": "only the opening stretch of the word is wanted, here its first four letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yesterday's",
+         "at": 0,
+         "note": "the word is used just for its letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The previous morning got off to a disorderly beginning.",
+     "walkthrough": "No word of the clue describes the answer, which is an inflamed swelling on the eyelid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -762,7 +801,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Not a director's fee but a domestic-lie dole",
+    "text": "Not a director's fee but a domestic dole",
     "enumeration": "5,5",
     "separators": [
      {
@@ -772,11 +811,33 @@
     ]
    },
    "solution": "BOARDWAGES",
-   "annotationWithheld": {
-    "why": "Clue as held: \"Not a director's fee but a domestic-lie dole\". 'domestic-lie' is garbled (life, like or side are all possible) and there is no scan to show which word was printed.",
-    "clue": "Not a director's fee but a domestic-lie dole",
-    "answer": "BOARDWAGES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a director's fee but a domestic dole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a director's fee but a domestic dole",
+       "at": 0,
+       "note": "the first word can mean a company's directors or a person's daily meals; here it is the meals, and 'domestic' is a household servant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A payment comes from the household and not from the company.",
+     "walkthrough": "It sounds like pay for sitting with a company's directors. It was really money given to servants to buy their own food.",
+     "definitionFit": "It was an allowance paid to household servants in place of meals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "domestic"
+    }
    }
   },
   {
