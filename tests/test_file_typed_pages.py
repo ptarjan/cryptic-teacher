@@ -3777,6 +3777,29 @@ def test_loose_lines_take_quote_spacing_as_one_reading():
     assert read("A 'one' two", "A one 'two'")[0] is None
 
 
+def test_a_label_with_or_without_the_mark_printed_after_it_is_one_label():
+    """Listener 3179 prints "b)" and "1.": one reader typed the mark and one did not."""
+    def read(a, b):
+        with tempfile.TemporaryDirectory() as tmp:
+            for who, line in (("a", a), ("b", b)):
+                (Path(tmp) / who).mkdir()
+                (Path(tmp) / who / "x.loose").write_text(f"- {line}\n")
+            return typed.loose_lines({who: Path(tmp) / who for who in "ab"}, {}, "x")[0]
+
+    for one, other, label in (("[b)]", "[b]", "b"), ("[1]", "[1.]", "1"), ("[25.]", "[25)]", "25"), ("[1.]", "[1.]", "1.")):
+        assert [line["label"] for line in read(f"{one} Black neat crate (3)", f"{other} Black neat crate (3)")] == [label]
+    for one, other in (("[b)] Crate", "[d] Crate"), ("[1.] Crate", "[1*] Crate"), ("[b)] Crate", "Crate"), ("[b)] Crates", "[b] Crate"),
+                       ("[1..] Crate", "[1] Crate")):
+        assert read(one, other) is None, (one, other)
+
+
+def test_a_diagrams_own_title_joins_the_heading_under_it():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "x.loose"
+        path.write_text("# _CLUES I_\n# Across\n- [b] Crate\n# Down\n- [d] Sieve\n# CLUES II\n- [1] Flower\n")
+        assert [line["heading"] for line in typed.loose_of(path)[0]] == ["CLUES I: Across", "Down", "CLUES II"]
+
+
 def test_a_line_printed_under_a_numbered_clue_says_which():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "x.loose"

@@ -4,7 +4,8 @@ lights a clue line may be for, and what is wrong with a file that has the key.
 A part is a rectangle with a name. Its page prints clue numbers 1, 2, 3 ... in it; or (`prints: "names"`) names in an order
 of their own, letters (a capital an across light's, a small one a down light's) or a number for each row and each column;
 or (`prints: "nothing"`) none, and its lights are called by their row or column, or by the names printed beside those; or
-(`prints: "some"`) a number in a few squares, and its lights are called as if it printed none. The parts of a `solid` are the
+(`prints: "some"`) a number in a few squares, and its lights are called as if it printed none; or (`prints: "squares"`) a letter in
+some squares, wherever they stand, that its clue lines go by (tools/line_squares.py), and its lights are called so too. The parts of a `solid` are the
 layers or the faces of a cube (tools/cube.py). A
 part with `openBars` leaves its bars to the solver, so its entries are its whole rows and columns, which hold the letters,
 and a line may be answered along one of them. Squares in no part are black, or white paper (`blank`), where `squareLabels`
@@ -16,6 +17,10 @@ import re
 from collections import Counter, defaultdict
 
 import cube
+
+
+#: What a part prints that names none of its lights.
+NAMELESS = ("nothing", "some", "squares")
 
 
 def holds(part, y, x):
@@ -60,7 +65,7 @@ def labels(puzzle, lights):
     for (_, way), cells in sorted(lights.items(), key=lambda kv: kv[1][0]):
         (y, x), within = cells[0], over(puzzle, cells)
         part = within[0] if len(within) == 1 else None
-        if part and part.get("prints") in ("nothing", "some"):
+        if part and part.get("prints") in NAMELESS:
             line = y - part["y"] if way == "across" else x - part["x"]
             nth[key := (part["name"], way, line)] += 1
             if (names := beside(puzzle, part, way)) and nth[key] == 1:
@@ -116,6 +121,10 @@ def part_faults(puzzle, part, lights):
     elif prints == "some":
         if not any(names[y][x] for y, x in cells) or any(names[y][x] and not names[y][x].isdigit() for y, x in cells):
             out.append(f"the part {name!r} prints a number in some of its squares, and no other name")
+    elif prints == "squares":
+        seen = [names[y][x] for y, x in cells if names[y][x]]
+        if not seen or not all(len(name) == 1 and name.isalpha() for name in seen) or len(set(seen)) < len(seen):
+            out.append(f"the part {name!r} prints a letter in some of its squares, each once, and no other name")
     elif prints == "names":
         own = Counter((own_name(names[y][x], way), way) for (_, way), run in lights.items() for y, x in run[:1] if holds(part, y, x))
         if odd := sorted(f"{n or 'no name'} {way}" for (n, way), k in own.items() if not n or k > 1):
@@ -250,7 +259,7 @@ def named_lights(puzzle, lights):
     order = {p["name"]: k for k, p in enumerate(puzzle["numberedParts"])}
     for (_, way), cells in sorted(lights.items(), key=lambda kv: (order[(over(puzzle, kv[1]) or puzzle["numberedParts"])[0]["name"]], kv[1][0])):
         part = over(puzzle, cells)
-        if part and part[0].get("prints") not in ("nothing", "some") and (name := own_name(puzzle["squareLabels"][cells[0][0]][cells[0][1]], way)):
+        if part and part[0].get("prints") not in NAMELESS and (name := own_name(puzzle["squareLabels"][cells[0][0]][cells[0][1]], way)):
             out[name, way].append(cells[0])
     return dict(out)
 

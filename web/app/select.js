@@ -255,6 +255,7 @@ import { refreshAll } from "./open.js";
   // those are what the grid lights, and the cursor goes to the first. So with the squares it names by the grid's edges
   // ("B7-F9", `starts` and `ends`), and of a grid in parts the lights of its name.
   export function namedSquares(e) {
+    if (e && e.ownSquares) return e.ownSquares.map(({ x, y }) => S.cells[y][x]);
     if (S.P.numberedParts && !S.P.openGrid) return partSquares(e);
     if (S.P.headLetters) return headedSquares(e);
     if (e && e.ends) return e.ends.map(({ x, y }) => S.cells[y][x]);

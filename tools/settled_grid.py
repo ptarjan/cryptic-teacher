@@ -43,6 +43,7 @@ from itertools import combinations
 from pathlib import Path
 
 import lettered
+import paired_pages
 import unclued_counts
 from grid_lights import alone
 
@@ -438,6 +439,8 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
             unsaid = lambda *_: []
         if alike and shift is None and (source_rows.counts_waived({"preamble": preamble}) or source_rows.counts_altered(pid, preamble)):
             lists = [{k: (NOTED.sub("", text or ""), None) for k, (text, _) in clues.items()} for clues in lists]  # the filer's to judge
+        if paired_pages.SAYS.search(preamble or ""):    # each clue is two, for two lights
+            lists = [paired_pages.unfolded(clues, lights) for clues in lists]
         why = by_counts(lights, lists, shift, off if alike else None, tails_of, unsaid)
     if why or method == "counts" or alike and method == "readings":
         pass

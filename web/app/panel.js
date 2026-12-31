@@ -105,8 +105,15 @@ import { panelView, settleAsk } from "./panelview.js";
       : `This light’s clue is lettered as the square at the head of its ${row}, which the numbered clues fill.`;
   }
 
+  // Where the answer of a clue line with squares of its own goes.
+  const ownSquaresHTML = (e) => (e.ownSquares ? `<div class="hint-step"><p class="muted">This answer goes in the ${e.ownSquares.length} squares marked in the grid${
+    e.jumbled ? ", its letters in another order: which order is for you to find" : ""}.</p></div>` : "");
+
   // A clue with no hints of ours: why.
   function silenceHTML(e, silence) {
+    return ownSquaresHTML(e) + silenceOf(e, silence);
+  }
+  function silenceOf(e, silence) {
     return silence === "redacted"
         ? `<div class="hint-step"><p class="muted">This clue is redacted by the puzzle’s own device
         (see the preamble), so there is no wordplay to explain.

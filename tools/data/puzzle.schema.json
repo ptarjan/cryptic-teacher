@@ -663,7 +663,7 @@
      "y": {"type": "integer", "minimum": 0},
      "cols": {"type": "integer", "minimum": 1},
      "rows": {"type": "integer", "minimum": 1},
-     "prints": {"enum": ["names", "nothing", "some"]},
+     "prints": {"enum": ["names", "nothing", "some", "squares"]},
      "openBars": {"const": true},
      "clued": {
       "description": "The page prints a list for the part's rows and one for its columns, whose headings name it (\"I: Across\"): each clues some of them, in the order they stand in, and does not say which have no clue (Listener 3172; tools/grid_parts.py ordered_lists).",
@@ -1686,6 +1686,21 @@
       "additionalProperties": false,
       "required": ["x", "y"],
       "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
+     },
+     "cells": {
+      "description": "`looseClues` only: the squares the line's answer fills, in a straight run that is no light of the grid (Listener 3179's \"b\" under Across, three squares from the one lettered b; tools/line_squares.py).",
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["x", "y"],
+       "properties": {"x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0}}
+      }
+     },
+     "jumbled": {
+      "description": "Beside `cells`: the answer's letters go in those squares in an order the solver finds, and the square with the line's letter is the middle one (Listener 3197).",
+      "const": true
      },
      "noAnswer": {
       "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",

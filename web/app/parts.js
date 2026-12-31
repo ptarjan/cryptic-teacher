@@ -38,7 +38,7 @@ import { S } from "./state.js";
     const part = (e) => puz.numberedParts.findIndex((p) => partHolds(p, e.position));
     const named = {}, ofLine = new Map(), ofLight = new Map();
     [...puz.entries].sort((a, b) => part(a) - part(b)).forEach((e) => {
-      const p = puz.numberedParts[part(e)], name = p && !["nothing", "some"].includes(p.prints) && lightName(puz.squareLabels[e.position.y][e.position.x], e.direction);
+      const p = puz.numberedParts[part(e)], name = p && !["nothing", "some", "squares"].includes(p.prints) && lightName(puz.squareLabels[e.position.y][e.position.x], e.direction);
       if (name) (named[name + "-" + e.direction] = named[name + "-" + e.direction] || []).push(e);
     });
     let way = "";

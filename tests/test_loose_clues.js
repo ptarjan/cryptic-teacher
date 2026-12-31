@@ -310,6 +310,12 @@ main(async () => {
   open({ ...headed, clueGroups: [{ lights: ["1-down", "5-across", "2-down", "4-across", "1-across", "3-down"] }] });
   check(shown() === "1A,4,5,1D,2,3", "one group with no heading: " + shown());
 
+  // A lettered clue whose answer goes in squares that make no light (Listener 3197): the app lights them.
+  open({ ...plain, squareLabels: undefined, offGrid: [{ label: "A", clue: { text: "Mixed up", enumeration: "3" }, cells: [{ x: 1, y: 0 }, { x: 1, y: 1 }, { x: 1, y: 2 }], jumbled: true }] });
+  const own = S.byId["1-offgrid"];
+  check(own.length === 3 && own.jumbled && namedSquares(own).map((c) => c.x + "," + c.y).join(" ") === "1,0 1,1 1,2",
+    "a line's own squares are the ones lit: " + JSON.stringify(own.ownSquares));
+
   // A page of a diagram and a preamble: the preamble stands in the clue list, over the lights' names.
   open({ id: "listener-1", dimensions: { rows: 1, cols: 3 }, lightPaths: "line", noClueList: true, numeric: true, preamble: "Read it round.",
     board: { shape: "round" }, squareLabels: [["A", "", "B"]], entries: [{ number: 1, direction: "across", label: "A", position: { x: 0, y: 0 }, length: 3,

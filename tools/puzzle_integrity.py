@@ -225,6 +225,7 @@ import annex  # a second grid beside the numbered one
 import grid_parts  # numberedParts
 import head_letters
 import inserts  # an alphabet in the grid
+import line_squares
 import groups  # linked answers
 import heading_code
 import listed_routes
@@ -2044,7 +2045,7 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("after", "alteration", "among", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
+LINE_KEYS = ("after", "alteration", "among", "backwards", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way", "cells", "jumbled")
 
 #: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
 #: letters that "do not appear in the diagram").
@@ -2175,6 +2176,9 @@ def loose_faults(puzzle):
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
+    if any({"cells", "jumbled"} & set(item) for item in items):
+        white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
+        out += line_squares.faults(puzzle, items, white, entry_letters(puzzle))
     out += open_grid.faults(puzzle) + head_letters.faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
@@ -2224,7 +2228,7 @@ def loose_faults(puzzle):
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
-                and not (answer and any(open_grid.along(run, answer) for run in runs)) \
+                and "cells" not in item and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "

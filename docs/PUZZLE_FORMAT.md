@@ -586,7 +586,8 @@ back to the number). Typed `- [11 and 70, 43R] (German, French 4)` in `<id>.loos
 such a line too, `"label": "1,33", "answers": 2, "lights": [["1-across"], ["33-across"]]`: typed `- [1,33] the two clues (7;7)` in
 `<id>.loose`, under `# ACROSS` and `# DOWN` where the page heads them so (which is how a number that starts a light each way is told),
 with `<id>.numbers`, and an empty `<id>.txt` if every clue is one of a pair. Each count must be its light's. Where the preamble leaves which answer
-goes in which light to the solver, the page is held.
+goes in which light to the solver, the line has the two as its `among` in place of `lights`, as Listener 2592's below, and each count
+must be one of theirs.
 Where the preamble says a clue under two numbers leads to a word entered at neither ("At the first of the two numbers a synonym, at the second
 an antonym, of the word must be entered", Listener 1583, `groups.word_pairs`), its count is of no light, and several lines may name one. "47B-46,
 45D" is `"answers": 2, "lights": [["47-across", "46-down"], ["45-down"]], "backwards": ["47-across"]`: a hyphen joins two whole lights, and
@@ -598,6 +599,16 @@ with `answers: 2` and those two lights as its `among`: `{"label": "4/5", "after"
 "answers": 2, "among": ["4-down", "5-down"]}`. The two lights have `"lines": []`: no unsolved file says which answer is whose. Typed
 `- [4/5] the two clues (2, 6)` in `<id>.loose` under `# ACROSS` or `# DOWN`, with `<id>.numbers`; the two lights are of that list, and
 the two parts of the count are their squares in some order. The other clues are lines of `<id>.txt`, as ever.
+Where every numbered clue is two, for two lights a half-turn apart in either order (Listener 3197, `tools/paired_pages.py`), each is such a
+line: `{"label": "1, 42", "clue": {"text": "...", "enumeration": "4;4"}, "answers": 2, "among": ["1-across", "42-across"]}`, typed
+`A 1 (1, 42) the two clues (4;4)` in `<id>.txt`. Its lettered clues, in `<id>.loose`, are for squares that make no light.
+A line's `cells` are the squares its answer fills where they are no light of the grid (`tools/line_squares.py`): `[{"x": 0, "y": 2}, ...]`,
+one straight run. The page prints the line's `label` in the first of them; with `jumbled: true`, where the preamble says so, in the
+middle one, and the letters go in an order the solver finds (3197's A to N, printed in the row that no clue is for: `marked`, off two
+readings). No light names such a line; the app lights its squares.
+A part of `numberedParts` with `prints: "squares"` has a letter in some squares, which its clue lines go by and its lights do not
+(Listener 3179's diagram I: "b)" under Across, "(3)", is the three squares from b). Its rows and columns are entries with `"lines": []`.
+A page's `.parts` needs no "clues" line for it where the `.loose` heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II").
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions

@@ -128,7 +128,13 @@ def test_a_pair_headed_by_two_numbers_is_built_and_files():
     assert puzzle["offGrid"][0]["answers"] == 2 and puzzle_integrity.loose_faults(puzzle) == []
     assert "at 1-across; 5-across" in "\n".join(solve_packet.line_lines(puzzle))
     assert "counts 4 letters at 1-across, 5 squares" in built([{**lines[0], "clue": {"text": "x", "enumeration": "4;5"}}])[2]
-    assert "leaves which answer" in built(lines, "The two answers of a pair are entered in either order.")[2]
+    # in either order: the two are the line's to choose among, and each count is one of theirs
+    either, _, why = built(lines, "The two answers of a pair are entered in either order.")
+    assert why is None and [(item["answers"], item["among"]) for item in either["offGrid"]] == [
+        (2, ["1-across", "5-across"]), (2, ["4-across", "3-down"]), (2, ["1-down", "2-down"])], why
+    assert puzzle_integrity.loose_faults(either) == [] and "lights" not in either["offGrid"][0]
+    assert "counts [4, 5] letters" in built([{**lines[0], "clue": {"text": "x", "enumeration": "4;5"}}, *lines[1:]],
+                                            "The two answers of a pair are entered in either order.")[2]
     assert "names no one light at 1" in built([{k: v for k, v in lines[0].items() if k != "heading"}])[2]
 
 

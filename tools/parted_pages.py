@@ -24,6 +24,9 @@ Every reader types the page's files alike:
                   rows (columns), "- the clue", in the order they stand in, and it does not say which have none.
                   "clues loose": the lines are named by no light. "clues not entered": they name rows, columns and diagonals
                   whose squares take something else than their answers.
+                  No "clues" line where the .loose heads a list for each diagram ("# CLUES I", "# Across", ... "# CLUES II") and a diagram
+                  of "names" prints them in squares where no light starts: its "- [b] the clue (3)" is three squares from b
+                  (squares_named), and the lines of a diagram that prints nothing are named by no light.
                   "unclued 18A left, F 2": lights the page prints no clue for, by their labels; "unclued 2": that many of
                   those that share a name have none, and the page does not say which (no line then has "answers").
                   "unclued unnumbered": the lights whose first square prints no number have no clue (with "clues listed").
@@ -50,6 +53,7 @@ import cube
 import enumeration
 import grid_parts
 import groups
+import line_squares
 from grid_lights import read_grid
 
 PART = re.compile(r"part (\d+) (\d+) (\d+) (\d+) ([^|]*[^|\s])((?:\s*\|\s*(?:names|nothing|some|open bars))*)")
@@ -364,6 +368,37 @@ def layered_page(fgl, laid, told, rows, names, preamble, called, boxed=frozenset
     return puzzle, {groups.entry_id(e) for e in entries if "missing" in e["clue"]}, None
 
 
+def squares_named(told, rows, names, lines, typed):
+    """(`told` with each part whose letters mark squares and not lights as `prints: "squares"`, [the clue `lines`, those of such
+    a part with their own `cells`], None) of a page whose .parts leaves out how its clues are shared out, or (None, None, why).
+    The page says it: each diagram has a list, and a part of "names" has one in a square where no light starts (Listener 3179)."""
+    import reconstruct_grid as rg
+    starts = {cells[0] for cells in rg.light_cells(rows).values()}
+    parts = [{**p, "prints": "squares"} if p.get("prints") == "names" and any(grid_parts.holds(p, *at) and at not in starts for at in names) else p
+             for p in told["parts"]]
+    theirs, part, way = [], None, None
+    for line in lines:
+        if "heading" in line:
+            part, way = grid_parts.heading_part(line["heading"], parts) or part, grid_parts.heading_way(line["heading"])
+        theirs.append((part, way))
+    if typed or told["unclued"] or {p["name"] for p, _ in theirs if p} != {p["name"] for p in parts} or not theirs[0][0] \
+            or not any(p["prints"] == "squares" for p in parts if "prints" in p) or any(p.get("prints") not in ("squares", "nothing") for p in parts):
+        return None, None, "the .parts does not say how the clues are shared out (\"clues ...\")"
+    items = []
+    for line, (part, way) in zip(lines, theirs, strict=True):
+        if part["prints"] == "squares":
+            at = [square for square, name in names.items() if name == line.get("label") and grid_parts.holds(part, *square)]
+            size = counted(line["clue"])
+            if len(at) != 1 or not way or not size:
+                return None, None, f"the clue {line.get('label')!r} of {part['name']} names no one square, way and count"
+            run = line_squares.along(at[0], way, size)
+            if any(not grid_parts.holds(part, *square) or rows[square[0]][square[1]] == "#" for square in run):
+                return None, None, f"the clue {line['label']!r} of {part['name']} runs out of its diagram"
+            line = {**line, "cells": line_squares.points(run)}
+        items.append(line)
+    return {**told, "parts": parts, "clues": "squares"}, items, None
+
+
 def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxed=frozenset()):
     """(the unsolved puzzle, {the lights told unclued}, None) of a page of several diagrams, or (None, (), why). `laid`: the
     reading, its "clues" the typed ones by printed light; `called` the names typed of lights (typed_forms.names_typed); `loose` its .loose lines; `told`, `rows`, `names`: layout()'s."""
@@ -373,7 +408,9 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
             return None, (), "loose lines on the layers of a cube, whose clues are typed by number"
         return layered_page(fgl, laid, told, rows, names, preamble, called or {}, boxed)
     if not told["clues"]:
-        return None, (), "the .parts does not say how the clues are shared out (\"clues ...\")"
+        told, loose, why = squares_named(told, rows, names, loose, laid["clues"])
+        if why:
+            return None, (), why
     if grouped := sorted(k for k, c in laid["clues"].items() if c.get("group")):
         return None, (), f"linked clues {grouped}"
     keys, why = frame(rows, names, told)
@@ -396,7 +433,7 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     for (_, way), cells in every.items():
         part = (grid_parts.over(shape, cells) or [{}])[0]
         name = grid_parts.own_name(names.get(cells[0], ""), way)
-        if len(cells) == 2 and part.get("prints") not in ("nothing", "some") and not (
+        if len(cells) == 2 and part.get("prints") not in grid_parts.NAMELESS and not (
                 {(part.get("name"), name, way), (part.get("name"), name, None)} & shorts if listed else (name, way) in clued):
             runs.append((way, cells))
     lights = rg.light_cells(rg.shut(rows, runs))
@@ -417,6 +454,8 @@ def parted_page(fgl, laid, loose, told, rows, names, preamble, called=None, boxe
     size, lists, back = {(way, cells[0]): len(cells) for (_, way), cells in lights.items()}, [], set()
     if listed:
         own, items, lists, back, why = lay_listed(lines, shape, may, size)
+    elif told["clues"] == "squares":    # no light names a line: each has squares of its own, or is the solver's to place
+        own, items = {}, loose
     elif told["clues"] == "in order":
         own = {}
         items, why = lay_ordered(lines, told, called, size)
