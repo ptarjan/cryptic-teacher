@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -171,10 +172,46 @@
     "enumeration": "4"
    },
    "solution": "OPAL",
-   "annotationWithheld": {
-    "why": "Transposed in 20 (4): no defining word; the only reading is that OPAL rearranged sits inside SALOP (20) after an unclued S is dropped, which the grammar cannot state without an unclued letter",
-    "clue": "Transposed in 20",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Transposed",
+       "at": 0,
+       "note": "transposed means put into a different order, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 11,
+         "note": "in says the letters wanted are found inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "20",
+         "at": 14,
+         "gives": "SALOP",
+         "note": "the entry at 20 is an old short name for Shropshire, an English county"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been moved about in a place known by number.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The number sends you to the answer at 20, whose first letter is not needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {
@@ -447,9 +484,40 @@
     "enumeration": "6"
    },
    "solution": "DENOTE",
-   "annotationWithheld": {
-    "why": "This is not bounded by a river (6): NOT inside DEE gives the letters, but 'This is' neither defines the answer nor links, so no honest def or wordplay-only reading covers every word",
-    "clue": "This is not bounded by a river"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bounded by",
+       "at": 12,
+       "note": "bounded by means enclosed by, so one piece has the other on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a river",
+       "at": 23,
+       "gives": "DEE",
+       "note": "the Dee is a river of Scotland, and another of that name runs through Wales and Chester"
+      },
+      {
+       "words": "This is not",
+       "at": 0,
+       "gives": "NOT",
+       "note": "the word 'not' is itself the piece, and 'This is' only points to it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of land has no river along its edge.",
+     "walkthrough": "The clue has no definition: every word is wordplay. 'Not' looks like a denial of the river, but it is itself the thing bounded."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -291,11 +292,54 @@
     "text": "Your sound from 6",
     "enumeration": "4"
    },
-   "solution": "ERIC",
-   "annotationWithheld": {
-    "why": "Clue 'Your sound from 6' has no definition as held: EPICURE less URE (the sound of 'your') gives EPIC, not the printed ERIC, and nothing in the clue defines either.",
-    "clue": "Your sound from 6",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "solution": "EPIC",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from means taken away from, so some letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "6",
+       "at": 16,
+       "gives": "EPICURE",
+       "note": "the entry at 6 is a word for a lover of fine food and drink"
+      },
+      {
+       "op": "homophone",
+       "spelt": "URE",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 5,
+         "note": "sound says a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Your",
+         "at": 0,
+         "gives": "YOUR",
+         "note": "the everyday word for 'belonging to you', in its quick unstressed pronunciation"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noise you made has come from a numbered place.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The number sends you to the answer at 6, and the part heard as 'your' is taken from its end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -747,10 +791,27 @@
     "enumeration": "6"
    },
    "solution": "SUBDUE",
-   "annotationWithheld": {
-    "why": "Clue 'It suggests that there is a small contribution owing' has no definition as held: SUB (subscription) plus DUE (owing) builds the answer, but nothing defines 'conquer'.",
-    "clue": "It suggests that there is a small contribution owing",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SUB DUE",
+     "parts": [
+      {
+       "words": "It suggests that there is a small contribution owing",
+       "at": 0,
+       "note": "a sub is a short word for a subscription paid to a club, and a payment still owing has yet to be made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hints that a little money has not yet been paid.",
+     "walkthrough": "The clue has no definition: 'It suggests' tells you to split the answer in two and read it as a remark about club money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {

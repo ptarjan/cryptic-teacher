@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -514,10 +515,58 @@
     "enumeration": "7"
    },
    "solution": "IMITANT",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Man gets inside and outside it', builds I(M-IT-AN)T only by using the single word 'it' twice, once inside MAN and once around it, and has no definition",
-    "clue": "Man gets inside and outside it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets inside",
+       "at": 4,
+       "note": "to get inside is to go within, so one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 28,
+       "gives": "IT",
+       "note": "taken as printed, the letters of the word itself"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "and outside",
+         "at": 16,
+         "note": "outside means surrounding, so this time the piece goes on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Man",
+         "at": 0,
+         "gives": "MAN",
+         "note": "taken as printed, the letters of the word itself"
+        },
+        {
+         "words": "it",
+         "at": 28,
+         "gives": "IT",
+         "note": "the same printed word serves a second time, because the clue names two positions for it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person is somehow both within a thing and beyond it at once.",
+     "walkthrough": "The clue has no definition: every word is wordplay. The word 'it' is printed once but used for both positions, 'inside' and 'outside'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Man"
+    }
    }
   },
   {

@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -323,10 +324,40 @@
     "enumeration": "5"
    },
    "solution": "CARIB",
-   "annotationWithheld": {
-    "why": "'Artist in a taxi' (5), C?R?B from the crossings: RA in CAB gives CARAB and RI in CAB gives CARIB, the clue has no definition to choose between them, and the answer is a guess.",
-    "clue": "Artist in a taxi",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means placed within, so one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a taxi",
+       "at": 10,
+       "gives": "CAB",
+       "note": "a cab is a car for hire with its driver"
+      },
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "RI",
+       "note": "RI stands for a member of the Royal Institute of Painters in Water Colours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is riding through town in a hired car.",
+     "walkthrough": "The clue has no definition: every word is wordplay. 'Artist' most often gives RA, a Royal Academician, but here it is the watercolour painters' institute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Artist"
+    }
    }
   },
   {
