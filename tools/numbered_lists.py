@@ -5,7 +5,8 @@ print two.
 A list is {"name", "way", "lines": [first, last]}: `way` is how its lights run ("across", "back" for right to left, "down", "up"),
 and `lines` are its rows or columns, counted from 1 at the top or left, in the order its numbers go. Where a line is in a list each
 way, it holds two lights, and each list has the one at the end it reads from. That gives every light its list and number, and so
-every square what it prints, which `faults` holds the page to, square for square.
+every square what it prints, which `faults` holds the page to, square for square. A list whose numbers do not go by its lines has
+them as `numbers`, one for each light in that order (book-9037, where a down light is numbered for the across clue it goes with).
 
 An entry keeps the number light_cells gives it, and `label` is what the page calls it, "3 England 1st innings".
 
@@ -68,7 +69,7 @@ def lights(lists, rows):
     out = []
     for part in lists:
         way, far = WAYS[part["way"]]
-        count = 0
+        mine = []
         for n in _lines(part):
             held = sorted(by_line.get((way, n), ()), key=lambda light: light[1])
             if both[way, n] > 1:
@@ -76,8 +77,11 @@ def lights(lists, rows):
                     return None, f"{'row' if way == 'across' else 'column'} {n} is in {both[way, n]} lists and holds {len(held)} lights"
                 held = held[1:] if far else held[:1]
             for key, cells in held[::-1] if far else held:
-                count += 1
-                out.append((part["name"], count, key, cells[::-1] if far else cells))
+                mine.append((key, cells[::-1] if far else cells))
+        numbers = part.get("numbers") or [*range(1, len(mine) + 1)]
+        if sorted(numbers) != [*range(1, len(mine) + 1)]:
+            return None, f"the numbers of {part['name']} are not 1 to {len(mine)}, one for each light"
+        out += [(part["name"], number, *light) for number, light in sorted(zip(numbers, mine))]
     taken = Counter(key for _, _, key, _ in out)
     if odd := sorted(key for cells in by_line.values() for key, _ in cells if taken[key] != 1):
         return None, f"{odd[0][0]}-{odd[0][1]} is in {taken[odd[0]]} lists"
@@ -127,6 +131,45 @@ def puzzle_of(fgl, laid, told, called):
             entry |= {"position": cells[0], "cells": cells}
     return {**puzzle, "lightPaths": "line", "squareLabels": [[labels.get((y, x), "") for x in range(len(rows[0]))] for y in range(len(rows))],
             "numberedLists": lists}, None
+
+
+def fitted(across, down, cols, most=100_000):
+    """(the grid's rows, the number of each down light in the order `lights` takes them) of a page with no black square whose
+    `across` words fill its rows in turn and whose `down` words, in any order, fill its columns; or (None, why) where that is
+    not one grid. The words are as entered, and `most` bounds the places tried."""
+    letters, cuts = "", set()
+    for word in across:
+        letters += word
+        cuts.add(len(letters))
+    height = len(letters) // cols
+    if len(letters) != cols * height or not all(cols * y in cuts for y in range(1, height + 1)):
+        return None, f"the across answers do not fill rows of {cols}"
+    if sum(map(len, down)) != len(letters):
+        return None, "the down answers do not fill the columns"
+    columns = [letters[x::cols] for x in range(cols)]
+    places = [[(x, y) for x, column in enumerate(columns) for y in range(height) if column.startswith(word, y)] for word in down]
+    order, found, tried = sorted(range(len(down)), key=lambda n: len(places[n])), [], 0
+
+    def place(k, taken, at):
+        nonlocal tried
+        if k == len(order):
+            found.append(at)
+            return
+        n = order[k]
+        for x, y in places[n]:
+            tried += 1
+            if len(found) > 1 or tried > most:
+                return
+            squares = {(x, y + i) for i in range(len(down[n]))}
+            if not squares & taken:
+                place(k + 1, taken | squares, {**at, (x, y): n})
+    place(0, set(), {})
+    if len(found) != 1 or tried > most:
+        return None, "the down answers go in the columns " + ("no way" if not found else "more than one way")
+    right = {divmod(cut - 1, cols) for cut in cuts if cut % cols}
+    below = {(y - 1, x) for x, y in found[0] if y}
+    rows = ["".join(".rb+"[((y, x) in right) + 2 * ((y, x) in below)] for x in range(cols)) for y in range(height)]
+    return (rows, [found[0][at] + 1 for at in sorted(found[0])]), None
 
 
 def faults(puzzle, rows):

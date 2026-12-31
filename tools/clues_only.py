@@ -683,6 +683,8 @@ def _book_build(record, answers, max_nodes=NODE_BUDGET):
     its linked answers (linked_sharings), and exactly one must be held by a grid
     that numbers each leader N; puzzle["_parts"] then gives each linked light
     its letters. As read when there is no such sharing."""
+    if record.get("numberedLists"):
+        return _lists_build(record, answers)
     built, why = {}, None
     for mid_word in (False, True):
         for new, given, groups in linked_sharings(record, answers, mid_word):
@@ -749,6 +751,53 @@ def _book_grid(record, answers, max_nodes, groups):
             return None, {}, [f"{ids[leader]} is not the light its \"See N\" clues point at"]
         parts.update({ids[d, i]: answers[d][i] for d, i in (leader, *partners)})
     return puzzle, parts, []
+
+
+def _lists_build(record, answers):
+    """(puzzle, problems) of a page that numbers its across list and its down list each from 1, the down lights in no order of
+    their own (`numberedLists`, tools/numbered_lists.py): the one barred grid with no black square that `answers`, as entered,
+    fill both ways."""
+    import numbered_lists
+    from reconstruct_grid import light_cells
+    lists, size = record["numberedLists"], record["dimensions"]
+    if [part["way"] for part in lists] != [*DIRECTIONS] or [part["lines"] for part in lists] != [[1, size["rows"]], [1, size["cols"]]]:
+        return None, ["numberedLists of a clue list are its across list and its down one, each of every line"]
+    if any(len(answers[d]) != len(record["clues"][d]) or not all(answers[d]) for d in DIRECTIONS):
+        return None, ["the answers are not one a clue"]
+    fit, why = numbered_lists.fitted(answers["across"], answers["down"], size["cols"])
+    if why:
+        return None, [why]
+    bars, numbers = fit
+    lists = [lists[0], {**lists[1], "numbers": numbers}]
+    found, why = numbered_lists.lights(lists, bars)
+    if why or len(bars) != size["rows"]:
+        return None, [why or "the answers fill another number of rows"]
+    called = {key: (name, number) for name, number, key, _ in found}
+    # Each list's clues in the order of its lights in the grid, which is not the page's.
+    printed = dict(zip(DIRECTIONS, _printed_lights(record)))
+    ordered = [[printed[d][called[key][1] - 1] for key in light_cells(bars) if key[1] == d] for d in DIRECTIONS]
+    entries, problems = entries_from_slots([(n, at[0][1], at[0][0], len(at), d) for (n, d), at in light_cells(bars).items()], *ordered)
+    if problems:
+        return None, problems
+    puzzle, problems = _book_puzzle(record, entries, size["cols"], size["rows"])
+    if problems:
+        return None, problems
+    at = {}
+    for _, number, _, squares in found:
+        at.setdefault(squares[0], set()).add(number)
+    labels = numbered_lists.printed(found, {square: sorted(held) for square, held in at.items()})
+    for e in puzzle["entries"]:
+        name, number = called[e["number"], e["direction"]]
+        e["label"] = f"{number} {name}"
+    return {**puzzle, "bars": bars, "lightPaths": "line", "numberedLists": lists,
+            "squareLabels": [[labels.get((y, x), "") for x in range(size["cols"])] for y in range(size["rows"])],
+            "clueGroups": [{"heading": name.upper(), "lights": [f"{n}-{d}" for called_by, _, (n, d), _ in found if called_by == name]}
+                           for name in (part["name"] for part in lists)]}, []
+
+
+def in_list_order(puzzle):
+    """The sort key of `puzzle`'s entries in the order their list prints their clues: by the number the page gives them."""
+    return (lambda e: int(e["label"].split()[0])) if "numberedLists" in puzzle else (lambda e: e["number"])
 
 
 def _printed_lights(record):

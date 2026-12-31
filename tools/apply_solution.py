@@ -2331,7 +2331,7 @@ def promote_clues_only(record, fill):
         # A diagonal light is stored under across or down, with its squares.
         lights = sorted((e for e in puzzle["entries"]
                          if (direction == clues_only.DIAGONAL if e.get("cells") else e["direction"] == direction)),
-                        key=lambda e: e["number"])
+                        key=clues_only.in_list_order(puzzle))
         by_id.update({entry_id(e): v for e, v in zip(lights, fill[direction])})
         # An entry the preamble alters (Letters Latent) gives its answer as
         # "from": the entry carries it as alteration.from, as an altered
