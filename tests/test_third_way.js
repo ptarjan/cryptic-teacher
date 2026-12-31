@@ -43,8 +43,10 @@ main(async () => {
   key("A"); key("B"); key("C");
   check([[2, 0], [1, 1], [0, 2]].map(([y, x]) => S.cells[y][x].letter).join("") === "ABC", "typing goes up the slant: " + now());
   renderClues();
-  const list = [...element("clues-across").children, ...element("clues-down").children].map((li) => li.innerHTML);
-  check(list.some((h) => /^UP$/i.test(h)) && !list.some((h) => /clue-num">[678]</.test(h)), "the list is headed Up and has the printed numbers: " + list.join("|"));
+  // A column's first heading is its title, a later one a line of its list.
+  const list = ["clues-across", "clues-down"].flatMap((id) => [element(id + "-h").textContent, ...element(id).children.map((li) => li.innerHTML)])
+    .map((h) => (/clue-num">([^<]*)</.exec(h) || [0, h])[1]);
+  check(list.join() === "ACROSS,1,3,4,UP,3,4,5,DOWN,1,2,3", "the page's three lists, with its headings and printed numbers: " + list);
 
   const { board, ...rest } = HEX;
   open({ ...rest, board: { shape: "hex" } });
