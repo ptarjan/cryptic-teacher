@@ -315,6 +315,17 @@ for what, text, ans, passes in (
         ("words left over", bent + " flying home", "INTERNAL", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "this kind of evidence"}, answers={"15-across": ans}))
     check(f"a mid-clue definition between an anagram and the word it goes round: {what}", ("sits in the middle" in said) != passes)
+# listener-1839 YELD, entered HELD: YIELD becomes the definition without I, so the definition stands between the two.
+barren = "Produce becomes unproductive without one"
+for what, text, ans, passes in (
+        ("proves it", barren, "YELD", True),
+        ("the loss named the other way about", "Produce becomes unproductive when one leaves", "YELD", True),
+        ("an answer that is no word with the letters back", barren, "ARID", False),
+        ("nothing said to become it", barren.replace("becomes", "and"), "YELD", False),
+        ("no loss", barren.replace("without", "beside"), "YELD", False),
+        ("words left over", barren + " in the garden", "YELD", False)):
+    said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "unproductive"}, answers={"15-across": ans}))
+    check(f"a mid-clue definition of what a word becomes by losing letters: {what}", ("sits in the middle" in said) != passes)
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
 import lesson_checks
 real_indicators = lesson_checks._anagram_indicators
