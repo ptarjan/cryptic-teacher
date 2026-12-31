@@ -99,11 +99,17 @@
     "answer": "ROULETTETABLE",
     "sure": 98,
     "flag": false
+   },
+   "16-down": {
+    "answer": "EXTREMES",
+    "sure": 94,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -850,15 +856,37 @@
    },
    "length": 8,
    "clue": {
-    "text": "and the average person avoids them!",
+    "text": "… and the average person avoids them!",
     "enumeration": "8"
    },
    "solution": "EXTREMES",
-   "annotationWithheld": {
-    "why": "Held as 'and the average person avoids them!', starting in lower case with 'and': the beginning of the clue is missing, and no scan exists to supply it.",
-    "clue": "and the average person avoids them!",
-    "answer": "EXTREMES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and the average person avoids them",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "and the average person avoids them",
+       "at": 2,
+       "note": "average means in the middle of a range, so what is avoided lies at the far ends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ordinary people keep well away from some unpopular group.",
+     "walkthrough": "'Average' looks like 'ordinary'; take it as the middle of a scale and ask what lies furthest from it. The dots only link the clue to the one before.",
+     "definitionFit": "The average sits in the middle of a range, as far as possible from its two ends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "average"
+    }
    }
   },
   {

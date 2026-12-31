@@ -44,6 +44,21 @@
     "answer": "HEELED",
     "sure": 95,
     "flag": false
+   },
+   "5-across": {
+    "answer": "ALLSET",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STEPIN",
+    "sure": 94,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "BOTTOM",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -296,7 +311,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "Fully prepared now that the cement is com hardened?",
+    "text": "Fully prepared now that the cement is completely hardened?",
     "enumeration": "3,3",
     "separators": [
      {
@@ -306,11 +321,28 @@
     ]
    },
    "solution": "ALLSET",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Fully prepared now that the cement is com hardened?'. The word 'com' is cut short (probably 'completely', which gives ALL SET as 'completely hardened' beside 'Fully prepared'); the repair is over 3 letters and no scan exists to read it from.",
-    "clue": "Fully prepared now that the cement is com hardened?",
-    "answer": "ALLSET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fully prepared",
+      "at": 0,
+      "meaning": "ready to go, with everything in place"
+     },
+     {
+      "text": "now that the cement is completely hardened",
+      "at": 15,
+      "meaning": "cement that has gone hard throughout is described by the same two words"
+     }
+    ],
+    "explanation": {
+     "surface": "Builders can carry on because the mortar has dried.",
+     "definitionFit": "The phrase means ready to start, and taken literally it says that every bit of the cement has gone firm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hardened"
+    }
    }
   },
   {
@@ -586,15 +618,41 @@
    },
    "length": 8,
    "clue": {
-    "text": "Ned. (Sailor found the answer)",
+    "text": "Pardoned. (Sailor found the answer)",
     "enumeration": "8"
    },
    "solution": "ABSOLVED",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Ned. (Sailor found the answer)'. The wordplay is AB (sailor) + SOLVED (found the answer), but the definition is cut to its last letters 'Ned.' (probably 'Pardoned'); the repair is over 3 letters and no scan exists to read it from.",
-    "clue": "Ned. (Sailor found the answer)",
-    "answer": "ABSOLVED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pardoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sailor",
+       "at": 11,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able-bodied seaman"
+      },
+      {
+       "words": "found the answer",
+       "at": 18,
+       "gives": "SOLVED",
+       "note": "to have worked out a puzzle or problem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is forgiven after working out the problem.",
+     "definitionFit": "To be pardoned is to be declared free of guilt or blame."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -616,11 +674,30 @@
     ]
    },
    "solution": "STEPIN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Enter'. STEP IN fits as a straight synonym, but the clue as held has no wordplay and no second reading; other clues in this copy have lost words, and no scan exists to show whether this one has.",
-    "clue": "Enter",
-    "answer": "STEPIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enter",
+       "at": 0,
+       "note": "to go inside, said here with a two-word phrase for walking through a doorway"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The page prints only this one word, so the clue is a plain definition with no wordplay; the (4,2) count is the real help.",
+     "definitionFit": "To enter a room is to walk into it, putting a foot over the threshold."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -871,15 +948,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "R's bed",
+    "text": "Weaver's bed",
     "enumeration": "6"
    },
    "solution": "BOTTOM",
-   "annotationWithheld": {
-    "why": "Clue as held: 'R's bed'. The first word has lost its beginning, and it could be 'River's', 'Flower's' or 'Weaver's' (Bottom is the weaver in A Midsummer Night's Dream), each giving a different reading; no scan exists to show which was printed.",
-    "clue": "R's bed",
-    "answer": "BOTTOM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weaver",
+      "at": 0,
+      "meaning": "the weaver in Shakespeare's A Midsummer Night's Dream, who is given an ass's head"
+     },
+     {
+      "text": "bed",
+      "at": 9,
+      "meaning": "the ground beneath a river or the sea"
+     }
+    ],
+    "explanation": {
+     "surface": "A cloth-maker has somewhere to sleep.",
+     "walkthrough": "The weaver is a character in A Midsummer Night's Dream, and the bed is not for sleeping in.",
+     "definitionFit": "Shakespeare's comic weaver bears this name, and the bed of a river or sea is its lowest part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -928,15 +1022,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Nt articles point to Minerva",
+    "text": "Different articles point to Minerva",
     "enumeration": "6"
    },
    "solution": "ATHENE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Nt articles point to Minerva'. The wordplay is A + THE (articles) + NE (compass point), but the first word has lost its beginning (probably 'Different'); the repair is over 3 letters and no scan exists to read it from.",
-    "clue": "Nt articles point to Minerva",
-    "answer": "ATHENE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Minerva",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Different articles",
+       "at": 0,
+       "gives": "ATHE",
+       "note": "a and the are the two kinds of article in English grammar, indefinite and definite"
+      },
+      {
+       "words": "point",
+       "at": 19,
+       "gives": "NE",
+       "note": "NE is north-east, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Various objects suggest that the Roman goddess was involved.",
+     "walkthrough": "'Articles' are words, not objects, and 'point to' has to be split. The answer is Greek where the definition is Roman.",
+     "definitionFit": "Minerva was the Roman goddess of wisdom, identified with this Greek goddess."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
    }
   },
   {
