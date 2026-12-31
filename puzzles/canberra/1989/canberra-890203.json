@@ -17,8 +17,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SHANTY",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "TEMPLEBAR",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MINUTE",
+    "sure": 95,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OPENHEART",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "HALTER",
+    "sure": 95,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "NUMBERS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ALBUM",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "OPERATIVE",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "STINKS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,6 +84,30 @@
    "clue": {
     "text": "Song from humble dwelling",
     "enumeration": "6"
+   },
+   "solution": "SHANTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song",
+      "at": 0,
+      "meaning": "a sailors' work tune, sung in time with hauling on ropes"
+     },
+     {
+      "text": "humble dwelling",
+      "at": 10,
+      "meaning": "a crude hut or shack"
+     }
+    ],
+    "explanation": {
+     "surface": "Music drifts out of a poor person's cottage.",
+     "walkthrough": "It reads as one scene, music coming from a cottage; cut it at 'from' and each half means the same word.",
+     "definitionFit": "Sailors sang one while hauling ropes, and the same spelling names a roughly built hut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -44,6 +121,41 @@
    "clue": {
     "text": "Stay to drink wine",
     "enumeration": "7"
+   },
+   "solution": "SUPPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drink",
+       "at": 8,
+       "gives": "SUP",
+       "note": "to sup is to take liquid in sips"
+      },
+      {
+       "words": "wine",
+       "at": 14,
+       "gives": "PORT",
+       "note": "port is a sweet fortified wine from Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is asked not to leave yet but to have a glass.",
+     "walkthrough": "'Stay' looks like an invitation to remain; here it is something that props or holds up.",
+     "definitionFit": "A stay is a prop or brace, such as a rope holding up a ship's mast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stay"
+    }
    }
   },
   {
@@ -57,6 +169,59 @@
    "clue": {
     "text": "Girl right about hanging up tapestry",
     "enumeration": "5"
+   },
+   "solution": "ARRAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tapestry",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "hanging up",
+       "at": 17,
+       "note": "in a down answer, up means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 11,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "SARA",
+         "note": "Sara is a girl's name"
+        },
+        {
+         "words": "right",
+         "at": 5,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has sound views on where to put a wall decoration.",
+     "walkthrough": "'Hanging up tapestry' sounds like one job around the house, but 'hanging up' is an instruction about direction.",
+     "definitionFit": "It is a rich wall covering, such as the one Polonius hides behind in 'Hamlet'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hanging"
+    }
    }
   },
   {
@@ -76,6 +241,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TEMPLEBAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where lawyers might expect to get a drink in London?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where lawyers might expect to get a drink in London",
+       "at": 0,
+       "note": "one London district is home to two of the Inns of Court, and a place serving drinks would be named after it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Barristers in the capital look for a pub.",
+     "walkthrough": "The Temple is the legal quarter of London where many barristers have their chambers. The real place is a historic gateway to the City, not a pub.",
+     "definitionFit": "It is the old gateway between Westminster and the City of London, and its name sounds like a pub for barristers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -89,6 +283,48 @@
    "clue": {
     "text": "Surface account accepted by woman",
     "enumeration": "7"
+   },
+   "solution": "MACADAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted by",
+       "at": 16,
+       "note": "something accepted is taken in, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 28,
+       "gives": "MADAM",
+       "note": "madam is a polite form of address to a lady"
+      },
+      {
+       "words": "account",
+       "at": 8,
+       "gives": "AC",
+       "note": "AC is an abbreviation for account in bookkeeping"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady believes a superficial version of events.",
+     "walkthrough": "'Surface account' suggests a superficial story; split the phrase, and the surface is one laid on a road.",
+     "definitionFit": "This is the layer of compacted broken stone used for roads, named after the engineer John McAdam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Surface"
+    }
    }
   },
   {
@@ -102,6 +338,60 @@
    "clue": {
     "text": "One ship's companion without a painter",
     "enumeration": "7"
+   },
+   "solution": "MATISSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a painter",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 21,
+       "note": "without can mean outside, the opposite of within, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "companion",
+       "at": 11,
+       "gives": "MATE",
+       "note": "a mate is a friend or fellow"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "ship's",
+         "at": 4,
+         "gives": "SS",
+         "note": "SS, for steamship, stands before a ship's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor has no artist aboard, or no rope to tie up his boat.",
+     "walkthrough": "A painter is also a rope for tying up a boat, so the ship makes it look nautical; here it is an artist.",
+     "definitionFit": "Henri, the French artist of 'The Dance', was a leader of the Fauves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "painter"
+    }
    }
   },
   {
@@ -115,6 +405,41 @@
    "clue": {
     "text": "Firm support for poisonous snake?",
     "enumeration": "5"
+   },
+   "solution": "COBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poisonous snake",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Firm",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for company, a business firm"
+      },
+      {
+       "words": "support",
+       "at": 5,
+       "gives": "BRA",
+       "note": "a bra is a garment that supports the bust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dangerous reptile has steady backing.",
+     "walkthrough": "'Firm support' suggests strong backing, but the firm is a business and the support is underwear.",
+     "definitionFit": "This is a venomous serpent of Africa and Asia that spreads its neck into a hood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Firm"
+    }
    }
   },
   {
@@ -128,6 +453,40 @@
    "clue": {
     "text": "Poe's dread account of wild ruffian",
     "enumeration": "9"
+   },
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wild ruffian",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "account of",
+       "at": 12,
+       "note": "an account of something is a fresh version of it, so the letters are given in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Poe's dread",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edgar Allan Poe tells a frightening tale of a savage villain.",
+     "walkthrough": "'Wild' looks like the anagram signal, but it describes the ruffian; the retelling in 'account of' does the work.",
+     "definitionFit": "It is a reckless, violent criminal, as in tales of the old American West."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "account"
+    }
    }
   },
   {
@@ -141,6 +500,30 @@
    "clue": {
     "text": "Not long; in fact, quite tiny",
     "enumeration": "6"
+   },
+   "solution": "MINUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not long",
+      "at": 0,
+      "meaning": "a short time, sixty seconds or loosely a moment"
+     },
+     {
+      "text": "in fact, quite tiny",
+      "at": 10,
+      "meaning": "extremely small, with the stress on the second syllable"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is described as short, and then as very small indeed.",
+     "walkthrough": "The two halves are said differently: one is a noun for a short time, the other an adjective for size.",
+     "definitionFit": "As a noun it is a brief spell of sixty seconds; as an adjective it means extremely small."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -154,6 +537,41 @@
    "clue": {
     "text": "Stir at vehicle outlet",
     "enumeration": "6"
+   },
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stir",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 8,
+       "gives": "BUS",
+       "note": "a bus is a public road vehicle"
+      },
+      {
+       "words": "outlet",
+       "at": 16,
+       "gives": "TLE",
+       "note": "read it as 'out let': the letters of 'let' are put out of order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a commotion at the garage exit.",
+     "walkthrough": "'Outlet' has to be split in two: 'out' is the anagram signal and 'let' is what it works on.",
+     "definitionFit": "Both nouns describe busy activity or commotion, as in 'cause a stir'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outlet"
+    }
    }
   },
   {
@@ -167,6 +585,40 @@
    "clue": {
     "text": "Normal quantity for a superior",
     "enumeration": "9"
+   },
+   "solution": "PARAMOUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a superior",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Normal",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is the usual or expected standard, as in 'par for the course'"
+      },
+      {
+       "words": "quantity",
+       "at": 7,
+       "gives": "AMOUNT",
+       "note": "an amount is how much there is of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is getting the usual helping.",
+     "definitionFit": "As a noun it is an old word for an overlord, someone ranking above all others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -180,6 +632,58 @@
    "clue": {
     "text": "Is about to enter prohibition on vessel",
     "enumeration": "5"
+   },
+   "solution": "BASIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vessel",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to enter",
+       "at": 9,
+       "note": "entering means going in, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibition",
+       "at": 18,
+       "gives": "BAN",
+       "note": "a ban on something forbids it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 3,
+         "note": "about can mean turned round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Is",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on the point of outlawing a boat, or drink aboard it.",
+     "walkthrough": "'Is about to' wants to be read as one phrase meaning 'is going to'; 'about' has to be detached from it. The vessel is a container, not a ship.",
+     "definitionFit": "A vessel here is a container, such as a bowl for washing or mixing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -193,6 +697,39 @@
    "clue": {
     "text": "Bird of marvellous elocution",
     "enumeration": "5"
+   },
+   "solution": "OUSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of can mean belonging to or taken from, so the answer is a run of letters found within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marvellous elocution",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feathered creature speaks with splendid diction.",
+     "definitionFit": "It is an old spelling for the blackbird, still used in the name of its white-chested mountain relative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marvellous"
+    }
    }
   },
   {
@@ -206,6 +743,57 @@
    "clue": {
     "text": "Will trial-run mean changing model?",
     "enumeration": "9"
+   },
+   "solution": "TESTAMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trial-run",
+       "at": 5,
+       "gives": "TEST",
+       "note": "a test is a practice go to see whether something works"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 20,
+         "note": "something changing takes a new form, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mean",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "model",
+       "at": 29,
+       "gives": "T",
+       "note": "the Model T was Ford's famous early car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a test drive will lead to buying a different car.",
+     "walkthrough": "'Will' opens the question as a verb, but it is a noun: the document that disposes of a dead person's property.",
+     "definitionFit": "It is the legal document disposing of someone's property after death, as in 'last will and ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Will"
+    }
    }
   },
   {
@@ -219,6 +807,51 @@
    "clue": {
     "text": "The first foreign currency to be in distress",
     "enumeration": "7"
+   },
+   "solution": "TROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distress",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 4,
+         "note": "first asks for only the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "foreign currency",
+       "at": 10,
+       "gives": "ROUBLE",
+       "note": "the rouble is the money of Russia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One country's money is the earliest to run into a crisis.",
+     "walkthrough": "'The first' looks like a ranking of currencies, but it asks for the start of the word 'The'.",
+     "definitionFit": "Both nouns name a state of worry, difficulty or suffering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -238,6 +871,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OPENHEART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be extremely forthcoming",
+      "at": 0,
+      "meaning": "to reveal one's deepest feelings to somebody"
+     },
+     {
+      "text": "one type of surgery",
+      "at": 28,
+      "meaning": "an operation in which the chest is cut and the organ that pumps blood is exposed"
+     }
+    ],
+    "explanation": {
+     "surface": "A patient tells the doctor everything at a clinic.",
+     "walkthrough": "The first half is a verb phrase about confiding; the second uses the same words literally, for an operation on the chest.",
+     "definitionFit": "Someone who confides everything does this to a friend; a cardiac surgeon does it literally on the operating table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "surgery"
+    }
    }
   },
   {
@@ -251,6 +909,40 @@
    "clue": {
     "text": "Catch parent out",
     "enumeration": "6"
+   },
+   "solution": "ENTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 13,
+       "note": "out can mean wrong or dislocated, so letters are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parent",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A child exposes a mother or father in a mistake.",
+     "walkthrough": "'Catch out' is a phrase in the surface, but the two words do separate jobs.",
+     "definitionFit": "To catch someone this way is to snare them, often by trickery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -264,6 +956,40 @@
    "clue": {
     "text": "Brawling woman put out by TT manager",
     "enumeration": "9"
+   },
+   "solution": "TERMAGANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brawling woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put out",
+       "at": 15,
+       "note": "put out can mean dislocated, so letters are moved from their usual places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "TT manager",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A female troublemaker is ejected by the man in charge of the motorcycle races.",
+     "walkthrough": "'Put out' looks like 'thrown out' of the event. The TT is the Isle of Man motorcycle race.",
+     "definitionFit": "She is a harsh, quarrelsome female, a shrew or virago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -277,6 +1003,41 @@
    "clue": {
     "text": "Find out how novice makes money",
     "enumeration": "6"
+   },
+   "solution": "LEARNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find out how",
+      "at": 0,
+      "note": "the clue gives a plain command, where strict grammar wants 'finds out how'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "novice",
+       "at": 13,
+       "gives": "L",
+       "note": "L is the letter on the plates of a British learner driver"
+      },
+      {
+       "words": "makes money",
+       "at": 20,
+       "gives": "EARNS",
+       "note": "earns means receives pay for work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An invitation to discover a beginner's way of getting rich.",
+     "walkthrough": "The definition is loose: 'Find' has no S, though the answer is a verb that ends in one.",
+     "definitionFit": "Someone who finds out how to do a thing is acquiring the skill or knowledge."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -290,6 +1051,48 @@
    "clue": {
     "text": "Fool quickly got round by writer",
     "enumeration": "7"
+   },
+   "solution": "SASSOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got round",
+       "at": 13,
+       "note": "to get round something is to surround it, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quickly",
+       "at": 5,
+       "gives": "SOON",
+       "note": "soon means before long"
+      },
+      {
+       "words": "Fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a stupid person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author swiftly wins over an idiot.",
+     "walkthrough": "'Got round' suggests winning someone over by charm; here it is literal, one piece surrounding another.",
+     "definitionFit": "Siegfried was an English poet of the First World War, author of 'Memoirs of a Fox-Hunting Man'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -303,6 +1106,52 @@
    "clue": {
     "text": "Weapon giving Marx no trouble?",
     "enumeration": "7"
+   },
+   "solution": "HARPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weapon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Marx",
+       "at": 14,
+       "gives": "HARPO",
+       "note": "Harpo was the silent, harp-playing Marx Brother"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble",
+         "at": 22,
+         "note": "trouble means disturb or upset, so letters are put out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gun leaves the founder of communism quite untroubled.",
+     "walkthrough": "'Weapon' and 'Marx' suggest Karl and revolution, but this Marx is one of the comedy brothers.",
+     "definitionFit": "It is a barbed spear on a line, thrown or fired at whales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Marx"
+    }
    }
   },
   {
@@ -316,6 +1165,31 @@
    "clue": {
     "text": "One who pulls up the rope",
     "enumeration": "6"
+   },
+   "solution": "HALTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who pulls up",
+      "at": 0,
+      "meaning": "a person who comes to a stop, as a driver does"
+     },
+     {
+      "text": "the rope",
+      "at": 17,
+      "meaning": "a loop for leading a horse, or a hangman's noose"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody hauls in a line hand over hand.",
+     "walkthrough": "It reads as a person hauling on a rope; stop after 'up', and pulling up means stopping.",
+     "definitionFit": "A person who stops could be called this, and it is also the cord for leading a horse or hanging a criminal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pulls"
+    }
    }
   },
   {
@@ -329,6 +1203,31 @@
    "clue": {
     "text": "Quite a few pain-killers",
     "enumeration": "7"
+   },
+   "solution": "NUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a few",
+      "at": 0,
+      "meaning": "a good many, a large quantity"
+     },
+     {
+      "text": "pain-killers",
+      "at": 12,
+      "meaning": "things that take away feeling, as an anaesthetic does"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody has a good supply of aspirin.",
+     "walkthrough": "The second half uses a different sound and sense: things that deaden feeling, with the B silent.",
+     "definitionFit": "Said one way it means a good many; said with a silent B it means things that deaden feeling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pain-killers"
+    }
    }
   },
   {
@@ -342,6 +1241,48 @@
    "clue": {
     "text": "Run comb over one",
     "enumeration": "6"
+   },
+   "solution": "CRESTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 9,
+       "note": "in a down answer, over means written above, so one piece comes before another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "comb",
+       "at": 4,
+       "gives": "CREST",
+       "note": "the comb on a cockerel's head is a crest"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "A",
+       "note": "A, the indefinite article, means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to tidy a person's hair.",
+     "walkthrough": "'Run' looks like a verb, but it is a sports course: the famous toboggan track at St Moritz in Switzerland.",
+     "definitionFit": "This is the name of the ice track at St Moritz where riders race head first on toboggans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Run"
+    }
    }
   },
   {
@@ -355,6 +1296,41 @@
    "clue": {
     "text": "Listen again to girl practising",
     "enumeration": "9"
+   },
+   "solution": "REHEARSAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practising",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Listen again",
+       "at": 0,
+       "gives": "REHEAR",
+       "note": "to rehear is to hear a second time"
+      },
+      {
+       "words": "girl",
+       "at": 16,
+       "gives": "SAL",
+       "note": "Sal is a short form of Sally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a young musician at her exercises a second hearing.",
+     "walkthrough": "'Girl practising' reads as one person at her piano, but the two words belong to separate parts of the clue.",
+     "definitionFit": "Practising is the act of going over a performance beforehand, as actors do before opening night."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "practising"
+    }
    }
   },
   {
@@ -368,6 +1344,38 @@
    "clue": {
     "text": "Wrong in a girl",
     "enumeration": "5"
+   },
+   "solution": "AMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9,
+       "gives": "A"
+      },
+      {
+       "words": "girl",
+       "at": 11,
+       "gives": "MISS",
+       "note": "a miss is a young unmarried woman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has a fault in her character.",
+     "definitionFit": "Something wrong is not as it should be, as in 'something is ...'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -381,6 +1389,30 @@
    "clue": {
     "text": "The book of the record",
     "enumeration": "5"
+   },
+   "solution": "ALBUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The book",
+      "at": 0,
+      "meaning": "a volume with blank pages for photographs, stamps or autographs"
+     },
+     {
+      "text": "the record",
+      "at": 12,
+      "meaning": "an LP, a set of songs issued together"
+     }
+    ],
+    "explanation": {
+     "surface": "A volume tells the story of a famous record.",
+     "walkthrough": "It reads as a book written about a record; each noun on its own means the same word.",
+     "definitionFit": "One holds photographs or stamps on its pages; the other is a long-playing disc of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -394,6 +1426,52 @@
    "clue": {
     "text": "Child hiding one in farm building",
     "enumeration": "5"
+   },
+   "solution": "BAIRN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 6,
+       "note": "what is hiding is tucked away within something else, so one piece goes inside another"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farm building",
+       "at": 20,
+       "gives": "BARN",
+       "note": "a barn stores hay, grain or animals"
+      },
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster playing hide-and-seek conceals a friend among the hay.",
+     "walkthrough": "The word is Scots and northern English, though the clue does not say so.",
+     "definitionFit": "This is the Scots and northern English word for a youngster."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1485,58 @@
    "clue": {
     "text": "His poor father went in as a cavalryman",
     "enumeration": "5"
+   },
+   "solution": "SPAHI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cavalryman",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "went in",
+       "at": 16,
+       "note": "going in means entering, so one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 4,
+         "note": "poor can mean badly made, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "His",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "father",
+       "at": 9,
+       "gives": "PA",
+       "note": "pa is an informal word for dad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's unfortunate dad enlisted in a mounted regiment.",
+     "walkthrough": "'Poor father' reads as one pitied man, but 'poor' works on the word before it.",
+     "definitionFit": "This was a horse soldier of the Ottoman army, and later of the French army in North Africa."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -420,6 +1550,30 @@
    "clue": {
     "text": "Workman able to act",
     "enumeration": "9"
+   },
+   "solution": "OPERATIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workman",
+      "at": 0,
+      "meaning": "a worker, especially one who runs a machine"
+     },
+     {
+      "text": "able to act",
+      "at": 8,
+      "meaning": "in force or functioning, as a law or a system may be"
+     }
+    ],
+    "explanation": {
+     "surface": "A labourer turns out to have a talent for the stage.",
+     "walkthrough": "'Act' suggests the theatre, but here it means take effect. The first half is a noun, the second an adjective.",
+     "definitionFit": "The noun is a worker, especially a skilled factory hand; the adjective means functioning or in force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -433,6 +1587,40 @@
    "clue": {
     "text": "Train as a mechanic perhaps",
     "enumeration": "7"
+   },
+   "solution": "ARTISAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mechanic",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 20,
+       "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Train as",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Careers advice suggests learning to mend engines.",
+     "walkthrough": "'Perhaps' looks like a sign that the mechanic is only an example, but it is the anagram signal.",
+     "definitionFit": "A mechanic is a skilled manual worker, one who practises a craft or trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -446,6 +1634,31 @@
    "clue": {
     "text": "To the schoolboy chemistry appears to be unpopular",
     "enumeration": "6"
+   },
+   "solution": "STINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To the schoolboy chemistry",
+      "at": 0,
+      "meaning": "old British school slang for the subject, from the smells made in the laboratory"
+     },
+     {
+      "text": "appears to be unpopular",
+      "at": 27,
+      "meaning": "is in bad odour, or is thought to be very bad"
+     }
+    ],
+    "explanation": {
+     "surface": "Pupils do not seem to like one of their science lessons.",
+     "walkthrough": "The slang name is the clue's key: British public schoolboys called chemistry after its smells.",
+     "definitionFit": "British pupils named the lesson after its laboratory smells, and as a verb the word says something is held in bad odour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "appears"
+    }
    }
   }
  ]
