@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -233,10 +234,39 @@
     "enumeration": "8"
    },
    "solution": "CHARIOTS",
-   "annotationWithheld": {
-    "why": "Clue 'Talks about Rio' gives the wordplay CHA(RIO)TS but no word defines the answer, so it cannot be annotated honestly as held",
-    "clue": "Talks about Rio",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Talks",
+       "at": 0,
+       "gives": "CHATS",
+       "note": "talks here are informal conversations"
+      },
+      {
+       "words": "Rio",
+       "at": 12,
+       "note": "the city's name is used as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives lectures on a Brazilian city.",
+     "walkthrough": "'About' looks like 'on the subject of' but is an instruction. No word defines the answer, horse-drawn vehicles of the ancient world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -252,10 +282,46 @@
     "enumeration": "10"
    },
    "solution": "HARMONISED",
-   "annotationWithheld": {
-    "why": "Clue 'It's hard about Simone, she's so changed' gives an anagram of HARD SIMONE but no word defines HARMONISED",
-    "clue": "It's hard about Simone, she's so changed",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's",
+       "at": 0,
+       "note": "it's announces what the entry is made from, the letters that follow"
+      },
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean here and there, so the letters are strewn around"
+      },
+      {
+       "text": "she's so changed",
+       "at": 24,
+       "note": "someone so changed looks quite different, so the letters take on a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hard",
+       "at": 5
+      },
+      {
+       "words": "Simone",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is sorry for a Frenchwoman who is no longer herself.",
+     "walkthrough": "No word defines the answer, a verb meaning brought into agreement or gave a tune its extra parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -754,9 +820,45 @@
     "enumeration": "8"
    },
    "solution": "FERRETED",
-   "annotationWithheld": {
-    "why": "Clue 'Do wrong though entertained about it' gives ERR inside FETED but no word defines FERRETED",
-    "clue": "Do wrong though entertained about it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "though",
+       "at": 9,
+       "note": "though sets one piece against the other, linking the inner one to the outer one"
+      },
+      {
+       "text": "about it",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "entertained",
+       "at": 16,
+       "gives": "FETED",
+       "note": "to be entertained lavishly, as a guest of honour, is to be given a celebration"
+      },
+      {
+       "words": "Do wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to make a mistake or to sin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is amused by the thought of misbehaving.",
+     "walkthrough": "No word defines the answer, a verb meaning searched about, from the animal used for hunting rabbits."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -812,10 +914,44 @@
     "enumeration": "6"
    },
    "solution": "BATHED",
-   "annotationWithheld": {
-    "why": "Clue 'Article in bad surroundings' gives THE inside BAD but no word defines BATHED",
-    "clue": "Article in bad surroundings",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in means inside, so one piece is placed within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 15,
+       "note": "surroundings are what lies all round something, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bad",
+       "at": 11,
+       "note": "the word is used as it is printed"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "in grammar the definite article is the word that points out a particular thing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object is lying somewhere unpleasant.",
+     "walkthrough": "The article is a grammatical one, not an object. No word defines the answer, a verb meaning washed or went swimming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {

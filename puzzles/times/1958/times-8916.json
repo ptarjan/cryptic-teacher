@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -760,10 +761,32 @@
     "enumeration": "5"
    },
    "solution": "GENOA",
-   "annotationWithheld": {
-    "why": "No age will see it in ruins: an anagram of NO AGE gives the letters, but no clue word defines the city; 'it' is a bare pronoun",
-    "clue": "No age will see it in ruins",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will see it in ruins",
+       "at": 7,
+       "note": "something in ruins has fallen apart, so the letters end up broken and rebuilt in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No age",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so sturdy that no era will ever witness its collapse.",
+     "walkthrough": "The clue is all wordplay, as Times clues of the 1950s could be: no word describes the answer, an Italian port."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruins"
+    }
    }
   },
   {
@@ -1194,10 +1217,38 @@
     "enumeration": "4"
    },
    "solution": "ANTI",
-   "annotationWithheld": {
-    "why": "Antimony and no suggestion of cash: ANTIMONY less MONY (sounding like money) gives the letters, but no clue word defines the answer",
-    "clue": "Antimony and no suggestion of cash",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "and no",
+       "at": 9,
+       "note": "'and no' says that something is missing, so a piece has to be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Antimony",
+       "at": 0
+      },
+      {
+       "words": "suggestion of cash",
+       "at": 16,
+       "gives": "MONY",
+       "note": "MONY suggests the word money, one letter short of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A metallic element is found, with no hint of any funds.",
+     "walkthrough": "'Suggestion' is needed because the letters only hint at 'money' and do not spell it. No word defines the answer, a word for someone opposed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Antimony"
+    }
    }
   },
   {
@@ -1213,10 +1264,65 @@
     "enumeration": "9"
    },
    "solution": "AFFLUENCE",
-   "annotationWithheld": {
-    "why": "Not quite fluent? Can't. keep a straight face about it: FLUEN(t) inside an anagram of FACE gives the letters, but no clue word defines the answer",
-    "clue": "Not quite fluent? Can't. keep a straight face about it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 46,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Can't. keep a straight",
+         "at": 18,
+         "note": "what cannot be kept straight becomes twisted, so the letters fall out of their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "face",
+         "at": 41
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Not quite",
+         "at": 0,
+         "note": "not quite means nearly all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fluent",
+         "at": 10,
+         "note": "the word is used as it is printed, before it is shortened"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A halting speaker cannot help laughing at the poor performance.",
+     "walkthrough": "Keeping a straight face is an idiom for not laughing, but here the word 'face' itself gets bent. No word defines the answer, which means wealth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "straight"
+    }
    }
   },
   {

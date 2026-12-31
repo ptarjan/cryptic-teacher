@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -406,10 +407,60 @@
     "enumeration": "7"
    },
    "solution": "DYNAMIC",
-   "annotationWithheld": {
-    "why": "'Many turn back in starting the dictionary': YNAM inside DIC gives the letters, but no word is left as a definition of the answer",
-    "clue": "Many turn back in starting the dictionary",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting the",
+         "at": 18,
+         "note": "starting points to the opening letters of a word, here three of them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dictionary",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn back",
+         "at": 5,
+         "note": "to turn back is to go the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Many",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of people give up soon after opening a big reference book.",
+     "walkthrough": "'Starting' takes more than a single letter here. No word defines the answer, an adjective meaning energetic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
    }
   },
   {
@@ -464,10 +515,62 @@
     "enumeration": "8"
    },
    "solution": "THEORIES",
-   "annotationWithheld": {
-    "why": "'The hero is confused in a dismantled site': HERO confused inside a jumble of SITE gives the letters, but no clue word is left to define the answer",
-    "clue": "The hero is confused in a dismantled site",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in a",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dismantled",
+         "at": 26,
+         "note": "something dismantled is taken to bits, so the letters come apart and are reassembled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "site",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 9,
+         "note": "to be confused is to be mixed up, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The hero",
+         "at": 0,
+         "gives": "HERO",
+         "note": "the word for the leading man is used as it is printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading man is lost in a place that has been taken down.",
+     "walkthrough": "There are two separate muddles, one within the other. No word defines the answer, ideas put forward to explain facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confused"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -172,15 +173,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\"0 polished perturbation ! Golden ——!\" (Henry IV: ID)",
+    "text": "\"O polished perturbation ! Golden ——!\" (Henry IV: II)",
     "enumeration": "4"
    },
    "solution": "CARE",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\"0 polished perturbation ! Golden ——!\" (Henry IV: ID)",
-    "answer": "CARE",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"O polished perturbation ! Golden ——!\" (Henry IV: II)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"O polished perturbation ! Golden ——!\" (Henry IV: II)",
+       "at": 0,
+       "note": "a quotation to complete: Prince Hal speaks to the crown on his sick father's pillow, and the dash wants a word for worry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prince Hal addresses the crown that lies beside his sleeping father.",
+     "walkthrough": "The line is from Shakespeare's Henry IV, Part 2, Act 4. The crown is golden, but it brings its wearer sleepless nights.",
+     "definitionFit": "The missing word means anxiety or a burden of responsibility, which matches 'perturbation' in the same line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1072,9 +1093,53 @@
     "enumeration": "5"
    },
    "solution": "STABS",
-   "annotationWithheld": {
-    "why": "Noctule at rest in the ship ? (5): S(TAB)S, BAT upside down inside SS, builds the letters, but no clue word defines STABS; the definition seems lost or never printed",
-    "clue": "Noctule at rest in the ship ?"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ship",
+       "at": 19,
+       "gives": "SS",
+       "note": "SS is short for steamship and stands before a ship's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "at rest",
+         "at": 8,
+         "note": "this creature sleeps hanging head down, so in a down entry the word is written upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Noctule",
+         "at": 0,
+         "gives": "BAT",
+         "note": "a noctule is a large brown species of flying mammal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flying creature is asleep aboard a vessel.",
+     "walkthrough": "The solver must know how the creature sleeps: hanging upside down. No word defines the answer, which means wounds with a knife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rest"
+    }
    }
   },
   {

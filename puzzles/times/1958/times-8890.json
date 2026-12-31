@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -127,10 +128,39 @@
     "enumeration": "5"
    },
    "solution": "IBSEN",
-   "annotationWithheld": {
-    "why": "Dibs enough but no dough (5): DIBS ENOUGH less the letters of DOUGH gives the letters, but no clue word defines the playwright, so the clue as held has no definition",
-    "clue": "Dibs enough but no dough",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no",
+       "at": 12,
+       "note": "'but no' says that something is lacking, so its letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dibs enough",
+       "at": 0,
+       "note": "both words are used just as they are printed, run together"
+      },
+      {
+       "words": "dough",
+       "at": 19,
+       "note": "the word is used as it is printed, its letters leaving in order though not side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is plenty of money, and yet there is no money.",
+     "walkthrough": "'Dibs' and 'dough' are both old slang for money, so the clue appears to contradict itself. No word defines the answer, the Norwegian author of A Doll's House."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dough"
+    }
    }
   },
   {
@@ -382,10 +412,44 @@
     "enumeration": "9"
    },
    "solution": "LOGARITHM",
-   "annotationWithheld": {
-    "why": "Lump of wood hit ram out of shape (9): LOG plus an anagram of HIT RAM gives the letters, but no clue word defines the mathematical term, so the clue as held has no definition",
-    "clue": "Lump of wood hit ram out of shape",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lump of wood",
+       "at": 0,
+       "gives": "LOG",
+       "note": "a rough piece of a felled tree, as burnt on a fire"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out of shape",
+         "at": 21,
+         "note": "something out of shape is bent or deformed, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hit ram",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chunk of timber struck a male sheep and left it deformed.",
+     "walkthrough": "No word defines the answer, a mathematical term for the power to which a base is raised."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ram"
+    }
    }
   },
   {
