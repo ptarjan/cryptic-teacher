@@ -3577,8 +3577,12 @@ def fits_anywhere(solution, grid, rivals):
     desktop when tools/ocr_remote.py can (the lattice search and each
     rival's grid read are ~1-10 s of numpy and pure Python a solution
     candidate, and the images are the only thing sent), else here in a
-    local_slot()."""
+    local_slot(). A listed article can lack its picture: a solution with
+    none is None, a rival with none is no rival."""
     import ocr_remote
+    if not Path(solution).is_file():
+        return None
+    rivals = [p for p in rivals if Path(p).is_file()]
     blobs = [Path(p).read_bytes() for p in (solution, *rivals)]
     got = ocr_remote.call("solution_fits", [list(r) if not isinstance(r, str) else r for r in grid],
                           [len(b) for b in blobs], data=b"".join(blobs))
@@ -3982,9 +3986,10 @@ _ZONE_RIVALS = {}
 
 
 def zone_grid(image):
-    """The grid read from the puzzle image file `image` (trove_grid.read_grid), once a process; None when unread."""
+    """The grid read from the puzzle image file `image` (trove_grid.read_grid), once a process; None when unread
+    or when the listed article has no such file."""
     if image not in _ZONE_RIVALS:
-        _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0]
+        _ZONE_RIVALS[image] = trove_grid.read_grid(image)[0] if Path(image).is_file() else None
     return _ZONE_RIVALS[image]
 
 
