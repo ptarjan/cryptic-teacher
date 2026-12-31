@@ -791,8 +791,8 @@ check("a misprinted number is not the light's own, stands beside no label, and i
       and "its own number" in str(clue_faults(printedNumber=1)) and "no label" in str(clue_faults(printedNumber=5, label="1B"))
       and "2 across clues" in str(clue_faults(printedNumber=2)))
 check("a reference mark and the own number may stand beside a misprinted one, and no other label may",
-      clue_faults(printedNumber=5, label="*3") == [] and "no label" in str(clue_faults(printedNumber=5, label="*5"))
-      and "no label" in str(clue_faults(printedNumber=5, label="3")) and "no label" in str(clue_faults(printedNumber=5, label="*3A")))
+      clue_faults(printedNumber=5, label="*1") == [] and "no label" in str(clue_faults(printedNumber=5, label="*5"))
+      and "no label" in str(clue_faults(printedNumber=5, label="1")) and "no label" in str(clue_faults(printedNumber=5, label="*1A")))
 check("a side the grid has not, and a side with nothing on it, are refused by the schema",
       all(shape_faults(edgeLabels=bad)[1] for bad in ({"north": {"caption": "N"}}, {"top": {}}, {})))
 check("edge labels on a round grid are flagged",
