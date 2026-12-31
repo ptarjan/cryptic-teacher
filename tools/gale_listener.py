@@ -259,7 +259,7 @@ def _year_rows(y, cache, fetch, memo):
 
 #: {number: date} of the issues that came out on another day than the index
 #: gives (Christmas weeks), as archive.org dates its scan: Gale has no issue on the index's day.
-ISSUE_DATES = {250: datetime.date(1934, 12, 27)}
+ISSUE_DATES = {250: datetime.date(1934, 12, 27), 2690: datetime.date(1983, 4, 14)}
 
 
 def index(cache=YEARS, fetch=True, times=False):
@@ -292,7 +292,7 @@ def by_date(idx, day):
 
 def name_number(name):
     """The Listener number a file name spells, or None."""
-    name = COPY.sub("", gi.DOC_ID.sub(" ", name))
+    name = re.sub(r"(?<!\d)19[2-9]\d-\d\d-\d\d(?!\d)", " ", COPY.sub("", gi.DOC_ID.sub(" ", name)))
     for rx, m in ((LABELLED, None), (BARE, None)):
         for m in rx.finditer(name):
             n = int(re.sub(r"\D", "", m.group(1)))
