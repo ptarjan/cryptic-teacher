@@ -1104,6 +1104,12 @@ filed, and the expression cannot write one. The tree, in brief:
   FEATOUS); every letter comes from clue words; and only linking words are left over. A solve's fill gives the
   same expression as `"answerIsThis": "del<Taking>(...)"`, and only then may its definition stand in the middle of the clue. A
   definition after "this" with no such proof is refused as any other is. The page says what "this" stands for.
+- **An answer that loses letters** ("If beheaded this room would measure very little": CELL less C is ELL) has the same key.
+  Its `wordplay` is a `charade` or `container` in which the lost letters are bare pieces, with no words: `C +<If beheaded>
+  [measure very little]ELL`, `ins<were heartless>([discovery]FIND, E)`. A letter the clue names keeps its words
+  (`ins<Short of>([top-hole]RIPPING, [50]L)`). The indicators on the top node say which letters go, and `tools/this_clue.py`
+  checks them against what is bare: the answer is the letters lost plus a word that other words of the clue give. The
+  definition follows "this" or "these", or touches the indicator ("Cut short the talk ...", "... a dainty start").
 - **A phrase reading** (the answer cut into other words says what the clue words say: "Only
   females" for NO MEN, NOMEN; "outskirts of Coventry" for C AND Y, CANDY) is
   `{"op": "phrase", "reading": "NO MEN", "parts": [{"words": "Only females"}]}`, written

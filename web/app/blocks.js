@@ -10,6 +10,9 @@ import { ownLetters } from "./text.js";
   // container or a reversal (INHUMAN: HUM + A inside INN).
   export const CHARADE_MOVED = "The answer is built from pieces each clued separately, but here they do not simply sit " +
     "end to end in the order the clue reads: the clue also turns something round or puts one piece inside another.";
+  // The blurb for a clue whose answer loses letters (lostParts): the family blurbs all build the answer up.
+  export const LOSES_LETTERS = "This one runs from the answer: the answer loses some letters, and what is left is " +
+    "something else that the rest of the clue describes.";
   export const movedCharade = (ann) => ["container", "reversal"].includes((ann.wordplay || {}).op);
   // Accented letters count: MAÑANA is six, not five (NFD splits Ñ into N and its tilde).
   export const letterCount = (s) => (String(s || "").normalize("NFD").replace(/[^A-Za-z]/g, "") || ownLetters(s)).length;

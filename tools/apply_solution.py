@@ -1311,8 +1311,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
 
     `asked`: the entry ids whose definitions are judged, all of them when None (fill_problems).
 
-    `this`, entry id -> the wordplay the fill gives as "answerIsThis": a definition straight after "this" stands where that
-    proves the clue says what its answer turns into (tools/this_clue.py), and nowhere else.
+    `this`, entry id -> the wordplay the fill gives as "answerIsThis": a definition after "this", or against the words saying
+    what the answer loses, stands where that proves the clue's claim (tools/this_clue.py), and nowhere else.
 
     `removed`, entry id -> the word the fill gives as "removedWord": where the preamble says clues hold a superfluous word
     (definitions.removed_word_device), the definition is judged in the clue less that word (without_removed), so one printed
@@ -1448,7 +1448,10 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                    ". If \"this\" stands for the answer here and the clue says what the answer turns into (\"Taking dollar this "
                    "waitress is stingy\": NIPPY, taking S, is SNIPPY), give the wordplay from that other word back to the answer: "
                    "\"answerIsThis\": \"del<Taking>([stingy]SNIPPY, [dollar]S)\""
-                   if any(this_clue.THIS.search(text[:i]) for i in spots) else ""))
+                   if any(this_clue.THIS.search(text[:i]) for i in spots) else "")
+                + (". If the clue says what is left of the answer once it loses letters (\"If beheaded this room would measure very little\"), "
+                   "give that wordplay with the lost letters bare: \"answerIsThis\": \"C +<If beheaded> [measure very little]ELL\""
+                   if eid not in (this or {}) and this_clue.LOSES_WORDS.search(clue) else ""))
     if traded and asked is None and len(printed_in) == len(traded) and all(printed_in.values()):
         partners = {i: {j for j in at if i in printed_in[j]} for i, at in printed_in.items()}
         problems += [f"{i}: its definition is in the clue of {' or '.join(sorted(printed_in[i]))}, whose own is not in the clue of {i}: "

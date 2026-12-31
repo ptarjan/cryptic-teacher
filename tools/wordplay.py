@@ -379,13 +379,15 @@ def _split_initial_mended(clue_out, clue):
     return clue_out if mended == wp else {**clue_out, "wp": mended, "notes": notes}
 
 
-def translate(clue_out, clue, answer, taken=(), respell=None):
+def translate(clue_out, clue, answer, taken=(), respell=None, lost=False):
     """The stored tree for one clue of model output ({"wp", "notes"}),
     checked against `answer`. Notes are keyed by span words (`#2` for a
     repeat), or a bare piece's letters, and land on the span they name.
     `taken` are (start, end) clue spans already used (the definitions), so a
     word in both picks another copy; `respell(text, clue)` spells each span's
-    words as the clue prints them first (a retyped apostrophe or capital)."""
+    words as the clue prints them first (a retyped apostrophe or capital).
+    `lost`: the answer may lose letters (tools/this_clue.py), so the bare
+    letters of a charade or container are those, and are given no words."""
     clue_out = _split_initial_mended(clue_out, clue)
     tree = parse(clue_out["wp"])
     _split_ellipsis(tree, clue)
@@ -423,10 +425,11 @@ def translate(clue_out, clue, answer, taken=(), respell=None):
                             f"`<indicator>`, else drop the note)"
                             + (f" (spans with no note yet: {keys})" if keys else
                                " (every span has a note already)"))
-    _free_swallowed_word(tree)
-    _quote_bare_words(tree, clue, taken)
-    _requote_sibling_words(tree)
-    _quote_lone_bare_leaf(tree, clue, taken)
+    if not (lost and tree.get("op") in ("charade", "container")):
+        _free_swallowed_word(tree)
+        _quote_bare_words(tree, clue, taken)
+        _requote_sibling_words(tree)
+        _quote_lone_bare_leaf(tree, clue, taken)
     try:
         evaluate(tree, answer)
     except WordplayError as err:

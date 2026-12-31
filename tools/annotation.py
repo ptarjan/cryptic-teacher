@@ -13,6 +13,7 @@ import az_letters
 import clue_reads
 import wordplay
 import groups
+import this_clue
 from groups import FURTHER, clues_of, entry_id, shares_light
 
 
@@ -1183,7 +1184,7 @@ def view(ann, entry, puzzle=None):
     tree = _clone(ann.get("wordplay"))
     # The setter's enumeration spaces the answer, whatever a spelling says.
     answer = spaced(ann.get("spelling") or display_answer(entry, puzzle), entry, puzzle)
-    got, types = {}, (["double_definition"] if len(defs) > 1 else [])
+    got, lost, types = {}, [], (["double_definition"] if len(defs) > 1 else [])
     def_spans = [(d["at"], d["at"] + len(d["text"])) for d in defs if "at" in d]
     # What this clue's wordplay must leave alone: its own definitions, unless they are another clue's
     # words, and the definitions of the entries that took theirs from this clue.
@@ -1200,7 +1201,12 @@ def view(ann, entry, puzzle=None):
         else:
             wordplay.locate(tree, clue, avoid + [(i["at"], i["at"] + len(i["text"])) for i in def_inds])
         got = wordplay.evaluate(tree, alteration_from(entry) or answer)
-        types += [t for t in _types(tree) if t not in types]
+        # An answer that loses letters (this_clue): the join that puts them back is a deletion to the reader.
+        lost = this_clue.lost_parts({**ann, "wordplay": tree})
+        kept = [p for p in _parts(tree) if not any(p is q for q in lost)] if lost else []
+        read = (["deletion"] + [t for p in kept if p.get("op") for t in _types(p)] + ["charade"] * (len(kept) > 1)
+                if lost else _types(tree))
+        types += [t for t in dict.fromkeys(read) if t not in types]
     if ann.get("andLit"):
         types.append("and_lit")
     out = {"type": types, "answer": answer}
@@ -1214,7 +1220,7 @@ def view(ann, entry, puzzle=None):
         out["wordplayOnly"] = ann["wordplayOnly"]
     nodes = [n for n, _ in _walk(tree)] if tree else []
     dtype = definition_indicator_type(ann)
-    inds = sorted([(i, OP_TYPE[n["op"]]) for n in nodes for i in n.get("indicators") or []] +
+    inds = sorted([(i, "deletion" if lost and n is tree else OP_TYPE[n["op"]]) for n in nodes for i in n.get("indicators") or []] +
                   [(i, dtype) for i in def_inds], key=lambda it: it[0]["at"])
     if inds:
         out["indicators"] = [{"text": i["text"], "for": t, **({"note": i["note"]} if "note" in i else {})}
@@ -1260,6 +1266,8 @@ def view(ann, entry, puzzle=None):
     # A tree that gives no block (a palindrome of the whole answer) leaves a
     # double definition its definitions' blocks.
     tree_blocks = _blocks(tree, got) if tree else []
+    if lost:    # a bare letter the answer loses is no block: it would hand a letter of the answer out early
+        tree_blocks = [b for b in tree_blocks if "clueFragment" in b]
     # Taken off before anything copies the blocks; the copies keep the order.
     fodder_of = [b.pop(_FODDER_OF, []) for b in tree_blocks or ()]
     out["blocks"] = (tree_blocks or (dd_blocks if len(defs) > 1 else [])) if tree else dd_blocks
@@ -1268,14 +1276,17 @@ def view(ann, entry, puzzle=None):
     out["blocks"] = unname_derived_block_text(out["blocks"], tree, answer)
     name_clue_words_in_indicator_notes(out)
     if tree and (asm := _assembly(tree, got, fodder_of)):
-        out["assembly"] = asm
+        if lost:
+            asm.pop("pieces", None)
+        if asm:
+            out["assembly"] = asm
     if tree:
         # The located tree itself: the walkthrough rung steps through it (app.js wordplaySteps).
         stamp_yields(tree, got)
         out["wordplay"] = tree
     if also:
         out[ALSO] = also
-    for key in ("explanation", "features", "hiddenLetter"):
+    for key in ("explanation", "features", "hiddenLetter", "answerIsThis"):   # the page words its rungs on the last
         if key in ann:
             out[key] = ann[key]
     return out
@@ -1797,7 +1808,7 @@ def from_model(m, entry, puzzle=None):
             taken = [(d["at"], d["at"] + len(d["text"])) for d in defs if not entry.get("definitionSource")]
             taken += [(at, at + len(t)) for at, t in held_here]
         per_route = route_notes(wps, notes)
-        out["wordplay"] = wordplay.translate({"wp": wp, "notes": per_route[0]}, wclue, want, taken, D.respell)
+        out["wordplay"] = wordplay.translate({"wp": wp, "notes": per_route[0]}, wclue, want, taken, D.respell, lost=bool(m.get("answerIsThis")))
         # A note that only says the table's abbreviation is derivable: dropped,
         # not refused, since view() shows the same gloss from the table.
         strip_abbreviation_notes(out["wordplay"])

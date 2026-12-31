@@ -164,7 +164,8 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
   }
 
   // {lines: [<li> html], assembly: [<li> html], liberties: [text]}; all empty when the tree has no steps to show.
-  export function wordplaySteps(tree, answer, clue, linkWords) {
+  // `lost` is lostParts(ann): the letters the answer loses, where the clue runs from the answer.
+  export function wordplaySteps(tree, answer, clue, linkWords, lost = []) {
     const none = { lines: [], assembly: [], liberties: [] };
     if (!tree || !tree.op || ["cryptic", "rebus", "reverse", "phrase", "sum"].includes(tree.op)) return none;
     const results = wpResults(tree, answer);
@@ -207,6 +208,10 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
           spelled = !!pick;
           what = pick ? `take ${pick} ${P.length > 1 ? P.slice(0, -1).join(", ") + " and " + P[P.length - 1] : P[0]}` : `apply ${esc(n.op)} to ${joined(n.parts, " + ")}`; }
       }
+      if (top && lost.length) {
+        const kept = (n.parts || []).filter((p) => !lost.includes(p));
+        what = `the answer loses ${joined(lost, " and ")} to leave ${joined(kept, " + ")}, so put that back`;
+      }
       const inds = n.indicators || [];
       const marks = inds.map((i) => `<mark class="ind">${escClue(i.text)}</mark>`).join(LIST_SEP);
       // An indicator's note is shown only where the line is short of what it says: the step's letters cannot be
@@ -223,6 +228,16 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
     const liberties = wpApart(tree, clue, linkWords).map((a) =>
       `This clue takes a liberty: '${a.ind}' isn't next to its fodder (it is separated by '${a.gap}').`);
     return { lines, assembly, liberties };
+  }
+
+  // The parts of a wordplay that are letters its answer loses, not letters it is built of (lost_parts,
+  // tools/this_clue.py): "If beheaded this room would measure very little". Empty for every other clue.
+  export function lostParts(ann) {
+    const tree = ann.wordplay;
+    // The view types such a clue "deletion" first; its tree alone is an ordinary charade or container.
+    if (!ann.answerIsThis || !tree || !["charade", "container"].includes(tree.op) || !(ann.type || []).includes("deletion")) return [];
+    const parts = tree.parts || [];
+    return tree.op === "container" ? parts.slice(1) : parts.filter((p) => !p.op && !p.words);
   }
 
   // An alteration step's op as the solver reads it: its own name (alterationOp in tools/data/puzzle.schema.json),

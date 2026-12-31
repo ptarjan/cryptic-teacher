@@ -1,7 +1,7 @@
 // The clue as a sum: what each piece gives and how they are put together.
 import { alphabetKeys, hasDigits, hasMarks, hasSymbols, squareChars } from "./text.js";
 import { blockLetters, letterCount, maskAnswer, wholeWord } from "./blocks.js";
-import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./walkthrough.js";
+import { alterationWords, lostParts, wpKnown, wpLetters, wpPickWords, wpResults } from "./walkthrough.js";
 
   // A block carries no role field: it is read off its fields and its note, and "synonym" is what is left.
   const role = (b, shuffled) => {
@@ -128,7 +128,7 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
     const i = chipOf(w.blocks, node);
     if (i >= 0 && !w.used.has(i)) { w.used.add(i); return { toks: [i], kind: "atom", chips: [i] }; }
     // A letter the clue gives without words of its own.
-    if (chipless(node, w.val)) return { toks: [when(w.val(node), plural(w.val(node).length, "letter"))], kind: "atom", chips: [] };
+    if (chipless(node, w.val)) return { toks: [when(w.val(node), plural(w.val(node).length, w.lost.includes(node) ? "lost letter" : "letter"))], kind: "atom", chips: [] };
     return null;
   }
 
@@ -158,9 +158,9 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
   // The tree is walked, each leaf is its chip, and a nested operation is bracketed; null when a leaf is not a chip,
   // and then flatParts is used. One chip is walked too: "most of THANET" read as its chip alone says a six makes
   // a five.
-  function walkTree(tree, blocks, built) {
+  function walkTree(tree, blocks, built, lost) {
     const vals = wpResults(tree, built);
-    const w = { blocks, built, val: (n) => partLetters(vals, n), used: new Set(), fillOf: [] };
+    const w = { blocks, built, lost, val: (n) => partLetters(vals, n), used: new Set(), fillOf: [] };
     const walked = tree.op && tree.parts && blocks.length ? walkStep(w, tree, true) : null;
     return walked && w.used.size === blocks.length ? { toks: walked.toks, fillOf: w.fillOf } : null;
   }
@@ -209,7 +209,7 @@ import { alterationWords, wpKnown, wpLetters, wpPickWords, wpResults } from "./w
     const built = builtLetters(ann);
     const entered = builtEntered(ann);
     const tree = ann.wordplay || {};
-    const walked = walkTree(tree, blocks, built);
+    const walked = walkTree(tree, blocks, built, lostParts(ann));
     const parts = walked ? walked.toks : flatParts(tree, blocks, built);
     // A wordplay that builds the entered form counts the grid entry's letters, not the defined word's.
     const lead = (entered ? "grid entry" : (ann.definitions || []).length && !ann.definedByPreamble ? "definition" : "answer")

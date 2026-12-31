@@ -218,6 +218,10 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   word straight after it is the `def`, and the clue says what the answer turns into: "Taking dollar this waitress is stingy"
   is NIPPY, which taking S is SNIPPY. The `wp` goes from that other word back to the answer:
   `del<Taking>([stingy]SNIPPY, [dollar]S)`, or `comp`, `ana`, `rev`. The check proves it and refuses any other clue.
+- **The answer loses letters**: the same key where the clue says what is left of the answer: "If beheaded this room would
+  measure very little" is CELL, which beheaded is ELL. Write the lost letters bare and the indicator that says which go:
+  `C +<If beheaded> [measure very little]ELL`, `ins<were heartless>([discovery]FIND, E)`; a letter the clue names keeps its
+  words, `ins<Short of>([top-hole]RIPPING, [50]L)`. The `def` follows "this" or touches the indicator ("Cut short the talk").
 - **Homophone** (`sound`): the first check fails ("no block says what is said aloud",
   the commonest first failure) unless the word said aloud is on ONE leaf.
   HEARD and SPELT are two spellings: `sound<ind>([a grisly]BEAR, BARE)`, never the

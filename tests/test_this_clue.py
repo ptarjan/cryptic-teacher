@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # `answerIsThis` (tools/this_clue.py): "this" stands for the answer, the word after it defines it, and the clue says what the
 # answer turns into. Only there may a solve's definition stand mid-clue, and only where the letters prove it; a hint that
-# claims it falsely is refused. The clues are made up.
+# claims it falsely is refused. The clues are made up, but for the ones where the answer loses letters.
 #
 #     python3 tests/test_this_clue.py
 import _path  # puts tools/ on sys.path
@@ -96,6 +96,37 @@ try:
     same("a wordplay that does not give the answer is refused before it", "taken", "refused")
 except wordplay.WordplayError:
     same("a wordplay that does not give the answer is refused before it", True, True)
+
+# the answer loses letters: real clues, the lost ones written bare
+CELL = ("If beheaded this room would measure very little", "CELL", "room", "C +<If beheaded> [measure very little]ELL")
+FIEND = ("If this monster were heartless he would be rather a discovery", "FIEND", "monster", "ins<were heartless>([discovery]FIND, E)")
+RIPPLING = ("Short of 50 this wave-motion is top-hole", "RIPPLING", "wave-motion", "ins<Short of>([top-hole]RIPPING, [50]L)")
+for name, clue in (("off an end", CELL), ("out of the middle", FIEND), ("a named letter", RIPPLING)):
+    same(f"lost {name}: the proof lets the definition stand", solved(*clue), [])
+    p = hint(*clue)
+    same(f"lost {name}: the hint proves too", this_clue.problems(p), [])
+    seen = annotation.view(p["entries"][0]["annotation"], p["entries"][0], p)
+    same(f"lost {name}: the page is told", (seen.get("answerIsThis"), "deletion" in seen["type"]), (True, True))
+    same(f"lost {name}: no lost letter is a block", ["clueFragment" in b for b in seen["blocks"]], [True])
+
+TEXT_C, CELL_A, ROOM, WP_C = CELL
+for name, args in (
+        ("an end loss the clue does not say", (TEXT_C, CELL_A, ROOM, "C + [measure very little]ELL")),
+        ("words that take the other end", (TEXT_C.replace("beheaded", "curtailed"), CELL_A, ROOM,
+                                          "C +<If curtailed> [measure very little]ELL")),
+        ("an end word for letters out of the middle", (FIEND[0].replace("heartless", "beheaded"), "FIEND", "monster",
+                                                       "ins<were beheaded>([discovery]FIND, E)")),
+        ("letters that do not make the answer", (TEXT_C, CELL_A, ROOM, "D +<If beheaded> [measure very little]ELL")),
+        ("a named letter the words do not name", (RIPPLING[0].replace("50", "5"), "RIPPLING", "wave-motion",
+                                                  "ins<Short of>([top-hole]RIPPING, [5]L)")),
+        ("what is left is no word", ("Behead this garment and you get a car", "TUNIC", "garment", "T +<Behead> [a car]UNIC")),
+        ("a word left over", (TEXT_C.replace("very", "very purple"), CELL_A, ROOM,
+                              "C +<If beheaded> [measure very little]ELL"))):
+    try:
+        got = solved(*args)
+    except wordplay.WordplayError:
+        got = ["not proved"]
+    same(f"lost, refused: {name}", [("not proved" in w or "sits in the middle" in w) for w in got], [True])
 
 # the page says what "this" is, on such a clue alone
 says = subprocess.run(["grep", "-c", "ann.answerIsThis", "web/app/ladder.js"], capture_output=True, text=True).stdout.strip()

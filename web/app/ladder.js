@@ -3,13 +3,13 @@ import { S } from "./state.js";
 import { STEP_LABELS, TIPS } from "./ids.js";
 import { esc, escClue, LIST_SEP, preambleReportHTML } from "./text.js";
 import {
-  ANAGRAM_PART, blockLetters, blockShows, buildingBlocks, CHARADE_MOVED, maskAnswer, movedCharade, partAnagram,
+  ANAGRAM_PART, blockLetters, blockShows, buildingBlocks, CHARADE_MOVED, LOSES_LETTERS, maskAnswer, movedCharade, partAnagram,
   senseBlocks, splitNames, straightLadder
 } from "./blocks.js";
 import { annOf, cpToIdx, entryKey } from "./entry.js";
 import { PICKABLE } from "./pieces.js";
 import { clueText } from "./marks.js";
-import { enteredHTML, wordplaySteps } from "./walkthrough.js";
+import { enteredHTML, lostParts, wordplaySteps } from "./walkthrough.js";
 import { builtLetters, formulaOf } from "./formula.js";
 import { at } from "./open.js";
 import {
@@ -133,13 +133,17 @@ import {
     //
     // The anagram blurb says to check that the shuffled letters add up to the number in brackets, which is false
     // when the anagram is only a piece of the answer, so then the rung says the count comes up short.
+    // Letters the answer loses are the news, whatever builds the rest.
+    const lost = lostParts(ann).length > 0;
+    const family = t.length && familyOf(lost ? ["deletion"] : t);
     if (t.length) steps.push({
       key: "type",
       label: STEP_LABELS.type,
-      html: [familyOf(t)].map((f) => `<p><strong>${esc(maskAnswer(f.label, ann.answer))}</strong>. ` +
+      html: [family].map((f) => `<p><strong>${esc(maskAnswer(f.label, ann.answer))}</strong>. ` +
         `${esc(maskAnswer(f.name === "anagram" && partAnagram(ann) ? ANAGRAM_PART
-          : f.name === "charade" && movedCharade(ann) ? CHARADE_MOVED : f.blurb, ann.answer))}</p>`).join(""),
-      rule: familyRuleHTML(familyOf(t), clue, ann)
+          : f.name === "charade" && movedCharade(ann) ? CHARADE_MOVED : lost ? LOSES_LETTERS : f.blurb,
+          ann.answer))}</p>`).join(""),
+      rule: familyRuleHTML(family, clue, ann)
     });
   }
 
@@ -219,6 +223,14 @@ import {
           is a whole-clue description of the answer.</p>`;
     } else {
       // `answerIsThis`: "this" stands for the answer, and the clue says what it turns into (tools/this_clue.py).
+      if (lostParts(ann).length) {
+        // "this" stands for the answer, or other words of the clue do ("the girl's head off").
+        const standsFor = /\b(this|these)(\s+is)?\s+$/i.test(String(clue || "").slice(0, cpToIdx(String(clue || ""), defs[0].at)))
+          ? `“This” stands for the answer here, and <mark class="def">${escClue(defs[0].text)}</mark> defines it.`
+          : `<mark class="def">${escClue(defs[0].text)}</mark> defines the answer here.`;
+        return `<p>${standsFor} The rest of the clue says what is left once the answer loses some letters:
+          find that, then put them back.</p>`;
+      }
       return ann.answerIsThis
         ? `<p>“This” stands for the answer here, and <mark class="def">${escClue(defs[0].text)}</mark> defines it. The rest
           of the clue says what the answer turns into: find that other word, then undo what was done to get back.</p>`
@@ -253,6 +265,7 @@ import {
     // The type-derived sentences below are said only when an indicator has no operation of its own.
     const said = (i) => {
       const op = INDICATOR_OPS.find(([o]) => o === i.for);
+      if (i.for === "deletion" && lostParts(ann).length) return "tells you which letters the answer loses";
       return op ? `tells you to ${op[1]}`
         : i.for === "charade" ? "tells you how the pieces join, and in which order" : "";
     };
@@ -391,7 +404,7 @@ import {
       ? `<p><b class="wt-part">What it seems to say</b>${esc(prose.surface)}</p>` : "";
     // A blog-derived ladder stops at what the blogger marked; the panel links to the rest (blogCreditHTML).
     const wp = ann.fromBlog || straightLadder(ann) ? { lines: [], assembly: [], liberties: [] }
-      : wordplaySteps(ann.wordplay, word, wclue, ann.linkWords);
+      : wordplaySteps(ann.wordplay, word, wclue, ann.linkWords, lostParts(ann));
     const libHTML = wp.liberties.map((l) => `<p class="liberty">${esc(l)}</p>`).join("");
     const olHTML = (ls) => ls.length ? `<div class="wp-steps"><b class="wt-part">Step by step</b><ol>${ls.join("")}</ol></div>` : "";
     // A clue that builds the answer a second way (`alsoWordplay`): the rungs above show only the first route.
