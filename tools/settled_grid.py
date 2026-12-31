@@ -297,7 +297,7 @@ def by_readings(rows, paths, look):
 
 
 def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False):
-    """({"rows", "numbers", "unnumbered", "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
@@ -361,7 +361,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
-    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
+    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
 
 
 def settled_lines(paths):

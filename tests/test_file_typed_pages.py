@@ -1375,6 +1375,26 @@ def test_a_run_of_two_with_no_number_and_no_clue_is_a_light_only_where_counted()
     assert typed.printed_lights(grid, at, keys, counted, [counted, counted])[2] is None
 
 
+def test_a_run_of_two_a_person_saw_with_no_clue_is_a_light():
+    # two runs of two with no clue, one numbered (5 across) and one not; 5 has its row of what was seen
+    grid = ["...", ".r.", "...", ".r.", "..."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (2, 0): 4, (3, 0): 5, (4, 0): 6}
+    keys = ["1-across", "4-across", "6-across", "1-down", "2-down", "3-down"]
+    unnumbered, numbered = ("across", ((1, 0), (1, 1))), ("across", ((3, 0), (3, 1)))
+    assert typed.idle_twos(grid, at, keys, ["Solve."]) == [unnumbered, numbered]
+    assert typed.idle_twos(grid, at, keys, ["Solve."], rowed={"5-across": (4, 6)}) == [unnumbered]
+
+
+def test_a_number_the_settled_grid_calls_lone_starts_no_light():
+    grid = ["...", ".r.", "..."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 2): 4, (2, 0): 5}  # 4 stands in a square where no light starts
+    keys = ["1-across", "5-across", "1-down", "2-down", "3-down"]
+    says = "Some lights are unclued."
+    assert "no clue starts at: [4]" in typed.printed_lights(grid, at, keys, says, [says, says])[2]
+    assert typed.printed_lights(grid, at, keys, says, [says, says], {"lone": {4}, "seen": {}, "readers": {},
+                                "own": set(), "preambles": [says, says], "preamble": says})[2] is None
+
+
 def test_a_preamble_that_says_the_count_is_not_the_lights_waives_it():
     import source_rows
     said = ["The required number of letters, as indicated in brackets after each clue, exceeds the number of squares.",

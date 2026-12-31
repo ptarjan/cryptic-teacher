@@ -2170,18 +2170,20 @@ MAY_BE_BARE = re.compile(r"\bun-?(?:clued|numbered)\b|\b(?:no|not|without)\s+(?:
                          re.IGNORECASE)
 
 
-def idle_twos(rows, numbers, clued, preambles, none=False):
+def idle_twos(rows, numbers, clued, preambles, none=False, rowed=()):
     """The runs of two squares of the typed grid `rows` that the page makes no light of, [(direction, cells)]: no clue
     (`clued`: the ids typed, by the printed `numbers`) is for it, both its squares are in longer lights the page numbers
     or in lights that have a clue, and it stands among runs of two that no number is printed at. Only where the preambles are there and none says a light has
-    no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights."""
+    no clue or no number (MAY_BE_BARE), or the page prints none (`none`): the page numbers its lights. A run of `rowed`,
+    the lights a person saw with no clue (seen_rows), is a light."""
     import reconstruct_grid as rg
     if not none and (not preambles or any(not p or MAY_BE_BARE.search(p) for p in preambles)):
         return []
     lights = rg.light_cells(rows)
     has = {k: f"{numbers.get(c[0])}-{k[1]}" in clued for k, c in lights.items()}
     crossed = {x for k, c in lights.items() if has[k] or len(c) > 2 and c[0] in numbers for x in c}
-    idle = [(k[1], tuple(c)) for k, c in lights.items() if len(c) == 2 and not has[k] and set(c) <= crossed]
+    idle = [(k[1], tuple(c)) for k, c in lights.items()
+            if len(c) == 2 and not has[k] and set(c) <= crossed and f"{numbers.get(c[0])}-{k[1]}" not in rowed]
     return idle if any(cells[0] not in numbers for _, cells in idle) else []
 
 
@@ -2364,7 +2366,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     first answer holds the lights with no clue too where the page numbers them (rows, or a number of their own); every
     count is the join's to check against its light. A clue of `turned` (turned_lights') whose number starts no light its
     way has the light that ends there, which the page numbers where its answer starts. `page`'s "last" ({light: number},
-    both_ends) says which clue names its light by the numbers at both its ends: the second starts no light."""
+    both_ends) says which clue names its light by the numbers at both its ends: the second starts no light. Nor does a
+    number of `page`'s "lone" (settled_grid.checked)."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
@@ -2395,6 +2398,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
         to_usual = inside
     unused = set(cell) - {int(k.split("-")[0]) for k in to_usual}
     stray = {n for n in unused if not any((cell[n], d) in at for d in ("across", "down"))}
+    stray -= (page or {}).get("lone") or set()  # the settled grid's own word: a number in a square no light starts at
     stray -= {n for key, n in ((page or {}).get("last") or {}).items() if key in to_usual and ends.get((cell.get(n), key.split("-")[1])) == to_usual[key]}
     if stray := sorted(stray - marker_numbers(preamble, cell) - letter_squares(preamble, cell, lights)):
         return None, None, f"printed numbers no clue starts at: {stray}"
@@ -10096,7 +10100,8 @@ def main(argv=None):
             named = {(d, tuple(c)) for (_, d), c in __import__("reconstruct_grid").light_cells(rows_typed).items()
                      if len(c) == 2 and (*c[0], d) in grid_told.get(pid, {}).get("unnumbered", ()) and c[0] not in carried[0]}
             seen["bare"], seen["parts"] = {c[0] for _, c in named}, grid_told.get(pid, {}).get("parts")
-            idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none)}
+            idle = {*idle_twos(rows_typed, carried[0], {*clues, *tails, *inside}, [preamble, *whole], none, seen["seen"])}
+            seen["lone"] = grid_told.get(pid, {}).get("lone")
             miscount = unclued_miscount.ROWS.get(pid)
             said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             marked_by = (shape_values(cache["shapes"].get(pid, {}))[0] or {}).get("clueLabels") or {}

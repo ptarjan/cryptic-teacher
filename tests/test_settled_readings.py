@@ -80,6 +80,18 @@ def test_a_settled_shape_that_is_no_rectangle_leaves_the_paper_round_it_blank():
     assert typed.outline_unheld(flask, typed.outside(flask)) is None
 
 
+def test_a_number_called_lone_is_handed_to_the_filer():
+    rows, numbers = ["r...", "....", "...."], [[1, 0, 0], [2, 0, 1], [3, 0, 2], [4, 0, 3], [5, 1, 0], [6, 2, 0], [7, 1, 1]]
+    clues = {**{f"{n}-across": ("Row", "4") for n in (1, 5, 6)}, **{f"{n}-down": ("Column", "3") for n in range(1, 5)}}
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in "ab":
+            Path(tmp, f"{name}.grid").write_text("\n".join(rows) + "\n")
+        got, why = sg.checked({"id": "listener-1", "rows": rows, "numbers": numbers, "lone": [7], "by": "one", "evidence": ["seen"],
+                               "folder": Path(tmp), "method": "readings", "files": ["a.grid", "b.grid"]},
+                              [clues, dict(clues)])
+    assert not why and got["lone"] == {7}, why
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
