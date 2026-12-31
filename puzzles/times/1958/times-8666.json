@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -556,15 +557,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"I may command where —— 1\" (T. Night)",
+    "text": "\"I may command where I ——\" (T. Night)",
     "enumeration": "5"
    },
    "solution": "ADORE",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\"I may command where —— 1\" (T. Night)",
-    "answer": "ADORE",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"I may command where I ——\" (T. Night)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"I may command where I ——\" (T. Night)",
+       "at": 0,
+       "note": "a line of verse from Shakespeare's Twelfth Night with one word left out, to be supplied from memory or from the sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line opens the riddling verse in the forged letter that Malvolio picks up and believes his mistress Olivia wrote to him.",
+     "definitionFit": "The missing verb means to love deeply: the letter's supposed writer has authority over the very man she worships."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1059,10 +1079,51 @@
     "enumeration": "6"
    },
    "solution": "KOENIG",
-   "annotationWithheld": {
-    "why": "'Knock out the riddle disposing of mother' gives KO + ENIGMA less MA, but no clue word defines KOENIG",
-    "clue": "Knock out the riddle disposing of mother",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knock out",
+       "at": 0,
+       "gives": "KO",
+       "note": "the boxing abbreviation for a blow that ends the fight"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "disposing of",
+         "at": 21,
+         "note": "to dispose of something is to get rid of it, so letters are thrown away here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the riddle",
+         "at": 10,
+         "gives": "ENIGMA",
+         "note": "a riddle is a puzzle or mystery"
+        },
+        {
+         "words": "mother",
+         "at": 34,
+         "gives": "MA",
+         "note": "a short, familiar name for a mother"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to beat senseless the mystery figure who is doing away with a parent.",
+     "walkthrough": "No word of the clue defines the answer, which is a German surname meaning 'king'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposing"
+    }
    }
   },
   {

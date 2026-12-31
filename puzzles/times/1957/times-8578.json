@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -157,9 +158,32 @@
     "enumeration": "7"
    },
    "solution": "UNTRIED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Intrude with a difference (7)' is an anagram of INTRUDE with no word left to define the answer; a definition seems lost.",
-    "clue": "Intrude with a difference"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "with a difference",
+       "at": 8,
+       "note": "the same thing in an altered form, so the same letters come in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Intrude",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone barges in, but does it in an unusual way.",
+     "walkthrough": "No word of the clue defines the answer, which means 'not yet tested'; old Times clues sometimes give the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "difference"
+    }
    }
   },
   {
@@ -215,10 +239,57 @@
     "enumeration": "6"
    },
    "solution": "CHIMED",
-   "annotationWithheld": {
-    "why": "Clue as held 'Turn back a month and put him in it (6)' gives C(HIM)ED from DEC reversed with HIM inside, but no word is left to define CHIMED; 'Turn' is already part of the reversal.",
-    "clue": "Turn back a month and put him in it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "and put",
+       "at": 18,
+       "note": "the instruction is to place one piece somewhere, which begins the act of insertion"
+      },
+      {
+       "text": "in it",
+       "at": 30,
+       "note": "this says where the piece goes: inside what has been made already"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn back",
+         "at": 0,
+         "note": "to turn back is to go the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a month",
+         "at": 10,
+         "gives": "DEC",
+         "note": "the usual abbreviation for the last month of the year"
+        }
+       ]
+      },
+      {
+       "words": "him",
+       "at": 26,
+       "gives": "HIM",
+       "note": "this word is used exactly as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The calendar is wound back four weeks or so and some man is set down in that time.",
+     "walkthrough": "No word of the clue defines the answer, which means 'rang like a bell'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turn"
+    }
    }
   },
   {
@@ -933,10 +1004,38 @@
     "enumeration": "8"
    },
    "solution": "BEHOLDEN",
-   "annotationWithheld": {
-    "why": "Clue as held 'Been round some space in a ship (8)' gives BE(HOLD)EN with HOLD inside BEEN, but no word is left to define BEHOLDEN.",
-    "clue": "Been round some space in a ship",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "one piece goes on both sides of another, surrounding it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Been",
+       "at": 0
+      },
+      {
+       "words": "some space in a ship",
+       "at": 11,
+       "gives": "HOLD",
+       "note": "the part of a ship below deck where cargo is stowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor has toured part of a vessel.",
+     "walkthrough": "'Been round' sounds like having made a tour, but the two words do separate jobs. No word defines the answer, which means 'indebted'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {

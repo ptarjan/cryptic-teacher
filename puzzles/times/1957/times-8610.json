@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1007,10 +1008,52 @@
     "enumeration": "6"
    },
    "solution": "ELUDED",
-   "annotationWithheld": {
-    "why": "Stream flows up round old London king: the wordplay rev(DEE) round LUD gives the letters, but no clue word defines the answer",
-    "clue": "Stream flows up round old London king",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 16,
+       "note": "one piece stands on both sides of another, encircling it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "flows up",
+         "at": 7,
+         "note": "in a down light, moving upwards means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stream",
+         "at": 0,
+         "gives": "DEE",
+         "note": "a river that runs through Wales and Chester, with another of the same name at Aberdeen"
+        }
+       ]
+      },
+      {
+       "words": "old London king",
+       "at": 22,
+       "gives": "LUD",
+       "note": "the legendary king said to have founded London, remembered in the name Ludgate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water runs uphill about an ancient monarch of the capital.",
+     "walkthrough": "No word of the clue defines the answer, which means 'escaped from' or 'dodged'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {

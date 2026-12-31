@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -645,10 +646,33 @@
     "enumeration": "8"
    },
    "solution": "NAMESAKE",
-   "annotationWithheld": {
-    "why": "'Identify the drink in 26' gives NAME + SAKE (the drink of Tokyo) but no clue word defines NAMESAKE",
-    "clue": "Identify the drink in 26",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Identify",
+       "at": 0,
+       "gives": "NAME",
+       "note": "to identify someone is to say who they are"
+      },
+      {
+       "words": "the drink in 26",
+       "at": 9,
+       "gives": "SAKE",
+       "note": "the light at 26 is a city in Japan, where the national drink is a rice wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to say what liquid is contained in item number 26.",
+     "walkthrough": "The number points to another light in the grid, so this waits until 26 is solved. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -1199,9 +1223,50 @@
     "enumeration": "5"
    },
    "solution": "TOKYO",
-   "annotationWithheld": {
-    "why": "'Broken toy, all right in the middle' gives OK inside an anagram of TOY, but no clue word defines TOKYO",
-    "clue": "Broken toy, all right in the middle"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the middle",
+       "at": 22,
+       "note": "what stands in the middle of something has the rest of it on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is in pieces, so the letters it governs fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toy",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "all right",
+       "at": 12,
+       "gives": "OK",
+       "note": "a familiar two-letter way of agreeing or approving"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged plaything is still sound at its centre.",
+     "walkthrough": "No word of the clue defines the answer, which is a capital city; old Times clues sometimes give the wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toy"
+    }
    }
   },
   {
