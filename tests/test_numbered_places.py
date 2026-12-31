@@ -48,11 +48,14 @@ def filed(one=ONE, words=WORDS, notes=(NOTE, NOTE.upper(), ""), of=page):
         for reader, note in zip("abc", notes):
             (Path(folder) / reader).mkdir()
             (Path(folder) / reader / "3179.json").write_text(json.dumps({"grids": [{**typed(one, words), "note": note}]}))
+        thick = Path(folder) / "print" / "bars"    # a barred grid is answered only with the bars read off its print
+        thick.mkdir(parents=True)
+        (thick / "3179.json").write_text(json.dumps({"bars": of["bars"]}))
         find, wrote = puzzle_paths.find, {}
         write, H.write_puzzle_file = H.write_puzzle_file, lambda _, puzzle: wrote.update(puzzle)
         puzzle_paths.find = lambda _: path
         try:
-            out = H.apply_grids(folder, [("listener-3179", "1992-12-26", "https://example.org/solution")], write=True)
+            out = H.apply_grids(folder, [("listener-3179", "1992-12-26", "https://example.org/solution")], write=True, bars=thick)
         finally:
             puzzle_paths.find, H.write_puzzle_file = find, write
         return wrote, "".join(why for _, why in out["refused"])
