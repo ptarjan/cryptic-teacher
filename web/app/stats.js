@@ -4,7 +4,7 @@ import { esc, localDay } from "./text.js";
 import { beacon } from "./count.js";
 import { stateKey, store } from "./store.js";
 import {
-  buildLeaderOf, countedByLine, entryId, expandEntries, fits, fitsGrid, fullAt, legsByClue, offGridEntries, partOf, savedSquare, squareOf, tag
+  buildLeaderOf, countedByLine, entryId, expandEntries, fits, fitsGrid, fullAt, leftBare, legsByClue, offGridEntries, partOf, savedSquare, squareOf, tag
 } from "./entry.js";
 import { BY_ID, INDEX } from "./ids.js";
 import { loadPuzzle } from "./index.js";
@@ -37,7 +37,7 @@ import { offlineHas } from "./offline.js";
       const puz = window.CRYPTIC_PUZZLES[id];
       if (!puz || !puz.entries) return;
       const s = (fitsGrid(saves[id], puz) && saves[id]) || {}, letters = s.letters || {}, stamps = s.letterAt || {};
-      const all = expandEntries(puz.entries).filter((e) => !countedByLine(e, puz)).concat(offGridEntries(puz));
+      const all = expandEntries(puz.entries).filter((e) => !countedByLine(e, puz) && !leftBare(e, puz)).concat(offGridEntries(puz));
       const legs = legsByClue(all, buildLeaderOf(all));
       totals[id] = Object.keys(legs).length;
       // A puzzle on paper has solved nothing yet, and its ladder is switched off, so no clue to practise.

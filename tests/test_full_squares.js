@@ -12,7 +12,7 @@ const { plain: check, fails } = require("./_check.js");
 
 const ID = "cryptic-30066", KEY = "ct:" + ID, AT = "4,2";
 const d = boot({ query: "?p=" + ID, storage: { "ct:nux": "9" },
-                 expose: ["S", "buildModel", "renderGrid", "restoreState", "refreshAll", "isEntrySolved", "pickerStatus", "slipNote"] });
+                 expose: ["S", "buildModel", "renderGrid", "restoreState", "refreshAll", "isEntrySolved", "pickerStatus", "slipNote", "leftBare", "hasSolutions", "gridDone"] });
 const { registry: reg, app, storage } = d;
 const { S } = app;
 global.window.visualViewport.raiseKeyboard(400);
@@ -102,6 +102,25 @@ check(app.pickerStatus({ id: ID }).done, "and the picker calls the grid solved")
 open(EMPTY, kept, { ...full, [AT]: "R" });
 check(!solved("9-across") && !solved("2-down"), "a letter in it does not");
 Object.assign(plain, JSON.parse(whole));
+
+// --- a light every square of which is left empty (Listener 3674's blanks in its copyright sign): no answer is missing
+{
+  const e = S.byId["2-down"], kin = S.entries, was = S.P.fullSquares, held = e.solution;
+  const column = Array.from({ length: e.length }, (_, i) => ({ x: e.position.x, y: e.position.y + i, empty: true }));
+  const letters = column.map(({ x, y }) => S.cells[y][x].letter);
+  delete e.solution;
+  S.P.fullSquares = column;
+  check(app.leftBare(e) && app.hasSolutions(), "a light left empty throughout has no answer missing");
+  S.P.fullSquares = column.slice(1);
+  check(!app.leftBare(e) && !app.hasSolutions(), "one with a square to fill has");
+  S.P.fullSquares = column;
+  S.entries = [e];
+  check(!app.gridDone(), "it is not right with letters in it");
+  column.forEach(({ x, y }) => { S.cells[y][x].letter = ""; });
+  check(app.gridDone(), "and is with none");
+  column.forEach(({ x, y }, i) => { S.cells[y][x].letter = letters[i]; });
+  S.entries = kin; S.P.fullSquares = was; e.solution = held;
+}
 
 // --- the paper slipped
 for (const [letter, right] of [["R", true], ["X", true], ["Q", false]]) {

@@ -362,5 +362,8 @@ import { valueNote } from "./values.js";
   // A light whose clue was printed but is not held (clue.unsourced), so its answer is not either. Nothing checks,
   // reveals or marks it; its crossing squares are checked by the clues that cross it.
   export const unheld = (e) => !e.solution && !!(e.clue && e.clue.unsourced);
+  // A light whose every square the setter leaves empty (`fullSquares` `empty`): it has no answer, and is right with nothing in it.
+  export const leftBare = (e, puz = S.P) => !e.solution && !e.offGrid && !!puz.fullSquares &&
+    Array.from({ length: e.length }, (_, i) => fullAt(puz, squareOf(e, i))).every((f) => f && f.empty);
   // Whether there is an answer to check every other light against.
-  export const hasSolutions = () => S.entries.every((e) => e.solution || unheld(e)) && S.entries.some((e) => e.solution);
+  export const hasSolutions = () => S.entries.every((e) => e.solution || unheld(e) || leftBare(e)) && S.entries.some((e) => e.solution);

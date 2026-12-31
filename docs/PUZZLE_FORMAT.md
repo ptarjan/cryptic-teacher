@@ -460,6 +460,8 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
   squares ("numbers after clues refer to the length of the diagram entry", Listener 3531's (5) over H/E/CACTUS/O/R).
 - A square the setter leaves empty is listed as `{"x": 6, "y": 6, "empty": true}`, and an answer that jumps it has an empty part there
   (`"ANAEST//HETIST"`). The player is right when nothing is typed in it.
+  A light every square of which is so listed (Listener 3674's 15, 16, 23 and 24 across) has no `solution`, and none is missing:
+  `puzzle_io.puzzle_is_solved`, and in the app `leftBare` (entry.js), which calls it right when nothing is in it.
 
 - A page may say of its blank squares only that "additions (not substantially changing anything) occur in all solutions" (Listener 3871, a
   preamble with no E in it). Code reads those words as the grant (`tools/left_blank.py`), and a complete fill, each answer with its strokes and its

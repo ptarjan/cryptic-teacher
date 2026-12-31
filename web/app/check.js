@@ -3,7 +3,7 @@ import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
 import { arrived, beacon } from "./count.js";
 import { solvedWith } from "./hints.js";
-import { entryId, entryKey, hasSolutions, holderOf, lineSquare, partOf, squareOf, unheld } from "./entry.js";
+import { entryId, entryKey, hasSolutions, holderOf, leftBare, lineSquare, partOf, squareOf, unheld } from "./entry.js";
 import { saveState } from "./progress.js";
 import { nuxAdvance } from "./newcomer.js";
 import { paperHides } from "./paper.js";
@@ -243,7 +243,7 @@ import { refreshAll } from "./open.js";
   // Whether every light passes `right`; one whose answer we do not hold passes once it is filled, as an unclued
   // light's squares do (uncluedSolved).
   export const gridDone = (right = isEntrySolved) =>
-    S.entries.every((e) => (unheld(e) ? entryCells(e).every((c) => c.letter) : right(e)));
+    S.entries.every((e) => (leftBare(e) ? entryCells(e).every((c) => !c.letter) : unheld(e) ? entryCells(e).every((c) => c.letter) : right(e)));
 
   // The whole of a linked group, not one leg: a linked clue's hints cover all its entries, so solving the first
   // must not hand over the rest.
