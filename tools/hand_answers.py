@@ -66,6 +66,11 @@ read off the note under the solution or worked out from the rule it states. Each
 printed (puzzle_integrity.check_alterations; with no steps, the answer is the entry, and only vouches for its letters), its clue's count is then the answer's, and an alteration the file holds on
 a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
 
+A print that leaves out a bar of the puzzle's own grid is taken where data/solution_bars_missing.tsv names that side, on two readings of the
+puzzle's page that both have it (bars_left_out); a bar the print has and the puzzle lacks is refused always. The answers of clues with no light
+(`offGrid`) are not on the print: those filed stay, and a puzzle with one unanswered is refused. In --lines, where every clue line has its
+light, lights left over are the ones the page does not clue.
+
 A caption that misprints the number names a barred puzzle all the same where it gives the puzzle's title and its setter, and a number
 one figure or one swap of neighbours off (misnumbered: Listener 3492's solution is headed "4392: Crewel by Kea"). A grid is typed in the
 puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquares`) is typed '#', and the answers jump it. The squares of the `unclued` lights are filled too, each held to three readings as any other.
@@ -73,6 +78,7 @@ puzzle's own `alphabet` (Greek). A square the puzzle lists as empty (`fullSquare
 import argparse
 import collections
 import datetime
+import hashlib
 import json
 import re
 import sys
@@ -372,18 +378,45 @@ def squares(entry):
     return cells(entry)
 
 
+#: The bars a printed solution leaves out of its puzzle's own grid: puzzle, "row 7 column 8 right", the two readings of the puzzle's
+#: page that have it (`name hash, name hash`, as data/settled_grids.tsv gives them), and what was seen.
+MISSING_BARS = Path(__file__).resolve().parent / "data" / "solution_bars_missing.tsv"
+
+
+def bars_left_out(puzzle, table=None):
+    """({"row 7 column 8 right"}, None) of the bars MISSING_BARS says the printed solution of `puzzle` leaves out, or (set(), why).
+    A row stands only on two readings of the puzzle's own page, each of the very bars the file has now (their hash)."""
+    own, sides = hashlib.sha256("".join(f"{row}\n" for row in puzzle["bars"]).encode()).hexdigest()[:16], set()
+    for line in (table or MISSING_BARS).read_text(encoding="utf-8").splitlines()[1:]:
+        pid, side, readings, _ = line.split("\t")
+        if pid != puzzle["id"]:
+            continue
+        read = dict(r.split() for r in readings.split(", "))
+        if len(read) < 2 or set(read.values()) != {own}:
+            return set(), f"{side}: {MISSING_BARS.name} wants two readings of the puzzle's page, each of its bars as filed ({own})"
+        sides.add(side)
+    return sides, None
+
+
 def bars_fault(puzzle, bars):
     """Why `bars`, a printed solution's thick lines, are not `puzzle`'s own, or None: each side between two squares of its
-    lights is compared."""
+    lights is compared. A bar the print has and the puzzle lacks is always a fault; one it leaves out is none where
+    bars_left_out has it."""
     if not bars:
         return "a barred grid, and no bars were read off the print"
     held = puzzle["bars"]
     if [len(r) for r in bars] != [len(r) for r in held]:
         return f"{len(bars)} rows of bars were read, the puzzle has {len(held)}"
     inside = {c for e in puzzle["entries"] for c in squares(e)}
-    off = [f"row {y + 1} column {x + 1} {'right' if side == 'r' else 'below'}"
+    off = {f"row {y + 1} column {x + 1} {'right' if side == 'r' else 'below'}": ch in (side, "+")
            for y, row in enumerate(held) for x, ch in enumerate(row) for side, over in (("r", (x + 1, y)), ("b", (x, y + 1)))
-           if (x, y) in inside and over in inside and (ch in (side, "+")) != (bars[y][x] in (side, "+"))]
+           if (x, y) in inside and over in inside and (ch in (side, "+")) != (bars[y][x] in (side, "+"))}
+    left_out, why = bars_left_out(puzzle)
+    if why:
+        return why
+    if stale := sorted(left_out - {side for side, ours in off.items() if ours}):
+        return f"{MISSING_BARS.name} says the print leaves out a bar it does not: {', '.join(stale)}"
+    off = [side for side, ours in off.items() if not (ours and side in left_out)]
     return f"{len(off)} bars are not the puzzle's: {', '.join(off[:4])}" if off else None
 
 
@@ -725,13 +758,17 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 continue
             fill_ = {entry_id(e): e["solution"] for e in laid["entries"]} | {cid: {"answer": item["solution"]} for cid, item in groups.off_grid(laid)}
         elif told:
-            # a light with a clue of its own answers no line
-            if set(told) != {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})} or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
+            # A light with a clue of its own answers no line. Where every line has its light, the lights left over have no clue.
+            lined = {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})}
+            lines = {int(cid.split("-")[0]) for cid, _ in groups.off_grid(puzzle)}
+            if not (set(told) == lined and set(told.values()) <= lines or set(told) < lined and set(told.values()) == lines) or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
                 out["refused"].append((pid, "--lines does not name one clue line of its own for each light of a loose-clued puzzle"))
                 continue
             fill_ = {lid: {"answer": word, **({"line": told[lid]} if lid in told else {}),
                            **({"from": mine[lid]["from"]} if lid in mine else {})} for lid, word in answers.items()}
             judged, bad = apply_solution.loose_fill(puzzle, fill_)
+        else:       # the answers of clues no light holds are not on a printed grid: those filed stay, and one with none is refused
+            fill_ = {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
             k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()})

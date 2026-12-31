@@ -7,6 +7,10 @@ import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import copy
+import hashlib
+import json
+import tempfile
+from pathlib import Path
 import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as archive
 import hand_answers as H
@@ -179,8 +183,6 @@ check("a light read off the print sheds its second solve",
       H.fill(seen, 1, "across", "CAT", replace=True, today="2026-11-06") is None and "looked" not in seen["solutions"])
 
 # --model: a wrong answer of a model's solve corrected from its clue stays the model's.
-import json
-from pathlib import Path
 from groups import entry_id
 solve = json.loads(Path("tools/fixtures/times-17379-model-solved.json").read_text())
 cell_words = {}
@@ -301,6 +303,37 @@ check("so do those named by their letters", not provenance.check(filed))
 filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
+# A grid filed whole through --grids where some clues hold no light, or some lights no clue.
+def through(of, lines=None):
+    """What apply_grids says of `of`, three readers alike, writing nothing."""
+    d = Path(tempfile.mkdtemp())
+    for r in "abc":
+        (d / "in" / r).mkdir(parents=True)
+        (d / "in" / r / "1.json").write_text(json.dumps({"grids": sheet()}))
+    (d / "times-1.json").write_text(json.dumps(of))
+    find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
+    try:
+        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], lines_of=lines and {"1": lines})
+    finally:
+        H.puzzle_paths.find = find
+    return got["refused"][0][1] if got["refused"] else "filed"
+
+
+days = {**copy.deepcopy(blank), "offGrid": [{"clue": {"text": "day one", "enumeration": "4"}, "solution": "IBEX"},
+                                            {"clue": {"text": "day two", "enumeration": "3"}, "solution": "EMU"}]}
+check("an answer off the grid already filed stays when the printed grid is filed (Listener 3367)", through(days) == "filed")
+days["offGrid"][1]["solution"] = "EMUS"
+check("but not one its clue counts otherwise", "2-offgrid: 'EMUS' is 4 letters, its clue counts 3" in through(days))
+del days["offGrid"][1]["solution"]
+check("nor does the print stand for one never answered", "2-offgrid: None is 0 letters" in through(days))
+spare = {**copy.deepcopy(blank), "looseClues": True, "offGrid": [{"clue": {"text": "pet"}}, {"clue": {"text": "drink"}}]}
+for e in spare["entries"]:
+    e["clue"] = {"lines": []}
+check("where every clue line has its light, the lights left over have none (Listener 3096)", through(spare, {"1-across": 1, "2-down": 2}) == "filed")
+for name, lines in (("a line with no light", {"1-across": 1}), ("a line named twice", {"1-across": 1, "2-down": 1}),
+                    ("a line the page has not", {"1-across": 1, "2-down": 2, "1-down": 3})):
+    check(f"{name} is refused", "--lines does not name" in through(spare, lines))
+
 # A barred grid has no blocks: the thick lines read off the print must be its own, every one.
 own = ["r..", "..b", "..."]
 barred = {**copy.deepcopy(blank), "bars": own, "dimensions": {"cols": 3, "rows": 3}}
@@ -316,6 +349,36 @@ check("one no reader finds a number for is known by its bars",
       lined(own, *[sheet(("CAT", "OXE", "WYA"), None, None)] * 3)[0]["1-down"] == "COW")
 check("one side more or less is another grid", "1 bars are not" in lined(["+..", "..b", "..."], *full)[2])
 check("no bars read, no answers", "no bars" in lined(None, *full)[2])
+
+# A print that leaves out a bar of the puzzle's own grid (Listener 3096): only where a row says so on two readings of the puzzle's page.
+held_table, H.MISSING_BARS = H.MISSING_BARS, Path(tempfile.mkdtemp()) / "solution_bars_missing.tsv"
+mark = hashlib.sha256("".join(f"{r}\n" for r in own).encode()).hexdigest()[:16]
+
+
+def short(bars, *rows):
+    H.MISSING_BARS.write_text("puzzle\tbar\treadings\tseen\n" + "".join("\t".join(r) + "\n" for r in rows))
+    return lined(bars, *full)
+
+
+told = ("times-1", "row 1 column 1 right", f"a.grid {mark}, b.grid {mark}", "looked at enlarged")
+lacks = ["...", "..b", "..."]
+check("a bar the print leaves out holds it", "1 bars are not" in short(lacks)[2])
+check("a row on two readings of the puzzle's page lets it be missing", (short(lacks, told)[0] or {}).get("2-down") == "TEA")
+for name, got, said in (
+        ("another puzzle's row does not", short(lacks, ("times-2", *told[1:])), "1 bars are not"),
+        ("nor one reading of the page", short(lacks, (*told[:2], f"a.grid {mark}", "x")), "wants two readings"),
+        ("nor one reading named twice", short(lacks, (*told[:2], f"a.grid {mark}, a.grid {mark}", "x")), "wants two readings"),
+        ("nor readings of other bars than the file has", short(lacks, (*told[:2], f"a.grid {mark}, b.grid {'0' * 16}", "x")), "wants two readings"),
+        ("a second bar missing still holds it", short(["...", "...", "..."], told), "1 bars are not the puzzle's: row 2 column 3 below"),
+        ("a bar the print has over is a fault whatever a row says",
+         short(["rr.", "..b", "..."], ("times-1", "row 1 column 2 right", *told[2:])), "does not: row 1 column 2 right"),
+        ("and beside a bar left out", short([".r.", "..b", "..."], told), "1 bars are not the puzzle's: row 1 column 2 right"),
+        ("a row for a bar the print has is stale", short(own, told), "does not: row 1 column 1 right")):
+    check(name, got[0] is None and said in got[2])
+H.MISSING_BARS = held_table
+filed_puzzles = [line.split("\t") for line in held_table.read_text().splitlines()[1:]]
+check("each row on file says what was seen", all(len(r) == 4 and r[3] for r in filed_puzzles))
+
 
 # A misprinted number (Listener 3492's solution is headed "4392: Crewel by Kea"): the title, the setter and the bars name it.
 crewel = {**barred, "number": 3492, "title": "Crewel", "setter": "Kea"}
