@@ -591,6 +591,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .preamble .sign-row { gap: 6px 10px; }
 .sign-row span { display: inline-flex; flex-direction: column; align-items: center; }
 .cell .letter.value.term { font-size: calc(var(--cellsize) * .36); white-space: nowrap; }
+/* A term of five characters, "−12x²", is wider than its square at the size of the rest, in the wider of the fonts. */
+.cell .letter.value.term.long { font-size: calc(var(--cellsize) * .29); }
 .cell .letter.value.term sup { font-size: .72em; line-height: 0; }
 .board .cell[data-tall] .letter.value { flex-direction: column; align-items: center; font-size: calc(var(--cellsize) * .52); }
 .board .cell.marked[style*="--figure"]:not(.walk-point) { outline: 0; }

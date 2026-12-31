@@ -4027,10 +4027,10 @@ def _ios_found(thick, thin_sides=()):
     return {"rows": ["." * 12] * 12, "sides": _s, "thin": 1.0}
 
 
-_io = __import__("ios_barred")
+_ios = __import__("ios_barred")
 _pair = (2, 3, "r")
 _stray = (7, 1, "b")
-_fit = _io.fit_rows(_ios_found({_pair, _io.mirror_of(_pair), _stray}))
+_fit = _ios.fit_rows(_ios_found({_pair, _ios.mirror_of(_pair), _stray}))
 _ug = (985, 2062, 1705, 2781)
 _wins = f.windows(_ug, None, 40, None, f.with_under((205, 589, 100), _ug, 3743))
 check("a Beelzebub's bars are mirror pairs (a bar thick on one side only is none), the clue lists decide the unsure "
@@ -4038,12 +4038,12 @@ check("a Beelzebub's bars are mirror pairs (a bar thick on one side only is none
       [True, True, [(980, 1345, 1345, 2776)], 3743, "(12) x (9)", [(1, "across", 6)]],
       [_fit[2][3] == "r" and _fit[9][7] == "r", _fit[7][1] == ".", _wins[2:], f.with_under((205, 589, 100), _ug, 3743)[2],
        f.IOS_WORDS_COUNT.sub(r"(\1)", "(12, 2 words) x (9, 2 words)").replace("(9)", "(9)"),
-       [(1, "across", 6)] if _io.wanted_of({"across": [{"tokens": [{1}], "enums": {"3,3"}}]}) == [(frozenset({1}), "across", 6)] else None])
+       [(1, "across", 6)] if _ios.wanted_of({"across": [{"tokens": [{1}], "enums": {"3,3"}}]}) == [(frozenset({1}), "across", 6)] else None])
 _ev_gray = np.full((500, 500), 255, dtype=np.uint8)
 _ev_gray[100:400, 100:400] = 0
 try:
-    _ev = [_io.evened(_ev_gray, {"lattice": ([100.4, 399.6], [100.4, 399.6])}),
-           _io.evened(_ev_gray, {"box": (100.4, 100.4, 399.6, 399.6)})]
+    _ev = [_ios.evened(_ev_gray, {"lattice": ([100.4, 399.6], [100.4, 399.6])}),
+           _ios.evened(_ev_gray, {"box": (100.4, 100.4, 399.6, 399.6)})]
     _ev_ok = [True, True]
 except TypeError:
     _ev_ok = [False, False]
@@ -4058,7 +4058,7 @@ check("an Independent on Sunday page's \"Winners of N\" notice (its number on th
       [[(315, _wb)], [(315, _wb)], [], [(316, (0, 0, 9, 9))], {}],
       [f.ios_winners(_wl), f.indy_sunday_headings(_wl, [318])[1], f.ios_winners(_wl, [330]),
        f.ios_winners([[(0, 0, 9, 9, "Winners of 316: A B")]], [318]),
-       _io.solution_reads(__import__("PIL.Image", fromlist=["Image"]).new("L", (500, 500), 255), ["." * 12] * 12)[0]])
+       _ios.solution_reads(__import__("PIL.Image", fromlist=["Image"]).new("L", (500, 500), 255), ["." * 12] * 12)[0]])
 _gk = f._PRIZE_HEADINGS_FIX["gale"]
 _mon ={"edition": "GaleTimes2009UKEnglish/2009-08-17", "scanKey": _gk[0], "filesHash": "h", "scan": {}}
 _tue = {**_mon, "edition": "GaleTimes2009UKEnglish/2009-08-18"}

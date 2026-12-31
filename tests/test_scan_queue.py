@@ -459,11 +459,11 @@ _loads, calls = q.json.loads, []
 q.json.loads = lambda s: (calls.append(s), _loads(s))[1]
 check("an unchanged file is served from cache", [{"n": 1}], q.jsonl_rows(jl))
 check("...without re-parsing", [], calls)
-with open(jl, "a") as f:
-    f.write('{"n": 2}\n{"n": 3')
+with open(jl, "a") as fh:
+    fh.write('{"n": 2}\n{"n": 3')
 check("an append is seen, a half line is not a row", [{"n": 1}, {"n": 2}], q.jsonl_rows(jl))
-with open(jl, "a") as f:
-    f.write('}\n')
+with open(jl, "a") as fh:
+    fh.write('}\n')
 check("the line completed is a row", [{"n": 1}, {"n": 2}, {"n": 3}], q.jsonl_rows(jl))
 jl.write_text('{"n": 7}\n{"n": 8}\n{"n": 9}\n')
 check("a same-size rewrite is seen", [{"n": 7}, {"n": 8}, {"n": 9}], q.jsonl_rows(jl))
@@ -475,14 +475,14 @@ jl.write_text('{"n": 4}\n{"n": 5}\n{"n": 6}\n')
 q.jsonl_rows(jl)
 calls.clear()
 q.json.loads = lambda s: (calls.append(s), _loads(s))[1]
-with open(jl, "a") as f:
-    f.write('{"n": 10}\n')
+with open(jl, "a") as fh:
+    fh.write('{"n": 10}\n')
 check("an append parses only the new line", [{"n": 4}, {"n": 5}, {"n": 6}, {"n": 10}], q.jsonl_rows(jl))
 check("...just that one", ['{"n": 10}'], calls)
-with open(jl, "r+") as f:
-    f.write('{"n": 0}')
-    f.seek(0, 2)
-    f.write('{"n": 11}\n')
+with open(jl, "r+") as fh:
+    fh.write('{"n": 0}')
+    fh.seek(0, 2)
+    fh.write('{"n": 11}\n')
 check("an in-place edit of old rows plus an append is seen whole",
       [{"n": 0}, {"n": 5}, {"n": 6}, {"n": 10}, {"n": 11}], q.jsonl_rows(jl))
 q.json.loads = _loads
@@ -507,8 +507,8 @@ os.utime(moved, ns=(st.st_atime_ns, st.st_mtime_ns))
 os.replace(moved, led)
 check("a ledger with a new inode and the same bytes is not parsed again", ({"times-1"}, 0),
       (set(q._kept(str(led))), len(parsed)))
-with open(led, "a") as f:
-    f.write('{"edition": "e2", "verdicts": [{"id": "times-2"}]}\n')
+with open(led, "a") as fh:
+    fh.write('{"edition": "e2", "verdicts": [{"id": "times-2"}]}\n')
 check("...and an append after it parses just the new line", ({"times-1", "times-2"}, 1),
       (set(q._kept(str(led))), len(parsed)))
 q.parse_line = _parse_line

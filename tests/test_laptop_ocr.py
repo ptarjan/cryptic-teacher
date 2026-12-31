@@ -442,7 +442,7 @@ except OSError:
 check("a number on the list that was not sent opens its file, which the refusal names", [str(rd / "filing" / "held" / "1026.json")], orr._WATCH[1])
 check("another series' number is not held", None, read("sundaytimes", 3026))
 orr._WATCH[:] = [None, []]
-fa_ = sys.modules["file_archive_org_puzzles"]
+import file_archive_org_puzzles as fa_
 fa_.WRONG_GRID_REACH = 7
 fa_.held_numbers = lambda series: {3026, 3030, 3040, 3047, 3060, 1026, 4026, 3500}
 fa_.filed_number = lambda d, found, hit: (3026, None, None)
@@ -519,7 +519,7 @@ check("asked: the files as they stood at its first ask that differ from the PC's
       {"rapid/a.ch.json": b"before", f"words/ab/{h}.json": b'{"words": []}'}, files)
 
 # a deferred read (every ask "spooled") and a read that raised: the caches made stay; one that opened an unsent file sends no window
-orr = sys.modules["ocr_remote"]
+import ocr_remote as orr
 real = orr.read_edition_here
 seen = {}
 

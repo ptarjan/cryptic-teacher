@@ -299,7 +299,7 @@ import { elementPaths, ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "
       else if (squaresHold()) span.innerHTML = valueHtml(c.letter);
       else if (turnedAlphabet() && c.letter) span.innerHTML = letterSign(c.letter);
       else span.textContent = c.letter;
-      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" + (holdsTerms() ? " term" : "") : "");
+      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : squaresHold() ? " value" + (holdsTerms() ? " term" + (c.letter.length > 4 ? " long" : "") : "") : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
