@@ -128,6 +128,13 @@ echo_alerted() {
   ALERT_CLAIMED="${ALERT_CLAIMED:-}$*"$'\n'
 }
 
+# The name to hand wake.sh ($1) for room $2: wake_room.py's rule, which tries
+# web.NAME for a NAME that does not resolve. Where it cannot be asked (a copy of
+# this file alone), the name as it stands.
+alert_room() {
+  WAKE_SH="$1" python3 "$(dirname "${BASH_SOURCE[0]}")/wake_room.py" --room "$2" 2>/dev/null || printf '%s\n' "$2"
+}
+
 alert() {
   echo "ALERT: $*"
   ALERT_CLAIMED="${ALERT_CLAIMED:-}$*"$'\n'
@@ -164,8 +171,8 @@ alert() {
   # only a scheduled job's), so an alert it raised reached nobody (12-26:
   # cryptic-crosswords, gone): it then goes to the room that does this work.
   local said="${ALERT_ICON:-⚠️} cryptic-teacher: $*"
-  if "$wake_sh" -c "$ALERT_CHANNEL" "$said" ||
-     "$wake_sh" -c "${ALERT_FALLBACK_CHANNEL:-cryptic-desktop}" "(for $ALERT_CHANNEL) $said"; then
+  if "$wake_sh" -c "$(alert_room "$wake_sh" "$ALERT_CHANNEL")" "$said" ||
+     "$wake_sh" -c "$(alert_room "$wake_sh" "${ALERT_FALLBACK_CHANNEL:-cryptic-desktop}")" "(for $ALERT_CHANNEL) $said"; then
     touch "$stamp" 2>/dev/null || true
   else
     echo "the alert could not be sent: wake.sh failed"
