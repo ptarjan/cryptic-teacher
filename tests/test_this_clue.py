@@ -101,13 +101,15 @@ except wordplay.WordplayError:
 CELL = ("If beheaded this room would measure very little", "CELL", "room", "C +<If beheaded> [measure very little]ELL")
 FIEND = ("If this monster were heartless he would be rather a discovery", "FIEND", "monster", "ins<were heartless>([discovery]FIND, E)")
 RIPPLING = ("Short of 50 this wave-motion is top-hole", "RIPPLING", "wave-motion", "ins<Short of>([top-hole]RIPPING, [50]L)")
-for name, clue in (("off an end", CELL), ("out of the middle", FIEND), ("a named letter", RIPPLING)):
+# the blocks are the clue's own words: a bare lost letter is none, a lost letter the clue names ("50") is one like any piece
+for name, clue, blocks in (("off an end", CELL, ["measure very little"]), ("out of the middle", FIEND, ["discovery"]),
+                           ("a named letter", RIPPLING, ["top-hole", "50"])):
     same(f"lost {name}: the proof lets the definition stand", solved(*clue), [])
     p = hint(*clue)
     same(f"lost {name}: the hint proves too", this_clue.problems(p), [])
     seen = annotation.view(p["entries"][0]["annotation"], p["entries"][0], p)
     same(f"lost {name}: the page is told", (seen.get("answerIsThis"), "deletion" in seen["type"]), (True, True))
-    same(f"lost {name}: no lost letter is a block", ["clueFragment" in b for b in seen["blocks"]], [True])
+    same(f"lost {name}: no bare lost letter is a block", [b.get("clueFragment") for b in seen["blocks"]], blocks)
 
 TEXT_C, CELL_A, ROOM, WP_C = CELL
 for name, args in (

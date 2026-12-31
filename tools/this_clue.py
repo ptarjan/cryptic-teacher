@@ -174,7 +174,9 @@ def fault(clue, defs, tree, answer):
     if len(defs or ()) != 1 or not isinstance(defs[0].get("at"), int):
         return "it has one definition, the word or words after \"this\""
     at, end = defs[0]["at"], defs[0]["at"] + len(defs[0]["text"])
-    if isinstance(tree, dict) and tree.get("op") in LOSES and not tree.get("unchecked"):
+    # A charade that writes no letter bare loses none: it only builds the answer, and is refused below.
+    if isinstance(tree, dict) and tree.get("op") in LOSES and not tree.get("unchecked") and (tree["op"] == "container" or any(
+            "op" not in p and "words" not in p for p in wordplay.parts_of(tree))):
         return _loses_fault(clue, at, end, tree, answer)
     before = THIS.search(clue[:at])
     if not before:

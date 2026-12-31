@@ -1203,8 +1203,8 @@ def view(ann, entry, puzzle=None):
         got = wordplay.evaluate(tree, alteration_from(entry) or answer)
         # An answer that loses letters (this_clue): the join that puts them back is a deletion to the reader.
         lost = this_clue.lost_parts({**ann, "wordplay": tree})
-        kept = [p for p in _parts(tree) if not any(p is q for q in lost)] if lost else []
-        read = (["deletion"] + [t for p in kept if p.get("op") for t in _types(p)] + ["charade"] * (len(kept) > 1)
+        stays = [p for p in _parts(tree) if not any(p is q for q in lost)] if lost else []
+        read = (["deletion"] + [t for p in stays if p.get("op") for t in _types(p)] + ["charade"] * (len(stays) > 1)
                 if lost else _types(tree))
         types += [t for t in dict.fromkeys(read) if t not in types]
     if ann.get("andLit"):
