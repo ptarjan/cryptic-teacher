@@ -27,15 +27,15 @@ def faults(puzzle):
     if "steps" not in puzzle:
         return []
     steps, entries = puzzle["steps"], puzzle.get("entries") or []
-    listed, ids, out, sent = steps["list"], {groups.entry_id(e) for e in entries}, [], []
+    listed, ids, out, rows = steps["list"], {groups.entry_id(e) for e in entries}, [], []
     for e in entries:
         light, text = groups.entry_id(e), (e.get("clue") or {}).get("text") or ""
         if groups.is_pointer(text):
             continue
+        rows.append(light)    # a row of the table, whether or not its clue reads
         if not (m := CLUE.fullmatch(text)) or not 1 <= int(m[1]) <= len(listed):
             out.append(f"steps: the clue of {light} is no step of the list: {text!r}")
             continue
-        sent.append(light)
         if missing := sorted({light, *(e.get("group") or ())} - {*named(listed[int(m[1]) - 1])}):
             out.append(f"steps: step {m[1]}, the clue of {light}, does not name {', '.join(missing)}")
     out += [f"steps: step {n} names {light}, no light of the grid"
@@ -45,9 +45,9 @@ def faults(puzzle):
         out.append(f"steps: marks before steps {sorted(used)}, and the footnote's {sorted(steps.get('marks', {}))}")
     out += [f"steps: a note on step {n}, which is not in the list"
             for note in steps.get("notes", ()) for n in note["steps"] if not 1 <= n <= len(listed)]
-    first = {light.split("-")[1]: light for light in reversed(sent)}
+    first = {light.split("-")[1]: light for light in reversed(rows)}
     return out + [f"steps: a ditto mark at {light}, which has no row of the table above it" for light in steps.get("ditto", ())
-                  if light not in sent or light in first.values()]
+                  if light not in rows or light in first.values()]
 
 
 def lines(steps):
