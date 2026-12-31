@@ -10,7 +10,7 @@ Run only if your task lacks its output. Its crossing map is your only
 proof of a wrong answer. With no grid yet, follow its
 fill shape instead of entry ids.
 
-A grid search runs only as `python3 tools/reconstruct_grid.py --lights … [--words …]`, or as a tool the packet names;
+A grid search runs only as `python3 tools/reconstruct_grid.py --lights … [--words …]`, or a tool the packet names;
 no search script of your own or multiprocessing.
 
 ## Output
@@ -22,7 +22,7 @@ entry, its answer and definition verbatim from the clue:
 
 (JSON, `{"1-across": {"answer": ..., "definition": ...}}`, also works.)
 
-In a misplaced-definition special the definition is the clue word defining its own
+In a misplaced-definition special the definition is the clue word defining its
 entry, wherever it stands.
 
 Where the preamble alters an answer before entry, `answer` is as entered, the grid's
@@ -56,17 +56,18 @@ end with the confidence line, no summary.
 
 The check misses two wrong answers sharing a crossing letter, and an answer
 fitting letters without wordplay: an unparsed answer is suspect. A half-parse is unparsed: each half of a double
-definition must define the answer alone; a homophone needs a second, differently spelled word.
+definition must define the answer alone; a homophone needs a second, differently spelled word;
+a clue with missing letters restored must make sense throughout.
 Before settling for a half-parse, cryptic or double definition, try other fitting words and spellings for letter wordplay.
 ## Confidence
 
-Your final message is one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
+End with one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
 
 * **CONFIDENT**: the wordplay accounts for every letter.
-* **LIKELY**: definition and crossings fit; wordplay only partly parsed.
-* **GUESS**: it fits the letters and nothing more.
+* **LIKELY**: definition and crossings fit; wordplay partly parsed.
+* **GUESS**: it fits the letters only.
 
-Never invent wordplay to promote a GUESS: your annotation states it as authoritative. If you cannot pass the check honestly, annotate nothing more, name
+Never invent wordplay to promote a GUESS: annotations are authoritative. If you cannot pass the check honestly, annotate nothing more, name
 the entries that beat you, and withdraw:
 `python3 tools/annotate_check.py <ID> --withdraw "<why>" [--grant <kind>]`: the file is restored
 and nothing ships. No git.
