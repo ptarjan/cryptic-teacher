@@ -2176,6 +2176,25 @@ def without_filed_pdfs(reads):
     return left
 
 
+def without_closed_asks(reads, asked=None):
+    """`reads` of a saved plan without the rereads "annotation asked" for whose request is open no more (_asked) and whose
+    puzzles (named in the unit's detail) are filed with a clue on every light: they were mended from elsewhere since
+    (12-31, under a plan of 12-23: 9,576 of its 10,202). All stay when no open request loaded."""
+    if not any(u.get("reason") == "annotation asked" for u in reads):
+        return reads
+    asked = asked_planned() if asked is None else asked
+    if not asked:
+        return reads
+    from fetch_puzzle import puzzle_path
+    whole = gale_mephisto_read.gale_read.held_whole
+
+    def closed(u):
+        named = re.findall(r"puzzle ([a-z]+)-(\d+):", u.get("detail") or "")
+        return u.get("reason") == "annotation asked" and u["rel"] not in asked.get(u.get("paper"), ()) \
+            and bool(named) and all(whole(puzzle_path(series, number)) for series, number in named)
+    return [u for u in reads if not closed(u)]
+
+
 def ledger_plural(paper, cache):
     """Whether any row of `paper` in its ledger has a scan that found two puzzles on one edition (fa.scans_plural)."""
     with open(fa.ledger_of(cache, paper), "rb") as f:
@@ -6044,7 +6063,7 @@ class _Poller:
                 import source_folders
                 notes.extend(source_folders.notes({k: fa.FILERS[k] for k in self.papers if k in fa.FILERS}))
             scans, reads, fetches = local_mirror.saved_plan(self.plan_file)
-            return scans, without_filed_pdfs(reads), fetches
+            return scans, without_closed_asks(without_filed_pdfs(reads)), fetches
         self.notice_refetches(notes)
         sc, rd = plan_on_disk(self.papers, self.cache, self.reread, notes)
         return sc, rd, self.plan_fetch_units(notes)

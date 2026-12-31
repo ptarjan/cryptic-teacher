@@ -65,5 +65,13 @@ kept = [{"rel": "jumbo:a.pdf", "reason": "annotation asked"}, {"rel": "jumbo:b.p
 gone = [{"rel": "jumbo:a.pdf", "reason": r} for r in (g.NEVER_READ, g.STAMP_REREAD)]
 check("a saved plan loses the pages of puzzles filed whole since", Q.without_filed_pdfs(gone + kept) == kept)
 
+g.held_whole = lambda path: "1985-06-22" if path.stem == "telegraph-18484" else None
+ask = lambda rel, pid: {"paper": "telegraph", "rel": rel, "reason": "annotation asked", "detail": f"puzzle {pid}: printedClue"}
+closed, still = ask("T/1985-06-22", "telegraph-18484"), ask("T/1985-06-25", "telegraph-18484")
+short, first = ask("T/1985-06-26", "telegraph-18487"), {"paper": "telegraph", "rel": "T/1985-06-22", "reason": "never read"}
+check("a reread whose request closed goes once its puzzle is whole", Q.without_closed_asks([closed, still, short, first],
+      {"telegraph": {"T/1985-06-25"}}) == [still, short, first])
+check("no open request loaded: none goes", Q.without_closed_asks([closed], {}) == [closed])
+
 print("again first:", "all checks passed" if not fails else f"FAILED {fails}")
 raise SystemExit(1 if fails else 0)
