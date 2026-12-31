@@ -707,11 +707,54 @@
     "countFrom": "grid"
    },
    "solution": "LIAISON",
-   "annotationWithheld": {
-    "why": "You'll see an article is in the lion: the wordplay is A (an article) and IS inside LION, but no word in the clue defines LIAISON",
-    "clue": "You'll see an article is in the lion",
-    "answer": "LIAISON",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "You'll see",
+       "at": 0,
+       "note": "tells the solver what will be found when looking inside"
+      },
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means inside, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lion",
+       "at": 28,
+       "gives": "LION",
+       "note": "the word 'lion' is used exactly as it stands"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an article",
+         "at": 11,
+         "gives": "A",
+         "note": "in grammar, 'a' is the indefinite article"
+        },
+        {
+         "words": "is",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big cat has swallowed some object.",
+     "walkthrough": "'Article' looks like an object the animal has eaten, but it is the grammatical kind. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

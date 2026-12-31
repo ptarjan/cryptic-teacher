@@ -897,11 +897,31 @@
     "countFrom": "grid"
    },
    "solution": "THERE",
-   "annotationWithheld": {
-    "why": "\"A seaside villa? The rent will be too high\" (hidden): the answer runs through 'The rent', but no word of the printed clue defines it",
-    "clue": "\"A seaside villa? The rent will be too high\" (hidden)",
-    "answer": "THERE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 46,
+       "note": "the printed label says the letters lie in order inside the quoted sentences"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A seaside villa? The rent will be too high",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that a holiday home by the coast is affordable.",
+     "walkthrough": "No word of the clue defines the answer: the quoted sentences are only a hiding place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1001,11 +1021,50 @@
     "countFrom": "grid"
    },
    "solution": "POSTERITY",
-   "annotationWithheld": {
-    "why": "It's a pity about the mixed store: PITY goes about an anagram of 'store', but every word is used in the wordplay and no word defines the answer",
-    "clue": "It's a pity about the mixed store",
-    "answer": "POSTERITY",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about the",
+       "at": 12,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's a pity",
+       "at": 0,
+       "gives": "PITY",
+       "note": "the word 'pity' is used exactly as it stands"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 22,
+         "note": "mixed means jumbled, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "store",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets the state of a shop that sells all sorts.",
+     "walkthrough": "'About' reads as concerning, but it means surrounding. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

@@ -165,11 +165,44 @@
     "countFrom": "grid"
    },
    "solution": "EGRET",
-   "annotationWithheld": {
-    "why": "Detergents show this up (5): the answer is hidden backwards in 'Detergents' ('up' in a down clue), but only 'this' stands for the bird and no word of the clue defines it",
-    "clue": "Detergents show this up",
-    "answer": "EGRET",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 21,
+       "note": "in a down clue, up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "show this",
+         "at": 11,
+         "note": "what is wanted can be seen in the word itself, as a run of neighbouring letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Detergents",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Washing powders make some stain or flaw more obvious.",
+     "walkthrough": "'Show up' reads as one phrase, to reveal; split it, and 'up' gives the direction of reading. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1108,11 +1141,41 @@
     "countFrom": "grid"
    },
    "solution": "DETER",
-   "annotationWithheld": {
-    "why": "This rent makes you think twice (5): the answer plus 'rent' is DETERRENT, which 'makes you think twice' defines; those words would have to be both that wordplay and the definition, so no word is left to define the answer",
-    "clue": "This rent makes you think twice",
-    "answer": "DETER",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the answer, which is only the front part of a longer word, so the rest comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "makes you think twice",
+       "at": 10,
+       "gives": "DETERRENT",
+       "note": "a deterrent is something that makes you hesitate before acting"
+      },
+      {
+       "words": "rent",
+       "at": 5,
+       "gives": "RENT",
+       "note": "the word 'rent' is used exactly as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The price of a flat gives a would-be tenant pause.",
+     "walkthrough": "'This rent' looks like a landlord's charge, but it means the answer followed by the letters of 'rent'. Only the longer word is described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rent"
+    }
    }
   },
   {
@@ -1453,11 +1516,40 @@
     ]
    },
    "solution": "TATA",
-   "annotationWithheld": {
-    "why": "It takes a musical fellow to make a can this (2-2): the answer added to 'can' makes CANTATA, a musical work, but no word of the clue defines the answer itself, a farewell",
-    "clue": "It takes a musical fellow to make a can this",
-    "answer": "TATA",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 40,
+       "note": "this stands for the answer, which is only the back part of a longer word, so the rest comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It takes a musical fellow to make",
+       "at": 0,
+       "gives": "CANTATA",
+       "note": "a cantata is a sung work, so a composer is needed to make one"
+      },
+      {
+       "words": "a can",
+       "at": 34,
+       "gives": "CAN",
+       "note": "the word 'can' is used exactly as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only somebody with an ear for music could manufacture this tin.",
+     "walkthrough": "The 'can' looks like a tin, but its letters start the name of a sung work and the answer finishes it. No word defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
