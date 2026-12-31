@@ -23,6 +23,13 @@
    "words": "SIX answers — of the same type — are clued in coded form by single words"
   }
  ],
+ "messages": [
+  {
+   "text": "LAGOS BRUNANBURGH MALDON LEPANTO SARATOGA QUIBERON BAY",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 14,
   "rows": 14
@@ -52,8 +59,59 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "54 entries, 132 crossings, 0 conflicts",
+  "reopened": {
+   "46-across": "NILE"
+  },
+  "looked": {
+   "25-across": {
+    "answer": "RINGLET",
+    "sure": 80,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "NASEBY",
+    "sure": 93,
+    "flag": false
+   },
+   "46-across": {
+    "answer": "NILE",
+    "sure": 70,
+    "flag": true
+   },
+   "50-across": {
+    "answer": "ROSES",
+    "sure": 88,
+    "flag": false
+   },
+   "51-across": {
+    "answer": "OUDENARDE",
+    "sure": 96,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "PAVIA",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FLODDEN",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "TYNE",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +124,79 @@
    "clue": {
     "text": "They regulate food lovers, craving endless sauce in fresh pasta",
     "enumeration": "9"
+   },
+   "solution": "APPESTATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They regulate food lovers, craving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 49,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 52,
+         "note": "fresh can mean new or different, so the letters take a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pasta",
+         "at": 58
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 35,
+         "note": "endless means lacking the end, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sauce",
+         "at": 43,
+         "gives": "PESTO",
+         "note": "pesto is an Italian basil sauce"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Greedy diners long for an unlimited helping of sauce on newly made pasta.",
+     "walkthrough": "The superfluous word is 'lovers': without it the opening words describe a control on hunger, 'They regulate food craving'.",
+     "definitionFit": "An appestat is the region of the brain thought to control how hungry a person feels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    },
+    "removedWord": "lovers",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 19
+    }
    }
   },
   {
@@ -79,6 +210,64 @@
    "clue": {
     "text": "Police haven't left us anything in public revenues",
     "enumeration": "5"
+   },
+   "solution": "FISCS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "public revenues",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "haven't",
+       "at": 7,
+       "note": "to say people haven't something is to say they are without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Police",
+       "at": 0,
+       "gives": "FISCALS",
+       "note": "a fiscal was formerly, in some countries, an officer of the law with police duties"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "us",
+         "at": 20,
+         "gives": "A",
+         "note": "us, read as US, is America, abbreviated to A"
+        },
+        {
+         "words": "left",
+         "at": 15,
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers have spent the entire state budget and nobody else gets a penny.",
+     "walkthrough": "The superfluous word is 'anything'. The pronoun 'us' has to be read as the country, US.",
+     "definitionFit": "A fisc is a state treasury, or the money that a state collects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "us"
+    },
+    "removedWord": "anything",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 23
+    }
    }
   },
   {
@@ -92,6 +281,55 @@
    "clue": {
     "text": "Virus gaining transmitters? Nurses get in a state",
     "enumeration": "8"
+   },
+   "solution": "CARRIERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virus gaining transmitters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "get in",
+       "at": 35,
+       "note": "to get in is to go inside, so one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nurses",
+       "at": 28,
+       "gives": "CARERS",
+       "note": "nurses look after people, as carers do"
+      },
+      {
+       "words": "a state",
+       "at": 42,
+       "gives": "RI",
+       "note": "RI is the abbreviation for Rhode Island, an American state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hospital staff panic because an infection is acquiring new ways to spread.",
+     "walkthrough": "The superfluous word is 'gaining'. 'Get in a state' looks like getting upset, but the state is an American one.",
+     "definitionFit": "People who can pass on an infection without necessarily being ill themselves are said to be this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "state"
+    },
+    "removedWord": "gaining",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 6
+    }
    }
   },
   {
@@ -105,6 +343,55 @@
    "clue": {
     "text": "I'll suspend watch; scare's over about bomber",
     "enumeration": "6"
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll suspend watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 33,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "scare's",
+       "at": 20,
+       "gives": "ALERT",
+       "note": "a scare is an alarm, or alert"
+      },
+      {
+       "words": "bomber",
+       "at": 39,
+       "gives": "B",
+       "note": "B is the designation for American bomber aircraft, as in B-52"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lookout promises to stand down now that the fear of an air raid has passed.",
+     "walkthrough": "The superfluous word is 'over'. 'Suspend' means hang and 'watch' is a timepiece, not a guard duty.",
+     "definitionFit": "This is a chain, named after Queen Victoria's husband, from which a pocket timepiece hangs across a waistcoat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suspend"
+    },
+    "removedWord": "over",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 28
+    }
    }
   },
   {
@@ -118,6 +405,74 @@
    "clue": {
     "text": "With squally prospects, St Andrews' leader struggled around",
     "enumeration": "7"
+   },
+   "solution": "VISTAED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With squally prospects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 53,
+       "note": "around means on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "struggled",
+       "at": 43,
+       "gives": "VIED",
+       "note": "vied means competed, or struggled with rivals"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "St",
+         "at": 24,
+         "gives": "ST"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 36,
+           "note": "a leader is the one in front, so only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Andrews'",
+           "at": 27
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The man in front at a Scottish golf course battles on under a stormy forecast.",
+     "walkthrough": "The superfluous word is 'squally'. 'Prospects' are then views rather than weather forecasts.",
+     "definitionFit": "A vista is a long view, so a place provided with views can be so described."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prospects"
+    },
+    "removedWord": "squally",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 5
+    }
    }
   },
   {
@@ -131,6 +486,48 @@
    "clue": {
     "text": "Secret police mount barrier in retreat",
     "enumeration": "4"
+   },
+   "solution": "OGPU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret police",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retreat",
+       "at": 28,
+       "note": "a retreat is a movement backwards, so the letters are read from the far end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mount",
+       "at": 14,
+       "gives": "UPGO",
+       "note": "to mount is to go up, written here with the adverb first, as 'up go'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "State agents throw up a roadblock while falling back.",
+     "walkthrough": "The superfluous word is 'barrier', although it looks a natural object for 'mount'.",
+     "definitionFit": "This was the name of the Soviet security service between 1923 and 1934, before the NKVD."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    },
+    "removedWord": "barrier",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 20
+    }
    }
   },
   {
@@ -144,6 +541,53 @@
    "clue": {
     "text": "Vessel that is racing round island",
     "enumeration": "4"
+   },
+   "solution": "DISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 22,
+       "note": "round means on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that is",
+       "at": 7,
+       "gives": "DH",
+       "note": "DH is the abbreviation for the German das heisst, that is"
+      },
+      {
+       "words": "island",
+       "at": 28,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yacht speeds along the coast in a circular race.",
+     "walkthrough": "The superfluous word is 'racing'. 'That is' is not i.e. here but its German equivalent, which dictionaries list.",
+     "definitionFit": "A bowl or plate for food is a vessel in the sense of a container."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vessel"
+    },
+    "removedWord": "racing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 15
+    }
    }
   },
   {
@@ -157,6 +601,66 @@
    "clue": {
     "text": "Unilateralists followed church in rejecting weapon",
     "enumeration": "6"
+   },
+   "solution": "TRACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "followed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rejecting",
+         "at": 34,
+         "note": "to reject is to throw back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weapon",
+         "at": 44,
+         "gives": "DART",
+         "note": "a dart is a small pointed missile"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 24,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anti-nuclear campaigners take their lead from the clergy and renounce the bomb.",
+     "walkthrough": "The superfluous word is 'Unilateralists', people who want their own country to disarm alone. That leaves 'followed' as the definition.",
+     "definitionFit": "To follow a trail or a line is to track it along its course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejecting"
+    },
+    "removedWord": "Unilateralists",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 0
+    }
    }
   },
   {
@@ -170,6 +674,55 @@
    "clue": {
     "text": "One's negotiating in what's between KO and draw",
     "enumeration": "4"
+   },
+   "solution": "LIMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "draw",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's between KO",
+       "at": 21,
+       "gives": "LMN",
+       "note": "L, M and N are the letters of the alphabet lying between K and O"
+      },
+      {
+       "words": "One's",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer's agent haggles over a result somewhere short of a knockout.",
+     "walkthrough": "The superfluous word is 'negotiating'. KO is not a knockout but two letters of the alphabet with a gap to fill.",
+     "definitionFit": "This is an old or literary verb for making a picture, especially by outlining."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "KO"
+    },
+    "removedWord": "negotiating",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 6
+    }
    }
   },
   {
@@ -183,6 +736,46 @@
    "clue": {
     "text": "Avoid burning as it will blow up",
     "enumeration": "4"
+   },
+   "solution": "SATI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "burning",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "will blow up",
+       "at": 20,
+       "note": "something that blows up is scattered in pieces, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as it",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A safety notice warns against setting fire to something explosive.",
+     "walkthrough": "The superfluous word is 'Avoid', leaving 'burning' as the definition.",
+     "definitionFit": "This is a spelling of suttee, the former Hindu custom of a widow being cremated on her husband's pyre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "burning"
+    },
+    "removedWord": "Avoid",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 0
+    }
    }
   },
   {
@@ -196,6 +789,64 @@
    "clue": {
     "text": "Time reaches about 1,000 nanoseconds in moments",
     "enumeration": "6"
+   },
+   "solution": "TWINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "moments",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Time",
+       "at": 0,
+       "gives": "T"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 13,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reaches",
+         "at": 5,
+         "gives": "WINS",
+         "note": "to win a place, such as a summit, is to reach it"
+        },
+        {
+         "words": "1,000",
+         "at": 19,
+         "gives": "K",
+         "note": "K is the abbreviation for a thousand, as in a salary of 50K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stopwatch counts up a tiny interval almost at once.",
+     "walkthrough": "The superfluous word is 'nanoseconds'. 'About' looks like 'roughly' beside a number.",
+     "definitionFit": "A twinkling is an instant, and this shorter noun has the same sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "removedWord": "nanoseconds",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 25
+    }
    }
   },
   {
@@ -209,6 +860,86 @@
    "clue": {
     "text": "Eastern liner fails in record bid, rounding Cape",
     "enumeration": "8"
+   },
+   "solution": "PELERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rounding",
+         "at": 35,
+         "note": "rounding here means turning about, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "record",
+         "at": 23,
+         "gives": "EP",
+         "note": "an EP is an extended-play record"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Eastern",
+         "at": 0,
+         "gives": "E"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "fails",
+           "at": 14,
+           "note": "something that fails breaks down, so the letters fall into a different order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "liner",
+           "at": 8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship from the Orient misses the fastest time past the tip of Africa.",
+     "walkthrough": "The superfluous word is 'bid'. The cape is clothing rather than a headland, which 'rounding' and 'liner' disguise.",
+     "definitionFit": "This is a woman's cloak with long pointed ends at the front."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cape"
+    },
+    "removedWord": "bid",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 30
+    }
    }
   },
   {
@@ -222,6 +953,38 @@
    "clue": {
     "text": "It usually moves from one end of curtain-rod to the other",
     "enumeration": "7"
+   },
+   "solution": "RINGLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It usually moves from one end of curtain-rod to the other",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It usually moves from one end of curtain-rod to the other",
+       "at": 0,
+       "note": "drapes hang from small hoops that slide along a pole as they are drawn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The superfluous word is 'usually'. Think of what is attached to the drapes rather than the drapes themselves.",
+     "definitionFit": "A small ring threaded on the pole slides along it when the drapes are opened or closed."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "removedWord": "usually",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 3
+    }
    }
   },
   {
@@ -238,6 +1001,50 @@
     "asPrinted": [
      "rarae"
     ]
+   },
+   "solution": "VANESSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fliers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrong sort of",
+       "at": 17,
+       "note": "to sort is to arrange, so a wrong sort puts the letters in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ans",
+       "at": 0
+      },
+      {
+       "words": "aves",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiz answer about rare birds turns out to name the wrong creatures.",
+     "walkthrough": "The superfluous word is 'rarae', from the Latin for rare birds. The fliers wanted are insects.",
+     "definitionFit": "This is a genus of butterflies that includes the red admiral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fliers"
+    },
+    "removedWord": "rarae",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 5
+    }
    }
   },
   {
@@ -251,6 +1058,68 @@
    "clue": {
     "text": "Keep time in gigue played really briskly",
     "enumeration": "7"
+   },
+   "solution": "ALERTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "briskly",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Keep",
+       "at": 0,
+       "note": "to keep something is to hold it, so one piece is held by another"
+      },
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "played",
+         "at": 19,
+         "note": "played suggests being toyed with, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "really",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "time",
+       "at": 5,
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dancers are told to stay with the beat of a very fast jig.",
+     "walkthrough": "The superfluous word is 'gigue', a lively baroque dance.",
+     "definitionFit": "Doing something in a lively, wide-awake way is doing it at a smart pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    },
+    "removedWord": "gigue",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 13
+    }
    }
   },
   {
@@ -264,6 +1133,55 @@
    "clue": {
     "text": "He imagines goddess in killing time",
     "enumeration": "7"
+   },
+   "solution": "IDEATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imagines",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "killing time",
+       "at": 23,
+       "gives": "IDES",
+       "note": "Julius Caesar was assassinated on the Ides of March"
+      },
+      {
+       "words": "goddess",
+       "at": 12,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and rash folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bored man daydreams about a divine beauty.",
+     "walkthrough": "The superfluous word is 'He'. 'Killing time' is not idling but the date of a famous murder.",
+     "definitionFit": "To form a notion in the mind is to picture or conceive it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "killing"
+    },
+    "removedWord": "He",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 0
+    }
    }
   },
   {
@@ -277,6 +1195,61 @@
    "clue": {
     "text": "Sunflower, with middle missing, is hopeless in flowery decorations",
     "enumeration": "8"
+   },
+   "solution": "FLEURONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flowery decorations",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is hopeless",
+       "at": 32,
+       "note": "someone who is hopeless makes a mess of things, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 23,
+         "note": "missing means absent, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sunflower",
+         "at": 0
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom that has lost its centre is no use in a floral display.",
+     "walkthrough": "The superfluous word is 'middle'. The clue seems to ask for the central letter to go, but it is the small word 'with' that says what is absent.",
+     "definitionFit": "These are ornaments shaped like blooms, used in printing, on coins or on pastry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    },
+    "removedWord": "middle",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "M",
+     "at": 16
+    }
    }
   },
   {
@@ -290,6 +1263,27 @@
    "clue": {
     "text": "APED",
     "enumeration": "6"
+   },
+   "solution": "NASEBY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "APED",
+       "at": 0,
+       "note": "a code word for a year: with A as 1, P as 47, E as 7 and D as 5, the letters multiply to 1645"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A is 1 and B onwards are the primes in order, so the code word's letters multiply together: 1 × 47 × 7 × 5 = 1645.",
+     "definitionFit": "Cromwell's New Model Army defeated Charles I at this Northamptonshire battle in 1645, the year that the code word gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -303,6 +1297,61 @@
    "clue": {
     "text": "Tesco almost wrecked Asda? Put Inspectors in!",
     "enumeration": "4"
+   },
+   "solution": "TECS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put Inspectors in",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 13,
+       "note": "something wrecked is smashed up, so the letters are broken out of their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 6,
+         "note": "almost means not quite all, so the final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tesco",
+         "at": 0
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One supermarket has nearly ruined its rival, so the authorities should investigate.",
+     "walkthrough": "The superfluous word is 'Asda', a British supermarket like Tesco. 'Put ... in' simply tells the solver what to enter.",
+     "definitionFit": "Inspectors are police detectives, and this is the slang short form for detectives that the solver is told to enter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Inspectors"
+    },
+    "removedWord": "Asda",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 21
+    }
    }
   },
   {
@@ -316,6 +1365,52 @@
    "clue": {
     "text": "Grey? Not I: lively and fat",
     "enumeration": "4"
+   },
+   "solution": "LARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fat",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 6,
+       "note": "not rules something out, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Grey",
+       "at": 0,
+       "gives": "LIARD",
+       "note": "liard is an old word for grey, used of horses"
+      },
+      {
+       "words": "I",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone denies being dull, claiming to be plump and full of fun.",
+     "walkthrough": "The superfluous word is 'lively'. Liard is an archaic colour word, a favourite with setters of barred puzzles.",
+     "definitionFit": "This is pig grease, rendered for use in cooking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fat"
+    },
+    "removedWord": "lively",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 13
+    }
    }
   },
   {
@@ -329,6 +1424,65 @@
    "clue": {
     "text": "Rock duo see No. 1 in time",
     "enumeration": "6"
+   },
+   "solution": "DACITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 22,
+       "gives": "DATE",
+       "note": "a date is a particular time"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "see",
+         "at": 9,
+         "gives": "C",
+         "note": "the letter C is pronounced 'see'"
+        },
+        {
+         "words": "No. 1",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of musicians live to enjoy a chart-topping hit.",
+     "walkthrough": "The superfluous word is 'duo'. Without it 'Rock' is geology rather than music.",
+     "definitionFit": "This is a fine-grained volcanic stone, named after the Roman province of Dacia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rock"
+    },
+    "removedWord": "duo",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 5
+    }
    }
   },
   {
@@ -342,6 +1496,46 @@
    "clue": {
     "text": "Sizzling orange: sole ingredient of drink",
     "enumeration": "4"
+   },
+   "solution": "SLOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ingredient of drink",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sizzling",
+       "at": 0,
+       "note": "sizzling suggests jumping about in a hot pan, so the letters are agitated"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sole",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fizzy cocktail turns out to contain nothing but citrus fruit.",
+     "walkthrough": "The superfluous word is 'orange'; a different fruit flavours the drink.",
+     "definitionFit": "This small sour fruit of the blackthorn is steeped in gin to flavour it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sole"
+    },
+    "removedWord": "orange",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 9
+    }
    }
   },
   {
@@ -368,6 +1562,53 @@
    "clue": {
     "text": "Computer network involving Information Technology: where the future is free from slavery?",
     "enumeration": "7"
+   },
+   "solution": "BRITAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where the future is free from slavery",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 17,
+       "note": "to involve can mean to wrap up, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "network",
+       "at": 9,
+       "gives": "BRAIN",
+       "note": "the brain is a network of nerve cells"
+      },
+      {
+       "words": "Information Technology",
+       "at": 27,
+       "gives": "IT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machines linked together promise a world without drudgery.",
+     "walkthrough": "The superfluous word is 'Computer', so the network is a living one. The definition alludes to the patriotic song 'Rule, Britannia!'.",
+     "definitionFit": "The song 'Rule, Britannia!' promises that the people of this country 'never will be slaves'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "network"
+    },
+    "removedWord": "network",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 9
+    }
    }
   },
   {
@@ -381,6 +1622,57 @@
    "clue": {
     "text": "Accept new landlord's rent liability after a time",
     "enumeration": "6"
+   },
+   "solution": "ATTORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accept new landlord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 37,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 43
+      },
+      {
+       "words": "time",
+       "at": 45,
+       "gives": "T"
+      },
+      {
+       "words": "rent",
+       "at": 22,
+       "gives": "TORN",
+       "note": "rent, from the verb rend, means torn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant eventually agrees to pay the latest owner of the house.",
+     "walkthrough": "The superfluous word is 'liability'. 'Rent' looks like money because of the landlord, but it is a past participle.",
+     "definitionFit": "In law, this is what a tenant does by acknowledging the person who has taken over the property."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rent"
+    },
+    "removedWord": "liability",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 27
+    }
    }
   },
   {
@@ -394,6 +1686,51 @@
    "clue": {
     "text": "Employ carnations to spice English romance",
     "enumeration": "8"
+   },
+   "solution": "PICOTEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "carnations",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "romance",
+       "at": 35,
+       "note": "to romance is to embellish the truth fancifully, so the letters are treated freely"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to spice",
+       "at": 18
+      },
+      {
+       "words": "English",
+       "at": 27,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bunch of flowers might liven up a British love affair.",
+     "walkthrough": "The superfluous word is 'Employ'. 'Romance' looks like a noun but works as a verb.",
+     "definitionFit": "These are garden flowers of the pink family, pale with petals edged in a darker colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "romance"
+    },
+    "removedWord": "Employ",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 0
+    }
    }
   },
   {
@@ -407,6 +1744,40 @@
    "clue": {
     "text": "One way or another, these can contribute to paint sprays",
     "enumeration": "5"
+   },
+   "solution": "ROSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way or another, these can contribute to paint sprays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One way or another, these can contribute to paint sprays",
+       "at": 0,
+       "note": "a spray may be a bunch of flowers or a shower of water, and the same plural noun belongs to both"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The superfluous word is 'paint'. 'One way or another' hints that 'sprays' has two meanings, one for the florist and one for the gardener.",
+     "definitionFit": "Garden blooms go into floral sprays, and perforated nozzles on watering cans produce sprays of water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sprays"
+    },
+    "removedWord": "paint",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "P",
+     "at": 44
+    }
    }
   },
   {
@@ -420,6 +1791,27 @@
    "clue": {
     "text": "BABES",
     "enumeration": "9"
+   },
+   "solution": "OUDENARDE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "BABES",
+       "at": 0,
+       "note": "a code word for a year: with B as 2, A as 1, E as 7 and S as 61, the letters multiply to 1708"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A is 1 and B onwards are the primes in order, so the code word's letters multiply together: 2 × 1 × 2 × 7 × 61 = 1708.",
+     "definitionFit": "Marlborough and Prince Eugene beat the French at this battle in Flanders in 1708, the year that the code word gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -433,6 +1825,64 @@
    "clue": {
     "text": "Detective force in America is against drugs",
     "enumeration": "5"
+   },
+   "solution": "ACIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drugs",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "America",
+         "at": 19,
+         "gives": "A"
+        },
+        {
+         "words": "is",
+         "at": 27,
+         "gives": "S",
+         "note": "is shortens to 'S, as in 'he's'"
+        }
+       ]
+      },
+      {
+       "words": "Detective force",
+       "at": 0,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of the British police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American police squad cracks down on narcotics.",
+     "walkthrough": "The superfluous word is 'against'. The American setting suggests the FBI, but the detectives are British.",
+     "definitionFit": "Tabs of LSD are commonly known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    },
+    "removedWord": "against",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 30
+    }
    }
   },
   {
@@ -446,6 +1896,27 @@
    "clue": {
     "text": "ADDS",
     "enumeration": "5"
+   },
+   "solution": "PAVIA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "ADDS",
+       "at": 0,
+       "note": "a code word for a year: with A as 1, D as 5 and S as 61, the letters multiply to 1525"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A is 1 and B onwards are the primes in order, so the code word's letters multiply together: 1 × 5 × 5 × 61 = 1525.",
+     "definitionFit": "Francis I of France was defeated and captured at this battle in Lombardy in 1525, the year that the code word gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -459,6 +1930,54 @@
    "clue": {
     "text": "Unspoilt novice gets bard's accolade without money",
     "enumeration": "8"
+   },
+   "solution": "PRISTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unspoilt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 37,
+       "note": "without can mean outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bard's accolade",
+       "at": 21,
+       "gives": "PRISE",
+       "note": "prise is an old spelling of prize, the kind of form found in Shakespeare"
+      },
+      {
+       "words": "money",
+       "at": 45,
+       "gives": "TIN",
+       "note": "tin is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest young poet wins an honour that brings no cash.",
+     "walkthrough": "The superfluous word is 'novice'. 'Bard's' signals an old spelling of the kind Shakespeare used.",
+     "definitionFit": "Something in its original condition, fresh and clean, has not been damaged or marked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    },
+    "removedWord": "novice",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 9
+    }
    }
   },
   {
@@ -472,6 +1991,77 @@
    "clue": {
     "text": "Tchaikovsky's Nutcracker? It absorbs one time after time",
     "enumeration": "5"
+   },
+   "solution": "SITTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nutcracker",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbs",
+       "at": 29,
+       "note": "to absorb is to take in, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It",
+       "at": 26,
+       "gives": "SA",
+       "note": "'it' is sex appeal, abbreviated to SA"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 46,
+         "note": "after says that one piece comes later than another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 37,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "time",
+         "at": 41,
+         "gives": "T"
+        },
+        {
+         "words": "time",
+         "at": 52,
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ballet lover is captivated by the same work again and again.",
+     "walkthrough": "The superfluous word is 'Tchaikovsky's', so the nutcracker has nothing to do with ballet: it is a bird.",
+     "definitionFit": "This is the genus of the nuthatch, a small bird that wedges nuts in bark and breaks them open."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nutcracker"
+    },
+    "removedWord": "Tchaikovsky's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 0
+    }
    }
   },
   {
@@ -484,6 +2074,54 @@
    "length": 7,
    "clue": {
     "text": "Elicit attention in plant: operative's smelling of drink (7, two words)"
+   },
+   "solution": "TEAROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant: operative's smelling of drink",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Elicit",
+       "at": 0,
+       "gives": "TOSE",
+       "note": "tose, also spelt toze, is an old verb meaning to tease out"
+      },
+      {
+       "words": "attention",
+       "at": 7,
+       "gives": "EAR",
+       "note": "to have someone's ear is to have their attention"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A factory worker is noticed because of the alcohol on their breath.",
+     "walkthrough": "The superfluous word is 'operative's'. The plant is then a growing one, and its drink is not alcoholic.",
+     "definitionFit": "This is a garden bloom whose scent is said to resemble that of a popular hot drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plant"
+    },
+    "removedWord": "operative's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 27
+    }
    }
   },
   {
@@ -497,6 +2135,66 @@
    "clue": {
     "text": "Lawyer taking time signing up counsel",
     "enumeration": "5"
+   },
+   "solution": "AREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "counsel",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 27,
+       "note": "in a down entry, up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "taking",
+         "at": 7,
+         "note": "taking means acquiring, so one piece gains another beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lawyer",
+         "at": 0,
+         "gives": "DA",
+         "note": "a DA is a district attorney, an American prosecutor"
+        },
+        {
+         "words": "time",
+         "at": 14,
+         "gives": "ERA",
+         "note": "an era is a long period of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solicitor spends a while hiring a barrister.",
+     "walkthrough": "The superfluous word is 'signing'. 'Counsel' is advice here, not a barrister.",
+     "definitionFit": "This is an archaic word for advice, found in Spenser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counsel"
+    },
+    "removedWord": "signing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 19
+    }
    }
   },
   {
@@ -510,6 +2208,67 @@
    "clue": {
     "text": "Pipe-layers at sea wail — angler's upset about amount of noise",
     "enumeration": "7"
+   },
+   "solution": "SABELLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipe-layers at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 41,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 35,
+         "note": "upset means overturned, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wail",
+         "at": 19,
+         "gives": "ALAS",
+         "note": "alas is a cry of grief"
+        }
+       ]
+      },
+      {
+       "words": "amount of noise",
+       "at": 47,
+       "gives": "BEL",
+       "note": "a bel is a unit of sound level, ten decibels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers on an offshore pipeline cry out, and a nearby fisherman hates the din.",
+     "walkthrough": "The superfluous word is 'angler's'. The pipe-layers are not engineers but creatures that make their own tubes.",
+     "definitionFit": "This is a genus of marine worms that live in tubes they build from mud and sand."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pipe-layers"
+    },
+    "removedWord": "angler's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 26
+    }
    }
   },
   {
@@ -523,6 +2282,27 @@
    "clue": {
     "text": "HAY",
     "enumeration": "7"
+   },
+   "solution": "FLODDEN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "HAY",
+       "at": 0,
+       "note": "a code word for a year: with H as 17, A as 1 and Y as 89, the letters multiply to 1513"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A is 1 and B onwards are the primes in order, so the code word's letters multiply together: 17 × 1 × 89 = 1513.",
+     "definitionFit": "James IV of Scotland was killed fighting the English at this battle in 1513, the year that the code word gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -536,6 +2316,69 @@
    "clue": {
     "text": "Early photo? I found reward in turning up copies",
     "enumeration": "5"
+   },
+   "solution": "SEPIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early photo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found",
+       "at": 15,
+       "note": "found means located, which says that one piece sits in another"
+      },
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 31,
+         "note": "in a down entry, turning up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "copies",
+         "at": 42,
+         "gives": "APES",
+         "note": "to ape someone is to copy them"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector is paid for discovering duplicates of a Victorian snapshot.",
+     "walkthrough": "The superfluous word is 'reward'. 'Turning up' suggests things being discovered, but it gives a direction.",
+     "definitionFit": "Old photographs are typically brownish, and one printed in that tint goes by the colour's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copies"
+    },
+    "removedWord": "reward",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 21
+    }
    }
   },
   {
@@ -549,6 +2392,83 @@
    "clue": {
     "text": "Stag's source of tears, appearing with drink in church before start of nuptials",
     "enumeration": "6"
+   },
+   "solution": "CRUMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stag's source of tears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 55,
+       "note": "before says that one piece comes earlier than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 45,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "church",
+         "at": 48,
+         "gives": "CE",
+         "note": "CE is the abbreviation for Church of England"
+        },
+        {
+         "words": "drink",
+         "at": 39,
+         "gives": "RUM",
+         "note": "rum is an alcoholic drink"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 62,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nuptials",
+         "at": 71
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weeping bachelor turns up at his wedding with a bottle.",
+     "walkthrough": "The superfluous word is 'appearing'. The wedding suggests a man on his stag night, but the stag is a deer.",
+     "definitionFit": "This is the pit below a deer's eye that secretes a waxy fluid, traditionally called tears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stag's"
+    },
+    "removedWord": "appearing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 24
+    }
    }
   },
   {
@@ -561,6 +2481,69 @@
    "length": 9,
    "clue": {
     "text": "Relax more! Try Turkish sand and sea, travelling right away (9, two words)"
+   },
+   "solution": "STANDEASY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relax more!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "travelling",
+       "at": 38,
+       "note": "travelling means moving around, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away",
+         "at": 55,
+         "note": "away means gone, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Try",
+         "at": 12
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "sand",
+       "at": 24
+      },
+      {
+       "words": "sea",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brochure urges stressed readers to leave at once for a beach in Turkey.",
+     "walkthrough": "The superfluous word is 'Turkish'. The exclamation mark hints that the definition is an order, a military one.",
+     "definitionFit": "This drill command allows soldiers already at ease to relax further."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "right"
+    },
+    "removedWord": "Turkish",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 16
+    }
    }
   },
   {
@@ -574,6 +2557,54 @@
    "clue": {
     "text": "Ignorant take part in spreading offensive rumours",
     "enumeration": "6"
+   },
+   "solution": "INGRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ignorant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "take part in",
+       "at": 9,
+       "note": "taking part in something is being a portion of it, so a portion of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spreading offensive rumours",
+       "at": 22,
+       "gives": "SPREADINGRUMOURS",
+       "note": "with the superfluous middle word struck out, the text to search is the two words 'spreading' and 'rumours' run together"
+      },
+      {
+       "gives": "SPREAD"
+      },
+      {
+       "gives": "OURS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foolish people help to pass on nasty gossip.",
+     "walkthrough": "The superfluous word is 'offensive', and it has to be struck out before the run of letters appears.",
+     "definitionFit": "This is a dialect word for lacking knowledge, a variant of ingram."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    },
+    "removedWord": "offensive",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 32
+    }
    }
   },
   {
@@ -587,6 +2618,46 @@
    "clue": {
     "text": "In India, Mrs Gandhi vied for reconciliation",
     "enumeration": "4"
+   },
+   "solution": "DEVI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In India, Mrs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for reconciliation",
+       "at": 26,
+       "note": "reconciliation is bringing things back into agreement, so the letters are to be readjusted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vied",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian prime minister strove to make peace.",
+     "walkthrough": "The superfluous word is 'Gandhi', leaving 'In India, Mrs' as the definition.",
+     "definitionFit": "This is a courtesy title placed after a married Hindu woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mrs"
+    },
+    "removedWord": "Gandhi",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 14
+    }
    }
   },
   {
@@ -600,6 +2671,54 @@
    "clue": {
     "text": "Classical quartet of singers ring note, arousing the emotions",
     "enumeration": "6"
+   },
+   "solution": "BREAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the emotions",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "ring",
+       "at": 29,
+       "note": "to ring something is to encircle it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Classical quartet of singers",
+       "at": 0,
+       "gives": "BAST",
+       "note": "bass, alto, soprano and tenor are the four voices of classical part-singing, one initial from each"
+      },
+      {
+       "words": "note",
+       "at": 34,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Four vocalists strike a chord that stirs the audience.",
+     "walkthrough": "The superfluous word is 'arousing'. 'Ring' looks like a sound because of the singers, but it is a circle.",
+     "definitionFit": "This part of the body has long been treated as the seat of feelings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    },
+    "removedWord": "arousing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 40
+    }
    }
   },
   {
@@ -613,6 +2732,28 @@
    "clue": {
     "text": "IDI",
     "enumeration": "9"
+   },
+   "solution": "TRAFALGAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "rebus",
+     "reading": "I times D times I",
+     "parts": [
+      {
+       "words": "IDI",
+       "at": 0,
+       "note": "a code word for a year: with I as 19 and D as 5, the letters multiply to 1805"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A is 1 and B onwards are the primes in order, so the code word's letters multiply together: 19 × 5 × 19 = 1805.",
+     "definitionFit": "Nelson died winning this sea battle off Spain in 1805, the year that the code word gives."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -626,6 +2767,35 @@
    "clue": {
     "text": "River quay to be lost in Scotland?",
     "enumeration": "4"
+   },
+   "solution": "TYNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "the one that flows through Newcastle in north-east England"
+     },
+     {
+      "text": "to be lost in Scotland",
+      "at": 11,
+      "meaning": "a Scots verb, also spelt tine, meaning to lose or be lost"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The superfluous word is 'quay'. 'In Scotland' marks a dialect word, not the place where the river runs.",
+     "definitionFit": "One sense is the waterway at Newcastle, and the other is a Scots verb for losing or going astray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scotland"
+    },
+    "removedWord": "quay",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Q",
+     "at": 6
+    }
    }
   },
   {
@@ -639,6 +2809,54 @@
    "clue": {
     "text": "Direct upwards: press in much firmer",
     "enumeration": "8"
+   },
+   "solution": "STEELIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "much firmer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Direct",
+       "at": 0,
+       "gives": "STEER",
+       "note": "to steer is to direct a vehicle or vessel"
+      },
+      {
+       "words": "press",
+       "at": 16,
+       "gives": "LIE",
+       "note": "to lie on something is, in an older dictionary sense, to press on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to push harder on the top of a panel.",
+     "walkthrough": "The superfluous word is 'upwards', which would otherwise suggest a reversal in this down entry.",
+     "definitionFit": "Someone with more of the hardness of a strong metal is a good deal more resolute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    },
+    "removedWord": "upwards",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 7
+    }
    }
   },
   {
@@ -652,6 +2870,50 @@
    "clue": {
     "text": "Red Star indicts rogue dealers",
     "enumeration": "7"
+   },
+   "solution": "TRADERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dealers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rogue",
+       "at": 17,
+       "note": "a rogue thing behaves erratically, so the letters stray from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red",
+       "at": 0
+      },
+      {
+       "words": "Star",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A communist newspaper brings charges against crooked merchants.",
+     "walkthrough": "The superfluous word is 'indicts'. 'Rogue' looks like a description of the merchants, but it acts on the words before it.",
+     "definitionFit": "People who buy and sell goods for a living are merchants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rogue"
+    },
+    "removedWord": "indicts",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 9
+    }
    }
   },
   {
@@ -665,6 +2927,55 @@
    "clue": {
     "text": "Swiss town needing ten burghers to fulfil canton role",
     "enumeration": "7"
+   },
+   "solution": "LOCARNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swiss town",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 11,
+       "note": "needing says that extra letters are required to complete the set"
+      },
+      {
+       "text": "to fulfil",
+       "at": 32,
+       "note": "to fulfil is to make complete, so the combined letters make up the other phrase in some order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "canton role",
+       "at": 42
+      },
+      {
+       "words": "ten",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small place in Switzerland is short of citizens for its regional duties.",
+     "walkthrough": "The superfluous word is 'burghers'. The town's letters and those of 'ten' together make an anagram of 'canton role'.",
+     "definitionFit": "This is a resort on Lake Maggiore, in the Italian-speaking part of Switzerland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ten"
+    },
+    "removedWord": "burghers",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 23
+    }
    }
   },
   {
@@ -678,6 +2989,66 @@
    "clue": {
     "text": "Risk upsetting a great number in exercising publishing ban",
     "enumeration": "7"
+   },
+   "solution": "DNOTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "publishing ban",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Risk",
+       "at": 0,
+       "gives": "DICE",
+       "note": "to dice is to gamble, as in dicing with death"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsetting",
+         "at": 5,
+         "note": "upsetting means overturning, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a great number",
+         "at": 15,
+         "gives": "TON",
+         "note": "a ton is informally a large quantity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A censor may annoy many people by suppressing a book.",
+     "walkthrough": "The superfluous word is 'exercising'. 'Upsetting' suggests annoyance, but it only gives a direction.",
+     "definitionFit": "This is a British government request to editors not to print something, for reasons of national security."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsetting"
+    },
+    "removedWord": "exercising",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 33
+    }
    }
   },
   {
@@ -691,6 +3062,67 @@
    "clue": {
     "text": "Feeble talent risks time for nothing in conservatory",
     "enumeration": "6"
+   },
+   "solution": "LEANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "conservatory",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Feeble",
+       "at": 0,
+       "note": "feeble means weak or poorly made, so the letters do not hold their positions"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "for",
+         "at": 25,
+         "note": "for signals an exchange, one thing given up in return for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "talent",
+         "at": 7
+        },
+        {
+         "gives": "T"
+        },
+        {
+         "words": "nothing",
+         "at": 29,
+         "gives": "O",
+         "note": "O stands for zero"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor musician gambles years of study at music school without reward.",
+     "walkthrough": "The superfluous word is 'risks'. The conservatory is a garden building rather than a school of music.",
+     "definitionFit": "A conservatory is often a glazed structure built against the wall of a house, with a sloping roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conservatory"
+    },
+    "removedWord": "risks",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 14
+    }
    }
   },
   {
@@ -704,6 +3136,59 @@
    "clue": {
     "text": "Porridge? Good old prison send up",
     "enumeration": "5"
+   },
+   "solution": "GRITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porridge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Good",
+       "at": 10,
+       "gives": "G"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "send up",
+         "at": 26,
+         "note": "in a down entry, send up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prison",
+         "at": 19,
+         "gives": "STIR",
+         "note": "stir is slang for prison"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fondly recalling a comedy that mocked life behind bars.",
+     "walkthrough": "The superfluous word is 'old'. In British slang 'porridge' is a jail sentence, and it was the title of a television comedy set in a prison.",
+     "definitionFit": "This is a dish of coarsely ground maize or oats boiled until soft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Porridge"
+    },
+    "removedWord": "old",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 15
+    }
    }
   },
   {
@@ -718,6 +3203,82 @@
     "text": "Round: (1) short tee-shot, narrow elevated green",
     "enumeration": "5",
     "printedReference": true
+   },
+   "solution": "VIRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "green",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Round",
+       "at": 0,
+       "note": "round means on both sides of, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "elevated",
+         "at": 34,
+         "note": "elevated means raised, so in a down entry the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "short",
+           "at": 11,
+           "note": "short means cut off early, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tee-shot",
+           "at": 17,
+           "gives": "DRIVE",
+           "note": "a drive is a golfer's shot from the tee"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "(1)",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golfer opens at a brief first hole with a raised putting surface.",
+     "walkthrough": "The superfluous word is 'narrow'. Everything suggests golf, but the green is only a colour.",
+     "definitionFit": "This is a poetic adjective for the colour of fresh grass, related to verdant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "green"
+    },
+    "removedWord": "narrow",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 27
+    }
    }
   },
   {
@@ -730,6 +3291,54 @@
    "length": 5,
    "clue": {
     "text": "Advance information about near bankruptcy (5, two words)"
+   },
+   "solution": "GETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "information",
+       "at": 8,
+       "gives": "GEN",
+       "note": "gen is British slang for information"
+      },
+      {
+       "words": "near",
+       "at": 26,
+       "gives": "TO",
+       "note": "to can mean close, as in 'pull the door to'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tip-off warns that a firm is about to go bust.",
+     "walkthrough": "The superfluous word is 'bankruptcy'. 'Advance' looks like an adjective but is a verb.",
+     "definitionFit": "To make progress in life or a career is to move forward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Advance"
+    },
+    "removedWord": "bankruptcy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 31
+    }
    }
   },
   {
@@ -743,6 +3352,53 @@
    "clue": {
     "text": "New activity in school: wearing dunce's cap?",
     "enumeration": "5"
+   },
+   "solution": "CONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wearing dunce's cap",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "school",
+       "at": 16,
+       "gives": "COED",
+       "note": "a co-ed is a school that takes both boys and girls"
+      },
+      {
+       "words": "New",
+       "at": 0,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils try out a fresh pastime of dressing up as the class fool.",
+     "walkthrough": "The superfluous word is 'activity'. The definition turns on the shape of the traditional hat put on a slow pupil.",
+     "definitionFit": "A dunce's hat is a tall pointed paper one, so its wearer has been given that shape."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    },
+    "removedWord": "activity",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 4
+    }
    }
   },
   {
@@ -756,6 +3412,66 @@
    "clue": {
     "text": "Grab property in Home Counties, doubling current yield",
     "enumeration": "5"
+   },
+   "solution": "SEISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grab property",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubling",
+         "at": 32,
+         "note": "doubling means making two of something, so the piece is used twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Home Counties",
+         "at": 17,
+         "gives": "SE",
+         "note": "the Home Counties are those around London, in the south-east of England, SE"
+        }
+       ]
+      },
+      {
+       "words": "current",
+       "at": 41,
+       "gives": "I",
+       "note": "I is the physicist's symbol for electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor buys houses near London to get twice the present return.",
+     "walkthrough": "The superfluous word is 'yield'. 'Current' looks like 'present' in this talk of returns, but it is electrical.",
+     "definitionFit": "In law, this is to take possession of land or goods, a spelling variant of a commoner word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    },
+    "removedWord": "yield",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Y",
+     "at": 49
+    }
    }
   }
  ]
