@@ -24,7 +24,9 @@ import shape_queue
 #: Puzzle files a step may open besides those it handles.
 FEW = 5
 QUEUED = 80
-#: Runs the program argv[2:] and writes the puzzle files it opens to argv[1].
+#: Runs the program argv[2:] and writes the puzzle files it opens to argv[1]. The tree it reads is the checkout the other
+#: test scripts are running in, so it may not write the redo list there: a plan drops the rows that are done, which
+#: there are whenever hints have just landed, and a test beside this one saw the list change under it.
 WATCH = r"""
 import re, runpy, sys
 out, seen = sys.argv[1], set()
@@ -36,6 +38,8 @@ def hook(event, args):
 sys.addaudithook(hook)
 sys.argv = sys.argv[2:]
 sys.path.insert(0, sys.argv[0].rsplit("/", 1)[0])
+import shape_queue
+shape_queue.save_all = lambda rows: None
 try:
     runpy.run_path(sys.argv[0], run_name="__main__")
 finally:
@@ -81,8 +85,8 @@ class Round(unittest.TestCase):
             {pid: [int(time.time()) + 9999, "", cloud_burn.RULE, blob(path)] for pid, path in cls.files.items()}))
         cls.env = {**os.environ, "HOME": str(cls.dir / "home"), "CT_CLOUD_DIR": str(cls.cloud), "CT_WORKTREE_ROOT": str(cls.dir),
                    "CT_BURN_RUNS": str(cls.dir / "runs"), "CT_HOLD_FILE": os.devnull, "CT_REREAD_PENDING": os.devnull,
-                   "GIT_TERMINAL_PROMPT": "0"}
-        for name in ("home", "runs"):
+                   "GIT_TERMINAL_PROMPT": "0", "TMPDIR": str(cls.dir / "tmp")}   # the prune's stamp and pruned ids too
+        for name in ("home", "runs", "tmp"):
             (cls.dir / name).mkdir()
         # The release state is made again every six hours, by a pass over what the media disk's lists say: as it is between.
         subprocess.run([sys.executable, "-c", "import sys, json, time; sys.path.insert(0, 'tools'); import solutions_wanted as s; "
@@ -116,14 +120,9 @@ class Round(unittest.TestCase):
     def test_a_plan_opens_none_of_what_the_runner_read(self):
         prefix = self.dir / "plan"
         ids = list(self.files)
-        kept = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "--", "tools/data/shape_reannotate"], check=False).returncode
         prefix.with_suffix(".in").write_text("\n".join(ids[:-5]))
         prefix.with_suffix(".held").write_text("\n".join(ids[:-5]))
-        try:
-            got, done = self.opened("prereset_plan.py", "--replan", str(prefix), "")
-        finally:
-            if not kept:   # a plan drops the rows of the list that are done
-                subprocess.run(["git", "-C", str(ROOT), "checkout", "-q", "--", "tools/data/shape_reannotate"], check=False)
+        got, done = self.opened("prereset_plan.py", "--replan", str(prefix), "")
         self.assertEqual(set(prefix.with_suffix(".out").read_text().split()), set(ids), done.stderr[-3000:])   # the five join it
         self.assertLessEqual(len(got - self.redo), FEW, got)
         self.assertNotIn("index.json", got)

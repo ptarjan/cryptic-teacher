@@ -71,7 +71,8 @@ const cutRange = (s) => {
   if (n) return n[1] ? [+n[1], +n[1]] : [1, 1];
   return null;
 };
-const TERM_LETTERS = /^(?:(\d+) )?letters?$/;
+// A letter the clue gives no words to: "letter", or "lost letter" where the answer loses it (lostParts).
+const TERM_LETTERS = /^(?:(\d+) )?(?:lost )?letters?$/;
 
 // The type rung's picture of a formula: a word told only once its chips are
 // out (formulaOf's `when`) reads as its blank, and an empty blank is nothing.
@@ -262,6 +263,14 @@ function fixtures() {
   // The /learn/ and puzzle-page bug: SAN + C + DAL spelt SANCDAL, not SCANDAL.
   if (piecesAddUp(["SAN", "C", "DAL"], "SCANDAL") || !piecesAddUp(["S", "C", "ANDAL"], "SCANDAL")) bad.push("piecesAddUp is wrong");
   if (appFormula.letterCount("MAÑANA") !== 6) bad.push("MAÑANA counts " + appFormula.letterCount("MAÑANA"));
+  // A clue that runs from the answer writes the letters it loses bare: each counts toward the answer (telegraph-3330 28A).
+  for (const [answer, lost, kept, told] of [["GRIME", "G", "RIME", "lost letter"], ["CHAIR", "CH", "AIR", "2 lost letters"]]) {
+    const ann = { answer, answerIsThis: true, type: ["deletion", "charade"], definitions: [{ text: "not until" }],
+      wordplay: { op: "charade", parts: [{ gives: lost }, { words: "snowwhite", gives: kept }] },
+      blocks: [{ clueFragment: "snowwhite", gives: kept }] };
+    const text = formulaText(appFormula.formulaOf(ann, appFormula.buildingBlocks(ann)));
+    if (mathFault(ann) || text !== `definition (5) = ${told} + synonym ${kept.length}`) bad.push("lost-letter clue reads: " + text);
+  }
   // listener-2415 38-down: LNER with A for E builds the entered LNAR; the grid holds
   // LNAR already, so the line counts four letters and has no "then deletion" tail.
   const lnar = { answer: "LNAR", type: ["charade"], definitions: [{ text: "Old silver" }],
