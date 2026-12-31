@@ -2131,6 +2131,9 @@ Other fields:
   answer in grid II, a whole word a square (Listener 3179). By those words an `offGrid` clue with no `cells` has the word that stands in
   grid II where grid I holds the clue's number, and one with `cells` in grid I the letters the preamble gives their numbers. The sums of
   the magic square and each such answer are worked out again on every check (`tools/numbered_places.py`).
+- A puzzle whose preamble has clashes "resolved symbolically within the squares" prints a sign in each such square (Listener 3300's crossed
+  swords, for battles). Its `fullSquares` item `holds` the word the sign stands for, and the two answers' `split` parts there, put one
+  after the other, spell it (IVRY: MAR/RY across, MISL/IV/E down). No two squares hold the same word (`tools/clash_symbols.py`).
 - `solutions.proved` ({squares, lights}) lists the squares a torn or blurred print of the solution leaves unread
   (`x`, `y`, `letter`) and the sums that prove them, by entry id: `is` the sum, `also` a second one its clue gives, `phrase`
   the stock phrase that says its words, `why` how the clue says it. Only for a puzzle

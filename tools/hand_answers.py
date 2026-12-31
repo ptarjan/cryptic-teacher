@@ -46,7 +46,7 @@ square; each letter stands on three readings alike, more than any other letter h
 the clues alone, counts as one: two readers both typed ADELE for ABELE, and MY PAIR and POYER for MY FAIR and FOYER, in 2 of
 52 puzzles a model had solved; so does an answer --altered gives, where jumbling its letters makes the light: vouched); the page is later than the puzzle, no held answer says otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
 neighbour's grid) and misread_word (a light no word but one letter off one stands only where the file holds the same
-answer, or a person looked). The answers are the paper's, as a scan's own reading files them: origin published, no light
+answer, a person looked, or --altered gives it without steps, as the clue's own answer). The answers are the paper's, as a scan's own reading files them: origin published, no light
 marked hand; a model's solve is graded by them (puzzle_write.grade_model_fill). An answer the model has otherwise holds
 the puzzle until a person has looked at the print (--replace). A number too blurred to read (as many readers typed
 another, or none) does not hold a puzzle whose letters name it (named_by_letters): they are set against a solve made from the
@@ -77,6 +77,9 @@ Where the preamble has the squares hold 1, 2, 3 ... in turn, a print whose figur
 square in `solutions.figures` (tools/squares_in_turn.py). Where it says each clue yields a whole row or column (open_grid.whole_lines),
 the answer of each clue of an `openGrid` is its line as the grid has it.
 
+Where the preamble has clashes "resolved symbolically" (tools/clash_symbols.py, Listener 3300), a square that shows a sign is `*` with no
+`multi`, the printed list of the words the signs stand for goes in the grid's `note`, and --altered gives, without steps, each answer
+that is in no word list.
 Where grid I is a magic square and grid II takes a whole answer a square (tools/numbered_places.py, Listener 3179), type each square's
 number or word in `multi`, and the note printed beside the solution in the grid's `note`: it says that a clue's number in grid I is its
 answer's place in grid II, and the clues are answered by that only where two readers typed it alike.
@@ -100,6 +103,7 @@ from pathlib import Path
 
 import answer_typo
 import based_lights
+import clash_symbols
 import column_words
 import file_blog_puzzles
 import full_squares
@@ -501,6 +505,10 @@ def count_fault(puzzle, altered=None):
     for e in puzzle["entries"]:
         count = re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")
         lengths = {e["length"], len(re.sub(r"[^A-Z0-9]", "", (plain(e, altered) or "").upper()))}
+        if count and source_rows.printed_count_wrong(puzzle["id"], entry_id(e), e["clue"]["enumeration"]) == str(e["length"]):
+            continue    # the paper's own slip, on record
+        if clash_symbols.stated(puzzle) and count and sum(map(int, count)) > e["length"]:
+            continue    # clash_symbols.settled holds the answer to the count
         if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) not in lengths \
                 and (puzzle["id"], f"{entry_id(e)}: clue says ({e['clue']['enumeration']}) = {sum(map(int, count))}, answer holds "
                                    f"{e['length']}") not in puzzle_integrity.PUBLISHED_WRONG:
@@ -577,7 +585,8 @@ def typed_grid(puzzle, grids):
     figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle) or based_lights.stated(puzzle)
     own = "" if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
     minus = "-" if source_rows.symbols_waived(puzzle) else ""
-    if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{minus}]", ch) for r in rows for ch in r):
+    sign = clash_symbols.SIGN if clash_symbols.stated(puzzle) else ""
+    if any(re.search(f"[^{own}{'0-9' if figures else ''}#?{sign}{minus}]", ch) for r in rows for ch in r):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
         size = puzzle["dimensions"]
@@ -777,7 +786,13 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
         figures.append(figure)
     if based_lights.stated(puzzle):
         letters = based_lights.entered(puzzle, letters)
+    solved = {lid: a["from"] for lid, a in (altered or {}).items() if not a.get("steps")}
+    # squares that show a sign for the word its two answers make there
+    clashed, _, why = clash_symbols.settled(puzzle, letters, clash_symbols.noted({r: readings[r] for r in typed}), solved)
+    if why:
+        return None, sorted(typed), why
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
+    fill_.update({lid: cut.replace("/", "") for lid, cut in clashed.items()})
     if off := based_lights.faults(puzzle, fill_):
         return None, sorted(typed), "; ".join(off[:3])
     for e in puzzle["entries"]:
@@ -792,14 +807,15 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None,
     if why:
         return None, sorted(typed), why
     cut = {entry_id(e): "/".join(letters[c] for c in squares(e)) for e in puzzle["entries"]
-           if bare & set(squares(e)) or any(len(letters[c]) > 1 for c in squares(e))}
+           if bare & set(squares(e)) or any(len(letters[c]) > 1 for c in squares(e))} | clashed
     if puzzle.get("numeric"):       # no word to be a letter off
         return {**fill_, **cut, **loose}, sorted(typed), None
     own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
     words = {**fill_, **{k: a["from"] for k, a in {**based_lights.words(puzzle, fill_), **(altered or {})}.items()}}
     words = {k: word for k, word in words.items() if k not in based_lights.lights(puzzle)[0]}    # a number is no word
     doubtful = [] if replace else [k for k in archive.flagged_lights(
-        words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
+        words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]
+        and solved.get(k) != fill_[k]]    # its clue, solved by a person, has just the word printed
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
     return {**fill_, **cut, **loose}, sorted(typed), None
@@ -873,6 +889,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                     for c, part in zip(squares(e), answers[entry_id(e)].split("/")) if len(part) > 1}:
             puzzle[full_squares.KEY] = [s for s in puzzle.get(full_squares.KEY) or () if (s["x"], s["y"]) not in many] + [
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
+        if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
+            puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
         words, placed = None, {}
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
@@ -961,6 +979,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                                  + ("; its number is blurred, and it is named by its letters" if named else "")
                                  + (f"; {len(proved)} squares unread there and proved from their sums" if proved else "")
                                  + ("; the square of the 1 reads I there, and the preamble has the numbers in turn" if figures else "")
+                                 + (f"; {len(puzzle[full_squares.KEY])} squares show a sign there, for the words its note lists" if clash_symbols.stated(puzzle) else "")
                                  + ("; the note beside it has the magic square place each clue's answer" if placed else "")
                                  + (f"; {spelled['agreed']} of the {spelled['solved']} lights solved from the clues read the same" if spelled else "")))
     return out
