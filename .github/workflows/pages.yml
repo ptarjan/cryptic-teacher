@@ -315,6 +315,16 @@ jobs:
       # Restored since the shims arrived, beside the reindex.
       - name: Wait for the social cards and the IndexNow manifest
         run: bash tools/cache_bg.sh wait restore cards indexnow
+      # GitHub evicts the cards' cache when the repository's caches pass 10 GB. Without it every puzzle page fell back
+      # to the site card and its own card's address was a 404 (2026-12-31), for the hundred deploys that drawing them
+      # again takes. A failure here is only a warning: the pages link no card that is not on disk.
+      - name: Take lost cards back from the last site
+        id: cards_back
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/cards_back.py "$GITHUB_REPOSITORY"
       - name: Build the puzzle shims and reindex
         run: |
           bash tools/bg_job.sh wait reindex
@@ -344,9 +354,14 @@ jobs:
       # Every page that is not a puzzle gets a card of its own title and
       # description, so these are drawn from the pages and come after them.
       # Their URLs are stamped with a hash of what they are drawn from, not of
-      # the PNG, which is what lets the pages link them first.
+      # the PNG, which is what lets the pages link them first. PAGE_OG_LIMIT caps
+      # one deploy's drawing: a page past it keeps the card it had, or shows the
+      # site card if it had none, until a later deploy draws its own.
       - name: Draw the page cards
+        id: page_cards
         run: bash tools/make_og.sh --pages
+        env:
+          PAGE_OG_LIMIT: "120"
       - name: Stamp the assets
         run: python3 tools/stamp_assets.py --publish
       # Only the site goes up, not the checkout: tools/stage_site.py names what
@@ -473,19 +488,20 @@ jobs:
       # The cards' first bytes, which the test run reads (tools/card_heads.py), saved with the cards and
       # under their key: it fetches the 2.2 GB itself when it finds a set without them.
       - name: Keep the heads of the social cards
-        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 }}
+        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 || fromJSON(steps.page_cards.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_back.outputs.restored || '0') >= 25 }}
         env:
           CB_KEY: og-heads-og-all-${{ github.sha }}
           CB_GATE: "1"
           CB_PACK: heads
           CB_PATH: .card-heads.tar
         run: bash tools/cache_bg.sh bg save heads
-      # Only when this run drew 25 cards or more: the cache is 1.5GB and its upload
+      # Only when this run drew 25 cards or more, of puzzles or of pages, or took
+      # that many back from the last site: the cache is 1.5GB and its upload
       # ~80s of the build slot, while a store lacking fewer costs the next run
       # under 25s of drawing (tests/test_pages_save_bars.py). Or when it deleted
       # 500 no puzzle gets any more (make_og_card.prune).
       - name: Save the social cards
-        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 }}
+        if: ${{ fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500 || fromJSON(steps.page_cards.outputs.drawn || '0') >= 25 || fromJSON(steps.cards_back.outputs.restored || '0') >= 25 }}
         env:
           CB_KEY: og-all-${{ github.sha }}
           CB_GATE: "1"

@@ -791,10 +791,19 @@ def stale():
     Content, not timestamps: a fresh git checkout stamps every file with the
     same mtime, so the `-nt` test this replaced saw nothing stale and CI would
     have published whatever cards its cache happened to hold, forever.
+
+    Those with no picture come first: a run draws a limited number, and an
+    older picture is served meanwhile.
     """
     have = _manifest()
+    drawn = []
     for pid in eligible():
-        if not (REPO / f"og/{pid}.png").exists() or have.get(pid) != card_key(pid):
+        if (REPO / f"og/{pid}.png").exists():
+            drawn.append(pid)
+        else:
+            yield pid
+    for pid in drawn:
+        if have.get(pid) != card_key(pid):
             yield pid
 
 

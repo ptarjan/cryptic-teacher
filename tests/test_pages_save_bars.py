@@ -47,6 +47,18 @@ def test_the_draw_step_reports_how_many_cards_it_drew():
     assert make_og_outputs() == {"drawn": "2", "pruned": "3"}
 
 
+def test_one_deploy_draws_few_page_cards():
+    step = re.search(r"- name: Draw the page cards\n\s+id: page_cards\n(.*?)- name:", PAGES, re.S).group(1)
+    assert int(re.search(r'PAGE_OG_LIMIT: "(\d+)"', step).group(1)) <= 200   # ~0.5s a card, four at a time
+
+
+def test_lost_cards_are_taken_back_before_any_is_drawn_and_never_stop_a_deploy():
+    step = re.search(r"- name: Take lost cards back from the last site\n(.*?)- name:", PAGES, re.S).group(1)
+    assert "id: cards_back\n" in step and "continue-on-error: true\n" in step
+    assert int(re.search(r"timeout-minutes: (\d+)", step).group(1)) <= 10
+    assert (PAGES.index("wait restore cards") < PAGES.index("tools/cards_back.py") < PAGES.index("make_og.sh --all"))
+
+
 def test_no_cache_path_globs_the_puzzle_folder():
     # puzzles/ holds ~140k entries; a glob over it blew the cache action's stack (tools/cache_tar.sh)
     for line in re.findall(r"(?:CB_PATH:|path:)\s*(.*)", PAGES):
@@ -65,7 +77,9 @@ def test_the_cards_save_is_gated_on_the_drawn_count():
     step = PAGES[PAGES.index("- name: Save the social cards"):]
     cond = re.search(r"if: \$\{\{ (.*?) \}\}", step).group(1)
     assert cond == ("fromJSON(steps.cards_drawn.outputs.drawn || '0') >= 25"
-                    " || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500")
+                    " || fromJSON(steps.cards_drawn.outputs.pruned || '0') >= 500"
+                    " || fromJSON(steps.page_cards.outputs.drawn || '0') >= 25"
+                    " || fromJSON(steps.cards_back.outputs.restored || '0') >= 25")
 
 
 def test_the_bar_is_small_enough_that_a_skipped_save_costs_little():

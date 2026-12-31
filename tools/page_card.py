@@ -9,20 +9,29 @@ new page has a card without anyone remembering to make one.
 
 The pages are generated before their cards can be drawn, since the cards are
 drawn from what the pages say. So the ?v= stamp on a card's URL is a hash of
-what it is drawn from — this file, the template, the title, the description,
-the URL — rather than of the PNG, and head() can write it before the PNG
-exists. build_seo_pages.py records every card it linked in og/page/cards.json;
-make_og.sh --pages then draws the ones missing or out of date, and
-stage_site.py fails the deploy if a page still links a card that is not there.
+the HTML it is a screenshot of (as make_og_card.card_key is), rather than of the
+PNG, and head() can write it before the PNG exists. build_seo_pages.py records
+every card it linked in og/page/cards.json; make_og.sh --pages then draws the
+ones missing or out of date, and stage_site.py fails the deploy if a page still
+links a card that is not there.
 
-  python3 tools/page_card.py --stale            # slugs whose card needs drawing
-  python3 tools/page_card.py --out F <slug>     # that card's HTML, to screenshot
-  python3 tools/page_card.py --record <slug>    # note that card as drawn
-  python3 tools/page_card.py --prune            # delete cards no page links
+One run draws at most LIMIT of them. The rest keep the picture they have, and a
+page with none yet gets a copy of the site card (og.png), which is on record as
+a stand-in and so is drawn first by the next run. Without the limit the deploy
+of 2026-12-31 14:17 drew all 1,619, one at a time, for 17 minutes: GitHub had
+evicted the cache that holds them.
+
+  python3 tools/page_card.py --stale [LIMIT]       # slugs whose card needs drawing, those with no picture first
+  python3 tools/page_card.py --out-dir D <slug>... # each card's HTML as D/<slug>.html, to screenshot
+  python3 tools/page_card.py --record <slug>...    # note those cards as drawn
+  python3 tools/page_card.py --stand-in            # the site card for every page that still has none
+  python3 tools/page_card.py --prune               # delete cards no page links
 """
 import hashlib
+import functools
 import html
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -32,6 +41,9 @@ TEMPLATE = REPO / "tools" / "og_page_card.html"
 DIR = REPO / "og" / "page"
 SPEC = DIR / "cards.json"
 MANIFEST = DIR / ".manifest.json"
+SITE_CARD = REPO / "og.png"
+#: What the manifest says of a page whose picture is a copy of the site card. No version is spelled so.
+STAND_IN = "stand-in"
 WIDTH, HEIGHT = 1200, 630
 
 
@@ -44,10 +56,12 @@ def slug(canonical):
 def spec(canonical, title, description):
     """Everything a card is drawn from, plus the version that names it."""
     s = {"url": canonical, "title": title, "description": description}
-    h = hashlib.sha256(Path(__file__).resolve().read_bytes())
-    h.update(TEMPLATE.read_bytes())
-    h.update(json.dumps(s, sort_keys=True, ensure_ascii=False).encode("utf-8"))
-    return {**s, "v": h.hexdigest()[:8]}
+    return {**s, "v": hashlib.sha256(render(s).encode("utf-8")).hexdigest()[:8]}
+
+
+@functools.cache
+def _template():
+    return TEMPLATE.read_text(encoding="utf-8")
 
 
 def rel(canonical):
@@ -63,7 +77,7 @@ def render(s):
     one takes a smaller face rather than a clamped fourth line."""
     n = len(s["title"])
     size = "" if n <= 40 else "long" if n <= 70 else "small"
-    text = TEMPLATE.read_text(encoding="utf-8")
+    text = _template()
     for slot, value in (("SIZE", size), ("TITLE", html.escape(s["title"])),
                         ("DESCRIPTION", html.escape(s["description"])),
                         ("URL", html.escape(s["url"].removeprefix("https://")))):
@@ -97,16 +111,38 @@ def _cards():
     return cards
 
 
-def stale():
-    have = _load(MANIFEST)
-    return [k for k, s in sorted(_cards().items())
-            if not (DIR / f"{k}.png").exists() or have.get(k) != s["v"]]
-
-
-def record(k):
-    have = _load(MANIFEST)
-    have[k] = _cards()[k]["v"]
+def _note(have):
     MANIFEST.write_text(json.dumps(have, indent=1, sort_keys=True), encoding="utf-8")
+
+
+def stale(limit=None):
+    """The first `limit` slugs to draw: the pages with no picture of their own, then those whose picture is out of date."""
+    have = _load(MANIFEST)
+    bare, old = [], []
+    for k, s in sorted(_cards().items()):
+        if not (DIR / f"{k}.png").exists() or have.get(k) == STAND_IN:
+            bare.append(k)
+        elif have.get(k) != s["v"]:
+            old.append(k)
+    return (bare + old)[:limit]
+
+
+def record(slugs):
+    cards, have = _cards(), _load(MANIFEST)
+    have.update((k, cards[k]["v"]) for k in slugs)
+    _note(have)
+
+
+def stand_in():
+    """Give every linked card that has no picture the site card, and put it on record as one still to draw."""
+    have = _load(MANIFEST)
+    bare = [k for k in sorted(_cards()) if not (DIR / f"{k}.png").exists()]
+    for k in bare:
+        shutil.copyfile(SITE_CARD, DIR / f"{k}.png")
+        have[k] = STAND_IN
+    if bare:
+        _note(have)
+    return len(bare)
 
 
 def prune():
@@ -117,22 +153,26 @@ def prune():
             have.pop(png.stem, None)
             print(f"removed og/page/{png.name}")
     if MANIFEST.exists():
-        MANIFEST.write_text(json.dumps(have, indent=1, sort_keys=True), encoding="utf-8")
+        _note(have)
 
 
 def main():
     args = sys.argv[1:]
-    if args == ["--stale"]:
-        print("\n".join(stale()))
+    if args[:1] == ["--stale"] and len(args) <= 2:
+        print("\n".join(stale(int(args[1]) if args[1:] else None)))
     elif args == ["--prune"]:
         prune()
-    elif len(args) == 2 and args[0] == "--record":
-        record(args[1])
-    elif len(args) == 3 and args[0] == "--out":
+    elif args == ["--stand-in"]:
+        n, left = stand_in(), len(stale())
+        print(f"page_card: {left} page card(s) left for later deploys; {n} page(s) given the site card meanwhile")
+    elif len(args) > 1 and args[0] == "--record":
+        record(args[1:])
+    elif len(args) > 2 and args[0] == "--out-dir":
         cards = _cards()
-        if args[2] not in cards:
-            raise SystemExit(f"no page links og/page/{args[2]}.png")
-        Path(args[1]).write_text(render(cards[args[2]]), encoding="utf-8")
+        for k in args[2:]:
+            if k not in cards:
+                raise SystemExit(f"no page links og/page/{k}.png")
+            Path(args[1], f"{k}.html").write_text(render(cards[k]), encoding="utf-8")
     else:
         raise SystemExit(__doc__)
     return 0

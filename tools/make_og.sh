@@ -7,10 +7,10 @@
 #                               $OG_LIMIT (600) puzzles whose card is missing
 #                               or out of date, and drops cards no puzzle gets
 #   tools/make_og.sh 30066      just that puzzle's card
-#   tools/make_og.sh --pages    og/page/<slug>.png for every page card that
-#                               tools/build_seo_pages.py linked and that is
-#                               missing or out of date — so run it AFTER the
-#                               pages; see tools/page_card.py
+#   tools/make_og.sh --pages    og/page/<slug>.png for up to $PAGE_OG_LIMIT
+#                               (600) page cards that tools/build_seo_pages.py
+#                               linked and that are missing or out of date — so
+#                               run it AFTER the pages; see tools/page_card.py
 #
 # Every puzzle page unfurls as a clue from THAT puzzle, not one shared card;
 # which clue each puzzle shows is decided by make_og_card.py's score(), not here.
@@ -76,29 +76,48 @@ shot() {  # shot <html> <png>
   rm -rf "$profile"
 }
 
-# One card's shot, run by xargs below in a shell of its own: <puzzle number>.
+# One card's shot, run by xargs below in a shell of its own: <folder> <card>.
 shot_card() {
-  shot "$TMP/$1.html" "$REPO/og/$1.png" && echo "wrote og/$1.png"
+  shot "$TMP/$2.html" "$REPO/$1/$2.png" && echo "wrote $1/$2.png"
 }
 export -f shot shot_card
 export CHROME TMP REPO
 #: Chromes at once; a runner has 4 cores, and a shot is one Chrome start.
 OG_JOBS="${OG_JOBS:-4}"
 
-page() {  # page <slug>
-  local out="$REPO/og/page/$1.png"
-  python3 "$REPO/tools/page_card.py" --out "$TMP/page-$1.html" "$1"
-  shot "$TMP/page-$1.html" "$out"
-  python3 "$REPO/tools/page_card.py" --record "$1"
-  echo "wrote og/page/$1.png"
+# Cards in batches: one interpreter writes a batch's pages and one records
+# them, rather than two per card, since the interpreter is a third of a card's
+# time beside Chrome.
+shots() {  # shots <folder> <card>...
+  local folder=$1; shift
+  # xargs exits 123 when any shot failed (each returns 1), and set -e then stops
+  # the run here, before the caller's --record: a card that was not drawn is
+  # never recorded.
+  printf '%s\0' "$@" | xargs -0 -n1 -P"$OG_JOBS" bash -c 'shot_card "$0" "$1"' "$folder"
+}
+
+draw_pages() {  # draw_pages <slug>...
+  [ $# -gt 0 ] || return 0
+  python3 "$REPO/tools/page_card.py" --out-dir "$TMP" "$@"
+  shots og/page "$@"
+  python3 "$REPO/tools/page_card.py" --record "$@"
+}
+
+in_batches() {  # in_batches <function> <card>...: 50 at a time
+  local fn=$1; shift
+  while [ $# -gt 50 ]; do "$fn" "${@:1:50}"; shift 50; done
+  "$fn" "$@"
 }
 
 # Before the site card, which --pages must not redraw: the pages it follows
 # have already stamped og.png with a hash of its bytes.
 if [ "${1:-}" = --pages ]; then
   python3 "$REPO/tools/page_card.py" --prune
-  list="$(python3 "$REPO/tools/page_card.py" --stale)"
-  for s in $list; do page "$s"; done
+  list="$(python3 "$REPO/tools/page_card.py" --stale "${PAGE_OG_LIMIT:-600}")"
+  # For pages.yml's Save the social cards, as --all's below.
+  [ -z "${GITHUB_OUTPUT:-}" ] || echo "drawn=$(printf '%s\n' $list | grep -c . || true)" >> "$GITHUB_OUTPUT"
+  in_batches draw_pages $list
+  python3 "$REPO/tools/page_card.py" --stand-in
   shopt -s nullglob
   python3 "$REPO/tools/og_palette.py" "$REPO"/og/page/*.png
   exit 0
@@ -127,19 +146,15 @@ else
   echo "wrote og.png"
 fi
 
-# Cards in batches: one interpreter writes a batch's pages and one records
-# them, rather than two per card, since the interpreter is a third of a card's
-# time beside Chrome. Recorded after the batch's shots, so a run that dies
-# partway leaves the cards it did not finish still marked stale rather than
-# done; the record hashes the very page each card was shot from.
+# Recorded after the batch's shots, so a run that dies partway leaves the cards
+# it did not finish still marked stale rather than done; the record hashes the
+# very page each card was shot from.
 draw() {  # draw <puzzle number>...
   [ $# -gt 0 ] || return 0
   python3 "$REPO/tools/make_og_card.py" --out-dir "$TMP" "$@"
   local n pairs=()
   for n in "$@"; do pairs+=("$n" "$TMP/$n.html"); done
-  # xargs exits 123 when any shot failed (each returns 1), and set -e then stops
-  # the run here, before --record: a card that was not drawn is never recorded.
-  printf '%s\0' "$@" | xargs -0 -n1 -P"$OG_JOBS" bash -c 'shot_card "$1"' _
+  shots og "$@"
   python3 "$REPO/tools/make_og_card.py" --record "${pairs[@]}"
 }
 
@@ -162,12 +177,7 @@ case "${1:-}" in
     # And what it holds for nothing: a store with many pruned cards is saved
     # without them, or every run would download and delete them again.
     [ -z "${GITHUB_OUTPUT:-}" ] || echo "pruned=$pruned" >> "$GITHUB_OUTPUT"
-    batch=()
-    for n in $list; do
-      batch+=("$n")
-      if [ ${#batch[@]} -ge 50 ]; then draw "${batch[@]}"; batch=(); fi
-    done
-    draw ${batch[@]+"${batch[@]}"} ;;
+    in_batches draw $list ;;
   *) mkdir -p "$REPO/og"; draw "$1" ;;
 esac
 
