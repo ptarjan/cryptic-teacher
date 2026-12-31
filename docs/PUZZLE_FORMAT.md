@@ -736,7 +736,8 @@ row deeper, which breaks along one column (from 0), the part left of it going up
 letter more. It is written with the solution. The sums of the new pairs are the column's letters, and in the grid before the break every
 answer reads in one place, in the order of the clues, with no letter left over and the same turned half round (`open_grid.fault_faults`).
 `{"way": "sum"}` (Listener 1371) is a pack of cards, a suit a row (`edgeLabels` `left` names them) and a card a square, "10" too: a
-line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
+line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). With `runningClues` (Listener 1948) the text itself names
+the squares, no line has a `label`, and a solved page has the word of each name as `"words": {"2S-D": "HELD"}` beside `way`. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no
 `label` may stand beside its numbered ones (the eight three-letter words of Listener 3398), and a list may keep numbers the diagram
 does not print (the Athwart clues of 3902, or a whole list beside a diagram with none, Listeners 3515 and 4162: each reader types it as `.loose` lines, `- [1] clue (5)`); a line's `path` then starts where the solve says, and that choice counts

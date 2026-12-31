@@ -731,6 +731,37 @@ def test_the_letters_of_a_word_add_up_to_the_cards_its_label_names():
     assert "names no squares" in open_grid.faults({**p, "offGrid": [{"label": "2S-X", "clue": {"text": "x"}}]})[0]
 
 
+def test_running_text_names_the_squares_whose_cards_add_up_to_its_missing_words():
+    suit = ["A", "K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2"]
+    rows = [suit, [suit[-1], *suit[:-1]], ["K", "3", *(c for c in suit if c not in "K3")], suit]
+    text = "He 2S-D the ace, H1-2 a 3-0 break, and 2S-D again."
+    p = {"dimensions": {"cols": 13, "rows": 4}, "lightPaths": "line", "openGrid": {"way": "sum"}, "looseClues": True, "runningClues": True,
+         "digits": True, "fullSquares": [], "squareLabels": [[""] * 13 for _ in range(4)], "entries": open_grid.row_entries(["." * 13] * 4),
+         "offGrid": [{"heading": "Play", "noAnswer": True, "clue": {"text": text}}],
+         "edgeLabels": {"left": {"labels": ["S", "H", "D", "C"]}}}
+    assert open_grid.text_cites(p) == ["2S-D", "H1-2"] and open_grid.faults(p) == []
+
+    def told(words, said=text):
+        done = copy.deepcopy(p)
+        done["offGrid"][0]["clue"]["text"] = said
+        for e, row in zip(done["entries"], rows):
+            e["solution"] = "".join(row)
+        done["fullSquares"] = [{"x": row.index("10"), "y": y, "holds": "10"} for y, row in enumerate(rows)]
+        done["openGrid"] = {"way": "sum", **({"words": words} if words is not None else {})}
+        return open_grid.faults(done)
+
+    assert told({"2S-D": "TU", "H1-2": "V"}) == []
+    assert told({"2S-D": "TU", "H1-2": "W"}) == ["openGrid: H1-2: W is 23, and its cards are 22"]
+    for words in (None, {"2S-D": "TU"}, {"2S-D": "TU", "H1-2": "V", "H1-3": "V"}, {"2S-D": "TU", "H1-2": 22}):
+        assert "a word in capitals for each name" in told(words)[0]
+    for bad in ("He 2S-X it", "He S9-14 it", "He 25-D it", "He S5 it"):
+        faulty = copy.deepcopy(p)
+        faulty["offGrid"][0]["clue"]["text"] = bad
+        assert "names no squares" in open_grid.faults(faulty)[0], bad
+    assert "of a solved page" in open_grid.faults({**p, "openGrid": {"way": "sum", "words": {"2S-D": "TU", "H1-2": "V"}}})[0]
+    assert "no line has a label" in open_grid.faults({**p, "offGrid": [{**p["offGrid"][0], "label": "2S-D"}]})[0]
+
+
 def test_a_line_of_a_string_reads_on_from_row_to_row_and_from_column_to_column():
     body, why = typed.open_puzzle(["...", "..."], {(0, 0): 1, (1, 2): 2}, {"unnumbered-1": ("A", None), "unnumbered-2": (
         "B", None)}, "Each row is joined to the next.", ("joined to the next", "string"))

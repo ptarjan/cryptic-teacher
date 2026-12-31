@@ -810,6 +810,10 @@ STANDS = {
     # Listener 3095: strips of several diagrams, and a one-triangle strip
     "7662c3700e61d6f6": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "13ea6f5cfeeb4303": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # The names a card-sum page's running text has for its squares and their words (open_grid.text_cites, sum_faults): asked
+    # only of a puzzle with `openGrid`, which only typed pages file. So no read or join changes.
+    "b9be32a673394fb9": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "5ae13064802707a4": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

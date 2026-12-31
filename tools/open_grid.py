@@ -95,6 +95,8 @@ ORDERS = ("printed", "any", "first")
 CARDS = {"A": 20, "K": 18, "Q": 16, "J": 14, **{str(n): n for n in range(2, 11)}}
 #: The squares a line of a `sum` page names: column 8 from row S to row C, "8S-C"; row S from column 1 to 5, "S1-5".
 CITED = re.compile(r"(\d{1,2})([A-Z])-([A-Z])|([A-Z])(\d{1,2})-(\d{1,2})")
+#: What stands as such a name inside running text, right or not: capitals and figures both, about one hyphen ("3-0" is no name).
+CITE_LIKE = re.compile(r"(?<![\w-])(?=[A-Z\d-]*[A-Z])(?=[A-Z\d-]*\d)[A-Z\d]+-[A-Z\d]+(?![\w-])")
 #: The ways whose lines may have their first square, and their last, from the names along the grid's edges (`starts`, `ends`).
 NAMED = (None, "path", "compass", "mines", "points", "touching", "own", *RUNS)
 
@@ -1209,24 +1211,47 @@ def cited_squares(puzzle, label):
     return squares if all(inside(sq, (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])) for sq in squares) else None
 
 
+def text_cites(puzzle):
+    """The names of squares inside the running text of a `sum` page, each once, in the order printed."""
+    return list(dict.fromkeys(name for item, _ in headings(puzzle) for name in CITE_LIKE.findall(item["clue"].get("text") or "")))
+
+
 def sum_faults(puzzle):
     """What is wrong with a `sum` page (Listener 1371): its rows are the suits of a pack, each square a card, and each line's label
-    names the squares whose cards add up to its word, A=1 to Z=26 (CARDS). In a solved puzzle every row is a whole suit."""
-    lines = [item for item, _ in headings(puzzle)]
-    out = [f"openGrid sum: {item.get('label') or f'line {k}'} names no squares by their row and column"
-           for k, item in enumerate(lines, 1) if not cited_squares(puzzle, item.get("label"))]
-    if out or not all(e.get("solution") for e in puzzle["entries"]):
+    names the squares whose cards add up to its word, A=1 to Z=26 (CARDS). In a solved puzzle every row is a whole suit. A page of
+    `runningClues` (Listener 1948) names the squares inside its text, and a solved one has the word of each name in `words`."""
+    lines, running, given = [item for item, _ in headings(puzzle)], puzzle.get("runningClues") is True, puzzle["openGrid"].get("words")
+    if running:
+        if labels := [item["label"] for item in lines if item.get("label")]:
+            return [f"openGrid sum: the text names its squares itself, so no line has a label: {', '.join(labels[:5])}"]
+        names = text_cites(puzzle)
+        out = [f"openGrid sum: the text's {name} names no squares by their row and column" for name in names if not cited_squares(puzzle, name)]
+        if not names:
+            out = ["openGrid sum: the running text names no squares by their row and column"]
+    else:
+        out = [f"openGrid sum: {item.get('label') or f'line {k}'} names no squares by their row and column"
+               for k, item in enumerate(lines, 1) if not cited_squares(puzzle, item.get("label"))]
+    solved = all(e.get("solution") for e in puzzle["entries"])
+    if given is not None and not (running and solved):
+        out.append("openGrid sum: `words` are of the running text of a solved page")
+    if out or not solved:
         return out
     cards = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
     out = [f"openGrid sum: row {e['position']['y'] + 1} is not the {len(CARDS)} cards of a suit, once each"
            for e in puzzle["entries"] if sorted(parts(e)) != sorted(CARDS)]
     if out:
         return out
-    for item in lines:
-        if word := item.get("solution"):
-            worth, want = sum(ord(ch) - 64 for ch in word), sum(CARDS[cards[sq]] for sq in cited_squares(puzzle, item["label"]))
-            if worth != want:
-                out.append(f"openGrid: {item['label']}: {word} is {worth}, and its cards are {want}")
+    if running:
+        if not isinstance(given, dict) or set(given) != set(names) or not all(
+                isinstance(word, str) and re.fullmatch("[A-Z]+", word) for word in given.values()):
+            return ["openGrid sum: a solved page has a word in capitals for each name in its text, and for no other (`words`)"]
+        said = list(given.items())
+    else:
+        said = [(item["label"], item["solution"]) for item in lines if item.get("solution")]
+    for name, word in said:
+        worth, want = sum(ord(ch) - 64 for ch in word), sum(CARDS[cards[sq]] for sq in cited_squares(puzzle, name))
+        if worth != want:
+            out.append(f"openGrid: {name}: {word} is {worth}, and its cards are {want}")
     return out
 
 
@@ -2562,6 +2587,8 @@ def faults(puzzle):
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
     out += named_faults(puzzle)
+    if isinstance(puzzle["openGrid"], dict) and "words" in puzzle["openGrid"] and way_of(puzzle) != "sum":
+        out.append("openGrid: `words` are of a `sum` page")
     if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) != "joined":
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if way_of(puzzle) in EMPTY:
