@@ -4849,5 +4849,25 @@ def test_a_one_square_page_takes_a_light_two_looks_saw_no_clue_for():
         typed.seen_rows, typed.looked_twice, typed.lined = was
 
 
+def test_a_light_that_turns_a_corner_is_one_unclued_light():
+    """Listener 1712: the runs it is made of, one of two squares among them, are the page's though nothing names them."""
+    bent = [[(1, 0), (0, 0), (0, 1), (0, 2)]]
+    rows, numbers = ["...", "b..", "..."], {(0, 1): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}
+    clued = ["1-down", "2-down", "3-across", "4-across"]
+    assert "runs of two" in typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve."] * 2)[2]
+    assert not typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve."] * 2, {"bent": typed.settled_grid.legs(bent)})[2]
+
+    def filed(**more):
+        return {"entries": [{"number": 1, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3}],
+                "unnumberedRuns": [{"x": 0, "y": 0, "direction": "across", "length": 3}, {"x": 0, "y": 0, "direction": "down"}],
+                "unclued": [{"cells": [{"x": x, "y": 0} for x in range(3)]}], **more}
+    puzzle = filed()
+    assert typed.corner_lights(puzzle, bent) is None
+    assert puzzle["unclued"] == [{"cells": [{"x": x, "y": y} for y, x in bent[0]]}]
+    assert "not filed as one" in typed.corner_lights(filed(unnumberedRuns=[]), bent)
+    clue = {"number": 3, "direction": "down", "position": {"x": 0, "y": 0}, "length": 2}
+    assert "3-down" in typed.corner_lights(filed(entries=[clue]), bent)
+
+
 if __name__ == "__main__":
     _calls.run(globals())

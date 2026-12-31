@@ -32,6 +32,7 @@ data/settled_grids.tsv (record).
 """
 
 import hashlib
+import itertools
 import json
 import re
 from itertools import combinations
@@ -296,8 +297,49 @@ def by_readings(rows, paths, look):
     return None
 
 
+def legs(bent):
+    """{(first (y, x), way)} of the straight runs the lights `bent` (bent_lights') are made of."""
+    out = set()
+    for path in bent:
+        for way, i in (("across", 0), ("down", 1)):
+            for _, run in itertools.groupby(zip(path, path[1:]), key=lambda pair: pair[0][i] == pair[1][i]):
+                pairs = list(run)
+                if pairs[0][0][i] == pairs[0][1][i]:
+                    out.add((min(c for pair in pairs for c in pair), way))
+    return out
+
+
+def bent_lights(line, rows, lights, clued):
+    """([[(y, x), ...], ...], None): the squares, in order, of each light the settled `line` says turns a corner, or (None, why).
+    Its "bent" lists the squares each starts, turns and ends at, [[1, 0], [0, 0], [0, 3]]: every leg between two of them is
+    a whole run between bars of `rows` (`lights`: {light: cells} of those with a name) that no clue of `clued` is for, and no run is two lights' (Listener 1712, whose
+    unclued lights run round the diagram: a run of two there is the end of one, past the corner)."""
+    import reconstruct_grid as rg
+    runs = {frozenset(map(tuple, c)): (way, tuple(c[0])) for (_, way), c in rg.light_cells(rows).items()}
+    runs.update((frozenset(c), k) for k, c in lights.items())
+    paths, used = [], set()
+    for points in line.get("bent") or ():
+        points = [tuple(p) for p in points]
+        path = points[:1]
+        for (y, x), (v, u) in zip(points, points[1:]):
+            if (y == v) == (x == u):
+                return None, f"gate: a bent light of the settled grid has no straight leg from {(y, x)} to {(v, u)}"
+            step = (v > y) - (v < y), (u > x) - (u < x)
+            leg = [(y + step[0] * i, x + step[1] * i) for i in range(abs(v - y) + abs(u - x) + 1)]
+            run = runs.get(frozenset(leg))
+            if run is None or run in clued or run in used:
+                return None, (f"gate: a bent light's leg from {(y, x)} to {(v, u)} is "
+                              f"{'no whole run of the settled grid' if run is None else 'a clued light' if run in clued else 'in two lights'}")
+            used.add(run)
+            path += leg[1:]
+        if len(points) < 3 or len(set(path)) != len(path):
+            return None, f"gate: a bent light of the settled grid turns no corner, or crosses itself: {points}"
+        paths.append(path)
+    return paths, None
+
+
 def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False):
-    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
@@ -329,6 +371,9 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
         return None, why
     if lost := sorted({k for clues in lists for k in clues} - set(lights)):
         return None, f"gate: typed clues on no light of the settled grid: {lost[:6]}"
+    bent, why = bent_lights(line, rows, lights, {k for clues in lists for k in clues})
+    if why:
+        return None, why
     two = [line["folder"] / str(p) for p in line.get("files") or ()]
     alike = len(two) == 2 and all(p.is_file() and rows_in(p) == rows for p in two) and not two[0].samefile(two[1])
     names = {"picture": ["file"], "solution": ["file", "look"], "readings": ["files"] if alike else ["files", "look"]}.get(method, [])
@@ -361,7 +406,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
-    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
+    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "bent": bent, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
 
 
 def settled_lines(paths):

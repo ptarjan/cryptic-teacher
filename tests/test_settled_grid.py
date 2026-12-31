@@ -137,6 +137,20 @@ check("a run of two at no printed number is no light", sorted(sg.lights_named(GA
       ["1-across", "1-down", "2-down"])
 check("a longer one at no printed number is asked for", sg.lights_named(GAP, {(0, 0): 1}), None)
 
+PLAIN = ["..."] * 3
+RUNS = sg.lights_named(PLAIN, {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5})
+TURNS = {"bent": [[[0, 0], [0, 2], [2, 2]]]}
+PATH = [(0, 0), (0, 1), (0, 2), (1, 2), (2, 2)]
+check("a light that turns a corner is its two runs", sg.bent_lights(TURNS, PLAIN, RUNS, {"4-across"}), ([PATH], None))
+check("they are named by their first squares", sg.legs([PATH[::-1]]), {((0, 0), "across"), ((0, 2), "down")})
+for what, bent, clued, why in (
+        ("no clue may be for one of its runs", TURNS["bent"], {"3-down"}, "a clued light"),
+        ("a leg is a whole run", [[[0, 0], [0, 1], [2, 1]]], (), "no whole run"),
+        ("a run is in one light", TURNS["bent"] + [[[2, 0], [2, 2], [0, 2]]], (), "in two lights"),
+        ("a leg is straight", [[[0, 0], [2, 2], [2, 0]]], (), "no straight leg"),
+        ("a straight light is not bent", [[[0, 0], [0, 2]]], (), "turns no corner")):
+    check(what, why in (sg.bent_lights({"bent": bent}, PLAIN, RUNS, clued)[1] or ""), True)
+
 TOOL = Path(sg.__file__).with_name("code_pins.py")
 before = TOOL.read_bytes()
 shown = subprocess.run([sys.executable, TOOL, "--print"], capture_output=True, text=True, check=True).stdout

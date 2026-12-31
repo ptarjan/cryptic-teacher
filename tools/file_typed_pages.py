@@ -2367,7 +2367,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     count is the join's to check against its light. A clue of `turned` (turned_lights') whose number starts no light its
     way has the light that ends there, which the page numbers where its answer starts. `page`'s "last" ({light: number},
     both_ends) says which clue names its light by the numbers at both its ends: the second starts no light. Nor does a
-    number of `page`'s "lone" (settled_grid.checked)."""
+    number of `page`'s "lone" (settled_grid.checked). A run of `page`'s "bent" is a leg of a light that turns a corner
+    (settled_grid.bent_lights), which that line speaks for."""
     import reconstruct_grid as rg
     lights = rg.light_cells(rows)
     at = {(cells[0], d): f"{n}-{d}" for (n, d), cells in lights.items()}
@@ -2423,6 +2424,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None, turned=
     inside = {k: printed[k] for k in page.get("inside") or () if k in printed}
     edge = edge | {*inside.values()}
     edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("parts") or ()) and lid not in {*printed.values()}}
+    edge = edge | {lid for lid in blank if at_cells(lights, lid) in (page.get("bent") or ())}
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
     bare -= {key for key, lid in printed.items() if lid in edge}
     under = {lid: key for key, lid in printed.items()}  # by the number the page, and so its preamble, says
@@ -2743,6 +2745,24 @@ def turn_lights(puzzle, turned):
     puzzle.update({"lightPaths": "line", "squareLabels": puzzle.get("squareLabels") or names})
     puzzle.pop("unnumberedRuns", None)
     puzzle.pop("numbersInside", None)
+    return None
+
+
+def corner_lights(puzzle, bent):
+    """Make one `unclued` light of the straight runs each light of `bent` (settled_grid.bent_lights: its (y, x) squares in
+    order) is made of, which the numbered grid `puzzle` has filed as runs; why the page is held, or None."""
+    if not bent:
+        return None
+    legs = settled_grid.legs(bent)
+    if clued := [held_copies.light_of(e) for e in puzzle["entries"]
+                 if ((e["position"]["y"], e["position"]["x"]), e["direction"]) in legs]:
+        return f"held: a light that turns a corner takes in the clued light {clued[0]}"
+    runs = {((run["y"], run["x"]), run["direction"]) for run in puzzle.get("unnumberedRuns") or ()}
+    if legs - runs:
+        return f"held: a light that turns a corner has a run that is not filed as one the page leaves unnumbered: {sorted(legs - runs)}"
+    whole = [{(c["y"], c["x"]) for c in light["cells"]} for light in puzzle.get("unclued") or ()]
+    left = [light for light, squares in zip(puzzle.get("unclued") or (), whole) if not any(squares <= set(path) for path in bent)]
+    puzzle["unclued"] = left + [{"cells": [{"x": x, "y": y} for y, x in path]} for path in bent]
     return None
 
 
@@ -10181,6 +10201,8 @@ def main(argv=None):
             if why:
                 row["result"] = why
                 return
+            seen["bent"] = set(settled_grid.legs(grid_told.get(pid, {}).get("bent") or ()))
+            idle, named = ({(d, c) for d, c in runs if (tuple(c[0]), d) not in seen["bent"]} for runs in (idle, named))
             if seen["parts"]:  # every such run holds the second part of an answer
                 idle, named = set(), set()
             for runs_shut in (idle, *([idle | named] if named - idle else [])):  # what home names is no light where the preamble counts none
@@ -10316,7 +10338,8 @@ def main(argv=None):
                 totals_marked(puzzle)
                 printed_repeats(puzzle, by, pages[pid])
                 unlined = [light for light in tails_twice(clues, cells) if not (clues.get(light) or ("",))[0].strip()]
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble, [*(told.get("silent") or ()), *unlined])
+                why = corner_lights(puzzle, grid_told.get(pid, {}).get("bent")) or mark_page(pid, puzzle) or lost_print(
+                    puzzle, typings, preamble, [*(told.get("silent") or ()), *unlined])
             if not why and not away:
                 import black_cells
                 why = black_cells.why_held(puzzle, black_cells.views_of(puzzle, zip((p for _, p in mine), grids)))
