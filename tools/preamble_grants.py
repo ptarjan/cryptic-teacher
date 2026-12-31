@@ -380,6 +380,21 @@ def by_counts(puzzle):
             for light, count in g["lights"].items()}
 
 
+#: "The eight clues listed first are normal" (Listener 1935): clues told apart by their place in the printed list, which a
+#: puzzle's file does not keep, so the ids a reader gives for them are a guess.
+LISTED_APART = re.compile(r"\bclues?\s+(?:(?:that|which)\s+)?(?:are\s+)?(?:listed|printed|given|placed)\s+(?:first|last)\b", re.I)
+
+
+def by_place(puzzle, grants):
+    """The reading `grants` with each `definitionAnywhere` that names clues by id under a preamble of LISTED_APART held to
+    how many they are, not which: 1935's reader named 12-down for 5-down, whose right definition was then refused."""
+    if not LISTED_APART.search(stated(puzzle)):
+        return grants
+    return [{**{k: v for k, v in g.items() if k != "clues"}, "count": len(set(g["clues"]))}
+            if g.get("grants") == [DEFINITION_ANYWHERE] and g.get("clues") and "count" not in g and not set(g["clues"]) & set(GROUPS) else g
+            for g in grants]
+
+
 def with_counted(puzzle, grants):
     """The reading `grants` of the puzzle's preamble beside the grant its counts gave it, now that the preamble is read."""
     kept = [{k: v for k, v in g.items() if k != "preambleUnread"} for g in puzzle.get("preambleGrants") or [] if g.get("why") == BY_COUNTS]
@@ -442,6 +457,7 @@ def bare_clash(grant):
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
     and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash).
+    A `definitionAnywhere` of clues told apart by their place in the list is counted (by_place).
     Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED), and `noDefinition` where it counts the
     clues with none (counted_undefined) and the reader granted that to no clue."""
     import entry_method    # both import this module
@@ -450,7 +466,7 @@ def with_squares_read(puzzle, grants):
         or ((have := HAVES.search(stated(puzzle))) and {"grants": [FULL_SQUARES], "words": have[0]})
     if not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
-    grants = [g for g in grants if not bare_clash(g)]
+    grants = by_place(puzzle, [g for g in grants if not bare_clash(g)])
     if (spare := SPARE_STATED.search(stated(puzzle))) and not any(SPARE_LETTERS in (g.get("grants") or ()) for g in grants):
         grants.append({"grants": [SPARE_LETTERS], "words": spare[0]})
     if (none := counted_undefined(puzzle)) and not any(NO_DEFINITION in (g.get("grants") or ()) for g in grants):

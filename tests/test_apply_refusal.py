@@ -420,6 +420,24 @@ check("so a normal clue's definition may be a phrase, and a hyphened word is one
 check("two words are still refused in the clues it covers", "ONE-word" in innards_says("original curtain-rods", "swimming horizontally"))
 check("and the middle of the clue in those it does not", "sits in the middle" in innards_says("curtain-rods", "not swimming"))
 
+# Listener 1935 tells its normal clues apart by their place in the list, which the file does not keep: the reader's ids are
+# a guess (12-down for 5-down), so they count the clues whose definition may stand mid-clue and do not say which.
+import preamble_grants
+l1935 = {"preamble": "The eight clues listed first are normal. In each of the remainder the clue consists of one word, or of several consecutive words",
+         "entries": [{"number": n, "direction": "down", "clue": {"text": t}} for n, t in (
+             (5, "First working in the southern food-fish trade,"), (12, "Quite seriously you'll have to settle in soon"))]}
+guess = [{"grants": ["definitionAnywhere"], "clues": ["12-down"], "words": "the clue consists of one word, or of several consecutive words"}]
+
+
+def placed(page, twelve="Quite seriously"):
+    page = {**page, "preambleGrants": preamble_grants.with_squares_read(page, guess)}
+    return "".join(apply_solution.check_definitions(page, {"5-down": "food-fish", "12-down": twelve}))
+
+
+check("a mid-clue definition passes in a clue the reader guessed out of the list", not placed(l1935))
+check("but in no more clues than the reader counted", "1 more than it allows" in placed(l1935, "settle"))
+check("and ids stand where the preamble does not go by place", "sits in the middle" in placed({**l1935, "preamble": "Eight clues are normal."}))
+
 # A scan that kept some of its answers is filled around them, never over them;
 # a previous model fill is not the paper's and may be replaced.
 part = {**hw, "solutions": {"origin": "published"},
