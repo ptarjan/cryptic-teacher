@@ -37,6 +37,15 @@
    "words": "the names of previous Derby winners, mentioned in all but two, always equal their initial letters"
   }
  ],
+ "messages": [
+  {
+   "text": "FIRST PAST THE POST",
+   "kind": "alteration",
+   "direction": "across",
+   "order": "clues",
+   "placement": "belowGrid"
+  }
+ ],
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -50,8 +59,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "32 entries, 60 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -64,6 +79,38 @@
    "clue": {
     "text": "One who searches a gambler (7, 6)",
     "pairedCount": true
+   },
+   "solution": "RISKER",
+   "alteration": {
+    "from": "FRISKER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who searches",
+      "at": 0,
+      "meaning": "someone who pats people down, looking for weapons or contraband"
+     },
+     {
+      "text": "a gambler",
+      "at": 17,
+      "meaning": "someone who stakes money and takes a chance on losing it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one person going through a gambler's pockets; cut it after 'searches' and there are two people. The seven-letter word drops its F for the grid.",
+     "definitionFit": "A security guard patting people down is doing a search, and a gambler is a person who hazards money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "searches"
+    }
    }
   },
   {
@@ -77,6 +124,55 @@
    "clue": {
     "text": "Midshipmen see Felstead err badly",
     "enumeration": "7"
+   },
+   "solution": "REEFERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Midshipmen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 28,
+       "note": "badly suggests something done wrongly, so the letters fall in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "see",
+       "at": 11
+      },
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Felstead",
+         "at": 15,
+         "note": "Felstead won the Derby in 1928, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "err",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Junior naval officers watch someone called Felstead make a dreadful mistake.",
+     "walkthrough": "The naval nickname comes from the reef in a sail, which midshipmen had to attend to.",
+     "definitionFit": "Midshipmen were nicknamed from the sails they took in when the wind rose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Felstead"
+    }
    }
   },
   {
@@ -90,6 +186,76 @@
    "clue": {
     "text": "More than one check the way Pinza comes in well mounted",
     "enumeration": "5"
+   },
+   "solution": "STOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the way",
+       "at": 20,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "comes in",
+         "at": 34,
+         "note": "coming in means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "mounted",
+           "at": 48,
+           "note": "mounted means set up high, so in a down clue the letters run upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "well",
+           "at": 43,
+           "gives": "SO",
+           "note": "well can be a mild exclamation opening a remark, as 'so' can"
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "parts": [
+          {
+           "words": "Pinza",
+           "at": 28,
+           "note": "Pinza won the Derby in 1953, and the preamble cuts each winner to its initials"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A racegoer keeps checking how the horse Pinza arrives with a good rider up.",
+     "walkthrough": "'Well mounted' looks like praise of horse and rider; the two words do separate jobs.",
+     "definitionFit": "A check can be a halt, so several checks are several halts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -103,6 +269,77 @@
    "clue": {
     "text": "US men and I, so crazy about Larkspur, get put on or drunk",
     "enumeration": "9"
+   },
+   "solution": "EMULSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get put on or drunk",
+      "at": 39,
+      "note": "the clue says what is done with these mixtures: some are applied to a wall or the skin, others swallowed as medicine"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crazy",
+         "at": 17,
+         "note": "crazy means deranged, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "US",
+         "at": 0
+        },
+        {
+         "words": "men",
+         "at": 3
+        },
+        {
+         "words": "I",
+         "at": 11
+        },
+        {
+         "words": "so",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Larkspur",
+         "at": 29,
+         "note": "Larkspur won the Derby in 1962, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some Americans and the speaker, wild about a racehorse, back it or hit the bottle.",
+     "walkthrough": "'Get put on' suggests a bet and 'drunk' a spree; the words really say how certain liquids are used.",
+     "definitionFit": "These are liquid mixtures such as paint, which goes on walls, or cod-liver oil preparations, which are swallowed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -116,6 +353,38 @@
    "clue": {
     "text": "To render a column (7, 8)",
     "pairedCount": true
+   },
+   "solution": "PLASTER",
+   "alteration": {
+    "from": "PILASTER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To render",
+      "at": 0,
+      "meaning": "in building, to cover a wall with a coat of mortar or the like"
+     },
+     {
+      "text": "a column",
+      "at": 10,
+      "meaning": "a rectangular column, usually one set partly into a wall"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Render' is the builder's word here, not the everyday 'provide'. The eight-letter column drops its I for the grid.",
+     "definitionFit": "Builders who render a wall coat it with a smooth layer, and the longer word is a flat column projecting from a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "render"
+    }
    }
   },
   {
@@ -129,6 +398,75 @@
    "clue": {
     "text": "One quietly mounting Nimbus — one of 5 in parade",
     "enumeration": "7"
+   },
+   "solution": "PANACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parade",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounting",
+         "at": 12,
+         "note": "mounting means climbing, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "A",
+           "note": "one is the indefinite article, a"
+          },
+          {
+           "words": "quietly",
+           "at": 4,
+           "gives": "P",
+           "note": "P is the abbreviation for piano, the musical direction to play quietly"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Nimbus",
+         "at": 21,
+         "note": "Nimbus won the Derby in 1949, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "one of 5",
+       "at": 30,
+       "gives": "ACHE",
+       "note": "5 points to the answer at 5 down, read as a plural noun; one of them is a dull lasting pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone silently climbs on to the horse Nimbus, one of five in the pre-race parade.",
+     "walkthrough": "The '5' looks like the number of runners, but it is a cross-reference to 5 down. There that word is a verb; here it is taken as a noun.",
+     "definitionFit": "Parade can mean ostentatious display, which is swagger or flamboyance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "5"
+    }
    }
   },
   {
@@ -142,6 +480,53 @@
    "clue": {
     "text": "Humorist, being surrounded by experts, suffers",
     "enumeration": "5"
+   },
+   "solution": "ACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffers",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being surrounded by",
+       "at": 10,
+       "note": "something surrounded has the other piece on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "experts",
+       "at": 30,
+       "gives": "ACES",
+       "note": "an ace is a person who excels at something"
+      },
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Humorist",
+         "at": 0,
+         "note": "Humorist won the Derby in 1921, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comedian is miserable in the company of specialists.",
+     "walkthrough": "The capital at the start of the clue conceals a racehorse's name in what looks like an ordinary comedian.",
+     "definitionFit": "A body that suffers a dull, continuous pain does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Humorist"
+    }
    }
   },
   {
@@ -155,6 +540,80 @@
    "clue": {
     "text": "Waiting no longer, Tulyar ran race out without one",
     "enumeration": "9"
+   },
+   "solution": "TARRIANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waiting no longer",
+      "at": 0,
+      "note": "'no longer' tells the solver that the word for waiting has dropped out of use"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Tulyar",
+         "at": 19,
+         "note": "Tulyar won the Derby in 1952, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 39,
+         "note": "without has an old sense of outside, so one piece stands on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "out",
+           "at": 35,
+           "note": "out can mean dislocated or not in place, so the letters are disturbed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ran",
+           "at": 26
+          },
+          {
+           "words": "race",
+           "at": 30
+          }
+         ]
+        },
+        {
+         "words": "one",
+         "at": 47,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tulyar, tired of standing about, ran the whole race with one rival missing.",
+     "walkthrough": "'No longer' does not say the waiting has stopped; it says the word is out of date.",
+     "definitionFit": "This is an archaic noun for delaying or lingering, a word for waiting that people no longer use."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "longer"
+    }
    }
   },
   {
@@ -168,6 +627,48 @@
    "clue": {
     "text": "Big noise taken in by jockey taking part in race?",
     "enumeration": "6"
+   },
+   "solution": "RIDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taking part in race",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taken in by",
+       "at": 10,
+       "note": "something taken in is swallowed up, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "jockey",
+       "at": 22,
+       "gives": "RIG",
+       "note": "jockey as a verb can mean to manipulate or arrange by trickery"
+      },
+      {
+       "words": "Big noise",
+       "at": 0,
+       "gives": "DIN",
+       "note": "a loud, continuous racket"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bigwig is fooled by a rider who may be in the race.",
+     "walkthrough": "'Big noise' is not an important person and 'taken in' is not fooled. The jockey is a verb here, though the person would suit the answer.",
+     "definitionFit": "A jockey on horseback in the Derby is taking part in it this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jockey"
+    }
    }
   },
   {
@@ -181,6 +682,64 @@
    "clue": {
     "text": "Tried to get treatment after Mahmoud cut a joint",
     "enumeration": "6"
+   },
+   "solution": "MITRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut a joint",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after says that one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Mahmoud",
+         "at": 29,
+         "note": "Mahmoud won the Derby in 1936, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to get treatment",
+         "at": 6,
+         "note": "treatment is a process that alters something, so the letters come out changed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tried",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sought medical help when Mahmoud wounded their knee or elbow.",
+     "walkthrough": "The joint is neither a knee nor a roast but a carpenter's corner, with two pieces of wood cut at an angle.",
+     "definitionFit": "A carpenter who cut the corners of a picture frame at 45 degrees made this kind of joint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -194,6 +753,38 @@
    "clue": {
     "text": "A radical change in government development (10, 9)",
     "pairedCount": true
+   },
+   "solution": "EVOLUTION",
+   "alteration": {
+    "from": "REVOLUTION",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A radical change in government",
+      "at": 0,
+      "meaning": "the overthrow of one regime by another, as in France in 1789"
+     },
+     {
+      "text": "development",
+      "at": 31,
+      "meaning": "gradual change over time, as of species in Darwin's theory"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Government development' wants to be one phrase; the break comes between the two words. The ten-letter word drops its R for the grid.",
+     "definitionFit": "The longer word is the overthrow of a regime, as in Russia in 1917; the shorter is slow, step-by-step growth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "government"
+    }
    }
   },
   {
@@ -207,6 +798,38 @@
    "clue": {
     "text": "Hastened split (5, 6)",
     "pairedCount": true
+   },
+   "solution": "HARED",
+   "alteration": {
+    "from": "SHARED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hastened",
+      "at": 0,
+      "meaning": "ran very fast, like the long-eared animal"
+     },
+     {
+      "text": "split",
+      "at": 9,
+      "meaning": "divided among several people, as a bill may be"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Split' looks like slang for left in a hurry, but it is the past tense meaning divided. The six-letter word drops its S for the grid.",
+     "definitionFit": "Someone who tore along at speed hastened, and a bill that friends split is divided between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -220,6 +843,38 @@
    "clue": {
     "text": "Relieves plagues (5, 6)",
     "pairedCount": true
+   },
+   "solution": "EASES",
+   "alteration": {
+    "from": "TEASES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relieves",
+      "at": 0,
+      "meaning": "makes pain or pressure less severe"
+     },
+     {
+      "text": "plagues",
+      "at": 9,
+      "meaning": "a verb here: pesters or makes fun of"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Plagues' looks like a noun, the diseases being relieved; it is a verb. The six-letter word drops its T for the grid.",
+     "definitionFit": "An ointment that relieves pain makes it milder, and a brother who plagues his sister pokes fun at her."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plagues"
+    }
    }
   },
   {
@@ -233,6 +888,38 @@
    "clue": {
     "text": "Decline moving forward (9, 10)",
     "pairedCount": true
+   },
+   "solution": "RECESSION",
+   "alteration": {
+    "from": "PRECESSION",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0,
+      "meaning": "a downturn, especially in a country's economy"
+     },
+     {
+      "text": "moving forward",
+      "at": 8,
+      "meaning": "the act of going ahead of others"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The longer word is best known for the slow wobble of the earth's axis, but its older sense is simply going before. It drops its P for the grid.",
+     "definitionFit": "An economic decline is a slump in trade, and the longer word comes from the Latin for going before, hence a forward movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -246,6 +933,38 @@
    "clue": {
     "text": "Compound a heavenly body (7, 8)",
     "pairedCount": true
+   },
+   "solution": "STEROID",
+   "alteration": {
+    "from": "ASTEROID",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compound",
+      "at": 0,
+      "meaning": "a chemical substance, here a class that includes some hormones"
+     },
+     {
+      "text": "a heavenly body",
+      "at": 9,
+      "meaning": "one of the small rocky objects that orbit the sun"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Compound' looks like a verb, to add to something; it is the chemist's noun. The eight-letter body drops its A for the grid.",
+     "definitionFit": "Cortisone is one such organic compound, and the longer word is a minor rocky body orbiting mostly between Mars and Jupiter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Compound"
+    }
    }
   },
   {
@@ -259,6 +978,68 @@
    "clue": {
     "text": "English wrongly claim Sir Paddy has got over a fit",
     "enumeration": "9"
+   },
+   "solution": "ECLAMPSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fit",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has got over",
+       "at": 32,
+       "note": "in a down clue, getting over something means standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 8,
+         "note": "wrongly means incorrectly, so the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "claim",
+         "at": 16
+        },
+        {
+         "words": "Sir Paddy",
+         "at": 22,
+         "gives": "SP",
+         "note": "the 1960 Derby winner was St Paddy, which the clue as held calls Sir Paddy; the preamble cuts each winner to its initials, the same either way"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 45,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The English mistakenly announce that an Irish knight has recovered from a seizure.",
+     "walkthrough": "'Got over' looks like recovered from, but in a down clue it puts one part above another.",
+     "definitionFit": "This is a convulsive seizure, a dangerous complication of pregnancy, so it is a kind of fit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -272,6 +1053,39 @@
    "clue": {
     "text": "Demolishing the chairs? (6, 7)",
     "pairedCount": true
+   },
+   "solution": "EATING",
+   "alteration": {
+    "from": "SEATING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demolishing",
+      "at": 0,
+      "meaning": "an informal sense: polishing off a meal"
+     },
+     {
+      "text": "the chairs",
+      "at": 12,
+      "meaning": "the places provided for an audience or guests, taken together"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like wrecking the furniture; 'demolishing' is what a hungry person does to a pie. The seven-letter word drops its S for the grid.",
+     "definitionFit": "To demolish a pie is to devour it, and a hall's chairs are the places where people may sit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Demolishing"
+    }
    }
   },
   {
@@ -285,6 +1099,50 @@
    "clue": {
     "text": "Filled with desire and lust, Hard Ridden, and fit to burst",
     "enumeration": "9"
+   },
+   "solution": "THIRSTFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Filled with desire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to burst",
+       "at": 50,
+       "note": "bursting means flying apart, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lust",
+       "at": 23
+      },
+      {
+       "words": "Hard Ridden",
+       "at": 29,
+       "gives": "HR",
+       "note": "Hard Ridden won the Derby in 1958, and the preamble cuts each winner to its initials"
+      },
+      {
+       "words": "fit",
+       "at": 46
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is overcome by passion, worked hard and about to explode.",
+     "walkthrough": "'Lust' looks like a second word for the desire, but the definition stops before it.",
+     "definitionFit": "To thirst for something is to crave it, so a person full of that craving is filled with desire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -298,6 +1156,38 @@
    "clue": {
     "text": "Ends recesses (6, 7)",
     "pairedCount": true
+   },
+   "solution": "CLOSES",
+   "alteration": {
+    "from": "CLOSETS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends",
+      "at": 0,
+      "meaning": "a verb: brings or comes to a finish"
+     },
+     {
+      "text": "recesses",
+      "at": 5,
+      "meaning": "small private rooms or alcoves set into a wall"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Ends recesses' suggests parliament or school going back to work; these recesses are in a wall. The seven-letter word drops its T for the grid.",
+     "definitionFit": "A meeting that ends draws to its finish, and small rooms or cupboards set back in a wall are recesses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recesses"
+    }
    }
   },
   {
@@ -311,6 +1201,91 @@
    "clue": {
     "text": "Manna, in running miles over top of Downs, lost weight",
     "enumeration": "7"
+   },
+   "solution": "SLIMMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lost weight",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 24,
+       "note": "in a down clue, over means placed above"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "running",
+           "at": 10,
+           "note": "running means flowing or on the move, so the letters shift about"
+          }
+         ],
+         "parts": [
+          {
+           "words": "miles",
+           "at": 18
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "parts": [
+          {
+           "words": "Manna",
+           "at": 0,
+           "note": "Manna won the Derby in 1925, and the preamble cuts each winner to its initials"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 29,
+         "note": "the top of a word in a down clue is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Downs",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The horse Manna got leaner by galloping for miles across the hilltops.",
+     "walkthrough": "The Derby is run on Epsom Downs, so the scene fits the course.",
+     "definitionFit": "Someone who lost weight by dieting became leaner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Downs"
+    }
    }
   },
   {
@@ -324,6 +1299,38 @@
    "clue": {
     "text": "Those who scoff at stragglers (7, 8)",
     "pairedCount": true
+   },
+   "solution": "RAILERS",
+   "alteration": {
+    "from": "TRAILERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who scoff at",
+      "at": 0,
+      "meaning": "people who utter bitter complaint or mockery"
+     },
+     {
+      "text": "stragglers",
+      "at": 19,
+      "meaning": "those who lag behind the rest"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one group mocking the slow ones; cut it after 'at' and the slow ones stand alone. The eight-letter word drops its T for the grid.",
+     "definitionFit": "To rail is to utter scornful abuse, and people who lag far behind in a race are stragglers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "scoff"
+    }
    }
   },
   {
@@ -337,6 +1344,63 @@
    "clue": {
     "text": "Airborne, first to go in enclosure, is letting off steam",
     "enumeration": "6"
+   },
+   "solution": "RAGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "letting off steam",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enclosure",
+       "at": 25,
+       "gives": "RING",
+       "note": "a circular space fenced off, as for a circus or for showing horses"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first to",
+         "at": 10,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Airborne",
+         "at": 0,
+         "note": "Airborne won the Derby in 1946, and the preamble cuts each winner to its initials"
+        },
+        {
+         "words": "go",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The horse Airborne, leading the way into the paddock, is blowing off energy.",
+     "walkthrough": "'Airborne' looks like a description of something flying; it is a horse, winner of the 1946 Derby.",
+     "definitionFit": "To let off steam is to give vent to fury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Airborne"
+    }
    }
   },
   {
@@ -350,6 +1414,64 @@
    "clue": {
     "text": "Some of the brutes unhappy with the way Sir Ivor got up",
     "enumeration": "7"
+   },
+   "solution": "SADISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some of the brutes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unhappy",
+       "at": 19,
+       "gives": "SAD",
+       "note": "a plain word for feeling sorrow"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "got up",
+         "at": 49,
+         "note": "got up means rose, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "the way",
+           "at": 32,
+           "gives": "ST",
+           "note": "ST is the abbreviation for street, a way"
+          },
+          {
+           "words": "Sir Ivor",
+           "at": 40,
+           "gives": "SI",
+           "note": "Sir Ivor won the Derby in 1968, and the preamble cuts each winner to its initials"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few of the horses dislike how Sir Ivor was turned out, or climbed to his feet.",
+     "walkthrough": "The brutes seem to be horses, but these ones are people.",
+     "definitionFit": "People who enjoy inflicting pain are one class of brutes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brutes"
+    }
    }
   },
   {
@@ -363,6 +1485,65 @@
    "clue": {
     "text": "Crooked worker takes Snow Knight in with one",
     "enumeration": "6"
+   },
+   "solution": "ASKANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 15,
+       "note": "taking something means holding it, so one piece contains another"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "pick": 1,
+       "note": "in completes the idea of taking in, or enclosing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker",
+       "at": 8,
+       "gives": "ANT",
+       "note": "a worker can be an insect in a colony"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Snow Knight",
+         "at": 21,
+         "gives": "SK",
+         "note": "Snow Knight won the Derby in 1974, and the preamble cuts each winner to its initials"
+        },
+        {
+         "words": "one",
+         "at": 41,
+         "gives": "A",
+         "note": "one is the indefinite article, a"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishonest employee fools the horse Snow Knight along with somebody else.",
+     "walkthrough": "'Crooked worker' looks like a dishonest stable hand, but the first word stands alone as the definition.",
+     "definitionFit": "This is a variant of askance, meaning at a slant or not straight, so crooked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -376,6 +1557,38 @@
    "clue": {
     "text": "A tremulous gleam near to breaking out (10, 9)",
     "pairedCount": true
+   },
+   "solution": "SIMMERING",
+   "alteration": {
+    "from": "SHIMMERING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tremulous gleam",
+      "at": 0,
+      "meaning": "a faint light that quivers, as on water under the moon"
+     },
+     {
+      "text": "near to breaking out",
+      "at": 18,
+      "meaning": "like anger or revolt that is only just kept down"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The whole reads as dawn about to break; the second half is about unrest or temper kept just under control. The ten-letter word drops its H for the grid.",
+     "definitionFit": "Moonlight on water gives a quivering glow, and a revolt just below boiling point is close to breaking out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breaking"
+    }
    }
   },
   {
@@ -389,6 +1602,46 @@
    "clue": {
     "text": "Red stuff coming from one with nose injured",
     "enumeration": "5"
+   },
+   "solution": "EOSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "injured",
+       "at": 36,
+       "note": "injured means damaged, so the letters are knocked out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "nose",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Blood is flowing from a person who has been hit in the face.",
+     "walkthrough": "The red stuff seems to be blood, but it is a chemical dye used to stain cells for the microscope. This is one of the two down clues with no Derby winner.",
+     "definitionFit": "It is a rose-coloured dye used in laboratories to stain cells, and so a red substance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -402,6 +1655,38 @@
    "clue": {
     "text": "A scurvy fellow mounted (5, 6)",
     "pairedCount": true
+   },
+   "solution": "SCALD",
+   "alteration": {
+    "from": "SCALED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A scurvy fellow",
+      "at": 0,
+      "meaning": "an old word for a mean, contemptible person, from a scabby skin disease"
+     },
+     {
+      "text": "mounted",
+      "at": 16,
+      "meaning": "climbed up, as a mountaineer does a peak"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It pictures a rogue on horseback; 'mounted' stands alone and means climbed. The old noun for the rogue is in Chambers. The six-letter word drops its E for the grid.",
+     "definitionFit": "The dictionary gives an old noun, linked to scabby skin, for a contemptible person; a peak that has been climbed was mounted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounted"
+    }
    }
   },
   {
@@ -415,6 +1700,63 @@
    "clue": {
     "text": "A boy pinching Relko has caused a lot of damage",
     "enumeration": "5"
+   },
+   "solution": "ARSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "has caused a lot of damage",
+      "at": 21,
+      "note": "the clue says what this crime has done, rather than naming it with a noun"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "pinching",
+       "at": 6,
+       "note": "pinching means squeezing from both sides, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "boy",
+         "at": 2,
+         "gives": "SON",
+         "note": "a male child, as his parents see him"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "parts": [
+        {
+         "words": "Relko",
+         "at": 15,
+         "note": "Relko won the Derby in 1963, and the preamble cuts each winner to its initials"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad stealing the racehorse Relko has done serious harm.",
+     "walkthrough": "'Pinching' looks like stealing, but it is the squeezing sense that matters.",
+     "definitionFit": "Deliberately setting fire to property is a crime that has caused a lot of damage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pinching"
+    }
    }
   },
   {
@@ -428,6 +1770,37 @@
    "clue": {
     "text": "Overtakes the fools (6, 5)",
     "pairedCount": true
+   },
+   "solution": "ASSES",
+   "alteration": {
+    "from": "PASSES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overtakes",
+      "at": 0,
+      "meaning": "goes by another vehicle on the road"
+     },
+     {
+      "text": "the fools",
+      "at": 10,
+      "meaning": "stupid people, called after a long-eared animal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a driver leaving idiots behind; each half is a separate meaning. The six-letter word drops its P for the grid.",
+     "definitionFit": "A car that overtakes another goes by it, and donkeys stand for stupid people, or fools."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -441,6 +1814,37 @@
    "clue": {
     "text": "Reveals the declarations (9, 10)",
     "pairedCount": true
+   },
+   "solution": "MANIFESTS",
+   "alteration": {
+    "from": "MANIFESTOS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reveals",
+      "at": 0,
+      "meaning": "shows plainly"
+     },
+     {
+      "text": "the declarations",
+      "at": 8,
+      "meaning": "public statements of policy, as issued by parties before an election"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read as one phrase, somebody publishes statements; split it after the verb. The ten-letter word drops its O for the grid.",
+     "definitionFit": "An illness that shows itself reveals its presence, and parties publish declarations of policy before an election."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -454,6 +1858,38 @@
    "clue": {
     "text": "Prepared for the race drawn (7, 8)",
     "pairedCount": true
+   },
+   "solution": "TRAINED",
+   "alteration": {
+    "from": "STRAINED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepared for the race",
+      "at": 0,
+      "meaning": "coached or exercised until fit to run"
+     },
+     {
+      "text": "drawn",
+      "at": 22,
+      "meaning": "looking tense and tired, as a face may"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In racing talk 'drawn' would be the horse's starting stall; here it describes a tired face. The eight-letter word drops its S for the grid.",
+     "definitionFit": "A racehorse is exercised by its stable to prepare for the race, and a drawn face shows tension and fatigue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drawn"
+    }
    }
   },
   {
@@ -467,6 +1903,38 @@
    "clue": {
     "text": "Takes a bit off more than one 13? (6, 7)",
     "pairedCount": true
+   },
+   "solution": "PLANES",
+   "alteration": {
+    "from": "PLANETS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Takes a bit off",
+      "at": 0,
+      "meaning": "shaves wood with a carpenter's smoothing tool"
+     },
+     {
+      "text": "more than one 13",
+      "at": 16,
+      "meaning": "13 points to the heavenly body at 13 across, and there are several here"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The '13' looks like an unlucky number, but it is a cross-reference to the heavenly body of 13 across, a minor member of this family. The seven-letter word drops its T for the grid.",
+     "definitionFit": "A carpenter shaves a bit off a door with this tool, and Mars and Venus are larger relatives of the heavenly body at 13."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "13"
+    }
    }
   }
  ]

@@ -30,6 +30,13 @@
    "words": "these unclued words"
   }
  ],
+ "messages": [
+  {
+   "text": "PROKOFIEV FAIRY TALE",
+   "kind": "misprint",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 14,
   "rows": 13
@@ -58,8 +65,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "53 entries, 111 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -107,7 +120,8 @@
      "x": 0,
      "y": 11
     }
-   ]
+   ],
+   "solution": "RIBNOOSSABR"
   },
   {
    "cells": [
@@ -155,7 +169,8 @@
      "x": 13,
      "y": 11
     }
-   ]
+   ],
+   "solution": "OECATCLARIN"
   },
   {
    "cells": [
@@ -207,7 +222,8 @@
      "x": 12,
      "y": 12
     }
-   ]
+   ],
+   "solution": "EHTAFDNARGTE"
   }
  ],
  "figures": [
@@ -233,7 +249,8 @@
    "length": 12,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "DFLUTEDUCKOB"
   },
   {
    "number": 10,
@@ -246,6 +263,34 @@
    "clue": {
     "text": "The upholsterer was pleased with these repaired",
     "enumeration": "4"
+   },
+   "solution": "EATH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "these",
+       "at": 33,
+       "gives": "THESEATHE",
+       "note": "the full sentence said the upholsterer was pleased with 'the seat he' repaired"
+      },
+      {
+       "gives": "THESE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An upholsterer admires a batch of mended furniture.",
+     "walkthrough": "Printer's Devilry: look for a break inside 'these' that leaves room for a piece of furniture and the man who mended it.",
+     "definitionFit": "Eath is an old Spenserian and Scots word meaning easy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "these"
+    }
    }
   },
   {
@@ -259,6 +304,53 @@
    "clue": {
     "text": "Fierce dispute involving English",
     "enumeration": "5"
+   },
+   "solution": "SPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fierce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 15,
+       "note": "involving means including, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dispute",
+       "at": 7,
+       "gives": "SPAR",
+       "note": "to spar is to argue or bandy words"
+      },
+      {
+       "words": "English",
+       "at": 25,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bitter row has English people caught up in it.",
+     "walkthrough": "The definition's first letter is misprinted: read 'Pierce' for 'Fierce'.",
+     "definitionFit": "To spear something is to run a pointed weapon through it, which is what the corrected 'Pierce' means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fierce"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "P",
+     "printed": "F",
+     "at": 0
+    }
    }
   },
   {
@@ -272,6 +364,76 @@
    "clue": {
     "text": "Sunday in pub — time to return to wife?",
     "enumeration": "7"
+   },
+   "solution": "INSNARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to wife?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pub",
+         "at": 10,
+         "gives": "INN",
+         "note": "an inn is a public house"
+        },
+        {
+         "words": "Sunday",
+         "at": 0,
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to return",
+         "at": 21,
+         "note": "to return is to go back, so this stretch is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 16,
+         "gives": "ERA",
+         "note": "an era is a long period of time"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who has spent Sunday drinking wonders whether he should go home to his spouse.",
+     "walkthrough": "The last word has a misprint: 'to wire' is meant, wire being an old word for catching an animal in a noose of wire.",
+     "definitionFit": "To wire a rabbit is to catch it in a trap; insnare is a variant spelling of ensnare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wife"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "F",
+     "at": 36
+    }
    }
   },
   {
@@ -284,7 +446,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "RIFLE"
   },
   {
    "number": 14,
@@ -297,6 +460,34 @@
    "clue": {
     "text": "In a religious community, the CE noises from praying",
     "enumeration": "5"
+   },
+   "solution": "BITER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "CE noises",
+       "at": 30,
+       "gives": "CENOBITERISES",
+       "note": "the full sentence said the 'cenobite rises' from praying"
+      },
+      {
+       "gives": "CENOISES"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Church of England people make a din while a religious community is at prayer.",
+     "walkthrough": "Printer's Devilry: 'CE' is not the Church of England but the start of a word for a monk who lives in a community.",
+     "definitionFit": "A biter is a person or animal that nips with the teeth, or, in the old saying, a cheat who gets bitten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "CE"
+    }
    }
   },
   {
@@ -310,6 +501,34 @@
    "clue": {
     "text": "On April the first some were made to filly",
     "enumeration": "4"
+   },
+   "solution": "EELS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "filly",
+       "at": 37,
+       "gives": "FEELSILLY",
+       "note": "the full sentence said that some were made to 'feel silly'"
+      },
+      {
+       "gives": "FILLY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "On the first of April, a few things are prepared for a young mare.",
+     "walkthrough": "Printer's Devilry: April Fools' Day is the clue to how the victims were left, and no horse is involved.",
+     "definitionFit": "Eels are long snake-like fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "filly"
+    }
    }
   },
   {
@@ -323,6 +542,34 @@
    "clue": {
     "text": "When Eskimos go to bay, surfaces may be broken",
     "enumeration": "5"
+   },
+   "solution": "THEIC",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "bay",
+       "at": 19,
+       "gives": "BATHEICY",
+       "note": "the full sentence spoke of Eskimos who go to 'bathe', when 'icy' surfaces may be broken"
+      },
+      {
+       "gives": "BAY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Eskimos head for the bay and may crack the surface there.",
+     "walkthrough": "Printer's Devilry: the break comes inside 'bay', and the comma has moved.",
+     "definitionFit": "A theic is someone who drinks too much tea, or suffers from doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bay"
+    }
    }
   },
   {
@@ -336,6 +583,65 @@
    "clue": {
     "text": "Reckless ones squeezing round a bend",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bend",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "squeezing",
+       "at": 14,
+       "note": "squeezing means pressing round something, so one piece grips another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Reckless",
+         "at": 0,
+         "note": "reckless means wild and careless, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ones",
+         "at": 9,
+         "note": "these four letters are the ones thrown about"
+        }
+       ]
+      },
+      {
+       "words": "round",
+       "at": 24,
+       "gives": "O",
+       "note": "a round is a circle, the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Daredevil drivers force their way past on a corner.",
+     "walkthrough": "The definition has a misprint: read 'a bond' for 'a bend'. 'Squeezing round' looks like one phrase, but 'round' is a letter.",
+     "definitionFit": "A noose is a loop that ties or binds, so it serves as a snare or bond."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "E",
+     "at": 33
+    }
    }
   },
   {
@@ -349,6 +655,54 @@
    "clue": {
     "text": "A train endlessly late",
     "enumeration": "4"
+   },
+   "solution": "ERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "late",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "endlessly",
+       "at": 8,
+       "note": "endlessly means without ends, so the first and last letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A train",
+       "at": 0,
+       "gives": "SERIES",
+       "note": "a train of events is a series of them"
+      },
+      {
+       "gives": "S"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway service is always behind time.",
+     "walkthrough": "The definition has a misprint: 'lake' is meant, not 'late'. The train is a sequence, not a railway one.",
+     "definitionFit": "Erie is one of the five Great Lakes of North America; as a place name it is not in Chambers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "train"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "K",
+     "printed": "T",
+     "at": 20
+    }
    }
   },
   {
@@ -362,6 +716,34 @@
    "clue": {
     "text": "On reaching Windy, trippers visit the castle",
     "enumeration": "5"
+   },
+   "solution": "SORDA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Windy",
+       "at": 12,
+       "gives": "WINDSORDAY",
+       "note": "the full sentence began 'On reaching Windsor, day' trippers visit the castle"
+      },
+      {
+       "gives": "WINDY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Tourists arrive in a blowy place and go to see its castle.",
+     "walkthrough": "Printer's Devilry: the castle is the royal one west of London, and the trippers are there only until evening.",
+     "definitionFit": "Sorda is the feminine of sordo, a musical term meaning muted or damped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Windy"
+    }
    }
   },
   {
@@ -374,7 +756,8 @@
    "length": 13,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "STRINGQUARTET"
   },
   {
    "number": 29,
@@ -387,6 +770,48 @@
    "clue": {
     "text": "Nut rarely used by croft engineers",
     "enumeration": "5"
+   },
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nut rarely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used by",
+       "at": 11,
+       "note": "used by says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "croft engineers",
+       "at": 19,
+       "gives": "OFTEN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Engineers on a small farm have little call for a particular fastener.",
+     "walkthrough": "The definition has a misprint: 'Not rarely' is meant. The surface wants 'rarely used' together, but they belong to different parts of the clue.",
+     "definitionFit": "Something that happens not rarely happens many times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nut"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "U",
+     "at": 1
+    }
    }
   },
   {
@@ -400,6 +825,34 @@
    "clue": {
     "text": "On the stage I cannot beset the ghost",
     "enumeration": "5"
+   },
+   "solution": "ENIAC",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "beset",
+       "at": 22,
+       "gives": "BESEENIACT",
+       "note": "the full sentence said 'I cannot be seen; I act' the ghost"
+      },
+      {
+       "gives": "BESET"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An actor on stage is unable to harass the ghost.",
+     "walkthrough": "Printer's Devilry: the speaker is the one playing the ghost, which explains why the audience cannot spot them.",
+     "definitionFit": "ENIAC was an early American electronic computer, its name an acronym."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beset"
+    }
    }
   },
   {
@@ -413,6 +866,76 @@
    "clue": {
     "text": "One taken in by rotten non-U poets and cunning lies?",
     "enumeration": "13"
+   },
+   "solution": "SPONTANEOUSLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lies?",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken in by",
+         "at": 4,
+         "note": "taken in by means received inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "rotten",
+           "at": 16,
+           "note": "rotten means gone bad, so the letters break down into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "non-U poets",
+           "at": 23,
+           "note": "these nine letters are the ones broken down"
+          }
+         ]
+        },
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "A",
+         "note": "one can be the indefinite article, a"
+        }
+       ]
+      },
+      {
+       "words": "cunning",
+       "at": 39,
+       "gives": "SLY",
+       "note": "cunning means sly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fooled by vulgar bad poets and their crafty falsehoods.",
+     "walkthrough": "The definition has a misprint: read 'lief', an old adverb meaning willingly. 'Taken in' suggests being fooled, but it is literal.",
+     "definitionFit": "Someone who does a thing lief does it gladly, of their own free will and without prompting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lies"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "F",
+     "printed": "S",
+     "at": 50
+    }
    }
   },
   {
@@ -425,7 +948,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SHOTS"
   },
   {
    "number": 35,
@@ -438,6 +962,35 @@
    "clue": {
     "text": "To get us across the river a boat waded",
     "enumeration": "4"
+   },
+   "solution": "SNEE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "waded",
+       "at": 34,
+       "gives": "WASNEEDED",
+       "note": "the full sentence said that a boat 'was needed'"
+      },
+      {
+       "gives": "WADED"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A boat strides through the water to carry us over the river.",
+     "walkthrough": "Printer's Devilry: a boat cannot wade, which shows where the break is.",
+     "definitionFit": "Snee is an old word meaning to cut, surviving in snickersnee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "waded"
+    }
    }
   },
   {
@@ -451,6 +1004,34 @@
    "clue": {
     "text": "In the pub the rots — Ted pretty awful",
     "enumeration": "5"
+   },
+   "solution": "GUTTA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "In the pub the rots — Ted pretty awful",
+       "at": 0,
+       "gives": "INTHEPUBTHEROTGUTTASTEDPRETTYAWFUL",
+       "note": "the full sentence said that in the pub the 'rotgut tasted' pretty awful"
+      },
+      {
+       "gives": "INTHEPUBTHEROTSTEDPRETTYAWFUL"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Ted looks dreadful in a pub that is falling into decay.",
+     "walkthrough": "Printer's Devilry: there is no Ted, only the end of a verb; the first part is a slang word for bad cheap liquor.",
+     "definitionFit": "A gutta is a drop, especially one of the small drop-like ornaments of Doric architecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ted"
+    }
    }
   },
   {
@@ -464,6 +1045,12 @@
    "clue": {
     "text": "After the wooers took off those defeated",
     "enumeration": "5"
+   },
+   "solution": "ARMET",
+   "annotationWithheld": {
+    "why": "Clue as held: 'After the wooers took off those defeated'. The crossings give ARMET, but putting those letters back at any point in the printed words leaves no sensible sentence ('After the war, met ooers' is the nearest), so a word of the clue seems to be misread, and no scan is available.",
+    "clue": "After the wooers took off those defeated",
+    "answer": "ARMET"
    }
   },
   {
@@ -477,6 +1064,66 @@
    "clue": {
     "text": "Spool not manufactured to turn round without energy",
     "enumeration": "4"
+   },
+   "solution": "WEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 37,
+       "note": "without can mean outside, so one piece stands round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to turn round",
+         "at": 23,
+         "note": "to turn round is to face the other way, so the run is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not manufactured",
+         "at": 6,
+         "gives": "RAW",
+         "note": "raw material has not yet been manufactured into anything"
+        }
+       ]
+      },
+      {
+       "words": "energy",
+       "at": 45,
+       "gives": "E",
+       "note": "E is the symbol for energy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bobbin was never built to spin with no power.",
+     "walkthrough": "The definition has a misprint: 'Spoil' is meant. 'Without' has its old sense of outside, not lacking.",
+     "definitionFit": "To spoil something by constant use is to wear it away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "O",
+     "at": 3
+    }
    }
   },
   {
@@ -490,6 +1137,34 @@
    "clue": {
     "text": "\"I would like to invite the query\" Wogan said",
     "enumeration": "5"
+   },
+   "solution": "ENTER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "query",
+       "at": 28,
+       "gives": "QUEENTERRY",
+       "note": "the full sentence was 'I would like to invite the Queen', Terry Wogan said"
+      },
+      {
+       "gives": "QUERY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The broadcaster Wogan welcomes a question.",
+     "walkthrough": "Printer's Devilry: Terry Wogan was a well-loved Irish presenter on BBC radio and television, and his first name is part of what is missing.",
+     "definitionFit": "To enter is to go or come in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "query"
+    }
    }
   },
   {
@@ -503,6 +1178,63 @@
    "clue": {
     "text": "See Australian book about poll",
     "enumeration": "5"
+   },
+   "solution": "BAYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poll",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean turned to face the other way, so the run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "See",
+         "at": 0,
+         "gives": "ELY",
+         "note": "a see is a bishop's district; Ely is one, in the east of England"
+        },
+        {
+         "words": "Australian",
+         "at": 4,
+         "gives": "A"
+        },
+        {
+         "words": "book",
+         "at": 15,
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to consult a volume from Australia on elections.",
+     "walkthrough": "The definition has a misprint: 'pole' is meant. The capital on 'See' hides that it is a noun, a diocese.",
+     "definitionFit": "Bayle is an old spelling of bail, a pole that separates horses in an open stable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "L",
+     "at": 29
+    }
    }
   },
   {
@@ -515,7 +1247,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TIMPANI"
   },
   {
    "number": 48,
@@ -528,6 +1261,64 @@
    "clue": {
     "text": "Repeals measures after a bit of time",
     "enumeration": "5"
+   },
+   "solution": "TELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 23,
+         "note": "a bit of a word is a small part of it, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "time",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "words": "measures",
+       "at": 8,
+       "gives": "ELLS",
+       "note": "ells are old measures of length, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government strikes out its own laws before long.",
+     "walkthrough": "The definition has a misprint: 'Reveals' is meant. The measures are lengths of cloth, not acts of parliament.",
+     "definitionFit": "Someone who tells a secret reveals it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measures"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "V",
+     "printed": "P",
+     "at": 2
+    }
    }
   },
   {
@@ -541,6 +1332,34 @@
    "clue": {
     "text": "A headmaster decides to tell of fearing schoolboy",
     "enumeration": "4"
+   },
+   "solution": "CHER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "A headmaster decides to tell of fearing schoolboy",
+       "at": 0,
+       "gives": "AHEADMASTERDECIDESTOTELLOFFEACHERRINGSCHOOLBOY",
+       "note": "the full sentence said the headmaster decides to tell 'off each erring' schoolboy"
+      },
+      {
+       "gives": "AHEADMASTERDECIDESTOTELLOFFEARINGSCHOOLBOY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A headmaster chooses to talk about a frightened pupil.",
+     "walkthrough": "Printer's Devilry: the headmaster is scolding, not telling a story, and the spacing round 'of' has shifted.",
+     "definitionFit": "Cher is the French for dear, listed in Chambers as an adjective used in English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fearing"
+    }
    }
   },
   {
@@ -554,6 +1373,77 @@
    "clue": {
     "text": "Dish one at home upset in party",
     "enumeration": "5"
+   },
+   "solution": "DANIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 26,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 5,
+         "gives": "A",
+         "note": "one can be the indefinite article, a"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "upset",
+           "at": 17,
+           "note": "upset means turned over, so in a down clue the piece is read upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "at home",
+           "at": 9,
+           "gives": "IN",
+           "note": "someone at home is in"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Serve up to a homebody who is distressed at a gathering.",
+     "walkthrough": "The definition has a misprint: 'Fish' is meant. 'Upset' looks like an emotion, but it is a direction.",
+     "definitionFit": "A danio is a small brightly coloured tropical fish kept in aquariums."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "F",
+     "printed": "D",
+     "at": 0
+    }
    }
   },
   {
@@ -567,6 +1457,35 @@
    "clue": {
     "text": "The husband heard the wires sing his importance",
     "enumeration": "4"
+   },
+   "solution": "FEST",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "wires sing",
+       "at": 22,
+       "gives": "WIFESTRESSING",
+       "note": "the full sentence said the husband heard the 'wife stressing' his importance"
+      },
+      {
+       "gives": "WIRESSING"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A man hears telegraph wires humming about how much he matters.",
+     "walkthrough": "Printer's Devilry: the break falls inside 'wires', and the partner of the husband is what has been damaged.",
+     "definitionFit": "A fest is a gathering or festival devoted to some activity, as in a songfest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "wires"
+    }
    }
   },
   {
@@ -580,6 +1499,34 @@
    "clue": {
     "text": "Birdwatchers feet may need protecting",
     "enumeration": "5"
+   },
+   "solution": "LANES",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "feet",
+       "at": 13,
+       "gives": "FEELANEST",
+       "note": "the full sentence said that birdwatchers 'feel a nest' may need protecting"
+      },
+      {
+       "gives": "FEET"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "People who go birding should look after their toes.",
+     "walkthrough": "Printer's Devilry: the missing apostrophe on 'Birdwatchers' is the giveaway, since the word was only ever a plural.",
+     "definitionFit": "Lanes are narrow roads, or the marked strips of a wider one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -592,7 +1539,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "THREE"
   },
   {
    "number": 5,
@@ -605,6 +1553,66 @@
    "clue": {
     "text": "A herd always holds them up",
     "enumeration": "5"
+   },
+   "solution": "EMEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A herd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 14,
+       "note": "holds means has in its grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 7,
+       "gives": "EER",
+       "note": "e'er is the poetic short form of ever, meaning always"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 25,
+         "note": "up in a down clue means the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 20,
+         "gives": "EM",
+         "note": "'em is the clipped spoken form of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of cattle constantly delays some travellers.",
+     "walkthrough": "The definition has a misprint: 'A head' is meant, a person in charge. 'Holds them up' suggests a delay, but each word works alone.",
+     "definitionFit": "An emeer is a Muslim ruler or chieftain, so a head of state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "R",
+     "at": 4
+    }
    }
   },
   {
@@ -618,6 +1626,34 @@
    "clue": {
     "text": "For the children in a play growing was essential",
     "enumeration": "4"
+   },
+   "solution": "UPAS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "growing",
+       "at": 27,
+       "gives": "GROUPASWING",
+       "note": "the full sentence said that for the children in a 'playgroup, a swing' was essential"
+      },
+      {
+       "gives": "GROWING"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Child actors in a drama have to get taller.",
+     "walkthrough": "Printer's Devilry: 'play' is not a drama here but the first half of a longer word for a nursery.",
+     "definitionFit": "The upas is a poisonous tree of Java, said in legend to kill anything that came near it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -631,6 +1667,60 @@
    "clue": {
     "text": "Conches up among the first recorded",
     "enumeration": "5"
+   },
+   "solution": "CERTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "up in a down clue means the run is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 11,
+         "note": "among means in the middle of, so the letters lie inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "first recorded",
+         "at": 21,
+         "gives": "STREC",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some shells are listed with the earliest ever noted.",
+     "walkthrough": "The definition has a misprint: 'Cinches' is meant. 'Up among' looks like one phrase but does two jobs.",
+     "definitionFit": "A cinch is something sure to happen; so is a cert, short for a certainty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "O",
+     "at": 1
+    }
    }
   },
   {
@@ -644,6 +1734,35 @@
    "clue": {
     "text": "The great tend them with the food of love",
     "enumeration": "4"
+   },
+   "solution": "ORFE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "tend",
+       "at": 10,
+       "gives": "TENORFED",
+       "note": "the full sentence said that 'the great tenor fed' them with the food of love"
+      },
+      {
+       "gives": "TEND"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Important people nurse others with music.",
+     "walkthrough": "Printer's Devilry: 'If music be the food of love, play on' opens Shakespeare's Twelfth Night, so the one serving it is a singer.",
+     "definitionFit": "The orfe is a golden-yellow fish kept in ornamental ponds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tend"
+    }
    }
   },
   {
@@ -657,6 +1776,34 @@
    "clue": {
     "text": "I had no newsy malt with ancient signs",
     "enumeration": "6"
+   },
+   "solution": "BOLIDE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "newsy malt",
+       "at": 9,
+       "gives": "NEWSYMBOLIDEALT",
+       "note": "the full sentence said 'I had no new symbol; I dealt' with ancient signs"
+      },
+      {
+       "gives": "NEWSYMALT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A drinker lacks a gossipy whisky with old markings.",
+     "walkthrough": "Printer's Devilry: 'newsy malt' makes no sense, so the break is there; the 'ancient signs' point to what the speaker lacked.",
+     "definitionFit": "A bolide is a large meteor that bursts, a fireball."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "malt"
+    }
    }
   },
   {
@@ -670,6 +1817,34 @@
    "clue": {
     "text": "Taken aback by the journalist's prop — or I edit",
     "enumeration": "7"
+   },
+   "solution": "SALIQUE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "prop — or I edit",
+       "at": 32,
+       "gives": "PROPOSALIQUERIEDIT",
+       "note": "the full sentence said 'Taken aback by the journalist's proposal, I queried it'"
+      },
+      {
+       "gives": "PROPORIEDIT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is startled by a reporter's support, or else does some editing.",
+     "walkthrough": "Printer's Devilry: 'or I edit' is not an alternative at all, only the tail of a verb and its object.",
+     "definitionFit": "Salique is a spelling of Salic, as in the law that barred women from succeeding to a throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edit"
+    }
    }
   },
   {
@@ -683,6 +1858,52 @@
    "clue": {
     "text": "To depress Queen — English batting?",
     "enumeration": "4"
+   },
+   "solution": "REIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To depress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Queen",
+       "at": 11,
+       "gives": "R",
+       "note": "R is the abbreviation for Regina, Latin for queen"
+      },
+      {
+       "words": "English",
+       "at": 19,
+       "gives": "E"
+      },
+      {
+       "words": "batting",
+       "at": 27,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Will the sight of England's cricketers at the crease make Her Majesty gloomy?",
+     "walkthrough": "The definition has a misprint: 'To repress' is meant.",
+     "definitionFit": "To rein something is to hold it back, as a rider restrains a horse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "D",
+     "at": 3
+    }
    }
   },
   {
@@ -695,7 +1916,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "HORNS"
   },
   {
    "number": 20,
@@ -708,6 +1930,34 @@
    "clue": {
     "text": "We watched ones casting the winner at Ayr",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "ones casting",
+       "at": 11,
+       "gives": "ONESCOTTOASTING",
+       "note": "the full sentence said that we watched 'one Scot toasting' the winner at Ayr"
+      },
+      {
+       "gives": "ONESCASTING"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Spectators see people picking the winner at a Scottish racecourse.",
+     "walkthrough": "Printer's Devilry: Ayr is a Scottish racecourse, which hints at who was celebrating there.",
+     "definitionFit": "Otto is another form of attar, the fragrant oil distilled from rose petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "casting"
+    }
    }
   },
   {
@@ -721,6 +1971,35 @@
    "clue": {
     "text": "\"A dime? — O my love!\" said Juliet",
     "enumeration": "4"
+   },
+   "solution": "EURO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "A dime? — O my",
+       "at": 1,
+       "gives": "ADIEUROMEOMY",
+       "note": "the full sentence was 'Adieu, Romeo, my love!' said Juliet"
+      },
+      {
+       "gives": "ADIMEOMY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Juliet is taken aback to be offered a small American coin.",
+     "walkthrough": "Printer's Devilry: Juliet is saying goodbye, and her lover's name is part of the damage.",
+     "definitionFit": "A euro is a large kangaroo, also called the wallaroo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dime"
+    }
    }
   },
   {
@@ -734,6 +2013,46 @@
    "clue": {
     "text": "Children tempted to reveal Lear's income?",
     "enumeration": "5"
+   },
+   "solution": "RENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lear's income?",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to reveal",
+       "at": 17,
+       "note": "to reveal is to bring into view, so the words before it show a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Children tempted",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Were the king's offspring lured into disclosing what he earned?",
+     "walkthrough": "The definition has a misprint: read 'Year's income'. King Lear and his daughters are only the disguise.",
+     "definitionFit": "Rente is a French word for annual income, or for government stock that yields it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lear's"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "Y",
+     "printed": "L",
+     "at": 27
+    }
    }
   },
   {
@@ -747,6 +2066,34 @@
    "clue": {
     "text": "Mating has been removed by bee-keeper",
     "enumeration": "4"
+   },
+   "solution": "NYAS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Mating",
+       "at": 0,
+       "gives": "MANYASTING",
+       "note": "the full sentence said that 'many a sting' has been removed by a bee-keeper"
+      },
+      {
+       "gives": "MATING"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A bee-keeper has put a stop to breeding.",
+     "walkthrough": "Printer's Devilry: think what a bee-keeper would most often need to take out of the skin.",
+     "definitionFit": "A nyas is an old word for a brood of pheasants."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mating"
+    }
    }
   },
   {
@@ -760,6 +2107,34 @@
    "clue": {
     "text": "A confident bet — rode into the ring and won",
     "enumeration": "7"
+   },
+   "solution": "GINNERS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "bet — rode",
+       "at": 12,
+       "gives": "BEGINNERSTRODE",
+       "note": "the full sentence said that 'a confident beginner strode' into the ring and won"
+      },
+      {
+       "gives": "BETRODE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A sure wager is ridden into the arena and comes good.",
+     "walkthrough": "Printer's Devilry: the ring belongs to boxing or showing, and the winner went into it on foot.",
+     "definitionFit": "Ginners are people who gin cotton, separating the seeds from the fibre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bet"
+    }
    }
   },
   {
@@ -773,6 +2148,53 @@
    "clue": {
     "text": "Acrobatic bird gripping long cane",
     "enumeration": "4"
+   },
+   "solution": "TILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cane",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gripping",
+       "at": 15,
+       "note": "gripping means holding tight, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Acrobatic bird",
+       "at": 0,
+       "gives": "TIT",
+       "note": "a tit is a small bird that often feeds hanging upside down"
+      },
+      {
+       "words": "long",
+       "at": 24,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An agile bird clings to a lengthy stick.",
+     "walkthrough": "The definition has a misprint: 'cant' is meant, in its sense of a slope. 'Long' looks as if it describes the cane.",
+     "definitionFit": "A cant is a slope or leaning position, just as a tilt is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "E",
+     "at": 32
+    }
    }
   },
   {
@@ -786,6 +2208,35 @@
    "clue": {
     "text": "Doublet, hose, letters bring Grace to mind",
     "enumeration": "4"
+   },
+   "solution": "EUGE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Doublet, hose",
+       "at": 0,
+       "gives": "DOUBLEUGEETHOSE",
+       "note": "the full sentence said 'Double-u, gee: those' letters bring Grace to mind"
+      },
+      {
+       "gives": "DOUBLETHOSE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Old-fashioned clothes and correspondence remind someone of a woman called Grace.",
+     "walkthrough": "Printer's Devilry: Grace is W. G. Grace, the bearded Victorian cricketer always known by his two initials.",
+     "definitionFit": "Euge is an exclamation, from Greek, meaning well done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Grace"
+    }
    }
   },
   {
@@ -799,6 +2250,47 @@
    "clue": {
     "text": "Sherpa involved in spying",
     "enumeration": "6"
+   },
+   "solution": "PHRASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spying",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "involved",
+       "at": 7,
+       "note": "involved means tangled or complicated, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sherpa",
+       "at": 0,
+       "note": "these six letters are the ones tangled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Himalayan guide has been working as a secret agent.",
+     "walkthrough": "The definition has a misprint: 'saying' is meant.",
+     "definitionFit": "A phrase is a short pithy expression, so a saying."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "involved"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "P",
+     "at": 20
+    }
    }
   },
   {
@@ -812,6 +2304,34 @@
    "clue": {
     "text": "Eli — O.T. — was often asked to explain \"The Wand\"",
     "enumeration": "5"
+   },
+   "solution": "STELA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "Wand",
+       "at": 45,
+       "gives": "WASTELAND",
+       "note": "the full sentence said that Eliot was often asked to explain 'The Waste Land'"
+      },
+      {
+       "gives": "WAND"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Eli, an Old Testament priest, keeps being questioned about a magic stick.",
+     "walkthrough": "Printer's Devilry: 'Eli — O.T.' closes up into a poet, and the title in quotation marks is that poet's most famous work.",
+     "definitionFit": "A stela is an upright stone slab carved with an inscription."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wand"
+    }
    }
   },
   {
@@ -825,6 +2345,34 @@
    "clue": {
     "text": "Our Secret Service men hope to be my agents",
     "enumeration": "5"
+   },
+   "solution": "EATEN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "be my",
+       "at": 31,
+       "gives": "BEATENEMY",
+       "note": "the full sentence said that our Secret Service men hope to 'beat enemy' agents"
+      },
+      {
+       "gives": "BEMY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "British spies would like to work for the speaker.",
+     "walkthrough": "Printer's Devilry: these agents are on the other side.",
+     "definitionFit": "Food that has been eaten has been consumed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "my"
+    }
    }
   },
   {
@@ -838,6 +2386,47 @@
    "clue": {
     "text": "Fine old active king",
     "enumeration": "5"
+   },
+   "solution": "ERICA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "king",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fine old",
+       "at": 0,
+       "gives": "ERIC",
+       "note": "an eric was the fine paid by a murderer to the victim's family in old Irish law"
+      },
+      {
+       "words": "active",
+       "at": 9,
+       "gives": "A",
+       "note": "A is an abbreviation for active, as in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid elderly monarch still keeps busy.",
+     "walkthrough": "The definition has a misprint: 'ling' is meant. 'Fine' is a payment here, not praise.",
+     "definitionFit": "Ling is heather, a plant of the heath family, and Erica is the heath genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fine"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "L",
+     "printed": "K",
+     "at": 16
+    }
    }
   },
   {
@@ -851,6 +2440,34 @@
    "clue": {
     "text": "After years of rigging the boss out",
     "enumeration": "5"
+   },
+   "solution": "UNPEG",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "boss out",
+       "at": 27,
+       "gives": "BOSUNPEGSOUT",
+       "note": "the full sentence said that after years of rigging 'the bosun pegs out'"
+      },
+      {
+       "gives": "BOSSOUT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone who has fixed things for years gets the chief sacked.",
+     "walkthrough": "Printer's Devilry: the rigging is on a ship, and the sailor in charge of it finally dies, or collapses exhausted.",
+     "definitionFit": "To unpeg something is to take the pegs out of it, or to free a price or currency that was fixed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rigging"
+    }
    }
   },
   {
@@ -864,6 +2481,34 @@
    "clue": {
     "text": "Big boy soft about smaller ones",
     "enumeration": "5"
+   },
+   "solution": "TENSE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "boy soft",
+       "at": 4,
+       "gives": "BOYSOFTENSET",
+       "note": "the full sentence said that big 'boys often set' about smaller ones"
+      },
+      {
+       "gives": "BOYSOFT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A large lad is tender towards little children.",
+     "walkthrough": "Printer's Devilry: the true sentence says the opposite of the printed one, for these are bullies.",
+     "definitionFit": "Someone tense is strained or nervous; grammatically, a tense is a verb form showing time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soft"
+    }
    }
   },
   {
@@ -877,6 +2522,46 @@
    "clue": {
     "text": "Talk of heroes in army theatre",
     "enumeration": "4"
+   },
+   "solution": "MYTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talk of heroes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says the answer lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "army theatre",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brave soldiers are discussed at a military playhouse.",
+     "walkthrough": "The definition has a misprint: 'Tale of heroes' is meant.",
+     "definitionFit": "A myth is a traditional story of gods and legendary warriors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Talk"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "K",
+     "at": 3
+    }
    }
   },
   {
@@ -889,7 +2574,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "WOLF"
   },
   {
    "number": 45,
@@ -902,6 +2588,34 @@
    "clue": {
     "text": "The outraged shrew — another fit on stage",
     "enumeration": "4"
+   },
+   "solution": "TART",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "shrew",
+       "at": 13,
+       "gives": "STARTHREW",
+       "note": "the full sentence said that the outraged 'star threw' another fit on stage"
+      },
+      {
+       "gives": "SHREW"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A bad-tempered woman has one more tantrum in the theatre.",
+     "walkthrough": "Printer's Devilry: the outraged one is a leading performer, and the missing verb goes with 'fit'.",
+     "definitionFit": "A tart is an open pie with a sweet filling, or, as an adjective, means sharp to the taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shrew"
+    }
    }
   }
  ]
