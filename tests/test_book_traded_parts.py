@@ -7,8 +7,10 @@ import _path  # puts tools/ on sys.path
 import copy
 import sys
 
+import apply_solution
 import clues_only
 import entry_method
+import preamble_rows
 import puzzle_integrity
 from _check import detailed_got as check, fails
 
@@ -67,5 +69,20 @@ got = clues_only._book_grid(small, words, 1000, {})[2]
 check("a page with a row is held to the row", got == ["1 lights differ from their counts, not the 21 the page has"], got)
 got = clues_only._book_grid({**small, "id": "book-9046"}, words, 1000, {})[2]
 check("a page with none is held to its squares", got == ["1-across is 3 cells in the grid but its enumeration reads 5"], got)
+
+# A held page's altered entries are read by the grants of its row in tools/data/preambles.json, which its puzzle takes on filing (book-9084).
+SEX = "In each across solution a sex change must take place before entry in diagram."
+GRANT = {"grants": ["replacedPart"], "clues": ["1-across"], "words": "a sex change must take place before entry"}
+built = {"id": "x-2", "preamble": SEX, "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 7,
+                                                    "clue": {"text": "Show off", "enumeration": "6"}}]}
+page = {"id": "x-2", "preamble": SEX, "clues": {"across": [{"number": 1, "clue": built["entries"][0]["clue"]}], "down": []}}
+fill = {"across": [{"answer": "FLUNCLE", "from": "FLAUNT"}], "down": []}
+clues_only.promote_with_parts = lambda record, answers, **bounds: (copy.deepcopy(built), {}, [])
+preamble_rows.held = lambda: {"x-2": {"preamble": SEX, "preambleGrants": [GRANT]}}
+got, _, why = apply_solution.promote_clues_only(page, fill)
+check("a granted change of part is two steps", not why and got["entries"][0]["alteration"] == {"from": "FLAUNT", "steps": CUT("FL")}, why)
+preamble_rows.held = lambda: {}
+got, _, why = apply_solution.promote_clues_only(page, fill)
+check("... and with no row it is refused", got is None and "no alteration turns FLAUNT into FLUNCLE" in why[0], why)
 
 sys.exit(fails and 1 or 0)

@@ -90,6 +90,7 @@ import sharded_table
 import definitions
 import full_squares
 import preamble_grants
+import preamble_rows
 import puzzle_schema
 from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, fallen, fallen_near, misplaced_beside, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
 import provenance
@@ -2335,6 +2336,8 @@ def promote_clues_only(record, fill):
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems
+    # Its row's grants say which alterations below it states; the write lays the same row on.
+    puzzle, _ = preamble_rows.apply(puzzle, preamble_rows.held().get(puzzle["id"], {}))
     by_id = {}
     for direction in lists:
         # A diagonal light is stored under across or down, with its squares.
