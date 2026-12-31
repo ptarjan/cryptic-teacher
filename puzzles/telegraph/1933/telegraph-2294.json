@@ -272,7 +272,7 @@
    },
    "solution": "URGE",
    "annotationWithheld": {
-    "why": "Hidden with 32 down: the scan prints exactly this. No word defines URGE and the clue has no wordplay of its own; the letters are hidden in the text of 32 down ('our gentleman').",
+    "why": "'Hidden with 32 down': the letters to search are the printed text of the clue at 32 down ('our gentleman'), which this clue does not hold; the check searches only this clue's own letters and the solution at 32 down, so the hidden run cannot be filed.",
     "clue": "Hidden with 32 down",
     "answer": "URGE"
    }
@@ -1366,10 +1366,57 @@
     "28-down",
     "29-down"
    ],
-   "annotationWithheld": {
-    "why": "Hidden with 32 down: the scan prints '28 and 29 Hidden with 32 down'. No word defines SOUR or HEED and the clue has no wordplay of its own; both are hidden in the text of 32 down ('is our', 'the edge').",
-    "clue": "Hidden with 32 down",
-    "answer": "SOUR"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Hidden",
+         "at": 0,
+         "note": "something hidden is concealed, so a word lies unbroken inside a longer text"
+        }
+       ],
+       "parts": [
+        {
+         "words": "32 down",
+         "at": 12,
+         "gives": "WHATEDITHISOURGENTLEMANWITHANUMBRELLAIDLINGBYTHEEDGEOFTHESTREAM",
+         "note": "the question put to Edith, printed as the clue at 32 down"
+        }
+       ]
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 7,
+         "note": "with says the second light keeps the first one company, so it is found in the same place and the same way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "32 down",
+         "at": 12,
+         "gives": "WHATEDITHISOURGENTLEMANWITHANUMBRELLAIDLINGBYTHEEDGEOFTHESTREAM",
+         "note": "the same question put to Edith, searched again for the second light"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is being kept out of sight together with a companion.",
+     "walkthrough": "The clue serves two separate four-letter lights, and the text to search is the printed clue at 32 down. No word defines either, a habit of this paper at the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -1520,11 +1567,32 @@
     "countFrom": "grid"
    },
    "solution": "NUMB",
-   "annotationWithheld": {
-    "why": "'\"What, Edith, is our gentleman with an umbrella idling by the edge of the stream?\" (hidden)': NUMB is hidden in 'an umbrella', but no word of the clue defines it",
-    "clue": "\"What, Edith, is our gentleman with an umbrella idling by the edge of the stream?\" (hidden)",
-    "answer": "NUMB",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 84,
+       "note": "something hidden is concealed, so the word lies unbroken inside the question, across its word joins"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What, Edith, is our gentleman with an umbrella idling by the edge of the stream",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Edith is asked whether a man they know is loitering on the riverbank with his brolly.",
+     "walkthrough": "The question is only a hiding place, and other clues in the puzzle use it too. No word defines the answer, a habit of this paper at the time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gentleman"
+    }
    }
   },
   {
