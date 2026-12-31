@@ -105,6 +105,11 @@
     "answer": "IRENE",
     "sure": 99,
     "flag": false
+   },
+   "30-across": {
+    "answer": "SHEPHERDESS",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -144,11 +149,26 @@
     "enumeration": "8"
    },
    "solution": "BACKFIRE",
-   "annotationWithheld": {
-    "why": "Held as 'Erif': it is FIRE written back, which gives BACK + FIRE, but no word defines the answer.",
-    "clue": "Erif.",
-    "answer": "BACKFIRE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reverse",
+     "reading": "BACK + FIRE",
+     "parts": [
+      {
+       "words": "Erif",
+       "at": 0,
+       "note": "a nonsense word, which is what a common word for a blaze looks like when written from right to left"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is the result and the answer is the instruction that produces it. There is no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -164,11 +184,41 @@
     "enumeration": "7"
    },
    "solution": "TOPMAST",
-   "annotationWithheld": {
-    "why": "Held as 'The Prime Minister, in short, is in health': PM goes inside TOAST, which uses the whole clue, and no word defines the answer.",
-    "clue": "The Prime Minister, in short, is in health.",
-    "answer": "TOPMAST",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is in",
+       "at": 30,
+       "note": "is in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "health",
+       "at": 36,
+       "gives": "TOAST",
+       "note": "a toast is a drink to someone's health"
+      },
+      {
+       "words": "The Prime Minister, in short",
+       "at": 0,
+       "gives": "PM",
+       "note": "PM is the usual short form of Prime Minister"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of the government is, briefly, feeling well.",
+     "walkthrough": "'Health' suggests fitness, but it is the kind you drink to with a raised glass. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "health"
+    }
    }
   },
   {
@@ -475,15 +525,44 @@
    },
    "length": 11,
    "clue": {
-    "text": "Managing with 141b.",
+    "text": "Managing with 14 lb.",
     "enumeration": "11"
    },
    "solution": "COPINGSTONE",
-   "annotationWithheld": {
-    "why": "Held as 'Managing with 141b' (14lb): the words give COPING + STONE, but no word is left to define the answer.",
-    "clue": "Managing with 141b.",
-    "answer": "COPINGSTONE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with joins one piece to the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Managing",
+       "at": 0,
+       "gives": "COPING",
+       "note": "coping means getting by or handling things"
+      },
+      {
+       "words": "14 lb",
+       "at": 14,
+       "gives": "STONE",
+       "note": "a stone is a British unit of body weight equal to fourteen pounds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets by on a small weight of supplies.",
+     "walkthrough": "Britons still give their body weight in units of fourteen pounds. The clue has no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Managing"
+    }
    }
   },
   {
@@ -1251,14 +1330,37 @@
    },
    "length": 11,
    "clue": {
-    "text": "Insects,",
+    "text": "She may be a dainty figure in China.",
     "enumeration": "11"
    },
    "solution": "SHEPHERDESS",
-   "annotationWithheld": {
-    "why": "Held as 'Insects,': the clue breaks off at a comma, and the one word left does not define the answer the crossings suggest.",
-    "clue": "Insects,",
-    "answer": "SHEPHERDESS"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She may be a dainty figure in China.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She may be a dainty figure in China",
+       "at": 0,
+       "note": "a rural girl of the kind modelled in porcelain, as an ornament for the mantelpiece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slender woman is living in the Far East.",
+     "walkthrough": "'China' is not the country but the porcelain, and the 'figure' is an ornament. The capital letter is there to mislead.",
+     "definitionFit": "Porcelain ornaments often show a pretty country girl with a crook and lambs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "China"
+    }
    }
   }
  ]
