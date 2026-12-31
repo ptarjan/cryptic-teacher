@@ -800,6 +800,15 @@ def addresses_solvers(words):
     return bool(re.search(r"\bsolvers\b|\bunclued\b", words, re.IGNORECASE))
 
 
+def cross_referring(clues, alike):
+    """The lights of `clues` ({light: (text, count)}) among `alike` whose words end in a bracketed number naming another
+    clue, their own count after it: the bracket is printed, and no count a reader left on the words."""
+    numbers = {light.split("-")[0] for light in clues}
+    return [light for light, (text, count) in clues.items() if light in alike and count
+            and (m := re.search(r"\((\d{1,2})\)[.?!]*$", text or ""))
+            and m[1] in numbers - {light.split("-")[0]} and int(m[1]) != sum(enumeration.counts(count))]
+
+
 def chained(light, text):
     """The light the CHAIN label of `light`'s clue `text` runs on into, or None."""
     number, direction = light.split("-")
@@ -9626,6 +9635,10 @@ def main(argv=None):
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted, witness)
         for light in cited & {*(clues or ())} if not lines else ():  # the bracket stays on the words whatever writes them
             text, why = clues[light][0], "a figure that names another light, typed alike on a page that prints no counts"
+            source_rows.see_print(pid, light, text, why)
+            witnessed.setdefault(pid, {})[text] = why
+        for light in cross_referring(clues, alike) if not lines else ():  # "... in 17 22 (19)? (4)"
+            text, why = clues[light][0], "a bracketed number naming another clue, typed alike before the clue's own count"
             source_rows.see_print(pid, light, text, why)
             witnessed.setdefault(pid, {})[text] = why
         for light, (text, count, why) in weighed_of.get(pid, {}).items():

@@ -2570,6 +2570,13 @@ def typed_lists(typed):
             if one(again, error):
                 got, why = again, error
                 got[0]["text"] = enumeration.show_brackets(got[0]["text"])
+        elif got[0]["text"] != text and enumeration.hide_brackets(text) != text:
+            # A mark after a bracket the setter prints ("(first one) \u2014 lovely") is tidied off as an OCR speck: the
+            # reading with the brackets hidden stands where it keeps the words as typed.
+            again, error = clues(f"{number} {enumeration.hide_brackets(text)}{count_}")
+            if one(again, error) and enumeration.show_brackets(again[0]["text"]) == text:
+                got, why = again, error
+                got[0]["text"] = text
         if not one(got, why):
             return None, f"{lid} does not parse as one clue: {why or text!r}"
         if last[direction][:2] == (lid, True):
