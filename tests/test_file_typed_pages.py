@@ -3944,6 +3944,17 @@ def test_an_equations_letter_is_the_prints():
     assert ocr_clues.suspect(worn, printed=worn.split()) == [("t", "a stray letter")]
 
 
+def test_a_greek_word_of_one_letter_is_the_prints():
+    """Listener 400's 37 across opens on the article."""
+    import ocr_clues
+    text = "ὁ μεντοι 27U εἰ — ὁδε οὐκ οἰδα."
+    assert not ocr_clues.suspect(text, printed=text.split())
+    for letter in ("ἡ", "ἤ", "ὦ"):
+        assert ocr_clues.greek_word(letter), letter
+    for letter in ("ό", "t", "o", "ὸ", "é"):  # no breathing mark, or not Greek
+        assert not ocr_clues.greek_word(letter), letter
+
+
 def test_the_ledgers_are_parsed_for_the_asked_pages_alone():
     def row(edition, number, at, **more):
         return json.dumps({"edition": edition, "readAt": at, **more, "verdicts": [{"id": f"telegraph-{number}", "number": number}]})

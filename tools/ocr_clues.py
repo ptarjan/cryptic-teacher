@@ -4849,9 +4849,17 @@ def symbolic(text):
                 and re.search(r"[0-9+]", text))
 
 
+def greek_word(token):
+    """Whether `token` is a Greek word of one small letter, the article or a particle (Listener 400's "ὁ"): a letter with a
+    breathing mark, which no worn Latin letter is read as."""
+    import unicodedata
+    base, marks = unicodedata.normalize("NFD", token)[:1], unicodedata.normalize("NFD", token)[1:]
+    return "\u03b1" <= base <= "\u03c9" and bool({"\u0313", "\u0314"} & set(marks)) and all(map(unicodedata.combining, marks))
+
+
 def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
-    them (asPrinted): a small Greek letter, a letter that is the whole clue, every token of a sum (source_rows.is_sum); an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
+    them (asPrinted): a small Greek letter or one-letter word (greek_word), a letter that is the whole clue, every token of a sum (source_rows.is_sum); an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
     "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"), or that another token raises to
     a power or adds a figure to (UNKNOWN). So too a letter at a place that names
@@ -4869,7 +4877,7 @@ def lone_printed(text):
 
     def page_or_pence(i):
         return before_figure(i) or raw[i + 1:i + 2] == ["per"]
-    out = {t for t in raw if re.fullmatch("[\u03b1-\u03c9]", t.strip(EDGE))}
+    out = {t for t in raw if re.fullmatch("[\u03b1-\u03c9]", t.strip(EDGE)) or greek_word(t.strip(EDGE))}
     for letter, fits in (("x", before_figure), ("o", after_word), ("p.", page_or_pence)):
         if (at := [i for i, t in enumerate(raw) if t == letter]) and all(map(fits, at)):
             out.add(letter)

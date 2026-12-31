@@ -715,6 +715,10 @@ STANDS = {
     # The keys named are those the results stand under.
     "4d2874fff2970f29": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "9135493297df7ac7": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # ocr_clues.lone_printed takes a Greek word of one letter two readers typed (Listener 400's article). No read of a scan
+    # types Greek with a breathing mark, so no kept read or join changes. The keys named are those of master before the edit.
+    "e5fa4ea21afdd234": "b40bbcc67682b2c4",  # the readKey: laptop_ocr.read_key, warm_first
+    "24106300ddb79665": "16f36ffb48486129",  # file_gale_listener's join_key
 }
 
 
