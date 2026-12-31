@@ -1802,7 +1802,7 @@ tree.
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"` or `"14, 44U"`, links lights that print only
   "See 23" in a `group`, and takes the place of the bracket or run of numbers the typed clue opens on where that names the same
   lights in the same order; a clue whose number is printed plain needs no row, `file_typed_pages.without_copy`), `italicClues` (`["5-across"]`, each clue's `italics`
-  over its whole text), `boldClues` (the same list, each clue's `bold`), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
+  over its whole text; `{"5-across": "was"}`, over those words, or over each of a list of them), `boldClues` (the same list, each clue's `bold`), `damagedClues` (below) and `alsoClued` (`{"31-down": [{"text": "Wives found in Glasgow bars"}]}`).
   One more, `fullSquares` (`{"why": "counts", "lights": ["22-down", "42-across"]}`), says that the page's counts are of whole words
   and names every light whose count is over its squares, where no words of the page say that squares take several letters (Listener
   1678). `file_typed_pages.lay_counted` holds the page unless its counts say just those lights, two or more, and none falls short,

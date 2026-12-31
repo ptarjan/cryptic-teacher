@@ -452,7 +452,8 @@ def date_problems(base, changed, head=None):
 
         def nearest(numbers):
             for n in numbers:
-                if found := day_of(blobs(head, [listed[series][n]]).get(listed[series][n])):
+                found = day_of(blobs(head, [listed[series][n]]).get(listed[series][n]))
+                if found and not integrity_dates.is_out_of_order(f"{series}-{n}", found):
                     return n, found, f"{series}-{n}"
             return None
 

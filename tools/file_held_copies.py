@@ -233,8 +233,9 @@ RUN_ON = re.compile(r"\s*(\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\))\s*(\.\s?\.\s
 
 
 #: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", ",4,16,10 ",
-#: "and 11 Across ", "and 9 " before the clue's capital (FT 9334's "1 and 9 Sound of clean hair").
-LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?(?:\s+|(?=[,&]))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
+#: "and 11 Across ", "and 9 " before the clue's capital (FT 9334's "1 and 9 Sound of clean hair"), "& 21 across. "
+#: (sundaytel-255): a direction in small letters is the label's only with its stop.
+LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}(?:\s+(?:across|down)\.\s+|[ADUBR]?(?:\s+|(?=[,&])))|and\s+[0-9]{1,2}\s+(?:(?:Across|Down)\s+|(?=[A-Z])))+")
 
 
 #: A pointer whose number the page sets in brackets, "See (29)", which is no count.
@@ -291,7 +292,7 @@ def typed_clues(paths, moved=None):
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
             if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
-                said = f"({', '.join([m.group(2), *(n + way[:1] for n, way in re.findall(r'([0-9]+) *(Across|Down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
+                said = f"({', '.join([m.group(2), *(n + way[:1].upper() for n, way in re.findall(r'([0-9]+) *(Across|Down|across|down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
             said = RUN_ON.sub(r" \2 \1", said)
             if each := EACH_BRACKETED.match(said):      # the label "(35, 29)"
                 said = f"({', '.join(re.findall(r'[0-9]+[ADUBR]?', each[0]))}){said[each.end():]}"
@@ -474,13 +475,23 @@ def points_at(text, number, direction):
                            for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
 
 
-def points_nowhere(copy_, light, text):
+def whole_clue(copy_, light, clues):
+    """Whether `light`'s line in `clues` ({light: (text, count)}) is a clue whose answer ends in its own cells: words with no
+    link label, and a printed count that fills the light alone."""
+    text, count = clues.get(light) or ("", None)
+    cells = {light_of(e): e.get("length") for e in copy_["entries"]}
+    return bool(re.search(r"[^\W\d_]", text)) and not SEE_LIST.fullmatch(text) and not label_of(light, text) \
+        and bool(count) and sum(map(int, re.findall(r"\d+", count))) == cells.get(light)
+
+
+def points_nowhere(copy_, light, text, clues):
     """Whether `text`, the line of `light`, is a pointer the paper misprinted: every light it names is none of `copy_`'s
-    ("See 9 down" where the grid has no 9 down: The Nation, No 720), and the note of the puzzle's row in
-    data/paper_error_notes.json quotes it. The words stay as printed; the head's own label says whose the light is."""
+    ("See 9 down" where the grid has no 9 down: The Nation, No 720) or has a whole_clue() in `clues` ("See 1." for "See
+    11.", No 449), and the note of the puzzle's row in data/paper_error_notes.json quotes it. The words stay as printed;
+    the head's own label says whose the light is."""
     import paper_notes
     m = SEE_LIST.fullmatch(text)
-    ids = {light_of(e) for e in copy_["entries"]}
+    ids = {k for e in copy_["entries"] if not whole_clue(copy_, k := light_of(e), clues)}
     return bool(m) and f"\u201c{text.rstrip('.')}\u201d" in (paper_notes.of(copy_.get("id")) or "") and not any(
         f"{int(n)}-{d}" in ids for n, way in re.findall(r"(\d{1,2})(?:\s*(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE)
         for d in ([WAYS[way.lower()]] if way else ["across", "down"]))
@@ -634,13 +645,17 @@ def label_links(copy_, clues):
 
 def misprinted_tails(copy_, clues, cells):
     """{tail: head} of each light whose line points nowhere (points_nowhere) and which one label alone names, saying its
-    direction, the printed count filling that label's lights exactly."""
+    direction or, for a light of its head's list, its bare number where no other light has it ("11, 12 and 15"), the
+    printed count filling that label's lights exactly."""
     out = collections.defaultdict(list)
     for tail, (text, _) in clues.items():
-        if tail not in cells or not points_nowhere(copy_, tail, text):
+        if tail not in cells or not points_nowhere(copy_, tail, text, clues):
             continue
         for head, (words_, count) in clues.items():
-            named = [f"{int(n)}-{said}" for n, said in (label_of(head, words_) or ((), 0))[0]]
+            way = head.split("-")[1]
+            other = "down" if way == "across" else "across"
+            named = [f"{int(n)}-{said or ('either' if f'{int(n)}-{other}' in cells else way)}"
+                     for n, said in (label_of(head, words_) or ((), 0))[0]]
             if tail in named and head in cells and all(k in cells for k in named) \
                     and sum(map(int, re.findall(r"\d+", count or ""))) == sum(cells[k] for k in (head, *named)):
                 out[tail].append(head)
@@ -701,7 +716,7 @@ def linked_tails(copy_, clues, lengths):
         if len(group) > 1:
             if leader not in group or set(group) - set(by_id) or not all(
                     points_at(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "",
-                              e["number"], e["direction"]) or k in clues and points_nowhere(copy_, k, clues[k][0])
+                              e["number"], e["direction"]) or k in clues and points_nowhere(copy_, k, clues[k][0], clues)
                     for k in group if k != leader and k not in (e.get("selfClued") or ())):
                 continue
         elif file_typed_pages.labelled(leader, text):

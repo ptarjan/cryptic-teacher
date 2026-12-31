@@ -1,11 +1,11 @@
 """file_held_copies: the ledger verdict it judges a held copy with, and the reason it names for the page's having been held."""
-import _path  # puts tools/ on sys.path
-
 import json
 import subprocess
 import tempfile
 from pathlib import Path
 
+import _calls
+import _path  # puts tools/ on sys.path
 import file_held_copies as held
 import ocr_clues
 
@@ -127,6 +127,17 @@ def test_a_word_typed_letter_by_letter_is_the_word_or_holds_the_puzzle():
     puzzle, why = held.typed_copy(None, copy_, {"1-across": ("They went a b o u t it", "9")})
     assert not puzzle and "letter by letter" in why
     assert not ocr_clues.typed_apart("The a b c of mathematics") and not ocr_clues.typed_apart("Outcome of l x w x h?")
+
+
+def test_a_linked_label_that_says_its_direction_in_a_word_leaves_none_of_it_in_the_clue():
+    """Sunday Telegraph 255: "& 21 across." left "across." at the head of the clue."""
+    with tempfile.TemporaryDirectory() as folder:
+        typed = Path(folder) / "typed.txt"
+        typed.write_text("A 1 & 21 across. How the snow appeared (4, 3, 5, 3, 4)\nD 13 & 6 down. When the king looked out (2, 3, 5, 2, 7)\n"
+                         "D 2 & 3 down to earth (4, 3)\n", encoding="utf-8")
+        assert list(held.typed_clues([typed])[0].values()) == [
+            ("(1, 21A) How the snow appeared", "4,3,5,3,4"), ("(13, 6D) When the king looked out", "2,3,5,2,7"),
+            ("(2, 3) down to earth", "4,3")]
 
 
 def test_a_words_note_keeps_its_words_and_its_figures_are_the_count():
@@ -396,5 +407,4 @@ def test_typed_copy_unprinted_tail():
 
 
 if __name__ == "__main__":
-    import _calls
     _calls.run(globals())

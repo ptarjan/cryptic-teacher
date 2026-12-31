@@ -1,8 +1,8 @@
 """file_typed_pages: a clue printed as reversed ("43B", "22R") is a turned light, numbered where the page numbers it."""
-import _path  # puts tools/ on sys.path
-
 import _calls
+import _path  # puts tools/ on sys.path
 import file_typed_pages as typed
+
 
 EXPLAINED = "R=Reversed, but only applies to the actual lights."
 
@@ -69,6 +69,15 @@ def test_italic_words_of_a_clue():
     assert typed.slope_clues(laid, {"4-across": "is"}).startswith("held: ")
     assert typed.slope_clues(laid, ["5-across"]) is None
     assert laid["entries"][1]["clue"]["italics"] == [{"at": 0, "length": 5}]
+
+
+def test_two_runs_of_italics_in_one_clue():
+    laid = puzzle((4, 5))
+    laid["entries"][0]["clue"]["text"] = "Perhaps è troppo raro — and that's troppo!"
+    assert typed.slope_clues(laid, {"4-across": ["è troppo raro", "troppo"]}) is None
+    assert laid["entries"][0]["clue"]["italics"] == [{"at": 8, "length": 13}, {"at": 35, "length": 6}]
+    assert typed.slope_clues(laid, {"4-across": ["troppo"]}).startswith("held: ")
+    assert typed.slope_clues(laid, {"4-across": ["raro", "è"]}).startswith("held: ")
 
 
 if __name__ == "__main__":

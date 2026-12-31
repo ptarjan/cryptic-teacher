@@ -8,8 +8,10 @@ import json
 import os
 import re
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date as Day, datetime, timedelta, timezone
+from functools import lru_cache
 from itertools import pairwise
+from pathlib import Path
 
 import gitio
 import provenance
@@ -17,6 +19,22 @@ import puzzle_paths
 import series as series_meta
 
 ISO_DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+#: {id: {"date", "said", "saidIn"}}: the puzzles whose own paper says it printed the number out of order.
+NUMBER_OUT_OF_ORDER = Path(__file__).resolve().parent / "data" / "number_out_of_order.json"
+
+
+@lru_cache(maxsize=None)
+def numbers_out_of_order():
+    """{id: date} of the puzzles the paper says it printed out of their number's order (NUMBER_OUT_OF_ORDER)."""
+    rows = json.loads(NUMBER_OUT_OF_ORDER.read_text(encoding="utf-8"))
+    return {pid: Day.fromisoformat(row["date"]) for pid, row in rows.items()}
+
+
+def is_out_of_order(pid, day):
+    """Is `day` the one date on which the paper says it printed `pid` out of order? The date check passes such a puzzle,
+    and weighs no other by it."""
+    return day is not None and numbers_out_of_order().get(pid) == day
 
 
 def newest_today():
@@ -94,7 +112,7 @@ def check_dates(held, flags):
         dated = [(n, d, pid) for n, d, pid in rows if d is not None]
         for n, day, pid in dated:
             flags.extend(weekday_flags(series, n, day, pid))
-        for before, after in pairwise(dated):
+        for before, after in pairwise(row for row in dated if not is_out_of_order(row[2], row[1])):
             (a, da, _), (_b, db, pid) = before, after
             if db <= da and not shares_day(before, after, lambda who, _day: who in jumbos):
                 finding = f"dated {db}, not after {series}-{a}'s {da}"
@@ -185,7 +203,7 @@ def filed_neighbours(puzzle, steady=None):
     def nearest(candidates):
         for n, path in candidates:
             day = _day_of_file(path)
-            if day is not None:
+            if day is not None and not is_out_of_order(f"{series}-{n}", day):
                 return n, day, f"{series}-{n}"
         return None
     return nearest(below[::-1]), nearest(above)
@@ -195,8 +213,11 @@ def order_flags(day, pid, below, above, jumbo=filed_jumbo):
     """[("DATE", pid, finding)] for a puzzle `pid` dated `day` whose nearest filed numbers below and above it
     (each (number, day, id) or None) do not put it after the one and before the other: the rule the DATE check, the
     write gate and a filer's title placement (file_archive_org_puzzles.telegraph_number_off) share. A jumbo may have
-    its neighbour's day (shares_day, which `jumbo` is for)."""
+    its neighbour's day (shares_day, which `jumbo` is for), and one its paper says it printed out of order passes on that
+    day (is_out_of_order)."""
     import puzzle_integrity  # lazy: it imports this module
+    if is_out_of_order(pid, day):
+        return []
     flags = []
 
     def shared(first, second):

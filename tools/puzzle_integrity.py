@@ -4063,6 +4063,8 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  # unclued lights, each printed "Themeword" (48) or "See across clues" (734): seen on the pages
                  "beelzebub-48": ({"8-across", "26-across", "29-across", "35-across", "38-across"},),
                  "beelzebub-734": ({"10-down", "11-down", "26-down"},),
+                 # "Themeword", as is its 7 across: seen on the page of 1993-12-19
+                 "beelzebub-204": ({"3-down", "21-down", "26-down", "30-down"},),
                  # the product 0 of three rows and of three columns, read on the page
                  "listener-4023": ({"14-across", "15-across", "16-across"}, {"5-down", "6-down", "7-down"})}
 

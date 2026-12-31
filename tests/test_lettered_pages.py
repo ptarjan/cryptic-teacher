@@ -189,5 +189,12 @@ def test_what_is_unread():
     assert typed.unread("Here {a} is one", ["Here a is one"]) and not typed.unread("Here a is one", ["Here {a} is one"])
 
 
+def test_letters_a_preamble_writes_joined():
+    joined = lettered_pages.joined_letters
+    assert joined("the lights FE and BD are unclued", set("ABDEF")) == set("BDEF")
+    assert joined("the lights FE and BD are unclued", {"B", "D", "FE", "F", "E"}) == set("BD")
+    assert not joined("a UK setter; it's OK; THE END", set("ABDEFK"))
+
+
 if __name__ == "__main__":
     _calls.run(globals())

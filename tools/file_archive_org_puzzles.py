@@ -191,6 +191,7 @@ import clue_answer_fit
 import enumeration
 import furniture_words
 import heading_words
+import integrity_dates
 import ios_columns
 import count_evidence
 import file_trove_puzzles as ftp
@@ -10102,6 +10103,24 @@ def digit_slip(n, other):
 #: page, or the heading on the next issue's, in each.
 
 
+@functools.lru_cache(maxsize=None)
+def out_of_order(series):
+    """{number: date} of the `series` numbers the paper says it printed out of order (integrity_dates.numbers_out_of_order)."""
+    return {number: day for pid, day in integrity_dates.numbers_out_of_order().items()
+            for its, number in [series_meta.parse_id(pid)] if its == series}
+
+
+def in_order(held, series):
+    """`held` without its out_of_order numbers, which are neighbours no title is placed between."""
+    odd = {n for n, day in out_of_order(series).items() if held.get(n) == day}
+    if not odd:
+        return held
+    memo = Held.of(held).__dict__
+    if "_in_order" not in memo:
+        memo["_in_order"] = Held({n: day for n, day in held.items() if n not in odd})
+    return memo["_in_order"]
+
+
 def placed(n, day, held, vouched=False):
     """(number, None) that an edition of `day` read as No `n` files as, or
     (None, why) it cannot file. The edition's date is trusted over a number
@@ -10467,6 +10486,12 @@ def _filed_number(d, found, hit):
         n, why = solution_title(day, hit["fromSolutions"], held)
         if why:
             return None, day, why
+    # out_of_order: a number the paper itself says it printed out of its order stands on its one date, and on no other.
+    if (odd := out_of_order(filing_series(paper)).get(hit["number"])) is not None:
+        if odd != day:
+            return None, day, f"No {hit['number']} was printed out of order on {odd}, not {day}"
+        why = same_scan(hit["number"], page_url(d, found, hit["leaf"]), day, filing_series(paper))
+        return (None if why else hit["number"]), day, why
     if abs(n - paper.expected(day)) > paper.slack:
         # A short number misread ("200" for 209): the page's solution
         # heading names the day before's.
@@ -10519,7 +10544,7 @@ def _filed_number(d, found, hit):
     if paper is GALE_SUNDAY_TIMES and n == hit["number"] and swapped_weeks(n, day, held):
         why = same_scan(n, page_url(d, found, hit["leaf"]), day, filing_series(paper))
         return (None if why else n), day, why
-    number, why = placed(n, day, held, vouched)
+    number, why = placed(n, day, in_order(held, filing_series(paper)), vouched)
     # SAME_DAY_COUNT: a page never files as the count of a day another page already holds that number for (1648's page under
     # the 1,638 filed for its date): the count is that other page's.
     if number is not None and number != n and held.get(number) == day \

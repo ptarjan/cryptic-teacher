@@ -4270,6 +4270,31 @@ def test_a_pointer_the_paper_misprinted_stands_as_printed_under_the_head_that_na
         assert taken(**{"8_down": ("(8 and 9 across) You must be from someone", "16")}) == {}
 
 
+def test_a_misprinted_pointer_at_a_light_with_a_whole_clue_of_its_own_is_the_label_s():
+    """The Nation, No 449: 12 across reads "See 1.", and 1 across is an 11-letter clue filling its own light; 11 across's
+    "11, 12 and 15" and count take 12 across."""
+    import paper_notes
+    entries = [(1, "across", 11), (11, "across", 7), (12, "across", 7), (15, "across", 8), (2, "down", 9)]
+    clues = {"1-across": ("Indiscriminate mixture.", "11"), "12-across": ("See 1.", None), "15-across": ("See 11.", None),
+             "11-across": ("(11, 12, 15) Implying the celestial origin of light?", "7,3,4,2,6"), "2-down": ("Hobo mountain", "4,5")}
+    note = {"nation-1": "The paper printed a wrong number: \u201cSee 1\u201d should read \u201cSee 11\u201d."}
+    with mock.patch.object(paper_notes, "ROWS", note):
+        groups, words, puzzle = nation_link(entries, clues, "nation-1")
+        assert groups == {"11-across": ["11-across", "12-across", "15-across"]} and words["12-across"] == "See 1."
+        assert not any(e.get("selfClued") for e in puzzle["entries"])
+
+        def taken(entries=entries, pid="nation-1", **lines):
+            copy_ = {"id": pid, "entries": [{"number": n, "direction": d, "length": k} for n, d, k in entries]}
+            cells = {f"{n}-{d}": k for n, d, k in entries}
+            return held.misprinted_tails(copy_, {**clues, **{k.replace("_", "-"): v for k, v in lines.items()}}, cells)
+        assert taken() == {"12-across": "11-across"}
+        assert taken(pid="nation-2") == {}  # no row for the misprint
+        assert taken(**{"1_across": ("Indiscriminate mixture.", "11,7")}) == {}  # 1 across's answer runs on past its light
+        assert taken(**{"1_across": ("(1, 12) Indiscriminate mixture.", "11")}) == {}
+        assert taken(**{"1_across": ("Indiscriminate mixture.", None)}) == {}
+        assert taken(entries=[*entries, (12, "down", 7)]) == {}  # the label's 12 could be either
+
+
 def test_a_label_closed_with_a_stop_keeps_the_mark_of_its_second_light():
     """Listener 945: "(40 and 38U.)" in one typing and "(40 and 38U)" in the other are one label, and its U is print."""
     lines = {"40-down": ("(40 and 38U) High social standard abroad", "3,3")}
@@ -4565,10 +4590,49 @@ def test_a_curly_quote_is_no_difference_between_two_noted_preambles():
     assert typed.noted_preamble({}) == ""
 
 
+def test_a_mephisto_with_letters_in_squares_is_built_as_a_listener_is():
+    """No 2182 letters its unclued lights: the preamble uses each letter, and a numbered light with no clue needs its row."""
+    import gale_mephisto_read as gm
+    rows = ["bbbb", "bbbb", "...."]
+    at = {(0, 0): 1, (1, 0): "A", (2, 0): 2}
+    row = {"file": "GALE_X.pdf", "number": 7, "date": "1960-02-07"}
+    clues = {"1-across": ("Dog", "4"), "2-across": ("Cat", "4")}
+
+    def filed(clues, preamble, silent=()):
+        return typed.mephisto_puzzle(gm, row, clues, set(clues), lambda wanted: (rows, {}, None), sourced=rows, numbers=[at, at],
+                                     preamble=preamble, silent=set(silent))
+    puzzle, why = filed(clues, "The solution at A is unclued.")
+    assert why is None, why
+    assert {(e.get("label"), e["clue"].get("text")) for e in puzzle["entries"]} == {(None, "Dog"), ("A", None), (None, "Cat")}
+    assert puzzle["squareLabels"][1][0] == "A"
+    assert "nothing on the page uses its letter" in filed(clues, "One solution is unclued.")[1]
+    lost = {"1-across": clues["1-across"]}
+    assert "numbered lights with no clue" in filed(lost, "The solution at A is unclued.")[1]
+    assert filed(lost, "The solution at A is unclued.", {"2-across"})[1] is None
+
+
 def test_no_local_of_main_hides_a_function_of_the_module():
     """A dict named `settled` in main() stood before settled() in every page it reads: each clue file then crashed the page."""
     names = {*typed.main.__code__.co_varnames, *typed.main.__code__.co_cellvars}
     assert not [name for name in names if callable(getattr(typed, name, None))]
+
+
+def test_unlisted_lights_are_the_rows_no_reader_typed():
+    table = {"mephisto-1": {"11-across": "why", "4-down": "why"}}
+    assert typed.unlisted_lights("mephisto-1", [{"4-down": ("x", "3")}, None], table) == {"11-across"}
+    assert typed.unlisted_lights("mephisto-2", [{}], table) == set()
+
+
+def test_a_hyphen_seen_printed_is_no_line_end():
+    import source_rows
+    said = "The range for these may be de-range!"
+    assert typed.line_ends_joined(said, lambda a, b: False) == "The range for these may be derange!"
+    source_rows.see_print("mephisto-0", "1-across", said, "why")
+    try:
+        assert typed.line_ends_joined(said, lambda a, b: False) == said
+    finally:
+        del source_rows.PRINTED_LETTERS["mephisto-0", "1-across"]
+        source_rows._seen_texts.cache_clear()
 
 
 if __name__ == "__main__":

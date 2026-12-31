@@ -192,6 +192,13 @@ def between(clued, way, start):
     return next((name for at, name in reversed(listed) if at < start), None), next((name for at, name in listed if at > start), None)
 
 
+def joined_letters(preamble, printed):
+    """The letters of `printed` that a preamble writes joined, a pair naming two lights ("FE", "BD"): both must be letters
+    in squares, and the pair itself the name of none."""
+    pairs = re.findall(r"(?<![\w'])[A-Z]{2}(?![\w'])", preamble or "")
+    return {ch for pair in pairs if pair not in printed and set(pair) <= printed for ch in pair}
+
+
 def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=None):
     """(the unsolved puzzle, None) of a page that prints letters in squares in place of numbers, or of some of them
     (tools/lettered.py), each clue of `laid` under our number for its light; or (None, why). A run of two squares with no
@@ -219,6 +226,7 @@ def lettered_puzzle(fgl, laid, rows, numbers, loose, preamble, bare=(), seen=Non
     unnamed = {start: n for n, start in enumerate(sorted(unnamed, key=lambda k: (k[1], k[0])), last + 1)}
     lights = {f"{n}-{way}": (f"{unnamed.get((cells[0], way)) or at[cells[0]]}-{way}", cells) for (n, way), cells in rg.light_cells(shut).items()}
     cited = cited_names([c.get("text") or "" for c in clues.values()] + [line["clue"]["text"] for line in loose or ()], preamble)
+    cited |= joined_letters(preamble, {name for row in names for text in row for name in lettered.names(text)})
     called = {lettered.name_of(names, *cells[0], usual.split("-")[1]) for usual, (_, cells) in lights.items()}
     lone = {}
     for cell, way in ((cell, way) for cell in sorted(at) for way in ("across", "down") if alone(rows, *cell, way)):

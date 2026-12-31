@@ -135,6 +135,7 @@ import string
 import sys
 import tempfile
 import traceback
+import types
 import unicodedata
 from itertools import pairwise
 from pathlib import Path
@@ -1039,7 +1040,7 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         # typing stands in for the page's line where our reader read none (line_end_hyphens' own tests hold)
         others = [v[0] for v in picked.values()]
         if not misprinted:
-            text = clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound, lambda a, b: any(
+            text = line_ends_joined(text, lambda a, b: any(
                 re.search(rf"(?<![\w-]){a}{b}(?![\w-])", o) for o in others))
         clues[light] = marked_by_two(quotes.straight(text), count, seen), count
         aside = {n: v for n, v in seen.items() if n not in picked and v[1] == count
@@ -1218,6 +1219,21 @@ def cited_not_counts(readings, line):
     for said in readings.values():
         said.update({k: (f"{text} ({count})", None) for k, (text, count) in said.items() if count})
     return {k for k, _ in found} | left
+
+
+def line_ends_joined(text, ended):
+    """clue_text.line_end_hyphens of `text`; a clue a crop was seen to print in these very words keeps its hyphens
+    ("may be de-range!", Mephisto 194)."""
+    import clue_text
+    import ocr_clues
+    if source_rows.seen_print(text):
+        return text
+    return clue_text.line_end_hyphens(text, ocr_clues.is_word, ocr_clues.compound, ended)
+
+
+def unlisted_lights(pid, lists, table=None):
+    """The lights unprinted_clues.json names for `pid` that no reader's clues (`lists`) hold a line for."""
+    return set((unprinted_table() if table is None else table).get(pid) or ()).difference(*(c or {} for c in lists))
 
 
 def unprinted_of(pid, copy_, clues, table=None):
@@ -2673,17 +2689,22 @@ def add_slants(puzzle, aslant):
 
 def slope_clues(puzzle, lights):
     """Mark the whole clue of each of `lights` (["5-across"], a shape row's `italicClues`) as printed in italics, or the
-    words it gives of one ({"39-across": "was"}), which stand there once; why the page is held, or None."""
+    words it gives of one ({"39-across": "was"}), which stand there once. A list of words is each run in italics in the
+    clue's order, which stands once after the end of the one before. Return why the page is held, or None."""
     entries = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
     if stray := sorted(light for light in lights if not (entries.get(light, {}).get("clue") or {}).get("text")):
         return f"held: a clue in italics is typed for {stray[0]}, which has no clue"
     for light in lights:
         clue = entries[light]["clue"]
-        words = lights[light] if isinstance(lights, dict) else clue["text"]
-        at = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", clue["text"])]
-        if len(at) != 1:
-            return f"held: {words!r}, typed as in italics, stands {len(at)} times in the clue of {light}"
-        clue["italics"] = [{"at": at[0], "length": len(words)}]
+        runs = lights[light] if isinstance(lights, dict) else clue["text"]
+        spans, end = [], 0
+        for words in runs if isinstance(runs, list) else [runs]:
+            at = [m.start() for m in re.finditer(rf"(?<!\w){re.escape(words)}(?!\w)", clue["text"]) if m.start() >= end]
+            if len(at) != 1:
+                return f"held: {words!r}, typed as in italics, stands {len(at)} times in the clue of {light}"
+            spans.append({"at": at[0], "length": len(words)})
+            end = at[0] + len(words)
+        clue["italics"] = spans
     return None
 
 
@@ -5390,6 +5411,33 @@ def mephisto_unnumbered(gm, row, rows, clues, alike, numbers, preamble, silent, 
     return puzzle, why
 
 
+def mephisto_lettered(gm, row, rows, clues, alike, numbers, preamble, silent, unnumbered=()):
+    """(puzzle, None) of a page that prints letters in squares for its unclued lights, as lettered_pages.form builds a Listener's:
+    only the builder of its entries is the Mephisto's. A numbered light with no clue needs its row (`silent`)."""
+    import file_gale_listener as fgl
+    pid = f"mephisto-{row['number']}"
+    if meant_typed(pid, clues)[1] or any(held_copies.label_of(k, text) for k, (text, _) in clues.items()):
+        return None, "held: a linked clue or a misprinted count on a page with letters in squares"
+    failed = []
+
+    def build(laid, shut, *_):
+        given = {k: (c["text"], c["enumeration"]) for k, c in laid["clues"].items() if not c.get("noCluePrinted")}
+        words = {clues[k][0] for k in alike if k in clues}
+        puzzle, why = mephisto_built(gm, row, shut, given, {k for k, (text, _) in given.items() if text in words})
+        failed.append(why)
+        return puzzle or fgl.build(laid, shut)
+
+    ours = types.SimpleNamespace(build=build, unlit=fgl.unlit, order=fgl.order, stray_bar=fgl.stray_bar)
+    laid = {"clues": {k: {"text": text, "enumeration": count} for k, (text, count) in clues.items()}}
+    puzzle, _, why = lettered_pages.form(ours, laid, (), [rows] * len(numbers), list(numbers), preamble, unnumbered)
+    if why := next(filter(None, failed), None) or why:
+        return None, why
+    lost = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True} and not e.get("label") and not e.get("unnumbered")}
+    if lost != set(silent):
+        return None, f"held: numbered lights with no clue {sorted(lost)}, and the rows that the page prints none {sorted(silent)}"
+    return puzzle, None
+
+
 def mephisto_built(gm, row, rows, clues, alike, shortened=False, groups=None):
     """(puzzle, None) of the clues on the page's barred grid `rows`, or (None, why). A count the paper printed wrong, with
     its row (source_rows.PRINTED_COUNT_WRONG), is built as the light reads it and filed as printed. `groups`:
@@ -5571,7 +5619,8 @@ def mephisto_left_out(gm, row, rows, clues, alike, silent, uncounted=()):
 
 
 def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None, path=None,
-                    uncounted=(), sourced=None, shortened=False, numbers=(), preamble=None, silent=(), told=(), bare=()):
+                    uncounted=(), sourced=None, shortened=False, numbers=(), preamble=None, silent=(), told=(), bare=(),
+                    unnumbered=()):
     """(puzzle, None) of the page `row` names (its saved file at `path`) with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
     of the .grid files: our reader's grid must be one of them, else one two readers typed alike stands (typed_bars).
 
@@ -5586,7 +5635,8 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
     clues (mephisto_linked) and with printed `numbers` ({cell: number} a reader) that are not the grid's own: such a page
     leaves its unclued lights unnumbered (mephisto_unnumbered, with the page's `preamble` and the numbered lights it is seen
     to print no clue for, `silent`), and one with no preamble has only those left out (mephisto_left_out). `told`:
-    mephisto_linked's. `bare`: the lights whose whole line is a count (count_alone)."""
+    mephisto_linked's. `bare`: the lights whose whole line is a count (count_alone).
+    `unnumbered`: the settled line's lights with neither number nor letter, for a page with letters in squares (mephisto_lettered)."""
     import numpy as np
     import reconstruct_grid as rg
     if read_barred is None:
@@ -5609,6 +5659,8 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
         if why := altered_off(lengths_of(agreed), meant, shortened) if agreed else \
                 "two readers must type the grid of a page that alters its counts":
             return None, f"held: {why}"
+    if agreed and any(isinstance(n, str) for got in numbers for n in got.values()):
+        return mephisto_lettered(gm, row, agreed, clues, alike, numbers, preamble, silent, unnumbered)
     if silent and agreed and preamble == "":
         return mephisto_left_out(gm, row, agreed, clues, alike, silent, uncounted)
     if numbers and agreed:
@@ -6058,10 +6110,10 @@ def typed_preamble(puzzle, folders, looks, stem):
 def footnoted(pid, preamble):
     """The `preamble` to file with the footnotes the readers left off it: the puzzle's row in preambles.json where that
     is these words and more after them (Listener 279's "*End letter missing."), else `preamble`. Under a page of no
-    preamble the row stands where it is footnotes alone (Listener 99)."""
+    preamble the row stands where it is footnotes alone (Listener 99; Mephisto 2080's "(* indicates two words ...)")."""
     import puzzle_write
     row = puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble") or ""
-    return row if (row.startswith(preamble) if preamble else row.startswith("*")) else preamble
+    return row if (row.startswith(preamble) if preamble else row.lstrip("(").startswith("*")) else preamble
 
 
 def headed(puzzle, folders, looks, stem):
@@ -8781,7 +8833,7 @@ def main(argv=None):
             for light in damage.keys() & (clues or {}).keys():
                 clues[light] = damaged_print.marked(clues[light][0], damage[light]), clues[light][1]
             if not misprinted:  # under a misprinting preamble every mark stands as typed
-                clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
+                clues = clues and {k: (line_ends_joined(t, ended_on(windows)), n)
                                    for k, (t, n) in clues.items()}
                 clues = clues and {k: (unstretched(t, joined), n) for k, (t, n) in clues.items()}
             if clues and (told := told_of.get(pid) or {}).get("silent"):
@@ -8878,6 +8930,7 @@ def main(argv=None):
             cited_not_counts({n: c or {} for n, c in enumerate(lists)}, line)
             told = next((p for d in pages[pid].values() if (p := note_of(d / f"{stem}.note.txt").get("preamble"))), "")
             seen_bare = set(seen_rows().get(pid) or ()) if pid in looked_twice() else set()  # two saw the page print no clue for it
+            seen_bare |= unlisted_lights(pid, lists) if stem.startswith("mephisto-") else set()
             seen_bare |= set((told_of.get(pid) or {}).get("silent") or ())  # told so: a link's tail the page prints no line for
             parted = {}  # {(first cell, way)} of the lights that hold second parts, by each reader's own counts
 
@@ -9070,6 +9123,7 @@ def main(argv=None):
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())))
         if puzzle and not why:
             keep_printed(puzzle, alike)
+            why = damaged_print.lay(puzzle, damage_of(pid))
         mark_rebuilt(puzzle, row)
         def numbered_slip():
             if slips and args.file and row.get("result") == "filed":
@@ -9321,17 +9375,20 @@ def main(argv=None):
         puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips, shortened=shortened,
                                       path=where[found_[0]["file"]], uncounted=uncounted_of(pid, clues), sourced=grid,
                                       told=(told_of.get(pid) or {}).get("groups") or (), numbers=[n for n in numbers_in(pid) if n], silent=(silent := set(unprinted_table().get(pid) or ()) - set(clues)),
-                                      preamble=preambles[0] if len({" ".join((p or "").split()) for p in preambles}) == 1 else None, bare=bare)
+                                      preamble=preambles[0] if len({" ".join((p or "").split()) for p in preambles}) == 1 else None, bare=bare,
+                                      unnumbered=grid_told.get(pid, {}).get("unnumbered", ()))
         waived = None
+        if puzzle and "squareLabels" in puzzle:  # mephisto_lettered has asked for each light with no clue what the page says of it
+            silent = silent | {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
         if not why and (shortened or bare or puzzle.get("unclued") or silent - {k for e in puzzle["entries"] for k in e.get("group") or ()}):
             # the counts that do not fill their lights are the whole answers', or lights have no clue: the preamble that says so is filed
             said = {" ".join(p.split()) for p in preambles}
             if len(said) != 1:
                 why = "held: the readers typed the preamble apart"
             else:
-                if any(said):
-                    puzzle["preamble"] = said.pop()
-                why = counted_unclued(puzzle, puzzle.get("preamble") or "") if bare else None
+                if said := said.pop():
+                    puzzle["preamble"] = said
+                why = counted_unclued(puzzle, puzzle.get("preamble")) if bare else None
                 waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if shortened else None
         # the letters a blot took are laid with their rows, as a Listener's are, before the words are judged
         why = why or damaged_print.lay(puzzle, damage_of(pid))
@@ -10065,7 +10122,7 @@ def main(argv=None):
             return {}
         import clue_text
         import ocr_clues
-        joined = {name: {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(())), n)
+        joined = {name: {k: (line_ends_joined(t, ended_on(())), n)
                          for k, (t, n) in said.items()} for name, said in taken.items()}
         second, _, _, differ_on = settled(joined)
         if differ_on:
