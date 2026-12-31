@@ -63,7 +63,7 @@ GLUED_STOP = re.compile(r"(?<![\w.'@/])([A-Za-z]{2,})\.([A-Za-z][a-z]*)\b(?![.@/
 #: readers ran one of into ("withe.g", "frome.g", "Artiste.g", "thati.e").
 LOST_SPACE_ABBR = {("e", "g"), ("i", "e")}
 #: Not "''Tis": a quote's mark before the clipped word's own apostrophe, as print sets it.
-TWO_APOSTROPHES = re.compile(r"''(?!(?:[Tt](?:is|was|were|will|would)|[Ee]re)\b)")
+TWO_APOSTROPHES = re.compile(r"''(?!(?:[Tt](?:is|was|were|will|would|wixt)|[Ee]re)\b)")
 #: Words print shortens with a stop that no reader's speck makes of a word: "11 ac., but", "13 dn., perhaps", "et al., a".
 #: Only a comma or colon after them is asked about here; ABBREVIATIONS' other rules (a stop glued to a word) are not theirs.
 SHORTENED = {"ac", "dn", "al", "jnr", "snr", "rd", "lb", "lbs", "oz", "macb", "jan", "feb", "aug",

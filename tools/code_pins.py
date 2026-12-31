@@ -697,6 +697,11 @@ STANDS = {
     # as a typed page is filed; no earlier typed form or row has either, so no kept read or join changes
     "8b48f482aafaf5d9": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "3d2e45736173868a": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # Twixt joins the elisions that keep a quote mark and an apostrophe (punctuation.TWO_APOSTROPHES). A read's votes ask
+    # only whether a clue has faults once mended, and a clue so opened has none mended or not, so they choose alike; only the
+    # text of such a clue differs, as it is filed. So no kept read or join changes.
+    "5072164eab2f346a": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "aa72a721ff9ec07b": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

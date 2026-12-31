@@ -20,6 +20,8 @@ def test_leading_words_note_is_no_bleed():
 def test_quote_before_tis_is_print():
     import punctuation
     assert not punctuation.TWO_APOSTROPHES.search("''Tis here")
+    assert not punctuation.TWO_APOSTROPHES.search("''Twixt cup and lip")
+    assert punctuation.TWO_APOSTROPHES.search("''Twixter'' here")
     assert punctuation.TWO_APOSTROPHES.search("''Twin'' peaks")
 
 
