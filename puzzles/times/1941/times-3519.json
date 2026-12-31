@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -350,8 +351,9 @@
    },
    "solution": "RUNDEEP",
    "annotationWithheld": {
-    "why": "'See 10 (two words)' is a cross-reference only: it gives no definition or wordplay of its own for RUN DEEP, which completes the proverb with 10-across.",
-    "clue": "See 10 (two words)"
+    "why": "'See 10 (two words)' is a pointer with no wordplay: no word of it supplies any letters or signals an operation. The light finishes the saying begun at 10 across, and the puzzle file needs the two entries linked as one group",
+    "clue": "See 10 (two words)",
+    "answer": "RUNDEEP"
    }
   },
   {
@@ -641,10 +643,41 @@
     "enumeration": "6"
    },
    "solution": "FINNAN",
-   "annotationWithheld": {
-    "why": "'Make a draught about an inn' gives FAN round INN but no clue word defines FINNAN (the haddock), and the puzzle has no preamble to define it.",
-    "clue": "Make a draught about an inn",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 15,
+       "note": "about can mean surrounding, so one word is placed round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make a draught",
+       "at": 0,
+       "gives": "FAN",
+       "note": "to fan is to stir the air and so make a draught"
+      },
+      {
+       "words": "an inn",
+       "at": 21,
+       "gives": "INN",
+       "note": "the word is used as it stands, for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to pour a beer or let in cold air at a pub.",
+     "walkthrough": "Beside an inn, 'draught' suggests beer from the barrel, but it is moving air. No word defines the answer, a kind of smoked haddock from Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "draught"
+    }
    }
   },
   {
@@ -867,10 +900,38 @@
     "enumeration": "4"
    },
    "solution": "BARI",
-   "annotationWithheld": {
-    "why": "'The singer is toneless' gives BARITONE less TONE but no clue word defines BARI (the Italian port), and the puzzle has no preamble to define it.",
-    "clue": "The singer is toneless",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is toneless",
+       "at": 11,
+       "note": "the ending -less means without, so being toneless is lacking 'tone'"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The singer",
+       "at": 0,
+       "gives": "BARITONE",
+       "note": "a baritone is a male singer with a voice between tenor and bass"
+      },
+      {
+       "gives": "TONE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist performs in a flat, expressionless voice.",
+     "walkthrough": "'Toneless' sounds like criticism of the voice, but it is an exact instruction about letters. No word defines the answer, a port in southern Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toneless"
+    }
    }
   },
   {
