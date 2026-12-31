@@ -602,15 +602,19 @@ def _linked_lengths(record):
     return out
 
 
-def _cuts(light, total, lengths, words):
+def _cuts(light, total, lengths, words, mid_word=False):
     """Each way to share a linked answer out among its lights, the leader's first: [[letters, ...]].
     `words` are the answers given for them: either each its own light's share, or the leader's the whole.
     The printed `lengths` cut it where they fit one light each; else the shares as given; else the word
     breaks (groups.splits). One count for them all, with more words than lights ("(4,2,3,4)" for three), does
     not print which words are whose: the lengths are then the reader's own break, and shares given at another
-    word break are a way too."""
+    word break are a way too. `mid_word`: the shares given that end inside a word, and those alone, which no length read off
+    the count allows (Araucaria's "(4,5)" for NINES + IDES, "nine sides")."""
     head, *tail = words
     shared = len(head) + sum(map(len, tail)) == total
+    if mid_word:
+        ends = set(itertools.accumulate(int(n) for n in re.findall(r"\d+", light["clue"].get("enumeration") or "")))
+        return [words] if shared and total in ends and not {*itertools.accumulate(map(len, words))} <= ends else []
     if shared:
         whole = "".join(words)
     elif len(head) == total and (all(w == head for w in tail) or head.endswith("".join(tail))):
@@ -633,10 +637,11 @@ def _cuts(light, total, lengths, words):
             if all(n in (None, len(letters)) for n, (_, letters) in zip(rest, split[1:]))]
 
 
-def linked_sharings(record, answers):
+def linked_sharings(record, answers, mid_word=False):
     """[(record, answers, {leader: [partners]})] for each way the "See N" lights of `record` share their
     leaders' `answers`, every light (a (direction, index)) given its own letters and length. [] when the
-    list has no pointer, or one that no light's count and answers account for."""
+    list has no pointer, or one that no light's count and answers account for. `mid_word`: a linked answer may also be shared
+    out as the answers give it, inside a word (_cuts)."""
     clues = record["clues"]
     if any(len(answers.get(d) or []) != len(clues[d]) for d in DIRECTIONS):
         return []
@@ -647,8 +652,9 @@ def linked_sharings(record, answers):
         for (d, i), total in _leaders(record, pointed):
             for order in itertools.permutations(partners):
                 run = [(d, i), *order]
-                for cut in _cuts(clues[d][i], total, [clues[a][b].get("length") for a, b in run],
-                                 [answers[a][b] for a, b in run]):
+                given = clues[d][i], total, [clues[a][b].get("length") for a, b in run], [answers[a][b] for a, b in run]
+                cuts = _cuts(*given)
+                for cut in cuts + [own for own in (_cuts(*given, mid_word=True) if mid_word else ()) if own not in cuts]:
                     ways.append(((d, i), tuple(zip(run, cut))))
         if not ways:
             return []
@@ -678,13 +684,16 @@ def _book_build(record, answers, max_nodes=NODE_BUDGET):
     that numbers each leader N; puzzle["_parts"] then gives each linked light
     its letters. As read when there is no such sharing."""
     built, why = {}, None
-    for new, given, groups in linked_sharings(record, answers):
-        puzzle, parts, problems = _book_grid(new, given, max_nodes, groups)
-        if puzzle is None:
-            why = problems
-            continue
-        puzzle["_parts"] = parts
-        built[json.dumps(puzzle, sort_keys=True)] = puzzle
+    for mid_word in (False, True):
+        for new, given, groups in linked_sharings(record, answers, mid_word):
+            puzzle, parts, problems = _book_grid(new, given, max_nodes, groups)
+            if puzzle is None:
+                why = problems
+                continue
+            puzzle["_parts"] = parts
+            built[json.dumps(puzzle, sort_keys=True)] = puzzle
+        if built:   # shares that end inside a word are tried only where no other way has a grid
+            break
     if len(built) == 1:
         return next(iter(built.values())), []
     if built:

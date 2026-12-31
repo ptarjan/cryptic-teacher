@@ -43,6 +43,26 @@ check("a group that starts elsewhere is refused", (built(wrong)[0], len(built(wr
 wrong = copy.deepcopy(RECORD)
 wrong["clues"]["down"][0]["clue"]["enumeration"] = "2,5"
 check("a count the lights do not hold is refused", (built(wrong)[0], len(built(wrong)[1])), ({}, 1))
+# Two lights that share an answer in mid word: NINES + IDES is "nine sides (4,5)" (book-9015), COB + TIN here "cobt in (4,2)".
+SPLIT = {"id": "book-9015", "number": 9015, "series": "book", "grid": GRID,
+         "clues": {"across": [light("First clue words", "3"), light("Third clue words", "3")],
+                   "down": [{**light("Head of the pair", "4,2"), "length": 4}, {"clue": {"text": "See 1"}, "length": 2}]}}
+
+
+def shares(mid_word):
+    return [given["down"] for _, given, _ in clues_only.linked_sharings(SPLIT, ANSWERS, mid_word)]
+
+
+check("lengths read off the count break it at a word", shares(False), [["COBT", "IN"]])
+check("the answers' own shares are a way where asked", shares(True), [["COBT", "IN"], ["COB", "TIN"]])
+entries, problems = built(SPLIT)
+check("the grid holds those alone", (problems, [entries.get((n, "down"), {}).get("length") for n in (1, 2)],
+                                     entries.get((1, "down"), {}).get("group")), ([], [3, 3], ["1-down", "2-down"]))
+SPLIT["clues"]["down"][0].update(light("Head of the pair", "3,3"))
+SPLIT["clues"]["down"][1]["length"] = 3
+check("shares at a word's end are no second way", shares(True), [["COB", "TIN"]])
+SPLIT["clues"]["down"][0]["clue"]["enumeration"] = "4,3"
+check("a count they do not fill takes none", shares(True), [])
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)
