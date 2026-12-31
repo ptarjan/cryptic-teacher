@@ -360,8 +360,9 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir, held=None)
     import puzzle_integrity
     from file_penguin_puzzle import build as build_penguin
     if clues_only.book_barred(identifier):
-        # Its size is not printed and clues_only.BUILDERS derives blocked grids alone: never a 15x15 by default.
-        return None, ["a barred book: no builder turns its answers into a barred grid, and its size is not known"]
+        # Its size is not printed: never a 15x15 by default. clues_only._barred_book_build takes a list whose record
+        # has its size and its printed numbers.
+        return None, ["a barred book: its size is not known, and its grid is worked out from that and its answers"]
     size = clues_only.book_size(identifier, puzzle_meta["book_number"])
     try:
         meta = build_penguin({"book_number": puzzle_meta["book_number"],

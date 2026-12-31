@@ -1402,6 +1402,9 @@ tree.
   number will take, and `clues_only.promote` copies it onto the grid puzzle.
   Filing it changes the puzzle's failed-inputs hash, so a withdrawn annotate
   run is due again.
+- A barred book's clues-only record keeps each clue's printed `number`, on every clue, and its true size:
+  `clues_only._barred_book_build` works its one grid out from the numbers, the counts and the letters entered.
+  A list without them has no builder. `clues_only.WHOLE_BARRED` names a list whose page proves no clue is lost.
 - `grid` (clues-only records only) is the blank diagram a jigsaw's paper printed,
   rows of `.` and `#`; `bars` on such a record is a barred diagram's, as on a grid
   puzzle (an Azed Jigsaw). A printed count the grid's light lengths prove misprinted

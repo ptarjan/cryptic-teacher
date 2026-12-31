@@ -3304,7 +3304,7 @@
    }
   },
   "cluesOnly": {
-   "description": "A puzzle held as its clues alone, in clues_only/<series>/<id>.json (tools/clues_only.py): its filer could not place the grid, or read the clues without their numbers. It holds no numbers, positions or answers, so nothing about the grid is half there. The nightly solve answers it clue by clue; tools/apply_solution.py derives the one grid those answers cross in, files the puzzle in puzzles/ and removes this file. Never published: the site reads puzzles/ only.",
+   "description": "A puzzle held as its clues alone, in clues_only/<series>/<id>.json (tools/clues_only.py): its filer could not place the grid, or read the clues without their numbers. It holds no positions or answers, and numbers only for a barred grid (`number`), so nothing about the grid is half there. The nightly solve answers it clue by clue; tools/apply_solution.py derives the one grid those answers cross in, files the puzzle in puzzles/ and removes this file. Never published: the site reads puzzles/ only.",
    "type": "object",
    "required": [
     "id",
@@ -3412,7 +3412,7 @@
      }
     },
     "clues": {
-     "description": "Each direction's lights in the order the paper printed them (row-major, the order numbering would sort them into). Numbers are left out: the derived grid numbers them. A jigsaw (`cluesUnplaced`) holds `unplaced` instead: every clue in the printed order, direction unknown.",
+     "description": "Each direction's lights in the order the paper printed them (row-major, the order numbering would sort them into). Numbers are left out, but for a barred book's (`number`): the derived grid numbers them. A jigsaw (`cluesUnplaced`) holds `unplaced` instead: every clue in the printed order, direction unknown.",
      "type": "object",
      "oneOf": [
       {
@@ -3461,6 +3461,11 @@
    ],
    "additionalProperties": false,
    "properties": {
+    "number": {
+     "description": "The clue's printed number, kept only on a barred book's list, whose grid is worked out from the numbers (clues_only._barred_book_build); every light has one or none does.",
+     "type": "integer",
+     "minimum": 1
+    },
     "clue": {
      "$ref": "#/$defs/clue"
     },

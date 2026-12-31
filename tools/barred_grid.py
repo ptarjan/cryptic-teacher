@@ -632,7 +632,7 @@ MAX_AT_ODDS = 3
 LOST_LIGHT = 3
 
 
-def settle_sizes(lights, sizes, max_nodes=SETTLE_NODES):
+def settle_sizes(lights, sizes, max_nodes=SETTLE_NODES, whole=False):
     """The one barred grid that holds this clue list, its size not known.
 
     lights   [(number, direction, count, answer)], `count` or `answer` None
@@ -648,7 +648,8 @@ def settle_sizes(lights, sizes, max_nodes=SETTLE_NODES):
     printed, and a light of the count's length whose letters are unknown.
     A clue the page lost whole, its number kept by the other direction, leaves
     a grid with that light shut, so a grid with room for one more light that
-    would change no number is not settled either.
+    would change no number is not settled either. `whole` says the page itself
+    proves no clue is lost, and that last check is not made.
 
     Returns {"status", "size", "bars", "place", "nodes", "why"}:
       status  "settled": `bars` (the puzzle format's rows), `size` (cols,
@@ -695,7 +696,7 @@ def settle_sizes(lights, sizes, max_nodes=SETTLE_NODES):
     if not found:
         return {**out, "status": "none", "why": "no grid of these sizes fits"} if usable else out
     ((cols, rows, sides), place), = found.items()
-    room = _room_for_a_light(sides, place, cols, rows)
+    room = None if whole else _room_for_a_light(sides, place, cols, rows)
     if room:
         return {**out, "status": "several", "why": f"one grid fits, with room for {room} whose clue would be lost"}
     return {**out, "status": "settled", "size": (cols, rows), "bars": list(_rows(sides, (), cols, rows)),

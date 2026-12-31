@@ -104,10 +104,10 @@ with tempfile.TemporaryDirectory() as scratch:
     refused({**record, "entries": [{"number": 1}]}, "an entries list")
     refused({**record, "source": {**record["source"], "acquiredBy": "tools/fetch_puzzle.py"}},
             "a filer with no builder")
-    # A Listener book's grid is barred, and no builder places bars: refused
+    # A Listener book's grid is barred, and is worked out from the clue numbers: a list without them is refused
     # when filed, and no solve queue takes one already held.
     barred = {**record, "id": "book-31039", "number": 31039}
-    refused(barred, "a barred grid kind")
+    refused(barred, "a barred list with no numbers")
     held = clues_only.path_for("book-31039")
     held.write_text(json.dumps(barred))
     if [r["id"] for r in clues_only.solvable()] != ["book-8001"]:

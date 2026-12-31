@@ -4472,8 +4472,8 @@ def refuse_bad_write(puzzle, old=None):
 
 def refuse_bad_clues_only(record):
     """Raise RefusedWrite unless `record` is a whole clues-only puzzle
-    (tools/clues_only.py): its schema ($defs/cluesOnly has no number, position
-    or answer to half-fill), a builder for its filer and grid kind, and an id
+    (tools/clues_only.py): its schema ($defs/cluesOnly has no position
+    or answer to half-fill, and a number only on a barred book's list), a builder for its filer and grid kind, and an id
     not already filed with a grid. A puzzle is held in one state at a time: in
     puzzles/ with its grid, or in clues_only/ with its clues and nothing else."""
     import clues_only
@@ -4493,6 +4493,9 @@ def refuse_bad_clues_only(record):
         flags.append(("STATE", pid, (f"no builder in clues_only.BUILDERS for a "
                                      f"{clues_only.grid_kind(record)} grid filed by {by}, "
                                      f"so its answers could never become a grid puzzle")))
+    lights = [light for d in ("across", "down") for light in (record.get("clues") or {}).get(d) or []]
+    if clues_only.grid_kind(record) != "barred" and any("number" in light for light in lights):
+        flags.append(("STATE", pid, "a light keeps its printed number, which only a barred book's grid is built from"))
     if pid and puzzle_paths.find(pid):
         flags.append(("STATE", pid, "already filed with its grid in puzzles/"))
     if flags:

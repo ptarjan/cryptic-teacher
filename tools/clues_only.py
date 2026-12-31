@@ -13,14 +13,15 @@ but cannot place it (the search found no grid, several, or ran out of budget;
 the scan lost the clue numbers) files it here, in clues_only/<series>/<id>.json,
 shaped by $defs/cluesOnly in tools/data/puzzle.schema.json: each direction's
 lights in printed order, each with its clue and, when the enumeration says, its
-length. No numbers, no positions, no answers, so there is no half-placed grid
-to write.
+length. No positions and no answers, so there is no half-placed grid to write,
+and no numbers but on a barred book's list (_barred_book_build).
 
 THE BACKFILL FINISHES IT, for a record BUILDERS can promote: its filer and its
 grid kind (its book's `grid` in tools/data/books.json). The rest cannot be
-written, and those already held are never queued (solvable): the Listener
-book's barred grids wait on a barred builder (acquire_book.settle_barred files
-one straight to puzzles/ where the book's key settles its grid). tools/daily_update.sh and
+written, and those already held are never queued (solvable): a barred
+book's list waits until it keeps its printed clue numbers, which its grid is
+worked out from (_barred_book_build; acquire_book.settle_barred files one
+straight to puzzles/ where the book's key settles its grid). tools/daily_update.sh and
 tools/prereset_plan.py queue the promotable ones with the unsolved puzzles. The solver answers each clue in order; tools/apply_solution.py then
 derives the one grid those answers cross in (tools/reconstruct_grid.py with
 `words`, no clue numbers), numbers it, files the puzzle in puzzles/ through the
@@ -680,29 +681,16 @@ def _book_grid(record, answers, max_nodes, groups):
     file_penguin_puzzle.build: the same builder a book puzzle whose grid was found at read time goes
     through, which links each "See N" light to No N. Each of `groups` ({leader: [partners]}, lights as
     (direction, index)) must come out linked."""
-    import series
-    from file_penguin_puzzle import build
     from groups import entry_id
     grid, why = derive_grid(record, answers, max_nodes)
     if grid is None:
         return None, {}, [f"no single grid holds these answers: {why}"]
-    index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
-    identifier = next(b["identifier"] for b in series.BOOKS.values()
-                      if b["book_index"] == index)
-    lights = {d: [[None, light.get("length"), "clues-only",
-                   {"clue": light["clue"].get("text"),
-                    "enumeration": light["clue"].get("enumeration")}]
-                  for light in record["clues"][d]] for d in DIRECTIONS}
-    entries, problems = entries_from_grid(grid, lights["across"], lights["down"])
+    entries, problems = entries_from_grid(grid, *_printed_lights(record))
     if problems:
         return None, {}, problems
-    try:
-        puzzle = build({"book_number": position, "setter": record.get("setter"),
-                        "puzzle": {"dimensions": {"cols": len(grid[0]), "rows": len(grid)},
-                                   "entries": entries}},
-                       identifier, "unsolved", unsolved=True)
-    except SystemExit as refusal:
-        return None, {}, [str(refusal)]
+    puzzle, problems = _book_puzzle(record, entries, len(grid[0]), len(grid))
+    if problems:
+        return None, {}, problems
     # The kth light of a direction, in clue order, is its kth by number.
     ids = {(d, i): entry_id(e) for d in DIRECTIONS
            for i, e in enumerate(sorted((e for e in puzzle["entries"] if e["direction"] == d),
@@ -713,9 +701,73 @@ def _book_grid(record, answers, max_nodes, groups):
         if set(linked.get(ids[leader], ())) != {ids[key] for key in (leader, *partners)}:
             return None, {}, [f"{ids[leader]} is not the light its \"See N\" clues point at"]
         parts.update({ids[d, i]: answers[d][i] for d, i in (leader, *partners)})
+    return puzzle, parts, []
+
+
+def _printed_lights(record):
+    """[across, down]: `record`'s clues in entries_from_slots' shape."""
+    return [[[None, light.get("length"), "clues-only", {"clue": light["clue"].get("text"),
+                                                        "enumeration": light["clue"].get("enumeration")}]
+             for light in record["clues"][d]] for d in DIRECTIONS]
+
+
+def _book_puzzle(record, entries, cols, rows):
+    """(puzzle, problems): `entries` as the grid puzzle of `record`'s book, unsolved, its instructions kept."""
+    import series
+    from file_penguin_puzzle import build
+    index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
+    identifier = next(b["identifier"] for b in series.BOOKS.values() if b["book_index"] == index)
+    try:
+        puzzle = build({"book_number": position, "setter": record.get("setter"),
+                        "puzzle": {"dimensions": {"cols": cols, "rows": rows}, "entries": entries}},
+                       identifier, "unsolved", unsolved=True)
+    except SystemExit as refusal:
+        return None, [str(refusal)]
     if record.get("preamble"):
         puzzle["preamble"] = record["preamble"]
-    return puzzle, parts, []
+    return puzzle, []
+
+
+# The barred fitter's budget: a real 12x12 with every entry given proves its one grid in some thousands of nodes.
+BARRED_BUDGET = 1_000_000
+# The barred lists whose own page proves no clue is lost from them, {id: how}: a grid found for one may have room for
+# another light, which on any other list would be a light whose clue the page lost.
+WHOLE_BARRED = {
+    "book-31029": "six ciphers each encode the same number of clues, and the 36 held are six of each",
+}
+
+
+def numbered(record):
+    """Whether every clue `record` holds keeps the number its paper prints: what a barred grid is worked out from."""
+    clues = record.get("clues") or {}
+    return all(clues.get(d) and all(light.get("number") for light in clues[d]) for d in DIRECTIONS)
+
+
+def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
+    """(puzzle, problems): the one barred grid of `record`'s size that prints its clue numbers and holds its counts
+    and `answers`, as the grid puzzle, unsolved. `answers` are the letters the squares hold, so an entry the
+    preamble alters is given as entered; one not known is None or "". More than one grid is no grid
+    (barred_grid.settle_sizes)."""
+    import barred_grid
+    from reconstruct_grid import light_cells
+    if not numbered(record):
+        return None, ["the clue list keeps no numbers, which a barred grid is worked out from"]
+    dims = record["dimensions"]
+    if any(len(answers[d]) != len(record["clues"][d]) for d in DIRECTIONS):
+        return None, ["the answers are not one a clue"]
+    got = barred_grid.settle_sizes([(light["number"], d, light.get("length"), word)
+                                    for d in DIRECTIONS for light, word in zip(record["clues"][d], answers[d])],
+                                   [(dims["cols"], dims["rows"])], max_nodes, whole=record["id"] in WHOLE_BARRED)
+    if got["status"] != "settled":
+        return None, [f"no single barred grid holds these answers: {got['status']}, {got['why']}"]
+    found = [(n, cells[0][1], cells[0][0], len(cells), d) for (n, d), cells in light_cells(got["bars"]).items()]
+    entries, problems = entries_from_slots(found, *_printed_lights(record))
+    if problems:
+        return None, problems
+    puzzle, problems = _book_puzzle(record, entries, dims["cols"], dims["rows"])
+    if not problems:
+        puzzle["bars"] = got["bars"]
+    return puzzle, problems
 
 
 # The jigsaw fitter's budget: a real 15x15 proves its one grid in a few hundred
@@ -982,9 +1034,8 @@ def _jigsaw_build(record, answers):
 
 # (filer, grid kind) -> how its answers become the grid puzzle. A record whose
 # pair is missing here cannot be written (refuse_bad_clues_only) or queued for
-# a solve (solvable): its answers could never become a grid. A Listener book is
-# "barred", and derive_grid places black squares, so it waits on a barred
-# builder.
+# a solve (solvable): its answers could never become a grid. A book's
+# barred list also has to keep its printed numbers (numbered).
 def _nation_build(record, answers):
     """The Nation's (tools/fetch_nation.py): its held page rebuilt on the
     grid the answers cross in. Imported late: that filer imports this module."""
@@ -1016,6 +1067,7 @@ BLOG_FILERS = ("tools/file_georgeho_puzzles.py", "tools/file_times_puzzles.py",
                "tools/file_telegraph_puzzles.py")
 
 BUILDERS = {("tools/acquire_book.py", "blocked"): _book_build,
+            ("tools/acquire_book.py", "barred"): _barred_book_build,
             ("tools/fetch_nation.py", None): _nation_build,
             ("tools/genius_puzzles.py", None): _genius_numbered_build,
             **{(tool, None): _blog_build for tool in BLOG_FILERS}}
@@ -1096,7 +1148,7 @@ JIGSAW_BUILDERS = {("tools/acquire_book.py", "blocked"): _jigsaw_build,
 
 #: The builders that read the record and this repository and nothing else. The others open what a fetcher keeps at
 #: home: the Nation's saved page, a Genius jigsaw's PDF. A new builder is home's until it is named here.
-FROM_THE_RECORD = (_book_build, _jigsaw_build, _printed_jigsaw_build, _blog_build, _genius_numbered_build)
+FROM_THE_RECORD = (_book_build, _barred_book_build, _jigsaw_build, _printed_jigsaw_build, _blog_build, _genius_numbered_build)
 
 
 def from_the_record(record):
@@ -1113,7 +1165,8 @@ def builder(record):
         build = JIGSAW_BUILDERS.get(key)
         # A printed jigsaw with no diagram on the record has nowhere to put its answers.
         return None if build is _printed_jigsaw_build and not (record.get("grid") or record.get("bars")) else build
-    return BUILDERS.get(key)
+    build = BUILDERS.get(key)
+    return None if build is _barred_book_build and not numbered(record) else build
 
 
 def cold_solvable(record):
