@@ -126,6 +126,12 @@ flags = []
 puzzle_integrity.check_extra_cells({**puzzle({"grid": GRID, "drawn": [{**BOX, "fill": "grey"}]})}, flags)
 check("the puzzle checks ask", any("over the letter" in why for _, _, why in flags))
 
+# ---- squares hanging below the rectangle, two of them half a square out of line (Listener 3300)
+HUNG = [{"points": [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], "closed": True} for x, y in ((1, 4), (2, 4), (3, 4), (1.5, 5), (2.5, 5))]
+check("squares hanging below the grid pass", wrong(*HUNG, grid=["......"] * 4) == "")
+check("two readings of them that agree settle them, and one short of a square does not",
+      [drawn_art.agreed([HUNG, other])[0] for other in (HUNG, HUNG[:4])] == [HUNG, None])
+
 # ---- two readings
 STRAIGHT, CURVED, OTHER = [{"points": [[0, 0], [4, 4.5]]}], [{"circle": [1, 1, 0.4]}], [{"circle": [1, 1.1, 0.4]}]
 for what, readings, value in (

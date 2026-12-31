@@ -1852,6 +1852,8 @@ tree.
   - `"mirror": {"x": 5.5}` is the shape and its image across that x (or `y`, or both), so half an outline whose ends lie on the mirror is the whole of it.
     `"repeat": {"times": 4, "step": [2, 0]}` is four in all, each so far from the last; `{"times": 12, "turn": 30, "about": [x, y]}` turns them about a place. A mirror is applied after the repeat.
   - A letter is never hidden: a fill, words or a sign over a square of a light is refused (a square printed shaded is `marked`), and so is a line there heavier than a bar.
+  - Squares hanging outside a barred grid's rectangle (Listener 3300's five, two of them half a square out of line) are each a closed shape of four corners,
+    `{"points": [[5.5, 14], [6.5, 14], [6.5, 15], [5.5, 15]], "closed": true}`, and are no row of the typed grid: its `.grid` stops at the last row of the rectangle, and no light runs into them.
   - The page's squares are not always square (2322's are wider than tall, 3564's taller). Measure x in columns and y in rows. A `circle` is round on the screen
     whatever comes of that, its radius in columns; do not type an ellipse for one.
   - On a `board` the measure is the board's own unit, a ring's depth or a square's side, from its centre. Only a plain line or dot on a `round` board keeps the columns and rings said there, and on a `tiles` one its net's own units. Beside `curves` every shape is in the units, and from the origin, of those.

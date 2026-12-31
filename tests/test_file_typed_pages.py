@@ -1860,7 +1860,7 @@ def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_re
     fgl = SimpleNamespace(blocked=lambda rows: False)
     ours = lambda **fit: [{"grid": "ours", "fit": {"exact": True, "rows": FOURS, "printed": [], "disagree": [], **fit}}]
     fixed, free = rules("-1", "-1"), rules("any", "any")
-    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told: ([{"grid": "told"}], told.get("rows") or FOURS, None)
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_: ([{"grid": "told"}], told.get("rows") or FOURS, None)
     try:
         go = lambda row, ours, typed_={}, told=None: typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
         grids, rows, cells, why = go(fixed, ours())
@@ -1900,7 +1900,7 @@ def test_a_bar_our_reader_misread_gives_way_to_the_printed_solution_alone():
     def go(told=told, typed_=two, width=1.6, rows_=misread):
         ours = [{"grid": {"sides": {edge: width}, "thin": 1.0}, "fit": {"exact": True, "rows": rows_, "printed": [], "disagree": []}}]
         return typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
-    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told: ([{"grid": "told"}], told["rows"], None)
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told, *_: ([{"grid": "told"}], told["rows"], None)
     try:
         assert go()[1] == rows and go()[3] is None
         held = "two grids fit them"
@@ -1912,6 +1912,17 @@ def test_a_bar_our_reader_misread_gives_way_to_the_printed_solution_alone():
         assert held in go(typed_={"a": rows, "b": misread})[3]  # the readers differ
     finally:
         typed.told_grids = was
+
+
+def test_a_settled_grid_stands_where_our_reader_read_no_number_on_the_page():
+    import reconstruct_grid as rg
+    fgl = SimpleNamespace(blocked=lambda rows: False)
+    ours = lambda printed: [{"grid": {"rows": FOURS}, "fit": {"rows": None, "printed": printed}}]
+    grids, rows, why = typed.told_grids(fgl, ours([]), {"rows": FOURS}, True)
+    assert (rows, why) == (FOURS, None)
+    assert {(y, x, n) for y, x, n in grids[0]["fit"]["printed"]} == {(*c[0], n) for (n, _), c in rg.light_cells(FOURS).items()}
+    # with no evidence run it is refused as ever
+    assert typed.told_grids(fgl, ours([]), {"rows": FOURS})[2].startswith("held: the told grid is not tried")
 
 
 def test_what_the_paper_said_later_explains_the_counts_of_a_page_that_does_not():
