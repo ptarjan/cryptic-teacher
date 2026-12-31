@@ -191,6 +191,8 @@ check("a preamble that says the letters spell is still owed messages", True, hm.
 # listener-2920, 3900: the device gives a clue several letters, which `hiddenLetter` (one a clue) cannot hold.
 for owed, text in [(False, "Each clue contains 2 unwanted consecutive letters, to be removed. These letters are in no order."),
                    (False, "In each clue one or more letters are omitted. These letters must be restored."),
+                   (False, "Omit one or two consecutive letters from each of these sixteen answers. Arrange the "
+                           "discarded letters in the form of a word square."),
                    (True, "Each clue contains one extra letter, to be removed. These letters are in no order."),
                    (True, "Each clue contains two extra letters. In clue order these letters spell a phrase.")]:
     check(f"messages owed is {owed}: {text!r}", not owed, hm.names_no_message(puzzle(entries(hidden=False), preamble=text)) or [])

@@ -704,7 +704,8 @@ SAYS_SPELLED = re.compile(IN_ORDER + r"|\bclue\s+by\s+clue\b|\bfirst\s+letters\b
 _SEVERAL = r"\b(?:[2-9]|two|three|four|five|six|several|one\s+or\s+more|more\s+than\s+one)\s+"
 _DEVICE = rf"(?:{SURPLUS}|omitted|missing)"
 SEVERAL_LETTERS = re.compile(
-    rf"{_SEVERAL}(?:{_DEVICE}\s+(?:\w+\s+)?letters?\b|(?:\w+\s+)?letters?\b[^.]{{0,40}}?\b{_DEVICE}\b)", re.I)
+    rf"{_SEVERAL}(?:{_DEVICE}\s+(?:\w+\s+)?letters?\b|(?:\w+\s+)?letters?\b[^.]{{0,40}}?\b{_DEVICE}\b)"
+    r"|\b(?:omit|remove|delete|drop)\s+one\s+or\s+two\s+(?:\w+\s+)?letters\b", re.I)
 
 
 #: A phrase of READ_TOGETHER that may point at any letters at all: "a mixture of the letters" of an answer,

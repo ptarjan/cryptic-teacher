@@ -268,6 +268,16 @@ def blank(way, *words):
             "offGrid": [{"clue": {"text": "A clue"}, "solution": word} for word in words]}
 
 
+def test_a_line_that_is_never_entered_needs_no_way_through_the_grid():
+    p = blank("either", "GARS", "AX", "ZZZ")
+    p["offGrid"][2]["notEntered"] = True
+    for e, row in zip(p["entries"], ("GARS", "EXXE")):
+        e["solution"] = row
+    assert open_grid.faults(p) == []
+    said = "Block-letter answers, split in twos, / Provide locations for their clues;"    # Listener 2361
+    assert puzzle_integrity.NOT_ENTERED.search(said)
+
+
 def test_an_empty_page_whose_list_says_no_way_takes_a_line_either_way():
     p = blank("either", "GARS", "AX")
     assert open_grid.faults({**blank("either", None), "offGrid": [{"clue": {"text": "Fish"}}]}) == []

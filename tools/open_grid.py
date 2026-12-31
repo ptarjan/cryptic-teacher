@@ -363,7 +363,7 @@ def rows_traced(puzzle, words, paths):
         return None, ["the lines of this page do not give its rows by their paths: give each row's letters by its light"]
     laid, out = {}, []
     for (cid, item), first in zip(off_grid(puzzle), begins(puzzle)):
-        if item.get("noAnswer") or marked(puzzle, {**item, "solution": words.get(cid) or "", "path": str(paths.get(cid) or "")}):
+        if unlaid(item) or marked(puzzle, {**item, "solution": words.get(cid) or "", "path": str(paths.get(cid) or "")}):
             continue
         name = f"{cid}" + (f" [{item['label']}]" if item.get("label") else "")
         if not words.get(cid) or not paths.get(cid):
@@ -409,7 +409,7 @@ def free(puzzle, item, at):
 
 def free_lines(puzzle):
     """The lines of `offGrid` that are `free`."""
-    return [item for item, at in headings(puzzle) if not item.get("noAnswer") and free(puzzle, item, at)]
+    return [item for item, at in headings(puzzle) if not unlaid(item) and free(puzzle, item, at)]
 
 
 #: The words of a page whose lists each go in by a method of their own (Listener 4059).
@@ -421,7 +421,7 @@ def loose_lists(puzzle):
     out, title = {}, None
     for item, at in headings(puzzle):
         title = item.get("heading") or title
-        if not item.get("noAnswer") and free(puzzle, item, at):
+        if not unlaid(item) and free(puzzle, item, at):
             out.setdefault(title, []).append(item)
     return list(out.items())
 
@@ -465,6 +465,12 @@ def along(letters, answer):
     n = len(letters)
     return len(answer) <= n and any(
         all(letters[(at + by * i) % n] == ch for i, ch in enumerate(answer)) for by in (1, 2, -1, -2) for at in range(n))
+
+
+def unlaid(item):
+    """Whether the line has no path in the grid: nothing answers it (`noAnswer`), or its answer is never entered
+    (`notEntered`; Listener 2361's block-capital answers, which say where the clues after them stand)."""
+    return bool(item.get("noAnswer") or item.get("notEntered"))
 
 
 def headings(puzzle):
@@ -2036,7 +2042,7 @@ def spiral_lists(puzzle):
     lists, title = {"along": [], "athwart": []}, None
     for item in puzzle.get("offGrid") or []:
         title = (item.get("heading") or title or "").lower()
-        if not item.get("noAnswer"):
+        if not unlaid(item):
             lists.setdefault(title, []).append(item)
     return lists.pop("along"), lists.pop("athwart"), [item for rest in lists.values() for item in rest]
 
@@ -2249,7 +2255,8 @@ def centred_faults(puzzle, letters):
 
 def crossed_faults(puzzle, letters):
     """What is wrong with the solved lines of a CROSSED page over the grid's `letters` {square: what it holds, "" empty}."""
-    lines, start = [item for _, item in off_grid(puzzle)], begins(puzzle)
+    held = [(item, squares) for (_, item), squares in zip(off_grid(puzzle), begins(puzzle)) if not unlaid(item)]
+    lines, start = [item for item, _ in held], [squares for _, squares in held]
     if not all(item.get("solution") for item in lines):
         return []       # said of the lines (puzzle_integrity.loose_faults)
     way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
@@ -2367,7 +2374,7 @@ def in_order(puzzle, letters=None):
     `letters` of a solved grid each is where its lines read (placings)."""
     lines, printed = {}, {}
     for item, at in headings(puzzle):
-        if not item.get("noAnswer") and not free(puzzle, item, at):
+        if not unlaid(item) and not free(puzzle, item, at):
             lines.setdefault(number_of(item["label"]), []).append((item.get("solution"), at if way_of(puzzle) == "heading" else None))
     for y, row in enumerate(puzzle["squareLabels"]):
         for x, name in enumerate(row):
@@ -2432,7 +2439,7 @@ def part_faults(puzzle, letters):
         return ["openGrid: `partSquares` is of a `cardinal` page whose preamble says those words and counts squares"]
     out, taken, laid, alone = [], {}, [], []
     for item, _ in headings(puzzle):
-        if item.get("noAnswer") or not (answer := item.get("solution")):
+        if unlaid(item) or not (answer := item.get("solution")):
             continue
         beside = WORDS_BESIDE.search(item["clue"].get("text") or "")
         count = str(item["clue"].get("enumeration") or (beside[1] if beside else ""))
@@ -2471,7 +2478,7 @@ def laid_faults(puzzle, letters):
     size, start = (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]), starts(puzzle)
     out, by_name, loose, laid, sure = [], {}, [], [], []
     for item, at in headings(puzzle):
-        if item.get("noAnswer") or not item.get("solution"):
+        if unlaid(item) or not item.get("solution"):
             continue
         if free(puzzle, item, at):
             loose.append(item)
@@ -2561,7 +2568,7 @@ def proved_way(puzzle):
 def heading_faults(puzzle):
     """The numbers of a `heading` page that head two lines one way: one across and one down at most, or two under no heading."""
     many = Counter((item.get("label"), at) for item, at in headings(puzzle)
-                   if not item.get("noAnswer") and not free(puzzle, item, at))
+                   if not unlaid(item) and not free(puzzle, item, at))
     return [f"openGrid heading: {n} lines at {name}" + (f" {at}" if at else "") for (name, at), n in many.items() if n > (1 if at else 2)]
 
 
@@ -2634,7 +2641,7 @@ def faults(puzzle):
     # Under `true` a list with no numbers may stand beside a numbered one (Listener 3398's eight three-letter words).
     if way not in ("jigsaw", "spiral") and not bare and (lost := list(dict.fromkeys(
             item.get("label") for (_, item), squares in zip(off_grid(puzzle), first)
-            if len(squares) != 1 and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
+            if len(squares) != 1 and not unlaid(item) and not (way in (None, "pieces") and "label" not in item) and not any(item is one for one in loose)
             and (squares or item.get("label") in start)))):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if way == "chess" and (lost := [name for name in start if start[name] and not any(

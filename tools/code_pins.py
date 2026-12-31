@@ -822,6 +822,14 @@ STANDS = {
     # typed page or a person files, after a page is read and joined. So no read or join changes.
     "2e51cf7966a4b342": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
     "a55ce758e672a7ce": "42e96874179f205f",  # file_gale_listener's join_key
+    # full_squares.USED_TWICE also reads the wording by halves (Listener 3761), which no other preamble held says, so no
+    # read or join changes.
+    "f272fdcb861063e6": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "77b3c4616bd02f74": "42e96874179f205f",  # file_gale_listener's join_key
+    # open_grid walks no path for a `notEntered` line (Listener 2361), which only an openGrid has here, and
+    # puzzle_integrity.NOT_ENTERED reads that page's words for it. So no read or join changes.
+    "4bc722f9e4bfbf3b": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "d16033203de9b73c": "42e96874179f205f",  # file_gale_listener's join_key
 }
 
 

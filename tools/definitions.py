@@ -240,7 +240,8 @@ REMOVED_WORD = re.compile(
     r"|\bwords?\b[^.]{0,60}?\bthe\s+(?:deletion|removal|omission)\s+of\s+which\s+leaves\b"
     r"|\b(?:one|a)\s+word\b[^.]{0,90}\.\s+When\s+(?:this|it)\s+is\s+(?:deleted|removed)\b"
     r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b"
-    r"(?!\s+from\s+(?:the|each|its|their|every)\s+answers?\b)")
+    r"(?!\s+from\s+(?:the|each|its|their|every)\s+answers?\b)"
+    r"|\bclues?\s+contains?\s+(?:one|a)\s+word\b[^.]{0,60}?\bcan\b[^.,;]{0,30}?\bbe\s+(?:ignored|disregarded)\b")
 
 
 def removed_word_device(puzzle, eid):

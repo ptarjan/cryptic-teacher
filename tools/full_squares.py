@@ -614,7 +614,11 @@ def unchecked(puzzle):
 #: A page whose split squares take two letters of one answer and one of the other, the way each is split saying which
 #: (Listener 2840, "Spoiled for Choice II"). Each clue counts its answer's letters, not its squares.
 USED_TWICE = re.compile(r"\ba horizontally split square is used once and a vertically split square twice for across lights, and a horizontally "
-                        r"split square twice and a vertically split square once for down lights\b", re.I)
+                        r"split square twice and a vertically split square once for down lights\b"
+                        # the same, said by halves (Listener 3761)
+                        r"|\bacross entries use both halves of the vertically split squares and either the top or bottom half of the "
+                        r"horizontally split squares, whereas down entries use both halves of the horizontally split squares and either "
+                        r"the left[- ]hand or right[- ]hand half of the vertically split squares\b", re.I)
 
 
 def _used_twice_unproved(puzzle, held):

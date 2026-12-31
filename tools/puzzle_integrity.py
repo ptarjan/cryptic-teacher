@@ -2054,6 +2054,7 @@ LINE_KEYS = ("after", "alteration", "among", "backwards", "label", "heading", "n
 CLUED_UNENTERED = re.compile(r"\bunclued\s+lights?\s+while\s+(?:a\s+)?clues?\s+(?:is|are)\s+given\s+to\s+the\s+shorter\s+words?\b",
                              re.I)
 NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:required|appear)\s+in\s+the\s+(?:diagram|grid))\b"
+                         r"|\banswers,[^.;]{0,30}?\bprovide\s+locations\s+for\s+their\s+clues\b"
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
                          r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b"

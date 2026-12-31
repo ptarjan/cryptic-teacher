@@ -71,6 +71,12 @@ check("an extra definition may be several words", (0, "Wise old men"), definitio
     {"removedWord": "Wise old men", "definitions": [{"text": "minds", "at": 23}]}, "Wise old men are upset, minds"))
 check("the solver is told where the definitions are", True, "swapped in pairs: each of the 6 clues" in " ".join(solve_packet.preamble_lines(P)))
 
+# Listener 2109: "which can for the moment be ignored"
+check("a word each clue holds that can be ignored is a superfluous word", True, definitions.removed_word_device(
+    {"preamble": "Each across clue contains one word ('the interloper') which can for the moment be ignored."}, "1-across"))
+check("a letter that can be ignored is none", False, definitions.removed_word_device(
+    {"preamble": "Accents can be ignored."}, "1-across"))
+
 if fails:
     raise SystemExit(len(fails))
 print("all swapped-definition checks passed")

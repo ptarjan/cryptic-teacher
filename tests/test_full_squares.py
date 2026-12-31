@@ -622,6 +622,14 @@ got, why, filed = used_twice(["Z/CD", "EF/G"], ["BA/F", "C/GH"])
 check("... the other's one letter is of the two", not got and "neither of the letters BA" in why and any("neither" in f for f in filed), (why, filed))
 got, why, _ = used_twice(["A/CD", "EF/G"], ["BA/F", "C/GH"], ("||", "|-"))
 check("... and the page's stroke says which answer has two", not got and "split '|'" in why, why)
+# the same said by halves (Listener 3761)
+check("a page saying by halves which way takes two letters reads the same", full_squares.USED_TWICE.search(
+    "Across entries use both halves of the vertically split squares and either the top or bottom half of the horizontally split "
+    "squares, whereas Down entries use both halves of the horizontally split squares and either the left-hand or right-hand half "
+    "of the vertically split squares."))
+check("... and not with the two ways the other way about", not full_squares.USED_TWICE.search(
+    "Across entries use both halves of the horizontally split squares and either the left-hand or right-hand half of the vertically "
+    "split squares, whereas Down entries use both halves of the vertically split squares."))
 
 # --- the unchecked letters of the unclued lights make a phrase the page prints (Listener 3505)
 SOME = "Some squares need to contain two letters."
