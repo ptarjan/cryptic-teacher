@@ -259,6 +259,7 @@ import shared_signs  # sharedSigns
 import square_values  # squaresHold
 import clash_symbols  # squares with a sign for the word two clashing answers make
 import numbered_places  # a magic square whose numbers place a second grid's answers
+import numbered_visits  # answers along a path whose squares, numbered as visited, make a magic square
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import step_lists  # steps
 import third_way
@@ -2244,7 +2245,7 @@ def loose_faults(puzzle):
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
-                and "cells" not in item and "placed" not in (puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
+                and "cells" not in item and not {"placed", "visits"} & set(puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
@@ -3199,7 +3200,8 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
-              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle) + clash_symbols.faults(puzzle)]
+              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)
+              + numbered_visits.faults(puzzle) + clash_symbols.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds

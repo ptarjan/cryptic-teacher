@@ -1142,6 +1142,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # The note of the printed solution that says where each clue's answer stands (numbered_places.py)
     if origin == "published" and (puzzle.get("solutions") or {}).get("placed"):
         solutions["placed"] = puzzle["solutions"]["placed"]
+    # The order the printed solution visits the shaded squares in (numbered_visits.py)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("visits"):
+        solutions["visits"] = puzzle["solutions"]["visits"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1261,6 +1264,8 @@ def check(puzzle):
             findings.append("solutions.proved lists squares of a published answer key, each with the letter the answers have there")
     if "placed" in solutions and origin != "published":
         findings.append("solutions.placed quotes a printed answer key, and these answers are not one's")
+    if "visits" in solutions and origin != "published":
+        findings.append("solutions.visits copies the numbers of a printed answer key, and these answers are not one's")
     if "figures" in solutions and origin != "published":
         findings.append("solutions.figures lists what a printed answer key shows, and these answers are not one's")
     if "restored" in solutions:

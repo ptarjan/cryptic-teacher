@@ -83,6 +83,9 @@ that is in no word list.
 Where grid I is a magic square and grid II takes a whole answer a square (tools/numbered_places.py, Listener 3179), type each square's
 number or word in `multi`, and the note printed beside the solution in the grid's `note`: it says that a clue's number in grid I is its
 answer's place in grid II, and the clues are answered by that only where two readers typed it alike.
+Where the preamble numbers the shaded squares in the order they are visited, 1-64, as a magic square (tools/numbered_visits.py, Listener
+3257), type the numbers printed with the solution in the grid's "visits": [[1, 48, ...], ...], a list a row. The lettered clues' answers
+are read along them, each from the square that shows its letter.
 
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
 lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
@@ -110,6 +113,7 @@ import full_squares
 import paired_letters
 import groups
 import numbered_places
+import numbered_visits
 import open_grid
 import preamble_grants
 import proved_squares
@@ -928,7 +932,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
         if clash_symbols.stated(puzzle):    # each square holds the whole word, a part of it in each answer
             puzzle[full_squares.KEY] = clash_symbols.listed(puzzle, answers, clash_symbols.noted({r: readings[r] for r in readers}))
-        words, placed = None, {}
+        words, placed, visits, visited = None, {}, None, {}
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole = dict(answers), {}
@@ -968,7 +972,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             if why:
                 out["refused"].append((pid, why))
                 continue
-            whole |= placed
+            # squares numbered as they are visited: the answers of the clues whose letters start them
+            visited, why = numbered_visits.answers(puzzle, held, visits := numbered_visits.typed({r: readings[r] for r in readers}))
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            whole |= placed | visited
             fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
@@ -1013,6 +1022,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                                              "lights": proofs}
         if placed:
             puzzle["solutions"]["placed"] = {"words": words}
+        if visited:
+            puzzle["solutions"]["visits"] = {"rows": visits}
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]
         gained = set(provenance.check(puzzle)) - before
