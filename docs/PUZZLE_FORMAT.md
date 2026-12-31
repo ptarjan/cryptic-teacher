@@ -712,6 +712,11 @@ ends there, on the ways of `open_grid.NAMED`. Two lines may start at one square.
 "B7-F9"}` in each reader's `listener-<n>.<reader>.json`, or as `- [B7-F9] the clue (4)` in its `.loose`; a `.grid` of dots; two
 `edgeLabels` rows of `tools/data/listener_shape_eye.tsv`; and a row of `listener_open_eye.tsv`. The filer works the squares out.
 
+`{"way": "knights"}` (Listener 4140): the page marks one square with dashes (`drawn`). Each line runs across or down from its number,
+as its list says and past no bar, as far as its first square in there, and goes on by knight's moves; one that never comes there ends
+at a bar or the edge. Each solved line states its `path`, and only the knight's moves count as the fill's choice, which the crossings
+must outweigh.
+
 Four more ways. `{"way": "mines"}` (Listener 3700): each line goes straight on by king's moves and turns only before a square
 the solve leaves empty, a mine; it ends at the grid's edge or before a mine; every other square is used twice or more, and
 each mine is met twice or more. Each solved line states its `path`. `{"way": "compass"}` (4217): the points of the compass

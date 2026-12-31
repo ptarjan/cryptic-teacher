@@ -1458,6 +1458,34 @@ def test_a_voyage_turns_only_before_a_hidden_mine():
     assert any("come up against each empty square at least twice" in why for why in open_grid.faults(p))
 
 
+DASHED = ("After the first entry of an answer letter into a cell within the square marked by dashed lines, all subsequent answer letters "
+          "must be entered following a chain of knight's moves.")
+
+
+def leaping(across=((0, 2), (1, 2), (2, 2), (4, 3), (2, 4)), down=((2, 0), (2, 1), (2, 2), (0, 1), (1, 3))):
+    """SQUARE with its middle square dashed: each row and column, but the two that come to the middle go on by knight's moves."""
+    rows = [list(across) if k == 2 else [(x, k) for x in range(5)] for k in range(5)]
+    cols = [list(down) if k == 2 else [(k, y) for y in range(5)] for k in range(5)]
+    p = traced("knights", [(run, "") for run in rows + cols])
+    p["offGrid"][0]["heading"], p["offGrid"][5]["heading"] = "Across", "Down"
+    return {**p, "preamble": DASHED, "drawn": [{"points": [[2, 2], [3, 2], [3, 3], [2, 3], [2, 2]], "dashed": True}]}
+
+
+def test_a_line_leaps_as_a_knight_once_it_comes_to_the_dashed_square():
+    assert open_grid.faults(leaping()) == []
+    assert "no knight's move leads from 2,2 to 3,2" in open_grid.faults(leaping(across=[(x, 2) for x in range(5)]))[0]
+    assert "it does not run across from 0,2 to 2,3" in open_grid.faults(leaping(across=[(0, 2), (2, 3), (2, 2), (4, 3), (2, 4)]))[0]
+    assert "it ends at 1,2, neither at a bar nor at the edge" in open_grid.faults(leaping(across=[(0, 2), (1, 2)]))[0]
+    assert "marks no one square with dashes" in open_grid.faults({**leaping(), "preamble": "Answers go in."})[0]
+    assert "marks no one square with dashes" in open_grid.faults({**leaping(), "drawn": []})[0]
+    p = leaping()
+    p["offGrid"] = [p["offGrid"][2], p["offGrid"][5], *p["offGrid"][6:]]    # hardly a row left to check the columns
+    p["offGrid"][0]["heading"] = "Across"
+    assert open_grid.faults(p)
+    bars = [".....", ".....", "r....", ".....", "....."]
+    assert "it passes the bar between 0,2 and 1,2" in open_grid.faults({**leaping(), "bars": bars})[0]
+
+
 def eight_ways(more=()):
     """SQUARE as octagons and small squares: every row and column, its direction after its first letter."""
     p = traced("compass", [*lattice(), *more])

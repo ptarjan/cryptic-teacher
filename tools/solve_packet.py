@@ -255,6 +255,9 @@ OPEN_WAYS = {
                "points of the compass, one letter or two together (N, NE, E, SE, S, SW, W, NW), each the way to the letters after it, "
                "which go straight on until the next. The first letter entered goes in the square of the line's number, and those "
                "before any point of the compass go on from there in any one direction.",
+    "knights": "Each answer starts in the square of its number and runs along its row (across) or down its column (down), past no bar. After "
+               "its first letter in the square the page marks with dashes, each further letter is a knight's move from the one before, in or "
+               "out of that square, and bars count no more. An answer that never comes to that square ends at a bar or the edge.",
     "mines": "Each answer starts in the square its clue names and goes straight on, in any of the eight directions. Some squares, "
              "which the page does not show, hold mines and no letter: before one of those, and nowhere else, a line turns, to any "
              "other direction. It ends at the grid's edge or before a mine. Every other square is used at least twice, and lines "

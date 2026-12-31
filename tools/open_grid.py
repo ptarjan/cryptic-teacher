@@ -37,14 +37,14 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides")
+        "armorial", "jigsaw", "centred", "strides", "knights")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. It starts at the line's number; where the page says nothing it passes it, and a line of `pieces`
 #: with a number has none (piece_faults), nor one of a `jigsaw` with a row's (jigsaw_faults).
-STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw")
+STATED = (None, "path", "points", "chess", "compass", "mines", "pieces", "jigsaw", "knights")
 #: The name of a line of a `chess` page (Listener 1242): the piece whose moves it follows, king or rook, from one numbered
 #: square to another.
 CHESS = re.compile(r"([KR])\. (\d+)-(\d+)")
@@ -1380,6 +1380,47 @@ def mined(run, mines, size):
     return None, met, turns
 
 
+#: What a `knights` page says of the square it marks with dashes (Listener 4140).
+KNIGHTS = re.compile(r"\bafter the first entry of an answer letter into a cell within the square marked by dashed lines, all subsequent answer "
+                     r"letters must be entered following a chain of knight.s moves\b", re.I)
+KNIGHT = {(a, b) for a in (-2, -1, 1, 2) for b in (-2, -1, 1, 2) if abs(a) != abs(b)}
+
+
+def dashed_square(puzzle):
+    """The squares within the one square the page of a `knights` puzzle marks with dashes (`drawn`), or None: it marks none, or
+    more than one, or its preamble does not say what the mark does."""
+    drawn = [{tuple(point) for point in one["points"]} for one in puzzle.get("drawn") or [] if one.get("dashed")]
+    if len(drawn) != 1 or not KNIGHTS.search(preamble_grants.stated(puzzle)):
+        return None
+    xs, ys = ({point[k] for point in drawn[0]} for k in (0, 1))
+    if len(drawn[0]) != 4 or len(xs) != 2 or len(ys) != 2 or max(xs) - min(xs) != max(ys) - min(ys):
+        return None
+    return {(x, y) for x in range(min(xs), max(xs)) for y in range(min(ys), max(ys))}
+
+
+def knighted(run, heading, dashed, bars, size):
+    """(why the squares `run` are no line of a `knights` page or None, the bits its knight's moves took to choose): it goes along its
+    row or down its column, as the list it is in says, past no bar, as far as its first square in `dashed`, and by knight's
+    moves from there; one that comes to no such square ends at a bar or the edge. So only the knight's moves are the fill's choice."""
+    if not heading:
+        return "it is in neither the across list nor the down", 0.0
+    turn, by = next((k for k, sq in enumerate(run) if sq in dashed), None), (1, 0) if heading == "across" else (0, 1)
+    straight, leaps = (run, []) if turn is None else (run[:turn + 1], run[turn:])
+    for a, b in zip(straight, straight[1:]):
+        if b != moved(a, by):
+            return f"it does not run {heading} from {a[0]},{a[1]} to {b[0]},{b[1]}, before it comes to the dashed square", 0.0
+        if bars and walled(a, b, bars):
+            return f"it passes the bar between {a[0]},{a[1]} and {b[0]},{b[1]}", 0.0
+    if turn is None and inside(on := moved(run[-1], by), size) and not (bars and walled(run[-1], on, bars)):
+        return f"it ends at {run[-1][0]},{run[-1][1]}, neither at a bar nor at the edge", 0.0
+    bits = 0.0
+    for a, b in zip(leaps, leaps[1:]):
+        if (b[0] - a[0], b[1] - a[1]) not in KNIGHT:
+            return f"no knight's move leads from {a[0]},{a[1]} to {b[0]},{b[1]}, and it has come to the dashed square", 0.0
+        bits += log2(sum(inside(moved(a, leap), size) for leap in KNIGHT))
+    return None, bits
+
+
 def pointed(answer):
     """The steps the points of the compass in `answer` make, one or two together (S and E: south, east, south-east)."""
     return [by for by in STEPS if {" SN"[by[1]], " EW"[by[0]]} - {" "} <= set(answer)]
@@ -1835,6 +1876,7 @@ def crossed_faults(puzzle, letters):
     names += [f"unclued {k} {item['solution']}" for k, item in enumerate(bare, 1)]
     guessed = [0.0] * (len(lines) - len(bare)) + [guess_bits(item["solution"]) for item in bare]
     mines, met = {sq for sq, ch in letters.items() if not ch}, Counter()
+    dashed, lists = dashed_square(puzzle) if way == "knights" else None, {id(item): list_ for item, list_ in headings(puzzle)}
     for name, item, squares in zip(names, lines, start):
         at = next(iter(squares), None)
         if stated:
@@ -1843,11 +1885,15 @@ def crossed_faults(puzzle, letters):
                 off, bumps, turns = (why, [], 0) if why else mined(run, mines, size)
                 why = off
                 met.update(bumps)
+            if way == "knights" and not why:
+                why, leaps = knighted(run, lists.get(id(item)), dashed or set(), puzzle.get("bars"), size)
             fits = [] if why else [dict(zip(run, word))]
             told.append((run, word, at or next(iter(run), None)))
             if way == "chess":  # both its ends are given
                 piece = CHESS.fullmatch(item["label"])[1]
                 own.append(sum(log2(max(len(chess_moves(puzzle, piece, sq)), 1)) for sq in run[:-2]))
+            elif way == "knights":
+                own.append(0.0 if why else leaps)
             elif way == "compass":
                 own.append(compass_bits(item["solution"]))
             elif way == "mines":  # its first step is any of eight, and each turn any of the seven others
@@ -2073,6 +2119,9 @@ def faults(puzzle):
         out += heading_faults(puzzle)
         if option(puzzle, "overlaps") and not forced_overlap(puzzle):
             out.append("openGrid: `overlaps` is of a page whose numbers and counts lay two lines of one list over one square")
+    if way == "knights" and not dashed_square(puzzle):
+        out.append("openGrid knights: the page marks no one square with dashes (`drawn`), or its preamble does not say that answers go on "
+                   "by knight's moves from there")
     if way == "strides" and (lost := [item.get("label") for item, at in headings(puzzle) if not at or not re.match(r"\d", item.get("label") or "")]):
         out.append(f"openGrid strides: lines with no number, or in neither an Across nor a Down list: {lost[:5]}")
     start = {name: squares for name, squares in start.items() if not any(item.get("label") == name for item in loose)}
