@@ -830,6 +830,10 @@ STANDS = {
     # puzzle_integrity.NOT_ENTERED reads that page's words for it. So no read or join changes.
     "4bc722f9e4bfbf3b": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
     "d16033203de9b73c": "42e96874179f205f",  # file_gale_listener's join_key
+    # The `morse` step (Listener 941): only a puzzle that files `inMorse` has it, which a person files after the page is read and
+    # joined. So no read or join changes.
+    "459a1b2b8ddffee8": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
+    "5f014bd468effec3": "42e96874179f205f",  # file_gale_listener's join_key
 }
 
 
