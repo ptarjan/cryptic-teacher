@@ -4007,6 +4007,15 @@ def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbe
     return (None, f"gate: the solution's grid: {why}") if why else (grids[0], None)
 
 
+def loose_page_grid(fgl, told, ours, typed, solution, clues, pid, preamble, numbers, groups, sourced):
+    """loose_grid, but on a page whose diagram leaves out bars (`told` "barsLeftOut", passed by solution_proven, which held
+    every clue and count to the told grid): the told grid, tried as a numbered page's is (told_grids)."""
+    if not told.get("barsLeftOut"):
+        return loose_grid(fgl, ours, typed, solution, clues, pid, preamble, numbers, groups, sourced)
+    _, rows, why = told_grids(fgl, ours, told, sourced=sourced, pid=pid)
+    return rows, why
+
+
 def loose_numbering(rows, numbers, clued, preamble):
     """(None, None) where a loose page's printed `numbers` (one {cell: number} a reader) are none or the grid's own;
     ((to_usual, unnumbered), None) where the page leaves its unclued lights unnumbered (to_usual: {printed light id:
@@ -4694,6 +4703,18 @@ def bars_left_out(told):
     filed = bar_edges(told["rows"])
     other = {edge for grid in solution_grids(told) for edge in bar_edges(grid) ^ filed} - {tuple(e) for e in added}
     return {"added": added, "notAdopted": sorted(map(list, other))}
+
+
+def file_told(file, pid, puzzle, told, clues, numbers, row):
+    """Files `puzzle` of page `pid` by `file()`, which says so in `row`, with what a printed solution's proof (`told`)
+    gives it: the "barsLeftOut" it names, and once it is filed the source rows of its faults (solution_rows)."""
+    import sharded_table
+    if told.get("barsLeftOut"):  # solution_proven passed it
+        puzzle["barsLeftOut"] = bars_left_out(told)
+    file()
+    if told.get("solution") and row["result"] == "filed":
+        for table, key, wrong in solution_rows(pid, told, clues, numbers):
+            sharded_table.update(table, {key: wrong})
 
 
 def clue_numbers(told):
@@ -6525,9 +6546,12 @@ def rows_run_on(puzzle, paths):
     the rest of the alphabet). Two readings alike in every letter are one preamble to the vote, so the other's words hide
     the break. The cells of a `preambleTable` are no part of these notes (typed_forms.untabled)."""
     kept = len(ROW_END.findall(puzzle.get("preamble") or ""))
+    said = {name: note_of(path).get("preamble") or "" for name, path in paths.items()}
+    if not all(PARAGRAPH_MARK.search(t) for t in said.values() if t):  # one typist's paragraph mark is layout
+        said = {name: PARAGRAPH_MARK.sub(" ", t) for name, t in said.items()}
     for name, path in sorted(paths.items()):
         lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
-        if len(ROW_END.findall(note_of(path).get("preamble") or "")) > kept \
+        if len(ROW_END.findall(said[name])) > kept \
                 or any(LETTER_ROW.fullmatch(a) and LETTER_ROW.fullmatch(b) for a, b in itertools.pairwise(lines)):
             return f"held: print is lost: {name} typed line ends in the preamble that are not filed: a table is a preambleTable " \
                    f"(listener_shape_eye.tsv), and verse has its ' / ' in both typings"
@@ -6652,6 +6676,10 @@ def underscores_in(text):
     return re.sub(r"(?<=\w)([.,;:!?]+)_(?!\w)", r"_\1", text or "")
 
 
+#: The " / " a typist writes where a preamble starts a new paragraph: after a sentence's stop.
+PARAGRAPH_MARK = re.compile(r"(?<=[.!?:;]) / (?=\S)")
+
+
 def preamble_of(own, notes, looks=None):
     """(the preamble to file or None, a remark or None): the one of `notes` ({reader: text}) and our reading's `own` two
     readings agree on word for word (gale_preamble.vote), as our own reader files one; else our own. A closer look's
@@ -6666,7 +6694,10 @@ def preamble_of(own, notes, looks=None):
     if not said:
         return own, None if own or not notes else "the preamble is not filed: no reading of it is whole"
     texts = [underscores_in(t) for t in (*said.values(), *([own] if own else []))]
-    got = gale_preamble.vote(texts, [*said, *(["ours"] if own else [])])
+    names = [*said, *(["ours"] if own else [])]
+    got = gale_preamble.vote(texts, names)
+    if not got and any(map(PARAGRAPH_MARK.search, texts)):  # a mark not every typist wrote is layout, not a word
+        got = gale_preamble.vote([PARAGRAPH_MARK.sub(" ", t) for t in texts], names)
     if got and (loose_notice(got) or len(got.split()) < gale_preamble.MIN_WORDS):
         got = None
     if not got:  # a closer look and one reader alike in every letter: the look's order and stops (Listener 4228, whose
@@ -10777,8 +10808,8 @@ def main(argv=None):
         if loose and not by_way:
             drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
-            rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid, preamble,
-                                    carried, groups, sourced=pid in grid_told)
+            rows_, why = loose_page_grid(fgl, told, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid,
+                                         preamble, carried, groups, sourced=pid in grid_told)
             if not why:
                 numbering, why = loose_numbering(rows_, carried, {*clues, *(k for g in groups.values() for k in g)}, preamble)
             if not why:
@@ -10798,7 +10829,8 @@ def main(argv=None):
             if why:
                 row["result"] = why
                 return
-            gale_page(pid, fgl.TOOL, puzzle, own, by)
+            file_told(lambda: gale_page(pid, fgl.TOOL, puzzle, own, by), pid, puzzle, told, laid["clues"],
+                      carried[0] if carried else None, row)
             return
         marked = any(WAY_LABEL.match(text or "") for t in typings.values() for text, _ in t.values())
         aslant = marked and typed_forms.aslant(forms_of.get(pid))
@@ -11073,13 +11105,9 @@ def main(argv=None):
             json_merge.write_atomic(differ / f"{pid}.preamble.txt", "\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n")
         import scan_queue
         with scan_queue.lock(gl.STORE / "filing", wait_for_it=True) if args.file else contextlib.nullcontext():
-            if told.get("barsLeftOut"):  # solution_proven passed it above
-                puzzle["barsLeftOut"] = bars_left_out(told)
-            gale_page(pid, fgl.TOOL, puzzle, own, by)
-            if told.get("solution") and row["result"] == "filed":
-                for table, key, wrong in solution_rows(pid, told, laid["clues"], carried[0] if carried else None):
-                    sharded_table.update(table, {key: wrong})
-            elif told.get("misprint") and row["result"] == "filed":
+            file_told(lambda: gale_page(pid, fgl.TOOL, puzzle, own, by), pid, puzzle, told, laid["clues"],
+                      carried[0] if carried else None, row)
+            if told.get("misprint") and row["result"] == "filed":
                 light, wrong = misprint_row(told, proven, laid["clues"])
                 sharded_table.update("printed_count_wrong", {f"{pid}/{light}": wrong})
 

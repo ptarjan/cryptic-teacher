@@ -5163,3 +5163,64 @@ def test_a_reader_whose_clues_do_not_parse_holds_a_settled_page_with_a_reason():
 
 if __name__ == "__main__":
     _calls.run(globals())
+
+
+def test_a_paragraph_mark_one_typist_wrote_is_no_difference():
+    first = "Across answers are thematic and their clues come in random order."
+    second = "Down clues are normal but only alternate letters of each answer are entered."
+    marked, plain = f"{first} / {second}", f"{first} {second}"
+    assert typed.preamble_of(None, {"opus": marked, "sonnet": plain}) == (plain, None)
+    assert typed.preamble_of(None, {"opus": marked, "sonnet": marked}) == (marked, None)
+    # a mark inside a sentence, or a word that differs, is a difference as before
+    assert typed.preamble_of(None, {"opus": plain.replace("and their", "and / their"), "sonnet": plain})[0] is None
+    assert typed.preamble_of(None, {"opus": marked, "sonnet": plain.replace("normal", "special")})[0] is None
+
+
+def test_a_page_filed_on_its_solution_takes_the_bars_and_rows(monkeypatch):
+    wrote, told = [], {"solution": {"page": "p"}, "barsLeftOut": [[0, 0, "r"]]}
+    monkeypatch.setattr(typed, "bars_left_out", lambda t: {"added": t["barsLeftOut"]})
+    monkeypatch.setattr(typed, "solution_rows", lambda *a: [("diagram_bar_wrong", "listener-1/r1c1", ["r"])])
+    import sharded_table
+    monkeypatch.setattr(sharded_table, "update", lambda table, rows: wrote.append((table, rows)))
+    puzzle, row = {}, {}
+    typed.file_told(lambda: row.update(result="held: no"), "listener-1", puzzle, told, {}, None, row)
+    assert puzzle == {"barsLeftOut": {"added": [[0, 0, "r"]]}} and not wrote
+    typed.file_told(lambda: row.update(result="filed"), "listener-1", puzzle, told, {}, None, row)
+    assert wrote == [("diagram_bar_wrong", {"listener-1/r1c1": ["r"]})]
+    puzzle = {}
+    typed.file_told(lambda: None, "listener-1", puzzle, {}, {}, None, row)
+    assert not puzzle and len(wrote) == 1
+
+
+def test_listener_3100_s_down_counts_are_of_more_letters_than_are_entered():
+    said = "Down clues are normal but only alternate letters of each answer are to be entered in the diagram."
+    puzzle = {"id": "listener-3100", "preamble": said}
+    assert typed.source_rows.count_altered(puzzle, "2-down", [6], 3)
+    assert not typed.source_rows.count_altered(puzzle, "2-down", [6], 7)
+    assert not typed.source_rows.count_altered({**puzzle, "preamble": "Down clues are normal."}, "2-down", [6], 3)
+
+
+def test_a_loose_page_takes_the_told_grid_only_where_its_diagram_leaves_bars_out(monkeypatch):
+    asked = []
+    monkeypatch.setattr(typed, "loose_grid", lambda *a: asked.append("typed") or (["typed"], None))
+    monkeypatch.setattr(typed, "told_grids", lambda *a, **k: asked.append("told") or (None, ["told"], None))
+    args = [None, [], {}, {}, {}, "listener-1", None, [], {}, False]
+    assert typed.loose_page_grid(args[0], {"rows": ["x"]}, *args[1:]) == (["typed"], None)
+    assert typed.loose_page_grid(args[0], {"barsLeftOut": [[0, 0, "r"]]}, *args[1:]) == (["told"], None)
+    assert asked == ["typed", "told"]
+    monkeypatch.setattr(typed, "told_grids", lambda *a, **k: (None, None, "held: no"))
+    assert typed.loose_page_grid(args[0], {"barsLeftOut": [[0, 0, "r"]]}, *args[1:]) == (None, "held: no")
+
+
+def test_one_typist_s_paragraph_mark_is_no_lost_line(tmp_path):
+    plain, marked = "Across is one. Down is two.", "Across is one. / Down is two."
+    paths = {name: tmp_path / name / "x.note.txt" for name in ("opus", "sonnet")}
+    for name, path in paths.items():
+        path.parent.mkdir()
+        path.write_text(f"preamble: {marked if name == 'opus' else plain}\n")
+    assert typed.rows_run_on({"preamble": plain}, paths) is None
+    paths["sonnet"].write_text(f"preamble: {marked}\n")
+    assert typed.rows_run_on({"preamble": plain}, paths).startswith("held: print is lost")
+    paths["opus"].write_text("preamble: a line of verse / and another.\n")
+    paths["sonnet"].write_text(f"preamble: {plain}\n")
+    assert typed.rows_run_on({"preamble": plain}, paths).startswith("held: print is lost")
