@@ -65,7 +65,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1065,10 +1066,55 @@
     "enumeration": "5"
    },
    "solution": "NIECE",
-   "annotationWithheld": {
-    "why": "What's nice about the capital of England? (5): NICE around E (first of England) gives NIECE, but no clue word defines the answer and 'What's' is neither a leaf nor a link, so wordplayOnly is refused",
-    "clue": "What's nice about the capital of England?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "What's",
+       "at": 0,
+       "note": "it asks what results when the rest of the clue is carried out"
+      },
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nice",
+       "at": 7,
+       "note": "the word is used as printed, for its letters"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the capital of",
+         "at": 18,
+         "note": "a capital is also the large letter that starts a name"
+        }
+       ],
+       "parts": [
+        {
+         "words": "England",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor asks what there is to like about London.",
+     "walkthrough": "The clue has no definition. London is the obvious thought, but the 'capital' is a letter, not a city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -1321,10 +1367,34 @@
     "enumeration": "7"
    },
    "solution": "REGENTS",
-   "annotationWithheld": {
-    "why": "Concerning vulgar gentlemen? (7): RE (concerning) + GENTS (vulgar gentlemen) gives REGENTS, but no clue word defines the answer and the whole clue does not describe regents, so neither a def nor andLit is honest; wordplayOnly is refused outside its era",
-    "clue": "Concerning vulgar gentlemen?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Concerning",
+       "at": 0,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "vulgar gentlemen",
+       "at": 11,
+       "gives": "GENTS",
+       "note": "gents is a common, less refined way to say gentlemen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The subject under discussion seems to be men with bad manners.",
+     "walkthrough": "The clue has no definition. 'Vulgar' describes the word used for the men, not the men themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vulgar"
+    }
    }
   },
   {

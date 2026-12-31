@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -364,10 +365,56 @@
     "enumeration": "7"
    },
    "solution": "DESISTS",
-   "annotationWithheld": {
-    "why": "Is little Edward coming up short streets ? (7): DESISTS is a cold guess; the reversal of IS ED plus STS gives the letters but no clue word defines the answer",
-    "clue": "Is little Edward coming up short streets ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 17,
+         "note": "in a down entry, letters that come up are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Is",
+           "at": 0,
+           "gives": "IS",
+           "note": "the word is used as printed, for its letters"
+          },
+          {
+           "words": "little Edward",
+           "at": 3,
+           "gives": "ED",
+           "note": "Ed is a short form of Edward"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "short streets",
+       "at": 27,
+       "gives": "STS",
+       "note": "St is the abbreviation for street, here in the plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small boy named Edward may be walking towards us along some little roads.",
+     "walkthrough": "The clue has no definition. 'Short' describes how the word is written, not the length of the roads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
