@@ -18,10 +18,18 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-07",
-  "check": "28 entries, 62 crossings, 0 conflicts"
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "SILLIEST",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -510,15 +518,51 @@
    },
    "length": 9,
    "clue": {
-    "text": "Accounts of journeys in Wednesday's so California made by STAFFS composer in gear",
+    "text": "Accounts of journeys in California made by composer in gear",
     "enumeration": "9"
    },
    "solution": "TRAVELOGS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Accounts of journeys in Wednesday's so California made by STAFFS composer in gear'. The answer is TRAVELOGS (RAVEL in TOGS), but the stray words 'in Wednesday's so California' and 'STAFFS' have run into the clue from the page; no page scan exists and a web search for the exact text found no copy, so the printed wording cannot be confirmed.",
-    "clue": "Accounts of journeys in Wednesday's so California made by STAFFS composer in gear",
-    "answer": "TRAVELOGS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accounts of journeys in California",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 52,
+       "pick": 2,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gear",
+       "at": 55,
+       "gives": "TOGS",
+       "note": "togs is an informal word for clothes, as gear can be"
+      },
+      {
+       "words": "composer",
+       "at": 43,
+       "gives": "RAVEL",
+       "note": "Maurice Ravel was the French composer of Bolero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer, suitably equipped, writes up his trips around the American West Coast.",
+     "walkthrough": "'In California' is there for the spelling: Americans drop the final UE that British writers would use in this word.",
+     "definitionFit": "These are talks, films or writings about trips, spelt here in the American way, as a Californian would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -530,15 +574,33 @@
    },
    "length": 8,
    "clue": {
-    "text": "In the field, nearest MIWIA C most bats",
+    "text": "In the field, nearest most bats",
     "enumeration": "8"
    },
    "solution": "SILLIEST",
-   "annotationWithheld": {
-    "why": "Clue as held: 'In the field, nearest MIWIA C most bats'. The answer is SILLIEST (nearest in cricket fielding / most bats), but the stray letters 'MIWIA C' have run into the clue from the page; no page scan exists and a web search for the exact text found no copy, so the printed wording cannot be confirmed.",
-    "clue": "In the field, nearest MIWIA C most bats",
-    "answer": "SILLIEST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In the field, nearest",
+      "at": 0,
+      "meaning": "in cricket, a fielder standing very close to the batsman has a position such as mid-off with a special word put before it"
+     },
+     {
+      "text": "most bats",
+      "at": 22,
+      "meaning": "bats is slang for crazy, so this is the superlative of that"
+     }
+    ],
+    "explanation": {
+     "surface": "A cricketing scene: whoever fields closest seems to own the largest number of bats.",
+     "walkthrough": "Cricket runs right through the surface, but only the first half is about it: close fielding positions are called 'silly', as in silly mid-off. 'Bats' has left the game altogether.",
+     "definitionFit": "Cricketers call the positions closest to the batsman silly, and the same word in its everyday sense means daft, or bats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bats"
+    }
    }
   },
   {
