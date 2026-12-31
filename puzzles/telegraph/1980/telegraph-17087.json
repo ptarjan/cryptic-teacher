@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "28 entries, 44 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "9-down",
+    "was": "JUST",
+    "now": "HUNT",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "CHASER",
@@ -68,6 +76,16 @@
    "27-across": {
     "answer": "TREAT",
     "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "HUNT",
+    "sure": 95,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SKIPPER",
+    "sure": 97,
     "flag": false
    }
   }
@@ -225,10 +243,9 @@
    },
    "solution": "REDPOLL",
    "annotationWithheld": {
-    "why": "Aeat description election: the clue is garbled and cut short. 'Aeat' may be 'Neat' (cattle, for the red poll breed) and 'election' gives POLL, but the words that give RED are missing, and there is no scan to read them from.",
+    "why": "Held as 'Aeat description election'. 'Election' gives POLL and 'Aeat' may be 'Neat' (cattle), but the words giving RED are missing, and the scan begins below this clue, so the printed words cannot be read.",
     "clue": "Aeat description election",
-    "answer": "REDPOLL",
-    "recheck": "the page scan is now shown"
+    "answer": "REDPOLL"
    }
   },
   {
@@ -430,15 +447,32 @@
    },
    "length": 4,
    "clue": {
-    "text": "Meet a",
+    "text": "Meet a famous mountaineer",
     "enumeration": "4"
    },
-   "solution": "JUST",
-   "annotationWithheld": {
-    "why": "Meet a: the clue is cut short after 'a'. JUST fits 'Meet' in its old sense of fitting, but the rest of the clue is missing and there is no scan to read it from.",
-    "clue": "Meet a",
-    "answer": "JUST",
-    "recheck": "the page scan is now shown"
+   "solution": "HUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meet",
+      "at": 0,
+      "meaning": "a noun here: a gathering of riders and hounds to chase foxes"
+     },
+     {
+      "text": "a famous mountaineer",
+      "at": 5,
+      "meaning": "John, the British leader of the 1953 expedition that first climbed Everest"
+     }
+    ],
+    "explanation": {
+     "surface": "You are introduced to somebody celebrated for climbing peaks.",
+     "walkthrough": "'Meet' looks like a verb of introduction, but it is the noun used by riders and hounds; the mountaineer led the 1953 Everest expedition.",
+     "definitionFit": "It is a gathering of riders and hounds, and the surname of Everest expedition leader John."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meet"
+    }
    }
   },
   {
@@ -640,15 +674,38 @@
    },
    "length": 9,
    "clue": {
-    "text": "What charity the exposed sea",
+    "text": "What charity hostels offer on the exposed side facing the sea",
     "enumeration": "9"
    },
    "solution": "FREEBOARD",
-   "annotationWithheld": {
-    "why": "What charity the exposed sea: the clue has words missing. FREEBOARD (free board, what charity may give; a ship's side above the waterline) fits, but the clue as held does not read, and there is no scan to supply the missing words.",
-    "clue": "What charity the exposed sea",
-    "answer": "FREEBOARD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the exposed side facing the sea",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "FREE BOARD",
+     "parts": [
+      {
+       "words": "What charity hostels offer",
+       "at": 0,
+       "note": "such places give meals and lodging without charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shelters for the poor provide something on the windswept part of the coast.",
+     "walkthrough": "The sea view belongs to a ship, not a seaside hostel: it is a nautical term for the part of the hull above the water.",
+     "definitionFit": "It is the part of a ship's side between the waterline and the deck, left exposed above the sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -860,15 +917,33 @@
    },
    "length": 7,
    "clue": {
-    "text": "Captain avoid a trip?",
+    "text": "Captain most anxious to avoid a trip?",
     "enumeration": "7"
    },
    "solution": "SKIPPER",
-   "annotationWithheld": {
-    "why": "Captain avoid a trip?: the clue does not read as held, so a word or more seems to be missing before 'avoid'. 'Captain' defines SKIPPER and 'avoid' gives SKIP, but no words as held soundly give the whole of the rest, and there is no scan to check.",
-    "clue": "Captain avoid a trip?",
-    "answer": "SKIPPER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Captain",
+      "at": 0,
+      "meaning": "the person in command of a ship or a team"
+     },
+     {
+      "text": "most anxious to avoid a trip?",
+      "at": 8,
+      "meaning": "someone jumping over a turning rope, for whom a trip is a stumble"
+     }
+    ],
+    "explanation": {
+     "surface": "The commander of a ship would much rather not go on the voyage.",
+     "walkthrough": "'Trip' looks like a voyage for the captain; it is the stumble that ends a turn with a rope.",
+     "definitionFit": "It is a ship's master, and also a person jumping a rope, who must not catch a foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trip"
+    }
    }
   },
   {
