@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -203,10 +204,32 @@
     "enumeration": "7"
    },
    "solution": "ABOUNDS",
-   "annotationWithheld": {
-    "why": "Soda-bun mixture: a bare anagram instruction with no defining word in the clue",
-    "clue": "Soda-bun mixture",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 9,
+       "note": "a mixture has its ingredients stirred together, so the letters are combined in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soda-bun",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A baker is preparing the dough for a batch of buns.",
+     "walkthrough": "The hyphenated pair is simply a set of letters, and no word in the clue is a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
    }
   },
   {
@@ -1001,9 +1024,10 @@
    },
    "solution": "CHERISHED",
    "annotationWithheld": {
-    "why": "A girl in two cases involved with the C.I.D.: the wordplay spreads C, I, D around HER and SHE (C+HER+I+SHE+D), two insertions at once, and no clue word defines the answer",
+    "why": "Held as 'A girl in two cases involved a front with the C.1…': the end is cut short (C.I.D. is needed for C, I and D around HER and SHE) and 'a front' is stray or misread; the page is needed for the true wording",
     "clue": "A girl in two cases involved a front with the C.1…",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "CHERISHED",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
