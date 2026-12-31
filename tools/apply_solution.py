@@ -2049,6 +2049,35 @@ def check_jumbled(puzzle, fill, froms, cells, rejects=None):
     return problems
 
 
+#: check_unaltered asks when at least this share of a page's answers give a `from`, and at most this many do not.
+MOSTLY_ALTERED, FEW_UNALTERED = 0.85, 4
+
+
+def check_unaltered(puzzle, fill, froms, stand=(), skip=()):
+    """The few answers given no `from` on a page that alters nearly all the others, as one problem naming them: each is the
+    word entered with no word the clue gives behind it, so it proves no crossing (ANTILES and DEAREST, which are ENSILES from
+    ESILES and POOREST from FOREST, held up ADOPT from COPT, which is EPOPT). A light whose number the preamble prints is not
+    asked, as it may be the exception, nor is one with no clue of its own.
+    Of the 343 puzzles with altered answers and a published or blogged key it fires on 5 (8 of 13,017 answers); of the 1,259
+    a model filled, on 38 (77 of 55,204), some of them wrong.
+    `stand`: the entry ids the fill says go in as clued (its "notAltered")."""
+    held = {entry_id(e): e for e in puzzle["entries"] if fill.get(entry_id(e)) and entry_id(e) not in skip}
+    bare = [eid for eid in held if not dict(froms).get(eid)]
+    if len(held) - len(bare) < MOSTLY_ALTERED * len(held) or len(bare) > FEW_UNALTERED:
+        return []
+    named = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
+    asked = [eid for eid in bare if eid not in stand and str(held[eid]["number"]) not in named and not held[eid].get("group")
+             and re.search(r"[^\W\d_]", held[eid]["clue"].get("text") or "") and "preamble" not in held[eid]["clue"]["text"].lower()]
+    if not asked:
+        return []
+    return [f"{', '.join(f'{eid} {fill[eid]}' for eid in asked)}: no \"from\", though {len(held) - len(bare)} of the {len(held)} answers "
+            f"here are altered before entry, so nothing shows that the clue gives what is entered, and a crossing with it proves "
+            f"nothing. Reparse each: what word do its definition and wordplay give, and does the alteration the others take turn that "
+            f"into these letters? If so add that word as \"from\"; if not, the answer is wrong, and so may be those that cross it: try "
+            f"their other alterations too. If the preamble does leave one as clued, or its alteration changes nothing, add "
+            f"\"notAltered\": true to it"]
+
+
 def check_method(froms, rejects=None):
     """Answers that may be no word, on a page that enters two letters alike (entry_method), as problems: the word lists have not
     the answer `froms` gives, and have one that goes in just as it does, so no crossing tells them apart. `rejects`: check_listed's."""
@@ -2856,6 +2885,8 @@ def main():
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})
     rest = unlaid + unproved + ill + rest + unmade
+    rest += check_unaltered(judged, fill, froms, {eid for eid, v in raw.items() if isinstance(v, dict) and v.get("notAltered")},
+                            {*aside, *unsolved})
     if squares and aside:
         rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
                     f"leaves {', '.join(sorted(aside))} blank")

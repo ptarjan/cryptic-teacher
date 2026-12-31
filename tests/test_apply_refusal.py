@@ -286,6 +286,19 @@ check("notListed as that refusal gives it lets the jumble stand", not jumbled(
     "LAERS", "EARLS", rejects={"15-across": said.split('"notListed": "')[1].split('"')[0]}))
 check("a solve's checks ask it", "the jumble LAERS" in "".join(apply_solution.fill_problems(
     lair, {"15-across": "LAERS"}, {"15-across": "These never without listeners are"}, froms={"15-across": "EARLS"})[2]))
+# listener-2864 EPOPT (COPT), answered ADOPT: 1D ANTILES, filed with no "from" on a page that alters every answer, held up its A.
+hydra = {"preamble": "Answers must be treated in one of two ways.", "entries": [
+    {"number": n, "direction": "down", "clue": {"text": "Some clue"}} for n in range(1, 11)]}
+heads = {f"{n}-down": "ADOPT" for n in range(1, 11)}
+unaltered = lambda bare, puzzle=hydra, **kw: apply_solution.check_unaltered(
+    puzzle, heads, {eid: "COPT" for eid in heads if eid not in bare}, **kw)
+said = "".join(unaltered({"1-down"}))
+check("the one answer with no from among altered ones is refused, and only it", "1-down ADOPT: no" in said and "2-down" not in said)
+check("a page with every from given passes", not unaltered(set()))
+check("a page that leaves a fifth as clued passes", not unaltered({"1-down", "2-down"}))
+check("a light the preamble names is not asked", not unaltered({"1-down"}, {**hydra, "preamble": "All are altered except 1."}))
+check("notAltered lets the answer stand", not unaltered({"1-down"}, stand={"1-down"}))
+check("a light left blank is not asked", not unaltered({"1-down"}, skip={"1-down"}))
 # book-30071 EFFLORESCENT, book-30088 FANCIFUL: it stands between the anagram's letters and their indicator.
 for text, d, ans in (("Effect loners achieve to make blossoming possible", "blossoming", "EFFLORESCENT"),
                      ("Una and Cliff in imaginative dance", "imaginative", "FANCIFUL")):
