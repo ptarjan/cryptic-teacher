@@ -335,6 +335,15 @@ with tempfile.TemporaryDirectory() as folder:
     finally:
         puzzle_paths.PUZZLE_DIR, clues_only.DIR, puzzle_write._CLUE_INDEX = kept
 
+# One count over three lights, one with two words in it, does not print whose they are: the reader's break and the
+# answers' own break are both ways to cut it; a count of each light's own, or answers at the reader's break, leave one.
+_line = {"clue": {"enumeration": "4,2,3,4"}}
+for given, lengths, want in ((["TALK", "OFTHE", "TOWN"], [4, 2, 7], [["TALK", "OF", "THETOWN"], ["TALK", "OFTHE", "TOWN"]]),
+                             (["TALK", "OFTHE", "TOWN"], [4, 5, 4], [["TALK", "OFTHE", "TOWN"]]),
+                             (["TALKO", "FTHE", "TOWN"], [4, 2, 7], [["TALK", "OF", "THETOWN"]])):
+    if (got := clues_only._cuts(_line, 13, lengths, given)) != want:
+        fails.append(f"_cuts of {given} with lengths {lengths} gave {got}, want {want}")
+
 if fails:
     print("FAIL test_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)

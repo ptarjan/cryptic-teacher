@@ -588,7 +588,9 @@ def _cuts(light, total, lengths, words):
     """Each way to share a linked answer out among its lights, the leader's first: [[letters, ...]].
     `words` are the answers given for them: either each its own light's share, or the leader's the whole.
     The printed `lengths` cut it where they fit one light each; else the shares as given; else the word
-    breaks (groups.splits)."""
+    breaks (groups.splits). One count for them all, with more words than lights ("(4,2,3,4)" for three), does
+    not print which words are whose: the lengths are then the reader's own break, and shares given at another
+    word break are a way too."""
     head, *tail = words
     shared = len(head) + sum(map(len, tail)) == total
     if shared:
@@ -598,15 +600,17 @@ def _cuts(light, total, lengths, words):
     else:
         return []
     first, *rest = lengths
+    group = {"answer": whole, "enumeration": light["clue"].get("enumeration"),
+             "lights": [(k, "across") for k in range(len(words))]}
     if None not in rest:
         for own in (first, total - sum(rest) if first == total else None):
             if own and own + sum(rest) == total:
                 at = [0, *itertools.accumulate([own, *rest])]
-                return [[whole[a:b] for a, b in itertools.pairwise(at)]]
+                cut = [whole[a:b] for a, b in itertools.pairwise(at)]
+                doubted = shared and words != cut and words in [[w for _, w in split] for split in splits(group)]
+                return [cut, words] if doubted else [cut]
     if shared:
         return [words]
-    group = {"answer": whole, "enumeration": light["clue"].get("enumeration"),
-             "lights": [(k, "across") for k in range(len(words))]}
     return [[letters for _, letters in split] for split in splits(group)
             if all(n in (None, len(letters)) for n, (_, letters) in zip(rest, split[1:]))]
 

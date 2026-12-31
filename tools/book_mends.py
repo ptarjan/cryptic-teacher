@@ -3,6 +3,9 @@
 kept() names the words of a clue that look like a slip and are the print's own, the row's "printed": the word check takes
 them, and mark() writes them on the record as `asPrinted`, as the papers' filers do.
 
+A row of "moves" is a clue the scan set down in another place of the list: [the clue as saved, the words it is printed
+before, how it is known]. No letter of it changes. With "" for the place it is taken out: a clue the book prints for no light.
+
 apply() is run on a book's saved text before it is split into puzzles; since() makes a book with a new mend due
 for a re-read (tools/book_queue.py), and no other.
 """
@@ -26,11 +29,18 @@ def since(identifier):
 
 def apply(identifier, text):
     """`text` with the book's mends made. One whose words do not stand exactly once is left, and named."""
-    for read, printed, _ in books().get(identifier, {}).get("mends", ()):
+    row = books().get(identifier, {})
+    for read, printed, _ in row.get("mends", ()):
         if text.count(read) == 1:
             text = text.replace(read, printed)
         else:
             print(f"book_mends.json: {read!r} stands {text.count(read)} times in {identifier}, not mended", file=sys.stderr)
+    for words, before, _ in row.get("moves", ()):
+        rest = text.replace(words, "")
+        if text.count(words) == 1 and (not before or rest.count(before) == 1):
+            text = rest.replace(before, words + before) if before else rest
+        else:
+            print(f"book_mends.json: {words!r} or its place {before!r} does not stand once in {identifier}, not moved", file=sys.stderr)
     return text
 
 

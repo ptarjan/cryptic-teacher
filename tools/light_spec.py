@@ -167,6 +167,12 @@ def _split_swallowed(entries, notes, direction, damage):
     return out
 
 
+def _points_to(light):
+    """The number a light's own printed "See 4", "see 4dn" or "see I3ac" names; None for any other clue."""
+    m = re.match(rf"\s*{clue_text.SEE_DIRECTED}", clue_text.see_one((light[3] or {}).get("clue") or ""), re.IGNORECASE)
+    return m and clue_text.see_number(m.group(1))
+
+
 def _redirect_slots(parsed):
     """{number: (direction, index)} for every unfilled 'See N' placeholder."""
     slots = {}
@@ -285,9 +291,8 @@ def build_spec(puzzle):
         od = "down" if d == "across" else "across"
         own = {}
         for lg in parsed[od]:
-            m = re.match(r"\s*See\s+(\d+)", (lg[3] or {}).get("clue") or "")
-            if lg[0] is not None and lg[2] != "plain" and m:
-                own[lg[0]] = int(m.group(1))
+            if lg[0] is not None and lg[2] != "plain" and (to := _points_to(lg)):
+                own[lg[0]] = to
         for number, _, leader in pending[od]:
             own.setdefault(number, ("via", leader))
         elsewhere[d] = own
@@ -366,8 +371,7 @@ def build_spec(puzzle):
                 # this light's slot: filling it keeps the list at the count
                 # the print has, where a second "See" light repeats one.
                 bare = next((lg for lg in parsed[ins] if lg[0] is None and lg[2] == "redirect"
-                             and re.match(rf"\s*See\s+{leader}\b", (lg[3] or {}).get("clue") or "")),
-                            None)
+                             and _points_to(lg) == leader), None)
                 if bare is not None:
                     bare[0], bare[1], bare[2] = number, length, "linked"
                     notes.append(f"{ins} {number}: its printed 'See {leader}' lost its number; "

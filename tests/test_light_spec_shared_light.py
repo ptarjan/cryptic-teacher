@@ -28,4 +28,16 @@ assert not damage, damage
 assert [lg[0] for lg in down] == [1, 45, 52, 54], [lg[0] for lg in down]
 assert [lg[0] for lg in across] == [1, 15, 60], [lg[0] for lg in across]
 assert any("shared" in n for n in notes), notes
+
+# The Herald Crossword Book: "4, 16dn" is a down clue, and 16's own row lost its number: "see 4dn", or "see I3ac"
+# for 13 across. That row is the linked light's; a second one is not made.
+for head, row in (("4,16", "see 4dn"), ("13,6", "see I3dn")):
+    lead, tail = (int(n) for n in head.split(","))
+    row = {"number": None, "clue": row, "enumeration": None}
+    head = {"number": head, "clue": "Grand conk!", "enumeration": "5,4"}
+    rows = {"across": [{"number": "1", "clue": "One", "enumeration": "5"}],
+            "down": [head, row] if lead < tail else [row, head]}
+    across, down, notes, damage = light_spec.build_spec(rows)
+    assert not damage, damage
+    assert [(lg[0], lg[1]) for lg in down] == [(n, 5 if n == lead else 4) for n in sorted((lead, tail))], down
 print("ok")
