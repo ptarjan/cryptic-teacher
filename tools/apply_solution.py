@@ -276,8 +276,6 @@ def check_geometry(puzzle):
         return problems  # its entries are its rows (open_grid.faults); which lights cross where is the solver's to find
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
-    if "columnWords" in puzzle:
-        return problems  # each square is also in a word down its column or in the sentence left over, somewhere the page does not say: column_words.faults
 
     if square_values.KEY in puzzle and placed and all(e["length"] == 1 for e in placed):
         return problems  # the page names each of its squares, and has no lights (Listener 2341)

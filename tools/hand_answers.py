@@ -79,7 +79,6 @@ import sys
 from pathlib import Path
 
 import answer_typo
-import column_words
 import file_blog_puzzles
 import full_squares
 import groups
@@ -687,7 +686,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
-    its own must name; of a `columnWords` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}})."""
+    its own must name."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -718,13 +717,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_ = dict(answers)
-        if "columnWords" in puzzle:
-            laid, bad = column_words.answered(puzzle, puzzle_integrity.grid_of(puzzle), answers, told)
-            if bad:
-                out["refused"].append((pid, bad[0]))
-                continue
-            fill_ = {entry_id(e): e["solution"] for e in laid["entries"]} | {cid: {"answer": item["solution"]} for cid, item in groups.off_grid(laid)}
-        elif told:
+        if told:
             # a light with a clue of its own answers no line
             if set(told) != {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})} or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
                 out["refused"].append((pid, "--lines does not name one clue line of its own for each light of a loose-clued puzzle"))
@@ -798,7 +791,7 @@ def main(argv=None):
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
-                                    "solution, prove it; of a `columnWords` puzzle {number: {line id: ANSWER}}")
+                                    "solution, prove it")
     args = ap.parse_args(argv)
     if args.grids or args.pages or not (args.file or args.squares):
         if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:

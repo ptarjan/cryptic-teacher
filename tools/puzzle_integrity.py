@@ -208,7 +208,6 @@ import note_entry  # answers entered as the notes they name
 import clash_numbers  # letters that clash give way to their difference
 import clue_reads
 import clue_text
-import column_words
 import count_leak
 import cryptic_epoch
 import damaged_print
@@ -266,7 +265,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, cells_counted, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, numbers_moved, ALPHABETS, MIXED, meant_lines
+from source_rows import SOURCE_ANSWER_WRONG, alphabet_clued, alphabet_titled, counts_said, figure_clue, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED, meant_lines
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -1272,8 +1271,7 @@ def numbers_inside(puzzle):
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order; one the diagram prints off its
-    light, source_rows.numbers_moved, runs so where it is printed), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
+    order (but for one left out where an unnumbered run stands, reconstruct_grid.in_order), and the preamble names each one set where no light starts, or the light it ends has both numbers for its
     `label`. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
     holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
@@ -1289,9 +1287,7 @@ def page_numbers_fault(puzzle):
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
     bare = {(run["y"], run["x"]) for run in puzzle.get("unnumberedRuns") or ()}
-    moved = numbers_moved(puzzle.get("id"))
-    if not all(map(str.isdigit, at.values())) or not in_order(
-            {moved.get(c, c): int(n) for c, n in at.items()}, bare):
+    if not all(map(str.isdigit, at.values())) or not in_order({c: int(n) for c, n in at.items()}, bare):
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
     if puzzle.get("numbersInside"):
         if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
@@ -1604,7 +1600,6 @@ def check_paths(puzzle, flags):
     for why in (*parts_faults(puzzle), *annex.faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
                 *paper_note_faults(puzzle), *board_faults(puzzle), *listed_routes.faults(puzzle),
                 *inserts.faults(puzzle, "inserts" in puzzle and grid_of(puzzle)),
-                *column_words.faults(puzzle, "columnWords" in puzzle and grid_of(puzzle)),
                 *numbered_lists.faults(puzzle, "numberedLists" in puzzle and grid_of(puzzle))):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
@@ -1628,7 +1623,7 @@ def check_paths(puzzle, flags):
     capitals = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
     apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
                                   for e in entries)
-    if not {"board", "columnWords", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
+    if not {"board", "openGrid", "numberedLists"} & set(puzzle) and not capitals and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -2222,7 +2217,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
+        if solved and lit and not lights and not item.get("notEntered") and "openGrid" not in puzzle \
                 and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"

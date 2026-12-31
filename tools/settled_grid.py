@@ -343,22 +343,6 @@ def bent_lights(line, rows, lights, clued):
     return paths, None
 
 
-def put_right(pid, numbers):
-    """({cell: number}, source_rows.numbers_moved', None), or (None, None, why): `numbers` ({(y, x): number} as the diagram of
-    `pid` prints them) with each that its rows say is printed off its light set where that starts. It is taken only one square
-    off, and beside our own note of the misprint (paper_notes), which names the number to the solver."""
-    import paper_notes
-    import source_rows
-    moved = source_rows.numbers_moved(pid) if numbers else {}
-    if any(at not in numbers or cell in numbers or abs(at[0] - cell[0]) + abs(at[1] - cell[1]) != 1 for cell, at in moved.items()):
-        return None, None, "gate: the diagram does not print a number where the row of its wrong one says, a square off its light"
-    told = set(re.findall(r"\bnumber (\d+)", paper_notes.of(pid) or ""))
-    if lost := sorted(numbers[at] for at in moved.values() if str(numbers[at]) not in told):
-        return None, None, f"held: no note of ours tells the solver of the numbers printed off their lights: {lost}"
-    kept = {cell: n for cell, n in numbers.items() if cell not in moved.values()}
-    return {**kept, **{cell: numbers[at] for cell, at in moved.items()}}, moved, None
-
-
 def unnumbered_clues(line, readers, preamble, loose):
     """Why the grid `line` of a page whose every clue is one of the `loose` lines is not settled, or None: two readers of
     different models each typed its rows, and what the page says of its lights is so of them. The rest of the line's
@@ -378,12 +362,11 @@ def unnumbered_clues(line, readers, preamble, loose):
 
 
 def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, blank=None, story=False, loose=None):
-    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "moved": put_right's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
+    """({"rows", "numbers", "unnumbered", "lone": set of numbers, "bent": bent_lights', "beyond": past_last's, "off": {light: the count its squares want}, "row": its line of RECORD}, None) of a --grids `line` (settled_lines) whose evidence holds, or
     (None, why). `lists`: each reader's {light: (text, count)}; `readers`: the readers' own .grid files, which are no
     evidence for a grid said to be settled by something else; `preamble`: the page's, for what it says of its counts;
     `tails_of`, `unsaid`: by_counts'; `blank`: the areas the page leaves in no light, as its two rows of listener_shape_eye.tsv have them; `story`: every
-    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights, or as that text and a list of words
-    down the columns, which the grid's lights and squares fit (column_words.tried); `loose`: the page's
+    reader typed the clues as one running text, whose cites story_clues.read holds to the grid's lights; `loose`: the page's
     clue lines with no number (`offGrid` items), which may be all it has (unnumbered_clues)."""
     import source_rows
     pid, method, rows = line["id"], line.get("method"), line.get("rows")
@@ -396,9 +379,6 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     numbers = {}
     for n, y, x in line.get("numbers") or ():
         numbers[y, x] = " ".join(sorted((numbers[y, x], n))) if isinstance(numbers.get((y, x)), str) else n
-    numbers, moved, why = put_right(pid, numbers)
-    if why:
-        return None, why
     letters = lettered.by_letter(lettered.print_labels(rows, numbers))
     lists = [clues for clues in lists if clues]
     if not lists and loose and not (letters or story):
@@ -406,7 +386,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
             return None, why
     elif not lists and (not (letters or story) or method == "counts"):     # a lettered page may print its preamble alone (Listener 1321)
         return None, "held: the settled grid has no typed clues to be tried by"
-    unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or () if (y, x) not in moved}
+    unnumbered = {(y, x, way) for y, x, way in line.get("unnumbered") or ()}
     lights = (named_by_letter if letters else lights_named)(rows, numbers, unnumbered, {k for clues in lists for k in clues})
     lone = {at for at, n in numbers.items() if n in (line.get("lone") or ())}
     if len(lone) != len(line.get("lone") or ()) or any(k.split("-")[0] in map(str, line["lone"]) for k in {k for c in lists for k in c} if lone):
@@ -453,7 +433,7 @@ def checked(line, lists, readers=(), preamble="", tails_of=None, unsaid=None, bl
     proof = ", ".join(f"{p.name} {hashlib.sha256(p.read_bytes()).hexdigest()[:16]}" for p in files)
     words = "; ".join(map(str, line["evidence"] if isinstance(line["evidence"], list) else [line["evidence"]]))
     row = [pid, method, f"{score:.4f}", str(line["by"]), proof or "the typed clue lists", words]
-    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "bent": bent, "beyond": beyond, "moved": moved, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
+    return {"rows": rows, "numbers": numbers, "unnumbered": unnumbered, "lone": {numbers[at] for at in lone}, "bent": bent, "beyond": beyond, "off": off, "row": [" ".join(cell.split()) for cell in row]}, None
 
 
 def settled_lines(paths):
