@@ -207,6 +207,7 @@ with contextlib.redirect_stdout(said):
 check("and says so when the deepest fetch is not enough", rc == G.BLIND, said.getvalue())
 
 # Before a push: taken_back(), as tools/push_checks.py asks it (e8eafdf8dab, 2026-12-31).
+os.chdir(f"{tmp}/work")      # the cases above end in the shallow clone
 git("checkout", "-q", "-B", "hand", tip)
 git("rm", "-rq", "--ignore-unmatch", "tools/data")
 rows = "id\tnote\nt-1\tone\n"
@@ -283,8 +284,8 @@ commit("Hold 1 correction row(s) their puzzle files do not show", {"tools/data/h
 commit("Put the row back", {"tools/data/held.json": '{"t-1": 1, "t-3": 3, "t-4": 4}\n'})
 check("before a push, a row put back after the push held it passes", undone() == [], str(undone()))
 git("push", "-q", "-f", "origin", f"{master}:refs/heads/short")
-git("clone", "-q", "--depth=1", "--branch=short", f"file://{tmp}/origin.git", f"{tmp}/shallow")
-os.chdir(f"{tmp}/shallow")
+git("clone", "-q", "--depth=1", "--branch=short", f"file://{tmp}/origin.git", f"{tmp}/edge")
+os.chdir(f"{tmp}/edge")
 commit("Drop two", {"code/a.py": "s0\n"}, drop=["code/new.py"])
 check("a shallow clone's edge is not taken for a commit that added every file", undone() == [], str(undone()))
 os.chdir(f"{tmp}/work")
