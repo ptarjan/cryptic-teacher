@@ -267,6 +267,30 @@ def _parse_direction(entries, notes, direction, damage):
     return lights, pending
 
 
+def _shared_tail(parsed, pending, direction, number, leader, sides):
+    """Whether the tail `number` of `leader`'s answer is a light with a clue and count of its own, and if so cut the
+    leader's length to what is left: "2,31 (3,2,4)" beside "31 ... (4)" is OUT OF and TRUE, one 31, not a second.
+
+    The tail has no "See" entry. Its own count must be the last words of the leader's, and the other list must not
+    hold the number. A tail no list places (`sides`) needs a count of three words or more: of two, the own clue's
+    count matches by chance, and the lost "See" of the other direction is as likely."""
+    side = sides.get(number, direction)
+    other = "down" if side == "across" else "across"
+    own = [lg for lg in parsed[side] if lg[0] == number and lg[2] == "plain"]
+    lead = [lg for lg in parsed[direction] if lg[0] == leader and lg[2] == "linked"]
+    if (len(own) != 1 or len(lead) != 1 or not own[0][1] or any(lg[0] == number for lg in parsed[other])
+            or sum(to == leader for _, _, to in pending[direction]) != 1):
+        return False
+    tok = _tokens((lead[0][3] or {}).get("enumeration"))
+    if len(tok) < (2 if number in sides else 3):
+        return False
+    cut = [k for k in range(1, len(tok)) if sum(tok[k:]) == own[0][1]]
+    if not cut:
+        return False
+    lead[0][1] = sum(tok[:cut[0]])
+    return True
+
+
 def build_spec(puzzle):
     """-> (across, down, notes, damage).
 
@@ -323,6 +347,9 @@ def build_spec(puzzle):
                              f"and {leader}; one light")
                 continue
             placed[number] = leader
+            if number not in slots and _shared_tail(parsed, pending, d, number, leader, sides):
+                notes.append(f"{sides.get(number, d)} {number}: has its own clue and ends {leader}'s answer; one light")
+                continue
             if number not in slots and printed_elsewhere(d, number, leader):
                 notes.append(f"{d} {number}: linked to {leader} but printed under the "
                              f"other direction's list; not synthesised as {d}")

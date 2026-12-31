@@ -41,6 +41,16 @@ across, down, _, damage = light_spec.build_spec({
                {"number": "18,1", "clue": "Kick boy in stockinged feet", "enumeration": "4-4"}],
     "down": [{"number": "1,18", "clue": "Tyranny goes above the knee", "enumeration": "8"}]})
 check("heads naming each other", ([lg[0] for lg in across], [lg[0] for lg in down], damage), ([1, 18], [1], []))
+# A linked tail that has a clue of its own is one light: its count ends the head's (book-9029 "2,31 (3,2,4)").
+puzzle = {"across": [{"number": "1", "clue": "First clue words here", "enumeration": "4"}],
+          "down": [{"number": "2,31", "clue": "Head of the linked pair", "enumeration": "3,2,4"},
+                   {"number": "31", "clue": "A clue of its own here", "enumeration": "4"}]}
+across, down, _, damage = light_spec.build_spec(puzzle)
+check("shared tail", ([lg[0] for lg in across], [(lg[0], lg[1], lg[3]["clue"]) for lg in down], damage),
+      ([1], [(2, 5, "Head of the linked pair"), (31, 4, "A clue of its own here")], []))
+# A count of two words is not enough to tell it from a lost "See" across.
+puzzle["down"][0]["enumeration"] = "5,4"
+check("two words: the other direction's", [lg[0] for lg in light_spec.build_spec(puzzle)[0]], [1, 31])
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)

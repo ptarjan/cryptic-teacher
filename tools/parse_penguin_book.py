@@ -1008,6 +1008,13 @@ def _in_order(num: int, last: int | None, junk: str) -> bool:
     return num == last + 1 or any(not t.isalpha() for t in junk.split())
 
 
+def _opens_between(m: re.Match, last: int) -> bool:
+    """Whether what LEAD_GARBAGE_RE took for marks opens on a clue number of its own, above the last and below the
+    one found: "16 The 18 House?" after 9 is clue 16, its words holding a number."""
+    first = m["junk"].split()[0].rstrip("*")
+    return first.isdigit() and last < int(first) < int(m["num"])
+
+
 def cut_ordered(line: str, last: int | None) -> tuple[list[str], str | None]:
     """(pieces, number) for `line`: cut where a closed count is followed by
     the next clue's number (after any run of marks), so that the number starts
@@ -1045,7 +1052,7 @@ def order_lines(lines: list[str]) -> list[str]:
         # clue's number, never the marks before it.
         linked = (lm := LEADING_NUMBER_RE.match(line)) and re.search(r"[,&]|\band\b", lm.group(1))
         if closed and not linked and (m := LEAD_GARBAGE_RE.match(line)) \
-                and _in_order(int(m["num"]), last, m["junk"]):
+                and _in_order(int(m["num"]), last, m["junk"]) and not _opens_between(m, last):
             line = line[m.start("num"):]
         own = _opening_number(line) if closed else None
         pieces, tail = cut_ordered(line, own if own is not None else last if closed else None)
