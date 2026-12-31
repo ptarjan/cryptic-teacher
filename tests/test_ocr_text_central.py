@@ -48,6 +48,7 @@ CENTRAL = {
 #: (file, enclosing function) -> why a hit there is not an OCR/text fix.
 #: Keep it short: a real text fix moves to clue_text.py instead of landing here.
 ALLOWED = {
+    ("printed_blanks.py", "place"): "comparison key: whether the clue with its blank put back differs from the filed one in anything but dashes and spaces; never written back",
     ("file_typed_pages.py", "marked_by_two"): "comparison key: whether a closer look read the same words, dashes and quotes alike; only its stars are set, into the typed text as it stands",
     ("lettered_pages.py", "signs"): "comparison key: whether two readers typed the signs of a sum alike, a minus of any length; never written back",
     ("mend_run_on_clues.py", "mend_range"): "finds where a clue's own count ends in an OCR run-on by trimming debris after the ')' off a head slice; it only sets the cut offset, the clue text is cleaned by clue_text",
