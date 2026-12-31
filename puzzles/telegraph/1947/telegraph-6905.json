@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "25-down",
+    "was": "STEADY",
+    "now": "SPEEDY",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-down": {
     "answer": "PARADE",
@@ -93,6 +101,11 @@
    "32-across": {
     "answer": "SHOWCASE",
     "sure": 97,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "AROUSE",
+    "sure": 88,
     "flag": false
    }
   }
@@ -1137,10 +1150,9 @@
    },
    "solution": "ATHEIST",
    "annotationWithheld": {
-    "why": "Clue as held: 'He ate this'. 'ate this' is an anagram of the answer and 'He' is all that is left to define it, so no word signals the anagram; a word may be missing and there is no scan to show it.",
+    "why": "The scan reads 'He ate this unbelieving'. 'ate this' is an anagram of ATHEIST and 'unbelieving' defines it, but no word in the printed clue signals the anagram.",
     "clue": "He ate this",
-    "answer": "ATHEIST",
-    "recheck": "the page scan is now shown"
+    "answer": "ATHEIST"
    }
   },
   {
@@ -1199,15 +1211,62 @@
    },
    "length": 6,
    "clue": {
-    "text": "See about 1is",
+    "text": "See about the river rising, how fast it is",
     "enumeration": "6"
    },
-   "solution": "STEADY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'See about 1is'. '1is' is a garbled reading of the print, there is no scan to show what stood there, and the answer cannot be parsed or confirmed without it.",
-    "clue": "See about 1is",
-    "answer": "STEADY",
-    "recheck": "the page scan is now shown"
+   "solution": "SPEEDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how fast it is",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "SPY",
+       "note": "to spy something is to catch sight of it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 20,
+         "note": "rising means going up, so in a down clue what it points at is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the river",
+         "at": 10,
+         "gives": "DEE",
+         "note": "the Dee is a river, found in both Wales and Scotland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to check the flood water and how quickly it is climbing.",
+     "walkthrough": "'See about' reads as 'look into'; split it, since 'about' is telling you to put one piece round another.",
+     "definitionFit": "Something said to be moving very quickly is fast, and 'how fast it is' exclaims at that rapid pace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1315,15 +1374,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "One may it",
+    "text": "One may need an eye-opener to do it",
     "enumeration": "6"
    },
    "solution": "AROUSE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'One may it'. At least one word is missing between 'may' and 'it', there is no scan to supply it, and the answer cannot be parsed or confirmed without it.",
-    "clue": "One may it",
-    "answer": "AROUSE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One may need an eye-opener to do it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One may need an eye-opener to do it",
+       "at": 0,
+       "note": "an eye-opener is a startling fact or a stiff morning drink; here it is whatever gets a sleeper's eyes open"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody requires a surprising revelation before managing a task.",
+     "walkthrough": "'Eye-opener' usually means a surprising revelation; take it literally, as something that makes a sleeper's eyes open.",
+     "definitionFit": "To wake somebody from sleep is to get their eyes open, which may need a strong stimulus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eye-opener"
+    }
    }
   },
   {
@@ -1335,15 +1416,45 @@
    },
    "length": 8,
    "clue": {
-    "text": "There is sensible ground for ing his advice",
+    "text": "There is sensible ground for doubting his advice",
     "enumeration": "8"
    },
    "solution": "WISEACRE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'There is sensible ground for ing his advice'. The start of the word ending '-ing' is missing, and it belongs to the part that defines the answer; there is no scan to supply it. 'sensible' and 'ground' give WISE + ACRE.",
-    "clue": "There is sensible ground for ing his advice",
-    "answer": "WISEACRE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is sensible ground for doubting his advice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sensible",
+       "at": 9,
+       "gives": "WISE",
+       "note": "sensible means showing good judgement"
+      },
+      {
+       "words": "ground",
+       "at": 18,
+       "gives": "ACRE",
+       "note": "an acre is a measure of ground, and acres is used loosely for land"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "We have good reason to mistrust what some adviser tells us.",
+     "walkthrough": "'Sensible ground' reads as 'good reason'; taken literally, it is land with good judgement. The whole clue also describes the man.",
+     "definitionFit": "He is a know-all who only pretends to wisdom, so his advice deserves to be doubted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
