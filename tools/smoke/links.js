@@ -234,6 +234,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
         // stay joined so a word split by <mark>/<strong> is still caught.
         .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001");
       bare = stripTags(bare, " ").replace(/&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
+      // The whole clue quoted, first of all: "other botanical" holds HERB across two words the learner has on screen anyway.
+      const quoted = clue.replace(/[^A-Za-z]/g, "").toUpperCase();
+      if (quoted) bare = bare.split(quoted).join("-");
       for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
       for (const word of clue.toUpperCase().split(/[^A-Z]+/)) {
         if (secrets.some((s) => word !== s && word.includes(s))) bare = bare.split(word).join("-");
@@ -261,6 +264,10 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       spellsOut("<p>to battle driven: riven</p>", ["RIVEN"], "to battle driven") &&
       spellsOut("<p>driven</p>", ["RIVEN"], "to battle") && spellsOut("<p>riven</p>", ["RIVEN"], "all riven"),
       "a clue's own word that holds the answer is no leak where a rung quotes the clue, and the answer itself is");
+    assert(!spellsOut("<p><mark>With other botanical specimens</mark></p>", ["HERB"], "With other botanical specimens") &&
+      spellsOut("<p>With other botanical specimens: herb</p>", ["HERB"], "With other botanical specimens") &&
+      spellsOut("<p>other botanical</p>", ["HERB"], "With other specimens"),
+      "an answer that runs across the clue's own words is no leak where a rung quotes the whole clue, and the answer itself is");
     for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
