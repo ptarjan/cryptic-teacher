@@ -66,7 +66,9 @@ for (const line of lines(path.join(dir, "want"))) {
   new Function("window", fs.readFileSync(path.join(dir, "shims", id + ".js"), "utf8"))(win);
   const got = JSON.stringify(sorted(win.CRYPTIC_PUZZLES[id]));
   n++;
-  if (got !== line && bad++ < 3) {
+  // JavaScript lists whole-number keys first and by value ("2", "3", "10"), Python by their letters: both sides are
+  // spelled by JavaScript before they are called different.
+  if (got !== line && got !== JSON.stringify(sorted(JSON.parse(line))) && bad++ < 3) {
     let i = 0;
     while (got[i] === line[i]) i++;
     console.log(`  FAIL: ${id} unpacks differently at char ${i}:\n    want ${line.slice(i - 60, i + 60)}\n    got  ${got.slice(i - 60, i + 60)}`);
