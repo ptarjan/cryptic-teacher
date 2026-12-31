@@ -81,7 +81,7 @@ SPLIT_LINES = re.compile(rf"\binto\s+{COUNT}\s+{COUNT}-letter\s+words\b", re.IGN
 
 
 #: Lights left with no clue by their length ("including those of two and three letters, which are not clued", Listener 1115).
-UNCLUED_LONG = re.compile(rf"\b(?:those|{LIGHTS})\s+of\s+{COUNT}(?:\s+(?:and|or)\s+{COUNT})?\s+letters,?\s+(?:which\s+)?(?:are\s+)?"
+UNCLUED_LONG = re.compile(rf"\b(?:those|{LIGHTS})\s+of\s+{COUNT}(?:,\s+{COUNT})?(?:,?\s+(?:and|or)\s+{COUNT})?\s+letters,?\s+(?:which\s+)?(?:are\s+)?"
                           r"(?:not\s+clued|un-?clued)\b", re.IGNORECASE)
 
 

@@ -393,6 +393,10 @@ def test_unclued_lights_are_counted_where_the_page_leaves_them_to_be_seen():
     assert loose_misfit(said, lines(5, 5, 7), [5, 5, 7]) and loose_misfit(said, lines(5, 5, 4), [5, 5, 7, 9])
     assert loose_misfit(said, lines(0, 0, 0), [5, 5, 7, 9])
     assert loose_misfit("there will be four blank entries", lines(5), [5, 6, 6, 7, 7]) is None
+    # lengths no light of which is clued, three of them named (Listener 1029)
+    said = "Every light (including those of two, three and seven letters, which are not clued) is a word."
+    assert loose_misfit(said, lines(0, 0), [5, 6, 2, 3, 3, 7]) is None
+    assert loose_misfit(said, lines(0, 0), [5, 6, 4, 3, 3, 7]) and loose_misfit(said, lines(0, 0), [5, 2, 3, 7])
     # one in each section, and a light too long for a section (Listener 4231)
     said = "The grid has two 7x7 sections; in each section one appropriate 7-letter entry is unclued."
     assert loose_misfit(said, lines(5, 5), [5, 5, 7, 7, 14]) is None and loose_misfit(said, lines(5, 5), [5, 5, 7])
