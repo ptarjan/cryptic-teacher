@@ -103,6 +103,10 @@ ROW_CLASH = re.compile(r"\beach row contains exactly one (?:cell|square) where c
                        r"with 180-degree symmetry\b", re.I)
 
 
+#: What a page whose solved grid is another one broken in two (`fault`, Listener 4122) says of the break.
+NEW_PAIRS = re.compile(r"\binitial grid must be constrained to fit the solution grid, producing new pairs of letters in single cells\b", re.I)
+
+
 def way_of(puzzle):
     """How the page says an answer runs from its number: one of WAYS, or None where it says neither."""
     said = puzzle.get("openGrid")
@@ -530,6 +534,9 @@ def plain_faults(puzzle):
             out.append("openGrid either: a list headed Across or Down says which way its answers run")
     elif way in ("plain", "cyclic") and (lost := [k for k, (_, at) in enumerate(lines, 1) if not at]):
         out.append(f"openGrid {way}: lines in neither an Across nor a Down list: {lost[:5]}")
+    if "fault" in puzzle["openGrid"] and not out:
+        return fault_faults(puzzle, not all(one.get("solution") for one in (*entries, *(item for item, _ in lines)))) if way == "either" else [
+            f"openGrid {way}: takes no `fault`"]
     if out:
         return out
     if way == "cyclic":
@@ -840,6 +847,66 @@ def row_clash_faults(puzzle, said_only=False):
         if not reads:
             out.append(f"openGrid edge: {' '.join(words)} {way} do not fill {'/'.join(held[sq] for sq in squares)}, with one letter "
                        "of each clash and the other left for the answer that crosses it")
+    return out
+
+
+def before_fault(puzzle):
+    """{square: its letters, one or two} of the grid the clues are of, on a page whose `fault` parts it in two plates: the solved
+    grid with the plate left of the fault's column a row lower again, and in that column the `pairs`."""
+    fault, held = puzzle["openGrid"]["fault"], {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), e["solution"])}
+    return {**{(x, y + (x < fault["column"])): ch for (x, y), ch in held.items() if x != fault["column"]},
+            **{(fault["column"], y): pair for y, pair in enumerate(fault["pairs"])}}
+
+
+def fault_faults(puzzle, said_only=False):
+    """What is wrong with an `either` page whose grid breaks along one column, the plate left of it a row up (`fault`, Listener 4122).
+    The preamble says so in `words`, and that each square of the column then takes a new pair of letters, which are added. In a
+    solved puzzle those sums are the column's letters; the first letters of the old pairs and one letter more make the last word
+    that the page `spells`; and in the grid before the break every answer reads in one place, the across ones first and each
+    list in the order of its squares, as clues are numbered; they leave no letter out, and lie the same turned half round.
+    So a wrong answer, pair or shift shows: nothing of the grid before the break is taken on trust."""
+    fault, size = puzzle["openGrid"]["fault"], puzzle["dimensions"]
+    if puzzle.get("bars") or not 0 < fault["column"] < size["cols"] - 1 or len(fault["pairs"]) != size["rows"] + 1 or any(
+            len(pair) != 2 for pair in fault["pairs"][1:-1]):
+        return ["openGrid either: `fault` is of a page with no bar: a column inside the grid, and the letters there of each row before the "
+                "break, one row more than the grid has, two letters in all but the first and the last"]
+    if fault["words"] not in " ".join((puzzle.get("preamble") or "").split()) or not NEW_PAIRS.search(fault["words"]):
+        return ["openGrid either: `fault` quotes the preamble's words that the grid is constrained to fit and makes new pairs of letters"]
+    if said_only:
+        return []
+    pairs, column = fault["pairs"], fault["column"]
+    out, size_was = [], (size["cols"], size["rows"] + 1)
+    held = {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), e["solution"])}
+    for y, (right, left) in enumerate(zip(pairs, pairs[1:])):
+        if (summed := chr((ord(right[-1]) + ord(left[0]) - 2 * 64 - 1) % 26 + 65)) != held[column, y]:
+            out.append(f"openGrid either: at the fault row {y + 1} adds {right[-1]} and {left[0]}, {summed}, and the grid has {held[column, y]}")
+    first, word = "".join(pair[0] for pair in pairs if len(pair) == 2), fault["spells"].split()[-1]
+    if first not in {word[:k] + word[k + 1:] for k in range(len(word))}:
+        out.append(f"openGrid either: the first letters of the pairs are {first}, not those of {word} but one")
+    was, laid = before_fault(puzzle), []
+    for k, (item, _) in enumerate(headings(puzzle), 1):
+        found = []
+        for sq in was:
+            for by in ((1, 0), (0, 1)):
+                run, got = [], ""
+                at = sq
+                while at in was and len(got) < len(item["solution"]):
+                    run, got, at = [*run, at], got + was[at], moved(at, by)
+                if got == item["solution"]:
+                    found.append((by[1], run))
+        if len(found) != 1:
+            out.append(f"openGrid either: line {k}: {item['solution']} reads in {len(found)} places of the grid before the break, not one")
+        laid += found[:1]
+    if out:
+        return out
+    if (order := [(down, run[0][::-1]) for down, run in laid]) != sorted(order):
+        k = next(k for k, (a, b) in enumerate(zip(order, order[1:]), 2) if b < a)
+        out.append(f"openGrid either: line {k} starts before the line above it, and the clues are in the normal order")
+    if bare := sorted(set(was) - {sq for _, run in laid for sq in run}):
+        out.append(f"openGrid either: no line runs through {bare[:5]} of the grid before the break")
+    lies_at = {(down, *sorted(run)) for down, run in laid}
+    if lies_at != {(down, *sorted((size_was[0] - 1 - x, size_was[1] - 1 - y) for x, y in run)) for down, run in laid}:
+        out.append("openGrid either: the lines before the break do not lie the same turned half round")
     return out
 
 

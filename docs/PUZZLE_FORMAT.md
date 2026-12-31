@@ -664,6 +664,11 @@ solved puzzle the answers of one name read in their line and share no square (`o
 different letters, both written there (Listener 4019), beside a `fullSquares` grant: `words` is the preamble's for it and `reads` what those
 letters say along the rows. A solved one has one such square a row, the same turned half round, and every row and column is its answers
 end to end, one letter of each clash read across and the other down (`open_grid.row_clash_faults`).
+`"fault": {"words": ..., "column": 7, "pairs": ["L", "TV", ...], "spells": ...}` is an `either` page whose clues are of another grid, a
+row deeper, which breaks along one column (from 0), the part left of it going up a row (Listener 4122). `words` is the preamble's for it,
+`pairs` the letters of that column in each row before the break and `spells` the phrase whose last word is their first letters and one
+letter more. It is written with the solution. The sums of the new pairs are the column's letters, and in the grid before the break every
+answer reads in one place, in the order of the clues, with no letter left over and the same turned half round (`open_grid.fault_faults`).
 `{"way": "sum"}` (Listener 1371) is a pack of cards, a suit a row (`edgeLabels` `left` names them) and a card a square, "10" too: a
 line's `label` cites squares, "2S-D" (column 2, rows S to D) or "S1-5", whose cards add up to the letters of its word (A=1, Z=26). A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
 3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); lines with no

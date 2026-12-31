@@ -1458,6 +1458,36 @@ def test_a_voyage_turns_only_before_a_hidden_mine():
     assert any("come up against each empty square at least twice" in why for why in open_grid.faults(p))
 
 
+BREAK = "the initial grid must be constrained to fit the solution grid, producing new pairs of letters in single cells"
+
+
+def broken(change=None, order=None, **fault):
+    """A grid of four rows by five, whose middle column takes a pair in its middle rows, broken there: the left part a row up."""
+    #   . . A B C      D E FG H I      J K LM N O      P Q R . .
+    rows = ["DE" + "GBC", "JK" + "SHI", "PQ" + "ENO"]     # A+F, G+L, M+R
+    words = order or ["ABC", "DEFGHI", "JKLMNO", "PQR", "BHN", "CIO", "DJP", "EKQ"]
+    p = {"dimensions": {"cols": 5, "rows": 3}, "lightPaths": "line", "looseClues": True, "squareLabels": [[""] * 5 for _ in rows],
+         "preamble": f"This should suggest how {BREAK}.",
+         "openGrid": {"way": "either", "fault": {"words": BREAK, "column": 2, "pairs": ["A", "FG", "LM", "R"], "spells": "SOME FLY", **fault}},
+         "entries": [{**e, "solution": row} for e, row in zip(open_grid.row_entries(["." * 5] * 3), rows)],
+         "offGrid": [{"label": str(k), "clue": {"text": "A clue"}, "solution": word} for k, word in enumerate(words, 1)]}
+    for k, word in (change or {}).items():
+        p["offGrid"][k]["solution"] = word
+    return p
+
+
+def test_a_grid_broken_along_a_column_is_proved_by_the_grid_before_the_break():
+    assert open_grid.faults(broken()) == []
+    assert "DEFGHJ reads in 0 places" in open_grid.faults(broken({1: "DEFGHJ"}))[0]
+    assert "the fault row 2 adds K and L, W, and the grid has S" in " ".join(open_grid.faults(broken(pairs=["A", "FK", "LM", "R"])))
+    assert "first letters of the pairs are FL" in open_grid.faults(broken(spells="SOME FAN"))[0]
+    assert "no line runs through" in open_grid.faults(broken({3: "PQ"}))[0]
+    assert "starts before the line above it" in open_grid.faults(broken(order=["DEFGHI", "ABC", "JKLMNO", "PQR", "BHN", "CIO", "DJP", "EKQ"]))[0]
+    assert "turned half round" in open_grid.faults(broken({4: "BH"}))[0]
+    assert "quotes the preamble's words" in open_grid.faults(broken(words="something else"))[0]
+    assert "one row more than the grid has" in open_grid.faults(broken(pairs=["A", "F", "LM", "R"]))[0]
+
+
 DASHED = ("After the first entry of an answer letter into a cell within the square marked by dashed lines, all subsequent answer letters "
           "must be entered following a chain of knight's moves.")
 

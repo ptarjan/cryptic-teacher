@@ -455,6 +455,39 @@
        "description": "An `edge` page whose clues stand under the row or column their answers begin in: one that does not fit goes on at the start of the next row or column (Listener 4175), with `wraps` from the last to the first too.",
        "const": true
       },
+      "fault": {
+       "description": "An `either` page whose clues are of another grid, a row deeper, that breaks along one column (from 0), the part left of it going up a row (Listener 4122). `words`: the preamble's for it; `pairs`: the letters of that column in each row before the break, one or two; `spells`: the phrase whose last word is the first letters of the pairs and one letter more.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "words",
+        "column",
+        "pairs",
+        "spells"
+       ],
+       "properties": {
+        "words": {
+         "type": "string",
+         "minLength": 1
+        },
+        "column": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "pairs": {
+         "type": "array",
+         "minItems": 2,
+         "items": {
+          "type": "string",
+          "pattern": "^[A-Z]{1,2}$"
+         }
+        },
+        "spells": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
       "rowClash": {
        "description": "An `edge` page each of whose rows has one square where its across and its down answers put different letters, both written there (Listener 4019). `words`: the preamble's for it; `reads`: what the letters in those squares read, along the rows from the top.",
        "type": "object",

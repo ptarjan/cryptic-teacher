@@ -205,7 +205,8 @@ def problems(puzzle):
     for want in {g["count"] for g in grants if "count" in g} if meant else ():
         if want != len(meant):
             out.append(f"{KEY}: {len(meant)} squares listed, the preamble says {want}")
-    if not squares and entries and all(e.get("solution") for e in entries):
+    broken = isinstance(puzzle.get("openGrid"), dict) and "fault" in puzzle["openGrid"]     # its full squares are of the grid before the break
+    if not squares and entries and all(e.get("solution") for e in entries) and not broken:
         out.append(f"{KEY}: [] is for a puzzle not solved yet; list the squares, or, if every answer is sure and none clash, the preamble "
                    f"does not say that squares take several letters: a person takes that grant off preambleGrants")
     if len(listed(puzzle)) != len(squares):
