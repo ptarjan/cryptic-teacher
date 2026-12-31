@@ -943,11 +943,53 @@
     "enumeration": "8"
    },
    "solution": "HOSPITAL",
-   "annotationWithheld": {
-    "why": "The head might become a shop and the tail a tail (8): the halves of HOSPITAL are anagrams of SHOP and TAIL, but every word belongs to that wordplay and no word defines the answer",
-    "clue": "The head might become a shop and the tail a tail",
-    "answer": "HOSPITAL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "The head might become a",
+         "at": 0,
+         "note": "the head is the first half of the answer, and might become says its letters can be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shop",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "and the tail a",
+         "at": 29,
+         "note": "the tail is the second half of the answer, and it too is said to turn into something else by rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tail",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal is cut up, its front end turned into a store while the back stays as it was.",
+     "walkthrough": "'Head' and 'tail' mean the two halves of the answer, not an animal's. The clue has no definition, as this paper sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
