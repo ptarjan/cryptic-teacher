@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "40 entries, 72 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "28-down",
+    "was": "REPAST",
+    "now": "LEVANT",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "2-down": {
     "answer": "SUTLEJ",
@@ -167,6 +175,16 @@
    },
    "36-across": {
     "answer": "CLIQUE",
+    "sure": 98,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "LEVANT",
+    "sure": 98,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "ACETYLENE",
     "sure": 98,
     "flag": false
    }
@@ -1358,16 +1376,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "That this should",
+    "text": "That this should mean to abscond is a disgrace to the Near East",
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "REPAST",
-   "annotationWithheld": {
-    "why": "\"That this should\": the clue is cut short after three words, with the rest missing, and no scan shows it",
-    "clue": "That this should",
-    "answer": "REPAST",
-    "recheck": "the page scan is now shown"
+   "solution": "LEVANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That this should mean to abscond",
+      "at": 0,
+      "meaning": "to abscond is to run away, especially leaving debts unpaid"
+     },
+     {
+      "text": "is a disgrace to the Near East",
+      "at": 33,
+      "meaning": "the Near East is the region of the eastern Mediterranean, which shares its name with the verb for running off"
+     }
+    ],
+    "explanation": {
+     "surface": "The Near East is shamed by a word that means running away.",
+     "walkthrough": "The clue is a remark on a coincidence: the old name for the lands of the eastern Mediterranean is spelt like a verb for bolting without paying.",
+     "definitionFit": "As a verb it means to run away from one's debts, and with a capital it is the eastern Mediterranean lands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disgrace"
+    }
    }
   },
   {
@@ -1727,16 +1762,35 @@
    },
    "length": 9,
    "clue": {
-    "text": "A gas down",
+    "text": "A gas",
     "enumeration": "9",
     "countFrom": "grid"
    },
    "solution": "ACETYLENE",
-   "annotationWithheld": {
-    "why": "\"A gas down\": the stray word 'down' is the heading of the Down clues run into this clue, and no scan shows the clue as printed",
-    "clue": "A gas down",
-    "answer": "ACETYLENE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A gas",
+       "at": 0,
+       "note": "a plain description: a fuel that burns with a very bright, hot flame"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay, and many gases exist, so the length and the crossing letters must decide.",
+     "definitionFit": "It is the fuel burned in welding torches and in old bicycle and car lamps."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
