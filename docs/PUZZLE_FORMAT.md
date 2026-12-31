@@ -215,7 +215,14 @@ number in the alphabet, over as many squares as the number takes. `in` is `roman
 VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each
 solved entry then ends on a `letterValue` step, checked letter by letter against that numbering, with no grant needed; a
 base also needs `digits: true`. The hints name the numbering. A letter given one arbitrary digit is the `lettersAsDigits`
-grant, not this.
+grant, not this. Two codes give a letter another digit in another square, and need `digits: true` too: `in: "place"` adds the letter's number in the
+alphabet and its place in the answer, and the digits of the sum until one is left (Listener 2536, titled "25 Ac., 57 Dn.": GNASH as 87454), and
+`in: "oneToSix"` takes a number from one to six whose name has the letter (Listener 2455: TOWER as 24233). There the letters of
+every answer that meets at a square, over the edges of the folded page too (`edgesMatch`), leave one number that fits, or the file is refused.
+
+A page may put the symbol of a chemical element in each square and say each of the 92 is there (Listener 1635; `tools/element_symbols.py`): the
+fill cuts its answers with slashes ("A/NE/CD/O/TE/S"), and its `fullSquares` are filed once every square holds a symbol, all crossings agree and none
+of the 92 is missing.
 
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
 waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
@@ -593,7 +600,7 @@ on the lines as `label` and say nothing of where they start; a number or letter 
 more between them is a light, and only which clue goes where is left to the solver (`tools/barred_lights.py`). The clues' counts have to be
 the runs' lengths, each list for its own way. A count the paper printed wrong is held to them as its row of `source_rows.PRINTED_COUNT_WRONG`
 reads it ("listener-773/3-offgrid"). Where the preamble has the solver ignore some clues for filling the grid, and does not say which, `"ignored": 1` is its count
-(Listener 4137): a solved list has just so many answers that do not read in the grid. `"overlaps": true` beside `heading` is a page
+(Listener 4137, and 3969's "two answers will be left over"): a solved list has just so many answers that do not read in the grid. `"overlaps": true` beside `heading` is a page
 whose own numbers and counts lay two lines of one list over one square (Listener 3955), refused where they do not.
 `{"way": "strides"}` is a line that goes on along its row or its column by as many squares at a time as its number, each row and
 column a loop (Listener 3800); a page that leaves the way to the solver says `true`, and a complete fill proves it.

@@ -90,7 +90,9 @@ const text = (html) => stripTags(html).replace(/\s+/g, " ");
   const { L } = open("listener-1313");
   [[undefined, "each letter written as its digit"],
     [{ in: "roman" }, "each letter written as its number in the alphabet, in Roman numerals"],
-    [{ in: 3 }, "each letter written as its number in the alphabet, in base 3"]].forEach(([numbers, said]) => {
+    [{ in: 3 }, "each letter written as its number in the alphabet, in base 3"],
+    [{ in: "place" }, "each letter's place in the alphabet and its place in the answer added, then the digits of the sum added until one is left"],
+    [{ in: "oneToSix" }, "each letter written as a number from one to six whose name has that letter in it"]].forEach(([numbers, said]) => {
     L.S.P.lettersAsNumbers = numbers;
     check(L.alterationWords("letterValue") === said, `${JSON.stringify(numbers)} is worded: ${L.alterationWords("letterValue")}`);
   });

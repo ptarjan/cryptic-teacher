@@ -2897,10 +2897,29 @@ def letter_number(letter, system):
     return digits
 
 
+def _by_place(before, after):
+    """`after` is `before` with each letter's place in the alphabet and its place in the answer added, and the digits of the sum
+    added till one is left (Listener 2536, titled "25 Ac., 57 Dn.": GNASH is 87454, its G 7 + 1 and its N 14 + 2)."""
+    return bool(re.fullmatch("[A-Z]+", before)) and after == "".join(str((ord(c) - ord("A") + n) % 9 + 1) for n, c in enumerate(before, 1))
+
+
+def dice_digits(letters):
+    """The numbers from one to six whose names hold every one of `letters`: T and W go in as 2 (Listener 2455)."""
+    return [str(n) for n in range(1, 7) if set(letters) <= set(_UNITS[n])]
+
+
+def _by_dice_names(before, after):
+    return len(before) == len(after) and all(d in dice_digits(c) for c, d in zip(before, after))
+
+
+#: The codes `lettersAsNumbers.in` names that are no writing of a letter's number in the alphabet.
+NUMBER_CODES = {"place": _by_place, "oneToSix": _by_dice_names}
+
+
 def _as_numbers(system):
     """The `letterValue` op of a puzzle whose `lettersAsNumbers` writes numbers in `system`."""
-    return lambda before, after: bool(re.fullmatch("[A-Z]+", before)) \
-        and after == "".join(letter_number(c, system) for c in before)
+    return NUMBER_CODES.get(system) or (lambda before, after: bool(re.fullmatch("[A-Z]+", before))
+                                        and after == "".join(letter_number(c, system) for c in before))
 
 
 #: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`,
@@ -3366,7 +3385,7 @@ def check_figures_as_letters(puzzle, flags):
 
 def check_letters_as_numbers(puzzle, flags):
     """`lettersAsNumbers`: every letter of every answer is entered as its number in the alphabet, in Roman numerals
-    or to a base. Its `words` stand in the preamble, and each solved entry ends on a `letterValue` step."""
+    or to a base, or by one of NUMBER_CODES. Its `words` stand in the preamble, and each solved entry ends on a `letterValue` step."""
     if "lettersAsNumbers" not in puzzle:
         return
     pid = puzzle.get("id")
@@ -3374,12 +3393,29 @@ def check_letters_as_numbers(puzzle, flags):
     if " ".join(numbers["words"].split()) not in " ".join((puzzle.get("preamble") or "").split()):
         flags.append(("SHAPE", pid, "lettersAsNumbers: its `words` are not in the preamble"))
     if numbers["in"] != "roman" and puzzle.get("digits") is not True:
-        flags.append(("SHAPE", pid, "lettersAsNumbers in a base: the squares hold digits, so file digits: true"))
+        flags.append(("SHAPE", pid, "lettersAsNumbers in digits: the squares hold digits, so file digits: true"))
     for e in puzzle.get("entries") or []:
         steps = (e.get("alteration") or {}).get("steps") or [{}]
         if e.get("solution") and steps[-1].get("op") != "letterValue":
             flags.append(("ALTERED", pid, (f"{e.get('number')}-{e.get('direction')}: lettersAsNumbers, but its answer "
                                            "is not entered by a `letterValue` step")))
+    if numbers["in"] == "oneToSix":
+        flags.extend(("ALTERED", pid, why) for why in dice_faults(puzzle))
+
+
+def dice_faults(puzzle):
+    """The squares of a solved puzzle in the `oneToSix` code that its letters leave open: every letter met there, by each light
+    through it and through the squares the folded page has alike, is in the name of one number only."""
+    met, alike = defaultdict(set), cube.alike(puzzle)
+    for e in puzzle.get("entries") or []:
+        word = (e.get("alteration") or {}).get("from")
+        if not word or len(word) != e["length"]:
+            return []
+        for (x, y), letter in zip(groups.cells(e), word):
+            for at in {(y, x), *alike.get((y, x), ())}:
+                met[at].add(letter)
+    return [f"row {y + 1}, column {x + 1}: {' and '.join(sorted(letters))} could go in as {' or '.join(fit) or 'no number'}"
+            for (y, x), letters in sorted(met.items()) if len(fit := dice_digits(letters)) != 1]
 
 
 def check_asymmetric(puzzle, flags):

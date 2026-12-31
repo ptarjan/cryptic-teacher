@@ -1399,12 +1399,12 @@
    "const": true
   },
   "lettersAsNumbers": {
-   "description": "Every letter of every answer is entered as its number in the alphabet, over as many squares as that takes: `in` is roman (Listener 1833: Z is XXVI) or the base (Listener 2404, base 3: Z is 222), `words` the preamble's own words for it (puzzle_integrity.check_letters_as_numbers).",
+   "description": "Every letter of every answer is entered as its number in the alphabet, over as many squares as that takes: `in` is roman (Listener 1833: Z is XXVI) or the base (Listener 2404, base 3: Z is 222), or place (Listener 2536: that number and the letter's place in its answer, added down to one digit) or oneToSix (Listener 2455: a number from one to six whose name has the letter, where the letters met at a square leave one), `words` the preamble's own words for it (puzzle_integrity.check_letters_as_numbers).",
    "type": "object",
    "required": ["in", "words"],
    "additionalProperties": false,
    "properties": {
-    "in": {"enum": ["roman", 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+    "in": {"enum": ["roman", "place", "oneToSix", 2, 3, 4, 5, 6, 7, 8, 9, 10]},
     "words": {"type": "string", "minLength": 1}
    }
   },

@@ -236,6 +236,8 @@ import { esc, escClue, hasDigits, hasFlats, hasClashNumbers, hasSharedSigns, has
     const numbers = S.P && S.P.lettersAsNumbers;
     if (hasClashNumbers()) return "some squares take a number or a shape, as the preamble says, by the answers that cross there";
     if (!numbers) return "each letter written as its digit";
+    if (numbers.in === "place") return "each letter's place in the alphabet and its place in the answer added, then the digits of the sum added until one is left";
+    if (numbers.in === "oneToSix") return "each letter written as a number from one to six whose name has that letter in it";
     return `each letter written as its number in the alphabet, in ${numbers.in === "roman" ? "Roman numerals" : `base ${numbers.in}`}`;
   }
 

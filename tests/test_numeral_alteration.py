@@ -147,6 +147,12 @@ same("a wrong numeral is refused", numbered("roman", [("GARNET", "VIIIXVIIIXIVVX
 same("a word entered in letters is refused", numbered("roman", [(None, "XIX")]), ["ALTERED"])
 same("the other numbering is refused", numbered(3, [("BANG", "IIIXIVVII")]), ["ALTERED"])
 same("words the preamble does not print are refused", numbered("roman", [("A", "I")], words="as Greek"), ["SHAPE"])
+same("a letter's number and its place, added down to one digit", numbered("place", [("GNASH", "87454"), ("GO", "88")]), [])
+same("the same letter's digit at another place is refused", numbered("place", [("GNASH", "87455")]), ["ALTERED"])
+same("a number whose name has the letter", numbered("oneToSix", [("WHV", "235"), ("UVX", "456")]), [])
+same("a letter two numbers have, and nothing else to tell them", numbered("oneToSix", [("WE", "21")]), ["ALTERED"])
+same("a number whose name has not the letter", numbered("oneToSix", [("WH", "26")]), ["ALTERED"])
+same("either code needs the digits waiver", numbered("place", [("GO", "88")], digits=False), ["ALTERED", "SHAPE"])
 same("a base needs the digits waiver", numbered(3, [("A", "1")], digits=False), ["ALTERED", "SHAPE"])
 same("no attribute, no Roman spelling", altered([("GAG", "VIIIVII")], "letterValue", AS_DIGITS), ["1-across"])
 roman = {"lettersAsNumbers": {"in": "roman", "words": "w"}}

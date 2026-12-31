@@ -67,8 +67,10 @@ OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
            "overlaps": ("heading",)}
 #: `overlaps`: the page's own numbers and counts lay two lines of one list over one square (forced_overlap).
-#: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137).
-IGNORED = re.compile(rf"\b{COUNT} of the (?:remaining |other )?clues (?:must|should|is to|are to) be ignored for the purposes? of filling\b", re.I)
+#: What an `ignored` page says of the clues whose answers are not in the grid, which the solver is to find (Listener 4137; 3969:
+#: "After filling the grid, two answers will be left over").
+IGNORED = re.compile(rf"\b{COUNT} (?:of the (?:remaining |other )?clues (?:must|should|is to|are to) be ignored for the purposes? of filling"
+                     r"|answers (?:will be|are) left over)\b", re.I)
 #: Morse code, the letters alone.
 MORSE = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
     ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..").split(), strict=True))
