@@ -52,12 +52,13 @@ def rekey(pairs):
     import puzzle_paths
     # Every other per-puzzle table: a row left on the folded id names no file.
     for old, new in pairs.items():
-        answers = {k for k in puzzle_rows.load_table("source_answer_wrong", root) if puzzle_rows.key_id(k) == old}
+        moving = {name: {k for k in puzzle_rows.load_table(name, root) if puzzle_rows.key_id(k) == old} for name in COPYS_OWN}
         puzzle_rows.retire(old, new, root)
-        if answers:
-            held = json.loads(puzzle_paths.find(new).read_text(encoding="utf-8"))
-            rows = puzzle_rows.load_table("source_answer_wrong", root)
-            puzzle_rows.update_table("source_answer_wrong", rows, true_answers(rows, {new + k[len(old):] for k in answers}, held), root)
+        for name, keys in moving.items():
+            if keys:
+                held = json.loads(puzzle_paths.find(new).read_text(encoding="utf-8"))
+                rows = puzzle_rows.load_table(name, root)
+                puzzle_rows.update_table(name, rows, COPYS_OWN[name](rows, {new + k[len(old):] for k in keys}, held), root)
     ninas = root / "tools" / "data" / "ninas.json"
     held = ninas.read_text(encoding="utf-8")
     if (text := sub(held)) != held:
@@ -123,3 +124,17 @@ def true_answers(rows, moved, held):
     `held` stores: the row corrected the folded copy's own key."""
     stored = {f"{e['number']}-{e['direction']}": e.get("solution") for e in held["entries"]}
     return {k: row for k, row in rows.items() if k not in moved or stored.get(k.split("/", 1)[1]) == row[1]}
+
+
+def true_counts(rows, moved, held):
+    """The printed_count_wrong `rows` less the `moved` keys whose misprinted count is not the one the original
+    `held` prints: the misprint was the folded copy's own."""
+    from groups import entry_id, off_grid
+    printed = {entry_id(e): e["clue"].get("enumeration") for e in held["entries"]}
+    printed.update({eid: line["clue"].get("enumeration") for eid, line in off_grid(held)})
+    return {k: row for k, row in rows.items()
+            if k not in moved or (eid := k.split("/", 1)[1]) in printed and printed[eid] == row[0]}
+
+
+#: Tables whose rows describe one paper's own page: a folded copy's row follows it only where the original's file says the same.
+COPYS_OWN = {"source_answer_wrong": true_answers, "printed_count_wrong": true_counts}

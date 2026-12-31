@@ -88,6 +88,7 @@ run((
 # Does a folded id's source_clue_wrong row landing on its original's row for the
 # same light give way when both say the same words, clash when they do not (and
 # write nothing), and move only where the original shows its printed clue?
+import reprint_rows
 import sharded_table
 why = "Scan reads: A fine clue ? here, the page prints it so"
 texts = lambda pid: {"1-across": "A fine clue ? here"}
@@ -112,6 +113,13 @@ run((
                            {"t-1/1-across", "t-1/2-across"},
                            {"entries": [{"number": 1, "direction": "across", "solution": "RATED"},
                                         {"number": 2, "direction": "across", "solution": "CUT"}]})),
+     ["t-1/1-across", "t-2/2-across"]),
+    ("a moved misprinted count the original prints too is kept, one it prints right is dropped, an unmoved one left",
+     sorted(reprint_rows.true_counts({"t-1/1-across": ["9", "6", why], "t-1/2-across": ["9", "6", why], "t-1/3-across": [None, "6", why],
+                                      "t-2/2-across": ["9", "6", why]},
+                                     {"t-1/1-across", "t-1/2-across", "t-1/3-across"},
+                                     {"entries": [{"number": 1, "direction": "across", "clue": {"text": "A", "enumeration": "9"}},
+                                                  {"number": 2, "direction": "across", "clue": {"text": "B", "enumeration": "6"}}]})),
      ["t-1/1-across", "t-2/2-across"]),
 ))
 held_load = sharded_table.load
