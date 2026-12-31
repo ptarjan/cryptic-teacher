@@ -399,11 +399,33 @@
     "enumeration": "4"
    },
    "solution": "ETCH",
-   "annotationWithheld": {
-    "why": "An ingredient of ketchup (4): ETCH is hidden in 'ketchup', signalled by 'An ingredient of', and that uses every word, so nothing in the clue defines ETCH",
-    "clue": "An ingredient of ketchup",
-    "answer": "ETCH",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "An ingredient of",
+       "at": 0,
+       "note": "an ingredient is one part of the whole, so only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ketchup",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is something that goes into the recipe for tomato sauce.",
+     "walkthrough": "A tomato or some vinegar seems to be wanted, but the ingredients here are letters. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ingredient"
+    }
    }
   },
   {
@@ -732,11 +754,40 @@
     "enumeration": "3"
    },
    "solution": "ILL",
-   "annotationWithheld": {
-    "why": "Soldiers often enter a bet about this (3): the wordplay is BILLET (soldiers often enter) with BET about the answer, but it uses every word except 'this', so no word of the clue defines ILL",
-    "clue": "Soldiers often enter a bet about this",
-    "answer": "ILL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "about this",
+       "at": 27,
+       "note": "one piece goes round the answer to make a longer word, so taking that piece away leaves the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Soldiers often enter",
+       "at": 0,
+       "gives": "BILLET",
+       "note": "the lodging where troops are quartered"
+      },
+      {
+       "words": "a bet",
+       "at": 21,
+       "gives": "BET",
+       "note": "the wager, its three letters used as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops like to have a wager on the matter.",
+     "walkthrough": "'Enter a bet' reads as one action; cut it after 'enter', and the first part describes where troops lodge. 'This' stands for the answer, which no word defines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
