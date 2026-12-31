@@ -495,11 +495,48 @@
     "countFrom": "grid"
    },
    "solution": "BRIMSTONE",
-   "annotationWithheld": {
-    "why": "Most mixed in brine: the wordplay is complete (an anagram of 'Most' inside 'brine' gives BRIMSTONE), but it uses every word and no word of the clue defines the answer",
-    "clue": "Most mixed in brine",
-    "answer": "BRIMSTONE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "one set of letters is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brine",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 5,
+         "note": "mixed things are stirred out of their order, so these letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Most",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The greater part of something has been stirred into salty water.",
+     "walkthrough": "The clue is wordplay alone: nothing in it says that the answer is an old name for sulphur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Most"
+    }
    }
   },
   {
@@ -1115,16 +1152,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Try a number in an Indian coin for a feeler 122 \"Mad Anna",
+    "text": "Try a number in an Indian coin for a feeler",
     "enumeration": "7",
     "countFrom": "grid"
    },
    "solution": "ANTENNA",
-   "annotationWithheld": {
-    "why": "Try a number in an Indian coin for a feeler 122 \"Mad Anna: the stray words '122 \"Mad Anna' ran in from the clue to 22 across, and there is no scan to read the clue from (TEN in ANNA, a feeler, gives ANTENNA)",
-    "clue": "Try a number in an Indian coin for a feeler 122 \"Mad Anna",
-    "answer": "ANTENNA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feeler",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Try",
+       "at": 0,
+       "note": "an instruction to the solver to test how one piece fits with another"
+      },
+      {
+       "text": "in",
+       "at": 13,
+       "note": "one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Indian coin",
+       "at": 16,
+       "gives": "ANNA",
+       "note": "an anna was a coin of British India, a sixteenth of a rupee"
+      },
+      {
+       "words": "a number",
+       "at": 4,
+       "gives": "TEN",
+       "note": "ten is a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is testing a numeral on foreign money, as a way of sounding things out.",
+     "walkthrough": "'Feeler' might be a tentative proposal; here it belongs to an insect.",
+     "definitionFit": "An insect feels its way with one of these long, thin sense organs on its head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feeler"
+    }
    }
   },
   {
