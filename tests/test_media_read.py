@@ -24,6 +24,9 @@ TMP = Path(tempfile.mkdtemp())
 # This process by its names, the ones it starts by the environment.
 os.environ["CT_DOWNLOADS"] = str(TMP / "media")
 os.environ["CT_MEDIA_COPIES"] = str(TMP / "local" / "copies")
+# This machine's own config is left out: no desktop copy and no kept copies until a check asks.
+os.environ["CT_DESKTOP_MEDIA_COPY"] = ""
+os.environ["CT_MEDIA_COPIES_GB"] = "0"
 downloads.ROOT = downloads.MEDIA_ROOT = TMP / "media"
 downloads.GALE_CROSSWORDS = TMP / "Gale crosswords"
 downloads.COPIES = TMP / "local" / "copies"
@@ -169,5 +172,109 @@ waiter.wait()
 out = subprocess.run([sys.executable, str(REPO / "tools" / "downloads.py"), "local", str(outside)],
                      capture_output=True, text=True)
 check("`downloads.py local FILE` prints a path", out.stdout.strip() == str(outside) and out.returncode == 0)
+
+# ---- the desktop's copy is asked before the media disk
+import saved_scans
+
+downloads.clear_copies()
+downloads.TROVE = downloads.ROOT / "trove"
+asks = []
+
+
+def desktop(answer):
+    def fetch(names, seconds=None):
+        asks.append(list(names))
+        if isinstance(answer, OSError):
+            raise answer
+        return {n: answer for n in names if answer is not None}
+    saved_scans.from_desktop = fetch
+    downloads._DESKTOP.update(failed=None, lacks=set())
+    del asks[:], slept[:]
+
+
+real_fetch = saved_scans.from_desktop
+desktop(b"P" * 100)
+page = put("pages/unconfigured.pdf", b"M" * 100)
+check("no desktop copy named: the media disk is read", downloads.read_bytes(page) == b"M" * 100 and not asks)
+os.environ["CT_DESKTOP_MEDIA_COPY"] = "box:/copy"
+page = put("pages/here.pdf", b"M" * 100)
+check("a page of the right size comes from the desktop, not the media disk",
+      downloads.read_bytes(page) == b"P" * 100 and asks == [["media/pages/here.pdf"]] and not slept)
+check("and carries the media file's mtime", copy_of(page).stat().st_mtime_ns == page.stat().st_mtime_ns)
+desktop(b"P" * 99)
+page = put("pages/other.pdf", b"M" * 100)
+check("a desktop file of another size is not taken", downloads.read_bytes(page) == b"M" * 100 and len(asks) == 1)
+desktop(b"P" * 100)
+check("only write-once files are asked for",
+      downloads.read_bytes(put("pages/ledger.jsonl", b"M" * 100)) == b"M" * 100 and not asks)
+desktop(OSError("asleep"))
+one, two = put("pages/one.jpg", b"1" * 100), put("pages/two.jpg", b"2" * 100)
+check("a desktop that fails is asked once and the media disk read",
+      downloads.read_bytes(one) == b"1" * 100 and downloads.read_bytes(two) == b"2" * 100 and len(asks) == 1)
+del slept[:]
+downloads.read_bytes(one)
+check("and what was read is kept", not slept)
+
+# ---- kept copies (media_copies_gb)
+os.environ["CT_MEDIA_COPIES_GB"] = "1"
+downloads.clear_copies()
+desktop(b"P" * 100)
+texts = [put(f"trove/{n}/{name}", b"M" * 100) for n in (11, 12) for name in ("meta.json", "ocr.txt")]
+downloads.prefetch(texts)
+check("prefetch asks for many files at once", len(asks) == 1 and len(asks[0]) == 4)
+check("and they are read off the copies", all(downloads.read_bytes(t) == b"P" * 100 for t in texts) and len(asks) == 1)
+desktop(None)
+scan = put("pages/old.pdf", b"%PDF " + b"M" * 100 + b" %%EOF\n")
+fresh = put("pages/fresh.jpg", b"F" * 100)
+half = put("pages/half.pdf", b"%PDF half")
+for path in (scan, half):
+    os.utime(path, (time.time() - 3600,) * 2)
+for path in (scan, fresh, half):
+    downloads.read_bytes(path)
+os.utime(copy_of(scan), ns=(int((time.time() - 2 * downloads.COPY_UNUSED) * 1e9), copy_of(scan).stat().st_mtime_ns))
+downloads.COPIES.with_name(downloads.COPIES.name + ".size").unlink()    # the next copy walks the folder
+downloads.read_bytes(put("pages/next.jpg", b"n"))
+check("a kept copy is not deleted for age", copy_of(scan).exists())
+for path in (scan, fresh, half):
+    path.unlink()
+check("a settled page is read with nothing asked of the media disk", downloads.read_bytes(scan).startswith(b"%PDF"))
+for path in (fresh, half):
+    try:
+        downloads.read_bytes(path)
+        check(f"{path.name} is not settled: the disk is asked", False)
+    except FileNotFoundError:
+        check(f"{path.name} is not settled: the disk is asked", True)
+held = downloads._held_bytes()
+check("the running count is what the copies hold",
+      held == sum(p.stat().st_size for p in downloads.COPIES.rglob("*") if p.is_file()))
+saved_scans.from_desktop = real_fetch
+os.environ["CT_DESKTOP_MEDIA_COPY"] = ""
+os.environ["CT_MEDIA_COPIES_GB"] = "0"
+
+# ---- the memo of the disk being there, as on a CIFS mount
+downloads.clear_copies()
+del os.environ["CT_DOWNLOADS"]
+real_mount, real_silent, real_listdir = downloads._share_mount, downloads._share_server_silent, os.listdir
+downloads._share_mount = lambda: ["rw"]
+downloads._share_server_silent = lambda: False
+listed = []
+os.listdir = lambda *a: listed.append(a) or real_listdir(*a)
+marker = downloads.ROOT / ".on-media-disk"
+check("a missing disk is missing", downloads.disk_missing() is True)
+marker.write_bytes(b"")
+check("and that was not remembered", downloads.disk_missing() is False)
+del listed[:]
+check("a disk seen there is not listed again", downloads.disk_missing() is False and not listed)
+marker.unlink()
+downloads._SHARE_PROBE.clear()
+check("the share probe takes the same memo", downloads.share_unreachable() is False and not listed)
+downloads._share_mount = lambda: None
+check("an unmounted folder is never called there", downloads.disk_missing() is True)
+downloads._share_mount = lambda: ["rw"]
+check("a fresh ask looks", downloads.disk_missing_now() is True and listed)
+check("and its bad news ends the memo", downloads.disk_missing() is True)
+os.listdir, downloads._share_mount, downloads._share_server_silent = real_listdir, real_mount, real_silent
+downloads._SHARE_PROBE.clear()
+os.environ["CT_DOWNLOADS"] = str(TMP / "media")
 
 sys.exit(1 if fails else 0)

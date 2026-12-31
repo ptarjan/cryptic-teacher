@@ -122,7 +122,7 @@ def media_outage(reason):
         return False
     if re.search(r"PermissionError|Permission denied|Operation not permitted", reason):
         return True
-    return bool(re.search(r"FileNotFoundError|No such file", reason) and downloads.disk_missing())
+    return bool(re.search(r"FileNotFoundError|No such file", reason) and downloads.disk_missing_now())
 
 
 # Entry fields that are the puzzle and not our work on it, after the entry's id.

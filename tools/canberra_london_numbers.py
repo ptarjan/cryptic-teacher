@@ -165,6 +165,7 @@ def articles(cache=CACHE, last=LAST_REPRINT, memo=None, counts=MIN_COUNTS):
     todo = [a for a in new if a not in quick and a not in later]
     print(f"articles: {len(ids)} cached, {len(ids) - len(new)} remembered, {len(new) - len(todo)} ruled out by the index, "
           f"reading {len(todo)}", file=sys.stderr, flush=True)
+    downloads.prefetch(root / aid / name for aid in todo for name in ("meta.json", "ocr.txt"))
     for aid, got in zip(todo, _pool_map(lambda a: _article(root, a), todo)):
         if got is not None:
             seen[aid] = got or None

@@ -25,6 +25,7 @@ from _check import indented as check, fails
 
 
 real_silent, downloads._share_server_silent = downloads._share_server_silent, lambda: None   # no server asked
+downloads._share_mount = lambda: None   # on no share: no memo of the disk seen there stands in for the stat
 pid = "azed-9998"
 puzzle = {"id": pid, "source": {"retrievedFrom": "newspaper", "acquiredBy": edition_commit.TOOL}}
 out = AC.TOOLS / f"_scan_{pid}.png"

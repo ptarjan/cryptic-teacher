@@ -21,6 +21,7 @@ import os
 import re
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 import threading
@@ -116,10 +117,13 @@ def media_down(e):
     it is. A missing file (ENOENT) or a refusal (REFUSED_ERRNOS) under the media root counts
     too while disk_missing(): nothing may conclude "the file is not there" from a disk that is
     not."""
-    return _on_media_errno(e, lambda code: _outage_errno(code) or (
+    found = _on_media_errno(e, lambda code: _outage_errno(code) or (
         # A file "absent" from a disk that is not there (the mount point left empty
         # when Media dropped off, 12-05) is the outage, not a verdict on the file.
-        (code == errno.ENOENT or code in REFUSED_ERRNOS) and disk_missing())) is not None
+        (code == errno.ENOENT or code in REFUSED_ERRNOS) and disk_missing_now())) is not None
+    if found:
+        _forget_there()
+    return found
 
 
 def media_failure(e):
@@ -180,6 +184,48 @@ def lists_marker(root):
         return False
 
 
+#: Seconds one sight of the disk on its share stands for every process of this machine (_seen_there).
+THERE_SECONDS = 600
+
+
+def _there_memo():
+    """The file beside the copies saying when ROOT was last seen there; None where no memo is
+    kept: off a CIFS mount (an unmounted folder is never called "there"), and under CT_DOWNLOADS."""
+    if os.environ.get("CT_DOWNLOADS") or _share_mount() is None:
+        return None
+    return COPIES.with_name("media-there")
+
+
+def _seen_there():
+    """Whether a process saw ROOT there within THERE_SECONDS, on a share still mounted."""
+    memo = _there_memo()
+    try:
+        return memo is not None and 0 <= time.time() - memo.stat().st_mtime < THERE_SECONDS and memo.read_text() == str(ROOT)
+    except OSError:
+        return False
+
+
+def _saw_there():
+    """Remember that ROOT was just seen there. Only that: "not there" is never remembered."""
+    if (memo := _there_memo()) is not None:
+        tmp = memo.with_name(f".{memo.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        with contextlib.suppress(OSError):
+            memo.parent.mkdir(parents=True, exist_ok=True)
+            tmp.write_text(str(ROOT))
+            os.replace(tmp, memo)
+
+
+def _forget_there():
+    with contextlib.suppress(OSError):
+        COPIES.with_name("media-there").unlink()
+
+
+def disk_missing_now():
+    """disk_missing(), asked of the share and not of the memo: for a write, or a verdict on a file."""
+    _forget_there()
+    return disk_missing()
+
+
 def disk_missing():
     """Whether the media disk is not there: ROOT lists no `.on-media-disk` (Media unmounted, or a
     box with no media disk at all, where the path is an empty folder Docker made or absent).
@@ -187,14 +233,21 @@ def disk_missing():
     written there either (and a refusal off a share surfaces at the read or write itself); one too
     busy to list (EAGAIN) is there. CT_DOWNLOADS on a local disk (a test's own root) is never
     missing; on a network mount it is the desktop's way to the same disk (274 units failed on "no such
-    file" when it dropped off, 12-09)."""
+    file" when it dropped off, 12-09).
+
+    A "there" from a CIFS mount stands THERE_SECONDS for every process (_seen_there): the listing
+    is not asked of the share at each start. A write or a verdict on a file asks disk_missing_now()."""
     if os.environ.get("CT_DOWNLOADS") and not _share_mount():
+        return False
+    if _seen_there():
         return False
     try:
         if not lists_marker(ROOT):
+            _forget_there()
             return True
     except OSError as e:
         if e.errno in STALE_ERRNOS:
+            _forget_there()
             return True     # the mount is there and what it showed is gone: the disk is away
         if e.errno in MEDIA_DOWN_ERRNOS or e.errno in dir_cache.TRANSIENT:
             return False
@@ -204,7 +257,9 @@ def disk_missing():
     try:
         os.statvfs(ROOT)
     except OSError as e:
+        _forget_there()
         return _outage_errno(e.errno) or e.errno == errno.ENOENT
+    _saw_there()
     return False
 
 
@@ -258,12 +313,17 @@ def share_unreachable():
         return False
     if not _SHARE_PROBE:
         if _share_server_silent():
+            _forget_there()
             _SHARE_PROBE.append(True)
             return True
+        if _seen_there():
+            _SHARE_PROBE.append(False)
+            return False
         try:    # a stale root: the marker under it reads "absent", not "down" (12-14)
             os.stat(ROOT)
         except OSError as e:
             if _outage_errno(e.errno):
+                _forget_there()
                 _SHARE_PROBE.append(True)
                 return True
         try:
@@ -281,7 +341,7 @@ def require_disk(path=None):
     off a stray folder fills nothing. The guard's purpose stands: a missing disk must never
     fill the boot disk, so no folder under it is created (os.mkdir below) and a writer
     writing into one that already exists calls this first."""
-    if (path is None or on_media(path)) and disk_missing():
+    if (path is None or on_media(path)) and disk_missing_now():
         raise MediaMissing(ROOT if path is None else path)
 
 
@@ -338,7 +398,10 @@ def _refreshed(src, dst):
 # may open it, and a write never waits here.
 
 #: The copies, each at its file's full path under this folder. The reading lock stands beside it.
-COPIES = Path(os.environ.get("CT_MEDIA_COPIES") or Path.home() / ".cache" / "cryptic-teacher" / "media-copies")
+#: A machine that keeps them (local_config media_copies_gb) has its own folder, which a process of
+#: an older tree, pruning by COPIES_CAP and COPY_UNUSED, does not touch.
+COPIES = Path(os.environ.get("CT_MEDIA_COPIES") or Path.home() / ".cache" / "cryptic-teacher" /
+              ("media-kept" if local_config.get("media_copies_gb") else "media-copies"))
 #: Bytes a second read off the media disk, at most.
 READ_RATE = 2_000_000
 #: A file counts as at least this many bytes, so many small ones are paced by their number (20 a second).
@@ -353,6 +416,19 @@ COPY_UNUSED = 12 * 3600
 COPY_IN_USE = 15 * 60
 #: No copy is made that would leave the machine's disk (footprint.free_bytes) less free than this.
 COPY_FLOOR = 30 * 10 ** 9
+#: Page files. With a Trove article's text they are written once on the media disk (_write_once).
+PAGE_SUFFIXES = (".pdf", ".jp2", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".gif", ".webp")
+#: A write-once file copied this long after its last write is whole, and its copy is never asked of the disk again.
+SETTLED = 600
+#: The mode of such a copy.
+SETTLED_MODE = 0o444
+#: Seconds the desktop's copy has to send what one ask wants, and how long it is not asked again after a failure.
+DESKTOP_SECONDS = 30
+DESKTOP_RETRY = 600
+#: Files asked of the desktop's copy in one go.
+DESKTOP_BATCH = 500
+#: This process's memory of the desktop's copy: when it last failed, and the names it did not have.
+_DESKTOP = {"failed": None, "lacks": set()}
 
 
 @contextlib.contextmanager
@@ -404,14 +480,13 @@ def paced_bytes(src):
     return b"".join(_paced_chunks(src)) if on_media(src) else Path(src).read_bytes()
 
 
-def _copy(src, dst, mtime_ns):
-    """Write `dst` whole from `src`, stamped `mtime_ns` (the source's, taken before the read, so a
-    file written meanwhile is read again)."""
+def _put(dst, chunks, mtime_ns):
+    """Write `dst` whole from `chunks`, stamped `mtime_ns`."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(f".{dst.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     try:
         with open(tmp, "wb") as out:
-            for chunk in _paced_chunks(src) if on_media(src) else [Path(src).read_bytes()]:
+            for chunk in chunks:
                 out.write(chunk)
         os.utime(tmp, ns=(time.time_ns(), mtime_ns))
         os.replace(tmp, dst)
@@ -419,12 +494,94 @@ def _copy(src, dst, mtime_ns):
         tmp.unlink(missing_ok=True)
 
 
+def _copy(src, dst, mtime_ns):
+    """Write `dst` whole from `src`, stamped `mtime_ns` (the source's, taken before the read, so a
+    file written meanwhile is read again)."""
+    _put(dst, _paced_chunks(src) if on_media(src) else [Path(src).read_bytes()], mtime_ns)
+
+
+def _write_once(src):
+    """Whether the media file `src` is one written once: a page image, or a Trove article's text."""
+    path = Path(os.path.abspath(src))
+    return path.suffix.lower() in PAGE_SUFFIXES or (
+        path.name in ("meta.json", "ocr.txt") and path.parent.name.isdigit()
+        and path.parent.parent == Path(os.path.abspath(TROVE)))
+
+
+def _from_desktop(wanted):
+    """The dst of each (src, dst, src's stat) of `wanted` served by the desktop's copy of the media
+    disk (local_config desktop_media_copy) instead of the disk: a file of src's size there, written to
+    dst with src's mtime. A desktop that fails is not asked again for DESKTOP_RETRY seconds."""
+    failed = _DESKTOP["failed"]
+    if not local_config.get("desktop_media_copy") or failed is not None and time.monotonic() - failed < DESKTOP_RETRY:
+        return set()
+    media, asked, got = Path(os.path.abspath(ROOT.parent)), {}, set()
+    for src, dst, want in wanted:
+        path = Path(os.path.abspath(src))
+        if path.is_relative_to(media) and (name := path.relative_to(media).as_posix()) not in _DESKTOP["lacks"]:
+            asked[name] = dst, want
+    if not asked:
+        return got
+    import tarfile
+
+    import saved_scans      # here: it imports this module
+    names = list(asked)
+    for start in range(0, len(names), DESKTOP_BATCH):
+        batch = names[start:start + DESKTOP_BATCH]
+        try:
+            data = saved_scans.from_desktop(batch, seconds=DESKTOP_SECONDS)
+        except (OSError, tarfile.TarError):
+            _DESKTOP["failed"] = time.monotonic()
+            break
+        for name in batch:
+            dst, want = asked[name]
+            if name in data and len(data[name]) == want.st_size:
+                _put(dst, [data[name]], want.st_mtime_ns)
+                got.add(dst)
+            else:
+                _DESKTOP["lacks"].add(name)
+    return got
+
+
+@contextlib.contextmanager
+def _size_file():
+    """The open file beside the kept copies holding the bytes they take, locked."""
+    COPIES.parent.mkdir(parents=True, exist_ok=True)
+    with open(COPIES.with_name(COPIES.name + ".size"), "a+") as f:
+        with contextlib.suppress(ImportError):
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX)
+        yield f
+
+
+def _held_bytes(add=0, walked=None):
+    """The bytes the kept copies take: as last walked, plus what was kept since (`add` more now);
+    None when no walk has said. `walked` is a walk's count."""
+    with _size_file() as f:
+        f.seek(0)
+        text = f.read().strip()
+        total = walked if walked is not None else int(text) + add if text.isdigit() else None
+        if total is not None and text != str(total):
+            f.seek(0)
+            f.truncate()
+            f.write(str(total))
+    return total
+
+
 def _make_room(size):
-    """Whether a copy of `size` bytes more may be kept. Deletes the copies unused for COPY_UNUSED,
-    then, while there is no room, the longest unused, never one used in the last COPY_IN_USE."""
+    """Whether a copy of `size` bytes more may be kept. With local_config media_copies_gb that is the
+    cap, and a copy goes only to make room: the folder is walked only when the running count says
+    it is due. Without it, the cap is COPIES_CAP and a copy unused for COPY_UNUSED goes too. Then,
+    while there is no room, the longest unused go, never one used in the last COPY_IN_USE."""
     import footprint
-    now, held = time.time(), []
+    keep = local_config.get("media_copies_gb")
+    cap = keep * 10 ** 9 if keep else COPIES_CAP
     COPIES.mkdir(parents=True, exist_ok=True)
+    if keep:
+        total = _held_bytes()
+        if total is not None and total + size <= cap and footprint.free_bytes(COPIES) - size >= COPY_FLOOR:
+            return True
+    now, held = time.time(), []
     for folder, _, names in os.walk(COPIES):
         for name in names:
             path = Path(folder, name)
@@ -433,7 +590,7 @@ def _make_room(size):
                 if name.endswith(".tmp"):       # a copy being written, or one a killed run left
                     if now - st.st_mtime > COPY_IN_USE:
                         path.unlink()
-                elif now - st.st_atime > COPY_UNUSED:
+                elif not keep and now - st.st_atime > COPY_UNUSED:
                     path.unlink()
                 else:
                     held.append((st.st_atime, st.st_size, path))
@@ -441,31 +598,93 @@ def _make_room(size):
                 pass                            # another reader's prune
     total = sum(n for _, n, _ in held)
     free = footprint.free_bytes(COPIES)
+    # A full kept folder is emptied by a tenth, so the next copies walk nothing.
+    most = cap * 9 // 10 if keep and total + size > cap else cap
     for used, n, path in sorted(held):
-        short = total + size > COPIES_CAP or free - size < COPY_FLOOR
+        short = total + size > most or free - size < COPY_FLOOR
         if not short or now - used < COPY_IN_USE:
             break
         path.unlink(missing_ok=True)
         total, free = total - n, free + n
-    return total + size <= COPIES_CAP and free - size >= COPY_FLOOR
+    if keep:
+        _held_bytes(walked=total)
+    return total + size <= cap and free - size >= COPY_FLOOR
+
+
+def _copy_path(src):
+    return COPIES / os.path.splitdrive(os.path.abspath(src))[1].lstrip(os.sep)
+
+
+def _keeping(size):
+    """Count a copy just written, on a machine that keeps them."""
+    if local_config.get("media_copies_gb"):
+        _held_bytes(add=size)
+
+
+def _settle(src, dst, want):
+    """Mark the kept copy `dst` as one the disk is never asked about again, when `src` is written
+    once and has stood long enough to be whole (a PDF also ends as one)."""
+    if not local_config.get("media_copies_gb") or not _write_once(src) or time.time_ns() - want.st_mtime_ns < SETTLED * 10 ** 9:
+        return
+    if dst.suffix.lower() == ".pdf":
+        with open(dst, "rb") as f:
+            f.seek(max(0, want.st_size - 1024))
+            if b"%%EOF" not in f.read():
+                return
+    os.chmod(dst, SETTLED_MODE)
 
 
 def _kept(src):
     """The current local copy of the media file `src`, made if need be; None when there is no room
-    to keep one. FileNotFoundError when `src` is not there."""
-    want = os.stat(src)
-    dst = COPIES / os.path.splitdrive(os.path.abspath(src))[1].lstrip(os.sep)
+    to keep one. FileNotFoundError when `src` is not there. A settled copy (_settle) is returned
+    with nothing asked of the media disk; a new copy of a write-once file comes from the desktop's
+    copy where it has it (_from_desktop)."""
+    dst = _copy_path(src)
     try:
         have = dst.stat()
     except FileNotFoundError:
         have = None
+    if have and stat.S_IMODE(have.st_mode) == SETTLED_MODE and local_config.get("media_copies_gb"):
+        try:
+            os.utime(dst, ns=(time.time_ns(), have.st_mtime_ns))    # used now (_make_room)
+            return dst
+        except FileNotFoundError:
+            have = None     # another process made room
+    want = os.stat(src)
     if have and (have.st_size, have.st_mtime_ns) == (want.st_size, want.st_mtime_ns):
-        os.utime(dst, ns=(time.time_ns(), want.st_mtime_ns))    # used now (_make_room)
-        return dst
-    if not _make_room(want.st_size):
-        return None
-    _copy(src, dst, want.st_mtime_ns)
+        os.utime(dst, ns=(time.time_ns(), want.st_mtime_ns))
+    else:
+        if not _make_room(want.st_size):
+            return None
+        if not (_write_once(src) and _from_desktop([(src, dst, want)])):
+            _copy(src, dst, want.st_mtime_ns)
+        _keeping(want.st_size)
+    _settle(src, dst, want)
     return dst
+
+
+def prefetch(srcs):
+    """Keep copies of those of the write-once media files `srcs` that the desktop's copy has and
+    this machine does not, in as few asks as may be: for a reader of many small files, before it
+    reads them one at a time (local_copy, read_bytes), which gets the rest from the media disk."""
+    if not local_config.get("desktop_media_copy"):
+        return
+    wanted = []
+    for src in srcs:
+        dst = _copy_path(src)
+        if not on_media(src) or not _write_once(src) or dst.exists():
+            continue
+        try:
+            wanted.append((src, dst, os.stat(src)))
+        except FileNotFoundError:
+            pass
+    if not wanted or not _make_room(sum(want.st_size for _, _, want in wanted)):
+        return
+    got = _from_desktop(wanted)
+    for src, dst, want in wanted:
+        if dst in got:
+            _keeping(want.st_size)
+            _settle(src, dst, want)
 
 
 def local_copy(src):
@@ -495,6 +714,7 @@ def read_text(src, encoding="utf-8", errors=None):
 
 def clear_copies():
     shutil.rmtree(COPIES, ignore_errors=True)
+    COPIES.with_name(COPIES.name + ".size").unlink(missing_ok=True)
 
 
 class SourceUnavailable(Exception):

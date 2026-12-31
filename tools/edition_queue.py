@@ -1097,10 +1097,10 @@ def plan_on_disk(papers, cache=fa.CACHE, reread=None, out=None):
     then "not there", so each done page plans as never read (12-14 16:19: 85,868 scans planned and kept, the disk off
     the Mac since 16:14). Raised as the outage it is, so the queue waits for the disk and plans again."""
     import downloads
-    if downloads.disk_missing():
+    if downloads.disk_missing_now():
         raise downloads.MediaMissing(downloads.ROOT)
     made = plan_forked(papers, cache, reread, out)
-    if downloads.disk_missing():
+    if downloads.disk_missing_now():
         raise downloads.MediaMissing(downloads.ROOT)
     return made
 

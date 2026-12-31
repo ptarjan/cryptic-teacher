@@ -43,7 +43,7 @@ def unreached(whys):
     return f"held: the page's scan can't be reached: {'; '.join(sorted(set(whys.values())))}"[:300]
 
 
-def from_desktop(names):
+def from_desktop(names, seconds=FETCH_SECONDS):
     """{name: bytes} of those of `names` (paths in the media folder) the desktop's copy has, {} where local_config names
     no such copy. Raises OSError where it can't be asked. The names go over stdin: they have spaces in them."""
     if not (at := local_config.get("desktop_media_copy")):
@@ -57,9 +57,9 @@ def from_desktop(names):
         try:
             # a name it lacks is no failure (tar's 1 and 2 are read by what came); ssh's own failure is 255
             got = subprocess.run([*SSH, host, f'wsl -e docker exec -i {container} tar -C "{root}" -h --ignore-failed-read '
-                                  "--verbatim-files-from -cf - -T -"], input=asked, capture_output=True, timeout=FETCH_SECONDS)
+                                  "--verbatim-files-from -cf - -T -"], input=asked, capture_output=True, timeout=seconds)
         except subprocess.TimeoutExpired:
-            why = f"no answer in {FETCH_SECONDS} seconds"
+            why = f"no answer in {seconds} seconds"
             continue
         if got.returncode == 0:
             with tarfile.open(fileobj=io.BytesIO(got.stdout)) as tar:

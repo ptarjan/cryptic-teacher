@@ -28,7 +28,11 @@ the image's room, not the host's (footprint.free_bytes).
 pile_feed is the desktop's folder of its reader's daily event files, "D:/..." (tools/pile_track.py).
 
 desktop_media_copy is the desktop's copy of the media disk, "<container>:<folder>" (tools/saved_scans.py copies a scan
-this machine lacks from it).
+this machine lacks from it, and downloads asks it for a page before the media disk).
+
+media_copies_gb is the gigabytes of media files this machine keeps on its own disk (downloads.local_copy): a copy
+goes only to make room, and a settled page or Trove article is not asked of the media disk again. 0 keeps the
+small, day-long cache.
 
 ledger_root is a folder on this machine's own disk for the scan ledgers (<it>/archive_org_editions/, downloads.ledger);
 "" keeps them beside the scans. desktop_ledger_mirror is the folder on the desktop, a path in its WSL with no spaces,
@@ -62,6 +66,7 @@ DEFAULTS = {
     "host_disk_file": "",
     "pile_feed": "",
     "desktop_media_copy": "",
+    "media_copies_gb": 0,
     "ledger_root": "",
     "desktop_ledger_mirror": "",
     "small_footprint": False,

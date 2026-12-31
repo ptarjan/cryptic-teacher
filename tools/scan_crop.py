@@ -789,7 +789,7 @@ def gale_crop(pid, puzzle, crops, cut=True, cache=None, local=None):
     except (OSError, ValueError):
         pass
     try:
-        page = _page(_to_read(pdf) if cut else pdf)  # opened whether or not it is cut: a half-copied PDF is no crop
+        page = _page(_to_read(pdf))  # opened whether or not it is cut: a half-copied PDF is no crop
         if not cut:
             return out
         region = grid_window(page) or tuple(page.rect)  # no grid found: every part of the page, none guessed
