@@ -15,7 +15,8 @@ triage annotate). The note is in the blog's quotation of it
 puzzle's own theme clue.
 
 A puzzle still held as its clues alone (tools/clues_only.py) takes the same
-rows: its record's `preamble` is what the grid puzzle built from it carries.
+rows, less their `preambleGrants`, which a record has no place for: its `preamble`
+is what the grid puzzle built from it carries, and that write lays the grants.
 
 The wording is the setter's, as the source prints it: only the source's own
 interpolations (a blogger's bracketed gloss, an overprint's doubled word) are
@@ -38,6 +39,13 @@ from preamble_rows import DATA, apply
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 
+
+def for_clues_only(row):
+    """`row` as a record of clues alone takes it: no grants, which the write of the
+    grid puzzle built from the record lays (puzzle_write.lay_reading)."""
+    return {k: v for k, v in row.items() if k != "preambleGrants"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("ids", nargs="*", help="only these puzzles (default: every row)")
@@ -55,7 +63,7 @@ def main(argv=None):
         if record is None:
             missing.append(pid)
             continue
-        puzzle, moved = apply(record, rows[pid])
+        puzzle, moved = apply(record, rows[pid] if path else for_clues_only(rows[pid]))
         if not moved:
             same.append(pid)
             continue

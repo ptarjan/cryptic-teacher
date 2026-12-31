@@ -59,6 +59,11 @@ for said, in_row, on_file, report in ((False, [], [more], REPORT), (False, [step
         check("and the row leaves the later reading on it", (reread, False), preamble_rows.apply(reread, preamble_rows.held()["genius-1"]))
 preamble_rows.held = real
 
+# A record of clues alone has no place for grants: it takes the words, and its row still grants (book-9007).
+row = preamble_rows.held()["book-9007"]
+check("a held record takes its row less the grants", (row["preamble"], False, True),
+      ((given := file_preambles.for_clues_only(row))["preamble"], "preambleGrants" in given, bool(row["preambleGrants"])))
+
 # A report worked out from the answers may say that the wordplay builds what goes in, but for a clue it names (listener-2454).
 row = preamble_rows.held()["listener-2454"]
 lights = [i for g in row["preambleGrants"] for i in g["clues"]]
