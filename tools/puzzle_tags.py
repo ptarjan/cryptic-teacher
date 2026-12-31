@@ -588,7 +588,7 @@ def tags(puzzle):
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
         "altered": any("alteration" in e for e in [*puzzle["entries"], *(puzzle.get("offGrid") or [])]),
-        "letter-tricks": bool(puzzle.get("messages")) or any(
+        "letter-tricks": bool(puzzle.get("messages")) or "noteNames" in puzzle or any(
             preamble_grants.LETTER_STEP in g["grants"] for g in puzzle.get("preambleGrants") or []),
         "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "sharedSigns", "figuresAsLetters", "lettersAsNumbers", "respelt")),
         "other-alphabet": "alphabet" in puzzle,
