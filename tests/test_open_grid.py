@@ -16,6 +16,7 @@ import place_lines
 import puzzle_integrity
 import puzzle_io
 import puzzle_paths
+import puzzle_schema
 import puzzle_tags
 import solve_packet
 import typed_boards
@@ -805,6 +806,8 @@ def test_running_text_names_the_squares_whose_cards_add_up_to_its_missing_words(
     solved = copy.deepcopy(p)
     assert apply_solution.loose_fill(solved, fill)[1] == [] and set(fill) == {f"{k}-across" for k in range(1, 5)}
     assert solved["openGrid"] == {"way": "sum", "words": {"2S-D": "TU", "H1-2": "V"}}
+    assert [m for m in puzzle_schema.validate(solved) if "openGrid" in m] == []
+    assert any("openGrid" in m for m in puzzle_schema.validate({**solved, "openGrid": {"way": "sum", "words": {"2S-D": "tu"}}}))
     assert "for each name" in apply_solution.loose_fill(copy.deepcopy(p), {**fill, "2S-D-word": "TU"})[1][0]
     unsaid = {k: v for k, v in p.items() if k != "runningClues"}
     assert "2S-D-word: only the squares" in apply_solution.loose_fill(unsaid, {**fill, "2S-D-word": "TU"})[1][0]

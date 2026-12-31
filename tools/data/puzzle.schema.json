@@ -504,6 +504,12 @@
       "way": {
        "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined"]
       },
+      "words": {
+       "description": "Only on a solved `sum` page of `runningClues`: each name of squares in the text and the word whose letters add up to their cards, {\"2S-D\": \"HELD\"} (Listener 1948; tools/open_grid.py sum_faults).",
+       "type": "object",
+       "minProperties": 1,
+       "additionalProperties": {"type": "string", "pattern": "^[A-Z]+$"}
+      },
       "order": {
        "description": "Only on an `edge` page, and always there: how the answers of the clues that share a row's or a column's name stand in it. `printed`: in the order of the clues; `any`: the page does not say; `first`: the first clue is of the row it names, and each other one of a row the solver finds (Listener 3852).",
        "enum": ["printed", "any", "first"]
