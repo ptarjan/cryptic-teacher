@@ -6,7 +6,8 @@
    - an operation step's indicator note shows only when the line is incomplete
      (no letters it makes, or no wording for its op); a leaf's note always shows;
    - the model's walkthrough sentence is "The trick" only when there are no steps;
-   - an &lit says the whole clue is the definition in one line, surface once.
+   - an &lit says the whole clue is the definition in one line, surface once;
+   - a clue with no definition names the answer with no arrow before it.
 
      node tests/test_walkthrough_dedup.js */
 "use strict";
@@ -119,6 +120,11 @@ main(async () => {
     check(!html.includes(TRICK) && count(walkthrough({ wordplay: undefined }), TRICK) === 1,
       "the walkthrough sentence shows only when there are no numbered steps");
     check(count(html, "What it seems to say") === 1 && count(html, SURFACE) === 1, "one surface line in the walkthrough");
+  }
+  {
+    const fit = (/<p class="def-fit">[\s\S]*?<\/p>/.exec(walkthrough({ definitions: [] })) || [""])[0];
+    check(fit.includes(FIT) && fit.includes('<span class="gives">BREATH</span>') && !fit.includes("\u2192"),
+      "with no definition the fit line draws no arrow from nothing: " + fit);
   }
   {
     const LIT = { type: ["anagram", "and_lit"], definitions: [{ text: clue, at: 0 }] };

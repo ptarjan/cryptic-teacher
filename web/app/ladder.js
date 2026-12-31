@@ -400,8 +400,8 @@ import {
         read straight, it describes <span class="gives">${esc(word)}</span>.</p>`
       : prose.definitionFit && ann.definedByPreamble
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>the ${S.P.preamble ? "preamble" : S.P.preambleReport ? "special instructions" : "theme"} →<span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
-      // A bare number has no definition to draw the arrow from.
-      : prose.definitionFit && bareNumber(clue) && !(ann.definitions || []).length
+      // No definition (wordplay from end to end, a rebus, a bare number): nothing to draw the arrow from.
+      : prose.definitionFit && !(ann.definitions || []).length
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b><span class="gives">${esc(word)}</span>: ${esc(prose.definitionFit)}</p>`
       : prose.definitionFit
       ? `<p class="def-fit"><b class="wt-part">Why that's the answer</b>${(ann.definitions || []).map((d, k) =>
