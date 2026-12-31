@@ -17,6 +17,8 @@ the week to 2026-12-24, tools/ci_reds.py):
   * a changed puzzle names its setter where its series prints one on every puzzle (the SETTER check of
     tools/puzzle_integrity.py);
   * a changed puzzle leaves no clues-only copy of itself behind (tools/integrity_audit.py's FILED);
+  * a commit titled "File <id>" leaves that puzzle in the repo (a file never staged is not in the commit, and
+    its clues-only record may have gone with it: book-9015, 31 Dec 2026);
   * a newly filed or re-dated puzzle is dated between the puzzles numbered next below and above it (the DATE check
     of tools/puzzle_integrity.py, neighbours only);
   * a changed puzzle has the shape and key order of tools/data/puzzle.schema.json (tools/puzzle_schema.py's validate);
@@ -486,6 +488,19 @@ def twin_problems(base, changed, head=None):
             and not (t in had and Path(p).stem in paths)]
 
 
+#: How the title of a commit that files a puzzle opens; "File listener-1's kept answers" is not one.
+FILES_ONE = re.compile(r"File ([a-z][a-z0-9-]*-\d+)(?![\w'’-])")
+
+
+def unfiled_problems(base):
+    """The unpushed commits titled "File <id>" whose puzzle is not at HEAD."""
+    titles = git("log", "--no-merges", "--format=%s", f"{base}..{HEAD}", text=True).splitlines()
+    ids = sorted({m[1] for t in titles if (m := FILES_ONE.match(t))})
+    held = puzzle_paths(HEAD, ids) if ids else {}
+    return [f"{pid}: a commit is titled \"File {pid}\" and holds no such puzzle: `git add` its file and amend"
+            for pid in ids if pid not in held]
+
+
 def schema_problems(base, changed, head=None):
     """Where the changed puzzles depart at `head` from the schema, key order included, and did not at `base`."""
     import puzzle_schema
@@ -929,6 +944,7 @@ def main(argv):
     bad = picture_guard.pushed(base, HEAD, REPO)
     bad += noqa_problems(py) if py else []
     bad += uncalled_problems(tests) if tests else []
+    bad += unfiled_problems(base)
     bad += module_problems(base) if any(p.startswith("web/app/") for p in changed) else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)

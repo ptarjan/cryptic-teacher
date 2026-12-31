@@ -388,6 +388,23 @@ def test_a_picture_in_any_commit(tmp_path, monkeypatch):
     assert push_checks.without_pictures(tip, tip) == (tip, [])
 
 
+def test_a_commit_that_says_it_files_a_puzzle_holds_it(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    push(tmp_path, {"clues_only/book/book-1.json": "{}"})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+
+    def titled(title, files):
+        push(tmp_path, files)
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                        "--amend", "-m", title], check=True)
+        return push_checks.unfiled_problems("HEAD^")
+
+    assert "book-1" in titled("File book-1, with linked lights", {"tools/x.py": ""})[0]
+    assert titled("File book-1's kept answers", {"z": ""}) == []
+    assert titled("File book-1", {"puzzles/book/2005/book-1.json": "{}"}) == []
+    assert titled("File 3 crosswords from typed pages", {"y": ""}) == []
+
+
 def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"
