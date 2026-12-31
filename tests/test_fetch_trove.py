@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Does tools/fetch_trove.py retry a timed-out or 5xx request within the
 # article's time, give up on one article with a line naming it, carry on, and
-# stop when every article fails? Offline: the opener is stubbed.
+# stop when every article fails? Does it stop at Trove's bot check: one
+# request, nothing computed or sent after it, fetching parked? Offline: the
+# opener is stubbed.
 #
 #     python3 tests/test_fetch_trove.py
 import os
@@ -49,6 +51,48 @@ try: tv.get("/b"); msg = ""
 except ft.Transient: msg = "transient"
 except RuntimeError as e: msg = str(e)
 check("4xx is not retried and stays loud", "HTTP 403" in msg and len(calls) == 2)
+# Trove's bot check is a refusal: nothing else is sent, the reason is recorded once.
+import contextlib, io
+CHECK = (Path(__file__).resolve().parent / "fixtures" / "trove-anubis-challenge.html").read_bytes()
+sent = []
+class Reply:
+    status = 200
+    def read(self): return CHECK
+class Opener:
+    def open(self, request, timeout=None):
+        sent.append(request.full_url)
+        if len(sent) > 1 or not request.full_url.endswith("/newspaper/article/7"):
+            raise AssertionError(f"request after the check: {request.full_url}")
+        return Reply()
+real_opener, ft.urllib.request.build_opener = ft.urllib.request.build_opener, lambda *a: Opener()
+ref = tempfile.mkdtemp()
+with open(os.path.join(ref, "jar.txt"), "w") as f:
+    f.write("# Netscape HTTP Cookie File\ntrove.nla.gov.au\tFALSE\t/\tFALSE\t0\told-pass\tx\n")
+tv2 = ft.Trove(ref, 0, 600)
+check("the saved jar's cookies are not loaded", list(tv2.jar) == [])
+def refused(fn):
+    try: fn()
+    except ft.Refused as e: return str(e)
+    return ""
+why = refused(lambda: tv2.fetch_article(7))
+check("the bot check raises Refused after one request", "not a bot" in why and len(sent) == 1)
+check("the reason is recorded", ft.refusal(ref) == why)
+check("no second request from this or a new fetcher",
+      refused(lambda: tv2.get("/again")) == why and refused(lambda: ft.Trove(ref, 0, 600).fetch_article(8)) == why
+      and len(sent) == 1)
+check("a parked queue plans no unit and ends one quietly",
+      ft.plan(ref, ref) == [] and ft.fetch_unit({"article": "8", "rel": "article/8"}, ref, ref, 0) == "current"
+      and ft.fetch_unit({"zones": "8", "rel": "zones/8"}, ref, ref, 0) == "current" and len(sent) == 1)
+done = []
+def parked_or_cached(aid):
+    if aid == "8":
+        tv2.fetch_article(aid)
+    done.append(aid)
+with contextlib.redirect_stdout(io.StringIO()) as buf:
+    nfail, stopped = ft.each_article(tv2, ["8", "9"], parked_or_cached, "article")
+check("parked articles are no failure and the cached ones still run",
+      (nfail, stopped, done) == (0, False, ["9"]) and "parked, 1 article(s)" in buf.getvalue() and len(sent) == 1)
+ft.urllib.request.build_opener = real_opener
 # `zones` fetches clue columns only for articles the ledger leaves pending
 # without them, at most N a run, and one failure stops nothing.
 import io, json, pathlib, contextlib

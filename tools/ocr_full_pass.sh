@@ -45,7 +45,9 @@
 # makes the editions due by itself (fetch_archive_org_editions.fetch_unit);
 # the clue zones of a Trove article the filer left pending, then a listed
 # Trove article not yet cached (fetch_trove.fetch_unit, every unit pacing
-# Trove to one request a second between them). What a fetch lands is
+# Trove to one request a second between them). Trove's bot check parks
+# those two (fetch_trove.refusal(): no unit is planned, cached articles are
+# still read). What a fetch lands is
 # scanned and read from the next plan, a minute later. The filers only read
 # caches. A pass that ends having fetched something starts the next
 # one at once (tools/corpus_queue.py chain), which reads what it fetched, so

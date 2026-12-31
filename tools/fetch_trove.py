@@ -25,7 +25,7 @@ the last one started (pace(), <out>/pace under a lock), so Trove still sees
 at most one request a second.
 
 Layout under --out:
-  jar.txt                 cookies (the Anubis pass lasts ~7 days)
+  refused.json            written when Trove's bot check is met: fetching is parked (below)
   index/<year>.jsonl      one search hit per line (id, date, page, title, snippet,
                           query), the union of every query run for that year
   <id>/meta.json          date, page id, article zones (page pixel boxes), grid box
@@ -46,14 +46,17 @@ ledger row (<out>/filed.jsonl) is pending and that have no zones yet, oldest
 first. Filers only read caches, so this is how a pending article gets its
 clue columns; the next filing run then reads them.
 
-No account and no API key. Three anonymous mechanisms, all plain HTTP:
+PARKED: Trove refuses this script. A page may answer "Making sure you're not a
+bot" (Anubis); that is a refusal and it is obeyed. The check is not computed or
+answered, the request is not retried, no other backend, header or identity is
+tried, and no cookie is loaded or saved (the jar.txt an earlier version left is
+not read). The first such page writes <out>/refused.json with the reason; while
+it stands no request is sent, the queue plans no fetch unit, and a command
+counts what it left and ends quietly. Articles already cached are still read
+and filed. Delete refused.json only once Trove permits the script again.
 
-- Anubis proof of work. Every path first returns a "Making sure you're not a
-  bot" page whose <script id="anubis_challenge"> holds randomData and a
-  difficulty d; the answer is the first nonce n where
-  sha256(randomData + str(n)) has d leading hex zeros, sent to
-  /.within.website/x/cmd/anubis/api/pass-challenge. The cookie it sets is tied
-  to the User-Agent and IP, so UA below must never change.
+No account and no API key. Two anonymous mechanisms, both plain HTTP:
+
 - Search. The SPA calls /api/search/137 with an `apikey` header it derives as
   md5("Wonder" + <x-ctx cookie>) with leading zeros stripped
   (installApikeyInterceptor in /static/js/app.*.js). x-ctx is set by any SPA
@@ -101,13 +104,32 @@ def atomic(path, mode="w"):
     return json_merge.atomic(path, mode, sync=False)
 
 BASE = "https://trove.nla.gov.au"
-# The UA, timeout and default gap are Trove's row in tools/http_fetch.py HOSTS;
-# its UA must never change (the Anubis cookie is tied to it).
+# The UA, timeout and default gap are Trove's row in tools/http_fetch.py HOSTS.
 POLICY = http_fetch.policy_for(BASE)
 UA = POLICY.ua
 TILE = 256
-CHALLENGE_RE = re.compile(
-    r'<script id="anubis_challenge"[^>]*>\s*(\{.*?\})\s*</script>', re.DOTALL)
+#: Trove's bot check, by its script block or its title.
+CHALLENGE_RE = re.compile(r'''id="anubis_challenge"|<title>\s*Making sure you(?:'|’|&#39;|&#x27;)re not a bot''')
+#: The one record that the check was met (<out>/refused.json): while it stands nothing is sent.
+REFUSED_JSON = "refused.json"
+WHY = ("Trove answers this script with its \"Making sure you're not a bot\" page. It refused the script on "
+       "2026-12-30, so the page is not answered by script and fetching is parked; cached articles are still read.")
+
+
+def refusal(out=str(downloads.TROVE)):
+    """Why fetching into cache `out` is parked (its refused.json), None when it is not."""
+    path = os.path.join(out, REFUSED_JSON)
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as f:
+            return json.load(f)["why"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return WHY
+
+
+class Refused(RuntimeError):
+    """Trove's bot check, met now or recorded: no further request is sent."""
 
 
 class Transient(RuntimeError):
@@ -131,9 +153,8 @@ class Trove:
     def __init__(self, out, delay, min_width):
         self.out, self.delay, self.last, self.min_width = out, delay, 0.0, min_width
         os.makedirs(out, exist_ok=True)
-        self.jar = http.cookiejar.MozillaCookieJar(os.path.join(out, "jar.txt"))
-        if os.path.exists(self.jar.filename):
-            self.jar.load(ignore_discard=True, ignore_expires=True)
+        # In memory only: the saved jar.txt holds a pass this script no longer uses.
+        self.jar = http.cookiejar.CookieJar()
         self.op = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(self.jar))
         self.op.addheaders = [("User-Agent", UA), ("Referer", BASE + "/")]
@@ -143,6 +164,7 @@ class Trove:
 
     def _open(self, url, headers):
         self.pace()
+        self.check_refused()  # another unit may have met the check while this one waited
         t = time.time()
         try:
             r = self.op.open(urllib.request.Request(url, headers=headers), timeout=POLICY.timeout)
@@ -175,14 +197,22 @@ class Trove:
             f.write(f"{time.time():.3f}")
             f.flush()
 
-    def save_jar(self):
-        """Save the cookies whole or not at all: units save it at once."""
-        part = f"{self.jar.filename}.{os.getpid()}.part"
-        self.jar.save(part, ignore_discard=True, ignore_expires=True)
-        os.replace(part, self.jar.filename)
+    def check_refused(self):
+        why = refusal(self.out)
+        if why:
+            raise Refused(why)
+
+    def refuse(self, url):
+        """Record that `url` answered with the bot check, and raise Refused."""
+        if refusal(self.out) is None:
+            with atomic(os.path.join(self.out, REFUSED_JSON)) as f:
+                json.dump({"why": WHY, "url": url, "seen": datetime.datetime.now(datetime.timezone.utc).isoformat(
+                    timespec="seconds")}, f)
+        raise Refused(WHY)
 
     def _open_retry(self, url, headers):
-        """_open, retried with backoff on timeouts, resets and HTTP 5xx."""
+        """_open, retried with backoff on timeouts, resets and HTTP 5xx. The bot
+        check, whatever its status, is Refused at once."""
         err, tries = "", 0
         for n in range(RETRIES):
             if n:
@@ -191,11 +221,14 @@ class Trove:
                     break
                 time.sleep(pause)
             tries += 1
+            self.check_refused()
             try:
                 status, body = self._open(url, headers)
             except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
                 err = f"{type(e).__name__}: {e}"
                 continue
+            if CHALLENGE_RE.search(body[:20000].decode("utf-8", "replace")):
+                self.refuse(url)
             if status < 500:
                 return status, body
             err = f"HTTP {status}: {body[:100]!r}"
@@ -208,32 +241,10 @@ class Trove:
     def get(self, url, headers=None, ok=(200,)):
         if url.startswith("/"):
             url = BASE + url
-        for _ in range(3):
-            status, body = self._open_retry(url, headers or {})
-            m = CHALLENGE_RE.search(body[:20000].decode("utf-8", "replace"))
-            if m:
-                self._solve(json.loads(m.group(1)), url)
-                continue
-            if status not in ok:
-                raise RuntimeError(f"HTTP {status} for {url}: {body[:200]!r}")
-            return status, body
-        raise RuntimeError(f"Anubis challenge kept coming back for {url}")
-
-    def _solve(self, data, url):
-        c = data["challenge"]
-        prefix, rnd = "0" * c["difficulty"], c["randomData"]
-        t, n = time.time(), 0
-        while True:
-            h = hashlib.sha256(f"{rnd}{n}".encode()).hexdigest()
-            if h.startswith(prefix):
-                break
-            n += 1
-        ms = int((time.time() - t) * 1000)
-        q = urllib.parse.urlencode({"id": c["id"], "response": h, "nonce": n,
-                                    "redir": url, "elapsedTime": ms})
-        self._open(f"{BASE}/.within.website/x/cmd/anubis/api/pass-challenge?{q}", {})
-        self.save_jar()
-        print(f"anubis: solved difficulty {c['difficulty']} in {ms} ms", file=sys.stderr)
+        status, body = self._open_retry(url, headers or {})
+        if status not in ok:
+            raise RuntimeError(f"HTTP {status} for {url}: {body[:200]!r}")
+        return status, body
 
     def apikey(self, renew=False):
         """The search apikey. `renew` drops the x-ctx cookie held and takes a new
@@ -244,7 +255,6 @@ class Trove:
         ctx = next((c.value for c in self.jar if c.name == "x-ctx"), None)
         if ctx is None:
             self.get("/search/category/newspapers")
-            self.save_jar()
             ctx = next((c.value for c in self.jar if c.name == "x-ctx"), "")
         return hashlib.md5(f"Wonder{ctx}".encode()).hexdigest().lstrip("0")
 
@@ -261,7 +271,6 @@ class Trove:
             if status == 401 and not renewed:
                 renewed = True
                 hdr["apikey"] = self.apikey(renew=True)
-                self.save_jar()
                 continue
             if status == 401:
                 raise RuntimeError(f"HTTP 401 for the search even with a new x-ctx: {body[:200]!r}")
@@ -1114,8 +1123,9 @@ def each_article(tv, ids, one, what, stop_at=float("inf")):
     stopped). An article gets ITEM_SECONDS of
     retries; one that still fails is named with its error and left for the
     next run, and the rest go on, unless FAILURES_IN_A_ROW fail back to back
-    (stopped)."""
-    failed = in_a_row = 0
+    (stopped). One that needs a request while fetching is parked is counted
+    and passed over, quietly: the rest that need none are still done."""
+    failed = in_a_row = parked = 0
     for i, aid in enumerate(ids):
         t = time.time()
         if t >= stop_at:
@@ -1124,6 +1134,9 @@ def each_article(tv, ids, one, what, stop_at=float("inf")):
         tv.deadline = t + ITEM_SECONDS
         try:
             said = one(aid)
+        except Refused as e:
+            parked, why = parked + 1, str(e)
+            continue
         except Exception as e:  # one article's failure is reported, not fatal
             failed += 1
             in_a_row += 1
@@ -1136,6 +1149,8 @@ def each_article(tv, ids, one, what, stop_at=float("inf")):
         in_a_row = 0
         if said:
             print(said, flush=True)
+    if parked:
+        print(f"parked, {parked} {what}(s) not fetched: {why}", flush=True)
     return failed, False
 
 
@@ -1153,7 +1168,10 @@ def plan(out=str(downloads.TROVE), zones=ZONES_DIR):
     ({"zones": id}; it files once they land), then each indexed article not
     yet cached ({"article": id}), the latest index year's last. Off the
     trove-dates, trove-titles and trove-zones manifests once each is
-    complete (media_manifest.py build), so the queue lists no Trove dir."""
+    complete (media_manifest.py build), so the queue lists no Trove dir.
+    None while fetching is parked (refusal())."""
+    if refusal(out):
+        return []
     units = [{"zones": aid, "rel": f"zones/{aid}", "reason": "clue zones pending"} for aid in pending_zones(out, zones)]
     import media_manifest
     ids = [aid for aid, _date in media_manifest.trove_hits(out)]
@@ -1169,7 +1187,8 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
     under the article's own lock, Trove paced across every unit (pace()).
     Returns "fetched", "current" (nothing left to do), "busy" (another unit
     has it), "failed" (logged) or "outage" (Trove timed out or answered
-    5xx through ITEM_SECONDS of retries)."""
+    5xx through ITEM_SECONDS of retries). While fetching is parked a unit
+    is "current": it ends quietly, the unit that met the check saying why."""
     import scan_queue
     aid = unit.get("zones") or unit["article"]
     with scan_queue.source_lock(Path(out) / "fetch", unit["rel"]) as mine:
@@ -1178,6 +1197,8 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
         if unit.get("zones"):
             if zones_complete(out, zones, aid):
                 return "current"
+            if refusal(out):
+                return "current"
             tv = Trove(out, delay, ZONE_WIDTH)
 
             def run():
@@ -1185,6 +1206,8 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
                 return f"{aid}: {len(zone_images(zones, aid))} zones"
         else:
             if os.path.exists(os.path.join(out, aid, "meta.json")):
+                return "current"
+            if refusal(out):
                 return "current"
             tv = Trove(out, delay, grid_width)
 
@@ -1197,12 +1220,13 @@ def fetch_unit(unit, out=str(downloads.TROVE), zones=ZONES_DIR, delay=POLICY.del
         t = time.time()
         try:
             print(run(), flush=True)
+        except Refused as e:
+            print(f"parked {unit['rel']}: {e}", flush=True)
+            return "current"
         except Exception as e:  # the unit's failure is its exit, logged
             print(f"FAILED {unit['rel']} after {time.time() - t:.0f}s, left for the next run: "
                   f"{type(e).__name__}: {e}", flush=True)
             return "outage" if isinstance(e, Transient) else "failed"
-        finally:
-            tv.save_jar()
         return "fetched"
 
 
@@ -1274,7 +1298,11 @@ def main():
         failed, stopped = fetch_all_zones(tv, a.out, a.zones_out, ids, a.limit, stop_at)
     elif a.cmd == "search":
         year = a.year or int(a.args[0])
-        total, hits = tv.search(a.query, a.title, year)
+        try:
+            total, hits = tv.search(a.query, a.title, year)
+        except Refused as e:
+            print(f"parked: {e}", file=sys.stderr)
+            return 0
         os.makedirs(os.path.join(a.out, "index"), exist_ok=True)
         path = os.path.join(a.out, "index", f"{year}.jsonl")
         # A year's index is the union of every query run for it, keyed by id.
@@ -1312,7 +1340,6 @@ def main():
             g = f"grid {m['grid_px'][0]}x{m['grid_px'][1]}" if m.get("grid") else "NO GRID ZONE"
             return f"{aid} {m['title']}: {len(m['zones'])} zones, {g}, {time.time() - t:.1f}s"
         failed, stopped = each_article(tv, ids[:a.limit], one, "article", stop_at)
-    tv.save_jar()
     if failed:
         print(f"{failed} article(s) failed; rerun to retry them", file=sys.stderr)
     print(f"{tv.requests} requests, {tv.seconds:.1f}s in HTTP, {time.time() - t0:.1f}s wall",

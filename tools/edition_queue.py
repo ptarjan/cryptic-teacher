@@ -6326,6 +6326,9 @@ class _FetchPool:
         self.outages[src] = self.outages[src] + 1 if rc == 5 else 0
         if src == "archive.org" and rc in (EXITS["fetched"], EXITS["throttled"]) and unit.get("item", "").startswith("listener_"):
             self.save_listener_page(unit["item"])
+        if src == "trove" and src not in self.stopped and (why := fetch_trove.refusal()):
+            self.stopped.add(src)  # the units already planned would each end at once
+            log(f"trove: parked, no fetches: {why}")
         if rc == 6 and self.pools[f"fetch {src}"] > 1:
             self.pools[f"fetch {src}"] -= 1
             log(f"{src}: answered 429; at most {self.pools[f'fetch {src}']} fetches at once from now on")

@@ -76,9 +76,8 @@ HOSTS = {
     "puzzlesdata.telegraph.co.uk": {"ua": BROWSER_128_UA, "delay": 2.0},
     "feeds.thetimes.co.uk": {"ua": TIMES_FEED_UA, "timeout": 40, "delay": 0.5},
     "times.xwdsnitch.link": {"ua": BROWSER_128_UA, "timeout": 60, "delay": 5},
-    # The Anubis cookie is tied to the User-Agent and IP: this UA must never
-    # change. The cross-process gap lives in fetch_trove.Trove.pace; delay here
-    # is its default.
+    # Trove refuses this script (fetch_trove.refusal): no other UA is tried. The
+    # cross-process gap lives in fetch_trove.Trove.pace; delay here is its default.
     "trove.nla.gov.au": {"ua": BROWSER_128_UA, "timeout": 60, "delay": 1.0},
     # Somebody else's CDN (the Globe's puzzle host): a ban would take the
     # puzzle away from every future run.
