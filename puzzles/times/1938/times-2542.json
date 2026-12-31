@@ -44,6 +44,14 @@
    "28-across": "TWINE",
    "29-across": "FEATHERHEADED"
   },
+  "corrected": [
+   {
+    "entry": "3-down",
+    "was": "WINDS",
+    "now": "WINKS",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "CROWNIMPERIAL",
@@ -64,11 +72,17 @@
     "answer": "TALKSHOP",
     "sure": 98,
     "flag": false
+   },
+   "3-down": {
+    "answer": "WINKS",
+    "sure": 93,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -168,15 +182,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Cannot a sailor go The snoring forties",
+    "text": "The snoring forties",
     "enumeration": "5"
    },
-   "solution": "WINDS",
-   "annotationWithheld": {
-    "why": "Held as 'Cannot a sailor go The snoring forties': the stray words 'Cannot a sailor go' are run in from another clue and 'snoring' looks misread for 'roaring'; no page image exists to give the printed wording",
-    "clue": "Cannot a sailor go The snoring forties",
-    "answer": "WINDS",
-    "recheck": "the page scan is now shown"
+   "solution": "WINKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The snoring forties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The snoring forties",
+       "at": 0,
+       "note": "a play on the Roaring Forties, the stormy southern latitudes; someone who snores is having a nap, and a nap is popularly counted as forty of these"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The stormy latitudes of the southern ocean are making a sleepier noise than usual.",
+     "walkthrough": "The model for the phrase is the Roaring Forties, which suggests gales. It is the snoring that matters: a short sleep is counted in forties.",
+     "definitionFit": "A short sleep is popularly 'forty' of these, so they are the forties that go with snoring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "forties"
+    }
    }
   },
   {
