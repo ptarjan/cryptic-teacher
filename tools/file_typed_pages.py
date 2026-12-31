@@ -3623,7 +3623,7 @@ def loose_of(path):
         kind, after, label, text = m.groups()
         text = dashes.normal(quotes.straight(" ".join(text.split())))
         if kind == "#":
-            text = f"[{label}] {text}" if label else text
+            text = f"[{label}] {text}" if label else re.sub(r"^_([^_]+)_$", r"\1", text)    # a title in italics
             # a diagram's own title with its first list's under it: "CLUES I", "Across" (Listener 3179)
             heading = f"{heading}: {text}" if heading and DIAGRAM_TITLE.search(heading) else text
             continue
