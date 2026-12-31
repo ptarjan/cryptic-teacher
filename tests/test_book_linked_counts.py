@@ -51,6 +51,9 @@ check("shared tail", ([lg[0] for lg in across], [(lg[0], lg[1], lg[3]["clue"]) f
 # A count of two words is not enough to tell it from a lost "See" across.
 puzzle["down"][0]["enumeration"] = "5,4"
 check("two words: the other direction's", [lg[0] for lg in light_spec.build_spec(puzzle)[0]], [1, 31])
+# A number among a clue's own words is not the next clue's: clue 16 keeps its number after clue 9 (book-9029).
+lines = ["9 One in possession of words (8)", "16* The 18 House? (5)"]
+check("a number in the words", ppb.order_lines(lines), lines)
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)
