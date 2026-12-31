@@ -40,6 +40,8 @@ barred = lambda *lines: [c["clue"][:8] for c in ppb.continued_down(head, [1], ["
 check("a barred list goes on", barred(*grid, *rest), ["The twel", "Bach's i", "Sonority"])
 check("a grid's noise that closes on a bracket", barred("59", "", "N - ise)", "Ed Sd - of - N N ioe) ise) (4)", "", "Ww"), [])
 check("a page with a note under it is not the list", barred(*grid, *rest, "", "Each answer here loses one letter before entry."), [])
+check("nor one whose note stands right under the last count",
+      barred(*grid, *rest[:5], "", "Each answer here loses one letter before entry."), [])
 check("nor a page with a heading", barred("ACROSS", *rest), [])
 check("a blocked book still asks the lengths", ppb.continued_down(head, [1], ["", rest[0]]), [])
 if failed:

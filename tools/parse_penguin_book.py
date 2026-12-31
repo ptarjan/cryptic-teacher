@@ -1382,11 +1382,13 @@ def numbered_clues(lines: list[str]) -> list[dict]:
     return clues
 
 
-def clues_without_numbers(lines: list[str]) -> list[dict]:
+def clues_without_numbers(lines: list[str], printed: str) -> list[dict]:
     """The clues of a page that prints none of their numbers, [] unless every line of words on it belongs to one.
 
     What a page of clues says in words closes on a count. The grid printed above them is a paragraph with no count in it, which is
-    left out; one that reads as a sentence makes the page a note, a caption or a solution, and none of it is taken."""
+    left out; one that reads as a sentence makes the page a note, a caption or a solution, and none of it is taken. `printed` is the
+    page before tidy_leaf, which drops words after the last count: a sentence it dropped is still a sentence on the page."""
+    held = {w.lower() for line in lines for w in re.findall(r"[A-Za-z]+", line)}
     paragraphs = [p for p in re.split(r"\n\s*\n", "\n".join(lines)) if p.strip()]
     closing = [k for k, p in enumerate(paragraphs) if ENUMERATION_RE.search(p)]
     if not closing:
@@ -1394,6 +1396,9 @@ def clues_without_numbers(lines: list[str]) -> list[dict]:
     known = lambda line: sum(len(w) >= 3 and ocr_clues.is_word(w.lower()) for w in re.findall(r"[A-Za-z]+", line))
     outside = paragraphs[:closing[0]] + paragraphs[closing[-1] + 1:]
     if any(known(line) >= SENTENCE_WORDS for p in outside for line in p.split("\n")):
+        return []
+    dropped = lambda line: " ".join(w for w in re.findall(r"[A-Za-z]+", line) if w.lower() not in held)
+    if any(known(dropped(line)) >= SENTENCE_WORDS for line in printed.split("\n")):
         return []
     kept = "\n".join(paragraphs[closing[0]:closing[-1] + 1]).split("\n")
     clues = [parse_clue_chunk(c) for c in segment_clues([ln for ln in kept if not is_garbage_line(ln)])]
@@ -1423,7 +1428,7 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             # closes on, and the page is the Down list's rest only when no
             # heading says it is a list of its own.
             if barred and not any(clue_text.tolerant_heading(ln) for ln in lines):
-                found += clues_without_numbers(lines)
+                found += clues_without_numbers(lines, leaves[i])
             elif not any(clue_text.tolerant_heading(ln) for ln in lines):
                 more = [parse_clue_chunk(c) for c in segment_clues(lines)
                         if ENUMERATION_RE.search(c) or SEE_REFERENCE_RE.match(c)]
