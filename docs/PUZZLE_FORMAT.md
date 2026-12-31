@@ -646,7 +646,11 @@ are not entered, and the clue counts the squares its line occupies: one it comes
 the numbers of their first and last squares, "K. 1-26" or "R. 2-13": the line goes from numbered square to numbered square by
 that piece's moves, king or rook, and the lines use every square exactly twice. `{"way": "strips"}` (Listener 3341) is a `board` of
 triangles whose lines each run from their number along one of the three strips through it, either way: the entries are the
-level strips, top to bottom, each with its `cells`. Five pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
+level strips, top to bottom, each with its `cells`. Where such a page has several diagrams made of the same pieces, each numbered on
+its own (Listener 3095), `diagrams` lists them, `[{"heading": "Diagram A", "rows": 12}, ...]`: one above the other in the grid, each
+with the title of its list of clues and the count of its strips, and a line's number is the one in its own diagram.
+`pieces`, `{"heading": "Pieces", "words": ...}`, is the list whose answers are each the letters of one piece, jumbled, with the preamble's words
+for it; those lines read nowhere, and each solved diagram holds just their letters (`open_grid.diagram_faults`). Five pages have a rule of their own (`open_grid.layings`): `quadrangle` (1124), `reflect` (3584), `snooker`
 (2856: a corner square, or the middle one of a long side, holds the letter its shot lays there and then the two in the pocket), `split` (2568, whose clues print the difference of the two parts) and `block` (4168, a
 solid whose layers are the grid's `numberedParts`, all of one size and in order: an answer goes through the layers as well as along them). The lines of all
 these must prove their own paths (`open_grid.unproved`): the letters that two lines share, each worth log2 15 bits, outweigh by

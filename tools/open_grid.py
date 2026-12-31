@@ -157,6 +157,8 @@ def placeable(puzzle):
     """Whether tools/place_lines.py can search for each line's place from its printed number: not where the list alone
     gives most numbers, nor where a square may hold several letters or none, so that a count does not tell a line's squares."""
     way = way_of(puzzle)
+    if way == "strips" and "diagrams" in puzzle["openGrid"]:
+        return False    # the Pieces lines are in no place of their own
     if way in BENT:
         return all(len(squares) == 1 for squares in begins(puzzle)) and not full_squares.fill_finds(puzzle)
     return way in LAID and not option(puzzle, "unprinted") and not (way in LINED and full_squares.fill_finds(puzzle))
@@ -353,7 +355,7 @@ def rows_traced(puzzle, words, paths):
     letters in one square, and only a page that leaves squares empty (CROSSED) may have some that no line runs through."""
     way, size = way_of(puzzle), (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
     white = {sq for e in puzzle["entries"] for sq in cells(e)}
-    if way not in TRACED or way in LINED and full_squares.fill_finds(puzzle):
+    if way not in TRACED or diagrams(puzzle) or way in LINED and full_squares.fill_finds(puzzle):
         return None, ["the lines of this page do not give its rows by their paths: give each row's letters by its light"]
     laid, out = {}, []
     for (cid, item), first in zip(off_grid(puzzle), begins(puzzle)):
@@ -1278,8 +1280,67 @@ def square_of(item, key):
     return (item[key]["x"], item[key]["y"]) if key in item else None
 
 
+def titles(puzzle):
+    """{id(line): the title its list is printed under, or None} of the lines of `offGrid`."""
+    out, title = {}, None
+    for item in puzzle.get("offGrid") or []:
+        title = out[id(item)] = item.get("heading") or title
+    return out
+
+
+def diagrams(puzzle):
+    """[(title, {its squares})] of the `diagrams` of a `strips` page: the strips in order, as many to each as it says."""
+    said, out, k = puzzle.get("openGrid"), [], 0
+    for part in said.get("diagrams", ()) if isinstance(said, dict) else ():
+        out.append((part["heading"], {sq for e in puzzle["entries"][k:k + part["rows"]] for sq in cells(e)}))
+        k += part["rows"]
+    return out
+
+
+def diagram_faults(puzzle):
+    """What is wrong with a `strips` page of several `diagrams` made of the same pieces (Listener 3095): each diagram prints the number of
+    each line under its title once, and no other; and the preamble has the words that say each piece holds the letters of an answer
+    under the title of `pieces`, jumbled, whose counts fill each diagram. Solved, each line reads in its own diagram, and each
+    diagram holds the letters of all the pieces' answers. No fault says which triangles are a piece: the solver finds that."""
+    said, apart, under = puzzle["openGrid"], diagrams(puzzle), titles(puzzle)
+    if way_of(puzzle) != "strips" or not {"diagrams", "pieces"} <= set(said):
+        return ["openGrid: `diagrams` and `pieces` are of one `strips` page"]
+    lines, names, own, out = [item for _, item in off_grid(puzzle)], puzzle["squareLabels"], said["pieces"], []
+    if sum(part["rows"] for part in said["diagrams"]) != len(puzzle["entries"]):
+        out.append("openGrid: the `diagrams` do not share out the strips")
+    if " ".join(own["words"].split()) not in " ".join((puzzle.get("preamble") or "").split()):
+        out.append("openGrid: the preamble does not say what the `pieces` hold in the words it is given")
+    if {under[id(item)] for item in lines} != {own["heading"], *dict(apart)} or len({own["heading"], *dict(apart)}) != len(apart) + 1:
+        return [*out, "openGrid: each diagram, and the pieces, have one list of lines, and no other list is there"]
+    for title, squares in apart:
+        printed, told = (sorted(some) for some in ([names[y][x] for x, y in squares if names[y][x]],
+                                                  [item.get("label") or "" for item in lines if under[id(item)] == title]))
+        if printed != told or len(set(told)) != len(told):
+            out.append(f"openGrid: {title} does not print the number of each of its lines once: {sorted(set(printed) ^ set(told))[:5]}")
+    pieces = [item for item in lines if under[id(item)] == own["heading"]]
+    counts = [item["clue"].get("enumeration") or "" for item in pieces]
+    if all(count.isdigit() for count in counts) and any(len(squares) != sum(map(int, counts)) for _, squares in apart):
+        out.append("openGrid: the counts of the pieces' answers do not fill each diagram")
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
+    size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    for item, squares in zip(lines, begins(puzzle)):
+        held = {sq: letters[sq] for sq in dict(apart).get(under[id(item)], ())}
+        if held and item.get("solution") and not reads(held, size, squares[0], item["solution"], "strips"):
+            out.append(f"openGrid: {under[id(item)]} {item['label']}: {item['solution']} does not read from its number there")
+    if all(item.get("solution") for item in pieces):
+        want = Counter("".join(item["solution"] for item in pieces))
+        out += [f"openGrid: {title} does not hold the letters of the pieces' answers" for title, squares in apart
+                if Counter("".join(letters[sq] for sq in squares)) != want]
+    return out
+
+
 def begins(puzzle):
     """[the squares that say where it starts] of each line of `offGrid`: its own `starts`, or where its number is printed."""
+    if parts := dict(diagrams(puzzle)):
+        names, under = puzzle["squareLabels"], titles(puzzle)
+        return [[(x, y) for x, y in sorted(parts.get(under[id(item)], ())) if names[y][x] == item.get("label")] for _, item in off_grid(puzzle)]
     at = starts(puzzle)
     return [[square_of(item, "starts")] if "starts" in item else at[item.get("label")] for _, item in off_grid(puzzle)]
 
@@ -2486,11 +2547,11 @@ def faults(puzzle):
     if puzzle.get("lightPaths") != "line" or puzzle.get("looseClues") is not True or not names:
         return ["openGrid goes with lightPaths line, looseClues and squareLabels"]
     entries, out = puzzle["entries"], []
-    # the strips of a board of triangles zigzag over its net of squares, so each lists its `cells`
+    # the strips of a board of triangles zigzag over its net of squares, so each of two or more lists its `cells`
     zigzag = way_of(puzzle) == "strips"
     if zigzag != ((puzzle.get("board") or {}).get("shape") == "triangle"):
         out.append("openGrid: strips are of triangles, and lines on a board of triangles run along its strips")
-    if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or ("cells" in e) != zigzag for e in entries):
+    if any((e.get("clue") or {}) != {"lines": []} or e["direction"] != "across" or ("cells" in e) != (zigzag and e["length"] > 1) for e in entries):
         out.append("openGrid: an entry is a row of squares, with no clue and no line")
     if zigzag and not out and (bent := [e["number"] for e in entries if cells(e) not in strips(cells(e)[0], e["length"])]):
         out.append(f"openGrid: rows that are no strip of triangles: {bent[:5]}")
@@ -2505,6 +2566,8 @@ def faults(puzzle):
         out.append("openGrid: `solvedBars` are of a `joined` page")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
+    if isinstance(puzzle["openGrid"], dict) and {"diagrams", "pieces"} & set(puzzle["openGrid"]):
+        return out or diagram_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
     if (way == "block") != ("numberedParts" in puzzle):
         return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]

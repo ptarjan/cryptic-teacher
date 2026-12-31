@@ -154,7 +154,7 @@ BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", 
               "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides", "noClueList", "starts", "looseRings"}
 TILE_KEYS = {"doc", "shape", "net", "bars", "size", *tiled_pages.READ_ONLY, *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
-                  "strips", "bars", "figures"}
+                  "strips", "bars", "figures", "diagrams", "pieces", "drawn"}
 
 
 def seen_boards(path=BOARDS_SEEN):
@@ -347,7 +347,8 @@ def strip_puzzle(clues, preamble, grid, told):
     """(the attributes and entries of a board of triangles that prints its numbers in them and leaves the way each light runs
     to the solver, None), or (None, why it is held). A strip of `grid` is [how far its first triangle's middle stands from
     the left, in half sides, its triangles left to right], and points up at first where that and its place from 0 add up
-    to an odd number. A bar is [strip, half sides, strip, half sides], the two triangles it stands between."""
+    to an odd number. A bar is [strip, half sides, strip, half sides], the two triangles it stands between. Several `diagrams`
+    (open_grid.diagram_faults) stand one above the other, an empty strip between, and a clue is named by its list: "Diagram A 1"."""
     import file_typed_pages   # both import this module
     import open_grid
     words, way = told or ("", None)
@@ -365,22 +366,29 @@ def strip_puzzle(clues, preamble, grid, told):
     for key, token in tokens.items():
         names[at[key][1]][at[key][0]] = "" if token == "." else token
     lines, printed = file_typed_pages.open_lines(clues), collections.Counter(token for token in tokens.values() if token != ".")
-    if odd := sorted(n for n in {*printed, *(line.get("label") for line in lines)} if printed[n] != 1 or
-                     not any(line.get("label") == n for line in lines)):
+    apart, under = {key: grid[key] for key in ("diagrams", "pieces", "drawn") if key in grid}, None
+    for line in lines if "diagrams" in apart else ():
+        title, _, name = line["label"].rpartition(" ")
+        line.update({"label": name, **({"heading": title} if title != under else {})})
+        under = title
+    if "diagrams" not in apart and (odd := sorted(n for n in {*printed, *(line.get("label") for line in lines)} if printed[n] != 1 or
+                     not any(line.get("label") == n for line in lines))):
         return None, f"held: these are not one printed number with a clue: {odd[:5]}"
     entries = []
-    for i in range(len(grid["strips"])):
+    for i in sorted({i for i, _ in tokens}):
         run = [at[key] for key in sorted(tokens) if key[0] == i]
-        entries.append({"number": i + 1, "direction": "across", "position": {"x": run[0][0], "y": run[0][1]}, "length": len(run),
-                        "cells": [{"x": x, "y": y} for x, y in run], "clue": {"lines": []}, "solution": None})
+        entries.append({"number": len(entries) + 1, "direction": "across", "position": {"x": run[0][0], "y": run[0][1]}, "length": len(run),
+                        **({"cells": [{"x": x, "y": y} for x, y in run]} if len(run) > 1 else {}), "clue": {"lines": []}, "solution": None})
     bars = sorted(sorted((at[a, b], at[c, d])) for a, b, c, d in grid.get("bars") or ())
     white = set(at.values())
-    body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "openGrid": {"way": way}, "looseClues": True,
+    body = {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "looseClues": True,
+            "openGrid": {"way": way, **{key: apart[key] for key in ("diagrams", "pieces") if key in apart}},
+            **({"drawn": apart["drawn"]} if "drawn" in apart else {}),
             "board": {"shape": "triangle", "columns": True, **({"bars": [[*a, *b] for a, b in bars]} if bars else {})},
             "blank": ["".join("." if (x, y) in white else "o" for x in range(cols)) for y in range(rows)],
             "squareLabels": names, "entries": entries, "offGrid": lines,
             **({"figures": grid["figures"]} if "figures" in grid else {})}
-    return (None, f"held: {why[0]}") if (why := open_grid.faults(body)) else (body, None)
+    return (None, f"held: {why[0]}") if (why := open_grid.faults({**body, "preamble": preamble})) else (body, None)
 
 
 def board_puzzle(typed, readings, told=None):

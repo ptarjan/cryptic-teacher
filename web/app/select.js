@@ -242,6 +242,15 @@ import { refreshAll } from "./open.js";
     pickOffGrid(e);
     scrollToHintPanel();
   }
+  // Whether the square `c` is in the diagram of the line `e`, on a page of several `diagrams`, each numbered on its own: the
+  // one whose title the line's list has. The answers of its pieces are in no one place.
+  function inDiagram(e, c) {
+    const parts = S.P.openGrid.diagrams;
+    if (!parts) return true;
+    const title = S.P.offGrid.slice(0, e.number).reduce((last, o) => o.heading || last, "");
+    const k = parts.findIndex((p) => p.heading === title), from = parts.slice(0, Math.max(k, 0)).reduce((n, p) => n + p.rows, 0);
+    return k >= 0 && S.P.entries.slice(from, from + parts[k].rows).some((row) => cellInEntry(c.x, c.y, row));
+  }
   // A line of an `openGrid` names squares by the numbers printed in them ("57", "K. 1-26"), the first where it starts:
   // those are what the grid lights, and the cursor goes to the first. So with the squares it names by the grid's edges
   // ("B7-F9", `starts` and `ends`), and of a grid in parts the lights of its name.
@@ -254,7 +263,7 @@ import { refreshAll } from "./open.js";
       return lineSquares(e.number - 1).map(([x, y]) => (S.cells[y] || [])[x]).filter(Boolean);
     }
     const at = !labels ? [] : (String(e.label || "").match(/\d+|[a-z]+/gi) || [])
-      .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name));
+      .flatMap((name) => S.cells.flat().filter((c) => c && labels[c.y][c.x] === name && inDiagram(e, c)));
     return at.length === 1 && rightOrDown() ? countedSquares(e, at[0]) : at;
   }
   // A page whose lines run right or down, from their numbers (openGrid `heading`) or wherever the solver puts them: its

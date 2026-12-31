@@ -1806,6 +1806,36 @@ def test_strips_of_triangles_are_filed_and_read_either_way_along_three_lines():
     assert "2: CBE" in open_grid.faults(p)[0]
 
 
+def test_two_diagrams_of_one_set_of_pieces_are_numbered_apart():
+    """Two boards of triangles made of the same pieces, each with its own list of lines from 1 (Listener 3095)."""
+    grid = {"shape": "triangle", "columns": True, "strips": [[1, "."], [0, "1 . 2"], [0, ""], [0, "2 . . 1"]],
+            "diagrams": [{"heading": "Left", "rows": 2}, {"heading": "Right", "rows": 1}],
+            "pieces": {"heading": "Pieces", "words": "each piece holds a word"}}
+    clues = {"Left 1": ("Clue", "3"), "Left 2": ("Clue", "3"), "Right 1": ("Clue", "4"), "Right 2": ("Clue", "4"), "Pieces 1": ("Clue", "4")}
+    said, told = "Go either way; each piece holds a word.", ("Go either way", "strips")
+    p, why = typed_boards.strip_puzzle(clues, said, grid, told)
+    assert why is None and [e["length"] for e in p["entries"]] == [1, 3, 4]
+    assert ["cells" in e for e in p["entries"]] == [False, True, True]
+    assert [(line.get("heading"), line["label"]) for line in p["offGrid"]] == [
+        ("Left", "1"), (None, "2"), ("Right", "1"), (None, "2"), ("Pieces", "1")]
+    held = lambda clues, said=said, grid=grid: typed_boards.strip_puzzle(clues, said, grid, told)[1]
+    assert "Left does not print" in held({k: v for k, v in clues.items() if k != "Left 2"})
+    assert "does not say what the `pieces` hold" in held(clues, "Go either way.")
+    assert "one list of lines" in held({k: v for k, v in clues.items() if k != "Pieces 1"})
+    assert "do not share out" in held(clues, grid={**grid, "diagrams": [{"heading": "Left", "rows": 1}, {"heading": "Right", "rows": 1}]})
+    assert "do not fill" in held({**clues, "Pieces 1": ("Clue", "5")})
+    p["preamble"] = said
+    for e, row in zip(p["entries"], ("T", "SOP", "POTS")):
+        e["solution"] = row
+    for line, word in zip(p["offGrid"], ("SOP", "POS", "STOP", "POTS", "SPOT")):
+        line["solution"] = word
+    assert open_grid.faults(p) == []
+    p["offGrid"][2]["solution"] = "SOP"    # the other diagram's word
+    assert "Right 1: SOP does not read" in " ".join(open_grid.faults(p))
+    p["offGrid"][2]["solution"], p["offGrid"][4]["solution"] = "STOP", "SPAT"
+    assert "Left does not hold the letters" in " ".join(open_grid.faults(p))
+
+
 def test_the_filer_holds_a_page_whose_preamble_or_numbers_do_not_say_it():
     clues = {"1": ("One", None)}
     told = ("may run any way", "")

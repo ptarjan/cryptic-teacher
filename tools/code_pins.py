@@ -807,6 +807,9 @@ STANDS = {
     # is built, filed or checked: no read or join names a puzzle to it. So none changes, and both stand where the last pin put them.
     "0dffb3db28323e44": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
     "eeca7d25079ac952": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
+    # Listener 3095: strips of several diagrams, and a one-triangle strip
+    "7662c3700e61d6f6": "2a1caf882793b6c2",  # the readKey: laptop_ocr.read_key, warm_first
+    "13ea6f5cfeeb4303": "1748bd79f1c5ab2a",  # file_gale_listener's join_key
 }
 
 

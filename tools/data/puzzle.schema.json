@@ -560,6 +560,30 @@
        "type": "string",
        "minLength": 1
       },
+      "diagrams": {
+       "description": "`strips` only: the page has several diagrams made of the same pieces, one above the other, each with numbers of its own (Listener 3095). In order, each one's `heading`, the title of its list of clues, and how many of the strips (`rows`) it has.",
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "rows"],
+        "properties": {
+         "heading": {"type": "string", "minLength": 1},
+         "rows": {"type": "integer", "minimum": 1}
+        }
+       }
+      },
+      "pieces": {
+       "description": "Beside `diagrams`, and always there: the title of the list whose answers are each the letters of one piece, jumbled, and the preamble's `words` for it. Which triangles make a piece is for the solver.",
+       "type": "object",
+       "additionalProperties": false,
+       "required": ["heading", "words"],
+       "properties": {
+        "heading": {"type": "string", "minLength": 1},
+        "words": {"type": "string", "minLength": 1}
+       }
+      },
       "starred": {
        "description": "`heading` only: each line of the list titled `heading`, which has no number, starts at one of the squares that print `mark` (`marked`), one line each. `words`: the preamble's for it (Listener 4059: \"Asterisks indicate the starting points for the Set 1 answers\").",
        "type": "object",

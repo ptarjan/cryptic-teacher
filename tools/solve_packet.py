@@ -427,6 +427,13 @@ def open_way(puzzle):
                      "The numbers go in reading order from a corner that is yours to find: along its row and over the edge, then the row beneath, the top row after the last.")
     if open_grid.option(puzzle, "unprinted"):
         said += f" {UNPRINTED}"
+    if apart := open_grid.diagrams(puzzle):
+        first, own = 1, puzzle["openGrid"]["pieces"]
+        for part in puzzle["openGrid"]["diagrams"]:
+            said += f" {part['heading']} is rows {first} to {first + part['rows'] - 1}, and the numbers of its lines are its own."
+            first += part["rows"]
+        said += (f" The {len(apart)} diagrams are the same pieces put together in other ways. The answers under {own['heading']} read along no strip: "
+                 "each is the letters of one piece, jumbled. Give every row's letters.")
     if open_grid.option(puzzle, "morse"):
         said += f" {MORSE_LINES}"
     if loose := open_grid.free_lines(puzzle):
