@@ -240,6 +240,28 @@ with tempfile.TemporaryDirectory() as d:
     kept = mephisto.stamped({**row, "file": "GALE_X1.pdf", "number": 1, "blank": ["1-down"]}, Path(d))
     check("a row the gate refused is no better row", ["1-down"], kept["blank"])
 
+# a page whose puzzle is filed with every clue is not read again; one short of a clue, of another date, or asked for is
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    import fetch_puzzle
+    real, fetch_puzzle.puzzle_path = fetch_puzzle.puzzle_path, lambda series, n: tmp / f"{series}-{n}.json"
+    try:
+        rows = []
+        for n, text, day in ((1, "A clue", "1977-05-01"), (2, "", "1977-05-08"), (3, "A clue", "1999-01-01")):
+            (tmp / f"mephisto-{n}.json").write_text(json.dumps({"date": day, "entries": [{"clue": {"text": text}}]}))
+            rows.append({"file": f"{n}.pdf", "number": str(n), "date": f"1977-05-{7 * n - 6:02d}"})
+            (tmp / f"{n}.pdf").write_text("")
+        (tmp / "ledger.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [*rows, {"file": "1.pdf", "failed": "crashed"}]))
+        filed = g.filed_whole("mephisto", tmp / "ledger.jsonl")
+        check("only the puzzle filed whole on its date ends its page, a later crash row or not", {"1.pdf"}, filed)
+        pages = sorted(tmp.glob("*.pdf"))
+        check("its page is not planned", {"p:2.pdf", "p:3.pdf"},
+              {u["rel"] for u in g.plan_pages("p:", pages, lambda n: False, lambda n: g.STAMP_REREAD, filed)})
+        check("one asked for by name still is", 3,
+              len(g.plan_pages("p:", pages, lambda n: False, lambda n: jumbo.ASKED_REASON, filed)))
+    finally:
+        fetch_puzzle.puzzle_path = real
+
 if fails:
     sys.exit(f"{len(fails)} failed")
 print("ok")

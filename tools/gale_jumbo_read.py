@@ -816,7 +816,8 @@ def asked_units(store=STORE, why=None):
 def plan_pages(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first."""
     rows = load_ledger(store)
-    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)))
+    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)),
+        filed=gale_read.filed_whole(SERIES, Path(store) / LEDGER))
 
 
 def plan(saved=SAVED, store=STORE, solutions=SOLUTIONS, docs=DOCS):

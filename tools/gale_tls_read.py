@@ -148,7 +148,8 @@ def plan(saved=SAVED, store=STORE):
     the solution units (plan_solutions)."""
     rows = load_ledger(store)
     return plan_solutions(store, saved) + gale_read.plan_pages(
-        PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)))
+        PREFIX, page_files(saved), lambda n: read_done(rows.get(n)), lambda n: due_reason(rows.get(n)),
+        filed=gale_read.filed_whole(SERIES, Path(store) / LEDGER))
 
 
 #: A puzzle's solution is printed as a small grid captioned "SOLUTION TO CROSSWORD n" in the issue

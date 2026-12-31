@@ -1200,7 +1200,8 @@ def plan(saved=SAVED, store=STORE):
     """One unit per saved page not read at VERSION (or whose last attempt crashed), newest first. The folder is
     listed each call: the fetch is still adding pages."""
     rows = load_ledger(store)
-    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n), rows), lambda n: due_reason(rows.get(n)))
+    return gale_read.plan_pages(PREFIX, page_files(saved), lambda n: read_done(rows.get(n), rows), lambda n: due_reason(rows.get(n)),
+        filed=gale_read.filed_whole(SERIES, Path(store) / LEDGER))
 
 
 def due_reason(row):

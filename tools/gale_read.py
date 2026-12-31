@@ -252,10 +252,51 @@ def due_reason(row, version):
     return NEVER_READ
 
 
-def plan_pages(prefix, pages, done, reason):
-    """One unit per saved page of `pages` (paths) not `done(name)`, newest first, each planned under `reason(name)`."""
+#: The reasons a filed puzzle leaves nothing to read for (filed_whole). A reread asked for by name keeps its place.
+FILED_ENDS = (NEVER_READ, STAMP_REREAD, UNREADABLE_REASON)
+_HELD = {}
+
+
+def held_whole(path):
+    """The date of the puzzle filed at `path` when every light of it has its clue text, else None (kept by file time)."""
+    try:
+        at = path.stat().st_mtime_ns
+    except OSError:
+        return None
+    if _HELD.get(path, (None,))[0] != at:
+        puzzle = json.loads(path.read_text())
+        whole = all(((e.get("clue") or {}).get("text") or "").strip() for e in puzzle["entries"])
+        _HELD[path] = (at, puzzle.get("date") if whole else None)
+    return _HELD[path][1]
+
+
+def filed_whole(series, ledger):
+    """{page file name} of the pages in `ledger` whose number and date, as last read, are those of a puzzle filed with a clue
+    on every light. A read gives a held puzzle only the clues it lacks (file_held), so theirs can give nothing: 12-30, after
+    the typed pages were filed, 2,900 of the 3,450 Mephisto, Jumbo and TLS pages due were such, at 5 to 25 minutes each.
+    The last row with a number is asked, since a crash's row has none."""
+    from fetch_puzzle import puzzle_path
+    seen = {}
+    try:
+        lines = Path(ledger).read_text().splitlines()
+    except OSError:
+        return set()
+    for line in lines:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if row.get("file") and row.get("number") and row.get("date"):
+            seen[row["file"]] = (row["number"], row["date"])
+    return {name for name, (n, day) in seen.items() if held_whole(puzzle_path(series, n)) == day}
+
+
+def plan_pages(prefix, pages, done, reason, filed=()):
+    """One unit per saved page of `pages` (paths) not `done(name)`, newest first, each planned under `reason(name)`; a page of
+    `filed` (filed_whole) is planned only for a reason that is not of FILED_ENDS."""
     todo = sorted((p for p in pages if not done(p.name)), key=lambda p: p.stat().st_mtime, reverse=True)
-    return [{"rel": prefix + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []} for p in todo for r in (reason(p.name),)]
+    return [{"rel": prefix + p.name, "rank": fa.RANKS[r], "reason": r, "needs": []} for p in todo for r in (reason(p.name),)
+            if not (p.name in filed and r in FILED_ENDS)]
 
 
 # ------------------------------------------------------------ one page's unit
