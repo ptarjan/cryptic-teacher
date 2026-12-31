@@ -849,11 +849,48 @@ def alter(puzzle, was, altered):
     return "; ".join(why for _, _, why in flags) or None
 
 
+#: A preamble whose outer squares no clue answers.
+UNCLUED_RIM = re.compile(r"\bunclued\s+perimeter\b", re.I)
+#: One that has some answers entered from their far end.
+REVERSED = re.compile(r"\breversal\s+of\s+(?:some\s+)?answers\b|\banswers\s+(?:are|may\s+be|must\s+be)\s+(?:entered\s+)?(?:reversed|backwards)\b", re.I)
+
+
+def lines_entered(puzzle, answers, told, thick):
+    """({line id: the letters entered}, None), or (None, why) where the answers `told` ({line id: ANSWER}) are not, one each, all the runs of two squares or more that the bars printed on
+    the solution (`thick`, typed_bars' rows) cut from an open grid filled with `answers`. A run reads from its
+    far end where the preamble says answers are reversed (Listener 3471). A perimeter it calls unclued has no line (3499)."""
+    if not thick:
+        return None, "--lines gives the answers of an open grid, and --bars does not give the bars printed on its solution"
+    letters = {at: ch for e in puzzle["entries"] for at, ch in zip(squares(e), answers[entry_id(e)])}
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    if len(thick) != rows or any(len(row) != cols for row in thick):
+        return None, f"the bars of --bars are not {cols} by {rows}"
+    rim = 1 if UNCLUED_RIM.search(puzzle.get("preamble") or "") else 0
+    runs = []
+    for line, side in [([(x, y) for x in range(cols)], "r") for y in range(rim, rows - rim)] + [
+            ([(x, y) for y in range(rows)], "b") for x in range(rim, cols - rim)]:
+        run = ""
+        for x, y in line:
+            run += letters.get((x, y), "")
+            if (x, y) not in letters or (x, y) == line[-1] or thick[y][x] in (side, "+"):
+                runs.append(run)
+                run = ""
+    left, entered = [run for run in runs if len(run) > 1], {}
+    turned = REVERSED.search(puzzle.get("preamble") or "")
+    for cid, word in told.items():
+        if (run := next((r for r in (word, *([word[::-1]] if turned else [])) if r in left), None)) is None:
+            return None, f"{cid}: {word} is no run left between the bars of the printed solution"
+        left.remove(run)
+        entered[cid] = run
+    return (None, f"the printed solution's bars leave runs that no line of --lines answers: {', '.join(left[:5])}") if left else (entered, None)
+
+
 def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None, lines_of=None, proofs_of=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers,
     `lines_of` --lines' clue lines ({number: {entry id: line}}), which every light of a `looseClues` puzzle without a clue of
-    its own must name; of a `columnWords` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}).
+    its own must name; of a `columnWords` or `openGrid` puzzle, whose lines no light names, each line's own answer ({number: {line id: ANSWER}}):
+    an open grid's are all the runs between the bars of its printed solution (lines_entered).
     `proofs_of` is --proofs' ({number: {entry id: {"is": sum, "why": how the clue says it}}})."""
     import apply_solution
     out = {"done": [], "refused": []}
@@ -901,6 +938,17 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 out["refused"].append((pid, bad[0]))
                 continue
             fill_ = {entry_id(e): e["solution"] for e in laid["entries"]} | {cid: {"answer": item["solution"]} for cid, item in groups.off_grid(laid)}
+        elif told and "openGrid" in puzzle:     # the print shows no light's clue: each clue line says the run it answers
+            asked = {cid for cid, _ in groups.off_grid(puzzle)}
+            if set(told) != asked:
+                out["refused"].append((pid, "--lines does not give an answer for each clue line of an open grid, and for nothing else"))
+                continue
+            entered, why = lines_entered(puzzle, answers, told, thick)
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            fill_ = {lid: {"answer": word} for lid, word in answers.items()} | {
+                cid: {"answer": run, **({"from": told[cid]} if run != told[cid] else {})} for cid, run in entered.items()}
         elif told:
             # A light with a clue of its own answers no line. Where every line has its light, the lights left over have no clue.
             lined = {entry_id(e) for e in puzzle["entries"] if "lines" in (e.get("clue") or {})}
@@ -924,7 +972,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
-            k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()})
+            k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()},
+            {k: v["from"] for k, v in fill_.items() if isinstance(v, dict) and "from" in v})
         if bad:
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
@@ -939,6 +988,10 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             light["solution"] = loose[uid]
         for cid, item in groups.off_grid(puzzle) if told or whole else ():    # what its light gives it, or its whole row
             item["solution"] = fill_[cid]["answer"] if told else fill_[cid]
+            if told and "openGrid" in puzzle:
+                item.pop("alteration", None)
+                if "from" in fill_[cid]:
+                    item["alteration"] = {"from": fill_[cid]["from"], "steps": [{"op": "reversal"}]}
         for lid, src in (paired_letters.sources(puzzle) if paired_letters.stated(puzzle) else {}).items():   # clues moved round
             light = next(e for e in puzzle["entries"] if entry_id(e) == lid)
             for key in ("wordplaySource", "definitionSource"):
@@ -1002,7 +1055,8 @@ def main(argv=None):
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
     ap.add_argument("--lines", help="--grids: a JSON file of the clue line each light of a loose-clued puzzle answers, "
                                     "{number: {entry id: line}}, where the clues themselves, or the note under the "
-                                    "solution, prove it; of a `columnWords` puzzle {number: {line id: ANSWER}}")
+                                    "solution, prove it; of a `columnWords` or `openGrid` puzzle {number: {line id: ANSWER}}, "
+                                    "an open grid's with the --bars of its solution")
     ap.add_argument("--proofs", help="--grids: a JSON file of the sums that prove squares the print leaves unread, "
                                      '{number: {entry id: {"is": sum, "why": how the clue says it}}} (tools/proved_squares.py)')
     args = ap.parse_args(argv)

@@ -331,16 +331,19 @@ filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
 check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A grid filed whole through --grids where some clues hold no light, or some lights no clue.
-def through(of, lines=None):
+def through(of, lines=None, bars=None):
     """What apply_grids says of `of`, three readers alike, writing nothing."""
     d = Path(tempfile.mkdtemp())
     for r in "abc":
         (d / "in" / r).mkdir(parents=True)
         (d / "in" / r / "1.json").write_text(json.dumps({"grids": sheet()}))
     (d / "times-1.json").write_text(json.dumps(of))
+    if bars:
+        (d / "bars").mkdir()
+        (d / "bars" / "1.json").write_text(json.dumps({"bars": bars}))
     find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
     try:
-        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], lines_of=lines and {"1": lines})
+        got = H.apply_grids(d / "in", [("times-1", "2000-01-02", "https://x.org/")], lines_of=lines and {"1": lines}, bars=bars and d / "bars")
     finally:
         H.puzzle_paths.find = find
     return got["refused"][0][1] if got["refused"] else "filed"
@@ -360,6 +363,35 @@ check("where every clue line has its light, the lights left over have none (List
 for name, lines in (("a line with no light", {"1-across": 1}), ("a line named twice", {"1-across": 1, "2-down": 1}),
                     ("a line the page has not", {"1-across": 1, "2-down": 2, "1-down": 3})):
     check(f"{name} is refused", "--lines does not name" in through(spare, lines))
+
+# An open grid's clues name no light: the bars of its printed solution cut it into runs, one to each clue line
+cut = {"id": "times-1", "number": 1, "preamble": "Direction sometimes necessitates reversal of answers.", "dimensions": {"cols": 3, "rows": 2}, "openGrid": {"way": "either"}, "entries": [
+    {"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 3} for n in (1, 2)]}
+
+
+def unread(*of):
+    """Why lines_entered refuses, or None."""
+    return H.lines_entered(*of)[1]
+
+
+rows_, cuts, own_words = {"1-across": "CAT", "2-across": "OWE"}, ["r..", "..."], {"1-offgrid": "TA", "2-offgrid": "OWE", "3-offgrid": "CO", "4-offgrid": "AW", "5-offgrid": "TE"}
+check("every run between the bars answers a line", unread(cut, rows_, own_words, cuts) is None)
+backward = {**own_words, "2-offgrid": "EWO"}
+check("one whose letters stand from the far end is entered so (Listener 3471)", H.lines_entered(cut, rows_, backward, cuts)[0]["2-offgrid"] == "OWE")
+check("but not on a page that reverses none", "is no run" in unread({**cut, "preamble": "All clues are normal."}, rows_, backward, cuts))
+check("an answer across a bar is no run", "2-offgrid: CAT is no run" in unread(cut, rows_, {**own_words, "2-offgrid": "CAT"}, cuts))
+check("nor is a run two lines answer", "5-offgrid: CO is no run left" in unread(cut, rows_, {**own_words, "5-offgrid": "CO"}, cuts))
+check("a run no line answers is refused", unread(cut, rows_, {k: w for k, w in own_words.items() if w != "OWE"}, cuts).endswith(": OWE"))
+check("and so are lines without the solution's bars", "--bars does not give" in unread(cut, rows_, own_words, None))
+framed = {"preamble": "Around the unclued perimeter is a title.", "dimensions": {"cols": 4, "rows": 3}, "entries": [
+    {"number": n, "direction": "across", "position": {"x": 0, "y": n - 1}, "length": 4} for n in (1, 2, 3)]}
+around = {"1-across": "ABCD", "2-across": "EOXF", "3-across": "GHIJ"}
+inner = {"1-offgrid": "EOXF", "2-offgrid": "BOH", "3-offgrid": "CXI"}
+check("an unclued perimeter needs no line (Listener 3499)", unread(framed, around, inner, ["...."] * 3) is None)
+check("one the preamble does not call so does", "ABCD" in unread({**framed, "preamble": "A title."}, around, inner, ["...."] * 3))
+opened = {**copy.deepcopy(blank), "openGrid": {"way": "either"}, "offGrid": [{"clue": {"text": "pet"}}, {"clue": {"text": "drink"}}]}
+check("an open grid's lines are answered all or none", "--lines does not give an answer for each clue line" in through(opened, {"1-offgrid": "CAT"}, ["..."] * 3))
+check("and by the runs there are", "2-offgrid: DOG is no run" in through(opened, {"1-offgrid": "CAT", "2-offgrid": "DOG"}, ["..."] * 3))
 
 # A barred grid has no blocks: the thick lines read off the print must be its own, every one.
 own = ["r..", "..b", "..."]
