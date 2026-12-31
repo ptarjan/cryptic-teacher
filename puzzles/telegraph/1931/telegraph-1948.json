@@ -738,11 +738,40 @@
     "countFrom": "grid"
    },
    "solution": "INK",
-   "annotationWithheld": {
-    "why": "'This in a thing is thought': the answer placed in THING gives THINKING (thought), and 'This' only stands for the answer, so no word of the clue defines it",
-    "clue": "This in a thing is thought",
-    "answer": "INK",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This in",
+       "at": 0,
+       "note": "'this' stands for the entry, which goes in the other piece to make the longer word; so take that piece away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is thought",
+       "at": 16,
+       "gives": "THINKING",
+       "note": "thinking is another word for thought; 'is' says what the sum comes to"
+      },
+      {
+       "words": "a thing",
+       "at": 8,
+       "gives": "THING",
+       "note": "the word 'thing' itself is the piece that the entry goes into"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idea is contained in an object.",
+     "walkthrough": "The clue works backwards: it says what you get when the entry is put into another word. It gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -1461,11 +1490,49 @@
     "countFrom": "grid"
    },
    "solution": "SPAR",
-   "annotationWithheld": {
-    "why": "'Made from 29 down tailless': the other answer without its last letter is rearranged, and every word is wordplay, so no word of the clue defines the answer",
-    "clue": "Made from 29 down tailless",
-    "answer": "SPAR",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Made from",
+       "at": 0,
+       "note": "one thing made from another uses the same material, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 18,
+         "note": "without its tail, a word loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "29 down",
+         "at": 10,
+         "gives": "SPRAT",
+         "note": "the answer at that number, a small sea fish, supplies the letters"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been produced from another entry with its end cut off.",
+     "walkthrough": "'Tailless' suits the other answer, which is a fish. The clue gives no definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tailless"
+    }
    }
   },
   {
