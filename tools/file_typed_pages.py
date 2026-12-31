@@ -3727,7 +3727,7 @@ def loose_uncounted(puzzle):
     bare = [e for e in puzzle["entries"] if "lines" in e["clue"]]
     if len(bare) != len(puzzle["entries"]):
         return None
-    lines, preamble = source_rows.meant_lines(puzzle["id"], puzzle["offGrid"]), puzzle.get("preamble")
+    lines, preamble = source_rows.meant_lines(puzzle, puzzle["offGrid"]), puzzle.get("preamble")
     altered = source_rows.counts_altered(puzzle["id"], preamble)
     why = unclued_counts.loose_misfit(preamble, lines, [e["length"] for e in bare], altered)
     counts = [sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines]
@@ -8631,7 +8631,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
         puzzle = loose_puzzle(fgl, reading, rows, items, numbering)
         if any(e["length"] == 2 for e in puzzle["entries"]) and not loose_uncounted(puzzle):
             return puzzle, None
-    meant = source_rows.meant_lines(reading["id"], ladder_lines(items, preamble))
+    meant = source_rows.meant_lines({"id": reading["id"], "preamble": preamble}, ladder_lines(items, preamble))
     if why := unclued_counts.loose_misfit(preamble, meant, [*left.values()],
                                           source_rows.counts_altered(reading["id"], preamble)):
         return None, f"held: {why}"

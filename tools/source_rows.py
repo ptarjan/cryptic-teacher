@@ -455,6 +455,21 @@ def cells_counted(puzzle):
     return bool(CELLS_COUNTED.search((puzzle or {}).get("preamble") or ""))
 
 
+#: How a preamble says the second of two numbers printed for a clue, "(8;5)", counts nothing: it names one letter of the
+#: answer (Listener 4243).
+LETTER_NUMBERED = re.compile(r"(?i)\bnumber\s+after\s+the\s+length\s+in\s+brackets\s+indicates\s+one\s+letter\s+of\s+the\s+answer\b")
+
+
+def length_alone(puzzle, printed):
+    """The answer's length out of a `printed` "8;5" whose second number the preamble says names one of its letters
+    (LETTER_NUMBERED), which must be one it has; else None."""
+    said = re.fullmatch(r"([\d,\-]+);(\d+)", printed or "")
+    if said and LETTER_NUMBERED.search((puzzle or {}).get("preamble") or "") \
+            and 1 <= int(said[2]) <= sum(enumeration.counts(said[1])):
+        return said[1]
+    return None
+
+
 def counts_waived(puzzle):
     """Whether the printed preamble says a clue's count may differ from its light (COUNTS_STATED):
     the count is then kept as printed and no length check holds it to the grid. A page with a row of COUNTS_ALTERED is
@@ -1163,14 +1178,20 @@ def printed_count_wrong(pid, eid, printed):
     return row[1] if row and row[0] == printed else None
 
 
-def meant_lines(pid, lines):
-    """The loose clue `lines` (`offGrid` items) of puzzle `pid`, each by the count its answer reads by where the paper printed
-    that count wrong (its "<k>-offgrid" row of PRINTED_COUNT_WRONG): what the lights' lengths are held to. The filed lines keep
-    the count as printed."""
+def meant_count(puzzle, eid, printed):
+    """The count clue `eid`'s answer reads by where that is not all of what is `printed`: the paper misprinted it
+    (printed_count_wrong), or a second number counts nothing (length_alone). Else None."""
+    return printed_count_wrong((puzzle or {}).get("id"), eid, printed) or length_alone(puzzle, printed)
+
+
+def meant_lines(puzzle, lines):
+    """The loose clue `lines` (`offGrid` items) of `puzzle` (its `id` and `preamble`), each by the count its answer reads by
+    where that is not what the page prints (meant_count; a misprint is its "<k>-offgrid" row of PRINTED_COUNT_WRONG): what the
+    lights' lengths are held to. The filed lines keep the count as printed."""
     out = []
     for k, line in enumerate(lines or [], 1):
         clue = line.get("clue") or {}
-        meant = printed_count_wrong(pid, f"{k}-offgrid", clue.get("enumeration"))
+        meant = meant_count(puzzle, f"{k}-offgrid", clue.get("enumeration"))
         out.append({**line, "clue": {**clue, "enumeration": meant}} if meant else line)
     return out
 

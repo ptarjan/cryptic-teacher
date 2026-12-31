@@ -701,18 +701,18 @@ UNCOUNTED = ("split", "points", "sum")
 
 
 def off_grid_count(puzzle, cid):
-    """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where the
-    paper misprints it (source_rows.PRINTED_COUNT_WRONG). A line that says it has several `answers` and prints one count
+    """The letters the `offGrid` clue `cid` has a count for, 0 for none: the printed count, or the one meant where that is
+    not all of what is printed (source_rows.meant_count). A line that says it has several `answers` and prints one count
     is counted once a light where each light that names it is that long ("Each clue is really two clues", Listener 4198),
     or where each answer is the whole clue's (`alsoAnswers`), whose count is then every answer's."""
     import enumeration
-    from source_rows import printed_count_wrong
+    from source_rows import meant_count
     if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"]["way"] in UNCOUNTED:
         return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
     said = item["clue"].get("enumeration")
-    count = sum(enumeration.counts(printed_count_wrong(puzzle.get("id"), cid, said) or said))
+    count = sum(enumeration.counts(meant_count(puzzle, cid, said) or said))
     lights = [e.get("length") for e in line_lights(puzzle).get(k) or []]
     # in a grid of parts a line may leave open how many of its like-numbered lights it clues: those that name it count
     many = item.get("answers") or "numberedParts" in puzzle and len(lights)

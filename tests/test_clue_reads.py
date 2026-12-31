@@ -128,6 +128,31 @@ del unread["clueCode"], unread["entries"][0]["clue"]["reads"]
 check("a map is filed from a fill", ([], MAP), (clue_reads.filed(unread, {
     "clueCode": {a.lower(): b for a, b in MAP.items()}, "1-across": {"reads": "Cat"}, "2-across": {"reads": "Bat (ad)"}}), unread["clueCode"]))
 
+# "Each of the remaining across clues has had its words cyclically rotated" (Listener 4243), on a page whose clues are loose lines.
+TURNED = {**puzzle([], "Each across clue has had its words cyclically rotated"), "openGrid": True, "looseClues": True, "offGrid": [
+    {"heading": "Across", "clue": {"text": "skirt, shorter for local Work", "enumeration": "3"}},
+    {"clue": {"text": "times confounded Heartless foolery in (6, two words)"}},
+    {"heading": "Down", "clue": {"text": "Drum up a tenor", "enumeration": "5"}}]}
+TURNED["preambleGrants"][0]["clues"] = ["across"]
+
+
+def turned(line, words, **change):
+    p = {**copy.deepcopy(TURNED), **change}
+    p["offGrid"][line - 1]["clue"]["reads"] = {"text": words}
+    return [i for i, _ in clue_reads.problems(p)]
+
+
+check("a line may read as its own words begun at another", [], turned(1, "Work skirt, shorter for local"))
+check("a count in words is no part of them", [], turned(2, "Heartless foolery in times confounded"))
+check("no word may be moved out of turn", ["1-offgrid"], turned(1, "Work skirt, for shorter local"))
+check("nor all of them left where they are", ["1-offgrid"], turned(1, "skirt, shorter for local Work"))
+check("nor a line of the other list turned", ["3-offgrid"], turned(3, "up a tenor Drum"))
+check("nor any where the grant says no more than that clues are changed", ["1-offgrid"], turned(
+    1, "Work skirt, shorter for local", preambleGrants=[{"grants": ["clueReads"], "words": "The clues are not as printed"}]))
+filed = copy.deepcopy(TURNED)
+check("a fill gives it", ([], {"text": "Work skirt, shorter for local"}), (clue_reads.filed(filed, {
+    "1-offgrid": {"answer": "TUT", "reads": "Work skirt, shorter for local"}}), filed["offGrid"][0]["clue"]["reads"]))
+
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))
 

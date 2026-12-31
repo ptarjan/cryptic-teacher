@@ -12,15 +12,19 @@ stands only where `preambleGrants` gives the clue `clueReads`, and only where th
     (Listener 3622): `clueCode` is then the letter each is printed as, {"A": "X", "B": "C", ...}, two of which may be
     alike. Two clues or more must read by it, as one alone would fit many readings;
   * its second part printed at another number (Listener 779): `tailAt` is the clue whose print ends with that part. The
-    first part is this clue's own, both are in one list, and what is left of the other clue is its own first part.
+    first part is this clue's own, both are in one list, and what is left of the other clue is its own first part;
+  * its words turned round ("has had its words cyclically rotated", Listener 4243), which the grant's own `words` say
+    (rotated): `reads.text` is the printed words, each as printed, begun at another of them. A loose clue line (`offGrid`)
+    may read so too, and in neither other way.
 
 A fill (tools/apply_solution.py) gives `"reads"` beside a clue's answer, and `"clueCode"` beside the entries; the number a
 second part is printed at is worked out (filed).
 """
 import re
 
+import enumeration
 import preamble_grants
-from groups import entry_id, further
+from groups import entry_id, further, off_grid
 
 KEY, CODE = "reads", "clueCode"
 
@@ -55,6 +59,23 @@ def clue_of(entry):
     return {**{k: v for k, v in clue.items() if k not in (KEY, "italics", "breaks", "damaged", "asPrinted")}, "text": clue[KEY]["text"]}
 
 
+#: How a preamble says each clue's words are printed from another of them on, and then from the first.
+ROTATED = re.compile(r"(?i)\bwords\s+(?:cyclically\s+(?:rotated|permuted)|rotated\s+cyclically)\b")
+
+
+def rotated(puzzle, i):
+    """Whether a clueReads grant of clue `i` says the words of its clues are rotated."""
+    return any(ROTATED.search(g.get("words") or "")
+               and preamble_grants.allows({**puzzle, "preambleGrants": [g]}, preamble_grants.CLUE_READS, i)
+               for g in puzzle.get("preambleGrants") or [])
+
+
+def turned(printed, reads):
+    """Whether `reads` is the words of `printed` begun at another word than the first, a count in words after them left out."""
+    own, said = enumeration.unworded(printed).split(), reads.split()
+    return any(own[n:] + own[:n] == said for n in range(1, len(own)))
+
+
 def _halves(own, reads, other):
     """[(first part, second part)] that make `reads` of the start of the print `own` and the end of the print `other`,
     something of each left over. A cut may fall inside a word (Listener 779's "Medes" and "Roley": Medley, Roes)."""
@@ -64,15 +85,17 @@ def _halves(own, reads, other):
 
 def problems(puzzle):
     """[(entry id, what is wrong)] of the puzzle's `reads`, and of a `clueCode` with none."""
-    ids = {entry_id(e): e for e in puzzle.get("entries") or []}
+    lines = dict(off_grid(puzzle))
+    ids = {entry_id(e): e for e in puzzle.get("entries") or []} | lines
     held = {i: e["clue"][KEY] for i, e in ids.items() if KEY in (e.get("clue") or {})}
     code, cuts = puzzle.get(CODE), {}
-    others = [h for e in ids.values() for h in further(e)] + (puzzle.get("offGrid") or [])
+    others = [h for e in puzzle.get("entries") or [] for h in further(e)]
     out = [("puzzle", f"`{KEY}` is only for a clue printed at a light's own number")] if any(
         KEY in (h.get("clue") or {}) for h in others) else []
-    if code and not any("tailAt" not in r for r in held.values()):
+    coded = [i for i, r in held.items() if "tailAt" not in r and not rotated(puzzle, i)]
+    if code and not coded:
         out.append(("puzzle", f"{CODE}, but no clue `{KEY}` out of it"))
-    if isinstance(code, dict) and sum("tailAt" not in r for r in held.values()) == 1:
+    if isinstance(code, dict) and len(coded) == 1:
         out.append(("puzzle", f"{CODE} changes letter for letter, and one clue alone reads by it: it proves nothing"))
     named = "the letters given" if isinstance(code, dict) else code
     for i, reads in held.items():
@@ -80,6 +103,11 @@ def problems(puzzle):
         if not preamble_grants.allows(puzzle, preamble_grants.CLUE_READS, i):
             out.append((i, f"`{KEY}`, but the puzzle's preamble, as read in preambleGrants, does not say this clue is in code "
                            f"or in two places ({preamble_grants.CLUE_READS}): it is solved from the words printed"))
+        elif not at and rotated(puzzle, i):
+            if not turned(own, reads["text"]):
+                out.append((i, f"{reads['text']!r} is not the words of {own!r} begun at another of them"))
+        elif i in lines:
+            out.append((i, f"`{KEY}` of a loose clue line is only its own words rotated, and no grant says they are"))
         elif not at:
             if not code:
                 out.append((i, f"`{KEY}` with neither the puzzle's {CODE} nor a `tailAt` to show it is what is printed"))
@@ -110,12 +138,12 @@ def filed(puzzle, fill):
     fill names it: "tailAt")."""
     if code := fill.pop(CODE, None):
         puzzle[CODE] = {letters(a): letters(b) for a, b in code.items()} if isinstance(code, dict) else letters(code)
-    ids, out = {entry_id(e): e for e in puzzle.get("entries") or []}, []
+    ids, out = {entry_id(e): e for e in puzzle.get("entries") or []} | dict(off_grid(puzzle)), []
     for i, given in fill.items():
         if i not in ids or not isinstance(given, dict) or not given.get(KEY):
             continue
         clue, text, at = ids[i]["clue"], " ".join(str(given[KEY]).split()), given.get("tailAt")
-        if not at and not puzzle.get(CODE):
+        if not at and not puzzle.get(CODE) and not i.endswith("-offgrid") and not rotated(puzzle, i):
             homes = [j for j, e in ids.items() if j != i and j.partition("-")[2] == i.partition("-")[2]
                      and _halves(clue.get("text") or "", text, e["clue"].get("text") or "")]
             if len(homes) != 1:

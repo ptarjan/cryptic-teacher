@@ -1379,7 +1379,7 @@ def no_number_faults(puzzle):
             out.append(f"{len(flagged)} chains, but {len(lines)} clue lines")
     elif why := unclued_counts.loose_misfit(
             paper_notes.mended(paper_notes.MISCOUNTS.get(puzzle.get("id")), puzzle.get("preamble")),
-            meant_lines(puzzle.get("id"), lines), unclued_counts.unclaimed_sizes(puzzle), counts_altered(puzzle.get("id"), counts_said(puzzle))):
+            meant_lines(puzzle, lines), unclued_counts.unclaimed_sizes(puzzle), counts_altered(puzzle.get("id"), counts_said(puzzle))):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max(lettered.numbers(names).values() if by_letter else (int(n) for row in names for n in row if n.isdigit()),

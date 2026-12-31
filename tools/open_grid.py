@@ -611,7 +611,7 @@ def plain_faults(puzzle):
     letters = {sq: ch for e in entries for sq, ch in zip(cells(e), parts(e))} if full else None
     if option(puzzle, "barred"):
         # a count the paper printed wrong is held to the runs as its row reads it (source_rows.PRINTED_COUNT_WRONG)
-        meant = source_rows.meant_lines(puzzle.get("id"), [item for item, _ in lines])
+        meant = source_rows.meant_lines(puzzle, [item for item, _ in lines])
         out += barred_lights.faults(puzzle, letters, [(item, at) for item, (_, at) in zip(meant, lines, strict=True)])
     if not full:
         return out
