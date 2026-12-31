@@ -134,10 +134,13 @@ def keep_reading(old, puzzle):
 
 def lay_reading(puzzle):
     """Give `puzzle` the reading PREAMBLE_ROWS holds of the preamble it carries. One built from its clues alone
-    brings its preamble and no reading, and its hints were refused for want of it (book-9053)."""
+    brings its preamble and no reading, and its hints were refused for want of it (book-9053). What the row reads out of
+    the preamble beside the grants (the names of notes, the bases a grid is entered in: listener-3329) goes on with it."""
     row = PREAMBLE_ROWS.get(puzzle["id"], {})
-    if puzzle.get("preamble") and "preambleGrants" in row and row.get("preamble", puzzle["preamble"]) == puzzle["preamble"]:
-        puzzle.setdefault("preambleGrants", row["preambleGrants"])
+    if puzzle.get("preamble") and row.get("preamble", puzzle["preamble"]) == puzzle["preamble"]:
+        for key in ("preambleGrants", "noteNames", "numberBases"):
+            if key in row:
+                puzzle.setdefault(key, row[key])
 
 
 def recheck_for_preamble(old, puzzle):

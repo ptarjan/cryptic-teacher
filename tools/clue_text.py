@@ -138,7 +138,7 @@ COUNT_BODY = r"[\dSIl,.\- ]"
 #: spells it ("(11, 2 words)", "(10, two words)", "(8, hyphenated)"): the clue
 #: is closed by it, and enumeration.worded() reads it as such, so its figure is
 #: never a second part of the count. Its text keeps it as printed.
-COUNT_WORDS = r"(?:\s*,\s*(?:\d|two|three|four|five|six|seven|eight)\s+words|\s*,\s*hyphenated)"
+COUNT_WORDS = r"(?:\s*[,.]\s*(?:\d|two|three|four|five|six|seven|eight)\s+words|\s*[,.]\s*hyphen(?:at)?ed)"
 #: A closed count ending a line ("(8)", "(3,7)."), the bracket's body read badly.
 _COUNT_CLOSED_END = re.compile(rf"\(\s*{COUNT_BODY}{{1,9}}(?:{COUNT_WORDS})?\)\W{{0,2}}$")
 #: A line that is only the tail of a count the line before opened ("3, 5)." under

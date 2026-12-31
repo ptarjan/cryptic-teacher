@@ -4120,6 +4120,8 @@ def test_a_number_of_words_inside_the_bracket_or_before_it_is_one_clue():
 
 def test_a_count_words_first_with_its_total_alone_is_a_worded_count():
     assert enumeration.worded("Gets out by mistake. (Two words 7)") == (7, 2)
+    assert enumeration.worded("Total weight (5, hyphened)") == (5, "-")  # Listener 3329, with its "(9. two words)"
+    assert enumeration.worded("Unaccompanied girl (9. two words)") == (9, 2)
     assert held.worded_total("Gets out by mistake. (Two words 7)") == 7
     assert enumeration.unworded("Gets out by mistake. (Two words 7)") == "Gets out by mistake."
 

@@ -48,6 +48,19 @@ run((
     ("a model never replaces a model", R.carried(model, puzzle("x-1", "model", ["CAT", "DOG"])), None),
 ))
 
+# A figure that is an answer's number goes with that answer, between two prints of the same bases only.
+bases = {"values": {"C": 0}, "across": [9], "down": [5]}
+figures = puzzle("book-3", "model", ["332", "61"], model="opus", check="2 entries")
+figures["entries"][0]["alteration"] = {"from": "ENSNARE", "steps": [{"op": "inBase"}]}
+figures["numberBases"] = {**bases, "words": "the book's wording"}
+of = lambda filed: [e.get("alteration") for e in R.carried({**unsolved, **filed}, figures)["entries"]]
+run((
+    ("a number goes with its answer", of({"numberBases": {**bases, "words": "the paper's"}}),
+     [{"from": "ENSNARE", "steps": [{"op": "inBase"}]}, None]),
+    ("not where the bases differ", of({"numberBases": {**bases, "across": [8]}}), [None, None]),
+    ("nor where none are filed", of({}), [None, None]),
+))
+
 # The burn's queue solves one of a both-unsolved reprint pair, the newspaper's copy.
 import prereset_plan as P
 import carry_reprint_answers as C

@@ -277,9 +277,9 @@ def _printed_lights(puzzle):
 def carried(target, source):
     """`target` (an unsolved copy of a puzzle) with the answers of `source`
     (another print of it that answers), or None where nothing is to carry.
-    Only answers travel: the clue words, annotations and every other field
-    stay the target's own, since an annotation is written against its own
-    clue words. The solutions block is the source's, so an official key stays
+    Only answers travel (with the word behind each figure, in a grid of number
+    bases): the clue words, annotations and every other field stay the target's
+    own, since an annotation is written against its own clue words. The solutions block is the source's, so an official key stays
     published (an answer key or write-up the source holds is the target's too)
     and a model solve stays origin model with its model, date and detail; a
     model or write-up check line says where the answers came from. A model
@@ -310,8 +310,18 @@ def carried(target, source):
             return True
         return light(e) not in printed and _words(e["clue"].get("text")) == _words(s["clue"].get("text"))
 
-    entries = [{**e, "solution": held[light(e)]["solution"]} if takes(e) else e
-               for e in target["entries"]]
+    # Where the grid holds each answer's number in a base (base_entry), the figures say nothing without the answer they
+    # stand for, which is the entry's `alteration`: the two go together, between prints that file the same bases
+    # (listener-3329 and book-31017 word the instruction differently).
+    bases = lambda p: {k: v for k, v in (p.get("numberBases") or {}).items() if k != "words"}
+    paired = bool(bases(target)) and bases(target) == bases(source)
+
+    def taken(e):
+        s = held[light(e)]
+        return {**e, "solution": s["solution"], **({"alteration": copy.deepcopy(s["alteration"])}
+                                                   if paired and s.get("alteration") else {})}
+
+    entries = [taken(e) if takes(e) else e for e in target["entries"]]
     if not any(e.get("solution") for e in entries):
         return None
     solutions = dict(given)
