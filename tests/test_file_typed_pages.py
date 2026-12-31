@@ -1915,10 +1915,12 @@ def test_every_row_of_the_altered_counts_table_parses_and_quotes_its_preamble():
     assert table and all(len(row["words"].split()) > 3 for row in table.values())
     rule = typed.source_rows._altered_rule
     assert rule("-1,+1") == {-1, 1}
-    # "shared": two counts of answers that share squares fill a light longer than either and shorter than both together
-    assert typed.source_rows.altered_lengths(rule("shared,0"), [6, 6]) == {7, 8, 9, 10, 11, 12}
-    assert typed.source_rows.altered_lengths(rule("shared"), [6, 6]) == set(range(7, 12))
-    assert typed.source_rows.altered_lengths(rule("shared"), [12]) == set()
+    # "common": a light takes letters that two words have in common, never more than the shorter has (Listener 1615)
+    assert typed.source_rows.altered_lengths(rule("common"), [8, 6]) == {1, 2, 3, 4, 5, 6}
+    assert typed.source_rows.altered_lengths(rule("common"), [12]) == set()
+    pairs = {"changed": None, "most": None, "across": rule("common"), "down": rule("common")}
+    assert typed.source_rows.misaltered(pairs, {"1-across": ([8, 6], 4), "1-down": ([4, 4], 4)}) is None
+    assert "1-across" in typed.source_rows.misaltered(pairs, {"1-across": ([8, 6], 7)})  # longer than the shorter word
     for bad in ("", "some", "*2", "-1;+1"):
         try:
             rule(bad)
@@ -4733,24 +4735,6 @@ def test_a_hyphen_seen_printed_is_no_line_end():
     finally:
         del source_rows.PRINTED_LETTERS["mephisto-0", "1-across"]
         source_rows._seen_texts.cache_clear()
-
-def test_two_counts_sharing_squares_stamp_the_light_with_its_overlap():
-    rows = typed.source_rows
-    was = rows.counts_altered
-    rows.counts_altered = lambda *a: {"across": {0}, "down": {"shared", 0}}
-
-    def light(way, length):
-        return {"number": 1, "direction": way, "length": length,
-                "clue": {"enumeration": "6,6", "separators": [{"at": 6, "mark": ","}]}}
-    puzzle = {"id": "listener-0", "entries": [light("down", 10), light("across", 10), light("down", 12), light("down", 6)]}
-    try:
-        rows.stamp_shared(puzzle)
-    finally:
-        rows.counts_altered = was
-    shared, *others = puzzle["entries"]
-    assert shared["overlap"] == 2 and "separators" not in shared["clue"]
-    assert all("overlap" not in e and e["clue"]["separators"] for e in others)
-
 
 def test_a_one_square_page_takes_a_light_two_looks_saw_no_clue_for():
     import types

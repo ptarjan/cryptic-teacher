@@ -706,6 +706,10 @@ STANDS = {
     # typed pages file. So no read or join changes. The keys named are those the results stand under.
     "824d9867d258ae7f": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
     "9be3dbd39ddd46ae": "4044fb570cf52d91",  # file_gale_listener's join_key
+    # listener_counts_altered.tsv's rule `common` in place of `shared`, and no stamping of `overlap`: no row of the table had
+    # `shared`, and only a typed page's filing asks. So no kept read or join changes. The keys named are those the results stand under.
+    "3c2b81dca18c7e2b": "15aaeb2e938b2974",  # the readKey: laptop_ocr.read_key, warm_first
+    "08b9a8645b4da457": "4044fb570cf52d91",  # file_gale_listener's join_key
 }
 
 

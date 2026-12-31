@@ -59,6 +59,7 @@ square, "-" none, anything else what is printed in it.
     line: 0,0 4,0 4,3 dashed arrow
     circle: 2,1.5 0.5          its middle and its radius
     word: 2,1.5 A              the middle of what is printed there
+                               (two words with rings joined by lines are a sketch, each letter a word: Listener 1615)
     # art                      the artwork printed behind, over or beside the grid (`drawn`): a shape a line, as the JSON the puzzle
     {"circle": [3, 4, 0.5]}    holds. The second reader lays tools/draw_art.py's drawing of it beside the page and types the one
                                word "same", or the shapes put right (drawn_art.agreed)
