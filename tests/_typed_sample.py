@@ -34,6 +34,15 @@ def plain(puzzle):
         == {(e["number"], e["direction"]): (e["position"]["y"], e["position"]["x"]) for e in entries}
 
 
+def typed(clue):
+    """The clue's words as a reader types them: what is printed in italics _so_."""
+    text = clue["text"]
+    for r in reversed(clue.get("italics") or []):
+        at, end = r["at"], r["at"] + r["length"]
+        text = f"{text[:at]}_{text[at:end]}_{text[end:]}"
+    return text
+
+
 def lay(puzzle, folder, numbers=True, readers=("one", "two")):
     """Write the typed files of `puzzle` for each reader under `folder`, its printed numbers with `numbers`."""
     pid, entries = puzzle["id"], puzzle["entries"]
@@ -41,7 +50,7 @@ def lay(puzzle, folder, numbers=True, readers=("one", "two")):
     for reader in readers:
         at = folder / reader
         at.mkdir(parents=True, exist_ok=True)
-        (at / f"{pid}.txt").write_text("".join(f"{e['direction'][0].upper()} {e['number']} {e['clue']['text']} "
+        (at / f"{pid}.txt").write_text("".join(f"{e['direction'][0].upper()} {e['number']} {typed(e['clue'])} "
                                                f"({e['clue']['enumeration']})\n" for e in entries), encoding="utf-8")
         (at / f"{pid}.grid").write_text("\n".join(puzzle["bars"]) + "\n", encoding="utf-8")
         (at / f"{pid}.note.txt").write_text("\n".join(note) + "\n", encoding="utf-8")
