@@ -127,6 +127,8 @@ LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
 LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
 #: Words in italics, or the front of one, "the _bright_est"; a mark that could as well open the next pair ("_a_b_") is neither.
 ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?!_|[^\W_]+_)")
+#: A clue in italics to the end of its count, "_the clue (5)_": the words' own marks close before the count, which the filer reads by itself.
+ITALIC_COUNT = re.compile(r"(_[^_]*\w[^_]*?)(\s*\([^()_]*\d[^()_]*\))_\s*$")
 #: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
 ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
 #: The name of a light that is no number of ours: the letter its first square prints ("[A]", Listener 4223), or under an
@@ -173,6 +175,7 @@ def left(text):
 def notation(text, verse):
     """(`text` plain, the letters left after each of its line ends, [(letters left at the start, at the end)] of its
     italics)."""
+    text = ITALIC_COUNT.sub(r"\1_\2", text)
     plain = " ".join(ITALIC.sub(r"\1", LINE_END.sub(" ", text) if verse else text).split())
     left_at = (lambda t: len(squashed(t))) if held_copies.CITED_COUNTS.match(plain) else left
     ends = [left_at(text[m.end():]) for m in LINE_END.finditer(text) for _ in m[1]] if verse else []

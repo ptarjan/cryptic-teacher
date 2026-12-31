@@ -207,6 +207,8 @@ check("verse keeps its order and its line ends", not why and p["clueGroups"] == 
 check("words between underscores are in italics", clue(p, "1-across")["clue"]["italics"] == [{"at": 10, "length": 4}])
 check("a stroke outside verse is the clue's own", page({".txt": "A 1 This / that (3)"}, {".txt": "A 1 This / that (3)"})[1] == {})
 check("a clue all in italics is so with its marks", typed_forms.placed_italics("'Who, me?'", [(5, 0)]) == [{"at": 0, "length": 10}])
+check("... and so typed with its count inside them", typed_forms.notation("_Who, me (5)_", False) == typed_forms.notation("_Who, me_ (5)", False)
+      and typed_forms.notation("In a pickle (10) (_2 words_)", False)[0] == "In a pickle (10) (2 words)")
 check("a line end stands before a quote mark that opens the next line", typed_forms.placed_ends("He said 'Go on'", [4]) == [7])
 moved = puzzle()
 clue(moved, "3-down")["clue"]["text"] = "Poet wrote badly"
