@@ -2046,6 +2046,8 @@ tree.
   holds the printed ones and no others. The app has a "draw bars" key: a tap near a side of a square puts a bar there or takes it off,
   saved with the grid and checked by nothing. It says nothing of where the lights are: a page whose lights end at an unprinted bar is an `openGrid` too
   (Listener 3624), and one with every light's bars, to which others are added at the end, a plain puzzle.
+- `noPreamble`: `true` where the paper printed no preamble at all, and `preamble` is absent (Listener 3094, "Top Row"). It lets such a page have `barsToAdd`, on the
+  ground of its printed solution's bars. We write no preamble in its place; `paperErrorNote` says what the page does print.
 - `blocksToAdd`: `true` where the page has the solver black out squares of its grid and its preamble speaks of them (`added_blocks_faults`,
   Listener 856). The app has a "draw blocks" key: a tap blacks out a square or makes it white again, saved with the grid and checked
   by nothing. In an `openGrid` they are the squares a solve leaves empty (`fullSquares`, which then needs no grant), and no solved

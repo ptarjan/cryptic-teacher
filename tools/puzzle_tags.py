@@ -249,7 +249,7 @@ _PREAMBLE = NO_TAG + "the preamble states it, which special-rules reads"
 KEY_TAGS = {
     "puzzle": {
         **dict.fromkeys(("id", "number", "prize", "title", "label", "setter", "setterNote", "date", "year",
-                         "preambleReport", "paperErrorNote", "awaitsPreamble", "solutionNote",
+                         "preambleReport", "paperErrorNote", "awaitsPreamble", "noPreamble", "solutionNote",
                          "source", "solutions", "annotatedBy"), _BOOKKEEPING),
         **dict.fromkeys(("dimensions", "entries"), _PLAIN),
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),

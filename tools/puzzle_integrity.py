@@ -2704,10 +2704,11 @@ def dashed_faults(puzzle):
 
 def added_bars_faults(puzzle):
     """What is wrong with `barsToAdd`: a preamble that speaks of no bars to add, or a `board`, which has no plain sides to draw
-    them on."""
+    them on. A page that prints no preamble says so with `noPreamble`."""
     if "barsToAdd" not in puzzle:
         return []
-    return ([] if ADDS_BARS.search(puzzle.get("preamble") or "") else ["`barsToAdd`, and the preamble speaks of no bars to add"]) \
+    said = puzzle.get("noPreamble") is True if not puzzle.get("preamble") else ADDS_BARS.search(puzzle["preamble"])
+    return ([] if said else ["`barsToAdd`, and the preamble speaks of no bars to add"]) \
         + (["`barsToAdd` on a `board`"] if "board" in puzzle else [])
 
 

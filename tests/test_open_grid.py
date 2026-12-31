@@ -963,6 +963,13 @@ def test_bars_named_last_in_a_long_list_of_things_to_put_in_are_bars_to_add():
     assert puzzle_integrity.added_bars_faults({"barsToAdd": True, "preamble": long.format("letters")})
 
 
+def test_a_page_that_prints_no_preamble_may_leave_its_bars_to_be_added():
+    page = {"barsToAdd": True, "noPreamble": True}    # Listener 3094
+    assert puzzle_integrity.added_bars_faults(page) == []
+    assert puzzle_integrity.added_bars_faults({"barsToAdd": True})
+    assert puzzle_integrity.added_bars_faults({**page, "preamble": "Every answer must be reversed."})
+
+
 def test_a_line_that_stops_does_not_go_on_over_an_edge():
     # 3 reads back along its row, on over the edge
     for way in ("cardinal", "straight"):
