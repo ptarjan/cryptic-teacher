@@ -106,6 +106,11 @@
     "answer": "LAUTREC",
     "sure": 99,
     "flag": false
+   },
+   "20-down": {
+    "answer": "KNITTER",
+    "sure": 99,
+    "flag": false
    }
   }
  },
@@ -604,10 +609,9 @@
    },
    "solution": "RETRACTS",
    "annotationWithheld": {
-    "why": "Held as 'Withdraws, engineer 2s. it seems.' RETRACTS fits 'Withdraws' and RE is engineer, but '2s.' gives no TRACTS; the figure looks misread and no page image can settle it",
+    "why": "The scan reads 'Withdraws, engineer 2s., it seems. (8)', as held. 'Withdraws' defines RETRACTS and 'engineer' is RE, but nothing shows how '2s.' gives TRACTS.",
     "clue": "Withdraws, engineer 2s. it seems.",
-    "answer": "RETRACTS",
-    "recheck": "the page scan is now shown"
+    "answer": "RETRACTS"
    }
   },
   {
@@ -949,15 +953,37 @@
    },
    "length": 7,
    "clue": {
-    "text": "Agile or not, she may make",
+    "text": "Agile or not, she may make a good jumper.",
     "enumeration": "7"
    },
    "solution": "KNITTER",
-   "annotationWithheld": {
-    "why": "Held as 'Agile or not, she may make', which breaks off after 'make'; the rest of the clue is missing and no page image exists to supply it",
-    "clue": "Agile or not, she may make",
-    "answer": "KNITTER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agile or not, she may make a good jumper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Agile or not, she may make a good jumper",
+       "at": 0,
+       "note": "a jumper is also the British word for a sweater, so the skill needed is with wool and needles, not with the legs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman may do well at the high jump whether or not she is nimble.",
+     "walkthrough": "'Make a good jumper' sounds like turning out to be good at leaping. In Britain a jumper is a pullover, and she makes one with needles and wool.",
+     "definitionFit": "A woman who works wool on needles can produce a fine pullover, however unathletic she is."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jumper"
+    }
    }
   },
   {
@@ -1099,15 +1125,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "A feature of",
+    "text": "A feature of \"Barchester Towers,\" of course.",
     "enumeration": "4"
    },
    "solution": "ARCH",
-   "annotationWithheld": {
-    "why": "Held as 'A feature of', which breaks off after 'of'; the rest of the clue is missing and no page image exists to supply it",
-    "clue": "A feature of",
-    "answer": "ARCH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A feature of \"Barchester Towers,\" of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A feature of",
+       "at": 0,
+       "note": "a feature of something is a part found within it, so a run of its letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barchester Towers",
+       "at": 14
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone names an element of Trollope's novel about a cathedral city.",
+     "walkthrough": "'Barchester Towers' is Anthony Trollope's 1857 novel. The whole clue also describes the answer, since the towers of a cathedral city would naturally have this curved structure.",
+     "definitionFit": "A curved opening or support is something you would expect to see in the towers of a cathedral city."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
