@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (tmp / "listener-3105.json").write_text(json.dumps(page))
     (tmp / "book.txt").write_text("")
     import parse_penguin_book
-    was, parse_penguin_book.parse_book = parse_penguin_book.parse_book, lambda path: [{**book, "preamble": "Two lights are alike."}, moved]
+    was, parse_penguin_book.parse_book = parse_penguin_book.parse_book, lambda path, barred=False: [{**book, "preamble": "Two lights are alike."}, moved]
     try:
         bt.main(["thebook", "--numbers", "3104-3106", "--out", str(tmp / "out"), "--text", str(tmp / "book.txt"), "--store", str(tmp)])
     finally:

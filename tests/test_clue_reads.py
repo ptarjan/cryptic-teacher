@@ -159,7 +159,7 @@ check("a fill gives it", ([], {"text": "Work skirt, shorter for local"}), (clue_
 
 # Every check of a hint reads the line turned, as the hint writer did: its definition is placed in what the line reads as.
 hinted = copy.deepcopy(filed)
-hinted["offGrid"][0].update(solution="TUT", annotation={"definitions": [{"text": "local Work", "at": 21}]})
+hinted["offGrid"][0].update(solution="TUT", annotation={"definitions": [{"text": "local Work", "at": 19}]})
 hinted["offGrid"][0]["clue"] = {"text": "Work skirt, shorter for local", "enumeration": "3", "reads": {"text": "skirt, shorter for local Work"}}
 line = annotation.puzzle_as_read(hinted)["offGrid"]
 check("a line is checked by what it reads as", {"text": "skirt, shorter for local Work", "enumeration": "3"}, line[0]["clue"])

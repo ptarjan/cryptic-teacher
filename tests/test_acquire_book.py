@@ -285,7 +285,7 @@ def part2(argv1):
     tmp = Path(argv1)
     (tmp / "text.txt").write_text("x")
     lights = {"across": [{"number": 1, "clue": "a", "enumeration": "5"}], "down": []}
-    ab.parse_book = lambda _path: [dict(lights, book_number=1), dict(lights, book_number=2)]
+    ab.parse_book = lambda _path, barred=False: [dict(lights, book_number=1), dict(lights, book_number=2)]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda _p: ([(1, 5, "plain")], [], [], [])
     ab.grid_verdict.screen_spec = lambda *_: []
@@ -361,7 +361,7 @@ def part3(argv1):
                 [[i + 1, 5, "plain", {"clue": t, "enumeration": "5"}] for i, t in enumerate(texts[4:])], [], [])
 
 
-    ab.parse_book = lambda _path: [{"book_number": 1, "across": [{"clue": held[0]}], "texts": held},
+    ab.parse_book = lambda _path, barred=False: [{"book_number": 1, "across": [{"clue": held[0]}], "texts": held},
                                    {"book_number": 2, "across": [{"clue": fresh[0]}], "texts": fresh}]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda p: spec(p["texts"])
@@ -421,7 +421,7 @@ def part4(argv1):
                 [[i + 1, 5, "plain", {"clue": t, "enumeration": "5"}] for i, t in enumerate(texts[4:])], [], [])
 
 
-    ab.parse_book = lambda _path: [{"book_number": n, "across": [{"clue": t[0]}], "texts": t}
+    ab.parse_book = lambda _path, barred=False: [{"book_number": n, "across": [{"clue": t[0]}], "texts": t}
                                    for n, t in ((1, page), (2, again), (3, other))]
     ab.build_quality_report = lambda _p: {"puzzles": []}
     ab.build_spec = lambda p: spec(p["texts"])

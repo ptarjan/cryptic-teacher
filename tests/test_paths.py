@@ -83,7 +83,7 @@ for way, passes in (("down", True), ("across", False)):
 
 # A stop or a way letter may stand between a light's number and "anag." (Listeners 396 and 422), and no other word.
 for said, passes in (("2. anag.", True), ("2B anag.", True), ("2. over", False), ("2. 9 anag.", False)):
-    p = copy.deepcopy(LISTED)
+    p = copy.deepcopy(LINE)
     for n, e in enumerate(p["entries"], 1):
         e["label"] = said if n == 2 else str(n)
     check(f"the label {said!r} {'stands' if passes else 'is refused'}",
@@ -911,7 +911,8 @@ check("two lights with a word printed between them are linked on a page of no co
       worded("6 the 35") == worded("(6 the 35)") == ["6-across", "35-across"])
 check("but not where the other light has a clue or points elsewhere, on a page of counts, or under a note on the letters",
       not (worded("6 the 35", "A clue") or worded("6 the 35", "See 16") or worded("6 the 35", count="3,3,5")
-           or worded("6 rev 35") or worded("6 and 35") or worded("35 the 6")))
+           or worded("6 rev 35") or worded("6 and 35", count="3,3,5") or worded("35 the 6")))
+check("lights joined by \"and\" are linked on such a page by the label and pointer alone", worded("6 and 35") == ["6-across", "35-across"])
 sloped = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "As it is", "enumeration": "4"}},
                       {"number": 2, "direction": "down", "clue": {"lines": []}}]}
 check("a clue in italics is marked over its whole text", file_typed_pages.slope_clues(sloped, ["1-across"]) is None

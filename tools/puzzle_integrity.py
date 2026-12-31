@@ -1669,10 +1669,12 @@ def check_paths(puzzle, flags):
     # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
     tails = {k for e in entries for k in e.get("group", [])[1:]}
     # An across and a down light of one number may print one label ("(24)*" at both, Listener 422): each list names its own.
-    own = [(e["label"], e["direction"] if way == "line" and number_label(e["number"], e["label"]) else None)
-           for e in entries if e.get("label") and e.get("chain") != "open" and not (
-               entry_id(e) in tails and re.match(r"See \d", (e.get("clue") or {}).get("text") or ""))]
-    if len(set(own)) != len(own):
+    named = defaultdict(list)
+    for e in entries:
+        if e.get("label") and e.get("chain") != "open" and not (entry_id(e) in tails and re.match(r"See \d", (e.get("clue") or {}).get("text") or "")):
+            named[e["label"]].append(e)
+    if any(len(es) > 1 and not (way == "line" and len({e["number"] for e in es}) == 1 and len({e["direction"] for e in es}) == len(es)
+                                and number_label(es[0]["number"], label)) for label, es in named.items()):
         bad("two entries have one label")
     for e in entries:
         eid, listed = entry_id(e), e.get("cells")
