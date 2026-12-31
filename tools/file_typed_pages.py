@@ -442,8 +442,11 @@ def label_lines(text, letters=True):
     return ("\n".join(out.values()) + "\n", None) if out else (None, "no clue line")
 
 
-#: The competition's standing rules, which The Listener printed under a puzzle's own instructions in 1939 (No. 492).
-STANDING_RULES = re.compile(r"\s+CROSSWORD RULES\s*\.?\s*[\u2014-]\s*\(1\) .*$", re.DOTALL)
+#: The competition's standing rules, which The Listener printed under a puzzle's own instructions from 1938 (No 383, No 492),
+#: head to last sentence; or the second of them alone, whose number says others stand before it.
+STANDING_RULES = re.compile(r"(?:^|\s+)CROSSWORD RULES\W*\(1\) (?:.*?)\bEditor['\u2019]s decision i?s final\.?"
+                            r"|^\(2\) Clues are not normally given for words of two letters\. There are no capricious traps\.$",
+                            re.DOTALL)
 
 
 def untitled(preamble, titles, clues):
@@ -3343,17 +3346,18 @@ def loose_of(path):
 
 
 def unspaced_quotes(line):
-    """A loose line with the space on either side of each quote mark and ellipsis, and before a stop ("given up ; try"), left
-    out: what two readings of it compare on."""
-    text = re.sub(r""" *(['"\u2026]) *| +(?=[;:?!])""", r"\1", line["clue"]["text"])
+    """A loose line with the space on either side of each quote mark and ellipsis, before a stop ("given up ; try") and
+    inside a bracket ("41D (2) )." for "41D (2)).", Listener 1616), left out: what two readings of it compare on."""
+    text = re.sub(r""" *(['"\u2026]) *| +(?=[;:?!)\]])|(?<=[(\[]) +""", r"\1", line["clue"]["text"])
     return json.dumps({**line, "clue": {**line["clue"], "text": text}}, sort_keys=True)
 
 
 def loose_quotes(line):
     """How badly the quote marks of a loose line are spaced: one detached from both words, and each opening one more
-    than closes or closing one more than opens. A stop with a space before it counts as one."""
+    than closes or closing one more than opens. A stop with a space before it counts as one, and so does a bracket with
+    one inside it."""
     text = line["clue"]["text"]
-    detached, opening, closing = len(re.findall(r" [;:?!]", text)), 0, 0
+    detached, opening, closing = len(re.findall(r" [;:?!)\]]|[(\[] ", text)), 0, 0
     for m in re.finditer(r"""['"]""", text):
         before, after = text[:m.start()][-1:] or " ", text[m.end():][:1] or " "
         if before.isalnum() and after.isalnum():
@@ -5768,6 +5772,8 @@ def note_of(path):
                 line = re.sub(r"^\*+\s*", "", line)
         if at:
             out[at] = " ".join(f"{out.get(at, '')} {line}".split())
+    if "preamble" in out:  # the rules stand under every puzzle of their years, and are no part of this one's instructions
+        out["preamble"] = STANDING_RULES.sub("", out["preamble"]).strip()
     return {k: v for k, v in out.items() if not (NO_NOTE.match(v) or k == "preamble" and TYPIST_REMARK.match(v))}
 
 
@@ -5817,10 +5823,27 @@ def typed_heading(puzzle, dirs, stem, looks=None):
     return None
 
 
+#: A line of The Listener's that sends the reader to another of its pages or issues, and says nothing of the puzzle it
+#: stands on: "(For Rules see August 31 issue)" (No 496), "Report on Crossword No. 147 on page 95." (No 149), "Next week:
+#: General Crossword by 'Afrit'." (No 179).
+ELSEWHERE = re.compile(r"\(For (?:Crossword )?[Rr]ules see (?:last week['\u2019]s|[A-Z][a-z]+ \d{1,2}) (?:issue|LISTENER)\)"
+                       r"|(?:^|(?<=[.)] ))(?:Rules and )?Report on (?:[A-Z][a-z]+ )?Crossword No\. \d+ on page \d+(?:\.|$)"
+                       r"|^\(?Next week: (?:[A-Z][a-z]+ )?Crossword,? by ['\u2018]?[A-Z][A-Za-z]+['\u2019]?\.?\)?\.?$")
+
+
+def without_pointers(texts):
+    """`texts` ({reader: preamble or None}) with the ELSEWHERE lines out of every one where a reader left them off:
+    a line of the page's own that one took for a preamble is no difference. All of them as typed where every one has it."""
+    cut = {name: " ".join(ELSEWHERE.sub(" ", text or "").split()) for name, text in texts.items()}
+    return cut if any((text or "") == cut[name] for name, text in texts.items()) else dict(texts)
+
+
 def without_notice(texts):
     """`texts` ({reader: preamble}) with the prize notice one reader typed ahead of the preamble cut off: only where another
-    reader's whole text is how the longer one ends, word for word, and what stands before it is the notice."""
+    reader's whole text is how the longer one ends, word for word, and what stands before it is the notice. The lines of
+    without_pointers() are out too."""
     import gale_preamble
+    texts = without_pointers(texts)
     out = dict(texts)
     for name, text in texts.items():
         words = text.split()
@@ -5923,17 +5946,23 @@ def longest_rise(numbers):
     return best
 
 
+def carries_clue_lines(text):
+    """Whether `text` numbers CLUE_LINES or more lines as a clue list does: rising and skipping some. 1, 2, 3 in turn are
+    numbered instructions, and numbers that end sentences ("... is 61. The sum is 1. ...") come in any order."""
+    found = longest_rise([int(n) for n in CLUE_LINE.findall(text or "")])
+    return len(found) >= CLUE_LINES and found != list(range(1, len(found) + 1))
+
+
 def unfiled_preamble(preamble, said, looked=()):
     """Why the typed preambles `said` ({reader: text}) may not be filed as `preamble`, or None. Every one typed is
-    carried, or a closer look (`looked`: [text]) reads `preamble` too and so settles the difference."""
+    carried, or a closer look (`looked`: [text]) reads `preamble` too and so settles the difference: also where one reader
+    ran on into the clues under it (Listener 423), as long as `preamble` itself carries none."""
     said = without_notice(said)
-    numbered = [longest_rise([int(n) for n in CLUE_LINE.findall(t)]) for t in said.values()]
-    # A clue list's numbers rise and skip some: 1, 2, 3 in turn are numbered instructions, and numbers that end
-    # sentences ("... is 61. The sum is 1. ...") come in any order
-    if any(len(found) >= CLUE_LINES and found != list(range(1, len(found) + 1)) for found in numbered):
-        return "held: the preamble carries clue lines, which no field holds"
     filed = squashed(preamble)
-    if filed and any(squashed(t) == filed for t in looked):
+    settled = bool(filed) and not carries_clue_lines(preamble) and any(squashed(t) == filed for t in looked)
+    if not settled and any(map(carries_clue_lines, said.values())):
+        return "held: the preamble carries clue lines, which no field holds"
+    if settled:
         return None
     if lost := sorted(n for n, t in said.items() if squashed(t) not in filed):
         return (f"held: the preamble typed by {lost} is not filed: "
@@ -9638,6 +9667,8 @@ def main(argv=None):
                 row["result"] = saved_scans.unreached(unreached)
                 return
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
+        for n, text in without_pointers({n: v.get("preamble") for n, v in notes.items()}).items():
+            notes[n]["preamble"] = text
         said = {n: less_clue_verse({k: text for k, (text, _) in clues.items()}, v["preamble"]) for n, v in notes.items() if v.get("preamble")}
         typed = bars_of(pid)
         if "shapes" not in cache:

@@ -3008,6 +3008,10 @@ def test_a_typed_preamble_is_never_dropped():
     assert typed.unfiled_preamble(rules, {"a": rules, "b": rules}) is None
     sums = "The square of 2 less 3 is 61. The square of 0 is 1. The sum is 2. The rest make 13. No entry begins with 0."
     assert typed.unfiled_preamble(sums, {"a": sums, "b": sums}) is None
+    # a look settles a reader who ran on into the clues, but not a preamble that carries them itself (Listener 423)
+    assert "clue lines" in typed.unfiled_preamble(note, {"a": note, "b": f"{note} {verse}"})
+    assert typed.unfiled_preamble(note, {"a": note, "b": f"{note} {verse}"}, [note]) is None
+    assert "clue lines" in typed.unfiled_preamble(verse, {"a": verse, "b": note}, [verse])
     both = "ACROSS 1. Text. 5. Text. 9. Text. 10. Text. DOWN 1. Text. 2. Text. 3. Text."
     assert "clue lines" in typed.unfiled_preamble(both, {"a": both, "b": both})
 
@@ -3201,8 +3205,33 @@ def test_lettered_pages_lose_only_the_typed_titles_and_the_standing_rules_of_a_p
     titles = {1: "Group A", 5: "Group B"}
     assert typed.untitled("Lights go across or down. Group A: 1-4. Group B: 5-9.", titles, 9) == "Lights go across or down."
     assert typed.untitled("Lights of Group A go across.", titles, 9) == "Lights of Group A go across."
-    said = "They are not required. CROSSWORD RULES.\u2014(1) Entries should be on the diagram. (2) No traps."
+    said = f"They are not required. {STANDING}"
     assert typed.STANDING_RULES.sub("", said) == "They are not required."
+    # what the page prints after them is the puzzle's own
+    assert typed.STANDING_RULES.sub("", f"{said} * Last letter missing.") == "They are not required. * Last letter missing."
+
+
+STANDING = ("CROSSWORD RULES.\u2014(1) Entries should be on the diagram. (2) Clues are not normally given for words of two "
+            "letters. There are no capricious traps. (7) In all matters connected with the crosswords the Editor\u2019s "
+            "decision is final.")
+
+
+def test_the_standing_rules_and_pointers_to_other_pages_are_no_preamble():
+    own = "Unclued lights are rivers."
+    with tempfile.TemporaryDirectory() as tmp:
+        note = Path(tmp) / "listener-1.note.txt"
+        for text, kept in ((STANDING, None), (f"{own} {STANDING}", own), (STANDING.split(") ", 2)[2], STANDING.split(") ", 2)[2]),
+                           ("(2) Clues are not normally given for words of two letters. There are no capricious traps.", None)):
+            note.write_text(f"title: X\npreamble: {text}\n")
+            assert typed.note_of(note).get("preamble") == kept, text
+    # a pointer goes only where another reader left it off
+    for line in ("(For Rules see August 31 issue)", "Report on Crossword No. 147 on page 95.",
+                 "Next week: General Crossword by 'Afrit'.", "(Next week: Greek Crossword, by Janus)"):
+        assert typed.without_pointers({"a": line, "b": None}) == {"a": "", "b": ""}, line
+        assert typed.without_pointers({"a": line, "b": line}) == {"a": line, "b": line}, line
+    line = f"{own} (For Rules see August 31 issue)"
+    assert typed.unfiled_preamble(own, {"a": line, "b": own}) is None
+    assert "not filed" in typed.unfiled_preamble(own, {"a": f"{own} See page 95.", "b": own})
 
 
 def test_the_lines_under_a_title_whose_answers_stay_out_of_the_diagram_are_not_entered():
@@ -3548,7 +3577,8 @@ def test_loose_lines_take_quote_spacing_as_one_reading():
 
     for wrong, right in (("There was one that' no fowl knoweth'.", "There was one that 'no fowl knoweth'."),
                          ("' Trying the mortar '.", "'Trying the mortar'."),
-                         ("' Feeds among the \u2014\u2014 '.", "'Feeds among the \u2014\u2014'.")):
+                         ("' Feeds among the \u2014\u2014 '.", "'Feeds among the \u2014\u2014'."),
+                         ("Fish (see 41D (2) ). On it", "Fish (see 41D (2)). On it")):
         for a, b in ((wrong, right), (right, wrong)):
             assert read(a, b)[0][0]["clue"]["text"] == right
     assert read("A 'one' two", "A one 'two'")[0] is None
