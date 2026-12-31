@@ -3,6 +3,7 @@ laid alike by two readers' lists on a grid both read, and kept to a page whose p
 import copy
 import functools
 
+import _calls
 import _path  # puts tools/ on sys.path
 import apply_solution
 import bar_paths
@@ -93,3 +94,7 @@ def test_the_chain_crosses_the_lights_and_without_its_preamble_the_page_is_refus
         assert not bar_paths.chained(bad) and "drop the flag" in puzzle_integrity.loose_faults(bad)[0]
     assert any("no unclued light" in f for f in bar_paths.faults({**q, "unclued": [{"cells": ring}]}, RING, []))
     assert not any("no unclued light" in f for f in bar_paths.faults(q, RING, []))
+
+
+if __name__ == "__main__":
+    _calls.run(globals())
