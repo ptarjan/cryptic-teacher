@@ -657,11 +657,32 @@
     "enumeration": "4"
    },
    "solution": "PEST",
-   "annotationWithheld": {
-    "why": "Comes from rope, string, &c.: PEST is hidden in 'rope, string', but no word of the clue defines it",
-    "clue": "Comes from rope, string, &c.",
-    "answer": "PEST",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Comes from",
+       "at": 0,
+       "note": "comes from says the answer is taken out of the words that follow, as a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rope, string, &c.",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some product is manufactured out of cord, twine and similar materials.",
+     "walkthrough": "Ignore the comma: the letters run across it. The list of materials is only there to be searched, and nothing defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comes"
+    }
    }
   },
   {
@@ -732,11 +753,46 @@
     "enumeration": "4"
    },
    "solution": "ARCH",
-   "annotationWithheld": {
-    "why": "The page prints the clue as held: 'Mixed in 29 across'. It only points to letters mixed inside another answer, and no word defines ARCH.",
-    "clue": "Mixed in 29 across",
-    "answer": "ARCH",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mixed",
+       "at": 0,
+       "note": "things that are mixed have lost their order, so the letters found are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 6,
+         "note": "in says the letters wanted sit side by side inside a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "29 across",
+         "at": 9,
+         "gives": "CHARCOAL",
+         "note": "a pointer to the answer at 29 across in this grid, whose letters are used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been stirred into the contents of another entry.",
+     "walkthrough": "The clue has no definition: solve 29 across first, then look for four neighbouring letters that make a word in a new order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mixed"
+    }
    }
   },
   {
@@ -981,11 +1037,40 @@
     ]
    },
    "solution": "CITE",
-   "annotationWithheld": {
-    "why": "Agents provacateurs in this: agents provocateurs INCITE, which is 'in' plus CITE, but no word of the clue defines CITE",
-    "clue": "Agents provacateurs in this",
-    "answer": "CITE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 23,
+       "note": "this stands for the answer, which is what remains when the extra piece is taken off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Agents provacateurs",
+       "at": 0,
+       "gives": "INCITE",
+       "note": "agents provocateurs incite: they urge other people into crime so that they can be caught"
+      },
+      {
+       "words": "in",
+       "at": 20,
+       "gives": "IN",
+       "note": "the clue's own word, which begins the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undercover troublemakers are mixed up in some affair.",
+     "walkthrough": "'In this' reads as 'involved in this business', but it is 'in' written in front of the answer. The paper misspells 'provocateurs'; no letters depend on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
