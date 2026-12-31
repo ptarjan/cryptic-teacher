@@ -78,7 +78,7 @@ import sys
 from urllib.parse import urlparse
 
 import puzzle_schema
-from groups import cells, entry_id
+from groups import cells, clue_holders, entry_id
 import series as series_table
 
 # One series for the whole shelf, with the book in the number (series.py:
@@ -1235,7 +1235,7 @@ def check(puzzle):
                             f"{blanks}: it lists the lights the blog left out, "
                             f"which includes every blank one")
     if "hand" in solutions:
-        held = {entry_id(e): (e.get("solution") or "").strip() for e in puzzle.get("entries") or []}
+        held = {lid: (e.get("solution") or "").strip() for lid, e in clue_holders(puzzle)}
         for lid, day in (hand_lights(puzzle) or {"hand": None}).items():
             if lid not in held or not held[lid] or not isinstance(day, str) or not ISO_DATE.fullmatch(day):
                 findings.append(f"solutions.hand lists {lid!r} dated {day!r}, but it must be an answered light "

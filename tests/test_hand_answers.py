@@ -44,6 +44,29 @@ try:
 except ValueError:
     check("parse refuses a bad line", True)
 
+# A clue answered in no light: the word the paper prints for it is held to the count alone.
+check("parse reads an off-grid line and a hyphened light", H.parse("times-1 2-offgrid Pest\ntimes-1 2-down TEA")
+      == [("times-1", 2, "offgrid", "PEST"), ("times-1", 2, "down", "TEA")])
+loose = {**puzzle(), "solutions": {"origin": "unsolved"},
+         "offGrid": [{"label": "1, 2", "clue": {"text": "pet", "enumeration": "3"}}, {"label": "3", "clue": {"text": "drink"}}]}
+off = lambda n, word, p=loose, **kw: H.fill(p, n, "offgrid", word, today="2026-11-06", **kw)
+check("an off-grid answer its clue counts otherwise is refused", "counts 3" in off(1, "GOAT"))
+check("so is one whose clue has no count", "prints no count" in off(2, "GOAT"))
+check("and one of no line the puzzle has", "no clue line 3-offgrid" in off(3, "GOAT"))
+check("a write-up files none", "write-up" in off(1, "DOG", blog="x"))
+check("nor does a run over a model's solve", "model" in off(1, "DOG", {**loose, "solutions": {"origin": "model", "model": "m"}}))
+lit = copy.deepcopy(loose)
+lit["entries"][0]["clue"] = {"lines": [1]}
+check("nor for a line a light answers", "answered by the light" in off(1, "CAT", lit))
+check("a refusal writes nothing", loose["solutions"] == {"origin": "unsolved"} and "solution" not in loose["offGrid"][0])
+check("one its clue counts goes in, the print's", off(1, "DOG") is None and loose["offGrid"][0]["solution"] == "DOG"
+      and loose["solutions"] == {"origin": "published", "hand": {"1-offgrid": "2026-11-06"}})
+check("a held one is not replaced", "already holds DOG" in off(1, "CAT"))
+check("provenance takes the mark", not any("solutions.hand" in f for f in provenance.check(loose)))
+check("but not on a line without an answer", any("solutions.hand" in f for f in provenance.check(
+    {**loose, "solutions": {"origin": "published", "hand": {"2-offgrid": "2026-11-06"}}})))
+check("a line given twice is refused", "given twice" in H.clashing(loose, H.parse("times-1 1-offgrid DOG\ntimes-1 1-offgrid CAT")))
+
 p = puzzle()
 check("a wrong length is refused", "long" in (H.fill(p, 2, "down", "TE", today="2026-11-06") or ""))
 check("a crossing clash is refused", "crossing" in (H.fill(p, 2, "down", "SEA", today="2026-11-06") or ""))

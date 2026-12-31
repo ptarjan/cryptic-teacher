@@ -6,7 +6,8 @@
     python3 tools/hand_answers.py --apply -            # lines on stdin
 
 Each line is "<puzzle id> <light> <ANSWER>", e.g. "times-1234 14A MARSHALL". The light is the clue
-number and A (across) or D (down); blank lines and "#" comments are skipped. A line is refused,
+number and A (across) or D (down), or "3-offgrid", the third clue of those answered in no light (`offGrid`), whose
+answer must have the count its clue prints; blank lines and "#" comments are skipped. A line is refused,
 and nothing of it written, unless the answer is letters only, as long as the light, agrees with
 every letter its crossings already hold, and the light is blank (a held answer is replaced only
 with --replace). With --replace a puzzle's lines are judged together as one final state: a new word
@@ -105,7 +106,7 @@ from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
-LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '/\-]*)$", re.I)
+LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)[ \t-]*(?P<dir>[ADad]|across|down|offgrid)\s+(?P<word>[A-Za-z][A-Za-z '/\-]*)$", re.I)
 
 
 def parse(text):
@@ -118,7 +119,7 @@ def parse(text):
         m = LINE.match(line)
         if not m:
             raise ValueError(f"line {n}: {raw!r} is not '<puzzle id> <light> <ANSWER>'")
-        d = "across" if m["dir"].lower() in ("a", "across") else "down"
+        d = {"a": "across", "d": "down"}.get(m["dir"].lower(), m["dir"].lower())
         out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z/]", "", m["word"].upper())))
     return out
 
@@ -135,12 +136,54 @@ def squared(word):
     return word.split("/") if "/" in word else list(word)
 
 
+def mark_hand(puzzle, lid, today=None):
+    """Mark the answer `lid` read off the paper by hand: the print's, on a file that may have had none."""
+    solutions = puzzle.setdefault("solutions", {})
+    solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+    if solutions.get("origin") == "unsolved":
+        solutions["origin"] = "published"  # the print's answers are now the file's first
+
+
+def fill_off_grid(puzzle, number, word, replace=False, today=None):
+    """Answer clue line `number` of `offGrid`, whose word the paper prints beside its solution as it goes in no light
+    (Listener 1583), and mark it hand; the refusal as a string, else None. It crosses nothing, so the count its clue
+    prints is all that holds it, and a line without one is refused."""
+    lid = f"{number}-{groups.OFF_GRID}"
+    item = dict(groups.off_grid(puzzle)).get(lid)
+    if item is None:
+        return f"no clue line {lid} to answer in {puzzle['id']}"
+    if groups.line_lights(puzzle).get(number):
+        return f"{lid} is answered by the light that names it"
+    if item.get("alsoAnswers") or "alteration" in item:
+        return f"{lid} has more to its answer than one word as its clue counts it"
+    if "model" in provenance.solution_detail(puzzle):
+        return f"{puzzle['id']} holds a model's solve: a line's answer goes in with a reading only on a file without one"
+    count = groups.off_grid_count(puzzle, lid)
+    if len(word) != count:
+        return f"{lid} counts {count}, {word} is {len(word)}" if count else \
+            f"{lid} prints no count, and nothing else holds an answer that goes in no light"
+    if not word.isalpha():
+        return f"{lid} takes a word of letters"
+    was = (item.get("solution") or "").strip()
+    if was and was != word and not replace:
+        return f"{lid} already holds {was} (--replace to take {word})"
+    if was != word:
+        item["solution"] = word
+        item.pop("annotation", None)
+        item.pop("annotationWithheld", None)
+    mark_hand(puzzle, lid, today)
+    return None
+
+
 def fill(puzzle, number, direction, word, replace=False, today=None, together=(), blog=None):
     """Put `word` in the light in place and mark it solutions.hand; the refusal as a string, else None.
     `together` is the (number, direction) lights replaced in the same run: their held answers are not
     crossings to agree with (apply has checked the new words against each other).
     `blog` is the name of the write-up the word was read from (--blog-post): the light is marked
     solutions.graded with it, not hand, and a mark an earlier run gave it goes."""
+    if direction == groups.OFF_GRID:
+        return "a write-up's answer to a clue that goes in no light is not filed here" if blog else \
+            fill_off_grid(puzzle, number, word, replace, today)
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
@@ -181,14 +224,14 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
         solutions.setdefault("graded", {})[lid] = blog
         drop_refuted(solutions, lid)    # the write-up's own word is in the light now
     else:
-        solutions.setdefault("hand", {})[lid] = today or datetime.date.today().isoformat()
+        mark_hand(puzzle, lid, today)
         graded = solutions.get("graded")
         # The print's answer now, on a model's file too (where sync_printed lists it, below).
         if graded and graded.pop(lid, None) is not None and not graded:
             del solutions["graded"]
         drop_refuted(solutions, lid)
     if solutions.get("origin") == "unsolved":
-        solutions["origin"] = "published"  # the print's answers are now the file's first
+        solutions["origin"] = "published"
     listed = solutions.get("partial")
     if isinstance(listed, list):
         left = [i for i in listed if i != lid]
@@ -208,6 +251,10 @@ def clashing(puzzle, items):
     """The refusal, else None, when the new words of `items` disagree at a shared cell (or name a light twice)."""
     seen = {}
     for _, number, direction, word in items:
+        if direction == groups.OFF_GRID:
+            if (number, direction) in seen:
+                return f"{number}-{direction} is given twice"
+            seen[(number, direction)] = None
         light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
         if light is None or len(squared(word)) != light["length"]:
             continue  # fill words that refusal

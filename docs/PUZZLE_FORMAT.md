@@ -2094,7 +2094,8 @@ Other fields:
   the grid's word or its letters reordered (the crossings refuted it, `cross_validate.mark_graded`; a "See ..."
   pointer read is no answer): it counts as ours on a page.
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
-  grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
+  grid (`tools/hand_answers.py`). An `offGrid` line's id (`3-offgrid`) marks the word printed beside the grid for a clue answered in no light
+  (Listener 1583); its clue must print a count, the one thing that holds it. No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
   it on every write. A whole solution grid that two or more readers typed alike off a later page
   (`tools/hand_answers.py --grids`) carries no such mark: its origin is `published`, as for a scan's own reading.
