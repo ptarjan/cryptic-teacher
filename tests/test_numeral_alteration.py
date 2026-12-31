@@ -120,6 +120,13 @@ same("that wording states digits", source_rows.digits_stated({"preamble": POSITI
 positional = pi.alteration_ops({"preamble": POSITIONS})["letterValue"]
 same("each letter is its position", positional("NAZ", "14126"), True)
 same("a wrong figure is refused", positional("NAZ", "14125"), False)
+ARABIC = ("The answers are to be inserted in the diagram in Arabic numerals, each letter being represented by its order "
+          "in the alphabet. Thus AIM would appear as 1913.")
+same("Arabic numerals by the letter's order state digits", source_rows.digits_stated({"preamble": ARABIC}), True)
+same("and each letter is its position", pi.alteration_ops({"preamble": ARABIC})["letterValue"]("AIM", "1913"), True)
+same("and a wrong figure is refused", pi.alteration_ops({"preamble": ARABIC})["letterValue"]("AIM", "1914"), False)
+SUMMED = "Clues give the total of the answer, each letter being represented by its order in the alphabet."
+same("a letter's order alone, as in a sum, states no digits", source_rows.digits_stated({"preamble": SUMMED}), False)
 same("without the wording, one figure stands for one letter",
      pi.alteration_ops({"preamble": PRE})["letterValue"]("NAZ", "14126"), False)
 

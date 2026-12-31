@@ -201,7 +201,11 @@ def digits_waived(puzzle):
 
 
 #: Each letter written as its place in the alphabet, A=1 to Z=26 (Listener 2211: J is 1 and 0, in two squares).
-_POSITIONS = r"\bsubstituting\s+for\s+each\s+letter\s+its\s+numerical\s+position\s+in\s+the\s+alphabet\b"
+#: Or "in Arabic numerals, each letter being represented by its order in the alphabet" (Listener 1116): the numerals are
+#: named, as a letter's order alone may be a sum's and not the square's.
+_POSITIONS = (r"(?:\bsubstituting\s+for\s+each\s+letter\s+its\s+numerical\s+position\s+in\s+the\s+alphabet\b"
+              r"|\bin\s+Arabic\s+numerals,?\s+each\s+letter\s+being\s+represented\s+by\s+its\s+(?:order|position|place)"
+              r"\s+in\s+the\s+alphabet\b)")
 ALPHABET_POSITIONS = re.compile("(?i)" + _POSITIONS)
 
 #: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204;
