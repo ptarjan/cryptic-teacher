@@ -379,6 +379,17 @@ def test_a_side_letter_typed_against_its_number_opens_the_clue():
     assert held.apart("A 12 Rum (3)") == "A 12 Rum (3)" and held.apart("A 12Rum (3)") == "A 12Rum (3)"
 
 
+def test_a_star_printed_after_the_count_opens_the_clue(tmp_path):
+    assert held.apart("A 4 Very expensive strike (4)*") == "A 4 *Very expensive strike (4)"
+    assert held.apart("A 4 _Very expensive strike_ (4, 2) *") == "A 4 *_Very expensive strike_ (4, 2)"
+    assert held.apart("A 4 _Very expensive strike (4)_*") == held.apart("A 4 _Very expensive strike (4)*_") == "A 4 *_Very expensive strike (4)_"
+    for same in ("A 4 *Very expensive strike (4)", "A 4 Rude word **** (4)", "A 14 (14, 15)* Presumably (4,3)*", "A 4 Name of a *"):
+        assert held.apart(same) == same
+    typed = tmp_path / "listener-3240.txt"
+    typed.write_text("A 33 Mother returned blind (4)*\n", encoding="utf-8")
+    assert held.typed_clues([typed])[0] == {"33-across": ("*Mother returned blind", "4")}
+
+
 def test_an_earlier_reads_link_goes_where_the_typed_page_clues_its_tail():
     from types import SimpleNamespace
     fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)

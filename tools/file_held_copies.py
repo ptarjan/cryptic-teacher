@@ -215,9 +215,16 @@ TYPED = re.compile(r"^([AD]) (\d{1,2})(?:\.?(?: |(?<=\.)(?=\())|(?=[&,]))\s*(.*\
 GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")
 
 
+#: A star the page prints after a clue's count, "Very expensive strike (4)*" (Listener 3240), where other pages print it before
+#: the clue's words, with the italics' marks round either: the clue's reference mark, which its text opens with wherever printed.
+#: Under a link's label the star could be the label's, so a line that opens with one is left as it is.
+STAR_AFTER = re.compile(r"^([AD] \d{1,2}\.? )(?![\s(,&*]|and\s+\d)(.*\(\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\s*\)_?)\s*\*(_?)$")
+
+
 def apart(line):
-    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE)."""
-    return GLUED_SIDE.sub(r"\1 R.", line.strip())
+    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE) and a star printed after
+    the count set before the words (STAR_AFTER)."""
+    return STAR_AFTER.sub(r"\1*\2\3", GLUED_SIDE.sub(r"\1 R.", line.strip()))
 
 
 #: A printed number typed alone, its line holding no words.
