@@ -1668,14 +1668,18 @@ def check_listed(puzzle, fill, cells, rejects=None, skip=()):
     return problems
 
 
-def check_backwards(puzzle, fill, defs, rejects=None, skip=()):
+def check_backwards(puzzle, fill, defs, cells, rejects=None, skip=()):
     """Answers that are a word entered from its far end, given with no `from`, as problems: the word lists have not the
     answer but have it backwards, the definition is the whole clue, and no word there says it is turned (EISSEN for
     "Topical pet-name for northern lacustrine monster", which is NESSIE). Filed as it stands, the light is held to be
     unaltered, and the second look (second_look.definition_lights) doubts a right answer. An answer the clue's own letters
     spell in order is let go. Over a sample of 1,331 puzzles it fires on 5 of 39,093 answers with no alteration on file; over
     1,559 Listeners on 59 of 35,847, some of them lights that do go in backwards (AMOHALKO), and on 118 of the 1,030 filed so.
-    `rejects`, entry id -> the word backwards (the fill's "notListed"), lets such an answer stand."""
+    An answer given no definition, as the preamble supplies it, is asked too, and no word of its clue excuses it: the clue
+    may be a quotation, whose "up" turns nothing. There the words one unchecked letter away backwards are named as well
+    (ESOP, POSE backwards, for a last line of Herrick's, which is ESOR: ROSE).
+    In a random 92 puzzles with such answers it fires on 9 of 921 correct unaltered ones, 5 of which check_listed refuses anyway.
+    `rejects`, entry id -> the words backwards (the fill's "notListed"), lets such an answer stand."""
     problems = []
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
@@ -1683,16 +1687,31 @@ def check_backwards(puzzle, fill, defs, rejects=None, skip=()):
         text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
         back, at = answer[::-1], text.find(d) if d else -1
         if (eid in skip or len(answer) < 4 or len(answer) != entry["length"] or not answer.isalpha() or entry.get("group")
-                or at < 0 or not (_only_links(text[:at]) and _only_links(text[at + len(d):]))):
+                or d and (at < 0 or not (_only_links(text[:at]) and _only_links(text[at + len(d):])))):
             continue
         lexicon = wordplay._lexicon_words()     # cached
-        if answer in lexicon or not (back in lexicon or back in _known_words()) or answer in _known_words():
+        if answer in lexicon or answer in _known_words():
+            continue
+        backs = {back} if back in lexicon or back in _known_words() else set()
+        if not d:
+            spots = groups.cells(entry)
+            backs |= {w for i in range(len(answer)) if len(cells.get(spots[i], ())) < 2 for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                      if (w := (answer[:i] + c + answer[i + 1:])[::-1]) in lexicon}
+        if not backs:
             continue
         words = re.findall(r"[A-Z]+", text.replace("'", "").upper())
-        if answer in "".join(words) or any(" ".join(words[i:j]) in _held_indicators("reversal")
+        if answer in "".join(words) or d and any(" ".join(words[i:j]) in _held_indicators("reversal")
                for i in range(len(words)) for j in range(i + 1, min(i + 4, len(words)) + 1)):
             continue
-        if back not in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}:
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        if not d and backs - kept:
+            rivals = ",".join(sorted(backs))
+            problems.append(
+                f"{eid}: no word list here has {answer}, and read backwards the light can be {rivals.replace(',', ', ')}, each "
+                f"fitting every crossing. Reparse it: which word does the clue, read as the preamble says, really give? If one of "
+                f'these, entered backwards, give the letters entered as the answer and that word as "from"; if {answer} itself, '
+                f'keep it and add "notListed": "{rivals}"')
+        elif d and back not in kept:
             problems.append(
                 f"{eid}: no word list here has {answer}, but {back} is one, and no word of the clue turns it round. Reparse it: "
                 f'if the clue gives {back} and the light takes it backwards, keep {answer} and add "from": "{back}" to the entry; '
@@ -1791,7 +1810,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     rest += check_listed(puzzle, fill, agreed, kept.get("notListed"), known)
-    rest += check_backwards(puzzle, fill, defs, kept.get("notListed"), known)
+    rest += check_backwards(puzzle, fill, defs, agreed, kept.get("notListed"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 

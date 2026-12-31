@@ -159,13 +159,26 @@ check("a solve's checks ask it", len(solved()) == 1)
 # listener-1109 EISSEN, right but given without its "from": the whole clue defines NESSIE, and nothing in it says reversed.
 ness = lambda ans, text="Topical pet-name for northern lacustrine monster", **kw: apply_solution.check_backwards(
     {**hw, "entries": [{**hw["entries"][0], "length": 6, "clue": {"text": text, "enumeration": "6"}}]},
-    {"15-across": ans}, {"15-across": text}, **kw)
+    {"15-across": ans}, {"15-across": text}, {}, **kw)
 check("a word entered backwards with no from is refused, naming it", '"from": "NESSIE"' in "".join(ness("EISSEN")))
 check("one the clue says is turned passes", not ness("EISSEN", "Lacustrine monster going backwards"))
 check("one the clue's own letters spell passes", not ness("EISSEN", "Some of the leis, senna"))
 check("the word forwards passes", not ness("NESSIE"))
 check("one given with its from is not asked", not ness("EISSEN", skip={"15-across"}))
 check("notListed lets a word that is really that stand", not ness("EISSEN", rejects={"15-across": "NESSIE"}))
+# listener-1159 ESOR, answered ESOP: the preamble defines it, the quotation's "up" is no indicator, and the P is unchecked.
+rose_cells = {(i, 0): {"a": 1, "b": 1} if i < 3 else {"a": 1} for i in range(4)}
+rose = lambda ans, cells=rose_cells, d=None, **kw: apply_solution.check_backwards(
+    {**perk, "entries": [{**perk["entries"][0], "clue": {"text": "' And burn thee up, as well as I ' (Herrick)", "enumeration": "4"}}]},
+    {"15-across": ans}, {"15-across": d}, cells, **kw)
+check("an undefined answer that is no word but a word backwards is refused, its near ones named", "ROSE" in "".join(rose("ESOP")))
+check("a near one the crossings rule out is not named", "ROSE" not in "".join(rose("ESOP", {(i, 0): {"a": 1, "b": 1} for i in range(4)})))
+check("an undefined word passes", not rose("ROSE"))
+check("an undefined name the other data holds passes", not rose("EDAM"))
+check("an answer part of its clue defines is not asked", not rose("ESOP", d="And burn"))
+check("the right one given with its from is not asked", not rose("ESOR", skip={"15-across"}))
+turned = rose("ESOP")[0].split('"notListed": "')[1].split('"')[0]
+check("notListed as that refusal gives it lets the answer stand", not rose("ESOP", rejects={"15-across": turned}))
 rivals = solved()[0].split('"notListed": "')[1].split('"')[0]
 check("and take notListed as they gave it", not solved({"notListed": {"15-across": rivals}}))
 check("but not one that leaves a word out", solved({"notListed": {"15-across": rivals.split(",", 1)[1]}}))
