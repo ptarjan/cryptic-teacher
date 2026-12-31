@@ -12,7 +12,10 @@ MOST letters in one place, is not such a clue: file_typed_pages.py holds it, and
 
 A reader types {?} for what cannot be read, which says nothing of how many letters it was, nor whether the print or
 the picture is at fault. Two agreeing rows of data/listener_shape_eye.tsv, attribute `damagedClues`, say so:
-{"3-down": [{"lost": 1}]}, an item for each {?} typed in that clue."""
+{"3-down": [{"lost": 1}]}, an item for each {?} typed in that clue.
+
+A count the print has lost wholly or partly is `damagedCount`, the bracket as printed with MARK for each lost place
+("\u25af2"); `enumeration` then holds the count the light gives it, `countFrom` "grid", and no page shows that one."""
 import re
 import unicodedata
 
@@ -93,6 +96,13 @@ def clue_faults(clue):
             out.append("`restored` letters and `from`, where they come from, go together")
         elif "restored" in place and (len(place["restored"]) != place.get("lost") or not place["restored"].isalpha()):
             out.append(f"{place['restored']!r} is not {place.get('lost')} letters")
+    if "damagedCount" in clue:
+        lost, count = clue["damagedCount"], clue.get("enumeration") or ""
+        seen = r"\d+".join(map(re.escape, RUN.split(lost)))
+        if MARK not in lost:
+            out.append(f"`damagedCount` {lost!r} marks nothing lost")
+        if clue.get("countFrom") != "grid" or not re.fullmatch(seen, count):
+            out.append(f"the count {count!r} is not one `damagedCount` {lost!r} leaves, or not marked as the grid's")
     return out
 
 
@@ -102,7 +112,7 @@ def faults(puzzle):
     named = [(entry_id(e), e.get("clue") or {}) for e in entries]
     named += [(f"{entry_id(e)}, a further clue", clue) for e in entries for clue in e.get("alsoClued") or []]
     named += [(f"clue line {k}", item.get("clue") or {}) for k, item in enumerate(puzzle.get("offGrid") or [], 1)]
-    return [f"{name}: {why}" for name, clue in named if "damaged" in clue or MARK in (clue.get("text") or "")
+    return [f"{name}: {why}" for name, clue in named if "damaged" in clue or "damagedCount" in clue or MARK in (clue.get("text") or "")
             for why in clue_faults(clue)]
 
 

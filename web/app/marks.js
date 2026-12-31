@@ -60,18 +60,20 @@ import { blockPieces } from "./pieces.js";
   // tooltip, and any restored letter with where it comes from, apart from the clue, which never prints it.
   const damagedHTML = (e) => {
     const places = e.clue.damaged || [];
-    if (!places.length) return "";
+    const count = e.clue.damagedCount ? ` <span class="clue-damaged">print damaged: count lost in part</span>` : "";
+    if (!places.length) return count;
     const lost = places.reduce((n, p) => n + p.lost, 0);
     const restored = places.map((p, k) => (p.restored
       ? `; ${places.length > 1 ? `place ${k + 1} ` : ""}restored as ${esc(p.restored)}, not printed (from ${esc(p.from)})` : ""));
-    return ` <span class="clue-damaged">print damaged: ${lost} letter${lost > 1 ? "s" : ""} lost${restored.join("")}</span>`;
+    return count + ` <span class="clue-damaged">print damaged: ${lost} letter${lost > 1 ? "s" : ""} lost${restored.join("")}</span>`;
   };
   // In a numerical whose clues lead to words, the count is those words' and no light's, so it says so. The rule is
   // tools/source_rows.py WORDS_COUNTED.
   const WORDS_COUNTED = /\bwords?\s+of\s+the\s+(?:indicated|given|stated)\s+lengths?\b/i;
   export const wordsCounted = () => !!(S.P && S.P.numeric && WORDS_COUNTED.test(S.P.preamble || ""));
+  // A count the print damaged (schema clue.damagedCount) shows as printed, never the light's length it stands for.
   export const enumHTML = (e) => (e.clue.enumeration
-    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
+    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.damagedCount || e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
   // A clue the page prints in bold keeps it, whatever marks or buttons its words hold.

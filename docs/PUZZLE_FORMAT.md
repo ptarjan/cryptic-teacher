@@ -343,6 +343,11 @@ held. A reader types `{?}`, which alone holds the page; two agreeing `damagedClu
 and file it. A hint is written as for any clue. It quotes the marks: a word given whole, as if printed, is refused unless the
 sentence says its letter is restored (`hint_faults`).
 
+A count the print has lost in part or whole (a blot over "(12)") is `damagedCount`, the bracket as printed with a `▯` for each
+lost place (`▯2`, `5,▯`). `enumeration` then holds the count the light gives it, with `countFrom` `"grid"`, and the app and pages show
+`damagedCount` only. A reader types `#` for each lost digit, or `{?}`; the filer records it only where one part is lost, what was
+read fits the light, and no reader read the count whole (`file_typed_pages.rebuilt_counts`).
+
 A preamble may have lost a short word in print too (Listener 2380): a `▯` standing alone in `preamble` is that word, of unknown length. The app,
 the page and the print view say "[a word unreadable in print]" there, and nothing guesses it. Each reader types `{?}` for it; every
 note must have the same words with it between the same two, two words lost at most, or the preamble is held as unread

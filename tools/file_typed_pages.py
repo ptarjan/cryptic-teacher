@@ -5034,38 +5034,52 @@ def one_number_off(lengths, clues, pid=None, uncounted=()):
     return None if held_copies.misfit(lengths, moved, pid=pid, uncounted=uncounted) else (printed, light)
 
 
-#: A count at a clue's end with a part its reader could not read.
-PART_UNREAD = re.compile(r"\(([\d\s,\-]*\{\?\}[\d\s,\-]*)\)\s*$")
+#: A count at a clue's end with a part its reader could not read: {?}, or "#" for each digit a blot covers.
+PART_UNREAD = re.compile(r"\(((?:[\d\s,\-]|\{\?\})*(?:#|\{\?\})(?:[\d\s,\-#]|\{\?\})*)\)\s*$")
+LOST_DIGITS = re.compile(r"\{\?\}|#")
 
 
 INNER_COUNT = re.compile(r"\(\s*\d+(?:\s*[,\-]\s*\d+)*\s*\)")
 
 
-def rebuilt_counts(readings, lengths):
+def rebuilt_counts(readings, lengths, damaged=None):
     """Give each clue of `readings` ({reader: {light: (text, count)}}, changed in place) whose count has one part its
-    reader could not read, and another it could, the number that fills its light (`lengths`: {light: squares} of a
-    settled grid) where that is positive. {light: count} of those, which are not wholly the print's (countFrom "grid").
+    reader could not read, the number that fills its light (`lengths`: {light: squares} of a settled grid) where that
+    is positive and fits what the reader did see of the part ("1#" is no part of 7). {light: count} of those, which are
+    not wholly the print's (countFrom "grid"). `damaged` is given {light: the count as printed, damaged_print.MARK for
+    each lost place} of those no reader read whole. A "#" that cannot be rebuilt becomes {?}, which holds the page.
     A clue a link's label opens fills the lights it names, its own way first. One with a second count in its words is
     left: which lights each fills is not told."""
-    out = {}
+    out, lost, whole = {}, {}, set()
     for said in readings.values():
         for light, (text, count) in said.items():
             line = " ".join(filter(None, (text, count and f"({count})")))
-            if light not in lengths or not (m := PART_UNREAD.search(line)):
+            if not (m := PART_UNREAD.search(line)):
+                whole.update([light] if count or INNER_COUNT.search(line) else [])
                 continue
             words, named = unlabelled(light, line[:m.start()])
             way = light.split("-")[1]
             cells = [lengths.get(f"{n}-{way}", lengths.get(f"{n}-{'down' if way == 'across' else 'across'}"))
-                     for n in named] if named else [lengths[light]]
-            if None in cells or INNER_COUNT.search(words):
-                continue
+                     for n in named] if named else [lengths.get(light)]
             parts = [p.strip() for p in re.split(r"([,\-])", m.group(1))]
+            bad = [p for p in parts[::2] if LOST_DIGITS.search(p)]
             read = [p for p in parts[::2] if p.isdigit()]
-            if not read or parts[::2].count("{?}") != 1 or len(read) + 1 != len(parts[::2]) \
-                    or (left := sum(cells) - sum(map(int, read))) <= 0:
+            left = None
+            if None not in cells and not INNER_COUNT.search(words) and len(bad) == 1 and len(read) + 1 == len(parts[::2]):
+                left = sum(cells) - sum(map(int, read))
+                seen = "".join(r"\d+" if bit == "{?}" else r"\d" if bit == "#" else re.escape(bit)
+                               for bit in re.split(r"(\{\?\}|#)", bad[0]))
+                if left <= 0 or not re.fullmatch(seen, str(left)):
+                    left = None
+            if left is None:
+                if "#" in m.group(1):
+                    said[light] = line[:m.start()].rstrip(), m.group(1).replace("#", "{?}")
                 continue
-            out[light] = "".join(str(left) if p == "{?}" else p for p in parts)
+            out[light] = "".join(str(left) if p == bad[0] else p for p in parts)
+            lost[light] = LOST_DIGITS.sub(damaged_print.MARK, "".join(parts))
             said[light] = line[:m.start()].rstrip(), out[light]
+    if damaged is not None:
+        damaged.update({k: v for k, v in lost.items() if k not in whole})
     return out
 
 
@@ -8277,7 +8291,10 @@ def main(argv=None):
             typed_by[pid] = {name: dict(said) for name, said in readings.items()}
         renumbered_twice(told_of.get(pid) or {}, readings)
         if lengths:  # a settled grid's: the one part of a count its reader could not read
-            row["rebuiltCounts"] = rebuilt_counts(readings, lengths)
+            row["damagedCounts"] = {}
+            row["rebuiltCounts"] = rebuilt_counts({**{("typed", n): c for n, c in readings.items()},
+                                                   **{("look", n): c for n, c in looks.items()}},
+                                                  lengths, row["damagedCounts"])
         for light in told_of.get(pid, {}).get("nocount") or ():
             for said in (*readings.values(), *looks.values()):
                 if light in said:
@@ -8528,6 +8545,8 @@ def main(argv=None):
         for e in (puzzle or {}).get("entries") or ():
             if row.get("rebuiltCounts", {}).get(held_copies.light_of(e)) == e["clue"].get("enumeration") is not None:
                 e["clue"]["countFrom"] = "grid"
+                if lost := row.get("damagedCounts", {}).get(held_copies.light_of(e)):
+                    e["clue"]["damagedCount"] = lost
         def numbered_slip():
             if slip and args.file and row.get("result") == "filed":
                 sharded_table.update("clue_number_wrong", {f"{pid}/{light}": slip_row(

@@ -104,10 +104,12 @@ def clue_html_text(clue, words=False):
         out.append(f"<i>{piece}</i>" if italic else piece)
     if clue.get("bold"):
         out = ["<b>", *out, "</b>"]
-    if clue.get("enumeration"):
-        out.append(f"{' ' if text else ''}({'clued words: ' if words else ''}{esc(clue['enumeration'])})")
+    if count := clue.get("damagedCount") or clue.get("enumeration"):
+        out.append(f"{' ' if text else ''}({'clued words: ' if words else ''}{esc(count)})")
     if clue.get("damaged"):
         out.append(f" <small>[print damaged: each {damaged_print.MARK} is a lost letter]</small>")
+    if clue.get("damagedCount"):
+        out.append(" <small>[print damaged: the count is partly lost]</small>")
     return "".join(out)
 
 

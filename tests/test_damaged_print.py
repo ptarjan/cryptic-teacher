@@ -31,6 +31,13 @@ def refused(clue):
         why for why in puzzle_schema.validate(puzzle_schema.order(puzzle(clue))) if "damaged" in why)
 
 
+blot = {"text": "Stanza", "enumeration": "12", "countFrom": "grid", "damagedCount": "\u25af2"}
+check("a damaged count its light's count fits", not dp.faults(puzzle(blot)))
+check("a damaged count the count does not fit", dp.faults(puzzle({**blot, "enumeration": "7"})))
+check("a damaged count shown as if printed by the paper", dp.faults(puzzle({k: v for k, v in blot.items() if k != "countFrom"})))
+check("the page shows the damaged count", "(\u25af2)" in page_html.clue_html_text(blot) and "(12)" not in page_html.clue_html_text(blot))
+
+
 # --- the clue ---
 check("a clue in any alphabet may mark its lost letters", not refused(GREEK) and not refused(LATIN))
 check("a mark with no record, and a record with no mark, are refused",
