@@ -110,7 +110,7 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "check": "45 entries, 97 crossings, 0 conflicts",
   "reopened": {
    "37-down": "RU"
@@ -263,7 +263,8 @@
    "37-down": {
     "answer": "RU",
     "sure": 70,
-    "flag": true
+    "flag": true,
+    "now": "RU"
    }
   }
  },
@@ -1889,7 +1890,42 @@
    "clue": {
     "text": "These never without listeners are."
    },
-   "solution": "LAIRS"
+   "solution": "LAIRS",
+   "alteration": {
+    "from": "LIARS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These never without listeners are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These never without listeners are",
+       "at": 0,
+       "note": "people whose untrue tales count for nothing unless somebody is there to be deceived by them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people or things always have an audience.",
+     "walkthrough": "'Listeners' suggests ears or a radio audience, but the point is that an untruth has to be told to somebody. The number is marked '(anag.)', so the word is jumbled on entry.",
+     "definitionFit": "Tellers of untruths always need somebody to hear them, since a falsehood deceives no one if it goes unheard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listeners"
+    }
+   }
   },
   {
    "number": 31,
@@ -1903,9 +1939,9 @@
    "clue": {
     "text": "Smoke, carries economy too far (slang)."
    },
-   "solution": "AFOT",
+   "solution": "AFUT",
    "alteration": {
-    "from": "TOFA",
+    "from": "TUFA",
     "steps": [
      {
       "op": "reversal"
@@ -1913,9 +1949,9 @@
     ]
    },
    "annotationWithheld": {
-    "why": "'Smoke, carries economy too far (slang).' No firm parse: the crossings give A, F and T, so the unreversed word is T?FA, but no slang word of that shape could be confirmed to mean both a smoke and carrying economy too far.",
+    "why": "'Smoke, carries economy too far (slang).': printed as reversed, crossings give T?FA read forwards with one unchecked letter; no word found that means both 'smoke' and 'carries economy too far', so TUFA is only a letter fit with no wordplay",
     "clue": "Smoke, carries economy too far (slang).",
-    "answer": "AFOT"
+    "answer": "AFUT"
    }
   },
   {
@@ -2012,10 +2048,32 @@
    "clue": {
     "text": "(37, 25) 'Tis in England, Ireland and in Skye."
    },
-   "annotationWithheld": {
-    "why": "a bag of clues did not answer this light, so it is solved by itself",
-    "clue": "(37, 25) 'Tis in England, Ireland and in Skye.",
-    "recheck": "its solve is still to come"
+   "solution": "RU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "(37, 25) 'Tis in England, Ireland and in Skye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "(37, 25) 'Tis in England, Ireland and in Skye",
+       "at": 0,
+       "note": "one place name, spread over the lights numbered 37 and 25, is found in Cornwall, in County Clare and at the start of the name of a Skye headland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is found in England, in Ireland and on a Scottish island.",
+     "walkthrough": "The figures in brackets are light numbers: this light holds only the first half of the name, and 25 across supplies the rest.",
+     "definitionFit": "The first two letters of a village name shared by Cornwall and County Clare, which also opens the name of the Skye promontory by Loch Brittle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
