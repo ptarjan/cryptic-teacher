@@ -1,5 +1,6 @@
 // The finished picture (`finish`): what the solver ends by shading or drawing, laid over the grid with its caption, from
-// a button under the grid. It gives the theme away: until the grid is complete and right nothing of it is on the page.
+// a button under the grid. Where the solver ends by writing words under the grid (`under`) they come there and the grid
+// stays as it is. It gives the theme away: until the grid is complete and right nothing of it is on the page.
 import { S } from "./state.js";
 import { boardLines, boardOf } from "./board.js";
 import { $ } from "./dom.js";
@@ -73,7 +74,8 @@ import { esc } from "./text.js";
     box.button.onclick = () => {
       S.figureLetters[PICTURE] = pictureShown() ? "" : "1";
       refreshFinish(true);
-      box.said.textContent = pictureShown() ? "The finished picture is shown." : "The plain grid is shown.";
+      box.said.textContent = S.P.finish.under ? (pictureShown() ? "The words under the grid are shown." : "The words under the grid are hidden.")
+        : pictureShown() ? "The finished picture is shown." : "The plain grid is shown.";
       saveState();
     };
     $("grid-wrap").appendChild(all);
@@ -85,7 +87,7 @@ import { esc } from "./text.js";
     const shown = !!finish && pictureShown(), square = squares()[0], on = square && square.el;
     if (laidOn && (!shown || laidOn !== on)) { lift(); laidOn = null; }
     let lost = 0;
-    if (shown && !laidOn) {
+    if (shown && !laidOn && !finish.under) {
       const high = () => $("grid").getBoundingClientRect().height, plain = high();
       lay(finish); laidOn = on;
       lost = Math.max(0, plain - high());
@@ -98,6 +100,7 @@ import { esc } from "./text.js";
     if (!box) build();
     box.all.classList.toggle("on", shown);
     if (lost || !shown) box.all.style.setProperty("--fin-gap", lost + "px");
-    box.button.textContent = shown ? "Show the plain grid" : "Show the finished picture";
-    box.caption.textContent = shown ? finish.caption : "";
+    box.button.textContent = finish.under ? (shown ? "Hide the words under the grid" : "Show the words under the grid")
+      : shown ? "Show the plain grid" : "Show the finished picture";
+    box.caption.textContent = shown ? [finish.caption, ...(finish.under || [])].join("\n") : "";
   }

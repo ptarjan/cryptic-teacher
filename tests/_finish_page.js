@@ -31,6 +31,7 @@ const PUZZLES = {
     squareLabels: [["1", "2", "3", "4", "5", "6", "7", "8"], Array(8).fill(""), Array(8).fill("")],
     entries: [..."ABCDEFGH"].map((c, x) => ({ number: x + 1, direction: "down", position: { x, y: 0 }, length: 3, solution: c + "OT",
       clue: { text: `Spoke ${x + 1}`, enumeration: "3" } })) },
+  under: barred("test-8", { caption: "The last word", under: ["LEFT", "RIGHT"] }),
   // As a puzzle with no picture is.
   none: barred("test-7", undefined),
 };

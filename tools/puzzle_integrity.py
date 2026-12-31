@@ -2545,15 +2545,25 @@ def shut_in(puzzle, x, y):
                            and (y == 0 or bars[y - 1][x] in "b+") and (y == rows - 1 or bars[y][x] in "b+"))
 
 
+#: A preamble's words for the place where the solver writes: "in the space below the grid", "under the completed grid".
+UNDER_THE_GRID = re.compile(r"\b(?:below|beneath|under|underneath) (?:the|their|your) (?:\w+ )?grid\b", re.I)
+
+
 def finish_faults(puzzle, letters):
     """What is wrong with `finish`, the picture the solver ends with; `letters` is {white square: its answer letter, "" for
     one not held}. A picture of nothing; rows of another shape than the grid's, or with nothing in them; a colour, sign or
     changed letter on a square that holds no letter; bars on a board, which has no place for them; a bar that is not between
-    two white squares; what drawn_art.faults says of its lines; and whatever the starting grid prints already."""
+    two white squares; what drawn_art.faults says of its lines; and whatever the starting grid prints already. Words alone
+    (`under`) stand in place of a picture, where the preamble has the solver write under the grid (UNDER_THE_GRID)."""
     rows, cols, finish = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["finish"]
     out, board = [], puzzle.get("board")
     if not set(finish) - {"caption"}:
         out.append("`finish` has a caption and no picture")
+    if "under" in finish:
+        if set(finish) - {"caption", "under"}:
+            out.append("`finish` has a picture and `under`: the words under a picture are lines of its caption")
+        if not UNDER_THE_GRID.search(puzzle.get("preamble") or ""):
+            out.append("`finish` has words under the grid, and the preamble has none written there")
     for key in ("cells", "bars"):
         if key in finish and (len(finish[key]) != rows or any(len(row) != cols for row in finish[key])):
             return [f"the finished `{key}` is not {rows} rows of {cols}"]

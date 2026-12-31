@@ -64,6 +64,13 @@ flags = []
 pi.check_extra_cells({**GRID, "marked": [], "drawn": [{"points": [[0, 0]]}], "finish": {"caption": "A"}, "entries": []}, flags)
 check("the puzzle check asks for them", any("no picture" in why for *_, why in flags), flags)
 
+UNDER = {"preamble": "Solvers must write a word in the space below the grid."}
+check("words under the grid stand in place of a picture", faults(UNDER, under=["ELIGIBLE"]) == [], faults(UNDER, under=["ELIGIBLE"]))
+for said, got in {"the preamble has none written there": faults(under=["ELIGIBLE"]), "lines of its caption": faults(UNDER, under=["A"], cells=["s..", "...", "..."]),
+                  "finish.under": faults(UNDER, under=[" "])}.items():
+    check(f"a fault of the words under the grid says {said!r}", any(said in why for why in got), got)
+check("they are typed a line each", finished.read("caption: A\nunder: LEFT\nunder: RIGHT\n") == ({"caption": "A", "under": ["LEFT", "RIGHT"]}, None))
+
 # --- what a reader types ---
 TYPED = """caption: A boat
 caption: AT SEA

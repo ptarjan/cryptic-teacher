@@ -1943,7 +1943,9 @@ tree.
   those added, in the form of the puzzle's own; `lines`, what `drawn` takes; `signs`, `{x, y}` with `text`, `stroke` or `circle` as in
   `marked`, an outline with none; `letters`, `[{"x": 2, "y": 3, "letter": "Z"}]`, for letters that are others at the end than the answers
   the entries hold, shown in the picture alone. Nothing the starting grid prints is in it. A `board` takes all but
-  `bars` (`puzzle_integrity.finish_faults`). It is typed as `<id>.finish`, two readers alike, and filed by
+  `bars` (`puzzle_integrity.finish_faults`). Where all the solver does at the end is write words under the grid, and the preamble says so, it is
+  `{"caption": "The sum of the entries, written the thematic way", "under": ["ELIGIBLE"]}` (Listener 3997): `under` has a string a line and stands
+  in place of a picture, never with one, and the button then shows the words and leaves the grid as it is. It is typed as `<id>.finish`, two readers alike, and filed by
   `python3 tools/finished.py file FOLDER --file`, whose notes say how (`--worked` where no page prints it and each reader worked it out from the solved grid); `python3 tools/finished.py missing` lists the puzzles without one.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues

@@ -127,6 +127,12 @@ const PLAIN = "Show the plain grid", PICTURE = "Show the finished picture";
       await shown("bars");
       assert(await ev(`[getComputedStyle(cell(2, 2)).borderRightWidth, getComputedStyle(cell(2, 2)).borderBottomWidth, getComputedStyle(cell(1, 0)).borderRightWidth].join()`) === "4px,4px,0px",
         "bars stand on their sides");
+      seen = await shown("under");
+      assert(seen.button === "Hide the words under the grid" && seen.caption === "The last word\nLEFT\nRIGHT" && !seen.laid && !seen.painted
+        && seen.label === "Crossword grid" && /words under the grid are shown/.test(seen.said), "words under the grid come with no picture: " + JSON.stringify(seen));
+      await press();
+      seen = await look();
+      assert(seen.button === "Show the words under the grid" && !seen.caption, "and go again: " + JSON.stringify(seen));
       seen = await shown("board");
       assert(seen.painted === 16 && await ev(`document.querySelectorAll("#grid > .fin-part ellipse").length`) === 1 && await ev(`document.querySelectorAll("#grid > .fin-part polyline").length`) === 1,
         "a round board takes colours, signs and lines: " + JSON.stringify(seen));
@@ -136,7 +142,7 @@ const PLAIN = "Show the plain grid", PICTURE = "Show the finished picture";
     }, site);
     if (ran === false) return;
   } finally { fs.rmSync(site.root, { recursive: true, force: true }); }
-  assert(Object.keys(PUZZLES).length === 7, "every made-up puzzle is used");
+  assert(Object.keys(PUZZLES).length === 8, "every made-up puzzle is used");
   if (fails.length) { fails.forEach((f) => console.error("FAIL:", f)); process.exit(1); }
   console.log("ok: finished picture");
 })().catch((e) => { fails.forEach((f) => console.error("FAIL:", f)); console.error(e); process.exit(1); });

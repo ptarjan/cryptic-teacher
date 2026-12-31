@@ -12,6 +12,7 @@ FOLDER holds a folder a reader (its name goes in the rows: name it for who looke
 column,row from 0 at the top left:
 
     caption: The words that say what the picture is    needed; a second "caption:" line is a second line of it
+    under: ELIGIBLE              a line of what is written under the grid, where that is all the solver does and there is no picture
     cells: ..ss..                a line a row, a sign a square: "." none, s shaded, x black, r red, o orange, y yellow,
                                  g green, b blue, p purple, k pink, n brown
     bars: .r.b+.                 a line a row, only the bars added at the end, as <id>.grid writes the grid's
@@ -41,7 +42,7 @@ import quotes
 import typed_forms
 
 LIST = Path(__file__).resolve().parent / "data" / "listener_finish_list.tsv"
-LINE = re.compile(r"(caption|cells|bars|line|drawn|sign|letter):\s*(\S.*)")
+LINE = re.compile(r"(caption|under|cells|bars|line|drawn|sign|letter):\s*(\S.*)")
 #: What a row says its picture was read off.
 PRINTED, WORKED = "the printed solution", "worked out from the solved grid and the preamble"
 AT = re.compile(r"(\d+),(\d+)(?:\s+(\S.*))?")
@@ -58,6 +59,8 @@ def read(text):
         at = AT.fullmatch(said) if key in ("sign", "letter") else None
         if key == "caption":
             out.setdefault("caption", []).append(dashes.normal(quotes.straight(" ".join(said.split()))))
+        elif key == "under":
+            out.setdefault("under", []).append(dashes.normal(quotes.straight(" ".join(said.split()))))
         elif key in ("cells", "bars"):
             out.setdefault(key, []).append(said)
         elif key == "line" and out.get("lines") != "same":

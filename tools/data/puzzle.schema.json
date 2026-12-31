@@ -1428,7 +1428,7 @@
    }
   },
   "finish": {
-   "description": "The picture the solver ends with, off the printed solution: an answer, shown only on a button once the grid is complete and right (web/app/finish.js), and never in a public file while an answer is missing (tools/shims.py). `cells` is a string per row, a sign per square: `.` none, `s` shaded, `x` black, `r` red, `o` orange, `y` yellow, `g` green, `b` blue, `p` purple, `k` pink, `n` brown. `bars` is added bars, in the form of the puzzle's. `lines` is what `drawn` takes. `signs` is put in the squares, as in `marked`. `letters` is the letters changed at the end. `caption` says what it is, and holds any words written under the grid (tools/puzzle_integrity.py finish_faults).",
+   "description": "The picture the solver ends with, off the printed solution: an answer, shown only on a button once the grid is complete and right (web/app/finish.js), and never in a public file while an answer is missing (tools/shims.py). `cells` is a string per row, a sign per square: `.` none, `s` shaded, `x` black, `r` red, `o` orange, `y` yellow, `g` green, `b` blue, `p` purple, `k` pink, `n` brown. `bars` is added bars, in the form of the puzzle's. `lines` is what `drawn` takes. `signs` is put in the squares, as in `marked`. `letters` is the letters changed at the end. `caption` says what it is, and holds any words written under the grid `under`, in place of a picture, is the words the solver writes under the grid, a line each, where that is all he does (tools/puzzle_integrity.py finish_faults).",
    "type": "object",
    "required": [
     "caption"
@@ -1436,6 +1436,14 @@
    "minProperties": 2,
    "additionalProperties": false,
    "properties": {
+    "under": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+     }
+    },
     "cells": {
      "type": "array",
      "minItems": 1,
