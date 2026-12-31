@@ -2019,3 +2019,39 @@ def test_the_preamble_counts_the_answers_left_out_of_the_grid():
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
+
+
+def test_a_list_may_name_its_clues_otherwise_than_the_diagram():
+    rows, numbers, said = ["...", "..."], {(0, 0): 1, (1, 2): 2}, "Moves are clued under their pieces."
+    told = ("clued under their pieces", "own-names")
+
+    def filed(*labels, printed=numbers):
+        lines = [{"label": n, "clue": {"text": f"Clue {i}"}} for i, n in enumerate(labels)]
+        return typed.open_puzzle(rows, printed, {}, said, told, [lines, lines])
+
+    body, why = filed("K1", "K2", "Q1")
+    assert why is None and body["openGrid"] == {"ownNames": True}, why
+    assert body["marked"] == [{"x": 0, "y": 0, "text": "1"}, {"x": 2, "y": 1, "text": "2"}] and not any(map(any, body["squareLabels"]))
+    p = {"dimensions": {"cols": 3, "rows": 2}, **body}
+    assert open_grid.faults(p) == []
+    assert any("ownNames" in f for f in open_grid.faults({**p, "marked": []}))
+    assert filed("1", "1", "2")[1] is None    # which 1 the diagram's is, the list does not say
+    assert "`own-names` is of a list" in filed("1", "2")[1]
+    assert "`own-names` is of a list" in filed("1", "2", printed={})[1]
+
+
+def test_a_square_of_an_open_grid_may_print_two_numbers(tmp_path):
+    path = tmp_path / "listener-1.a.numbers"
+    path.write_text("1,3 0 0\n2 1 2\n", encoding="utf-8")
+    assert typed.numbers_of(path) is None    # an ordinary page's square prints one
+    numbers = typed.numbers_of(path, pairs=True)
+    assert numbers == {(0, 0): "1 3", (1, 2): 2}
+    lines = [{"label": n, "clue": {"text": f"Clue {n}"}} for n in "123"]
+    said = "Entries wind about the grid."
+    body, why = typed.open_puzzle(["...", "..."], numbers, {}, said, ("wind about", ""), [lines, lines])
+    assert why is None and body["squareLabels"] == [["1 3", "", ""], ["", "", "2"]], why
+    p = {"dimensions": {"cols": 3, "rows": 2}, **body}
+    assert open_grid.faults(p) == [] and open_grid.starts(p) == {"1": [(0, 0)], "2": [(2, 1)], "3": [(0, 0)]}
+    assert "not one printed number" in typed.open_puzzle(["...", "..."], numbers, {}, said, ("wind about", ""), [lines[:2]] * 2)[1]
+    path.write_text("1,3 0 0\n4 0 0\n", encoding="utf-8")
+    assert typed.numbers_of(path, pairs=True) is None

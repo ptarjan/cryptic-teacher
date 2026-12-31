@@ -517,7 +517,7 @@
     },
     {
      "type": "object",
-     "required": ["way"],
+     "anyOf": [{"required": ["way"]}, {"required": ["ownNames"]}],
      "additionalProperties": false,
      "properties": {
       "way": {
@@ -643,6 +643,10 @@
       },
       "faceDown": {
        "description": "Only on a `jigsaw` page: it prints its pieces face down, so each is turned over before it is placed.",
+       "const": true
+      },
+      "ownNames": {
+       "description": "Of a page that says no `way`: the list names its clues otherwise than the diagram's printed numbers and letters do (Listener 1857's \"fo-bk\", from square to square), so those are `marked`, and a solved line states its `path`.",
        "const": true
       },
       "uncluedChoices": {
@@ -1033,7 +1037,7 @@
      },
      "text": {
       "type": "string",
-      "pattern": "^\\S{1,3}$"
+      "pattern": "^(?:\\S{1,3}|\\d{1,2}[ /]\\d{1,2}|[A-Z] [A-Z])$"
      },
      "shaded": {
       "enum": [

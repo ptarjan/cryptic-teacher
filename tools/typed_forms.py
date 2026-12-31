@@ -200,19 +200,29 @@ def _corners_of(path):
     return out
 
 
-def numbers_of(path):
+#: Two names that one square prints, in a reader's .numbers: "1,16" at two of its corners, "6/7" with the stroke between.
+TWO_NAMES = re.compile(r"([A-Za-z]|\d+)([,/])([A-Za-z]|\d+)")
+
+
+def numbers_of(path, pairs=False):
     """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
     its cells), or None where there is none or a line is not three whole numbers naming a cell once. A letter the page prints
     in a light's first square in place of a number ("A 5 8", Listener 4223; "a 0 3", 4177; "aa 7 2") is held as that letter, and
     a capital and a small one in one square, a line each, as "A a" (tools/lettered.py); so are a number and a letter, "1 A", the
     names of a row and a column that begin there (open_grid.CORNER), for an `edge` page alone. A number line written twice (a
     square that prints "1" at each top corner, Listener 3320) counts once, and only where the reader's <id>.squares beside it
-    puts that number in as many different places of the square."""
+    puts that number in as many different places of the square. `pairs`, for an open grid's page alone: a square may print
+    two names (TWO_NAMES), held as "1 16" and "6/7"."""
     if not path.exists():
         return None
     out, times = {}, {}
     for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
         words = line.split()
+        if pairs and len(words) == 3 and TWO_NAMES.fullmatch(words[0]) and all(w.isdigit() for w in words[1:]):
+            if (at := (int(words[1]), int(words[2]))) in out:
+                return None
+            out[at] = words[0].replace(",", " ")
+            continue
         if len(words) != 3 or not (words[0].isdigit() or lettered.NAME.fullmatch(words[0])) or not all(w.isdigit() for w in words[1:]):
             return None
         at, said = (int(words[1]), int(words[2])), int(words[0]) if words[0].isdigit() else words[0]

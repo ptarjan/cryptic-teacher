@@ -8982,17 +8982,17 @@ def placed_by_name(typed, layout):
         for t in typed.values() for label in map(str.strip, (t.get("labels") or {}).values()) if label)
 
 
-def layout_of(folder, number, readers, way=""):
+def layout_of(folder, number, readers, way=None):
     """path_puzzle's `layout` for one Listener number: of each reader of `readers`, or none where no file is typed. `way`: its
-    OPEN_SEEN row's; the grid of a `barred` page that `wraps` is typed with its top and left edges (barred_lights.framed)."""
+    OPEN_SEEN row's, None for a page with no row, whose squares each print one name; the grid of a `barred` page that `wraps` is typed with its top and left edges (barred_lights.framed)."""
     stems = {name: folder / f"listener-{number}.{name}" for name in readers}
     files = {name: [Path(f"{stem}.{kind}") for kind in ("grid", "numbers", "lights")] for name, stem in stems.items()}
     if not any(p.exists() for those in files.values() for p in those):
         return {}
     # a .lights file counts its squares on the grid as typed, black outer rows and all
-    edged = {"barred", "wraps"} <= set(way.split())
+    edged = {"barred", "wraps"} <= set((way or "").split())
     return {name: (barred_lights.framed(grid.read_text(encoding="utf-8").split()) if edged and grid.exists() else barred_rows(grid, lights.exists()),
-                   numbers_of(numbers), light_paths(lights))
+                   numbers_of(numbers, way is not None), light_paths(lights))
             for name, (grid, numbers, lights) in files.items() if grid.exists() or numbers.exists() or lights.exists()}
 
 
@@ -9158,7 +9158,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     parts of its list. Of those, and with no way said, a list may have no number beside one that has (the "Three-letter
     words" of Listener 3398), or numbers the diagram does not print, for the list's own use (the "Athwart" of 3902).
     Where the way itself says that no square prints where a clue starts (`plain`, `either`, `edge`, `sum`), a clue keeps the name
-    its list gives it, and what the readers typed as printed in squares is `marked`, but for an `edge` page's, whose first
+    its list gives it, and what the readers typed as printed in squares is `marked` (so too on an `own-names` page), but for an `edge` page's, whose first
     squares may name its lines (open_grid.edge_names). On a `heading`
     page a line may have a name that is no number, or a title of its own (open_grid.free), and a number no clue where one clue's
     answers run on along its line, each with a count ("4;4"). An `unprinted` page's list has numbers the diagram leaves out.
@@ -9173,7 +9173,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
         said = open_grid.typed_way("own" if two else way)
     except ValueError as err:
         return None, f"held: {err}"
-    way = "" if said is True else said["way"]
+    way, own = ("", False) if said is True else (said.get("way", ""), "ownNames" in said)
     if "spareTwos" in (said if way else ()):
         said["spareTwos"] = " ".join(words.split()) or True
     lines = open_lines(clues)
@@ -9193,7 +9193,7 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     if way == "own" and not two and any("heading" in item for item in lines):
         return None, "held: the page's row does not name the headings its two kinds of line stand under"
     # "6a" and "6b" are two clues of the one printed 6 (open_grid.starts)
-    printed = collections.Counter(map(str, numbers.values()))
+    printed = collections.Counter(name for n in numbers.values() for name in open_grid.two_numbers(str(n)))
     if way == "chess":
         # each line is named by its piece and the numbers of its two ends
         ends = [m and m.groups()[1:] for item in lines for m in [open_grid.CHESS.fullmatch(item.get("label") or "")]]
@@ -9220,7 +9220,9 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     # the lines of a `cyclic` page are named by the letters at the grid's edge, and those of a `dial` by the turns that set
     # its discs, typed as rows: open_grid.faults holds them to it
     counted = way == "either" and [n for _, n in sorted(numbers.items())] == list(range(1, len(rows) * len(rows[0]) + 1))
-    unplaced = way in ("plain", "either", "edge", "sum") and not counted
+    if own and (not printed or open_grid.same_names((item.get("label") for item in lines), printed.elements())):
+        return None, "held: `own-names` is of a list whose names are not the numbers and letters that the diagram prints, each once"
+    unplaced = own or way in ("plain", "either", "edge", "sum") and not counted
     bare = by_edge or unplaced or way in ("cyclic", "dial") and not printed or named == {None} and (way == "string" or not printed)
     if way == "heading":    # those of its lines that start at a number
         loose_ones = open_grid.free_lines({"openGrid": said, "offGrid": lines})
@@ -9586,7 +9588,7 @@ def file_lists(args):
         layers = opened.get(f"listener-{number}", ("", ""))[1] == "block"
         # numbers_of has none for a file with a line it cannot read, which a page that names its own lines would file without
         if bad := not layers and next((p.name for name in sorted(typed) if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
-                        and p.read_text(encoding="utf-8").strip() and numbers_of(p) is None), None):
+                        and p.read_text(encoding="utf-8").strip() and numbers_of(p, f"listener-{number}" in opened) is None), None):
             return None, f"held: {bad}: a line is not a number or a letter, its row and its column"
         if bad := corner_unheld(args.lists, number, typed, opened.get(f"listener-{number}", ("", ""))[1]):
             return None, bad
@@ -9641,7 +9643,7 @@ def file_lists(args):
         try:
             if args.lists:
                 typed = answers(number)
-                layout = layout_of(args.lists, number, typed, opened.get(pid, ("", ""))[1])
+                layout = layout_of(args.lists, number, typed, opened[pid][1] if pid in opened else None)
                 if pid not in opened and (told := by_row(number, typed, layout)):
                     opened[pid] = told
                 # its lights are those of the typed grid, unless its clues name or list where they run

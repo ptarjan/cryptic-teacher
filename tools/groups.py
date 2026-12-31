@@ -721,7 +721,7 @@ def off_grid_count(puzzle, cid):
     goes in no light (word_pairs) is none of the line's."""
     import enumeration
     from source_rows import meant_count
-    if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"]["way"] in UNCOUNTED:
+    if (puzzle.get("openGrid") or True) is not True and puzzle["openGrid"].get("way") in UNCOUNTED:
         return 0
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]

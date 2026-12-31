@@ -68,7 +68,9 @@ LINED = ("cardinal", "straight", "heading", "armorial")
 #: `wraps`: an answer that goes over the right or the bottom edge goes on at the start of its row or column (an `edge` page has it too).
 OPTIONS = {"stops": ("cardinal", "straight"), "unprinted": ("cardinal", "heading"), "faceDown": ("jigsaw",),
            "morse": ("plain",), "wraps": ("plain", "either"), "barred": ("plain", "either"),
-           "overlaps": ("heading",), "uncluedChoices": ("heading",)}
+           "overlaps": ("heading",), "uncluedChoices": ("heading",), "ownNames": (None,)}
+#: `ownNames`: the list names its clues otherwise than the diagram's printed numbers and letters do ("20-3" for a way from one
+#: number to another, the letters of a chain), so those are `marked`, no line starts at one, and each solved line states its `path`.
 #: `uncluedChoices`: the unclued entries, `uncluedPaths`, read two ways through the same squares, one letter of each square of
 #: two going to each (Listener 3841: a country with one choice of letter, its capital with the other). `aslant` (a count, not
 #: one of these): how many of a `heading` page's lines run diagonally from their numbers, each stating its `path`.
@@ -756,14 +758,22 @@ def cyclic_faults(puzzle):
     return out
 
 
+def same_names(listed, printed):
+    """Whether a list names its clues by just the numbers and letters that the diagram prints, each once (`ownNames` is of no such list)."""
+    listed, printed = sorted(map(str, listed)), sorted(map(str, printed))
+    return listed == printed and len(set(printed)) == len(printed)
+
+
 def typed_way(text):
-    """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and after
-    `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
+    """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and "own-names" for one whose list names
+    its clues otherwise than the diagram does (`ownNames`), and after `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
     list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9". `unclued-down=b,d,n` names
     the lines of a list the preamble says are unclued without saying which (unclued_faults).
     After another way, its OPTIONS: "cardinal stops unprinted", "plain morse". ValueError for anything else."""
     if not text:
         return True
+    if text == "own-names":
+        return {"ownNames": True}
     way, *more = text.split()
     if way != "edge":
         spare = "spare-twos" in more    # the row's words are then the preamble's, for `spareTwos` (file_typed_pages.open_puzzle)
@@ -1322,12 +1332,17 @@ def dial_faults(puzzle):
     return out
 
 
+def two_numbers(name):
+    """The names a square prints: the two of "2 26" or "6/7", else `name` itself."""
+    return re.split("[ /]", name) if re.fullmatch(r"\d+[ /]\d+", name) else [name]
+
+
 def starts(puzzle):
     """{label: the squares it is printed in} of each line of `offGrid`."""
     at = {}
     for y, row in enumerate(puzzle["squareLabels"]):
-        for x, name in enumerate(row):
-            if name:
+        for x, label in enumerate(row):
+            for name in two_numbers(label) if label else ():
                 at.setdefault(name, []).append((x, y))
     if way_of(puzzle) == "chess":
         return {name: at.get(m[2], []) if (m := CHESS.fullmatch(name or "")) else []
@@ -2766,6 +2781,9 @@ def faults(puzzle):
         return [*out, "openGrid: a block, and nothing else, has its layers in numberedParts"]
     if odd := [name for name, ways in OPTIONS.items() if option(puzzle, name) and way not in ways]:
         out.append(f"openGrid {way}: takes no `{odd[0]}`")
+    if option(puzzle, "ownNames") and (any(map(any, names)) or not puzzle.get("marked") or same_names(
+            (item.get("label") for _, item in off_grid(puzzle)), (name for m in puzzle["marked"] for name in two_numbers(m.get("text") or "")))):
+        out.append("openGrid: `ownNames` is of a list whose names are not the numbers and letters that the diagram prints, each once, which are `marked`")
     loose = free_lines(puzzle)
     if puzzle.get("uncluedPaths") and not unclued_said(puzzle) and not choice_said(puzzle):
         out.append("openGrid: `uncluedPaths` are of a page whose lines state their paths, and whose preamble counts its unclued entries")
