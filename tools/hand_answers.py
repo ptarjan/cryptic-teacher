@@ -59,7 +59,9 @@ files by --grids' conditions the grids a paper printed as "Yesterday's solution"
 Times). The TSV has a header line and the columns page_date (yymmdd, the day the solution was printed), heading, puzzle
 (its id), rows ("/"-separated, '#' a block) and both_readers_agree. A grid is a puzzle's only where the heading is
 "Yesterday's solution" and the page is of the day after the puzzle's; "yes" in the last column is two readers who typed
-those rows alike, anything else is one reading and is not filed. Rows with no puzzle id or no rows are skipped.
+those rows alike, anything else is one reading and is not filed. Rows with no puzzle id or no rows are skipped. A column
+third_rows, where it is there, is a third reader's rows of the same print, typed apart from the other two: a letter still
+wants three votes, so two readings file only what a solve from the clues adds its own to.
 
     python3 tools/hand_answers.py --grids typed --bars bars --pages pages.tsv [--apply]
 
@@ -925,6 +927,8 @@ def printed_list(path):
             else:
                 grid = {"number": puzzle["number"], "caption": str(puzzle["number"]), "grid": rows.split("/")}
                 typed[pid] = {"reader-1": [grid], "reader-2": [grid]}
+                if third := (row.get("third_rows") or "").strip():
+                    typed[pid]["reader-3"] = [{**grid, "grid": third.split("/")}]
                 pages.append((pid, str(day), f"picture {row.get('picture', '').strip()}"))
     return pages, typed, refused
 

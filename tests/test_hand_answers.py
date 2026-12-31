@@ -670,11 +670,11 @@ check("and one that does is no fault", not any("solutions.proved" in f for f in 
 check("a square marked proved holds the answers' letter", any("solutions.proved" in f for f in provenance.check(marks)))
 
 # --solutions: a "Yesterday's solution" grid with no number over it is the puzzle's of the day before, and no other's.
-def printed(day="000102", heading="Yesterday's solution", agree="yes"):
+def printed(day="000102", heading="Yesterday's solution", agree="yes", third=None, of=None):
     d = Path(tempfile.mkdtemp())
-    (d / "times-1.json").write_text(json.dumps(solved_tea))
-    head = "picture\tpage_date\theading\tpuzzle\trows\tboth_readers_agree\n"
-    (d / "s.tsv").write_text(head + f"S1\t{day}\t{heading}\ttimes-1\tCAT/O#E/W#A\t{agree}\n")
+    (d / "times-1.json").write_text(json.dumps(of or solved_tea))
+    head = "picture\tpage_date\theading\tpuzzle\trows\tboth_readers_agree" + ("\tthird_rows" if third else "") + "\n"
+    (d / "s.tsv").write_text(head + f"S1\t{day}\t{heading}\ttimes-1\tCAT/O#E/W#A\t{agree}" + (f"\t{third}" if third else "") + "\n")
     find, H.puzzle_paths.find = H.puzzle_paths.find, lambda pid: d / "times-1.json"
     try:
         pages, grids, refused = H.printed_list(d / "s.tsv")
@@ -690,6 +690,13 @@ check("a typed solution of the day after files the puzzle of the day before", pr
 check("a later day's is not its solution", "solution of the day before" in printed(day="000103"))
 check("nor one under another heading", "heading" in printed(heading="Yesterday's cryptic"))
 check("nor one the two readers typed apart", "do not agree" in printed(agree="no"))
+bare_tea = copy.deepcopy(solved_tea)
+bare_tea["solutions"] = {"origin": "unsolved"}
+for e in bare_tea["entries"]:
+    e["solution"] = None
+check("two readings and no solve file nothing", "not settled" in printed(of=bare_tea))
+check("third_rows is the third reading that files it", printed(of=bare_tea, third="CAT/O#E/W#A") == "filed")
+check("and a letter it reads otherwise is not settled", "not settled" in printed(of=bare_tea, third="CAT/O#E/W#N"))
 
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
