@@ -40,6 +40,49 @@ def test_a_closer_looks_hyphen_goes_before_a_spaced_one():
     assert file_typed_pages.look_hyphens(typed, "6", {"b": (look, "6"), "c": (typed, "6")}) == typed
 
 
+def _typed(folder, name, text):
+    path = folder / name
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_a_stretched_hyphen_is_joined_on_a_held_fact():
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    import file_typed_pages as pages
+    import ocr_clues
+    with tempfile.TemporaryDirectory() as d, mock.patch.object(
+            ocr_clues, "compound", lambda a, b: {("resting", "place"): (10, 0), ("time", "out"): (3, 2)}.get((a, b), (0, 0))):
+        page = _typed(Path(d), "a.txt", "A 1 Resting - place for a few (5)\nA 2 Fish - spears (8)\nA 3 The fish-spears lost (4)\n"
+                                        "A 4 Parti - coloured (4)\nD 1 Take time - out of the rain (3)\nD 2 Said \u2014 spears (4)\n")
+        joined, open_ = pages.spaced_hyphens([page])
+        assert joined == {("resting", "place"), ("fish", "spears")} and open_ == {("parti", "coloured"), ("time", "out")}
+        assert pages.unstretched("Resting \u2014 place for a few", joined) == "Resting-place for a few"
+        assert pages.unstretched("Parti \u2014 coloured", joined) == "Parti-coloured"
+        assert pages.unstretched("Early Anglo \u2014 Saxon", ()) == "Early Anglo-Saxon"
+        assert pages.unstretched("An Anglo \u2014 rich in Texas", ()) == "An Anglo \u2014 rich in Texas"
+        clues = {"1-down": ("Take time \u2014 out of the rain", "3"), "4-across": ("Parti-coloured", "4")}
+        assert pages.undecided_hyphens(clues, open_, []) == ["1-down time - out"]
+        assert pages.undecided_hyphens(clues, open_, [_typed(Path(d), "l.txt", "D 1 Take time \u2014 out of the rain (3)\n")]) == []
+
+
+def test_a_typing_that_sets_its_dashes_plain_has_dashes():
+    import tempfile
+    from pathlib import Path
+    from unittest import mock
+    import file_typed_pages as pages
+    import ocr_clues
+    with tempfile.TemporaryDirectory() as d, mock.patch.object(
+            ocr_clues, "compound", lambda a, b: (5, 0) if b in ("place", "going", "headed") else (0, 0)):
+        page = _typed(Path(d), "a.txt", "A 1 College - it's liable to erupt (3)\nA 2 Look - witching (5)\nA 3 Resting - place it here (4)\n")
+        assert pages.spaced_hyphens([page]) == (set(), {("resting", "place")})
+        for line, found in (("Open sea - going around", (set(), {("sea", "going")})), ("Light - headed", ({("light", "headed")}, set()))):
+            assert pages.spaced_hyphens([_typed(Path(d), "e.txt", f"A 1 {line} (4)\n")]) == found
+        assert pages.spaced_hyphens([_typed(Path(d), "b.txt", "A 1 Seed - containers (4)\n")]) == (set(), {("seed", "containers")})
+        assert pages.spaced_hyphens([_typed(Path(d), "c.txt", "A 1 Retire early - about the time (4)\n")]) == (set(), set())
+
+
 def test_two_stops_are_an_ellipsis():
     from file_held_copies import two_stops
     assert two_stops('"The Justice . . full of') == '"The Justice \u2026 full of'

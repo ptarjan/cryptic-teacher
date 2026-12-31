@@ -867,6 +867,68 @@ def look_hyphens(text, count, looks):
     return mark.sub(as_seen, text)
 
 
+#: A plain hyphen typed with a space each side, between two words: a dash, or a compound's hyphen on a line the print
+#: stretched to its margin ("Fish - spears").
+SPACED_HYPHEN = re.compile(r"(?<![\w\u2019'-])([^\W\d_]+) - (?=([^\W\d_]{2,})(?![\w-]))")
+#: Words that open what follows a dash and end no compound the word lists do not know: a typing that sets " - " beside
+#: one sets its dashes so.
+DASH_BEFORE = re.compile(
+    r"(?:the|an|a|she|they|we|this|these|those|its|our|their|his|my|your|where|when|why|how|which|whose|whence|because|though|"
+    r"is|are|was|were|has|had|can|could|would|should|will|not|or|if|and|but|with|from|for|about|after|before|once|"
+    r"some|something|someone|each|every|any|such|perhaps|possibly|probably|maybe|then|thus|what|"
+    r"(?:it|he|she|they|we|that|there|what|who|here|one)['\u2019](?:s|re|ll|d|ve)|I['\u2019]\w+)(?![\w'\u2019-])")
+PLAIN_DASH = re.compile(rf"(?<=\w) - (?={DASH_BEFORE.pattern})(?!\w+ - )|(?<=[,;:!?)]) - (?=\w)")
+#: Words that end a compound or open a phrase alike ("lighting-up", "time - out of mind"): the word lists settle neither.
+EITHER_WAY = frozenset("up down in on off out over to by at of one it as so no".split())
+#: First halves that stand nowhere alone, before a name and before any word.
+HALF_NAMES = r"Anglo|Franco|Indo|Sino|Russo|Austro|Gr(?:a?e|\u00e6)co|Hispano|Italo"
+HALF_WORD = re.compile(rf"\b((?:{HALF_NAMES})(?= \u2014 [A-Z])|(?i:parti(?= \u2014 colou?red)|pseudo|quasi|mid)) \u2014 (?=[^\W\d_]{{2}})")
+
+
+def spaced_hyphens(files):
+    """({(a, b)} a compound's stretched hyphens, {(a, b)} those nothing decides) of the hyphens a page's `files` (every
+    typing and look of it) type spaced, lower case. A compound: a line of these files closes it up, or
+    the corpus's clues print it hyphenated and the typing sets a long stroke long elsewhere, or its second half is a
+    participle ("light - headed"): "Open sea - going around" is a dash between the halves of "sea-going". A typing that sets its dashes " - " (PLAIN_DASH) has a dash in each, unless one of those facts
+    speaks for the compound, which then stays undecided."""
+    import ocr_clues
+    said = [path.read_text(encoding="utf-8") for path in files if path.exists()]
+    shut = {(a.lower(), b.lower()) for text in said for a, b in re.findall(r"(?<![\w-])([^\W\d_]+)-([^\W\d_]+)(?![\w-])", text)}
+    joined, open_ = set(), set()
+    for text in said:
+        dashes_so = PLAIN_DASH.search(text)
+        for m in SPACED_HYPHEN.finditer(text):
+            pair = a, b = m[1].lower(), m[2].lower()
+            listed = ocr_clues.compound(a, b)[0] >= 2 and b not in EITHER_WAY
+            known = pair in shut or listed and ("\u2014" in text or b.endswith("ed"))
+            if not known and DASH_BEFORE.match(text, m.end()):
+                continue
+            if known and not dashes_so:
+                joined.add(pair)
+            elif known or listed or not dashes_so:
+                open_.add(pair)
+    return joined - open_, open_
+
+
+def unstretched(text, joined):
+    """`text` with the house dash back to a hyphen in each compound of `joined` (spaced_hyphens) and after a first half
+    that stands nowhere alone ("Anglo \u2014 Saxon")."""
+    text = HALF_WORD.sub(r"\1-", text)
+    for a, b in joined:
+        text = re.sub(rf"(?<![\w-])({re.escape(a)}) \u2014 ({re.escape(b)})(?![\w-])", r"\1-\2", text, flags=re.IGNORECASE)
+    return text
+
+
+def undecided_hyphens(clues, open_, looks):
+    """["3-down Anglo - Saxon"]: the settled `clues` with a dash that stands on a spaced hyphen nothing decides (`open_`,
+    spaced_hyphens). A closer look that types the dash as one settles it. `looks`: the looks' files."""
+    def dashed(a, b, text):
+        return re.search(rf"(?<![\w-]){re.escape(a)}\s*\u2014\s*{re.escape(b)}(?![\w-])", text, re.IGNORECASE)
+    seen = [path.read_text(encoding="utf-8") for path in looks if path.exists()]
+    return [f"{light} {a} - {b}" for light, (text, _) in clues.items() for a, b in sorted(open_)
+            if dashed(a, b, text) and not any(dashed(a, b, look) for look in seen)]
+
+
 def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False, witness=None):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -8463,6 +8525,7 @@ def main(argv=None):
         damage = damage_of(pid)
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
+        joined, open_ = spaced_hyphens([folder / f"{stem_of[pid]}.txt" for _, folder, _ in sources])
         for name, folder, into in sources:
             if lost := held_copies.vanishing(folder / f"{stem_of[pid]}.txt", moved_of(pid)):
                 row["result"] = f"held: {name}: {lost}"[:300]
@@ -8473,6 +8536,7 @@ def main(argv=None):
             if not misprinted:  # under a misprinting preamble every mark stands as typed
                 clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
                                    for k, (t, n) in clues.items()}
+                clues = clues and {k: (unstretched(t, joined), n) for k, (t, n) in clues.items()}
             if clues and (told := told_of.get(pid) or {}).get("silent"):
                 clues = silent_labels_off(clues, told.get("groups") or (), told["silent"])
             if why:
@@ -8532,6 +8596,9 @@ def main(argv=None):
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
             json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(lines) + "\n")
             print(f"== {pid}: {len(lines)} clues differ", *lines, sep="\n")
+            return None
+        if unsure := undecided_hyphens(clues, open_, [d / f"{stem_of[pid]}.txt" for d in looks_of.get(stem_of[pid], {}).values()]):
+            row["result"] = f"held: a dash or a stretched hyphen, look at {'; '.join(unsure)}"[:300]
             return None
         return clues, by, alike, len(readings)
 
