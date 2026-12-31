@@ -4015,7 +4015,7 @@ def test_a_letter_at_a_place_that_names_letters_passes_where_two_typed_it():
                  "(c) Wanting a drink? No saint needs 100 millilitres", '"—, o shores, and ring, o bells" (W. Whitman)'):
         assert file_held_copies.odd_alike(said) and not [
             t for t, why in __import__("ocr_clues").suspect(said) if t not in file_held_copies.odd_alike(said)], said
-    for stray in ("Try t get the same backing. OK?", "round t the heart", "Is that t?", "t for the most part",
+    for stray in ("Try t find a similar backing. OK?", "round t the heart", "Is that t?", "t for the most part",
                   "Ring, o bells", "Rained off. (o)", "a, b the heart"):
         assert not set(file_held_copies.odd_alike(stray)) & {"t", "t?", "o", "b"}, stray
 def test_a_reader_and_a_look_alike_to_the_space_vouch_for_what_a_print_can_set():
