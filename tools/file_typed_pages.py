@@ -5273,6 +5273,12 @@ REFERENCE_LINE = re.compile(r"\s*(?:The\s+)?Chambers\s+Dictionary(?:\s+\(?\d{4}\
 ROW_ENTERED = re.compile(r"\bentered\s+in\s+the\s+(top|bottom)\s+row\b", re.IGNORECASE)
 
 
+def noted_preamble(note):
+    """The preamble of a reader's `note` without its line naming the dictionary, quotes straight: a curly one is no difference of print."""
+    import quotes
+    return REFERENCE_LINE.sub("", quotes.straight(note.get("preamble") or ""))
+
+
 def unnumbered_solutions(rows, numbers, clued, preamble, silent=()):
     """({printed light: light_cells' own}, [light_cells' of the lights with no printed number], None) of a barred page that
     leaves its unclued solutions unnumbered, or (None, None, why). `numbers`: {cell: number} as each reader saw the page
@@ -9230,7 +9236,7 @@ def main(argv=None):
         typed = bars_of(pid)
         slips = []
         grid = grid_told[pid]["rows"] if pid in grid_told else None
-        preambles = [REFERENCE_LINE.sub("", note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") or "") for d in pages[pid].values()]
+        preambles = [noted_preamble(note_of(d / f"{stem_of[pid]}.note.txt")) for d in pages[pid].values()]
         altered = [source_rows.counts_altered(pid, p) for p in preambles]
         shortened = altered[0] if altered and all(altered) else \
             bool(preambles) and all(source_rows.counts_waived({"preamble": p}) for p in preambles)

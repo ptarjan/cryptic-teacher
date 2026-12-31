@@ -4539,6 +4539,12 @@ def test_the_one_list_grid_takes_counts_the_preamble_says_are_off():
     assert why is None and puzzle["clueGroups"] == [{"lights": list(lights)}]
 
 
+def test_a_curly_quote_is_no_difference_between_two_noted_preambles():
+    curly, straight, other = ({"preamble": f"They spell out today{q}s milestone."} for q in ("\u2019", "'", ""))
+    assert typed.noted_preamble(curly) == typed.noted_preamble(straight) != typed.noted_preamble(other)
+    assert typed.noted_preamble({}) == ""
+
+
 def test_no_local_of_main_hides_a_function_of_the_module():
     """A dict named `settled` in main() stood before settled() in every page it reads: each clue file then crashed the page."""
     names = {*typed.main.__code__.co_varnames, *typed.main.__code__.co_cellvars}
