@@ -5077,5 +5077,32 @@ def test_a_clue_in_italics_may_count_other_words_than_its_light():
     assert not rows.count_waived({**puzzle, "preamble": "The other clues are normal."}, "1-across", [14], 9)
 
 
+def test_a_canberra_note_names_the_setter_the_ocr_byline_does_not():
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {name: Path(tmp) / name for name in ("opus", "sonnet")}
+        for folder in folders.values():
+            folder.mkdir()
+            (folder / "canberra-900613.note.txt").write_text("title: English cryptic 1230\nsetter: BY Janus\npreamble: none\n",
+                                                            encoding="utf-8")
+        for byline in (None, "Janis"):
+            puzzle = {"id": "canberra-900613", "setter": byline, "entries": []}
+            assert typed.note_headed(puzzle, folders, {}, "canberra-900613") is None
+            assert puzzle["setter"] == "Janus"
+        puzzle = {"id": "canberra-900614", "setter": "Rufus", "entries": []}
+        assert typed.note_headed(puzzle, folders, {}, "canberra-900614") is None and puzzle["setter"] == "Rufus"
+        (folders["opus"] / "canberra-900613.note.txt").write_text("setter: Rufus\n", encoding="utf-8")
+        puzzle = {"id": "canberra-900613", "setter": None, "entries": []}
+        assert "setter" in typed.note_headed(puzzle, folders, {}, "canberra-900613")
+
+
+def test_a_days_second_canberra_article_files_under_the_second_number():
+    import file_trove_puzzles as ftp
+    day = datetime.date(1990, 5, 27)
+    assert ftp.day_number(day, "122249797", {}) == 900527
+    assert ftp.day_number(day, "122249797", {"canberra-900527": "122249796"}) == 900527
+    assert ftp.day_number(day, "122249797", {"canberra-900577": "122249797"}) == 900577
+    assert ftp.day_number(day, "122249796", {"canberra-900577": "122249797"}) == 900527
+
+
 if __name__ == "__main__":
     _calls.run(globals())

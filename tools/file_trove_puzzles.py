@@ -2119,7 +2119,15 @@ def vote(d, laid, grid, zones=None):
 
 # ------------------------------------------------------------ the puzzle
 
-def build(aid, meta, ocr, grid, how, laid, day, typed=False):
+def day_number(day, aid, taken):
+    """The number article `aid` of `day` files as: the date, or the day's second (series.SECOND_OF_DAY) where `taken`
+    ({puzzle id: article}) gives the article that id."""
+    number = int(day.strftime("%y%m%d"))
+    second = number + series_meta.SECOND_OF_DAY
+    return second if taken.get(series_meta.puzzle_id(SERIES, second)) == aid else number
+
+
+def build(aid, meta, ocr, grid, how, laid, day, typed=False, number=None):
     """The puzzle dict for a grid and the clues laid on it. `typed`: readers typed the words off the print, so an OCR
     tidy that would change one is not taken ("Music 5", "(about 100)")."""
     lights = rg.light_cells(grid)
@@ -2130,6 +2138,7 @@ def build(aid, meta, ocr, grid, how, laid, day, typed=False):
              "length": len(cells)}
         entries.append(e)
         by_id[entry_id(e)] = e
+    number = number or int(day.strftime("%y%m%d"))
     seps, groups = {}, {}
     for lid, (text, enum, group) in list(laid.items()):
         # A ";" between counts that fill the light is a misread ",".
@@ -2146,7 +2155,7 @@ def build(aid, meta, ocr, grid, how, laid, day, typed=False):
     numbers = {e["number"] for e in entries}
     for e in entries:
         lid = entry_id(e)
-        text = source_clue(series_meta.puzzle_id(SERIES, int(day.strftime("%y%m%d"))), lid,
+        text = source_clue(series_meta.puzzle_id(SERIES, number), lid,
                            laid.get(lid, ("", None, None))[0])
         # Its count read after its last word, the brackets lost ("looks? 5",
         # "legislation? 16.4"), goes when it fills the light (the pipeline's cells).
@@ -2161,7 +2170,6 @@ def build(aid, meta, ocr, grid, how, laid, day, typed=False):
             e["group"] = groups[lid]
         e["solution"] = None
     paper, setter = label(ocr)
-    number = int(day.strftime("%y%m%d"))
     name = f"Canberra Times cryptic crossword, {day.strftime('%A')} {day.day} {day.strftime('%B %Y')}"
     if paper:
         name += f" ({paper})"
@@ -2722,6 +2730,8 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
     the puzzle when it files, and the puzzle as voted, every light the vote
     left unread blank, which mends this article's held file (_run).
 
+    `taken` ({puzzle id: article}) naming this article as its day's second puzzle (series.SECOND_OF_DAY) numbers it so.
+
     `typed` (the clues, the lights typed alike) reads the clues readers typed
     off the pictures in place of the OCR's lists and the vote
     (tools/file_typed_pages.py); `drawn` is a grid they typed off the diagram,
@@ -2735,11 +2745,12 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
     day, _ = header(ocr)
     if day is None:
         return refuse({}, "no-print-date", "no print date in the OCR's first line"), None, None
+    number = day_number(day, meta["id"], taken)
     repairs, moved = [], None
     printed = {}  # {light: count} the page prints wrong, by its printed_count_wrong row
     if typed is not None:
         typed = (typed_pointers(typed[0]), typed[1])
-        pid = series_meta.puzzle_id(SERIES, int(day.strftime("%y%m%d")))
+        pid = series_meta.puzzle_id(SERIES, number)
         read = dict(typed[0])
         for lid, (text, enum) in typed[0].items():
             if meant := enum and printed_count_wrong(pid, lid, enum):
@@ -2824,12 +2835,12 @@ def consider(d, taken, typed=None, drawn=None, unprinted=()):
     if why:
         wait(verdict, *why)
         return verdict, None, laid and as_printed_counts(
-            build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None), printed)
+            build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None, number), printed)
     held = already_held(laid)
     if held:
         verdict["skip"] = f"already held as {held}"
         return verdict, None, None
-    puzzle = build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None)
+    puzzle = build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None, number)
     join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
     if typed is not None:
         for e in puzzle["entries"]:

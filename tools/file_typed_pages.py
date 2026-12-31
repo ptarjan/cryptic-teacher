@@ -6464,6 +6464,21 @@ def rows_run_on(puzzle, paths):
     return None
 
 
+def noted_setters(dirs, stem):
+    """{reader: the setter their typed note names} of the folders `dirs` ({reader: folder})."""
+    return {reader: split_byline(setter)[0] for reader, folder in sorted(dirs.items())
+            if (setter := note_of(folder / f"{stem}.note.txt").get("setter"))}
+
+
+def note_headed(puzzle, folders, looks, stem):
+    """headed() for a puzzle whose setter so far is the article OCR's byline: a typed note's setter outranks it."""
+    if noted_setters(folders, stem):
+        puzzle.pop("setter", None)
+    why = headed(puzzle, folders, looks, stem)
+    puzzle.setdefault("setter", None)
+    return why
+
+
 def typed_heading(puzzle, dirs, stem, looks=None):
     """Gives `puzzle` the setter the typed notes of `dirs` ({reader: folder}) name, where it has none; a setter a look of the page
     notes (`looks`, {name: folder}) counts the same way. Returns why a line
@@ -11027,15 +11042,21 @@ def main(argv=None):
             return
         ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
         day, _ = ftp.header(ocr)
-        if day is None or series_meta.puzzle_id(ftp.SERIES, int(day.strftime("%y%m%d"))) != pid:
+        number = series_meta.parse_id(pid)[1]
+        if day is None or series_meta.number_date(ftp.SERIES, number) != day:
             row["result"] = f"gate: number and date disagree: the article is dated {day}"
             return
         if not (preamble := preamble_rows.held().get(pid, {}).get("preamble")):
             row["result"] = "held: an alphabetical jigsaw prints its method and none would file (a row in tools/data/preambles.json)"
             return
         paper, setter = ftp.label(ocr)
+        noted = noted_setters(pages[pid], stem_of[pid])
+        if len({squashed(said) for said in noted.values()}) > 1:
+            row["result"] = f"held: the readers type different setters: {noted}"
+            return
+        setter = next(iter(noted.values()), setter)
         name = f"Canberra Times cryptic crossword, {day.strftime('%A')} {day.day} {day.strftime('%B %Y')}"
-        meta = {"id": pid, "number": int(day.strftime("%y%m%d")), "series": ftp.SERIES, "setter": setter,
+        meta = {"id": pid, "number": number, "series": ftp.SERIES, "setter": setter,
                 "name": f"{name} ({paper})" if paper else name, "date": day.isoformat(),
                 "source": {"url": ftp.ARTICLE.format(row["edition"])}}
         record, problems = clues_only.from_jigsaw(meta, clues, preamble, ftp.TOOL, drawn)
@@ -11111,7 +11132,7 @@ def main(argv=None):
         unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues) | bare
         # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
         ends = {f"{n}-{way}" for c, _ in seconds for n, way in c["lights"][1:]} - set(clues)
-        verdict, puzzle, _ = ftp.consider(d, {}, typed=(laid, alike), drawn=drawn, unprinted=unprinted | ends)
+        verdict, puzzle, _ = ftp.consider(d, {pid: str(aid)}, typed=(laid, alike), drawn=drawn, unprinted=unprinted | ends)
         if puzzle is None:
             row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
             return
@@ -11155,7 +11176,7 @@ def main(argv=None):
                 and addresses_solvers(ftp.head_note((d / "ocr.txt").read_text(encoding="utf-8", errors="replace"))[1])):
             row["result"] = "held: the page prints a preamble and none would file (a row in tools/data/preambles.json)"
             return
-        if why := (typed_preamble(puzzle, pages[pid], looks_of.get(stem, {}), stem) or unfiled_lines(puzzle, pages[pid], stem)
+        if why := (note_headed(puzzle, pages[pid], looks_of.get(stem, {}), stem) or unfiled_lines(puzzle, pages[pid], stem)
                    or held_copies.refused_write(pid, puzzle)):
             row["result"] = why
             return

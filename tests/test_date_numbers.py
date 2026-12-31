@@ -98,6 +98,13 @@ def section1():
     print("NAMES", names)
 
     # Mirror: a non-date number still names itself.
+    # A day's second puzzle names the same day and sorts after the first (series.SECOND_OF_DAY).
+    second = 900527 + S.SECOND_OF_DAY
+    print("SECOND", S.puzzle_id("canberra", second) == "canberra-900577"
+          and S.number_date("canberra", second) == S.number_date("canberra", 900527)
+          and S.display_number("canberra", second) == "27 May 1990"
+          and 900527 < second < 900601
+          and S.number_date("canberra", 900581) == S.number_date("canberra", 900531))
     print("PLAIN", S.number_date("cryptic", 30111) is None
           and B.named({"series": "cryptic", "number": 30111}) == "Guardian Cryptic No 30,111")
 
@@ -213,7 +220,7 @@ with contextlib.redirect_stdout(buf):
 out = buf.getvalue()
 print(out, end="" if out.endswith("\n") else "\n")
 lines = out.splitlines()
-for k in ("SOME", "PAGES", "ROWS", "NAMES", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
+for k in ("SOME", "PAGES", "ROWS", "NAMES", "SECOND", "PLAIN", "STANDALONE", "MIRROR", "PICKER", "HEADING"):
     if f"{k} True" not in lines:
         print(f"FAIL: {k}")
         sys.exit(1)

@@ -951,8 +951,18 @@ def volume_of(series, number):
     return book_row(series, number).get("volume")
 
 
+#: A numberIsDate paper can print two puzzles of one series on one day (the
+#: Canberra Times of 27 May 1990: a Sunday cryptic and an English one). The
+#: day's second takes the date with this added to its day of the month:
+#: canberra-900577 is the second of 27 May 1990, sorting after canberra-900527
+#: and inside May. Still six digits, so ID_NUMBER and the sync worker's copy
+#: of it (sync/ids.js) read it as it stands.
+SECOND_OF_DAY = 50
+
+
 def number_date(series, number):
-    """The day a date-keyed number names (see numberIsDate), else None.
+    """The day a date-keyed number names (see numberIsDate), else None. A
+    day's second puzzle (SECOND_OF_DAY) names the same day.
 
     Refuses a number that is not a date rather than returning None: in a
     numberIsDate series that is a filing bug, and None would print it as
@@ -961,7 +971,10 @@ def number_date(series, number):
     prefix = meta(series).get("numberIsDate")
     if prefix is None:
         return None
-    return datetime.datetime.strptime(f"{prefix}{int(number)}", "%Y%m%d").date()
+    n = int(number)
+    if SECOND_OF_DAY < n % 100 <= SECOND_OF_DAY + 31:
+        n -= SECOND_OF_DAY
+    return datetime.datetime.strptime(f"{prefix}{n}", "%Y%m%d").date()
 
 
 def day_count_number(series, day):
