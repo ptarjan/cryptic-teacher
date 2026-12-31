@@ -1130,11 +1130,37 @@
     "countFrom": "grid"
    },
    "solution": "ANT",
-   "annotationWithheld": {
-    "why": "The tail of 35 across (3): the wordplay takes the last three letters of the answer at 35 across and uses every word of the clue, so no word defines the answer",
-    "clue": "The tail of 35 across",
-    "answer": "ANT",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "The tail of",
+       "at": 0,
+       "note": "a tail is the hindmost part, so only the closing letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "35 across",
+       "at": 12,
+       "gives": "DESCENDANT",
+       "note": "the answer to the clue numbered 35 across in this grid"
+      },
+      {
+       "gives": "DESCEND"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some creature at 35 across has a tail.",
+     "walkthrough": "You need the answer at 35 across first. No word of this clue is a definition; the word wanted is a small insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -1191,11 +1217,32 @@
     "countFrom": "grid"
    },
    "solution": "UPCAST",
-   "annotationWithheld": {
-    "why": "This is made of catsup (6): the answer is an anagram of 'catsup' signalled by 'made of', and the only words left are 'This is', so no word defines the answer",
-    "clue": "This is made of catsup",
-    "answer": "UPCAST",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is made of",
+       "at": 0,
+       "note": "'this' is the missing word, and being made of something means it is built from the same letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "catsup",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A description of some dish whose only ingredient is tomato sauce.",
+     "walkthrough": "Catsup is another spelling of ketchup, but the sauce is only a supply of letters. No word of the clue is a definition."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
