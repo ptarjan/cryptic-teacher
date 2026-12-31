@@ -97,6 +97,8 @@ with mock.patch.object(file_typed_pages, "shape_values", lambda readings: ({"dra
 
 table = "page\tattribute\tvalue\tlooked\nlistener-1\tfinish\t{}\told\nlistener-1\tblank\t[]\tkept\n"
 rows = finished.with_rows(table, "listener-1", {"a": WANT, "b": WANT}, "2026-01-01")
+check("a picture no page prints says it was worked out",
+      "a, worked out from the solved grid" in finished.with_rows(table, "listener-1", {"a": WANT}, "2026-01-01", finished.WORKED))
 with tempfile.TemporaryDirectory() as tmp:
     path = pathlib.Path(tmp) / "t.tsv"
     path.write_text(rows, encoding="utf-8")

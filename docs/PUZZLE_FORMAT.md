@@ -670,7 +670,7 @@ over just as many squares as its clue counts, and each letter of a full square i
 (Listener 4059) has each line of that list, which have no number, start at a square of its own that prints that mark (`marked`), so its proof pays for which mark and
 not for any square; and where the preamble has its "sets with different methods of entry", the paths of each list are priced apart
 (`open_grid.starred_faults`, `laid_faults`). `"overlaps": true` beside `heading` is a page
-whose own numbers and counts lay two lines of one list over one square (Listener 3955), refused where they do not.
+whose own numbers and counts lay two lines of one list over one square (Listener 3955; 4062, whose squares each hold a number of up to two digits), refused where they do not.
 `{"way": "strides"}` is a line that goes on along its row or its column by as many squares at a time as its number, each row and
 column a loop (Listener 3800); a page that leaves the way to the solver says `true`, and a complete fill proves it.
 Where only some lights of two letters are clued, `spareTwos` is the preamble's words that say so, or true
@@ -1926,7 +1926,7 @@ tree.
   `marked`, an outline with none; `letters`, `[{"x": 2, "y": 3, "letter": "Z"}]`, for letters that are others at the end than the answers
   the entries hold, shown in the picture alone. Nothing the starting grid prints is in it. A `board` takes all but
   `bars` (`puzzle_integrity.finish_faults`). It is typed as `<id>.finish`, two readers alike, and filed by
-  `python3 tools/finished.py file FOLDER --file`, whose notes say how; `python3 tools/finished.py missing` lists the puzzles without one.
+  `python3 tools/finished.py file FOLDER --file`, whose notes say how (`--worked` where no page prints it and each reader worked it out from the solved grid); `python3 tools/finished.py missing` lists the puzzles without one.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
   after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `#> Coded word QRST` after a group's last clue for the line printed under it;

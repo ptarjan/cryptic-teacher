@@ -6,6 +6,7 @@ kept as two rows of data/listener_shape_eye.tsv (attribute `finish`), and put on
     python3 tools/finished.py missing shade            # one kind of them
     python3 tools/finished.py file FOLDER              # say what would be filed; writes nothing
     python3 tools/finished.py file FOLDER --file       # keep the rows and write the puzzles
+    python3 tools/finished.py file FOLDER --worked     # each reader worked the picture out from the solved grid, no page printing it
 
 FOLDER holds a folder a reader (its name goes in the rows: name it for who looked), each with an <id>.finish, places being
 column,row from 0 at the top left:
@@ -41,6 +42,8 @@ import typed_forms
 
 LIST = Path(__file__).resolve().parent / "data" / "listener_finish_list.tsv"
 LINE = re.compile(r"(caption|cells|bars|line|drawn|sign|letter):\s*(\S.*)")
+#: What a row says its picture was read off.
+PRINTED, WORKED = "the printed solution", "worked out from the solved grid and the preamble"
 AT = re.compile(r"(\d+),(\d+)(?:\s+(\S.*))?")
 
 
@@ -115,14 +118,15 @@ def settled(texts):
     return found, value, None
 
 
-def with_rows(table, pid, found, day):
-    """The text of the shape table, `table`, with the readings `found` ({reader: `finish`}) in place of any `pid` had."""
+def with_rows(table, pid, found, day, source=PRINTED):
+    """The text of the shape table, `table`, with the readings `found` ({reader: `finish`}) in place of any `pid` had, and `source`, what they
+    were read off."""
     kept = [line for line in table.splitlines() if line.split("\t")[:2] != [pid, "finish"]]
-    return "\n".join(kept + [f"{pid}\tfinish\t{json.dumps(finish, ensure_ascii=False)}\t{reader}, the printed solution, {day}"
+    return "\n".join(kept + [f"{pid}\tfinish\t{json.dumps(finish, ensure_ascii=False)}\t{reader}, {source}, {day}"
                              for reader, finish in found.items()]) + "\n"
 
 
-def file_page(pid, texts, write):
+def file_page(pid, texts, write, source=PRINTED):
     """What became of page `pid`: "files", "filed" with `write`, or why it is held."""
     found, value, why = settled(texts)
     if why:
@@ -134,7 +138,7 @@ def file_page(pid, texts, write):
                                                write, {}, replace=True)
     if result == "filed":
         table = file_typed_pages.SHAPES_SEEN
-        table.write_text(with_rows(table.read_text(encoding="utf-8"), pid, found, datetime.date.today().isoformat()), encoding="utf-8")
+        table.write_text(with_rows(table.read_text(encoding="utf-8"), pid, found, datetime.date.today().isoformat(), source), encoding="utf-8")
     return result
 
 
@@ -159,6 +163,7 @@ def main(argv=None):
     filing = todo.add_parser("file")
     filing.add_argument("folder", type=Path)
     filing.add_argument("--file", action="store_true")
+    filing.add_argument("--worked", action="store_true", help="the readers each worked it out from the solved grid: the rows say so")
     args = ap.parse_args(argv)
     if args.do == "missing":
         for kind, ids in (left := missing(args.kind)).items():
@@ -167,7 +172,7 @@ def main(argv=None):
         return 0
     held = 0
     for pid, texts in readings(args.folder).items():
-        result = file_page(pid, texts, args.file)
+        result = file_page(pid, texts, args.file, WORKED if args.worked else PRINTED)
         held += result not in ("files", "filed")
         print(f"{pid}\t{result}")
     return 1 if held else 0
