@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-06",
   "check": "28 entries, 62 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "21-down",
+    "was": "GOTOFF",
+    "now": "POPOFF",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "FAMOUSLASTWORDS",
@@ -93,7 +101,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1006,15 +1015,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Spanish princess employed in the saloon",
+    "text": "Spanish princess employed in the main Fan-tan saloon",
     "enumeration": "7"
    },
    "solution": "INFANTA",
-   "annotationWithheld": {
-    "why": "Held as 'Spanish princess employed in the saloon': 'Spanish princess' defines INFANTA, but 'employed in the saloon' neither builds nor defines it, so another clue's words have probably run in; no scan exists.",
-    "clue": "Spanish princess employed in the saloon",
-    "answer": "INFANTA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "employed in",
+       "at": 17,
+       "note": "what is employed in the words that follow is put to use inside them, so look within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the main Fan-tan saloon",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady from Madrid has taken a job in a gambling den.",
+     "walkthrough": "Fan-tan is a Chinese gambling game.",
+     "definitionFit": "This was the title of a daughter of the king of Spain, or of Portugal, who was not heir to the throne."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "employed"
+    }
    }
   },
   {
@@ -1064,7 +1101,7 @@
    },
    "length": 6,
    "clue": {
-    "text": "\u0000across the columns served",
+    "text": "Go away for ginger beer is no longer being served",
     "enumeration": "3,3",
     "separators": [
      {
@@ -1073,12 +1110,41 @@
      }
     ]
    },
-   "solution": "GOTOFF",
-   "annotationWithheld": {
-    "why": "Held as 'across the columns served': the start of the clue is lost, so neither definition nor wordplay can be read and the answer is only a crossing fit; no scan exists.",
-    "clue": "\u0000across the columns served",
-    "answer": "GOTOFF",
-    "recheck": "the page scan is now shown"
+   "solution": "POPOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ginger beer",
+       "at": 12,
+       "gives": "POP",
+       "note": "ginger beer is a fizzy drink, and pop is an informal word for any of those"
+      },
+      {
+       "words": "is no longer being served",
+       "at": 24,
+       "gives": "OFF",
+       "note": "a dish that a restaurant has run out of is said to be off"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Customers may as well leave, because the soft drinks have run out.",
+     "walkthrough": "In British cafes a waiter says 'the fish is off' when there is none left.",
+     "definitionFit": "Both are informal ways to say leave, usually for a short time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "served"
+    }
    }
   },
   {
