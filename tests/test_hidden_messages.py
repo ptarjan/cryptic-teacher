@@ -316,6 +316,16 @@ check("alteration message in clue order must match in order", True,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SSE", "order": "clues"}])))
 check("alteration message needs an order of clues or unordered", True,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES", "order": "alphabetical"}])))
+# On an `openGrid` page the clues are lines, and the message is read off those altered (listener-4068).
+def lines_page(text, **more):
+    lines = [{"clue": {"text": "x"}, "solution": e["solution"], "alteration": e["alteration"]} for e in moved]
+    lines[0]["heading"], lines[2]["heading"] = "Across", "Down"
+    return {**puzzle([], [{**amsg[0], "text": text, **more}]), "openGrid": {"way": "plain"}, "offGrid": lines}
+
+check("alteration message read off an open grid's lines", False, hm.message_problems(lines_page("SES", order="clues")))
+check("... and refused where they spell another", True, hm.message_problems(lines_page("SEA")))
+check("... of one list alone", False, hm.message_problems(lines_page("SE", direction="across")))
+check("... and not of the other", True, hm.message_problems(lines_page("SE", direction="down")))
 # Answers entered with a misprint whose correct letters spell the phrase (listener-2794).
 slips = [{"number": n, "direction": "across", "solution": got, "clue": {"text": "x"},
           "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}

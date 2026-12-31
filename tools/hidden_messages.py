@@ -261,11 +261,12 @@ def spare_problems(puzzle):
     return out
 
 
-def clue_order(puzzle, start=None):
-    """The puzzle's entries as the paper lists their clues (groups.page_order); from the clue `start` ("25-down"), where one
+def clue_order(puzzle, start=None, lines=False):
+    """The puzzle's entries, or the clue `lines` of its list, as the paper lists their clues (groups.page_order); from the clue `start` ("25-down"), where one
     is named, round to the clue before it."""
     import groups
-    out = groups.page_order(puzzle)
+    # the clues of an `openGrid` are its lines, in the order of their list; its entries are the rows of squares
+    out = [groups.as_entry(puzzle, cid) for cid, _ in groups.off_grid(puzzle)] if lines else groups.page_order(puzzle)
     at = next((i for i, e in enumerate(out) if entry_id(e) == start), 0)
     return out[at:] + out[:at]
 
@@ -320,7 +321,7 @@ def altered_square(entry):
     """(square, letter entered) of a one-letter substitution's altered square, or None."""
     import groups
     alt = entry.get("alteration")
-    if not isinstance(alt, dict):
+    if not isinstance(alt, dict) or "position" not in entry:    # a clue line says no square
         return None
     a, b = letters(alt.get("from")), letters(entry.get("solution"))
     diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
@@ -375,10 +376,16 @@ def message_letters(puzzle, msg):
     import groups
     continuations = groups.leader_of(puzzle["entries"])
     got, complete, squares, again = [], True, set(), []
-    for e in clue_order(puzzle, msg.get("from")):
+    # Of the lines of an `openGrid` page only those altered are read here: nothing else holds their letters to the message (Listener 4068).
+    lines = "openGrid" in puzzle and msg.get("kind") == ALTERATION
+    under = {}
+    if lines and msg.get("direction"):
+        import open_grid    # it imports what imports this module
+        under = {f"{k}-{groups.OFF_GRID}": at for k, (_, at) in enumerate(open_grid.headings(puzzle), 1)}
+    for e in clue_order(puzzle, msg.get("from"), lines):
         if entry_id(e) in continuations or e["clue"].get("missing"):
             continue
-        if msg.get("direction") and e["direction"] != msg["direction"]:
+        if msg.get("direction") and under.get(entry_id(e), e["direction"]) != msg["direction"]:
             continue
         if msg.get("kind") == ALTERATION and msg.get("both"):
             got.append(altered_pair(e))     # a square misprinted in both its answers gives each one's pair
