@@ -251,6 +251,8 @@ def build(record, identifier, model, unsolved=False):
         group_ids = groups.get(entry_id(e), [entry_id(e)])
         if group_ids[0] != entry_id(e):
             raise SystemExit(f"{entry_id(e)} carries an enumeration but is a continuation")
+        if entry_id(e) in src.get("altered", ()):
+            continue   # the count is the answer's before the preamble's change (the caller checked it): no light to cut
         # A ";" between counts that fill the light is a misread ",".
         e["enumeration"] = enumeration.comma_misread(
             e["enumeration"], sum(by_id[i]["length"] for i in group_ids if i in by_id))

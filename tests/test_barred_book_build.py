@@ -72,6 +72,18 @@ if puzzle:
     check("it is held as an unclued run", ([light["solution"] for light in puzzle["unclued"]], puzzle["unnumberedRuns"][0]["length"],
                                            len(puzzle["entries"])), ([bare], len(bare), len(light_cells(DNB)) - 1))
 
+# book-31046's counts are its answers'; the four its preamble says are entered in code take two squares a letter.
+coded, squares = held("book-31046", DNB)
+even = [light for d in clues_only.DIRECTIONS for light in coded["clues"][d] if light["length"] % 2 == 0]
+for light in even[:4]:
+    light["length"] //= 2
+    light["clue"]["enumeration"] = str(light["length"])
+check("a count its light does not keep to settles nothing", built(coded, squares)[0], None)
+coded["preamble"] = "The answers to the four asterisked clues must be entered in code."
+check("the preamble's own word for it lets the four differ", built(coded, squares), (DNB, []))
+even[4]["length"] //= 2
+check("a fifth is refused", built(coded, squares)[0], None)
+
 check("a numbered list is solvable cold", clues_only.cold_solvable(record), True)
 for light in record["clues"]["down"]:
     light.pop("number")

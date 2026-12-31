@@ -711,15 +711,17 @@ def _printed_lights(record):
              for light in record["clues"][d]] for d in DIRECTIONS]
 
 
-def _book_puzzle(record, entries, cols, rows):
-    """(puzzle, problems): `entries` as the grid puzzle of `record`'s book, unsolved, its instructions kept."""
+def _book_puzzle(record, entries, cols, rows, altered=()):
+    """(puzzle, problems): `entries` as the grid puzzle of `record`'s book, unsolved, its instructions kept. `altered`:
+    the ids of the lights whose count the preamble says is not theirs (_as_entered)."""
     import series
     from file_penguin_puzzle import build
     index, position = divmod(record["number"], series.POSITIONS_PER_BOOK)
     identifier = next(b["identifier"] for b in series.BOOKS.values() if b["book_index"] == index)
     try:
         puzzle = build({"book_number": position, "setter": record.get("setter"),
-                        "puzzle": {"dimensions": {"cols": cols, "rows": rows}, "entries": entries}},
+                        "puzzle": {"dimensions": {"cols": cols, "rows": rows}, "entries": entries,
+                                              "altered": altered}},
                        identifier, "unsolved", unsolved=True)
     except SystemExit as refusal:
         return None, [str(refusal)]
@@ -759,6 +761,10 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
     dims = record["dimensions"]
     if any(len(answers[d]) != len(record["clues"][d]) for d in DIRECTIONS):
         return None, ["the answers are not one a clue"]
+    printed = record
+    record, why = _as_entered(printed, answers)
+    if why:
+        return None, [why]
     lights = [(light["number"], d, light.get("length"), word)
               for d in DIRECTIONS for light, word in zip(record["clues"][d], answers[d])]
     size, whole = (dims["cols"], dims["rows"]), record["id"] in WHOLE_BARRED
@@ -777,7 +783,9 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
     entries, problems = entries_from_slots(found, *_printed_lights(record))
     if problems:
         return None, problems
-    puzzle, problems = _book_puzzle(record, entries, *size)
+    altered = [f"{new['number']}-{d}" for d in DIRECTIONS for old, new in zip(printed["clues"][d], record["clues"][d])
+               if old.get("length") != new.get("length")]
+    puzzle, problems = _book_puzzle(record, entries, *size, altered)
     if problems:
         return None, problems
     puzzle["bars"] = got["bars"]
@@ -785,6 +793,21 @@ def _barred_book_build(record, answers, max_nodes=BARRED_BUDGET):
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in run], "solution": bare}]
         puzzle["unnumberedRuns"] = [{"x": run[0][1], "y": run[0][0], "direction": got["bare"][1], "length": len(run)}]
     return puzzle, []
+
+
+def _as_entered(record, answers):
+    """(record, why not): `record` with each light as long as its answer is once entered, where the preamble says the
+    counts are not the lights' (source_rows.counts_altered, whose row the differences must keep to: "entered in code",
+    two squares a letter). Any other record comes back as it is. The printed enumerations stay."""
+    import source_rows
+    row = source_rows.counts_altered(record["id"], record.get("preamble"))
+    if not row:
+        return record, None
+    said = {f"{light['number']}-{d}": (light["length"], len(word)) for d in DIRECTIONS
+            for light, word in zip(record["clues"][d], answers[d]) if light.get("length") and word}
+    clues = {d: [{**light, "length": len(word)} if word else light for light, word in zip(record["clues"][d], answers[d])]
+             for d in DIRECTIONS}
+    return {**record, "clues": clues}, source_rows.misaltered(row, said)
 
 
 def _with_unnumbered(lights, bare, size, max_nodes, whole):
