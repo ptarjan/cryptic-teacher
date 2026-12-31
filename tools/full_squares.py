@@ -99,6 +99,8 @@ def laid(puzzle, entry, raw, held):
     that same answer, else a letter a square. `held` spells an answer as the puzzle holds it."""
     if square_values.KEY in puzzle:
         filed = "/" not in str(raw) and entry.get("split") and square_values.held(puzzle, raw) == entry.get("solution")
+        if entry.get("length") == 1 and "/" not in str(raw):   # one square has no stroke to cut it at: all of it is there
+            return [square_values.held(puzzle, raw)]
         return entry["split"].split("/") if filed else square_values.cut(puzzle, raw)
     if KEY in puzzle and left_bare(entry, raw):
         return [""] * entry["length"]
