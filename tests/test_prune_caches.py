@@ -92,6 +92,16 @@ check("the sweep takes the older run-id entry and the idle older sha entry only"
 check("without a clock it takes every older entry", [f"og-all-{B}", f"og-all-{A}"],
       P.stale_families([entry(f"og-all-{C}", 1), entry(f"og-all-{B}", 1), entry(f"og-all-{A}", 900)]))
 
+# With prefixes the sweep asks for those families alone, and keeps the newest of each.
+facts, gone, asked = [f"test-facts-{s}-{sha}" for sha in (C, B) for s in ("0", "f0")], [], []
+was = P.listing, P.delete
+P.listing = lambda *args: asked.append(args) or ([entry(k, 900) for k in facts] if "test-facts-" in args else [])
+P.delete = gone.append
+P.main(["prune_caches.py", "families", "test-facts-", "integrity-facts-"])
+P.listing, P.delete = was
+check("the sweep of a prefix keeps the newest of each of its families", [f"test-facts-0-{B}", f"test-facts-f0-{B}"], gone)
+check("and lists nothing else", [("--key", "test-facts-", "--limit", "200"), ("--key", "integrity-facts-", "--limit", "200")], asked)
+
 # 4. The wiring: a save prunes its family at once, in the background beside the deploy.
 
 

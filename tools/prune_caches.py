@@ -2,7 +2,8 @@
 """Delete the Actions caches a newer one supersedes, so the repository's 10 GB cap holds.
 
     prune_caches.py newest KEY_PREFIX   # keep the newest cache whose key starts with KEY_PREFIX
-    prune_caches.py families            # keep the newest of each family (the key up to its 40-hex sha)
+    prune_caches.py families [PREFIX].. # keep the newest of each family (the key up to its 40-hex sha),
+                                        # with PREFIXes only of the families that start with one
     prune_caches.py superseded KEY      # right after saving KEY: drop the family's older entries
 
 Every restore takes the newest entry of its family, so the older ones only fill the cap.
@@ -133,8 +134,9 @@ def main(argv):
         now = datetime.now(UTC)
         if len(argv) == 3 and argv[1] == "newest":
             keys = stale_of_prefix(argv[2], now)
-        elif len(argv) == 2 and argv[1] == "families":
-            keys = stale_families(listing("--limit", "200"), now)
+        elif len(argv) >= 2 and argv[1] == "families":
+            asked = [("--key", prefix) for prefix in argv[2:]] or [()]
+            keys = [key for only in asked for key in stale_families(listing(*only, "--limit", "200"), now)]
         elif len(argv) == 3 and argv[1] == "superseded":
             caches = listing("--key", family(argv[2]), "--limit", "100")
             keys = [argv[2]] if outrun(caches, argv[2], commit_time) else superseded(caches, argv[2], now)

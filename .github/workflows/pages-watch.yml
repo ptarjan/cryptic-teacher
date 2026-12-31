@@ -1,0 +1,49 @@
+# What the deploys cannot do for themselves, on a runner of its own.
+#
+# 1. End a build that died without ending (tools/free_pages.py). It holds the "pages" group, and every deploy with it,
+#    until somebody cancels it: 33 minutes on 2026-12-31. The dead runner can run no step that would notice.
+# 2. Delete the tests' caches that newer ones replaced. A push's tests save ~1.4 GB, which only the end of a build
+#    deleted, and between two builds the repository passed GitHub's 10 GB: it evicted the social cards (2026-12-31,
+#    14.7 GB), which only a deploy reads and which so were the longest unread.
+#
+# It runs whenever a deploy is asked for, which is when a dead one is in the way. The schedule is for a build that dies
+# with no push behind it.
+name: Keep the deploys moving
+
+on:
+  workflow_run:
+    workflows: ["Build and deploy the site"]
+    types: [requested]
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write  # cancels the dead run, starts the next, deletes the caches
+      deployments: read  # tools/last_deploy.py
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: tools
+      - name: End a build that died
+        run: python3 tools/free_pages.py "$GITHUB_REPOSITORY"
+      - name: Delete the replaced caches
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/prune_caches.py families test-facts- integrity-facts-
+          gh api "repos/$GITHUB_REPOSITORY/actions/cache/usage" --jq '"cache total: \(.active_caches_size_in_bytes/1e9) GB"'
