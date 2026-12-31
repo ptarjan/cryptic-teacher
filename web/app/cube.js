@@ -1,12 +1,15 @@
 // A grid in parts that is a cube (`solid`): the layers of one, with lights that run through them, or its six faces laid out flat.
-// tools/cube.py has the rules.
+// tools/cube.py has the rules. Also the third way lights run on a board of hexagons (`board.third`, tools/third_way.py), kept as a
+// cube's through lights are.
 import { S } from "./state.js";
 
   const partAt = (x, y) => (S.P.numberedParts || []).findIndex((p) => x >= p.x && x < p.x + p.cols && y >= p.y && y < p.y + p.rows);
   export const layered = () => S.P.solid === "layers";
-  // The way a light runs, and the slot of a square (S.cells) that names it: "through" for one that goes from layer to layer, whose
+  // What the page calls its third way: "Through" on a cube's layers, "Up" on a board of hexagons, or nothing.
+  const thirdWay = () => (layered() ? "Through" : (S.P.board || {}).third);
+  // The way a light runs, and the slot of a square (S.cells) that names it: "through" for one that goes the third way, whose
   // `direction` in the file is "down", under a number of ours.
-  export const wayOf = (e) => (layered() && e.cells && / Through$/.test(e.label || "") ? "through" : e.direction);
+  export const wayOf = (e) => (thirdWay() && e.cells && (e.label || "").endsWith(` ${thirdWay()}`) ? "through" : e.direction);
   const LIGHT_WAYS = ["across", "down", "through"];
   // The ways the lights of square c run, `from` first and the rest in turn; the next one a tap goes on to.
   export const waysAt = (c, from) => {
@@ -80,6 +83,7 @@ import { S } from "./state.js";
   export const cubeNote = (puz) => [
     puz.solid === "layers" ? "The diagrams are the layers of a cube, one behind another. A Through light starts in the square of its number and goes on in the "
       + "same square of each next diagram; the Page Down and Page Up keys go that way." : "",
+    (puz.board || {}).third ? `Lights run three ways: across, down (down to the right) and ${puz.board.third.toLowerCase()} (up to the right). Tap a square again to change way.` : "",
     puz.throughBars ? "A thick stroke in a square's lower right corner is a bar between it and the next layer." : "",
     puz.edgesMatch ? "A letter typed at an edge of a face goes into the square that meets it on the folded cube too." : "",
     puz.edgesMatch === "bars" ? "So does one typed beside a bar inside a face, into the square over the bar." : ""].filter(Boolean);

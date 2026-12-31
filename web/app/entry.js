@@ -2,7 +2,7 @@
 import { S } from "./state.js";
 import { wholeWord } from "./blocks.js";
 import { boardOf } from "./board.js";
-import { cubeNote } from "./cube.js";
+import { cubeNote, wayOf } from "./cube.js";
 import { valueNote } from "./values.js";
 import { signNote } from "./turned.js";
 
@@ -238,8 +238,8 @@ import { signNote } from "./turned.js";
   // Where a light stands in its list: by its number, or by the printed one that has a half.
   export const placeOf = (e) => (!e.offGrid && /^\d+½$/.test(e.label || "") ? parseInt(e.label, 10) + 0.5 : e.number);
   const twoLights = (e) => lettered(e) && S.entries.some((o) => o.label === e.label && !o.offGrid && o.direction !== e.direction);
-  // The light's name in a sentence: "12 across", "k down".
-  export const spokenName = (e) => `${lettered(e) ? e.label : e.number} ${e.direction}`;
+  // The light's name in a sentence: "12 across", "k down", "9 up".
+  export const spokenName = (e) => (wayOf(e) === "through" ? e.label.toLowerCase() : `${lettered(e) ? e.label : e.number} ${e.direction}`);
   // An off-grid clue has no grid reference, so no tag.
   export const tag = (e) => (e.offGrid ? null : halved(e) ? e.label + (e.direction === "across" ? "A" : "D") : twoLights(e) ? `${e.label}-${e.direction}`
     : e.label || e.number + (e.direction === "across" ? "A" : "D"));

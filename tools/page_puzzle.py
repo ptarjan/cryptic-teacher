@@ -25,6 +25,7 @@ import cube  # the clues of a Through list
 import damaged_print  # a word the print lost
 import groups  # item_entry(): a shared head's further clues
 import lettered  # a light's name where the page prints letters
+import third_way
 from groups import entry_id
 from page_html import (
     BASE, FOOTER, ROOT, asset, breadcrumb_ld, cesc, clue_html_text, esc, head, ld, masthead, site_card_alt, site_url,
@@ -585,7 +586,7 @@ def clue_list(label, entries, puz, blog_note):
             e = {**e, "lineName": f"{e['label']} {e['direction']}"}
         elif e.get("unnumbered") and not e["clue"].get("text"):  # so is this one's
             e = {**e, "lineName": f"An unnumbered light {e['direction']}"}
-        elif cube.THROUGH.fullmatch(e.get("label") or ""):
+        elif cube.THROUGH.fullmatch(e.get("label") or "") or third_way.printed_number(puz, e):
             e = {**e, "lineName": e["label"]}
         out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))
         # a light that heads more than one printed clue lists the others straight after it
@@ -665,8 +666,9 @@ def puzzle_page(puz, meta, prev_p, next_p):
         *source_line(puz),
         *([blog_only_note(puz, entries)] if blog_only else []),
         *clue_list("Across", across, puz, not blog_only),
-        *clue_list("Down", [e for e in down if cube.way_of(puz, e) == "down"], puz, not blog_only),
+        *clue_list("Down", [e for e in down if cube.way_of(puz, e) == "down" and not third_way.printed_number(puz, e)], puz, not blog_only),
         *(clue_list("Through", through, puz, not blog_only) if (through := [e for e in down if cube.way_of(puz, e) == "through"]) else []),
+        *(clue_list(third_way.called(puz), third, puz, not blog_only) if (third := [e for e in down if third_way.printed_number(puz, e)]) else []),
         *line_list(puz, not blog_only),
         *([f'<nav class="s-pager">{" ".join(nav)}</nav>'] if nav else []),
         "</main>",

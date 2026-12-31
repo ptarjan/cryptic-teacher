@@ -1836,6 +1836,12 @@ tree.
     rectangle that are not on the paper are `o` in `blank`; any other square in no light is black, or holds the
     number of a `startHidden` light. `"columns": true` stands the squares in upright columns: (x, y+1) is straight below
     and (x+1, y) half a square lower to the right.
+    `"third": "Up"` is a page with a third list of lights beside Across and Down, each going from (x, y) to (x+1, y-1) (book-9034, where
+    16 starts a light each way). Such a light has its `cells`, the `label` `"9 Up"`, the `direction` `"down"` and a `number` of ours
+    after the last printed one, in the order of its list, as a cube's through light has; `clueGroups` has the three lists. Every run
+    of two squares or more, each way, is a light (`tools/third_way.py`). A book's clues-only record of one has the same `board`, its
+    `grid` (`o` for a square not on the paper), its third list as `clues.up` and the printed `number` of every clue; its fill has an
+    `"up"` list too.
   - `{"shape": "triangle"}`: the same net, `columns` too, for a grid of triangles (Listener 2295). A square with (x-y)
     divisible by 3 is a corner where six triangles meet: a circle where it has a number, else `blank`. Every other
     square is the triangle between the three corners beside it.

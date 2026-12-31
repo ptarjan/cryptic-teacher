@@ -261,6 +261,7 @@ import clash_symbols  # squares with a sign for the word two clashing answers ma
 import numbered_places  # a magic square whose numbers place a second grid's answers
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import step_lists  # steps
+import third_way
 import open_grid
 import series as series_meta
 import az_letters
@@ -1525,11 +1526,11 @@ def board_faults(puzzle):
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
     if board["shape"] == "tiles":
         return tiles.faults(puzzle)
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars"})
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars", *(["third"] if board["shape"] == "hex" else [])})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
-        return six_sided_faults(puzzle, lights)
+        return six_sided_faults(puzzle, lights) + third_way.faults(puzzle)
     if board["shape"] == "octagon":
         way = open_grid.way_of(puzzle)
         return (["a board of octagons and small squares draws its bars nowhere"] if puzzle.get("bars") else []) + (
@@ -1682,7 +1683,7 @@ def check_paths(puzzle, flags):
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
     # A light with no label is known by its number, and so is one whose label is that number with its clue's own print
     # ("14-44U"): a page that prints a plain number at most of its clues has labels at the rest alone (Listener 938).
-    apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle)   # its radii are named, the squares under it numbered; a cube's through lights are
+    apart = apart or (puzzle.get("board") or {}).get("net") == "dome" or cube.layered(puzzle) or third_way.called(puzzle)   # its radii are named, the squares under it numbered; a cube's through lights are, and a third way's
     if any(labels) and not all(labels) and not apart and not all(number_label(e["number"], e["label"]) for e in entries if e.get("label")):
         bad("some entries have a label and some none")
     # a linked light with no clue but "See 22" is known by its head, so a head of its own number may stand beside it (Listener 2789)
@@ -1726,8 +1727,8 @@ def check_paths(puzzle, flags):
                     bad(f"{eid}: {why}")
             if "numberedLists" in puzzle:
                 continue  # numbered_lists.faults makes every square's numbers, and each light's label and cells, from the lists
-            if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle):
-                continue  # the lights of a cube's layers are cube.layer_faults'; an openGrid's entries are its rows, counted down the page: open_grid.faults has them
+            if unprinted or e.get("unnumbered") or "openGrid" in puzzle or cube.layered(puzzle) or third_way.called(puzzle):
+                continue  # the lights of a cube's layers are cube.layer_faults', those of three ways third_way.faults'; an openGrid's entries are its rows, counted down the page: open_grid.faults has them
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).

@@ -45,6 +45,7 @@ import barred_walk
 import provenance
 import known_grids
 import puzzle_paths
+import third_way
 from groups import pointer_target, splits
 
 TOOLS = Path(__file__).resolve().parent
@@ -685,6 +686,8 @@ def _book_build(record, answers, max_nodes=NODE_BUDGET):
     its letters. As read when there is no such sharing."""
     if record.get("numberedLists"):
         return _lists_build(record, answers)
+    if third_way.called(record):
+        return _three_ways_build(record, answers)
     built, why = {}, None
     for mid_word in (False, True):
         for new, given, groups in linked_sharings(record, answers, mid_word):
@@ -818,14 +821,72 @@ def _printed_lights(record):
 DIAGONAL = "diagonal"
 
 
+def lists_of(record):
+    """The keys of `record`'s clue lists, and of its fill: across, down, and the third where the page heads one."""
+    third = (third_way.called(record) or "").lower() or DIAGONAL
+    return [*DIRECTIONS, *([third] if third in record["clues"] else [])]
+
+
+def _listed_entry(number, direction, squares, light):
+    """The unsolved entry of a clue-only `light` that runs through `squares`, no plain run."""
+    from file_penguin_puzzle import separators
+    import enumeration
+    entry = {"number": number, "direction": direction, "position": {"x": squares[0][0], "y": squares[0][1]}, "length": len(squares),
+             "cells": [{"x": x, "y": y} for x, y in squares], "solution": None}
+    count, eid = light["clue"].get("enumeration"), f"{number}-{direction}"
+    # A count that is the answer's before the preamble's change cuts no light.
+    breaks = separators([eid], {eid: entry}, count, {}) if count and light.get("length") in (None, len(squares)) else {}
+    printed = f"{light['clue']['text']} ({count})" if count else light["clue"]["text"]
+    return {**entry, "clue": enumeration.clue(printed, separators=breaks.get(eid))}
+
+
+def _three_ways_build(record, answers):
+    """(puzzle, problems) of a page of hexagons with a third list (`board.third`, tools/third_way.py): the record has the page's
+    `board`, its `grid` ("." open, "#" black, "o" not on the paper) and the printed number of every clue."""
+    from groups import entry_id
+    name, grid, size = third_way.called(record), record.get("grid"), record["dimensions"]
+    lists = {"across": "across", "down": "down", "third": name.lower()}
+    if not grid or len(grid) != size["rows"] or any(len(row) != size["cols"] or set(row) - set(".#o") for row in grid):
+        return None, [f"a board of three ways goes with its grid, {size['rows']} rows of {size['cols']}"]
+    lights = third_way.runs({(x, y) for y, row in enumerate(grid) for x, ch in enumerate(row) if ch == "."}, record["board"].get("bars") or ())
+    printed, held, entries, third = third_way.numbers(lights), {}, [], []
+    for way, key in lists.items():
+        runs = sorted((printed[at], run) for (w, at), run in lights.items() if w == way)
+        clues, words = record["clues"].get(key) or [], answers.get(key) or []
+        if [light.get("number") for light in clues] != [n for n, _ in runs]:
+            return None, [f"the {key} clues are not numbered as the grid's lights are: {', '.join(str(n) for n, _ in runs)}"]
+        for (n, run), light, word in zip(runs, clues, words + [""] * len(runs)):
+            if len(word or "") != len(run) or any(held.setdefault(at, ch) != ch for at, ch in zip(run, word)):
+                return None, [f"{n} {key}: the record's own grid does not hold {word or 'an answer not given'}"]
+            if way == "third":
+                third.append({**_listed_entry(len(printed) + len(third) + 1, "down", run, light), "label": f"{n} {name}"})
+            else:
+                entries.append({"number": n, "direction": way, "position": {"x": run[0][0], "y": run[0][1]}, "length": len(run),
+                                "clue": light["clue"]["text"], "enumeration": light["clue"].get("enumeration")})
+    altered, why = _altered_counts(record, [*entries, *({**e, "enumeration": e["clue"].get("enumeration")} for e in third)])
+    if why:
+        return None, [why]
+    puzzle, problems = _book_puzzle(record, entries, size["cols"], size["rows"], altered)
+    if problems:
+        return None, problems
+    puzzle["entries"] += third
+    ids = {"across": [], "down": [], name.lower(): [entry_id(e) for e in third]}
+    for e in puzzle["entries"][:len(entries)]:
+        ids[e["direction"]].append(entry_id(e))
+    puzzle.update(board=dict(record["board"]), lightPaths="line",
+                  squareLabels=[[str(printed.get((x, y), "")) for x in range(size["cols"])] for y in range(size["rows"])],
+                  clueGroups=[{"heading": key.upper(), "lights": ids[key]} for key in record["clues"]])
+    if any("o" in row for row in grid):
+        puzzle["blank"] = ["".join("o" if ch == "o" else "." for ch in row) for row in grid]
+    return puzzle, []
+
+
 def _with_diagonals(record, puzzle, answers):
     """Why the clues the page prints under DIAGONAL are not on the blocked `puzzle` ([] when they are now): each starts at
     the square its `number` is printed in and runs corner to corner over white squares, the one way in which every crossing
     letter is its answer's (`answers`, each list in clue order). It is stored under the direction its number has no light
     in, down first, with its `cells` (docs/PUZZLE_FORMAT.md, lightPaths)."""
-    from file_penguin_puzzle import separators
     from groups import cells, entry_id
-    import enumeration
     lights, words, entries, held = record["clues"][DIAGONAL], answers.get(DIAGONAL) or (), puzzle["entries"], {}
     if len(words) != len(lights) or not all(words):
         return [f"{len(lights)} diagonal clues and {sum(map(bool, words))} answers to them"]
@@ -835,7 +896,7 @@ def _with_diagonals(record, puzzle, answers):
     starts = {e["number"]: (e["position"]["x"], e["position"]["y"]) for e in entries}
     taken, added = {entry_id(e) for e in entries}, []
     for light, word in zip(lights, words):
-        n, count = light.get("number"), light["clue"].get("enumeration")
+        n = light.get("number")
         free = [f"{n}-{d}" for d in ("down", "across") if f"{n}-{d}" not in taken]
         if n not in starts or not free or light.get("length") not in (None, len(word)):
             return [f"{n}-diagonal: no numbered square of the grid can start it, or its count is not its answer's"]
@@ -847,11 +908,7 @@ def _with_diagonals(record, puzzle, answers):
         if len(ways) != 1:
             return [f"{n}-diagonal: {word} runs {len(ways)} ways from its number over the letters of the other lights"]
         taken.add(free[0])
-        entry = {"number": n, "direction": free[0].split("-")[1], "position": {"x": x, "y": y}, "length": len(word),
-                 "cells": [{"x": u, "y": v} for u, v in ways[0]], "solution": None}
-        breaks = separators([free[0]], {free[0]: entry}, count, {}) if count else {}
-        printed = f"{light['clue']['text']} ({count})" if count else light["clue"]["text"]
-        added.append({**entry, "clue": enumeration.clue(printed, separators=breaks.get(free[0]))})
+        added.append(_listed_entry(n, free[0].split("-")[1], ways[0], light))
     puzzle["clueGroups"] = [{"heading": DIAGONAL.upper(), "lights": [entry_id(e) for e in added]},
                             *({"heading": d.upper(), "lights": [entry_id(e) for e in entries if e["direction"] == d]}
                               for d in DIRECTIONS)]

@@ -48,6 +48,7 @@ import groups
 from groups import entry_id
 import source_rows
 import step_lists
+import third_way
 from provenance import model_partial, partial_lights, printed_answers
 from puzzle_integrity import grid_of, light_cells   # the hints layer may not import reconstruct_grid (tools/data/layers.json)
 
@@ -631,6 +632,11 @@ def board_lines(puzzle):
 def solid_lines(puzzle):
     """How the diagrams of a cube lie together (`solid`): its layers and the lights through them, or the squares of a net that meet."""
     names = ", ".join(p["name"] for p in puzzle.get("numberedParts") or ())
+    if name := third_way.called(puzzle):
+        first = next(e for e in puzzle["entries"] if third_way.printed_number(puzzle, e))
+        return [f"THE LIGHTS RUN THREE WAYS over a board of hexagons: across, down, and {name}, from a square to the one right of it in the "
+                f"row above (column+1, row-1). {name} lights are listed below as down lights under numbers of ours, with their printed names: "
+                f"{entry_id(first)} is {first['label']}. In a clue \"9 {name.lower()}\" is the light printed 9 {name}, and \"down\" is never one of those.", ""]
     if cube.layered(puzzle):
         first = next((e for e in puzzle["entries"] if cube.way_of(puzzle, e) == "through"), None)
         shut = " ".join(f"{x},{y}" for y, x in sorted(cube.shut_squares(puzzle)))

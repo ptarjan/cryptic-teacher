@@ -21,11 +21,13 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+import cube
 import full_squares
 import groups
 import lettered
 import open_grid
 import preamble_grants
+import third_way
 from groups import entry_id
 
 # A grid where every letter appears at least n times is an n-fold pangram,
@@ -159,6 +161,10 @@ TAGS = {
         "blurb": "The grid is not an upright rectangle: it is a circle, with answers "
                  "running round the rings and in along the spokes, a diamond, "
                  "with answers running slantwise, or made of hexagons, triangles, bricks or other tiles.",
+    },
+    "three-ways": {
+        "label": "answers in three directions",
+        "blurb": "A third list of clues beside Across and Down: answers also run up a board of hexagons, or through the layers of a cube.",
     },
     "winding": {
         "label": "winding answers",
@@ -585,6 +591,7 @@ def tags(puzzle):
         "jigsaw-pieces": any(f["kind"] == "piece" for f in puzzle.get("figures") or ()),
         "several-answers": any("answers" in line or "alsoAnswers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
+        "three-ways": bool(third_way.called(puzzle)) or cube.layered(puzzle),
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
         # but for one whose answers run across and down, its diagram empty or not, and one whose answers are a letter each.
         "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and "solid" not in puzzle and not blank \
