@@ -260,6 +260,18 @@ check("a phrase passes where the preamble says a phrase may define",
       not apply_solution.check_definitions({**az16, "preamble": l1385}, {"16-across": "uniform hoisting"}))
 check("and is refused where it says one word",
       "ONE-word" in "".join(apply_solution.check_definitions({**az16, "preamble": l2062}, {"16-across": "uniform hoisting"})))
+l3602 = ("One of the entries is a word formed by removing two letters from a longer word. The clues to these entries contain a one-word "
+         "definition of the entry to be made at that number (to which the figure in brackets refers), but belong as a whole to the longer "
+         "word used to form a thematic word elsewhere. The remaining clues and entries are normal.")
+counted = {**az16, "preamble": l3602, "preambleGrants": [{"grants": ["definitionAnywhere"], "count": 1, "words": "one-word definition"}]}
+check("one that says it of the entry to be made at that number is recognised", definitions.misplaced_definitions(counted))
+check("... and leaves the clues past its count normal, and none where it has no count",
+      definitions.misplaced_beside({**counted, "entries": az["entries"]}) == len(az["entries"]) - 1 and definitions.misplaced_beside({**counted, "preambleGrants": []}) == 0)
+two = {**counted, "entries": [*az16["entries"], {**az16["entries"][0], "number": 99}]}
+said = {what: "ONE-word" in "".join(apply_solution.check_definitions(page, {"16-across": words})) for what, page, words in (
+    ("end", two, "As of old"), ("middle", two, "uniform hoisting"), ("all counted", counted, "As of old"))}
+check("so a definition of several words may stand at an end of its clue, and not where the count takes in every clue",
+      said == {"end": False, "middle": True, "all counted": True})
 check("a definition not in the clue is still refused under it",
       "not words of the clue" in "".join(apply_solution.check_definitions(az16, {"16-across": "rainbow"})))
 

@@ -90,7 +90,7 @@ import definitions
 import full_squares
 import preamble_grants
 import puzzle_schema
-from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, fallen, fallen_near, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
+from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, fallen, fallen_near, misplaced_beside, misplaced_definitions, misplaced_owed, misplaced_phrases, swap_pairs
 import provenance
 import head_letters
 import open_grid
@@ -1225,6 +1225,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # A preamble that misplaces each clue (its definition of its own entry is one word
     # from anywhere in a clue that belongs to another) leaves no end to hold it to. It may say so of one list alone.
     phrases = misplaced_phrases(puzzle)
+    normal = misplaced_beside(puzzle)   # how many of its clues it does not speak of (Listener 3602: 26 of 72 are misplaced)
     # A preamble that says a definition belongs to another word of the puzzle (Listener 2310's bluffs): one not
     # in the entry's own clue stands when another entry of the same length prints those words (its
     # `definitionSource`, which the hints file); strict everywhere else.
@@ -1302,8 +1303,11 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                             + (f" ({misplaced_owed(puzzle)})" if misplaced_definitions(puzzle, eid) else ""))
         elif misplaced_definitions(puzzle, eid):
             # a hyphened word is one ("curtain-rods"); a dash between two is not
-            if not phrases and len(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.sub(
-                    r"['\u2018\u2019]", "", str(definitions[eid]).lower()))) != 1:
+            many = len(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", re.sub(
+                    r"['\u2018\u2019]", "", str(definitions[eid]).lower()))) != 1
+            if not phrases and many and normal > 0 and _at_an_end(text, d, spots, ""):
+                normal -= 1     # a definition of one of the clues the preamble leaves as they are
+            elif not phrases and many:
                 problems.append(
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "

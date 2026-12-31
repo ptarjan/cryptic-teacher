@@ -11,6 +11,7 @@ from _check import got_want_below as same, fails
 SAID = {"on each disc some spaces are left blank.": ("some spaces are left blank", None),
         "Three cells will remain empty after all answers have been entered.": ("Three cells will remain empty", 3),
         "The initially completed grid will have seven blank cells.": ("have seven blank cells", 7),
+        "Solvers must shade 56 empty squares in the completed grid in order to confirm the theme.": ("must shade 56 empty squares", 56),
         "The grid includes 22 blank squares.": ("includes 22 blank squares", 22),
         "Seven cells must be left blank initially.": None, "The unused cells may be blacked out or left blank.": None,
         "Some spaces are filled.": None}

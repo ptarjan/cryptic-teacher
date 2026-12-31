@@ -80,11 +80,12 @@ BLANK_CLASHES = re.compile(rf"\b{COUNT} (?:squares|cells) (?:where|in which)\b[^
 SHOWN_BY_ENTRY = re.compile(r"\b(?:entry method|method of entry)\b[^.]{0,80}?\b(?:affected|such|these) (?:squares|cells)\b[^.;\w]{0,3}"
                             r"(?:all (?:of (?:which|them) )?(?:are )?|every one (?:is )?)(?:cross-?)?checked\b", re.I)
 #: "On each disc some spaces are left blank" (Listener 1556), "three cells will remain empty" (4175), "will have seven blank cells"
-#: (4252): on an `openGrid` page these are squares no line fills, so the grant, by code, as a reader is told that a square left empty
+#: (4252), "must shade 56 empty squares" (3768): on an `openGrid` page these are squares no line fills, so the grant, by code, as a reader is told that a square left empty
 #: where nothing clashes is none. A square blank only at first ends with a letter.
 LEFT_EMPTY = re.compile(rf"\b(?:(?P<some>some)|{COUNT}) (?:squares|cells|spaces) (?:are|(?:will|must|should) (?:be|remain)|remain)(?: left)? "
                         r"(?:blank|empty)\b(?! (?:initially|at first|for now|until))"
-                        rf"|\b(?:has|have|includes|contains) {COUNT} (?:blank|empty) (?:squares|cells|spaces)\b", re.I)
+                        rf"|\b(?:has|have|includes|contains) {COUNT} (?:blank|empty) (?:squares|cells|spaces)\b"
+                        rf"|\b(?:must|should|to) shade {COUNT} empty (?:squares|cells|spaces)\b", re.I)
 #: "27 'haves' and 31 'have-nots'; the solver must make the necessary adjustment to a 'have' before entering it" (Listener 1599): the
 #: answers that hold a group of letters, TH for "A Thorny Problem", put it in one square. Which group is the solver's to find; the page
 #: counts the answers that have it (full_squares._haves_unproved).

@@ -33,7 +33,7 @@ from unclued_counts import COUNT, NUMBER_WORDS
 #: contain a one-word clue to the light ..., but belong as a whole to" a longer word (2998), or "a clue, of one or more words,
 #: to the light" (2729).
 MISPLACED_DEFINITION = re.compile(
-    r"(?is)\b(?:definition\s+of|one-word\s+clue\s+to|clue,?\s+of\s+one\s+or\s+more\s+words,?\s+to)\s+the\s+(?:word|answer|solution|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
+    r"(?is)\b(?:definition\s+of|one-word\s+clue\s+to|clue,?\s+of\s+one\s+or\s+more\s+words,?\s+to)\s+the\s+(?:word|answer|solution|entry|light)\b.{0,80}?\bbut\s+belongs?\s+as\s+a\s+whole\s+to\b"
     r"|\bclue\b.{0,60}?\bbelongs?\s+as\s+a\s+whole\s+to\s+(?:a|another)\s+(?:word|answer|entry|solution|light)\b"
     r"|\bdefinition\s+of\s+the\s+(?:word|answer|solution|light)\s+required\s+at\s+the\s+number\s+where\s+it\s+stands\b"
     r".{0,200}?\bin\s+the\s+diagram\s+elsewhere\b")
@@ -88,6 +88,13 @@ def misplaced_definitions(puzzle, eid=None):
 def misplaced_phrases(puzzle):
     """Whether a misplaced_definitions() preamble lets the stray definition be a phrase, not one word."""
     return misplaced_definitions(puzzle) and bool(DEFINING_PHRASE.search(puzzle["preamble"]))
+
+
+def misplaced_beside(puzzle):
+    """How many clues a misplaced_definitions() preamble leaves normal, where it counts the ones it speaks of (Listener 3602: "Twenty-six
+    of the entries ... The clues to these entries contain a one-word definition"), else 0. The count is its `definitionAnywhere` grant's."""
+    counts = [g["count"] for g in puzzle.get("preambleGrants") or () if preamble_grants.DEFINITION_ANYWHERE in (g.get("grants") or ()) and g.get("count")]
+    return len(puzzle["entries"]) - sum(counts) if counts and misplaced_definitions(puzzle) else 0
 
 
 def misplaced_owed(puzzle):
