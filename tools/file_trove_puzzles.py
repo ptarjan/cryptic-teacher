@@ -2603,16 +2603,23 @@ def refers(text, enum, cells, lid, numbers):
 UNSHIFTED_COUNT = re.compile(r"(?<=\S)\s+9([1-9]\d?(?:\s*[,\-]\s*[1-9]\d?)*)\)\.?$")
 
 
+#: A count with a "?" the page sets among its figures, "(6, 2, 4,? 4, 4, 2, 4?)": the marks are no part of it.
+QUERIED_COUNT = re.compile(r"(?<=\S)\s*\((\d{1,2}\??(?:\s*[,\-]\??\s*\d{1,2}\??)+)\)\.?$")
+
+
 def typed_pointers(typed):
     """{light id: (text, count)} of `typed` with a pointer the print set oddly read as one: "See (15)", where 15 heads
     another clue, is "See 15" and no count; a stray bracket after "See 16 down" is no part of it. A count printed
-    UNSHIFTED_COUNT is the clue's count."""
+    UNSHIFTED_COUNT or QUERIED_COUNT is the clue's count."""
     numbers = {lid.split("-")[0] for lid in typed}
     out = {}
     for lid, (text, enum) in typed.items():
         lost = not enum and UNSHIFTED_COUNT.search(text)
         if lost and text[:lost.start()].count("(") == text[:lost.start()].count(")"):
             text, enum = text[:lost.start()], lost[1]
+        queried = not enum and QUERIED_COUNT.search(text)
+        if queried and "?" in queried[1]:
+            text, enum = text[:queried.start()], re.sub(r"[?\s]", "", queried[1])
         if text.strip().lower() == "see" and enum in numbers - {lid.split("-")[0]}:
             text, enum = f"See {enum}", ""
         else:

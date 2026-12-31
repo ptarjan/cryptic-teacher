@@ -809,9 +809,11 @@ def chained(light, text):
 
 def linked_form(light, text):
     """`text` with its LABEL, "(2, 3) Be" or "(7, 4D) Be" of the clue of `light`, set as the Canberra filer reads a linked
-    head's further numbers (", 3 Be", ", 4 down Be"); `text` itself with no label of its own."""
+    head's further numbers (", 3 Be", ", 4 down Be"), as is one the page set bare after the line's number with
+    that number again ("1  1, 5 Call"); `text` itself with no label of its own."""
     if not (named := labelled(light, text)):
-        return text
+        number = light.split("-")[0]
+        return re.sub(rf"^{number}(?=\s*,\s*\d{{1,2}}\s+[^\W\d_])", "", text or "")
     way = light.split("-")[1]
     tails = "".join(f", {n}" + ("" if d == way else f" {d}") for n, d in (k.split("-") for k in named[1:]))
     return f"{tails} {text[LABEL.match(text).end():]}"
