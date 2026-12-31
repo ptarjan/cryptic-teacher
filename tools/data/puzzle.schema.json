@@ -3383,6 +3383,13 @@
      },
      "description": "The printed solution was known for this puzzle's by its letters, the number over it being too blurred to read (hand_answers.named_by_letters): of the puzzle's lights, how many a solve made from the clues had answered, and how many of those read letter for letter the same."
     },
+    "placed": {
+     "type": "object",
+     "required": ["words"],
+     "additionalProperties": false,
+     "properties": {"words": {"type": "string", "minLength": 1}},
+     "description": "The words beside the printed solution that say the numbers of grid I, a magic square, are the places of the clues' answers in grid II (tools/numbered_places.py)."
+    },
     "figures": {
      "type": "array",
      "minItems": 1,

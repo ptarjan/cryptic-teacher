@@ -77,6 +77,10 @@ Where the preamble has the squares hold 1, 2, 3 ... in turn, a print whose figur
 square in `solutions.figures` (tools/squares_in_turn.py). Where it says each clue yields a whole row or column (open_grid.whole_lines),
 the answer of each clue of an `openGrid` is its line as the grid has it.
 
+Where grid I is a magic square and grid II takes a whole answer a square (tools/numbered_places.py, Listener 3179), type each square's
+number or word in `multi`, and the note printed beside the solution in the grid's `note`: it says that a clue's number in grid I is its
+answer's place in grid II, and the clues are answered by that only where two readers typed it alike.
+
 A square torn or blurred on the print, of a puzzle whose answers are numbers in letters, may be proved with --proofs from the sums of its
 lights (tools/proved_squares.py, which works them out and refuses any that leaves a choice or could fit by luck). It is never counted as
 read: the file lists it in `solutions.proved`.
@@ -101,6 +105,7 @@ import file_blog_puzzles
 import full_squares
 import paired_letters
 import groups
+import numbered_places
 import open_grid
 import preamble_grants
 import proved_squares
@@ -868,6 +873,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                     for c, part in zip(squares(e), answers[entry_id(e)].split("/")) if len(part) > 1}:
             puzzle[full_squares.KEY] = [s for s in puzzle.get(full_squares.KEY) or () if (s["x"], s["y"]) not in many] + [
                 {"x": x, "y": y, "holds": part} for (x, y), part in sorted(many.items(), key=lambda kv: kv[0][::-1])]
+        words, placed = None, {}
         judged, bad, told = puzzle, [], dict((lines_of or {}).get(str(puzzle["number"])) or {})
         loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_, whole = dict(answers), {}
@@ -891,6 +897,12 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             held = {at: part for e in puzzle["entries"] for at, part in zip(
                 squares(e), answers[entry_id(e)].split("/") if "/" in answers[entry_id(e)] else answers[entry_id(e)])}
             whole = {cid: "".join(held[at] for at in line) for cid, line in open_grid.whole_lines(puzzle).items()}
+            # a magic square's numbers say which square holds each clue's whole answer
+            placed, why = numbered_places.answers(puzzle, held, words := numbered_places.note({r: readings[r] for r in readers}))
+            if why:
+                out["refused"].append((pid, why))
+                continue
+            whole |= placed
             fill_ = whole | {cid: item["solution"] for cid, item in groups.off_grid(puzzle) if item.get("solution")} | fill_
         _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
@@ -928,6 +940,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         if proved:
             puzzle["solutions"]["proved"] = {"squares": [{"x": x, "y": y, "letter": ch} for (x, y), ch in sorted(proved.items())],
                                              "lights": proofs}
+        if placed:
+            puzzle["solutions"]["placed"] = {"words": words}
         if figures:
             puzzle["solutions"]["figures"] = [{"x": x, "y": y, "read": "I"} for x, y in figures]
         gained = set(provenance.check(puzzle)) - before
@@ -947,6 +961,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                                  + ("; its number is blurred, and it is named by its letters" if named else "")
                                  + (f"; {len(proved)} squares unread there and proved from their sums" if proved else "")
                                  + ("; the square of the 1 reads I there, and the preamble has the numbers in turn" if figures else "")
+                                 + ("; the note beside it has the magic square place each clue's answer" if placed else "")
                                  + (f"; {spelled['agreed']} of the {spelled['solved']} lights solved from the clues read the same" if spelled else "")))
     return out
 

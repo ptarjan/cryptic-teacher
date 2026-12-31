@@ -257,6 +257,7 @@ import clash_dots  # a dot where two entries clash
 import paired_letters  # letters entered as those a hidden phrase puts above them
 import shared_signs  # sharedSigns
 import square_values  # squaresHold
+import numbered_places  # a magic square whose numbers place a second grid's answers
 import squares_in_turn  # squares that hold 1, 2, 3 ... in turn
 import step_lists  # steps
 import open_grid
@@ -2191,7 +2192,7 @@ def loose_faults(puzzle):
     out += chain_faults(puzzle, named) + named_faults(puzzle, items) + among_faults(puzzle, items)
     if any({"cells", "jumbled"} & set(item) for item in items):
         white = {(x, y) for y, row in enumerate(grid_of(puzzle)) for x, ch in enumerate(row) if ch != "#"}
-        out += line_squares.faults(puzzle, items, white, entry_letters(puzzle))
+        out += line_squares.faults(puzzle, items, white, numbered_places.lettered(puzzle, entry_letters(puzzle)))
     out += open_grid.faults(puzzle) + head_letters.faults(puzzle)
     if "numberedParts" in puzzle and "openGrid" not in puzzle and not parts_faults(puzzle):
         out += grid_parts.line_faults(puzzle, light_cells(grid_of(puzzle)), named)
@@ -2241,7 +2242,7 @@ def loose_faults(puzzle):
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and lit and not lights and not item.get("notEntered") and not {"openGrid", "columnWords"} & set(puzzle) \
-                and "cells" not in item and not (answer and any(open_grid.along(run, answer) for run in runs)) \
+                and "cells" not in item and "placed" not in (puzzle.get("solutions") or {}) and not (answer and any(open_grid.along(run, answer) for run in runs)) \
                 and not grid_parts.along_open(puzzle, answer, ways[k - 1]):
             out.append(f"{name}: the puzzle is solved and no light names this line"
                        + ("" if named else f" (no light names any: if no line goes in the grid, {', '.join(map(entry_id, lit))} has no "
@@ -3196,7 +3197,7 @@ def check_alterations(puzzle, flags):
     flags += [("ALTERED", pid, f"{i}: {why}") for i, why in moved_faults(puzzle)]
     flags += [("ALTERED", pid, why) for why in entry_method.faults(puzzle) + heading_code.filed(puzzle) + cipher_square.faults(puzzle)
               + note_entry.faults(puzzle) + base_entry.faults(puzzle) + morse_entry.faults(puzzle) + turned_entry.faults(puzzle)
-              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle)]
+              + paired_letters.faults(puzzle) + squares_in_turn.faults(puzzle) + numbered_places.faults(puzzle)]
     ops = alteration_ops(puzzle)
     values = heading_code.title_digits(puzzle)   # letter -> its digit: the title's, else what the first letterValue step met gives it
     # the clue lines of an `openGrid` too, which no light holds
