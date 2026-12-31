@@ -41,12 +41,12 @@ def rekey(pairs):
     clue_after, clashes = clue_rows(pairs, functools.cache(discard_clue_rows.shown_texts), clue_before)
     if clashes:
         raise SystemExit(f"rekey would put two rows on one clue: {'; '.join(clashes)}")
+    from json_merge import dump_lines, write_atomic
     root = ROOT
     sub = rekeyer(pairs)
     for name in REKEYED:
         path = root / name
         write_atomic(path, sub(path.read_text(encoding="utf-8")))
-    from json_merge import dump_lines, write_atomic
     sharded_table.update("source_clue_wrong", sharded_table.changes(clue_before, clue_after))
     import puzzle_rows
     import puzzle_paths
