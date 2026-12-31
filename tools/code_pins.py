@@ -11,6 +11,13 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # The stop of a listed shortened word or a roman numeral before a comma or colon stays (punctuation._shortened). A read's
+    # votes ask only whether a clue has faults once mended: the stop was mended away before and is no fault now, so they choose
+    # alike, and a warmed read is recogniser words. archive_org_listener.lay changes only a read that crashed
+    # (gale_read.CRASH_FIX), and what file_held_copies and file_typed_pages keep is theirs as they file. So no kept read or join
+    # changes. The keys named are those the results stand under.
+    "f21cb362aa86cc83": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
+    "9523fe4c6d67fc48": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
     # A filing that only shortens a held clue keeps the held clue (scan_queue.keep_longer_text), and an opening quote mark a
     # source_clue_wrong row prints stays (leading_quote.unclean): both act as a puzzle is written, after its page is read and
     # joined. So no read or join changes. The keys named are those of master before the edits.
