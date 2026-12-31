@@ -242,11 +242,31 @@
     "countFrom": "grid"
    },
    "solution": "SCAN",
-   "annotationWithheld": {
-    "why": "\"Don't hiss; can he be a new tenor, Alice?\" (hidden): the letters S, CAN run across 'hiss; can', but no word of the clue defines the answer",
-    "clue": "\"Don't hiss; can he be a new tenor, Alice?\" (hidden)",
-    "answer": "SCAN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 45,
+       "note": "the printed label says openly that a run of letters lies inside the quoted sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Don't hiss; can he be a new tenor, Alice",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alice is asked not to jeer at a singer who may have just joined.",
+     "walkthrough": "The clue is all wordplay, with no word to define the answer; the run crosses the semicolon."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1514,11 +1534,44 @@
     "countFrom": "grid"
    },
    "solution": "PAGE",
-   "annotationWithheld": {
-    "why": "'This ant is a brilliant sight': the answer followed by 'ant' makes PAGEANT, a brilliant sight, but no word of the clue defines the answer itself",
-    "clue": "This ant is a brilliant sight",
-    "answer": "PAGE",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the answer, which comes in front of the insect to complete a longer word"
+      },
+      {
+       "text": "is",
+       "at": 9,
+       "note": "is says what the answer and the insect make when joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a brilliant sight",
+       "at": 12,
+       "gives": "PAGEANT",
+       "note": "a pageant is a splendid public show or procession"
+      },
+      {
+       "words": "ant",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An observer admires one particularly dazzling insect.",
+     "walkthrough": "The clue is all wordplay, with no word to define the answer: it says what the answer makes when 'ant' follows it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ant"
+    }
    }
   },
   {
