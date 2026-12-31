@@ -104,6 +104,7 @@ import media_manifest
 import clue_repair
 import clue_text
 import ocr_clues
+import preamble_rows
 import puzzle_io
 import reconstruct_grid as rg
 import scan_queue
@@ -2172,7 +2173,9 @@ def build(aid, meta, ocr, grid, how, laid, day, typed=False):
         "setter": setter,
         "date": day.isoformat(),
         "dimensions": {"cols": len(grid[0]), "rows": len(grid)},
-        **({"preamble": note} if (note := head_note(ocr)[0]) else {}),
+        # A row of preambles.json is the printed wording read off the picture: the article's OCR of it gives way.
+        **({"preamble": note} if not preamble_rows.held().get(series_meta.puzzle_id(SERIES, number), {}).get("preamble")
+           and (note := head_note(ocr)[0]) else {}),
         "source": {"url": ARTICLE.format(aid),
                    "gridOrigin": "published" if how == "image" else "reconstructed",
                    **reprint_of(aid)},

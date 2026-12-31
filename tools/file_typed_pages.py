@@ -5342,6 +5342,32 @@ def alternative_counts(clues):
     return out, printed
 
 
+def two_answer_counts(clues, lengths, files):
+    """{light: (line, cells)} of the clues ({light: (text, count)}) of a page that prints to a clue the counts of two
+    answers, "(7:6)", "(10; 10)", "(7, 6)", of which its light (`lengths`: {light: cells}) takes one
+    (enumeration.one_of_two): `line` is the clue with the bracket as the first of the readers' `files` to type it has
+    it. The form is the page's: five clues or more of a direction and over half those that print a count, so a lone
+    count that does not fill its light stays the fault it is."""
+    typed = {}  # {light: [bracket as typed]}
+    for path in files:
+        for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
+            m = held_copies.TYPED.match(held_copies.apart(line))
+            if m and (b := re.search(r"\([^()]*\)(?=\.?\s*$)", m[3])):
+                typed.setdefault(f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}", []).append(b[0])
+    out = {}
+    for way in ("across", "down"):
+        counted = {k: said for k, said in clues.items() if said[1] and k.endswith(way)}
+        two = {}
+        for light, (text, count) in counted.items():
+            if cells := enumeration.one_of_two(f"({count})", [lengths.get(light)]):
+                bracket = next((b for b in typed.get(light, ()) if "".join(b[1:-1].split()) == "".join(count.split())),
+                               f"({count})")
+                two[light] = f"{text} {bracket}", cells
+        if len(two) >= 5 and 2 * len(two) > len(counted):
+            out.update(two)
+    return out
+
+
 def keep_alternatives(puzzle, printed):
     """`puzzle` with each light of alternative_counts' `printed` filed as printed: the two counts on its words, marked
     `pairedCount` so no writer cuts one, and no `enumeration`."""
@@ -10950,6 +10976,10 @@ def main(argv=None):
         labels_kept = clues  # as typed, each label on its clue
         clues = ftp.typed_pointers({light: (linked_form(light, text), count) for light, (text, count) in clues.items()})
         laid, either = alternative_counts(clues)
+        two = two_answer_counts(clues, lengths_of(drawn), [folder / f"{stem_of[pid]}.txt" for folder in
+                                (*looks_of.get(stem_of[pid], {}).values(), *pages[pid].values())]) if drawn else {}
+        for light, (line, cells) in two.items():
+            laid[light], either[light] = (clues[light][0], str(cells)), line
         # the lights the page was seen to print no clue for (tools/data/unprinted_clues.json), neither typed nor read
         unprinted = set(lay_unprinted(pid, {"clues": {}}, clues, own)["clues"]) - set(clues) | bare
         # a light only a further clue runs on into, with no line of its own: join_shared() gives it its "See 7"
@@ -10982,7 +11012,7 @@ def main(argv=None):
         # a head's further numbers and a tail's label ("(21, 23) See 19") are the group's, not words of the clue
         linked = {i for e in puzzle["entries"] for i in e.get("group") or ()}
         if lost := reworded(puzzle, relaid_numbers(puzzle, {light: LINKED_NUMBERS.sub("", text) if light in linked else text
-                                                        for light, (text, _) in clues.items()})):
+                                                        for light, (text, _) in {**clues, **{k: (line, None) for k, (line, _) in two.items()}}.items()})):
             row["result"] = f"held: the build would change the typed words of {lost}"
             return
         row["date"] = puzzle["date"]

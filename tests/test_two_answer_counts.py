@@ -1,0 +1,51 @@
+"""A page whose clues each lead to two answers closes them with two counts, the light taking one: "(10; 10)", "(7:6)"."""
+import tempfile
+from pathlib import Path
+
+import _calls
+import _path  # puts tools/ on sys.path
+import enumeration
+import file_typed_pages as ft
+import puzzle_integrity
+
+
+def test_the_count_that_fills_the_light():
+    assert enumeration.one_of_two("Battle alarm (5:6)", [6]) == 6
+    assert enumeration.one_of_two("Country (4; 4)", [4]) == 4
+    assert enumeration.one_of_two("Talk (5, 3: 5, 4).", [9]) == 9
+    assert enumeration.one_of_two("Name (9-8)", [8]) == 8
+
+
+def test_a_light_all_the_numbers_fill_has_one_count():
+    assert enumeration.one_of_two("Name (9-8)", [17]) is None
+    assert enumeration.one_of_two("Name (4, 4)", [8]) is None
+    assert enumeration.one_of_two("Name (4; 5)", [7]) is None
+
+
+def test_the_filed_clue_keeps_both_counts_printed():
+    clue = {"text": "Hold a conversation (7:6)", "pairedCount": True}
+    assert enumeration.two_answers_kept(clue, {6})
+    assert not enumeration.two_answers_kept(clue, {13})
+
+
+def laid(lines):
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "canberra-000000.txt"
+        path.write_text("".join(f"A {n} {words} ({count})\n" for n, words, count in lines), encoding="utf-8")
+        clues = {f"{n}-across": (words, count.replace(" ", "")) for n, words, count in lines}
+        return ft.two_answer_counts(clues, {light: 6 for light in clues}, [path])
+
+
+def test_only_a_list_mostly_of_two_counts_is_read_so():
+    two = [(n, f"Word {n}", "6; 7") for n in range(1, 7)]
+    assert laid(two)["1-across"] == ("Word 1 (6; 7)", 6)
+    assert laid(two[:2] + [(n, f"Word {n}", "6") for n in range(7, 14)]) == {}
+
+
+def test_a_count_printed_before_a_pointer_is_no_column_line():
+    assert puzzle_integrity.counted_pointer("(4, 7) see introduction")
+    assert not puzzle_integrity.counted_pointer("(4) and see the rest of the next column")
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

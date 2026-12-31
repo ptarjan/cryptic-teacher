@@ -658,7 +658,8 @@ def check_shape(puzzle, today, flags):
         # did not build its clue with enumeration.clue().
         if bare or whole:
             pass
-        elif enumeration.unsplit(e["clue"], {e.get("length"), group_total}):
+        elif (not enumeration.two_answers_kept(e["clue"], {e.get("length"), group_total})
+              and enumeration.unsplit(e["clue"], {e.get("length"), group_total})):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in its "
                           f"enumeration; enumeration.split() it into clue.enumeration"))
         # Marks left after the clue's own count ("(4))", "(7)!") are a feed's
@@ -4026,6 +4027,16 @@ def names_a_light(lid, texts, lights):
     return bool(marks)
 
 
+#: A count the print sets before a light's pointer to the preamble ("(4, 7) see introduction").
+COUNT_BEFORE = re.compile(r"^\(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*\)\s+")
+
+
+def counted_pointer(text):
+    """Whether clue `text` is a count and then only a pointer to the preamble: the light's print, no column's line."""
+    m = COUNT_BEFORE.match(text or "")
+    return bool(m and preamble_grants.only_points(text[m.end():]))
+
+
 def check_new_interleaved(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
@@ -4058,6 +4069,8 @@ def check_new_interleaved(old, new, flags):
             elif lid != other and lid not in found and interleaved.stray_before(toks[lid], toks[other]):
                 found[lid] = f"opens on a stray word before the whole of {other}'s clue"
     for lid, why in found.items():
+        if counted_pointer(texts[lid]):
+            continue
         if lid in looked and why.startswith("holds a column's line past its count") and interleaved.figures_stand(lid, texts):
             continue
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")

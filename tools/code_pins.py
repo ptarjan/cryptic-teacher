@@ -838,6 +838,11 @@ STANDS = {
     # read and joined. So no read or join changes.
     "35282d750d7a699c": "db9023ccac4f8dcf",  # the readKey: laptop_ocr.read_key, warm_first
     "56e66c1588461055": "42e96874179f205f",  # file_gale_listener's join_key
+    # The write gate lets a clue keep two printed counts, the light taking one, and a count printed before a pointer
+    # to the preamble. Both forms were refused at the gate, and no kept read or join holds one, so none changes. The
+    # keys named are those of master before the edit.
+    "268f8b24c4abdd62": "32b8a477e21a043d",  # the readKey: laptop_ocr.read_key, warm_first
+    "01e9763da7266ab2": "d3f7f5371020ec6e",  # file_gale_listener's join_key
 }
 
 

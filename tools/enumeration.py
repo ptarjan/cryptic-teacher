@@ -495,6 +495,28 @@ def either_or_kept(clue, totals=()):
     return bool(m) and alternative_total(m) in set(totals) - {None}
 
 
+#: A closing bracket of two counts, one for each of two answers, the light taking one: "(10; 10)", "(7:6)",
+#: "(5, 3: 5, 4)", "(7, 6)". Two bare numbers divided by a "," or "-" are also one count, so only a light they do not
+#: fill makes them two.
+_CUT = r"\d{1,2}(?:\s*[,\-]\s*\d{1,2})*"
+TWO_ANSWERS = re.compile(rf"\s*\(\s*(?:({_CUT})\s*[;:]\s*({_CUT})|(\d{{1,2}})\s*[,\-]\s*(\d{{1,2}}))\s*\)(?=[.?!]?$)")
+
+
+def one_of_two(text, totals):
+    """The total of `totals` (the light's, its group's) that one of the two counts closing `text` (TWO_ANSWERS) fills,
+    where all its numbers together fill none, else None."""
+    m, totals = TWO_ANSWERS.search(text or ""), set(totals) - {None}
+    if not m or sum(counts(m[0])) in totals:
+        return None
+    return next((n for part in m.groups() if part and (n := sum(counts(part))) in totals), None)
+
+
+def two_answers_kept(clue, totals=()):
+    """True when the clue keeps the counts of two answers on its words in the stored form: `pairedCount`, no
+    `enumeration`, and one of the two fills the light or its group (`totals`). Nothing is to be split off it."""
+    return bool(clue.get("pairedCount") and "enumeration" not in clue and one_of_two(clue.get("text"), totals))
+
+
 def figure_kept(clue, totals=()):
     """True when the clue is marked `pairedCount` with no `enumeration` and ends in one bracketed digit that is the length
     of neither its light nor its group (`totals`): the print means something else by it, such as the answer's digit total
@@ -546,7 +568,8 @@ def unsplit(clue, totals=()):
     linked group's, or the stored enumeration's (`totals`): "Set meal (5,1'4)"
     over "5,5". A bracket whose numbers are no such total is the clue's own
     words ("... (1917)", "... (500)") and stays."""
-    if either_or_kept(clue, totals) or figure_kept(clue, totals) or totals and bracketed_pointer(clue.get("text"), totals):
+    if (either_or_kept(clue, totals) or figure_kept(clue, totals)
+            or totals and bracketed_pointer(clue.get("text"), totals)):
         return False
     m = _tail(clue.get("text") or "")
     if m and m.group(1) and (_paired(m) or clue.get("pairedCount")) and "enumeration" in clue:
