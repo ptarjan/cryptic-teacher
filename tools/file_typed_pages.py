@@ -9438,7 +9438,7 @@ def main(argv=None):
     def moved_of(pid):
         return {**moved_lines(pid), **told_lines(told_of.get(pid) or {})}
 
-    def misprints(pid):
+    def misprints_said(pid):
         """Whether the preamble of the page, a row's or a reader's note's, says it holds misprints."""
         import puzzle_write
         return holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
@@ -9449,7 +9449,7 @@ def main(argv=None):
         import clue_text
         import ocr_clues
         row, readings, looks = rows[pid], {}, {}
-        misprinted = misprints(pid)
+        misprinted = misprints_said(pid)
         damage = damage_of(pid)
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
@@ -9819,7 +9819,7 @@ def main(argv=None):
         if lost := unread_beside(args.readings, stem_of[pid]):
             rows[pid]["result"] = lost
             return False
-        looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed", misprints(pid))
+        looks, weighed_of[pid], why = weigh(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], Path(plain_pages.name) / f"{pid}.weighed", misprints_said(pid))
         if why:
             rows[pid]["result"] = why
             return False
