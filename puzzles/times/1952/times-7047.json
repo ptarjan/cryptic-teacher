@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -161,10 +162,50 @@
     "enumeration": "9"
    },
    "solution": "CONTINENT",
-   "annotationWithheld": {
-    "why": "No tin, may be, in small coin: wordplay only (NO TIN anagram inside CENT); every word is wordplay and the clue as printed has no definition, an early Times style the schema cannot hold without a preamble",
-    "clue": "No tin, may be, in small coin",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in tells you that one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small coin",
+       "at": 19,
+       "gives": "CENT",
+       "note": "a coin worth a hundredth of a dollar"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "may be",
+         "at": 8,
+         "note": "may be suggests one possibility among several, so the letters can take another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No tin",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Low-value change may be made without a certain metal.",
+     "walkthrough": "The clue is wordplay throughout, as old Times clues sometimes were: nothing in it points to a land mass or to self-control."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tin"
+    }
    }
   },
   {
@@ -256,10 +297,50 @@
     "enumeration": "4"
    },
    "solution": "OTIS",
-   "annotationWithheld": {
-    "why": "Thus about it turning: wordplay only (SO round IT, reversed); no clue word defines the answer",
-    "clue": "Thus about it turning",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 14,
+       "note": "turning means facing the other way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thus",
+         "at": 0,
+         "gives": "SO",
+         "note": "in this way"
+        },
+        {
+         "words": "it",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this manner something is being spun round.",
+     "walkthrough": "'About' and 'turning' look like the same instruction twice, but only one of them turns anything: the other means 'surrounding'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -571,10 +652,44 @@
     "enumeration": "9"
    },
    "solution": "MYDDELTON",
-   "annotationWithheld": {
-    "why": "A parson from Miss Austen first gets my degree: wordplay only (MY + DD + ELTON); no clue word defines the answer",
-    "clue": "A parson from Miss Austen first gets my degree",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first gets",
+       "at": 26,
+       "note": "to get something first is to have it placed in front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 37
+      },
+      {
+       "words": "degree",
+       "at": 40,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity"
+      },
+      {
+       "words": "A parson from Miss Austen",
+       "at": 0,
+       "gives": "ELTON",
+       "note": "Mr Elton is the vicar in Jane Austen's novel Emma"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman in a novel is the first to be awarded the speaker's qualification.",
+     "walkthrough": "The parson is Mr Elton, whose proposal shocks Emma. No word defines the answer, a surname known from Sir Hugh, who brought fresh water to London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "Richard Lovelace was a seventeenth-century Cavalier poet, author of 'To Althea, from Prison'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Honiton"
@@ -116,7 +116,6 @@
      "definitionFit": "Puffed sleeves narrowing to the wrist are named for their resemblance to a sheep's hind joint."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "absurd"
     }
@@ -157,7 +156,6 @@
      "definitionFit": "Shakespeare's Twelfth Night heroine shares her name with the alto member of the string family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun"
     }
@@ -198,7 +196,6 @@
      "definitionFit": "A maze is a place where a guiding thread, or a hint, is always needed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "clue"
@@ -218,9 +215,32 @@
     "enumeration": "6"
    },
    "solution": "CLEANS",
-   "annotationWithheld": {
-    "why": "'Broken lances (6)' is an anagram of LANCES with no definition word; nothing in the clue defines CLEANS",
-    "clue": "Broken lances"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Broken",
+       "at": 0,
+       "note": "something broken is no longer in its proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lances",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Knights' weapons lie shattered after a joust.",
+     "walkthrough": "No word defines the answer, a verb for what a housekeeper does; Times clues of the 1950s could be wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broken"
+    }
    }
   },
   {
@@ -252,7 +272,6 @@
      "definitionFit": "A partition hides what is behind it, while a cinema or television panel shows pictures."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true
     }
    }
@@ -292,7 +311,6 @@
      "definitionFit": "Longfellow's line names the worries and troubles that plague daytime, which the night's music drives away."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "infested"
     }
@@ -333,7 +351,6 @@
      "definitionFit": "Decorative leaves are pasted inside a book's covers, and the finish of all newspapers would kill the Press."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Press"
@@ -375,7 +392,6 @@
      "definitionFit": "Wordsworth likens the calm evening to a vowed religious sister, silent in worship."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -415,7 +431,6 @@
      "definitionFit": "The farewell word ends in the cricket term for runs scored off a ball that passes everyone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "stumper"
@@ -436,9 +451,9 @@
    },
    "solution": "CORYDON",
    "annotationWithheld": {
-    "why": "'Dry mixture in black surroundings (7)' has no definition word for CORYDON, and its wordplay needs an offensive slur for 'black' around the anagram of DRY",
+    "why": "The only parse of 'Dry, mixture in black surroundings' takes 'black' as an offensive racial slur, placed round the anagram of DRY; a hint would have to teach that slur to the solver",
     "clue": "Dry, mixture in black surroundings",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "CORYDON"
    }
   },
   {
@@ -476,7 +491,6 @@
      "definitionFit": "The Pinafore chorus calls for shouts of applause, three and then one more, for its captain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "hardy"
     }
@@ -495,10 +509,53 @@
     "enumeration": "9"
    },
    "solution": "FRAGRANCE",
-   "annotationWithheld": {
-    "why": "'It's on the Jumna in France—almost (9)' gives AGRA in FRANCE less an A but has no definition word for FRAGRANCE",
-    "clue": "It's on the Jumna in France almost .",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "France",
+       "at": 21
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 28,
+         "note": "almost means not quite all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "It's on the Jumna",
+         "at": 0,
+         "gives": "AGRA",
+         "note": "Agra, the city of the Taj Mahal, stands on the River Jumna in India"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place on an Indian river is very nearly on French soil.",
+     "walkthrough": "The Jumna, or Yamuna, is a river in India. 'Almost' comes last in the clue but trims the city. No word defines the answer, a sweet smell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "almost"
+    }
    }
   },
   {
@@ -530,7 +587,6 @@
      "definitionFit": "A household's employees are its personnel, and a wooden pole or rod carried for walking has the same name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "wooden"
@@ -582,7 +638,6 @@
      "definitionFit": "The idiom means to pay for something, though read word by word it describes kicking a parliamentary act."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "measure"
@@ -639,7 +694,6 @@
      "definitionFit": "The annual round-up and marking of Thames swans is a ceremony those birds undergo."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "meat"
     }
@@ -680,7 +734,6 @@
      "definitionFit": "Gray's Elegy opens with a field worker trudging home at dusk, so he is a figure in an elegy."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "elegiac"
     }
@@ -729,7 +782,6 @@
      "definitionFit": "In Shakespeare's The Tempest the exiled magician is the father of Miranda."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -775,7 +827,6 @@
      "definitionFit": "A painting of inanimate objects is named by words for a distilling apparatus and existence."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "spirits"
@@ -817,7 +868,6 @@
      "definitionFit": "A dealer in textiles, especially silks, gives silk to customers rather than taking it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "silk"
@@ -859,7 +909,6 @@
      "definitionFit": "Keats pictures Melancholy hanging her victims like prizes won in battle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -917,7 +966,6 @@
      "definitionFit": "James Tissot was a nineteenth-century French artist who worked in London."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Throw"
     }
@@ -958,7 +1006,6 @@
      "definitionFit": "A fast comic song with tongue-twisting words is the name for the Ruddigore trio built on 'matter'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "matter"
     }
@@ -999,7 +1046,6 @@
      "definitionFit": "Scott's novel names its hero, a young Scot at the court of James I, in its title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "fortunes"
@@ -1035,7 +1081,6 @@
      "definitionFit": "A balanced boulder that rocks when pushed has this name, as does a raspberry-blackberry hybrid fruit."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Rocking"
     }
@@ -1076,7 +1121,6 @@
      "definitionFit": "A call to fight or compete commonly comes before a scuffle."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "scrap"
     }
@@ -1124,7 +1168,6 @@
      "definitionFit": "Naomi is a woman of the Book of Ruth, Ruth's mother-in-law."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "turns"
     }
@@ -1165,7 +1208,6 @@
      "definitionFit": "An armour-bearer or squire, entitled to heraldic arms, bore a knight's chain armour."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Mail"
@@ -1207,7 +1249,6 @@
      "definitionFit": "A curved segment of a circle sounds the same as the name of Noah's vessel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Houseboat"
@@ -1270,7 +1311,6 @@
      "walkthrough": "Nothing in this old Times clue defines the answer, a North African capital. 'but' joins the two parts, and 'shake up' turns OIL into OLI."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "shake"
     }
@@ -1285,14 +1325,44 @@
    },
    "length": 6,
    "clue": {
-    "text": "Scots call to the. Muses.",
+    "text": "Scots call to the Muses",
     "enumeration": "6"
    },
    "solution": "CANINE",
-   "annotationWithheld": {
-    "why": "'Scots call to the Muses (6)' gives CA' and NINE but has no definition word for CANINE",
-    "clue": "Scots call to the. Muses.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 11,
+       "note": "to brings one part up against the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots call",
+       "at": 0,
+       "gives": "CA",
+       "note": "ca' is the Scots form of call, as in Burns's 'Ca' the yowes'"
+      },
+      {
+       "words": "the Muses",
+       "at": 14,
+       "gives": "NINE",
+       "note": "there were nine Muses, the Greek goddesses of the arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from Scotland appeal to the goddesses of the arts for inspiration.",
+     "walkthrough": "'Scots' is the language here, not the people. No word defines the answer, which means of dogs or names a pointed tooth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
    }
   },
   {
@@ -1314,10 +1384,33 @@
     ]
    },
    "solution": "FREEWILL",
-   "annotationWithheld": {
-    "why": "'Testament gratis (4,4)' gives FREE and WILL but has no definition word for FREEWILL",
-    "clue": "Testament gratis",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gratis",
+       "at": 10,
+       "gives": "FREE",
+       "note": "gratis means given without payment"
+      },
+      {
+       "words": "Testament",
+       "at": 0,
+       "gives": "WILL",
+       "note": "a testament is the document that disposes of a person's property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Bible is being given away for nothing.",
+     "walkthrough": "The testament is a legal document, not part of the Bible, and it comes second in the answer. No word defines the answer, the power to choose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Testament"
+    }
    }
   }
  ]

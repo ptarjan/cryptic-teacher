@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1097,10 +1098,53 @@
     "enumeration": "5"
    },
    "solution": "ACCRA",
-   "annotationWithheld": {
-    "why": "Little Bill has a car smash (5): AC + CAR rearranged gives ACCRA, but the printed clue has no defining word, and the wordplay-only form is refused for this puzzle",
-    "clue": "Little Bill has a car smash",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 12,
+       "note": "has shows one part owning the next, so the two stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, and 'little' asks for its short form, AC"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "smash",
+         "at": 22,
+         "note": "a smash breaks a thing up, so the letters are left in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a car",
+         "at": 16,
+         "gives": "CAR",
+         "note": "the vehicle itself, taken as its three letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young William has had a motoring accident.",
+     "walkthrough": "The capital letter makes 'Bill' look like a boy; he is an invoice. No word defines the answer, the capital of Ghana, as Times clues of the 1950s allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {

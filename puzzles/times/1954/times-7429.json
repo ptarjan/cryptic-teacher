@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -274,10 +275,33 @@
     "enumeration": "5"
    },
    "solution": "ELDON",
-   "annotationWithheld": {
-    "why": "'The Spanish nobleman (5)' gives EL + DON, but no separate word defines ELDON: 'nobleman' would have to give DON and define the earl at once.",
-    "clue": "The Spanish nobleman",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is the Spanish word for the"
+      },
+      {
+       "words": "nobleman",
+       "at": 12,
+       "gives": "DON",
+       "note": "a don is a Spanish nobleman or gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grandee of Spain is mentioned.",
+     "walkthrough": "'The Spanish' splits from 'nobleman': it asks for the Spanish word for 'the'. The clue is wordplay alone; the answer is the title of a long-serving Lord Chancellor of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spanish"
+    }
    }
   },
   {
@@ -721,13 +745,36 @@
    },
    "length": 5,
    "clue": {
-    "text": "t's a portion of \"caramel! chocolate",
+    "text": "It's a portion of caramel chocolate",
     "enumeration": "5"
    },
    "solution": "ELCHO",
-   "annotationWithheld": {
-    "why": "Scan reads 'It's a portion of caramel chocolate (5)': the hidden ELCHO is sound but no clue word defines ELCHO; 'It' cannot stand for it.",
-    "clue": "t's a portion of \"caramel! chocolate"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "It's a portion of",
+       "at": 0,
+       "note": "a portion is a piece cut from something larger, so a run of letters is taken from the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caramel chocolate",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is offered a piece of a toffee-flavoured sweet.",
+     "walkthrough": "The clue is wordplay alone, with nothing defining the answer: a Scottish title, borne by the lord who gave a rifle-shooting trophy its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -1044,9 +1091,46 @@
     "enumeration": "4"
    },
    "solution": "OSSA",
-   "annotationWithheld": {
-    "why": "Scan reads 'Return of the Manx donkey (4)': rev(ASS + O) gives OSSA, but no clue word defines the Greek mountain.",
-    "clue": "Return of the Manx donkey'"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the Manx",
+       "at": 10,
+       "gives": "O",
+       "note": "a Manx cat has no tail, so the animal has nothing, O, at its tail end"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Return of",
+         "at": 0,
+         "note": "a return is a journey back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "donkey",
+         "at": 19,
+         "gives": "ASS",
+         "note": "an ass is a donkey"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal from the Isle of Man comes home.",
+     "walkthrough": "Manx cats, from the Isle of Man, are known for having no tail. The clue is wordplay alone; the answer is the Greek mountain that giants piled on Pelion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Manx"
+    }
    }
   },
   {

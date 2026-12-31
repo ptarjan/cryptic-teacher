@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -57,7 +58,6 @@
      "definitionFit": "The grayling is a silvery freshwater fish of the salmon family, its name built from a colour and the moorland plant ling."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -97,7 +97,6 @@
      "definitionFit": "Pompous, lofty language in speech or writing, the sort a man fond of fine words might use."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -149,7 +148,6 @@
      "definitionFit": "Walking at an easy, leisurely pace, taking things in one's stride."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stride"
     }
@@ -190,7 +188,6 @@
      "definitionFit": "Macbeth claims he killed the guards out of faithfulness to Duncan, so the missing word means faithful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -230,7 +227,6 @@
      "definitionFit": "The idiom of risking everything, 'this or nothing', uses the word for the part of the body joining head and shoulders."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -270,7 +266,6 @@
      "definitionFit": "The missing word in the Dickens line is the woman on her wedding day, proud to wear a duchess's coronet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -324,10 +319,40 @@
     "enumeration": "7"
    },
    "solution": "DANGERS",
-   "annotationWithheld": {
-    "why": "Rage in pennies: D(ANGER)S is all wordplay; no word defines DANGERS",
-    "clue": "Rage in pennies",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in means inside, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pennies",
+       "at": 8,
+       "gives": "DS",
+       "note": "D is the abbreviation for an old British penny, so more than one are DS"
+      },
+      {
+       "words": "Rage",
+       "at": 0,
+       "gives": "ANGER",
+       "note": "anger is another word for rage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fury is being paid out in small change.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it means perils."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pennies"
+    }
    }
   },
   {
@@ -343,10 +368,58 @@
     "enumeration": "9"
    },
    "solution": "DEVOTEDLY",
-   "annotationWithheld": {
-    "why": "One can get almost deadly about the vote: DE(VOTE)DLY is all wordplay; no word defines DEVOTEDLY",
-    "clue": "One can get almost deadly about the vote",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "One can get",
+       "at": 0,
+       "note": "this tells the solver that the result can be obtained by following the instructions"
+      },
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 12,
+         "note": "almost means not quite all, so a letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deadly",
+         "at": 19
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "words": "the vote",
+       "at": 32,
+       "gives": "VOTE",
+       "note": "vote is taken straight from the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person may turn nearly murderous over the right to go to the polls.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it means with great loyalty. 'Almost' is loose, since the letter lost is not at an end of the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -384,7 +457,6 @@
      "definitionFit": "A common entrance is a shared doorway with no distinction of rank, and Common Entrance is the exam British children sit to enter private schools."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -419,7 +491,6 @@
      "definitionFit": "An abbey is a church building run by monks, and Edwin Austin Abbey was an American painter and illustrator."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -478,7 +549,6 @@
      "definitionFit": "A piece of music often ends on a crescendo, a steady build in volume to its climax."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "credit"
     }
@@ -497,10 +567,41 @@
     "enumeration": "6"
    },
    "solution": "DRILLS",
-   "annotationWithheld": {
-    "why": "Maladies follow the doctor: DR + ILLS is all wordplay; no word defines DRILLS",
-    "clue": "Maladies follow the doctor",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 9,
+       "note": "to follow is to come after, which sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the doctor",
+       "at": 16,
+       "gives": "DR",
+       "note": "Dr is the abbreviation for doctor"
+      },
+      {
+       "words": "Maladies",
+       "at": 0,
+       "gives": "ILLS",
+       "note": "ills are ailments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wherever the physician goes, sickness comes too.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it can mean military exercises or tools for boring holes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "follow"
+    }
    }
   },
   {
@@ -545,7 +646,6 @@
      "definitionFit": "The hornbeam is a hardwood tree of the birch family, common in British hedges."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -585,7 +685,6 @@
      "definitionFit": "Wordsworth's best-known poem describes the yellow spring flowers fluttering and dancing beside a lake."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -626,7 +725,6 @@
      "definitionFit": "To make laws, as a parliament does, is the sense of the word the complaint spells."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -668,7 +766,6 @@
      "definitionFit": "In the rhyme 'Monday's child is fair of face', the child born on the sixth day of the week works hard for a living."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -716,7 +813,6 @@
      "definitionFit": "The urson is the Canadian porcupine, a North American tree-climbing rodent with quills."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "run"
     }
@@ -757,7 +853,6 @@
      "definitionFit": "Le Gallienne's 1896 novel is about a search for a perfect wife, and a search is the missing word."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -775,10 +870,33 @@
     "enumeration": "7"
    },
    "solution": "ENDWISE",
-   "annotationWithheld": {
-    "why": "Finish sagaciously: END + WISE is all wordplay; no word defines ENDWISE",
-    "clue": "Finish sagaciously",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Finish",
+       "at": 0,
+       "gives": "END",
+       "note": "to end is to finish"
+      },
+      {
+       "words": "sagaciously",
+       "at": 7,
+       "gives": "WISE",
+       "note": "wise means sagacious, used loosely here as an adverb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brings matters to a prudent close.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it means with the narrow part foremost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Finish"
+    }
    }
   },
   {
@@ -794,10 +912,32 @@
     "enumeration": "9"
    },
    "solution": "FALERNIAN",
-   "annotationWithheld": {
-    "why": "Change near final: anagram of NEAR FINAL with no defining word for the Roman wine, and no preamble defines it",
-    "clue": "Change near final",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to give it a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "near final",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alteration is almost settled.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it is a celebrated wine of ancient Rome, praised by Horace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
    }
   },
   {
@@ -813,10 +953,43 @@
     "enumeration": "7"
    },
    "solution": "INDIANA",
-   "annotationWithheld": {
-    "why": "The huntress gets in first: IN + DIANA is all wordplay; no word defines INDIANA",
-    "clue": "The huntress gets in first",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 13,
+       "note": "getting something means acquiring it, so another piece is added on"
+      },
+      {
+       "text": "first",
+       "at": 21,
+       "note": "first means at the front, which sets the order of the parts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 18
+      },
+      {
+       "words": "The huntress",
+       "at": 0,
+       "gives": "DIANA",
+       "note": "Diana is the Roman goddess of hunting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sportswoman beats her rivals through the door.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it is an American state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -860,7 +1033,6 @@
      "definitionFit": "Poe's poem tells of a knight who rides all his life looking for the legendary golden city sought by Spanish explorers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -894,7 +1066,6 @@
      "definitionFit": "In snooker a raised cue rest with legs is called a spider, and a spider is the eight-legged spinner found in a web."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Rest"
     }
@@ -913,10 +1084,32 @@
     "enumeration": "5"
    },
    "solution": "PSALM",
-   "annotationWithheld": {
-    "why": "Untrimmed lamps: anagram of LAMPS with no word defining PSALM",
-    "clue": "Untrimmed lamps",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Untrimmed",
+       "at": 0,
+       "note": "something untrimmed is untidy and out of order, so the letters are disarranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lamps",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wicks of the oil lights have been neglected.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it is a sacred song. 'Untrimmed' cuts nothing off: an untrimmed lamp has a ragged wick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Untrimmed"
+    }
    }
   },
   {
@@ -954,7 +1147,6 @@
      "definitionFit": "In Stevenson's tale the evil alter ego of Dr Jekyll is the second half of a divided man."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -978,10 +1170,40 @@
     ]
    },
    "solution": "CHINACLAY",
-   "annotationWithheld": {
-    "why": "Cockney pal with a pipe: CHINA + CLAY is all wordplay; no word defines CHINA CLAY",
-    "clue": "Cockney pal with a pipe",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means accompanied by, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cockney pal",
+       "at": 0,
+       "gives": "CHINA",
+       "note": "china is London rhyming slang for a friend: china plate, mate"
+      },
+      {
+       "words": "a pipe",
+       "at": 17,
+       "gives": "CLAY",
+       "note": "a clay is an old-fashioned tobacco pipe made of baked earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An East End friend enjoys a smoke.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it is kaolin, the fine white material used for porcelain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pipe"
+    }
    }
   },
   {
@@ -1024,7 +1246,6 @@
      "definitionFit": "Done once more is the sense: something said again is repeated."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1072,7 +1293,6 @@
      "definitionFit": "A spread is a lavish meal laid out on a table, a banquet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -1090,10 +1310,37 @@
     "enumeration": "8"
    },
    "solution": "PERMEATE",
-   "annotationWithheld": {
-    "why": "Through me strife: PER + ME + ATE is all wordplay; no word defines PERMEATE",
-    "clue": "Through me strife",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Through",
+       "at": 0,
+       "gives": "PER",
+       "note": "per is Latin for through"
+      },
+      {
+       "words": "me",
+       "at": 8
+      },
+      {
+       "words": "strife",
+       "at": 11,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and ruin, whom Shakespeare links with strife"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone confesses to being the cause of conflict.",
+     "walkthrough": "No word defines the answer, as The Times then allowed: it means to spread into every part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Through"
+    }
    }
   }
  ]

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -666,10 +667,43 @@
     "enumeration": "10"
    },
    "solution": "SABRETACHE",
-   "annotationWithheld": {
-    "why": "Breast disturbed by pain (10): the wordplay gives SABRET (an anagram of BREAST) + ACHE, but the clue as printed has no word defining a sabretache, so no definition can be marked",
-    "clue": "Breast disturbed by pain",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbed by",
+         "at": 7,
+         "note": "disturbed means thrown out of its usual order, so the letters it touches are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Breast",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "pain",
+       "at": 20,
+       "gives": "ACHE",
+       "note": "an ache is a dull, lasting pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suffers from a painful chest.",
+     "walkthrough": "The clue is wordplay alone, as Times clues of the 1950s often were. The answer is the flat leather satchel that hung from a cavalry officer's sword belt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
    }
   },
   {
@@ -936,10 +970,39 @@
     "enumeration": "6"
    },
    "solution": "VASSAL",
-   "annotationWithheld": {
-    "why": "Steamship in a S. African river (6): the wordplay gives SS inside VAAL for VASSAL, but the clue as printed has no word defining a vassal, so no definition can be marked",
-    "clue": "Steamship in a S. African river",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a S. African river",
+       "at": 13,
+       "gives": "VAAL",
+       "note": "the Vaal is a large river of South Africa, a tributary of the Orange"
+      },
+      {
+       "words": "Steamship",
+       "at": 0,
+       "gives": "SS",
+       "note": "SS is the abbreviation for steamship, as in SS Great Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel under steam makes its way along an African waterway.",
+     "walkthrough": "The clue is wordplay alone, with nothing defining the answer: a feudal tenant who held land from a lord."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

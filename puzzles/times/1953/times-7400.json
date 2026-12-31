@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -423,10 +424,50 @@
     "enumeration": "5"
    },
    "solution": "ABUTS",
-   "annotationWithheld": {
-    "why": "Turn over the tub as embraced: the wordplay (TUB reversed inside AS) uses every word but 'the', leaving no clue word to define ABUTS",
-    "clue": "Turn over the tub as embraced",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced",
+       "at": 21,
+       "note": "embraced means held in someone's arms, so one piece is enclosed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as",
+       "at": 18
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn over",
+         "at": 0,
+         "note": "to turn something over is to put it the other way round, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the tub",
+         "at": 10,
+         "gives": "TUB",
+         "note": "tub is the clue's own word, taken without its article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to upend a barrel while hugging it.",
+     "walkthrough": "The clue is wordplay alone, with nothing defining the answer: is right next to, or shares a boundary with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraced"
+    }
    }
   },
   {
@@ -561,10 +602,52 @@
     "enumeration": "6"
    },
    "solution": "GRILLE",
-   "annotationWithheld": {
-    "why": "The girl is confused with the French: GIRL anagrammed plus LE uses every word but 'The', leaving no clue word to define GRILLE",
-    "clue": "The girl is confused with the French",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with adds one piece alongside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 9,
+         "note": "confused means mixed up, so the letters it touches are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The girl",
+         "at": 0,
+         "gives": "GIRL",
+         "note": "girl is the clue's own word, taken without its article"
+        }
+       ]
+      },
+      {
+       "words": "the French",
+       "at": 26,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman cannot tell what the people of Paris are saying.",
+     "walkthrough": "'The French' looks like a nation, but it asks for the French word for 'the'. The clue is wordplay alone; the answer is a lattice or metal screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {

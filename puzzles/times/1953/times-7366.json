@@ -47,10 +47,18 @@
    "24-across": "ETHER",
    "25-across": "ALBATROSS",
    "26-across": "PEASEPUDDING"
+  },
+  "looked": {
+   "18-down": {
+    "answer": "HAYRAKE",
+    "sure": 93,
+    "flag": false
+   }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -106,7 +114,6 @@
      "definitionFit": "Shakespeare's comedy title describes jolly wives, and the soap brand shares the town's name, so the play title fits the playful description."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Soapy"
@@ -126,10 +133,32 @@
     "enumeration": "5"
    },
    "solution": "ELLEN",
-   "annotationWithheld": {
-    "why": "In Sellenger's Round (5): the hidden ELLEN is plain, but no clue word defines the name; the clue is wordplay only",
-    "clue": "In Sellenger's Round",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters wanted lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sellenger's Round",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is taking part in an old English country dance.",
+     "walkthrough": "Sellenger's Round is an old country dance and its tune. No word defines the answer, a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Round"
+    }
    }
   },
   {
@@ -168,7 +197,6 @@
      "definitionFit": "Declines or says no to is the everyday sense; the split reading describes a blown fuse repeating."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun"
     }
@@ -216,7 +244,6 @@
      "definitionFit": "To stake money on an outcome is to bet it, the same as laying a bet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "staked"
     }
@@ -258,7 +285,6 @@
      "definitionFit": "Fetches (or fitches) is an old name for the climbing pea-family plants, and the dialect V makes the standard name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Fetches"
@@ -278,10 +304,51 @@
     "enumeration": "7"
    },
    "solution": "SAMARIA",
-   "annotationWithheld": {
-    "why": "Turn as to 10 (7): SA + MARIA is plain, but no clue word defines the region; the clue is wordplay only",
-    "clue": "Turn as to 10",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "to brings one part up against the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Turn",
+         "at": 0,
+         "note": "to turn something is to face it the other way, so letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "as",
+         "at": 5,
+         "gives": "AS"
+        }
+       ]
+      },
+      {
+       "words": "10",
+       "at": 11,
+       "gives": "MARIA",
+       "note": "the number sends you to the answer at 10 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to rotate as far as the number ten.",
+     "walkthrough": "The figure is a cross-reference, not a quantity. No word defines the answer, the biblical region known for its good traveller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {
@@ -320,7 +387,6 @@
      "definitionFit": "A seasoned minced filling used to stuff birds and joints is known by this name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "stuffing"
@@ -363,7 +429,6 @@
      "definitionFit": "American pit vipers whose tail segments rattle when shaken make exactly the clatter described."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -404,7 +469,6 @@
      "definitionFit": "The Spanish spectacle of a matador facing a bull in an arena is the contest meant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Stockbrokers"
@@ -453,7 +517,6 @@
      "definitionFit": "The closely mown lawn where the game of bowls is played is the place described."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bias"
@@ -495,7 +558,6 @@
      "definitionFit": "Olivia's waiting-gentlewoman in Twelfth Night is the character Sir Andrew addresses with that mistaken title."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -526,10 +588,56 @@
     "enumeration": "7"
    },
    "solution": "HARVEST",
-   "annotationWithheld": {
-    "why": "Harold when young wears a waistcoat (7): HAR(old) + VEST is plain, but no clue word defines the answer; the clue is wordplay only",
-    "clue": "Harold when young wears a waistcoat",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "wears",
+       "at": 18,
+       "note": "wears puts one part on another, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when young",
+         "at": 7,
+         "note": "someone young is not yet old, so those three letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Harold",
+         "at": 0,
+         "gives": "HAROLD",
+         "note": "the name is used just as it is printed"
+        },
+        {
+         "gives": "OLD"
+        }
+       ]
+      },
+      {
+       "words": "a waistcoat",
+       "at": 24,
+       "gives": "VEST",
+       "note": "vest is the tailor's and American word for a waistcoat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "As a boy, Harold dresses rather formally.",
+     "walkthrough": "The pun is that a young Harold cannot yet be 'old'. No word defines the answer, the gathering of crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "young"
+    }
    }
   },
   {
@@ -545,10 +653,32 @@
     "enumeration": "7"
    },
    "solution": "IMPOSED",
-   "annotationWithheld": {
-    "why": "I'm ready to be painted (7): I'M + POSED is plain, but no clue word defines the answer; the clue is wordplay only",
-    "clue": "I'm ready to be painted",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "ready to be painted",
+       "at": 4,
+       "gives": "POSED",
+       "note": "an artist's sitter who is posed is all set for the portrait"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sitter tells the artist that the portrait can begin.",
+     "walkthrough": "To be 'painted' is to have a portrait done, not to receive a coat of paint. No word defines the answer, which means forced on someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painted"
+    }
    }
   },
   {
@@ -593,7 +723,6 @@
      "definitionFit": "The parliamentary officer who keeps members voting with their faction is the politician meant."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Crack"
@@ -635,7 +764,6 @@
      "definitionFit": "The adjective meaning from Siam names both conjoined twins and the cream cat breed with dark points."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -653,10 +781,51 @@
     "enumeration": "7"
    },
    "solution": "GARFISH",
-   "annotationWithheld": {
-    "why": "Rag about and angle (7): rev(RAG) + FISH is plain, but no clue word defines the fish; the clue is wordplay only",
-    "clue": "Rag about and angle",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 10,
+       "note": "and adds one part to the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 4,
+         "note": "to turn about is to face the other way, so letters run from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rag",
+         "at": 0,
+         "gives": "RAG"
+        }
+       ]
+      },
+      {
+       "words": "angle",
+       "at": 14,
+       "gives": "FISH",
+       "note": "to angle is to try to catch something with a rod and line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to fool around and go after a catch.",
+     "walkthrough": "'Angle' is a verb here, nothing to do with geometry. No word defines the answer, a long slender sea creature with a beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
    }
   },
   {
@@ -694,7 +863,6 @@
      "definitionFit": "The Adriatic land where Viola is shipwrecked completes Sir Toby's line in Twelfth Night."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     }
    }
@@ -712,10 +880,33 @@
     "enumeration": "7"
    },
    "solution": "HAYRAKE",
-   "annotationWithheld": {
-    "why": "Libertine in clover? (7): HAY + RAKE fits the grid, but no clue word defines the implement and 'in' does not make RAKE go inside HAY",
-    "clue": "Libertine in clover?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Libertine in clover?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Libertine in clover?",
+       "at": 0,
+       "note": "a libertine is a dissolute man, but another word for him is also a farm tool, and clover is a crop cut and dried for fodder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dissolute man is living in luxury.",
+     "walkthrough": "To be 'in clover' is to live in ease and comfort; here the clover is a real crop in a field, and the libertine is a tool at work in it.",
+     "definitionFit": "A rake is a libertine, and this farm implement gathers up mown grass or clover."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Libertine"
+    }
    }
   },
   {
@@ -777,7 +968,6 @@
      "definitionFit": "The suburb of Bristol famous for its suspension bridge over the Avon Gorge is a district in that city."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bluff"
     }
@@ -819,7 +1009,6 @@
      "definitionFit": "The North American reindeer is a large deer, a beast in the old sense of animal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "rib"
@@ -897,7 +1086,6 @@
      "definitionFit": "A share paid to an author per copy sold carries the same name as the rank of a monarch."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "sovereign"
@@ -947,7 +1135,6 @@
      "definitionFit": "To search a place roughly, leaving it in disorder, is to turn it upside down."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "flow"
     }
@@ -989,7 +1176,6 @@
      "definitionFit": "The nut that grows on an oak tree is its fruit, borne by a tree."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "trouble"
@@ -1009,9 +1195,32 @@
     "enumeration": "5"
    },
    "solution": "ETHER",
-   "annotationWithheld": {
-    "why": "It's wrong there (5): ETHER is an anagram of THERE ('wrong'), but no clue word defines it; 'It' cannot stand for the answer",
-    "clue": "It's wrong there"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It's wrong",
+       "at": 0,
+       "note": "if something is wrong it is not in its proper order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points to the place where a mistake lies.",
+     "walkthrough": "No word defines the answer, once a common anaesthetic; Times clues of the 1950s could be wordplay alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    }
    }
   },
   {
@@ -1049,7 +1258,6 @@
      "definitionFit": "The great ocean bird the Ancient Mariner shot was hung about his neck as a penance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "neckwear"
     }
@@ -1097,7 +1305,6 @@
      "definitionFit": "A savoury purée of boiled split peas, often served with ham, is a British dish that is not dessert."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "sweet"

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -385,10 +386,36 @@
     "enumeration": "3"
    },
    "solution": "SOL",
-   "annotationWithheld": {
-    "why": "'Discarded solace' (3): wordplay only, SOLACE less ACE (dis-carded); no clue word defines SOL, and the schema requires a definition",
-    "clue": "Discarded solace",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Discarded",
+       "at": 0,
+       "note": "read as dis-carded, it says that a playing card has been taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "solace",
+       "at": 10
+      },
+      {
+       "gives": "ACE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has turned away all comfort.",
+     "walkthrough": "No word defines the answer, the Roman sun god. The pun is in 'Discarded': the word loses a card, not its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Discarded"
+    }
    }
   },
   {
@@ -494,10 +521,40 @@
     "enumeration": "6"
    },
    "solution": "CODDLE",
-   "annotationWithheld": {
-    "why": "'Theologian in the grip of an old king' (6): wordplay only, DD inside COLE; no clue word defines CODDLE, and the schema requires a definition",
-    "clue": "Theologian in the grip of an old king",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the grip of",
+       "at": 11,
+       "note": "something in the grip of another is held by it, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an old king",
+       "at": 26,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry old soul of the nursery rhyme"
+      },
+      {
+       "words": "Theologian",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, a degree held by theologians"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman is held in the power of an elderly monarch.",
+     "walkthrough": "No word defines the answer, a verb meaning to pamper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -1223,14 +1280,41 @@
    },
    "length": 7,
    "clue": {
-    "text": "Tho wreck of his ark I disclose",
+    "text": "The wreck of his ark I disclose",
     "enumeration": "7"
    },
    "solution": "SHIKARI",
-   "annotationWithheld": {
-    "why": "'The wreck of his ark I disclose' (7): anagram of HISARKI with no word defining SHIKARI (hunter); 'disclose' only tells the solver to reveal it",
-    "clue": "Tho wreck of his ark I disclose",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The wreck of",
+       "at": 0,
+       "note": "a wreck is something smashed up, so the letters it applies to are broken and rearranged"
+      },
+      {
+       "text": "disclose",
+       "at": 23,
+       "note": "to disclose is to reveal, so the new arrangement of letters is what shows the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his ark I",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody reveals where the remains of Noah's boat lie.",
+     "walkthrough": "No word defines the answer, a big-game hunter in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ark"
+    }
    }
   },
   {

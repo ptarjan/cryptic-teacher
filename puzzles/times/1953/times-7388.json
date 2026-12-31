@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -34,10 +35,44 @@
     "enumeration": "8"
    },
    "solution": "BRADSHAW",
-   "annotationWithheld": {
-    "why": "'The cricketing man is Shaw': BRADMAN with MAN changed to SHAW gives the letters, but no clue word defines the railway guide",
-    "clue": "The cricketing man is Shaw",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 19,
+       "note": "is says that one thing equals another, so one part is exchanged for its equal"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The cricketing man",
+       "at": 0,
+       "gives": "BRADMAN",
+       "note": "Sir Donald Bradman was the great Australian batsman"
+      },
+      {
+       "gives": "MAN"
+      },
+      {
+       "words": "Shaw",
+       "at": 22,
+       "gives": "SHAW",
+       "note": "the name is used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The fellow who plays cricket is called Shaw.",
+     "walkthrough": "In the batsman's surname, the closing 'man' is replaced by Shaw. No word defines the answer, the famous old British railway timetable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -794,10 +829,54 @@
     "enumeration": "9"
    },
    "solution": "PRIMITIVE",
-   "annotationWithheld": {
-    "why": "'I've finished having got precise before it': PRIM + IT + I'VE builds the letters, but no word is left to define PRIMITIVE",
-    "clue": "I've finished having got precise before it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having got",
+       "at": 14,
+       "note": "having got shows one part already in hand, so it is joined to what follows"
+      },
+      {
+       "text": "before",
+       "at": 33,
+       "note": "before gives the order, one part standing ahead of another"
+      },
+      {
+       "text": "finished",
+       "at": 5,
+       "note": "finished marks the part that comes at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "precise",
+       "at": 25,
+       "gives": "PRIM",
+       "note": "someone prim is stiffly precise in manner"
+      },
+      {
+       "words": "it",
+       "at": 40,
+       "gives": "IT"
+      },
+      {
+       "words": "I've",
+       "at": 0,
+       "gives": "IVE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone reports completing a job, having made things exact beforehand.",
+     "walkthrough": "'I've finished' sounds like a report of work done, but it says where 'I've' goes. No word defines the answer, an adjective meaning crude or early."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finished"
+    }
    }
   },
   {

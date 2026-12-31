@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -985,10 +986,50 @@
     "enumeration": "7"
    },
    "solution": "TORONTO",
-   "annotationWithheld": {
-    "why": "Negative turn up in toto (7): NOR reversed inside TOTO gives TORONTO, but no clue word defines the city; every word is spent on the wordplay",
-    "clue": "Negative turn up in toto",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "toto",
+       "at": 20
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn up",
+         "at": 9,
+         "note": "in a down clue, turning up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Negative",
+         "at": 0,
+         "gives": "NOR",
+         "note": "nor is a negative word, as in 'neither ... nor'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Every one of the photographic negatives comes to light.",
+     "walkthrough": "The clue prints no definition. 'In toto' is a Latin phrase for 'entirely'; split it, and 'toto' is a word to be opened up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toto"
+    }
    }
   },
   {

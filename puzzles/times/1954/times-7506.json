@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -431,10 +432,61 @@
     "enumeration": "6"
    },
    "solution": "BEDAUB",
-   "annotationWithheld": {
-    "why": "Where to sleep at Auburn when the vessel has gone: BED + AUBURN less URN gives the letters, but no clue word defines the answer (to smear), so there is no definition to annotate",
-    "clue": "Where to sleep at Auburn when the vessel has gone",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 15,
+       "note": "at places one part right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where to sleep",
+       "at": 0,
+       "gives": "BED",
+       "note": "a bed is a place to sleep"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "when",
+         "at": 25,
+         "note": "when sets the condition under which the longer word is to be read"
+        },
+        {
+         "text": "has gone",
+         "at": 41,
+         "note": "has gone says that something departs, so its letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Auburn",
+         "at": 18
+        },
+        {
+         "words": "the vessel",
+         "at": 30,
+         "gives": "URN",
+         "note": "an urn is a vase-like vessel"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller needs a bed in Auburn once the ship has sailed.",
+     "walkthrough": "The 'vessel' is a container, not a ship. The clue gives no definition; the word it builds means to smear thickly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -490,10 +542,38 @@
     "enumeration": "5"
    },
    "solution": "TORTS",
-   "annotationWithheld": {
-    "why": "Tortoises lacking their river: TORTOISES less the river OISE gives the letters, but no clue word defines the answer (civil wrongs), so there is no definition to annotate",
-    "clue": "Tortoises lacking their river.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 10,
+       "note": "lacking means being without, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tortoises",
+       "at": 0
+      },
+      {
+       "words": "their river",
+       "at": 18,
+       "gives": "OISE",
+       "note": "the Oise is a river in northern France, a tributary of the Seine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some slow-moving reptiles have been deprived of the river they live beside.",
+     "walkthrough": "'Their river' is one whose name runs through the creatures' own. The clue gives no definition; the word it builds is a legal term for civil wrongs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    }
    }
   },
   {

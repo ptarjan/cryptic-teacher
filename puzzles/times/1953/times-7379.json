@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -192,10 +193,40 @@
     "enumeration": "5"
    },
    "solution": "AVENS",
-   "annotationWithheld": {
-    "why": "'Hail to opposing points': AVE + N S gives the answer, but every clue word is wordplay and no word defines the flower, with no preamble to define it.",
-    "clue": "Hail to opposing points",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 5,
+       "note": "to brings one part up against the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "AVE",
+       "note": "ave is the Latin greeting, as in 'Ave Maria'"
+      },
+      {
+       "words": "opposing points",
+       "at": 8,
+       "gives": "NS",
+       "note": "north and south, N and S, are opposite points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greeting is offered to rival arguments.",
+     "walkthrough": "The 'points' are on a compass, not in a debate. No word defines the answer, a plant of the rose family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -393,14 +424,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Tunes about Eve in _ the raw",
+    "text": "Tunes about Eve in the raw",
     "enumeration": "8"
    },
    "solution": "TRIBUNES",
-   "annotationWithheld": {
-    "why": "'Tunes about Eve in the raw': RIB (Eve in the raw) inside TUNES gives the answer, but every clue word is wordplay and no word defines the Roman officials.",
-    "clue": "Tunes about Eve in _ the raw",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tunes",
+       "at": 0
+      },
+      {
+       "words": "Eve in the raw",
+       "at": 12,
+       "gives": "RIB",
+       "note": "in Genesis, Eve was made from Adam's rib, so that was her raw material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There are songs about the first woman with nothing on.",
+     "walkthrough": "'In the raw' suggests nakedness, but it means Eve as raw material, before she was made. No word defines the answer, officials of ancient Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "raw"
+    }
    }
   },
   {
@@ -1129,10 +1189,65 @@
     "enumeration": "7"
    },
    "solution": "MORISCO",
-   "annotationWithheld": {
-    "why": "'The lake's rough, the knight falls in backwards': SIR reversed inside COMO rearranged gives the answer, but every clue word is wordplay and no word defines a Morisco.",
-    "clue": "The lake's rough, the knight falls in backwards.",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "falls in",
+       "at": 29,
+       "note": "falls in says that one part lands inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 11,
+         "note": "rough water is disturbed, so the letters are tossed into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The lake's",
+         "at": 0,
+         "gives": "COMO",
+         "note": "Como is a well-known lake in northern Italy"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 38,
+         "note": "backwards means the letters are read from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the knight",
+         "at": 18,
+         "gives": "SIR",
+         "note": "a knight is addressed as Sir"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In choppy water, a man in armour topples over into a lake.",
+     "walkthrough": "The lake is never named, so it has to be guessed before its letters can be disturbed. No word defines the answer, a Moor of Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rough"
+    }
    }
   },
   {

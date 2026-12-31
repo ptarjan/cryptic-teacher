@@ -60,7 +60,8 @@
   ]
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -616,10 +617,45 @@
     "enumeration": "4"
    },
    "solution": "KIEV",
-   "annotationWithheld": {
-    "why": "'Bolshevik terminus altered': the last four letters of Bolshevik rearranged give the letters, but no clue word defines the city, so the clue has wordplay only",
-    "clue": "Bolshevik terminus altered",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "altered",
+       "at": 19,
+       "note": "altered means changed, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "terminus",
+         "at": 10,
+         "note": "a terminus is the end of a line, so the closing letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bolshevik",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway station in revolutionary Russia has been rebuilt.",
+     "walkthrough": "The 'terminus' is the end of a word, not of a railway, and it is four letters long; the result is a city that was in the Soviet Union."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "terminus"
+    }
    }
   },
   {
@@ -1004,10 +1040,38 @@
     "enumeration": "6"
    },
    "solution": "ASTERN",
-   "annotationWithheld": {
-    "why": "'Master not a witty saying. less': MASTER NOT less MOT gives the letters, but no clue word defines behind-the-ship, so the clue has wordplay only",
-    "clue": "Master not a witty saying. less",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "less",
+       "at": 27,
+       "note": "less means minus, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Master not",
+       "at": 0
+      },
+      {
+       "words": "a witty saying",
+       "at": 11,
+       "gives": "MOT",
+       "note": "a mot, short for bon mot, is a witty remark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolmaster is said to lack a clever remark.",
+     "walkthrough": "The full stop before 'less' separates nothing: the last word applies to all that comes before it. The letters removed do not stand together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {
@@ -1112,10 +1176,32 @@
     "enumeration": "5"
    },
    "solution": "IRONS",
-   "annotationWithheld": {
-    "why": "'In a fir on Snowdon': the letters are hidden in 'fir on Snowdon', but no clue word defines them, so the clue has wordplay only",
-    "clue": "In a fir on Snowdon",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that the letters are to be found inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fir on Snowdon",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is up a tree on the highest mountain in Wales.",
+     "walkthrough": "The clue is a bare statement of where to look, and no part of it defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -1206,10 +1292,47 @@
     "enumeration": "7"
    },
    "solution": "RHIZOME",
-   "annotationWithheld": {
-    "why": "'Hi! an alphabetical ultimate in Rome': HI and Z inside ROME give the letters, but no clue word defines the root-stem, so the clue has wordplay only",
-    "clue": "Hi! an alphabetical ultimate in Rome",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in says that one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rome",
+       "at": 32
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Hi",
+         "at": 0
+        },
+        {
+         "words": "an alphabetical ultimate",
+         "at": 4,
+         "gives": "Z",
+         "note": "Z is the last letter of the alphabet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist in Italy calls out a greeting.",
+     "walkthrough": "'Hi!' and the city are used exactly as they are written; no part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ultimate"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -253,9 +254,44 @@
     "enumeration": "7"
    },
    "solution": "NOKOMIS",
-   "annotationWithheld": {
-    "why": "Clue as held, 'No knock-out and a near-miss', builds NO + KO + MIS(S) but has no word defining NOKOMIS (Hiawatha's grandmother); the definition seems lost or the theme unstated.",
-    "clue": "No knock-out and a near-miss"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and",
+       "at": 13,
+       "note": "and joins one more piece on to what has been built so far"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No",
+       "at": 0
+      },
+      {
+       "words": "knock-out",
+       "at": 3,
+       "gives": "KO",
+       "note": "KO is the boxing abbreviation for a knock-out"
+      },
+      {
+       "words": "a near-miss",
+       "at": 17,
+       "gives": "MIS",
+       "note": "the word 'miss' falls just short of being complete, losing its last letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer neither floors the opponent nor comes close with a punch.",
+     "walkthrough": "The clue prints no definition. The answer is Hiawatha's grandmother in Longfellow's poem 'The Song of Hiawatha'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "near-miss"
+    }
    }
   },
   {
@@ -737,9 +773,39 @@
     "enumeration": "7"
    },
    "solution": "SWALLOW",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Wall embraced by a pig', gives WALL inside SOW for SWALLOW but has no word defining the answer; the definition seems to be missing.",
-    "clue": "Wall embraced by a pig"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 5,
+       "note": "something embraced has arms wrapped round it, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pig",
+       "at": 17,
+       "gives": "SOW",
+       "note": "a sow is a female pig"
+      },
+      {
+       "words": "Wall",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pig throws its arms affectionately round some brickwork.",
+     "walkthrough": "The clue prints no definition, so the wordplay alone must give the word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "embraced"
+    }
    }
   },
   {
@@ -751,15 +817,35 @@
    },
    "length": 4,
    "clue": {
-    "text": "\" Take a large hoe and a 32 shovel ——\" (Kipling)",
+    "text": "\"Take a large hoe and a shovel ——\" (Kipling)",
     "enumeration": "4"
    },
    "solution": "ALSO",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\" Take a large hoe and a 32 shovel ——\" (Kipling)",
-    "answer": "ALSO",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Take a large hoe and a shovel ——\" (Kipling)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Take a large hoe and a shovel ——\" (Kipling)",
+       "at": 0,
+       "note": "a line of verse with its last word left out; supply the missing word from the poem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Kipling recommends some gardening tools for a job of digging.",
+     "walkthrough": "The line is from the verses that follow 'How the Camel Got His Hump' in the Just So Stories, where digging is the cure for idleness.",
+     "definitionFit": "The missing word means 'as well', adding the shovel to the hoe in Kipling's line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -862,10 +948,33 @@
     "enumeration": "7"
    },
    "solution": "SOONEST",
-   "annotationWithheld": {
-    "why": "Clue as held, 'It changes to noses', says the answer is an anagram of TO NOSES but no word defines SOONEST.",
-    "clue": "It changes to noses",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It changes",
+       "at": 0,
+       "note": "something that changes takes a new form, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to noses",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something turns, rather alarmingly, into a set of noses.",
+     "walkthrough": "The clue prints no definition. 'To' looks like part of 'changes to', but it belongs with the letters being changed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -881,10 +990,45 @@
     "enumeration": "6"
    },
    "solution": "BUSKIN",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The converse of relative vehicle', swaps KIN BUS round to BUS KIN, a word-order swap the grammar cannot express, and no word defines BUSKIN.",
-    "clue": "The converse of relative vehicle",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "The converse of",
+       "at": 0,
+       "note": "a converse swaps the two terms of a statement, so the second part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "relative",
+         "at": 16,
+         "gives": "KIN",
+         "note": "kin means a relative or relatives"
+        },
+        {
+         "words": "vehicle",
+         "at": 25,
+         "gives": "BUS",
+         "note": "a bus is a vehicle for many passengers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone discusses the logical opposite of a vehicle that is only relative.",
+     "walkthrough": "The clue prints no definition. The answer is the high boot worn by actors in ancient Greek tragedy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
    }
   },
   {
@@ -1167,9 +1311,49 @@
     "enumeration": "7"
    },
    "solution": "TURBINE",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Broken rib in tune', gives RIB rearranged inside TUNE for TURBINE but has no word defining the answer.",
-    "clue": "Broken rib in tune"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tune",
+       "at": 14
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is no longer in its proper order, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rib",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fractured bone still manages to sound the right note.",
+     "walkthrough": "The clue prints no definition. 'In tune' reads as one musical phrase; split it, and 'tune' is a word to be opened up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tune"
+    }
    }
   },
   {
@@ -1185,10 +1369,38 @@
     "enumeration": "3"
    },
    "solution": "ROB",
-   "annotationWithheld": {
-    "why": "Clue as held, 'The bird fails to get in', gives ROBIN less IN for ROB but no word defines the answer.",
-    "clue": "The bird fails to get in",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "fails to get",
+       "at": 9,
+       "note": "failing to get something means going without it, so letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The bird",
+       "at": 0,
+       "gives": "ROBIN",
+       "note": "the robin is a familiar red-breasted bird"
+      },
+      {
+       "words": "in",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird tries to enter somewhere and is kept outside.",
+     "walkthrough": "The clue prints no definition. 'Get in' reads as 'enter', but 'in' is really the pair of letters the bird goes without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {

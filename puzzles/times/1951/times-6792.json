@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1140,10 +1141,38 @@
     "enumeration": "5"
    },
    "solution": "EVENT",
-   "annotationWithheld": {
-    "why": "'Sweet age seen off' (5) reads as SEVENTEEN with SEEN removed, giving EVENT, but no word in the clue defines EVENT",
-    "clue": "Sweet age seen off",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 15,
+       "note": "off says that some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sweet age",
+       "at": 0,
+       "gives": "SEVENTEEN",
+       "note": "sweet seventeen is a set phrase for a girl's age, like sweet sixteen"
+      },
+      {
+       "words": "seen",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charming time of life is waved goodbye.",
+     "walkthrough": "'Seen off' looks like one phrase, driven away; split it, and one word supplies letters while the other removes them, not all from the same place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seen"
+    }
    }
   },
   {

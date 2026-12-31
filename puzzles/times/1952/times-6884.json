@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -71,10 +72,38 @@
     "enumeration": "7"
    },
    "solution": "SPHERES",
-   "annotationWithheld": {
-    "why": "Clue as held 'Starting price, here's the rest (7)': SP + HERE'S builds the letters, but no clue word defines the answer; 'the rest' does no definable job.",
-    "clue": "Starting price, here's the rest",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the rest",
+       "at": 23,
+       "note": "the rest says that what is pointed at supplies all the remaining letters, joined on to the first piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Starting price",
+       "at": 0,
+       "gives": "SP",
+       "note": "SP is the betting abbreviation for starting price, the final odds when a race begins"
+      },
+      {
+       "words": "here's",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker gives the opening odds and then the remaining details.",
+     "walkthrough": "The clue is a plain instruction: one piece, and then the remainder written out in full. No part of it defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   },
   {
@@ -323,10 +352,32 @@
     "enumeration": "7"
    },
    "solution": "SATIRES",
-   "annotationWithheld": {
-    "why": "Clue as held 'South Africa grows weary (7)': SA + TIRES builds the letters, but no clue word defines the answer.",
-    "clue": "South Africa grows weary",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South Africa",
+       "at": 0,
+       "gives": "SA"
+      },
+      {
+       "words": "grows weary",
+       "at": 13,
+       "gives": "TIRES",
+       "note": "someone who grows weary tires"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A whole country is becoming exhausted.",
+     "walkthrough": "It reads like a news headline, but the country and its weariness are simply set side by side; no part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weary"
+    }
    }
   },
   {
@@ -806,10 +857,32 @@
     ]
    },
    "solution": "CAPAPIE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Put the pastry over the fruit (3,1,3)': CAP + A + PIE builds the letters, but no clue word defines the answer (head to foot).",
-    "clue": "Put the pastry over the fruit",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put the pastry over the fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put the pastry over the fruit",
+       "at": 0,
+       "note": "a cook's instruction for finishing a dish, which three short everyday words can also give"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook is told how to finish a dessert.",
+     "walkthrough": "The clue takes an old phrase, meaning from head to foot, as though its three words were plain English kitchen instructions.",
+     "definitionFit": "Read as an English order, the phrase tells a cook to top a dish with its crust; its real sense is from head to foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -899,11 +972,31 @@
     "enumeration": "7"
    },
    "solution": "DEWDROP",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\" The daisy, protects the lingering —— from the sun \" (Wordsworth)",
-    "answer": "DEWDROP",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The daisy, protects the lingering —— from the sun \" (Wordsworth)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The daisy, protects the lingering —— from the sun \" (Wordsworth)",
+       "at": 2,
+       "note": "a quotation with one word missing: something small and wet that the sun would dry up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small flower shades something from the heat in a line of poetry.",
+     "walkthrough": "The line is from a Wordsworth poem in which the daisy's shadow does the protecting.",
+     "definitionFit": "The missing word is a bead of morning moisture, which lingers in the flower's shade until sunshine dries it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

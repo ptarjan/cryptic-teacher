@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -465,10 +466,40 @@
     "enumeration": "5"
    },
    "solution": "OTAGO",
-   "annotationWithheld": {
-    "why": "'A saying among ciphers' gives TAG (a saying) inside OO (ciphers) for OTAGO, the New Zealand province, but the clue has no defining word and wordplayOnly is refused for this series",
-    "clue": "A saying among ciphers",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 9,
+       "note": "among means in the midst of, so one piece has the others on both sides of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ciphers",
+       "at": 15,
+       "gives": "OO",
+       "note": "a cipher is a nought, and each nought looks like the letter O"
+      },
+      {
+       "words": "A saying",
+       "at": 0,
+       "gives": "TAG",
+       "note": "a tag is a familiar saying or quotation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-known phrase turns up in the middle of some coded messages.",
+     "walkthrough": "No word defines the answer, a region in the south of New Zealand. 'Ciphers' suggests secret codes, but an older meaning is wanted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ciphers"
+    }
    }
   },
   {

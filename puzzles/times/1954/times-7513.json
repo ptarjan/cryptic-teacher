@@ -55,7 +55,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -847,10 +848,49 @@
     "enumeration": "5"
    },
    "solution": "OMAHA",
-   "annotationWithheld": {
-    "why": "O, mother, half a laugh: O + MA + HA builds the city but no clue word defines it",
-    "clue": "O, mother, half a laugh",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "O",
+       "at": 0
+      },
+      {
+       "words": "mother",
+       "at": 3,
+       "gives": "MA",
+       "note": "ma is a familiar word for one's mother"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 11,
+         "note": "half says only one of two equal parts is kept, here the opening one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a laugh",
+         "at": 16,
+         "gives": "HAHA",
+         "note": "ha-ha is laughter as it is written down"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone calls out to a parent and manages only a feeble chuckle.",
+     "walkthrough": "The clue has no definition, as Times clues of the period sometimes did not: every word builds the name of a city in Nebraska."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mother"
+    }
    }
   },
   {
@@ -1222,10 +1262,50 @@
     "enumeration": "7"
    },
    "solution": "LARCENY",
-   "annotationWithheld": {
-    "why": "Clear is not itself at New York: anagram of CLEAR + NY builds the word but no clue word defines it",
-    "clue": "Clear is not itself at New York",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 20,
+       "note": "at places one part right beside the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is not itself",
+         "at": 6,
+         "note": "a thing that is not itself has been altered, so its letters are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clear",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "New York",
+       "at": 23,
+       "gives": "NY",
+       "note": "NY is the postal abbreviation for New York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The weather or the view in an American city is not as clear as it usually is.",
+     "walkthrough": "There is no definition here: every word is wordplay, and the result is a legal word for theft."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clear"
+    }
    }
   },
   {

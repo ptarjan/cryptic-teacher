@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -908,7 +909,33 @@
     "text": "\" That's a —— strange answer \" (Dickens)",
     "enumeration": "7"
    },
-   "solution": "BLAZING"
+   "solution": "BLAZING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's a —— strange answer \" (Dickens)",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "That's a —— strange answer \" (Dickens)",
+       "at": 2,
+       "note": "a quotation with one word missing: a fiery word used to strengthen 'strange'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character in Dickens is puzzled by a reply.",
+     "walkthrough": "The speaker is Jerry Cruncher in 'A Tale of Two Cities', on hearing the message 'Recalled to life'.",
+     "definitionFit": "The missing word is a mild oath meaning extremely, a fiery stand-in for a stronger swear word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -1043,9 +1070,50 @@
     "enumeration": "9"
    },
    "solution": "DISDAINED",
-   "annotationWithheld": {
-    "why": "Ate round a broken dais (9): DINED round an anagram of DAIS gives DISDAINED, but no clue word defines the answer",
-    "clue": "Ate round a broken dais"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 4,
+       "note": "round says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ate",
+       "at": 0,
+       "gives": "DINED",
+       "note": "someone who dined ate a meal"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 10,
+         "note": "something broken has come apart, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dais",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People had their meal gathered about a damaged platform.",
+     "walkthrough": "'Round' suggests guests seated about the platform, but it says which piece goes on the outside; no part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -1061,10 +1129,50 @@
     "enumeration": "5"
    },
    "solution": "RUCHE",
-   "annotationWithheld": {
-    "why": "Bad dog takes a turn, he follows (5): CUR reversed plus HE gives RUCHE, but no clue word defines the answer",
-    "clue": "Bad dog takes a turn, he follows",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 25,
+       "note": "follows says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "takes a turn",
+         "at": 8,
+         "note": "to take a turn is to go the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bad dog",
+         "at": 0,
+         "gives": "CUR",
+         "note": "a cur is a bad-tempered or worthless dog"
+        }
+       ]
+      },
+      {
+       "words": "he",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty dog goes for a stroll with its owner behind it.",
+     "walkthrough": "'Takes a turn' suggests a short walk, but it is an instruction about direction; no part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -1157,10 +1265,50 @@
     "enumeration": "8"
    },
    "solution": "MEANTIME",
-   "annotationWithheld": {
-    "why": "Against before and after me (8): ME + ANTI + ME gives MEANTIME, but no clue word defines the answer",
-    "clue": "Against before and after me",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 8,
+       "note": "before says that one piece has another standing in front of it and so sits between the two copies"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "and after",
+         "at": 15,
+         "note": "and after asks for the same word a second time, on the other side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "Against",
+       "at": 0,
+       "gives": "ANTI",
+       "note": "anti means opposed to or against"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains of opposition at every stage of their life.",
+     "walkthrough": "'Before and after' is one phrase about position: the same short word is needed on both sides. No part of the clue defines the result."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Against"
+    }
    }
   },
   {
