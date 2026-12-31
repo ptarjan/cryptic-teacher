@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 60 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "18-down",
+    "was": "NIGHTLIFE",
+    "now": "NIGHTLINE",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "1-across": {
     "answer": "MAKEWEIGHT",
@@ -103,6 +111,11 @@
    "30-across": {
     "answer": "WHITEOFEGG",
     "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "NIGHTLINE",
+    "sure": 88,
     "flag": false
    }
   }
@@ -283,15 +296,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "I'm the type to impress on the alert?",
+    "text": "I'm the type to impress",
     "enumeration": "7"
    },
    "solution": "IMPRINT",
-   "annotationWithheld": {
-    "why": "I'm the type to impress on the alert? (7): the stray words 'on the alert?' have run in from the clue to 2 down, and no scan shows how this clue really ends.",
-    "clue": "I'm the type to impress on the alert?",
-    "answer": "IMPRINT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to impress",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM"
+      },
+      {
+       "words": "the type",
+       "at": 4,
+       "gives": "PRINT",
+       "note": "type set on a page is lettering produced by a press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confident charmer boasts of being just the sort who wins people over.",
+     "walkthrough": "'Type' sounds like a kind of person; here it is a printer's type.",
+     "definitionFit": "To stamp or fix a mark on something is to impress it, whether on paper or on the memory."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -877,15 +917,37 @@
    },
    "length": 9,
    "clue": {
-    "text": "It may afford 8 suitable those wanting a 12 ac.",
+    "text": "May be the lining of a salmon-poacher's equipment",
     "enumeration": "9"
    },
-   "solution": "NIGHTLIFE",
-   "annotationWithheld": {
-    "why": "It may afford 8 suitable those wanting a 12 ac. (9): the clue is garbled as held; '8 suitable those' has words missing or misread, and no scan shows them.",
-    "clue": "It may afford 8 suitable those wanting a 12 ac.",
-    "answer": "NIGHTLIFE",
-    "recheck": "the page scan is now shown"
+   "solution": "NIGHTLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be the lining of a salmon-poacher's equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May be the lining of a salmon-poacher's equipment",
+       "at": 0,
+       "note": "take 'lining' as the supply of fishing lines, and remember the hours a poacher keeps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what fabric is sewn inside an illegal fisherman's coat.",
+     "walkthrough": "'Lining' suggests cloth inside a jacket, but it plays on the cord an angler uses. Poachers of salmon work after dark.",
+     "definitionFit": "It is a baited fishing cord left in the water after dark, just the tackle for someone taking salmon illegally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lining"
+    }
    }
   },
   {
