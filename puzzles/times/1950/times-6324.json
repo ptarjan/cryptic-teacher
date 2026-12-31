@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -202,10 +203,37 @@
     "enumeration": "6"
    },
    "solution": "GENETS",
-   "annotationWithheld": {
-    "why": "'Last of the Plantagenets' (6): GENETS is the end of PLANTAGENETS, but no clue word defines the civet-like animals, so there is no definition to annotate",
-    "clue": "Last of the Plantagenets",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Last of",
+       "at": 0,
+       "note": "the last of something is its closing part, here the second half"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Plantagenets",
+       "at": 8,
+       "gives": "PLANTAGENETS",
+       "note": "the royal house that ruled England from 1154 to 1485, taken as a plain word"
+      },
+      {
+       "gives": "PLANTA"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final king of a medieval English dynasty, Richard III, is recalled.",
+     "walkthrough": "It looks like a history question about Richard III, but the clue is about the spelling of the dynasty's name. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Last"
+    }
    }
   },
   {
@@ -267,10 +295,55 @@
     "enumeration": "4"
    },
    "solution": "EMMA",
-   "annotationWithheld": {
-    "why": "'Take me back to Mother!' (4): ME reversed plus MA gives EMMA, but no clue word defines the name, so there is no definition to annotate",
-    "clue": "Take me back to Mother !",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 13,
+       "note": "to brings one part up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Take",
+         "at": 0,
+         "note": "take begins the instruction to take something back, which turns it round"
+        },
+        {
+         "text": "back",
+         "at": 8,
+         "note": "back says the letters are to be read in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "Mother",
+       "at": 16,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homesick child begs to be returned to a parent.",
+     "walkthrough": "The clue is wordplay from end to end, with no word that defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -1091,10 +1164,37 @@
     "enumeration": "4"
    },
    "solution": "ACRE",
-   "annotationWithheld": {
-    "why": "'Take care and change it' (4): CARE rearranged gives ACRE, but no clue word defines the unit of land area, so there is no definition to annotate",
-    "clue": "Take care and change it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Take",
+       "at": 0,
+       "note": "take tells the solver to pick up some letters and work on them"
+      },
+      {
+       "text": "and change it",
+       "at": 10,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "care",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to be cautious when making an alteration.",
+     "walkthrough": "'Take care' reads as a warning; it is an instruction to pick up the word 'care'. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {

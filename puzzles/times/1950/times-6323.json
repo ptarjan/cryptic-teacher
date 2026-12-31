@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -196,10 +197,37 @@
     "enumeration": "9"
    },
    "solution": "METABASIS",
-   "annotationWithheld": {
-    "why": "Clue 'Encountered a foundation' gives only wordplay (MET + A + BASIS); no clue word defines METABASIS (a rhetorical transition)",
-    "clue": "Encountered a foundation",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Encountered",
+       "at": 0,
+       "gives": "MET",
+       "note": "met means came across or encountered"
+      },
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "words": "foundation",
+       "at": 14,
+       "gives": "BASIS",
+       "note": "a basis is what something rests on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone came across a charitable institution.",
+     "walkthrough": "The clue is wordplay from end to end, with no word that defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foundation"
+    }
    }
   },
   {
@@ -441,9 +469,9 @@
    },
    "solution": "SMEARS",
    "annotationWithheld": {
-    "why": "Clue 'Turn the writing over and I supply Antony' gives wordplay (MS turned + EARS from 'lend me your ears') but no word defines SMEARS",
+    "why": "Turn the writing over and I supply Antony: MS (the writing) reversed + EARS (lend me your ears) gives SMEARS, but the reversal signal 'Turn ... over' is split round its own piece, leaving 'Turn' with no place in the parse, and no word defines SMEARS",
     "clue": "Turn the writing over and I supply Antony",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "SMEARS"
    }
   },
   {
@@ -483,9 +511,50 @@
     ]
    },
    "solution": "LEMONSOLE",
-   "annotationWithheld": {
-    "why": "Clue 'Solitary state of a cut up melon' gives only wordplay (MELON rearranged + SOLE) with no word defining the fish LEMON SOLE",
-    "clue": "Solitary state of a cut up melon"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "state of",
+       "at": 9,
+       "note": "state of says what condition the other part is in, so the two parts are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a cut up",
+         "at": 18,
+         "note": "something cut up is in pieces, so the letters are put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "melon",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "Solitary",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "sole means only or solitary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single sliced fruit sits forlornly on its own.",
+     "walkthrough": "The clue is wordplay from end to end, with no word that defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -501,10 +570,33 @@
     "enumeration": "10"
    },
    "solution": "OTHERGATES",
-   "annotationWithheld": {
-    "why": "Clue 'Alternative crowds of spectators' gives OTHER + GATES as a charade; no separate word is left to define OTHERGATES",
-    "clue": "Alternative crowds of spectators",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alternative",
+       "at": 0,
+       "gives": "OTHER",
+       "note": "other means different or alternative"
+      },
+      {
+       "words": "crowds of spectators",
+       "at": 12,
+       "gives": "GATES",
+       "note": "in British sport a gate is the number of people who pay to watch a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A different set of people has come to watch the match.",
+     "walkthrough": "In Britain the 'gate' at a match is the size of the paying crowd. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowds"
+    }
    }
   },
   {
@@ -968,10 +1060,40 @@
     "enumeration": "4"
    },
    "solution": "ADAM",
-   "annotationWithheld": {
-    "why": "Clue '16 free of infestation' gives only wordplay (ADAMANT less ANT); no word defines ADAM",
-    "clue": "16 free of infestation",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "free of",
+       "at": 3,
+       "note": "free of means rid of, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "16",
+       "at": 0,
+       "gives": "ADAMANT",
+       "note": "the number points to the answer at 16, a word for refusing to budge"
+      },
+      {
+       "words": "infestation",
+       "at": 11,
+       "gives": "ANT",
+       "note": "the insect that may infest a kitchen, given in the singular"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sixteen houses have been cleared of vermin.",
+     "walkthrough": "The figure 16 sends you to another answer in the grid. No word of the clue defines this one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "16"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -255,10 +256,41 @@
     "enumeration": "4"
    },
    "solution": "SCUM",
-   "annotationWithheld": {
-    "why": "I could have made music with it: a composite anagram (MUSIC less I) with no defining word for SCUM; no preamble defines it",
-    "clue": "I could have made music with it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "could have made",
+       "at": 2,
+       "note": "could have made says these letters can be assembled from other letters"
+      },
+      {
+       "text": "with it",
+       "at": 24,
+       "note": "with it adds the answer itself, called 'it', to the letters being assembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "music",
+       "at": 18
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A would-be musician regrets not having the right instrument.",
+     "walkthrough": "'It' stands for the answer: add the letter I to it and the whole can be rearranged into 'music'. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -861,10 +893,34 @@
     "enumeration": "4"
    },
    "solution": "STAB",
-   "annotationWithheld": {
-    "why": "The returning cricketers are not bowlers: reversal of BATS with no defining word for STAB; no preamble defines it",
-    "clue": "The returning cricketers are not bowlers",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "The returning",
+       "at": 0,
+       "note": "returning means coming back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricketers are not bowlers",
+       "at": 14,
+       "gives": "BATS",
+       "note": "in cricket, players picked to score runs and not to bowl are called bats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The players coming back to the side do not include a bowler.",
+     "walkthrough": "In cricket the bowler delivers the ball and the other specialists, the batsmen, are known as bats. No word of the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returning"
+    }
    }
   },
   {
