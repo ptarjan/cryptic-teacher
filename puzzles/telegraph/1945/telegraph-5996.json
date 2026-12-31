@@ -1220,11 +1220,49 @@
     "enumeration": "4"
    },
    "solution": "DUEL",
-   "annotationWithheld": {
-    "why": "'Upset head or tail of 7 down': an anagram of the first or last four letters of DELUDE (DELU or LUDE) gives DUEL, but every word is wordplay and no word defines the answer",
-    "clue": "Upset head or tail of 7 down",
-    "answer": "DUEL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "upset means thrown into disorder, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "head or tail of",
+         "at": 6,
+         "note": "keeping only the head or the tail of a word means the pair of letters at its other end is cut away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "7 down",
+         "at": 22,
+         "gives": "DELUDE",
+         "note": "7 down stands for the word entered at that light"
+        },
+        {
+         "gives": "DE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has disturbed one end or the other of a neighbouring entry.",
+     "walkthrough": "Either end will do: the opening four letters and the closing four hold the same letters. No word defines the answer, a fight between two people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
    }
   },
   {

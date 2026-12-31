@@ -898,11 +898,58 @@
     "enumeration": "3"
    },
    "solution": "REP",
-   "annotationWithheld": {
-    "why": "Give it a pin and it will serve 14 across's turn (3): REP with PIN added is NIPPER (14 across) turned round, but every word is wordplay and no word defines REP",
-    "clue": "Give it a pin and it will serve 14 across's turn",
-    "answer": "REP",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Give it",
+       "at": 0,
+       "note": "give it means the answer is handed an extra piece, so that piece must be taken away again"
+      },
+      {
+       "text": "and it will serve",
+       "at": 14,
+       "note": "it will serve says the result is good enough for what follows, so work back from that"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 44,
+         "note": "turn tells you to face a word the other way, so that it runs back to front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14 across's",
+         "at": 32,
+         "gives": "NIPPER",
+         "note": "14 across stands for the word entered at that light"
+        }
+       ]
+      },
+      {
+       "words": "a pin",
+       "at": 8,
+       "gives": "PIN",
+       "note": "a pin gives its own three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supply it with a small fastener and it does duty for something else.",
+     "walkthrough": "To 'serve someone's turn' is to be good enough for their purpose; here the turn is a real one. No word defines the answer, a commercial traveller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
