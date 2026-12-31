@@ -118,6 +118,14 @@ def grid_rows(rows):
     return sum(1 for row in rows if isinstance(row, dict) and row.get("grid", True) and not OTHER.search(row.get("cited") or ""))
 
 
+def another_puzzles_citation(rows):
+    """Whether the page `rows` (a sources-*.json) cite is another puzzle's: a citation is OTHER's (the Quick left out: it shares
+    the cryptic's page) and no crossword with a grid is left (grid_rows). A "Solution to No. N" printed on such a page is not
+    that page's own number, so N + 1 must not title it."""
+    cited = [str(row.get("cited") or "") for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+    return grid_rows(rows or []) == 0 and any(m.group().lower() != "quick" for c in cited for m in OTHER.finditer(c))
+
+
 def names_no_puzzle(rows):
     """Whether the page `rows` (a sources-*.json) cite no crossword to read: some citation, none of them a crossword with a grid (grid_rows
     0: Gale's "grid" false, or another puzzle's, the Children's) and none a numbered one ("Crossword Puzzle No. 2,109" under a wrong

@@ -7341,6 +7341,7 @@ def page_citation(d):
                 memo["cited"] = rows
         _CITED_PAGES[d] = gale_citation.of_rows(rows)
         _CITED_GRIDS[d] = gale_citation.grid_rows(rows)
+        _CITED_OTHER[d] = gale_citation.another_puzzles_citation(rows)
     return _CITED_PAGES[d]
 
 
@@ -7348,6 +7349,16 @@ def page_grid_rows(d):
     """How many crosswords with a grid (not the Quick, a Concise, the Financial Crossword) the index of edition directory `d`'s page cites."""
     page_citation(d)
     return _CITED_GRIDS[Path(d)]
+
+
+#: {edition dir: whether its citation is another puzzle's} (gale_citation.another_puzzles_citation), read with _CITED_PAGES.
+_CITED_OTHER = {}
+
+
+def cited_another(d):
+    """Whether Gale cites the page of edition directory `d` as another puzzle's (the Saturday "Financial Crossword")."""
+    page_citation(d)
+    return _CITED_OTHER[Path(d)]
 
 
 #: {edition dir: crosswords with a grid its citation names} (gale_citation.grid_rows), read with _CITED_PAGES.
@@ -10467,6 +10478,10 @@ def _filed_number(d, found, hit):
     if paper in (TIMES, GALE) and day.weekday() == 6:
         return None, day, f"{day} is a Sunday and the Times prints no daily cryptic on it: a Sunday paper's puzzle"
     held = held_dates(filing_series(paper))
+    # A number that is only the page's "Solution to No." heading plus one is not one the page prints as its own: on a Telegraph
+    # page cited as another puzzle's it numbers nothing (the FT's own papers are cited by their own titles).
+    if paper is GALE_TELEGRAPH and list(hit.get("titleReadBy") or ()) == ["solution"] and cited_another(d):
+        return None, day, f"No {hit['number']} is only the solution heading's, on a page cited as another puzzle's"
     # CITED_TITLE: a title read off Gale's citation (titleReadBy "cited") whose number the neighbouring issues still vouch (cited_settled)
     # is weighed by its place among the filed numbers alone: the date-implied count it would otherwise be held to is wrong before 1970.
     if "cited" in (hit.get("titleReadBy") or ()) and (paper.key in gale_citation.TRUST or hit.get("citedHow") == "bracketed"):

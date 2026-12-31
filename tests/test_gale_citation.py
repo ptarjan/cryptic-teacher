@@ -206,4 +206,9 @@ for lines, want in ((["FINANCIAL CROSSWORD", "ACROSS", "DOWN"], True), (["FINANC
     check(f"another puzzle's page {lines}", g.another_puzzles_page(lines, {14230}), want)
 
 print(f"gale citation check FAILED: {len(fails)}" if fails else "gale citation check: all cases pass")
+# A page cited only as another puzzle's takes no number from its solution heading; the Quick beside the cryptic does not bar.
+check("financial page", g.another_puzzles_citation([{"cited": "Financial Crossword"}]), True)
+check("quick beside", g.another_puzzles_citation([{"cited": "Quick Crossword"}]), False)
+check("cryptic beside", g.another_puzzles_citation([{"cited": "Financial Crossword"}, {"cited": "No. 14,182 across"}]), False)
+
 sys.exit(1 if fails else 0)
