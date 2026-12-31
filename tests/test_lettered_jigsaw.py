@@ -4,7 +4,7 @@
 #
 #     python3 tests/test_lettered_jigsaw.py
 #
-# A planted 7x5 grid of seven lights (36 letters) and a list that prints two
+# A planted 7x5 grid of seven lights (41 letters) and a list that prints two
 # clues under one letter, one of them carried on from the other's count.
 import os
 import sys
@@ -19,8 +19,8 @@ import file_typed_pages as ftp
 fails = []
 GRID = [".......", ".#.#.#.", ".......", ".#.#.#.", "......."]
 LINES = ["- [A] Planted first answer (Alice) (7)",
-         "- [B] Planted second (7) Planted third answer (5)",
-         "- [C] Planted fourth, part A, (2, 3){} and fifth (2)",
+         "- [B] Planted second (7) Planted third answer (7)",
+         "- [C] Planted fourth, part A, (2, 3){} and fifth (5)",
          "- [D] Planted sixth answer (5)",
          "- [E] Planted last answer (5)"]
 
@@ -37,7 +37,7 @@ def read(*typings):
 one = [line.replace("{}", "...") for line in LINES]
 spaced = [line.replace("{}", " ...") for line in LINES]
 clues, why = read(one, spaced)
-if why or [count for _, count in clues or ()] != ["7", "7", "5", "2, 3", "2", "5", "5"]:
+if why or [count for _, count in clues or ()] != ["7", "7", "7", "2, 3", "5", "5", "5"]:
     fails.append(f"a letter's two clues were not read as two: {clues} {why}")
 elif clues[1][0] != "(B) Planted second" or clues[2][0] != "(B) Planted third answer" or clues[4][0] != "(C) ... and fifth":
     fails.append(f"the clues lost their letter or words: {clues}")
