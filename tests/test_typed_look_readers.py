@@ -12,7 +12,7 @@ def looks(said):
     out, top = {}, Path(tempfile.mkdtemp())
     for name, model in said.items():
         (out.setdefault(name, top / name)).mkdir()
-        (out[name] / "listener-1.original").write_text(f"READER\\t{model}\\n" if model else "a line\\n", encoding="utf-8")
+        (out[name] / "listener-1.original").write_text(f"READER\t{model}\n" if model else "a line\n", encoding="utf-8")
     return out
 
 
@@ -26,10 +26,10 @@ def test_a_folder_name_and_a_reader_line_that_differ_are_refused():
 
 
 def test_three_looks_of_one_model_are_still_refused():
-    seen = {n: "I sing" for n in "ABC"}
+    seen = {n: ("I sing", None) for n in "ABC"}
     one = dict.fromkeys("ABC", "sonnet")
-    assert ft.misread("23-down", "I sing", seen, {}, "a broken n", one)[1].startswith("held:")
-    assert ft.misread("23-down", "I sing", seen, {}, "a broken n", {**one, "A": "opus"})[1] is None
+    assert ft.misread("23-down", ("I sing", None), seen, {}, "a broken n", one)[0] is None
+    assert ft.misread("23-down", ("I sing", None), seen, {}, "a broken n", {**one, "A": "opus"})[0] == ["A", "B", "C"]
 
 
 def test_a_pairs_label_moved_to_the_entry_is_read_from_there():
