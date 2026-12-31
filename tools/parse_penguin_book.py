@@ -707,6 +707,8 @@ def find_content_start(lines: list[str]) -> tuple[int, str]:
 
 #: No 15x15's clue number is higher.
 MAX_NUMBER = 40
+# A line of this many words that anyone knows, of three letters or more, says something: grid noise ("Set tepid oes") has fewer.
+SENTENCE_WORDS = 4
 #: Fewer counts than this above a Down heading are no Across list.
 MIN_LIST = 8
 
@@ -1259,7 +1261,7 @@ def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
 
 
 def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
-                  leaves: list[str], section: str | None = None) -> dict:
+                  leaves: list[str], section: str | None = None, barred: bool = False) -> dict:
     raw_lines = place_number_column(tidy_leaf(leaves[clue_leaf_idx]).split("\n"))
     content_start, mode = find_content_start(raw_lines)
     first = leaves[clue_leaf_idx].split("\n")[0].strip()
@@ -1308,7 +1310,10 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
                     rest = trailing_idxs[k + 1:]
                     break
         if down:
-            down += [c for c in continued_down(down, rest, leaves) if c not in down]
+            more = [c for c in continued_down(down, rest, leaves, barred) if c not in down]
+            if more and barred and is_page_scrap(down[-1]["clue"]) and not (down[-1]["number"] or down[-1]["enumeration"]):
+                down.pop()   # the foot of the clue page, no clue between two others
+            down += more
         drop_page_scrap(across, down)
         split_merged(across, down)
         book_text.lost_leader(across)
@@ -1377,9 +1382,32 @@ def numbered_clues(lines: list[str]) -> list[dict]:
     return clues
 
 
+def clues_without_numbers(lines: list[str]) -> list[dict]:
+    """The clues of a page that prints none of their numbers, [] unless every line of words on it belongs to one.
+
+    What a page of clues says in words closes on a count. The grid printed above them is a paragraph with no count in it, which is
+    left out; one that reads as a sentence makes the page a note, a caption or a solution, and none of it is taken."""
+    paragraphs = [p for p in re.split(r"\n\s*\n", "\n".join(lines)) if p.strip()]
+    closing = [k for k, p in enumerate(paragraphs) if ENUMERATION_RE.search(p)]
+    if not closing:
+        return []
+    known = lambda line: sum(len(w) >= 3 and ocr_clues.is_word(w.lower()) for w in re.findall(r"[A-Za-z]+", line))
+    outside = paragraphs[:closing[0]] + paragraphs[closing[-1] + 1:]
+    if any(known(line) >= SENTENCE_WORDS for p in outside for line in p.split("\n")):
+        return []
+    kept = "\n".join(paragraphs[closing[0]:closing[-1] + 1]).split("\n")
+    clues = [parse_clue_chunk(c) for c in segment_clues([ln for ln in kept if not is_garbage_line(ln)])]
+    while clues and not clues[-1]["enumeration"]:
+        if known(clues.pop()["clue"]) >= SENTENCE_WORDS:
+            return []
+    # A grid's noise can end on a number in brackets: a page of nothing else says no word.
+    return clues if all(c["enumeration"] for c in clues) and any(known(c["clue"]) for c in clues) else []
+
+
 def continued_down(down: list[dict], trailing_idxs: list[int],
-                   leaves: list[str]) -> list[dict]:
-    """The Down clues printed on the pages after the clue page.
+                   leaves: list[str], barred: bool = False) -> list[dict]:
+    """The Down clues printed on the pages after the clue page. A `barred` book's lengths prove nothing (its lights need not pair
+    off), so there a page without clue numbers is taken by what it says: clues_without_numbers.
 
     Some books (the Telegraph's) end the Down list under the grid on the next
     page. Those clues are taken while each one's number is above the last
@@ -1394,7 +1422,9 @@ def continued_down(down: list[dict], trailing_idxs: list[int],
             # nothing to tell its clues from grid noise but the count each
             # closes on, and the page is the Down list's rest only when no
             # heading says it is a list of its own.
-            if not any(clue_text.tolerant_heading(ln) for ln in lines):
+            if barred and not any(clue_text.tolerant_heading(ln) for ln in lines):
+                found += clues_without_numbers(lines)
+            elif not any(clue_text.tolerant_heading(ln) for ln in lines):
                 more = [parse_clue_chunk(c) for c in segment_clues(lines)
                         if ENUMERATION_RE.search(c) or SEE_REFERENCE_RE.match(c)]
                 # Taken only when it is what the Down list lacked: a page's
@@ -1530,7 +1560,8 @@ def is_continuation_leaf(leaf: str) -> bool:
             or not any(clue_text.tolerant_heading(ln) == "DOWN" for ln in lines))
 
 
-def parse_book(text_path: Path) -> list[dict]:
+def parse_book(text_path: Path, barred: bool = False) -> list[dict]:
+    """The puzzles of a book's text. `barred`: its grids are (clues_only.book_barred)."""
     leaves = load_leaves(text_path)
     start, end = find_puzzle_range(leaves)
     clue_idxs = classify_clue_leaves(leaves, start, end)
@@ -1548,7 +1579,7 @@ def parse_book(text_path: Path) -> list[dict]:
     puzzles = []
     for seq, (clue_idx, trailing) in enumerate(groups, start=1):
         byline, quick = next(((b, q) for i, b, q in reversed(sections) if i < clue_idx), (None, False))
-        puzzles.append(build_puzzle(seq, clue_idx, trailing, leaves, byline))
+        puzzles.append(build_puzzle(seq, clue_idx, trailing, leaves, byline, barred))
         if quick:
             puzzles[-1]["quick"] = True
     return puzzles

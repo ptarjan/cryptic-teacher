@@ -1118,7 +1118,7 @@ def main(argv=None):
 
     # ---- stage 2
     try:
-        puzzles = parse_book(text_path)
+        puzzles = parse_book(text_path, clues_only.book_barred(args.identifier))
     except NoPuzzleRegion as err:
         book_queue.record_no_puzzles(args.identifier, str(err))
         print(f"{args.identifier}: no-puzzles — {err}", file=sys.stderr)

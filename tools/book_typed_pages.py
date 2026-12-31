@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 import clue_text
+import clues_only
 
 #: A book clue and a page's are one clue at this likeness of their letters: both are scans, and other clues of a puzzle
 #: are far under it.
@@ -123,7 +124,7 @@ def main(argv=None):
                 if (path := store / f"listener-{n}.json").exists()}
     folder = args.out / args.identifier
     folder.mkdir(parents=True, exist_ok=True)
-    puzzles = parse_book(args.text or book_queue.TEXT_DIR / f"{args.identifier}.txt")
+    puzzles = parse_book(args.text or book_queue.TEXT_DIR / f"{args.identifier}.txt", clues_only.book_barred(args.identifier))
     written = matched = 0
     for position, puzzle in enumerate(puzzles, 1):
         if not (pid := page_of(puzzle, readings)):

@@ -31,6 +31,17 @@ got = ppb.continued_down(down("1 Those arriving after closing-time (5)", "Sadly 
                               "Extraordinary Chief Super (6)"),
                          [1], ["", page])
 check("see without count", [c["clue"][:8] for c in got], ["What cou", "See 7dn", "Drink al"])
+# A barred book's lengths prove nothing: a page without numbers is taken by what it says (Listener book 1, puzzles 3 and 27).
+head = down("Originality from uncultivated head (7)", "Fit as a fiddle (4)")
+grid = ["La", "Set tepid oes", "| ie a", ""]
+rest = ["The twelve errata set composers in a rage (6)", "", "Bach's ill-lit work-table ruined the eyesight (6)", "Sonority without which a",
+        "triangle's but a rasping rattle? (4)", "", "77", "3)"]
+barred = lambda *lines: [c["clue"][:8] for c in ppb.continued_down(head, [1], ["", "\n".join(lines)], barred=True)]
+check("a barred list goes on", barred(*grid, *rest), ["The twel", "Bach's i", "Sonority"])
+check("a grid's noise that closes on a bracket", barred("59", "", "N - ise)", "Ed Sd - of - N N ioe) ise) (4)", "", "Ww"), [])
+check("a page with a note under it is not the list", barred(*grid, *rest, "", "Each answer here loses one letter before entry."), [])
+check("nor a page with a heading", barred("ACROSS", *rest), [])
+check("a blocked book still asks the lengths", ppb.continued_down(head, [1], ["", rest[0]]), [])
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)
