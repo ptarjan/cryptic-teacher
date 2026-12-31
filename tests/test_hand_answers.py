@@ -317,6 +317,44 @@ check("one no reader finds a number for is known by its bars",
 check("one side more or less is another grid", "1 bars are not" in lined(["+..", "..b", "..."], *full)[2])
 check("no bars read, no answers", "no bars" in lined(None, *full)[2])
 
+# A misprinted number (Listener 3492's solution is headed "4392: Crewel by Kea"): the title, the setter and the bars name it.
+crewel = {**barred, "number": 3492, "title": "Crewel", "setter": "Kea"}
+
+
+def headed(caption, number="4392", of=crewel, bars=own):
+    return lined(bars, *[sheet(("CAT", "OXE", "WYA"), number, caption)] * 3, of=of)
+
+
+check("two figures swapped under its own title and setter", (headed("Solution to 4392: Crewel by Kea")[0] or {}).get("2-down") == "TEA")
+check("one figure wrong", (headed("Solution to 3482: Crewel by Kea", "3482")[0] or {}).get("2-down") == "TEA")
+for name, got in (("another setter's", headed("Solution to 4392: Crewel by Mango")), ("another title", headed("Solution to 4392: Tapestry by Kea")),
+                  ("a title that is part of a word", headed("Solution to 4392: Crewelwork by Kea")),
+                  ("a number further off", headed("Solution to 4329: Crewel by Kea", "4329")),
+                  ("a number the caption does not print", headed("Solution to 3492A: Crewel by Kea")),
+                  ("one with no title of its own", headed("Solution to 4392: Crewel by Kea", of={**crewel, "title": None})),
+                  ("one with blocks", H.typed_answers({**blank, "number": 3492, "title": "Crewel", "setter": "Kea"},
+                                                      dict(zip("abc", [sheet(number="4392", caption="4392: Crewel by Kea")] * 3)), "2000-01-02"))):
+    check(f"{name} is not the puzzle's", got[0] is None and "grids under No 3492" in got[2])
+check("nor on other bars", "bars are not" in headed("Solution to 4392: Crewel by Kea", bars=["+..", "..b", "..."])[2])
+
+# Greek answers are typed in Greek, and no other puzzle's are (Listener 261).
+greek = {**copy.deepcopy(blank), "alphabet": "greek"}
+check("a Greek grid", (typed(*[sheet(("ΝΑΙ", "Ο#Σ", "Ω#Α"))] * 3, of=greek)[0] or {}).get("1-down") == "ΝΟΩ")
+check("not in our letters", "neither a letter" in typed(*[sheet()] * 3, of=greek)[2])
+check("nor Greek in a plain puzzle", "neither a letter" in typed(*[sheet(("ΝΑΙ", "Ο#Σ", "Ω#Α"))] * 3)[2])
+
+# A numerical's counts may be those of the words its clues lead to (Listener 2987), and its lights with no clue are filled (1697).
+primes = {**copy.deepcopy(barred), "numeric": True, "preamble": "Each clue leads to words of the indicated length."}
+primes["entries"][0]["clue"]["enumeration"] = "7"
+figures = [sheet(("123", "456", "789"))] * 3
+check("counts of the clue's words say no light's length", lined(own, *figures, of=primes)[0]["1-across"] == "123")
+check("other counts do", "1-across counts 7" in lined(own, *figures, of={**primes, "preamble": "Every light is a prime."})[2])
+rest = {**primes, "unclued": [{"cells": [{"x": 1, "y": 1}, {"x": 1, "y": 2}]}]}
+check("a light with no clue is filled with the rest", lined(own, *figures, of=rest)[0]["1-unclued"] == "58")
+check("on three readings alike", "not settled: row 2 column 2 5/5/0" in lined(own, *figures[:2], sheet(("123", "406", "789")), of=rest)[2])
+rest["unclued"][0]["solution"] = "59"
+check("and never over an answer it has", "1-unclued is held as 59" in lined(own, *figures, of=rest)[2])
+
 # A model's solve of twenty lights the print spells names the puzzle, whatever number stands over the grid.
 wide = {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 3, "rows": 20}, "bars": ["..."] * 20,
         "solutions": {**solved["solutions"]}, "entries": [entry(i + 1, "across", 0, i, "CAT", "CAT") for i in range(20)]}

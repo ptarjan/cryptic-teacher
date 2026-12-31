@@ -65,6 +65,10 @@ a JSON file with those answers, {"<number>": {"<entry id>": <the entry's `altera
 read off the note under the solution or worked out from the rule it states. Each must turn its answer into the entry
 printed (puzzle_integrity.check_alterations; with no steps, the answer is the entry, and only vouches for its letters), its clue's count is then the answer's, and an alteration the file holds on
 a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
+
+A caption that misprints the number names a barred puzzle all the same where it gives the puzzle's title and its setter, and a number
+one figure or one swap of neighbours off (misnumbered: Listener 3492's solution is headed "4392: Crewel by Kea"). A grid is typed in the
+puzzle's own `alphabet` (Greek), and its squares fill the `unclued` lights too, each held to three readings as any other.
 """
 import argparse
 import collections
@@ -82,6 +86,7 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
+import source_rows
 import web_clue_proof
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
@@ -386,7 +391,10 @@ def plain(entry, altered):
 
 
 def count_fault(puzzle, altered=None):
-    """The clue, of one light alone, that counts another length than its light, or the answer altered to fill it, has; or None."""
+    """The clue, of one light alone, that counts another length than its light, or the answer altered to fill it, has; or None.
+    A numerical whose counts are of the words its clues lead to (source_rows.words_counted, Listener 2987) says no light's length."""
+    if source_rows.words_counted(puzzle):
+        return None
     for e in puzzle["entries"]:
         count = re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")
         lengths = {e["length"], len(re.sub(r"[^A-Z0-9]", "", (plain(e, altered) or "").upper()))}
@@ -397,6 +405,24 @@ def count_fault(puzzle, altered=None):
     return None
 
 
+def misnumbered(puzzle, grid):
+    """Whether the caption of `grid` is a barred `puzzle`'s but for its number: it prints the title and the setter, and the number typed,
+    which it prints too, is the puzzle's with one figure wrong or two neighbours swapped. The bars are held to the print's besides."""
+    def words(text):
+        return f" {' '.join(re.findall('[a-z0-9]+', str(text or '').lower()))} "
+    said, own, caption = str(grid.get("number") or ""), str(puzzle["number"]), words(grid.get("caption"))
+    names = [words(puzzle.get(key)) for key in ("title", "setter")]
+    off = [k for k, (a, b) in enumerate(zip(said, own)) if a != b]
+    near = len(said) == len(own) and (len(off) == 1 or len(off) == 2 and off[1] == off[0] + 1
+                                      and said[off[0]] == own[off[1]] and said[off[1]] == own[off[0]])
+    return bool("bars" in puzzle and near and words(said) in caption and all(name.strip() and name in caption for name in names))
+
+
+def lit_squares(puzzle):
+    """The (x, y) of each square of a light, clued or not."""
+    return {c for light in (*puzzle["entries"], *(puzzle.get("unclued") or ())) for c in squares(light)}
+
+
 def typed_grid(puzzle, grids):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
     own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
@@ -404,14 +430,15 @@ def typed_grid(puzzle, grids):
     number = str(puzzle["number"])
     mine = [g for g in grids if str(g.get("number")) == number
             and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,]?\s?(?=\d{3})", "", g.get("caption") or ""))]
+    mine = mine or [g for g in grids if misnumbered(puzzle, g)]
     if not mine and "bars" in puzzle and len(grids) == 1 and grids[0].get("number") is None:
         mine = grids
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
     rows = [str(r).upper() for r in mine[0].get("grid") or ()]
     figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle)
-    held = ("" if puzzle.get("numeric") else "ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ("0123456789" if figures else "")
-    if any(ch not in held + "#?" for r in rows for ch in r):
+    own = "" if puzzle.get("numeric") else source_rows.own_alphabet(puzzle) or "A-Z"
+    if any(re.search(f"[^{own}{'0-9' if figures else ''}#?]", r) for r in rows):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
         size = puzzle["dimensions"]
@@ -421,7 +448,7 @@ def typed_grid(puzzle, grids):
         dark = sorted({(y + 1, x + 1) for e in puzzle["entries"] for x, y in squares(e) if rows[y][x] == "#"})
         return (None, f"a block typed in a light, row and column {dark[0]}") if dark else (rows, None)
     if any(e.get("cells") for e in puzzle["entries"]):    # a light that runs from layer to layer, or bends
-        lit = {c for e in puzzle["entries"] for c in squares(e)}
+        lit = lit_squares(puzzle)
         want = ["".join("." if (x, y) in lit else "#" for x in range(puzzle["dimensions"]["cols"]))
                 for y in range(puzzle["dimensions"]["rows"])]
     else:
@@ -524,7 +551,8 @@ def vouched(puzzle, spelled, altered):
 
 def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
-    typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words."""
+    typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words.
+    An `unclued` light's answer is there by its id (groups.unclued)."""
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
         return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
@@ -534,7 +562,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     why = not named and "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle, altered))
     if why:
         return None, [], why
-    lit = {c for e in puzzle["entries"] for c in squares(e)}
+    lit = lit_squares(puzzle)
     whys = []
     for reader, grids in () if named else sorted(readings.items()):
         rows, why = typed_grid(puzzle, grids)
@@ -584,16 +612,27 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
         held = (e.get("solution") or "").strip().upper()
         if held and held != fill_[entry_id(e)] and not replace:
             return None, sorted(typed), f"{entry_id(e)} is held as {held}, typed {fill_[entry_id(e)]}"
+    loose = with_unclued(puzzle, {}, letters)
+    for uid, light in groups.unclued(puzzle):
+        if light.get("solution") not in (None, "", loose[uid]) and not replace:
+            return None, sorted(typed), f"{uid} is held as {light['solution']}, typed {loose[uid]}"
     why = archive.wrong_grid(puzzle["entries"], fill_, puzzle["id"].rsplit("-", 1)[0], int(puzzle["number"]), printed=str(day))
     if why:
         return None, sorted(typed), why
+    if puzzle.get("numeric"):       # no word to be a letter off
+        return {**fill_, **loose}, sorted(typed), None
     own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
     words = {**fill_, **{k: a["from"] for k, a in (altered or {}).items()}}
     doubtful = [] if replace else [k for k in archive.flagged_lights(
         words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
-    return fill_, sorted(typed), None
+    return {**fill_, **loose}, sorted(typed), None
+
+
+def with_unclued(puzzle, answers, letters):
+    """`answers` and, by its id, what `letters` ({(x, y): character}) puts in each `unclued` light."""
+    return {**answers, **{uid: "".join(letters[c] for c in squares(light)) for uid, light in groups.unclued(puzzle)}}
 
 
 def alter(puzzle, was, altered):
@@ -651,6 +690,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, why))
             continue
         judged, bad, told = puzzle, [], (lines_of or {}).get(str(puzzle["number"]))
+        loose = {uid: answers.pop(uid) for uid, _ in groups.unclued(puzzle)}
         fill_ = dict(answers)
         if told:
             if set(told) != set(answers) or len(set(told.values())) != len(told) or not puzzle.get("looseClues"):
@@ -658,7 +698,7 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 continue
             fill_ = {lid: {"answer": word, "line": told[lid]} for lid, word in answers.items()}
             judged, bad = apply_solution.loose_fill(puzzle, fill_)
-        _, crossings, wrong = apply_solution.check_fill(judged, answers)
+        _, crossings, wrong = apply_solution.check_fill(judged, {**answers, **loose})
         bad = bad + wrong + apply_solution.check_off_grid(puzzle, {
             k: v["answer"] if isinstance(v, dict) else v for k, v in fill_.items()})
         if bad:
@@ -668,6 +708,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
+        for uid, light in groups.unclued(puzzle):
+            light["solution"] = loose[uid]
         if told:    # each clue line holds the answer its light gives it
             for cid, item in groups.off_grid(puzzle):
                 item["solution"] = fill_[cid]["answer"]
