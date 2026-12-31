@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -817,10 +818,32 @@
     "enumeration": "4"
    },
    "solution": "EATS",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Included among the flea, tsetse fly and like genera'. The answer is hidden in 'flea, tsetse', but no clue word as held defines it: 'fly and like genera' names insects, not the act of consuming.",
-    "clue": "Included among the flea, tsetse fly and like genera",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Included among",
+       "at": 0,
+       "note": "included among means contained within, so a run of letters is lifted from inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the flea, tsetse fly and like genera",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naturalist is classing a creature with fleas, tsetse flies and similar insects.",
+     "walkthrough": "The clue offers no separate definition. 'Included among' looks like zoological classification, and the list of insects is only there for its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Included"
+    }
    }
   },
   {

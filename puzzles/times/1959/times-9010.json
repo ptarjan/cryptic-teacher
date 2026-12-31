@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -410,10 +411,55 @@
     "enumeration": "6"
    },
    "solution": "EMBOSS",
-   "annotationWithheld": {
-    "why": "'It makes me turn to the chief': rev of 'me' plus BOSS covers the letters, but no clue word defines the answer ('It makes' is not a definition)",
-    "clue": "It makes me turn to the chief",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to means up against, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "It makes",
+         "at": 0,
+         "note": "it makes says that something is forced to happen to the next word: here, a change of direction"
+        },
+        {
+         "text": "turn",
+         "at": 12,
+         "note": "to turn is to face the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "me",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "the chief",
+       "at": 20,
+       "gives": "BOSS",
+       "note": "the chief is the person in charge, the boss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something forces the speaker to seek help from the person in charge.",
+     "walkthrough": "The clue offers no separate definition. 'Turn to' reads as asking for help; split it and 'turn' is an instruction by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {

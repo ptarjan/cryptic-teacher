@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -467,10 +468,33 @@
     "enumeration": "5"
    },
    "solution": "LOBAR",
-   "annotationWithheld": {
-    "why": "'See, a place for a drink!' gives LO + BAR but no word defines LOBAR (of a lobe); no defining word found",
-    "clue": "See, a place for a drink!",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or see"
+      },
+      {
+       "words": "a place for a drink",
+       "at": 5,
+       "gives": "BAR",
+       "note": "a bar is a place that serves drinks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thirsty walker points out a pub with delight.",
+     "walkthrough": "The clue offers no separate definition. 'See' is an exclamation here, of the kind found in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   },
   {
@@ -1036,10 +1060,46 @@
     "enumeration": "5"
    },
    "solution": "FRESH",
-   "annotationWithheld": {
-    "why": "'Nearly free ? Hush !' gives FRE(E) + SH but no word defines FRESH; no defining word found",
-    "clue": "Nearly free ? Hush !",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Nearly",
+         "at": 0,
+         "note": "nearly means not quite all, so the word stops one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "free",
+         "at": 7
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "Hush",
+       "at": 14,
+       "gives": "SH",
+       "note": "sh is a sound made to ask for silence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone whispers to a prisoner on the point of release.",
+     "walkthrough": "The clue offers no separate definition. 'Nearly free' suggests an escape or a bargain, but 'Nearly' trims the word beside it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nearly"
+    }
    }
   },
   {
