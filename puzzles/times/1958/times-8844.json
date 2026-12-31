@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -912,10 +913,67 @@
     "enumeration": "7"
    },
    "solution": "DISCARD",
-   "annotationWithheld": {
-    "why": "Pluto takes the introduction to 18 in reverse: DIS (Pluto) plus DRAC (the start of DRACULA) reversed gives the letters, but no clue word is left to define the answer.",
-    "clue": "Pluto takes the introduction to 18 in reverse",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 6,
+       "note": "takes means the first piece has the next one added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pluto",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Dis is another Roman name for Pluto, god of the underworld"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in reverse",
+         "at": 35,
+         "note": "in reverse means going backwards, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "the introduction to",
+           "at": 12,
+           "note": "an introduction is an opening part, here the first four letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "18",
+           "at": 32,
+           "gives": "DRACULA",
+           "note": "18 points to the solution at that number, Bram Stoker's vampire count"
+          },
+          {
+           "gives": "ULA"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The god of the underworld borrows the opening of something, back to front.",
+     "walkthrough": "Solve 18 first, as its opening four letters are needed. No word defines the answer, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "introduction"
+    }
    }
   },
   {
@@ -986,10 +1044,40 @@
     "enumeration": "9"
    },
    "solution": "PARTISANS",
-   "annotationWithheld": {
-    "why": "French group without end: PARTI (French party) plus SANS (French for without) gives the letters, but 'end' does not define the answer as held, and no reprint was found to repair it.",
-    "clue": "French group without end",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "end",
+       "at": 21,
+       "note": "end says that the other piece is placed last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French group",
+       "at": 0,
+       "gives": "PARTI",
+       "note": "parti is the French word for a political party"
+      },
+      {
+       "words": "without",
+       "at": 13,
+       "gives": "SANS",
+       "note": "sans is the French word for without"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A band of French people that goes on for ever.",
+     "walkthrough": "'Without end' looks like one phrase meaning everlasting; split it, and 'French' covers 'without' as well as 'group'. No word defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {

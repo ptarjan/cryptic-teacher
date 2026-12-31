@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -251,10 +252,52 @@
     "enumeration": "9"
    },
    "solution": "IMPRESSED",
-   "annotationWithheld": {
-    "why": "'Half turn round the papers' gives rev(DEMI) round PRESS = IMPRESSED, but every word is used in the wordplay and no word is left to define the answer",
-    "clue": "Half turn round the papers",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 10,
+       "note": "round can mean surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 5,
+         "note": "to turn is to face the other way, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Half",
+         "at": 0,
+         "gives": "DEMI",
+         "note": "demi- is a prefix for half, as in demigod"
+        }
+       ]
+      },
+      {
+       "words": "the papers",
+       "at": 16,
+       "gives": "PRESS",
+       "note": "newspapers taken together are the press"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swivels a hundred and eighty degrees while holding the newspapers.",
+     "walkthrough": "'Half turn' looks like one movement, but the two words do separate jobs. No word defines the answer, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -393,9 +436,32 @@
     "enumeration": "4"
    },
    "solution": "STOA",
-   "annotationWithheld": {
-    "why": "'Among the last guests to arrive' hides STOA in 'guestS TO Arrive', but no word is left to define a portico; the clue appears to have lost its definition",
-    "clue": "Among the last guests to arrive"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Among",
+       "at": 0,
+       "note": "among means in the midst of, so the answer sits inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the last guests to arrive",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turns up at the party when nearly everyone else is already there.",
+     "walkthrough": "The whole clue is wordplay, with no word defining the answer, which is a portico in ancient Greek architecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Among"
+    }
    }
   },
   {

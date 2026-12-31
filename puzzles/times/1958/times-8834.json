@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -212,9 +213,9 @@
    },
    "solution": "MOTIVE",
    "annotationWithheld": {
-    "why": "Tom's back, then to act: MOT (Tom reversed) accounts for three letters, but nothing in the clue as held gives IVE, and 'to act' alone is no definition of MOTIVE",
+    "why": "Clue as held is 'Tom's back, then to act': 'Tom's back' gives MOT, but no word gives IVE; a word or two (such as 'I've') seems to be missing before 'to act', and the page is needed to read it.",
     "clue": "Tom's back, then to act",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+    "answer": "MOTIVE"
    }
   },
   {
@@ -1169,10 +1170,50 @@
     "enumeration": "6"
    },
    "solution": "REWARD",
-   "annotationWithheld": {
-    "why": "Raw back in appropriate colour: rev(RAW) inside RED gives the letters, but no clue word is left to define REWARD, so the clue as held has wordplay and no definition",
-    "clue": "Raw back in appropriate colour",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appropriate colour",
+       "at": 12,
+       "gives": "RED",
+       "note": "the colour that suits uncooked meat is that of blood"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 4,
+         "note": "back means going the other way, so letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Raw",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skin on someone's back is sore, and it looks the part.",
+     "walkthrough": "The colour is called 'appropriate' because it is the colour of raw meat. No word defines the answer, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {

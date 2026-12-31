@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -122,11 +123,31 @@
     "enumeration": "5"
    },
    "solution": "CYCLE",
-   "annotationWithheld": {
-    "why": "The printed blank was put back in this clue; its hint is being written afresh.",
-    "clue": "\" Better fifty years of Europe than a —— of Cathay\" (Tennyson)",
-    "answer": "CYCLE",
-    "recheck": "the printed blank (——) is back in the clue text"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\" Better fifty years of Europe than a —— of Cathay\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\" Better fifty years of Europe than a —— of Cathay\" (Tennyson)",
+       "at": 0,
+       "note": "a line of verse with one word left out: Tennyson weighs a short span in Europe against a vast age in China"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet declares that half a century in Europe beats a far longer spell in China.",
+     "walkthrough": "The line comes near the end of 'Locksley Hall'. Cathay is an old name for China, so the missing word must be a stretch of time far longer than fifty years.",
+     "definitionFit": "Tennyson's line in 'Locksley Hall' uses this word for an immensely long age of time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,10 +428,50 @@
     "enumeration": "5"
    },
    "solution": "LEGAL",
-   "annotationWithheld": {
-    "why": "Clue as held is 'For example, all change about it': EG inside an anagram of ALL gives LEGAL, but no word defines the answer.",
-    "clue": "For example, all change about it",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about it",
+       "at": 24,
+       "note": "about can mean surrounding, so one part goes round the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 17,
+         "note": "to change is to alter, so letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "For example",
+       "at": 0,
+       "gives": "EG",
+       "note": "e.g. is the short form of the Latin for 'for example'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone, for instance, is having a change of mind about something.",
+     "walkthrough": "The whole clue is wordplay, with no word defining the answer, as Times clues of the 1950s sometimes were. 'It' refers back to the opening two words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -498,10 +559,39 @@
     "enumeration": "7"
    },
    "solution": "SUGARED",
-   "annotationWithheld": {
-    "why": "Clue as held is 'French station in the south': GARE inside SUD gives SUGARED, but no word defines the answer.",
-    "clue": "French station in the south",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one piece inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the south",
+       "at": 18,
+       "gives": "SUD",
+       "note": "sud is the French word for south"
+      },
+      {
+       "words": "French station",
+       "at": 0,
+       "gives": "GARE",
+       "note": "gare is the French word for a railway station"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway stop somewhere in the southern part of France.",
+     "walkthrough": "'French' has to be applied to both nouns, the station and the south. No word defines the answer, as Times clues of the 1950s sometimes allowed."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -781,10 +871,40 @@
     "enumeration": "7"
    },
    "solution": "RESTORE",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Relax with rough metal': REST plus ORE gives RESTORE, but no word defines the answer.",
-    "clue": "Relax with rough metal",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with sets one piece alongside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Relax",
+       "at": 0,
+       "gives": "REST",
+       "note": "to relax is to take one's ease"
+      },
+      {
+       "words": "rough metal",
+       "at": 11,
+       "gives": "ORE",
+       "note": "metal in its rough state is still in the rock it was mined from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unwinding to the sound of some raucous heavy music.",
+     "walkthrough": "The whole clue is wordplay, with no word defining the answer, as Times clues of the 1950s sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -1091,10 +1211,40 @@
     "enumeration": "5"
    },
    "solution": "LINEN",
-   "annotationWithheld": {
-    "why": "Clue as held is 'The way of a bee to the north': LINE (as in beeline) plus N gives LINEN, but no word defines the answer.",
-    "clue": "The way of a bee to the north",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to joins the first piece on to the one that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The way of a bee",
+       "at": 0,
+       "gives": "LINE",
+       "note": "a bee is said to fly home by the straightest course, hence 'beeline'"
+      },
+      {
+       "words": "the north",
+       "at": 20,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bee sets off on its flight northwards.",
+     "walkthrough": "The whole clue is wordplay, with no word defining the answer, as Times clues of the 1950s sometimes were."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {

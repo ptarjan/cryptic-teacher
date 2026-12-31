@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1132,10 +1133,32 @@
     "enumeration": "5"
    },
    "solution": "ISTLE",
-   "annotationWithheld": {
-    "why": "'Overlapping tiles ?' as held: TILES is an anagram of the answer under 'Overlapping', but no clue word defines ISTLE (a plant fibre), so the clue gives no definition",
-    "clue": "Overlapping tiles ?",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Overlapping",
+       "at": 0,
+       "note": "things that overlap lie across one another, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tiles",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A roofer wonders how the slates are laid.",
+     "walkthrough": "The whole clue is wordplay, with no word defining the answer, which is a tropical fibre used for cord and carpets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Overlapping"
+    }
    }
   },
   {
