@@ -121,6 +121,8 @@ def _article(root, aid):
 #: The search index, on the media drive, is read only when at least this many articles are
 #: new: it saves opening the Quicks and the later years. A night's few are opened instead.
 INDEX_FROM = 500
+#: Articles read between two writes of the list of those read.
+BATCH = 500
 
 
 def _ruled_out(cache, last):
@@ -165,15 +167,22 @@ def articles(cache=CACHE, last=LAST_REPRINT, memo=None, counts=MIN_COUNTS):
     todo = [a for a in new if a not in quick and a not in later]
     print(f"articles: {len(ids)} cached, {len(ids) - len(new)} remembered, {len(new) - len(todo)} ruled out by the index, "
           f"reading {len(todo)}", file=sys.stderr, flush=True)
-    downloads.prefetch(root / aid / name for aid in todo for name in ("meta.json", "ocr.txt"))
-    for aid, got in zip(todo, _pool_map(lambda a: _article(root, a), todo)):
-        if got is not None:
-            seen[aid] = got or None
-    if new:
+    def save():
         Path(memo).parent.mkdir(parents=True, exist_ok=True)
         tmp = Path(memo).with_suffix(".tmp")
         tmp.write_text(json.dumps(seen))
         tmp.replace(memo)
+
+    # Saved a batch at a time: a run stopped part way carries on from its last batch.
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start:start + BATCH]
+        downloads.prefetch(root / aid / name for aid in batch for name in ("meta.json", "ocr.txt"))
+        for aid, got in zip(batch, _pool_map(lambda a: _article(root, a), batch)):
+            if got is not None:
+                seen[aid] = got or None
+        save()
+    if new and not todo:
+        save()
     out = [(a, v[0], v[1]) for a, v in sorted(seen.items())
            if v and v[0] <= last and len(COUNT.findall(v[1])) >= counts]
     print(f"articles: {len(out)} cryptics to {last}", file=sys.stderr, flush=True)

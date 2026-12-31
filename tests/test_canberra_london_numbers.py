@@ -57,6 +57,32 @@ try:
     article("9", "1983-05-02", "CRYPTIC CROSSWORD", words(13006))   # after LAST_REPRINT
     article("10", "1975-02-18", "CRYPTIC CROSSWORD", words(13006)[:3])  # too few counts to be a cryptic
 
+    # A run stopped part way keeps the batches it finished, and the next run reads only the rest.
+    half, read, kept = tmp / "half", [], (c.BATCH, c._article)
+    for k in range(1, 6):
+        (half / str(k)).mkdir(parents=True)
+        (half / str(k) / "meta.json").write_text(json.dumps({"title": f"{k:02d} Feb 1975 - CRYPTIC CROSSWORD - Trove"}))
+        (half / str(k) / "ocr.txt").write_text("no counts")
+
+    def stops(root, aid):
+        if aid == "5":
+            raise RuntimeError("stopped")
+        return kept[1](root, aid)
+
+    c.BATCH, c._article = 2, stops
+    try:
+        c.articles(half)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("the stop did not happen")
+    assert sorted(json.loads((half / ".articles.json").read_text())) == ["1", "2", "3", "4"]
+    c._article = lambda root, aid: (read.append(aid), kept[1](root, aid))[1]
+    c.articles(half)
+    assert read == ["5"], read
+    assert sorted(json.loads((half / ".articles.json").read_text())) == ["1", "2", "3", "4", "5"]
+    c.BATCH, c._article = kept
+
     reads = c.readings([src])
     arts = c.articles(cache)
     assert sorted(a[0] for a in arts) == ["1", "2", "3", "4", "5", "6", "7"], [a[0] for a in arts]
