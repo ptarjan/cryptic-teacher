@@ -182,11 +182,32 @@
     "countFrom": "grid"
    },
    "solution": "URNS",
-   "annotationWithheld": {
-    "why": "'Runs in another order': the anagram of 'Runs' uses every word of the clue, and no word defines URNS",
-    "clue": "Runs in another order",
-    "answer": "URNS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in another order",
+       "at": 5,
+       "note": "another order means a different sequence, so the letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Runs",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is running, but in a different sequence from before.",
+     "walkthrough": "The clue has no definition: it gives only the letters and the instruction to rearrange them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Runs"
+    }
    }
   },
   {
@@ -922,11 +943,36 @@
     "countFrom": "grid"
    },
    "solution": "USED",
-   "annotationWithheld": {
-    "why": "'Hidden in clue for 33 across': the letters are in 'Confused' in another clue, and no word of this clue defines USED",
-    "clue": "Hidden in clue for 33 across",
-    "answer": "USED",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "these words say the letters lie in a row inside a longer word, and here they are its closing stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clue for 33 across",
+       "at": 10,
+       "gives": "CONFUSED",
+       "note": "the clue printed at 33 across opens with the word 'Confused'"
+      },
+      {
+       "gives": "CONF"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is sent off to search the text of another clue.",
+     "walkthrough": "The clue has no definition. The clue at 33 across reads 'Confused atoms present in a plant's skin (begins a part of the body)'; its first word is the one to search."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
