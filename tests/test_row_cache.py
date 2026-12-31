@@ -12,6 +12,7 @@
 # (blog facts, ninas, lexicon, wordnet): a new data input fails here until it
 # is keyed. Never reads ~/.cache or the checkout's store: the store is scratch.
 import atexit
+import contextlib
 import json
 import os
 import shutil
@@ -147,7 +148,9 @@ def under(n, fn=parse):
     row_cache._asked.clear()
     parsed.clear()
     row_cache.cached_map("row_cache", fn, files)
-    with sqlite3.connect(row_cache.STORE) as db:
+    # Closed, not left to `with`: a connection sits in a reference cycle, so it stays open until the collector
+    # happens to run, and while one is open cached_map's close leaves rows in the WAL, out of the file's size.
+    with contextlib.closing(sqlite3.connect(row_cache.STORE)) as db:
         return sorted(parsed), set(row_cache._stored_prefixes(db))
 
 
