@@ -189,25 +189,33 @@ def head(title, description, canonical, extra="", image=None, image_alt=None):
 """
 
 
+# A puzzle on screen gets one short line of it: app.css drops the .foot-more spans while the app shows a puzzle
+# (html.ct-solve), and a puzzle's own page takes PUZZLE_FOOTER.
+COPYRIGHT = "Clues and grids &copy; their publishers, quoted for study and review."
+
 FOOTER_BLOCK = f"""<footer>
-  <p class="muted">Clues and grids &copy; their publishers, quoted for study and
-  review. The explanations and hints are this site's own.
-  <a href="{BASE}/">Solve a puzzle with hints</a> &middot;
+  <p class="muted">{COPYRIGHT}<span class="foot-more"> The explanations and hints are this site's own.
+  <a href="{BASE}/">Solve a puzzle with hints</a> &middot;</span>
   <a href="{BASE}/puzzles/">All puzzles</a> &middot;
-  <a href="{BASE}/learn/">How cryptic clues work</a> &middot;
+  <a href="{BASE}/learn/">How cryptic clues work</a><span class="foot-more"> &middot;
   <a href="{BASE}/abbreviations/">Crossword abbreviations</a> &middot;
   <a href="{BASE}/indicators/">Crossword indicators</a> &middot;
   <a href="{BASE}/difficulty/">How difficulty is rated</a> &middot;
   <a href="{BASE}/enjoyment/">How enjoyment is rated</a> &middot;
   <a href="{BASE}/showcase/">Unusual puzzles</a> &middot;
   <a href="{BASE}/progress/">Progress</a> &middot;
-  <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a>.</p>
+  <a href="https://github.com/ptarjan/cryptic-teacher">Source code</a></span>.</p>
 </footer>"""
 
-FOOTER = FOOTER_BLOCK + """
+PAGE_END = """
 </body>
 </html>
 """
+FOOTER = FOOTER_BLOCK + PAGE_END
+# No links: a puzzle page's one line of them is its pager, and the listing pages and sitemaps are the crawl path.
+PUZZLE_FOOTER = f"""<footer>
+  <p class="muted">{COPYRIGHT}</p>
+</footer>""" + PAGE_END
 
 
 def site_url(path):

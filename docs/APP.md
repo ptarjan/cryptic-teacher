@@ -582,6 +582,11 @@ device is never handed back by another.
   the easy puzzle to start on (`start_puzzle`, the easiest recent ordinary
   Gentle one with full hints) and "Latest puzzles". The hint example is written
   by hand in `index.html`.
+- **A puzzle on screen has one short line of footer.** The crawl links ("Latest
+  puzzles", the blurb, the other pages) show on the home page only: `app.css`
+  drops them under `html.ct-solve`, and a puzzle's own page takes
+  `PUZZLE_FOOTER` (`tools/page_html.py`) below its previous/next line. Puzzle
+  pages are reached by crawlers through the listing pages and the sitemaps.
 - **Its easy puzzle opens with the walk through the hints begun** (`&walk=1`,
   `nuxFromHome()` in `web/app/newcomer.js`): the same walk the first-visit box's
   dialog starts, without the dialog. Whoever has begun or closed the walk before just gets the puzzle.

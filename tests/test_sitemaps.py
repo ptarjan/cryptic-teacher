@@ -5,7 +5,7 @@
 # parts holding the rest, each puzzle in exactly one. The homepage links every
 # series page and each printing paper's newest puzzle; /puzzles/ links no puzzle;
 # and a puzzle page pages Newer/Older within its own series and links the
-# series' landing page.
+# series' landing page, with no Latest puzzles block and no footer links.
 #
 #     python3 tests/test_sitemaps.py
 #
@@ -67,6 +67,9 @@ puz = {**ps[1], "name": "x", "entries": [], "dimensions": {"cols": 15, "rows": 1
 page = B.puzzle_page(puz, ps[1], newer, older)
 results["PAGERHTML"] = ('rel="prev"' in page and 'rel="next"' in page
                         and f'{B.BASE}/puzzles/series/cryptic/">All Guardian Cryptic puzzles' in page)
+# A puzzle page is quiet: no Latest puzzles block, and no links under its pager.
+results["QUIET"] = ("Latest puzzles" not in page and "seo-nav" not in page
+                    and page.count("<footer>") == 1 and "<a " not in page.split("<footer>")[1])
 
 # Static pages link puzzles at their canonical page; ?p= appears only as a
 # nofollow "solve" link. Each series root links its year pages; the sitemap

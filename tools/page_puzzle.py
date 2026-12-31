@@ -28,9 +28,9 @@ import lettered  # a light's name where the page prints letters
 import third_way
 from groups import entry_id
 from page_html import (
-    BASE, FOOTER, ROOT, asset, breadcrumb_ld, cesc, clue_html_text, esc, head, ld, masthead, site_card_alt, site_url,
-    solve_url)
-from page_rows import datestr, kind, named, number_day, position, publisher
+    BASE, PUZZLE_FOOTER, ROOT, asset, breadcrumb_ld, cesc, clue_html_text, esc, head, ld, masthead, site_card_alt,
+    site_url, solve_url)
+from page_rows import datestr, kind, number_day, position, publisher
 from page_badges import diff_badge, harder_than, joy_badge, setter_fans_badge, setter_fans_said
 from page_lists import listing_key, listing_path, series_name, series_path, type_key
 from page_ratings import setter_link
@@ -399,19 +399,19 @@ def page_facts(puz, row):
 
 
 def pager(row, prev_p, next_p):
-    """The links to the puzzles either side of this one in its series, and to the series."""
-    # The neighbours are this puzzle's own series (see series_neighbours); the
-    # link names the paper all the same, since a book shelf spans volumes.
+    """The links to the puzzles either side of this one in its series, and to the series: one short line."""
+    # The neighbours are this puzzle's own series (see series_neighbours).
     nav = []
     if prev_p:
         nav.append(f'<a rel="prev" href="{BASE}/puzzles/{prev_p["id"]}/">'
-                   f'&larr; Newer: {esc(named(prev_p))}</a>')
+                   '&larr; Newer</a>')
     if next_p:
         nav.append(f'<a rel="next" href="{BASE}/puzzles/{next_p["id"]}/">'
-                   f'Older: {esc(named(next_p))} &rarr;</a>')
+                   'Older &rarr;</a>')
     if row and nav:
         series, _ = row["listing"]
-        nav.append(f'<a href="{site_url(series_path(series))}">All {esc(series_name(series))} puzzles</a>')
+        nav.insert(1 if prev_p else 0,
+                   f'<a href="{site_url(series_path(series))}">All {esc(series_name(series))} puzzles</a>')
     return nav
 
 
@@ -676,4 +676,4 @@ def puzzle_page(puz, meta, prev_p, next_p):
     scripts = app_return(puz["id"]) + landing_script(puz["id"])
     data = ld(article_data(n, puz, title, canonical)) + ld(breadcrumb_ld(crumbs))
     return (head(title, page_description(n, puz, annotated), canonical, scripts + data, *social_card(puz))
-            + "\n".join(body) + "\n" + FOOTER)
+            + "\n".join(body) + "\n" + PUZZLE_FOOTER)

@@ -1346,6 +1346,9 @@ html:not(.ct-solve) .seo-latest li { margin: 0 0 9px; }
 #boot-grid { display: none; }
 html.ct-boot .seo-nav, html.ct-boot footer { display: none; }
 html.ct-boot #boot-grid { display: block; }
+/* Under a puzzle there is only the footer's one short line: the crawl links and the rest of the footer are the
+   home page's. */
+html.ct-solve .seo-nav, html.ct-solve .foot-more { display: none; }
 /* The skeleton reuses the real page's layout classes, so columns and stacking follow it. --cellsize comes from
    the "#grid, .bg-grid" rule in shared.css; 18px is a 15x15's 14 gaps + 2x2px border. */
 #boot-grid .bg-title { height: 1.725rem; margin: 14px 0 4px; opacity: .6;

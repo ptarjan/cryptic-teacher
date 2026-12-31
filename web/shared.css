@@ -325,7 +325,7 @@ mark.link {
 a.gloss { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
 footer { margin-top: 34px; border-top: 1px solid var(--line); font-size: .8rem; }
 /* The crawl links have their own rule, and a second one would read as a second footer. */
-.seo-nav + footer { margin-top: 0; border-top: 0; }
+html:not(.ct-solve) .seo-nav + footer { margin-top: 0; border-top: 0; }
 
 /* Columns are a question of width; size is a question of the pointer. As one width query, an iPad would shrink
    to desktop sizes when turned to its wider side. A touch screen keeps touch sizing in both orientations. */
