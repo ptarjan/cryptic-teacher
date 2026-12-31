@@ -30,6 +30,9 @@ python3() {
       echo "width 9 (cap: memory 9, cpu —, load —, quota pace rush, reset plan rushing) · weekly 4% now; was 3" >&2
       echo 9 ;;
     bare) echo "width 5 (cap: memory 5, quota pace 5) · weekly 4% now; was 3" >&2; echo 5 ;;
+    held) echo "width 3 (cap: memory 14, pressure 3, ceiling 3, quota pace rush) · was 1" >&2; echo 3 ;;
+    lifted) echo "width 3 (cap: memory 12, ceiling 3, quota pace rush) · was 3" >&2; echo 3 ;;
+    moved) echo "width 3 (cap: memory 9, ceiling 3, quota pace rush) · was 3" >&2; echo 3 ;;
     none) echo "Traceback: boom" >&2 ;;
   esac
 }
@@ -48,6 +51,16 @@ check "an unchanged width is not logged again" 0 "$(grep -c '^width ' "$tree/err
 PLANNER_MODE=bare
 out=$(wave_width 2>"$tree/err")
 check "a width line alone is still logged" 1 "$(grep -c '^width 5 ' "$tree/err")"
+
+PLANNER_MODE=held
+out=$(wave_width 2>"$tree/err")
+check "a cap that holds the width is logged" 1 "$(grep -c '^width 3 .*pressure 3, ceiling 3' "$tree/err")"
+PLANNER_MODE=lifted
+out=$(wave_width 2>"$tree/err")
+check "and so is its lifting, at the same width" 1 "$(grep -c '^width 3 (cap: memory 12, ceiling 3' "$tree/err")"
+PLANNER_MODE=moved
+out=$(wave_width 2>"$tree/err")
+check "a cap moving above the width is not" 0 "$(grep -c '^width ' "$tree/err")"
 
 PLANNER_MODE=none wide=7
 out=$(wave_width 2>"$tree/err")

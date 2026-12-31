@@ -320,8 +320,10 @@ wave_width() {
   # function's stdout IS the width.
   # The width, and the rush decision (prereset_plan.rush_choice: rushing, or pacing
   # to the natural reset, with the manual resets left), which can change alone.
-  local said_key
-  said_key="${key%% (*}$(grep -o 'reset plan [^,)]*' <<<"$key")"
+  # The caps that equal the width are what tools/burn_log.py says holds it: a pressure cap that
+  # lifts onto a ceiling of the same width left "the machine is under heavy load" standing.
+  local said_key caps="${key#*(cap: }" n="${key%% (*}"
+  said_key="$n$(grep -o 'reset plan [^,)]*' <<<"$key")$(tr ',' '\n' <<<"${caps%)}" | grep -E " ${n#width }\$" | tr -d '\n')"
   if [ -n "$key" ] && [ "$said_key" != "$(cat "$said" 2>/dev/null)" ]; then
     printf '%s\n' "$said_key" >"$said"
     printf '%s · %s in flight · %s committed last hour\n' "$key" "${#POOL_RUNS[@]}" \
