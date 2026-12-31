@@ -22,6 +22,7 @@ from math import comb, factorial, log2
 from operator import add, mul
 
 import barred_lights
+import entry_instructions
 import full_squares
 import grid_parts
 import kept_letters
@@ -2405,6 +2406,9 @@ def crossed_faults(puzzle, letters):
         out.append(f"openGrid: {sum(len(ch) > 1 for one in laid for ch in one.values())} shots end in a pocket, and the page says six, "
                    "one in each")
     total, own = path_choices(told, size) if way in (None, "path") else (sum(own), own)
+    if way in (None, "path") and entry_instructions.stated(puzzle):     # a line whose answer spells its path chose no bend
+        own = [bits if (said := entry_instructions.bits(puzzle, item, run)) is None else min(bits, said)
+               for bits, item, (run, _, _) in zip(own, lines, told)]
     free = [log2(len(letters)) * (not squares) for squares in start]  # a start no number gives: any square
     where = log2(comb(len(letters), len(mines))) if way == "mines" else 0  # which squares the mines are in
     begun = start_bits(puzzle, start, len(letters))

@@ -700,7 +700,9 @@ for it; those lines read nowhere, and each solved diagram holds just their lette
 (2856: a corner square, or the middle one of a long side, holds the letter its shot lays there and then the two in the pocket), `split` (2568, whose clues print the difference of the two parts) and `block` (4168, a
 solid whose layers are the grid's `numberedParts`, all of one size and in order: an answer goes through the layers as well as along them). The lines of all
 these must prove their own paths (`open_grid.unproved`): the letters that two lines share, each worth log2 15 bits, outweigh by
-20 bits the choices made in laying the lines, and every line shares one. A square no line runs through is left empty
+20 bits the choices made in laying the lines, and every line shares one. Where the preamble says that answers contain the way they are
+entered (Listener 3286), a line whose whole answer (`alteration.from`) has one part OVER, ABOVE, ON, UNDER or BELOW the other, and which lies
+just so, is held to the choice of that word and not to its bends (`tools/entry_instructions.py`). A square no line runs through is left empty
 (`fullSquares`), which needs no grant. `{"way": "plain"}` is a page
 whose diagram prints no number, and whose answers run across or down for the solver to place
 (an Azed "Carte Blanche", tag `blank-grid`): `squareLabels` is all empty, each line is under an Across or a Down `heading`,
