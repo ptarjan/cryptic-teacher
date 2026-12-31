@@ -684,16 +684,17 @@ check("a blank grid of the Jumbo's size", [True, False, False],
 check("a blank grid of the Prize's size", [True, False],
       [gale_grids.blank_grid(i, gale_grids.PRIZE_SIDES, gale_grids.PRIZE_LEAST) for i in (page(15), page(13))])
 
-# A page asked for with none held is that page, though the contents name the daily crossword on another
-# (TTDA 1996-12-21: page 59 brought page 20); with one held, the crossword named elsewhere still comes first.
+# A page asked for is that page, though the contents name the daily crossword on another
+# (TTDA 1996-12-21: page 59 brought page 20); when it is the one held, the crossword named elsewhere comes.
 ASKED = {"originalDocument": {"articleTableOfContents": [
     {"docId": "IF0502196680", "docTitle": "The Times Crossword No 20,357", "startingPage": 20},
     {"docId": "IF0502196949", "docTitle": "Christmas Chess Quiz", "startingPage": 59}]},
     "pageDocuments": [{"pageNumber": p, "mediaRecordId": f"r{p}"} for p in (20, 59)]}
 XMAS = datetime.date(1996, 12, 21)
-check("a page asked for, by what is held", [59, 20],
+check("a page asked for, by what is held", [59, 20, 59],
       [gd.asked_page("TTDA", XMAS, [ASKED], 59, docs)["page"] for docs in (
-          {}, {"TTDA/1996-12-21": {"doc": "IF0502196949", "records": ["r59"], "page": 59}})])
+          {}, {"TTDA/1996-12-21": {"doc": "IF0502196949", "records": ["r59"], "page": 59}},
+          {"TTDA/1996-12-21": {"doc": "IF0502196000", "records": ["r7"], "page": 7}})])
 
 print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
