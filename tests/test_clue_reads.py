@@ -65,7 +65,10 @@ for what, held, change, want in (
         ("one half used twice", CUT, reads(1, text="Blue man", tailAt="2-across"), "is not another clue"),
         ("a half taken from a clue that keeps it", CUT, lambda p, e: e[1]["clue"].pop("reads"), "as if it kept it"),
         ("words of the print left over", CUT, reads(2, text="Silver irch"), "not all that is printed"),
-        ("a line with no light", CUT, lambda p, e: p.update(offGrid=[{"clue": {"text": "a", "reads": {"text": "b"}}}]), "only for")):
+        ("a line with no light", CUT, lambda p, e: p.update(offGrid=[{"clue": {"text": "a", "reads": {"text": "b"}}}]),
+         "no grant says they are"),
+        ("a second clue of one light", CUT,
+         lambda p, e: e[0].update(alsoClued=[{"clue": {"text": "a", "reads": {"text": "b"}}}]), "only for a clue printed")):
     got = said(held, change)
     check(f"refused: {what}", True, want in got or got)
 
