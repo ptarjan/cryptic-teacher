@@ -13,6 +13,8 @@
                    line, "= the line" one with no answer of its own (a sum, a line of verse), either with the name the page
                    gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
                    beside it holds the clues that do print their light's number, and may be empty
+                   With no <id>.txt, "# ACROSS" and "# DOWN" over clues the preamble says are in the conventional order and
+                   need no numbers: each is its light's by its place, on a --grids line's grid (tools/ordered_clues.py)
     <id>.heads     beside a label file (--labels), Listener: the clues' labels name no light. "grid: unnumbered", "labels:
                    printed", "labels: none" or "labels: some" (Listener 4207), and "7<TAB>GROUP B" for a title over the seventh clue. Every reader writes
                    one, and the label file is then taken as that page's <id>.loose (lettered_lines)
@@ -155,6 +157,7 @@ import json_merge
 import lettered
 import lettered_pages
 import numbered_lists
+import ordered_clues
 import paper_notes
 import parted_pages
 import punctuation
@@ -9016,6 +9019,9 @@ def main(argv=None):
     if args.labels:
         args.readings = Path(tempfile.mkdtemp(prefix="labels-"))
         refused = from_labels(args.labels, args.readings)
+    settled_lines, grid_told = settled_grid.settled_lines(args.grids), {}  # grid_told: {pid: its grid, the evidence run}
+    args.readings, unordered = ordered_clues.readings(args.readings, settled_lines, note_of, Path(tempfile.mkdtemp(prefix="ordered-")))
+    refused.update(unordered)
     import file_archive_org_puzzles as fa
     import edition_commit
     import series as series_meta
@@ -9025,7 +9031,6 @@ def main(argv=None):
     printed = {r["page"]: r.get("number_printed", "") for r in numbers}
     cuts = cut_scans(args.cut)
     told_of = json.loads(args.told.read_text()) if args.told else {}
-    settled_lines, grid_told = settled_grid.settled_lines(args.grids), {}  # grid_told: {pid: its grid, the evidence run}
     looks_of = readers_of(args.looks) if args.looks else {}
     if lost := unread_beside(args.readings):  # a page no reader typed a .txt of has no row to say it on
         print(lost, file=sys.stderr)

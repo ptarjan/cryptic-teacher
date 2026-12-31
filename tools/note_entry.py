@@ -10,7 +10,7 @@ import re
 import groups
 import preamble_grants
 
-STATED = re.compile(r"\bharmoni[sz]e the inconsistent notation\b.*\benter the notes in the grid\b", re.I | re.S)
+STATED = re.compile(r"\bharmoni[sz]e the inconsistent notation\b.*\benter the notes in the (?:grid|diagram)\b", re.I | re.S)
 ONE_ACCIDENTAL = re.compile(r"\bthe one accidental\b", re.I)
 FLAT = "FLAT"
 NAMES = {**{ch: ch for ch in "ABCDEFG"}, "H": "B", "DO": "C", "DOH": "C", "RE": "D", "RAY": "D", "MI": "E", "ME": "E", "FA": "F", "FAH": "F",
