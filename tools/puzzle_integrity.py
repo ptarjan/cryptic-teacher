@@ -3270,7 +3270,7 @@ def check_wordplay_sources(puzzle, flags):
     entry of the puzzle other than itself, no two name the same one, and, once the
     puzzle is fully swapped, the sources are a permutation of the sourced entries. A
     `wordplaySwap.within` of `initial` / `length` holds each source to the same first letter /
-    letter count. Without it a source needs a preamble to say so."""
+    letter count. With or without it a source needs a preamble, printed or reported, to say so."""
     pid = puzzle.get("id")
     entries = puzzle.get("entries") or []
     ids = {f"{e.get('number')}-{e.get('direction')}": e for e in entries}
@@ -3280,8 +3280,8 @@ def check_wordplay_sources(puzzle, flags):
         if swap:
             flags.append(("SWAPPED", pid, "wordplaySwap, but no entry has a wordplaySource"))
         return
-    if not puzzle.get("preamble"):
-        flags.append(("SWAPPED", pid, "wordplaySource, but the puzzle prints no preamble to swap the wordplay"))
+    if not puzzle.get("preamble") and not puzzle.get("preambleReport"):     # a report stands where the preamble does
+        flags.append(("SWAPPED", pid, "wordplaySource, but the puzzle has no preamble, printed or reported, to swap the wordplay"))
     used = {}
     for i, e in sourced.items():
         src = e["wordplaySource"]

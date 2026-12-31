@@ -424,17 +424,35 @@ def refusal_summary(pid, since):
     return " | ".join(out)
 
 
-def redo_refusal(entry, new, relisted, pid):
+def swap_definitions(entry, new, puzzle, annotations, swap):
+    """The definitions printed in the clue that `new`, a hint of a wordplay-swap run, takes its wordplay from: the only
+    ones that wordplay can overlap. Read off the run's own hint for that clue, since the puzzle on file holds neither the
+    swap nor the new definitions until the run is written. None when this is no swapped hint (annotation.swapped_definitions)."""
+    import annotation
+    swap = puzzle.get(SWAP_KEY) if swap is None else swap
+    source = (new or {}).get("wordplaySource") or entry.get("wordplaySource")
+    if not swap or not source:
+        return None
+    entries = []
+    for e in puzzle["entries"]:
+        if entry_id(e) == source and isinstance(annotations.get(source), dict):
+            hint = landed(copy.deepcopy(annotations[source]), e, puzzle["entries"], source, [], puzzle)
+            e = {**e, "annotation": hint} if hint else e
+        entries.append(e)
+    return annotation.swapped_definitions({**entry, "wordplaySource": source}, {**puzzle, "entries": entries, SWAP_KEY: swap})
+
+
+def redo_refusal(entry, new, relisted, pid, held=None):
     """Why a redo `new` of `entry` is refused, in the words apply prints after the clue id; None when it
     passes. The one gate apply and `annotate_check --try` both run (a draft that passes --try is not then
     refused for a reason --try could have said). `relisted` is shape_queue.listed_for_run(puzzle).
     A listed clue is held to the detectors, and to what the old hint had; any other annotated clue, to
     what the old hint had (timesjumbo-1784 6d: a redo dropped "displayed, in"): the comparison is
     validate_annotations.redo_regressions. An annotated clue not on the list may not add a fault
-    the validator's shape rules find (shape_queue.introduced)."""
+    the validator's shape rules find (shape_queue.introduced). `held` is swap_definitions()."""
     eid = entry_id(entry)
     if eid in relisted:
-        detected = shape_queue.findings(entry, new, pid)
+        detected = shape_queue.findings(entry, new, pid, held)
         found = detected + shape_queue.regressions(entry, new)
         if not detected and found:   # only what the redo lost: not the old fault
             return ("this redo gives up what the annotation on file had: "
@@ -452,7 +470,7 @@ def redo_refusal(entry, new, relisted, pid):
             return ("this redo gives up what the annotation on file had: "
                     f"{'; '.join(lost)}. Keep every clue word explained and the wordplay tree "
                     f"as real as it was, or give null to keep the old hint.")
-        if added := shape_queue.introduced(entry, new, pid):
+        if added := shape_queue.introduced(entry, new, pid, held):
             return ("this redo adds what the validator refuses: "
                     f"{'; '.join(added)}. Write the wordplay tree again without those faults, "
                     f"or give null to keep the old hint.")
@@ -1063,7 +1081,8 @@ def apply(path, annotations, by=None, only=None, partial=False):
                 if why:
                     errors.append(f"{entry_id(entry)}: {why}")
                     new = None
-            if new is not None and (why := redo_refusal(read, new, relisted, puzzle.get("id"))):
+            if new is not None and (why := redo_refusal(
+                    read, new, relisted, puzzle.get("id"), swap_definitions(entry, new, puzzle, annotations, swap))):
                 errors.append(f"{entry_id(entry)}: {why}")
                 new = None
             old = (was.get("annotation") if (

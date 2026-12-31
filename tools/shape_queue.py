@@ -617,18 +617,20 @@ def _kept_by_puzzle():
     return _kept_cache["out"]
 
 
-def findings(entry, ann=None, pid=None):
+def findings(entry, ann=None, pid=None, held=None):
     """The precise detectors' findings on `ann` (default: the entry's own
     annotation) as "detector: what" strings; [] when they pass it. Given the
-    puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
+    puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped.
+    `held` is the definitions printed in the clue `ann` takes its wordplay from, when a run files that swap now and
+    the puzzle on file does not say so yet (apply_annotations.swap_definitions)."""
     entry = _as_read(entry, pid)
     import hidden_messages
     if ann is not None:
         entry = hidden_messages.leftover({**entry, "annotation": ann})     # struck letters: the clue as it is read
         ann = entry["annotation"]
     entry = hidden_messages.leftover(entry)
-    got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid), _running_text(pid),
-                    _partner(entry, pid))
+    got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid) if held is None else held,
+                    _running_text(pid), _partner(entry, pid))
     if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
         got = got + ["bareAnagramSignal: " + WHY["bareAnagramSignal"]]
     if _filler_fit(entry, entry.get("annotation") if ann is None else ann):
@@ -1450,15 +1452,15 @@ def regressions(entry, new):
     return V.redo_regressions(entry.get("annotation"), new, (entry.get("clue") or {}).get("text", ""))
 
 
-def introduced(entry, new, pid=None):
+def introduced(entry, new, pid=None, held=None):
     """The detectors' findings on `new` that the entry's own annotation on file does not have, as
     "detector: what" strings; [] when the redo adds no fault. The validator holds every annotated
     clue to these rules (a puzzle's ratchet allows only the faults it already had), so a redo of a
     clue that is not on the list is held to them too: it may keep what it had, never add one
-    (--try and the gate passed trees the validator then refused: cyclops-175 1a, sundaytough-129 4d)."""
+    (--try and the gate passed trees the validator then refused: cyclops-175 1a, sundaytough-129 4d). `held`: see findings()."""
     had = collections.Counter(f.split(":")[0] for f in findings(entry, pid=pid))
     out = []
-    for f in findings(entry, new, pid):
+    for f in findings(entry, new, pid, held):
         name = f.split(":")[0]
         if had[name] > 0:
             had[name] -= 1

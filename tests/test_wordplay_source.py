@@ -105,6 +105,8 @@ check("a swap that is not a permutation is flagged", 1, len([f for f in flags(q)
 q = copy.deepcopy(p)
 del q["preamble"]
 check("a source with no preamble is flagged", 1, len([f for f in flags(q) if "preamble" in f]))
+q["preambleReport"] = {"from": "blog", "text": PUZZLE["preamble"], "url": "https://x.test"}
+check("a reported preamble stands where the printed one does", [], [f for f in flags(q) if "preamble" in f])
 check("a plain puzzle is clean", [], flags({"id": "t-2", "entries": [E1, E2]}))
 check("the schema takes the field and the puzzle key", [], [m for m in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(p))) if not m.startswith(("$: missing required key", "$: matches none"))])
 

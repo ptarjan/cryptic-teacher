@@ -16,6 +16,9 @@
    "words": "The wordplay for each answer leaves out its first letter"
   }
  ],
+ "wordplaySwap": {
+  "within": "initial"
+ },
  "dimensions": {
   "cols": 15,
   "rows": 15
@@ -36,7 +39,8 @@
   "check": "grid and clues read from the Guardian's article page and its grid picture, its numbering matching the clue list; every fifteensquared answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -52,23 +56,35 @@
     "enumeration": "8"
    },
    "solution": "DISRAELI",
+   "wordplaySource": "20-across",
    "annotation": {
     "definitions": [
      {
       "text": "Old Tory",
-      "at": 0,
-      "meaning": "this clue's own definition: a Conservative statesman of the past; the puzzle's rule supplies no wordplay here for this answer"
-     },
-     {
-      "text": "taking masses to the left",
-      "at": 9,
-      "meaning": "wordplay for another answer: SO MANY written right to left gives the tail of 17-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "National",
+       "at": 0,
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "National",
+       "at": 0,
+       "gives": "ISRAELI",
+       "note": "a national is a citizen of a country, here of Israel"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A former Conservative politician who drew the crowds to the left wing.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus ISRAELI, which 20-across's 'National' clues.",
-     "definitionFit": "Benjamin Disraeli was a nineteenth-century Conservative prime minister, the archetypal old Tory."
+     "surface": "A former Conservative carries the crowds with him towards left-wing politics.",
+     "walkthrough": "The wordplay is printed at 20 Across, whose own definition is 'control'; it skips the initial D.",
+     "definitionFit": "Benjamin Disraeli was a nineteenth-century Conservative prime minister."
     },
     "features": {
      "aptDefinition": false,
@@ -89,23 +105,45 @@
     "enumeration": "4"
    },
    "solution": "DEEP",
+   "wordplaySource": "15-across",
    "annotation": {
     "definitions": [
      {
       "text": "Low",
-      "at": 0,
-      "meaning": "this clue's own definition, in the sense of pitch; this clue gives no letters for this answer"
-     },
-     {
-      "text": "suggest rubbing out leader",
-      "at": 7,
-      "meaning": "wordplay for another answer: NOMINATE losing its first letter, the tail of 20-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 12,
+         "note": "in a down entry, up means the letters are written upwards, so they reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "urine",
+         "at": 6,
+         "gives": "PEE",
+         "note": "pee is an everyday word for urine"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
      "surface": "A quiet hint about removing the person in charge.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus EEP: 'urine up' in 15-across, PEE turned upwards.",
-     "definitionFit": "A deep voice or note is a low one, so the adjective matches in the sense of pitch."
+     "walkthrough": "The wordplay is printed at 15 Across, whose own definition is 'Shake'. That is an across clue, but this answer runs down, so 'up' turns the letters.",
+     "definitionFit": "A deep voice or note is a low one."
     },
     "features": {
      "aptDefinition": false,
@@ -126,27 +164,39 @@
     "enumeration": "6"
    },
    "solution": "REGRET",
+   "wordplaySource": "9-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Call for retreat, Middlesex opener at test venue being caught",
-      "at": 0,
-      "meaning": "wordplay for another answer: NAME reversed holding M and OVAL, the tail of 11-across; the Oval is a London Test cricket ground"
-     },
-     {
       "text": "disappointment",
-      "at": 70,
-      "meaning": "this clue's own definition; this clue gives no letters for this answer"
+      "at": 70
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "EGRET",
+       "note": "an egret is a white bird of the heron family"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A Middlesex batsman caught at the Oval after a cry to retreat leaves his side disappointed.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus EGRET, which 9-across's 'Bird' clues.",
-     "definitionFit": "Regret is sorrow at how something turned out, a close synonym of disappointment."
+     "surface": "A fielding side appeals as a Middlesex batsman is dismissed at a cricket ground, to his dismay.",
+     "walkthrough": "The wordplay is printed at 9 Across, whose own definition is 'hoots'; it skips the initial R.",
+     "definitionFit": "Regret is the sad feeling that something has not turned out as you hoped."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Call"
+     "misdirectedWord": "opener"
     }
    }
   },
@@ -163,27 +213,55 @@
     "enumeration": "7"
    },
    "solution": "OSTMARK",
+   "wordplaySource": "13-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Defaces",
-      "at": 0,
-      "meaning": "wordplay for another answer: SCARS, the tail of 7-down"
-     },
-     {
       "text": "old money",
-      "at": 8,
-      "meaning": "this clue's own definition, a former currency; this clue gives no letters for this answer"
+      "at": 8
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 30,
+         "note": "one piece sits in the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "total",
+         "at": 33,
+         "gives": "STARK",
+         "note": "stark can mean utter or total, as in stark madness"
+        },
+        {
+         "words": "a thousand",
+         "at": 19,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Someone vandalising banknotes from the past.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus STMARK: 'a thousand in total' in 13-down, M inside STARK.",
-     "definitionFit": "The ostmark was East Germany's currency, withdrawn at reunification, so it is a former unit of money."
+     "surface": "Vandalises banknotes that are no longer in use.",
+     "walkthrough": "The wordplay is printed at 13 Down, whose own definition is 'Offering more than'; 'total' is an adjective there, not a sum.",
+     "definitionFit": "The Ostmark was the currency of East Germany, gone since 1990."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Defaces"
+     "misdirectedWord": "old"
     }
    }
   },
@@ -200,23 +278,61 @@
     "enumeration": "8"
    },
    "solution": "DRIVEWAY",
+   "wordplaySource": "17-across",
    "annotation": {
     "definitions": [
      {
       "text": "Postman's approach",
-      "at": 0,
-      "meaning": "this clue's own definition, the path to a front door; this clue gives no letters for this answer"
-     },
-     {
-      "text": "late message",
-      "at": 24,
-      "meaning": "wordplay for another answer: RIP, the words for the dead, the tail of 10-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean surrounding, so one piece goes round the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "beam",
+         "at": 16,
+         "gives": "RAY",
+         "note": "a ray is a beam of light"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "this setter's",
+           "at": 27,
+           "gives": "IVE",
+           "note": "the setter says 'I have', shortened to I've, for 'this setter has'"
+          },
+          {
+           "words": "wife",
+           "at": 41,
+           "gives": "W"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "The postman arrives with news of a death.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus RIVEWAY: 17-across's 'beam about this setter's wife', RAY around I'VE and W.",
-     "definitionFit": "A driveway is the private path up to a house, the route a postman walks to reach the door."
+     "surface": "How the man delivering the post acts when a letter turns up late.",
+     "walkthrough": "The wordplay is printed at 17 Across, whose own definition is 'Energetic types'; it skips the initial D.",
+     "definitionFit": "A driveway is the path a postman walks up to reach the front door."
     },
     "features": {
      "aptDefinition": true,
@@ -243,23 +359,66 @@
     ]
    },
    "solution": "WALLLIZARD",
+   "wordplaySource": "22-across",
    "annotation": {
     "definitions": [
      {
       "text": "Climber scaled",
-      "at": 0,
-      "meaning": "this clue's own definition, 'scaled' meaning covered in scales; this clue gives no letters for this answer"
-     },
-     {
-      "text": "using axe",
-      "at": 15,
-      "meaning": "wordplay for another answer: HACKING, the tail of 26-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to eat",
+         "at": 17,
+         "note": "to eat something is to take it inside"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "heading off",
+           "at": 5,
+           "note": "the heading is the first letter, and it comes off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Duck",
+           "at": 0,
+           "gives": "MALLARD",
+           "note": "a mallard is a common wild duck"
+          },
+          {
+           "gives": "M"
+          }
+         ]
+        },
+        {
+         "words": "Taylor",
+         "at": 24,
+         "gives": "LIZ",
+         "note": "Liz is the film star Elizabeth Taylor"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A mountaineer who got up the face by cutting steps with an axe.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus ALLLIZARD: in 22-across, MALLARD ('Duck') beheaded eats LIZ (Elizabeth Taylor).",
-     "definitionFit": "The wall lizard is a small European reptile, scaly-skinned and known for clambering over walls."
+     "surface": "A mountaineer who went up with the help of an ice axe.",
+     "walkthrough": "The wordplay is printed at 22 Across, whose own definition is 'as it goes'. 'Scaled' here means having scales, not climbed.",
+     "definitionFit": "A wall lizard is a scaly reptile that runs up walls."
     },
     "features": {
      "aptDefinition": true,
@@ -281,27 +440,39 @@
     "enumeration": "6"
    },
    "solution": "OSCARS",
+   "wordplaySource": "4-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Runner-up",
-      "at": 0,
-      "meaning": "wordplay for another answer: SKI ('Runner') written upwards, the tail of 24-down"
-     },
-     {
       "text": "glitzy occasion",
-      "at": 13,
-      "meaning": "this clue's own definition, a showbiz awards night; this clue gives no letters for this answer"
+      "at": 13
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Defaces",
+       "at": 0,
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Defaces",
+       "at": 0,
+       "gives": "SCARS",
+       "note": "to scar something is to spoil its surface, which is to deface it"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "The second-placed nominee at a showbiz awards night.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus SCARS, which 4-down's 'Defaces' clues.",
-     "definitionFit": "The Oscars are Hollywood's Academy Awards ceremony, the most famous glamorous event in film."
+     "surface": "Someone who finishes second at a glamorous event.",
+     "walkthrough": "The wordplay is printed at 4 Down, whose own definition is 'old money'; it skips the initial O.",
+     "definitionFit": "The Oscars is Hollywood's glamorous annual awards night."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "Runner-up"
+     "misdirectedWord": "Runner"
     }
    }
   },
@@ -318,26 +489,39 @@
     "enumeration": "8"
    },
    "solution": "WIRELESS",
+   "wordplaySource": "25-across",
    "annotation": {
     "definitions": [
      {
       "text": "On which was heard",
-      "at": 0,
-      "meaning": "this clue's own definition, an old set for listening; this clue gives no letters for this answer"
-     },
-     {
-      "text": "motor racing",
-      "at": 19,
-      "meaning": "wordplay for another answer: INDY, American IndyCar racing, the tail of 25-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Calm",
+       "at": 0,
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Calm",
+       "at": 0,
+       "gives": "IRELESS",
+       "note": "someone with no ire, or anger, is calm"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Asking what set, in the old days, people listened to motor racing commentary on.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus IRELESS, without ire: 25-across's 'Calm'.",
-     "definitionFit": "The wireless is the dated British word for a radio, the set on which broadcasts were once heard."
+     "surface": "Asks what the sound of racing cars was played on.",
+     "walkthrough": "The wordplay is printed at 25 Across, whose own definition is 'or not?'; it skips the initial W.",
+     "definitionFit": "A wireless is an old word for a radio, on which programmes were heard."
     },
     "features": {
-     "aptDefinition": true
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
     }
    }
   },
@@ -354,23 +538,35 @@
     "enumeration": "5"
    },
    "solution": "ROARS",
+   "wordplaySource": "12-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Bird",
-      "at": 0,
-      "meaning": "wordplay for another answer: EGRET, the tail of 3-down"
-     },
-     {
       "text": "hoots",
-      "at": 5,
-      "meaning": "this clue's own definition, loud laughs; this clue gives no letters for this answer"
+      "at": 5
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "essential to Oxford and Cambridge",
+       "at": 7,
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "essential to Oxford and Cambridge",
+       "at": 7,
+       "gives": "OARS",
+       "note": "the two universities row against each other in the Boat Race, and cannot do it without oars"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "An owl making its call.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus OARS, 'essential to Oxford and Cambridge' in 12-across's Boat Race.",
-     "definitionFit": "Hoots and roars are both loud bursts of laughter, so the plural verbs and nouns match."
+     "surface": "An owl makes its usual call.",
+     "walkthrough": "The wordplay is printed at 12 Across, whose own definition is 'Answer'; it skips the initial R.",
+     "definitionFit": "Someone who hoots with laughter roars with it."
     },
     "features": {
      "aptDefinition": false,
@@ -391,28 +587,39 @@
     "enumeration": "4"
    },
    "solution": "DRIP",
+   "wordplaySource": "5-down",
    "annotation": {
     "definitions": [
      {
       "text": "Something wet",
-      "at": 0,
-      "meaning": "this clue's own definition, a falling drop; this clue gives no letters for this answer"
-     },
-     {
-      "text": "is dry? On the contrary",
-      "at": 14,
-      "meaning": "wordplay for another answer: IS and BRUT (dry champagne) backwards, the tail of 15-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "late message",
+       "at": 24,
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "late message",
+       "at": 24,
+       "gives": "RIP",
+       "note": "RIP, rest in peace, is a message for someone who is late, meaning dead"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A paradox: a damp thing said to be dry, then contradicted.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus RIP, 5-down's 'late message'.",
-     "definitionFit": "A drip is a falling drop of liquid, and also a feeble person called wet in British slang."
+     "surface": "Asks whether a damp thing is really dry, then says the opposite.",
+     "walkthrough": "The wordplay is printed at 5 Down, whose own definition is 'Postman's approach'; 'late' there means dead, not delayed.",
+     "definitionFit": "A drip is a falling drop of water, and so something wet."
     },
     "features": {
-     "aptDefinition": true,
-     "joke": "pun",
-     "misdirectedWord": "dry"
+     "aptDefinition": false,
+     "misdirectedWord": "contrary"
     }
    }
   },
@@ -435,23 +642,93 @@
     ]
    },
    "solution": "REMOVALMAN",
+   "wordplaySource": "3-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Following round, was day off",
-      "at": 0,
-      "meaning": "wordplay for another answer: O ('round') and WAS DAY rearranged, the tail of 16-down"
-     },
-     {
       "text": "shift worker",
-      "at": 33,
-      "meaning": "this clue's own definition, one who shifts furniture; this clue gives no letters for this answer"
+      "at": 33
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "showing",
+       "at": 62,
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "being caught",
+         "at": 49,
+         "note": "one piece is caught inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "for retreat",
+           "at": 5,
+           "note": "to retreat is to go back, so the letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Call",
+           "at": 0,
+           "gives": "NAME",
+           "note": "to call someone something is to name them"
+          }
+         ]
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "at",
+           "at": 35,
+           "note": "one piece stands at, or beside, the next"
+          }
+         ],
+         "parts": [
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "opener",
+             "at": 28,
+             "note": "the opener of a word is its first letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "Middlesex",
+             "at": 18
+            }
+           ]
+          },
+          {
+           "words": "test venue",
+           "at": 38,
+           "gives": "OVAL",
+           "note": "the Oval in London is a ground where Test cricket is played"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Someone on shifts asking whether the day after their rounds was a rest day.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus EMOVALMAN from 3-down: NAME reversed around M (Middlesex opener) and OVAL (Test ground).",
-     "definitionFit": "A removal man moves people's belongings to a new house, so he literally shifts things for a living."
+     "surface": "After a bout of drinks, someone who works odd hours had the day free.",
+     "walkthrough": "The wordplay is printed at 3 Down, whose own definition is 'disappointment'. The worker here shifts furniture, and has nothing to do with night shifts.",
+     "definitionFit": "A removal man's work is to shift people's furniture from house to house."
     },
     "features": {
      "aptDefinition": true,
@@ -473,23 +750,49 @@
     "enumeration": "6"
    },
    "solution": "RETORT",
+   "wordplaySource": "14-across",
    "annotation": {
     "definitions": [
      {
       "text": "Answer",
-      "at": 0,
-      "meaning": "this clue's own definition, a sharp reply; this clue gives no letters for this answer"
-     },
-     {
-      "text": "essential to Oxford and Cambridge",
-      "at": 7,
-      "meaning": "wordplay for another answer: OARS, vital to the universities' Boat Race, the tail of 9-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "conclusion",
+         "at": 19,
+         "note": "the conclusion of a word is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "people",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "wrong",
+       "at": 30,
+       "gives": "TORT",
+       "note": "a tort is a wrong in civil law"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Querying what is central to the two old universities.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus ETORT from 14-across: E ('people's conclusion') and TORT ('wrong').",
-     "definitionFit": "A retort is a sharp reply, so it is a kind of answer."
+     "surface": "Asks for the reply that two old universities cannot do without.",
+     "walkthrough": "The wordplay is printed at 14 Across, whose own definition is 'Most loud'; it skips the initial R.",
+     "definitionFit": "A retort is a sharp or witty answer."
     },
     "features": {
      "aptDefinition": false,
@@ -510,27 +813,86 @@
     "enumeration": "10"
    },
    "solution": "OUTBIDDING",
+   "wordplaySource": "21-down",
    "annotation": {
     "definitions": [
      {
       "text": "Offering more than",
-      "at": 0,
-      "meaning": "this clue's own definition, beating a bid; this clue gives no letters for this answer"
-     },
-     {
-      "text": "a thousand in total",
-      "at": 19,
-      "meaning": "wordplay for another answer: M inside STARK, the tail of 4-down"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "scalping",
+         "at": 16,
+         "note": "scalping takes off the top, which in a down entry is the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shed",
+         "at": 25,
+         "gives": "HUT",
+         "note": "a hut is a small shed"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "to catch",
+         "at": 39,
+         "note": "to catch something is to hold it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "staying",
+         "at": 31,
+         "gives": "BIDING",
+         "note": "to bide is to stay"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 48,
+           "note": "the end of a word is its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "crossword",
+           "at": 55
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "An auction bid of over a thousand altogether.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus UTBIDDING from 21-down: HUT scalped, then BIDING around D.",
-     "definitionFit": "Outbidding a rival means making a higher offer than they did at auction."
+     "surface": "A bid that comes to over a thousand altogether.",
+     "walkthrough": "The wordplay is printed at 21 Down, whose own definition is 'Native American'. BIDING takes in the D, so the answer has two Ds.",
+     "definitionFit": "Outbidding someone is offering more than they did, as at an auction."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "thousand"
+     "misdirectedWord": "total"
     }
    }
   },
@@ -547,23 +909,63 @@
     "enumeration": "8"
    },
    "solution": "ROWDIEST",
+   "wordplaySource": "19-down",
    "annotation": {
     "definitions": [
      {
       "text": "Most loud",
-      "at": 0,
-      "meaning": "this clue's own definition, the noisiest; this clue gives no letters for this answer"
-     },
-     {
-      "text": "people's conclusion wrong",
-      "at": 10,
-      "meaning": "wordplay for another answer: E and TORT, a civil wrong, the tail of 12-across"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "entering",
+         "at": 6,
+         "note": "one piece goes into the other"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backing",
+           "at": 23,
+           "note": "backing means going backwards, so the letters reverse"
+          }
+         ],
+         "parts": [
+          {
+           "words": "figure",
+           "at": 15,
+           "gives": "TWO",
+           "note": "two is a figure, a number"
+          }
+         ]
+        },
+        {
+         "words": "Stops",
+         "at": 0,
+         "gives": "DIES",
+         "note": "an engine that dies stops"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "The noisiest people reach the wrong verdict.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus OWDIEST from 19-down: DIES ('Stops') inside TWO reversed.",
-     "definitionFit": "Rowdiest is the superlative of rowdy, meaning noisiest and most disorderly."
+     "surface": "The noisiest crowd has drawn the wrong conclusion.",
+     "walkthrough": "The wordplay is printed at 19 Down, whose own definition is 'reports'; it skips the initial R.",
+     "definitionFit": "The rowdiest people are the noisiest and least controlled."
     },
     "features": {
      "aptDefinition": false,
@@ -584,28 +986,56 @@
     "enumeration": "7"
    },
    "solution": "DISTURB",
+   "wordplaySource": "10-across",
    "annotation": {
     "definitions": [
      {
       "text": "Shake",
-      "at": 0,
-      "meaning": "this clue's own definition, to agitate; this clue gives no letters for this answer"
-     },
-     {
-      "text": "urine up",
-      "at": 6,
-      "meaning": "wordplay for another answer: PEE upwards, the tail of 2-down"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 14,
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "is",
+       "at": 14
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "On the contrary",
+         "at": 22,
+         "note": "the contrary way round means the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dry",
+         "at": 17,
+         "gives": "BRUT",
+         "note": "brut is the word for dry on a champagne label"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A crude instruction to agitate a urine sample.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus ISTURB from 10-across: IS and BRUT (dry champagne) turned round.",
-     "definitionFit": "To disturb something is to unsettle or agitate it, as a shake does."
+     "surface": "Instructions for mixing up a medical sample.",
+     "walkthrough": "The wordplay is printed at 10 Across, whose own definition is 'Something wet'; only BRUT is turned, not IS.",
+     "definitionFit": "To disturb someone is to shake or upset them."
     },
     "features": {
      "aptDefinition": false,
      "joke": "absurd",
-     "misdirectedWord": "urine"
+     "misdirectedWord": "up"
     }
    }
   },
@@ -622,26 +1052,62 @@
     "enumeration": "8"
    },
    "solution": "ROADWAYS",
+   "wordplaySource": "11-across",
    "annotation": {
     "definitions": [
      {
       "text": "Routes",
-      "at": 0,
-      "meaning": "this clue's own definition, ways to travel; this clue gives no letters for this answer"
-     },
-     {
-      "text": "compete in three directions",
-      "at": 7,
-      "meaning": "wordplay for another answer: VIE inside E, W and S, the tail of 19-down"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Following",
+       "at": 0,
+       "note": "one piece follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "round",
+       "at": 10,
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "round",
+       "at": 10,
+       "gives": "O",
+       "note": "the letter O is round"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 25,
+         "note": "off can mean wrong or gone bad, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was day",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Paths along which runners race in three compass directions.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus OADWAYS from 11-across: O ('round') and WAS DAY rearranged.",
-     "definitionFit": "Roadways are the carriageways traffic travels along, so they are routes."
+     "surface": "Rival paths head off three different ways.",
+     "walkthrough": "The wordplay is printed at 11 Across, whose own definition is 'shift worker'; it skips the initial R.",
+     "definitionFit": "Roadways are routes for traffic."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "compete"
     }
    }
   },
@@ -658,23 +1124,47 @@
     "enumeration": "7"
    },
    "solution": "DYNAMOS",
+   "wordplaySource": "1-down",
    "annotation": {
     "definitions": [
      {
       "text": "Energetic types",
-      "at": 0,
-      "meaning": "this clue's own definition, lively people; this clue gives no letters for this answer"
-     },
-     {
-      "text": "beam about this setter's wife",
-      "at": 16,
-      "meaning": "wordplay for another answer: RAY around I'VE and W, the tail of 5-down"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "taking",
+       "at": 9,
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to the left",
+         "at": 23,
+         "note": "writing goes left to right, so letters sent to the left run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "masses",
+         "at": 16,
+         "gives": "SOMANY",
+         "note": "both 'masses' and 'so many' speak of a very large number"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Lively people smile broadly when talking about the setter's spouse.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus YNAMOS from 1-down: SO MANY ('masses') written right to left.",
-     "definitionFit": "A dynamo is informally a tirelessly energetic person, after the generator that produces power."
+     "surface": "Lively people smile broadly about the wife of the person who wrote the crossword.",
+     "walkthrough": "The wordplay is printed at 1 Down, whose own definition is 'Old Tory'. 'Masses' gives two words, SO MANY, run together and turned round.",
+     "definitionFit": "People called dynamos are full of energy."
     },
     "features": {
      "aptDefinition": false,
@@ -701,23 +1191,61 @@
     ]
    },
    "solution": "OILPAINT",
+   "wordplaySource": "24-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Part of crane was almost",
-      "at": 0,
-      "meaning": "wordplay for another answer: JIB and WA(S), the tail of 21-down"
-     },
-     {
       "text": "medium for colours",
-      "at": 25,
-      "meaning": "this clue's own definition, an artist's material; this clue gives no letters for this answer"
+      "at": 25
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "pound",
+       "at": 4,
+       "gives": "L",
+       "note": "L stands for pound, from the Latin libra"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 18,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "measure",
+         "at": 10,
+         "gives": "PINT",
+         "note": "a pint is a measure of liquid"
+        },
+        {
+         "words": "a",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Something that was nearly a component of a crane was used for paint.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus ILPAINT from 24-across: I, L (pound) and PINT about A.",
-     "definitionFit": "Oil paint is the material artists mix pigments in, so it is a medium for colours."
+     "surface": "A piece of lifting gear was nearly used as something to paint with.",
+     "walkthrough": "The wordplay is printed at 24 Across, whose own definition is 'stone'; it skips the initial O.",
+     "definitionFit": "Oil paint is pigment held in oil, a medium in which artists put colours on canvas."
     },
     "features": {
      "aptDefinition": false,
@@ -738,23 +1266,51 @@
     "enumeration": "7"
    },
    "solution": "REVIEWS",
+   "wordplaySource": "16-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Stops entering figure, backing",
-      "at": 0,
-      "meaning": "wordplay for another answer: DIES within TWO reversed, the tail of 14-across"
-     },
-     {
       "text": "reports",
-      "at": 31,
-      "meaning": "this clue's own definition, critical write-ups; this clue gives no letters for this answer"
+      "at": 31
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "R",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "one piece sits in the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "three directions",
+         "at": 18,
+         "gives": "EWS",
+         "note": "E, W and S are east, west and south, three points of the compass"
+        },
+        {
+         "words": "compete",
+         "at": 7,
+         "gives": "VIE",
+         "note": "to vie is to compete"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "An accountant halts data entry and files supporting reports.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is R plus EVIEWS from 16-down: VIE ('compete') inside E, W and S.",
-     "definitionFit": "Reviews are critical write-ups or assessments, a kind of report."
+     "surface": "Someone who opposes a number of news stories blocks them from going in.",
+     "walkthrough": "The wordplay is printed at 16 Down, whose own definition is 'Routes'; it skips the initial R.",
+     "definitionFit": "Reviews are critics' reports on books, plays and films."
     },
     "features": {
      "aptDefinition": false,
@@ -775,23 +1331,48 @@
     "enumeration": "8"
    },
    "solution": "DOMINATE",
+   "wordplaySource": "2-down",
    "annotation": {
     "definitions": [
      {
-      "text": "National",
-      "at": 0,
-      "meaning": "wordplay for another answer: a citizen of Israel, the tail of 1-down"
-     },
-     {
       "text": "control",
-      "at": 9,
-      "meaning": "this clue's own definition, as a verb; this clue gives no letters for this answer"
+      "at": 9
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "D",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "rubbing out leader",
+         "at": 15,
+         "note": "the leader is the first letter, and it is rubbed out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suggest",
+         "at": 7,
+         "gives": "NOMINATE",
+         "note": "to nominate someone is to suggest them for a post"
+        },
+        {
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "State regulation by the government.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is D plus OMINATE from 2-down: NOMINATE ('suggest') with its leader rubbed out.",
-     "definitionFit": "To dominate is to have power over and command something, the verb sense of control."
+     "surface": "The state holding power over something.",
+     "walkthrough": "The wordplay is printed at 2 Down, whose own definition is 'Low'. One first letter is rubbed out there and the rule puts a different one, D, in front.",
+     "definitionFit": "To dominate people is to control them."
     },
     "features": {
      "aptDefinition": false,
@@ -812,27 +1393,59 @@
     "enumeration": "6"
    },
    "solution": "OJIBWA",
+   "wordplaySource": "18-down",
    "annotation": {
     "definitions": [
      {
       "text": "Native American",
-      "at": 0,
-      "meaning": "this clue's own definition, a Great Lakes people; this clue gives no letters for this answer"
-     },
-     {
-      "text": "scalping Shed, staying to catch end of crossword",
-      "at": 16,
-      "meaning": "wordplay for another answer: HUT less its head, then BIDING around D, the tail of 13-down"
+      "at": 0
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Part of crane",
+       "at": 0,
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Part of crane",
+       "at": 0,
+       "gives": "JIB",
+       "note": "a jib is the long arm of a crane"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 18,
+         "note": "almost all of a word is the word without its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "was",
+         "at": 14
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A Native American stays in a shed to finish a crossword.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus JIBWA from 18-down: JIB ('Part of crane') and WA ('was almost').",
-     "definitionFit": "The Ojibwa are a large Anishinaabe people of the Great Lakes region, a Native American nation."
+     "surface": "A violent scene in which an indigenous warrior attacks a hut and waits to finish the puzzle.",
+     "walkthrough": "The wordplay is printed at 18 Down, whose own definition is 'medium for colours'; it skips the initial O.",
+     "definitionFit": "The Ojibwa are a Native American people of the Great Lakes."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "scalping"
+     "joke": "absurd",
+     "misdirectedWord": "Shed"
     }
    }
   },
@@ -849,33 +1462,39 @@
     "enumeration": "6"
    },
    "solution": "WADDLE",
+   "wordplaySource": "23-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Duck",
-      "at": 0,
-      "meaning": "this clue's own definition, the bird standing for its gait; this clue gives no letters for this answer"
-     },
-     {
-      "text": "heading off to eat Taylor",
-      "at": 5,
-      "meaning": "wordplay for another answer: MALLARD ('Duck') beheaded around LIZ (Elizabeth Taylor), the tail of 6-down"
-     },
-     {
       "text": "as it goes",
-      "at": 32,
-      "meaning": "surface padding pointing at how the duck walks"
+      "at": 32
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go off",
+       "at": 0,
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Go off",
+       "at": 0,
+       "gives": "ADDLE",
+       "note": "an egg that addles goes off"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A duck without its head eats the film star Elizabeth Taylor as it walks.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus ADDLE, 23-across's 'Go off'.",
-     "definitionFit": "Waddle is the rocking walk typical of a duck, so the bird stands for its way of moving."
+     "surface": "A bird sets out to have a meal with someone called Taylor on its way.",
+     "walkthrough": "The wordplay is printed at 23 Across, whose own definition is 'the edge, domestically'. 'It' in the definition is the duck that starts this clue.",
+     "definitionFit": "A duck waddles as it goes along."
     },
     "features": {
      "aptDefinition": true,
-     "joke": "absurd",
-     "misdirectedWord": "Taylor"
+     "misdirectedWord": "goes"
     }
    }
   },
@@ -892,23 +1511,35 @@
     "enumeration": "6"
    },
    "solution": "WALLAH",
+   "wordplaySource": "26-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Doctor is down with sick",
-      "at": 0,
-      "meaning": "wordplay for another answer: IS DOWN reworked plus ILL, the tail of 23-across"
-     },
-     {
       "text": "Indian businessman",
-      "at": 25,
-      "meaning": "this clue's own definition, a trader in Indian English; this clue gives no letters for this answer"
+      "at": 25
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "God",
+       "at": 0,
+       "gives": "ALLAH",
+       "note": "Allah is the Arabic word for God"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "A doctor is laid low by illness, along with an Indian trader.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus ALLAH, 26-across's 'God'.",
-     "definitionFit": "In Indian English a wallah is a person in charge of a particular trade or business."
+     "surface": "A physician has fallen ill along with a trader from India.",
+     "walkthrough": "The wordplay is printed at 26 Across, whose own definition is 'great'; it skips the initial W.",
+     "definitionFit": "In India a wallah is a man in some trade, as in chai wallah, a tea seller."
     },
     "features": {
      "aptDefinition": false,
@@ -935,26 +1566,52 @@
     ]
    },
    "solution": "WINDOWSILL",
+   "wordplaySource": "22-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Go off",
-      "at": 0,
-      "meaning": "wordplay for another answer: ADDLE, the tail of 22-across"
-     },
-     {
       "text": "the edge, domestically",
-      "at": 7,
-      "meaning": "this clue's own definition, a ledge at home; this clue gives no letters for this answer"
+      "at": 7
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Doctor",
+         "at": 0,
+         "note": "to doctor something is to tamper with it, so the letters are changed round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is down",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "sick",
+       "at": 20,
+       "gives": "ILL",
+       "note": "ill means sick"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "An instruction to fall off the edge at home.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus INDOWSILL from 22-down: IS DOWN rearranged ('Doctor') then ILL ('sick').",
-     "definitionFit": "A windowsill is the ledge at the bottom of a window, an edge found in every house."
+     "surface": "An order to fall over the brink at home.",
+     "walkthrough": "The wordplay is printed at 22 Down, whose own definition is 'Indian businessman'. 'Doctor' is a verb there, not a person.",
+     "definitionFit": "A window sill is the ledge, or edge, under a window in a house."
     },
     "features": {
-     "aptDefinition": true,
+     "aptDefinition": false,
      "misdirectedWord": "edge"
     }
    }
@@ -972,27 +1629,38 @@
     "enumeration": "4"
    },
    "solution": "OPAL",
+   "wordplaySource": "24-down",
    "annotation": {
     "definitions": [
      {
-      "text": "One pound measure about a",
-      "at": 0,
-      "meaning": "wordplay for another answer: I, L and PINT about A, the tail of 18-down"
-     },
-     {
       "text": "stone",
-      "at": 26,
-      "meaning": "this clue's own definition, a gem; this clue gives no letters for this answer"
+      "at": 26
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Person liked",
+       "at": 0,
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "Person liked",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is a friend, someone you like"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Weighing out a pound against roughly a stone, the British unit of fourteen pounds.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus PAL, 24-down's 'Person liked'.",
-     "definitionFit": "Opal is an iridescent mineral cut and polished as a gemstone."
+     "surface": "Something weighing a pound is roughly fourteen times as heavy.",
+     "walkthrough": "The wordplay is printed at 24 Down, whose own definition is 'dislikeable people'; it skips the initial O.",
+     "definitionFit": "An opal is a precious stone."
     },
     "features": {
      "aptDefinition": false,
-     "joke": "pun",
      "misdirectedWord": "stone"
     }
    }
@@ -1010,26 +1678,49 @@
     "enumeration": "4"
    },
    "solution": "OIKS",
+   "wordplaySource": "7-down",
    "annotation": {
     "definitions": [
      {
-      "text": "Person liked",
-      "at": 0,
-      "meaning": "wordplay for another answer: a friend, the tail of 24-across"
-     },
-     {
       "text": "dislikeable people",
-      "at": 13,
-      "meaning": "this clue's own definition, louts in British slang; this clue gives no letters for this answer"
+      "at": 13
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "O",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 7,
+         "note": "in a down entry, up means the letters are written upwards, so they reverse"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Runner",
+         "at": 0,
+         "gives": "SKI",
+         "note": "a ski is a long runner for sliding over snow"
+        }
+       ]
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Contrasting someone popular with unpopular folk.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is O plus IKS from 7-down: SKI ('Runner') going up.",
-     "definitionFit": "Oiks are boorish, loutish people, the kind generally disliked, in British slang."
+     "surface": "Someone is fond of people whom nobody else can stand.",
+     "walkthrough": "The wordplay is printed at 7 Down, whose own definition is 'glitzy occasion'. 'Runner-up' has to be cut at its hyphen.",
+     "definitionFit": "Oiks is a British slang word for rude, unpleasant people."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "liked"
     }
    }
   },
@@ -1046,23 +1737,35 @@
     "enumeration": "5"
    },
    "solution": "WINDY",
+   "wordplaySource": "8-across",
    "annotation": {
     "definitions": [
      {
-      "text": "Calm",
-      "at": 0,
-      "meaning": "wordplay for another answer: without ire, the tail of 8-across"
-     },
-     {
       "text": "or not?",
-      "at": 7,
-      "meaning": "this clue's own definition, pointing back to 'Calm': the weather that is not calm; this clue gives no letters for this answer"
+      "at": 7
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motor racing",
+       "at": 19,
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "motor racing",
+       "at": 19,
+       "gives": "INDY",
+       "note": "Indy is short for the Indianapolis 500 and the American car racing named after it"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "Asking whether the weather is still or not.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus INDY, American IndyCar racing: 8-across's 'motor racing'.",
-     "definitionFit": "Windy weather is the reverse of calm weather, so 'not calm' describes it."
+     "surface": "Asks whether things are peaceful.",
+     "walkthrough": "The wordplay is printed at 8 Across, whose own definition is 'On which was heard'. The definition here leans on the word before it: not calm.",
+     "definitionFit": "Weather that is not calm is windy."
     },
     "features": {
      "aptDefinition": true,
@@ -1083,27 +1786,39 @@
     "enumeration": "8"
    },
    "solution": "WHACKING",
+   "wordplaySource": "6-down",
    "annotation": {
     "definitions": [
      {
-      "text": "God",
-      "at": 0,
-      "meaning": "wordplay for another answer: the Arabic name for God, the tail of 22-down"
-     },
-     {
       "text": "great",
-      "at": 7,
-      "meaning": "this clue's own definition, as in very large; this clue gives no letters for this answer"
+      "at": 7
      }
     ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "using axe",
+       "at": 15,
+       "gives": "W",
+       "note": "the first letter, which the puzzle's rule leaves out of the wordplay"
+      },
+      {
+       "words": "using axe",
+       "at": 15,
+       "gives": "HACKING",
+       "note": "someone hacking at a tree may be using an axe"
+      }
+     ]
+    },
     "explanation": {
-     "surface": "The Muslim declaration that God is great.",
-     "walkthrough": "Every answer begins W, O, R or D, and each clue's wordplay serves another answer. This one is W plus HACKING, 6-down's 'using axe'.",
-     "definitionFit": "Whacking is British informal for very large, as in a whacking great fine."
+     "surface": "A statement of religious praise.",
+     "walkthrough": "The wordplay is printed at 6 Down, whose own definition is 'Climber scaled'; it skips the initial W.",
+     "definitionFit": "In informal British use whacking means very large, as in a whacking great bill."
     },
     "features": {
      "aptDefinition": false,
-     "misdirectedWord": "God"
+     "misdirectedWord": "great"
     }
    }
   }

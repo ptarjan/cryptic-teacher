@@ -1485,7 +1485,7 @@ tree.
   `at` offsets the `wordplay` tree quotes; the words of that clue defining its own entry
   are left to that entry. The puzzle's `wordplaySwap.within` (`initial`, `length`, `any`)
   names the group each wordplay is found in. `puzzle_integrity` flag SWAPPED holds the
-  sources to a permutation within that group.
+  sources to a permutation within that group. The preamble may be a `preambleReport` (genius-61).
   So too where each clue holds a one-word definition of the light at its own number but belongs as a whole to another
   (`definitions.misplaced_definitions`: Azed 1940, the across clues of Listener 3293). That is no `clueElsewhere`:
   `tools/read_preamble.py` drops that one grant from a reading and files the rest. A solve gives the light's own definition,
