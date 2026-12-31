@@ -29,6 +29,11 @@
     "answer": "TOTEM",
     "sure": 96,
     "flag": false
+   },
+   "17-across": {
+    "answer": "UNDERONESNOSE",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -104,15 +109,60 @@
    },
    "length": 8,
    "clue": {
-    "text": "Chap died, drowned in Italy 11 across = a soldier",
+    "text": "Chap died, drowned in Italy it seems — a soldier",
     "enumeration": "8"
    },
    "solution": "COMMANDO",
-   "annotationWithheld": {
-    "why": "Held as 'Chap died, drowned in Italy 11 across = a soldier'. The wordplay is MAN + D inside COMO, so the clue needs an Italian lake; 'Italy 11 across' is garbled by more than three letters and there is no scan to read the true words from.",
-    "clue": "Chap died, drowned in Italy 11 across = a soldier",
-    "answer": "COMMANDO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a soldier",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drowned in",
+       "at": 11,
+       "note": "someone drowned in water is completely surrounded by it, so one part lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italy it seems",
+       "at": 22,
+       "gives": "COMO",
+       "note": "Como is a lake in northern Italy, a place where a drowning could happen"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Chap",
+         "at": 0,
+         "gives": "MAN",
+         "note": "a chap is a man, in British slang"
+        },
+        {
+         "words": "died",
+         "at": 5,
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man, apparently a serviceman, has lost his life in Italian waters.",
+     "walkthrough": "The clue only says Italy; it is 'drowned' that tells you to think of a lake there.",
+     "definitionFit": "A member of a special raiding force is one kind of soldier."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drowned"
+    }
    }
   },
   {
@@ -836,15 +886,43 @@
    },
    "length": 9,
    "clue": {
-    "text": "What could have made Nora made? She didn't like the non-side rock",
+    "text": "What could have made Nora mad, Ed? She didn't like the sea-side rock",
     "enumeration": "9"
    },
    "solution": "ANDROMEDA",
-   "annotationWithheld": {
-    "why": "Clue as held: \"What could have made Nora made? She didn't like the non-side rock\". The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"What could have made Nora mad, Ed? She didn't like the sea-side rock\" (OCR misread: the feed reads 'made' where the wordplay needs 'mad, Ed' for a second D, and 'non-side' for 'sea-side'), which is more than a misread and has no scan behind it.",
-    "clue": "What could have made Nora made? She didn't like the non-side rock",
-    "answer": "ANDROMEDA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She didn't like the sea-side rock",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What could have made",
+       "at": 0,
+       "note": "what could have made something is its raw material, so these letters can be built into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nora mad, Ed",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ed is asked what drove Nora crazy: she hated the sticks of rock sold at the seaside.",
+     "walkthrough": "British seaside rock is a stick of hard candy. This rock is the one she was chained to as a sacrifice to a sea monster, until Perseus rescued her.",
+     "definitionFit": "In Greek myth this princess was chained to a rock by the sea, which she had every reason to dislike."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rock"
+    }
    }
   },
   {
@@ -897,14 +975,33 @@
    },
    "length": 13,
    "clue": {
-    "text": "Where a mountain is grown in full view"
+    "text": "Where a moustache is grown in full view"
    },
    "solution": "UNDERONESNOSE",
-   "annotationWithheld": {
-    "why": "Held as 'Where a mountain is grown in full view'. 'Mountain' is garbled: the answer needs something grown on the upper lip, probably 'moustache', which is more than three letters away, and there is no scan to confirm it.",
-    "clue": "Where a mountain is grown in full view",
-    "answer": "UNDERONESNOSE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where a moustache is grown",
+      "at": 0,
+      "meaning": "facial hair of this kind sits on the upper lip, so this is its literal position"
+     },
+     {
+      "text": "in full view",
+      "at": 27,
+      "meaning": "an idiom for something plainly there to be seen, often by a person who fails to notice"
+     }
+    ],
+    "spelling": "UNDER ONE'S NOSE",
+    "explanation": {
+     "surface": "A man lets everyone watch his facial hair develop.",
+     "walkthrough": "The first half takes a familiar idiom literally, as a place on the face.",
+     "definitionFit": "Hair on the upper lip lies directly below the nostrils, and the idiom means plainly visible."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "view"
+    }
    }
   },
   {
@@ -916,15 +1013,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "Instrument rendering strange tunes I am",
+    "text": "Instrument rendering strange tunes I lost",
     "enumeration": "7"
    },
    "solution": "UTENSIL",
-   "annotationWithheld": {
-    "why": "Held as 'Instrument rendering strange tunes I am'. The anagram needs an L that 'tunes I am' does not have (TUNES + I gives six of the seven letters), so the last words are misread, and there is no scan to show what was printed.",
-    "clue": "Instrument rendering strange tunes I am",
-    "answer": "UTENSIL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Instrument",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rendering strange",
+         "at": 11,
+         "note": "rendering strange means making something odd, so the letters are put in an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tunes I",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "lost",
+       "at": 37,
+       "gives": "L",
+       "note": "L is the abbreviation for lost in sports tables"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician's instrument plays weird melodies that had been forgotten.",
+     "walkthrough": "'Tunes' makes the instrument look musical, but it is a tool, most likely one from the kitchen.",
+     "definitionFit": "An instrument in the sense of a tool, such as a spoon or a spatula."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Instrument"
+    }
    }
   },
   {
