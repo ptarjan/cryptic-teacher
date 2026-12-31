@@ -48,5 +48,11 @@ try:
 finally:
     source_rows.seen_print = seen
 
+# The last number of a list joined by "&" names a light with the others: a reference, no clue run in
+same("a list of lights", ocr_clues.bled("Where 18 (terminally) 1,2,14,22 & 25 Theme? Recce Paris!"), None)
+same("a list opening the clue", ocr_clues.bled("1 and 25 Theme of the day"), None)
+same("a count is no list", bool(ocr_clues.bled("Cat (5) 25 Affected by it")), True)
+same("a number with no list", bool(ocr_clues.bled("Poles and 22 Affected by it")), True)
+
 print("\n".join(fails) or "printed repeats: all checks passed")
 sys.exit(1 if fails else 0)

@@ -3822,6 +3822,11 @@ def phone_in(text):
     return next((m.group() for m in PHONE_IN.finditer(text or "") if len(re.sub(r"\D", "", m.group())) >= 9), None)
 
 
+#: The numbers a list holds before its last, up to the "&" or "and" that joins it ("1,2,14,22 &" of "... 25 Theme?"): the
+#: number after it names a light with the others, so it is a reference and opens no clue run in.
+LISTED_BEFORE = re.compile(r"(?<![\d(])\b\d{1,2}(?:\s*,\s*\d{1,2})*\s*(?:&|\band)$")
+
+
 def bled(text, printed=()):
     """Why a clue OCR read holds text that is not its own, or None: a clue
     number opening a capitalised clue (NUMBERED_IN), another clue run in,
@@ -3834,7 +3839,8 @@ def bled(text, printed=()):
     text = text or ""
     # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
     kept = {t.strip(EDGE) for t in printed} | set(printed)  # "58." keeps 58
-    m = next((m for m in NUMBERED_IN.finditer(text) if re.match(r"\s*(\d+)", m.group()).group(1) not in kept), None)
+    m = next((m for m in NUMBERED_IN.finditer(text) if re.match(r"\s*(\d+)", m.group()).group(1) not in kept
+              and not LISTED_BEFORE.search(text[:m.start()])), None)
     # So is a number of a clue seen printed on its scan, letter for letter ("put 4 into 3. How pointless").
     if m:
         import source_rows  # lazy, as ocr_clues takes it elsewhere

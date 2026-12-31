@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # ocr_clues.bled takes a number that closes a list joined by "&" or "and" (LISTED_BEFORE, "1,2,14,22 & 25 Theme?") as
+    # the clue's own reference. It only accepts a clue it refused before, one with such a list before a capital, and refuses
+    # nothing new, so every clue a kept read or join holds as whole stays so. The keys named are those the results stand under.
+    "0fe8e265b2f72888": "51954d5dd3abf6d5",  # the readKey: laptop_ocr.read_key, warm_first
+    "f7f2be563ce73d4b": "a49103fcb0d52d51",  # file_gale_listener's join_key
     # numbers_of takes a number line written twice where a .squares file beside it says the square prints it twice (refused
     # before), open_puzzle holds .loose lines to a `clues` list only where there is one (held before), and ADDS_BARS reads one more
     # wording. Each files a page that was held, or is asked only of `barsToAdd`. So no kept read or join changes. The keys named are
