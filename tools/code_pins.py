@@ -847,6 +847,9 @@ STANDS = {
     # kept read or join holds one. The keys named are those of master before the edit.
     "8193cd6627bd26ce": "f16abbf8542fa032",  # the readKey: laptop_ocr.read_key, warm_first
     "aea8f974abc38250": "c006d0a86999e1be",  # file_gale_listener's join_key
+    # a number after a quoted clue is not read as its count
+    "acf3554ccd6bacdb": "248eb828dae8af65",  # the readKey: laptop_ocr.read_key, warm_first
+    "b8db15cb1f0afadf": "2f5a73de47ff3055",  # file_gale_listener's join_key
 }
 
 
