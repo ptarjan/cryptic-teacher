@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -331,11 +332,40 @@
     "enumeration": "3"
    },
    "solution": "SAC",
-   "annotationWithheld": {
-    "why": "'Pillage without rank' for SAC: 'Pillage' gives SACK, but the K to be removed has no clue word, since 'rank' does not give K; 'rank' may be a misprint or misreading of another word",
-    "clue": "Pillage without rank",
-    "answer": "SAC",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 8,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pillage",
+       "at": 0,
+       "gives": "RANSACK",
+       "note": "to pillage a place is to plunder it thoroughly"
+      },
+      {
+       "words": "rank",
+       "at": 16,
+       "gives": "RANK",
+       "note": "these four letters are the ones that go, in order but not side by side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Looting is carried out by people who hold no military grade.",
+     "walkthrough": "'Sack' is the tempting word for 'Pillage', but it leaves 'rank' unexplained; a longer synonym holds all four of its letters. Nothing in the clue defines the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rank"
+    }
    }
   },
   {
