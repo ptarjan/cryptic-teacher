@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -162,10 +163,33 @@
     "enumeration": "6"
    },
    "solution": "STREAM",
-   "annotationWithheld": {
-    "why": "'A reformed master': 'reformed master' is an anagram giving the answer, but no word of the clue defines it, and the whole clue does not describe a stream",
-    "clue": "A reformed master",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A reformed",
+       "at": 0,
+       "note": "re-formed means formed again, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "master",
+       "at": 11,
+       "note": "the six letters of this word are the material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A once harsh schoolteacher has mended his ways.",
+     "walkthrough": "The clue has no definition. 'Reformed' suggests better behaviour; read it as 're-formed'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
    }
   },
   {

@@ -390,11 +390,45 @@
     "enumeration": "5"
    },
    "solution": "CUBIC",
-   "annotationWithheld": {
-    "why": "Clue: 'This French article is a little room'. The answer plus the French article LE makes CUBICLE, a little room, but no word of the clue defines CUBIC itself.",
-    "clue": "This French article is a little room",
-    "answer": "CUBIC",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the word to be entered, which needs something added to match the rest of the clue"
+      },
+      {
+       "text": "is",
+       "at": 20,
+       "note": "is works as an equals sign: the longer word is what the addition produces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little room",
+       "at": 23,
+       "gives": "CUBICLE",
+       "note": "a cubicle is a small partitioned space, as for changing or sleeping"
+      },
+      {
+       "words": "French article",
+       "at": 5,
+       "gives": "LE",
+       "note": "LE is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magazine piece from France turns out to be a small chamber.",
+     "walkthrough": "'This' stands for the answer: put the French article after it and you have the little room. Nothing in the clue defines the answer itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -685,11 +719,34 @@
     "enumeration": "3"
    },
    "solution": "ARC",
-   "annotationWithheld": {
-    "why": "Clue: 'A bit of parchment'. The answer is hidden in 'parchment' and signalled by 'bit of', which uses the whole clue, and no word defines ARC.",
-    "clue": "A bit of parchment",
-    "answer": "ARC",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is only a portion, so just some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parchment",
+       "at": 9,
+       "gives": "ARC",
+       "note": "the letters needed stand together inside this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scrap of old writing material has been found.",
+     "walkthrough": "The clue has no definition: 'parchment' is there only for its letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -821,11 +878,48 @@
     "enumeration": "3"
    },
    "solution": "RUN",
-   "annotationWithheld": {
-    "why": "Clue: 'Reverse the start of 14 across'. The first three letters of 14 across turned back give RUN, which uses the whole clue, and no word defines the answer.",
-    "clue": "Reverse the start of 14 across",
-    "answer": "RUN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Reverse",
+       "at": 0,
+       "note": "reverse tells you to read the letters backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 8,
+         "note": "the start is the opening stretch of letters, here three to fill the three squares"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14 across",
+         "at": 21,
+         "gives": "NURSERY",
+         "note": "the solution at 14 across is NURSERY, a room for young children"
+        },
+        {
+         "gives": "SERY"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to turn back the beginning of another entry.",
+     "walkthrough": "The clue has no definition, so 14 across has to be solved first. 'Start' covers three letters here, not just the first."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
