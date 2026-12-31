@@ -9586,7 +9586,8 @@ def main(argv=None):
             why = why or lost or lost_print(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                              for n, d in pages[pid].items()}, preamble)
             why = why or typed_forms.unkept(puzzle)
-            why = why or typed_heading(puzzle, pages[pid], stem_of[pid], looks_of.get(stem_of[pid]))
+            # a look may hold the note alone
+            why = why or typed_heading(puzzle, pages[pid], stem_of[pid], looks_marked(looks_of.get(stem_of[pid]), args.looks, stem_of[pid]))
             headed = reworded_preamble or puzzle.get("setter") != copy_.get("setter") or formed
             why = why or (unwhole(fa, puzzle) if changed or headed else "already filed: every clue as typed")
         if why:
@@ -9614,7 +9615,7 @@ def main(argv=None):
         row = rows[pid]
         row["date"] = puzzle["date"]
         stem = stem_of[pid]
-        if why := headed(puzzle, pages[pid], looks_of.get(stem, {}), stem):
+        if why := headed(puzzle, pages[pid], looks_marked(looks_of.get(stem), args.looks, stem), stem):
             row["result"] = why
             return
         said, why = annex_said(pages[pid].values(), stem)
