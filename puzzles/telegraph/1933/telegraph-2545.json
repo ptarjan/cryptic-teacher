@@ -1621,11 +1621,49 @@
     "countFrom": "grid"
    },
    "solution": "CAPS",
-   "annotationWithheld": {
-    "why": "Made from 31 down beheaded: every word is wordplay (an anagram of 31 down without its first letter), and no word in the clue defines the answer.",
-    "clue": "Made from 31 down beheaded",
-    "answer": "CAPS",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Made from",
+       "at": 0,
+       "note": "one word is made from another by using its letters in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 18,
+         "note": "to behead is to cut off the head, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "31 down",
+         "at": 10,
+         "gives": "RSPCA",
+         "note": "the answer at 31 down is the initials of Britain's animal welfare charity"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is manufactured out of an executed victim's remains.",
+     "walkthrough": "The clue needs 31 down solved first: it is a set of initials, not a word. Nothing describes the answer directly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
