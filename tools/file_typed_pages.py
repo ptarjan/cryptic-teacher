@@ -2157,6 +2157,10 @@ NUMBER_CHAIN = re.compile(r"(?<![\w(])\d+(?:\s*[-–—]\s*\d+)+(?![\w)])")
 MESSAGE_LINES = re.compile(r"\b(\d+[-–—]\d+(?:(?:,| and| &) \d+[-–—]\d+)*) (?:carry|give|contain|spell) a message\b", re.I)
 
 
+#: A preamble that names the grid's edge by the numbers at its corners.
+BOUNDARY = re.compile(r"\b(?:boundary|perimeter|border)\s+(\d+(?:\s*[-–—]\s*\d+){4,})(?!\s*[-–—]?\d)", re.IGNORECASE)
+
+
 def marker_numbers(preamble, printed):
     """The numbers of `printed` that a sentence of `preamble` speaking of diagonals names squares by, in a chain of
     printed numbers joined by dashes: the page prints such a number in a square that starts no light. So are the ends of a
@@ -2172,6 +2176,12 @@ def marker_numbers(preamble, printed):
         cells = [printed.get(int(n)) for n in re.findall(r"\d+", chain)]
         if len(cells) > 2 and all(cells) and all(abs(a[0] - b[0]) == abs(a[1] - b[1]) > 0 for a, b in pairwise(cells)):
             out |= {int(n) for n in re.findall(r"\d+", chain)}
+    # "the boundary 49-11-1-47-49" (No 2787): its corners in turn, back to the first, each in a line with the last
+    for m in BOUNDARY.finditer(text) if isinstance(printed, dict) else []:
+        named = [int(n) for n in re.findall(r"\d+", m[1])]
+        cells = [printed.get(n) for n in named]
+        if len(cells) > 4 and all(cells) and named[0] == named[-1] and all((a[0] == b[0]) != (a[1] == b[1]) for a, b in pairwise(cells)):
+            out |= set(named)
     # "1-84, 14-80 carry a message to the solver" (No 940): two numbers joined are a diagonal where their squares are its ends
     for m in MESSAGE_LINES.finditer(text):
         for a, b in re.findall(r"(\d+)[-–—](\d+)", m.group(1)):
@@ -8817,7 +8827,8 @@ def running_puzzle(fgl, reading, rows, numbers, lines, named=None, ends=()):
     is somewhere in them. Where the page numbers its squares its own way (`numbers`, {(y, x): number}), a light at no number
     is `unnumbered`, and a number no light starts at is a light of that one square, across unless an across light runs
     through it. The text must cite each number of the second kind (`named`: the numbers it does), else it is a misread of the
-    page; one that only ends a slanting light (`ends`) is no light. Else (None, why)."""
+    page; one that only ends a slanting light (`ends`) is no light, nor is one the preamble names a square by (marker_numbers).
+    Else (None, why)."""
     import reconstruct_grid as rg
     puzzle = {**loose_puzzle(fgl, {**reading, "clues": {}}, rows, lines), "runningClues": True}
     lights = rg.light_cells(rows)
@@ -8825,6 +8836,7 @@ def running_puzzle(fgl, reading, rows, numbers, lines, named=None, ends=()):
         return puzzle, None
     if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)):
         return None, "held: the printed numbers do not run 1, 2, 3 ... along the rows"
+    ends = {*ends, *marker_numbers(reading.get("preamble"), {n: cell for cell, n in numbers.items()})}
     alone = {cell: n for cell, n in numbers.items() if cell not in {cells[0] for cells in lights.values()} and n not in ends}
     text = " ".join(line["clue"]["text"] for line in lines)
     if uncited := sorted(n for n in alone.values() if n not in (named or {n for chain, _ in typed_forms.cited(text) for n, _ in chain})):
@@ -8906,7 +8918,7 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None, edg
         return (None, why) if why else ({**fgl.build(reading, ["." * len(rows[0])] * len(rows)), **body}, None)
     if not keys and loose and all(line.get("noAnswer") for line in loose[0]):
         items, why = clue_lines(loose, preamble, {})
-        return (None, why) if why else running_puzzle(fgl, reading, rows, numbers, items)
+        return (None, why) if why else running_puzzle(fgl, {**reading, "preamble": preamble}, rows, numbers, items)
     # a list of clues no light has the numbers of ("701 ...", the chain words of Listener 1314) names its lines by them
     apart = {line.get("label") for line in (loose[0] if loose else ())} - {str(n) for n in (numbers or {}).values()}
     lights, why = one_list(rows, [k for k in keys if k not in apart])
@@ -10008,7 +10020,7 @@ def main(argv=None):
         story = found[0]
         if lost := [light for light in story["uncited"] if light not in (paper_notes.of(pid) or "")]:
             return None, f"held: clues in running text: no cite of {', '.join(lost)}, and no row of paper_error_notes.json says so"
-        frame = {k: v for k, v in reading.items() if k != "preamble"}
+        frame = {k: v for k, v in reading.items() if k != "preamble"} | ({"preamble": story["preamble"]} if story["preamble"] else {})
         line = {"noAnswer": True, "clue": {"text": dashes.normal(quotes.straight(" ".join(story["story"].split())))}}
         puzzle, why = running_puzzle(fgl, frame, grids[0], numbers[0], [line], story["cited"],
                                      {int(n) for name in story["aslant"] for n in name.split("-")})
