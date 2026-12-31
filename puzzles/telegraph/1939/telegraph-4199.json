@@ -18,10 +18,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-28",
-  "check": "32 entries, 60 crossings, 0 conflicts, 2-down left blank (its definition is mid-clue)",
-  "partial": [
-   "2-down"
-  ],
+  "check": "32 entries, 60 crossings, 0 conflicts",
   "looked": {
    "1-down": {
     "answer": "KITTEN",
@@ -197,10 +194,55 @@
     "text": "You should see me tinkle the bell for a dainty start",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "'You should see me tinkle the bell for a dainty start': 'me tinkle' gives ME RING, the start of MERINGUE (a dainty), but no word of the clue gives the closing letters UE.",
-    "clue": "You should see me tinkle the bell for a dainty start",
-    "recheck": "a hint can now say that the answer loses letters"
+   "solution": "MERINGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dainty",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "You should see",
+       "at": 0,
+       "note": "you should see tells the solver to look at the pieces set side by side"
+      },
+      {
+       "text": "start",
+       "at": 47,
+       "note": "start says that the wordplay gives only the opening of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 15
+      },
+      {
+       "words": "tinkle the bell",
+       "at": 18,
+       "gives": "RING",
+       "note": "to tinkle a bell is to make it sound"
+      },
+      {
+       "gives": "UE",
+       "note": "the clue leaves these closing letters unsaid, since it gives only the start"
+      }
+     ]
+    },
+    "answerIsThis": true,
+    "explanation": {
+     "surface": "A speaker boasts of how delicately they set things going by tinkling a bell.",
+     "walkthrough": "'Dainty' looks like an adjective for the start, but it is a noun here: a dainty is a delicacy.",
+     "definitionFit": "A dainty is a delicacy to eat, and this one is a light sweet of baked egg white and sugar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dainty"
+    }
    }
   },
   {
@@ -562,11 +604,38 @@
     "enumeration": "6"
    },
    "solution": "ENIGMA",
-   "annotationWithheld": {
-    "why": "'Mix me a gin, please': 'Mix' shuffles 'me a gin' into ENIGMA, but no word of the clue defines the answer; 'please' is only courtesy and the clue read straight does not describe a puzzle.",
-    "clue": "Mix me a gin, please",
-    "answer": "ENIGMA",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mix",
+       "at": 0,
+       "note": "to mix things is to stir them together, so the order is lost"
+      },
+      {
+       "text": "please",
+       "at": 14,
+       "note": "please makes the instruction a polite request to the solver to do the stirring"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me a gin",
+       "at": 4,
+       "note": "these clue words are used just as they are printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer politely asks the barman for a drink.",
+     "walkthrough": "The order at the bar is really an order to the solver. No word defines the entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gin"
+    }
    }
   },
   {
