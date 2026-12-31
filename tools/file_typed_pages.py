@@ -2810,6 +2810,19 @@ def turn_lights(puzzle, turned):
     return None
 
 
+def misnumbered_print(puzzle, numbers):
+    """Why `puzzle` is held: an entry is numbered other than the page prints (`numbers`: {cell: printed number}, a
+    --grids line's "numbers" or what two readers typed alike) at its first square, anywhere in its light with
+    "numbersInside". An "unnumbered" entry's number is ours. None where every number is the page's."""
+    off = []
+    for e in puzzle["entries"]:
+        x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+        cells = [(y, x + i) if across else (y + i, x) for i in range(e["length"] if puzzle.get("numbersInside") else 1)]
+        if not e.get("unnumbered") and e["number"] not in {numbers.get(c) for c in cells}:
+            off.append(f"{e['number']}-{e['direction']} (printed there: {numbers.get((y, x), 'none')})")
+    return f"held: printed numbers: lights would be filed under numbers the page does not print for them: {off}" if off else None
+
+
 def corner_lights(puzzle, bent):
     """Make one `unclued` light of the straight runs each light of `bent` (settled_grid.bent_lights: its (y, x) squares in
     order) is made of, which the numbered grid `puzzle` has filed as runs; why the page is held, or None."""
@@ -10512,6 +10525,7 @@ def main(argv=None):
                     why = "held: the joined grid or its links are not the typed one's"
                 else:
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0], grid_told.get(pid, {}).get("beyond", ()))
+                    why = misnumbered_print(puzzle, carried[0])
                     for e in puzzle["entries"]:
                         if n := last.get(held_copies.light_of(e)):
                             e["label"] = f"{e['number']}-{n}"
