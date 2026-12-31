@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -911,11 +912,50 @@
     "enumeration": "5"
    },
    "solution": "TIARA",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Is first-class in art if reversed'. The wordplay is AI (A1, first-class) in ART, all reversed, which uses every word but 'Is': no word defines the answer, and the whole clue does not describe a tiara.",
-    "clue": "Is first-class in art if reversed",
-    "answer": "TIARA",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if reversed",
+       "at": 22,
+       "note": "reversing turns the whole run of letters so that it reads from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "one piece is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 18
+        },
+        {
+         "words": "Is first-class",
+         "at": 0,
+         "gives": "AI",
+         "note": "A1 means first-class, and the figure one is written as the letter I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Turned the other way round, it is a painting of the highest quality.",
+     "walkthrough": "The clue has no separate definition: every word goes into building the answer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "art"
+    }
    }
   },
   {

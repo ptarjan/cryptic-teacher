@@ -719,10 +719,32 @@
     "enumeration": "7"
    },
    "solution": "DECLARE",
-   "annotationWithheld": {
-    "why": "'This is made from red lace': the anagram of 'red lace' uses the rest of the clue, and no word defines DECLARE ('This' only stands for the answer)",
-    "clue": "This is made from red lace",
-    "answer": "DECLARE"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "This is made from",
+       "at": 0,
+       "note": "says the word wanted is built out of the letters that come next, put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "red lace",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment has been sewn out of scarlet openwork fabric.",
+     "walkthrough": "The clue has no separate definition: 'This' simply stands for the word you are looking for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -1713,11 +1735,39 @@
     "enumeration": "5"
    },
    "solution": "INDIA",
-   "annotationWithheld": {
-    "why": "'Doctors may disagree this gnosis': the answer replaces 'this' to read 'disagree in diagnosis', which uses the whole clue, and no word defines INDIA",
-    "clue": "Doctors may disagree this gnosis",
-    "answer": "INDIA",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 21,
+       "note": "'this' is the word wanted, standing in front of another to make a longer run of letters, so the other part comes off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Doctors may disagree",
+       "at": 0,
+       "gives": "INDIAGNOSIS",
+       "note": "in diagnosis is where doctors may disagree"
+      },
+      {
+       "words": "gnosis",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medical men may dispute this piece of mystical knowledge.",
+     "walkthrough": "The clue has no separate definition: put the wanted word where 'this' stands and the sentence tells you what doctors may disagree in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "gnosis"
+    }
    }
   },
   {
