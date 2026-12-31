@@ -631,6 +631,11 @@ check("reference marks after the brackets are no part of it", all("is not printe
 check("nor do they make another light's label this one's", all("is not printed" in labelled(said) for said in ("(2)***", "(2 anag.)*")))
 check("another light's in brackets does not", all("is not printed" in labelled(said) for said in ("(2 anag.)", "(1 anag. 7)")))
 
+check("nor a way letter in square brackets, nor a mark inside the round ones",
+      all("is not printed" not in labelled(said) for said in ("(1[R])", "1[R]", "(1*)", "(1[R]*)", "(1[R])*")))
+check("which leave another number, or brackets that do not close, refused",
+      all("is not printed" in labelled(said) for said in ("(2[R])", "(2*)", "(1[R)", "(1R])", "(1[R]]", "(*)")))
+
 # A small dot in a corner is about the light that runs that way: (0, 0) of DOTTED has one each way, (1, 0) no down light.
 DOTTED = {"id": "x-1", "dimensions": {"cols": 3, "rows": 2}, "bars": [".b.", "..."], "entries": [
     {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "a"}},

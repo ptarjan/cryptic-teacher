@@ -102,15 +102,17 @@ FOOT = re.compile(r"^#>\s*(\S.*?)\s*$")
 #: What a reader types for a name where a page prints letters in code before a clue's number, or misprints the number.
 CODED = re.compile(r"^(?:\.\s*)+=\s*([A-Z]{1,6})$")
 PRINTED = re.compile(r"^printed (\d{1,2})$", re.IGNORECASE)
+#: What the square brackets round a label hold: the label, which may print square brackets of its own, one deep, "(14[R])".
+BRACKETED = r"(?:[^\[\]]|\[[^\[\]]+\])+"
 #: A clue line with the name the page gives its light, after our number for it or in its place.
-NAMED = re.compile(r"^([AD])(?: (\d{1,2}))?\s*\[([^\[\]]+)\]\s*(\S.*)$")
+NAMED = re.compile(rf"^([AD])(?: (\d{{1,2}}))?\s*\[({BRACKETED})\]\s*(\S.*)$")
 LINE = re.compile(r"^([AD]) (\d{1,2}) (.*)$")
 #: One block of the list beside the numbers of several lights, a line for each and one count at its end (`block`).
 BLOCK = re.compile(r"^([AD]) (\d{1,2}(?:/\d{1,2})+) (.*\S)\s*\((\d{1,2}(?:\s*,\s*\d{1,2})+)\)$")
 #: The letters a page prints between a clue's number and its words to say what kind of clue it is (`typeMark`).
-MARKED = re.compile(r"^([AD] (?:\d{1,2} )?\s*(?:\[[^\[\]]+\]\s*)?)<([A-Z]{1,4})>\s*(\S.*)$")
+MARKED = re.compile(rf"^([AD] (?:\d{{1,2}} )?\s*(?:\[{BRACKETED}\]\s*)?)<([A-Z]{{1,4}})>\s*(\S.*)$")
 #: A line of a closer look's <id>.marks.
-SEEN = re.compile(r"^([AD]) (\d{1,2}) (?:\[([^\[\]]+)\]|_([^_]+)_)$")
+SEEN = re.compile(rf"^([AD]) (\d{{1,2}}) (?:\[({BRACKETED})\]|_([^_]+)_)$")
 #: A clue of a Through list, which goes under a number of ours after the last the page prints.
 THROUGH = re.compile(r"^T (\d{1,2}) (\S.*)$")
 LOOSE = re.compile(r"^([-=]\s*(?:\[[^\]]+\]\s*)?)(.+)$")
@@ -629,6 +631,24 @@ LABEL_STARS = re.compile(r"^(\s*[AD] \d+ \([^()]*\d[^()]*\))\s*\*+\s*")
 SEEN_WORDS = re.compile(r"^(.*?[^\s(])\s+(\([^()\d]+\)\.?)$")
 
 
+#: A label a look saw that ends in "anag.", in its brackets or out, and that word again at the head of the clue, which a
+#: reader typed with it (Listener 417): the label has it.
+SEEN_ANAG = re.compile(r"(?<![A-Za-z])anag\.[\s)*\u2020\u2021\u00a7\u00b6]*$", re.IGNORECASE)
+HEAD_ANAG = re.compile(r"^(\s*[AD] \d+ )anag\.\s*(?=\S)", re.IGNORECASE)
+
+
+def marks_off(line, seen):
+    """The typed clue `line` less what the label `seen` (seen_marks) at its light already prints."""
+    if not (m := LINE.match(line.strip())):
+        return line
+    name = seen.get(("name", f"{int(m[2])}-{WAYS[m[1]]}")) or ""
+    if "*" in name:     # "(14, 15)* Presumably": the star is the label's
+        line = LABEL_STARS.sub(r"\1 ", line)
+    if SEEN_ANAG.search(name):
+        line = HEAD_ANAG.sub(r"\1", line)
+    return line
+
+
 def words_off(name, light, texts):
     """The label `name` a look saw at `light`, less bracketed words at its end that every reader's typed clue (`texts`, each
     one's <id>.txt) begins with: they are the clue's, and stay there (Listener 244)."""
@@ -727,9 +747,9 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
     seen, why = seen_marks(looks, stem, texts)
     if why := why or seen and as_seen(clues, texts, seen):
         return folders, None, f"held: {why}"
-    for key, lines in plain.items() if seen else ():  # "(14, 15)* Presumably": the star is the label's, which the looks saw
-        plain[key] = [LABEL_STARS.sub(r"\1 ", x) if key[1] == ".txt" and (m := LINE.match(x.strip()))
-                      and "*" in (seen.get(("name", f"{int(m[2])}-{WAYS[m[1]]}")) or "") else x for x in lines]
+    for key, lines in plain.items() if seen else ():  # what the looks saw in a label comes off the clue it heads
+        if key[1] == ".txt":
+            plain[key] = [marks_off(x, seen) for x in lines]
     headed = any(HEADING.match(line.strip()) for text in texts for line in text.splitlines())  # plain Across and Down are no form
     if not headed and not any((*clues, *loose, *figures, *art)):
         return folders, {}, None

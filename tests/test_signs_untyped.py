@@ -36,6 +36,13 @@ def test_a_mark_typed_as_a_name_a_label_or_in_the_clue_is_carried():
     assert why("(26) anag. A queen's son", {"26-down": "anag. A queen's son"}) is None
 
 
+def test_a_way_letter_in_square_brackets_is_carried_by_the_label_that_holds_it():
+    for page, light, label, mark in (("places. (28[R]) She might suitably", "28-across", "(28[R])", "28R"),
+                                     ("places. [(14[R])] She might suitably", "14-down", "(14[R])", "14R")):
+        assert why(page, {light: "She might suitably"}, names={light: label}) is None, page
+        assert f"['{mark}']" in why(page, {light: "She might suitably"}, names={light: "(%s)" % light.split("-")[0]}), page
+
+
 def test_a_plain_page_and_one_window_s_dirt_hold_nothing():
     clues = {"7-across": "Browsed by goats", "17-across": "Up the wall again"}
     assert why("7. Browsed by goats. 17. Up the wall again. 27B. Other", clues) is None

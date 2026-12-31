@@ -1703,9 +1703,10 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number, and what the page adds to them,
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
-            # The page may set the whole of it in round brackets, "(16 anag.)", with its reference marks after, "(19)***" (Listener 352).
-            label = re.sub(r"^\((.*)\)$", r"\1", re.sub(r"(?<=\d\)|[A-Z.]\))[*\u2020\u2021\u00a7\u00b6]+$", "", e.get("label") or ""))
-            name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+(?=\d)|(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", label) or label or str(e["number"])
+            # The page may set the whole of it in round brackets, "(16 anag.)", with its reference marks after, "(19)***" (Listener 352),
+            # or inside them, "(43*)" (Listener 417). A way letter in square brackets after the number, "(14[R])", is no part of the name.
+            label = re.sub(r"^\((.*?)(?:(?<=[\d\]])[*\u2020\u2021\u00a7\u00b6]+)?\)$", r"\1", re.sub(r"(?<=\d\)|[A-Z.]\))[*\u2020\u2021\u00a7\u00b6]+$", "", e.get("label") or ""))
+            name = re.sub(r"^[*\u2020\u2021\u00a7\u00b6]+(?=\d)|(?<=\d)(?:[A-Za-z]+(?:-[A-Za-z]+)?|\[[A-Za-z]{1,2}\])$", "", label) or label or str(e["number"])
             # What the page adds to the light's own number is no name: "20 rev.", or the lights it is linked to, "27-33",
             # "36 rev. & 8 Dn.". Another number is one of those, or the label is wrong.
             linked = r"(?: .+|-\d+)" if e.get("group") else " .+"
