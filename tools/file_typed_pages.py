@@ -10149,10 +10149,12 @@ def main(argv=None):
             looks_of[stem_of[pid]], why = lettered_pages.plain_looks(looks_of[stem_of[pid]], pages[pid], stem_of[pid], Path(plain_pages.name) / f"{pid}.seen")
         if not why and not any((d / f"{stem_of[pid]}.txt").exists() for d in pages[pid].values()) and pid not in filed:
             why = "held: figures beside a grid, and no clue typed"
-        # plain "# Across" and "# Down" headings leave {"words": {}}: nothing is typed
-        if (not why and forms_of[pid] not in ({}, {"words": {}}) and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
+        # "words" is what every light was typed to say, for lay() to find another form's clue by: it lays nothing itself
+        laying = {what for what in forms_of[pid] if what != "words"} if not why else set()
+        if (laying and pid not in filed and series_meta.parse_id(pid)[0] != "listener"
                 and not lays_italics(series_meta.parse_id(pid)[0], forms_of[pid], routes)):
-            why = "held: a name, heading, setting or figure is typed of a page whose filer lays none"
+            named = ", ".join(sorted({what[0] if isinstance(what, tuple) else what for what in laying}))
+            why = f"held: a name, heading, setting or figure is typed of a page whose filer lays none ({named})"
         if why:
             rows[pid]["result"] = why
         return not why
