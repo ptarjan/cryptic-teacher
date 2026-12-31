@@ -11,8 +11,8 @@ from _check import want_got_args as check, fails
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
-import pile_track as P  # noqa: E402
-import wake_room  # noqa: E402
+import pile_track as P
+import wake_room
 
 tmp = Path(tempfile.mkdtemp())
 tools = tmp / "house" / "tools"
