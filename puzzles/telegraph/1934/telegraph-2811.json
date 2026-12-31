@@ -143,6 +143,16 @@
     "answer": "LIME",
     "sure": 74,
     "flag": false
+   },
+   "29-down": {
+    "answer": "THUMP",
+    "sure": 77,
+    "flag": true
+   },
+   "37-across": {
+    "answer": "SPIRITLEVEL",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -373,14 +383,13 @@
    },
    "length": 5,
    "clue": {
-    "text": "You just want it"
+    "text": "You just want it upset before the end"
    },
    "solution": "TITHE",
    "annotationWithheld": {
-    "why": "Clue as held: 'You just want it', with no letter count. It is cut short: no definition of TITHE is left, and no scan or other print gives the missing words.",
-    "clue": "You just want it",
-    "answer": "TITHE",
-    "recheck": "the page scan is now shown"
+    "why": "The scan reads 'You just want it upset before the end'. IT upset before THE gives TITHE, but no word of the clue defines it.",
+    "clue": "You just want it upset before the end",
+    "answer": "TITHE"
    }
   },
   {
@@ -1056,14 +1065,64 @@
    },
    "length": 5,
    "clue": {
-    "text": "This natural feature is grand when nothing"
+    "text": "This natural feature is grand when nothing comes between it and us"
    },
    "solution": "GORGE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'This natural feature is grand when nothing', with no letter count. It is cut short: GORGEOUS (grand) is GORGE + O (nothing) + US, and the words giving US are missing, with no scan to supply them.",
-    "clue": "This natural feature is grand when nothing",
-    "answer": "GORGE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This natural feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when",
+       "at": 30,
+       "note": "when sets the condition: the longer word appears only once something has been added"
+      },
+      {
+       "text": "comes between it",
+       "at": 43,
+       "note": "coming between it and what follows means extra letters stand after the answer, so they are taken off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grand",
+       "at": 24,
+       "gives": "GORGEOUS",
+       "note": "grand means splendid or magnificent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 35,
+         "gives": "O",
+         "note": "nothing is a zero, written as the letter O"
+        },
+        {
+         "words": "us",
+         "at": 64,
+         "gives": "US"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landscape is at its finest when there is no obstacle in the view.",
+     "walkthrough": "The clue runs the other way from most: add a zero and 'us' to the answer and you have the word for grand.",
+     "definitionFit": "It is a deep, narrow valley with steep sides, usually cut by a river."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -1339,16 +1398,38 @@
    },
    "length": 5,
    "clue": {
-    "text": "Some blow the",
+    "text": "Some blow",
     "enumeration": "5",
     "countFrom": "grid"
    },
    "solution": "TRUMP",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Some blow the'. It is cut short after 'the', and what is left neither defines TRUMP nor gives wordplay; no scan supplies the rest.",
-    "clue": "Some blow the",
-    "answer": "TRUMP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some blow",
+       "at": 0,
+       "note": "the blow here is breath sent through a brass instrument, not a punch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admiring remark about a very hard punch or a fierce wind.",
+     "walkthrough": "The blow is on a trumpet: this is the old poetic word for its blast, as in the last one that wakes the dead on Judgement Day.",
+     "definitionFit": "It is an old word for a trumpet blast, so it is a blow of a musical kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -1675,16 +1756,38 @@
    },
    "length": 11,
    "clue": {
-    "text": "This builder's implement might be expected to show where the",
+    "text": "This builder's implement might be expected to show where the medium is",
     "enumeration": "11",
     "countFrom": "grid"
    },
    "solution": "SPIRITLEVEL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'This builder's implement might be expected to show where the'. It is cut short after 'the', so the end of the joke about SPIRIT LEVEL is missing, and no scan supplies it.",
-    "clue": "This builder's implement might be expected to show where the",
-    "answer": "SPIRITLEVEL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This builder's implement might be expected to show where the medium is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This builder's implement might be expected to show where the medium is",
+       "at": 0,
+       "note": "a medium is someone who claims to contact the dead, so a tool for finding one would measure the height of ghosts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A building tool is used to find the middle point of something.",
+     "walkthrough": "'Medium' looks like a midpoint, which suits a measuring tool, but it is the person who holds seances.",
+     "definitionFit": "It is the bricklayer's tool with a bubble in a tube of alcohol; its name also suggests the storey where ghosts gather."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
    }
   }
  ]
