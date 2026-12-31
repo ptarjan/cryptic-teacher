@@ -3140,7 +3140,9 @@ def numbered_apart(rows, numbers, clues):
 def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
     """(the unsolved `oneSquareLights` puzzle, None): each clue is on the run from its number, or on that square alone
     where no run its way holds it (lone_clues); every run has a clue and every number a light, or a name in the
-    preamble (marker_numbers). A page of markers alone is not `oneSquareLights`. Each count is its light's,
+    preamble (marker_numbers). A numbered run has no printed clue only where two whole-page looks saw none
+    (UNCLUED_SEEN, looked_twice) and the row's numbers before and after are the clued ones. A page of markers alone is
+    not `oneSquareLights`. Each count is its light's,
     or page `pid`'s counts_altered row says how they differ, by the words of its preamble or, where it has none, of what
     the paper says with the solution (`note`, "[listener-1271] The apparent mistakes ..."). Else (None, why)."""
     import reconstruct_grid as rg
@@ -3163,8 +3165,19 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note=None):
         clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration", "asPrinted") and v}
         entries.append({"number": number, "direction": way, "position": {"x": cell[1], "y": cell[0]}, "length": sizes[lid],
                         "clue": clue, "solution": None})
+    blank = seen_rows().get(pid, {}) if pid in looked_twice() else {}
+    for (way, cell), cells in sorted(runs.items()):
+        number = numbers.get(cell)
+        clued = [int(k.split("-")[0]) for k in clues if k.endswith(way)]
+        if not number or blank.get(f"{number}-{way}") != (max((n for n in clued if n < number), default=None),
+                                                          min((n for n in clued if n > number), default=None)):
+            continue
+        del runs[way, cell]
+        entries.append({"number": number, "direction": way, "position": {"x": cell[1], "y": cell[0]}, "length": len(cells),
+                        "clue": {"missing": True}, "solution": None})
     if runs:
         return None, f"lights without a clue: {sorted(runs)}"
+    entries.sort(key=lambda e: (e["direction"] == "down", e["number"]))
     if stray := sorted(set(at) - {e["number"] for e in entries} - marker_numbers(laid.get("preamble"), at)):
         return None, f"printed numbers with no clue: {stray}"
     laid_out = {"entries": entries, "squareLabels": print_labels(rows, numbers),

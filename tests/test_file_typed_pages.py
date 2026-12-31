@@ -4732,5 +4732,29 @@ def test_two_counts_sharing_squares_stamp_the_light_with_its_overlap():
     assert all("overlap" not in e and e["clue"]["separators"] for e in others)
 
 
+def test_a_one_square_page_takes_a_light_two_looks_saw_no_clue_for():
+    import types
+    was = typed.seen_rows, typed.looked_twice, typed.lined
+    laid = {"id": "listener-0", "preamble": "",
+            "clues": {k: {"text": "Clue", "enumeration": "2"} for k in ("1-across", "3-across", "2-down")}}
+    fgl = types.SimpleNamespace(build=lambda *a: {})
+
+    def built():
+        return typed.one_square_puzzle(fgl, laid, ["..", ".."], {(0, 0): 1, (0, 1): 2, (1, 0): 3}, "listener-0")
+    try:
+        typed.lined = lambda puzzle, laid_out: laid_out
+        typed.seen_rows = lambda: {"listener-0": {"1-down": (None, 2)}}
+        typed.looked_twice = lambda: {"listener-0"}
+        puzzle, why = built()
+        assert not why and [e["clue"] == {"missing": True} for e in puzzle["entries"]] == [False, False, True, False]
+        typed.looked_twice = lambda: set()
+        assert "lights without a clue" in built()[1]  # one look is not two
+        typed.looked_twice = lambda: {"listener-0"}
+        typed.seen_rows = lambda: {"listener-0": {"1-down": (None, 3)}}
+        assert "lights without a clue" in built()[1]  # the row's numbers are not the clued ones
+    finally:
+        typed.seen_rows, typed.looked_twice, typed.lined = was
+
+
 if __name__ == "__main__":
     _calls.run(globals())
