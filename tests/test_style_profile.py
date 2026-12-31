@@ -58,7 +58,7 @@ check("every relaxed rule is in the registry", all(S.known_rule(r, SHAPE_FIELDS)
 check("every relaxation has a level and non-empty evidence", all(spec.get("level") in S.LEVELS and str(spec.get("evidence", "")).strip()
                                                               for _, _, spec in rules))
 check("every flag a band lists is a model-pass flag a profile gates",
-      all(f in annotation.MODEL_PASS and f in S.CLUE_FLAGS for b in BANDS for f in b.get("flags", [])))
+      all(f in annotation.MODEL_PASS and f in S.CLUE_FLAGS for b in BANDS for f in b.get("flags", []) + b.get("labelledFlags", [])))
 check("no band names authored", all("authored" not in (series_of(b) or ()) for b in BANDS))
 clash = [(a["id"], b["id"], r) for i, a in enumerate(BANDS) for b in BANDS[i + 1:] if overlap(a, b)
          for r in set(a.get("relax") or {}) & set(b.get("relax") or {})
@@ -229,18 +229,48 @@ check("times 1960 and later refuse wordplayOnly",
       not any(times(d).allows_flag("wordplayOnly") for d in ("1960-01-01", "1965-01-01", "2010-01-01")))
 check("an undated Times puzzle is strict", times_strict(times(None)) and times_strict(S.of({"id": "times-1"})))
 check("times before 1930 is strict", times_strict(times("1929-12-31")))
-check("no other published series allows wordplayOnly, with or without a preamble (Nation 1947-48 apart)",
+check("no other published series allows wordplayOnly, with or without a preamble (Nation 1947-48, Telegraph 1935 apart)",
       not any(S.of({"id": f"{s}-1", "date": d, "preamble": "x"}).allows_flag("wordplayOnly")
               for s in ("azed", "genius", "listener", "nation", "cryptic", "telegraph", "mephisto", "authored")
-              for d in ("1935-01-01", "1947-06-01", "2010-03-07") if not (s == "nation" and d == "1947-06-01")))
-check("nation 1947-1948 allows wordplayOnly; Nation 1946, 1949 and later, undated do not",
-      all(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly") for d in ("1947-11-15", "1948-12-31"))
+              for d in ("1935-01-01", "1947-06-01", "2010-03-07") if (s, d) not in (("nation", "1947-06-01"), ("telegraph", "1935-01-01"))))
+check("nation 1943-1948 allows wordplayOnly; Nation 1942, 1949 and later, undated do not",
+      all(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly") for d in ("1943-01-02", "1947-11-15", "1948-12-31"))
       and not any(S.of({"id": "nation-5", "date": d}).allows_flag("wordplayOnly")
-                  for d in ("1946-12-31", "1949-01-01", "1956-05-05", "2019-01-01", None)))
+                  for d in ("1942-12-31", "1949-01-01", "1956-05-05", "2019-01-01", None)))
 check("listener 1930 allows wordplayOnly (word-fragment clues, listener-9); 1929, 1931 and later, undated do not",
       S.of({"id": "listener-9", "date": "1930-05-28", "preamble": "(Note.)"}).allows_flag("wordplayOnly")
       and not any(S.of({"id": "listener-9", "date": d}).allows_flag("wordplayOnly")
                   for d in ("1929-12-31", "1931-01-01", "1935-01-01", "1990-01-01", None)))
+# A clue whose own print proves it has no definition: its letters, less the closing label, are the answer's.
+def clue(text, solution, **more):
+    return {"number": 1, "direction": "across", "clue": {"text": text, **more}, "solution": solution}
+for text, solution, fodder, label in (
+        ("Attunes (anag.)", "TETANUS", "Attunes", "anag."), ("Sea toil anag", "ISOLATE", "Sea toil", "anag"),
+        ('"Up tree" (anag.)', "REPUTE", "Up tree", "anag."), ("Oh, rest! (anagram)", "OTHERS", "Oh, rest", "anagram"),
+        ("Send ten more (anag., two words)", "TENDERSOMEN", "Send ten more", "anag.")):
+    got = S.labelled_anagram(clue(text, solution))
+    check(f"labelled anagram: {text}", got is not None and got[0] == fodder and got[2] == label
+          and text[got[1]:].startswith(fodder) and text[got[3]:].startswith(label))
+for text, solution, why in (
+        ("Attunes", "TETANUS", "no label: an &lit, or a signal lost"),
+        ("Disease (attunes, anag.)", "TETANUS", "words over: a definition"),
+        ("Attunes (anag.), a disease", "TETANUS", "a definition after the label"),
+        ("Tetanus (anag.)", "TETANUS", "the answer itself"), ("Attune (anag.)", "TETANUS", "a letter short"),
+        ("Attunes (anag.)", None, "no answer")):
+    check(f"not a labelled anagram ({why})", S.labelled_anagram(clue(text, solution)) is None)
+check("nor is a clue its print damages", S.labelled_anagram(clue("Attunes (anag.)", "TETANUS", damaged=[{"lost": 1}])) is None)
+BARE, DEFINED = clue("Attunes (anag.)", "TETANUS"), clue("Attunes (anag.) disease", "TETANUS")
+def flag_at(series, date, entry=None):
+    return S.of({"id": f"{series}-1", "date": date}).allows_flag("wordplayOnly", entry)
+FULL = [("telegraph", "1930-01-01", "1946-12-31"), ("sundaytimes", "1930-01-01", "1946-12-31"), ("nation", "1943-01-01", "1948-12-31")]
+LABELLED = [("telegraph", "1947-01-01", "1957-12-31"), ("sundaytimes", "1947-01-01", "1961-12-31"),
+            ("sundaytel", "1965-01-01", "1972-12-31"), ("listener", "1947-01-01", "1954-12-31"), ("times", "1960-01-01", "1963-12-31")]
+check("papers at 1% of clues allow it on any clue", all(flag_at(s, d) and flag_at(s, d, DEFINED) for s, *ds in FULL for d in ds))
+check("papers under 1% allow it on a proven clue alone", all(flag_at(s, d, BARE) and not flag_at(s, d) and not flag_at(s, d, DEFINED)
+                                                             for s, *ds in LABELLED for d in ds))
+check("a proven clue is refused outside every band", not any(flag_at(s, d, BARE) for s, d in (
+    ("telegraph", "1958-01-01"), ("sundaytimes", "1962-01-01"), ("sundaytel", "1973-01-01"), ("listener", "1955-01-01"),
+    ("times", "1964-01-01"), ("cryptic", "2010-01-01"), ("book", "1970-01-01"), ("authored", "2026-01-01"))))
 check("indicator.label is allowed for Times to the end of 1959 only (the narrow cut-off, docs 5 Q1)",
       times("1930-01-01").level("indicator.label") == "allow" and times("1959-12-31").level("indicator.label") == "allow"
       and times("1960-01-01").level("indicator.label") == "error" and times("1962-06-01").level("indicator.label") == "error")

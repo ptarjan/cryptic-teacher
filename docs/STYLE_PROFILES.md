@@ -130,6 +130,7 @@ Measured 12-03 over the failure ledgers.
 | Source / era | Convention actually relaxed by the setters | Evidence |
 |---|---|---|
 | Times 1930-1959 | no separate definition (wordplay-only clue) | wpOnly 11.6% / 10.6% in the 1930s / 40s; printed clues to 1959 (4.1) |
+| Daily Telegraph and Sunday Times 1930-1946, Nation 1943-1948 | the same | 1-4% of printed clues are a bare labelled anagram (4.3) |
 | Times 1930-1959 (end uncertain: 1960s residual 0.1%) | "(anag.)" label stands for the indicator | label 3.6 / 3.1 / 2.1% then 0.1% |
 | Times 1930-1959 | a whole-answer anagram with no signal ("Dry aim of many" MYRIAD); `anagram.unsignalled`, filed bare with a fodder note that says so | some 3,100 withheld clues give this as the reason (text match on the reasons, 12-22, approximate); stored hints showed none only because the check refused them |
 | Times 1960-1969, Sunday Times 1948-1959, Financial Times 1966-1971, Nation 1944-1959, Listener 1940-1950 | the same unsignalled anagram; `anagram.unsignalled` | 2.4a |
@@ -231,9 +232,21 @@ answer (the HOVE-TO (6) habit) is 0 stored in every Times decade 1930-1979, whic
 
 ### 4.3 `wordplayOnly` and the "(anag.)" label
 
-- `wordplayOnly` is allowed for Times 1930-1959, Nation 1947-1948 and Listener 1930 (the first year's grids hold
-  word fragments and the clue names the word and the cut, "Half a Finn." UGR; 1931-33 also print such clues but
-  were not read). Everywhere else every clue needs a `def`.
+- `wordplayOnly` is allowed on any clue for Times 1930-1959, Daily Telegraph and Sunday Times 1930-1946, Nation
+  1943-1948, and Listener 1930 (the first year's grids hold word fragments and the clue names the word and the cut,
+  "Half a Finn." UGR; 1931-33 also print such clues but were not read).
+- **The measure is the print, not a run's note**: a clue whose letters, less a closing "(anag.)" label, are exactly the
+  answer's and are not the answer itself has no word left to define it ("Attunes (anag.)" = TETANUS;
+  `style_profile.labelled_anagram`). A paper's band runs from its first to its last year with 1% of clues or more so
+  printed, which gives the Times its 1930-1959.
+- **Below 1%, only the proven clue** (a band's `labelledFlags`): Daily Telegraph 1947-1957, Sunday Times 1947-1961,
+  Sunday Telegraph 1965-1972, Listener 1947-1954, Times 1960-1963. Each year of the run has one, 20 or more in all.
+  The run's view lists those clues as `wordplayOnlyClues`; every other clue there needs a `def`.
+- Everywhere else every clue needs a `def`. An unlabelled clue that is all fodder is never proof: it may be an &lit, or
+  have lost its signal.
+- Counts 12-31 over all stored puzzles, 12,885 such clues: Times 8,297, Telegraph 3,734 (2.4% of its 1930s clues), Sunday Times
+  537, Nation 212, Sunday Telegraph 44, Listener 27, and 34 single ones in six other sources, which stay outside.
+- `tools/label_anagram_hints.py` writes the hint of a withheld one in code: fodder and label are all it says.
 - Where allowed, `wordplay_only_errors` still requires that every clue word be wordplay.
 - `definition.required` is relaxed nowhere: the flag is the only way out (section 5).
 - `indicator.label` is allowed for Times 1930-1959: "(anag.)" is filed as the anagram indicator. No check reads it.

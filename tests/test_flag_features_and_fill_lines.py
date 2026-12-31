@@ -57,6 +57,17 @@ for date, want in (("1945-05-01", ["wordplayOnly"]), ("1975-05-01", [])):
               sorted([*want, *refused]) == sorted(style_profile.CLUE_FLAGS)
               and all("`def`" in w and "andLit" in w and "withheld" in w for w in refused.values()))
 
+with tempfile.TemporaryDirectory() as d:
+    puzzle = Path(d) / "times-1.json"
+    puzzle.write_text(json.dumps({"id": "times-1", "date": "1961-05-01", "entries": [
+        {"number": 1, "direction": "across", "clue": {"text": "Charles X", "enumeration": "7"}, "solution": "CHASTEN"},
+        {"number": 2, "direction": "down", "clue": {"text": "Attunes (anag.)", "enumeration": "7"}, "solution": "TETANUS"}]}),
+        encoding="utf-8")
+    C.write_view(puzzle)
+    view = json.loads(C.view_path(puzzle).read_text(encoding="utf-8"))
+    check("a labelled band's view names the clues that may take the flag, and refuses it for the rest",
+          view.get("wordplayOnlyClues") == ["2-down"] and "flagsAllowed" not in view and "wordplayOnly" in view["flagsRefused"])
+
 check("a JSON fill is read as before", A.read_fill('{"1-across": {"answer": "A", "definition": "b"}}')
       == {"1-across": {"answer": "A", "definition": "b"}})
 got = A.read_fill("1-across|POPULAR FRONT|Left-wing alliance\n\n2-down|ONE|A | B\n")

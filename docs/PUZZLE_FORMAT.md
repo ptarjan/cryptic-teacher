@@ -1540,6 +1540,8 @@ tree.
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
   only with no `definitions` and when the wordplay's leaves and indicators
   account for every word of the clue (no link words, no unused words).
+  Which papers and years may use it, and which only on a bare labelled anagram ("Attunes (anag.)" = TETANUS):
+  `docs/STYLE_PROFILES.md` 4.3. `tools/label_anagram_hints.py` writes the hint of a withheld one of those.
 - `"seeClue": "<number>-<direction>"` (`"10-across"`) is the whole annotation of a light
   whose clue is a bare "See N" and whose answer is clued by the words of another clue
   that names it ("He practises multiple 15"). It is stamped by `tools/see_clue.py`, never

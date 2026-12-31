@@ -192,9 +192,15 @@ for why in OTHER:
 for date, corpus, want in (("1952-01-26", False, (1, 0)), ("1952-01-26", True, (0, 1)), ("1975-01-26", False, (0, 0))):
     errs, warns = [], []
     V.check_withheld_undefined(V.style_profile.of({"id": "times-1", "series": "times", "date": date}),
-                               {"12-across": UNDEFINED[0]}, errs, warns, corpus=corpus)
+                               {"12-across": UNDEFINED[0]}, {}, errs, warns, corpus=corpus)
     check(f"{date} corpus={corpus}: {want}", (len(errs), len(warns)) == want
           and all(m.startswith("12A: ") for m in errs + warns))
+
+# Where a paper printed only labelled anagrams with no definition, only the clue its print proves is refused.
+held = {"1-across": {"clue": {"text": "Attunes (anag.)"}, "solution": "TETANUS"},
+        "2-down": {"clue": {"text": "Charles X"}, "solution": "CHASTEN"}}
+check("a labelled band refuses the note on the proven clue alone", V.withheld_refused(
+    V.style_profile.of({"id": "times-1", "series": "times", "date": "1961-01-26"}), dict.fromkeys(held, UNDEFINED[0]), held) == ["1-across"])
 
 # A note the check refuses is the run's to write: listed with the missing clues, or its fix is refused as a
 # rewrite of a clue outside annotateOnly (12-22: 40 of 81 burn sessions paid a second pass for it).

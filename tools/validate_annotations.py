@@ -628,10 +628,11 @@ def withheld_undefined(withheld):
             if NO_DEFINITION_WHY.search(why or "") and not OTHER_WITHHELD_WHY.search(why or "")]
 
 
-def withheld_refused(style, withheld):
+def withheld_refused(style, withheld, held):
     """The ids of `withheld` a run's check refuses (check_withheld_undefined): a run on the puzzle has to
-    write them, whoever wrote the note (annotate_check.to_write)."""
-    return withheld_undefined(withheld) if style.allows_flag("wordplayOnly") else []
+    write them, whoever wrote the note (annotate_check.to_write). `held` is {entry id: entry}, for a source where
+    only the clues its print proves have no definition may use the flag (style_profile.labelled_anagram)."""
+    return [cid for cid in withheld_undefined(withheld) if style.allows_flag("wordplayOnly", held.get(cid))]
 
 
 #: A withheld reason that says only that the paper prints no clue for the light, or none at all (Listener 3559's
@@ -658,9 +659,9 @@ def check_withheld_pointers(puzzle, withheld, errors, warnings, corpus=False):
         (warnings if corpus else errors).append(f"{tag}: withheld, but {preamble_grants.POINTER_HOW}")
 
 
-def check_withheld_undefined(style, withheld, errors, warnings, corpus=False):
+def check_withheld_undefined(style, withheld, held, errors, warnings, corpus=False):
     """An error in the run that writes the note; a warning over the committed corpus, whose old notes wait."""
-    for cid in withheld_refused(style, withheld):
+    for cid in withheld_refused(style, withheld, held):
         num, direction = cid.split("/")[0].split("-")[:2]
         (warnings if corpus else errors).append(
             f"{num}{'A' if direction == 'across' else 'D'}: withheld only because no word defines the answer, "
@@ -846,7 +847,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
 
         for flag in style_profile.CLUE_FLAGS:
             # An authored puzzle is refused wordplayOnly (we write every definition).
-            if flag in ann and not style.allows_flag(flag):
+            if flag in ann and not style.allows_flag(flag, e):
                 msg = (f"{tag}: {flag} is not allowed for {style_profile.source(puzzle)}: "
                        f"{style_profile.NO_DEFINITION_WAYS_OUT[flag]}")
                 # A stored flag the profile newly refuses is queued for a redo (shape_reannotate.json,
@@ -856,7 +857,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             msg = (f"{tag}: definedByPreamble is not allowed for this clue: {theme_source(puzzle)}, as read in the puzzle's "
                    f"preambleGrants, does not say it lacks a definition. Find the defining word and write it as `def`")
             (warnings if queued_outside_era(puzzle.get("id"), tag, "definedByPreamble") else errors).append(msg)
-        if "wordplayOnly" in ann and style.allows_flag("wordplayOnly"):
+        if "wordplayOnly" in ann and style.allows_flag("wordplayOnly", e):
             errors += wordplay_only_errors(tag, ann, clue)
 
         if not bare:
@@ -1152,7 +1153,7 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
     # A puzzle whose clues are all withheld has no hint, and is still the run's
     # to answer for: the check says it is too much to ship round.
     withheld = withheld_clues(puzzle)
-    check_withheld_undefined(style, withheld, errors, warnings, corpus=corpus)
+    check_withheld_undefined(style, withheld, dict(clues_by_id(puzzle)) if withheld else {}, errors, warnings, corpus=corpus)
     check_withheld_pointers(puzzle, withheld, errors, warnings, corpus=corpus)
     shared = groups.shared_answers(puzzle)
     if not (annotated or withheld) and any(e.get("annotation") for _, e in shared):    # no light's first clue has a hint

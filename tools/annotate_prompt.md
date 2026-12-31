@@ -202,7 +202,8 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   the `themeClue`'s answer, says of this light and how the answer fits it, with what the grid leaves out where it
   holds the answer altered. A clue with words of its own beside the pointer is parsed as any other.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
-  has `"flagsAllowed": ["wordplayOnly"]`. Where it has `flagsRefused`, never set the flag: a clue
+  has `"flagsAllowed": ["wordplayOnly"]`. Where it has `wordplayOnlyClues`, its paper printed bare anagrams with their label ("Attunes
+  (anag.)" = TETANUS): the clues listed there take the flag, and no other. Where it has `flagsRefused`, never set it on any other: a clue
   whose wordplay uses every word is settled in the first write, one of the ways listed there
   (a `def`, an &lit, or `withheld`). Where allowed: no defining word at
   all, the wordplay alone giving the answer: no `def`, set `"wordplayOnly": true`. Refused if you
@@ -458,7 +459,7 @@ Working here:
   reason is kept so the clue can be fixed later. Search first: clue databases and blogs
   often give the parse, and a misread of the clue (a word like "in" as a link, not an
   insertion) is not garble; if it proves sound, annotate it. Never withhold a clue to get
-  past a rule you could meet: where the file has `"flagsAllowed": ["wordplayOnly"]`, "no word
+  past a rule you could meet: where the file has `"flagsAllowed": ["wordplayOnly"]`, or lists the clue in `wordplayOnlyClues`, "no word
   defines the answer" is no reason to withhold, but the flag's own case (refused).
 - Withdraw only a puzzle that cannot be annotated as a whole: more than half its clues
   withheld, or a device (misplaced clues, letters added to every clue) the puzzle file

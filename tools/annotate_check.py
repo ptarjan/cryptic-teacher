@@ -308,7 +308,7 @@ def refused_due(puzzle):
     rewrite and bought a second pass (12-22: 40 of 81 burn sessions)."""
     withheld = puzzle_io.withheld_clues(puzzle)
     return {cid: withheld[cid]
-            for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld)
+            for cid in validate_annotations.withheld_refused(style_profile.of(puzzle), withheld, dict(puzzle_io.clues_by_id(puzzle)))
             + validate_annotations.withheld_pointers(puzzle, withheld)}
 
 
@@ -681,6 +681,10 @@ def write_view(path):
     refused = {f: style_profile.NO_DEFINITION_WAYS_OUT[f] for f in style_profile.CLUE_FLAGS if f not in allowed}
     if refused:
         view["flagsRefused"] = refused
+    proven = [] if "wordplayOnly" in allowed else \
+        [entry_id(e) for e in puzzle["entries"] if style_profile.of(puzzle).allows_flag("wordplayOnly", e)]
+    if proven:
+        view["wordplayOnlyClues"] = proven      # annotate_prompt.md: the flag for these alone
     if style_profile.of(puzzle).level("anagram.unsignalled") != "error":
         view["unsignalledAnagrams"] = style_profile.UNSIGNALLED_VIEW    # annotate_prompt.md: no key, not allowed
     if style_profile.of(puzzle).level("homophone.unsignalled") != "error":
@@ -1907,12 +1911,12 @@ def mend_wordplay_only(a, eid, draft):
     "Toad in tripe (anag.)"): 145 + 124 first checks failed on "missing annotation field
     'definitions'" / the schema's `definitions` key over exactly these (12-02). A clue with a word
     left over is a `def` the run forgot, which only the run can name, so it is left. Only a puzzle
-    whose style profile allows the flag (Times 1930-1948) is mended (docs/STYLE_PROFILES.md 4.3):
+    whose style profile allows the clue the flag is mended (docs/STYLE_PROFILES.md 4.3):
     elsewhere the check refuses it, and the run must find the def."""
     if not (isinstance(a.get("wp"), str) and a["wp"] and not a.get("def") and eid in draft.by_id
             and not any(k in a for k in ("wordplayOnly", "definedByPreamble", "andLit"))
             and not a["wp"].lstrip().startswith("cd(")
-            and style_profile.of(draft.corrected).allows_flag("wordplayOnly")):
+            and style_profile.of(draft.corrected).allows_flag("wordplayOnly", draft.by_id[eid])):
         return False
     try:
         seen = seen_as(a, draft.by_id[eid], draft.corrected["entries"])
@@ -2001,7 +2005,7 @@ def mend_refused_flag(a, eid, draft):
     so the flag is the redundant half. The edit is kept only when the file, previewed with the flag
     gone, has no finding left for that clue; otherwise it is put back and the refusal still reaches
     the run. A clue with no `def` (the run must find it) or a `definedByPreamble` is left alone."""
-    flags = [f for f in style_profile.CLUE_FLAGS if f in a and not style_profile.of(draft.corrected).allows_flag(f)]
+    flags = [f for f in style_profile.CLUE_FLAGS if f in a and not style_profile.of(draft.corrected).allows_flag(f, draft.by_id.get(eid))]
     if not (flags and eid in draft.by_id and a.get("def") and not a.get("definedByPreamble")):
         return False
     entries = draft.corrected["entries"]

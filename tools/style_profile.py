@@ -9,6 +9,7 @@ puzzles are always STRICT (a profile never touches ours).
     style = style_profile.of(puzzle)
     style.level("enumeration.words")   # "error" unless a band relaxed it: "warn" | "off" | "allow"
     style.allows_flag("wordplayOnly")  # may this source's clues carry the per-clue flag
+    style.allows_flag("wordplayOnly", entry)  # or, where only its labelled anagrams may, may this clue
 
 `emit` is the sink wrapper `validate_annotations._validate_puzzle` calls every check through:
 it runs the check against scratch lists and routes what it filed by the rule's level, so a
@@ -22,6 +23,7 @@ import functools
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -48,6 +50,34 @@ NO_DEFINITION_WAYS_OUT = {
                      'whole clue, if read straight it describes the answer, is `def` with `"andLit": true`; a '
                      'printed clue with no defining word is {"withheld": "<the clue, and that no word defines it>"}'),
 }
+
+#: The label an old paper prints after a bare anagram, "(anag.)" / "anagram", and any count of words with or after it.
+ANAGRAM_LABEL = re.compile(r"\banag(?:ram)?s?\b", re.IGNORECASE)
+AFTER_LABEL = re.compile(r"(?:(?:two|three|four|five|six|\d+)\s*words?|hyphen(?:ated)?|[\W\d_])*", re.IGNORECASE)
+
+
+def _letters(text):
+    return "".join(c for c in unicodedata.normalize("NFKD", text or "").lower() if c.isalpha())
+
+
+def labelled_anagram(entry):
+    """(the fodder as printed, where it starts, the label as printed, where it starts) of a clue whose own print
+    proves it has no definition: less the closing "(anag.)" label its letters are the answer's, every one ("Attunes
+    (anag.)" TETANUS), so no word is left to define it. None for any other: letters over or short, no label (it may be
+    an &lit, or have lost its signal), fodder that is the answer itself, or a clue marked as damaged in print."""
+    clue = entry.get("clue") or {}
+    text = clue.get("text") or ""
+    labels = list(ANAGRAM_LABEL.finditer(text))
+    if not labels or clue.get("damaged") or not AFTER_LABEL.fullmatch(text, labels[-1].end()):
+        return None
+    before, answer = text[:labels[-1].start()], _letters(entry.get("solution"))
+    letters = _letters(before)
+    if not answer or letters == answer or sorted(letters) != sorted(answer):
+        return None
+    said = re.search(r"\w.*\w|\w", before, re.DOTALL)
+    end = labels[-1].end() + text[labels[-1].end():].startswith(".")
+    return said[0], said.start(), text[labels[-1].start():end], labels[-1].start()
+
 
 #: Severity order: a stricter level wins when two bands name one rule.
 _ORDER = {"error": 0, "warn": 1, "allow": 2, "off": 3}
@@ -82,6 +112,7 @@ class Profile:
     ids: tuple = ()                 # bands that matched; () = strict
     relax: tuple = ()               # ((rule id, level), ...)
     flags: frozenset = frozenset()  # per-clue flags this source may use
+    labelled: frozenset = frozenset()   # per-clue flags only this source's labelled_anagram clues may use
     describe: tuple = ()
     labels: tuple = ()
 
@@ -93,8 +124,10 @@ class Profile:
         fam = rule.partition(".")[0]
         return got.get(fam + ".*", "error")
 
-    def allows_flag(self, flag):
-        return flag in self.flags
+    def allows_flag(self, flag, entry=None):
+        """May this source's clues carry `flag`; with `entry`, may that clue (a `labelledFlags` band allows it only
+        where the print proves the clue has no definition)."""
+        return flag in self.flags or (flag in self.labelled and entry is not None and labelled_anagram(entry) is not None)
 
     @property
     def strict(self):
@@ -162,6 +195,7 @@ def resolve(series, date, preamble):
                 relax[rule] = lvl
     flags = frozenset(f for b in hit for f in b.get("flags") or ())
     return Profile(ids=tuple(b["id"] for b in hit), relax=tuple(sorted(relax.items())), flags=flags,
+                   labelled=frozenset(f for b in hit for f in b.get("labelledFlags") or ()),
                    describe=tuple(d for b in hit for d in ([b["describe"]] if b.get("describe") else [])),
                    labels=tuple(b["label"] for b in hit if b.get("label")))
 

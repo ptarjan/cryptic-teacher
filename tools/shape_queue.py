@@ -1357,7 +1357,7 @@ def flag_refused(entry, flag, puzzle):
     import validate_annotations as V
     if flag == "definedByPreamble":
         return V.preamble_flag_refused(puzzle or {}, entry)
-    return flag in (entry.get("annotation") or {}) and not style_profile.of(puzzle).allows_flag(flag)
+    return flag in (entry.get("annotation") or {}) and not style_profile.of(puzzle).allows_flag(flag, entry)
 
 
 def _run_on_clean(entry, puzzle):
