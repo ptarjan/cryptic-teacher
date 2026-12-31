@@ -21,8 +21,26 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "REACT",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "DRIVE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +53,49 @@
    "clue": {
     "text": "Pretend to make desert",
     "enumeration": "6"
+   },
+   "solution": "AFFECT",
+   "alteration": {
+    "from": "DISAFFECT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to make desert",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pretend",
+       "at": 0,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "Pretend",
+       "at": 0,
+       "gives": "AFFECT",
+       "note": "to put on or feign, as someone does with an accent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone play-acts at laying a place waste.",
+     "walkthrough": "The clue describes a longer word and the part of it that is entered. 'Desert' is the verb, to abandon a cause, not a place of sand.",
+     "definitionFit": "To make people lose their loyalty is to turn them into likely deserters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
    }
   },
   {
@@ -48,6 +109,51 @@
    "clue": {
     "text": "State a place for a scientist and an 'arts graduate",
     "enumeration": "7"
+   },
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "place for a scientist",
+       "at": 8,
+       "gives": "LAB",
+       "note": "short for the room where experiments are done"
+      },
+      {
+       "words": "an",
+       "at": 34,
+       "gives": "A",
+       "note": "the same article as 'a', which is the form used here"
+      },
+      {
+       "words": "arts graduate",
+       "at": 38,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone must name a job for two well-educated people.",
+     "walkthrough": "'State' looks like an order to say something; it is one of the fifty in the USA.",
+     "definitionFit": "This is one of the states of the American South, with Montgomery as its capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
    }
   },
   {
@@ -61,6 +167,48 @@
    "clue": {
     "text": "Infer 4's note",
     "enumeration": "5"
+   },
+   "solution": "FIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "note",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fer",
+       "at": 2,
+       "gives": "FER",
+       "note": "these three letters are used just as they are printed"
+      },
+      {
+       "words": "4",
+       "at": 6,
+       "gives": "IV",
+       "note": "four in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to deduce what number four wrote.",
+     "walkthrough": "'Infer' has to be split into two words, 'In fer'. The 's only joins the wordplay to the definition.",
+     "definitionFit": "A five-pound banknote is a note, known informally by this name in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Infer"
+    }
    }
   },
   {
@@ -74,6 +222,73 @@
    "clue": {
     "text": "It's pleasant using fuel without engine not starting and going wrong",
     "enumeration": "9"
+   },
+   "solution": "CONGENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasant",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 25,
+       "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 20,
+       "gives": "COAL",
+       "note": "the black rock dug from mines and burnt in grates"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going wrong",
+         "at": 57,
+         "note": "things going wrong fall into disorder, and so do the letters"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not starting",
+           "at": 40,
+           "note": "a word that does not start is missing its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "engine",
+           "at": 33
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is agreeable to save petrol when the car will not start and breaks down.",
+     "walkthrough": "'Without' is the old sense, outside. The wordplay describes a breakdown, but only the word 'engine' is damaged.",
+     "definitionFit": "Company or surroundings that suit you and are agreeable are described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -87,6 +302,50 @@
    "clue": {
     "text": "Ill turn done in church",
     "enumeration": "7"
+   },
+   "solution": "SERVICE",
+   "alteration": {
+    "from": "DISSERVICE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ill turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "done in church",
+       "at": 9,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "done in church",
+       "at": 9,
+       "gives": "SERVICE",
+       "note": "an act of worship such as matins or evensong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is taken unwell in the pews.",
+     "walkthrough": "'Ill turn' is the opposite of a good turn, not a fainting fit; only the churchgoing part of the longer word is entered.",
+     "definitionFit": "Doing someone an ill turn is harming them, the reverse of a favour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -98,8 +357,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lady wili account for coat",
+    "text": "Lady will account for coat",
     "enumeration": "7"
+   },
+   "solution": "SHELLAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coat",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lady will",
+       "at": 0,
+       "gives": "SHELL",
+       "note": "'she will', shortened as in speech"
+      },
+      {
+       "words": "account",
+       "at": 10,
+       "gives": "AC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman promises to explain where a garment came from.",
+     "walkthrough": "'Account for' looks like one phrase meaning explain; split it, and the coat is a layer of varnish, not clothing.",
+     "definitionFit": "To coat wood with this resin varnish is to give it a glossy finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coat"
+    }
    }
   },
   {
@@ -113,6 +406,30 @@
    "clue": {
     "text": "Do second performance to answer stimulus",
     "enumeration": "5"
+   },
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do second performance",
+      "at": 0,
+      "meaning": "to go on stage and play the part again, the word taken as if it had a hyphen after its first two letters"
+     },
+     {
+      "text": "answer stimulus",
+      "at": 25,
+      "meaning": "to respond when something prompts you, as a nerve or a chemical does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are pronounced differently: one stresses 'again', the other is the everyday verb.",
+     "definitionFit": "To perform on stage once more, and to respond to a prompt, are written with the same letters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "performance"
+    }
    }
   },
   {
@@ -126,6 +443,59 @@
    "clue": {
     "text": "Start during armistice without overdraft",
     "enumeration": "9"
+   },
+   "solution": "INTRODUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "during",
+       "at": 6,
+       "gives": "IN",
+       "note": "in the course of, as with 'the night'"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 23,
+         "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "armistice",
+         "at": 13,
+         "gives": "TRUCE",
+         "note": "an agreement to stop fighting"
+        },
+        {
+         "words": "overdraft",
+         "at": 31,
+         "gives": "OD",
+         "note": "OD is the banking abbreviation for overdrawn or overdraft"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business is launched in peacetime with no money owed to the bank.",
+     "walkthrough": "'Without' seems to say there is no overdraft, but it means outside, so the overdraft is there after all.",
+     "definitionFit": "To start a custom or a scheme is to bring it in for the first time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -139,6 +509,45 @@
    "clue": {
     "text": "Exit black girl without leader",
     "enumeration": "6"
+   },
+   "solution": "EGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without leader",
+       "at": 16,
+       "note": "the leader of a word is its first letter, and here it goes missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black girl",
+       "at": 5,
+       "gives": "NEGRESS",
+       "note": "a dated word for a black woman, now regarded as offensive"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman leaves when no one is in charge.",
+     "walkthrough": "The word the wordplay starts from was still printed in 1993 but is now offensive. 'Exit' is a noun here.",
+     "definitionFit": "Both are formal words for a way out or the act of leaving."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -152,6 +561,48 @@
    "clue": {
     "text": "Gamble includes relative of horse and hound",
     "enumeration": "6"
+   },
+   "solution": "BASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hound",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 7,
+       "note": "includes means contains, so one piece takes another into itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gamble",
+       "at": 0,
+       "gives": "BET",
+       "note": "to stake money on a result"
+      },
+      {
+       "words": "relative of horse",
+       "at": 16,
+       "gives": "ASS",
+       "note": "a donkey, which belongs to the same animal family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A day at the races involves animals of several kinds.",
+     "walkthrough": "'Horse and hound' looks like a set phrase, and is the name of a British hunting magazine; it has to be cut before 'hound'.",
+     "definitionFit": "This short-legged, long-eared dog is bred to hunt hares by scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "relative"
+    }
    }
   },
   {
@@ -165,6 +616,49 @@
    "clue": {
     "text": "Handicap at tennis",
     "enumeration": "9"
+   },
+   "solution": "ADVANTAGE",
+   "alteration": {
+    "from": "DISADVANTAGE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handicap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at tennis",
+       "at": 9,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "at tennis",
+       "at": 9,
+       "gives": "ADVANTAGE",
+       "note": "the score called for the player who wins the point after deuce"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weaker player is given a head start on the court.",
+     "walkthrough": "'Handicap' describes the longer word; the entry on its own means nearly the opposite, which is why the clue seems contradictory at first.",
+     "definitionFit": "A handicap is a drawback that puts someone in a worse position than others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Handicap"
+    }
    }
   },
   {
@@ -178,6 +672,49 @@
    "clue": {
     "text": "Flower of calamity",
     "enumeration": "5"
+   },
+   "solution": "ASTER",
+   "alteration": {
+    "from": "DISASTER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "calamity",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flower",
+       "at": 0,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "Flower",
+       "at": 0,
+       "gives": "ASTER",
+       "note": "a daisy-like garden bloom, such as the Michaelmas daisy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bloom is an omen of terrible events.",
+     "walkthrough": "The bloom is what goes in the grid; 'calamity' describes the longer word it is cut from.",
+     "definitionFit": "Both words name a sudden event that brings great damage or loss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Flower"
+    }
    }
   },
   {
@@ -191,6 +728,57 @@
    "clue": {
     "text": "Strangely eager to take another view",
     "enumeration": "5"
+   },
+   "solution": "AGREE",
+   "alteration": {
+    "from": "DISAGREE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take another view",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strangely",
+         "at": 0,
+         "note": "strangely means in an odd or unusual way, so the letters fall into an unfamiliar order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eager",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sightseer is oddly keen to have a second look at the scenery.",
+     "walkthrough": "'View' is an opinion here. The word entered means the reverse of the definition, because the clue describes the longer word.",
+     "definitionFit": "Someone who holds a different opinion from yours differs with you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "view"
+    }
    }
   },
   {
@@ -204,6 +792,50 @@
    "clue": {
     "text": "Ends to write in here",
     "enumeration": "9"
+   },
+   "solution": "SOLUTIONS",
+   "alteration": {
+    "from": "DISSOLUTIONS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to write in here",
+       "at": 5,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "to write in here",
+       "at": 5,
+       "gives": "SOLUTIONS",
+       "note": "'here' is the crossword grid, so these are the answers a solver fills in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told where on the page to put the endings.",
+     "walkthrough": "'Here' is the very grid being filled. 'Ends' is a plural noun, as when parliaments or marriages are formally wound up.",
+     "definitionFit": "Formal endings, as of parliaments, partnerships or marriages, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "here"
+    }
    }
   },
   {
@@ -217,6 +849,60 @@
    "clue": {
     "text": "Let down with a tip, say",
     "enumeration": "7"
+   },
+   "solution": "APPOINT",
+   "alteration": {
+    "from": "DISAPPOINT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Let down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "op": "homophone",
+       "spelt": "APPOINT",
+       "indicators": [
+        {
+         "text": "say",
+         "at": 21,
+         "note": "say tells you to speak the words, so what counts is how they are heard and not how they are spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a tip",
+         "at": 14,
+         "gives": "APOINT",
+         "note": "a sharp end, as on a pencil or a needle"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A waiter feels short-changed by a small gratuity.",
+     "walkthrough": "'Tip' suggests money for a waiter, but it is the sharp end of something.",
+     "definitionFit": "To let someone down is to fail to meet their hopes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tip"
+    }
    }
   },
   {
@@ -236,6 +922,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRIZEBULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "start of agricultural show",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Remove",
+       "at": 0,
+       "gives": "PRIZE",
+       "note": "to lever something off or out by force"
+      },
+      {
+       "words": "good shot",
+       "at": 7,
+       "gives": "BULL",
+       "note": "a hit on the centre of a target"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to cut a fine photograph from the lead exhibit at a farm fair.",
+     "walkthrough": "'Shot' could be a photograph or a marksman; it is a hit in the middle of a target, at darts or archery.",
+     "definitionFit": "The champion male of the cattle classes is the main attraction at a farming fair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shot"
+    }
    }
   },
   {
@@ -249,6 +971,56 @@
    "clue": {
     "text": "Pretext for black look after musical entertainment",
     "enumeration": "6"
+   },
+   "solution": "COLOUR",
+   "alteration": {
+    "from": "DISCOLOUR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretext",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 23,
+       "note": "after puts one piece later in the answer than the other, so the clue's order is turned about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "musical entertainment",
+       "at": 29,
+       "gives": "DISCO",
+       "note": "a night of dancing to records"
+      },
+      {
+       "words": "black look",
+       "at": 12,
+       "gives": "LOUR",
+       "note": "a scowl; the word can also be spelt with a W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone needs an excuse for scowling after the show.",
+     "walkthrough": "Here the wordplay builds the whole longer word, and 'Pretext' describes only the part that is entered, once DIS is dropped from the front.",
+     "definitionFit": "Something done 'under colour of' the law uses the law as its excuse or outward show."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -261,6 +1033,57 @@
    "length": 9,
    "clue": {
     "text": "Laird from Los Angeles replacing Soviet Union in evening drink"
+   },
+   "solution": "LANDOWNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "replacing",
+       "at": 23,
+       "note": "replacing means taking the place of something, so one piece goes out and another comes in"
+      },
+      {
+       "text": "in",
+       "at": 46,
+       "note": "in tells you where the exchange takes place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evening drink",
+       "at": 49,
+       "gives": "SUNDOWNER",
+       "note": "an alcoholic drink taken at dusk, a term from colonial days"
+      },
+      {
+       "gives": "SU"
+      },
+      {
+       "words": "Los Angeles",
+       "at": 11,
+       "gives": "LA",
+       "note": "LA is the usual short form of the Californian city"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish squire from California takes over from the Russians at cocktail hour.",
+     "walkthrough": "The clue first appeared in 1993, soon after the Soviet Union really had been replaced. 'From' only joins the definition to the wordplay.",
+     "definitionFit": "A laird is the proprietor of an estate in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -274,6 +1097,50 @@
    "clue": {
     "text": "Helm supplies hard stuff",
     "enumeration": "6"
+   },
+   "solution": "TILLER",
+   "alteration": {
+    "from": "DISTILLER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supplies hard stuff",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Helm",
+       "at": 0,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "Helm",
+       "at": 0,
+       "gives": "TILLER",
+       "note": "the lever that turns a boat's rudder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person steering the ship hands out tough material.",
+     "walkthrough": "'Hard stuff' is strong drink. The definition is a verb phrase, read as '(one who) supplies hard stuff'.",
+     "definitionFit": "The maker of whisky or gin is the source of spirits, known as 'the hard stuff'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -293,6 +1160,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUNWILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be unconstrained",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 14,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cricket score",
+       "at": 0,
+       "gives": "RUN",
+       "note": "the unit in which a batting side's total is counted"
+      },
+      {
+       "op": "homophone",
+       "spelt": "WILD",
+       "indicators": [
+        {
+         "text": "said",
+         "at": 27,
+         "note": "said means spoken, so a word is taken as it is heard and not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dramatist",
+         "at": 17,
+         "gives": "WILDE",
+         "note": "Oscar, the Irish author of The Importance of Being Earnest"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright's total at the crease is reported to be without limit.",
+     "walkthrough": "'By' makes the dramatist seem to be the batsman, but it only sets one piece beside the other.",
+     "definitionFit": "To behave with no control or restraint, like children let loose, is the meaning of this phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -306,6 +1228,49 @@
    "clue": {
     "text": "Throw musical entertainment",
     "enumeration": "7"
+   },
+   "solution": "CONCERT",
+   "alteration": {
+    "from": "DISCONCERT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "musical entertainment",
+       "at": 6,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "musical entertainment",
+       "at": 6,
+       "gives": "CONCERT",
+       "note": "a performance by an orchestra or a band before an audience"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is hosting an evening of songs.",
+     "walkthrough": "'Throw' seems to mean put on, as with a party; here it is to unsettle somebody.",
+     "definitionFit": "To throw someone, informally, is to fluster them or put them off their stride."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Throw"
+    }
    }
   },
   {
@@ -319,6 +1284,54 @@
    "clue": {
     "text": "Compel runner to join right church",
     "enumeration": "6"
+   },
+   "solution": "COERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to join",
+       "at": 14,
+       "note": "to join means to be connected, so the pieces are set one against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "runner",
+       "at": 7,
+       "gives": "COE",
+       "note": "Sebastian, the British middle-distance athlete who won Olympic gold in 1980 and 1984"
+      },
+      {
+       "words": "right",
+       "at": 22,
+       "gives": "R"
+      },
+      {
+       "words": "church",
+       "at": 28,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete is forced into the correct religion.",
+     "walkthrough": "The runner is a real athlete, Britain's Olympic 1500 metres champion. 'Right church' is two pieces, not one.",
+     "definitionFit": "To compel people is to make them do something by force or threats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -332,6 +1345,53 @@
    "clue": {
     "text": "Rise of corruption leads to tear — a flood",
     "enumeration": "7"
+   },
+   "solution": "TORRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flood",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Rise of",
+         "at": 0,
+         "note": "in a down entry, something that rises is written from the bottom upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corruption",
+         "at": 8,
+         "gives": "ROT",
+         "note": "decay, literal or moral"
+        }
+       ]
+      },
+      {
+       "words": "tear",
+       "at": 28,
+       "gives": "RENT",
+       "note": "a rip in cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Growing dishonesty brings on a great deal of weeping.",
+     "walkthrough": "'Tear' looks like something wept, helped along by 'a flood'; it rhymes with 'bear'.",
+     "definitionFit": "A violent rush of water, or of words, may be called by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tear"
+    }
    }
   },
   {
@@ -345,6 +1405,42 @@
    "clue": {
     "text": "Read tea in one's shell like",
     "enumeration": "6"
+   },
+   "solution": "CONCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in one's shell like",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Read",
+       "at": 0,
+       "gives": "CON",
+       "note": "an old verb meaning to study or learn by heart"
+      },
+      {
+       "words": "tea",
+       "at": 5,
+       "gives": "CHA",
+       "note": "an informal British word for the drink, from Chinese"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody studies the leaves in a cup shaped like a seashell.",
+     "walkthrough": "'Shell-like' is British slang for an ear, as in 'a word in your shell-like'.",
+     "definitionFit": "It is the hollow of the outer ear, and 'shell-like' is Cockney slang for an ear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shell"
+    }
    }
   },
   {
@@ -358,6 +1454,49 @@
    "clue": {
     "text": "It could be civil or passive in relation to…",
     "enumeration": "9"
+   },
+   "solution": "OBEDIENCE",
+   "alteration": {
+    "from": "DISOBEDIENCE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It could be civil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "passive in relation to",
+       "at": 21,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "passive in relation to",
+       "at": 21,
+       "gives": "OBEDIENCE",
+       "note": "the dots run on to the next clue's answer: doing without protest what one is told; 'passive' often goes with this word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manner towards others may be polite or merely indifferent.",
+     "walkthrough": "'Civil' suggests politeness, but it is the political kind: refusing to comply with a law as a protest, as Gandhi did.",
+     "definitionFit": "The 'civil' kind is the peaceful refusal to comply with laws, as practised by Gandhi."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "civil"
+    }
    }
   },
   {
@@ -377,6 +1516,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "into",
+       "at": 7
+      },
+      {
+       "words": "quarter",
+       "at": 12,
+       "gives": "W",
+       "note": "one of the four points of the compass, West"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is dragged into a district of the city.",
+     "walkthrough": "'Quarter' is a compass direction, not a part of a town or a fourth share.",
+     "definitionFit": "A broken-down car being pulled along behind another vehicle is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -390,6 +1562,65 @@
    "clue": {
     "text": "… confusion or return of 15",
     "enumeration": "5"
+   },
+   "solution": "ORDER",
+   "alteration": {
+    "from": "DISORDER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "confusion",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 12,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "or",
+       "at": 12
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return of",
+         "at": 15,
+         "note": "return means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "15",
+         "at": 25,
+         "gives": "RED",
+         "note": "the answer at 15 across names a category, and this is one example of it, seen on a stop light"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is either muddle or the comeback of number fifteen.",
+     "walkthrough": "15 stands for the answer entered at 15 across, of which you need an example. 'Or' is part of the wordplay, not a joining word.",
+     "definitionFit": "Both words describe a state of muddle in which nothing is in its proper place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -403,6 +1634,29 @@
    "clue": {
     "text": "Compel approach to house",
     "enumeration": "5"
+   },
+   "solution": "DRIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compel",
+      "at": 0,
+      "meaning": "to force or push someone into doing something"
+     },
+     {
+      "text": "approach to house",
+      "at": 7,
+      "meaning": "the private road leading from the street to a front door"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Approach' is a noun: the way up to the house, not the act of going there.",
+     "definitionFit": "Forcing someone to act and the private road up to a home share one word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "approach"
+    }
    }
   },
   {
@@ -416,6 +1670,49 @@
    "clue": {
     "text": "Money off nobleman",
     "enumeration": "5"
+   },
+   "solution": "COUNT",
+   "alteration": {
+    "from": "DISCOUNT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nobleman",
+       "at": 10,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "nobleman",
+       "at": 10,
+       "gives": "COUNT",
+       "note": "a European title equal in rank to a British earl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cash is taken from an aristocrat.",
+     "walkthrough": "'Money off' is the shop-window phrase, not a theft from the peerage.",
+     "definitionFit": "A reduction in price means the buyer gets money off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -429,6 +1726,64 @@
    "clue": {
     "text": "In having little money I possess deterrent",
     "enumeration": "9"
+   },
+   "solution": "INCENTIVE",
+   "alteration": {
+    "from": "DISINCENTIVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "deterrent",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 3,
+       "note": "having means holding or being joined with something, so the next piece is attached here"
+      }
+     ],
+     "parts": [
+      {
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "In",
+       "at": 0
+      },
+      {
+       "words": "little money",
+       "at": 10,
+       "gives": "CENT",
+       "note": "a coin of small value, a hundredth of a dollar or euro"
+      },
+      {
+       "words": "I possess",
+       "at": 23,
+       "gives": "IVE",
+       "note": "I have, shortened as in everyday speech"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being poor, someone owns only something to scare people off.",
+     "walkthrough": "The word entered means the opposite of 'deterrent', because the definition describes the longer word.",
+     "definitionFit": "Something that discourages people from acting removes their motive to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "possess"
+    }
    }
   },
   {
@@ -442,6 +1797,60 @@
    "clue": {
     "text": "Banned sounding audible",
     "enumeration": "7"
+   },
+   "solution": "ALLOWED",
+   "alteration": {
+    "from": "DISALLOWED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "op": "homophone",
+       "spelt": "ALLOWED",
+       "indicators": [
+        {
+         "text": "sounding",
+         "at": 7,
+         "note": "sounding points to the noise a word makes, so go by the ear and not by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "audible",
+         "at": 16,
+         "gives": "ALOUD",
+         "note": "able to be heard, as when a book is read to a class"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something forbidden can still be heard.",
+     "walkthrough": "The word entered means the opposite of 'Banned', because the definition describes the longer word.",
+     "definitionFit": "Something banned is not permitted, like a goal ruled out by the referee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounding"
+    }
    }
   },
   {
@@ -455,6 +1864,49 @@
    "clue": {
     "text": "Confuse the East",
     "enumeration": "6"
+   },
+   "solution": "ORIENT",
+   "alteration": {
+    "from": "DISORIENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confuse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the East",
+       "at": 8,
+       "gives": "DIS",
+       "note": "no clue word gives these letters: each across clue leads to a longer word that is entered without them"
+      },
+      {
+       "words": "the East",
+       "at": 8,
+       "gives": "ORIENT",
+       "note": "an old name for the countries of Asia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody sets out to baffle half the world.",
+     "walkthrough": "'Confuse' looks like an instruction to shuffle letters; it is the definition of the longer word.",
+     "definitionFit": "To make someone lose their bearings is to leave them bewildered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Confuse"
+    }
    }
   }
  ]
