@@ -330,7 +330,7 @@ def build_spec(puzzle):
             if n == leader:
                 return True
         return False
-    placed = {}
+    placed, settled = {}, set()
     # A tail's direction where the clue list says it (a head's `linkSides`: "23/4dn", or the
     # caller's grid), for one with no "See" entry of its own.
     sides = {int(n): side for d in ("across", "down") for row in puzzle.get(d, [])
@@ -348,6 +348,7 @@ def build_spec(puzzle):
                 continue
             placed[number] = leader
             if number not in slots and _shared_tail(parsed, pending, d, number, leader, sides):
+                settled.add((d, leader))
                 notes.append(f"{sides.get(number, d)} {number}: has its own clue and ends {leader}'s answer; one light")
                 continue
             if number not in slots and printed_elsewhere(d, number, leader):
@@ -442,7 +443,7 @@ def build_spec(puzzle):
                 printed["clue"] = ocr_clues.alone(printed["clue"], f"{lg[0] or ''}-{d}",
                                                   printed.get("enumeration"))
     _split_linked_counts(puzzle, parsed, notes)
-    _unplaced_breaks(puzzle, parsed, notes, damage)
+    _unplaced_breaks(puzzle, parsed, notes, damage, settled)
     return parsed["across"], parsed["down"], notes, damage
 
 
@@ -473,7 +474,7 @@ def _garbled_redirects(parsed, pending, notes):
 LONGEST_LIGHT = 15
 
 
-def _unplaced_breaks(puzzle, parsed, notes, damage):
+def _unplaced_breaks(puzzle, parsed, notes, damage, settled=()):
     """Leave unknown the lengths of a linked group whose one count was broken where no light can be.
 
     "9,24ac Ice with orange, OK? (5,3,3,3,6,8)" prints 28 cells for two lights and not which are whose. Broken
@@ -481,7 +482,8 @@ def _unplaced_breaks(puzzle, parsed, notes, damage):
     back, and the count stays the clue's. A count its lights could not hold however broken ("(1)", or 40 cells
     for two), or whose own marks were put back (`countMended`), is misread: it is reported, or its impossible
     length is left for the screen to refuse. The first figure is only the usual break, so a list no grid can hold
-    takes back every break its count leaves in doubt."""
+    takes back every break its count leaves in doubt. `settled`: the (direction, head) whose break the tail's own
+    printed count places (_shared_tail): not in doubt, whatever else the list lacks."""
     import clues_only
     no_grid = clues_only.implausible_lengths([lg[1] for lg in parsed["across"]], [lg[1] for lg in parsed["down"]])
     linked = {d: [e for e in puzzle.get(d, []) if isinstance(e.get("number"), str) and "," in e["number"]]
@@ -491,7 +493,7 @@ def _unplaced_breaks(puzzle, parsed, notes, damage):
         for e in linked[d]:
             nums = [int(x) for x in e["number"].split(",") if x.strip().isdigit()]
             tok = _tokens(e.get("enumeration"))
-            if len(nums) < 2 or not tok:
+            if len(nums) < 2 or not tok or (d, nums[0]) in settled:
                 continue
             if sum(tok) < 2 * len(nums):
                 damage.append(f"{d} {nums}: the count '{e.get('enumeration')}' is too short for {len(nums)} lights")
