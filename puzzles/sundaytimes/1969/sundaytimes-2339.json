@@ -49,6 +49,11 @@
     "answer": "BANDAGES",
     "sure": 98,
     "flag": false
+   },
+   "11-down": {
+    "answer": "DISDAIN",
+    "sure": 99,
+    "flag": false
    }
   }
  },
@@ -124,10 +129,9 @@
    },
    "solution": "COMITY",
    "annotationWithheld": {
-    "why": "Clue held as 'Courteousness displayed when a doctor is held up': it is cut short (no full stop, no letter count). MO reversed gives OM, but the word for the CITY that holds it is missing, and no scan exists.",
+    "why": "Held as 'Courteousness displayed when a doctor is held up', which the scan prints at the foot of the first column; the clue goes on at the head of the next column, above the top edge of the scan, so its ending cannot be read.",
     "clue": "Courteousness displayed when a doctor is held up",
-    "answer": "COMITY",
-    "recheck": "the page scan is now shown"
+    "answer": "COMITY"
    }
   },
   {
@@ -575,15 +579,35 @@
    },
    "length": 7,
    "clue": {
-    "text": "and scorn ride spark- (Much Ado.)",
+    "text": "\"—— and scorn ride sparkling in her eyes.\" (Much Ado.)",
     "enumeration": "7"
    },
    "solution": "DISDAIN",
-   "annotationWithheld": {
-    "why": "Clue held as 'and scorn ride spark- (Much Ado.)': the quotation is cut short after 'spark-' and the blank before 'and' is lost; more than three letters are missing and no scan exists.",
-    "clue": "and scorn ride spark- (Much Ado.)",
-    "answer": "DISDAIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"—— and scorn ride sparkling in her eyes.\" (Much Ado.)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"—— and scorn ride sparkling in her eyes.\" (Much Ado.)",
+       "at": 0,
+       "note": "a quotation with a gap to fill: Hero is describing the proud, sharp-tongued Beatrice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's Hero describes the look in her cousin Beatrice's eyes.",
+     "walkthrough": "This is a straight quotation from 'Much Ado About Nothing'; the missing word is a near twin of 'scorn', the word it is paired with.",
+     "definitionFit": "Hero is speaking of Beatrice's contempt for other people, above all for Benedick, and pairs two words of like meaning."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -727,15 +751,61 @@
    },
    "length": 12,
    "clue": {
-    "text": "Possibly the oldest party is about a hundred, for they",
+    "text": "Possibly the oldest party is about a hundred, for they are prehistoric creatures.",
     "enumeration": "12"
    },
    "solution": "PTERODACTYLS",
-   "annotationWithheld": {
-    "why": "Clue held as 'Possibly the oldest party is about a hundred, for they': it breaks off after 'they', so the end of the clue, which defines the answer, is missing and no scan exists.",
-    "clue": "Possibly the oldest party is about a hundred, for they",
-    "answer": "PTERODACTYLS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they are prehistoric creatures",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Possibly",
+         "at": 0,
+         "note": "possibly says that another arrangement could be made, so the letters it points at are reordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oldest party",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "a hundred",
+       "at": 35,
+       "gives": "C",
+       "note": "C is the Roman numeral for one hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The most senior guest may be a centenarian, since these people are living fossils.",
+     "walkthrough": "'Party' suggests a person or a celebration, and 'about a hundred' an age; both phrases are there only for the wordplay.",
+     "definitionFit": "They were winged reptiles that lived alongside the dinosaurs and died out millions of years ago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {

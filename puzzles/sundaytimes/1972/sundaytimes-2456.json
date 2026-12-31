@@ -722,10 +722,9 @@
    },
    "solution": "DEPOT",
    "annotationWithheld": {
-    "why": "Clue as held: 'Had a lot to drink back in 11- te: the HQ.'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Had a lot to drink back in the HQ.' (OCR misread: the feed has a stray '11- te:' between 'in' and 'the HQ' that belongs to neither the sentence nor the wordplay), which is more than a misread and has no scan behind it.",
+    "why": "Held as 'Had a lot to drink back in 11- te: the HQ.': the stray '11- te:' does not belong to the sentence, and the scan tiles start at 16 across, below this clue, so the printed words cannot be read.",
     "clue": "Had a lot to drink back in 11- te: the HQ.",
-    "answer": "DEPOT",
-    "recheck": "the page scan is now shown"
+    "answer": "DEPOT"
    }
   },
   {
@@ -1079,15 +1078,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Declare there would be an ell advantage if the king were a missing",
+    "text": "Declare there would be an advantage if the king were missing.",
     "enumeration": "6"
    },
    "solution": "ASSERT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Declare there would be an ell advantage if the king were a missing'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Declare there would be an advantage if the king were missing.' (OCR misread: the feed has a stray 'ell' before 'advantage' and a stray 'a' before 'missing', and neither the sentence nor the wordplay needs them), which is more than a misread and has no scan behind it.",
-    "clue": "Declare there would be an ell advantage if the king were a missing",
-    "answer": "ASSERT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Declare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 36,
+       "note": "if sets up a condition: the wordplay describes what would be left, so the lost piece has to be put back"
+      },
+      {
+       "text": "were missing",
+       "at": 48,
+       "note": "missing means absent, so the word described lacks something that the full answer still holds inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there would be an advantage",
+       "at": 8,
+       "gives": "ASSET",
+       "note": "an asset is a useful thing to have"
+      },
+      {
+       "words": "the king",
+       "at": 39,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player announces that things would go better without the king on the board.",
+     "walkthrough": "The clue works backwards: it tells you what the answer would become after losing a letter, so restore that letter to reach it.",
+     "definitionFit": "To declare something is to state it firmly as a fact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
