@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -193,7 +194,7 @@
    },
    "length": 4,
    "clue": {
-    "text": "Greek character left railway station with everyone else",
+    "text": "Greek character left with everyone else",
     "enumeration": "2,2",
     "separators": [
      {
@@ -203,11 +204,38 @@
     ]
    },
    "solution": "ETAL",
-   "annotationWithheld": {
-    "why": "Held as 'Greek character left railway station with everyone else': 'railway station' has strayed in from another clue and has no job; no scan, and the blog gives only the parse ETA + L, not the clue text.",
-    "clue": "Greek character left railway station with everyone else",
-    "answer": "ETAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with everyone else",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "ETA",
+       "note": "eta is the seventh letter of the Greek alphabet"
+      },
+      {
+       "words": "left",
+       "at": 16,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Athens departed when all the others did.",
+     "walkthrough": "The 'character' is a letter of the alphabet, not a person, and 'left' is a direction.",
+     "definitionFit": "The Latin abbreviation means 'and others', used to cover the rest of a list of people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -268,15 +296,82 @@
    },
    "length": 8,
    "clue": {
-    "text": "Asti carafe mostly upset releasing a type of endless",
+    "text": "Asti carafe mostly upset releasing a type of wine",
     "enumeration": "8"
    },
    "solution": "FRASCATI",
-   "annotationWithheld": {
-    "why": "Held as 'Asti carafe mostly upset releasing a type of endless': 'endless' has strayed in where the definition should end (some word for wine); no scan, and the blog gives only the parse, not the clue text.",
-    "clue": "Asti carafe mostly upset releasing a type of endless",
-    "answer": "FRASCATI",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of wine",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 19,
+       "note": "something upset is knocked over and disturbed, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "releasing",
+         "at": 25,
+         "note": "to release something is to let it go, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Asti",
+           "at": 0
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "mostly",
+             "at": 12,
+             "note": "mostly means not all of it, so the last letter is left off"
+            }
+           ],
+           "parts": [
+            {
+             "words": "carafe",
+             "at": 5
+            },
+            {
+             "gives": "E"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jug of Italian fizz is knocked over and most of it spills out.",
+     "walkthrough": "Asti is itself an Italian wine, so it wants to be the definition, but it is only there for its letters.",
+     "definitionFit": "It is a dry white from the hills near Rome."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
