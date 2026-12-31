@@ -148,10 +148,13 @@ def _with_clue_of(entry, source):
 
 
 def puzzle_as_read(puzzle):
-    """`puzzle` with every entry as_read; itself when no whole clue is printed elsewhere. An entry whose source
+    """`puzzle` with every entry as_read, and every loose clue line (`offGrid`) whose clue has a `reads`; itself when
+    no clue is read otherwise than it is printed at its number. An entry whose source
     the puzzle does not hold is left, for the check that names it (preamble_grants.clue_source_problems), so nothing
     here raises: the integrity rows' code reaches no wordplay definition through it (tests/test_view_digest.py)."""
     entries = puzzle.get("entries") or []
+    if any(map(reads_otherwise, puzzle.get("offGrid") or [])):
+        puzzle = {**puzzle, "offGrid": [{**i, "clue": clue_reads.clue_of(i)} if reads_otherwise(i) else i for i in puzzle["offGrid"]]}
     if not any(whole_source(e) or reads_otherwise(e) for e in entries):
         return puzzle
     ids = {entry_id(e): e for e in entries}

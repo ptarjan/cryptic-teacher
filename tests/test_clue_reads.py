@@ -14,6 +14,7 @@ import preamble_grants
 import puzzle_integrity
 import puzzle_tags
 import solve_packet
+import validate_annotations
 from _check import want_got_args as check, fails
 
 EXAMPLE = "Kate takes a liberty just like her"
@@ -155,6 +156,25 @@ check("nor any where the grant says no more than that clues are changed", ["1-of
 filed = copy.deepcopy(TURNED)
 check("a fill gives it", ([], {"text": "Work skirt, shorter for local"}), (clue_reads.filed(filed, {
     "1-offgrid": {"answer": "TUT", "reads": "Work skirt, shorter for local"}}), filed["offGrid"][0]["clue"]["reads"]))
+
+# Every check of a hint reads the line turned, as the hint writer did: its definition is placed in what the line reads as.
+hinted = copy.deepcopy(filed)
+hinted["offGrid"][0].update(solution="TUT", annotation={"definitions": [{"text": "local Work", "at": 21}]})
+hinted["offGrid"][0]["clue"] = {"text": "Work skirt, shorter for local", "enumeration": "3", "reads": {"text": "skirt, shorter for local Work"}}
+line = annotation.puzzle_as_read(hinted)["offGrid"]
+check("a line is checked by what it reads as", {"text": "skirt, shorter for local Work", "enumeration": "3"}, line[0]["clue"])
+check("and one that reads as printed is left", hinted["offGrid"][1:], line[1:])
+check("the file keeps the print", "Work skirt, shorter for local", hinted["offGrid"][0]["clue"]["text"])
+
+
+def placed(p):
+    return [m for m in validate_annotations.validate_puzzle(p, {})[1] if "definition 'local Work'" in m]
+
+
+check("a definition over the turn stands", [], placed(hinted))
+hinted["offGrid"][0]["annotation"]["definitions"][0].update(text="for skirt", at=0)
+check("one that is not in the turned words is refused", True, any(
+    "for skirt" in m for m in validate_annotations.validate_puzzle(hinted, {})[1]))
 
 check("the search finds it", True, "coded-clues" in puzzle_tags.tags(CUT))
 check("a solver of it is told", True, any('"reads"' in line for line in solve_packet.preamble_lines(CUT)))

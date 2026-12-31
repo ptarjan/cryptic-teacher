@@ -3727,8 +3727,8 @@ def annotation_quotes(ann):
 def check_annotation_quotes(puzzle, flags):
     """Every word an annotation quotes is in its clue, so editing a clue's text
     without its annotation is refused on write and at commit (.githooks/pre-commit)."""
-    read = annotation.puzzle_as_read(puzzle).get("entries") or []
-    for e in [*read, *(e for _, e in groups.shared_answers(puzzle))]:
+    read = annotation.puzzle_as_read(puzzle)
+    for e in [*(read.get("entries") or []), *(e for _, e in groups.shared_answers(read))]:
         ann = e.get("annotation")
         if not isinstance(ann, dict):
             continue
