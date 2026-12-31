@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-24",
   "check": "32 entries, 56 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "1-down",
+    "was": "RIVER",
+    "now": "CIVET",
+    "date": "2026-12-31"
+   }
+  ],
   "looked": {
    "5-down": {
     "answer": "HUSTINGS",
@@ -114,6 +122,11 @@
     "answer": "TREASURY",
     "sure": 96,
     "flag": false
+   },
+   "4-down": {
+    "answer": "STARTER",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -130,10 +143,52 @@
    },
    "length": 5,
    "clue": {
-    "enumeration": "5",
-    "missing": true
+    "text": "The head of this kind of cat served in the Boer War",
+    "enumeration": "5"
    },
-   "solution": "RIVER"
+   "solution": "CIVET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this kind of cat",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "The head of",
+       "at": 0,
+       "note": "the head is the front part, so what the rest of the clue describes is only the opening of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "served in the Boer War",
+       "at": 29,
+       "gives": "CIV",
+       "note": "the C.I.V., or City Imperial Volunteers, were a London force raised to fight in South Africa in 1900"
+      },
+      {
+       "words": "served in the Boer War",
+       "at": 29,
+       "gives": "ET",
+       "note": "these letters are left over once the front part has been accounted for; the clue does not describe them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat's head apparently saw military action in South Africa.",
+     "walkthrough": "The initials C.I.V. were familiar to British readers in 1932: the City Imperial Volunteers were raised in London for the Boer War.",
+     "definitionFit": "This is a cat-like mammal of Africa and Asia, known for the musk used in perfume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 2,
@@ -164,10 +219,15 @@
    },
    "length": 8,
    "clue": {
-    "enumeration": "8",
-    "missing": true
+    "text": "Unnecessary instruction to a wild cat is all to confuse",
+    "enumeration": "8"
    },
-   "solution": "DECIPHER"
+   "solution": "DECIPHER",
+   "annotationWithheld": {
+    "why": "'Unnecessary instruction to a wild cat is all to confuse' (8), read off the scan: the clue gives BEWILDER (be wilder), not the model's DECIPHER, but its sixth letter D disagrees with the model's LEAH at 12-across. LEAH must be a name ending in D (ENID and MAUD both fit), which also makes LEGUME at 2-down wrong; both are bare definitions already withheld, and nothing held settles either, so BEWILDER cannot be entered until the printed solution is found",
+    "clue": "Unnecessary instruction to a wild cat is all to confuse",
+    "answer": "DECIPHER"
+   }
   },
   {
    "number": 4,
@@ -178,9 +238,30 @@
    },
    "length": 7,
    "clue": {
-    "missing": true
+    "text": "Either an official or a competitor at the Olympic Games"
    },
-   "solution": "STARTER"
+   "solution": "STARTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an official",
+      "at": 7,
+      "meaning": "the person who fires the pistol to send the runners off"
+     },
+     {
+      "text": "a competitor at the Olympic Games",
+      "at": 22,
+      "meaning": "anyone who lines up at the beginning of a race"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue offers two people at the same race: one holds the pistol and the other waits for it.",
+     "definitionFit": "The same word names the race official who sets the runners off and any runner who takes part."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -543,11 +624,33 @@
     "countFrom": "grid"
    },
    "solution": "NAME",
-   "annotationWithheld": {
-    "why": "'Hidden in: \"Thus a fez in China men do not often see\"' (4): the answer is hidden in 'China men', but no word of the clue defines it",
-    "clue": "Hidden in: \"Thus a fez in China men do not often see\"",
-    "answer": "NAME",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "the clue says outright that the letters lie concealed within the quoted words, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thus a fez in China men do not often see",
+       "at": 12,
+       "gives": "NAME",
+       "note": "the quoted sentence is only a run of letters to search, and the run crosses a gap between two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A red felt hat is a rare sight for men in China.",
+     "walkthrough": "Nothing in the clue defines the answer; the paper printed some clues as a bare search. AMEN is also there, but the crossing letters rule it out."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -679,10 +782,51 @@
    },
    "length": 7,
    "clue": {
-    "enumeration": "7",
-    "missing": true
+    "text": "The height of old Eastern city in state",
+    "enumeration": "7"
    },
-   "solution": "STATURE"
+   "solution": "STATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The height",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 34,
+       "gives": "STATE",
+       "note": "the word is used exactly as it is printed"
+      },
+      {
+       "words": "old Eastern city",
+       "at": 14,
+       "gives": "UR",
+       "note": "Ur was an ancient Sumerian city, in what is now Iraq"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient city of the East is at its peak, in full splendour.",
+     "walkthrough": "'The height of' suggests a city at its peak, but the height meant is a person's.",
+     "definitionFit": "A person's height is how tall they stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "height"
+    }
+   }
   },
   {
    "number": 19,
@@ -818,16 +962,39 @@
    },
    "length": 4,
    "clue": {
-    "text": "Hidden in: We love to tell, She was a belle But she was plain When scoured by rain\"",
+    "text": "Hidden in: \"We love to tell, She was a belle; But she was plain When scoured by rain\"",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ABEL",
-   "annotationWithheld": {
-    "why": "'Hidden in: We love to tell, She was a belle But she was plain When scoured by rain\"' (4): the answer is hidden in 'a belle', but no word of the clue defines it",
-    "clue": "Hidden in: We love to tell, She was a belle But she was plain When scoured by rain\"",
-    "answer": "ABEL",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Hidden in",
+       "at": 0,
+       "note": "the clue says outright that the letters lie concealed within the quoted verse, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We love to tell, She was a belle; But she was plain When scoured by rain",
+       "at": 12,
+       "gives": "ABEL",
+       "note": "the verse is only a run of letters to search, and the run crosses a gap between two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's celebrated beauty washes off in the rain.",
+     "walkthrough": "Nothing in the clue defines the answer; the paper printed some clues as a bare search, here through a comic rhyme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
    }
   },
   {
