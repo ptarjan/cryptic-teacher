@@ -4592,6 +4592,28 @@ def test_a_link_label_may_say_rev():
     assert (head["clue"]["text"], head["group"], head["label"]) == ("Goes on", ["36-down", "37-down"], "36 and 37 rev.")
 
 
+def test_a_settled_line_stands_on_a_page_with_no_counts_where_the_other_word_is_none():
+    """Listener 228's 23 down: a broken n reads as "sirg" to two typings, "sing" to one and to three looks."""
+    good = "'So like the —— I sing, my verse shall glow'"
+    bad = good.replace("sing", "sirg")
+    of = lambda text, count=None: {"23-down": (text, count)}
+    looks = {"opus-1": of(bad), "opus-2": of(good), "opus-3": of(good), "opus-4": of(good)}
+    typings = {"opus-a": of(bad), "opus-b": of(bad), "sonnet-a": of(good)}
+
+    def weigh(want=good, looks=looks, typings=typings, ink="a broken n"):
+        return typed.weighed("23-down", (want, None), looks, typings, set(), ink)
+    agree, why = weigh()
+    assert agree == ["opus-2", "opus-3", "opus-4"] and f"opus-a read {bad}" in why and "opus-1 read" in why, why
+    # the typings count towards the two models; without one of another model the looks are one reader's
+    assert weigh(typings={"opus-a": of(bad)})[0] is None
+    assert weigh(looks={k: looks[k] for k in ("opus-1", "opus-2", "opus-3")})[0] is None  # two looks
+    assert weigh(ink=" ")[0] is None and weigh(want=bad)[0] is None
+    # a known word against a known word, a second word apart, or a count printed on the page: refused
+    assert weigh(typings={**typings, "opus-b": of(good.replace("sing", "sign"))})[0] is None
+    assert weigh(typings={**typings, "opus-b": of(bad.replace("verse", "versc"))})[0] is None
+    assert weigh(typings={**typings, "opus-b": {**of(bad), "1-down": ("Other", "4")}})[0] is None
+
+
 def test_a_second_clue_on_one_number_reads_its_own_light_backwards():
     import groups
     lead = {"number": 16, "direction": "across", "position": {"x": 0, "y": 0}, "length": 4, "clue": {"text": "A pair of lights"},

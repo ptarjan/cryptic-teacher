@@ -245,21 +245,65 @@ def lines_without(path, lights):
         and f"{int(m[2])}-{'across' if m[1] == 'A' else 'down'}" in lights)]
 
 
+def reader_of(name):
+    """The model a reader's or a look's folder `name` is named for (MODELS), else the name."""
+    return next((m for m in MODELS if name.lower().startswith(m)), name)
+
+
+def misread(light, want, seen, typings, ink):
+    """weighed() on a page that prints no counts, so that no count can bear a reading out and no typing calls the clue cut:
+    every reading has the words of `want` but for one and the same word, each other spelling of it no dictionary word
+    (slip_of) and `want`'s own one, and three looks or more (`seen`, {name: (text, count)}) read it so, with two readers'
+    models (MODELS) among those looks and the typings (`typings`, {name: {light: (text, count)}}) that agree."""
+    import ocr_clues
+    import quotes
+    from puzzle_io import clue_words
+    split = lambda text: [w for w in map(clue_words, text.split()) if w]
+    every = [(n, v) for n, v in seen.items()] + [(n, t[light]) for n, t in typings.items() if light in t]
+    agree = sorted(n for n, v in seen.items() if same_words(v[0], want[0]))
+    if not ink.strip() or unread(want[0]):
+        return None, "the line lacks what the ink shows"
+    if not any(quotes.straight(seen[n][0]) == quotes.straight(want[0]) for n in agree):
+        return None, "no look reads it so"
+    words, places = split(want[0]), set()
+    for name, (text, _) in every:
+        if same_words(text, want[0]):
+            continue
+        other = split(text)
+        off = [k for k, (a, b) in enumerate(zip(other, words)) if a != b]
+        if len(other) != len(words) or len(off) != 1 or slip_of(text, want[0]) != words[off[0]] \
+                or not ocr_clues.is_word(words[off[0]]):
+            return None, f"another reading has other words: {text}"
+        places.add(off[0])
+    if len(places) > 1:
+        return None, "the readings differ in more than one word"
+    typed_so = [n for n, t in typings.items() if light in t and same_words(t[light][0], want[0])]
+    models = {reader_of(n) for n in (*agree, *typed_so)} & set(MODELS)
+    if len(agree) < 3 or len(models) < 2:
+        return None, f"{len(agree)} looks, by the models {sorted(models)}, are not three looks of two readers"
+    others = "".join(f"; {n} read {v[0]}" for n, v in every if not same_words(v[0], want[0]))
+    return agree, (f"{len(agree)} closer looks ({', '.join(agree)}) read the clue so, where the page prints no count and every "
+                   f"other reading of the one word is no word; the ink: {ink}{others}")
+
+
 def weighed(light, want, looks, typings, cut, ink, answer="", page=""):
     """(the names of `looks` that read `light` as `want`, a (text, count), why it stands), or (None, why it does not).
     With the `answer` the paper's own solution on `page` prints, one look is enough, where the count is the answer's own; an
     end it left unread ("root{?}") is no other reading. With none, three looks alike and one at most that is not, of a clue
     a typing calls cut (`cut`). `ink`, what the crop shows, is asked for always. Every other look and typing may differ in
-    the count, and in one word of a cut clue, and in nothing more."""
+    the count, and in one word of a cut clue, and in nothing more. Where the page prints no count at all, misread() instead.
+    `typings`: {reader: {light: (text, count)}}."""
     import quotes
     from puzzle_io import clue_words
     ended = lambda text: re.sub(r"(?<=\w)\{\?\}", "", text) if answer else text
     split = lambda text: [w for w in map(clue_words, text.split()) if w]
     said = {n: (ended(look[light][0]), look[light][1]) for n, look in looks.items() if light in look}
     said = {n: v for n, v in said.items() if v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")}
+    if not answer and not want[1] and not any(n for of in (*looks.values(), *typings.values()) for _, n in of.values()):
+        return misread(light, want, said, typings, ink)
     agree = sorted(n for n, v in said.items() if v[1] == want[1] and same_words(v[0], want[0]))
     apart = sorted(set(said) - set(agree))
-    for text in [v[0] for v in said.values()] + [t[light][0] for t in typings if light in t]:
+    for text in [v[0] for v in said.values()] + [t[light][0] for t in typings.values() if light in t]:
         off = [a != b for a, b in zip(split(text), split(want[0]))]
         if len(split(text)) != len(split(want[0])) or sum(off) > (light in cut):
             return None, f"another reading has other words: {text}"
@@ -296,7 +340,7 @@ def weigh(folders, looks, stem, into):
         return held_copies.typed_clues([one])[0] or {}
     texts = {n: folder / f"{stem}.txt" for n, folder in looks.items() if (folder / f"{stem}.txt").exists()}
     seen = {n: clues_of(lines_without(path, ())) for n, path in texts.items()}
-    typed = [clues_of(lines_without(path, ())) for folder in folders.values() if (path := folder / f"{stem}.txt").exists()]
+    typed = {name: clues_of(lines_without(path, ())) for name, folder in folders.items() if (path := folder / f"{stem}.txt").exists()}
     cut = set().union(*(cut_lights(folder / f"{stem}.txt") or () for folder in folders.values()))
     settled_so, lines = {}, collections.defaultdict(list)
     for row in rows:
@@ -361,12 +405,11 @@ def looked_over_slips(looks, typings):
     another count, is a difference and no slip; nor is an odd word two typings have alike, which may be the print's."""
     import quotes
     whole = lambda v: v and v[0].strip() and not unread(f"{v[0]}{v[1] or ''}")
-    reader = lambda name: next((m for m in MODELS if name.lower().startswith(m)), name)
     out = {}
     for light in sorted({k for look in looks.values() for k in look}):
         seen = {n: v for n, look in looks.items() if whole(v := look.get(light))}
         said = [v for t in typings if whole(v := t.get(light))]
-        if len({reader(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
+        if len({reader_of(n) for n in seen}) < 2 or len({(quotes.straight(t), n) for t, n in seen.values()}) != 1:
             continue
         text, count = next(iter(seen.values()))
         off = [t for t, n in said if n == count and not same_words(t, text)]
