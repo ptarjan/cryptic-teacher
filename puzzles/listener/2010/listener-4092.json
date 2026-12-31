@@ -6,6 +6,13 @@
  "date": "2010-06-26",
  "preamble": "Each clue contains an extra word which has one letter misprinted. The correct letters in clue order confirm what's going on. The number of words in each answer is withheld. The Chambers Dictionary (2008) is the primary reference but does not have 12ac or 8dn.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "EACH UNMISPRINTED FORM IS PART OF AN ANSWER",
+   "kind": "misprint",
+   "order": "clues"
+  }
+ ],
  "solutionNote": {
   "page": "listener-4095",
   "text": "The corrections to misprinted letters spell out \"Each unmisprinted form is part of an answer\". The last word that is part of each answer is omitted in the grid entry and appears in misprinted form as one of the extra words in the clues. The words not entered in the grid (and clues containing their misprinted versions) are, Across: line (30), child (31), house (11), files (32), Valley (19), brook (33), fours (13), lift (3), sole (24), keel (27), shop (5), war (23), dove (10), moda (16), mail (17), Hunt (14), unwashed (26), gin (25); Down: down (21), deal (1), desk (20), ears (7), jet (8), apple (22), bear (1), tong (29), form (2), Day (4), jungle (12), morn (26), mill (15), same (4), card (6), iron (28), cry (9), skin (18). Capitalisation has been adjusted here to fit the clues and the compounds. The title is a misprinted version of \"Misprinted Additions\"."
@@ -37,8 +44,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "36 entries, 76 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -51,6 +64,68 @@
    "clue": {
     "text": "Dial special wireless facility, requiring telephone connection to make lending arrangement",
     "enumeration": "8"
+   },
+   "solution": "SWAP",
+   "alteration": {
+    "from": "SWAPLINE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lending arrangement",
+      "at": 71
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "requiring",
+       "at": 32,
+       "note": "requiring something means it has to be there as well, so a further piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "special",
+       "at": 5,
+       "gives": "S"
+      },
+      {
+       "words": "wireless facility",
+       "at": 13,
+       "gives": "WAP",
+       "note": "WAP is Wireless Application Protocol, which let early mobile phones reach the internet"
+      },
+      {
+       "words": "telephone connection",
+       "at": 42,
+       "gives": "LINE",
+       "note": "a line is the link that carries a phone call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Setting up a loan means phoning in on some special wireless service.",
+     "walkthrough": "The wireless facility is not a radio set but the internet service on phones of about 2000.",
+     "definitionFit": "Central banks use one of these to lend each other currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wireless"
+    },
+    "removedWord": "Dial",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "I",
+     "at": 1
+    }
    }
   },
   {
@@ -64,6 +139,104 @@
    "clue": {
     "text": "Central heating in toilet, essential most of cold dry day one's home alone",
     "enumeration": "13"
+   },
+   "solution": "LATCHKEY",
+   "alteration": {
+    "from": "LATCHKEYCHILD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one's home alone",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in means one piece sits between the parts of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "toilet",
+           "at": 19,
+           "gives": "LAT",
+           "note": "lat is services slang, short for latrine"
+          },
+          {
+           "words": "essential",
+           "at": 27,
+           "gives": "KEY",
+           "note": "key can be an adjective meaning essential"
+          }
+         ]
+        },
+        {
+         "words": "Central heating",
+         "at": 0,
+         "gives": "CH"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 37,
+         "note": "most of a word is all but its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cold",
+         "at": 45,
+         "gives": "CHILL",
+         "note": "chill can mean cold"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "day",
+       "at": 54,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone alone in the house has heating in the toilet on a cold, dry day.",
+     "walkthrough": "The definition reads 'one's' as 'one is': someone who is home alone.",
+     "definitionFit": "Such a youngster lets themselves in after school because the parents are still at work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "one's"
+    },
+    "removedWord": "dry",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "R",
+     "at": 51
+    }
    }
   },
   {
@@ -77,6 +250,91 @@
    "clue": {
     "text": "Fry one side of rasher in restaurant possessing safe place to store valuables",
     "enumeration": "13"
+   },
+   "solution": "TREASURE",
+   "alteration": {
+    "from": "TREASUREHOUSE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "place to store valuables",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "possessing",
+       "at": 37,
+       "note": "possessing means holding, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in means one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "restaurant",
+         "at": 26,
+         "gives": "TEAHOUSE",
+         "note": "a teahouse is a place serving tea and light meals"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "one side of",
+           "at": 4,
+           "note": "one side of a written word is the letter at one of its edges"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rasher",
+           "at": 16
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "safe",
+       "at": 48,
+       "gives": "SURE",
+       "note": "sure can mean safe or secure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant with a strongbox cooks only one side of the bacon.",
+     "walkthrough": "'Safe place to store valuables' looks like one phrase; cut it after 'safe', which is an adjective here.",
+     "definitionFit": "It is a building where a nation or ruler keeps precious objects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "safe"
+    },
+    "removedWord": "Fry",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "C",
+     "printed": "F",
+     "at": 0
+    }
    }
   },
   {
@@ -90,6 +348,71 @@
    "clue": {
     "text": "Engineers made new tools: they provide mouse assistance for computer users",
     "enumeration": "11"
+   },
+   "solution": "README",
+   "alteration": {
+    "from": "READMEFILES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they provide mouse assistance for computer users",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 15,
+         "note": "new means changed into a fresh form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "made",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "tools",
+       "at": 19,
+       "gives": "FILES",
+       "note": "files are metal tools for smoothing surfaces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Technicians have built gadgets that help people work a computer mouse.",
+     "definitionFit": "They come with software and tell the user how to install and run it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tools"
+    },
+    "removedWord": "mouse",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "H",
+     "printed": "M",
+     "at": 39
+    }
    }
   },
   {
@@ -103,6 +426,78 @@
    "clue": {
     "text": "Eyes jingle about deserted very narrow lane in low-lying part of Cumbria",
     "enumeration": "10"
+   },
+   "solution": "EDEN",
+   "alteration": {
+    "from": "EDENVALLEY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "low-lying part of Cumbria",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 12,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eyes",
+         "at": 0,
+         "gives": "EEN",
+         "note": "een is an old and Scots plural of eye"
+        },
+        {
+         "words": "deserted",
+         "at": 18,
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "very",
+       "at": 27,
+       "gives": "V"
+      },
+      {
+       "words": "narrow lane",
+       "at": 32,
+       "gives": "ALLEY",
+       "note": "an alley is a narrow lane between buildings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone looks around an empty narrow lane in lowland Cumbria.",
+     "walkthrough": "Cumbria is the county of the English Lake District; the clue wants a named river's lowland there.",
+     "definitionFit": "The River Eden flows through this lowland, between the Lake District and the Pennines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eyes"
+    },
+    "removedWord": "jingle",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "U",
+     "printed": "I",
+     "at": 6
+    }
    }
   },
   {
@@ -116,6 +511,61 @@
    "clue": {
     "text": "Australian cook divulging secrets hurt British man",
     "enumeration": "13"
+   },
+   "solution": "BABBLING",
+   "alteration": {
+    "from": "BABBLINGBROOK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Australian cook",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "divulging secrets",
+       "at": 16,
+       "gives": "BABBLING",
+       "note": "to babble is to let secrets out by chattering"
+      },
+      {
+       "words": "British",
+       "at": 39,
+       "gives": "B"
+      },
+      {
+       "words": "man",
+       "at": 47,
+       "gives": "ROOK",
+       "note": "a man can be a piece on a chessboard, here the castle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chef from Australia gave away secrets and wounded a Briton.",
+     "walkthrough": "The definition is Australian rhyming slang, and the 'man' belongs on a chessboard.",
+     "definitionFit": "Australian rhyming slang uses this phrase for the person who prepares the meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    },
+    "removedWord": "hurt",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "R",
+     "at": 36
+    }
    }
   },
   {
@@ -129,6 +579,57 @@
    "clue": {
     "text": "What pill might be associated with golfer having an adverse handicap (eight at least)?",
     "enumeration": "9"
+   },
+   "solution": "PLUS",
+   "alteration": {
+    "from": "PLUSFOURS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What pill might be associated with golfer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "having an adverse handicap",
+       "at": 42,
+       "gives": "PLUS",
+       "note": "a golfer better than scratch has strokes added, a handicap written with the + sign"
+      },
+      {
+       "words": "eight at least",
+       "at": 70,
+       "gives": "FOURS",
+       "note": "more than one four makes a total of eight or more"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Which tablet goes with a golfer who has a poor handicap?",
+     "walkthrough": "'Eight at least' works because a plural means two or more. The adverse handicap belongs to the very best golfers.",
+     "definitionFit": "Baggy knickerbockers were the traditional dress of men on the golf course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "eight"
+    },
+    "removedWord": "pill",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "M",
+     "printed": "P",
+     "at": 5
+    }
    }
   },
   {
@@ -142,6 +643,73 @@
    "clue": {
     "text": "This goes up and down The Mall in special emergency transport",
     "enumeration": "9"
+   },
+   "solution": "STAIR",
+   "alteration": {
+    "from": "STAIRLIFT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This goes up and down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "special",
+         "at": 34,
+         "gives": "S"
+        },
+        {
+         "words": "emergency transport",
+         "at": 42,
+         "gives": "AIRLIFT",
+         "note": "an airlift moves people or supplies by plane in a crisis"
+        }
+       ]
+      },
+      {
+       "words": "The",
+       "at": 22,
+       "gives": "T",
+       "note": "t' is the northern English dialect form of the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An emergency vehicle drives back and forth along The Mall in London.",
+     "walkthrough": "The Mall is the road to Buckingham Palace, so 'goes up and down' suggests driving along it; the definition stops at 'down'.",
+     "definitionFit": "It is a powered seat that carries a person between floors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "down"
+    },
+    "removedWord": "Mall",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "L",
+     "at": 28
+    }
    }
   },
   {
@@ -155,6 +723,69 @@
    "clue": {
     "text": "Plan and construct deck by furnace floor. Such will add to the height",
     "enumeration": "12"
+   },
+   "solution": "PLATFORM",
+   "alteration": {
+    "from": "PLATFORMSOLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such will add to the height",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 24,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plan",
+       "at": 0,
+       "gives": "PLAT",
+       "note": "a plat is a plan or map of a piece of land"
+      },
+      {
+       "words": "construct",
+       "at": 9,
+       "gives": "FORM",
+       "note": "to form something is to make or build it"
+      },
+      {
+       "words": "furnace floor",
+       "at": 27,
+       "gives": "SOLE",
+       "note": "sole is a technical word for the floor of a furnace or oven"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Builders are to put up a deck beside the furnace, making everything taller.",
+     "walkthrough": "'Such' stands for the answer: it is the wearer's height that is raised.",
+     "definitionFit": "Thick footwear bottoms of this kind make the wearer taller."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "height"
+    },
+    "removedWord": "deck",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "C",
+     "at": 21
+    }
    }
   },
   {
@@ -168,6 +799,100 @@
    "clue": {
     "text": "Well-organised writer's cool after bread, done at last in ample oven",
     "enumeration": "12"
+   },
+   "solution": "ONANEVEN",
+   "alteration": {
+    "from": "ONANEVENKEEL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well-organised",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 29,
+       "note": "after means this piece follows the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 55,
+         "note": "in means one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oven",
+         "at": 64
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "bread",
+           "at": 35,
+           "gives": "NAN",
+           "note": "nan is a flat Indian bread"
+          },
+          {
+           "op": "last",
+           "indicators": [
+            {
+             "text": "at last",
+             "at": 47,
+             "note": "at last points to the final letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "done",
+             "at": 42
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "writer's cool",
+       "at": 15,
+       "gives": "KEEL",
+       "note": "keel is an old verb meaning to cool, used by Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An orderly author stays calm once the bread is finally baked in a big oven.",
+     "walkthrough": "'Writer's' marks 'cool' as a literary use: in Shakespeare greasy Joan 'doth keel the pot'.",
+     "definitionFit": "A ship floating level is steady, and so by extension is anything running in good order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cool"
+    },
+    "removedWord": "ample",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "P",
+     "printed": "M",
+     "at": 59
+    }
    }
   },
   {
@@ -181,6 +906,66 @@
    "clue": {
     "text": "Attractive girl was awfully posh in marine store",
     "enumeration": "9"
+   },
+   "solution": "DOLLY",
+   "alteration": {
+    "from": "DOLLYSHOP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marine store",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Attractive girl",
+       "at": 0,
+       "gives": "DOLLY",
+       "note": "..., or ... bird, is dated British slang for a pretty young woman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 20,
+         "note": "awfully means badly, so letters are put into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "posh",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty girl behaved in a very upper-class way at a ship's chandler.",
+     "walkthrough": "A marine store dealt in old ships' materials and other junk, and an old slang name for it is wanted.",
+     "definitionFit": "This was an unlicensed pawnshop or junk shop, traditionally with a black doll as its sign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "awfully"
+    },
+    "removedWord": "was",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "S",
+     "at": 18
+    }
    }
   },
   {
@@ -194,6 +979,63 @@
    "clue": {
     "text": "Soldier with gun immediately hid in crater",
     "enumeration": "7"
+   },
+   "solution": "MANO",
+   "alteration": {
+    "from": "MANOWAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hid in",
+       "at": 29,
+       "note": "hid in says one piece is concealed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crater",
+       "at": 36,
+       "gives": "MAAR",
+       "note": "a maar is a volcanic crater made by a single explosion, often holding a lake"
+      },
+      {
+       "words": "immediately",
+       "at": 17,
+       "gives": "NOW",
+       "note": "now can mean at once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An armed soldier quickly takes cover in a shell hole.",
+     "walkthrough": "Today the answer suggests a warship or a jellyfish; the soldier is the older sense.",
+     "definitionFit": "It is an archaic term for a fighting man, now better known as a warship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crater"
+    },
+    "removedWord": "gun",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "U",
+     "at": 14
+    }
    }
   },
   {
@@ -207,6 +1049,56 @@
    "clue": {
     "text": "European bird captured in America descended more steeply",
     "enumeration": "12"
+   },
+   "solution": "COLLARED",
+   "alteration": {
+    "from": "COLLAREDDOVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "captured",
+       "at": 14,
+       "gives": "COLLARED",
+       "note": "to collar someone is to seize or arrest them"
+      },
+      {
+       "words": "in America descended more steeply",
+       "at": 23,
+       "gives": "DOVE",
+       "note": "the American past tense of dive, to plunge down headlong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird from Europe, caught in the United States, dropped faster.",
+     "walkthrough": "'In America' marks the American past tense, where a British writer would put 'dived'.",
+     "definitionFit": "This pale pigeon with a black neck band spread across Europe in the twentieth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "captured"
+    },
+    "removedWord": "more",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "E",
+     "at": 47
+    }
    }
   },
   {
@@ -220,6 +1112,68 @@
    "clue": {
     "text": "Dot and Alma, terribly anonymous, long for high fashion",
     "enumeration": "8"
+   },
+   "solution": "ALTA",
+   "alteration": {
+    "from": "ALTAMODA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "high fashion",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terribly",
+         "at": 14,
+         "note": "terribly means badly, so letters are put into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dot",
+         "at": 0
+        },
+        {
+         "words": "Alma",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "anonymous",
+       "at": 23,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two women nobody has heard of yearn for designer clothes.",
+     "definitionFit": "This is the Italian equivalent of haute couture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dot"
+    },
+    "removedWord": "long",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "L",
+     "at": 34
+    }
    }
   },
   {
@@ -233,6 +1187,66 @@
    "clue": {
     "text": "Link dodgy credit payment in Scotland and promotional activity",
     "enumeration": "10"
+   },
+   "solution": "DIRECT",
+   "alteration": {
+    "from": "DIRECTMAIL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "promotional activity",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dodgy",
+         "at": 5,
+         "note": "dodgy means unsound or unreliable, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "credit",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "payment in Scotland",
+       "at": 18,
+       "gives": "MAIL",
+       "note": "mail is an old Scots word for rent or payment, as in blackmail"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspicious Scottish credit payment is tied to a marketing campaign.",
+     "walkthrough": "The Scots word for payment or rent survives in 'blackmail'.",
+     "definitionFit": "Firms advertise this way by posting leaflets to people's homes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    },
+    "removedWord": "Link",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "K",
+     "at": 3
+    }
    }
   },
   {
@@ -246,6 +1260,91 @@
    "clue": {
     "text": "Horse-racing abandoned in Taunton, stopped by first signs of August's long hard chill",
     "enumeration": "12"
+   },
+   "solution": "NATIONAL",
+   "alteration": {
+    "from": "NATIONALHUNT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse-racing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stopped by",
+       "at": 35,
+       "note": "stopped by means plugged by, so one piece fills a gap in another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abandoned",
+         "at": 13,
+         "note": "abandoned can mean wild or unrestrained, so letters run loose"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in Taunton",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first signs of",
+         "at": 46,
+         "note": "the first signs of words are their opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "August's",
+         "at": 61
+        },
+        {
+         "words": "long",
+         "at": 70
+        },
+        {
+         "words": "hard",
+         "at": 75
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meeting at Taunton racecourse is called off when an early cold spell sets in.",
+     "walkthrough": "Taunton, in south-west England, really has a racecourse for this sport, which strengthens the surface.",
+     "definitionFit": "In Britain this is racing over hurdles and fences, as opposed to the flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stopped"
+    },
+    "removedWord": "chill",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "L",
+     "at": 84
+    }
    }
   },
   {
@@ -259,6 +1358,67 @@
    "clue": {
     "text": "Alfred Giles possibly translated W. H. Auden's The Unknown Citizen, etc, contemptuously",
     "enumeration": "16"
+   },
+   "solution": "THEGREAT",
+   "alteration": {
+    "from": "THEGREATUNWASHED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Unknown Citizen, etc, contemptuously",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Alfred Giles possibly",
+       "at": 0,
+       "gives": "THEGREAT",
+       "note": "King Alfred of Wessex is one example of a ruler with this famous epithet; 'possibly' marks the example"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "translated",
+         "at": 22,
+         "note": "translated means changed into another form, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "W. H. Auden's",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Alfred Giles may have put an Auden poem into another language, with scorn.",
+     "walkthrough": "'The Unknown Citizen' is a real Auden poem, but here it means any nameless member of the public, 'etc' adding all the others.",
+     "definitionFit": "Snobs use this phrase for the mass of ordinary people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Citizen"
+    },
+    "removedWord": "Giles",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "F",
+     "printed": "G",
+     "at": 7
+    }
    }
   },
   {
@@ -272,6 +1432,76 @@
    "clue": {
     "text": "Trap brock after what sounds like leisurely drink",
     "enumeration": "7"
+   },
+   "solution": "SLOE",
+   "alteration": {
+    "from": "SLOEGIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after means this piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "SLOE",
+       "indicators": [
+        {
+         "text": "what sounds like",
+         "at": 17,
+         "note": "what sounds like means a word is taken by ear, not by its spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leisurely",
+         "at": 34,
+         "gives": "SLOW",
+         "note": "slow can mean leisurely or unhurried"
+        }
+       ]
+      },
+      {
+       "words": "Trap",
+       "at": 0,
+       "gives": "GIN",
+       "note": "a gin is a snare for catching animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Catch a badger once it has had an unhurried drink.",
+     "walkthrough": "'Leisurely drink' looks like one phrase, but only 'drink' defines the answer. A brock is a badger.",
+     "definitionFit": "This liqueur is made by steeping blackthorn fruit in spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trap"
+    },
+    "removedWord": "brock",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "C",
+     "at": 8
+    }
    }
   },
   {
@@ -285,6 +1515,74 @@
    "clue": {
     "text": "Beau moved quickly on the spot nailing dance reduced to the bare essentials",
     "enumeration": "12"
+   },
+   "solution": "STRIPPED",
+   "alteration": {
+    "from": "STRIPPEDDOWN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reduced to the bare essentials",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "nailing",
+         "at": 31,
+         "note": "nailing something means catching and holding it, so one piece grips another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "moved quickly",
+         "at": 5,
+         "gives": "SPED",
+         "note": "sped means went fast"
+        },
+        {
+         "words": "dance",
+         "at": 39,
+         "gives": "TRIP",
+         "note": "to trip is to dance with light steps"
+        }
+       ]
+      },
+      {
+       "words": "on the spot",
+       "at": 19,
+       "gives": "DOWN",
+       "note": "down can mean paid on the spot, as in cash down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boyfriend shuffles his feet fast, mastering a dance cut to its basics.",
+     "walkthrough": "'Moved quickly on the spot' reads like jogging in place; split it, and 'on the spot' is about paying cash.",
+     "definitionFit": "Everything unnecessary has been removed, leaving only the core."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spot"
+    },
+    "removedWord": "Beau",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "U",
+     "at": 3
+    }
    }
   },
   {
@@ -298,6 +1596,72 @@
    "clue": {
     "text": "A fort repelled army with large number getting harsh treatment",
     "enumeration": "8"
+   },
+   "solution": "ARAW",
+   "alteration": {
+    "from": "ARAWDEAL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "harsh treatment",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "repelled",
+         "at": 7,
+         "note": "repelled means driven back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "army",
+         "at": 16,
+         "gives": "WAR",
+         "note": "war is an old poetic word for an army or soldiers"
+        }
+       ]
+      },
+      {
+       "words": "large number",
+       "at": 26,
+       "gives": "DEAL",
+       "note": "a deal is a large amount, as in a great deal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortress beat off a huge attacking force, which was roughly handled.",
+     "walkthrough": "The dictionary gives 'army' as an old poetic sense of war.",
+     "definitionFit": "Someone given this has been dealt with unfairly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "army"
+    },
+    "removedWord": "fort",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "M",
+     "printed": "T",
+     "at": 5
+    }
    }
   },
   {
@@ -311,6 +1675,92 @@
    "clue": {
     "text": "Hamper rejig of tele-ads on Sky mostly for item of loft furniture",
     "enumeration": "12"
+   },
+   "solution": "PEDESTAL",
+   "alteration": {
+    "from": "PEDESTALDESK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "item of loft furniture",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 25,
+       "note": "on joins a further piece to the one before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hamper",
+       "at": 0,
+       "gives": "PED",
+       "note": "a ped is a dialect word for a basket or hamper"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rejig of",
+         "at": 7,
+         "note": "to rejig is to rearrange, so letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tele-ads",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 32,
+         "note": "mostly means nearly all, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sky",
+         "at": 28
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fiddling with the television adverts on Sky slows down the sale of an attic cupboard.",
+     "walkthrough": "'Hamper' looks like a verb meaning to hinder; it is a basket. Sky is a British satellite broadcaster.",
+     "definitionFit": "It has a flat writing top resting on two sets of drawers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hamper"
+    },
+    "removedWord": "loft",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "I",
+     "printed": "O",
+     "at": 52
+    }
    }
   },
   {
@@ -324,6 +1774,79 @@
    "clue": {
     "text": "See lame doctor scorch top of spider plant",
     "enumeration": "9"
+   },
+   "solution": "LAMBS",
+   "alteration": {
+    "from": "LAMBSEARS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LA",
+       "note": "la is an old exclamation meaning look or see"
+      },
+      {
+       "words": "doctor",
+       "at": 9,
+       "gives": "MB",
+       "note": "MB, Bachelor of Medicine, is a doctor's degree"
+      },
+      {
+       "words": "scorch",
+       "at": 16,
+       "gives": "SEAR",
+       "note": "to sear is to scorch or burn the surface"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top of",
+         "at": 23,
+         "note": "the top of a word in a down clue is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spider",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch a limping medic burn the tip of a houseplant.",
+     "walkthrough": "'Spider plant' is a real houseplant, but only 'plant' defines the answer.",
+     "definitionFit": "This garden perennial, a kind of stachys, has soft, woolly, silver leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "spider"
+    },
+    "removedWord": "lame",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "L",
+     "at": 4
+    }
    }
   },
   {
@@ -337,6 +1860,72 @@
    "clue": {
     "text": "Japanese boarding tram or tube show off engine",
     "enumeration": "11"
+   },
+   "solution": "TURBORAM",
+   "alteration": {
+    "from": "TURBORAMJET",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "engine",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "boarding",
+       "at": 9,
+       "note": "boarding means getting into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 36,
+         "note": "off can mean gone bad or wrong, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tram or tube",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "Japanese",
+       "at": 0,
+       "gives": "J"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Tourists from Japan on city transport boast about a locomotive.",
+     "walkthrough": "'Show off' looks like one verb; only 'off' does any work.",
+     "definitionFit": "This aircraft power unit combines two kinds of propulsion, for low and for very high speeds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    },
+    "removedWord": "show",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "P",
+     "printed": "W",
+     "at": 34
+    }
    }
   },
   {
@@ -350,6 +1939,73 @@
    "clue": {
     "text": "Damaged parcel contains bread roll and fruit curd",
     "enumeration": "9"
+   },
+   "solution": "CRAB",
+   "alteration": {
+    "from": "CRABAPPLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "contains",
+       "at": 15,
+       "note": "contains means holds, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Damaged",
+         "at": 0,
+         "note": "damaged means broken up, so letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parcel",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "bread roll",
+       "at": 24,
+       "gives": "BAP",
+       "note": "a bap is a large soft bread roll in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A battered food parcel turns out to hold baking and a tangy spread.",
+     "walkthrough": "The surface treats the bread roll and the fruit as two things in the parcel; only the first is inside.",
+     "definitionFit": "It is small and sour, and is often made into jelly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contains"
+    },
+    "removedWord": "curd",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "U",
+     "at": 46
+    }
    }
   },
   {
@@ -363,6 +2019,74 @@
    "clue": {
     "text": "Large animal, one in photograph, eats barley",
     "enumeration": "10"
+   },
+   "solution": "KODIAK",
+   "alteration": {
+    "from": "KODIAKBEAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 18,
+         "note": "in means one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "photograph",
+         "at": 21,
+         "gives": "KODAK",
+         "note": "to kodak is an old verb meaning to photograph, from the camera brand"
+        },
+        {
+         "words": "one",
+         "at": 14,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      },
+      {
+       "words": "barley",
+       "at": 38,
+       "gives": "BEAR",
+       "note": "bear is a Scots word for a kind of barley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A big beast is pictured munching grain.",
+     "walkthrough": "The barley has the same spelling as the animal, but it is a separate Scots word, also written 'bere'.",
+     "definitionFit": "This huge brown species lives on islands off Alaska."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barley"
+    },
+    "removedWord": "eats",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "T",
+     "at": 35
+    }
    }
   },
   {
@@ -376,6 +2100,63 @@
    "clue": {
     "text": "Start of goonish song annoying Jew, tongue-tied to some degree",
     "enumeration": "8"
+   },
+   "solution": "YING",
+   "alteration": {
+    "from": "YINGTONG",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start of goonish song",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to some degree",
+       "at": 48,
+       "note": "to some degree means only partly, so only a portion of the text is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annoying Jew, tongue",
+       "at": 22,
+       "gives": "ANNOYINGTONGUE",
+       "note": "the text to search, read without the extra word"
+      },
+      {
+       "gives": "ANNO"
+      },
+      {
+       "gives": "UE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening of a silly song leaves a listener irritated and lost for words.",
+     "walkthrough": "The Goons were a British radio comedy team of the 1950s, and Spike Milligan wrote this nonsense hit for them.",
+     "definitionFit": "The Goons' nonsense hit opens with these two words, repeated again and again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goonish"
+    },
+    "removedWord": "Jew",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "T",
+     "printed": "W",
+     "at": 33
+    }
    }
   },
   {
@@ -389,6 +2170,68 @@
    "clue": {
     "text": "Where confessed sinner Dave may be seen to confine one, Scots take heed of criminal record",
     "enumeration": "12"
+   },
+   "solution": "PENITENT",
+   "alteration": {
+    "from": "PENITENTFORM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where confessed sinner Dave may be seen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to confine",
+       "at": 40,
+       "gives": "PEN",
+       "note": "to pen is to shut in"
+      },
+      {
+       "words": "one",
+       "at": 51,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "Scots take heed",
+       "at": 56,
+       "gives": "TENT",
+       "note": "tent is a Scots verb meaning to take heed"
+      },
+      {
+       "words": "criminal record",
+       "at": 75,
+       "gives": "FORM",
+       "note": "form is British slang for a criminal record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dave has owned up, and the Scots who might lock someone up are noting past crimes.",
+     "walkthrough": "A form is also a long bench, which is why the definition asks 'where'.",
+     "definitionFit": "At a revivalist meeting, those who publicly admit their sins sit on this bench."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    },
+    "removedWord": "Dave",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "A",
+     "at": 24
+    }
    }
   },
   {
@@ -402,6 +2245,78 @@
    "clue": {
     "text": "Sweet son and daughter in temper for hours when tricks are played",
     "enumeration": "11"
+   },
+   "solution": "ALLFOOLS",
+   "alteration": {
+    "from": "ALLFOOLSDAY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "when tricks are played",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in means one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "temper",
+       "at": 26,
+       "gives": "ALLAY",
+       "note": "to allay is to temper or make milder"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sweet",
+         "at": 0,
+         "gives": "FOOL",
+         "note": "a fool is a dessert of crushed fruit and cream"
+        },
+        {
+         "words": "son",
+         "at": 6,
+         "gives": "S"
+        },
+        {
+         "words": "daughter",
+         "at": 14,
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two nice children sulk for hours after someone plays pranks on them.",
+     "walkthrough": "'Temper' looks like a bad mood; here it is a verb meaning to moderate.",
+     "definitionFit": "On the first of April people play practical jokes on each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "temper"
+    },
+    "removedWord": "hours",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "F",
+     "printed": "H",
+     "at": 37
+    }
    }
   },
   {
@@ -415,6 +2330,79 @@
    "clue": {
     "text": "Old king touring North Island with psychologist finds mods where ugly buildings abound",
     "enumeration": "14"
+   },
+   "solution": "CONCRETE",
+   "alteration": {
+    "from": "CONCRETEJUNGLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "where ugly buildings abound",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "touring",
+       "at": 9,
+       "note": "touring means going round, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Old king",
+       "at": 0,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry king of the nursery rhyme"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "North",
+         "at": 17,
+         "gives": "N"
+        },
+        {
+         "words": "Island",
+         "at": 23,
+         "gives": "CRETE",
+         "note": "Crete is a large Greek island"
+        },
+        {
+         "words": "psychologist",
+         "at": 35,
+         "gives": "JUNG",
+         "note": "Carl Jung was a Swiss psychologist"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch and a therapist tour New Zealand and meet mods among eyesores.",
+     "walkthrough": "'North Island' suggests New Zealand, but it is two pieces, and the island is Greek.",
+     "definitionFit": "The phrase describes a harsh city landscape of tower blocks and grey streets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "North"
+    },
+    "removedWord": "mods",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "S",
+     "at": 57
+    }
    }
   },
   {
@@ -428,6 +2416,72 @@
    "clue": {
     "text": "Those local crazy morons skip service in Gretna, tomorrow before noon",
     "enumeration": "12"
+   },
+   "solution": "THEMORNS",
+   "alteration": {
+    "from": "THEMORNSMORN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Gretna, tomorrow before noon",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Those local",
+       "at": 0,
+       "gives": "THEM",
+       "note": "them is a dialect word for those, as in 'them days'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crazy",
+         "at": 12,
+         "note": "crazy means wild or deranged, so letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "morons",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "words": "service",
+       "at": 30,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, one of the armed services"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Village idiots will miss a church service in Gretna in the morning.",
+     "walkthrough": "Gretna is a village just inside Scotland, so it signals a Scots phrase for the time.",
+     "definitionFit": "Scots say this for the early part of the following day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    },
+    "removedWord": "skip",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "P",
+     "at": 28
+    }
    }
   },
   {
@@ -441,6 +2495,72 @@
    "clue": {
     "text": "Undistinguished volley in score of the first half for London team",
     "enumeration": "12"
+   },
+   "solution": "RUNOFTHE",
+   "alteration": {
+    "from": "RUNOFTHEMILL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undistinguished",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "score",
+       "at": 26,
+       "gives": "RUN",
+       "note": "a run is a single score in cricket or baseball"
+      },
+      {
+       "words": "of the",
+       "at": 32
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first half for",
+         "at": 39,
+         "note": "the first half of a word is its opening four letters out of eight"
+        }
+       ],
+       "parts": [
+        {
+         "words": "London team",
+         "at": 54,
+         "gives": "MILLWALL",
+         "note": "Millwall is a football club in south-east London"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mediocre shot counts as a first-half goal for a London football side.",
+     "walkthrough": "'Of the' looks like filler, but it goes into the answer exactly as it stands.",
+     "definitionFit": "Something ordinary, with nothing special about it, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "score"
+    },
+    "removedWord": "volley",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "O",
+     "at": 17
+    }
    }
   },
   {
@@ -454,6 +2574,97 @@
    "clue": {
     "text": "Nevertheless dowd has morning wearing these after a long lie-in at first",
     "enumeration": "10"
+   },
+   "solution": "ALLTHE",
+   "alteration": {
+    "from": "ALLTHESAME",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nevertheless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 44,
+       "note": "after means this piece follows the others, though the clue gives it earlier"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 50
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 64,
+         "note": "at first points to the opening letters of the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "long",
+         "at": 52
+        },
+        {
+         "words": "lie-in",
+         "at": 57
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "wearing",
+         "at": 30,
+         "note": "someone wearing clothes is inside them, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "these",
+         "at": 38
+        },
+        {
+         "words": "morning",
+         "at": 22,
+         "gives": "AM",
+         "note": "a.m. is the abbreviation for the hours before noon"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scruffy woman puts these clothes on in the morning after sleeping late.",
+     "walkthrough": "'After' tells you the first three letters of the answer come from the end of the clue.",
+     "definitionFit": "Both concede one point and then carry on regardless, like 'even so'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wearing"
+    },
+    "removedWord": "dowd",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "N",
+     "printed": "D",
+     "at": 16
+    }
    }
   },
   {
@@ -467,6 +2678,66 @@
    "clue": {
     "text": "One actor did role badly. This might have helped him!",
     "enumeration": "9"
+   },
+   "solution": "IDIOT",
+   "alteration": {
+    "from": "IDIOTCARD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This might have helped him",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 19,
+         "note": "badly means poorly done, so letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "actor did",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor gave a poor performance and could have done with some help.",
+     "walkthrough": "'Him' is the actor from the first sentence, so the whole clue describes one unhappy performance.",
+     "definitionFit": "It is held up off camera to prompt performers who forget their lines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "One"
+    },
+    "removedWord": "role",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "R",
+     "at": 14
+    }
    }
   },
   {
@@ -480,6 +2751,76 @@
    "clue": {
     "text": "It's hard having first of cheques uncashed and a commotion in progress",
     "enumeration": "8"
+   },
+   "solution": "CAST",
+   "alteration": {
+    "from": "CASTIRON",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 17,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cheques",
+         "at": 26
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 47
+      },
+      {
+       "words": "commotion",
+       "at": 49,
+       "gives": "STIR",
+       "note": "a stir is a commotion or fuss"
+      },
+      {
+       "words": "in progress",
+       "at": 59,
+       "gives": "ON",
+       "note": "on can mean happening or under way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life is difficult with a bounced cheque and a row going on.",
+     "walkthrough": "'It's hard' looks like a complaint about life, but it describes a material.",
+     "definitionFit": "It is a tough, brittle metal, used for old stoves and frying pans."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "hard"
+    },
+    "removedWord": "uncashed",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "W",
+     "printed": "C",
+     "at": 36
+    }
    }
   },
   {
@@ -493,6 +2834,91 @@
    "clue": {
     "text": "A wrecked car in Kiel found initially by railway is something very different",
     "enumeration": "7"
+   },
+   "solution": "AFAR",
+   "alteration": {
+    "from": "AFARCRY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something very different",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 38,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 28,
+         "note": "initially points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "found",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 2,
+         "note": "wrecked means smashed up, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "railway",
+       "at": 41,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smashed car turns up near the tracks in a German port.",
+     "definitionFit": "The idiom measures a big contrast as if it were a long distance to shout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrecked"
+    },
+    "removedWord": "Kiel",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "I",
+     "at": 18
+    }
    }
   },
   {
@@ -506,6 +2932,56 @@
    "clue": {
     "text": "Encloses family icon in imitation fur",
     "enumeration": "8"
+   },
+   "solution": "SEAL",
+   "alteration": {
+    "from": "SEALSKIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "imitation fur",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Encloses",
+       "at": 0,
+       "gives": "SEALS",
+       "note": "to shut something in completely, as in an envelope"
+      },
+      {
+       "words": "family",
+       "at": 9,
+       "gives": "KIN",
+       "note": "kin means one's relatives"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treasured household image is wrapped in fake fur.",
+     "walkthrough": "The answer is usually the real pelt; dictionaries also give it for a fabric that copies it.",
+     "definitionFit": "A plush or mohair fabric made to look like the pelt of a sea mammal has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "family"
+    },
+    "removedWord": "icon",
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "C",
+     "at": 17
+    }
    }
   }
  ]
