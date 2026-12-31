@@ -15,10 +15,13 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 
+import contextlib
 import copy
+import io
 import sys
 
 import cross_validate as cv
+import puzzle_integrity
 from _check import got_want_line as same, fails
 
 
@@ -430,6 +433,31 @@ same("authority: a clue an annotation quotes stays ours", (vs, e["clue"]["text"]
 vs, e = kinds(bee("BYE", filed="blog"), (paper(), bee("BOE")), (blog(), bee()))
 same("authority: three votes and no majority is a lead, whoever prints them",
      vs, [("ANSWER", "split", False)])
+
+# A vote that rewrites a light our model altered takes the model's `alteration` with it, and a write the guard
+# refuses is said, not raised, so the puzzles after it are still graded.
+altered = bee("EBE")
+altered["solutions"] = {"origin": "model"}
+altered["entries"][3]["alteration"] = {"from": "BEE", "steps": [{"op": "anagram"}]}
+moved = copy.deepcopy(altered)
+moved["entries"][3]["solution"] = "BYE"
+cv.drop_stale_alterations(altered, moved)
+same("a model's alteration that no longer makes the entry goes", moved["entries"][3].get("alteration"), None)
+
+
+def refuse(path, puzzle):
+    raise puzzle_integrity.RefusedWrite("refusing to write telegraph-1: no")
+
+
+real_write, cv._write = cv._write, refuse
+fix = [{"fixed": True, "kind": "fixed"}]
+said = io.StringIO()
+with contextlib.redirect_stdout(said):
+    wrote = cv._write_voted(Path("x.json"), base, fix)
+cv._write = real_write
+same("a refused write is said on an ERROR line and leaves its fixes as leads",
+     (wrote, said.getvalue().startswith("ERROR: cross_validate did not write telegraph-1: "), fix[0]["fixed"]),
+     (False, True, False))
 print("FAILED:", len(fails) if fails else "none")
 
 def in_tools(code, **env):

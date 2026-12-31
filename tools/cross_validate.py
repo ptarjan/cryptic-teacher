@@ -1875,7 +1875,10 @@ def apply_majority(ours, verdicts):
         if not v["fixed"]:
             continue
         e, src = at[v["at"]], v["entry"]
-        if v["class"] == "ANSWER":
+        if v["class"] == "ANSWER" and v["winner"] == (e.get("alteration") or {}).get("from"):
+            v.update(fixed=False, winner=v["ours"], kind="split",
+                     why="the copy gives the answer as it was before its alteration, not what is entered")
+        elif v["class"] == "ANSWER":
             e["solution"] = v["winner"]
         elif v["class"] == "ENUMERATION":
             e["clue"]["enumeration"] = src["clue"]["enumeration"]
@@ -1897,7 +1900,28 @@ def apply_majority(ours, verdicts):
             v.update(fixed=False, winner=v["ours"], kind="split",
                      why="crossings disagree with it")
     drop_stale_annotations(ours, new)
+    drop_stale_alterations(ours, new)
     return new
+
+
+def drop_stale_alterations(old, puzzle):
+    """Drop, in place, the `alteration` of each light our model filled whose entry the vote changed so that its
+    steps no longer make it: the model's `from` was wrong along with its entry. One no model wrote stays, and the
+    write guard judges it."""
+    import puzzle_integrity
+
+    def faults(e):
+        flags = []
+        puzzle_integrity.check_alterations({**puzzle, "entries": [e]}, flags)
+        return flags
+
+    guessed = provenance.model_answers(old)
+    was = {where(e): e for e in old["entries"]}
+    for e in puzzle["entries"]:
+        before = was.get(where(e))
+        if (e.get("alteration") and before and e.get("solution") != before.get("solution")
+                and groups.entry_id(e) in guessed and faults(e) and not faults(before)):
+            del e["alteration"]
 
 
 def copy_answers(ours, held_copies, found, lights):
@@ -2113,6 +2137,22 @@ def home_part(also=()):
     return left["ids"]
 
 
+def _write_voted(path, puzzle, verdicts):
+    """Write what the vote settled, or say why the guard refused it and carry on with the other puzzles: whether it
+    was written, the refused fixes left as leads. The line starts `ERROR: `, which tools/alert.sh raises from the
+    daily run's log."""
+    import puzzle_integrity
+    try:
+        _write(path, puzzle)
+    except puzzle_integrity.RefusedWrite as err:
+        print(f"ERROR: cross_validate did not write {puzzle['id']}: {err}", flush=True)
+        for v in verdicts:
+            if v["fixed"]:
+                v.update(fixed=False, kind="split", why="the write was refused")
+        return False
+    return True
+
+
 def corroborate_all(series=None, limit=None, only=None, new=False, write=False, start=None,
                     model=False, also=(), runner=None, home=False):
     """Every copy of each selected puzzle against ours at once (majority()),
@@ -2166,6 +2206,7 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
         return 0
     pair, verdict_tally, leads, fixed_files = Counter(), Counter(), {}, 0
     copies_seen = Counter()
+    refused = []
     for pid in todo:
         if not any(pid in have for have in keys.values()):   # most: no source has it, so its file is not read
             copies_seen[0] += 1
@@ -2183,21 +2224,24 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
         if graded:
             import puzzle_write
             new_puzzle, wrong, marked, origins = graded
-            ledger_majority(pid, verdicts)
-            _write(disk[pid], new_puzzle)
-            fixed_files += 1
-            puzzle_write.print_grade(new_puzzle, wrong, marked, " and ".join(origins) + "'s answers")
+            if _write_voted(disk[pid], new_puzzle, verdicts):
+                ledger_majority(pid, verdicts)
+                fixed_files += 1
+                puzzle_write.print_grade(new_puzzle, wrong, marked, " and ".join(origins) + "'s answers")
+            else:
+                refused.append(pid)
         elif write and any(v["fixed"] for v in verdicts):
             new_puzzle = apply_majority(ours, verdicts)
             if new_puzzle != ours:
-                import puzzle_write
-                ledger_majority(pid, verdicts)
-                _write(disk[pid], new_puzzle)
-                fixed_files += 1
-                print(f"fixed {pid}: " + "; ".join(
-                    f"{v['light']} {v['class']} {v['ours']!r} -> {v['winner']!r} "
-                    f"({', '.join(o for o, x in v['votes'].items() if x == v['winner'])})"
-                    for v in verdicts if v["fixed"]))
+                if _write_voted(disk[pid], new_puzzle, verdicts):
+                    ledger_majority(pid, verdicts)
+                    fixed_files += 1
+                    print(f"fixed {pid}: " + "; ".join(
+                        f"{v['light']} {v['class']} {v['ours']!r} -> {v['winner']!r} "
+                        f"({', '.join(o for o, x in v['votes'].items() if x == v['winner'])})"
+                        for v in verdicts if v["fixed"]))
+                else:
+                    refused.append(pid)
         for v in verdicts:
             verdict_tally[(v["class"], "fixed" if v["fixed"] and write else v["kind"])] += 1
         lead = [{k: v[k] for k in ("class", "light", "kind", "votes", "why") if k in v}
@@ -2207,6 +2251,8 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
             print(json.dumps({"id": pid, "copies": [a.name for a, _ in held_copies],
                               "verdicts": [{k: v[k] for k in v if k not in ("at", "entry")}
                                            for v in verdicts]}, ensure_ascii=False, indent=1))
+    if runner and refused:   # home votes again, and its run log raises the refusal
+        write_left(runner, left + refused, disk)
     if not only and reports_dir():
         kept = {}
         if LEADS.exists():
