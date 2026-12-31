@@ -54,6 +54,11 @@
     "answer": "CHOSEN",
     "sure": 82,
     "flag": false
+   },
+   "25-across": {
+    "answer": "SETTLE",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -261,15 +266,14 @@
    },
    "length": 6,
    "clue": {
-    "text": "\"My stronger guilt defeats my intent\" (Hamlet)",
+    "text": "\"My stronger guilt defeats my — intent\" (Hamlet)",
     "enumeration": "6"
    },
    "solution": "STRONG",
    "annotationWithheld": {
-    "why": "The clue is held as '\"My stronger guilt defeats my intent\" (Hamlet)', a quotation to complete whose blank (before 'intent') is missing from the held text. It has no wordplay and no indicator, so the answer's letters inside 'stronger' are not a hidden word, and no scan is available to confirm how the gap was printed.",
-    "clue": "\"My stronger guilt defeats my intent\" (Hamlet)",
-    "answer": "STRONG",
-    "recheck": "the page scan is now shown"
+    "why": "Scan reads: '\"My stronger guilt defeats my — intent\" (Hamlet)'. It is a quotation to complete, with no wordplay and no indicator; the word 'stronger' in the quotation prints the answer's letters, so a cryptic definition would show the answer and a hidden word would be a false parse.",
+    "clue": "\"My stronger guilt defeats my — intent\" (Hamlet)",
+    "answer": "STRONG"
    }
   },
   {
@@ -1402,15 +1406,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "The bench makes you pay up The Post Office Bank took in new",
+    "text": "The bench makes you pay up",
     "enumeration": "6"
    },
    "solution": "SETTLE",
-   "annotationWithheld": {
-    "why": "The clue is held as 'The bench makes you pay up The Post Office Bank took in new': the words 'The Post Office Bank took in new' are stray text from a neighbouring column, and no scan is available to confirm the printed clue.",
-    "clue": "The bench makes you pay up The Post Office Bank took in new",
-    "answer": "SETTLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bench",
+      "at": 0,
+      "meaning": "a long wooden seat with a high back and arms"
+     },
+     {
+      "text": "pay up",
+      "at": 20,
+      "meaning": "to clear what you owe, as with a bill"
+     }
+    ],
+    "explanation": {
+     "surface": "The magistrates order somebody to hand over the money.",
+     "walkthrough": "'The bench' suggests magistrates imposing a fine, but it is only something to sit on.",
+     "definitionFit": "Both are everyday senses: a high-backed wooden seat, and to clear a debt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bench"
+    }
    }
   },
   {
