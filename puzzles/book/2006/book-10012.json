@@ -26,8 +26,63 @@
   "model": "unknown",
   "date": "2026-12-31",
   "check": "32 entries, 60 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "9-across": {
+    "answer": "OEDIPUS",
+    "sure": 99,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "DELTA",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "ENTRECHAT",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "STRANGLE",
+    "sure": 72,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SENTENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SNITCH",
+    "sure": 88,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "TEACH",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "AMBER",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HOTEL",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "HENPECKED",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -41,7 +96,57 @@
     "text": "He could produce hay-scent with start of mowing",
     "enumeration": "9"
    },
-   "solution": "SCYTHEMAN"
+   "solution": "SCYTHEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He could produce hay-scent with start of mowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could produce",
+       "at": 3,
+       "note": "what can be produced from some letters is a new arrangement of them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hay-scent",
+       "at": 17
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 32,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mowing",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A farm worker releases the smell of fresh hay as he begins to cut the grass.",
+     "walkthrough": "The whole clue is both definition and wordplay: the scent of cut hay really is what this worker brings about when the mowing starts.",
+     "definitionFit": "A person cutting grass with a long curved blade fills the air with the smell of hay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "produce"
+    }
+   }
   },
   {
    "number": 1,
@@ -55,7 +160,12 @@
     "text": "NNN PWD KH A bank wind and frost pile up",
     "enumeration": "9"
    },
-   "solution": "SNOWDRIFT"
+   "solution": "SNOWDRIFT",
+   "annotationWithheld": {
+    "why": "Clue as held: 'NNN PWD KH A bank wind and frost pile up (9)'. The stray grid letters 'NNN PWD KH' ran into the clue from the page, and no scan or web page shows the clean text.",
+    "clue": "NNN PWD KH A bank wind and frost pile up",
+    "answer": "SNOWDRIFT"
+   }
   },
   {
    "number": 2,
@@ -69,7 +179,40 @@
     "text": "Ye old fashioned singing in ye Alps",
     "enumeration": "5"
    },
-   "solution": "YODEL"
+   "solution": "YODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "singing in ye Alps",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashioned",
+       "at": 7,
+       "note": "something fashioned is shaped or made, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ye old",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Quaint, antique vocal music drifts across the mountains.",
+     "walkthrough": "'Old fashioned' looks like one description; split it, and only 'old' belongs with 'Ye'.",
+     "definitionFit": "Alpine herdsmen are famous for this vocal style, leaping between chest voice and falsetto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashioned"
+    }
+   }
   },
   {
    "number": 3,
@@ -83,7 +226,50 @@
     "text": "Hep,' dancing tango — what a figure!",
     "enumeration": "8"
    },
-   "solution": "HEPTAGON"
+   "solution": "HEPTAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what a figure!",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hep",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dancing",
+         "at": 6,
+         "note": "dancing letters move about and change their places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tango",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An admirer cheers on a shapely partner in a Latin dance.",
+     "walkthrough": "The 'figure' seems to be the dancer's body, but it belongs to geometry.",
+     "definitionFit": "A plane shape with seven sides is a geometrical figure."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "figure"
+    }
+   }
   },
   {
    "number": 4,
@@ -97,7 +283,69 @@
     "text": "My sign? Love's out! Lady's last thing needed …",
     "enumeration": "8"
    },
-   "solution": "MISOGYNY"
+   "solution": "MISOGYNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My sign? Love's out! Lady's last thing needed …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out can mean wrong or out of order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "My sign",
+         "at": 0
+        },
+        {
+         "words": "Love's",
+         "at": 9,
+         "gives": "O",
+         "note": "love is a score of nil in tennis, written as the figure 0"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last",
+         "at": 28,
+         "note": "last asks for the final letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lady's",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone's horoscope rules out romance, which is the last thing a lady wants.",
+     "walkthrough": "The whole clue also hints at the meaning: with love ruled out, this attitude is the last thing any lady needs.",
+     "definitionFit": "Hatred of women leaves no room for love, and is the last thing a lady needs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Love's"
+    }
+   }
   },
   {
    "number": 5,
@@ -111,7 +359,12 @@
     "text": "especially one finding fault all the time",
     "enumeration": "6"
    },
-   "solution": "NAGGER"
+   "solution": "NAGGER",
+   "annotationWithheld": {
+    "why": "Clue as held: 'especially one finding fault all the time (6)'. It starts in mid-sentence with a small letter, so its opening words are missing, and no scan or web page gives them.",
+    "clue": "especially one finding fault all the time",
+    "answer": "NAGGER"
+   }
   },
   {
    "number": 6,
@@ -125,7 +378,59 @@
     "text": "What puts end to abstinence in Lent",
     "enumeration": "5"
    },
-   "solution": "FEAST"
+   "solution": "FEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What puts end to abstinence in Lent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lent",
+       "at": 31,
+       "gives": "FAST",
+       "note": "Lent is the Christian season of going without food before Easter"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end to",
+         "at": 10,
+         "note": "the end to a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "abstinence",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A big meal breaks the Christian season of self-denial.",
+     "walkthrough": "The whole clue is both definition and wordplay: a lavish meal is just what would finish off a period of going without.",
+     "definitionFit": "A lavish meal would bring any Lenten self-denial to a close."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 6,
@@ -139,7 +444,41 @@
     "text": "Farming system with 'alf due for expropriation",
     "enumeration": "6"
    },
-   "solution": "FEUDAL"
+   "solution": "FEUDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farming system",
+      "at": 0,
+      "note": "the phrase is used as a description here, as in a system where peasants worked a lord's land"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for expropriation",
+       "at": 29,
+       "note": "expropriation is taking property from its owner for redistribution, so the letters are handed out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'alf due",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of an agricultural estate is about to be seized by the state.",
+     "walkthrough": "The dropped H in 'alf matters: the letters are used just as the clue prints them.",
+     "definitionFit": "Describes the medieval arrangement by which vassals worked land in return for service to a lord."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "due"
+    }
+   }
   },
   {
    "number": 7,
@@ -153,7 +492,68 @@
     "text": "End of poor boa — it's swallowed by lion",
     "enumeration": "9"
    },
-   "solution": "ABOLITION"
+   "solution": "ABOLITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "End",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 7,
+         "note": "poor means badly made, so the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "boa",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "swallowed by",
+         "at": 23,
+         "note": "what is swallowed ends up inside the swallower"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lion",
+         "at": 36
+        },
+        {
+         "words": "it's",
+         "at": 18,
+         "gives": "IT",
+         "note": "only the word 'it' is used; the 's is short for 'is'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky snake meets its death in the jaws of a big cat.",
+     "walkthrough": "'End of' looks like an instruction to take a final letter, but 'End' is the definition.",
+     "definitionFit": "Doing away with a practice, such as slavery, brings it to a finish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "End"
+    }
+   }
   },
   {
    "number": 8,
@@ -167,7 +567,40 @@
     "text": "Such things as this are found in the South East",
     "enumeration": "5"
    },
-   "solution": "THESE"
+   "solution": "THESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such things as this",
+      "at": 0,
+      "note": "the plural of 'this', pointing at several things nearby"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 33
+      },
+      {
+       "words": "South East",
+       "at": 37,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Objects of this kind turn up around Kent and Sussex.",
+     "walkthrough": "The South East is a region of England on the surface; here it is only a compass point.",
+     "definitionFit": "It is the plural of 'this', used to point to several nearby things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
+   }
   },
   {
    "number": 9,
@@ -181,7 +614,34 @@
     "text": "Incestuous patricide with complex motivation",
     "enumeration": "7"
    },
-   "solution": "OEDIPUS"
+   "solution": "OEDIPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incestuous patricide with complex motivation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Incestuous patricide with complex motivation",
+       "at": 0,
+       "note": "a figure of Greek legend who killed his father and married his mother; Freud named a psychological complex after him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Complex' looks like an adjective for tangled motives, but it is Freud's noun: the complex named after this man.",
+     "definitionFit": "The king of Thebes killed his father, married his mother and gave Freud the name for a complex."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "complex"
+    }
+   }
   },
   {
    "number": 10,
@@ -195,7 +655,41 @@
     "text": "Clues go sour — but this one's sweet",
     "enumeration": "7"
    },
-   "solution": "GLUCOSE"
+   "solution": "GLUCOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one's sweet",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sour",
+       "at": 9,
+       "note": "going sour is going bad, so the letters are spoiled and out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Clues go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Crossword hints turn nasty, though this particular one is pleasant.",
+     "walkthrough": "'Go' reads as the verb with 'sour', but its letters are needed too. The 'one' that is sweet is the answer, not the clue.",
+     "definitionFit": "A simple sugar found in fruit and in the blood is sweet to the taste."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
+   }
   },
   {
    "number": 11,
@@ -209,7 +703,34 @@
     "text": "This is our fourth letter from Greece!",
     "enumeration": "5"
    },
-   "solution": "DELTA"
+   "solution": "DELTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is our fourth letter from Greece!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is our fourth letter from Greece!",
+       "at": 0,
+       "note": "a letter can be a character of an alphabet, and the Greek one is meant, not a message in the post"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It seems that a correspondent in Greece has written four times; the 'letter' belongs to the alphabet.",
+     "definitionFit": "The Greek alphabet runs alpha, beta, gamma and then this, the counterpart of our D."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 12,
@@ -223,7 +744,41 @@
     "text": "You'll find the French cordial and awfully endearing",
     "enumeration": "9"
    },
-   "solution": "GRENADINE"
+   "solution": "GRENADINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the French cordial",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "awfully",
+       "at": 35,
+       "note": "awfully means badly, so the letters are in a bad order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "endearing",
+       "at": 43
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in France turn out to be friendly and terribly lovable.",
+     "walkthrough": "'French' looks like the people and 'cordial' like 'friendly'; cordial is a noun here, a sweet drink.",
+     "definitionFit": "A sweet red syrup, originally French and made from pomegranates, is a cordial for mixing in drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cordial"
+    }
+   }
   },
   {
    "number": 13,
@@ -237,7 +792,41 @@
     "text": "Unbodice dress! I'm stuck solidly",
     "enumeration": "8"
    },
-   "solution": "ICEBOUND"
+   "solution": "ICEBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stuck solidly",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dress",
+       "at": 9,
+       "note": "to dress something is to arrange it, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Unbodice",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trapped in a tight garment begs for help getting out of it.",
+     "walkthrough": "'Dress' looks like the garment that needs undoing, but it is an instruction to arrange.",
+     "definitionFit": "A ship surrounded by frozen sea cannot move at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "dress"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,7 +840,34 @@
     "text": "Bally difficult leap, we hear",
     "enumeration": "9"
    },
-   "solution": "ENTRECHAT"
+   "solution": "ENTRECHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bally difficult leap, we hear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bally difficult leap, we hear",
+       "at": 0,
+       "note": "'bally' is dated British slang for 'very' or 'bloody', but spoken it also suggests 'ballet-y', to do with the dance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'We hear' points at the sound of 'Bally', which suggests 'ballet'; the leap is a hard one for a dancer.",
+     "definitionFit": "In this balletic jump the dancer crosses the feet or beats the heels several times in the air."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bally"
+    }
+   }
   },
   {
    "number": 15,
@@ -265,7 +881,46 @@
     "text": "Novice in ring gets floored",
     "enumeration": "4"
    },
-   "solution": "LINO"
+   "solution": "LINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets floored",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Novice",
+       "at": 0,
+       "gives": "L",
+       "note": "L is for learner, as on the L-plates of a British learner driver"
+      },
+      {
+       "words": "in",
+       "at": 7
+      },
+      {
+       "words": "ring",
+       "at": 10,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inexperienced boxer is knocked down during a bout.",
+     "walkthrough": "'Floored' suggests a knockout punch; here it means laid down as a floor.",
+     "definitionFit": "This smooth covering, short for a longer name, is laid on kitchen floors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "floored"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +934,50 @@
     "text": "Erred badly with zero-VAT — too highly priced",
     "enumeration": "9"
    },
-   "solution": "OVERRATED"
+   "solution": "OVERRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too highly priced",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 6,
+       "note": "badly means in a faulty way, so the letters are in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Erred",
+       "at": 0
+      },
+      {
+       "words": "zero",
+       "at": 17,
+       "gives": "O",
+       "note": "zero is the figure 0, which looks like the letter O"
+      },
+      {
+       "words": "VAT",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop made a mess of goods free of sales tax and charged too much for them.",
+     "walkthrough": "VAT is value added tax, the British sales tax; some goods there carry it at a zero rate.",
+     "definitionFit": "Something valued above its true worth has been given too high a price."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "zero"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +997,70 @@
      }
     ]
    },
-   "solution": "SEEDCORN"
+   "solution": "SEEDCORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It brings yield finally in — look! — wheat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "look!",
+         "at": 29,
+         "gives": "SEE",
+         "note": "to look is to use the eyes, as in 'look here'"
+        },
+        {
+         "words": "wheat",
+         "at": 37,
+         "gives": "CORN",
+         "note": "in Britain the word for cereal crops in general is used of wheat in particular"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 16,
+         "note": "finally points to the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yield",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A farmer proudly points to the harvest that has come in at last.",
+     "walkthrough": "The whole clue is both definition and wordplay: this is the grain that in the end brings in the wheat harvest.",
+     "definitionFit": "Grain kept back for sowing eventually brings in the next harvest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "finally"
+    }
+   }
   },
   {
    "number": 18,
@@ -313,7 +1074,34 @@
     "text": "Push choke in",
     "enumeration": "8"
    },
-   "solution": "STRANGLE"
+   "solution": "STRANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Push choke in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Push choke in",
+       "at": 0,
+       "note": "the choke seems to be the knob on an old car's dashboard, but to choke is also to stop someone breathing by pressing on the throat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like advice to the driver of an old car, whose choke was a knob pulled out for starting and pushed in afterwards.",
+     "definitionFit": "Pressing in the windpipe kills by cutting off the breath."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "choke"
+    }
+   }
   },
   {
    "number": 19,
@@ -327,7 +1115,40 @@
     "text": "Where Ill gather my odds in pronto: ten-to one!",
     "enumeration": "4"
    },
-   "solution": "TOTE"
+   "solution": "TOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Ill gather my odds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that the letters lie inside the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pronto: ten-to one!",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen gambler hurries off to collect good winnings.",
+     "walkthrough": "'Ten-to one' looks like the odds on a horse, but the words are there only for their letters.",
+     "definitionFit": "The pool betting system at a racecourse pays punters their winnings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "odds"
+    }
+   }
   },
   {
    "number": 20,
@@ -341,7 +1162,34 @@
     "text": "A few words from the judge",
     "enumeration": "8"
    },
-   "solution": "SENTENCE"
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A few words from the judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A few words from the judge",
+       "at": 0,
+       "note": "a few words can be a grammatical unit, and a judge's words can be the punishment handed down in court"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a short speech; the few words may in fact mean years in prison.",
+     "definitionFit": "Both a string of words in grammar and the punishment a court announces go by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "words"
+    }
+   }
   },
   {
    "number": 21,
@@ -355,7 +1203,50 @@
     "text": "No escapes from a lion den, possibly? For him there was",
     "enumeration": "6"
    },
-   "solution": "DANIEL"
+   "solution": "DANIEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No escapes from a lion den, possibly? For him there was",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "escapes from",
+       "at": 3,
+       "note": "what escapes from a place leaves it, so some letters depart"
+      },
+      {
+       "text": "possibly",
+       "at": 28,
+       "note": "possibly says that the letters might be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lion den",
+       "at": 16
+      },
+      {
+       "words": "No",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Getting out of a big cat's lair seems hopeless, though one man managed it.",
+     "walkthrough": "'No' seems to mean 'not any', but its two letters are what escapes. The whole clue also recalls the Bible story.",
+     "definitionFit": "The biblical prophet was thrown to the lions and came out unharmed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "No"
+    }
+   }
   },
   {
    "number": 22,
@@ -369,7 +1260,34 @@
     "text": "Where you get a (common) cold",
     "enumeration": "6"
    },
-   "solution": "SNITCH"
+   "solution": "SNITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you get a (common) cold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where you get a (common) cold",
+       "at": 0,
+       "note": "'common' can mean vulgar, so a slang word is wanted for the part of the body that a cold affects"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The brackets are the hint: 'common' describes the kind of word wanted as well as the cold.",
+     "definitionFit": "British slang for the nose, which runs when you have a cold."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 23,
@@ -383,7 +1301,57 @@
     "text": "Cut up an' enter'd top o' pate",
     "enumeration": "9"
    },
-   "solution": "TREPANNED"
+   "solution": "TREPANNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut up an' enter'd top o' pate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Cut up",
+       "at": 0,
+       "note": "cutting something up leaves its pieces in disorder, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an' enter'd",
+       "at": 7
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top o'",
+         "at": 19,
+         "note": "the top of a word is its first letter, as if it were written downwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pate",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A rough old surgeon describes opening up a patient's head.",
+     "walkthrough": "The whole clue is both definition and wordplay. 'Pate' is an old word for the head, and the operation bores into the skull.",
+     "definitionFit": "The old surgical operation bored a hole in the skull, so the surgeon entered the head from above."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "top"
+    }
+   }
   },
   {
    "number": 23,
@@ -397,7 +1365,32 @@
     "text": "'Those who can do; those who can't, —'",
     "enumeration": "5"
    },
-   "solution": "TEACH"
+   "solution": "TEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those who can do; those who can't, —",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Those who can do; those who can't, —",
+       "at": 1,
+       "note": "a well-known gibe adapted from George Bernard Shaw, with its last word left blank"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dash stands for the missing last word of the quotation, a jibe at the staff of schools.",
+     "definitionFit": "Shaw's gibe says that people unable to do a thing give lessons in it instead."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -411,7 +1404,34 @@
     "text": "Forever waiting at the lights",
     "enumeration": "5"
    },
-   "solution": "AMBER"
+   "solution": "AMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forever waiting at the lights",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Forever waiting at the lights",
+       "at": 0,
+       "note": "the traffic light between red and green, and also the heroine whose name follows 'Forever' in the title of Kathleen Winsor's 1944 novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a driver's complaint; 'Forever' is also the first word of the title of a bestselling novel of 1944.",
+     "definitionFit": "The colour always found between red and green at traffic lights is also the heroine of Winsor's novel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Forever"
+    }
+   }
   },
   {
    "number": 25,
@@ -425,7 +1445,48 @@
     "text": "Sort of cheque beginner put in Lloyds?",
     "enumeration": "5"
    },
-   "solution": "BLANK"
+   "solution": "BLANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of cheque",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put in",
+       "at": 24,
+       "note": "something put in goes inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lloyds?",
+       "at": 31,
+       "gives": "BANK",
+       "note": "Lloyds is a large British high-street bank; the question mark shows it is an example"
+      },
+      {
+       "words": "beginner",
+       "at": 15,
+       "gives": "L",
+       "note": "L is for learner, as on the L-plates of a British learner driver"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new customer pays some kind of cheque into a high-street branch.",
+     "walkthrough": "The surface suggests a new customer paying in money, but 'beginner' is a learner driver's plate.",
+     "definitionFit": "A signed cheque with the amount left unfilled is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beginner"
+    }
+   }
   },
   {
    "number": 26,
@@ -439,7 +1500,61 @@
     "text": "My credo is that beginning of Exodus is untrue",
     "enumeration": "7"
    },
-   "solution": "ATHEIST"
+   "solution": "ATHEIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My credo is that beginning of Exodus is untrue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "untrue",
+       "at": 40,
+       "note": "untrue can mean out of line, so the letters are not in their right places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that",
+       "at": 12
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning of",
+         "at": 17,
+         "note": "the beginning of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Exodus",
+         "at": 30
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 37
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sceptic states a firm belief that the Bible's second book opens with a falsehood.",
+     "walkthrough": "The whole clue is both definition and wordplay: Exodus is a book of the Bible, which this speaker does not believe.",
+     "definitionFit": "Someone who believes there is no God would reject the Bible's account."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "beginning"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1568,41 @@
     "text": "One from the Borgia stable?",
     "enumeration": "7"
    },
-   "solution": "ORGIAST"
+   "solution": "ORGIAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One from the Borgia stable?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 4,
+       "note": "from says that the letters are taken out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Borgia stable?",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders whether a horse was bred by a notorious Italian family.",
+     "walkthrough": "The whole clue is both definition and wordplay. The Borgias were a Renaissance family with a name for debauchery.",
+     "definitionFit": "A member of the notoriously debauched Borgia household might well join in wild parties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "stable"
+    }
+   }
   },
   {
    "number": 28,
@@ -467,7 +1616,34 @@
     "text": "Star-studded accommodation, perhaps",
     "enumeration": "5"
    },
-   "solution": "HOTEL"
+   "solution": "HOTEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star-studded accommodation, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Star-studded accommodation, perhaps",
+       "at": 0,
+       "note": "the stars seem to be celebrities, but they can also be the marks awarded for quality to places to stay"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Star-studded' suggests celebrity guests; the stars are the ratings by the front door.",
+     "definitionFit": "A place offering rooms to travellers is often graded with one to five stars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Star-studded"
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1657,34 @@
     "text": "With a 5 for a wife?",
     "enumeration": "9"
    },
-   "solution": "HENPECKED"
+   "solution": "HENPECKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With a 5 for a wife?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "With a 5 for a wife?",
+       "at": 0,
+       "note": "the number 5 points to the light at 5 down, a person who is always finding fault, and the clue describes a man married to one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 5 is not a score out of ten but a reference to another clue, 5 down.",
+     "definitionFit": "A husband constantly criticised and bossed about by his spouse is described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "5"
+    }
+   }
   }
  ]
 }
