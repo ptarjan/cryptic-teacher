@@ -29,12 +29,20 @@ same("digits are their own waiver", source_rows.is_grid_answer("1#", {**WAIVED, 
 same("Genius 185's words state it", source_rows.symbols_stated({"preamble": PRE}), True)
 same("Listener 3697's words state it", source_rows.symbols_stated(
     {"preamble": "should suggest the symbolic replacement needed to resolve the grid."}), True)
+same("a group of letters replaced with its symbol states it (book-9005)", source_rows.symbols_stated(
+    {"preamble": "This problem is to be solved by replacing one group of letters with their familiar symbol."}), True)
+same("a group of letters replaced with another is not it", source_rows.symbols_stated(
+    {"preamble": "Solve by replacing one group of letters with another."}), False)
 same("one letter a square is not it", source_rows.symbols_stated({"preamble": "Each square contains one letter."}), False)
 same("normalise keeps symbols when waived", apply_solution.normalise("wing,nders!", symbols=True), "WING,NDERS")
 same("normalise drops them otherwise", apply_solution.normalise("RE#ED"), "REED")
+HELD = {"id": "book-1", "preamble": "This problem is to be solved by replacing one group of letters with their familiar symbol."}
+same("a held page's entry keeps its symbol", apply_solution.entered_letters(HELD, {"answer": "ST&&DELIVER", "from": "STAND AND DELIVER"}), "ST&&DELIVER")
+same("... not one given with no word", apply_solution.entered_letters(HELD, {"answer": "S&R"}), "SR")
+same("... nor on a page that says nothing of it", apply_solution.entered_letters({"id": "book-1"}, {"answer": "S&R", "from": "SANDR"}), "SR")
 op = puzzle_integrity.ALTERATION_OPS["symbol"]
 for before, after in (("REHASHED", "RE#ED"), ("SLASHERS", "/ERS"), ("IMPOUNDING", "IM£ING"),
-                      ("WINGCOMMANDERS", "WING,NDERS"), ("MINUSCULE", "-CULE"), ("NEUROTIC", "N€TIC")):
+                      ("WINGCOMMANDERS", "WING,NDERS"), ("MINUSCULE", "-CULE"), ("STANDANDDELIVER", "ST&&DELIVER"), ("NEUROTIC", "N€TIC")):
     same(f"{before} gives {after}", op(before, after), True)
 same("the wrong symbol is refused", op("REHASHED", "RE&ED"), False)
 same("no symbol is no symbol step", op("REED", "REED"), False)

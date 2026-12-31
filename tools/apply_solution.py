@@ -2308,6 +2308,14 @@ def split_fill(fill):
     return answers, defs
 
 
+def entered_letters(record, value):
+    """What `value`, one answer of a held `record`'s fill, puts in its squares. Where the preamble says a symbol stands for
+    letters (source_rows.symbols_stated: book-9005), an answer given with its word as "from" keeps its symbols."""
+    given = value if isinstance(value, dict) else {"answer": value}
+    signs = bool(given.get("from")) and symbols_stated(record)
+    return held_letters(record, given.get("answer"), (lambda text: normalise(text, symbols=True)) if signs else normalise)
+
+
 def promote_clues_only(record, fill):
     """(puzzle, fill by entry id, problems) for a clues-only puzzle's fill,
     {"across": [...], "down": [...]} with one answer per light in clue order,
@@ -2321,8 +2329,7 @@ def promote_clues_only(record, fill):
         return None, None, [(f"{record['id']} is held clues-only: the fill is "
                              '{"across": [...], "down": [...]}, one answer per clue '
                              "in the order the file lists them")]
-    answers = {d: [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
-                   for v in fill[d]] for d in lists}
+    answers = {d: [entered_letters(record, v) for v in fill[d]] for d in lists}
     if bare is not None:
         answers[clues_only.UNNUMBERED] = held_letters(record, bare, normalise)
     puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
@@ -2340,7 +2347,7 @@ def promote_clues_only(record, fill):
         # Genius filed from its post does (genius_puzzles.assemble_altered).
         for e, v in zip(lights, fill[direction]):
             frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
-            entered = held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
+            entered = entered_letters(record, v)
             if frm and frm != entered:
                 e["alteration"], why = altered(puzzle, entry_id(e), frm, entered,
                                                [held_letters(record, w, normalise) for w in v.get("via") or []])

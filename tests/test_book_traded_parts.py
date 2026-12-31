@@ -58,4 +58,14 @@ check("a page with another number of them is refused", bool(got[1]), got)
 got = clues_only._altered_counts({**record, "id": "book-9046"}, lights)
 check("a book with no such row alters none", got == ((), None), got)
 
+# A held page with its grid on it: the altered counts answer to their row alone, any other page's to the squares (book-9005).
+light = lambda text, count: {"length": count, "clue": {"text": text, "enumeration": str(count)}}
+small = {"id": "book-9005", "preamble": "Most of the solutions appear to be too long for their allotted spaces.", "grid": ["...", ".#.", "..."],
+         "clues": {"across": [light("Pet", 5), light("Dish", 3)], "down": [light("Prize", 3), light("Number", 3)]}}
+words = {"across": ["CAT", "PAN"], "down": ["CUP", "TEN"]}
+got = clues_only._book_grid(small, words, 1000, {})[2]
+check("a page with a row is held to the row", got == ["1 lights differ from their counts, not the 21 the page has"], got)
+got = clues_only._book_grid({**small, "id": "book-9046"}, words, 1000, {})[2]
+check("a page with none is held to its squares", got == ["1-across is 3 cells in the grid but its enumeration reads 5"], got)
+
 sys.exit(fails and 1 or 0)

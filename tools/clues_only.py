@@ -709,6 +709,7 @@ def _book_grid(record, answers, max_nodes, groups):
     file_penguin_puzzle.build: the same builder a book puzzle whose grid was found at read time goes
     through, which links each "See N" light to No N. Each of `groups` ({leader: [partners]}, lights as
     (direction, index)) must come out linked."""
+    import source_rows
     from groups import entry_id
     bars = None
     if record.get("grid"):
@@ -727,6 +728,9 @@ def _book_grid(record, answers, max_nodes, groups):
         if not bars:
             return None, {}, [f"no single grid holds these answers: {why}"]
     drawn, lights = bars or grid, _printed_lights(record)
+    if record.get("grid") and source_rows.counts_altered(record.get("id"), record.get("preamble")):
+        # Its counts are the answers' before the change: _altered_counts holds them to the row's rule below.
+        lights = tuple([(light[0], None, *light[2:]) for light in spec] for spec in lights)
     entries, problems = (entries_from_slots(numbered_slots(bars), *lights) if bars else entries_from_grid(grid, *lights))
     linked, more = _own_tails(record, entries)
     if problems or more:

@@ -239,7 +239,8 @@ waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `ap
 when the preamble's words say so (`source_rows.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose
 answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
 symbol stands for. A puzzle with no preamble files it too when every symbol stands in a square two crossing answers both
-give it (Listener 532: ROMEO&JULIET across TOMCOBLEY&ALL); `apply_solution` sets it from the fill.
+give it (Listener 532: ROMEO&JULIET across TOMCOBLEY&ALL); `apply_solution` sets it from the fill. The fill of a held page whose words say it
+gives each such answer as entered, with its word as `from` ("ST&&DELIVER" from "STAND AND DELIVER": book-9005).
 
 `sharedSigns: true` beside it says a sign's name is split between the two answers that cross in its square (Listener 3556:
 RASTER as R*R across FRISKY as F*Y, ASTE and RISK). No preamble states that, so it rests on two things (`tools/shared_signs.py`):

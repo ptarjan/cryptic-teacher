@@ -395,6 +395,7 @@ SYMBOLS_STATED = re.compile(
     r"(?i)\b(?:squares?|cells?)\s+(?:contains?|holds?)\s+(?:only\s+)?(?:one|a(?:\s+single)?)\s+(?:character|symbol)\b"
     r"|\bsymbolic\s+replacement\b[^.]*\bgrid\b"
     r"|\b(?:entered|written)\s+as\s+(?:a\s+)?symbols?\b"
+    r"|\breplacing\s+(?:one|a)\s+group\s+of\s+letters\s+with\s+(?:its|their)\s+(?:familiar\s+)?symbol\b"
     r"|\bdots\s+must\s+appear\s+in\s+the\s+(?:completed\s+|final\s+)?grid\b"
     r"|" + _ACCIDENTALS)
 
