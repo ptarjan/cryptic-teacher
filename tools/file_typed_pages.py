@@ -8581,6 +8581,20 @@ def edge_lights(rows, edges, keys):
     return out if len(set(out.values())) == len(out) else None
 
 
+def totals_puzzle(fgl, laid, typed, preamble, boxed):
+    """(the unsolved puzzle, None) of a page that prints its letters' totals in place of clues and no numbers in its grid
+    (typed_forms' "A [row n]" lines, under the grid's own numbers), or (None, why it is held): its grid is the one two
+    readers typed alike (`typed`, {reader: rows}), and every light of it has its total."""
+    rows = next(iter(typed.values()), None)
+    if len(typed) < 2 or any(g != rows for g in typed.values()):
+        return None, "held: totals in place of clues want two readers who type the grid alike"
+    if why := typed_fit(fgl, rows, {k: (c["text"], c.get("enumeration")) for k, c in laid["clues"].items()}, preamble, boxed):
+        return None, f"held: the typed grid: {why}"
+    if bare := sorted(set(lengths_of(rows)) - set(laid["clues"]), key=fgl.order):
+        return None, f"held: lights with no total: {bare}"
+    return fgl.build(laid, rows), None
+
+
 def edge_puzzle(fgl, reading, typed, layout, shapes):
     """(the unsolved puzzle, None) of a page with `noNumbers` whose clues are named by its `edgeLabels` (`shapes`, its
     shape_values), or (None, why it is held): grid_puzzle's under the grid's own numbers, each light `label`led with the
@@ -10005,6 +10019,20 @@ def main(argv=None):
             joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
+        if "totals" in (forms_of.get(pid) or {}):
+            if parted or second or told or loose or any(carried):
+                puzzle, why = None, ("held: totals in place of clues: a grid in parts, printed numbers, a second clue at a light,"
+                                     " a loose one or a fault told of the page would be lost")
+            else:
+                puzzle, why = totals_puzzle(fgl, laid, typed, preamble, fgl.boxed_seen(pid))
+            if not why and preamble:
+                puzzle["preamble"] = preamble
+            why = why or mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, puzzle, {})
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, own, by)
+            return
         if parted:
             puzzle, bare, why = parted_pages.parted_page(fgl, laid, loose or [], *parted, preamble, typed_forms.names_typed(forms_of.get(pid)),
                                                           fgl.boxed_seen(pid))

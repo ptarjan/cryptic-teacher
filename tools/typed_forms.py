@@ -8,6 +8,8 @@ alike. In <id>.txt:
                                A link is still typed as one: "A 3 [3-7] (3, 7) the clue"
     A [B3] the clue (5)        a page that names its lights by squares and prints no numbers: the light's first square, by the
                                names along the grid's edges (an `edgeLabels` row of data/listener_shape_eye.tsv)
+    A [row 1] 52 17 47         the totals of its letters' values that a page prints at the end of a row in place of clues, one for each
+    D [column 4] 79 71 [+71]   light there, by <id>.grid; in [+ ] one printed beyond them, which `paperErrorNote` then tells
     A [a] the clue (5)         a page that prints letters in squares in place of numbers (tools/lettered.py): the letter in the
     D [a] the clue (5)         light's first square. <id>.numbers has each letter where it is printed ("a 0 3"; two lines where
                                one square prints two, "A 0 0" and "a 0 0"), and <id>.grid the grid
@@ -89,6 +91,7 @@ import drawn_art
 import enumeration
 import file_held_copies as held_copies
 import grid_lights
+import letter_sums
 import lettered
 import open_grid
 import preamble_grants
@@ -246,6 +249,24 @@ def printed_halves(puzzle):
     return None
 
 
+#: The totals a page prints at the end of a row or column in place of clues (Listener 1207); a last [+71] is one more than the words there.
+TOTALS = re.compile(r"^(?:(A) \[row|(D) \[column) (\d{1,2})\]((?: \d+)+)(?: \[\+(\d+)\])?$")
+
+
+def edge_totals(line, rows):
+    """([the plain line of each light], the note on a total printed too many or None, None) of a line of TOTALS; None for any
+    other line; (None, None, why) where the typed grid has not as many lights there."""
+    if not (m := TOTALS.match(line)):
+        return None
+    way, at, said = m[1] or m[2], int(m[3]) - 1, m[4].split()
+    lights = sorted((cells[0], n) for (n, d), cells in grid_lights.light_cells(rows or []).items() if d == WAYS[way] and cells[0][way == "D"] == at)
+    where = f"{'row' if way == 'A' else 'column'} {at + 1}"
+    if len(lights) != len(said):
+        return None, None, f"{len(said)} totals at {where}, where the typed grid has {len(lights)} lights"
+    extra = m[5] and f"The page prints one more total, {m[5]}, at the end of {where}, which has {len(lights)} words."
+    return [f"{way} {n} {total}" for (_, n), total in zip(lights, said, strict=True)], extra, None
+
+
 def unblocked(line):
     """([the plain line of each light of a BLOCK], None), ([`line`], None) for any other, or (None, why): as many numbers, lines and parts
     of the count, or nothing says which is whose."""
@@ -277,11 +298,17 @@ def read_clues(text, rows=None, edges=None, letters=None, lit=None, last=None, m
     at_light = collections.defaultdict(list)
     raws = []
     for raw in text.splitlines():
-        lines, why = unblocked(raw.strip())
+        if totals := edge_totals(raw.strip(), rows):
+            lines, extra, why = totals
+            found["totals"] = found["unnumbered"] = True
+            if extra:
+                found["extra"] = " ".join(filter(None, (found.get("extra"), extra)))
+        else:
+            lines, why = unblocked(raw.strip())
         if why:
             return None, None, why
         raws += lines
-        if len(lines) > 1:
+        if len(lines) > 1 and not totals:
             of = [f"{int(m[2])}-{WAYS[m[1]]}" for m in map(LINE.match, lines)]
             found["block", of[0]] = of
     for raw in raws:
@@ -888,6 +915,12 @@ def lay(puzzle, forms):
         return f"held: the running text cites lights the numbering does not have, or other lengths: {', '.join(bad[:8])}"
     if "unnumbered" in forms:
         puzzle["noNumbers"] = True
+    if "totals" in forms:
+        if not (says := letter_sums.SAID["total"].search(puzzle.get("preamble") or "")):
+            return "held: totals typed in place of clues, and no preamble that says they are the letters' values added up"
+        puzzle[letter_sums.KEY] = {"in": "total", "words": says[0]}
+    if "extra" in forms:
+        puzzle["paperErrorNote"] = forms["extra"]
     if "figures" in forms or "drawn" in forms:
         laid, why = figured(puzzle, forms)
         if why:
