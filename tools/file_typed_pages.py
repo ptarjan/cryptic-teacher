@@ -3048,7 +3048,7 @@ def lights_by_count(rows, numbers, typed, names):
     lights, groups = {}, {}
     for lid, (_, count) in typed.items():
         number, way = lid.split("-")
-        name = re.fullmatch(r"(\d+)([ABDU])\.?(?:\s*\+\s*(\d+)([ABDU]))?", (names or {}).get(lid) or "")
+        name = re.fullmatch(r"(\d+)([ABDU])\.?(?:\s*\+\s*(\d+)([ABDU])\.?)?", (names or {}).get(lid) or "")
         if not name or name[1] != number or WAY_STEPS[name[2]][0] != way or int(number) not in at or not re.fullmatch(r"\d+", count or ""):
             return None, None, f"{lid} has no number, count and way of its own: {(names or {}).get(lid)!r} ({count})"
         size = int(count)
