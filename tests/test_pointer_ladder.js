@@ -18,6 +18,15 @@ main(async () => {
   check(!steps[0].html.includes("CLAUDIUS") && !steps[0].html.includes("link word"), "and gives neither the answer nor a link word");
   check(steps[1].html.includes("the preamble →") && steps[1].html.includes("The king of the preamble"), "the last says how it fits");
 
+  // With no preamble, the theme clue stands in; one that prints only its length states the theme by its answer.
+  S.P = { themeClue: "2-down", entries: [{ number: 2, direction: "down", clue: { text: "(four words)" } }] };
+  const themed = ladderSteps(ann, "See 2 down")[0].html;
+  check(themed.includes("no clue of its own") && themed.includes("the answer at 2D states it") && !themed.includes("(four words)"),
+    "it sends the solver to that light, not to its length");
+  S.P.entries[0].clue.text = "The theme of the day (4)";
+  check(ladderSteps(ann, "See 2 down")[0].html.includes("stated in the clue of 2D: <q>The theme of the day"), "a worded theme clue is quoted");
+  S.P = { preamble: "The actions of 48 <in> 49 provided the idea.", entries: [] };
+
   const worked = ladderSteps({ ...ann, type: ["charade"], wordplay: { op: "charade", parts: [] } }, "Some clue");
   check(worked.some((s) => s.html.includes("No words in this clue define")), "a clue with wordplay keeps its own words");
 });

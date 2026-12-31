@@ -662,6 +662,11 @@ STANDS = {
     # held_files keeps a puzzle file's entry by its git blob (file_archive_org_puzzles.held_rows): where it is kept, never
     # what it is. So no read or join changes. The key named is that of master before the edit.
     "5a9996e93bdb32e3": "61ec272c1ca80705",  # the readKey: laptop_ocr.read_key, warm_first
+    # A clue that gives no words (preamble_grants.pointed_at, see_clue.pointer)
+    # is asked only as a puzzle's hints are checked and filed: no read or join
+    # changes. The keys named are those the results stand under.
+    "b6e2a8818e643e1f": "c1827f42676b9d01",  # the readKey: laptop_ocr.read_key, warm_first
+    "b3b12ed13e94c77c": "ffdd614fbbbb9abb",  # file_gale_listener's join_key
 }
 
 

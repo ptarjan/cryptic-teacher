@@ -25,6 +25,8 @@ not in a table of their own, so one new reading remakes that puzzle's cached row
 import re
 
 import groups
+import lettered
+import see_clue
 from groups import entry_id
 from unclued_counts import COUNT, NUMBER_WORDS
 
@@ -165,17 +167,55 @@ def only_points(text):
     return bool(POINTER.fullmatch(text or ""))
 
 
+#: A clue line that prints its answer's length and nothing else: "(7)", "(four words)".
+_LENGTH_ALONE = re.compile(rf"\s*(?:\(\s*{_SHAPE}(?:\s*[,;]\s*{_SHAPE})*\s*\))?\s*", re.IGNORECASE)
+
+
+def only_length(entry):
+    """Whether `entry`'s clue prints its answer's length and no word. A clue lost in filing (`missing`, or nothing
+    held at all) is not one."""
+    clue = entry.get("clue") or {}
+    text = clue.get("text") or ""
+    return (not clue.get("missing") and bool(text.strip() or clue.get("enumeration"))
+            and bool(_LENGTH_ALONE.fullmatch(text)))
+
+
+def no_words(text):
+    """Whether a clue's printed `text`, by itself, holds no word to work: a pointer at the preamble or at another
+    light, or a length alone."""
+    text = text or ""
+    return only_points(text) or groups.is_pointer(text, counted=True) or bool(
+        text.strip() and _LENGTH_ALONE.fullmatch(text))
+
+
 def pointed_at(puzzle, entry):
-    """Whether `entry`'s clue only points at special instructions the puzzle holds. The paper prints nothing else for
-    the light, so its hint may be definedByPreamble with no wordplay, granted or not."""
-    return bool(stated(puzzle)) and only_points((entry.get("clue") or {}).get("text"))
+    """Whether `entry`'s clue gives the solver no word to work, so its hint may be definedByPreamble with no wordplay,
+    granted or not. It only points at special instructions the puzzle holds; or, in a puzzle with instructions or a
+    `themeClue`, it prints only its length, or is "See N" at the one light that states the theme or prints only its
+    length. A "See N" at a clue with words of its own is not one: that is a split answer's link, or see_clue's."""
+    theme = puzzle.get("themeClue")
+    if stated(puzzle) and only_points((entry.get("clue") or {}).get("text")):
+        return True
+    if not (stated(puzzle) or theme):
+        return False
+    if only_length(entry):
+        return True
+    ptr = see_clue.pointer(entry)
+    if ptr is None:
+        return False
+    number, said = ptr
+    at = [e for e in puzzle.get("entries") or [] if e is not entry and lettered.place(e) == number
+          and (said is None or e["direction"] == said)]
+    return len(at) == 1 and (only_length(at[0]) or entry_id(at[0]) == theme)
 
 
 #: What a run is told to write for such a clue: in its copy of the puzzle, in the check that refuses it withheld, and
 #: beside a clue due again.
-POINTER_HOW = ("its whole clue only points at the preamble, so it has no definition and no wordplay to give and is not "
-               "withheld for that: write `\"definedByPreamble\": true` with no `def` and no `wp`, and a `definitionFit` "
-               "that says what the preamble says of this light and how the answer fits it")
+POINTER_HOW = ("its clue gives no words to work (it only points at the preamble or at another light, or prints only its "
+               "length), so it has no definition and no wordplay to give and is not withheld for that: write "
+               "`\"definedByPreamble\": true` with no `def` and no `wp`, and a `definitionFit` that says what the preamble, "
+               "or the theme clue's answer, says of this light and how the answer fits it, with what the grid leaves out "
+               "where it holds the answer altered")
 
 
 #: What a run is told a `preambleReport` is, per its `from`.

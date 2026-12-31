@@ -764,8 +764,8 @@ def preamble_flag_refused(puzzle, entry):
 
 
 def bare_pointer(puzzle, entry):
-    """Whether `entry` only points at the preamble and its hint, rightly, gives no wordplay: only what the preamble
-    says of the light. A hint that does give one (Azed 2012's coined words) is held to every check of it."""
+    """Whether `entry`'s clue gives no words to work (preamble_grants.pointed_at) and its hint, rightly, gives no
+    wordplay: only what the preamble or theme says of the light. A hint that does give one (Azed 2012's coined words) is held to every check of it."""
     ann = entry.get("annotation") or {}
     return (ann.get("definedByPreamble") is True and not ann.get("definitions") and not ann.get("blocks")
             and not ann.get("wordplay") and preamble_grants.pointed_at(puzzle, entry))
@@ -820,8 +820,11 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             if bare and key in ("type", "blocks"):
                 continue
             if not ann.get(key):
-                errors.append(f"{tag}: missing annotation field '{key}'{MISSING_FIELD_FIX.get(key, '')}"
-                              f"{_uncovered_hint(key, ann, clue)}")
+                # A clue with no words has no wordplay to type or cut into blocks: say the form, not the field.
+                how = (f" — {preamble_grants.POINTER_HOW}"
+                       if key != "answer" and not ann.get("wordplay") and preamble_grants.pointed_at(puzzle, e)
+                       else f"{MISSING_FIELD_FIX.get(key, '')}{_uncovered_hint(key, ann, clue)}")
+                errors.append(f"{tag}: missing annotation field '{key}'{how}")
         # A themed answer the puzzle's preamble defines ("the unclued answers
         # are birds") has no definition in its clue. Only a puzzle that prints
         # a preamble, or names the clue stating its theme, can say so, and the

@@ -567,6 +567,18 @@ def drop_spare_preamble_flag(new, puzzle):
     return new
 
 
+def add_pointer_flag(ann, puzzle, entry):
+    """`ann` with the `definedByPreamble` it left off a hint with no `def` and no `wp`, for a clue that gives no words to
+    work (preamble_grants.pointed_at): no other form can hold it, so it is mended rather than sent back."""
+    if (isinstance(ann, dict) and isinstance(puzzle, dict) and "entries" in puzzle
+            and not any(ann.get(k) for k in ("def", "wp", "definitions", "wordplay", "blocks", "seeClue",
+                                             "wordplayOnly", "definedByPreamble"))
+            and any(k in ann for k in ("def", "wp", "definitionFit", "explanation"))
+            and preamble_grants.pointed_at(puzzle, entry)):
+        return {**ann, "definedByPreamble": True}
+    return ann
+
+
 def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
     """normalize(), with a wordplay that does not check appended to `errors`
     as "<eid>: why" (None back). `puzzle`, when given, lets a flag the puzzle cannot
@@ -580,6 +592,7 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         # repairs too: a bare anagram they take for one missing its indicator gets a spare clue word for it, and
         # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
         grants = preamble_grants.of_entry(puzzle, (eid or entry_id(entry)).split("/")[0]) if puzzle else []
+        ann = add_pointer_flag(ann, puzzle, entry)
         new = stamp_device_ops(normalize(ann, entry, entries, {**(puzzle or {}), "entries": entries}), grants, puzzle_solutions(puzzle))
         if (isinstance(new, dict) and new.get("wordplay") and puzzle
                 and style_profile.of(puzzle).level("anagram.unsignalled") != "error"):

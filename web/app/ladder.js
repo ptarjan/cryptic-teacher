@@ -162,7 +162,14 @@ import {
       // the clue that states its theme (`themeClue`).
       const theme = !S.P.preamble && !S.P.preambleReport &&
         S.P.entries.find((x) => `${x.number}-${x.direction}` === S.P.themeClue);
-      // A light that prints only "See preamble" has no wordplay either (preamble_grants.pointed_at).
+      // A light whose clue gives no words to work has no wordplay either (preamble_grants.pointed_at).
+      if (theme && !ann.wordplay && !ann.fromBlog && !(ann.blocks || []).length) {
+        const at = esc(S.P.themeClue.replace("-across", "A").replace("-down", "D"));
+        // A theme clue that prints only its length states the theme by its answer, which is not given away here.
+        return `<p>This light has no clue of its own: the puzzle's theme says what goes here, ${
+          /^\s*(\([^()]*\))?\s*$/.test(theme.clue.text || "") ? `and the answer at ${at} states it.`
+            : `stated in the clue of ${at}: <q>${escClue(theme.clue.text)}</q>`}</p>`;
+      }
       if (!ann.wordplay && !ann.fromBlog && !theme) {
         return `<p>This light has no clue of its own: ${S.P.preambleReport
           ? `the puzzle's special instructions say what goes here. ${preambleReportHTML(S.P.preambleReport)}`

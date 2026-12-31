@@ -1345,11 +1345,14 @@ tree.
   instead (`preamble_grants.lengths_wrong`); without such words it has to be the answer's.
 - `"definedByPreamble": true` replaces `definitions` on an answer the preamble
   (or the theme clue) defines and the clue does not. It is valid only where `preambleGrants` gives
-  the clue `noDefinition`, and never beside `definitions`. One kind of clue needs no grant: the one whose whole text
-  only points at the preamble ("See preamble", "See introduction (two words)": `preamble_grants.only_points`, the one
-  test of it) in a puzzle that holds one. The paper prints nothing else for that light, so its annotation may also leave
-  out `wordplay` (no `type`, no `blocks`), and `explanation.definitionFit`, then required, says what the preamble says of
-  the light. A run's note that withholds such a clue for having no clue is refused (`validate_annotations.withheld_pointers`).
+  the clue `noDefinition`, and never beside `definitions`. One kind of clue needs no grant: one that gives no words to
+  work (`preamble_grants.pointed_at`, the one test of it). It is a clue whose whole text only points at the preamble
+  ("See preamble", "See introduction (two words)") in a puzzle that holds one; or, in a puzzle with a preamble or a
+  `themeClue`, one that prints its length alone ("(four words)"), or is "See N" at the light that is the `themeClue` or
+  prints its length alone. The paper prints nothing else for that light, so its annotation may also leave out `wordplay`
+  (no `type`, no `blocks`), and `explanation.definitionFit`, then required, says what the preamble or the theme clue's
+  answer says of the light; an `alteration` on the entry says what the grid leaves out. A run's note that withholds such
+  a clue for having no clue is refused (`validate_annotations.withheld_pointers`).
 - `"wordplayOnly": true` replaces `definitions` on a clue with no defining word
   at all (old Times clues: "Charles X" = CHAS + TEN). The validator accepts it
   only with no `definitions` and when the wordplay's leaves and indicators
@@ -1368,14 +1371,14 @@ tree.
   review, after reading the puzzle. The annotator sees it and may not set,
   change or drop it: apply_annotations refuses the key and
   `check_hand_filed_unchanged` refuses a file whose value differs from HEAD's.
-  It counts as a preamble in two rules only. A block with no `clueFragment`,
-  letters the theme supplies, is allowed, and that clue is their source. And
-  `preambleGrants` may quote it, so the clues they name may be `definedByPreamble`;
-  the `themeClue` alone leaves every clue needing its definition. Such a puzzle never
+  It counts as a preamble in three rules only. A block with no `clueFragment`,
+  letters the theme supplies, is allowed, and that clue is their source. A clue that gives no words to work is
+  `definedByPreamble` with no wordplay (see that key). And `preambleGrants` may quote it, so the clues they name
+  may be `definedByPreamble`; the `themeClue` alone leaves every clue with words needing its definition. Such a puzzle never
   takes `awaitsPreamble`: a run refused for a missing grant is parked on its inputs,
   which filing the grant changes.
   `puzzle_integrity.check_theme_clue` requires an entry of the puzzle with
-  clue words. A clues-only record may carry it under the id its printed
+  clue text. A light that prints its length alone is one where its answer states the theme (listener-3609's 2-down). A clues-only record may carry it under the id its printed
   number will take, and `clues_only.promote` copies it onto the grid puzzle.
   Filing it changes the puzzle's failed-inputs hash, so a withdrawn annotate
   run is due again.

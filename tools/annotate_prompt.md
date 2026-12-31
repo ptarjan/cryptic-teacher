@@ -195,11 +195,12 @@ A note keyed by a word `wp` does not write (a joining "with", "by", "company") i
   No `def` still owes a `definitionFit`, unlike wordplayOnly: the page prints it as "the theme → ANSWER: ...", so
   say what the answer is and how that fits the preamble or theme ("Teal is a small dabbling duck, one of the
   birds the unclued lights name"); where the preamble names no group, say what the answer is.
-- **Only a pointer** ("See preamble", "See introduction (two words)": the clues listed in your puzzle file's
-  `onlyPoints`): the paper prints no clue for that light, so never withhold it for having no definition or
-  wordplay, and invent neither. Set `"definedByPreamble": true` whatever `preambleGrants` says, `wp` and `def`
-  null, `notes` {}. Its hint is the `definitionFit`: what the preamble says of this light, and how the answer
-  fits it. A clue with words of its own beside the pointer is parsed as any other.
+- **No words to work** ("See preamble", a length alone such as "(four words)", or "See N" at such a light: the
+  clues listed in your puzzle file's `onlyPoints`): the paper prints no clue for that light, so never withhold it
+  for having no definition or wordplay, and invent neither. Set `"definedByPreamble": true` whatever
+  `preambleGrants` says, `wp` and `def` null, `notes` {}. Its hint is the `definitionFit`: what the preamble, or
+  the `themeClue`'s answer, says of this light and how the answer fits it, with what the grid leaves out where it
+  holds the answer altered. A clue with words of its own beside the pointer is parsed as any other.
 - **Wordplay only** (old Times clues such as "Charles X" = CHAS + TEN), only when your puzzle file
   has `"flagsAllowed": ["wordplayOnly"]`. Where it has `flagsRefused`, never set the flag: a clue
   whose wordplay uses every word is settled in the first write, one of the ways listed there
