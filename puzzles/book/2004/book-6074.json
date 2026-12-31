@@ -26,8 +26,63 @@
   "model": "opus",
   "date": "2026-12-31",
   "check": "34 entries, 63 crossings, 0 conflicts",
-  "officialKey": "never"
+  "officialKey": "never",
+  "looked": {
+   "1-down": {
+    "answer": "TRAFFIC",
+    "sure": 95,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CROSSPURPOSES",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "FOCUS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "MAN",
+    "sure": 95,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "CONSTRUCTIONS",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "FLASH",
+    "sure": 95,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "STUFF",
+    "sure": 80,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "ADULT",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "NEEDFUL",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "HELOT",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -52,7 +107,33 @@
     "1-across",
     "5-across",
     "8-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gouk day",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gouk day",
+       "at": 0,
+       "note": "a gouk (or gowk) is a Scots word for a cuckoo and so for a fool; the date wanted is the one when people are hoaxed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Gouk' is Scots, and hunting the gowk is the Scottish name for sending someone on a fool's errand.",
+     "definitionFit": "In Scotland this is the date for playing tricks on a gowk, someone sent on a fool's errand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gouk"
+    }
+   }
   },
   {
    "number": 1,
@@ -66,7 +147,29 @@
     "text": "Vehicles intrigue",
     "enumeration": "7"
    },
-   "solution": "TRAFFIC"
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicles",
+      "at": 0,
+      "meaning": "the cars, lorries and buses moving along a road, taken together"
+     },
+     {
+      "text": "intrigue",
+      "at": 9,
+      "meaning": "an old verb sense: to have secret or shady dealings"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'intrigue' is the harder half: dictionaries give it as an older sense, dealing with people in an underhand way.",
+     "definitionFit": "Cars on the road collectively, and to deal secretly or improperly with someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "intrigue"
+    }
+   }
   },
   {
    "number": 2,
@@ -80,7 +183,12 @@
     "text": "Europe's oil? Greek",
     "enumeration": "5"
    },
-   "solution": "EOLIC"
+   "solution": "EOLIC",
+   "annotationWithheld": {
+    "why": "Europe's oil? Greek (5): the letters of EC (Europe) and OIL make EOLIC, defined by 'Greek', but no word of the clue signals the shuffle of OIL",
+    "clue": "Europe's oil? Greek",
+    "answer": "EOLIC"
+   }
   },
   {
    "number": 3,
@@ -94,7 +202,12 @@
     "text": "Olga's capital",
     "enumeration": "5"
    },
-   "solution": "LAGOS"
+   "solution": "LAGOS",
+   "annotationWithheld": {
+    "why": "Olga's capital (5): LAGOS is an anagram of OLGA'S, defined by 'capital', but no word of the clue signals the anagram",
+    "clue": "Olga's capital",
+    "answer": "LAGOS"
+   }
   },
   {
    "number": 4,
@@ -114,7 +227,34 @@
      }
     ]
    },
-   "solution": "CROSSPURPOSES"
+   "solution": "CROSSPURPOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Voting intentions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Voting intentions",
+       "at": 0,
+       "note": "what someone has in mind when marking an X on a ballot paper"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual phrase describes people who misunderstand one another; here it is taken literally, as aims to do with the X on a ballot paper.",
+     "definitionFit": "A voter marks an X on the ballot paper, so the aims behind that mark can be described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Voting"
+    }
+   }
   },
   {
    "number": 5,
@@ -147,7 +287,48 @@
     "text": "Spring in suitable cinema",
     "enumeration": "7"
    },
-   "solution": "FLEAPIT"
+   "solution": "FLEAPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cinema",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suitable",
+       "at": 10,
+       "gives": "FIT",
+       "note": "suitable means fit, as in fit for the job"
+      },
+      {
+       "words": "Spring",
+       "at": 0,
+       "gives": "LEAP",
+       "note": "to spring is to leap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The new season arrives at a picture house that suits it.",
+     "walkthrough": "'Spring' looks like the season but is a jump. The answer is British slang for a shabby old picture house.",
+     "definitionFit": "It is British slang for a run-down picture house, supposedly infested with biting insects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 6,
@@ -161,7 +342,42 @@
     "text": "Hymn about crest",
     "enumeration": "5"
    },
-   "solution": "RIDGE"
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crest",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean here and there, so the letters are moved around into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hymn",
+       "at": 0,
+       "gives": "DIRGE",
+       "note": "a dirge is a funeral song or hymn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacred song takes a heraldic badge or a hilltop as its subject.",
+     "walkthrough": "The word for the hymn is not printed, so you have to think of it before its letters can be rearranged.",
+     "definitionFit": "The crest of a hill is the long narrow line along its top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 7,
@@ -175,7 +391,40 @@
     "text": "Great bust shield",
     "enumeration": "5"
    },
-   "solution": "TARGE"
+   "solution": "TARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shield",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "bust",
+       "at": 6,
+       "note": "bust means broken, so the letters are broken up and put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Great",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A splendid sculpted head and shoulders protects somebody.",
+     "walkthrough": "'bust' looks like a sculpture but means broken. The answer is an old word, familiar from the round Highland type.",
+     "definitionFit": "It is an old word for a small round buckler, such as Highland warriors carried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bust"
+    }
+   }
   },
   {
    "number": 8,
@@ -208,7 +457,40 @@
     "text": "Trouble best left",
     "enumeration": "3"
    },
-   "solution": "AIL"
+   "solution": "AIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "best",
+       "at": 8,
+       "gives": "AI",
+       "note": "A1 means first-class, with the figure one written as the letter I"
+      },
+      {
+       "words": "left",
+       "at": 13,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some problems are wisest not touched at all.",
+     "walkthrough": "'best left' reads as one phrase, meaning wisely avoided; cut it into two separate words.",
+     "definitionFit": "Both are verbs for afflicting someone, as in asking what is wrong with them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 10,
@@ -222,7 +504,41 @@
     "text": "Tree articles",
     "enumeration": "5"
    },
-   "solution": "ELDER"
+   "solution": "ELDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "articles",
+       "at": 5,
+       "gives": "EL",
+       "note": "el is Spanish for 'the'"
+      },
+      {
+       "words": "articles",
+       "at": 5,
+       "gives": "DER",
+       "note": "der is German for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are objects made from wood, or writings about it.",
+     "walkthrough": "The plural 'articles' covers two grammatical ones, both foreign words for 'the'.",
+     "definitionFit": "It is a small tree with white flowers and dark berries used for wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 11,
@@ -236,7 +552,42 @@
     "text": "Images of tanners",
     "enumeration": "5"
    },
-   "solution": "ICONS"
+   "solution": "ICONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Images",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 7,
+       "note": "of can mean made out of, so the letters are used as material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tanners",
+       "at": 10,
+       "gives": "COINS",
+       "note": "a tanner was slang for a sixpence, so tanners are coins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "These are pictures of people who work with leather.",
+     "walkthrough": "'tanners' looks like leather workers; it is old British slang for sixpences, silver pieces used before decimal money.",
+     "definitionFit": "They are pictures, especially sacred paintings in the Orthodox Church or small symbols on a screen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tanners"
+    }
+   }
   },
   {
    "number": 12,
@@ -250,7 +601,48 @@
     "text": "Damn Yankee in Czechoslovakia",
     "enumeration": "4"
    },
-   "solution": "CUSS"
+   "solution": "CUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Damn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Czechoslovakia",
+       "at": 15,
+       "gives": "CS",
+       "note": "CS was the international vehicle registration code for Czechoslovakia"
+      },
+      {
+       "words": "Yankee",
+       "at": 5,
+       "gives": "US",
+       "note": "Yankee describes someone or something from the US"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed by an American visitor in the old Eastern Bloc.",
+     "walkthrough": "'Damn Yankee' reads as one insult, but the two words must be split. The country code is that of a state dissolved at the end of 1992.",
+     "definitionFit": "Both mean to swear at someone, the answer being the informal American verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Damn"
+    }
+   }
   },
   {
    "number": 13,
@@ -264,7 +656,33 @@
     "text": "Concentrate",
     "enumeration": "5"
    },
-   "solution": "FOCUS"
+   "solution": "FOCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concentrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Concentrate",
+       "at": 0,
+       "note": "to give all your attention to one thing; a plain definition with no wordplay beside it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, so only the crossing letters help. The word may suggest a strong solution, but it is the verb that is wanted.",
+     "definitionFit": "Both mean to direct all your attention, or rays of light, to a single point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concentrate"
+    }
+   }
   },
   {
    "number": 14,
@@ -278,7 +696,42 @@
     "text": "Dare to serve sauce",
     "enumeration": "7"
    },
-   "solution": "SUPREME"
+   "solution": "SUPREME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sauce",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to serve",
+       "at": 5,
+       "note": "to serve is to dish up, so the letters are dished up in a fresh arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dare",
+       "at": 0,
+       "gives": "PRESUME",
+       "note": "to dare to do something is to presume to do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be bold enough to offer the gravy at table.",
+     "walkthrough": "The word for 'Dare' is not printed, so it has to be found before its letters can be rearranged.",
+     "definitionFit": "In French cookery it is a rich white velouté finished with cream, often served with chicken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "serve"
+    }
+   }
   },
   {
    "number": 15,
@@ -292,7 +745,29 @@
     "text": "Island province",
     "enumeration": "3"
    },
-   "solution": "MAN"
+   "solution": "MAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island",
+      "at": 0,
+      "meaning": "the one in the Irish Sea famous for its motorcycle races and tailless cats"
+     },
+     {
+      "text": "province",
+      "at": 7,
+      "meaning": "the short form of Manitoba, a province of Canada"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read together suggest somewhere like Prince Edward Island, but they are separate definitions.",
+     "definitionFit": "One is the isle in the Irish Sea between England and Ireland; the other is the abbreviation for Manitoba in Canada."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "province"
+    }
+   }
   },
   {
    "number": 16,
@@ -306,7 +781,29 @@
     "text": "Buildings syntax",
     "enumeration": "13"
    },
-   "solution": "CONSTRUCTIONS"
+   "solution": "CONSTRUCTIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buildings",
+      "at": 0,
+      "meaning": "things that have been erected, such as houses and bridges"
+     },
+     {
+      "text": "syntax",
+      "at": 10,
+      "meaning": "the ways in which words are put together to make phrases and sentences"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same word serves the architect and the grammarian.",
+     "definitionFit": "Things erected by builders, and the grammatical arrangements of words in sentences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Buildings"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +817,49 @@
     "text": "Bird (fellow's optional)",
     "enumeration": "3"
    },
-   "solution": "OWL"
+   "solution": "OWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird (fellow's optional)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "optional",
+       "at": 15,
+       "note": "optional means it need not be there, so a part can be left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "FOWL",
+       "note": "a fowl is a bird, especially a farmyard one"
+      },
+      {
+       "words": "fellow's",
+       "at": 6,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman may take a male companion or leave him behind.",
+     "walkthrough": "The whole clue is both definition and wordplay: with or without the extra letter, the word names something feathered.",
+     "definitionFit": "It is a nocturnal hunter with feathers, and the longer word with the extra letter is also a feathered creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bird"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +873,50 @@
     "text": "Pain or 15 bikers",
     "enumeration": "7"
    },
-   "solution": "TORMENT"
+   "solution": "TORMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "bikers",
+       "at": 11,
+       "gives": "TT",
+       "note": "bikers means in the TT, the Tourist Trophy motorcycle races"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "or",
+         "at": 5
+        },
+        {
+         "words": "15",
+         "at": 8,
+         "gives": "MEN",
+         "note": "a rugby union side is made up of 15 men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a choice between suffering and a gang of motorcyclists.",
+     "walkthrough": "The number looks like a pointer to another clue, but it can be read as the size of a rugby union team. The TT is a famous series of motorcycle races.",
+     "definitionFit": "Both are words for severe suffering of body or mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "15"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +930,12 @@
     "text": "Lazy deil?",
     "enumeration": "4"
    },
-   "solution": "IDLE"
+   "solution": "IDLE",
+   "annotationWithheld": {
+    "why": "Lazy deil? (4): IDLE is an anagram of DEIL, but 'Lazy' is needed as the definition and no other word signals the anagram",
+    "clue": "Lazy deil?",
+    "answer": "IDLE"
+   }
   },
   {
    "number": 20,
@@ -362,7 +949,12 @@
     "text": "Try lentils — hard",
     "enumeration": "7"
    },
-   "solution": "STERNLY"
+   "solution": "STERNLY",
+   "annotationWithheld": {
+    "why": "Try lentils - hard (7): STERNLY ('hard') has the letters of TRY and LENS (the lentil genus), but no word of the clue signals the shuffle, and 'Try' is itself fodder",
+    "clue": "Try lentils — hard",
+    "answer": "STERNLY"
+   }
   },
   {
    "number": 21,
@@ -376,7 +968,41 @@
     "text": "Dogbane carriages",
     "enumeration": "7"
    },
-   "solution": "FLYTRAP"
+   "solution": "FLYTRAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogbane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "carriages",
+       "at": 8,
+       "gives": "FLY",
+       "note": "a fly was a light one-horse carriage for hire"
+      },
+      {
+       "words": "carriages",
+       "at": 8,
+       "gives": "TRAP",
+       "note": "a trap is a light two-wheeled horse-drawn carriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poisonous plants are being carted about in coaches.",
+     "walkthrough": "The plural 'carriages' covers two different horse-drawn vehicles. Dogbane is a poisonous plant whose flowers can catch insects.",
+     "definitionFit": "It is another name for the American plant spreading dogbane, whose flowers catch visiting insects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carriages"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1016,29 @@
     "text": "Showy garter",
     "enumeration": "5"
    },
-   "solution": "FLASH"
+   "solution": "FLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showy",
+      "at": 0,
+      "meaning": "gaudy or ostentatious, like an expensive sports car"
+     },
+     {
+      "text": "garter",
+      "at": 6,
+      "meaning": "the coloured tab on the band that holds up a sock worn with a kilt"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense comes from Highland dress, where a coloured tab hangs from the band below the knee.",
+     "definitionFit": "Ostentatious in an informal sense, and the coloured ribbon tab worn at the top of kilt hose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "garter"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1052,40 @@
     "text": "Lump union with league",
     "enumeration": "5"
    },
-   "solution": "YOKEL"
+   "solution": "YOKEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lump",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "union",
+       "at": 5,
+       "gives": "YOKE",
+       "note": "a yoke joins two oxen, so it is a bond or union"
+      },
+      {
+       "words": "league",
+       "at": 16,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put the trade unionists together with the league.",
+     "walkthrough": "'Lump' looks like a verb meaning to put together; here it is a noun for a clumsy, dull person.",
+     "definitionFit": "A lump can be an ungainly, dull-witted person, much like an unsophisticated country bumpkin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lump"
+    }
+   }
   },
   {
    "number": 23,
@@ -418,7 +1099,40 @@
     "text": "29 from vales",
     "enumeration": "5"
    },
-   "solution": "SLAVE"
+   "solution": "SLAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "29",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 3,
+       "note": "from can mean made out of, so the letters are the raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vales",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Twenty-nine people or things have come out of the valleys.",
+     "walkthrough": "The number is a pointer: solve 29 across first, and its answer is the definition here.",
+     "definitionFit": "The answer at 29 across is a serf in ancient Sparta, a person held in bondage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "29"
+    }
+   }
   },
   {
    "number": 23,
@@ -432,7 +1146,29 @@
     "text": "Cloth season",
     "enumeration": "5"
    },
-   "solution": "STUFF"
+   "solution": "STUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth",
+      "at": 0,
+      "meaning": "woven material, especially of wool"
+     },
+     {
+      "text": "season",
+      "at": 6,
+      "meaning": "to fill a bird or joint with herbs and other flavourings before cooking"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'season' looks like a time of year, but it is a cook's verb.",
+     "definitionFit": "An old word for woollen fabric, and to fill meat with a savoury mixture before roasting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "season"
+    }
+   }
   },
   {
    "number": 24,
@@ -446,7 +1182,32 @@
     "text": "Mature",
     "enumeration": "5"
    },
-   "solution": "ADULT"
+   "solution": "ADULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mature",
+       "at": 0,
+       "note": "fully grown or developed; a plain definition with no wordplay beside it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, so only the crossing letters help. The word can be a verb, but here it is an adjective.",
+     "definitionFit": "Both describe someone who is fully grown and no longer a child."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -460,7 +1221,42 @@
     "text": "Chose different station",
     "enumeration": "5"
    },
-   "solution": "OPTED"
+   "solution": "OPTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 6,
+       "note": "different means changed, so the letters take up a changed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "station",
+       "at": 16,
+       "gives": "DEPOT",
+       "note": "a depot is a railway or bus station, especially in American use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller decided to use another railway stop.",
+     "walkthrough": "The word for 'station' is not printed, so you have to think of it before rearranging its letters.",
+     "definitionFit": "Both are past tenses for making a decision between alternatives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
+   }
   },
   {
    "number": 26,
@@ -474,7 +1270,12 @@
     "text": "Joint wapiti type",
     "enumeration": "5"
    },
-   "solution": "ANKLE"
+   "solution": "ANKLE",
+   "annotationWithheld": {
+    "why": "Joint wapiti type (5): ANKLE ('Joint') is an anagram of AN ELK ('wapiti type'), but no word of the clue signals the shuffle",
+    "clue": "Joint wapiti type",
+    "answer": "ANKLE"
+   }
   },
   {
    "number": 27,
@@ -488,7 +1289,12 @@
     "text": "Container of 4 nutshells",
     "enumeration": "3"
    },
-   "solution": "URN"
+   "solution": "URN",
+   "annotationWithheld": {
+    "why": "Container of 4 nutshells (3): URN (Container) is hidden in FOUR NUTSHELLS, the figure 4 spelt out and run on into the next word; the parse is sound, but the hidden-word check accepts a spelt-out figure only when the whole hidden run is number words, so it cannot be filed as printed",
+    "clue": "Container of 4 nutshells",
+    "answer": "URN"
+   }
   },
   {
    "number": 28,
@@ -502,7 +1308,28 @@
     "text": "Cash required",
     "enumeration": "7"
    },
-   "solution": "NEEDFUL"
+   "solution": "NEEDFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cash",
+      "at": 0,
+      "meaning": "with 'the' in front, an informal name for the money that is wanted"
+     },
+     {
+      "text": "required",
+      "at": 5,
+      "meaning": "necessary, said of something that must be had or done"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read together as a demand for payment, but each defines the answer separately.",
+     "definitionFit": "Informally the money necessary for a purpose, and an adjective meaning necessary."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -516,7 +1343,33 @@
     "text": "Spartan subject",
     "enumeration": "5"
    },
-   "solution": "HELOT"
+   "solution": "HELOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spartan subject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spartan subject",
+       "at": 0,
+       "note": "a member of the class of serfs who worked the land for the citizens of ancient Sparta"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like an austere topic of study, but both words are literal: Sparta the city-state, and a person under its rule.",
+     "definitionFit": "In ancient Sparta this was a serf, owned by the state and ruled by its citizens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 30,
@@ -530,7 +1383,45 @@
     "text": "Sport's right not right",
     "enumeration": "3"
    },
-   "solution": "TOY"
+   "solution": "TOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 14,
+       "note": "not says that something is absent, so a part is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "right",
+       "at": 8,
+       "gives": "TORY",
+       "note": "a Tory is a British Conservative, on the political right"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something about the game seems both correct and wrong.",
+     "walkthrough": "The two uses of 'right' differ: the first is political, the second an abbreviation.",
+     "definitionFit": "Both can be verbs meaning to play or amuse oneself, as a cat does with a mouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   }
  ]
 }

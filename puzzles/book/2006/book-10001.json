@@ -25,12 +25,49 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-31",
-  "check": "32 entries, 60 crossings, 0 conflicts, 15-down left blank (its definition is mid-clue)",
+  "check": "32 entries, 60 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "15-down"
-  ]
+  "looked": {
+   "3-down": {
+    "answer": "STRANGE",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DEADSEA",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ASSISTED",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "JERICHO",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "SERVICE",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ARMED",
+    "sure": 92,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "SIDEORDER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -44,7 +81,39 @@
     "text": "Detective Archer is a Sergeant",
     "enumeration": "5"
    },
-   "solution": "LEWIS"
+   "solution": "LEWIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Sergeant",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Detective Archer",
+       "at": 0,
+       "gives": "LEW",
+       "note": "Lew Archer is the private eye in Ross Macdonald's crime novels"
+      },
+      {
+       "words": "is",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective called Archer holds the rank of sergeant.",
+     "walkthrough": "Archer sounds like a police officer's surname with a rank to follow; this one is a fictional Californian private eye.",
+     "definitionFit": "Detective Sergeant Lewis is Morse's long-suffering assistant in the novels and on television."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Archer"
+    }
+   }
   },
   {
    "number": 1,
@@ -58,7 +127,58 @@
     "text": "Those arriving after closing-time: the French 'tec and Morse (unusually!)",
     "enumeration": "10"
    },
-   "solution": "LATECOMERS"
+   "solution": "LATECOMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Those arriving after closing-time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the French",
+       "at": 35,
+       "gives": "LA",
+       "note": "la is a French word for 'the'"
+      },
+      {
+       "words": "'tec",
+       "at": 46,
+       "gives": "TEC",
+       "note": "tec is old slang for a detective"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 62,
+         "note": "unusually says the letters appear in an order other than their normal one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Morse",
+         "at": 55
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French detective and Morse turn up at the pub after closing-time, which is not like Morse.",
+     "walkthrough": "The brackets make 'unusually' a remark on Morse's habits, since he would never miss opening hours.",
+     "definitionFit": "People who turn up once the doors have shut have failed to be on time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unusually"
+    }
+   }
   },
   {
    "number": 2,
@@ -72,7 +192,60 @@
     "text": "Sadly he, Lewis, is missing turn",
     "enumeration": "5"
    },
-   "solution": "WHEEL"
+   "solution": "WHEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turn",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sadly",
+       "at": 0,
+       "note": "sadly suggests a sorry state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 6
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 20,
+         "note": "missing says that something is absent and must be taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lewis",
+         "at": 10
+        },
+        {
+         "words": "is",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Lewis has not shown up for his turn.",
+     "walkthrough": "'Is missing' reads as one verb about Lewis; here 'is' is the very thing that goes missing.",
+     "definitionFit": "To wheel round is to rotate or swing about."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 3,
@@ -86,7 +259,29 @@
     "text": "Extraordinary Chief Super",
     "enumeration": "7"
    },
-   "solution": "STRANGE"
+   "solution": "STRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extraordinary",
+      "at": 0,
+      "meaning": "out of the ordinary, odd or peculiar"
+     },
+     {
+      "text": "Chief Super",
+      "at": 14,
+      "meaning": "short for Chief Superintendent, the rank of Morse's boss at Thames Valley Police"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Chief Super looks like a phrase of praise, but it is a police rank, and the clue wants the name of the man who holds it.",
+     "definitionFit": "Something odd is out of the ordinary, and the same word is the surname of Morse's superior officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Super"
+    }
+   }
   },
   {
    "number": 4,
@@ -100,7 +295,86 @@
     "text": "'Hill almost a 100ft.? I start to relapse badly!' (Morse'll want this)",
     "enumeration": "9"
    },
-   "solution": "CHAIRLIFT"
+   "solution": "CHAIRLIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morse'll want this",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 42,
+       "note": "badly says the letters are poorly arranged and need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 6,
+         "note": "almost says the word is not quite complete, so it loses its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hill",
+         "at": 1
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 13
+      },
+      {
+       "words": "100ft.",
+       "at": 15,
+       "gives": "CFT",
+       "note": "C is the Roman numeral for 100, and ft is the abbreviation for feet, kept as printed"
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start to",
+         "at": 25,
+         "note": "the start to a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relapse",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Faced with a hill of nearly a hundred feet, a wheezing Morse feels his health failing.",
+     "walkthrough": "The definition leans on the rest of the clue: Morse, unfit and faced with a climb, would rather be carried up.",
+     "definitionFit": "It carries people uphill in seats, just what an unfit detective would like when faced with a slope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "relapse"
+    }
+   }
   },
   {
    "number": 4,
@@ -114,7 +388,50 @@
     "text": "Appearances for the writer came with odd parts in Morse",
     "enumeration": "6"
    },
-   "solution": "CAMEOS"
+   "solution": "CAMEOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appearances for the writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "came",
+       "at": 27
+      },
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "odd parts in",
+         "at": 37,
+         "note": "odd parts are every other letter of the word, taken in turn"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Morse",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The writer was given some peculiar roles in Morse and so got to be seen.",
+     "walkthrough": "Colin Dexter himself popped up briefly in the television episodes. The letters picked are alternate ones, though they stand in the second and fourth places.",
+     "definitionFit": "Brief walk-on roles are what the author himself played in the television series."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,7 +445,52 @@
     "text": "Screen test for German car? No, it crashed",
     "enumeration": "8"
    },
-   "solution": "AUDITION"
+   "solution": "AUDITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screen test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "German car",
+       "at": 16,
+       "gives": "AUDI",
+       "note": "Audi is a German make of car"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashed",
+         "at": 35,
+         "note": "crashed suggests a smash that leaves the letters in a jumble"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No, it",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Was a German car being given a trial on film? No, it was wrecked.",
+     "walkthrough": "'Screen test for German car' suggests a check on a windscreen, but the test is one for a performer.",
+     "definitionFit": "A would-be film actor performs a short piece to try to win a part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Screen"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +510,72 @@
      }
     ]
    },
-   "solution": "REALALE"
+   "solution": "REALALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what Morse likes",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to catch",
+       "at": 18,
+       "note": "to catch something is to hold it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning up",
+         "at": 7,
+         "note": "in a down entry, turning up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Always",
+         "at": 0,
+         "gives": "EER",
+         "note": "e'er is the poetic short form of ever"
+        }
+       ]
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "repeatedly",
+         "at": 36,
+         "note": "repeatedly says the thing happens more than once, here twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gangster",
+         "at": 27,
+         "gives": "AL",
+         "note": "Al Capone was the Chicago gangster"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Morse enjoys showing up time after time to arrest the same crook.",
+     "walkthrough": "The likeable thing is not an arrest but his favourite drink, the traditional British beer served from the cask.",
+     "definitionFit": "Traditional cask beer is the detective's favourite tipple, which he says helps him think."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "likes"
+    }
+   }
   },
   {
    "number": 7,
@@ -172,7 +599,46 @@
    "group": [
     "7-down",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person with crimes to unravel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unravel",
+       "at": 22,
+       "note": "to unravel is to undo a tangle, so the letters come apart and are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Person",
+       "at": 0
+      },
+      {
+       "words": "crimes to",
+       "at": 12
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has a set of criminal mysteries to solve.",
+     "walkthrough": "The whole clue does both jobs: read straight, it describes the detective, and read as instructions, it supplies all his letters.",
+     "definitionFit": "Dexter's Oxford detective spends his career solving murders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unravel"
+    }
+   }
   },
   {
    "number": 8,
@@ -186,7 +652,12 @@
     "text": "What could make a fine actor?",
     "enumeration": "4"
    },
-   "solution": "TSAR"
+   "solution": "TSAR",
+   "annotationWithheld": {
+    "why": "What could make a fine actor? (4): the letters of TSAR rearrange to STAR, a fine actor, but no word in the clue defines TSAR",
+    "clue": "What could make a fine actor?",
+    "answer": "TSAR"
+   }
   },
   {
    "number": 9,
@@ -200,7 +671,77 @@
     "text": "Unproved proposition: that's the trouble with Morse — without a bit of savvy",
     "enumeration": "7"
    },
-   "solution": "THEOREM"
+   "solution": "THEOREM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unproved proposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 29
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "trouble with",
+         "at": 33,
+         "note": "trouble is disturbance, so the letters are upset from their order"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 54,
+           "note": "without says that something is lacking and has to be taken out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Morse",
+           "at": 46
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "a bit of",
+             "at": 62,
+             "note": "a bit of a word is a small part of it, here its opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "savvy",
+             "at": 71
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Morse lacks practical sense, and that is his problem, though nobody has shown it to be true.",
+     "walkthrough": "The definition is loose: in mathematics the word is kept for a statement that has a proof, and one without is a conjecture.",
+     "definitionFit": "It is a statement put forward for demonstration by reasoning; strictly, mathematicians use the word once the proof exists."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trouble"
+    }
+   }
   },
   {
    "number": 10,
@@ -220,7 +761,34 @@
      }
     ]
    },
-   "solution": "DEADSEA"
+   "solution": "DEADSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Morse (overweight?) could float around happily",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Morse (overweight?) could float around happily",
+       "at": 0,
+       "note": "think of a place where the water is so salty that even a heavy man cannot sink"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Floating around happily suggests drifting about in a good mood, but the floating is literal, and the bather's weight does not matter.",
+     "definitionFit": "This lake between Israel and Jordan is so salty that bathers of any size stay on the surface."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "float"
+    }
+   }
   },
   {
    "number": 11,
@@ -244,7 +812,77 @@
    "group": [
     "11-across",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "me",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "career",
+       "at": 48,
+       "note": "to career is to rush about out of control, so the letters go wildly out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Enter",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "two from",
+         "at": 6,
+         "note": "two from a word means a pair of its letters, here the opening two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Oxford",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "words": "CID",
+       "at": 22
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 30,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "literary",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two Oxford detectives arrive, and the author's life as a writer begins.",
+     "walkthrough": "'Career' reads as a working life, but it is the verb meaning to hurtle about. The clue is also true: two Oxford policemen did launch the setter's writing.",
+     "definitionFit": "The setter speaks in person here, and he is the author who created Morse and Lewis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "career"
+    }
+   }
   },
   {
    "number": 12,
@@ -258,7 +896,40 @@
     "text": "Strange to argue, causing indignation",
     "enumeration": "7"
    },
-   "solution": "OUTRAGE"
+   "solution": "OUTRAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "indignation",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or unfamiliar, so the letters are in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to argue",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is odd to quarrel, and it makes people angry.",
+     "walkthrough": "With Morse all over this puzzle, 'Strange' looks like his boss, the Chief Superintendent; here it is just the adjective.",
+     "definitionFit": "Both words name the anger people feel at something shocking or unjust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Strange"
+    }
+   }
   },
   {
    "number": 13,
@@ -278,7 +949,69 @@
      }
     ]
    },
-   "solution": "GREATDANES"
+   "solution": "GREATDANES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You dogs",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sourly",
+       "at": 35,
+       "note": "sourly suggests something has gone off, so the letters are spoiled from their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "With no",
+         "at": 0,
+         "note": "with no says that something is lacking and has to be removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Strange read",
+         "at": 22
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 8,
+           "note": "the end of a word is its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "anger",
+           "at": 15
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Morse's boss, endlessly furious, reads out an insult to his men in a bitter voice.",
+     "walkthrough": "'No end of anger' sounds like limitless fury; taken literally, it tells you to lose a letter. The insult turns out to be a breed.",
+     "definitionFit": "These are very large dogs, addressed here as if being insulted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 14,
@@ -292,7 +1025,52 @@
     "text": "Rum'd get drunk with a hesitation: this is right up Morse's street",
     "enumeration": "6"
    },
-   "solution": "MURDER"
+   "solution": "MURDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this is right up Morse's street",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "get drunk",
+         "at": 6,
+         "note": "to get drunk is to become unsteady, so the letters stagger into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Rum'd",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a hesitation",
+       "at": 21,
+       "gives": "ER",
+       "note": "er is a sound made when a speaker pauses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rum would have you tipsy and faltering in speech, which suits Morse perfectly.",
+     "walkthrough": "After the rum, the thing up his street seems to be drink; it is his other speciality, the one he is paid for.",
+     "definitionFit": "Killings are the kind of case that this detective investigates and is best at."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "street"
+    }
+   }
   },
   {
    "number": 15,
@@ -306,9 +1084,60 @@
     "text": "… but relieved as criminal ruses are exposed in the end",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "… but relieved as criminal ruses are exposed in the end"
+   "solution": "REASSURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relieved",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "criminal",
+         "at": 18,
+         "note": "criminal suggests wrongdoing, so the letters are wrongly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ruses are",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "in the end",
+         "at": 45,
+         "note": "in the end points to the final letter of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "exposed",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is comfort when a crook's tricks finally come to light.",
+     "walkthrough": "'In the end' sounds like 'at last', but it is an instruction about a single letter.",
+     "definitionFit": "Someone whose fears have been calmed feels relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "criminal"
+    }
    }
   },
   {
@@ -323,7 +1152,40 @@
     "text": "Troublesome lout? Let Morse loose!",
     "enumeration": "8"
    },
-   "solution": "MOLESTER"
+   "solution": "MOLESTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Troublesome lout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "loose",
+       "at": 28,
+       "note": "loose says the letters are not fixed in place, so they can move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Let Morse",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Set Morse on the hooligan who is causing bother.",
+     "walkthrough": "'Let loose' is split round Morse: the first half gives letters and only the second half is the signal.",
+     "definitionFit": "Someone who pesters or attacks other people is a troublemaker of a nasty kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Let"
+    }
+   }
   },
   {
    "number": 17,
@@ -337,7 +1199,33 @@
     "text": "What Lewis did for Morse",
     "enumeration": "8"
    },
-   "solution": "ASSISTED"
+   "solution": "ASSISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Lewis did for Morse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Lewis did for Morse",
+       "at": 0,
+       "note": "think of the job a sergeant does for his senior officer, put as a verb in the past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Did for' can also mean 'killed', which would be a surprising end to the partnership; the plain sense is the right one.",
+     "definitionFit": "As sergeant, Lewis helped his chief on every case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "did"
+    }
+   }
   },
   {
    "number": 18,
@@ -351,7 +1239,73 @@
     "text": "Almost the end for Morse — half the jury rated unfit. Change!",
     "enumeration": "8"
    },
-   "solution": "READJUST"
+   "solution": "READJUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unfit",
+       "at": 47,
+       "note": "unfit suggests something in poor shape, so the letters need reshaping"
+      }
+     ],
+     "parts": [
+      {
+       "op": "nth",
+       "n": 4,
+       "indicators": [
+        {
+         "text": "Almost the end for",
+         "at": 0,
+         "note": "almost the end means the place just before the last, so take the last letter but one"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Morse",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half the",
+         "at": 27,
+         "note": "half the word means two of its four letters, here the opening two"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jury",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "rated",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Morse is nearly finished, as six jurors are judged unsuitable and must be swapped.",
+     "walkthrough": "'Almost the end for Morse' sounds like a brush with death, but it points to the letter next to the end of his name.",
+     "definitionFit": "To adapt or alter something again is to alter its setting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
+   }
   },
   {
    "number": 19,
@@ -365,7 +1319,34 @@
     "text": "You'd find dead here — but not from the walls tumbling down",
     "enumeration": "7"
    },
-   "solution": "JERICHO"
+   "solution": "JERICHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You'd find dead here — but not from the walls tumbling down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You'd find dead here — but not from the walls tumbling down",
+       "at": 0,
+       "note": "think of the biblical city whose walls fell at the sound of trumpets; an Oxford district shares its name, and so does a Morse novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The dead are in a book title: Dexter's 1981 Morse novel names this Oxford district as their place. The walls belong to Joshua's battle in the Bible.",
+     "definitionFit": "'The Dead of Jericho' is a Morse novel set in that part of Oxford, and the biblical city lost its walls to Joshua."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dead"
+    }
+   }
   },
   {
    "number": 20,
@@ -379,7 +1360,39 @@
     "text": "I? Police chief in Spain and Portugal",
     "enumeration": "6"
    },
-   "solution": "IBERIA"
+   "solution": "IBERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spain and Portugal",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "Police chief",
+       "at": 3,
+       "gives": "BERIA",
+       "note": "Lavrenti Beria was the head of Stalin's secret police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is surprised to be taken for a police chief working in Spain and Portugal.",
+     "walkthrough": "In a puzzle about Morse a police chief suggests Oxford; this one ran the Soviet secret police.",
+     "definitionFit": "The two countries together make up most of the peninsula of that name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chief"
+    }
+   }
   },
   {
    "number": 21,
@@ -393,7 +1406,58 @@
     "text": "Sir Don — a wicked fellow Inspector finally imprisoned",
     "enumeration": "7"
    },
-   "solution": "BRADMAN"
+   "solution": "BRADMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sir Don",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoned",
+       "at": 44,
+       "note": "imprisoned means locked up, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wicked fellow",
+       "at": 10,
+       "gives": "BADMAN",
+       "note": "a wicked fellow is a bad man, the two words run together"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 36,
+         "note": "finally points to the last letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Inspector",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villainous knight called Don is put behind bars by the Inspector at last.",
+     "walkthrough": "'Don' suggests a Mafia boss or an Oxford academic; with 'Sir' in front he is a cricketer.",
+     "definitionFit": "Sir Donald, known as Don, was the great Australian cricketer, often called the best batsman ever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Don"
+    }
+   }
   },
   {
    "number": 22,
@@ -420,7 +1484,34 @@
     "text": "Of all the Dead, this took first place",
     "enumeration": "7"
    },
-   "solution": "SERVICE"
+   "solution": "SERVICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of all the Dead, this took first place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Of all the Dead, this took first place",
+       "at": 0,
+       "note": "the opening four words finish the title of a Morse novel, and the word wanted stands first in that title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Took first place' suggests a prize among corpses, but it is about word order in the name of Dexter's 1979 novel.",
+     "definitionFit": "'Service of All the Dead' is a Morse novel, and this word comes first in its title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 24,
@@ -434,7 +1525,30 @@
     "text": "Morse was never this — unlike Venus de Milo",
     "enumeration": "5"
    },
-   "solution": "ARMED"
+   "solution": "ARMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morse was never this",
+      "at": 0,
+      "meaning": "he carried no weapon, as is usual for British police"
+     },
+     {
+      "text": "unlike Venus de Milo",
+      "at": 23,
+      "meaning": "the ancient Greek statue in the Louvre has lost both its upper limbs, so its opposite would still have them"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Unlike' seems to compare Morse with the statue; read alone, it describes anyone who has what the statue has lost.",
+     "definitionFit": "It means carrying a gun, which Morse did not do, and also having the limbs the famous statue lacks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unlike"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1575,54 @@
     "text": "Drink always cropping up in Morse's sabbaticals",
     "enumeration": "4"
    },
-   "solution": "BASS"
+   "solution": "BASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "cropping up",
+       "at": 13,
+       "note": "cropping up says the letters rise, so in a down entry they are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in says the letters are found inside the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Morse's sabbaticals",
+         "at": 28,
+         "gives": "SSAB",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whenever Morse takes a long break from work, alcohol makes an appearance.",
+     "walkthrough": "The definition is 'Drink' alone: 'always' describes how the letters keep cropping up and is no part of the beer's name.",
+     "definitionFit": "It is a well-known British beer brewed in Burton upon Trent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cropping"
+    }
+   }
   },
   {
    "number": 27,
@@ -475,7 +1636,56 @@
     "text": "Top car (top on ITV!) broken down — not the colour for Morse …",
     "enumeration": "7"
    },
-   "solution": "APRICOT"
+   "solution": "APRICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not the colour for Morse",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken down",
+       "at": 22,
+       "note": "broken down suggests something in pieces, so the letters are taken apart and put together again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Top car",
+       "at": 0
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "top on",
+         "at": 9,
+         "note": "the top of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ITV",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fine car, the star of ITV, has stopped working, and Morse dislikes its paintwork.",
+     "walkthrough": "ITV is the British channel that showed the series. Morse's famous Jaguar was a deep red, so this pale shade would not do.",
+     "definitionFit": "It is a pale orange shade, quite unlike the dark red of the detective's television Jaguar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Top"
+    }
+   }
   },
   {
    "number": 28,
@@ -489,7 +1699,41 @@
     "text": "… one monkeying around rarely in a tram",
     "enumeration": "7"
    },
-   "solution": "TAMARIN"
+   "solution": "TAMARIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one monkeying around",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rarely",
+       "at": 23,
+       "note": "rarely means in an uncommon way, so the letters take an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in a tram",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fools about on public transport, though not often.",
+     "walkthrough": "'Monkeying around' looks like the signal to mix letters, but it belongs to the definition and is meant literally.",
+     "definitionFit": "It is a small South American monkey, so it monkeys around by nature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "monkeying"
+    }
+   }
   },
   {
    "number": 29,
@@ -509,7 +1753,33 @@
      }
     ]
    },
-   "solution": "SIDEORDER"
+   "solution": "SIDEORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chips, for Lewis? The usual with eggs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Chips, for Lewis? The usual with eggs",
+       "at": 0,
+       "note": "think of what a menu calls an extra dish that comes with the main one; chips are what Americans call French fries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Egg and chips is the sergeant's favourite meal. The clue asks not for the food but for the restaurant's term for it.",
+     "definitionFit": "Chips asked for as an extra to go with the eggs are an accompaniment on the menu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "usual"
+    }
+   }
   },
   {
    "number": 30,
@@ -523,7 +1793,41 @@
     "text": "Requirements to be born a Detective Sergeant",
     "enumeration": "5"
    },
-   "solution": "NEEDS"
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Requirements",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to be born",
+       "at": 13,
+       "gives": "NEE",
+       "note": "née is French for born, used before a woman's maiden name"
+      },
+      {
+       "words": "a Detective Sergeant",
+       "at": 24,
+       "gives": "DS",
+       "note": "DS is the police abbreviation for Detective Sergeant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain qualities are demanded of anyone destined from birth for Lewis's job.",
+     "definitionFit": "Things that are required are things one cannot do without."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "born"
+    }
+   }
   }
  ]
 }
