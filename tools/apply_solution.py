@@ -1380,7 +1380,9 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
     only in unchecked cells (SUIT for "Pursuit from which untold arguments spring", which is HUNT). Over a
     sample of 658 puzzles it fires on 5 of 18,424 correct answers. A definition that is the whole clue is
     searched too, as an &lit hides its answer there (SIMP for "One responsible for some foolish moments?", which is
-    SHMO): 6 firings on 87,680 correct answers of 3,000 puzzles. `rejects`, entry id -> the hidden word
+    SHMO): 6 firings on 87,680 correct answers of 3,000 puzzles. One that opens a word and stops inside another counts
+    (SOUSE for "Not a purse from a sow's ear but pickled pork", which is SOWSE): 16 firings more on 69,531 correct answers of
+    2,796 puzzles. `rejects`, entry id -> the hidden word
     (the fill's "notHidden"), lets such an answer stand. `skip`: entry ids whose answer is already known."""
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
@@ -1400,8 +1402,8 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
                 n += len(w)
             for k in range(len(run) - size + 1):
                 word = run[k:k + size]
-                # Starting mid-word and running past a word's end: whole words are not hidden.
-                if (word == answer or k in starts or not any(k < b < k + size for b in starts)
+                # Across a word break, and one end mid-word: whole words are not hidden.
+                if (word == answer or k in starts and k + size in starts | {n} or not any(k < b < k + size for b in starts)
                         or any(c and a != b for a, b, c in zip(word, answer, checked))
                         or word in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}):
                     continue
@@ -1414,6 +1416,50 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
                         f"as a hidden word; if {answer} has full wordplay and {word} does not fit the "
                         f'definition, keep it and add "notHidden": "{word}" to the entry')
     return problems
+
+
+def printed_unchecked(preamble):
+    """The phrases in capitals that a preamble prints after "unchecked letters", as letters: "Unchecked letters occur in A
+    REFUGE, ... UNA. R = reversed" gives AREFUGE...UNA."""
+    phrases = []
+    for m in re.finditer(r"(?i)\bunchecked letters\b", preamble or ""):
+        rest = re.sub(r"\b[A-Z]\s*=\s*\w+", " | ", preamble[m.end():])     # "R = reversed" is the page's key
+        run = ""
+        for word in [*re.findall(r"[A-Za-z]+|\|", re.sub(r"['\u2019]", "", rest)), "|"]:
+            if word.isupper():
+                run += word
+            elif run:
+                phrases.append(run)
+                run = ""
+    return phrases
+
+
+def check_unchecked(puzzle, fill, cells, rejects=None, skip=()):
+    """Answers with an unchecked letter the page does not have, as problems: the preamble prints the unchecked letters as a
+    phrase (printed_unchecked), the grid has just as many unchecked squares, and the fill puts other letters in them (SOUSE,
+    whose U is one too many where the phrase wants a W, which is SOWSE). A phrase of another length is of some lights only,
+    and is not asked. Of the 198 filled Listeners that speak of unchecked letters, 63 print as many as the grid has: 62 agree,
+    and the other is a model's fill (listener-1874). `rejects`, entry id -> the letters missing (the fill's "notPhrase"),
+    lets the fill stand, for a phrase misprinted."""
+    alone = {at: next(iter(held.items())) for at, held in cells.items() if len(held) == 1}
+    got = Counter("".join(ch for _, ch in alone.values()))
+    wants = [Counter(p) for p in printed_unchecked(puzzle.get("preamble")) if len(p) >= 5 and len(p) == sum(got.values())]
+    if full_squares.KEY in puzzle or not wants or got in wants:
+        return []
+    over, missing = got - wants[0], "".join(sorted((wants[0] - got).elements()))
+    if any(as_held(puzzle, w) == missing for w in (rejects or {}).values()):
+        return []
+    suspects = {}
+    for eid, ch in alone.values():
+        if ch in over and eid not in skip:
+            suspects.setdefault(eid, set()).add(ch)
+    if not suspects:
+        return []
+    named = ", ".join(f"{eid} {as_held(puzzle, fill[eid])} ({'/'.join(sorted(chs))})" for eid, chs in sorted(suspects.items()))
+    return [f"the preamble prints the {sum(got.values())} unchecked letters, and the fill's are not those: "
+            f"{''.join(sorted(over.elements()))} too many, {missing} missing. At least one of these holds a wrong letter in a square nothing "
+            f"crosses: {named}. Reparse each with a missing letter there, looking for another spelling the wordplay gives. If every "
+            f'answer has full wordplay and the phrase is misprinted, add "notPhrase": "{missing}" to one of them']
 
 
 #: "A replacing B": the words just after it spell the letter that goes out.
@@ -1918,7 +1964,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notSound" | "notListed" | "notCut": {entry id: words}}, and its "answerIsThis" (this_clue.KEY).
+    "notCharade" | "notSound" | "notListed" | "notCut" | "notPhrase": {entry id: words}}, and its "answerIsThis" (this_clue.KEY).
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it. `unsolved`: the lights the fill leaves
     blank itself (unsolved_lights).
@@ -1956,6 +2002,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     full = full_squares.unchecked(puzzle)   # no crossing agrees there, so none checks a letter
     agreed = {cell: at for cell, at in cells.items() if cell not in full}
     rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
+    rest += check_unchecked(puzzle, fill, cells, kept.get("notPhrase"), {
+        *provenance.printed_answers(puzzle), *({entry_id(e) for e in puzzle["entries"]} - set(asked) if asked is not None else ())})
     rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
     rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
     rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
@@ -2608,6 +2656,7 @@ def main():
     unsounded = {eid: v["notSound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSound")}
     unlisted = {eid: v["notListed"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notListed")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
+    unphrased = {eid: v["notPhrase"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notPhrase")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     unread = clue_reads.filed(puzzle, fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
@@ -2657,7 +2706,7 @@ def main():
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
-              "notSound": unsounded, "notListed": unlisted, "notCut": uncut,
+              "notSound": unsounded, "notListed": unlisted, "notCut": uncut, "notPhrase": unphrased,
               this_clue.KEY: {eid: v[this_clue.KEY] for eid, v in raw.items() if isinstance(v, dict) and v.get(this_clue.KEY)}},
         claims=claims, aside=aside, unsolved=unsolved)
     alterations, unmade = fill_alterations(puzzle, raw, fill, froms, {*aside, *unsolved, *middle})

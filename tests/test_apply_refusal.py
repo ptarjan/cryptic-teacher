@@ -75,6 +75,32 @@ check("a rival hidden in a whole-clue definition is refused",
       "hides SHMO" in "".join(lit("SIMP", "One responsible for some foolish moments")))
 check("the &lit's own hidden answer passes", not lit("SHMO", "One responsible for some foolish moments"))
 check("a rival inside a definition that is not the whole clue does not fire", not lit("SIMP", "foolish moments"))
+# listener-1896 SOWSE, answered SOUSE: hidden from the start of one word into the next, and its W is a letter the page prints.
+sow = {**hw, "preamble": "All are in Chambers's. Unchecked letters occur in WE, FIN! R = reversed; ignore punctuation.", "entries": [
+    {**{k: v for k, v in hw["entries"][0].items() if k != "solution"}, "length": 5, "position": {"x": 0, "y": 0}, "direction": "across",
+     "clue": {"text": "Not a purse from a sow's ear but pickled pork", "enumeration": "5"}}]}
+sow_cells = {(i, 0): {"15-across": ch, **({"b": ch} if i in (1, 3, 4) else {})} for i, ch in enumerate("SOUSE")}
+sow_hides = lambda ans: apply_solution.check_hidden(sow, {"15-across": ans}, {"15-across": "pickled pork"}, sow_cells)
+check("a rival hidden from a word's start into another is refused", "hides SOWSE" in "".join(sow_hides("SOUSE")))
+check("the word so hidden passes", not sow_hides("SOWSE"))
+check("whole words are still not hidden", not apply_solution.check_hidden(
+    {**sow, "entries": [{**sow["entries"][0], "clue": {"text": "Be low pickled pork", "enumeration": "5"}}]},
+    {"15-across": "SOUSE"}, {"15-across": "pickled pork"}, {}))
+check("the printed unchecked letters are read without the page's key",
+      apply_solution.printed_unchecked(sow["preamble"]) == ["WEFIN"])
+loose = lambda ans, phrase, skip=(), **kw: apply_solution.check_unchecked(
+    {**sow, "preamble": f"Unchecked letters occur in {phrase}. R = reversed."}, {"15-across": ans},
+    {(i, 0): {"15-across": ch} for i, ch in enumerate(ans)}, skip=skip, **kw)
+said = "".join(loose("SOUSE", "WE'S SO"))
+check("an unchecked letter the page does not print is refused, its light named",
+      "U too many, W missing" in said and "15-across SOUSE (U)" in said)
+check("the letters it prints pass, in any order", not loose("SOWSE", "WE'S SO"))
+check("a phrase of another length is of some lights only, and not asked", not loose("SOUSE", "WE'S SOON"))
+check("an answer the paper printed is not doubted", not loose("SOUSE", "WE'S SO", skip={"15-across"}))
+check("notPhrase lets the fill stand", not loose("SOUSE", "WE'S SO", rejects={"15-across": "W"}))
+check("a solve's checks ask it", "unchecked letters, and the fill's are not" in "".join(
+    apply_solution.fill_problems({**sow, "preamble": "Unchecked letters occur in WE'S SO."}, {"15-across": "SOUSE"},
+                                 {"15-across": "pickled pork"})[2]))
 # cyclops-72 PRIVATES, answered PRIMATES: the word before the letter swap, differing in an unchecked cell.
 priv = {**hw, "entries": [{**hw["entries"][0], "length": 8, "position": {"x": 0, "y": 0}, "direction": "across",
                            "clue": {"text": "Churchmen against replacing first of medieval organs"}}]}
