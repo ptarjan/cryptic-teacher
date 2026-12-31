@@ -8712,7 +8712,8 @@ def open_puzzle(rows, numbers, clues, preamble, told, loose=(), edges=None):
     story = not clues and bool(loose) and all(line.get("noAnswer") for line in loose[0])
     if loose:
         typed, (lines, why) = lines, clue_lines(loose, preamble, {})
-        if not why and not story and (off := unlike_typed(typed, lines)):
+        # readers who typed no clue in `clues` typed the list once, in their .loose lines, which clue_lines holds alike
+        if not why and not story and clues and (off := unlike_typed(typed, lines)):
             why = f"held: the .loose lines are not the clues as typed: {off[:3]}"
         if why:
             return None, why

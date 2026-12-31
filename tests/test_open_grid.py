@@ -191,6 +191,17 @@ def test_one_number_heads_a_row_and_its_diagonals():
     assert "not one printed number with a clue" in why
 
 
+def test_loose_lines_stand_alone_where_no_reader_typed_a_clue_list():
+    lines = [{"label": str(n), "clue": {"text": text, "enumeration": "4"}} for n, text in enumerate(("One", "Two"), 1)]
+    rows, told, says = [".r.r", "+.br", "..r."], ("fill the shapes", ""), "Answers fill the shapes."
+    body, why = typed.open_puzzle(rows, {}, {}, says, told, [lines, lines])
+    assert why is None and [i["clue"]["text"] for i in body["offGrid"]] == ["One", "Two"]
+    other = {"1": ("One", "4"), "2": ("Too", "4")}
+    assert "are not the clues as typed" in typed.open_puzzle(rows, {}, other, says, told, [lines, lines])[1]
+    assert "differ on the clue lines" in typed.open_puzzle(rows, {}, {}, says, told, [lines, lines[:1]])[1]
+    assert "one alone typed them" in typed.open_puzzle(rows, {}, {}, says, told, [lines])[1]
+
+
 def test_a_list_keeps_numbers_that_the_diagram_does_not_print():
     lines = [{"label": str(n), "clue": {"text": text, "enumeration": "4"}} for n, text in enumerate(("One", "Two"), 1)]
     clues, told = {"1": ("One", "4"), "2": ("Two", "4")}, ("fill the shapes", "")

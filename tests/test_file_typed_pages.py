@@ -3416,6 +3416,27 @@ def test_from_labels_refuses_an_id_whole_and_keeps_the_note():
         assert typed.note_of(out / "opus" / "listener-2.note.txt")["preamble"] == "As printed."
 
 
+def test_a_number_the_page_prints_twice_in_one_square():
+    """A number line written twice counts once where the .squares file beside it puts the number in two places of the square
+    (Listener 3320); without that it is refused, as are two different numbers for one square."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path, squares = Path(tmp, "a.numbers"), Path(tmp, "a.squares")
+        path.write_text("1 0 0\n1 0 0\n10 1 1\n")
+        assert typed.numbers_of(path) is None    # no .squares
+        squares.write_text("0 0 1 top left\n0 0 1 top right\n1 1 10 top left\n")
+        assert typed.numbers_of(path) == {(0, 0): 1, (1, 1): 10}
+        for bad in ("0 0 1 top left\n",                              # prints it once
+                    "0 0 1 top left\n0 0 1 top left\n",             # one place written twice
+                    "0 0 1 top left\n0 1 1 top right\n",            # the second is another square's
+                    "0 0 1 top left\n0 0 1 top right\n0 0 1 bottom left\n"):    # prints it oftener than typed
+            squares.write_text(bad)
+            assert typed.numbers_of(path) is None, bad
+        squares.write_text("0 0 1 top left\n0 0 1 top right\n0 0 2 bottom left\n")
+        for bad in ("1 0 0\n2 0 0\n", "1 0 0\n1 0 0\n2 0 0\n", "2 0 0\n1 0 0\n1 0 0\n"):
+            path.write_text(bad)
+            assert typed.numbers_of(path) is None, bad
+
+
 def test_printed_numbers_grid():
     """A typed grid carrying its printed numbers, its unclued lights unnumbered: the clues are carried to light_cells'
     numbers for the join and back, and the numbering gate takes the lights listed whole in "unclued", nothing else."""

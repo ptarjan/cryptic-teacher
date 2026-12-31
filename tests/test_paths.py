@@ -778,10 +778,11 @@ check("... and not where it does not, nor on a board", "speaks of no bars" in st
 for said in ("Bars (which show 180-degree symmetry) and numbers need not be included in submissions.", "Bars and numbers are not required.",
              "The grid pattern, which has 180-degree symmetry, must be shown but cell numbers are optional.",
              "This must include all bars (which exhibit 180-degree symmetry) but only two clue numbers.",
-             "After completing the grid, most bars must be rearranged within their rows."):
+             "After completing the grid, most bars must be rearranged within their rows.",
+             "Solvers are not required to put in the remaining bars and numbers."):
     check(f"bars are the solver's: {said}", shape_faults(barsToAdd=True, preamble=said) == ([], []))
 for said in ("Numbers need not be included in submissions.", "The bars are printed. Numbers are not required.", "The grid pattern has 180-degree symmetry.",
-             "One letter must be shown in each cell."):
+             "One letter must be shown in each cell.", "Solvers are not required to put in the remaining numbers."):
     check(f"no bars are the solver's: {said}", "speaks of no bars" in str(shape_faults(barsToAdd=True, preamble=said)[0]))
 check("blank cells the solver may show are squares to black out", shape_faults(
     blocksToAdd=True, preamble="Solvers may present blank cells however they see fit.") == ([], []))
