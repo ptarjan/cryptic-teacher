@@ -10,10 +10,12 @@ and exits 1:
   - the scratch-copy check: a test that copies tools/X.py into a scratch tree
     must copy every tools/ module X imports at module level, or X dies there
     with ModuleNotFoundError;
+  - no module name bound to something else and still used as the module;
   - no new exact copy of a big function across tools/*.py (check_exact_clones).
 """
 
 import ast
+import collections
 import os
 import re
 import shutil
@@ -151,7 +153,6 @@ def check_exact_clones():
     function to one owner and import it. The copies that stood when this check began are listed in
     tools/data/clone_baseline.json, which only shrinks: a listed copy that has been merged away (or
     changed) must be taken out of it."""
-    import collections
     import json
     now = collections.Counter(exact_clones())
     held = collections.Counter(json.loads(CLONE_BASELINE.read_text(encoding="utf-8")))
@@ -192,6 +193,54 @@ def check_own_replace(files, held=None):
     return problems
 
 
+def shadowed(tree):
+    """{name: line} of the modules `tree` imports, binds to something else at its top level (the line), and
+    still uses as the module: any `name.x` for a def or class, one below the line for an assignment."""
+    imports, bound, defined = collections.defaultdict(list), {}, set()
+
+    def walk(nodes):
+        for node in nodes:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                bound.setdefault(node.name, node.lineno)
+                defined.add(node.name)
+                continue
+            if isinstance(node, (ast.ExceptHandler, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp,
+                                 ast.GeneratorExp)):
+                continue
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    imports[a.asname or a.name.split(".")[0]].append(node.lineno)
+            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                bound.setdefault(node.id, node.lineno)
+            walk(ast.iter_child_nodes(node))
+
+    walk(tree.body)
+    found = {}
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)):
+            continue
+        name, at = node.value.id, node.lineno
+        if name in imports and name in bound and (name in defined or at > bound[name]
+                                                  and not any(bound[name] < i <= at for i in imports[name])):
+            found[name] = bound[name]
+    return found
+
+
+def check_shadowed(files):
+    """No module a .py imports is bound to something else at its top level and still used as the module."""
+    problems = []
+    for rel, text in files.items():
+        if not rel.endswith(".py"):
+            continue
+        try:
+            found = shadowed(ast.parse(text))
+        except SyntaxError:   # ruff's to say
+            continue
+        problems += [f"{rel}:{line}: `{name}` is a module this file imports, bound here to something else "
+                     "and still used as the module; rename one" for name, line in found.items()]
+    return problems
+
+
 def main():
     fails = []
     py = sorted(p.relative_to(ROOT).as_posix() for d in ("tools", "tests", "sync") if (ROOT / d).is_dir()
@@ -218,6 +267,7 @@ def main():
     for what, check in (("`| grep -q` under pipefail", lambda: check_pipefail_grep({p: files[p] for p in sh})),
                         ("the scratch-copy check", lambda: check_copies(files)),
                         ("a hand-made os.replace", lambda: check_own_replace(files)),
+                        ("a shadowed module name", lambda: check_shadowed(files)),
                         ("exact copies of a function", check_exact_clones)):
         problems = check()
         lap(what)

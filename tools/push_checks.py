@@ -1,43 +1,11 @@
 #!/usr/bin/env python3
-"""The checks tools/push_checked.sh runs on the files its unpushed commits change, before it pushes them.
+"""What a push asks of the commits it sends.
 
-    python3 tools/push_checks.py [BASE]     # BASE default origin/master; exit 1 names what would turn CI red
+    python3 tools/push_checks.py [BASE]     # tools/push_checked.sh; BASE default origin/master; exit 1 names what it refuses
 
-Each is a CI test's own rule, asked of those files alone, at HEAD (the causes that turned master red most often in
-the week to 2026-12-24, tools/ci_reds.py):
-
-  * no commit adds or changes a picture, any other binary, or a long stretch of encoded bytes, but for the few files
-    tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public);
-  * no lint suppression comment in a changed .py (tools/no_noqa.sh, as tests/test_no_noqa.sh asks it);
-  * a changed tests/test_*.py calls the tests it defines (tests/test_tests_are_called.py);
-  * the SOURCE_CLUE_WRONG and SOURCE_ANSWER_WRONG rows of a changed puzzle, and the rows added or edited, hold
-    against the puzzle file and sit in their own shard (tests/_source_rows.py);
-  * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
-    (tools/provenance.py's check);
-  * a changed puzzle names its setter where its series prints one on every puzzle (the SETTER check of
-    tools/puzzle_integrity.py);
-  * a changed puzzle leaves no clues-only copy of itself behind (tools/integrity_audit.py's FILED);
-  * a commit titled "File <id>" leaves that puzzle in the repo (a file never staged is not in the commit, and
-    its clues-only record may have gone with it: book-9015, 31 Dec 2026);
-  * a newly filed or re-dated puzzle is dated between the puzzles numbered next below and above it (the DATE check
-    of tools/puzzle_integrity.py, neighbours only);
-  * a changed puzzle has the shape and key order of tools/data/puzzle.schema.json (tools/puzzle_schema.py's validate);
-  * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
-    text change left behind (change clue text with definitions.set_clue_text); in a push of more than
-    VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text or linked answers changed are asked;
-  * a changed web/app/ breaks no module rule the site build refuses (tools/web_build.js --check);
-  * a changed .py or .sh under tools/, tests/ or sync/:
-      - parses (a .py);
-      - binds no name of a module it imports to something else and then uses it as the module;
-      - has no `| grep -q` under pipefail, and a test that copies tools/ modules into a scratch tree copies what
-        they import (tools/code_checks.py);
-      - imports no POSIX-only module at the top of a module the Windows OCR desktop can reach
-        (tests/test_ocr_remote.py);
-      - holds no OCR text fix outside the central modules (tests/test_ocr_text_central.py);
-  * a push that adds a module of tools/, or changes what one imports, leaves each with a layer and importing only what
-    that may (tests/_layers.py): eight times master went red on it on 30 Dec 2026.
-
-Only what BASE did not already have wrong is refused.
+It refuses one thing: a commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
+but for the few files tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public).
+Every other rule is CI's, after the push.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
     python3 tools/push_checks.py --quick BASE TIP    # --hold, but for puzzles the validator has not answered for in this push
@@ -60,15 +28,12 @@ Prints the commit to push, then a line per thing held or named. The validator is
 puzzle hangs on that puzzle alone: each is kept for the push's next ask, and a slow ask says what took the time
 (tools/push_record.py).
 """
-import ast
 import collections
 import functools
 import json
-import os
 import re
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import drop_credit
@@ -84,17 +49,9 @@ HEAD = "HEAD"
 REPO = ROOT
 #: A row that says wrong: what, the row as judged, the row BASE has (either None when absent), and its shard.
 Fault = collections.namedtuple("Fault", "problems row was shard")
-#: Python's POSIX-only modules: the OCR desktop is Windows.
-POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
 #: A push of more annotated puzzles than this has only those whose clue text it changed validated: each takes 0.3 to
 #: 1 s, so 400 would hold a push for minutes.
 VALIDATE_ALL_UP_TO = 40
-#: An import statement read off its line: (indent, the `from` module, the `import` list). Scanning the text
-#: is 30 times as fast as parsing the desktop's 230 modules, and finds the same reach.
-IMPORT = re.compile(r"^([ \t]*)(?:from[ \t]+(\w+)[\w.]*[ \t]+import\b|import[ \t]+([\w.]+(?:[ \t]+as[ \t]+\w+)?"
-                    r"(?:[ \t]*,[ \t]*[\w.]+(?:[ \t]+as[ \t]+\w+)?)*))", re.MULTILINE)
-
-
 #: What a commit named by its full id holds, which never changes: {(repo, commit): {path: bytes, None for no file}} and
 #: {(repo, commit, series): the names of its puzzle files}. The checks ask for the same few files again and again, and on
 #: a loaded machine each git took 1 to 6 s, most of a --hold's time (12-29).
@@ -127,134 +84,6 @@ def series_files(rev, series):
     return names
 
 
-def noqa_problems(py):
-    done = subprocess.run(["bash", "tools/no_noqa.sh", HEAD, *py], cwd=ROOT, check=False, capture_output=True, text=True)
-    return [] if done.returncode == 0 else [done.stdout.strip() or done.stderr.strip()]
-
-
-def module_faults(rev):
-    """What the site build would refuse of web/app/ at `rev`."""
-    with tempfile.TemporaryDirectory() as root:
-        for path, text in blobs(rev, git("ls-tree", "-r", "--name-only", rev, "--", "web/app", text=True).split()).items():
-            file = Path(root, path)
-            file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_bytes(text)
-        done = subprocess.run(["node", str(ROOT / "tools/web_build.js"), "--check", root], check=False,
-                              capture_output=True, text=True)
-    if done.returncode:   # a module missing, or one that does not parse
-        return [next((x for x in done.stderr.splitlines() if "Error" in x), "tools/web_build.js --check failed")]
-    return done.stdout.split("\n")[:-1] if done.stdout.strip() else []
-
-
-def module_problems(base):
-    if not (now := module_faults(HEAD)):
-        return []
-    return [f"{fault} (the site build refuses it)" for fault in new_only(now, module_faults(base))]
-
-
-def uncalled_problems(tests):
-    import test_tests_are_called
-    out = []
-    for path, source in blobs(HEAD, tests).items():
-        if dead := test_tests_are_called.uncalled(source.decode("utf-8")):
-            out.append(f"{path}: nothing calls {', '.join(dead)}; end it with "
-                       '`if __name__ == "__main__": _calls.run(globals())` (tests/_calls.py)')
-    return out
-
-
-def texts(rev, paths):
-    return {p: b.decode("utf-8", "replace") for p, b in blobs(rev, paths).items()}
-
-
-def scripts(rev):
-    """{path: text} of the modules of tools/ and the shell scripts of tools/ and tests/ at `rev`."""
-    names = git("ls-tree", "-r", "--name-only", rev, "tools/", "tests/", text=True).splitlines()
-    return texts(rev, [n for n in names if n.endswith(".sh") or re.fullmatch(r"tools/[^/]+\.py", n)])
-
-
-def parsed_imports(source):
-    """The modules `source` imports anywhere in it."""
-    names = set()
-    for node in ast.walk(ast.parse(source)):
-        if isinstance(node, ast.Import):
-            names |= {a.name.split(".")[0] for a in node.names}
-        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
-            names.add(node.module.split(".")[0])
-    return names
-
-
-def line_imports(source, top=False):
-    """The same, read off the lines; with `top`, only the unindented ones."""
-    names = set()
-    for indent, module, listed in IMPORT.findall(source):
-        if not (top and indent):
-            names |= {module} if module else {part.split()[0].split(".")[0] for part in listed.split(",")}
-    return names
-
-
-def desktop_calls(source):
-    """The "module.function" entries of the CALLS table in ocr_remote.py's `source`."""
-    for node in ast.parse(source).body:
-        if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "CALLS" for t in node.targets):
-            return [v.value for v in node.value.values if isinstance(v, ast.Constant)]
-    return []
-
-
-def desktop_reach(read, calls, imports=parsed_imports):
-    """The tools/ modules the OCR desktop's serve path can import: each import statement, in a function or
-    not, followed from ocr_remote and the modules `calls` names. `read(module)` is the module's source, or
-    None when tools/ has no such module."""
-    reach, todo = set(), ["ocr_remote", *(c.split(".")[0] for c in calls)]
-    while todo:
-        module = todo.pop()
-        if module in reach or (source := read(module)) is None:
-            continue
-        reach.add(module)
-        todo += imports(source)
-    return reach
-
-
-def desktop_posix(files):
-    reach = desktop_reach(lambda m: files.get(f"tools/{m}.py"), desktop_calls(files["tools/ocr_remote.py"]),
-                          line_imports)
-    return [f"tools/{m}.py: imports {name} at the top, and the OCR desktop (Windows) can import this module: "
-            "import it where it is used"
-            for m in sorted(reach) for name in sorted(line_imports(files[f"tools/{m}.py"], top=True) & POSIX_ONLY)]
-
-
-def shadowed(tree):
-    """{name: line} of the modules `tree` imports, binds to something else at its top level (the line), and
-    still uses as the module: any `name.x` for a def or class, one below the line for an assignment."""
-    imports, bound, defined = collections.defaultdict(list), {}, set()
-
-    def walk(nodes):
-        for node in nodes:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                bound.setdefault(node.name, node.lineno)
-                defined.add(node.name)
-                continue
-            if isinstance(node, (ast.ExceptHandler, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp,
-                                 ast.GeneratorExp)):
-                continue
-            if isinstance(node, ast.Import):
-                for a in node.names:
-                    imports[a.asname or a.name.split(".")[0]].append(node.lineno)
-            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
-                bound.setdefault(node.id, node.lineno)
-            walk(ast.iter_child_nodes(node))
-
-    walk(tree.body)
-    found = {}
-    for node in ast.walk(tree):
-        if not (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)):
-            continue
-        name, at = node.value.id, node.lineno
-        if name in imports and name in bound and (name in defined or at > bound[name]
-                                                  and not any(bound[name] < i <= at for i in imports[name])):
-            found[name] = bound[name]
-    return found
-
-
 def new_only(now, was):
     """Those of the messages `now` that `was` has none like, line numbers aside."""
     def bare(message):
@@ -268,63 +97,6 @@ def new_only(now, was):
         else:
             out.append(message)
     return out
-
-
-def script_problems(base, changed):
-    """What the changed scripts have wrong at HEAD that BASE had not, one line each."""
-    import code_checks
-    import test_ocr_text_central as central
-
-    paths = [p for p in changed if p.endswith((".py", ".sh")) and p.startswith(("tools/", "tests/", "sync/"))]
-    now, was = texts(HEAD, paths), texts(base, paths)
-    problems = []
-    trees = {}
-    for path, source in now.items():
-        if not path.endswith(".py"):
-            continue
-        try:
-            trees[path] = ast.parse(source)
-        except SyntaxError as err:
-            problems.append(f"{path}:{err.lineno}: syntax error: {err.msg}")
-    def before(path):
-        try:
-            return ast.parse(was.get(path, ""))
-        except SyntaxError:
-            return ast.parse("")
-
-    for path, tree in trees.items():
-        if found := shadowed(tree):
-            had = shadowed(before(path))
-            problems += [f"{path}:{line}: `{name}` is a module this file imports, bound here to something else "
-                         "and still used as the module; rename one"
-                         for name, line in found.items() if name not in had]
-        if path.startswith("tools/") and path.count("/") == 1:
-            name = path.split("/")[1]
-            if found := central.unlisted(name, now[path])[0]:
-                found = new_only(found, central.unlisted(name, was[path])[0] if before(path).body else [])
-            problems += [f"{hit} -- an OCR text fix belongs in tools/clue_text.py; a key or typography is listed "
-                         "in ALLOWED of tests/test_ocr_text_central.py" for hit in found]
-
-    def shell(files):
-        return code_checks.check_pipefail_grep({p: t for p, t in files.items() if p.endswith(".sh")})
-
-    problems += new_only(shell(now), shell(was))
-
-    # The two that read other files than the changed ones: only when the change can have moved their answer.
-    moved = any(set(IMPORT.findall(now[p])) != set(IMPORT.findall(was.get(p, "")))
-                for p in trees if p.startswith("tools/") and p.count("/") == 1)
-    whole = []
-    if moved or any(code_checks.SHELL_TEST.fullmatch(p) for p in now):
-        whole.append(code_checks.check_copies)
-    if moved or "tools/ocr_remote.py" in trees:
-        whole.append(desktop_posix)
-    if whole:
-        head = scripts(HEAD)
-        found = [(check, check(head)) for check in whole]
-        if any(lines for _, lines in found):
-            old = scripts(base)
-            problems += [line for check, lines in found if lines for line in new_only(lines, check(old))]
-    return problems
 
 
 def puzzle_paths(rev, ids, near=()):
@@ -381,12 +153,6 @@ def ledger_faults(base, first, changed, head):
                           for k, problems in now.items() if (found := problems - had.get(k, set()))}
 
 
-def ledger_problems(base, first, changed):
-    """The rows' new faults at HEAD, one line each."""
-    misfiled, faults = ledger_faults(base, first, changed, HEAD)
-    return sorted(misfiled | {f"{table} {p}" for (table, _), f in faults.items() for p in f.problems})
-
-
 def puzzle_problems(base, changed, check, head=None):
     """What `check(puzzle)` finds wrong in the changed puzzles at `head` (HEAD) that it did not at `base`, a line each."""
     def findings(source):
@@ -400,26 +166,6 @@ def puzzle_problems(base, changed, check, head=None):
     old = blobs(base, paths.values())
     return [f"{path}: {finding}" for path, found in sorted(now.items())
             for finding in new_only(found, findings(old.get(paths.get(Path(path).stem))))]
-
-
-def provenance_problems(base, changed):
-    """What the changed puzzles' provenance says wrong at HEAD that it did not at `base`, one line each."""
-    import provenance
-
-    return puzzle_problems(base, changed, provenance.check)
-
-
-def setter_problems(base, changed):
-    """The changed puzzles whose byline is missing or no name at HEAD and was not so at `base`, one line each: CI's
-    SETTER check (puzzle_integrity.py). --hold does not ask it: a puzzle is never held out for its byline."""
-    import puzzle_integrity
-
-    def check(puzzle):
-        flags = []
-        puzzle_integrity.check_setter(puzzle, flags)
-        return [f"{kind} {text}" for kind, _, text in flags]
-
-    return puzzle_problems(base, changed, check)
 
 
 def date_problems(base, changed, head=None):
@@ -486,19 +232,6 @@ def twin_problems(base, changed, head=None):
             for p, t in sorted(twins.items())
             if t in now and Path(p).stem not in integrity_audit.KEPT_TWINS
             and not (t in had and Path(p).stem in paths)]
-
-
-#: How the title of a commit that files a puzzle opens; "File listener-1's kept answers" is not one.
-FILES_ONE = re.compile(r"File ([a-z][a-z0-9-]*-\d+)(?![\w'’-])")
-
-
-def unfiled_problems(base):
-    """The unpushed commits titled "File <id>" whose puzzle is not at HEAD."""
-    titles = git("log", "--no-merges", "--format=%s", f"{base}..{HEAD}", text=True).splitlines()
-    ids = sorted({m[1] for t in titles if (m := FILES_ONE.match(t))})
-    held = puzzle_paths(HEAD, ids) if ids else {}
-    return [f"{pid}: a commit is titled \"File {pid}\" and holds no such puzzle: `git add` its file and amend"
-            for pid in ids if pid not in held]
 
 
 def schema_problems(base, changed, head=None):
@@ -681,12 +414,6 @@ def printed_kept(base, tip, changed):
     return commit_files(tip, {path: json_merge.puzzle_text(source_rows.put_back(old, new, lights)).encode("utf-8")
                               for path, (old, new, lights) in back.items()},
                         f"Revert {len(back)} puzzle(s)' corrected clues to the printed text")
-
-
-def set_back_problems(base, changed):
-    """The set_back() lights of HEAD, one line each."""
-    return [f"{path}: {', '.join(lights)}: set back to the reading its source_clue_wrong row corrects; keep the printed text, or drop the row"
-            for path, (_, _, lights) in sorted(set_back(base, HEAD, changed).items())]
 
 
 def as_base_has(base, changed, pids):
@@ -889,29 +616,6 @@ def arrived(base, tip, asked):
             *(f"{table} {p}" for (table, _), f in sorted(faults.items()) for p in f.problems)]
 
 
-def layer_problems(base, changed):
-    """The modules this push leaves with no layer, or importing against the layers' direction."""
-    import _layers
-
-    def table_and_imports(rev, paths):
-        return {p: t if p == _layers.TABLE else sorted(set(IMPORT.findall(t))) for p, t in texts(rev, paths).items()}
-
-    asked = [p for p in changed if p == _layers.TABLE or re.fullmatch(r"tools/[^/]+\.py", p)]
-    if table_and_imports(HEAD, asked) == table_and_imports(base, asked):
-        return []
-
-    def faults(rev):
-        read = texts(rev, [_layers.TABLE, *git("ls-tree", "--name-only", rev, "tools/", text=True).splitlines()])
-        if _layers.TABLE not in read:
-            return []
-        try:
-            return _layers.problems(json.loads(read[_layers.TABLE]), {Path(p).stem: t for p, t in read.items() if p.endswith(".py")})
-        except SyntaxError:   # script_problems names it
-            return []
-
-    return new_only(found, faults(base)) if (found := faults(HEAD)) else []
-
-
 def main(argv):
     global REPO
     sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
@@ -934,29 +638,7 @@ def main(argv):
         print("\n".join([push, *(f"held: {line}" for line in held), *(f"on master: {line}" for line in wrong)]))
         return 0
     base = argv[0] if argv else "origin/master"
-    commits = git("rev-list", f"{base}..{HEAD}", text=True).split()
-    if not commits:
-        return 0
-    log = git("log", "--no-merges", "--no-renames", "--name-only", "--format=", f"{base}..{HEAD}", text=True)
-    changed = sorted(set(log.split("\n")) - {""})
-    py = sorted(blobs(HEAD, [p for p in changed if p.endswith(".py")]))
-    tests = [p for p in py if p.startswith("tests/test_") and p.count("/") == 1]
     bad = picture_guard.pushed(base, HEAD, REPO)
-    bad += noqa_problems(py) if py else []
-    bad += uncalled_problems(tests) if tests else []
-    bad += unfiled_problems(base)
-    bad += module_problems(base) if any(p.startswith("web/app/") for p in changed) else []
-    if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
-        bad += ledger_problems(base, f"{commits[-1]}^", changed)
-        bad += set_back_problems(base, changed)
-        bad += provenance_problems(base, changed)
-        bad += setter_problems(base, changed)
-        bad += twin_problems(base, changed)
-        bad += date_problems(base, changed)
-        bad += schema_problems(base, changed)
-        bad += annotation_problems(base, changed)
-    bad += script_problems(base, changed)
-    bad += layer_problems(base, changed)
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0

@@ -309,9 +309,22 @@ def block2():
     import importlib.abc, sys
     from pathlib import Path
     import ocr_remote
-    from push_checks import POSIX_ONLY, desktop_reach
-    reach = desktop_reach(lambda m: Path(f"{m}.py").read_text() if Path(f"{m}.py").exists() else None,
-                          [f for f in ocr_remote.CALLS.values() if isinstance(f, str)])
+    import ast
+    #: Python's POSIX-only modules: the OCR desktop is Windows.
+    POSIX_ONLY = {"fcntl", "termios", "pwd", "grp", "resource"}
+    # The tools/ modules the desktop's serve path can import: each import statement, in a function or not,
+    # followed from ocr_remote and the modules CALLS names.
+    reach, todo = set(), ["ocr_remote", *(f.split(".")[0] for f in ocr_remote.CALLS.values() if isinstance(f, str))]
+    while todo:
+        module = todo.pop()
+        if module in reach or not Path(f"{module}.py").exists():
+            continue
+        reach.add(module)
+        for node in ast.walk(ast.parse(Path(f"{module}.py").read_text())):
+            if isinstance(node, ast.Import):
+                todo += [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+                todo.append(node.module.split(".")[0])
     class NoPosix(importlib.abc.MetaPathFinder):
         def find_spec(self, name, path, target=None):
             if name in POSIX_ONLY:

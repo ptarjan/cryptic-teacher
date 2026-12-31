@@ -9,9 +9,10 @@
 #
 # -m commits only the staged changes (nothing is staged for you). With nothing staged
 # and nothing unpushed it says so and fails.
-# First tools/push_checks.py reads the files the unpushed commits change (once, not again per try); what it
-# refuses is not pushed. Then, one tree of this clone at a time (a lock), a try fetches master, replays the
-# commits onto it and pushes them, up to PUSH_TRIES (default 3) times: a try is lost only to a pusher elsewhere
+# First tools/push_checks.py asks one thing of the unpushed commits (once, not again per try): no banned picture or
+# binary (tools/picture_guard.py). Everything else is checked by CI after the push. Then, one tree of this clone at a
+# time (a lock), a try fetches master, replays the commits onto it and pushes them, up to PUSH_TRIES (default 3) times:
+# a try is lost only to a pusher elsewhere
 # (a scheduled workflow) that lands between its fetch and its push. A conflict is reported, and any failure
 # leaves the commits and the tree as they were.
 #
@@ -86,7 +87,7 @@ if [ "$have_msg" = 1 ]; then
     added=()
     mapfile -t added < <(git diff --cached --name-only --diff-filter=A -- puzzles | grep '\.json$')
     if [ "${#added[@]}" -gt 0 ] && [ -f "$here/drop_clues_only_twin.py" ]; then
-      python3 "$here/drop_clues_only_twin.py" "${added[@]}" >&2   # a kept copy is refused by push_checks
+      python3 "$here/drop_clues_only_twin.py" "${added[@]}" >&2   # a kept copy turns CI red
     fi
     git commit -q -m "$msg" >&2 || fail 1 "git commit failed"
   fi

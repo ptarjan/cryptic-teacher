@@ -2,7 +2,11 @@
 """Say, after the push, that a commit put files back to an older version.
 
     tools/clobber_guard.py [--fetch <url>] <before> [<after>]     # the commits of <before>..<after>
-    exit 0 none did; 4 one did; 5 cannot see far enough back to say
+    exit 0 none did; 4 one did, or a commit filed no puzzle; 5 cannot see far enough back to say
+
+It also asks of each commit of the range titled "File <id>" that it, or
+<after>, holds that puzzle: a file never staged is not in the commit, and its
+clues-only record may have gone with it (book-9015).
 
 A commit whose parent is current but whose files are an older checkout's
 reverts everything pushed since, and its diff looks like any other. It
@@ -34,6 +38,7 @@ blobless shallow clone of its own, deepened once if need be.
 """
 import collections
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -49,6 +54,10 @@ PUZZLES_RED = 2
 MEANT = ("Revert", "Reapply", "Restore")
 PUZZLE_DIRS = ("puzzles/", "clues_only/")
 ZERO = "0" * 40            # git's blob id for "no file"
+
+
+#: How the title of a commit that files a puzzle opens; "File listener-1's kept answers" is not one.
+FILES_ONE = re.compile(r"File ([a-z][a-z0-9-]*-\d+)(?![\w'’-])")
 
 
 class Blind(Exception):
@@ -227,6 +236,20 @@ def report(commits, i, hits):
     return "\n".join(lines)
 
 
+def unfiled(repo, commits, after):
+    """[(commit, puzzle id)] of those of `commits` titled "File <id>" where neither it nor `after` holds the puzzle."""
+    found = []
+    for sha, parents, subject, _ in commits:
+        if len(parents) > 1 or not (filed := FILES_ONE.match(subject)):
+            continue
+        pid = filed[1]
+        folder = "puzzles/" + pid.rsplit("-", 1)[0]
+        if not any(name.rsplit("/", 1)[-1] == pid + ".json" for rev in (sha, after)
+                   for name in git(repo, "ls-tree", "-r", "--name-only", rev, "--", folder).splitlines()):
+            found.append((sha, pid))
+    return found
+
+
 def main(argv):
     args = argv[1:]
     url = None
@@ -244,7 +267,10 @@ def main(argv):
         print(report(commits, i, hits))
     if not found:
         print(f"clobber_guard: {pushed} commit(s) of {before[:11]}..{after[:11]}, none puts files back")
-    return RED if found else 0
+    empty = unfiled(repo, commits[:pushed], after)
+    for sha, pid in empty:
+        print(f'::error::clobber_guard: {sha[:11]} is titled "File {pid}" and holds no such puzzle: add its file')
+    return RED if found or empty else 0
 
 
 if __name__ == "__main__":

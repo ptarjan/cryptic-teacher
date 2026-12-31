@@ -153,7 +153,7 @@ def is_reader(stem, src):
 
 def unlisted(name, src):
     """(the hits of tools/<name>, whose text is `src`, that ALLOWED does not list; the ALLOWED keys its
-    other hits use). tools/push_checks.py asks this of a push's changed files."""
+    other hits use)."""
     bad, used = [], set()
     if name.startswith("test_") or name in CENTRAL or not is_reader(name.removesuffix(".py"), src):
         return bad, used

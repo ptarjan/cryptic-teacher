@@ -1,10 +1,9 @@
-"""tools/push_checks.py refuses, before a push, what the changed scripts would turn CI red with.
+"""tools/push_checks.py: a push refuses only a picture; --hold mends and holds what would turn CI red.
 
     python3 tests/test_push_checks.py
 """
 import _calls
 import _path  # puts tools/ on sys.path
-import ast
 import json
 import subprocess
 import sys
@@ -12,46 +11,6 @@ import sys
 import clobber_guard
 import push_checks
 import push_record
-
-OCR_REMOTE = 'CALLS = {"here": print, "read": "reader.read"}\n'
-READER = "def read():\n    import helper\n"
-LOCK = "def lock():\n    import fcntl\n"
-BASE = {
-    "tools/ocr_remote.py": OCR_REMOTE,
-    "tools/reader.py": READER,
-    "tools/helper.py": LOCK,
-    "tools/quotes.py": "def straight(t):\n    return t\n",
-    "tools/entry.py": "import quotes\n",
-    "tools/job.sh": "set -o pipefail\nps | grep x >/dev/null\n",
-    "tests/test_copy.sh": 'cp tools/entry.py tools/quotes.py "$tmp/tools/"\n',
-}
-
-
-def shadows(source):
-    return push_checks.shadowed(ast.parse(source))
-
-
-def test_a_module_name_bound_to_something_else():
-    assert shadows("import quotes\ndef quotes(a):\n    pass\ndef f(t):\n    return quotes.straight(t)\n") == {"quotes": 2}
-    assert shadows("import index\nindex = load()\nindex.Index()\n") == {"index": 2}
-    assert shadows("import index\nx = index.load()\nindex = 1\nprint(index)\n") == {}
-    assert shadows("index = 1\nimport index\nindex.load()\n") == {}
-    assert shadows("try:\n    import yaml\nexcept ImportError:\n    yaml = None\nyaml.load()\n") == {}
-    assert shadows("import index\ndef f():\n    index = []\n    index.append(1)\nindex.load()\n") == {}
-
-
-def test_a_posix_import_the_desktop_can_reach():
-    assert push_checks.desktop_posix(BASE) == []
-    top = BASE | {"tools/helper.py": "import os, fcntl\n"}
-    assert [p.split(" at the top")[0] for p in push_checks.desktop_posix(top)] == ["tools/helper.py: imports fcntl"]
-    assert push_checks.desktop_posix(BASE | {"tools/unreached.py": "import fcntl\n"}) == []
-    assert push_checks.desktop_reach(BASE.get, []) == set(), "read() is by module name"
-
-
-def test_the_desktop_call_table_is_read():
-    assert push_checks.desktop_calls(OCR_REMOTE) == ["reader.read"]
-    real = (push_checks.ROOT / "tools" / "ocr_remote.py").read_text(encoding="utf-8")
-    assert "gale_listener.read_there" in push_checks.desktop_calls(real)
 
 
 def test_new_only_ignores_line_numbers():
@@ -66,87 +25,6 @@ def push(repo, files):
     git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
     subprocess.run([*git, "add", "-A"], check=True)
     subprocess.run([*git, "commit", "-qm", "x"], check=True)
-
-
-def problems(repo, monkeypatch, base, head):
-    subprocess.run(["git", "init", "-q", str(repo)], check=True)
-    push(repo, base)
-    push(repo, head)
-    monkeypatch.setattr(push_checks, "REPO", repo)
-    return push_checks.script_problems("HEAD^", sorted(head))
-
-
-def test_each_mistake_a_push_adds_is_named(tmp_path, monkeypatch):
-    found = problems(tmp_path, monkeypatch, BASE, {
-        "tools/helper.py": "import fcntl\n",
-        "tools/entry.py": "import quotes\nimport helper\n",
-        "tools/job.sh": "set -o pipefail\nps | grep -q x\n",
-        "tools/file_it.py": 'def words(t):\n    return t.replace("\u2019", "\'")\n',
-        "tools/shadow.py": "import quotes\n\n\ndef quotes():\n    return quotes.straight\n",
-        "tools/broken.py": "def (:\n",
-    })
-    expected = ["tools/broken.py:1: syntax error", "tools/file_it.py:2 in words()",
-                "tools/helper.py: imports fcntl", "tools/job.sh:2: `| grep -q`",
-                "tools/shadow.py:4: `quotes` is a module",
-                "tests/test_copy.sh copies tools/entry.py into a scratch tree without tools/helper.py"]
-    assert len(found) == len(expected), found
-    assert all(any(line.startswith(start) for line in found) for start in expected), found
-
-
-def test_what_the_base_already_had_is_not_refused(tmp_path, monkeypatch):
-    bad = BASE | {"tools/helper.py": "import fcntl\n", "tools/entry.py": "import quotes\nimport helper\n",
-                  "tools/job.sh": "set -o pipefail\nps | grep -q x\n"}
-    assert problems(tmp_path, monkeypatch, bad, {"tools/helper.py": "import fcntl\nimport os\n",
-                                                 "tools/job.sh": "# moved down a line\n" + bad["tools/job.sh"]}) == []
-
-
-def test_a_module_with_no_layer_or_one_that_imports_upward(tmp_path, monkeypatch):
-    table = json.dumps({"layers": {"low": {"may_import": [], "modules": ["a"]}, "high": {"may_import": ["low"], "modules": ["b"]}},
-                        "exceptions": []})
-    base = {"tools/data/layers.json": table, "tools/a.py": "", "tools/b.py": "import a\n"}
-    for k, (files, want) in enumerate((({"tools/a.py": "def f():\n    import b\n"}, "tools/a.py (low) imports b (high)"),
-                                       ({"tools/c.py": ""}, "tools/c.py has no layer"), ({"tools/b.py": "import a\nx = 1\n"}, None))):
-        repo = tmp_path / str(k)
-        subprocess.run(["git", "init", "-q", str(repo)], check=True)
-        push(repo, base)
-        push(repo, files)
-        monkeypatch.setattr(push_checks, "REPO", repo)
-        found = push_checks.layer_problems("HEAD^", sorted(files))
-        assert (len(found) == 1 and found[0].startswith(want)) if want else found == [], (files, found)
-
-
-def test_a_web_app_the_site_build_would_refuse(tmp_path, monkeypatch):
-    real = sorted((push_checks.ROOT / "web/app").glob("*.js"))
-    app = {f"web/app/{f.name}": f.read_text(encoding="utf-8") for f in real}
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    monkeypatch.setattr(push_checks, "REPO", tmp_path)
-    push(tmp_path, app)
-    spare = app["web/app/newcomer.js"] + "  export const SPARE = 1;\n"
-    push(tmp_path, {"web/app/newcomer.js": spare})
-    found = push_checks.module_problems("HEAD^")
-    assert len(found) == 1 and "exports SPARE, which nothing imports" in found[0], found
-    push(tmp_path, {"web/app/newcomer.js": spare + "// more\n"})
-    assert push_checks.module_problems("HEAD^") == [], "the base already had it"
-    push(tmp_path, {"web/app/newcomer.js": "export const = ;\n"})
-    assert push_checks.module_problems("HEAD^"), "a module that does not parse"
-
-
-def test_a_puzzle_marked_unsolved_that_holds_an_answer(tmp_path, monkeypatch):
-    path = "puzzles/telegraph/1950/telegraph-7688.json"
-
-    def puzzle(origin):
-        return json.dumps({"id": "telegraph-7688", "number": 7688, "source": {}, "solutions": {"origin": origin},
-                           "entries": [{"number": 1, "direction": "across", "solution": "WORD"}]})
-
-    def refused(repo, origin):
-        subprocess.run(["git", "init", "-q", str(repo)], check=True)
-        push(repo, {"README": "x"})
-        push(repo, {path: puzzle(origin)})
-        monkeypatch.setattr(push_checks, "REPO", repo)
-        return [p for p in push_checks.provenance_problems("HEAD^", [path]) if "solutions.origin" in p]
-
-    assert len(refused(tmp_path / "unsolved", "unsolved")) == 1
-    assert refused(tmp_path / "published", "published") == []
 
 
 CLUE = "Pet act out"
@@ -256,15 +134,13 @@ def test_a_clue_set_back_to_the_reading_its_row_corrects_goes_out_as_printed(tmp
         monkeypatch.setattr(push_checks, "REPO", repo)
         base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
         out = push_checks.printed_kept(base, tip, sorted(after))
-        return (json.loads(push_checks.blobs(out, [path])[path])["entries"][0]["clue"]["text"],
-                push_checks.set_back_problems(base, sorted(after)))
+        return json.loads(push_checks.blobs(out, [path])[path])["entries"][0]["clue"]["text"]
 
     for name, printed in (("words", "See 13D."), ("marks", "See 13.")):
-        text, said = pushed(name, {path: pointer(printed), shard: rows(printed)}, {path: pointer("See 13")})
-        assert text == printed and len(said) == 1 and "14-down" in said[0], (text, said)
+        assert pushed(name, {path: pointer(printed), shard: rows(printed)}, {path: pointer("See 13")}) == printed
     start = {path: pointer("See 13D."), shard: rows("See 13D.")}
-    assert pushed("dropped", start, {path: pointer("See 13"), shard: "{}"}) == ("See 13", [])
-    assert pushed("another", start, {path: pointer("See 15")}) == ("See 15", [])
+    assert pushed("dropped", start, {path: pointer("See 13"), shard: "{}"}) == "See 13"
+    assert pushed("another", start, {path: pointer("See 15")}) == "See 15"
 
 
 def test_a_hold_says_it_is_a_meant_roll_back(tmp_path, monkeypatch):
@@ -351,19 +227,6 @@ def test_only_a_new_or_moved_date_is_held_to_its_neighbours(tmp_path, monkeypatc
     assert push_checks.date_problems("HEAD^", [filed(17724), filed(17727)]) == []
 
 
-def test_a_new_puzzle_without_the_byline_its_series_prints(tmp_path, monkeypatch):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    path = "puzzles/ftcryptic/2020/ftcryptic-16570.json"
-    puzzle = {"id": "ftcryptic-16570", "number": 16570, "source": {"acquiredBy": "tools/ft_puzzles.py"}, "entries": []}
-    push(tmp_path, {"x": ""})
-    push(tmp_path, {path: json.dumps(puzzle)})
-    monkeypatch.setattr(push_checks, "REPO", tmp_path)
-    assert push_checks.setter_problems("HEAD^", [path]) == [
-        f"{path}: SETTER no setter, but ftcryptic prints a byline on every puzzle"]
-    push(tmp_path, {path: json.dumps(puzzle | {"setter": "Dogberry"})})
-    assert push_checks.setter_problems("HEAD^", [path]) == []
-
-
 def test_a_picture_in_any_commit(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     for name, value in (("user.name", "t"), ("user.email", "t@t")):   # without_pictures commits
@@ -388,23 +251,6 @@ def test_a_picture_in_any_commit(tmp_path, monkeypatch):
     assert push_checks.without_pictures(tip, tip) == (tip, [])
 
 
-def test_a_commit_that_says_it_files_a_puzzle_holds_it(tmp_path, monkeypatch):
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    push(tmp_path, {"clues_only/book/book-1.json": "{}"})
-    monkeypatch.setattr(push_checks, "REPO", tmp_path)
-
-    def titled(title, files):
-        push(tmp_path, files)
-        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
-                        "--amend", "-m", title], check=True)
-        return push_checks.unfiled_problems("HEAD^")
-
-    assert "book-1" in titled("File book-1, with linked lights", {"tools/x.py": ""})[0]
-    assert titled("File book-1's kept answers", {"z": ""}) == []
-    assert titled("File book-1", {"puzzles/book/2005/book-1.json": "{}"}) == []
-    assert titled("File 3 crosswords from typed pages", {"y": ""}) == []
-
-
 def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"
@@ -417,6 +263,16 @@ def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     assert push_checks.twin_problems(base, [filed], tip), "a burn's push asks of the commit it is about to push"
     push(tmp_path, {filed: "{ }"})
     assert push_checks.twin_problems("HEAD^", [filed]) == [], "BASE already held both"
+
+
+def test_a_push_refuses_a_picture_and_nothing_else(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    push(tmp_path, {"x": ""})
+    push(tmp_path, {"tests/test_new.py": "def test_never_called():  # no" + "qa\n    pass\n", "puzzles/t/2000/t-1.json": "{}"})
+    assert push_checks.main(["HEAD^"]) == 0
+    push(tmp_path, {"page.png": "drawn"})
+    assert push_checks.main(["HEAD^"]) == 1
 
 
 def test_a_commit_is_read_once(tmp_path, monkeypatch):

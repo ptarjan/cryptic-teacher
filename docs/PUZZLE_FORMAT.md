@@ -1027,8 +1027,7 @@ filed, and the expression cannot write one. The tree, in brief:
   apostrophe or accent and no `spelling`; the known ones are in
   `tools/data/lexicons/spellings.json`, which `tools/build_spellings.py` extends; one whose
   letters are also a plain word, 'SNAILS or WE'RE, is asked for only where the prose writes it).
-  A run's own `annotate_check` reports every one as an error, and so do
-  `tools/push_checks.py` and CI
+  A run's own `annotate_check` reports every one as an error, and so does CI
   (the grace window that once let a finding with no allowance through is gone).
 - **A rebus** (a picture of letters: `HIJKLMNO` for WATER, `P?` for APPLE CORE)
   is `{"op": "rebus", "reading": "H to O", "parts": [{"words": "HIJKLMNO"}]}`,

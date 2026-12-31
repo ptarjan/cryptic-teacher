@@ -206,6 +206,19 @@ with contextlib.redirect_stdout(said):
     rc = G.main(["", "--fetch", f"file://{tmp}/origin.git", git("rev-parse", "HEAD~1"), git("rev-parse", "HEAD")])
 check("and says so when the deepest fetch is not enough", rc == G.BLIND, said.getvalue())
 
+# A commit titled "File <id>" holds that puzzle.
+git("checkout", "-q", "master")
+before = git("rev-parse", "HEAD")
+commit("File times-7: the burn", {"puzzles/times/2000/times-7.json": "clues\n"})
+commit("File times-9's kept answers", {"code/k.py": "k\n"})
+passes("a filed puzzle, and a title that files none", before)
+before = git("rev-parse", "HEAD")
+commit("File times-8", {"clues_only/times-8.json": "clues\n"})
+r = guard(before, "HEAD")
+check("a File commit without its puzzle is red", r.returncode == G.RED and '"File times-8"' in r.stdout, r.stdout + r.stderr)
+commit("add the file", {"puzzles/times/2000/times-8.json": "clues\n"})
+passes("unless a later commit of the push adds it", before)
+
 for name in ("check.yml", "tests.yml"):
     check(f"{name} runs it", "clobber_guard.py --fetch" in open(f"{ROOT}/.github/workflows/{name}").read())
 

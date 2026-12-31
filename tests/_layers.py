@@ -1,4 +1,4 @@
-"""The rule of tests/test_layers.py, which tools/push_checks.py asks of a push too: every tools/*.py has a layer in TABLE and
+"""The rule of tests/test_layers.py: every tools/*.py has a layer in TABLE and
 imports only the layers that one may."""
 import ast
 

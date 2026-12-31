@@ -273,7 +273,8 @@ from validate_shape_warn import (
     coincidence_note, drop_coincidence_clause, ANA_APART, ANA_IND_IN_FODDER, ana_spans, ana_apart, ana_ind_in_fodder,
 )
 
-#: Ends the warning for a wordplay `at` that no longer holds its words; tools/push_checks.py refuses a new one.
+#: Ends the warning for a wordplay `at` that no longer holds its words; CI refuses a new one (--stale-offsets), and
+#: tools/push_checks.py --hold keeps it off master.
 STALE_OFFSET = "a clue text change left its offset behind"
 
 
@@ -1740,7 +1741,9 @@ def main(argv):
     # hooks (.githooks/pre-commit, tools/pre_push.py) to refuse what would
     # turn the deploy red, and nothing the deploy lets through.
     deploy = "--deploy" in argv
-    argv = [a for a in argv if a not in ("--tighten", "--deploy")]
+    # --stale-offsets (check.yml, on the files a push changed): a STALE_OFFSET warning fails its puzzle.
+    stale_red = "--stale-offsets" in argv
+    argv = [a for a in argv if a not in ("--tighten", "--deploy", "--stale-offsets")]
     if argv:
         paths = [resolve_puzzle(a) for a in argv]
     else:
@@ -1763,6 +1766,7 @@ def main(argv):
     failing = []
     for path, (text, seen, bad) in zip(paths, check_all(paths, corpus, allowed, requeue)):
         sys.stdout.write(text)
+        bad = bad or (stale_red and STALE_OFFSET in text)
         if bad:
             failing.append(path.stem)
         if seen is not None and not (tighten and argv and bad):
