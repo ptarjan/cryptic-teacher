@@ -327,7 +327,7 @@ KEY_TAGS = {
         "heading": "grouped-clues",
         "label": NO_TAG + "how a loose clue list is laid out",
         "alteration": "altered",
-        **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
+        **dict.fromkeys(("clue", "solution", "solutionConfidence", "group", "annotation"), _PLAIN),
         "annotationWithheld": _BOOKKEEPING,
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
