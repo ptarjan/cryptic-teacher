@@ -3644,6 +3644,26 @@ def test_a_line_printed_under_a_numbered_clue_says_which():
             {"label": "c", "clue": {"text": "<third> of it"}}], None)
 
 
+def test_a_loose_clue_keeps_its_words_in_italics():
+    """The --lists route files what both readers typed between underscores (Listener 2361)."""
+    def read(line):
+        (path := Path(tmp) / "x.loose").write_text(line + "\n", encoding="utf-8")
+        return typed.loose_of(path)[0]
+
+    with tempfile.TemporaryDirectory() as tmp:
+        fly = read("- Real airworthy craft _fly_\u2014the reason is seen")
+        assert fly == [{"clue": {"text": "Real airworthy craft fly\u2014the reason is seen", "italics": [{"at": 21, "length": 3}]}}]
+        counted = read("- [b] They\u2019ve _two words_, _here_ (3,4)")
+        assert counted == [{"label": "b", "clue": {"text": "They've two words, here", "enumeration": "3,4", "italics": [
+            {"at": 8, "length": 9}, {"at": 19, "length": 4}]}}]
+        plain = read("- Real airworthy craft fly\u2014the reason is seen")
+        assert plain == [{"clue": {"text": "Real airworthy craft fly\u2014the reason is seen"}}]
+        assert typed.clue_lines([fly, fly], None, {}) == (fly, None)
+        assert "differ" in typed.clue_lines([fly, plain], None, {})[1]  # one reader saw no italics
+        # An underscore that closes nothing is no pair: it stays in the words, for the check on unread characters to hold
+        assert "italics" not in read("- Real airworthy craft _fly \u2014the reason is seen")[0]["clue"]
+
+
 def test_a_typed_line_or_preamble_in_no_field_holds_the_page():
     puzzle = {"id": "p", "title": "Numerics", "entries": [{"clue": {"text": "Some words here"}}]}
     preamble = "Six answers are clued by definition only."

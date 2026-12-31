@@ -3365,6 +3365,8 @@ def loose_of(path):
         at += 1
         if ends := forms.get(("ends", at)):  # the line ends of verse, typed " / "
             clue["breaks"] = typed_forms.placed_ends(clue["text"], ends)
+        if spans := forms.get(("italics", at)):  # its words between underscores
+            clue["italics"] = typed_forms.placed_italics(clue["text"], spans)
         out.append({**({"heading": heading} if heading else {}), **({"after": after} if after else {}),
                     **({"label": label} if label else {}),
                     **({"noAnswer": True} if kind == "=" else {}), "clue": clue})
