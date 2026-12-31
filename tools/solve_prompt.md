@@ -20,10 +20,10 @@ entry, its answer and definition verbatim from the clue:
 
     1-across|POPULAR FRONT|Left-wing alliance
 
-(JSON, `{"1-across": {"answer": ..., "definition": ...}}`, also works.)
+(JSON, `{"1-across": {"answer": ..., "definition": ...}}`, works.)
 
 In a misplaced-definition special the definition is the clue word defining its
-entry, wherever it stands.
+entry.
 
 Where the preamble alters an answer before entry, `answer` is as entered, the grid's
 length, and `from` as clued:
@@ -34,7 +34,7 @@ A printed answer misread off a scan, or the blog's mistyped: give the right one,
 passes, left blank: don't withdraw.
 
 Write it after each pass; a run ending
-without it is discarded. Every entry gets an answer of the grid's length;
+without it is discarded. Every entry gets an answer;
 one that beats you gets your best crossing fit, `"guess": true`.
 Check:
 
@@ -44,13 +44,12 @@ Fix and rerun. A pass files the fill and prints the copy to annotate.
 
 A blog puzzle takes no model fill ("not written" is no error): give its answers in your `_ann` file.
 
-Annotate each `(MODEL)` answer from its derived wordplay. Once `annotate_check.py` says `clean`,
-end with the confidence line, no summary.
+Annotate each `(MODEL)` answer from its wordplay. Once `annotate_check.py` says `clean`,
+end with the confidence line.
 
 ## Method
 
-1. **Cold pass.** Answer only clues you are sure of: a wrong early
-   answer's crossings argue against right ones.
+1. **Cold pass.** Answer only clues you are sure of.
 2. **Crossing pass.** Work the entries with the most letters crossed.
 3. **Last few.** When the crossings refuse a parse, the parse is wrong.
 
@@ -59,6 +58,8 @@ fitting letters without wordplay: an unparsed answer is suspect. A half-parse is
 definition must define the answer alone; a homophone needs a second, differently spelled word;
 a clue with missing letters restored must make sense throughout.
 Before settling for a half-parse, cryptic or double definition, or unclued light off the shared theme, try other fitting words and spellings for letter wordplay.
+Between two words for an unclued light, choose by everything its fellows share, e.g. leaving a word without the theme's letters.
+
 ## Confidence
 
 End with one line naming each non-CONFIDENT entry with its grade (e.g. `LIKELY: 20D CHEAT; GUESS: 11D TOFFEES`), or `all CONFIDENT`:
