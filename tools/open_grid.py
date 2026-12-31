@@ -549,17 +549,25 @@ def ignored_said(puzzle):
     return said and (int(said[1]) if said[1].isdigit() else NUMBER_WORDS[said[1].lower()])
 
 
+#: A page of numbers each square of which holds one, up to the last of a range: "A number in the range 1 to 25 is to be entered in
+#: each cell" (Listener 4062).
+NUMBER_A_SQUARE = re.compile(r"\bnumbers? in the range \d+ to (\d+) (?:is|are) to be entered in each (?:cell|square)\b", re.I)
+
+
 def forced_overlap(puzzle):
     """The first two lines of one list that the page itself lays over one square, (number, the later number), or None: the
     earlier one's printed count takes it past the square of the later one's number, along its row or column. Read where each
-    square holds one letter, so that a count is a line's squares."""
-    if full_squares.fill_finds(puzzle):
+    square holds one letter, so that a count is a line's squares, or a number of a stated range (NUMBER_A_SQUARE), so that a line has
+    no fewer squares than its digits need."""
+    ranged = NUMBER_A_SQUARE.search(preamble_grants.stated(puzzle)) if puzzle.get("numeric") is True else None
+    if full_squares.fill_finds(puzzle) and not ranged:
         return None
+    most = len(ranged[1]) if ranged else 1
     start, ends = starts(puzzle), []
     for item, to in headings(puzzle):
         many = (item["clue"].get("enumeration") or "") if to and not item.get("noAnswer") else ""
         if (n := sum(map(int, re.findall(r"\d+", many)))) and len(at := start.get(item["label"]) or ()) == 1:
-            ends.append((item["label"], to, at[0], n))
+            ends.append((item["label"], to, at[0], -(-n // most)))
     for name, to, (x, y), n in ends:
         for other, way, (u, v), _ in ends:
             if way == to and (v == y and 0 < u - x < n if to == "across" else u == x and 0 < v - y < n):

@@ -1869,6 +1869,19 @@ def test_two_lines_of_one_list_share_squares_only_where_the_page_itself_lays_the
     assert "`overlaps` is of a page" in open_grid.faults(p)[0]
 
 
+def test_a_page_of_numbers_overlaps_where_the_digits_need_the_squares():
+    said = "A number in the range 1 to 25 is to be entered in each cell"        # Listener 4062
+    p = {"dimensions": {"cols": 5, "rows": 1}, "numeric": True, "openGrid": {"way": "heading", "overlaps": True}, "looseClues": True, "preamble": said,
+         "preambleGrants": [{"grants": ["fullSquares"], "words": said}], "squareLabels": [["1", "", "2", "", ""]],
+         "offGrid": [{"heading": "Across", "label": "1", "clue": {"text": "A", "enumeration": "5"}},
+                     {"label": "2", "clue": {"text": "B", "enumeration": "2"}}]}
+    assert open_grid.forced_overlap(p) == ("1", "2")        # five digits take three squares or more
+    p["offGrid"][0]["clue"]["enumeration"] = "4"            # four may stop before 2
+    assert open_grid.forced_overlap(p) is None
+    p["offGrid"][0]["clue"]["enumeration"] = "5"
+    assert open_grid.forced_overlap({**p, "preamble": "Some squares hold two digits"}) is None
+
+
 def test_the_preamble_counts_the_answers_left_out_of_the_grid():
     p = {**blank("either", "GARS", "AX", "TANGRAM"), "openGrid": {"way": "either", "ignored": 1},
          "preamble": "One of the remaining clues must be ignored for the purpose of filling the grid."}
