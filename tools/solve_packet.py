@@ -211,6 +211,9 @@ OPEN_WAYS = {
                "through no printed bar, and stops where the next answer that way begins.",
     "plain": "Each answer reads across or down, as its list is headed.",
     "either": "Each answer reads across or down.",
+    "joined": "A line's label names the lights its answer is cut into, in order, one for each part of its count (33-38A-24A: the first is "
+              "of the list it is in). B is an across light read backwards, U a down one. The bars and the numbers are for you to find: "
+              "every run of two squares or more between bars is a light some label names, and the numbers go in reading order as usual.",
     "string": "Each answer reads along the rows, each joined on to the next, or down the columns, joined the same way. "
               "A top row or a left column that a printed bar cuts off along its whole length is no part of these.",
     "cyclic": "Each row and each column is a ring of three words that fill it, the last running on from its end to its start. "

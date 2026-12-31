@@ -4,18 +4,28 @@ edge unless a bar stands there, `r` in the last column of `bars` or `b` in the l
 
 Where the clues are a list, its counts must be the runs' lengths (list_faults). Where they are one running text that cites its lights
 by number (Listener 1334), the numbers go in reading order from a corner the solver has to find, on over the edges: the counts must
-fit from one corner and no other (story_faults), and no file says which, as the public file is what a reader's browser gets."""
+fit from one corner and no other (story_faults), and no file says which, as the public file is what a reader's browser gets.
+
+A `joined` page (Listener 832) prints neither: the solver adds every bar, and a clue's label names the lights its answer is cut
+into, in order (joined_faults)."""
 import json
 import re
 from collections import Counter
 
 import enumeration
 import light_cites
-from groups import cells
+from groups import cells, off_grid
 
 #: "68A (=57)": this light has the answer of that one.
 SAME = re.compile(r"(?<![\d,.])(\d{1,2})\s?([AD])?\s?\(=\s?(\d{1,2})\s?([AD])?\)")
 WAY = {"A": "across", "D": "down", "": None, None: None}
+#: The label of a line of a `joined` page: the numbers of its lights, each with its way, "33-38A-24A" or "37U-33A-34A". The first may
+#: leave its way to the list it is in; B is an across light read backwards, U a down one.
+CHAIN = re.compile(r"\d{1,2}[ABDU]?(?:-\d{1,2}[ABDU])*")
+#: What the preamble of such a page says of B and U.
+BACKWARDS = re.compile(r"\bB\s*=\s*Across reversed\b.*\bU\s*=\s*Down reversed\b", re.I | re.S)
+#: ... and of the lights of two letters, which stand for the bars: with every one clued, the bars leave no light that no clue names.
+ALL_CLUED = re.compile(r"\ball two-letter lights are clued\b", re.I)
 
 
 def framed(lines):
@@ -164,3 +174,57 @@ def faults(puzzle, letters, listed):
     if puzzle.get("runningClues") is True and all(item.get("noAnswer") for item, _ in listed):
         return ["openGrid: `spareTwos` is of a list of clues"] if "spareTwos" in puzzle["openGrid"] else story_faults(puzzle, lights, letters)
     return list_faults(puzzle, lights, letters, listed)
+
+
+def chain(label, way):
+    """[(number, "across" or "down", whether it is read backwards)] of the lights a `joined` line's label names, `way` its list's;
+    None where it is no such label."""
+    if not way or not CHAIN.fullmatch(label or ""):
+        return None
+    named = {"A": ("across", False), "B": ("across", True), "D": ("down", False), "U": ("down", True), "": (way, False)}
+    return [(int(n), *named[letter]) for n, letter in re.findall(r"(\d+)([ABDU]?)", label)]
+
+
+def joined_faults(puzzle, listed):
+    """What is wrong with a `joined` page: a label that names no lights, a count that has not one part for each of them, or a light given
+    two lengths; and in a solved one, `solvedBars`, the bars the solver adds, whose lights, numbered as usual, do not have the printed
+    numbers (`marked`), leave one that no label names, or do not hold the parts of the answers as the labels read them."""
+    if set(puzzle["openGrid"]) - {"way", "solvedBars"} or "bars" in puzzle or puzzle.get("barsToAdd") is not True:
+        return ["openGrid joined: every bar is the solver's to add (`barsToAdd`), and it takes `solvedBars` alone"]
+    if any(name for row in puzzle["squareLabels"] for name in row):
+        return ["openGrid joined: the few numbers the diagram prints are `marked`, so no squareLabels"]
+    words = puzzle.get("preamble") or ""
+    if not BACKWARDS.search(words) or not ALL_CLUED.search(words):
+        return ["openGrid joined: the preamble does not say that B and U are across and down reversed, and that all two-letter lights are clued"]
+    out, sizes, chains = [], {}, []
+    for item, way in listed:
+        found, counts = chain(item.get("label"), way), enumeration.counts((item.get("clue") or {}).get("enumeration") or "")
+        if not found or len(found) != len(counts):
+            out.append(f"openGrid joined: {item.get('label')!r} ({way or 'no list'}) does not name a light for each part of its count")
+            continue
+        chains.append((item, found, counts))
+        for (n, at, _), count in zip(found, counts):
+            if sizes.setdefault((n, at), count) != count:
+                out.append(f"openGrid joined: {n} {at} has {sizes[n, at]} letters in one clue and {count} in another")
+    if out or not all(e.get("solution") for e in puzzle["entries"]):
+        return out
+    size, bars = puzzle["dimensions"], puzzle["openGrid"].get("solvedBars")
+    if not bars or len(bars) != size["rows"] or any(len(row) != size["cols"] for row in bars):
+        return ["openGrid joined: a solved page has the solver's bars, a string for each row (`solvedBars`)"]
+    lights = numbered(puzzle, runs({**puzzle, "bars": bars})[0], (0, 0))
+    at = {run[0]: n for n, ways in lights.items() for run in ways.values()}
+    if wrong := [one["text"] for one in puzzle.get("marked") or () if one.get("text", "").isdigit() and at.get((one["x"], one["y"])) != int(one["text"])]:
+        out.append(f"openGrid joined: by the solver's bars the squares of the printed numbers {', '.join(wrong[:5])} have others")
+    if bare := [f"{n} {way}" for n, ways in lights.items() for way in ways if (n, way) not in sizes]:
+        out.append(f"openGrid joined: lights between the solver's bars that no clue names: {', '.join(bare[:5])}")
+    letters = {sq: ch for e in puzzle["entries"] for sq, ch in zip(cells(e), e["solution"], strict=True)}
+    held = dict(off_grid(puzzle))
+    for item, found, counts in chains:
+        # a line that "See N" lines carry on has its answer from them all, and its label names all of the lights
+        answers = [held[cid].get("solution") for cid in item["group"]] if "group" in item else [item.get("solution")]
+        if not all(answers):
+            continue
+        parts = ["".join(letters.get(sq) or "" for sq in lights.get(n, {}).get(way, ()))[::-1 if back else 1] for n, way, back in found]
+        if [len(part) for part in parts] != counts or "".join(parts) != "".join(answers):
+            out.append(f"openGrid joined: {item['label']} is {''.join(answers)}, and its lights hold {'/'.join(part or '-' for part in parts)}")
+    return out

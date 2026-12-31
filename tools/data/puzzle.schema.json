@@ -430,11 +430,17 @@
      "additionalProperties": false,
      "properties": {
       "way": {
-       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral"]
+       "enum": ["cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block", "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined"]
       },
       "order": {
        "description": "Only on an `edge` page, and always there: how the answers of the clues that share a row's or a column's name stand in it. `printed`: in the order of the clues; `any`: the page does not say; `first`: the first clue is of the row it names, and each other one of a row the solver finds (Listener 3852).",
        "enum": ["printed", "any", "first"]
+      },
+      "solvedBars": {
+       "description": "`joined` only, once solved: the bars the solver adds, written as `bars` are, by which the lights its labels name are numbered (Listener 832).",
+       "type": "array",
+       "minItems": 1,
+       "items": {"type": "string", "pattern": "^[.rb+]+$"}
       },
       "wraps": {
        "description": "An `edge`, `plain` or `either` page whose rows and columns run on over the edge to their other end.",

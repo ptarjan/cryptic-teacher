@@ -775,6 +775,12 @@ as its list says and past no bar, as far as its first square in there, and goes 
 at a bar or the edge. Each solved line states its `path`, and only the knight's moves count as the fill's choice, which the crossings
 must outweigh.
 
+`{"way": "joined"}` (Listener 832): the page prints no bar (`barsToAdd`) and only a few of the numbers (`marked`), and a clue's `label` is, as
+printed, the lights its answer is cut into: "33-38A-24A", or "37U-33A-34A" for one that starts backwards. B is an across light reversed
+and U a down one, as the preamble has to say, and a first number with no letter is of the list it is in. The count has a part for each light. A solved page has
+the solver's bars as `solvedBars` beside `way`, in the form of `bars`; the lights between them, numbered as usual, have the printed numbers, are each
+named by a clue, and hold the parts of every answer (`barred_lights.joined_faults`).
+
 `{"way": "spiral"}` (Listener 3902): the clues are in two lists, `Along` with no numbers and `Athwart` with them, and the preamble says
 that the Along entries fill the whole grid. Those, end to end in the order of their clues, are one spiral over all its squares, which
 code checks. An Athwart answer goes straight in from the edge across the coils, one of two numbers ("1, 9") twice, and the numbers go

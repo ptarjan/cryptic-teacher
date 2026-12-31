@@ -9,7 +9,8 @@ one's rows are the discs of a lock (dial_faults). An `edge` one's lines are name
 several to each (edge_faults), and on a `sum` one a line's label is the squares whose cards add up to its word (sum_faults).
 On a `value` one an answer goes in as the one letter its numbers work out to (value_letter). On a `heading` one a line runs
 right or down, as its list is headed, and only where it stops is left open (laid_faults). On a `centred` one an answer fills the
-block about its letter in any order (centred_faults).
+block about its letter in any order (centred_faults). On a `joined` one a line's label names the lights its answer is cut into
+(barred_lights.joined_faults).
 
 On a page of CROSSED the solver chooses each line's path, among those the page's own rule allows (layings) or one the
 fill states square by square (`path`), so agreeing with the grid proves nothing by itself: unproved() weighs the letters
@@ -37,7 +38,7 @@ STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
 #: `cardinal` runs in the four of them across and down, `straight` in any of the eight, `diagonal` in the other four.
 WAYS = ("cardinal", "straight", "stairs", "diagonal", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
         "split", "points", "path", "cyclic", "dial", "chess", "strips", "edge", "sum", "heading", "compass", "mines", "pieces", "own", "block",
-        "armorial", "jigsaw", "centred", "strides", "knights", "spiral")
+        "armorial", "jigsaw", "centred", "strides", "knights", "spiral", "joined")
 #: The `way` a line of an `own` page has: `up`, straight up or up aslant, not past an edge, or `down`, from square to touching
 #: square, none twice and never upwards. Where the page does not say which of the two a line is (Listener 1205), no line has one.
 LINE_WAYS = ("up", "down")
@@ -84,7 +85,7 @@ BENT_MOST, BENT_STEPS = 400, 6000
 #: The ways a fill may give as traced paths alone, its rows worked out from them (rows_traced).
 TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips")
 #: The ways of a page whose diagram gives no line its place.
-EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum")
+EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum", "joined")
 #: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
 CORNER = re.compile(r"\d{1,2} [A-Za-z]")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
@@ -576,6 +577,8 @@ def plain_faults(puzzle):
         return edge_faults(puzzle)
     if way == "sum":
         return sum_faults(puzzle)
+    if way == "joined":
+        return barred_lights.joined_faults(puzzle, headings(puzzle))
     if odd := [name for name in ("wraps", "barred") if option(puzzle, name) and way not in OPTIONS[name]]:
         return [f"openGrid {way}: takes no `{odd[0]}`"]
     if "spareTwos" in puzzle["openGrid"] and not option(puzzle, "barred"):
@@ -2482,6 +2485,8 @@ def faults(puzzle):
             or any(x + n > u for row in runs.values() for (x, n), (u, _) in zip(row, row[1:])):
         out.append("openGrid: its rows are not numbered in reading order, each once")
     out += named_faults(puzzle)
+    if isinstance(puzzle["openGrid"], dict) and "solvedBars" in puzzle["openGrid"] and way_of(puzzle) != "joined":
+        out.append("openGrid: `solvedBars` are of a `joined` page")
     if way_of(puzzle) in EMPTY:
         return out + plain_faults(puzzle)
     way, start = way_of(puzzle), starts(puzzle)
