@@ -3,9 +3,10 @@
 
     python3 tools/push_checks.py [BASE]     # tools/push_checked.sh; BASE default origin/master; exit 1 names what it refuses
 
-It refuses one thing: a commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
+It refuses two things. A commit that adds or changes a picture, any other binary, or a long stretch of encoded bytes,
 but for the few files tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public).
-Every other rule is CI's, after the push.
+And a fast-tier test this push leaves opening a puzzle the light checkout lacks (tools/light_named.py), which turns
+every deploy check red. Every other rule is CI's, after the push.
 
     python3 tools/push_checks.py --hold BASE TIP     # tools/push_puzzle_commit.sh, at each push
     python3 tools/push_checks.py --quick BASE TIP    # --hold, but for puzzles the validator has not answered for in this push
@@ -38,6 +39,7 @@ from pathlib import Path
 
 import drop_credit
 import gitio
+import light_named
 import picture_guard
 import push_record
 
@@ -642,6 +644,9 @@ def main(argv):
         return 0
     base = argv[0] if argv else "origin/master"
     bad = picture_guard.pushed(base, HEAD, REPO)
+    # Only what this push brings: a fault master already has holds no one else's push.
+    if unlisted := light_named.problems(REPO, HEAD):
+        bad += new_only(unlisted, light_named.problems(REPO, base))
     for problem in bad:
         print(f"push_checks: {problem}")
     return 1 if bad else 0
