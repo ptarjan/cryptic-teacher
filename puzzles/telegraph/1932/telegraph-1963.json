@@ -812,11 +812,33 @@
     "countFrom": "grid"
    },
    "solution": "EAR",
-   "annotationWithheld": {
-    "why": "'Part of 10 down' is wordplay only (a run inside the answer at 10 down); no word of the clue defines the answer",
-    "clue": "Part of 10 down",
-    "answer": "EAR",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "only some of the letters that come next are wanted, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "10 down",
+       "at": 8,
+       "gives": "DEARLY",
+       "note": "this points to the word entered at that number in the same grid, meaning at a high price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It reads as a bare cross-reference to another light.",
+     "walkthrough": "The clue has no definition: solve 10 down first and take a stretch of its letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1414,11 +1436,40 @@
     "countFrom": "grid"
    },
    "solution": "STUD",
-   "annotationWithheld": {
-    "why": "'You may paint in this before 10' is wordplay only (STUDIO, where you may paint, is the answer before IO, 10); no word of the clue defines the answer",
-    "clue": "You may paint in this before 10",
-    "answer": "STUD",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "the answer stands before the last piece to make a longer word, so that piece comes off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You may paint in this",
+       "at": 0,
+       "gives": "STUDIO",
+       "note": "an artist's workroom is a place to paint in"
+      },
+      {
+       "words": "10",
+       "at": 29,
+       "gives": "IO",
+       "note": "the figures 1 and 0 look like the letters I and O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter is allowed to use the place until ten o'clock.",
+     "walkthrough": "'10' looks like a time or another clue's number, but it is the look of the figures that counts. Nothing defines the answer by itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "10"
+    }
    }
   },
   {

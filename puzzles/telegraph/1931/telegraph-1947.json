@@ -675,11 +675,40 @@
     "text": "This in a wing is victorious"
    },
    "solution": "INN",
-   "annotationWithheld": {
-    "why": "'This in a wing is victorious': the parse is WINNING (victorious) less WING, but no word of the clue defines the answer; 'This' only stands for the entry",
-    "clue": "This in a wing is victorious",
-    "answer": "INN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This in",
+       "at": 0,
+       "note": "the answer goes inside another word to make a longer one, so taking that other word's letters away leaves the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is victorious",
+       "at": 15,
+       "gives": "WINNING",
+       "note": "being victorious is coming first in a contest"
+      },
+      {
+       "words": "a wing",
+       "at": 8,
+       "gives": "WING",
+       "note": "the word 'wing' is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One flank of an army has triumphed.",
+     "walkthrough": "'Wing' suggests an army's flank or a bird, but only its letters matter. Nothing defines the answer by itself: 'This' only stands for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wing"
+    }
    }
   },
   {
@@ -1253,11 +1282,31 @@
     "countFrom": "grid"
    },
    "solution": "ORGAN",
-   "annotationWithheld": {
-    "why": "'\"The defeated, disorganised rabble began to run\" (hidden)': the letters are hidden in 'disorganised', but the clue is only the hiding text and its label, and no word defines the answer",
-    "clue": "\"The defeated, disorganised rabble began to run\" (hidden)",
-    "answer": "ORGAN",
-    "recheck": "this paper printed clues with no definition in this year, so a sound one is written now: its `wp` with no `def` and `\"wordplayOnly\": true` (a clue whose wordplay also describes the whole answer is an and-lit, and one cut short or mixed up in the print stays withheld)"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 50,
+       "note": "the label says outright that the answer runs through neighbouring letters of the sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The defeated, disorganised rabble began to run",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beaten mob breaks ranks and flees.",
+     "walkthrough": "The clue has no definition: the sentence is there only to carry the letters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
