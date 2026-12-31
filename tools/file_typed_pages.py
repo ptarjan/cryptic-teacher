@@ -159,6 +159,7 @@ import paper_notes
 import parted_pages
 import punctuation
 import puzzle_write
+import reader_env
 import renamed_ids
 import saved_scans
 import settled_grid
@@ -10394,4 +10395,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    reader_env.enter()
     main()
