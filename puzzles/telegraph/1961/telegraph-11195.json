@@ -15,8 +15,94 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-31",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "reopened": {
+   "25-down": "LORD"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "DAILYNEWSPAPERS",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "AUKS",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NOAH",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "SETTINGTHETABLE",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "SCRAPER",
+    "sure": 95,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RAYS",
+    "sure": 90,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BRAIN",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "LEEWARD",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "MALACCA",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "BRUSHUP",
+    "sure": 96,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "LOAD",
+    "sure": 88,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "STEM",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "FOOD",
+    "sure": 35,
+    "flag": true
+   },
+   "26-across": {
+    "answer": "CREATINGTROUBLE",
+    "sure": 94,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RUDDERS",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +115,58 @@
    "clue": {
     "text": "There's gloom about the mixed-up lad who likes being dirty",
     "enumeration": "7"
+   },
+   "solution": "MUDLARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who likes being dirty",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gloom",
+       "at": 8,
+       "gives": "MURK",
+       "note": "murk is gloomy darkness"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed-up",
+         "at": 24,
+         "note": "something mixed-up is out of its proper order, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confused and grubby boy is surrounded by an air of misery.",
+     "walkthrough": "'Mixed-up' reads as a troubled boy's state of mind, and 'about' as 'concerning'; both are really instructions.",
+     "definitionFit": "The word is used for a grubby street child, and first meant someone who scavenged in river mud."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +180,12 @@
    "clue": {
     "text": "Fog initiates a cold wind on the Continent",
     "enumeration": "7"
+   },
+   "solution": "MISTRAL",
+   "annotationWithheld": {
+    "why": "'Fog initiates a cold wind on the Continent': 'Fog' gives MIST at the start of MISTRAL, but no clue word gives the remaining letters RAL",
+    "clue": "Fog initiates a cold wind on the Continent",
+    "answer": "MISTRAL"
    }
   },
   {
@@ -61,6 +205,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DAILYNEWSPAPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening time for them is usually breakfast-time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opening time for them is usually breakfast-time",
+       "at": 0,
+       "note": "the opening is of folded pages, which many people unfold and read over their morning meal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Opening time' in Britain suggests the hour when pubs start serving. Here it is when pages are unfolded.",
+     "definitionFit": "They are delivered each morning and unfolded for reading over breakfast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Opening"
+    }
    }
   },
   {
@@ -74,6 +246,34 @@
    "clue": {
     "text": "One of them was great, but failed to last",
     "enumeration": "4"
+   },
+   "solution": "AUKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of them was great, but failed to last",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of them was great, but failed to last",
+       "at": 0,
+       "note": "'Great' is part of the name of one kind of these seabirds, a flightless one that died out in the 1840s"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Great' reads as praise, but it is part of a species name; that species was hunted to extinction in the nineteenth century.",
+     "definitionFit": "They are northern seabirds, and the species with 'Great' in its name is extinct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -87,6 +287,41 @@
    "clue": {
     "text": "Relatives of sympathetic colour",
     "enumeration": "7"
+   },
+   "solution": "KINDRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relatives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sympathetic",
+       "at": 13,
+       "gives": "KIND",
+       "note": "a sympathetic person is kind"
+      },
+      {
+       "words": "colour",
+       "at": 25,
+       "gives": "RED",
+       "note": "red is a colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of the family have a pleasing tint.",
+     "walkthrough": "'Sympathetic colour' looks like one phrase about a tint; take the two words separately.",
+     "definitionFit": "Both words cover the members of one's family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sympathetic"
+    }
    }
   },
   {
@@ -100,6 +335,46 @@
    "clue": {
     "text": "Production is following important factors in heredity",
     "enumeration": "7"
+   },
+   "solution": "GENESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 14,
+       "note": "following means coming behind, so one piece stands later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "important factors in heredity",
+       "at": 24,
+       "gives": "GENES",
+       "note": "genes are the units that pass on inherited traits"
+      },
+      {
+       "words": "is",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Output is being driven by the traits a family hands down.",
+     "walkthrough": "The sentence runs on as if production were tracking biology; cut it after the first word.",
+     "definitionFit": "Both can mean the bringing of something into being, its origin or creation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "following"
+    }
    }
   },
   {
@@ -113,6 +388,50 @@
    "clue": {
     "text": "The pug came back with pies and exotic fish",
     "enumeration": "7"
+   },
+   "solution": "GUPPIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exotic fish",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "came back",
+         "at": 8,
+         "note": "something that came back returned the way it went, so letters are read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pug",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "pies",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small dog returns home carrying pastries and tropical fish.",
+     "walkthrough": "The errand is only a story: the dog and its pastries supply letters, and only the last two words define.",
+     "definitionFit": "These are small, brightly coloured tropical fish often kept in aquariums."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "came"
+    }
    }
   },
   {
@@ -126,6 +445,34 @@
    "clue": {
     "text": "He had a full house, yet only two of a kind",
     "enumeration": "4"
+   },
+   "solution": "NOAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had a full house, yet only two of a kind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had a full house, yet only two of a kind",
+       "at": 0,
+       "note": "the poker terms are to be taken literally: a crowded floating home with a pair of every animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In poker a full house is three of a kind plus a pair, so two of a kind sounds wrong. The house is the Ark.",
+     "definitionFit": "In the Bible he filled the Ark with a pair of every kind of animal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -149,6 +496,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SETTINGTHETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting the covers on, as part of the waiting game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Putting the covers on, as part of the waiting game",
+       "at": 0,
+       "note": "covers are places laid for diners, and the waiting game is the job of a waiter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests a cricket pitch being covered while rain passes. In a restaurant, a cover is a place laid for one diner.",
+     "definitionFit": "Laying out the places for diners is one of a waiter's duties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiting"
+    }
    }
   },
   {
@@ -162,6 +537,30 @@
    "clue": {
     "text": "The fiddler who helped to clean shoes?",
     "enumeration": "7"
+   },
+   "solution": "SCRAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The fiddler",
+      "at": 0,
+      "meaning": "a mocking word for a violinist, from the harsh noise of a bow badly used"
+     },
+     {
+      "text": "who helped to clean shoes",
+      "at": 12,
+      "meaning": "a metal blade by a doorway for taking mud off footwear"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The fiddler and the shoe cleaner look like one person; the second is really an object set by the front door.",
+     "definitionFit": "It is a rude name for a poor violinist, and also the metal edge by a door for removing mud from shoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "who"
+    }
    }
   },
   {
@@ -181,6 +580,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "STICKINGPLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this may cover the damage",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 22,
+       "note": "the standard short form of anagram, printed openly as an instruction to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gets slap in trick",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is smacked during a prank, and the harm may be hidden.",
+     "walkthrough": "The setter prints the device openly. The bracketed remark is the definition, and the damage it means is a cut or graze.",
+     "definitionFit": "An adhesive dressing is put over a small wound to protect it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "damage"
+    }
    }
   },
   {
@@ -194,6 +627,34 @@
    "clue": {
     "text": "A light catch by an angler would hardly include many of them",
     "enumeration": "4"
+   },
+   "solution": "RAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A light catch by an angler would hardly include many of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A light catch by an angler would hardly include many of them",
+       "at": 0,
+       "note": "these are big, flat, heavy sea fish, so a light catch has few; 'light' also hints at beams of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Light' first means 'not heavy', but it also nods to sunbeams, which share their name with these fish.",
+     "definitionFit": "They are large flat fish, too heavy for a small haul, and also beams of light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -207,6 +668,34 @@
    "clue": {
     "text": "This washing is apt to send things clean out of one's head",
     "enumeration": "5"
+   },
+   "solution": "BRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This washing is apt to send things clean out of one's head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This washing is apt to send things clean out of one's head",
+       "at": 0,
+       "note": "the 'washing' is forcible indoctrination, which drives a person's old ideas completely out of the mind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Clean' suits the laundry but here means 'completely'. The answer is the word that goes in front of 'washing'.",
+     "definitionFit": "Put before 'washing', it names the indoctrination that empties a mind of its former beliefs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "washing"
+    }
    }
   },
   {
@@ -220,6 +709,42 @@
    "clue": {
     "text": "Result of a slip of the tongue perhaps?",
     "enumeration": "4"
+   },
+   "solution": "LISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of a slip of the tongue perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Result of a",
+       "at": 0,
+       "note": "the result is what comes out once the letters that come next have been disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slip",
+       "at": 12
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has said the wrong thing by accident.",
+     "walkthrough": "The whole clue also serves as the definition: the tongue slipping out of place in the mouth, not a verbal blunder.",
+     "definitionFit": "This speech defect comes from the tongue being wrongly placed when sounding an S."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slip"
+    }
    }
   },
   {
@@ -233,6 +758,58 @@
    "clue": {
     "text": "Stout and all but fifty. Quite calamitous!",
     "enumeration": "5"
+   },
+   "solution": "FATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite calamitous",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stout",
+       "at": 0,
+       "gives": "FAT",
+       "note": "a stout person is fat"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but",
+         "at": 14,
+         "note": "but can mean except, so something is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 10,
+         "note": "the word itself, before anything is left out"
+        },
+        {
+         "words": "fifty",
+         "at": 18,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The beer and nearly everything else is lost, which is a disaster.",
+     "walkthrough": "'All but fifty' sounds like a count of survivors; the fifty is a Roman numeral.",
+     "definitionFit": "Both describe something ruinous or disastrous, as in a mistake with the worst consequences."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifty"
+    }
    }
   },
   {
@@ -246,6 +823,54 @@
    "clue": {
     "text": "Scale used early in a violin part",
     "enumeration": "5"
+   },
+   "solution": "GAMUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "used",
+       "at": 6,
+       "note": "used means put to work, so one piece is employed within another"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a violin part",
+       "at": 20,
+       "gives": "GUT",
+       "note": "violin strings were traditionally made of gut"
+      },
+      {
+       "words": "early",
+       "at": 11,
+       "gives": "AM",
+       "note": "AM marks the hours before noon, the early part of the day"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A run of notes appears near the start of the violinist's music.",
+     "walkthrough": "The 'violin part' is a physical part of the instrument, not the music written for it.",
+     "definitionFit": "In music it is the whole scale or range of notes, from which comes the sense of a full range."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -259,6 +884,33 @@
    "clue": {
     "text": "Any wise sailor will throw water to it",
     "enumeration": "7"
+   },
+   "solution": "LEEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any wise sailor will throw water to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any wise sailor will throw water to it",
+       "at": 0,
+       "note": "a sailor empties a bucket on the side away from the wind, so that nothing blows back"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Think of which side of the boat is safe for emptying a bucket: throw into the wind and you get wet.",
+     "definitionFit": "It is the sheltered side, away from the wind, where thrown water will not blow back aboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -272,6 +924,45 @@
    "clue": {
     "text": "Try raw eggs beaten up, it's bully!",
     "enumeration": "7"
+   },
+   "solution": "SWAGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bully",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Try",
+       "at": 0,
+       "note": "try invites you to have a go at a different arrangement"
+      },
+      {
+       "text": "beaten up",
+       "at": 13,
+       "note": "beaten up means whisked about or knocked out of shape, so letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "raw eggs",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook recommends whisked uncooked eggs as a splendid dish.",
+     "walkthrough": "'It's bully!' looks like old slang for 'it's splendid', but the word is wanted in its blustering, domineering sense.",
+     "definitionFit": "Both verbs can mean to bluster and domineer over others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bully"
+    }
    }
   },
   {
@@ -285,6 +976,58 @@
    "clue": {
     "text": "Cannot but take a broken-down nag to be a horse of quite a different nature!",
     "enumeration": "7"
+   },
+   "solution": "MUSTANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horse of quite a different nature",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 11,
+       "note": "to take something is to have it join you, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cannot but",
+       "at": 0,
+       "gives": "MUST",
+       "note": "if you cannot but do something, you are obliged to do it: you must"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken-down",
+         "at": 18,
+         "note": "broken-down means collapsed or in pieces, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nag",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A buyer is forced to accept a worn-out old horse and pretend it is a finer one.",
+     "walkthrough": "The 'different nature' is a contrast with the worn-out nag: this horse is wild and spirited.",
+     "definitionFit": "It is a wild horse of the American plains, far removed from a tired old nag."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken-down"
+    }
    }
   },
   {
@@ -298,6 +1041,34 @@
    "clue": {
     "text": "The part of Malaya that profited from others using the cane",
     "enumeration": "7"
+   },
+   "solution": "MALACCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The part of Malaya that profited from others using the cane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The part of Malaya that profited from others using the cane",
+       "at": 0,
+       "note": "this place on the Malay Peninsula gave its name to a walking stick made of rattan, sold abroad"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Using the cane' suggests punishment at school. The cane is a rattan walking stick that carries the name of this place.",
+     "definitionFit": "It is a state on the Malay Peninsula whose name was given to a popular walking cane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cane"
+    }
    }
   },
   {
@@ -311,6 +1082,57 @@
    "clue": {
     "text": "I go into an untidy garden to describe the woods",
     "enumeration": "7"
+   },
+   "solution": "GRAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to describe the woods",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "go into",
+       "at": 2,
+       "note": "to go into something is to enter it, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "untidy",
+         "at": 13,
+         "note": "untidy means in disorder, so letters are to be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "garden",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person enters an overgrown plot to give an account of the trees.",
+     "walkthrough": "The woods are timbers rather than forests, and the definition points to a word that could describe them.",
+     "definitionFit": "Timber shows a pattern of lines and fibres, so this adjective describes woods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "woods"
+    }
    }
   },
   {
@@ -330,6 +1152,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRUSHUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advice to sweeps who are a little rusty in technique",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Advice to sweeps who are a little rusty in technique",
+       "at": 0,
+       "note": "a phrase for refreshing a neglected skill, which also names a chimney sweep's tool and the direction it goes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A chimney sweep pushes his tool upwards, so the everyday phrase for refreshing a skill fits his trade literally.",
+     "definitionFit": "It means to refresh a skill gone stale, and also tells a chimney sweep what to do with his tool."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sweeps"
+    }
    }
   },
   {
@@ -343,6 +1193,50 @@
    "clue": {
     "text": "A number in only one hat is fishy, you'll agree!",
     "enumeration": "7"
+   },
+   "solution": "BLOATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fishy, you'll agree",
+      "at": 28,
+      "note": "fishy is meant literally, as of a fish; the clue asks you to agree that it suits the noun wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "only one hat",
+       "at": 12,
+       "gives": "BOATER",
+       "note": "a boater is a flat-topped straw hat"
+      },
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is suspicious that several people should share a single hat.",
+     "walkthrough": "'Fishy' first means suspicious; here it is literal. The fish is a smoked herring, long popular in Britain.",
+     "definitionFit": "It is a herring, salted and lightly smoked, so it is certainly fishy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fishy"
+    }
    }
   },
   {
@@ -356,6 +1250,12 @@
    "clue": {
     "text": "The lady begins to look well",
     "enumeration": "7"
+   },
+   "solution": "PEERESS",
+   "annotationWithheld": {
+    "why": "'The lady begins to look well': 'look well' gives PEER at the start of PEERESS, but no clue word gives the remaining letters ESS",
+    "clue": "The lady begins to look well",
+    "answer": "PEERESS"
    }
   },
   {
@@ -369,6 +1269,30 @@
    "clue": {
     "text": "Put on weight, so as to fill the breeches!",
     "enumeration": "4"
+   },
+   "solution": "LOAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on weight",
+      "at": 0,
+      "meaning": "to place a burden or cargo on something"
+     },
+     {
+      "text": "fill the breeches",
+      "at": 24,
+      "meaning": "the breech is the rear part of a gun barrel, where the ammunition goes in"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like someone growing too fat for their trousers. The breeches are those of guns, the rear ends of the barrels.",
+     "definitionFit": "To burden something is to put weight on it, and to charge guns with ammunition is to fill their breeches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breeches"
+    }
    }
   },
   {
@@ -382,6 +1306,48 @@
    "clue": {
     "text": "The stick adds weight to a schoolmaster's qualification",
     "enumeration": "5"
+   },
+   "solution": "BATON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "adds",
+       "at": 10,
+       "note": "adds means one thing is joined on to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a schoolmaster's qualification",
+       "at": 25,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts, a degree a teacher may hold"
+      },
+      {
+       "words": "weight",
+       "at": 15,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Carrying a cane gives a teacher's degree extra authority.",
+     "walkthrough": "The stick suggests the cane once used for punishment in schools; the one wanted is more likely in a conductor's hand.",
+     "definitionFit": "It is a short rod, such as a conductor, a relay runner or a police officer carries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -395,6 +1361,42 @@
    "clue": {
     "text": "Contribution to a nasty eyeful!",
     "enumeration": "4"
+   },
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contribution to a nasty eyeful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Contribution to",
+       "at": 0,
+       "note": "a contribution is a part given to something larger, so only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a nasty eyeful",
+       "at": 16
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone has helped to create a very unpleasant sight.",
+     "walkthrough": "The whole clue is also the definition: 'eyeful' is meant literally, as something sore on the eyelid.",
+     "definitionFit": "It is an inflamed swelling on the eyelid, so it does help to give someone a nasty eyeful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyeful"
+    }
    }
   },
   {
@@ -408,6 +1410,30 @@
    "clue": {
     "text": "Restrain one responsible for a blooming hold-up!",
     "enumeration": "4"
+   },
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restrain",
+      "at": 0,
+      "meaning": "to check or hold back a flow"
+     },
+     {
+      "text": "one responsible for a blooming hold-up",
+      "at": 9,
+      "meaning": "the part of a plant that holds up its bloom"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Blooming' is a mild British swear word and a 'hold-up' a robbery or delay; here a flower in bloom is held up.",
+     "definitionFit": "To check a flow is to restrain it, and the stalk of a plant holds up the flower in bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -440,6 +1466,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CREATINGTROUBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not making good",
+      "at": 0,
+      "meaning": "making the opposite of good, that is, producing something bad"
+     },
+     {
+      "text": "causing a lot of fuss",
+      "at": 21,
+      "meaning": "stirring up a disturbance"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Making good' usually means succeeding or repairing; here take it literally, as producing something, and that something is not good.",
+     "definitionFit": "Someone stirring up mischief makes a thing that is not good, and brings about a lot of commotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -453,6 +1502,12 @@
    "clue": {
     "text": "Taken on with added heart",
     "enumeration": "7"
+   },
+   "solution": "ASSUMED",
+   "annotationWithheld": {
+    "why": "'Taken on with added heart': 'Taken on' defines ASSUMED and 'added heart' suggests SUM (added) at its centre, but no clue word gives the outer letters AS...ED",
+    "clue": "Taken on with added heart",
+    "answer": "ASSUMED"
    }
   },
   {
@@ -466,6 +1521,34 @@
    "clue": {
     "text": "Directors in the main of course",
     "enumeration": "7"
+   },
+   "solution": "RUDDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Directors in the main of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Directors in the main of course",
+       "at": 0,
+       "note": "the main is the sea and the course is a ship's heading, so these are the things that steer vessels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a remark about company boards. 'The main' is an old word for the open sea, and 'course' is a ship's heading.",
+     "definitionFit": "They are the hinged blades at the stern that direct a ship's course at sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Directors"
+    }
    }
   }
  ]
