@@ -94,6 +94,11 @@
     "answer": "ADAM",
     "sure": 95,
     "flag": false
+   },
+   "20-down": {
+    "answer": "UNSEEN",
+    "sure": 96,
+    "flag": false
    }
   }
  },
@@ -200,15 +205,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "What a motorist may do when he gets heated about!",
+    "text": "What a motorist may do when he gets heated about nothing at all",
     "enumeration": "4"
    },
    "solution": "HOOT",
-   "annotationWithheld": {
-    "why": "Clue as held: 'What a motorist may do when he gets heated about!' HOOT is HOT (heated) about O, but the word giving O ('nothing' or similar, after 'about') is missing, and no scan shows which word was printed.",
-    "clue": "What a motorist may do when he gets heated about!",
-    "answer": "HOOT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a motorist may do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 43,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "when he gets heated",
+       "at": 23,
+       "gives": "HOT",
+       "note": "someone who gets heated becomes hot"
+      },
+      {
+       "words": "nothing at all",
+       "at": 49,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver loses his temper over a trifle.",
+     "walkthrough": "'heated about nothing at all' reads as needless anger, but 'about' tells you where one piece sits.",
+     "definitionFit": "A driver sounding the horn does exactly this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1076,10 +1116,9 @@
    },
    "solution": "OOZING",
    "annotationWithheld": {
-    "why": "Clue as held: 'Upset animals' ab seeping' is cut short. 'ab' looks like the start of 'abode' (ZOO upset gives OOZ), but the words that give ING are missing, and no scan shows them.",
+    "why": "The scan reads 'Upset animals' habitation starts seeping': ZOO upset gives OOZ, which 'starts' the answer, and 'seeping' is the definition, but no clue word gives the remaining ING.",
     "clue": "Upset animals' ab seeping",
-    "answer": "OOZING",
-    "recheck": "the page scan is now shown"
+    "answer": "OOZING"
    }
   },
   {
@@ -1140,15 +1179,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Examination altern books, often",
+    "text": "Examination alternative to set books, often",
     "enumeration": "6"
    },
    "solution": "UNSEEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Examination altern books, often'. 'altern' is garbled and words seem to be lost after 'Examination'; UNSEEN fits as an unprepared translation paper, but no scan shows the full wording.",
-    "clue": "Examination altern books, often",
-    "answer": "UNSEEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Examination alternative to set books, often",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Examination alternative to set books, often",
+       "at": 0,
+       "note": "set books are studied beforehand, so the other kind of exam passage is one the candidate has never looked at"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Candidates may choose something other than the prescribed texts.",
+     "walkthrough": "Set books are the texts prescribed for a British exam. The alternative is a passage for translation met for the first time in the exam room.",
+     "definitionFit": "It is a passage for translation that candidates have not read in advance, unlike the prescribed texts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
