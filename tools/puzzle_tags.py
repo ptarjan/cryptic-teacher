@@ -259,6 +259,7 @@ KEY_TAGS = {
         **dict.fromkeys(("preambleTable", "barsToAdd", "blocksToAdd", "noClueList", "edgesMatch"), _PREAMBLE),
         "preambleGrants": "letter-tricks",
         "messages": "letter-tricks",
+        "cipher": NO_TAG + "its key-word is the solver's to find, and the lights it alters have a tag",
         "cluesUnplaced": "jigsaw",
         "mirrorFill": NO_TAG + "only ever beside a jigsaw",
         "looseClues": "loose-clues",
